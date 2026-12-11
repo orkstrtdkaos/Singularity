@@ -60,8 +60,18 @@ function buildSystemArray(systemBlocks, model) {
   return folded.slice(0, 4).map(text => ({ type: "text", text, cache_control: { type: "ephemeral", ttl: "1h" } }));
 }
 
-export function getApiKey() { return localStorage.getItem("singularity.anthropicKey") || ""; }
-export function setApiKey(k) { localStorage.setItem("singularity.anthropicKey", k.trim()); }
+// FAMILY KEY (2026-12-11, Erik: "have it use my anthropic key if it's one of my family. If it's anyone else, they'll
+// need to bring their own key."). On singularity.orkstrtdkaos.com the site's Worker holds Erik's key as a Cloudflare
+// secret and answers /api/claude for signed-in family only. The browser never sees that key: getApiKey() hands back a
+// sentinel, and callClaude sends the request to the Worker instead of to Anthropic. ⚠️ A key the player typed always wins,
+// so anyone (family included) can still play on their own key. On any other host /api/me is absent and nothing changes.
+export const FAMILY_KEY = "__family__";
+let _familyKey = false;
+export function setFamilyAccess(on) { _familyKey = !!on; }
+export function usingFamilyKey() { return !getOwnApiKey() && _familyKey; }
+export function getOwnApiKey() { try { return localStorage.getItem("singularity.anthropicKey") || ""; } catch { return ""; } }
+export function getApiKey() { return getOwnApiKey() || (_familyKey ? FAMILY_KEY : ""); }
+export function setApiKey(k) { localStorage.setItem("singularity.anthropicKey", String(k || "").trim()); }
 
 // SNG-186 §2f: a single optional observer of every model exchange. The transport stays
 // dev-agnostic — it knows nothing about the dev workbench; app.js registers devcapture here ONLY
@@ -97,9 +107,10 @@ export async function callClaude(messages, opts = {}) {
   else if (opts.system) body.system = [{ type: "text", text: opts.system, cache_control: { type: "ephemeral", ttl: "1h" } }];
 
   const startedAt = Date.now();
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+  const viaFamily = key === FAMILY_KEY;
+  const res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: {
+    headers: viaFamily ? { "content-type": "application/json" } : {
       "content-type": "application/json",
       "x-api-key": key,
       "anthropic-version": "2023-06-01",

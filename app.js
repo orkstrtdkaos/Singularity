@@ -19,7 +19,7 @@ import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affi
 import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
-import { getApiKey, setApiKey, callClaude, callClaudeJSON, parseLooseJSON, setCallObserver, MODELS } from "./engine/claude.js";
+import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, parseLooseJSON, setCallObserver, MODELS } from "./engine/claude.js";
 import { armDevCapture, recordCall, annotateLatest, devCaptures, clearCaptures, recordCombatRound, combatRounds } from "./engine/devcapture.js"; // SNG-186 §2f: see the machine
 import { unearnedDepth, generate, ensureGenerated, commitPlace, bornDeps, mintWorld, pickExamples as pickExamplesFor, generatedRecords, recordAttention, livingWorldForGM, isSurfaceable, findGenerated, nominationsFor, effectiveWeight, NOMINATE_AT, buildBraidPrompt, validateBraidAuthored } from "./engine/generate.js";
 import { checkBorn, describeBorn, contractedTypes } from "./engine/borncontract.js";
@@ -31,7 +31,7 @@ import { receiptLine, roundVerdict, SB_VERB } from "./engine/roundreceipt.js"; /
 import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscoveryAbility, braidsAwaitingMoment } from "./engine/braids.js"; // SNG-197 p2: in-play braid mint + the moment; SNG-226: a discovery becomes a usable craft; SNG-592: whose moment a ledger row is
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
-import { syncEnabled, getSyncConfig, setSyncConfig, backupSaves, appendLedger, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
+import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, appendLedger, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
 import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH } from "./engine/feed.js"; // SNG-168 §2: the world feed (post a turn to the family — never canon)
 // ⚠️ `composeImagePrompt` ONLY. I imported `COMPOSED_MAX` beside it and never called it — the
 // importedNeverCalled ratchet caught it on the next run, which is the same "built, shipped, unreachable"
@@ -209,7 +209,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.28.1";
+const APP_VERSION = "2.28.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -993,6 +993,16 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   try { if (isDevMode()) { armDevCapture(true); setCallObserver(recordCall); } } catch { /* ignore */ }
   wireLightbox(); // SNG-053: click any image → larger view
   armBuildWatch();   // ⛔ CCODE-394: a newer build is out → this tab reloads rather than writing with old code
+  // FAMILY ACCESS (2026-12-11): on Erik's own address the Worker says who is signed in and whether they are family.
+  // Family play on Erik's key and sync through the Worker; everyone else brings their own key. Elsewhere /api/me is
+  // absent and both stay off. Asked in parallel with the content load so it costs no time.
+  const familyP = fetch("/api/me", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  try {
+    const me = await familyP;
+    setFamilyAccess(!!(me?.family && me?.key));
+    setFamilySync(!!(me?.family && me?.sync));
+    if (me) window.__signedIn = me;
+  } catch { /* off */ }
   try {
     CONTENT = await loadContent();
     applyDevDials();   // SNG-263 r4: dev-only live balance overrides, applied over the loaded content
@@ -4495,8 +4505,8 @@ function renderSettings(note = "") {
       <textarea id="set-wishes" rows="4" maxlength="600" placeholder="e.g. gathering herbs and making remedies, painting at a cabin with a view, tea with the villagers, a little gentle adventure — nothing grim">${esc(profile.wishes || "")}</textarea>
       <div class="hint">In your own words. The GM reads it every turn, the way a table agrees what kind of game it wants before anyone rolls: it shapes what the world offers you and how heavy things get. It never changes your content rating, and it never takes a choice away from you.</div></div>
     <div class="field"><label>Anthropic API key</label>
-      <input id="set-key" type="password" value="${esc(getApiKey())}" placeholder="sk-ant-...">
-      <div class="hint">Stored in this browser's localStorage only. Never written to any file or repo.</div></div>
+      <input id="set-key" type="password" value="${esc(getOwnApiKey())}" placeholder="${usingFamilyKey() ? "Not needed — you're playing on the family key" : "sk-ant-..."}">
+      <div class="hint">${usingFamilyKey() ? "You're signed in as family, so the game runs on Erik's key and you can leave this empty. Paste your own key only if you'd rather use it." : "Stored in this browser's localStorage only. Never written to any file or repo."}</div></div>
     <div class="field"><label>Scene &amp; item art</label>
       <select id="set-art">
         <option value="off" ${artMode === "off" ? "selected" : ""}>Off — text only</option>
@@ -4546,8 +4556,8 @@ function renderSettings(note = "") {
     <div class="field"><label>Shared world sync (optional — GitHub)</label>
       <input id="set-owner" value="${esc(sc.owner)}" placeholder="GitHub owner (e.g. orkstrtdkaos)" style="margin-bottom:6px">
       <input id="set-repo" value="${esc(sc.repo)}" placeholder="Repo (e.g. Singularity)" style="margin-bottom:6px">
-      <input id="set-pat" type="password" value="${esc(sc.pat)}" placeholder="GitHub PAT with contents:write">
-      <div class="hint">When set, your character, player profile, and world events back up to the shared repo. Leave empty for local-only play.</div>
+      <input id="set-pat" type="password" value="${esc(getOwnSyncPat())}" placeholder="${sc.pat && !getOwnSyncPat() ? "Not needed — family saves back up automatically" : "GitHub PAT with contents:write"}">
+      <div class="hint">${sc.pat && !getOwnSyncPat() ? "You're signed in as family, so your character and profile back up to the shared world automatically. Leave this empty." : "When set, your character, player profile, and world events back up to the shared repo. Leave empty for local-only play."}</div>
       <button class="btn secondary" id="set-synctest" style="margin-top:6px">Test the connection</button>
       <div id="set-syncresult" class="hint" style="margin-top:6px"></div></div>
     <div class="field"><label>Content rating — the ceiling for this profile</label>

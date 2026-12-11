@@ -40,16 +40,31 @@ function deadlineFor(opts) {
 /** fetch with an AbortController deadline: on timeout the request is CANCELLED and the await rejects
  *  (GH_TIMEOUT) so the caller's catch runs — routing feedback to its "never lose it" queue. */
 function ghFetch(url, opts) {
+  const auth = opts?.headers?.authorization;
+  if (auth === `Bearer ${FAMILY_PAT}`) {
+    const headers = { ...opts.headers }; delete headers.authorization;
+    // the API goes through the Worker; a raw download_url is a public file and needs no token at all
+    if (String(url).startsWith(API + "/")) url = "/api/gh/" + String(url).slice(API.length + 1);
+    opts = { ...opts, headers };
+  }
   const ctrl = new AbortController();
   const call = fetch(url, { ...opts, signal: ctrl.signal }).catch(e => { throw (e?.name === "AbortError" ? new Error("GH_TIMEOUT") : e); });
   return raceTimeout(call, deadlineFor(opts), "GH_TIMEOUT", () => ctrl.abort());
 }
 
+// FAMILY SYNC (2026-12-11): on singularity.orkstrtdkaos.com a signed-in family member's saves go up through the site's
+// Worker, which holds the repo token as a Cloudflare secret — nobody pastes a GitHub token into a browser. The config hands
+// back a sentinel as the pat, and ghFetch (the one seam every GitHub call passes through) sends sentinel-signed requests to
+// /api/gh instead of api.github.com. ⚠️ A token the player typed always wins; on any other host nothing changes.
+export const FAMILY_PAT = "__family__";
+let _familySync = false;
+export function setFamilySync(on) { _familySync = !!on; }
+export function getOwnSyncPat() { try { return localStorage.getItem("singularity.gh.pat") || ""; } catch { return ""; } }
 export function getSyncConfig() {
   return {
     owner: localStorage.getItem("singularity.gh.owner") || "orkstrtdkaos",
     repo: localStorage.getItem("singularity.gh.repo") || "Singularity",
-    pat: localStorage.getItem("singularity.gh.pat") || ""
+    pat: getOwnSyncPat() || (_familySync ? FAMILY_PAT : "")
   };
 }
 export function setSyncConfig({ owner, repo, pat }) {

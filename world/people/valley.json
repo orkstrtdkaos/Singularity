@@ -1408,17 +1408,20 @@
       }
     },
     "the_scouring_hand": {
-      "status": "active",
+      "status": "wounded",
       "diedWorldDay": 76,
       "killedBy": "the_deep_lantern",
       "returnedFromDeath": {
         "day": 83,
         "changed": "came back changed"
       },
-      "atWorldDay": 83,
+      "sinceWorldDay": 164,
+      "woundedUntilDay": 172,
+      "woundedBy": "the_unbending_witness",
+      "atWorldDay": 164,
       "fateBy": {
-        "characterId": "char-mr4ejo8c",
-        "name": "Cellaceron"
+        "characterId": "char-mrhs8286",
+        "name": "Silas Weir"
       }
     },
     "the_ninefold_ascendant": {
@@ -1576,13 +1579,13 @@
     },
     "the_hundred_hands": {
       "status": "stopped",
-      "stoppedUntilDay": 102,
-      "stoppedBy": "person-617fc1f9d32fdabd",
-      "sinceWorldDay": 99,
-      "atWorldDay": 99,
+      "stoppedUntilDay": 167,
+      "stoppedBy": "the_still_lattice",
+      "sinceWorldDay": 164,
+      "atWorldDay": 164,
       "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
+        "characterId": "char-mrhs8286",
+        "name": "Silas Weir"
       }
     },
     "the_one_who_stayed_embodied": {
@@ -1672,16 +1675,16 @@
       }
     },
     "the_war_ender": {
-      "status": "wounded",
-      "stoppedUntilDay": 86,
-      "stoppedBy": "the_starless",
-      "sinceWorldDay": 84,
+      "status": "stopped",
+      "stoppedUntilDay": 167,
+      "stoppedBy": "the_still_lattice",
+      "sinceWorldDay": 164,
       "woundedUntilDay": 92,
       "woundedBy": "the_still_lattice",
-      "atWorldDay": 84,
+      "atWorldDay": 164,
       "fateBy": {
-        "characterId": "char-mrum8y4d",
-        "name": "Loki"
+        "characterId": "char-mrhs8286",
+        "name": "Silas Weir"
       }
     },
     "the_one_called_zeus": {

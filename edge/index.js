@@ -6,6 +6,7 @@
 // Erik: "have it use my anthropic key if it's one of my family. If it's anyone else, they'll need to bring their own key."
 //
 // Secrets (set in the Cloudflare dashboard, never in this repo): ANTHROPIC_API_KEY, GITHUB_TOKEN.
+// Binding ASK (wrangler.toml): claude-ask, which picks each task's model and records its use; the direct call is the fallback.
 // Vars (wrangler.toml): TEAM_DOMAIN, POLICY_AUD, FAMILY_EMAILS.
 // ⚠️ ZERO DEPENDENCIES, like the game: the Access token is checked with WebCrypto, not a library.
 
@@ -62,6 +63,23 @@ async function claude(request, env, email) {
   if (!MODELS.has(body?.model)) return json({ error: { message: "model not allowed: " + body?.model } }, 400);
   body.max_tokens = Math.min(Number(body.max_tokens) || 1024, MAX_TOKENS);
   delete body.stream;
+  // 2026-12-11, Erik: "Singularity uses multiple models depending on the task ... we need a way to evaluate and set that..
+  // plus monitor the health of the caching savings". The call goes through claude-ask (the rating-apps repo), which can move a
+  // task to another model or cache setting from feedback.orkstrtdkaos.com/models and records each task's tokens and cache use.
+  // With nothing set there, the request goes out exactly as the game wrote it. If claude-ask can't be reached, straight to Anthropic.
+  if (env.ASK) {
+    try {
+      const r = await env.ASK.fetch("https://claude-ask/", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ raw: body, app: "singularity", task: String(request.headers.get("x-task") || "").slice(0, 60), forced: request.headers.get("x-model-forced") === "1" })
+      });
+      if (r.status !== 503) {
+        const t = await r.text();
+        if (r.ok) { try { const u = JSON.parse(t).usage || {}; console.log(`[family-key] ${email} ${r.headers.get("x-model") || body.model} in=${u.input_tokens} out=${u.output_tokens} cacheRead=${u.cache_read_input_tokens || 0}`); } catch { /* log only */ } }
+        return new Response(t, { status: r.status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+      }
+    } catch (e) { console.log(`[family-key] claude-ask unreachable, going direct: ${e?.message}`); }
+  }
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },

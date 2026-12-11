@@ -110,7 +110,8 @@ export async function callClaude(messages, opts = {}) {
   const viaFamily = key === FAMILY_KEY;
   const res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: viaFamily ? { "content-type": "application/json" } : {
+    // x-task lets the family door route by task (feedback.orkstrtdkaos.com/models); x-model-forced keeps an explicit override (SNG-242).
+    headers: viaFamily ? { "content-type": "application/json", "x-task": task, ...(opts.model ? { "x-model-forced": "1" } : {}) } : {
       "content-type": "application/json",
       "x-api-key": key,
       "anthropic-version": "2023-06-01",

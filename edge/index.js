@@ -112,9 +112,14 @@ async function github(request, env, path) {
   return out;
 }
 
+// The home-screen icon and the app file: a phone fetches these without the sign-in cookie when the game is saved to the
+// home screen, so they are served to anyone (an Access bypass app covers the same paths). Pictures and a manifest only.
+const PUBLIC_FILES = new Set(["/manifest.webmanifest", "/apple-touch-icon.png", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png", "/icons/favicon-48.png"]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (request.method === "GET" && PUBLIC_FILES.has(url.pathname)) return env.ASSETS.fetch(request);
     const email = await signedInEmail(request, env);
     if (!email) return new Response("Sign in required.", { status: 403, headers: { "content-type": "text/plain" } });
     const family = familyOf(env).has(email);

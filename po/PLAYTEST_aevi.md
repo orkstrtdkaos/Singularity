@@ -56,6 +56,30 @@ No turns. Live play saved Vell at 14:33 and Halvard at 14:47, two minutes before
 | New: **F85 (P2)** | **A journey to where she stands.** Vell's Quest Log shows "Journey to Harmonic Heights" twice: **Completed** ("arrived at Harmonic Heights after 1 days on the road") and **Active** again ("about 1 day on foot · 1 ration… 1 short… set out when you are ready"). Both have the id `journey-gen-harmonic-heights-165`, and the active one's `journeyDestId` is `gen-harmonic-heights`, which is her `currentLocationId`. → **P36**. | Save on origin and the Quest Log. |
 | New: **F86 (P3)** | **"What you did" stands over nothing** on a story resolved by hand. The Cut Page (Copy): the heading, then Back. The ending's `narration` is `[]`, which is truthy, so `app.js` never fell back. **Fixed on the branch, PR #4**: it now shows the ending's summary ("Copy the page into a new notebook and keep both…") and its open Codex fact. | Local copy, before and after. |
 
+### d. Interface review: the wheel, Plan, and the resolved own-story page (Impeccable lens)
+
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent, and the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of 2.30.0 with Vell's save loaded and developer mode off, measuring contrast, targets, fonts, labels, landmarks and sideways overflow at 1264, 768 and 390 px, and a Tab walk of the wheel.) **Not checked:** a real screen reader, touch gestures (pinch and drag on the wheel), performance, theming tokens, SVG text contrast by pixel (I read the fill colour instead), anything after a live turn.
+
+**Mode:** Operate (the wheel, Plan); Read (the resolved quest page).
+
+| Screen | Contrast below AA | Targets under 24 px | Unlabeled | Font sizes | Overflow at 390 / 768 |
+|---|---|---|---|---|---|
+| Play (Vell, 1264) | 0 | 45 of 84 | 0 | 10 (9.5–24) | none |
+| The wheel (1264, 768, 390) | 0 in HTML | **39 of 73** (the 9 function filters 20 px tall; the exact-function chips 38×16) | 0 | **12 (8.5–22)** | none / none |
+| Plan (1264, 768, 390) | 0 | 3 of 18 (two ⓘ, the version chip) | 0 | 6 | none / none |
+| The Cut Page, resolved | **1**, "What's at stake" 3.49:1 at 11 px (F78, S8) | the version chip | 0 | 10 | not measured |
+
+**Cognitive load, the wheel:** fails single focus (428 nodes, 9 filters, a second filter row, zoom and 24 peoples at once), chunking, minimal choices and progressive disclosure. **4 of 8, high.** It's a map of the whole system, which is its point, but the player's question is "what can I take with 5 points?", and the answer (Attainable, or the peoples list's italic counts) isn't where the eye lands. **Plan:** passes 7 of 8 (fails only working memory: you write steps without the odds you'll see after Assess). Low.
+
+**What works:** Plan is the cleanest screen I've measured in this game: 18 controls, 6 font sizes, plain gating ("Give the plan a goal and at least one step"; Run waits for Assess), and it lands at the top at every width. The wheel's peoples list, once it counts (F84), answers the right question in one glance: "The Verists 9/13 · 2".
+
+- **F84 [P2] The wheel's peoples list counted 0 for every people.** `app.js` ~20540 keyed on `nd.tradition || nd.t`; the nodes carry `cls`. **Fixed on `aevi/playtest-20261212-s9`, draft PR #4.** Open question in the PR: the two antipode peoples show a "could take now" count (Veilwrights 6, Masons 11) beside "closed to you". (`/impeccable harden`)
+- **F86 [P3] "What you did" over nothing on a story resolved by hand.** **Fixed, PR #4.** (`/impeccable harden`)
+- **F87 [P2] On a phone the wheel can't be read or tapped.** At 390 px the SVG is 356 px wide: the pole labels ("Dark", "Truth", "Time") are 9 px text drawn **4 px tall** (8 px at 768), and a craft node is about 5 px across, against a 24 px minimum. The peoples list starts 1,043 px down. The List view exists but nothing offers it. *Fix:* below about 600 px, open on the List view (or the wheel zoomed to the player's own pole with the peoples list above it), and say "Using a keyboard or a small screen? List view has every craft." 0 of 428 nodes take keyboard focus, so that line serves keyboard players too. (`/impeccable adapt`) → **P37**, needs Erik on which view a phone opens to.
+- **F88 [P3] Plan passed the browser's words to the player:** "Couldn't read the plan (Failed to fetch) — try again." **Fixed, PR #4:** a lost connection now reads "Couldn't reach the GM to read the plan. Check your connection, then try again."; other reasons keep their words, and the raw error goes to the console. (`/impeccable clarify`)
+- **F89 [P3] Plan's disabled Run says nothing.** "Run it" stays greyed until the plan is assessed, with no hint why. *Fix:* a `title` and a line under the buttons, "Assess the plan first; then Run it opens." The goal's example is someone else's story ("get the falsified purity logs out…"); the character's active quest would make a kinder one. (`/impeccable clarify`)
+- **F3 / F17, wider:** the wheel adds 8.5 and 12.5 px to the type sizes, and its filter chips are 20 px tall.
+
 ## Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 on main · regression and review from a local copy (1264 and 390 px)
 
 No turns. Live play saved Vell and Halvard at 13:39–13:40, ten minutes before this run, and went on while it ran (Vell 46–49, Klee 41–42 above). So I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 13:40) into a local copy of 2.29.1**, served from my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model. This time I used `?dev=0`, so none of the developer panels are in the counts. Anything I pressed there, including "Mark this stage met", changed only that throwaway copy.

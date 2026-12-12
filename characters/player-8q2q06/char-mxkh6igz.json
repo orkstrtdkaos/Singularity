@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 1,
-  "xp": 22,
+  "xp": 37,
   "attributes": {
     "physical": 2,
     "mental": 4,
@@ -56,14 +56,16 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.0635,
-    "emotional_logical": -0.029500000000000005
+    "falsehood_truth": 0.100325,
+    "emotional_logical": -0.029500000000000005,
+    "concrete_abstract": -0.034999999999999996,
+    "chaos_order": 0.03
   },
   "attunement": 1,
   "maxHealth": 25,
   "health": 25,
   "maxEnergy": 100,
-  "energy": 62,
+  "energy": 54,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -142,26 +144,31 @@
         "player": "I put the cuff down and sit across from Quill. \"I'm sorry. I asked you like a clerk. The truth is I'm not afraid of you. I'm afraid of me.\" Then, slowly, I say aloud: \"I did not cut that page.\" And I turn Verity on my own voice, listening to myself the way I listened to her.",
         "summary": "Vell apologized to Quill and turned Verity on her own voice to test the claim 'I did not cut that page'; the craft could not read her own voice either way, leaving her honest and unproven, though the apology eased things with Quill.",
         "narration": "You lower the cuff and sit across from her, close enough that the stool legs touch. 'I'm sorry,' you say. 'I asked you like a clerk. The truth is I'm not afraid of you. I'm afraid of me.' Quill's pencil stops tapping. She doesn't answer, but her shoulders come down a little, and that part costs you nothing.\n\nThen you say it slowly, the way you would read a figure back to a client: 'I did not cut that page.' You turn Verity inward, onto your own voice. The craft has never been asked to do this, and it doesn't hold. It was made to hear the wrong note in someone else's mouth, and your own mouth has no wrong note it can find. You listen for the lie and get the sentence back unchanged, steady and flat. It could be what honest sounds like. It could also be what a practiced hand sounds like when it does not know it has cut anything. The craft can't tell those apart in you, and a line of cold runs up the back of your skull from the straining.\n\nThe stone gives you one thing, and it is not an answer. The room's plainness holds the sentence still while you listen, so you at least hear it clearly, which is more than the question deserves. Quill has watched all of it with her chin tucked, and her voice is small when it comes. 'Was it — did it say anything? When you listened?' You tell her the truth, because you are in a place that will not forgive you for anything else: it said nothing. She nods slowly and does not say whether that comforts her."
+      },
+      {
+        "player": "I open today's notebook to a fresh leaf and, with Quill holding the lamp, write down everything I actually know about the night, fully and accurately, nothing guessed: the cut close to the stitching, pulled upward; the latch on the inside; the loose shutter screw; the dust on my cuff; Quill by the door. Established Fact: I make it a plain record. Then I take down the older blue notebooks from the shelf and use Plain Seeing across them, page by page, looking for any earlier cut, any added or moved leaf, anything that doesn't match the record I just wrote.",
+        "summary": "Vell wrote a plain record of the night, then used Plain Seeing across her older notebooks and found two earlier upward cuts in the same hand, so this is a repeated act rather than a single theft.",
+        "narration": "You turn to a fresh leaf and set down the night in a plain hand, one fact to a line: the cut close to the stitching, pulled upward; the bar dropped on the inside with no marks on the keeper; the eye-screw backed out a turn and a half on both leaves; the dust on your right cuff; Quill by the door, and what she said about it. You leave out every guess, and where you don't know a thing you write that you don't know it. Quill holds the lamp low over your shoulder and reads as you write. When you finish, the leaf is shorter than you expected. That says something about how little you actually have.\n\nThen you take the older blue notebooks down from the shelf and open the first one on the table. Plain Seeing gives you each page as it is, with the staging taken off. You work back through them a leaf at a time, and for most of an hour nothing turns up: the tight square hand, the thread unbroken in every gutter, one leaf after another sitting as it was put down. Then, in the notebook from the early-rains before last, the lamp shows you a cut. It is old, healed into the stitching, and a thin strip stands in the gutter with the stumps of ruled lines on it. It was cut upward, foot to head, the same way as this morning's. A second old cut turns up three notebooks further back, and it has the same upward pull. Whoever did this has done it before, and each time it was taken from the page you hadn't yet written up as a day.\n\nQuill has stopped breathing quickly. 'That's not the same morning,' she says. 'That's, that's weeks apart.' Her voice is smaller than it was. When you tell her the cuts are old, she lets the lamp tilt a little and doesn't correct it."
       }
     ],
     "lastTurn": {
-      "narration": "You lower the cuff and sit across from her, close enough that the stool legs touch. 'I'm sorry,' you say. 'I asked you like a clerk. The truth is I'm not afraid of you. I'm afraid of me.' Quill's pencil stops tapping. She doesn't answer, but her shoulders come down a little, and that part costs you nothing.\n\nThen you say it slowly, the way you would read a figure back to a client: 'I did not cut that page.' You turn Verity inward, onto your own voice. The craft has never been asked to do this, and it doesn't hold. It was made to hear the wrong note in someone else's mouth, and your own mouth has no wrong note it can find. You listen for the lie and get the sentence back unchanged, steady and flat. It could be what honest sounds like. It could also be what a practiced hand sounds like when it does not know it has cut anything. The craft can't tell those apart in you, and a line of cold runs up the back of your skull from the straining.\n\nThe stone gives you one thing, and it is not an answer. The room's plainness holds the sentence still while you listen, so you at least hear it clearly, which is more than the question deserves. Quill has watched all of it with her chin tucked, and her voice is small when it comes. 'Was it — did it say anything? When you listened?' You tell her the truth, because you are in a place that will not forgive you for anything else: it said nothing. She nods slowly and does not say whether that comforts her.",
-      "sceneSummary": "Vell apologized to Quill and turned Verity on her own voice to test the claim 'I did not cut that page'; the craft could not read her own voice either way, leaving her honest and unproven, though the apology eased things with Quill.",
+      "narration": "You turn to a fresh leaf and set down the night in a plain hand, one fact to a line: the cut close to the stitching, pulled upward; the bar dropped on the inside with no marks on the keeper; the eye-screw backed out a turn and a half on both leaves; the dust on your right cuff; Quill by the door, and what she said about it. You leave out every guess, and where you don't know a thing you write that you don't know it. Quill holds the lamp low over your shoulder and reads as you write. When you finish, the leaf is shorter than you expected. That says something about how little you actually have.\n\nThen you take the older blue notebooks down from the shelf and open the first one on the table. Plain Seeing gives you each page as it is, with the staging taken off. You work back through them a leaf at a time, and for most of an hour nothing turns up: the tight square hand, the thread unbroken in every gutter, one leaf after another sitting as it was put down. Then, in the notebook from the early-rains before last, the lamp shows you a cut. It is old, healed into the stitching, and a thin strip stands in the gutter with the stumps of ruled lines on it. It was cut upward, foot to head, the same way as this morning's. A second old cut turns up three notebooks further back, and it has the same upward pull. Whoever did this has done it before, and each time it was taken from the page you hadn't yet written up as a day.\n\nQuill has stopped breathing quickly. 'That's not the same morning,' she says. 'That's, that's weeks apart.' Her voice is smaller than it was. When you tell her the cuts are old, she lets the lamp tilt a little and doesn't correct it.",
+      "sceneSummary": "Vell wrote a plain record of the night, then used Plain Seeing across her older notebooks and found two earlier upward cuts in the same hand, so this is a repeated act rather than a single theft.",
       "choices": [
         {
-          "label": "Ask Quill, gently, what she was doing by the door before first light",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Lay the three cuts side by side and look for what the missing pages had in common",
+          "attribute": "mental",
+          "subAttribute": "reason",
           "axes": {
-            "emotional_logical": -0.3,
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.4,
+            "emotional_logical": 0.3
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "comfort",
-            "careful"
+            "study",
+            "careful",
+            "plan"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -170,12 +177,51 @@
           "emergenceId": null
         },
         {
-          "label": "Read your own notebooks on the shelves for any earlier cut pages in your hand",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Quill what she has been reading in the margins of your notebooks, and why her hands know where the older cuts are",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "concrete_abstract": 0.2,
             "falsehood_truth": 0.4
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "threaten",
+            "risky"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go down to the lane and ask the neighbours who has been in and out of the stairwell on the mornings before these cuts",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.2,
+            "concrete_abstract": -0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "travel"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Keep going backward through the shelf and see how far the cuts run",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {
+            "falsehood_truth": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -184,45 +230,7 @@
             "careful"
           ],
           "abilityId": "the_plain_seeing",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go down to the lane and ask who passed your shutter in the night",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "persuade"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Work out, from the strip and the cut, what the last line said",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "plan"
-          ],
-          "abilityId": null,
-          "energyCost": null,
+          "energyCost": 4,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
@@ -230,109 +238,110 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": -3,
-        "inventoryAdd": [],
-        "inventoryRemove": [],
-        "xp": 0
+        "energy": -4,
+        "xp": 2
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Vell apologized to Quill and turned Verity on her own voice; it could not judge her own claim either way. She stands honest and unproven."
+          "note": "Vell recorded the night's facts and audited her older notebooks with Plain Seeing, finding two earlier upward cuts weeks apart: the page-taking is a repeated act, not a single theft."
         }
       ],
       "scene": {
-        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters, the left one still loose on its catch, onto the table where the notebook lies open, its facing leaf smeared grey with graphite. Vell now sits across the table from Quill, who is on the spare stool.",
+        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters, the left one still loose on its catch, onto the table where today's notebook lies open to a fresh leaf of plain record, with older blue notebooks stacked beside it.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "sitting across from Vell on the spare stool, pencil stub still in her hand, quieter and less guarded after the apology"
+            "state": "standing at Vell's shoulder holding the lamp low, quiet and unsettled by the old cuts"
           }
         ],
         "objects": [
-          "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
-          "the thin strip of paper standing in the binding, carrying three short ruled lines",
+          "today's notebook with its cut gutter and the new leaf of plain record",
+          "the older blue notebooks pulled from the shelf and stacked on the table, two of them marked by old upward cuts",
+          "the thin strip of paper standing in the binding of the first cut notebook",
           "the barred door with its unmarked keeper",
           "the left shutter with its loose hook-and-eye",
-          "the wet unmarked sill",
-          "shelves of blue-inked daily notebooks",
           "Traveler's Pack",
           "Waterskin",
           "the cistern pump and the notice about the water, down in the lane"
         ],
         "threads": [
-          "Who cut the page, and why they copied her hand but pulled the blade upward",
-          "What the cut page's last line said, ending in a 'y'",
-          "Whether the shutter was the way in, or whether it was only ever loose",
-          "Whether the paper dust on her cuff came from this morning or from the cutting itself",
-          "Quill's small question about whether Verity said anything, and what she makes of the answer"
+          "Two older pages were cut upward in the same hand, weeks apart, so this is a repeated act",
+          "What the cut pages had in common",
+          "Who has had access to the room on those earlier mornings",
+          "What the missing page this morning ended with, a line that finished in a 'y'",
+          "Quill's quiet unease and what she already knew about the older cuts"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "quill",
-          "note": "Vell apologized for questioning her like a clerk and said plainly she was afraid of herself, not of Quill; Quill relaxed a little but stayed watchful.",
-          "learned": [
-            "Vell turned Verity on her own voice and it could not judge her either way"
-          ],
-          "relationshipDelta": 1
+          "note": "Held the lamp while Vell wrote her plain record and audited the older notebooks; went quiet and a little shaken on seeing the older cuts.",
+          "relationshipDelta": 0
         }
       ],
-      "factUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Two older leaves in Vell's earlier notebooks were cut upward in the same hand, weeks apart; the thefts are a repeated act, not a one-off.",
+          "subjectId": "the-missing-page"
+        }
+      ],
       "placeUpdates": [
         {
-          "note": "Vell tested Verity against her own voice in her copyist's room; the craft could not read her own claim either way, leaving her statement honest-sounding but unproven."
+          "note": "Two older upward cuts found in Vell's earlier notebooks on the copyist's-room shelf.",
+          "flag": {
+            "older_cuts_found": 2
+          }
         }
       ],
       "codexUpdates": [
         {
-          "topic": "verity",
-          "label": "Verity",
+          "topic": "the-missing-page",
+          "label": "The Missing Page",
           "kind": "lore",
-          "fact": "Turned on one's own voice, Verity cannot find the wrong note it was made to hear; it returns the sentence unchanged and cannot tell honesty from ignorance of one's own act.",
+          "fact": "Plain Seeing across Vell's older notebooks turned up two earlier leaves cut upward in the same hand, weeks apart, showing the missing page is a repeated act and not a single theft.",
           "links": [
-            "the-missing-page"
+            "the-unblinking-stone"
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quiet exchange across the table"
+        "hoursPassed": 1,
+        "why": "an hour spent writing the plain record and turning through the older notebooks"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters, the left one still loose on its catch, onto the table where the notebook lies open, its facing leaf smeared grey with graphite. Vell now sits across the table from Quill, who is on the spare stool.",
+      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters, the left one still loose on its catch, onto the table where today's notebook lies open to a fresh leaf of plain record, with older blue notebooks stacked beside it.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "sitting across from Vell on the spare stool, pencil stub still in her hand, quieter and less guarded after the apology"
+          "state": "standing at Vell's shoulder holding the lamp low, quiet and unsettled by the old cuts"
         }
       ],
       "objects": [
-        "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
-        "the thin strip of paper standing in the binding, carrying three short ruled line",
+        "today's notebook with its cut gutter and the new leaf of plain record",
+        "the older blue notebooks pulled from the shelf and stacked on the table, two of ",
+        "the thin strip of paper standing in the binding of the first cut notebook",
         "the barred door with its unmarked keeper",
         "the left shutter with its loose hook-and-eye",
-        "the wet unmarked sill",
-        "shelves of blue-inked daily notebooks",
         "Traveler's Pack",
         "Waterskin",
         "the cistern pump and the notice about the water, down in the lane"
       ],
       "threads": [
-        "Who cut the page, and why they copied her hand but pulled the blade upward",
-        "What the cut page's last line said, ending in a 'y'",
-        "Whether the shutter was the way in, or whether it was only ever loose",
-        "Whether the paper dust on her cuff came from this morning or from the cutting itself",
-        "Quill's small question about whether Verity said anything, and what she makes of the answer"
+        "Two older pages were cut upward in the same hand, weeks apart, so this is a repeated act",
+        "What the cut pages had in common",
+        "Who has had access to the room on those earlier mornings",
+        "What the missing page this morning ended with, a line that finished in a 'y'",
+        "Quill's quiet unease and what she already knew about the older cuts"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -342,7 +351,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 11,
+    "hour": 12,
     "realAnchor": null
   },
   "companions": [
@@ -360,14 +369,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Found the cut leaf this morning; the door was latched from the inside.",
         "Found the cut at the gutter and a faint pressed impression on the facing leaf.",
         "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain.",
         "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'.",
         "The door was barred from inside with no marks, but one shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill holds no trace, so the window is neither proven nor cleared as the way in.",
         "Fresh paper dust on Vell's right cuff, in a band the width of the notebook's gutter: her sleeve touched the table after yesterday's washing, which neither proves nor clears her.",
         "Pressed Quill about anyone near the table; Verity could not separate fear from falsehood in her answer, and the questioning strained their footing.",
-        "Vell apologized to Quill and turned Verity on her own voice; it could not judge her own claim either way. She stands honest and unproven."
+        "Vell apologized to Quill and turned Verity on her own voice; it could not judge her own claim either way. She stands honest and unproven.",
+        "Vell recorded the night's facts and audited her older notebooks with Plain Seeing, finding two earlier upward cuts weeks apart: the page-taking is a repeated act, not a single theft."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -384,10 +393,12 @@
         "[d1] Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself.",
         "[d1] Vell's copyist's room: door bar and keeper show no marks; the left shutter's eye-screw is loose, whether by wear or by hand unknown.",
         "[d1] Paper dust from the cut lay on the inner edge of Vell's right cuff, matching the notebook's gutter.",
-        "[d1] Vell tested Verity against her own voice in her copyist's room; the craft could not read her own claim either way, leaving her statement honest-sounding but unproven."
+        "[d1] Vell tested Verity against her own voice in her copyist's room; the craft could not read her own claim either way, leaving her statement honest-sounding but unproven.",
+        "[d1] Two older upward cuts found in Vell's earlier notebooks on the copyist's-room shelf."
       ],
       "flags": {
-        "page_cut_upward": "true"
+        "page_cut_upward": "true",
+        "older_cuts_found": "2"
       },
       "subPlaces": {
         "vell-s-copyist-s-room": {
@@ -1508,7 +1519,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 8,
+    "turnsSinceOffer": 9,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2235,7 +2246,8 @@
           "[d1] The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'.",
           "[d1] The door was barred from inside with no marks, but a shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill held no trace, so the window is neither proven nor cleared as the way in.",
           "[d1] Fresh paper dust sits on Vell's right cuff in a band matching the notebook's gutter; it is loose, not ground in, so her sleeve touched the table after yesterday's washing. It neither proves nor clears her.",
-          "[d1] Verity heard fear and possible falsehood in Quill's denial of seeing anyone near the notebook, and could not separate them; the question strained Quill's trust."
+          "[d1] Verity heard fear and possible falsehood in Quill's denial of seeing anyone near the notebook, and could not separate them; the question strained Quill's trust.",
+          "[d1] Plain Seeing across Vell's older notebooks turned up two earlier leaves cut upward in the same hand, weeks apart, showing the missing page is a repeated act and not a single theft."
         ],
         "links": [
           "the-unblinking-stone"
@@ -2784,19 +2796,20 @@
     }
   },
   "tendencies": {
-    "cerebral": 16.853296497314453,
-    "patient": 12.026956214355467,
-    "craft": 0.8810956933593749,
-    "generous": 0.8810956933593749,
-    "cautious": 3.781172265625,
-    "strategic": 0.9268593749999999,
-    "social": 1.975
+    "cerebral": 19.431964084881592,
+    "patient": 11.72628230899658,
+    "craft": 0.8590683010253904,
+    "generous": 0.8590683010253904,
+    "cautious": 4.686642958984375,
+    "strategic": 1.9036878906249999,
+    "social": 1.9256250000000001
   },
   "aptitudes": [
     "scholar",
+    "sage",
     "long_game"
   ],
-  "actionCount": 6,
+  "actionCount": 7,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2808,7 +2821,8 @@
   ],
   "aptitudeEarnCount": {
     "scholar": 1,
-    "long_game": 1
+    "long_game": 1,
+    "sage": 1
   },
   "peopleDisposition": {
     "verist": 4,
@@ -3010,14 +3024,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797091118850,
-  "rev": 39,
+  "updatedAt": 1797091245333,
+  "rev": 40,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 8
+    "the_stark_reach": 9
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3155,10 +3169,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T15:58:38.848Z",
+      "lastAt": "2026-12-12T16:00:45.331Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 8
+      "beats": 9
     }
   ],
   "filmsUnlocked": {
@@ -3189,47 +3203,56 @@
       "text": "Fine white paper dust sits on the inner edge of Vell's right cuff in a band the width of her notebook's gutter; it lifts clean and was not rubbed in, so her sleeve touched the table after yesterday's washing.",
       "day": 1,
       "subjectId": null
+    },
+    {
+      "id": "the-missing-page",
+      "text": "Two older leaves in Vell's earlier notebooks were cut upward in the same hand, weeks apart; the thefts are a repeated act, not a one-off.",
+      "day": 1,
+      "subjectId": "the-missing-page"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 6,
-    "choices": 6,
-    "questUpdates": 6,
-    "scene": 6,
-    "factUpdates": 4,
-    "codexUpdates": 6,
-    "placeUpdates": 5,
-    "sceneEnded": 6,
+    "sceneSummary": 7,
+    "choices": 7,
+    "questUpdates": 7,
+    "scene": 7,
+    "factUpdates": 5,
+    "codexUpdates": 7,
+    "placeUpdates": 6,
+    "sceneEnded": 7,
     "generateRequest": 1,
-    "characterDeltas": 4,
-    "npcUpdates": 5,
-    "timeOps": 4
+    "characterDeltas": 5,
+    "npcUpdates": 6,
+    "timeOps": 5
   },
-  "_opTurns": 6,
+  "_opTurns": 7,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 0.75
+    "quill": 1
   },
   "bondLogFrom": 0,
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "the_plain_seeing": 1,
-      "verity": 2
+      "the_plain_seeing": 2,
+      "verity": 2,
+      "established_fact": 1
     },
     "coActivations": {
-      "true_ground+verity": 0
+      "true_ground+verity": 0,
+      "established_fact+the_plain_seeing": 1
     },
     "aspirations": [],
     "lastUsed": {
       "the_plain_seeing": 165,
-      "verity": 165
+      "verity": 165,
+      "established_fact": 165
     }
   },
   "teachers": {},
@@ -3259,17 +3282,26 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 4
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 6
     }
   ],
   "skillUses": {
     "craft": 1,
-    "study": 3,
+    "study": 4,
     "help": 1,
-    "careful": 4,
+    "careful": 5,
     "scout": 1,
-    "investigate": 2,
-    "analyze": 1,
-    "persuade": 2
+    "investigate": 3,
+    "analyze": 2,
+    "persuade": 2,
+    "plan": 1
   },
   "purse": {
     "crystal": 0,

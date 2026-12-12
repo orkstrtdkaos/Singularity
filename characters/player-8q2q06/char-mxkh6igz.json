@@ -10,10 +10,10 @@
   "level": 6,
   "xp": 547,
   "attributes": {
-    "physical": 2,
+    "physical": 3,
     "mental": 5,
-    "social": 4,
-    "practical": 3
+    "social": 5,
+    "practical": 4
   },
   "skills": {
     "knowledge": 1,
@@ -67,6 +67,10 @@
     },
     {
       "abilityId": "direct_path",
+      "level": 1
+    },
+    {
+      "abilityId": "force_the_move",
       "level": 1
     }
   ],
@@ -167,10 +171,10 @@
     "Vell wrote the day into both books, left Sennet Pennock the room, and set out with Quill before dawn for Harmonic Heights, where a lawspeaker seeks a Verist to read his seal.",
     "Vell wrote one honest line about the thing at the gate in her second book, nodded to the Plainyard keeper, and went through the waygate with Quill toward Harmonic Heights."
   ],
-  "currentLocationId": "gen-harmonic-heights",
+  "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_unblinking_stone",
   "activeScene": {
-    "locationId": "gen-harmonic-heights",
+    "locationId": "harmonic_heights_terrace",
     "turns": [
       {
         "player": null,
@@ -622,20 +626,20 @@
       "giver": null,
       "startedAt": "2026-12-12T20:09:53.332Z",
       "startedAtDay": 3,
-      "journeyDestId": "gen-harmonic-heights"
+      "journeyDestId": "harmonic_heights_terrace"
     },
     {
       "id": "journey-gen-harmonic-heights-165",
       "kind": "journey",
       "structured": false,
-      "status": "active",
+      "status": "completed",
       "title": "Journey to Harmonic Heights",
       "summary": "about 1 day on foot · 1 ration for the road — you carry 0 (1 short) · 1 night in the open · the worst of the road: Harmonic Heights (dangerous) · alone. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
       "progress": [],
       "giver": null,
       "startedAt": "2026-12-12T20:28:45.574Z",
       "startedAtDay": 3,
-      "journeyDestId": "gen-harmonic-heights"
+      "journeyDestId": "harmonic_heights_terrace"
     }
   ],
   "npcRegistry": {
@@ -924,7 +928,7 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "gen-harmonic-heights",
+        "locationId": "harmonic_heights_terrace",
         "day": 5
       },
       "met": 2
@@ -960,7 +964,7 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "gen-harmonic-heights",
+        "locationId": "harmonic_heights_terrace",
         "day": 5
       },
       "met": 3
@@ -1064,7 +1068,9 @@
     },
     "harmonic_heights_terrace": {
       "visits": 1,
-      "notes": [],
+      "notes": [
+        "[d5] On the night Vell arrived, the Kept Hunger came out of the dry drainage cut onto the lower terrace; the ground there frosted white around it."
+      ],
       "flags": {},
       "subPlaces": {
         "the-warden-council-s-hall": {
@@ -1075,14 +1081,7 @@
           "visited": false,
           "note": "A long low hall on the lower terrace where the public meets the council."
         }
-      }
-    },
-    "gen-harmonic-heights": {
-      "visits": 1,
-      "notes": [
-        "[d5] On the night Vell arrived, the Kept Hunger came out of the dry drainage cut onto the lower terrace; the ground there frosted white around it."
-      ],
-      "flags": {},
+      },
       "lastVisit": 5,
       "vectorsKnown": [
         "falsehood_truth",
@@ -1205,10 +1204,24 @@
         "text": "The Court of the Unfinished Plan is stronger than it was — 30 more under it.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 5,
+        "worldDay": 165,
+        "text": "The Grovehome Moot is stronger than it was — 40 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 5,
+        "worldDay": 165,
+        "text": "The Wardens of Cairnhold is stronger than it was — 32 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.30.0",
+    "updatesToldTo": "2.30.2",
     "pressureQueue": [
       {
         "source": "threat-attack",
@@ -1298,7 +1311,7 @@
           "name": "rust-choir gnats"
         },
         "addedDay": 5,
-        "locationId": "gen-harmonic-heights"
+        "locationId": "harmonic_heights_terrace"
       }
     ],
     "newsLog": [
@@ -1437,6 +1450,30 @@
         "worldDay": 165,
         "text": "The game was updated to v2.30.0 — 3 new, 5 fixed, 3 changed.",
         "loggedAt": "2026-12-12T20:31:15.809Z"
+      },
+      {
+        "day": 5,
+        "worldDay": 165,
+        "text": "The Grovehome Moot is stronger than it was — 40 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T21:06:52.405Z"
+      },
+      {
+        "day": 5,
+        "worldDay": 165,
+        "text": "The Wardens of Cairnhold is stronger than it was — 32 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T21:06:52.405Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.30.2",
+        "worldDay": 165,
+        "text": "The game was updated to v2.30.2 — 2 new, 6 fixed, 3 changed.",
+        "loggedAt": "2026-12-12T21:06:52.405Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -1461,7 +1498,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3980,
+    "lastGenCount": 3981,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1490,7 +1527,7 @@
         "unmaker.clearing"
       ]
     },
-    "lastSharedReadAt": "2026-12-12T20:31:07.519Z",
+    "lastSharedReadAt": "2026-12-12T21:06:44.741Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2366,16 +2403,16 @@
   },
   "subAttributes": {
     "strength": 2,
-    "agility": 2,
+    "agility": 3,
     "reason": 5,
     "insight": 5,
-    "presence": 3,
+    "presence": 4,
     "rapport": 5,
     "craft": 3,
-    "wits": 3
+    "wits": 4
   },
-  "pendingSubPoints": 3,
-  "skillPoints": 5,
+  "pendingSubPoints": 0,
+  "skillPoints": 3,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -3387,7 +3424,7 @@
       },
       "lastVerb": "raid",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 0,
       "winHow": null,
       "grownHeads": 23,
       "grewDay": 2
@@ -3415,7 +3452,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -3425,7 +3462,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -3437,7 +3474,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -3477,11 +3514,13 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
-      "winHow": "quest",
+      "wins": 0,
+      "winHow": null,
       "lossFrom": null,
       "lossHow": null,
-      "losses": 0
+      "losses": 0,
+      "grownHeads": 40,
+      "grewDay": 5
     },
     "power_scaffold_court": {
       "known": {
@@ -3518,8 +3557,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 32,
+      "grewDay": 5
     },
     "power_the_scour": {
       "known": {
@@ -3541,8 +3582,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 52,
+      "grewDay": 5
     },
     "power_hollow_court": {
       "known": {
@@ -3551,7 +3594,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -3591,7 +3634,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -3603,7 +3646,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3623,7 +3666,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -3635,7 +3678,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -3647,7 +3690,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -3667,7 +3710,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -3691,7 +3734,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -3757,7 +3800,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -3793,7 +3836,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -3849,7 +3892,7 @@
         "0": 14
       },
       "shrankDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_blaze_unshadowed": {
@@ -3870,7 +3913,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3878,7 +3921,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -3901,7 +3944,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -3909,7 +3952,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1,
@@ -3923,7 +3966,7 @@
       "losses": 0,
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 2,
@@ -3935,7 +3978,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -4041,7 +4084,7 @@
     }
   ],
   "nativeGrantsVersion": 2,
-  "reconcileVersion": 97,
+  "reconcileVersion": 98,
   "gallery": [
     {
       "kind": "beast",
@@ -4247,8 +4290,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797107568547,
-  "rev": 163,
+  "updatedAt": 1797109664042,
+  "rev": 170,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -4379,64 +4422,6 @@
       },
       "kind": "village",
       "placeId": "the_unblinking_stone_gate_yard"
-    },
-    "gen-harmonic-heights": {
-      "radiusMetres": 450,
-      "extent": [
-        {
-          "id": "gen-harmonic-heights:built",
-          "name": null,
-          "kind": "built",
-          "bearing": 0,
-          "fromMetres": 0,
-          "radiusMetres": 189,
-          "generated": true
-        },
-        {
-          "id": "gen-harmonic-heights:field0",
-          "name": null,
-          "kind": "field",
-          "bearing": -127.6646510977298,
-          "fromMetres": 355,
-          "radiusMetres": 268,
-          "generated": true
-        },
-        {
-          "id": "gen-harmonic-heights:field1",
-          "name": null,
-          "kind": "field",
-          "bearing": -142.41878271335736,
-          "fromMetres": 314,
-          "radiusMetres": 184,
-          "generated": true
-        },
-        {
-          "id": "gen-harmonic-heights:wood0",
-          "name": null,
-          "kind": "wood",
-          "bearing": 37.450551418587565,
-          "fromMetres": 420,
-          "radiusMetres": 178,
-          "generated": true
-        }
-      ],
-      "sites": [],
-      "generated": true,
-      "_measured": {
-        "uphillBearing": null,
-        "relief": null,
-        "riverBearing": null,
-        "riverDistanceDeg": null,
-        "roadsOut": [
-          {
-            "to": "the_unblinking_stone",
-            "bearing": -130,
-            "mi": null
-          }
-        ]
-      },
-      "kind": "village",
-      "placeId": "gen-harmonic-heights"
     }
   },
   "generated": {
@@ -4520,7 +4505,8 @@
         "map": {
           "x": 0,
           "y": 0
-        }
+        },
+        "supersededBy": "harmonic_heights_terrace"
       }
     },
     "arc": {
@@ -4611,7 +4597,7 @@
           "provenance": {
             "playerKey": "player-io17dr",
             "characterId": "char-mxkh6igz",
-            "locationId": "gen-harmonic-heights",
+            "locationId": "harmonic_heights_terrace",
             "day": 5,
             "worldDay": null,
             "hint": "An Ashwarden-made containment vessel whose seal has rotted. What it was keeping is loose inside it, and it walks looking",
@@ -5363,12 +5349,10 @@
   ],
   "worldRevision": 1,
   "placeEdges": {
-    "the_unblinking_stone": [
-      "gen-harmonic-heights"
-    ]
+    "the_unblinking_stone": []
   },
   "knownPlaces": [
-    "gen-harmonic-heights",
+    "harmonic_heights_terrace",
     "the_unblinking_stone_gate_yard",
     "the_unblinking_stone"
   ],
@@ -5384,7 +5368,7 @@
   "locationImages": {
     "the_unblinking_stone_gate_yard": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Plainyard%3A%20A%20bare%20stone%20yard%20with%20a%20wall%20and%20a%20gate%20arch%20and%20nothing%20else%3A%20no%20ornament%2C%20no%20benches%2C%20no%20shade.%20A%20Verist%20stands%20at%20the%20city%20door%20and%20asks%20one%20question%20of%20everyone%20who%20comes%20through.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=10334&nologo=true",
     "the_unblinking_stone": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Unblinking%20Stone%3A%20Buildings%20of%20unadorned%20grey%20stone%20%E2%80%94%20no%20carving%2C%20no%20paint%2C%20no%20hangings%2C%20no%20furnishings%20beyond%20the%20plain%20necessary.%20Square%20openings%2C%20flat%20lintels%2C%20straight%20streets.%20Hard%20daylight%2C%20nothing%20softened.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=16019&nologo=true",
-    "gen-harmonic-heights": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Harmonic%20Heights%3A%20A%20stopping%20place%20on%20the%20road%20out%20of%20The%20Unblinking%20Stone.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=29225&nologo=true"
+    "harmonic_heights_terrace": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Harmonic%20Heights%3A%20A%20stopping%20place%20on%20the%20road%20out%20of%20The%20Unblinking%20Stone.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=29225&nologo=true"
   },
   "customEncounters": {
     "re-beast_the_kept_hunger": {
@@ -5445,5 +5429,8 @@
   "legendGovernor": {
     "lastDeployDay": 165,
     "lastBeat": "witness_power"
+  },
+  "locationAliases": {
+    "gen-harmonic-heights": "harmonic_heights_terrace"
   }
 }

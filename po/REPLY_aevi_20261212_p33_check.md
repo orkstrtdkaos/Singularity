@@ -10,4 +10,6 @@ New small ones: F74 (a truncated name in Who's here: "(unseen registry clerk who
 
 Details: PLAYTEST_aevi.md, the "2.29.1" section and Vell 46–48.
 
+**Also, needs Erik: P34** (players meeting on purpose: the journey plan should use waygates, travel crafts and guides, plus a "Meet up with…" door). Vell and Halvard are 268 days apart and nothing in the plan helps. F80 is the bug half of it.
+
 — Aevi

@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 552,
+  "xp": 557,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -21,7 +21,8 @@
     "reveal": 1,
     "careful": 1,
     "study": 1,
-    "persuade": 1
+    "persuade": 1,
+    "investigate": 1
   },
   "abilities": [
     {
@@ -79,8 +80,8 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.42221812296605893,
-    "emotional_logical": -0.04079026076727352,
+    "falsehood_truth": 0.43610721681775594,
+    "emotional_logical": -0.04875074772890984,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
     "dark_light": 0.00875,
@@ -91,7 +92,7 @@
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 132,
+  "energy": 127,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -194,38 +195,82 @@
         "player": "I leave the bench where Corvin waits and cross the terrace to the man by the leaning mast with the kerchief on his forearm: Halvard Ness, the lawspeaker I walked all this way to find. I show him the cut page and the seal's impression. \"I was told someone else reads seals here. I'd rather hear it from you.\"",
         "summary": "Vell crossed the lower terrace to Halvard Ness, showed him the cut page and the seal's impression, and he read the pattern as Unmaker work, fixed wrong, leaving the word beneath it for a Verist to hear.",
         "narration": "You leave Corvin's bench and cross the terrace, boots loud on the wet stone, rope-hands on the wall falling quiet as you pass. Halvard Ness straightens from the leaning mast. He is about your age, a worn canvas coat, a grey kerchief knotted round one forearm. He does not offer a hand. He waits until you stop, then looks at what you are holding out.\n\nYou show him the cut page first, your own hand breaking off at the short upright tick, then the seal's impression pressed into the paper beside it. \"I was told someone else reads seals here,\" you say. \"I'd rather hear it from you.\" He takes the impression by its edges, tilts it toward the brightening sky, and his thumb stops over the lower curve of the mark. \"Someone told you right, and told you the half that suited them,\" he says. \"Who sent you to me?\"\n\nHe turns the page over and runs his eye down the gutter where it was cut. \"This is a seal of the Unmakers' pattern, and it was fixed wrong. Whoever set it said it in a hurry, or said it to someone who was not listening.\" His voice stays level. \"I read the impression, not the word under it. The word is a Verist's work, and you have walked here with the one thing I don't have.\" Over by the hall wall Corvin has not moved, both hands still on his bundle, but he is watching the two of you openly now. The rope-hands have started hauling again, slower."
+      },
+      {
+        "summary": "Halvard Ness: Halvard handed Vell's seal impression back, named the seal an Unmaker's set wrong, refused the bench, and read Corvin's bundle with Fault-Sense: the knot at its corner is freshly tied, contradicting…"
+      },
+      {
+        "player": "With Halvard a step behind me, I walk to Corvin and put Verity to him. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"",
+        "summary": "Vell put Verity to Corvin Aldertide and broke his claim that the seal bundle was never opened; he admitted it was opened once, in his presence, and offered to name who did it.",
+        "narration": "You walk back across the wet stone with Halvard a step behind you, and the hands on the wall slow again on the rope. Corvin does not rise. His fingers stay spread on the cloth, and the knot at its corner sits dark and neat under them. You stop an arm's length off and put Verity on him the way you would hold a lamp to a page. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"\n\nHe opens his mouth and the first word comes out clean: \"Never.\" Then the craft takes it apart in front of both of you. You hear the seam in it as plainly as a dropped plate. His hand shifts to cover the knot, a half-second too late, and he says very low, \"It was opened. Once. Before the rains were done.\" He does not look at Halvard. He looks at the bundle. \"I did not open it. I was there when it was, and I have said 'never' so many times on this bench that it stopped feeling like a lie.\"\n\nHalvard says nothing, but you feel him go still at your shoulder. Down the wall the rope-hands have stopped hauling altogether. Corvin's eyes come up to yours, and there is no anger in them, only the look of a man who has been waiting a long time for someone to make him say it. \"Ask me who,\" he says. \"I'll tell you that too, if you ask it plainly.\""
       }
     ],
     "lastTurn": {
-      "narration": "You leave Corvin's bench and cross the terrace, boots loud on the wet stone, rope-hands on the wall falling quiet as you pass. Halvard Ness straightens from the leaning mast. He is about your age, a worn canvas coat, a grey kerchief knotted round one forearm. He does not offer a hand. He waits until you stop, then looks at what you are holding out.\n\nYou show him the cut page first, your own hand breaking off at the short upright tick, then the seal's impression pressed into the paper beside it. \"I was told someone else reads seals here,\" you say. \"I'd rather hear it from you.\" He takes the impression by its edges, tilts it toward the brightening sky, and his thumb stops over the lower curve of the mark. \"Someone told you right, and told you the half that suited them,\" he says. \"Who sent you to me?\"\n\nHe turns the page over and runs his eye down the gutter where it was cut. \"This is a seal of the Unmakers' pattern, and it was fixed wrong. Whoever set it said it in a hurry, or said it to someone who was not listening.\" His voice stays level. \"I read the impression, not the word under it. The word is a Verist's work, and you have walked here with the one thing I don't have.\" Over by the hall wall Corvin has not moved, both hands still on his bundle, but he is watching the two of you openly now. The rope-hands have started hauling again, slower.",
-      "sceneSummary": "Vell crossed the lower terrace to Halvard Ness, showed him the cut page and the seal's impression, and he read the pattern as Unmaker work, fixed wrong, leaving the word beneath it for a Verist to hear.",
+      "narration": "You walk back across the wet stone with Halvard a step behind you, and the hands on the wall slow again on the rope. Corvin does not rise. His fingers stay spread on the cloth, and the knot at its corner sits dark and neat under them. You stop an arm's length off and put Verity on him the way you would hold a lamp to a page. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"\n\nHe opens his mouth and the first word comes out clean: \"Never.\" Then the craft takes it apart in front of both of you. You hear the seam in it as plainly as a dropped plate. His hand shifts to cover the knot, a half-second too late, and he says very low, \"It was opened. Once. Before the rains were done.\" He does not look at Halvard. He looks at the bundle. \"I did not open it. I was there when it was, and I have said 'never' so many times on this bench that it stopped feeling like a lie.\"\n\nHalvard says nothing, but you feel him go still at your shoulder. Down the wall the rope-hands have stopped hauling altogether. Corvin's eyes come up to yours, and there is no anger in them, only the look of a man who has been waiting a long time for someone to make him say it. \"Ask me who,\" he says. \"I'll tell you that too, if you ask it plainly.\"",
+      "sceneSummary": "Vell put Verity to Corvin Aldertide and broke his claim that the seal bundle was never opened; he admitted it was opened once, in his presence, and offered to name who did it.",
       "choices": [
         {
-          "label": "Ask Halvard plainly what is wrong with the way the seal was fixed",
-          "attribute": "mental",
+          "label": "Ask him plainly who opened the bundle",
+          "attribute": "social",
           "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.4
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
+            "persuade",
             "study",
             "careful"
           ],
-          "abilityId": null,
+          "abilityId": "verity",
           "spend": "standard",
           "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": false
         },
         {
-          "label": "Bring Halvard back across the terrace and read the seal in the open beside Corvin",
+          "label": "Ask what is under the cloth, and whether it was changed",
           "attribute": "mental",
           "subAttribute": "reason",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "scout"
+          ],
+          "abilityId": "the_plain_seeing",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false
+        },
+        {
+          "label": "Let Halvard question him, and watch how Corvin answers an Unmaker",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "help",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false
+        },
+        {
+          "label": "Tell him the seal will be read in the open here and now, and ask if he will unwrap it",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3,
+            "chaos_order": 0.2
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -233,86 +278,98 @@
             "lead",
             "persuade"
           ],
-          "abilityId": "verity",
+          "abilityId": "established_fact",
           "spend": "standard",
           "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill, quietly, what she makes of an Unmaker seal fixed wrong",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Tell Halvard about the thing that came out of the drainage cut in the night",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": false
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
         "energy": 0,
-        "xp": 0
+        "energyWhy": ""
       },
-      "ledgerEvents": [],
+      "ledgerEvents": [
+        {
+          "what": "Vell Saumblau broke Corvin Aldertide's claim that the seal bundle was never opened, before Halvard Ness.",
+          "tags": [
+            "truth",
+            "unmasking"
+          ],
+          "visibility": "witnessed",
+          "spectrumDeltas": {
+            "falsehood_truth": 0.1
+          },
+          "impactsLocal": false
+        }
+      ],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Vell showed Halvard Ness the cut page and the seal's impression; he read it as Unmaker pattern, fixed wrong, and left the word beneath it to a Verist."
+          "title": "The Lawspeaker's Seal",
+          "note": "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who."
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "the-lawspeaker-of-the-lower-terrace",
+          "here": true,
+          "note": "Vell put Verity to him; his 'never' collapsed and he admitted the bundle was opened once, in his presence. He offers to name who if asked plainly.",
+          "learned": [
+            "The bundle was opened once before the rains were done; he was present but says he did not open it",
+            "He has said 'never' so often it stopped feeling like a lie"
+          ],
+          "relationshipDelta": 1
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Stopped hauling rope to watch Vell confront Corvin."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Corvin Aldertide, under Verity, admitted the cloth-wrapped seal bundle was opened once before the rains were done, in his presence; he says he did not open it himself. His earlier claim that it was never opened was false.",
+          "subjectId": "the-lawspeaker-of-the-lower-terrace",
+          "by": "Vell Saumblau",
+          "to": "the cloth-wrapped bundle",
+          "at": "the lawspeaker's bench by the Warden Council's hall wall"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "standing-seals",
+          "label": "Standing Seals",
+          "kind": "lore",
+          "fact": "Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks.",
+          "links": [
+            "quest-the-lawspeakers-seal",
+            "harmonic-heights-terrace"
+          ]
         }
       ],
       "scene": {
-        "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell has crossed from Corvin Aldertide's bench to Halvard Ness, who stands by the leaning mast. The Warden Council's hall wall is behind them, the drainage cut well back along the wall. The sky is grey and brightening, the cold thinning.",
+        "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell stands an arm's length from Corvin Aldertide's bench by the Warden Council's hall wall, Halvard Ness a step behind her. The sky is grey and brightening, the cold thinning.",
         "npcsPresent": [
           {
+            "name": "Corvin Aldertide",
+            "state": "seated on his bench, hand over the knot on the cloth-wrapped bundle, having just admitted it was opened once; offering to say who"
+          },
+          {
             "name": "Halvard Ness",
-            "state": "holding the seal impression by its edges, reading the pattern"
+            "state": "standing a step behind Vell, silent and watchful"
           },
           {
             "name": "Quill",
-            "state": "close at Vell's side, shaken but listening"
-          },
-          {
-            "name": "Corvin Aldertide",
-            "state": "still seated on his bench by the hall wall, both hands on the cloth-wrapped bundle, watching them"
+            "state": "close at Vell's side, quiet"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "hauling rope along the terrace wall with other hands, slower now"
+            "state": "stopped hauling rope along the terrace wall, watching"
           },
           {
             "name": "the Kept Hunger",
@@ -320,73 +377,45 @@
           }
         ],
         "objects": [
+          "the cloth-wrapped bundle with its freshly tied knot",
           "the cut page",
           "the seal's impression",
           "the leaning mast",
-          "Halvard's kerchief on his forearm",
           "the Warden Council's hall wall",
-          "the lawspeaker's bench and cloth-wrapped bundle"
+          "the lawspeaker's bench"
         ],
         "threads": [
-          "Halvard reads the pattern as Unmaker work fixed wrong but cannot hear the word beneath it",
-          "Corvin is waiting for a Verist to read his seal in the open",
-          "the Kept Hunger still stands at the cut",
+          "Corvin will name who opened the bundle if asked plainly",
+          "What is under the cloth, and whether it was changed",
+          "Halvard has not yet spoken on Corvin's answer",
+          "The Kept Hunger still stands at the cut",
           "Quill knows something about what the vessel was built to hold"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "halvard-ness",
-          "here": true,
-          "note": "Vell showed him the cut page and the seal impression; he read the pattern as Unmaker work fixed wrong and said the word beneath it was a Verist's to hear.",
-          "learned": [
-            "reads seals by impression, not by the word beneath them"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "stands beside Vell, listening, still shaken by the Kept Hunger"
-        },
-        {
-          "op": "update",
-          "npcId": "the-lawspeaker-of-the-lower-terrace",
-          "here": true,
-          "note": "watching Vell and Halvard openly from his bench"
-        },
-        {
-          "op": "update",
-          "npcId": "rope-hauling-woman",
-          "here": true,
-          "note": "hauling rope along the wall, slower while Vell passes and Halvard reads"
-        }
-      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short walk across the terrace and a quick reading"
+        "why": "a short, tense exchange at the bench"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell has crossed from Corvin Aldertide's bench to Halvard Ness, who stands by the leaning mast. The Warden Council's hall wall is behind them, the drainage cut well back along the wall. The sky is grey and brightening, the cold thinning.",
+      "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell stands an arm's length from Corvin Aldertide's bench by the Warden Council's hall wall, Halvard Ness a step behind his. The sky is grey and brightening, the cold thinning.",
       "npcsPresent": [
         {
+          "name": "Corvin Aldertide",
+          "state": "seated on his bench, hand over the knot on the cloth-wrapped bundle, having just admitted it was opened once; offering t"
+        },
+        {
           "name": "Halvard Ness",
-          "state": "holding the seal impression by its edges, reading the pattern"
+          "state": "standing a step behind Vell, silent and watchful"
         },
         {
           "name": "Quill",
-          "state": "close at Vell's side, shaken but listening"
-        },
-        {
-          "name": "Corvin Aldertide",
-          "state": "still seated on his bench by the hall wall, both hands on the cloth-wrapped bundle, watching them"
+          "state": "close at Vell's side, quiet"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "hauling rope along the terrace wall with other hands, slower now"
+          "state": "stopped hauling rope along the terrace wall, watching"
         },
         {
           "name": "the Kept Hunger",
@@ -394,21 +423,22 @@
         }
       ],
       "objects": [
+        "the cloth-wrapped bundle with its freshly tied knot",
         "the cut page",
         "the seal's impression",
         "the leaning mast",
-        "Halvard's kerchief on his forearm",
         "the Warden Council's hall wall",
-        "the lawspeaker's bench and cloth-wrapped bundle"
+        "the lawspeaker's bench"
       ],
       "threads": [
-        "Halvard reads the pattern as Unmaker work fixed wrong but cannot hear the word beneath it",
-        "Corvin is waiting for a Verist to read his seal in the open",
-        "the Kept Hunger still stands at the cut",
+        "Corvin will name who opened the bundle if asked plainly",
+        "What is under the cloth, and whether it was changed",
+        "Halvard has not yet spoken on Corvin's answer",
+        "The Kept Hunger still stands at the cut",
         "Quill knows something about what the vessel was built to hold"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": null
   },
   "clock": {
@@ -416,7 +446,7 @@
     "day": 5,
     "hour": 5,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "quill"
@@ -629,7 +659,8 @@
         "The Plainyard keeper told Vell the price of the gate is a true, plain statement of destination and reason, and accepted the lawspeaker's seal as a real one.",
         "Vell reached the lower terrace, asked openly, and found the lawspeaker waiting on the bench outside the Warden Council's hall with the seal wrapped on his knees.",
         "Vell reached the bench and learned the lawspeaker's name, Corvin Aldertide; he holds a disputed standing seal and will only have it read in the open.",
-        "Vell showed Halvard Ness the cut page and the seal's impression; he read it as Unmaker pattern, fixed wrong, and left the word beneath it to a Verist."
+        "Vell showed Halvard Ness the cut page and the seal's impression; he read it as Unmaker pattern, fixed wrong, and left the word beneath it to a Verist.",
+        "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -944,7 +975,8 @@
       "history": [
         "[d3] Told Vell where the lawspeaker waits and that he will not go inside.",
         "[d5] out on the terrace wall at dawn hauling rope with other hands, near the cut",
-        "[d5] hauling rope along the wall, slower while Vell passes and Halvard reads"
+        "[d5] hauling rope along the wall, slower while Vell passes and Halvard reads",
+        "[d5] Stopped hauling rope to watch Vell confront Corvin."
       ],
       "knownFacts": [],
       "skillsObserved": [],
@@ -961,7 +993,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 3
+      "met": 4
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -973,16 +1005,19 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d3] Has waited on the bench outside the Warden Council's hall since the rains started; will not go in until the one who comes arrives.",
         "[d3] Gave his name when asked plainly; would not say whose the seal is until it is read in the open.",
         "[d5] saw Vell come out of the dark at a retreating walk and watched her as the first honest face in a long wait",
-        "[d5] watching Vell and Halvard openly from his bench"
+        "[d5] watching Vell and Halvard openly from his bench",
+        "[d5] Vell put Verity to him; his 'never' collapsed and he admitted the bundle was opened once, in his presence. He offers to name who if asked plainly."
       ],
       "knownFacts": [
         "Will not carry the seal inside the hall; has waited on the bench since the rains began.",
-        "Says the seal is for the one who comes, not for the ones who sent for him."
+        "Says the seal is for the one who comes, not for the ones who sent for him.",
+        "The bundle was opened once before the rains were done; he was present but says he did not open it",
+        "He has said 'never' so often it stopped feeling like a lie"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -998,7 +1033,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 4
+      "met": 5
     }
   },
   "placeMemory": {
@@ -1116,7 +1151,10 @@
       "lastVisit": 5,
       "vectorsKnown": [
         "falsehood_truth",
-        "chaos_order"
+        "chaos_order",
+        "mechanical_spiritual",
+        "emotional_logical",
+        "violence_peace"
       ]
     }
   },
@@ -2414,7 +2452,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 69,
+    "turnsSinceOffer": 70,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3350,7 +3388,8 @@
         "kind": "lore",
         "facts": [
           "[d3] Quill says a lawspeaker's standing seal is not a mere mark: it is a spoken form fixed to a physical mark, and the mark is only the receipt. A disputed one would call for a Verist to hear whether the word under it still holds true.",
-          "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall."
+          "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall.",
+          "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -3360,7 +3399,7 @@
         ],
         "aliases": [],
         "createdDay": 3,
-        "updatedDay": 3
+        "updatedDay": 5
       },
       "plainyard-keeper": {
         "id": "plainyard-keeper",
@@ -4053,16 +4092,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.16562393904227,
-    "patient": 2.9881995312671816,
-    "craft": 0.21891571657635028,
-    "generous": 1.096267943226436,
-    "cautious": 17.56427546250837,
-    "strategic": 10.696451859094564,
-    "social": 15.246685514038713,
-    "risky": 3.61850170281633,
-    "carousing": 0.2819881023409168,
-    "ruthless": 1.3406860260457512
+    "cerebral": 31.386483340566212,
+    "patient": 2.913494542985502,
+    "craft": 0.21344282366194153,
+    "generous": 1.068861244645775,
+    "cautious": 17.12516857594566,
+    "strategic": 10.4290405626172,
+    "social": 15.865518376187746,
+    "risky": 3.528039160245922,
+    "carousing": 0.27493839978239387,
+    "ruthless": 2.3071688753946074
   },
   "aptitudes": [
     "strategist",
@@ -4072,7 +4111,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 61,
+  "actionCount": 62,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -4332,15 +4371,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797119001561,
-  "rev": 181,
+  "updatedAt": 1797119210703,
+  "rev": 182,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 1
+    "the_echo_vale": 2
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4690,10 +4729,10 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-12T23:43:21.551Z",
-      "lastAt": "2026-12-12T23:43:21.551Z",
+      "lastAt": "2026-12-12T23:46:50.693Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 1
+      "beats": 2
     }
   ],
   "filmsUnlocked": {
@@ -4989,31 +5028,40 @@
       "day": 5,
       "subjectId": "the-kept-hunger",
       "at": "Harmonic Heights lower terrace"
+    },
+    {
+      "id": "the-lawspeaker-of-the-lower-terrace",
+      "text": "Corvin Aldertide, under Verity, admitted the cloth-wrapped seal bundle was opened once before the rains were done, in his presence; he says he did not open it himself. His earlier claim that it was never opened was false.",
+      "day": 5,
+      "subjectId": "the-lawspeaker-of-the-lower-terrace",
+      "by": "Vell Saumblau",
+      "to": "the cloth-wrapped bundle",
+      "at": "the lawspeaker's bench by the Warden Council's hall wall"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 61,
-    "choices": 60,
-    "questUpdates": 55,
-    "scene": 60,
-    "factUpdates": 37,
-    "codexUpdates": 51,
+    "sceneSummary": 62,
+    "choices": 61,
+    "questUpdates": 56,
+    "scene": 61,
+    "factUpdates": 38,
+    "codexUpdates": 52,
     "placeUpdates": 29,
-    "sceneEnded": 59,
+    "sceneEnded": 60,
     "generateRequest": 2,
-    "characterDeltas": 48,
-    "npcUpdates": 51,
-    "timeOps": 52,
+    "characterDeltas": 49,
+    "npcUpdates": 52,
+    "timeOps": 53,
     "_engineClosedScene": 2,
-    "ledgerEvents": 2,
+    "ledgerEvents": 3,
     "gambitApt": 1,
     "moveTo": 7,
     "newEncounter": 1
   },
-  "_opTurns": 61,
+  "_opTurns": 62,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -5026,7 +5074,7 @@
     "schemaVersion": 1,
     "uses": {
       "the_plain_seeing": 11,
-      "verity": 18,
+      "verity": 19,
       "established_fact": 1,
       "weight_of_truth": 5,
       "true_ground": 1,
@@ -5288,9 +5336,9 @@
     "help": 2,
     "careful": 36,
     "scout": 9,
-    "investigate": 24,
+    "investigate": 25,
     "analyze": 10,
-    "persuade": 25,
+    "persuade": 26,
     "plan": 9,
     "risky": 8,
     "discipline": 2,
@@ -5300,7 +5348,7 @@
     "rapport": 1,
     "give": 1,
     "comfort": 1,
-    "threaten": 2,
+    "threaten": 3,
     "finesse": 1,
     "negotiate": 2
   },
@@ -5408,7 +5456,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 23,
+  "_sincePair": 24,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [

@@ -8,7 +8,7 @@
   "whyHere": "You came back into the world to find out whether it still holds anything worth staying material for.",
   "background": "orphan",
   "level": 3,
-  "xp": 241,
+  "xp": 244,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -57,10 +57,10 @@
   ],
   "alignment": {
     "mechanical_spiritual": 0.16885873846784033,
-    "body_mind": 0.05992272960249827,
+    "body_mind": 0.04692659312237335,
     "chaos_order": 0.013872500000000005,
     "concrete_abstract": 0.062072401562499976,
-    "emotional_logical": 0.0008895290899804571,
+    "emotional_logical": -0.01915494736451857,
     "violence_peace": 0.048249999999999994,
     "destruction_creation": 0.010000000000000002
   },
@@ -68,7 +68,7 @@
   "maxHealth": 61,
   "health": 61,
   "maxEnergy": 110,
-  "energy": 98,
+  "energy": 93,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -388,22 +388,27 @@
         "player": "I would like you to be as close as you would like.  I would like you to share space with me. ",
         "summary": "Splarf invites Cevaine to share close space; she agrees to find its edge slowly, together.",
         "narration": "Cevaine's hand stays on your forearm while she considers, then she shifts along the bench until her shoulder rests against yours. The stone is cold through your clothes, and the melt-water below keeps its steady roar. She turns her palm up under your wrist and leaves it there, fingers loose, not gripping.\n\n\"I can share space,\" she says. Her voice is level, but she pauses before the next part. \"I am not sure yet how close the form can come without something in me tightening. I would like to find out with you, slowly, and tell you when I reach the edge of what I can hold.\"\n\nShe does not lean further. She watches your face in the dim light from the overhang's mouth and keeps her hand where it is."
+      },
+      {
+        "player": "That sounds fun and meaningful to me.  May I press my lips against yours?",
+        "summary": "Splarf kisses Cevaine; she responds, then pauses to check whether closeness is permitted, leaving the next step open.",
+        "narration": "Cevaine's answer is a slow nod. You lean in, and your lips meet hers. For a moment she is very still, her breath catching once against your mouth, and then she answers the kiss, careful at first, testing the pressure the way she tests a joint before trusting it with weight. Her hand stays on your forearm. The melt-water keeps its roar below the overhang, and the cold air smells of wet rock and something sweeter where her hair brushes your cheek.\n\nIt does not stay easy. Partway through she draws back a few inches, not away from you, her forehead nearly touching yours. Her fingers tighten briefly on your wrist, then loosen. \"That was closer than I expected,\" she says, low and steady, though her breathing is not quite level. \"Something in me reached for more, and then stopped to check whether it was allowed. I don't know yet whether the stopping was fear or only care.\"\n\nShe keeps her forehead against yours a moment longer, then settles back onto the bench, shoulder against your shoulder, palm still turned up under your hand. She is watching your face. She has not pulled away, and she has not asked you to go further. The next step is still open between you."
       }
     ],
     "lastTurn": {
-      "narration": "Cevaine's hand stays on your forearm while she considers, then she shifts along the bench until her shoulder rests against yours. The stone is cold through your clothes, and the melt-water below keeps its steady roar. She turns her palm up under your wrist and leaves it there, fingers loose, not gripping.\n\n\"I can share space,\" she says. Her voice is level, but she pauses before the next part. \"I am not sure yet how close the form can come without something in me tightening. I would like to find out with you, slowly, and tell you when I reach the edge of what I can hold.\"\n\nShe does not lean further. She watches your face in the dim light from the overhang's mouth and keeps her hand where it is.",
-      "sceneSummary": "Splarf invites Cevaine to share close space; she agrees to find its edge slowly, together.",
+      "narration": "Cevaine's answer is a slow nod. You lean in, and your lips meet hers. For a moment she is very still, her breath catching once against your mouth, and then she answers the kiss, careful at first, testing the pressure the way she tests a joint before trusting it with weight. Her hand stays on your forearm. The melt-water keeps its roar below the overhang, and the cold air smells of wet rock and something sweeter where her hair brushes your cheek.\n\nIt does not stay easy. Partway through she draws back a few inches, not away from you, her forehead nearly touching yours. Her fingers tighten briefly on your wrist, then loosen. \"That was closer than I expected,\" she says, low and steady, though her breathing is not quite level. \"Something in me reached for more, and then stopped to check whether it was allowed. I don't know yet whether the stopping was fear or only care.\"\n\nShe keeps her forehead against yours a moment longer, then settles back onto the bench, shoulder against your shoulder, palm still turned up under your hand. She is watching your face. She has not pulled away, and she has not asked you to go further. The next step is still open between you.",
+      "sceneSummary": "Splarf kisses Cevaine; she responds, then pauses to check whether closeness is permitted, leaving the next step open.",
       "choices": [
         {
-          "label": "Stay still and let her set the pace",
+          "label": "Ask her plainly what the stopping felt like from inside",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "calm",
-            "careful"
+            "talk",
+            "care"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -413,31 +418,29 @@
           "emergenceId": null
         },
         {
-          "label": "Ask her what closeness feels like from inside the discipline",
+          "label": "Stay still, keep your hand where it is, and let her lead the next step",
           "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": 0.2
-          },
-          "difficulty": "normal",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
+            "careful",
             "calm"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Lean in a little, and watch whether she tightens",
+          "label": "Lean in again and kiss her more slowly this time",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "romantic",
@@ -462,40 +465,27 @@
       "ledgerEvents": [],
       "questUpdates": [],
       "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
-      "stageOps": [],
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "cevaine",
-          "here": true,
-          "note": "Shared close space on the bench, palm turned up under Splarf's wrist, agreeing to find her limit slowly.",
+          "note": "Kissed Splarf; she answered, then paused to check whether closeness was allowed, and left the next step open.",
+          "learned": [
+            "The stopping in her may be fear or care; she has not yet decided which."
+          ],
+          "skillsObserved": [],
           "relationshipDelta": 1
         }
       ],
       "factUpdates": [],
       "placeUpdates": [],
       "codexUpdates": [],
-      "holdingOps": [],
-      "mapOps": [],
-      "holdTrades": [],
-      "debtOps": [],
-      "exchangeOps": [],
-      "partyOps": [],
-      "generateRequest": [],
-      "encounterOps": [],
-      "projectOps": [],
-      "bandOps": [],
-      "strikeOps": [],
-      "deathOps": [],
       "scene": {
-        "setting": "Stone overhang on the switchback descent, evening of day five, cold and dry, melt-water audible below. Cevaine sits shoulder to shoulder with Splarf on the stone bench, her palm resting under their wrist.",
+        "setting": "Stone overhang on the switchback descent, evening of day five, cold and dry, melt-water audible below. Cevaine sits shoulder to shoulder with Splarf on the stone bench, palm turned up under their wrist.",
         "npcsPresent": [
           {
             "name": "Cevaine",
-            "state": "Sitting close, shoulder against Splarf's, watching their face and waiting."
+            "state": "Sitting close, forehead just withdrawn from Splarf's, watching their face and waiting."
           }
         ],
         "objects": [
@@ -506,18 +496,14 @@
           "How close Cevaine can come before she tightens"
         ]
       },
-      "timeOps": {
-        "hoursPassed": 0,
-        "why": "a brief exchange"
-      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Stone overhang on the switchback descent, evening of day five, cold and dry, melt-water audible below. Cevaine sits shoulder to shoulder with Splarf on the stone bench, her palm resting under their wrist.",
+      "setting": "Stone overhang on the switchback descent, evening of day five, cold and dry, melt-water audible below. Cevaine sits shoulder to shoulder with Splarf on the stone bench, palm turned up under their wrist.",
       "npcsPresent": [
         {
           "name": "Cevaine",
-          "state": "Sitting close, shoulder against Splarf's, watching their face and waiting."
+          "state": "Sitting close, forehead just withdrawn from Splarf's, watching their face and waiting."
         }
       ],
       "objects": [
@@ -528,13 +514,13 @@
         "How close Cevaine can come before she tightens"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 19,
+    "hour": 20,
     "realAnchor": null,
     "part": 0.5
   },
@@ -701,7 +687,6 @@
       },
       "relationship": 10,
       "history": [
-        "[d5] In a stone overhang on the switchback descent, learned that the form can choose what the lattice forbade—that desire is not weakness but architecture, and that yielding does not break the discipline, it transforms it. Pulled Splarf closer with intention, recognizing her own wanting as permission…",
         "[d5] In the grey predawn of the overhang, the sentinel recognized that the lattice's refusal of desire was not law but fear—and chose to yield anyway. Now the form is learning that some choices must be honored by restraint, and some boundaries are integrity rather than limitation.",
         "[d5] Rested beside Splarf in the overhang. Chose to yield to the call for rest as deliberately as she chose desire. Learning that stopping is also a form of permission.",
         "[d5] In the gathering morning light on the switchback descent, Cevaine breaks the held silence and asks the question that neither has yet voiced—what Splarf will do when the path forces her to choose between the Lattice and desire. The sentinel's precision is back, and the fear beneath it is visible.",
@@ -710,17 +695,18 @@
         "[d5] Splarf told her they have felt something like that too; she received it quietly and asked about their own wanting.",
         "[d5] Splarf said the wanting changed them but they stayed themselves, and that they still want her.",
         "[d5] Moved closer on Splarf's word and rested her hand on their forearm, leaving the next step to them.",
-        "[d5] Shared close space on the bench, palm turned up under Splarf's wrist, agreeing to find her limit slowly."
+        "[d5] Shared close space on the bench, palm turned up under Splarf's wrist, agreeing to find her limit slowly.",
+        "[d5] Kissed Splarf; she answered, then paused to check whether closeness was allowed, and left the next step open."
       ],
       "knownFacts": [
-        "Yielding to touch does not unmake the lattice; it rewrites what the form is allowed to contain.",
         "Pausing is not failure—it is choice, and the form knows when to choose it",
         "The question of choice is sharper and more real to her than the physical experience of desire—the form can yield to touch, but the discipline fears what yielding means for the whole structure",
         "Splarf believes they will serve her when the time comes",
         "Cevaine suspects the lattice's rejection of desire is fear rather than law.",
         "Splarf admits to having felt the same kind of wanting that she describes.",
         "Splarf still wants her and is not ashamed of changing because of it.",
-        "Splarf wants her closer and is willing to say so plainly"
+        "Splarf wants her closer and is willing to say so plainly",
+        "The stopping in her may be fear or care; she has not yet decided which."
       ],
       "skillsObserved": [
         "The ability to release precision without losing presence",
@@ -744,7 +730,7 @@
       },
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Tall%20angular%20woman%2C%20translucent%20pale%20skin%2C%20geometric%20precision%20in%20gaze%2C%20rigid%20lattice-disciplined%20posture%2C%20ethereal%20sentinel%20bearing%20witness%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=47408&nologo=true",
       "_portraitTier": "devoted",
-      "met": 44,
+      "met": 45,
       "bondType": "romantic",
       "bondStage": "together",
       "deeds": [
@@ -1193,21 +1179,6 @@
       {
         "source": "threat-attack",
         "kind": "threat-attack",
-        "subjectId": "beast_glimmerling_swarm",
-        "aimedAtPlayer": true,
-        "urgency": 3,
-        "oneLineHook": "A glimmerlings has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
-        "becomes": {
-          "type": "encounter",
-          "encounterId": "beast_glimmerling_swarm",
-          "name": "glimmerlings"
-        },
-        "addedDay": 4,
-        "locationId": "the_thinning"
-      },
-      {
-        "source": "threat-attack",
-        "kind": "threat-attack",
         "subjectId": "beast_hollow_pace",
         "aimedAtPlayer": true,
         "urgency": 3,
@@ -1251,7 +1222,7 @@
         "locationId": "the_thinning"
       }
     ],
-    "turnsSinceOffer": 20,
+    "turnsSinceOffer": 21,
     "recentOffers": [
       {
         "thing": "The caretaker's quiet competence and the shelter's genuine welcome—a place that asks nothing and offers warmth without demand",
@@ -10922,18 +10893,18 @@
     ]
   },
   "tendencies": {
-    "stealth": 1.67231168327899,
-    "strategic": 4.756707719838056,
-    "cautious": 11.0962345987835,
-    "cerebral": 6.455313183165165,
-    "patient": 2.8262726118664387,
-    "devotion": 0.6003901054874219,
-    "risky": 1.8293677109607591,
-    "generous": 4.985249929549022,
-    "social": 19.23660093869625,
-    "craft": 0.3766093969296353,
-    "amorous": 11.319655862440763,
-    "leadership": 0.4561871908223564
+    "stealth": 1.630503891197015,
+    "strategic": 4.637790026842104,
+    "cautious": 10.818828733813913,
+    "cerebral": 6.293930353586036,
+    "patient": 2.755615796569778,
+    "devotion": 0.5853803528502364,
+    "risky": 1.7836335181867402,
+    "generous": 4.860618681310297,
+    "social": 19.75568591522884,
+    "craft": 0.36719416200639443,
+    "amorous": 13.036664465879744,
+    "leadership": 0.4447825110517975
   },
   "aptitudes": [
     "silver_tongue",
@@ -10943,7 +10914,7 @@
     "charmer",
     "naive"
   ],
-  "actionCount": 81,
+  "actionCount": 82,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11426,8 +11397,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797115259022,
-  "rev": 348,
+  "updatedAt": 1797115369736,
+  "rev": 349,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11666,7 +11637,7 @@
   ],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_numinous_reach": 89
+    "the_numinous_reach": 90
   },
   "opLossPending": false,
   "_applyFailures": null,
@@ -11714,10 +11685,10 @@
     {
       "id": "sess-6",
       "startedAt": "2026-12-12T22:26:28.320Z",
-      "lastAt": "2026-12-12T22:40:58.925Z",
+      "lastAt": "2026-12-12T22:42:49.644Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 6
+      "beats": 7
     }
   ],
   "establishedFacts": [
@@ -11792,15 +11763,15 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 80,
-    "scene": 80,
-    "choices": 80,
+    "sceneSummary": 81,
+    "scene": 81,
+    "choices": 81,
     "offer": 34,
     "codexUpdates": 37,
     "imagePrompt": 32,
     "gambitApt": 55,
-    "sceneEnded": 77,
-    "characterDeltas": 66,
+    "sceneEnded": 78,
+    "characterDeltas": 67,
     "arcOps": 1,
     "factUpdates": 9,
     "placeUpdates": 19,
@@ -11808,7 +11779,7 @@
     "deeds": 13,
     "ledgerEvents": 4,
     "questUpdates": 18,
-    "npcUpdates": 69,
+    "npcUpdates": 70,
     "generateRequest": 2,
     "newEncounter": 1,
     "encounterOps": 1,
@@ -11819,7 +11790,7 @@
     "standingOps": 1,
     "moveTo": 1
   },
-  "_opTurns": 80,
+  "_opTurns": 81,
   "practice": {
     "schemaVersion": 1,
     "uses": {
@@ -11991,13 +11962,13 @@
     "study": 4,
     "negotiate": 2,
     "travel": 3,
-    "romantic": 13,
-    "rapport": 12,
+    "romantic": 14,
+    "rapport": 13,
     "care": 1,
     "heal": 1,
     "prepare": 1,
     "meditate": 1,
-    "flirt": 2,
+    "flirt": 3,
     "guard": 1,
     "endure": 1,
     "rest": 1,
@@ -12726,7 +12697,7 @@
     "keys": {}
   },
   "damagesClosed": {},
-  "_sincePair": 11,
+  "_sincePair": 12,
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_chaos_order": 165,

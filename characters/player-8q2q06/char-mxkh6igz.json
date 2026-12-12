@@ -7,8 +7,8 @@
   "nativeTradition": "verist",
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
-  "level": 5,
-  "xp": 497,
+  "level": 6,
+  "xp": 512,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -19,7 +19,8 @@
     "knowledge": 1,
     "witness": 2,
     "reveal": 1,
-    "careful": 1
+    "careful": 1,
+    "study": 1
   },
   "abilities": [
     {
@@ -65,18 +66,18 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4373919789621317,
+    "falsehood_truth": 0.43552238001402516,
     "emotional_logical": -0.029130482844624397,
     "concrete_abstract": -0.004538722536259756,
-    "chaos_order": 0.11766956249999999,
+    "chaos_order": 0.13678608437499998,
     "dark_light": 0.00875,
     "mechanical_spiritual": -0.010000000000000002
   },
-  "attunement": 5,
-  "maxHealth": 45,
-  "health": 45,
-  "maxEnergy": 144,
-  "energy": 136,
+  "attunement": 6,
+  "maxHealth": 50,
+  "health": 50,
+  "maxEnergy": 149,
+  "energy": 149,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -156,245 +157,16 @@
       "narration": [],
       "worldDay": 165,
       "at": "2026-12-12T19:54:36.785Z"
-    }
+    },
+    "Vell wrote the day into both books, left Sennet Pennock the room, and set out with Quill before dawn for Harmonic Heights, where a lawspeaker seeks a Verist to read his seal."
   ],
   "currentLocationId": "the_unblinking_stone",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": {
-    "locationId": "the_unblinking_stone",
-    "turns": [
-      {
-        "player": "Go straight to the registry counter and take your place before anyone arrives",
-        "summary": "Vell left her barred room in the deep of night and made her way through the sleeping streets to the registry hall, to be at the counter before the hour of her challenge.",
-        "narration": "You do not wait for the dark to thin. You lift the bar, check the gutter of the blue notebook by feel, and step out with Quill a pace behind you. The lane is cold and wet underfoot, the gutters still running with the day's rain, and not a shutter is open between your door and the registry hall."
-      },
-      {
-        "player": "Quill watches the lane from the door. I go straight to the counter and take the pay-book down before anyone else can, and read it with Plain Seeing: is my letter still where I put it, has it been opened, and has anything been written in the book since yesterday?",
-        "summary": "Vell reached the registry before dawn and read the pay-book with Plain Seeing: her challenge was unopened, but the book had been moved and a fresh line in the unseen clerk's hand redirected her to where the leaf was cut.",
-        "narration": "The registry door gives to the key you kept from yesterday, and the hall inside is colder than the lane, the stove dead, the air holding the old lamp-oil and damp-paper smell. Quill takes the doorway without being asked, her back half-turned to you, her eyes on the wet cobbles. You cross to the counter in the dark by memory and lift the pay-book from the shelf beneath it, and the weight is wrong for a heartbeat: it sits a finger's width off the angle you left it at.\n\nYou open Plain Seeing and let the book lie flat under your hands. The folded leaf is where you put it, tucked at the paid day twelve days back, the Standing Word fixing your challenge still holding its edge. The fold is as you made it, the sealing crease unbroken, no scent on it, no lifted corner. Nobody has opened it. But the book has been moved: a clean thumb-smear in the dust of the shelf's lip, and on the page after yours, a new line, ink still faintly tacky at the stroke ends. It is in the tall square hand of the ticks, one line, no initial: \"Not at the counter. Where the leaf was cut.\""
-      },
-      {
-        "player": "Take the pay-book and your challenge leaf and head for your own room, where the first cut was made",
-        "summary": "Vell took the pay-book and her sealed challenge from the registry and returned to her own room with Quill, finding the door barred but the shutter changed and a faint sweet scent on the air.",
-        "narration": "You close the pay-book on the new line, slide your sealed challenge out from the paid day, and fold it small into your sleeve beside the notebook. The pay-book goes under your arm. You do not shelve it back at its angle; there is no one left to fool with that. Quill hears you move and turns from the door, and you tell her only where you are going. She does not ask why. She falls in at your shoulder, one hand already on the latch.\n\nThe lane is darker now than when you came, the rain gone to a fine drip off the eaves. You keep to the wall. Halfway to your door you notice what the book has cost you: it is heavier than a ledger should be, the weight pulling at your elbow, and twice you have to shift it. Quill glances at it and then at the road behind, and says nothing, which for Quill is a kind of alarm.\n\nYour door stands as you left it, the bar still in its brackets from outside, which means no one has used it. But the shutter you looked at yesterday, the one with the backed-out eye-screw, is closed a hair differently than you remember, a thread of cold coming through where there was none. You get the bar free and the door open, and you stop on the threshold with the pay-book against your ribs. Inside it is dark and still, and the air has the faintest sweetness in it, a flower going over, thin as a breath. You cannot yet say whether it is in the room or only in the book you carry."
-      },
-      {
-        "player": "I step in, put the pay-book on the table where I cut my pages, and read the room once with Plain Seeing for what has changed. Then I don't light the lamp. I sit down at the table facing the shutter, Quill by the door, and say into the dark, plainly: 'I'm here, where the leaf was cut. You asked. Come and tell me.'",
-        "summary": "Vell sat in the dark of her own room and challenged the unseen clerk to come forward; the clerk answered from among the notebook shelves, the sweet scent clinging to the voice.",
-        "narration": "You step over the sill and set the pay-book down on the table where you cut your pages, square to the edge. You do not light the lamp. You open Plain Seeing and let the dark room come up the way it is, not the way you left it. The bar is where you left it outside. The shutter is closed a hair off its old line, and the eye-screw you found backed out is turned back in, snug now. The sweetness is thin and steady, and it does not come from the pay-book under your hand. It comes from the corner by the shelves, where the blue notebooks stand in their row. One of them stands a finger's width proud of its neighbours, and you know your own shelving.\n\nYou sit facing the shutter. Quill takes the door behind you without a word, her breath held quiet. You say it into the dark, plainly: 'I'm here, where the leaf was cut. You asked. Come and tell me.' The Standing Word runs through it, and the words come out already set, a thing said once before witnesses that cannot be walked back. Nothing answers. Rain ticks off the eaves. Then the shelf creaks, the small dry sound of weight leaving a board, and a shape the dark had been keeping detaches from the corner and does not come closer. A voice speaks low and level, and you know the cadence at once, because you have read it in five ticks and a line in the pay-book: 'You came to the room. Good. I was not sure you would.'\n\nThe sweetness thickens with the voice, and the Plain Seeing shows you the seam in it: the scent is laid over the person, not worn by them, like a hand drawn across a leaf to void it. The figure has stopped a pace from the table, well short of the light you have not lit. Behind you Quill has gone very still. She said she would know the hand, and you can feel her not saying it."
-      },
-      {
-        "player": "I don't stand and I don't light the lamp. I hold Verity on the voice and ask the one thing I came for: 'Not your name yet. Tell me what I decided, the morning you marked the place. In my words, if you have them.'",
-        "summary": "Vell held Verity on the unseen clerk's voice in the dark of her room and demanded what she had decided the morning the place was marked; the clerk answered, and it was true: Vell had decided to stop finishing the sentence, and the clerk marked the place so the cut would be clean.",
-        "narration": "You keep your seat and the lamp dark, and you turn Verity on the voice among the shelves. It does not come up the way it does on a sentence read from a page. It catches on the sound itself, the low level of it, and holds there.\n\nYou ask for what you decided, the morning the place was marked, in your own words. The clerk is quiet long enough for the rain to tick twice off the eaves. Then the voice answers, slower than before, and Verity does not shiver or flag it. The answer is true. 'You decided to stop,' the clerk says. 'You had the sentence to the edge of the leaf and you said it aloud to the empty room, so you would not have to carry it: that you would not finish this one. That you were tired of being the hand that did the finishing. Those were your words, near enough. I marked the place so the cut would be clean.'\n\nThe sweet scent thickens on the last of it, and it is not a comfort. Behind you the door creaks once, as a hand takes the wood, and Quill makes no sound at all. On the table the pay-book lies where you set it, square to the edge. The dark among the shelves waits for what you will do with a decision you cannot remember making."
-      },
-      {
-        "player": "Verity stays on the voice. 'Then you kept it. The page I cut, the one I said I wouldn't finish. You have it. I'm not asking you to tell me what's on it. Put it on the table, and I'll decide what to do with it myself, this time with my eyes open.'",
-        "summary": "Vell pressed the unseen clerk under Verity to surrender the page she cut; the clerk admitted keeping it and laid the folded leaf on the table, unread, beside the pay-book.",
-        "narration": "You keep your seat and the lamp dark, and you hold Verity on the voice. It does not shiver or flag. The pause that follows is long enough for the rain to tick three times off the eaves, and you let it run.\n\nThen the clerk answers, and Verity holds clean: it is true. 'I kept it. I would not have burned it.' The words come lower than before, and the sweet scent thickens, as if something has been taken out of a sleeve. A shape separates from the dark by the shelves and crosses to the table without hurry. You hear paper before you see it: a single folded leaf, laid down beside the pay-book, a hand's width from your own. The fold is soft, worn as if it has been opened and shut many times. The clerk steps back to where the shelves begin, and does not leave.\n\nBehind you Quill has not moved from the door. You hear her breath catch once and go still.\n\nYou do not reach for the leaf yet. It is yours to read with your eyes open, and you have promised yourself that much. The room is very quiet."
-      },
-      {
-        "player": "Open the folded leaf and read it by Plain Seeing, line by line, before you decide anything",
-        "summary": "Vell opened the surrendered leaf in the dark and read it with Plain Seeing: it is her own hand, unaltered, ending mid-line at a tick before the word she never wrote.",
-        "narration": "You open the leaf with two fingers, slowly, so the soft creases do not split. In the dark the paper is a pale shape and nothing more, and you do not light the lamp. Plain Seeing comes up and the page resolves under your hand, line by line, the way it does when the account and the world are being held side by side. Quill has come in close behind your shoulder. You feel her breath hold. The scent from the clerk is thick here, but it is the old kind, sunk into the fibre. The page itself was never dosed with it.\n\nThe hand is yours. You know it before you know a word: the small square slant, the blue ink gone brown at the downstrokes, the same pen-lift that ends yesterday's leaf. The ruling is yours, three lines at the foot. The writing runs to the edge and stops there, mid-line, at a short upright tick in the margin. Plain Seeing finds nothing false in it. The ink is as old as the date it claims. No second hand has touched a letter. The only seam is the stop itself, and it is clean. Whoever stopped here was writing, not interrupted.\n\nThe last words are 'before you remember, and then', and nothing follows. Under the cut line your own pen has pressed a faint ghost of the next word into the paper below, a groove with no ink in it. Quill whispers, barely: \"It's the same stopping place. It's always the same place.\" The clerk has not moved from the table's edge. The rain ticks twice off the eaves."
-      },
-      {
-        "player": "I don't chase the ghost word. That was hers to leave unfinished, and I'm going to let her. I take a new blue notebook from the shelf, light the lamp at last, and copy the page into it exactly: every word, the tick, and the stop, with the empty groove drawn as an empty bracket. I write the date of the cut and today's beside it. Both go on the shelf, the old leaf and the new book. Then I say to the clerk, under a Standing Word: 'From now on I keep two books. One for the days, one for the sleeps I can't account for. You don't mark my places any more. If I want to stop, I'll stop where I can see it.'",
-        "summary": "Vell copied the cut page into a new blue notebook, leaving the stop as an empty bracket, shelved both books, and under a Standing Word ended the unseen clerk's marking of her places and began keeping two books; the clerk accepted and asked to be told when she wakes with a gap.",
-        "narration": "You strike the flint and the wick takes. The room comes up in yellow: the pay-book squared on the table, the shelf of blue notebooks with one still standing proud of its row, Quill's face close and pale at your shoulder. The clerk is a long shape at the table's edge, and for the first time the light finds a coat, a sleeve, a hand held very still. You keep your eyes on the page.\n\nYou take a new blue notebook from the shelf, crack its spine flat, and copy. The old leaf lies open at your left hand, and you go word by word, not letting the sense carry you ahead of the pen. The slant is yours. The tick comes where the tick comes. At the stop you lift the pen and do not fill the groove below it. You draw two small square brackets and leave them empty, so the new page holds exactly what the old one does, including what it does not say. Beside the entry you write the date of the cut, then today's. Your hand is steady. Quill reads along without a sound and, when you finish, lets out the breath she has been holding.\n\nYou set the old leaf in the new book's gutter, close the cover, and shelve both together, flush with their neighbours. Then you speak into the lamplight, not into the dark, and the Standing Word goes out with it: two books from now on, one for the days and one for the sleeps you cannot account for, and no more marks laid in your margin by a hand you cannot see. If you stop, you will stop where you can see it. The words set. Plain Seeing, held loose, finds no seam in them, and the room has the stillness of a thing said before a witness.\n\nThe clerk does not argue. The sweet scent thins by a degree, as if a window had been opened somewhere. Then the voice answers, level as before. \"Then I have nothing left to mark. I would still want to know, when you wake and cannot say what happened.\" It stops there, and you understand the clerk has just asked you for something, and that you have not yet answered it.\n\nQuill's voice is low at your shoulder. \"Vell. You still haven't asked their name.\"\n\n*You feel it settle into you — a new steadiness. (Level 5: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*"
-      },
-      {
-        "player": "Ask the clerk's name, plainly, and let Verity listen to the answer",
-        "summary": "Vell asked the unseen clerk's name under Verity and was answered; the clerk gave it truthfully, as Sennet Pennock, registry clerk.",
-        "narration": "You set the pen down and turn your face to the clerk without lifting your hand from the table. Verity comes up quietly under the question, the way it does when it has only to listen. 'Now the name,' you say. 'Not what you did. Who you are.'"
-      },
-      {
-        "player": "Answer the clerk's earlier request: promise to tell Pennock when she next wakes with a gap",
-        "summary": "Vell promised Sennet Pennock, under a Standing Word, to tell them in person on any morning she wakes with an unaccounted gap.",
-        "narration": "You turn your hand over on the table, palm up, and keep your eyes on the clerk. \"When I wake with a gap I cannot account for, I will tell you. Not the next day, and not by leaving it for you to find. I will say it to you plainly, in person, that morning.\" The Standing Word settles the way it does in a small room: no weight, only the thing now being on the record. You mean it narrow, and it holds narrow. It binds you to the telling and to nothing else."
-      }
-    ],
-    "lastTurn": {
-      "narration": "You turn your hand over on the table, palm up, and keep your eyes on the clerk. \"When I wake with a gap I cannot account for, I will tell you. Not the next day, and not by leaving it for you to find. I will say it to you plainly, in person, that morning.\" The Standing Word settles the way it does in a small room: no weight, only the thing now being on the record. You mean it narrow, and it holds narrow. It binds you to the telling and to nothing else.",
-      "sceneSummary": "Vell promised Sennet Pennock, under a Standing Word, to tell them in person on any morning she wakes with an unaccounted gap.",
-      "choices": [
-        {
-          "label": "Ask Pennock why a registry clerk has been marking your places at all",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "study"
-          ],
-          "abilityId": "verity",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Turn to Quill and ask what she recognised in the cut page",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "comfort",
-            "study"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Check whether the pay-book's redirecting line and the scented leaf are Pennock's hand",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Tell Pennock the room is theirs until morning and write up the day in both books",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "craft"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-cut-page",
-          "note": "Vell bound herself under a Standing Word to tell Sennet Pennock in person whenever she wakes with an unaccounted gap, in exchange for the marking ending. The reason for the marking is still unasked."
-        }
-      ],
-      "scene": {
-        "setting": "Vell's copyist's room near the registry, deep night in early rains, lit by a single lamp on the table. Vell sits at the table facing the shuttered window; the pay-book, the old leaf and the new blue notebook are within reach, rain ticking off the eaves.",
-        "npcsPresent": [
-          {
-            "name": "Quill",
-            "state": "standing close at Vell's shoulder, watching the clerk"
-          },
-          {
-            "name": "Sennet Pennock",
-            "state": "standing at the table's edge in the lamplight, hand held still, having heard the promise"
-          }
-        ],
-        "objects": [
-          "the registry pay-book on the table",
-          "the new blue notebook holding the copied page, shelved with the old leaf",
-          "the shelf of blue notebooks",
-          "the shutter, closed slightly off its old line, eye-screw turned back in",
-          "the lit lamp",
-          "the Scented Leaf Addressed to Vell"
-        ],
-        "threads": [
-          "Why a registry clerk has been marking Vell's places.",
-          "Quill has recognised something in the cut page and has not said it.",
-          "Whether the stop in the page was Vell's own or the clerk's."
-        ]
-      },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "the-unseen-clerk",
-          "here": true,
-          "note": "Heard Vell promise, under a Standing Word, to tell them in person whenever she wakes with a gap she cannot account for.",
-          "relationshipDelta": 1
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Vell promised Sennet Pennock under a Standing Word that on any morning she wakes with an unaccounted gap she will tell them in person that morning.",
-          "by": "Vell",
-          "to": "Sennet Pennock",
-          "at": "Vell's copyist's room"
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a brief exchange across the table"
-      },
-      "sceneEnded": false
-    },
-    "sceneState": {
-      "setting": "Vell's copyist's room near the registry, deep night in early rains, lit by a single lamp on the table. Vell sits at the table facing the shuttered window; the pay-book, the old leaf and the new blue notebook are within reach, rain ticking off the eaves.",
-      "npcsPresent": [
-        {
-          "name": "Quill",
-          "state": "standing close at Vell's shoulder, watching the clerk"
-        },
-        {
-          "name": "Sennet Pennock",
-          "state": "standing at the table's edge in the lamplight, hand held still, having heard the promise"
-        }
-      ],
-      "objects": [
-        "the registry pay-book on the table",
-        "the new blue notebook holding the copied page, shelved with the old leaf",
-        "the shelf of blue notebooks",
-        "the shutter, closed slightly off its old line, eye-screw turned back in",
-        "the lit lamp",
-        "the Scented Leaf Addressed to Vell"
-      ],
-      "threads": [
-        "Why a registry clerk has been marking Vell's places.",
-        "Quill has recognised something in the cut page and has not said it.",
-        "Whether the stop in the page was Vell's own or the clerk's."
-      ]
-    },
-    "beats": 10,
-    "subPlace": {
-      "slug": "vell-s-copyist-s-room",
-      "name": "Vell's copyist's room",
-      "day": 3
-    }
-  },
+  "activeScene": null,
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 1,
+    "hour": 2,
     "realAnchor": null,
     "part": 0.5
   },
@@ -593,6 +365,33 @@
       "outcomeName": "Copy",
       "resolvedAt": "2026-12-12T19:54:36.785Z",
       "resolvedWorldDay": 165
+    },
+    {
+      "id": "quest-the-lawspeakers-seal",
+      "title": "The Lawspeaker's Seal",
+      "summary": "A lawspeaker on the lower terrace of Harmonic Heights is asking for a Verist to read his seal. Vell has heard of it and means to go.",
+      "giver": "a rumor from the Heights",
+      "giverEntityId": null,
+      "locationId": null,
+      "locationEntityId": null,
+      "status": "active",
+      "progress": [],
+      "aliases": [],
+      "startedBeat": 52,
+      "startedAt": "2026-12-12T19:59:45.851Z"
+    },
+    {
+      "id": "journey-gen-harmonic-heights-165",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to Harmonic Heights",
+      "summary": "about 1 day on foot · 1 ration for the road — you carry 0 (1 short) · 1 night in the open · the worst of the road: Harmonic Heights (dangerous) · alone. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-12T19:59:45.868Z",
+      "startedAtDay": 3,
+      "journeyDestId": "gen-harmonic-heights"
     }
   ],
   "npcRegistry": {
@@ -785,7 +584,8 @@
         "[d3] Accepted Vell's Standing Word that they mark her places no more, and asked to be told when she wakes with a gap she cannot account for.",
         "[d3] Their name is revealed: Sennet Pennock (was known as \"The Unseen Clerk\")",
         "[d3] Gave their name under Verity when Vell asked plainly for who they are.",
-        "[d3] Heard Vell promise, under a Standing Word, to tell them in person whenever she wakes with a gap she cannot account for."
+        "[d3] Heard Vell promise, under a Standing Word, to tell them in person whenever she wakes with a gap she cannot account for.",
+        "[d3] Left in Vell's room until first light, told to touch nothing on the shelf; bowed and did not argue."
       ],
       "knownFacts": [
         "Marked the place of the cut at Vell's own stated decision to stop finishing",
@@ -2106,7 +1906,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 56,
+    "turnsSinceOffer": 57,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2142,8 +1942,8 @@
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 2,
-  "skillPoints": 5,
+  "pendingSubPoints": 3,
+  "skillPoints": 7,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -2837,17 +2637,18 @@
           "[d3] The unseen clerk, held under Verity in Vell's own room, said Vell herself decided aloud to stop finishing the sentence, tired of being the hand that did the finishing, and that the clerk marked each place so the cut would be clean.",
           "[d3] The unseen clerk kept the page Vell cut rather than destroying it, and surrendered it unread when pressed under Verity. It is soft-worn at the creases from being opened often.",
           "[d3] The cut page is wholly in Vell's own hand and unaltered; it ends mid-line at a tick, at the same stopping place as the other cuts, with a pressed groove below where the next word would have gone.",
-          "[d3] Vell copied the cut page exactly into a new blue notebook, leaving the unwritten word as an empty bracket, and shelved it with the old leaf. Under a Standing Word she ended the unseen clerk's marking of her places and began keeping two books: one for her days, one for the sleeps she cannot account…"
+          "[d3] Vell copied the cut page exactly into a new blue notebook, leaving the unwritten word as an empty bracket, and shelved it with the old leaf. Under a Standing Word she ended the unseen clerk's marking of her places and began keeping two books: one for her days, one for the sleeps she cannot account…",
+          "[d3] Vell now keeps two books, one for days and one for unaccounted sleeps, and has left the registry town for Harmonic Heights with the pay-book and the scented leaf."
         ],
         "links": [
-          "verity",
           "companion-quill",
           "second-clerk",
           "standing-word",
           "the-unblinking-stone-vells-room",
           "the-unseen-clerk",
           "the-unblinking-stone",
-          "quest-the-missing-page"
+          "quest-the-missing-page",
+          "quest-the-lawspeakers-seal"
         ],
         "aliases": [],
         "createdDay": 1,
@@ -3608,16 +3409,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 33.28026710378779,
-    "patient": 3.849137596953515,
-    "craft": 0.2819881023409168,
-    "generous": 1.4121165981236756,
-    "cautious": 19.160237476767183,
-    "strategic": 10.479782251576111,
-    "social": 15.991873151746155,
-    "risky": 4.66103779323072,
-    "carousing": 0.3632324398878803,
-    "ruthless": 1.7269546208564375
+    "cerebral": 33.448260426193094,
+    "patient": 3.752909157029677,
+    "craft": 0.27493839978239387,
+    "generous": 1.3768136831705837,
+    "cautious": 18.681231539848003,
+    "strategic": 11.217787695286708,
+    "social": 15.5920763229525,
+    "risky": 4.544511848399951,
+    "carousing": 0.35415162889068325,
+    "ruthless": 1.6837807553350266
   },
   "aptitudes": [
     "strategist",
@@ -3627,7 +3428,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 51,
+  "actionCount": 52,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3845,14 +3646,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797105276787,
-  "rev": 123,
+  "updatedAt": 1797105585979,
+  "rev": 124,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 56
+    "the_stark_reach": 57
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3919,7 +3720,81 @@
   "generated": {
     "schemaVersion": 1,
     "npc": {},
-    "location": {},
+    "location": {
+      "gen-harmonic-heights": {
+        "id": "gen-harmonic-heights",
+        "name": "Harmonic Heights",
+        "regionId": "the_stark_reach",
+        "descriptionSeed": "A stopping place on the road out of The Unblinking Stone.",
+        "appearance": "",
+        "tags": [
+          "transitional"
+        ],
+        "connections": [
+          "the_unblinking_stone"
+        ],
+        "_mintedAs": "transit",
+        "dangerLevel": 2,
+        "_gen": {
+          "type": "location",
+          "tier": "fresh",
+          "engagementScore": 0,
+          "birthWeight": 1,
+          "rating": null,
+          "attentionHistory": [],
+          "createdDay": 3,
+          "provenance": {
+            "playerKey": "player-8q2q06",
+            "characterId": "char-mxkh6igz",
+            "locationId": "the_unblinking_stone",
+            "day": null,
+            "hint": "transit"
+          }
+        },
+        "worldPos": {
+          "colatitude": 76.385,
+          "longitude": 199.47399999999993,
+          "depth": 0,
+          "derivedFrom": "the_unblinking_stone"
+        },
+        "spectrum": {
+          "falsehood_truth": 0.7,
+          "chaos_order": 0.3,
+          "emotional_logical": 0.2
+        },
+        "axisVector": [
+          0.2,
+          0.7,
+          0,
+          0,
+          0,
+          0,
+          0.3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "axisVectorNote": "Derived from the spectrum against world_node_atlas.axisOrder. Disposition — what this place IS. Distinct from where it is.",
+        "poleIntensity": {
+          "truth": 0.7,
+          "order": 0.3,
+          "logical": 0.2
+        },
+        "tier": "settlement",
+        "substrateDensity": 0.46,
+        "role": "waypoint",
+        "loreRefs": [
+          "the_twelve_reaches"
+        ],
+        "_seedDerived": true,
+        "map": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
     "arc": {
       "the-missing-page": {
         "id": "the-missing-page",
@@ -4009,10 +3884,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T19:52:53.622Z",
+      "lastAt": "2026-12-12T19:59:45.839Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 56
+      "beats": 57
     }
   ],
   "filmsUnlocked": {
@@ -4292,36 +4167,44 @@
       "by": "Vell",
       "to": "Sennet Pennock",
       "at": "Vell's copyist's room"
+    },
+    {
+      "id": "vell-saumblau",
+      "text": "Vell has set out with Quill for Harmonic Heights, the lower terrace, to answer a lawspeaker's call for a Verist to read his seal; Sennet Pennock holds her room until first light.",
+      "day": 3,
+      "subjectId": "vell-saumblau",
+      "by": "Vell",
+      "at": "the lane outside Vell's room"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 48,
-    "choices": 47,
-    "questUpdates": 46,
-    "scene": 47,
-    "factUpdates": 35,
-    "codexUpdates": 41,
+    "sceneSummary": 49,
+    "choices": 48,
+    "questUpdates": 47,
+    "scene": 48,
+    "factUpdates": 36,
+    "codexUpdates": 42,
     "placeUpdates": 27,
-    "sceneEnded": 47,
+    "sceneEnded": 48,
     "generateRequest": 1,
-    "characterDeltas": 38,
-    "npcUpdates": 42,
-    "timeOps": 42,
+    "characterDeltas": 39,
+    "npcUpdates": 43,
+    "timeOps": 43,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
-    "moveTo": 1
+    "moveTo": 2
   },
-  "_opTurns": 48,
+  "_opTurns": 49,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 6.25
+    "quill": 6.5
   },
   "bondLogFrom": 0,
   "practice": {
@@ -4333,7 +4216,7 @@
       "weight_of_truth": 5,
       "true_ground": 1,
       "held_truth": 3,
-      "scholars_margin": 5,
+      "scholars_margin": 6,
       "unbearable_word": 1,
       "standing_word": 6
     },
@@ -4564,22 +4447,30 @@
       "day": 3,
       "worldDay": 165,
       "actionCount": 48
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 3,
+      "worldDay": 165,
+      "actionCount": 51
     }
   ],
   "skillUses": {
     "craft": 1,
-    "study": 24,
+    "study": 25,
     "help": 2,
     "careful": 33,
     "scout": 8,
     "investigate": 21,
     "analyze": 10,
     "persuade": 23,
-    "plan": 7,
+    "plan": 8,
     "risky": 8,
     "discipline": 2,
     "gamble": 1,
-    "travel": 3,
+    "travel": 4,
     "prepare": 2,
     "rapport": 1,
     "give": 1,
@@ -4676,7 +4567,82 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 10,
+  "_sincePair": 11,
   "worldEvents": [],
-  "locationState": {}
+  "locationState": {},
+  "_questMatchNotes": [
+    "(couldn't match a quest for \"quest-the-missing-page\" — not applied)"
+  ],
+  "worldRevision": 1,
+  "placeEdges": {
+    "the_unblinking_stone": [
+      "gen-harmonic-heights"
+    ]
+  },
+  "knownPlaces": [
+    "gen-harmonic-heights"
+  ],
+  "_opLedger": {
+    "moveTo": {
+      "applied": 0,
+      "rejected": 1,
+      "lastWhy": "journey-planned"
+    }
+  },
+  "journey": {
+    "id": "journey-gen-harmonic-heights-165",
+    "destId": "gen-harmonic-heights",
+    "destName": "Harmonic Heights",
+    "fromId": "the_unblinking_stone",
+    "fromName": "The Unblinking Stone",
+    "createdWorldDay": 165,
+    "options": [
+      {
+        "key": "road-0",
+        "kind": "road",
+        "label": "on foot",
+        "days": 1,
+        "energy": 0,
+        "path": [
+          "the_unblinking_stone",
+          "gen-harmonic-heights"
+        ],
+        "gate": null,
+        "worst": {
+          "id": "gen-harmonic-heights",
+          "name": "Harmonic Heights",
+          "level": 2
+        },
+        "nights": 1,
+        "roofs": 0,
+        "camps": 1,
+        "legs": [
+          {
+            "i": 0,
+            "fromId": "the_unblinking_stone",
+            "toId": "gen-harmonic-heights",
+            "fromName": "The Unblinking Stone",
+            "toName": "Harmonic Heights",
+            "days": 1.0001426262325634,
+            "danger": 2,
+            "roof": false,
+            "gate": null,
+            "straight": true
+          }
+        ]
+      }
+    ],
+    "chosenKey": "road-0",
+    "soleWay": true,
+    "rations": {
+      "needed": 1,
+      "carried": 0
+    },
+    "company": [],
+    "crafts": {}
+  },
+  "_placeSlip": {
+    "id": "the_thinning",
+    "name": "The Thinning"
+  }
 }

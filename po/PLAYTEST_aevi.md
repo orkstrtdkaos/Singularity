@@ -40,6 +40,23 @@ choices never put two crafts together. The ✦ Boost buttons nudge one craft at 
   energy tooltip doesn't say which. Fix: show the breakdown on the roll line.
 - **F21 (P3).** After turn 3, one offered choice said Quill's "hands know where the older cuts are" before the telling
   had shown that. A choice can leak a clue the narration hasn't earned. Worth a line in the choices prompt.
+- **F18, more evidence.** Turn 5 rolled **95 against 55 and read as a plain failure**, on the same kind of typed
+  action as turn 1's 71-against-52 "crit failure". So the crit band isn't simply "typed action, wider band"; something
+  else moved it. CCode: trace both rolls in the resolution log before changing copy.
+- **F22 (P3).** Turn 5 asked to read Quill's three lines aloud; the telling says Vell read them but never shows the
+  lines (the next turn gave only their last words). Could be deliberate withholding, but it read like a skipped beat.
+- **F23 (P3).** **The ⚙ tune panel** (first use): Apply (raw or any craft) and Intensity (Conserve / Standard / Surge ⚠)
+  say nothing about what each costs or does to the odds before Commit. Conserve cost 5 energy here. Fix: show the
+  energy and the odds for the current setting on the Commit button.
+- **F24 (P3).** The "Who's playing?" list first draws with only Aevi, then redraws with every player; a click in that
+  moment lands on the wrong spot. Fix: hold the list until it's complete, or keep rows where they are.
+
+Turns 5 and 6 (10:12 to 10:16):
+
+| # | What I did | Crafts | Roll | Energy | XP | What I got | Time |
+|---|---|---|---|---|---|---|---|
+| 5 | Held Truth to anchor, then read Quill's three copied lines against the gutter strips | Held Truth + Plain Seeing | 95 vs 55, failure, aided by Quill | 38 → 28 | 50 → 60 | The strips are too narrow to say whose hand; the craft won't give the answer she wants. Even the failure paid 10 XP. | ~30 s |
+| 6 | Offered choice, tuned to raw and Conserve: read only the last word of each line | none | 7 vs 59, **crit success** | 28 → 23 | 60 → 68 | The last words, in cut order: *remember · before · yet*. This morning's page ended on "yet" too. Someone took the stopping places. | ~30 s |
 
 ---
 

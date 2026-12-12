@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 514,
+  "xp": 519,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -70,7 +70,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4237462610133239,
+    "falsehood_truth": 0.4175589479626577,
     "emotional_logical": -0.029130482844624397,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
@@ -82,7 +82,7 @@
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 145,
+  "energy": 140,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -165,10 +165,10 @@
     },
     "Vell wrote the day into both books, left Sennet Pennock the room, and set out with Quill before dawn for Harmonic Heights, where a lawspeaker seeks a Verist to read his seal."
   ],
-  "currentLocationId": "the_unblinking_stone",
+  "currentLocationId": "the_unblinking_stone_gate_yard",
   "startingLocation": "the_unblinking_stone",
   "activeScene": {
-    "locationId": "the_unblinking_stone",
+    "locationId": "the_unblinking_stone_gate_yard",
     "turns": [
       {
         "player": "Walk the hubward road and use the hours to ask Quill what she remembers of seals and lawspeakers",
@@ -179,81 +179,63 @@
         "player": "Stop on the rise. 'Quill, the road says nine months. Nobody walks to the Heights. How do people actually get there: the waygates? The road runs by the Axis Gate. Who would know how to pass it, or guide us through? I'll use Direct Path to find the real route, not the long one.'",
         "summary": "On the hubward road at night, Vell tried Direct Path to find a faster way to Harmonic Heights and failed; Quill could only name the Verists' waygate in Plainyard and suggest the Keepers of the Told Ground would know who crosses the Axis Gate.",
         "narration": "You stop on the rise. The road falls away ahead of you in the starlight, pale gravel running down into a dark that has no features. You say it aloud the way you would read a ledger line: nine months on foot, the Axis Gate on the way, and a question about the waygates. Then you reach for Direct Path and look for the real route, the one that actually exists.\n\nIt does not come. You stand there holding the thought and the road gives you nothing but a road. Ground that you cannot see into does not answer a craft that reads what is there, and you only have starlight and a lantern's circle. You feel the attempt run dry, and the cost of it is already spent.\n\nQuill has stopped beside you with the lantern low. \"Oh. The waygates. I don't, that's not my field, I know a seal better than I know a gate.\" She pulls a notebook from one of her pockets, thinks better of it, and puts it back. \"I do know the Verists' waygate stands in Plainyard, outside the city. Bare, no housing, a plain sign on it giving its own failure rate. I read about it once and thought it was the most honest object I had ever heard of. That is all I have. Whether it goes anywhere near the Heights, I would only be guessing, and you'd hear me guessing.\" She looks down the dark road. \"The Keepers of the Told Ground would know who crosses the Axis Gate. They keep true things, and who has passed a gate is a true thing.\""
+      },
+      {
+        "player": "Turn back to Plainyard and read the failure-rate sign on the Verists' waygate",
+        "summary": "Vell turned back to Plainyard at dawn and read the Verists' posted failure rate on the waygate, plain and counted.",
+        "narration": "You turn back down the hubward road. The gravel goes to packed dirt, and the registry town's low wall rises out of the grey before you reach it. Dawn has come up thin and cold, with the early rains hanging as a mist that beads on your sleeves. Quill falls in beside you, lantern low and no longer needed, and for once she says nothing.\n\nThe waygate stands in Plainyard, outside the city, exactly as she described. There is no housing over it and no ornament on it, only two upright stones and a lintel worn smooth by weather. Beside it on a post of plain wood hangs a board, and the board carries one line in a square, unhurried hand. You read it standing close, because the rain has run the lower edge of the ink and you will not guess at a number. It gives the gate's failure rate as a small figure, and under the figure a second line says it has been counted, not estimated. The Verists have posted it where anyone arriving must pass it.\n\nYou know what that figure asks of you. A thing that tells you its own odds has already told you the worst of itself, and the Verists put that in front of every stranger. Quill reads it over your shoulder and breathes out. \"Small, but not nothing. I'd rather know than not.\" Further along the yard a keeper in a grey coat is sweeping rain-water from the flagstones, and she has not looked up."
       }
     ],
     "lastTurn": {
-      "narration": "You stop on the rise. The road falls away ahead of you in the starlight, pale gravel running down into a dark that has no features. You say it aloud the way you would read a ledger line: nine months on foot, the Axis Gate on the way, and a question about the waygates. Then you reach for Direct Path and look for the real route, the one that actually exists.\n\nIt does not come. You stand there holding the thought and the road gives you nothing but a road. Ground that you cannot see into does not answer a craft that reads what is there, and you only have starlight and a lantern's circle. You feel the attempt run dry, and the cost of it is already spent.\n\nQuill has stopped beside you with the lantern low. \"Oh. The waygates. I don't, that's not my field, I know a seal better than I know a gate.\" She pulls a notebook from one of her pockets, thinks better of it, and puts it back. \"I do know the Verists' waygate stands in Plainyard, outside the city. Bare, no housing, a plain sign on it giving its own failure rate. I read about it once and thought it was the most honest object I had ever heard of. That is all I have. Whether it goes anywhere near the Heights, I would only be guessing, and you'd hear me guessing.\" She looks down the dark road. \"The Keepers of the Told Ground would know who crosses the Axis Gate. They keep true things, and who has passed a gate is a true thing.\"",
-      "sceneSummary": "On the hubward road at night, Vell tried Direct Path to find a faster way to Harmonic Heights and failed; Quill could only name the Verists' waygate in Plainyard and suggest the Keepers of the Told Ground would know who crosses the Axis Gate.",
+      "narration": "You turn back down the hubward road. The gravel goes to packed dirt, and the registry town's low wall rises out of the grey before you reach it. Dawn has come up thin and cold, with the early rains hanging as a mist that beads on your sleeves. Quill falls in beside you, lantern low and no longer needed, and for once she says nothing.\n\nThe waygate stands in Plainyard, outside the city, exactly as she described. There is no housing over it and no ornament on it, only two upright stones and a lintel worn smooth by weather. Beside it on a post of plain wood hangs a board, and the board carries one line in a square, unhurried hand. You read it standing close, because the rain has run the lower edge of the ink and you will not guess at a number. It gives the gate's failure rate as a small figure, and under the figure a second line says it has been counted, not estimated. The Verists have posted it where anyone arriving must pass it.\n\nYou know what that figure asks of you. A thing that tells you its own odds has already told you the worst of itself, and the Verists put that in front of every stranger. Quill reads it over your shoulder and breathes out. \"Small, but not nothing. I'd rather know than not.\" Further along the yard a keeper in a grey coat is sweeping rain-water from the flagstones, and she has not looked up.",
+      "sceneSummary": "Vell turned back to Plainyard at dawn and read the Verists' posted failure rate on the waygate, plain and counted.",
       "choices": [
         {
-          "label": "Turn back to Plainyard and read the failure-rate sign on the Verists' waygate",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go to the Keepers of the Told Ground and ask who has passed the Axis Gate",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "persuade"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Wait for first light, then try Direct Path again with the ground in view",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "study"
-          ],
-          "abilityId": "direct_path",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Keep walking the hubward road and ask Quill what else she remembers of standing seals",
+          "label": "Ask the sweeping keeper who may pass the gate, and what it costs to go",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
+            "persuade",
             "travel"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Quill what the posted figure would mean for the two of you",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Wait out the rain under the lintel and watch who comes to the gate",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -263,26 +245,65 @@
           "emergenceId": null
         }
       ],
-      "characterDeltas": {},
+      "deeds": [],
+      "characterDeltas": {
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "Vell has returned to the Verists' waygate in Plainyard at dawn and read its posted failure rate, the first plain fact about getting to the Heights."
+        }
+      ],
       "scene": {
-        "setting": "Outdoors on a rise on the hubward road beyond the registry town, deep night, starlit and moonless; the road runs down into dark ahead and the only light is Quill's low lantern.",
+        "setting": "Outdoors in Plainyard, outside the registry town, at dawn in fine early-rains mist; the waygate stands bare under a worn lintel with a plain wooden board beside it, flagstones wet underfoot.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "standing beside you with the lantern low, offering what little she knows of the waygates"
+            "state": "standing at your shoulder with the lantern low, having read the board"
+          },
+          {
+            "name": "a grey-coated keeper",
+            "state": "sweeping rain-water from the flagstones further along the yard, not yet looking up"
           }
         ],
         "objects": [
+          "the waygate's two stones and lintel",
+          "the wooden failure-rate board",
           "Quill's lantern",
           "the registry pay-book",
-          "the scented leaf addressed to Vell",
           "the two notebooks"
         ],
         "threads": [
-          "how to actually reach Harmonic Heights without nine months of walking",
-          "the Verists' waygate in Plainyard and who passes the Axis Gate",
+          "who may pass the waygate and at what cost",
+          "whether to ask the keeper",
           "what the lawspeaker's seal will ask of a Verist"
         ]
+      },
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "plainyard-keeper",
+          "name": "Ansel Brae Tollen",
+          "role": "gate-yard keeper",
+          "age": "46",
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "here": true,
+          "description": "A grey-coated Verist keeper sweeping the wet flagstones of Plainyard, unhurried, with the look of someone used to being asked hard questions.",
+          "note": "Seen sweeping the yard as Vell read the board; has not yet spoken to you."
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 1,
+        "why": "walked back down the road to Plainyard as dawn came up"
+      },
+      "moveTo": {
+        "location": "the_unblinking_stone_gate_yard",
+        "why": "turned back down the hubward road to the waygate in Plainyard"
       },
       "codexUpdates": [
         {
@@ -290,36 +311,41 @@
           "label": "The Unblinking Stone",
           "kind": "place",
           "entityId": "the_unblinking_stone",
-          "fact": "The Verists' waygate stands in Plainyard, outside the city: bare, with no housing and a plain sign giving its own failure rate.",
+          "fact": "The Verists' waygate in Plainyard carries a plainly posted, counted failure rate on a board beside it, put where every arriving stranger must pass it.",
           "links": [
             "power-keepers-of-the-told-ground",
-            "companion-quill"
+            "quest-the-lawspeakers-seal"
           ]
         }
       ],
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on a rise on the hubward road beyond the registry town, deep night, starlit and moonless; the road runs down into dark ahead and the only light is Quill's low lantern.",
+      "setting": "Outdoors in Plainyard, outside the registry town, at dawn in fine early-rains mist; the waygate stands bare under a worn lintel with a plain wooden board beside it, flagstones wet underfoot.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "standing beside you with the lantern low, offering what little she knows of the waygates"
+          "state": "standing at your shoulder with the lantern low, having read the board"
+        },
+        {
+          "name": "a grey-coated keeper",
+          "state": "sweeping rain-water from the flagstones further along the yard, not yet looking up"
         }
       ],
       "objects": [
+        "the waygate's two stones and lintel",
+        "the wooden failure-rate board",
         "Quill's lantern",
         "the registry pay-book",
-        "the scented leaf addressed to Vell",
         "the two notebooks"
       ],
       "threads": [
-        "how to actually reach Harmonic Heights without nine months of walking",
-        "the Verists' waygate in Plainyard and who passes the Axis Gate",
+        "who may pass the waygate and at what cost",
+        "whether to ask the keeper",
         "what the lawspeaker's seal will ask of a Verist"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -329,7 +355,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 5,
+    "hour": 6,
     "realAnchor": null,
     "part": 0.5
   },
@@ -539,7 +565,8 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "On the road to the Heights, Vell has learned from Quill that a standing seal is a spoken form fixed to a physical mark, and that a lawspeaker would want a Verist to hear whether the word beneath it still holds true."
+        "On the road to the Heights, Vell has learned from Quill that a standing seal is a spoken form fixed to a physical mark, and that a lawspeaker would want a Verist to hear whether the word beneath it still holds true.",
+        "Vell has returned to the Verists' waygate in Plainyard at dawn and read its posted failure rate, the first plain fact about getting to the Heights."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -777,6 +804,36 @@
         "The Unseen Clerk"
       ],
       "nameRevealed": true
+    },
+    "plainyard-keeper": {
+      "id": "plainyard-keeper",
+      "name": "Ansel Brae Tollen",
+      "role": "gate-yard keeper",
+      "description": "A grey-coated Verist keeper sweeping the wet flagstones of Plainyard, unhurried, with the look of someone used to being asked hard questions.",
+      "firstMet": {
+        "locationId": "the_unblinking_stone",
+        "day": 3
+      },
+      "relationship": 0,
+      "history": [
+        "[d3] Seen sweeping the yard as Vell read the board; has not yet spoken to you."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 46,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_unblinking_stone",
+        "day": 3
+      },
+      "met": 1
     }
   },
   "placeMemory": {
@@ -856,6 +913,16 @@
         "name": "Vell's copyist's room",
         "day": 3
       },
+      "vectorsKnown": [
+        "falsehood_truth",
+        "chaos_order"
+      ]
+    },
+    "the_unblinking_stone_gate_yard": {
+      "visits": 1,
+      "notes": [],
+      "flags": {},
+      "lastVisit": 3,
       "vectorsKnown": [
         "falsehood_truth",
         "chaos_order"
@@ -2072,7 +2139,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 59,
+    "turnsSinceOffer": 60,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2779,12 +2846,14 @@
         "kind": "place",
         "facts": [
           "[d1] The Missing Page — Vell's notebook has a page cut out clean against the stitching, in her own style of cut. Her last line reads 'Tomorrow I must remember to' and breaks off.",
-          "[d3] The Verists' waygate stands in Plainyard, outside the city: bare, with no housing and a plain sign giving its own failure rate."
+          "[d3] The Verists' waygate stands in Plainyard, outside the city: bare, with no housing and a plain sign giving its own failure rate.",
+          "[d3] The Verists' waygate in Plainyard carries a plainly posted, counted failure rate on a board beside it, put where every arriving stranger must pass it."
         ],
         "links": [
           "the-missing-page",
           "power-keepers-of-the-told-ground",
-          "companion-quill"
+          "companion-quill",
+          "quest-the-lawspeakers-seal"
         ],
         "aliases": [],
         "createdDay": 1,
@@ -3012,6 +3081,32 @@
         ],
         "aliases": [],
         "createdDay": 3,
+        "updatedDay": 3
+      },
+      "plainyard-keeper": {
+        "id": "plainyard-keeper",
+        "label": "Ansel Brae Tollen",
+        "kind": "person",
+        "facts": [
+          "[d3] gate-yard keeper"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 3,
+        "entityId": "plainyard-keeper",
+        "updatedDay": 3
+      },
+      "the-unblinking-stone-gate-yard": {
+        "id": "the-unblinking-stone-gate-yard",
+        "label": "Plainyard",
+        "kind": "place",
+        "facts": [
+          "[d3] you have walked here"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 3,
+        "entityId": "the-unblinking-stone-gate-yard",
         "updatedDay": 3
       }
     },
@@ -3594,16 +3689,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 33.77175256764981,
-    "patient": 3.5676092674013367,
-    "craft": 0.2613633162931382,
-    "generous": 1.308833507564036,
-    "cautious": 17.75884573256801,
-    "strategic": 11.663909427831925,
-    "social": 14.822217554506722,
-    "risky": 4.320126575885203,
-    "carousing": 0.3366653922142057,
-    "ruthless": 1.6006440805403597
+    "cerebral": 32.927458753458566,
+    "patient": 3.478419035716303,
+    "craft": 0.2548292333858097,
+    "generous": 1.2761126698749352,
+    "cautious": 18.314874589253808,
+    "strategic": 11.372311692136126,
+    "social": 14.451662115644053,
+    "risky": 4.212123411488073,
+    "carousing": 0.32824875740885057,
+    "ruthless": 1.5606279785268506
   },
   "aptitudes": [
     "strategist",
@@ -3613,7 +3708,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 54,
+  "actionCount": 55,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3669,6 +3764,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 97,
   "gallery": [
+    {
+      "kind": "location",
+      "prompt": "Plainyard",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Plainyard%3A%20A%20bare%20stone%20yard%20with%20a%20wall%20and%20a%20gate%20arch%20and%20nothing%20else%3A%20no%20ornament%2C%20no%20benches%2C%20no%20shade.%20A%20Verist%20stands%20at%20the%20city%20door%20and%20asks%20one%20question%20of%20everyone%20who%20comes%20through.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=10334&nologo=true",
+      "caption": "Plainyard",
+      "worldDay": 165,
+      "at": "2026-12-12T20:08:04.461Z"
+    },
     {
       "kind": "portrait",
       "prompt": "Vell Saumblau",
@@ -3831,14 +3934,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106050836,
-  "rev": 134,
+  "updatedAt": 1797106084463,
+  "rev": 135,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 59
+    "the_stark_reach": 60
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4069,10 +4172,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T20:07:30.736Z",
+      "lastAt": "2026-12-12T20:08:04.436Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 59
+      "beats": 60
     }
   ],
   "filmsUnlocked": {
@@ -4366,24 +4469,24 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 51,
-    "choices": 50,
-    "questUpdates": 48,
-    "scene": 50,
+    "sceneSummary": 52,
+    "choices": 51,
+    "questUpdates": 49,
+    "scene": 51,
     "factUpdates": 36,
-    "codexUpdates": 44,
+    "codexUpdates": 45,
     "placeUpdates": 27,
-    "sceneEnded": 50,
+    "sceneEnded": 51,
     "generateRequest": 1,
-    "characterDeltas": 40,
-    "npcUpdates": 43,
-    "timeOps": 44,
+    "characterDeltas": 41,
+    "npcUpdates": 44,
+    "timeOps": 45,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
-    "moveTo": 2
+    "moveTo": 3
   },
-  "_opTurns": 51,
+  "_opTurns": 52,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -4648,7 +4751,7 @@
     "craft": 1,
     "study": 26,
     "help": 2,
-    "careful": 33,
+    "careful": 34,
     "scout": 8,
     "investigate": 22,
     "analyze": 10,
@@ -4657,7 +4760,7 @@
     "risky": 8,
     "discipline": 2,
     "gamble": 1,
-    "travel": 6,
+    "travel": 7,
     "prepare": 2,
     "rapport": 1,
     "give": 1,
@@ -4754,7 +4857,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 13,
+  "_sincePair": 14,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -4767,11 +4870,12 @@
     ]
   },
   "knownPlaces": [
-    "gen-harmonic-heights"
+    "gen-harmonic-heights",
+    "the_unblinking_stone_gate_yard"
   ],
   "_opLedger": {
     "moveTo": {
-      "applied": 0,
+      "applied": 1,
       "rejected": 1,
       "lastWhy": "journey-planned"
     }
@@ -4877,5 +4981,8 @@
     "company": [],
     "crafts": {}
   },
-  "_pendingIntent": null
+  "_pendingIntent": null,
+  "locationImages": {
+    "the_unblinking_stone_gate_yard": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Plainyard%3A%20A%20bare%20stone%20yard%20with%20a%20wall%20and%20a%20gate%20arch%20and%20nothing%20else%3A%20no%20ornament%2C%20no%20benches%2C%20no%20shade.%20A%20Verist%20stands%20at%20the%20city%20door%20and%20asks%20one%20question%20of%20everyone%20who%20comes%20through.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=10334&nologo=true"
+  }
 }

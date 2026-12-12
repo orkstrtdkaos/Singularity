@@ -39177,6 +39177,15 @@ console.log("\n── §AEVI-P34 · where the other players' characters are, and
   check("§AEVI-P34: ⛔ an older card of this same character (same player, same name) is not another traveler (F76)", !all.some(c => c.id === "oldme"));
   check("§AEVI-P34: a card not seen for days is not listed", !all.some(c => c.id === "stale"));
   check("§AEVI-P34: 'nearby' keeps to a few days' walk", TN.travelersNear(idx, { ...opts, maxDays: 3 }).map(c => c.name).join(",") === "Halvard");
+  const twice = { travelers: { ...idx.travelers,
+    v1: { id: "v1", name: "Vell", playerKey: "p9", where: { locationId: "b" }, updatedAt: new Date(now - 7200e3).toISOString() },
+    v2: { id: "v2", name: "vell ", playerKey: "p9", where: { locationId: "c" }, updatedAt: iso } } };
+  const seen = TN.travelersNear(twice, opts).filter(c => c.playerKey === "p9");
+  check("§AEVI-P34: ⛔ ONE CARD PER CHARACTER — a remade character's old card (same player, same name) is not listed beside the new one, and the newer card wins (Erik saw Vell twice)",
+    seen.length === 1 && seen[0].id === "v2", seen.map(c => c.id).join(","));
+  { const a = rd("app.js"), k = a.indexOf('this update is visually horrible'), blk = a.slice(k, k + 2400);
+    check("§AEVI-P34: the Company panel lists other players one row each, like Allies — company-row, a distance badge, a compact →, three nearest and the rest counted",
+      k > 0 && /class="company-row"/.test(blk) && /class="company-badge"/.test(blk) && /class="company-action" type="button" data-meet-loc=/.test(blk) && /all\.slice\(0, 3\)/.test(blk) && /more, farther off/.test(blk) && !/as the crow flies"\s*:\s*""\}<\/span>/.test(blk)); }
   const appSrc = rd("app.js");
   check("§AEVI-P34: the play screen offers 'go meet them' and the party panel 'plan the way', both through the journey planner",
     /data-meet-loc=/.test(appSrc) && /go meet them/.test(appSrc) && /plan the way/.test(appSrc) && /if \(planJourneyTo\(loc, \{ said: [^}]*\}\)\) return;/.test(appSrc) && /await travelTo\(loc\);/.test(appSrc));

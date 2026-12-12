@@ -28900,8 +28900,12 @@ function renderPlay(turn, opts = {}) {
         // ⛔ AEVI 12-12 (P34): where the other players' characters are, so meeting one is a choice and not a guess.
         const all = otherTravelersNear();
         if (!all.length) return "";
-        const away = (c) => c.days == null ? "" : c.days < 0.05 ? " · here" : ` · ${nearWords(c.days)}${c.days > 3 ? ", as the crow flies" : ""}`;
-        return `<div class="sys-label" style="margin-top:6px">Other players' characters</div>${all.slice(0, 5).map(c => `<div class="known-npc"><span class="npc-name">${esc(c.name)}</span> <span class="hint">${esc(c.where.placeName || c.where.settlementName || "somewhere")}${esc(away(c))}</span>${CONTENT.locations?.[c.where.locationId] && c.where.locationId !== character.currentLocationId ? ` <button class="link-btn" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="Plan the way there by the roads and gates you know">plan the way</button>` : ""}</div>`).join("")}`;
+        // ⛔ AEVI 12-12, Erik: "this update is visually horrible". One tight row per character, the same shape as Allies below:
+        // name and place (cut with an ellipsis), the distance as a badge, a compact → to plan the way. Three nearest; the rest counted.
+        const short = (d) => d == null ? "" : d < 0.05 ? "here" : d < 1.5 ? "a day" : `${Math.round(d)} d`;
+        const place = (c) => c.where.placeName || c.where.settlementName || "somewhere";
+        const row = (c) => `<div class="company-row" title="${esc(c.name)} is at ${esc(place(c))}${c.days == null ? "" : c.days < 0.05 ? ", here" : `, ${esc(nearWords(c.days))}${c.days > 3 ? " as the crow flies" : ""}`}"><span class="company-name">${esc(c.name)}${c.days != null && c.days < 0.05 ? "" : ` <span class="hint">· ${esc(place(c))}</span>`}</span>${c.days != null ? `<span class="company-badge">${esc(short(c.days))}</span>` : ""}<span class="company-actions">${CONTENT.locations?.[c.where.locationId] && c.where.locationId !== character.currentLocationId ? `<button class="company-action" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}" title="plan the way to ${esc(place(c))}" aria-label="Plan the way to ${esc(c.name)} at ${esc(place(c))}">→</button>` : ""}</span></div>`;
+        return `<div class="sys-label">Other players</div>${all.slice(0, 3).map(row).join("")}${all.length > 3 ? `<div class="hint">+${all.length - 3} more, farther off</div>` : ""}`;
       })()}`}</div>` : "";
       // SNG-135: ONE tight flex row per member — name · inline badge · compact action. Roster/roles/recruit
       // gating (SNG-126) unchanged; the companion description moves to the row title (hover) instead of a

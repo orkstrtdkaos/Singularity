@@ -1,0 +1,2796 @@
+{
+  "schemaVersion": 1,
+  "id": "char-mxkoc96u",
+  "playerKey": "player-io17dr",
+  "name": "Halvard Ness",
+  "origin": "unmaker",
+  "nativeTradition": "unmaker",
+  "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
+  "background": "lawspeaker",
+  "level": 1,
+  "xp": 0,
+  "attributes": {
+    "physical": 3,
+    "mental": 3,
+    "social": 4,
+    "practical": 2
+  },
+  "skills": {
+    "negotiate": 1,
+    "witness": 1,
+    "force": 1,
+    "analyze": 1
+  },
+  "abilities": [
+    {
+      "abilityId": "found_fault",
+      "level": 1
+    },
+    {
+      "abilityId": "given_way",
+      "level": 1
+    },
+    {
+      "abilityId": "fault_sense",
+      "level": 1,
+      "native": true
+    },
+    {
+      "abilityId": "ended_burden",
+      "level": 1,
+      "native": true
+    }
+  ],
+  "alignment": {},
+  "attunement": 1,
+  "maxHealth": 30,
+  "health": 30,
+  "maxEnergy": 100,
+  "energy": 100,
+  "inventory": [
+    {
+      "id": "travelers_pack",
+      "name": "Traveler's Pack",
+      "kind": "tool",
+      "qty": 1,
+      "description": "A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.",
+      "bonusTags": [
+        "retreat",
+        "careful"
+      ],
+      "consumable": false
+    },
+    {
+      "id": "waterskin",
+      "name": "Waterskin",
+      "kind": "consumable",
+      "qty": 1,
+      "description": "Boiled and refilled at the last clean spring. Worth more every week the river runs gray.",
+      "effects": {
+        "energy": 10
+      },
+      "bonusTags": [
+        "weather",
+        "travel",
+        "survival"
+      ],
+      "consumable": true,
+      "pinned": true
+    }
+  ],
+  "deeds": [],
+  "relationships": {},
+  "chronicle": [],
+  "currentLocationId": "the_scour",
+  "startingLocation": "the_scour",
+  "activeScene": {
+    "locationId": "the_scour",
+    "turns": [
+      {
+        "player": null,
+        "summary": "Morning in Middlewater: Halvard wakes to a cold room, a Heights letter asking him to speak an old stay's ending, and a boundary hearing due at midday. Marrow watches.",
+        "narration": "The cooper's shop below is already loud with planing, and the smell of cut oak comes up through the floorboards. Your front room is cold; the stove has gone out in the night and no one has relit it. On the long table sit a folded hearing notice, a sealed letter with a Heights cantor's mark on it, and a cup of water gone still. Outside the window the Middlewater square is filling with farm carts muddied to the axles, the early rains having turned the cart-ruts into shallow brown streams.\n\nThe letter is the thing you have been avoiding. It asks you to come up to the Heights and speak the ending of a stay you sealed yourself, in the unmaking, when you were young and sure. The notice beneath it is for an ordinary boundary quarrel between two farm families, due at midday. Both are yours. Only one of them has been sitting on your chest for a month.\n\nAcross the table, Marrow the carrion bird has settled on the back of the empty chair, watching the letter without blinking, as though it already knows how the matter ends and is in no hurry to tell you."
+      }
+    ],
+    "lastTurn": {
+      "narration": "The cooper's shop below is already loud with planing, and the smell of cut oak comes up through the floorboards. Your front room is cold; the stove has gone out in the night and no one has relit it. On the long table sit a folded hearing notice, a sealed letter with a Heights cantor's mark on it, and a cup of water gone still. Outside the window the Middlewater square is filling with farm carts muddied to the axles, the early rains having turned the cart-ruts into shallow brown streams.\n\nThe letter is the thing you have been avoiding. It asks you to come up to the Heights and speak the ending of a stay you sealed yourself, in the unmaking, when you were young and sure. The notice beneath it is for an ordinary boundary quarrel between two farm families, due at midday. Both are yours. Only one of them has been sitting on your chest for a month.\n\nAcross the table, Marrow the carrion bird has settled on the back of the empty chair, watching the letter without blinking, as though it already knows how the matter ends and is in no hurry to tell you.",
+      "sceneSummary": "Morning in Middlewater: Halvard wakes to a cold room, a Heights letter asking him to speak an old stay's ending, and a boundary hearing due at midday. Marrow watches.",
+      "choices": [
+        {
+          "label": "Read the Heights letter properly and decide what it asks of you",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "emotional_logical": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Relight the stove and set the front room for the midday hearing",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go down and ask the cooper what he has heard about the Heights stay",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "negotiate"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Marrow what it sees coming for the letter",
+          "attribute": "social",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "inventoryAdd": [],
+        "inventoryRemove": [],
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "standingOps": [],
+      "scene": {
+        "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold and grey light through a rain-streaked window, stove unlit.",
+        "npcsPresent": [
+          {
+            "name": "Marrow",
+            "state": "perched on the back of an empty chair, watching the letter."
+          }
+        ],
+        "objects": [
+          "folded hearing notice",
+          "sealed letter with a Heights cantor's mark",
+          "cup of still water",
+          "long table",
+          "six mismatched chairs",
+          "cold stove",
+          "seal-press in the back room"
+        ],
+        "threads": [
+          "the Heights letter asking him to speak an old stay's ending",
+          "the midday boundary hearing between two farm families"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "marrow",
+          "name": "Marrow",
+          "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
+          "gender": "unknown",
+          "pronouns": "it",
+          "sex": "none",
+          "description": "A big grey-black corvid, ragged and unbothered, with an eye that is far too calm.",
+          "note": "Sits at the edge of the room watching the Heights letter."
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "a quick morning read and first decisions"
+      },
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold and grey light through a rain-streaked window, stove unlit.",
+      "npcsPresent": [
+        {
+          "name": "Marrow",
+          "state": "perched on the back of an empty chair, watching the letter."
+        }
+      ],
+      "objects": [
+        "folded hearing notice",
+        "sealed letter with a Heights cantor's mark",
+        "cup of still water",
+        "long table",
+        "six mismatched chairs",
+        "cold stove",
+        "seal-press in the back room"
+      ],
+      "threads": [
+        "the Heights letter asking him to speak an old stay's ending",
+        "the midday boundary hearing between two farm families"
+      ]
+    },
+    "beats": 1,
+    "subPlace": null
+  },
+  "clock": {
+    "schemaVersion": 1,
+    "day": 1,
+    "hour": 8,
+    "realAnchor": null
+  },
+  "companions": [
+    "marrow"
+  ],
+  "companionNames": {},
+  "quests": [],
+  "npcRegistry": {
+    "marrow": {
+      "id": "marrow",
+      "name": "Marrow",
+      "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
+      "description": "A big grey-black corvid, ragged and unbothered, with an eye that is far too calm.",
+      "firstMet": {
+        "locationId": "the_scour",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Sits at the edge of the room watching the Heights letter."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "none",
+      "gender": "unknown",
+      "pronouns": "it",
+      "age": null,
+      "domains": {
+        "primary": "ashwarden"
+      },
+      "domainsSource": "role",
+      "lastSeen": {
+        "locationId": "the_scour",
+        "day": 1
+      },
+      "met": 1
+    }
+  },
+  "placeMemory": {
+    "the_scour": {
+      "visits": 1,
+      "notes": [],
+      "flags": {}
+    }
+  },
+  "worldState": {
+    "schemaVersion": 1,
+    "lastTickDay": 1,
+    "eventStages": {
+      "water_crisis": {
+        "stage": 2,
+        "sinceDay": 1,
+        "rev": 1,
+        "atWorldDay": 26,
+        "by": {
+          "id": "char-mrhs8286",
+          "name": "Silas Weir"
+        },
+        "resolved": {
+          "outcome": "redirected",
+          "outcomeName": "The Instruction Rewritten",
+          "questId": "what-the-water-remembers",
+          "by": {
+            "id": "char-mrhs8286",
+            "name": "Silas Weir"
+          },
+          "worldDay": 26
+        }
+      }
+    },
+    "arcStages": {
+      "arc_what_wakes_beneath": {
+        "othersPush": 3
+      },
+      "the_second_manifestation": {
+        "othersPush": 1
+      }
+    },
+    "spectrumDrift": {
+      "death_life": -0.1,
+      "violence_peace": -0.1,
+      "falsehood_truth": -0.05
+    },
+    "news": [
+      {
+        "day": 1,
+        "worldDay": 26,
+        "text": "The Water Crisis has been answered — Silas Weir saw What the Water Remembers through (The Instruction Rewritten).",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "Across the valley, What Wakes Beneath moved forward to Awake: The engine of the imagined world has turned over. Whether it was met, sealed, or unleashed is now the shape of the world to come.",
+        "tier": "event",
+        "section": "world"
+      }
+    ],
+    "unseenNews": [],
+    "updatesToldTo": "2.28.5",
+    "quarteredAtCount": 3977,
+    "seatsTaken": {
+      "Chaos / Order": {
+        "by": "the_still_lattice",
+        "day": 90,
+        "arcId": "arc_block_bleed",
+        "from": null,
+        "actor": "char-mrum8y4d"
+      }
+    },
+    "seatPress": {},
+    "seatsSaid": [],
+    "debts": {},
+    "lastGenCount": 3977,
+    "questOutcomes": {
+      "what-the-water-remembers": {
+        "outcome": "awakened",
+        "outcomeName": "Awakened — Wake It, and Walk It Into the World",
+        "by": {
+          "id": "char-mr4ejo8c",
+          "name": "Cellaceron"
+        },
+        "worldDay": 84,
+        "rev": 2,
+        "history": [
+          {
+            "outcome": "redirected",
+            "outcomeName": "The Instruction Rewritten",
+            "by": {
+              "id": "char-mrhs8286",
+              "name": "Silas Weir"
+            },
+            "worldDay": 26
+          }
+        ]
+      }
+    },
+    "newsSpread": {},
+    "lastSharedReadAt": "2026-12-12T17:14:12.924Z",
+    "mintedFigures": [
+      {
+        "id": "person-617fc1f9d32fdabd",
+        "name": "Bram the Scarred",
+        "epithet": "the one who outlived Saehara the Undefeated",
+        "provisional": false,
+        "tier": "riffraff",
+        "weight": 3,
+        "wants": "to be worth the one who did not come back",
+        "originKind": "casualty_survivor",
+        "region": "the_great_coliseum",
+        "arcAffinity": {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_the_poles_pull",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_the_poles_pull",
+        "personalVerbs": [
+          "avoiding where it happened"
+        ],
+        "mintedWorldDay": 41,
+        "origin": "of the Great Coliseum; survived the fighting that killed Saehara the Undefeated",
+        "legend": {
+          "tier": "riffraff",
+          "weight": 3
+        },
+        "tradition": "marcher",
+        "homeland": "the_great_coliseum"
+      },
+      {
+        "id": "person-5e7fbd40733ed12e",
+        "name": "Ganna the Edgeholder",
+        "epithet": "the one who took Saehara the Undefeated's place",
+        "provisional": false,
+        "tier": "notable",
+        "weight": 10,
+        "wants": "to be more than the one they settled for",
+        "originKind": "faction_leaderless",
+        "region": "the_great_coliseum",
+        "arcAffinity": {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_the_poles_pull",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_the_poles_pull",
+        "personalVerbs": [
+          "learning what the old one knew",
+          "waiting for someone who is not coming"
+        ],
+        "mintedWorldDay": 41,
+        "origin": "sent by the Great Coliseum to take up what Saehara the Undefeated left unfinished",
+        "legend": {
+          "tier": "notable",
+          "weight": 10
+        },
+        "tradition": "marcher",
+        "homeland": "the_great_coliseum"
+      },
+      {
+        "id": "person-83693e0ee6487310",
+        "name": "Sera Voight the Ashvow",
+        "epithet": "the Ashvow",
+        "provisional": false,
+        "tier": "riffraff",
+        "weight": 3,
+        "wants": "to be worth the one who did not come back",
+        "originKind": "casualty_survivor",
+        "region": "the_ceaseless",
+        "arcAffinity": null,
+        "arcAffinities": [
+          {
+            "arcId": "arc_the_poles_pull",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_the_poles_pull",
+        "personalVerbs": [
+          "asking after the ones who did not"
+        ],
+        "mintedWorldDay": 37,
+        "origin": "of the Ceaseless; stood beside Cinder Vael when the Wright was called out, and outlived it",
+        "legend": {
+          "tier": "riffraff",
+          "weight": 3
+        },
+        "tradition": "wright",
+        "homeland": "the_ceaseless"
+      },
+      {
+        "id": "person-daf1562a9d614dae",
+        "name": "Cinder the Unshadowed",
+        "epithet": "the one who outlived Valen Sunwrack, Who Left No Shadow Standing",
+        "provisional": false,
+        "tier": "riffraff",
+        "weight": 3,
+        "wants": "to be worth the one who did not come back",
+        "originKind": "casualty_survivor",
+        "region": "the_blaze",
+        "arcAffinity": {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_the_poles_pull",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_the_poles_pull",
+        "personalVerbs": [
+          "avoiding where it happened",
+          "asking after the ones who did not"
+        ],
+        "mintedWorldDay": 44,
+        "origin": "of the Blaze; was standing beside Valen Sunwrack, Who Left No Shadow Standing when they were cut down",
+        "legend": {
+          "tier": "riffraff",
+          "weight": 3
+        },
+        "tradition": "blazeborn",
+        "homeland": "the_blaze"
+      },
+      {
+        "id": "person-d9f15497a71b44d7",
+        "name": "Cinder the Burning Truth",
+        "epithet": "the one who took Valen Sunwrack, Who Left No Shadow Standing's place",
+        "provisional": false,
+        "tier": "notable",
+        "weight": 10,
+        "wants": "to be more than the one they settled for",
+        "originKind": "faction_leaderless",
+        "region": "the_blaze",
+        "arcAffinity": {
+          "arcId": "arc_the_poles_pull",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_the_poles_pull",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_the_poles_pull",
+        "personalVerbs": [
+          "waiting for someone who is not coming"
+        ],
+        "mintedWorldDay": 44,
+        "origin": "sent by the Blaze to take up what Valen Sunwrack, Who Left No Shadow Standing left unfinished",
+        "legend": {
+          "tier": "notable",
+          "weight": 10
+        },
+        "tradition": "blazeborn",
+        "homeland": "the_blaze"
+      },
+      {
+        "id": "person-efeb8943b0a0dd2b",
+        "name": "Kirra Bywater the Distance",
+        "epithet": "the one who took The Farwalker's place",
+        "provisional": false,
+        "tier": "notable",
+        "weight": 10,
+        "wants": "to be more than the one they settled for",
+        "originKind": "faction_leaderless",
+        "region": "the_long_span",
+        "arcAffinity": {
+          "arcId": "arc_manifestation_storm",
+          "dir": 1
+        },
+        "arcAffinities": [
+          {
+            "arcId": "arc_manifestation_storm",
+            "dir": 1,
+            "weight": 2
+          },
+          {
+            "arcId": "arc_what_wakes_beneath",
+            "dir": -1,
+            "weight": 1
+          }
+        ],
+        "wantArcId": "arc_manifestation_storm",
+        "personalVerbs": [
+          "holding a thing together that was not theirs to hold",
+          "learning what the old one knew"
+        ],
+        "mintedWorldDay": 99,
+        "origin": "sent by the Long Span to take up what The Farwalker left unfinished",
+        "legend": {
+          "tier": "notable",
+          "weight": 10
+        },
+        "tradition": "horizon",
+        "homeland": "the_long_span"
+      }
+    ],
+    "epicStatus": {
+      "sister_alder": {
+        "status": "stopped",
+        "stoppedUntilDay": 80,
+        "stoppedBy": "the_hundred_faces",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "halvex_coil": {
+        "status": "stopped",
+        "woundedUntilDay": 77,
+        "woundedBy": "the_appetite",
+        "sinceWorldDay": 101,
+        "stoppedUntilDay": 104,
+        "stoppedBy": "the_penitent_maw",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "sunwrack_valen": {
+        "status": "wounded",
+        "woundedUntilDay": 90,
+        "woundedBy": "the_war_ender",
+        "sinceWorldDay": 82,
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "ember_who_banks_the_fire": {
+        "status": "stopped",
+        "stoppedUntilDay": 79,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_cogitant_ninefold": {
+        "status": "stopped",
+        "sinceWorldDay": 79,
+        "stoppedUntilDay": 82,
+        "stoppedBy": "the_unbodied_choir_master",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "harrow_the_hollowing": {
+        "status": "wounded",
+        "woundedUntilDay": 86,
+        "woundedBy": "first_flame_ateph",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_scouring_hand": {
+        "status": "wounded",
+        "diedWorldDay": 76,
+        "killedBy": "the_deep_lantern",
+        "returnedFromDeath": {
+          "day": 83,
+          "changed": "came back changed"
+        },
+        "sinceWorldDay": 164,
+        "woundedUntilDay": 172,
+        "woundedBy": "the_unbending_witness",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "the_ninefold_ascendant": {
+        "status": "stopped",
+        "sinceWorldDay": 79,
+        "stoppedUntilDay": 82,
+        "stoppedBy": "the_penitent_maw",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_final_argument": {
+        "status": "stopped",
+        "stoppedUntilDay": 81,
+        "stoppedBy": "the_unbodied_choir_master",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_first_moot": {
+        "status": "wounded",
+        "woundedUntilDay": 100,
+        "woundedBy": "the_starless",
+        "sinceWorldDay": 92,
+        "stoppedUntilDay": 86,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_apostate_choir": {
+        "status": "wounded",
+        "sinceWorldDay": 79,
+        "woundedUntilDay": 87,
+        "woundedBy": "the_unbodied_choir_master",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_deep_lantern": {
+        "status": "stopped",
+        "sinceWorldDay": 80,
+        "stoppedUntilDay": 83,
+        "stoppedBy": "maren_ossitide",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_hollow_king": {
+        "status": "wounded",
+        "woundedUntilDay": 52,
+        "woundedBy": "overseer_grael",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "cinder_vael": {
+        "status": "wounded",
+        "woundedUntilDay": 75,
+        "woundedBy": "the_deep_lantern",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "morvane_the_harvest": {
+        "status": "stopped",
+        "stoppedUntilDay": 49,
+        "stoppedBy": "neth_the_stayed",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "thornmother_sealed": {
+        "status": "stopped",
+        "stoppedUntilDay": 76,
+        "stoppedBy": "the_first_moot",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "the_unbodied_choir_master": {
+        "status": "stopped",
+        "stoppedUntilDay": 78,
+        "stoppedBy": "the_long_grudge",
+        "fateBy": {
+          "characterId": "char-mr4ejo8c",
+          "name": "Cellaceron"
+        }
+      },
+      "the_starless": {
+        "status": "stopped",
+        "woundedUntilDay": 43,
+        "woundedBy": "the_last_walker",
+        "sinceWorldDay": 83,
+        "stoppedUntilDay": 86,
+        "stoppedBy": "the_first_moot",
+        "fateBy": {
+          "characterId": "char-mr4ejo8c",
+          "name": "Cellaceron"
+        }
+      },
+      "the_ender_who_forgot": {
+        "status": "stopped",
+        "woundedUntilDay": 52,
+        "woundedBy": "the_unbound_churn",
+        "stoppedUntilDay": 71,
+        "stoppedBy": "the_edge_that_holds",
+        "fateBy": {
+          "characterId": "char-devtest",
+          "name": "Test Hero (dev)"
+        }
+      },
+      "the_last_seraph": {
+        "status": "stopped",
+        "stoppedUntilDay": 92,
+        "stoppedBy": "the_burning_certainty",
+        "sinceWorldDay": 89,
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_burning_certainty": {
+        "status": "stopped",
+        "stoppedUntilDay": 102,
+        "stoppedBy": "the_last_seraph",
+        "sinceWorldDay": 99,
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_hundred_hands": {
+        "status": "stopped",
+        "stoppedUntilDay": 167,
+        "stoppedBy": "the_still_lattice",
+        "sinceWorldDay": 164,
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "the_one_who_stayed_embodied": {
+        "status": "wounded",
+        "stoppedUntilDay": 79,
+        "stoppedBy": "the_appetite",
+        "sinceWorldDay": 87,
+        "woundedUntilDay": 95,
+        "woundedBy": "morvane_the_harvest",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_cornerstone": {
+        "status": "stopped",
+        "stoppedUntilDay": 81,
+        "stoppedBy": "the_burning_certainty",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_open_figure": {
+        "status": "stopped",
+        "stoppedUntilDay": 45,
+        "stoppedBy": "the_clockmother",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "the_nine_year_master": {
+        "status": "stopped",
+        "stoppedUntilDay": 78,
+        "stoppedBy": "the_clockmother",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_edge_seeker": {
+        "status": "wounded",
+        "stoppedUntilDay": 72,
+        "stoppedBy": "ember_who_banks_the_fire",
+        "sinceWorldDay": 92,
+        "woundedUntilDay": 100,
+        "woundedBy": "the_hundred_hands",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_undefeated": {
+        "status": "wounded",
+        "diedWorldDay": 41,
+        "killedBy": "thornmother_sealed",
+        "returnedFromDeath": {
+          "day": 42,
+          "changed": "came back changed"
+        },
+        "woundedUntilDay": 92,
+        "woundedBy": "the_still_lattice",
+        "sinceWorldDay": 84,
+        "stoppedUntilDay": 86,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_doubting_lattice": {
+        "status": "stopped",
+        "stoppedUntilDay": 85,
+        "stoppedBy": "the_edge_that_holds",
+        "sinceWorldDay": 82,
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_war_ender": {
+        "status": "stopped",
+        "stoppedUntilDay": 167,
+        "stoppedBy": "the_still_lattice",
+        "sinceWorldDay": 164,
+        "woundedUntilDay": 92,
+        "woundedBy": "the_still_lattice",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "the_one_called_zeus": {
+        "status": "stopped",
+        "diedWorldDay": 76,
+        "killedBy": "sunwrack_valen",
+        "returnedFromDeath": {
+          "day": 80,
+          "changed": "came back changed"
+        },
+        "sinceWorldDay": 83,
+        "stoppedUntilDay": 86,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_one_called_loki": {
+        "status": "wounded",
+        "woundedUntilDay": 108,
+        "woundedBy": "halvex_coil",
+        "sinceWorldDay": 100,
+        "fateBy": {
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
+        }
+      },
+      "the_one_called_ares": {
+        "status": "stopped",
+        "stoppedUntilDay": 46,
+        "stoppedBy": "the_final_argument",
+        "fateBy": {
+          "characterId": "char-mrhs8286",
+          "name": "Silas Weir"
+        }
+      },
+      "the_weeping_archive": {
+        "status": "stopped",
+        "stoppedUntilDay": 81,
+        "stoppedBy": "the_scouring_hand",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "overseer_grael": {
+        "status": "stopped",
+        "stoppedUntilDay": 43,
+        "stoppedBy": "the_appetite",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "maren_ossitide": {
+        "status": "wounded",
+        "sinceWorldDay": 82,
+        "woundedUntilDay": 90,
+        "woundedBy": "the_gate_that_gapes",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "neth_the_stayed": {
+        "status": "stopped",
+        "stoppedUntilDay": 46,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_lidded_calm": {
+        "status": "stopped",
+        "stoppedUntilDay": 41,
+        "stoppedBy": "the_ninefold_ascendant",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_kind_liar": {
+        "status": "stopped",
+        "stoppedUntilDay": 42,
+        "stoppedBy": "the_ender_who_forgot",
+        "fateBy": {
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
+        }
+      },
+      "the_unravelled_mind": {
+        "status": "stopped",
+        "stoppedUntilDay": 41,
+        "stoppedBy": "halvex_coil",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_one_called_athena": {
+        "status": "stopped",
+        "stoppedUntilDay": 79,
+        "stoppedBy": "the_unbodied_choir_master",
+        "fateBy": {
+          "characterId": "char-devtest",
+          "name": "Test Hero (dev)"
+        }
+      },
+      "the_penitent_maw": {
+        "status": "stopped",
+        "sinceWorldDay": 82,
+        "stoppedUntilDay": 85,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_still_lattice": {
+        "status": "stopped",
+        "sinceWorldDay": 83,
+        "stoppedUntilDay": 86,
+        "stoppedBy": "cinder_vael",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_last_walker": {
+        "status": "stopped",
+        "stoppedUntilDay": 42,
+        "stoppedBy": "the_weeping_archive",
+        "fateBy": {
+          "characterId": "char-mr4ejo8c",
+          "name": "Cellaceron"
+        }
+      },
+      "halcyon_the_finished": {
+        "status": "stopped",
+        "stoppedUntilDay": 47,
+        "stoppedBy": "the_unbodied_choir_master",
+        "fateBy": {
+          "characterId": "char-mr4ejo8c",
+          "name": "Cellaceron"
+        }
+      },
+      "the_farwalker": {
+        "status": "active",
+        "sinceWorldDay": 99,
+        "stoppedUntilDay": 87,
+        "stoppedBy": "the_deep_lantern",
+        "diedWorldDay": 99,
+        "killedBy": "the_kind_liar",
+        "returnedFromDeath": {
+          "day": 99,
+          "changed": "came back changed"
+        },
+        "fateBy": {
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
+        }
+      },
+      "the_edge_that_holds": {
+        "status": "stopped",
+        "sinceWorldDay": 84,
+        "stoppedUntilDay": 87,
+        "stoppedBy": "the_starless",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_glad_dissolution": {
+        "status": "wounded",
+        "sinceWorldDay": 87,
+        "woundedUntilDay": 95,
+        "woundedBy": "vessa_truename",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_archive_that_walks": {
+        "status": "stopped",
+        "sinceWorldDay": 87,
+        "stoppedUntilDay": 90,
+        "stoppedBy": "the_raw_chord",
+        "fateBy": {
+          "characterId": "char-devtest",
+          "name": "Test Hero (dev)"
+        }
+      },
+      "person-daf1562a9d614dae": {
+        "status": "stopped",
+        "sinceWorldDay": 88,
+        "stoppedUntilDay": 91,
+        "stoppedBy": "the_archive_that_walks",
+        "fateBy": {
+          "characterId": "char-mrrzi63o",
+          "name": "Brynjar Andyrsson"
+        }
+      },
+      "the_last_choirmistress": {
+        "status": "wounded",
+        "sinceWorldDay": 89,
+        "stoppedUntilDay": 91,
+        "stoppedBy": "halvex_coil",
+        "woundedUntilDay": 97,
+        "woundedBy": "the_unbodied_choir_master",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "first_flame_ateph": {
+        "status": "stopped",
+        "sinceWorldDay": 90,
+        "stoppedUntilDay": 93,
+        "stoppedBy": "the_hundred_faces",
+        "fateBy": {
+          "characterId": "char-mrum8y4d",
+          "name": "Loki"
+        }
+      },
+      "the_lost_chord_seeker": {
+        "status": "wounded",
+        "sinceWorldDay": 100,
+        "stoppedUntilDay": 96,
+        "stoppedBy": "person-5e7fbd40733ed12e",
+        "woundedUntilDay": 108,
+        "woundedBy": "the_clockmother",
+        "fateBy": {
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
+        }
+      },
+      "the_last_mercy": {
+        "status": "wounded",
+        "sinceWorldDay": 95,
+        "woundedUntilDay": 103,
+        "woundedBy": "the_long_grudge",
+        "fateBy": {
+          "characterId": "char-mr5ns3hh",
+          "name": "Adelheid"
+        }
+      },
+      "the_appetite": {
+        "status": "stopped",
+        "sinceWorldDay": 98,
+        "stoppedUntilDay": 101,
+        "stoppedBy": "the_scouring_hand",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_gate_that_gapes": {
+        "status": "stopped",
+        "sinceWorldDay": 99,
+        "stoppedUntilDay": 102,
+        "stoppedBy": "the_raw_chord",
+        "fateBy": {
+          "characterId": "char-msgpisca",
+          "name": "Splarf"
+        }
+      },
+      "the_clockmother": {
+        "status": "wounded",
+        "sinceWorldDay": 100,
+        "woundedUntilDay": 108,
+        "woundedBy": "keeper_the_unsaid",
+        "fateBy": {
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
+        }
+      },
+      "the_unbound_churn": {
+        "status": "stopped",
+        "sinceWorldDay": 100,
+        "stoppedUntilDay": 103,
+        "stoppedBy": "halvex_coil",
+        "fateBy": {
+          "characterId": "char-mr6eq1a5",
+          "name": "Usnea Beard"
+        }
+      },
+      "the_long_grudge": {
+        "status": "stopped",
+        "sinceWorldDay": 112,
+        "stoppedUntilDay": 115,
+        "stoppedBy": "the_unbending_witness",
+        "fateBy": {
+          "characterId": "char-mrrzi63o",
+          "name": "Brynjar Andyrsson"
+        }
+      }
+    },
+    "fatesReadWorldDay": 165,
+    "lastTickWorldDay": 165,
+    "lastCanonWorldDay": 165,
+    "pressureQueue": [],
+    "newsLog": [
+      {
+        "day": 1,
+        "worldDay": 26,
+        "text": "The Water Crisis has been answered — Silas Weir saw What the Water Remembers through (The Instruction Rewritten).",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:14:18.681Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "Across the valley, What Wakes Beneath moved forward to Awake: The engine of the imagined world has turned over. Whether it was met, sealed, or unleashed is now the shape of the world to come.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:14:18.681Z"
+      }
+    ],
+    "worldMovedOnSeen": {
+      "water_crisis": {
+        "beats": 1
+      }
+    },
+    "turnsSinceOffer": 1
+  },
+  "domains": {
+    "primary": "unmaker",
+    "secondary": "ashwarden",
+    "tertiary": "verist"
+  },
+  "schools": {
+    "unmaker": "unm_ruinwork",
+    "ashwarden": "ash_plain",
+    "verist": "ver_plain"
+  },
+  "form": "A broad, weathered man in his late forties, close-cropped grey beard, deep-set dark eyes that don't blink much. An old burn scar across the back of his left hand. Heavy charcoal wool coat, a lawspeaker's iron seal on a cord at his throat, a short-handled maul at his belt. Quiet, unhurried, dryly amused.",
+  "sex": "male",
+  "bio": {
+    "hometown": "Ness Siding, a freight-and-relay stop at the valley mouth that no longer exists as a town. He grew up there before the stepping-back and joined an unmaker crew at nineteen. His first job was his own town's relay yard, taken down by hand over one autumn with his neighbors standing in the road arguing about it. That is where he learned an ending goes better when someone says it out loud.",
+    "residence": "Two rooms above a cooper's shop in Middlewater, a valley-floor market village that both the Heights and the Plateau treat as neutral ground for hearings. The front room has a long table, six mismatched chairs and a good stove, because people settle faster when they're warm. The back room holds a cot, his seal-press and very little else. There is a woodpile in the yard that the cooper's children find hilarious.",
+    "livelihood": "Speaks at hearings and endings: closes disputes, contracts and feuds that have run too long, for a fee and a seal. He walks a circuit between Middlewater, the lower Heights terraces and the Plateau's foot-markets. Both cultures hire him because he belongs to neither, though Heights folk want an ending spoken aloud to witnesses and Plateau folk want it sealed and held up to daylight. He does both, charges the same for a boundary quarrel as for a twenty-year feud, and takes part of his fee in meals and lodging from farm families who have no coin.",
+    "hobbies": "Splitting firewood badly on purpose. He has to be right all day, and no one's life depends on the woodpile, so it comes out crooked, slow and entirely his own. And one good argument a week, usually with the cooper downstairs or a Heights cantor passing through, on a subject that doesn't matter, such as whether soup is a meal, with no fee, no seal and no need for anyone to win.",
+    "motivation": "Someone in the Valley asked him to end something that should have ended years ago. He said he would think about it. He has been thinking for a month. He is not usually slow. But this one traces back to the unmaking, to a stay his own crew granted on one thing that was allowed to keep going a little longer, and the seal on that stay is his. Ending it means standing in front of people and saying that a younger Halvard got it wrong.",
+    "story": "Halvard Ness grew up in a siding town at the valley mouth and spent his early twenties as an unmaker, helping take apart the old world, starting with his own home. He turned out to be clumsy with tools, but he could get a furious crowd to agree it was time, so when the dismantling was done he kept doing that part. For fifteen years he has walked between the Heights, the Plateau and the valley farms as a lawspeaker, closing feuds and contracts with a spoken word and a pressed seal, trusted by all three because he listens longer than he talks. Now a request has reached him that leads back to a stay he sealed himself during the unmaking, and for the first time he is the one holding on to something that should be over. Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will."
+  },
+  "subAttributes": {
+    "strength": 3,
+    "agility": 3,
+    "reason": 3,
+    "insight": 3,
+    "presence": 4,
+    "rapport": 4,
+    "craft": 2,
+    "wits": 2
+  },
+  "pendingSubPoints": 2,
+  "skillPoints": 0,
+  "discoveries": [],
+  "codex": {
+    "schemaVersion": 1,
+    "topics": {
+      "power-gralloch-crown": {
+        "id": "power-gralloch-crown",
+        "label": "The Gralloch Crown",
+        "kind": "faction",
+        "facts": [
+          "[d0] The bandit king of the Gralloch. He ended a four-way feud by killing the other chiefs at a truce feast, and every raider band within a week's ride pays him."
+        ],
+        "links": [
+          "the-gralloch",
+          "the-churn-edge",
+          "tumbledown-market",
+          "spindrift-hollow"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-undercount": {
+        "id": "power-undercount",
+        "label": "The Undercount",
+        "kind": "faction",
+        "facts": [
+          "[d0] A thieves' guild working out of the Hundred Markets. It never robs a seller at their own stall, and it robs nearly everyone else."
+        ],
+        "links": [
+          "the-hundred-markets",
+          "the-crossing",
+          "dusklow",
+          "the-low-market"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-echo-bridge": {
+        "id": "power-echo-bridge",
+        "label": "The Castellany of the Echo Bridge",
+        "kind": "faction",
+        "facts": [
+          "[d0] The castellan of the Echo Bridge serves neither city. His toll is posted, never changes, and is the same for everyone."
+        ],
+        "links": [
+          "echo-river-crossing",
+          "greywater-stilts",
+          "thornwake-glade"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-ender-host": {
+        "id": "power-ender-host",
+        "label": "The Ender's Host",
+        "kind": "faction",
+        "facts": [
+          "[d0] A warlord who forgot why he fights, camped below the Marchward with a host that follows him anyway. The Marches fear him more than they fear each other."
+        ],
+        "links": [
+          "the-marchward",
+          "the-redline",
+          "the-stillhold",
+          "hardline"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-radiant-plateau": {
+        "id": "power-radiant-plateau",
+        "label": "The Radiant Council",
+        "kind": "faction",
+        "facts": [
+          "[d0] The governing council of the Radiant Plateau. It prizes clarity in public and keeps its own counsel in private."
+        ],
+        "links": [
+          "radiant-plateau-edge",
+          "the-low-lamp-inn",
+          "kestrels-roost",
+          "echo-river-crossing"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-harmonic-heights": {
+        "id": "power-harmonic-heights",
+        "label": "The Harmonic Council",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Harmonic Heights governs itself through a council: an upper chamber that decides and a Warden Council on the Lower Terrace that the public actually meets."
+        ],
+        "links": [
+          "harmonic-heights-terrace",
+          "greywater-stilts",
+          "echo-river-crossing"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-millbrook-council": {
+        "id": "power-millbrook-council",
+        "label": "Millbrook's Elder Panel",
+        "kind": "faction",
+        "facts": [
+          "[d0] Millbrook governs itself through an elder panel in its common house, led by Councilor Dresh. It decides slowly, in public, and on the record."
+        ],
+        "links": [
+          "millbrook"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-glass-assembly": {
+        "id": "power-glass-assembly",
+        "label": "The Glass Assembly",
+        "kind": "faction",
+        "facts": [
+          "[d0] Glasshome's governing assembly. It meets in the open, because the city has no interior walls, and it holds the border against the Blaze with lenses."
+        ],
+        "links": [
+          "glasshome",
+          "the-lensward",
+          "the-second-reading"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-grovehome-moot": {
+        "id": "power-grovehome-moot",
+        "label": "The Grovehome Moot",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Rootkin's slow council at Grovehome. It keeps the Quickwood open to trade, and it has never decided anything in a hurry."
+        ],
+        "links": [
+          "grovehome",
+          "the-heartroot",
+          "the-greenward",
+          "the-quickwood-eaves"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-scaffold-court": {
+        "id": "power-scaffold-court",
+        "label": "The Court of the Unfinished Plan",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Making's governing contest. Each season the best plan wins, and whoever drew it governs until someone draws a better one."
+        ],
+        "links": [
+          "the-forge-eternal",
+          "the-half-cathedral",
+          "greenforge"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-pressureholt-schedule": {
+        "id": "power-pressureholt-schedule",
+        "label": "The Schedule of Pressureholt",
+        "kind": "faction",
+        "facts": [
+          "[d0] Pressureholt's government: a written specification for everything the city does, kept by the Chief of Schedule. It is warm, precise, and never late."
+        ],
+        "links": [
+          "pressureholt",
+          "the-gearlands-verge",
+          "the-great-engine",
+          "the-service-ways"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-cairnhold-wardens": {
+        "id": "power-cairnhold-wardens",
+        "label": "The Wardens of Cairnhold",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Ashwardens' council at Cairnhold. It tends the dying and buries anyone, friend or enemy, and it holds the edge of the grey country."
+        ],
+        "links": [
+          "cairnhold",
+          "the-quiet-ground",
+          "the-hollowing",
+          "cairn-and-scour"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-the-scour": {
+        "id": "power-the-scour",
+        "label": "The Masters of the Scour",
+        "kind": "faction",
+        "facts": [
+          "[d0] The council that governs the Scour, a city where ending a thing well is a craft. They will end anything that should end, and they ask first."
+        ],
+        "links": [
+          "the-scour",
+          "the-clearing-ground",
+          "the-worn-yard"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-the-scouring": {
+        "id": "power-the-scouring",
+        "label": "The Scouring",
+        "kind": "faction",
+        "facts": [
+          "[d0] The unmakers of the pure pole, who end things for the joy of it and have stopped asking whether they should."
+        ],
+        "links": [
+          "the-scouring",
+          "the-scour"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-grand-lattice": {
+        "id": "power-grand-lattice",
+        "label": "The Grand Lattice",
+        "kind": "faction",
+        "facts": [
+          "[d0] The government of the Lattice Cities: a specification that plans every hour of every life, kept by the Still Lattice. It is perfect, and it is closing."
+        ],
+        "links": [
+          "the-grand-lattice",
+          "tier-seven",
+          "the-unplanned-room"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-hollow-court": {
+        "id": "power-hollow-court",
+        "label": "The Hollow Court",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Abyssal court at the Bargain Gate that grants what you ask for, on exactly fair terms. Everyone who takes a crown without being recognized comes here."
+        ],
+        "links": [
+          "the-bargain-gate",
+          "the-appetite-halls",
+          "the-maw"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-seraphic-orders": {
+        "id": "power-seraphic-orders",
+        "label": "The Seraphic Orders",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Seraphs' orders on the Ascent. Their mercy is real and costs them dearly, and they will tell you, with complete certainty, who the enemy is."
+        ],
+        "links": [
+          "choirheight",
+          "the-mercy-house",
+          "the-unfallen",
+          "stair-hollow"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-deepwood-moot": {
+        "id": "power-deepwood-moot",
+        "label": "The Deepwood Standing Moot",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Ents' council in the true Deepwood, which has been arguing for a century whether to seal the wood. The side that wants it sealed is winning."
+        ],
+        "links": [
+          "dw-the-moot",
+          "dw-the-thinedge",
+          "dw-the-burnscar",
+          "ent-deepwood"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-keepers-of-the-slow-hour": {
+        "id": "power-keepers-of-the-slow-hour",
+        "label": "The Keepers of the Slow Hour",
+        "kind": "faction",
+        "facts": [
+          "[d0] The council of the Hourkeepers' city. They tend duration, keep the record of what has not happened yet, and guard the Forward Archive against the Hour-Hoarder, who would spend everyone's hours on one."
+        ],
+        "links": [
+          "the-slow-hour",
+          "the-forward-archive",
+          "the-kept-shrine",
+          "the-drawn-hour"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-wayhouse-compact": {
+        "id": "power-wayhouse-compact",
+        "label": "The Wayhouse Compact",
+        "kind": "faction",
+        "facts": [
+          "[d0] The loose agreement of the Horizon-Walkers that keeps the far roads crossable. It meets at the Wayhouse only because people insisted on a place to find it, and it is led, lightly, by the Farwalker."
+        ],
+        "links": [
+          "the-wayhouse",
+          "the-long-span",
+          "the-measured-engine"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-bedrock-assize": {
+        "id": "power-bedrock-assize",
+        "label": "The Bedrock Assize",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Masons' court at Bedrock. It weighs everything, judges by the weight, and has never been shown wrong. The Cornerstone sits at its head."
+        ],
+        "links": [
+          "bedrock",
+          "the-weighing-yard",
+          "the-leaden-deep"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-halls-of-wellspring": {
+        "id": "power-halls-of-wellspring",
+        "label": "The Halls of Wellspring",
+        "kind": "faction",
+        "facts": [
+          "[d0] The council of Wellspring's public halls, where the Threnodists feel everything together. Kind, loud and exhausting, and set against the Raw, their pure pole, who would make the world feel everything at once."
+        ],
+        "links": [
+          "wellspring",
+          "the-grief-house"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-court-of-the-turned-coat": {
+        "id": "power-court-of-the-turned-coat",
+        "label": "The Court of the Turned Coat",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Veilwrights' court at the Hall of Mirrors, ruled by Illeth, Queen of the Turned Coat. Lavish, hard and scrupulously honest about the fact that it lies."
+        ],
+        "links": [
+          "the-hall-of-mirrors",
+          "the-kindly-court"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-stillhold-calm": {
+        "id": "power-stillhold-calm",
+        "label": "The Calm of the Stillhold",
+        "kind": "faction",
+        "facts": [
+          "[d0] The walled city of absolute peace: no weapons, no raised voices, no violence in living memory. It is kept by unarmed wardens and a few who are not gentle at all, and by an elder who guards whatever the peace is built on."
+        ],
+        "links": [
+          "the-stillhold",
+          "the-held-yard"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-the-ones-called": {
+        "id": "power-the-ones-called",
+        "label": "The Ones Called",
+        "kind": "faction",
+        "facts": [
+          "[d0] The God-Named: people who wear the names of gods and carry an authority that is entirely real and entirely unverifiable. They hold court at Stair Hollow, beneath the Ascent, under the One Called Zeus. They are the Seraphs' more human, more fallible kin, with much the same power."
+        ],
+        "links": [
+          "stair-hollow",
+          "the-wayhouse"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-table-of-kept-terms": {
+        "id": "power-table-of-kept-terms",
+        "label": "The Table of Kept Terms",
+        "kind": "faction",
+        "facts": [
+          "[d0] The Bargainers: brokers who name every term aloud and keep it exactly. Their table is at Lowmarket, the honest end of the Descent's trade; their house at the Crossing is in the Hub Yard; and the One Called Loki keeps another in the Wayhouse's back room."
+        ],
+        "links": [
+          "the-low-market",
+          "the-crossing-gate-yard",
+          "the-wayhouse"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-anvilhall": {
+        "id": "power-anvilhall",
+        "label": "The Thanehold of the Anvilhall",
+        "kind": "faction",
+        "facts": [
+          "[d0] The greatest dwarven hold: a mountain hollowed into forge-halls above Greyhearth's cairn country. The Thane sells steel to everyone and lets almost no one in."
+        ],
+        "links": [
+          "anvilhall",
+          "greyhearth"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-long-delve": {
+        "id": "power-long-delve",
+        "label": "The Wardens of Longdelve",
+        "kind": "faction",
+        "facts": [
+          "[d0] A dwarven hold in the Kept Reach range that has been driving one tunnel west for nine hundred years, and keeps the calendar everyone else checks against."
+        ],
+        "links": [
+          "long-delve",
+          "the-drawn-hour"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-greyspire": {
+        "id": "power-greyspire",
+        "label": "Greyspire Hold",
+        "kind": "faction",
+        "facts": [
+          "[d0] The westernmost dwarven hold, on a grey spire above the southern forest's canopy, trading and arguing across the tree-line with the Silverbough's elves."
+        ],
+        "links": [
+          "greyspire",
+          "greenmarch"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-deepmark": {
+        "id": "power-deepmark",
+        "label": "The Kingdom of Deepmark",
+        "kind": "faction",
+        "facts": [
+          "[d0] An underground dwarven kingdom in the deep stone beneath the Given Land, ruled by a king who trusts only what has never been above ground."
+        ],
+        "links": [
+          "deepmark",
+          "bedrock"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-undermere": {
+        "id": "power-undermere",
+        "label": "The Undermere Crown",
+        "kind": "faction",
+        "facts": [
+          "[d0] A dwarven kingdom around an underground lake in the caverns beside the Descent, trading with the Abyssal Choir and keeping its doors locked from both sides."
+        ],
+        "links": [
+          "undermere",
+          "the-bargain-gate"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-evenwood": {
+        "id": "power-evenwood",
+        "label": "The Court of the Evenwood",
+        "kind": "faction",
+        "facts": [
+          "[d0] An elven forest territory where the great western forest meets the Deepwood. The elves and the ents are the two oldest things in it."
+        ],
+        "links": [
+          "evenwood",
+          "ent-deepwood"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-silverbough": {
+        "id": "power-silverbough",
+        "label": "The Court of the Silverbough",
+        "kind": "faction",
+        "facts": [
+          "[d0] Elven halls built into the high canopy of the southern forest. You can walk a day beneath it and not know it is there."
+        ],
+        "links": [
+          "silverbough",
+          "the-greenward"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-highmere": {
+        "id": "power-highmere",
+        "label": "The Highmere Conclave",
+        "kind": "faction",
+        "facts": [
+          "[d0] An elven sky city drifting above the high ground at the Pattern Reach's edge. The Figurists say it is held up by an idea."
+        ],
+        "links": [
+          "highmere",
+          "the-figure-works"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-windspire": {
+        "id": "power-windspire",
+        "label": "The Windspire Anchorage",
+        "kind": "faction",
+        "facts": [
+          "[d0] An elven sky city anchored to the eastern peaks by chains a mile long. Its people come down to trade and to fight at the Crossing."
+        ],
+        "links": [
+          "windspire",
+          "the-middle-way"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-coral-court": {
+        "id": "power-coral-court",
+        "label": "The Coral Court",
+        "kind": "faction",
+        "facts": [
+          "[d0] A merfolk court in the reefs of the Inner Sea. Its envoys come ashore at Thinwater on the full tide; the Mavens keep a pool in the Crossing for them."
+        ],
+        "links": [
+          "coral-court",
+          "thinwater"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-saltmarch": {
+        "id": "power-saltmarch",
+        "label": "The Saltmarch Netguild",
+        "kind": "faction",
+        "facts": [
+          "[d0] A stilt-town over the shallows of the western sea: salt-pans, net-lofts, boats for streets. It sells to anyone."
+        ],
+        "links": [
+          "the-saltmarch",
+          "the-figure-works"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-greywater-kin": {
+        "id": "power-greywater-kin",
+        "label": "The Greywater Kin",
+        "kind": "faction",
+        "facts": [
+          "[d0] The selkies of Greysound, a grey sea off the Palelands. They come ashore at the Ashwardens' cairns to sing for the drowned."
+        ],
+        "links": [
+          "greywater-deep",
+          "the-hollowing"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-tidewrought": {
+        "id": "power-tidewrought",
+        "label": "The Tidewrought Compact",
+        "kind": "faction",
+        "facts": [
+          "[d0] A city of hulls lashed together on the open ocean, never in the same place twice. It elects its captain every season."
+        ],
+        "links": [
+          "tidewrought",
+          "the-told-ground"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-drowned-crown": {
+        "id": "power-drowned-crown",
+        "label": "The Drowned Crown",
+        "kind": "faction",
+        "facts": [
+          "[d0] A kingdom that went under the ocean and did not stop being a kingdom. Its claims go to the Mavens, who have never known what to do with them."
+        ],
+        "links": [
+          "drowned-crown",
+          "the-scouring"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-leviathan-road": {
+        "id": "power-leviathan-road",
+        "label": "The Riders of the Leviathan Road",
+        "kind": "faction",
+        "facts": [
+          "[d0] The riders who follow the great leviathans across the world ocean, living on the backs of beasts the size of towns."
+        ],
+        "links": [
+          "leviathan-road",
+          "the-blaze"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "power-hanging-weather": {
+        "id": "power-hanging-weather",
+        "label": "The Capwardens of the Hanging Weather",
+        "kind": "faction",
+        "facts": [
+          "[d0] The descendants of the harvest crews, who live in a vault with its own weather and keep the caps on the old bores."
+        ],
+        "links": [
+          "the-hanging-weather",
+          "the-first-bore"
+        ],
+        "aliases": [],
+        "createdDay": 0,
+        "reference": true
+      },
+      "marrow": {
+        "id": "marrow",
+        "label": "Marrow",
+        "kind": "person",
+        "facts": [
+          "[d1] Companion — an Ashwarden-touched carrion bird that attends endings, including yours"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "marrow",
+        "updatedDay": 1
+      }
+    }
+  },
+  "powerState": {
+    "power_gralloch_crown": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "tribute",
+      "lastVerbDay": 1
+    },
+    "power_undercount": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "smuggle",
+      "lastVerbDay": 1
+    },
+    "power_echo_bridge": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "toll",
+      "lastVerbDay": 1
+    },
+    "power_ender_host": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "expand",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "expand"
+    },
+    "power_radiant_plateau": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "expand",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "expand"
+    },
+    "power_harmonic_heights": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "expand",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "expand"
+    },
+    "power_millbrook_council": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_glass_assembly": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "quest"
+    },
+    "power_grovehome_moot": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 0,
+      "winHow": null,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0
+    },
+    "power_scaffold_court": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
+      "lastVerb": "crusade",
+      "lastVerbDay": 1
+    },
+    "power_pressureholt_schedule": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "tax",
+      "lastVerbDay": 1
+    },
+    "power_cairnhold_wardens": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "tax",
+      "lastVerbDay": 1
+    },
+    "power_the_scour": {
+      "known": {
+        "how": "home",
+        "day": 0
+      },
+      "lastVerb": "crusade",
+      "lastVerbDay": 1
+    },
+    "power_the_scouring": {
+      "known": {
+        "how": "home",
+        "day": 0
+      },
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 0,
+      "winHow": null
+    },
+    "power_grand_lattice": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "tax",
+      "lastVerbDay": 1
+    },
+    "power_hollow_court": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "expand",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "expand"
+    },
+    "power_seraphic_orders": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_deepwood_moot": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "feud",
+      "lastVerbDay": 1,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1
+    },
+    "power_keepers_of_the_slow_hour": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "quest"
+    },
+    "power_wayhouse_compact": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_bedrock_assize": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_halls_of_wellspring": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "quest"
+    },
+    "power_court_of_the_turned_coat": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "expand",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "expand"
+    },
+    "power_stillhold_calm": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "inform",
+      "lastVerbDay": 1
+    },
+    "power_the_ones_called": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_table_of_kept_terms": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "inform",
+      "lastVerbDay": 1
+    },
+    "power_anvilhall": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "tax",
+      "lastVerbDay": 1
+    },
+    "power_long_delve": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "inform",
+      "lastVerbDay": 1
+    },
+    "power_greyspire": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "patrol",
+      "lastVerbDay": 1
+    },
+    "power_deepmark": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_undermere": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "smuggle",
+      "lastVerbDay": 1
+    },
+    "power_evenwood": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "patrol",
+      "lastVerbDay": 1
+    },
+    "power_silverbough": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_highmere": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "inform",
+      "lastVerbDay": 1
+    },
+    "power_windspire": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "patrol",
+      "lastVerbDay": 1
+    },
+    "power_coral_court": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_saltmarch": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "smuggle",
+      "lastVerbDay": 1
+    },
+    "power_greywater_kin": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_tidewrought": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_drowned_crown": {
+      "known": {
+        "how": "home",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_leviathan_road": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_hanging_weather": {
+      "known": {
+        "how": "renown",
+        "day": 0
+      },
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_switchback_tollmen": {
+      "lastVerb": "raid",
+      "lastVerbDay": 1
+    },
+    "power_edge_riders": {
+      "lastVerb": "raid",
+      "lastVerbDay": 1
+    },
+    "power_keelmouth_slip": {
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 0,
+      "winHow": null,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0
+    },
+    "power_firstsight_barony": {
+      "lastVerb": "feud",
+      "lastVerbDay": 1,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1
+    },
+    "power_blaze_unshadowed": {
+      "lastVerb": "expand",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "expand"
+    },
+    "power_flesh_temple": {
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_vacated_custody": {
+      "lastVerb": "levy",
+      "lastVerbDay": 1
+    },
+    "power_the_ceaseless": {
+      "lastVerb": "feud",
+      "lastVerbDay": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 22
+      },
+      "shrankDay": 1
+    },
+    "power_long_choir": {
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "quest"
+    },
+    "power_harvest_hand": {
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_harborward": {
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "quest"
+    },
+    "power_hand_of_the_open_figure": {
+      "lastVerb": "patrol",
+      "lastVerbDay": 1
+    },
+    "power_the_bloodless_hold": {
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    },
+    "power_keepers_of_the_told_ground": {
+      "lastVerb": "quest",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "quest"
+    },
+    "power_council_of_mavens": {
+      "lastVerb": "protect",
+      "lastVerbDay": 1
+    },
+    "power_sunfold": {
+      "lastVerb": "recruit",
+      "lastVerbDay": 1,
+      "wins": 1,
+      "winHow": "recruit"
+    }
+  },
+  "tendencies": {
+    "cerebral": 13,
+    "social": 20
+  },
+  "aptitudes": [
+    "silver_tongue",
+    "scholar",
+    "orator"
+  ],
+  "actionCount": 0,
+  "grantsVersion": 1,
+  "precursorAccess": [],
+  "livingCurrentAccess": [],
+  "wildCurrentAccess": [],
+  "braidDiscount": 0,
+  "grantedAptitudes": [
+    "scholar",
+    "orator"
+  ],
+  "aptitudeEarnCount": {
+    "scholar": 1,
+    "orator": 1
+  },
+  "peopleDisposition": {
+    "unmaker": 4,
+    "ashwarden": 2,
+    "verist": 1,
+    "wright": -1
+  },
+  "standingLedger": [
+    {
+      "at": 1,
+      "kind": "seed",
+      "entries": [
+        {
+          "people": "unmaker",
+          "delta": 4,
+          "why": "born to this people"
+        },
+        {
+          "people": "ashwarden",
+          "delta": 2,
+          "why": "kin to this people"
+        },
+        {
+          "people": "verist",
+          "delta": 1,
+          "why": "a hand in this people's craft"
+        },
+        {
+          "people": "wright",
+          "delta": -1,
+          "why": "the far side of the circle from your own"
+        }
+      ],
+      "text": "Your birth and training are known: unmaker +4, ashwarden +2, verist +1, wright -1."
+    }
+  ],
+  "nativeGrantsVersion": 1,
+  "reconcileVersion": 97,
+  "purse": {
+    "crystal": 0,
+    "coin": 0,
+    "paper": 0,
+    "marks": 0,
+    "scrip": {
+      "the_unmade": 13.33
+    }
+  },
+  "gallery": [
+    {
+      "kind": "portrait",
+      "prompt": "Halvard Ness",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20man%20in%20his%20late%20forties%2C%20close-cropped%20grey%20beard%2C%20deep-set%20dark%20eyes%20that%20don't%20blink%20much.%20An%20old%20burn%20scar%20across%20the%20back%20of%20his%20left%20hand.%20Heavy%20charcoal%20wool%20coat%2C%20a%20lawspeaker's%20iron%20seal%20on%20a%20c%2C%20full-body%20character%20portrait%2C%20named%20Halvard%20Ness%2C%20of%20the%20unmaker%2C%20lawspeaker%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Someone%20in%20the%20Valley%20asked%20him%20to%20end%20something%20that%20should%20have%20ended%20years%20ago.%20He%20said%20he%20would%20think%20about%20it.%20He%20h%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=69659&nologo=true",
+      "caption": "Halvard Ness — unmaker",
+      "worldDay": 165,
+      "at": "2026-12-12T17:13:53.291Z"
+    }
+  ],
+  "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20man%20in%20his%20late%20forties%2C%20close-cropped%20grey%20beard%2C%20deep-set%20dark%20eyes%20that%20don't%20blink%20much.%20An%20old%20burn%20scar%20across%20the%20back%20of%20his%20left%20hand.%20Heavy%20charcoal%20wool%20coat%2C%20a%20lawspeaker's%20iron%20seal%20on%20a%20c%2C%20full-body%20character%20portrait%2C%20named%20Halvard%20Ness%2C%20of%20the%20unmaker%2C%20lawspeaker%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20Someone%20in%20the%20Valley%20asked%20him%20to%20end%20something%20that%20should%20have%20ended%20years%20ago.%20He%20said%20he%20would%20think%20about%20it.%20He%20h%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=69659&nologo=true",
+  "personalArc": {
+    "id": "the-stay-at-ness-siding",
+    "name": "The Stay at Ness Siding",
+    "arcId": "halvard-ness_personal_arc",
+    "boundToCharacter": "Halvard Ness",
+    "boundToPlayer": "player-io17dr",
+    "region": "valley",
+    "tier": "personal",
+    "premise": "Halvard Ness sealed a stay during the unmaking, a single grant that let one thing keep going a little longer than it should have, and the seal on it is his own. Now someone in the Valley has asked him to end it. He has been thinking about it for a month. The request leads back to his first job, the relay yard at Ness Siding, and to the younger man who decided some things were worth sparing.",
+    "stakes": "To stand in front of the people who trusted his word and say that he got it wrong, and then either break his own seal or let it stand. Either way the lawspeaker who closed feuds with a spoken word has to decide whether an ending he can't bear to speak is his to speak at all.",
+    "legendNpc": {
+      "name": "Halvard Ness, the younger seal-keeper",
+      "role": "the unmaker who learned that an ending goes better when someone says it out loud, and who later gave the stay that now a"
+    },
+    "legend": "halvard-ness-the-younger-seal-keeper",
+    "stages": [
+      {
+        "id": "s1",
+        "objective": "The request reaches you at the edge of the Scour, where the old dismantling left its ground bare. Someone from the Valley has been waiting for you there, and they will not say the name of the thing until you have heard the whole of it.",
+        "anchors": [
+          {
+            "kind": "location",
+            "id": "the_scour",
+            "name": "The Scour"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "objective": "Go back through the records of your own seal. The stay is written in your hand, with your name pressed beside it, and the reasons you gave then no longer read as wisdom. Ask the Verist what the seal actually holds before you decide whether it binds you now.",
+        "anchors": [
+          {
+            "kind": "item",
+            "id": "Traveler's Pack",
+            "name": "Traveler's Pack"
+          },
+          {
+            "kind": "people",
+            "id": "verist",
+            "name": "verist"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "objective": "Stand before the witnesses and speak the ending aloud, or refuse to speak it and carry the stay yourself. The Valley will remember which you chose, and so will the unmakers who once stood in the road beside you at Ness Siding.",
+        "anchors": [
+          {
+            "kind": "people",
+            "id": "unmaker",
+            "name": "unmaker"
+          },
+          {
+            "kind": "people",
+            "id": "ashwarden",
+            "name": "ashwarden"
+          }
+        ]
+      }
+    ],
+    "routes": {
+      "reach": "Keep the stay. Argue for the thing that was allowed to continue, bring the Valley's witnesses around to your reasons, and take the older seal-keeper's place in holding it up. The people who asked will feel betrayed, and the stay will go on being your burden.",
+      "release": "Break your own seal. Speak the ending in the road at the Scour as you once spoke the relay yard's ending, and let the Valley see a lawspeaker admit a grant was wrong. The unmakers will honor it, and the ashwardens will stop waiting for you to come back.",
+      "bind": "Neither keep the stay nor break it outright. Hold the seal open, speak the terms of a slow ending in front of witnesses, and let the thing end at the pace its people can bear. It costs you the clean verdict you are known for, and the Valley will argue about you for years."
+    },
+    "outcomes": [
+      {
+        "id": "reach",
+        "name": "Reach",
+        "effects": [
+          {
+            "type": "disposition",
+            "people": "ashwarden",
+            "delta": 2
+          },
+          {
+            "type": "disposition",
+            "people": "unmaker",
+            "delta": -2
+          },
+          {
+            "type": "xp",
+            "amount": 40
+          }
+        ]
+      },
+      {
+        "id": "release",
+        "name": "Release",
+        "effects": [
+          {
+            "type": "disposition",
+            "people": "unmaker",
+            "delta": 3
+          },
+          {
+            "type": "disposition",
+            "people": "ashwarden",
+            "delta": -2
+          },
+          {
+            "type": "xp",
+            "amount": 60
+          }
+        ]
+      },
+      {
+        "id": "bind",
+        "name": "Bind",
+        "effects": [
+          {
+            "type": "disposition",
+            "people": "verist",
+            "delta": 2
+          },
+          {
+            "type": "disposition",
+            "people": "wright",
+            "delta": 1
+          },
+          {
+            "type": "xp",
+            "amount": 50
+          }
+        ]
+      }
+    ],
+    "structured": true,
+    "source": "personal",
+    "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
+  },
+  "updatedAt": 1797095665721,
+  "rev": 5,
+  "generated": {
+    "schemaVersion": 1,
+    "npc": {},
+    "location": {},
+    "arc": {},
+    "creature": {},
+    "item": {}
+  },
+  "_lastProjectDay": 1,
+  "holdings": [],
+  "featureOffers": [],
+  "jobs": {
+    "board": [],
+    "out": [],
+    "back": []
+  },
+  "reckonings": {},
+  "worldMapStore": {
+    "schemaVersion": 1,
+    "regionId": "valley",
+    "keys": {}
+  },
+  "tradeSettled": {},
+  "tradeRefunded": {},
+  "damagesClosed": {},
+  "invitationsSeen": {},
+  "company": [],
+  "_pinsInitialized": true,
+  "regionsKnown": {
+    "the_unmade": 1
+  },
+  "localLayouts": {
+    "the_scour": {
+      "radiusMetres": 220,
+      "extent": [
+        {
+          "id": "the_scour:built",
+          "name": null,
+          "kind": "built",
+          "bearing": 0,
+          "fromMetres": 0,
+          "radiusMetres": 44,
+          "generated": true
+        },
+        {
+          "id": "the_scour:rock0",
+          "name": null,
+          "kind": "rock",
+          "bearing": -74.5,
+          "fromMetres": 159,
+          "radiusMetres": 97,
+          "generated": true
+        }
+      ],
+      "sites": [],
+      "generated": true,
+      "_measured": {
+        "uphillBearing": null,
+        "relief": null,
+        "riverBearing": null,
+        "riverDistanceDeg": null,
+        "roadsOut": [
+          {
+            "to": "the_clearing_ground",
+            "bearing": -46,
+            "mi": null
+          },
+          {
+            "to": "the_scouring",
+            "bearing": -17,
+            "mi": null
+          },
+          {
+            "to": "the_axis_gate",
+            "bearing": -180,
+            "mi": null
+          },
+          {
+            "to": "the_worn_yard",
+            "bearing": -180,
+            "mi": null
+          },
+          {
+            "to": "cairn_and_scour",
+            "bearing": 31,
+            "mi": null
+          },
+          {
+            "to": "the_spent_yard",
+            "bearing": -107,
+            "mi": null
+          },
+          {
+            "to": "the_scour_gate_yard",
+            "bearing": -180,
+            "mi": null
+          }
+        ]
+      },
+      "kind": "waygate",
+      "placeId": "the_scour"
+    }
+  },
+  "opLossPending": false,
+  "_applyFailures": null,
+  "sessions": [
+    {
+      "id": "sess-1",
+      "startedAt": "2026-12-12T17:14:25.712Z",
+      "lastAt": "2026-12-12T17:14:25.712Z",
+      "startDay": 165,
+      "endDay": 165,
+      "beats": 1
+    }
+  ],
+  "filmsUnlocked": {
+    "film_arcs_and_powers": 165,
+    "film_breaking_building": 165,
+    "film_life_death": 165
+  },
+  "establishedFacts": [],
+  "_debtReceipts": [],
+  "_bandNotes": null,
+  "_pendingArrival": null,
+  "_opEmitted": {
+    "sceneSummary": 1,
+    "choices": 1,
+    "characterDeltas": 1,
+    "scene": 1,
+    "npcUpdates": 1,
+    "timeOps": 1,
+    "sceneEnded": 1
+  },
+  "_opTurns": 1,
+  "_opCountingSince": "2026-12-12T17:14:25.722Z"
+}

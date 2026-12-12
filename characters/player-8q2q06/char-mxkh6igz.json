@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 1,
-  "xp": 10,
+  "xp": 12,
   "attributes": {
     "physical": 2,
     "mental": 4,
@@ -55,12 +55,15 @@
       "native": true
     }
   ],
-  "alignment": {},
+  "alignment": {
+    "falsehood_truth": 0.03,
+    "emotional_logical": -0.010000000000000002
+  },
   "attunement": 1,
   "maxHealth": 25,
   "health": 25,
   "maxEnergy": 100,
-  "energy": 83,
+  "energy": 71,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -129,43 +132,44 @@
         "player": "Check your own hands and sleeve for blue ink, graphite, or paper dust",
         "summary": "Vell checked her hands and sleeve and found fresh paper dust on her right cuff in a band matching the notebook's gutter, which neither proves nor clears her.",
         "narration": "You hold your right hand up to the grey window and turn it slowly. The blue is where it always is: a dried crescent on the side of the middle finger, a fainter smudge at the base of the thumb. That is yesterday's, worn in by a day of writing. The left hand carries nothing but the new grey of Quill's graphite, ground into the creases of the palm from your failed pass over the facing leaf.\n\nThe sleeve is the odd part. You pinch the cuff of your right arm and turn it to the light, and along the inner edge, where the forearm rests on the table, there is a thin pale grit. It is the fine white dust of cut paper, the kind a blade leaves when it goes through a page in one pull. It sits only on the cuff, in a band no wider than the notebook's gutter. You brush a fingertip through it and it lifts clean. It has not been rubbed in or slept on. The sleeve touched this table and this notebook some time after yesterday's washing, and after the cutting, or during it.\n\nQuill leans over the stool to look and goes quiet for once, her pencil stub stopped halfway to her lip. 'Oh,' she says, very small. 'That's not — that doesn't prove you did it. It could be from just laying your arm on the open book this morning. Dust settles.' She does not sound sure, and she does not sound like she is trying to be kind. She sounds like someone choosing her words carefully and hoping you'll let her."
+      },
+      {
+        "player": "I hold up my cuff so Quill can see the dust, and ask her plainly: \"Did you see anyone near the table or the notebook before I woke? Did you?\" While she answers I use Verity and listen for whether anything she says is false.",
+        "summary": "Vell showed Quill the paper dust on her cuff and asked whether she'd seen anyone near the notebook; Verity read only a tangle of fear and a possible lie, and the pressing cost her some of Quill's trust.",
+        "narration": "You hold the cuff up into the grey light, the pale band plain along the inner edge, and put the question to her flat: did you see anyone near the table or the notebook before I woke? Did you? You aim Verity at the answer the way you'd aim it at a column of figures, listening for the wrong note.\n\nQuill answers before you finish, and that is the first trouble. 'No, nobody, I was by the door the whole time, the whole time since before it was light, I'd have said, I would have said at once.' Four versions of the same sentence, each a little rounder than the last. Verity gives you nothing clean. You hear the shape of a lie in it and then the shape of plain fear, and from this side of the table the two sound the same. You can't tell whether she is covering for someone or only dreading that you will think she is.\n\nYou press a breath too hard. Her mouth tightens, and the pencil stub that had been still in her fingers begins to tap the stool. 'You're asking me like I'm a ledger you've found a slip in,' she says, quieter. 'I came here because you let me ask my questions. I don't know what I'd do with being asked back.' The room is no clearer than it was. The cuff dust is still unexplained, the shutter still loose, and between you and the only other person here there is now a cold place that wasn't there a minute ago."
       }
     ],
     "lastTurn": {
-      "narration": "You hold your right hand up to the grey window and turn it slowly. The blue is where it always is: a dried crescent on the side of the middle finger, a fainter smudge at the base of the thumb. That is yesterday's, worn in by a day of writing. The left hand carries nothing but the new grey of Quill's graphite, ground into the creases of the palm from your failed pass over the facing leaf.\n\nThe sleeve is the odd part. You pinch the cuff of your right arm and turn it to the light, and along the inner edge, where the forearm rests on the table, there is a thin pale grit. It is the fine white dust of cut paper, the kind a blade leaves when it goes through a page in one pull. It sits only on the cuff, in a band no wider than the notebook's gutter. You brush a fingertip through it and it lifts clean. It has not been rubbed in or slept on. The sleeve touched this table and this notebook some time after yesterday's washing, and after the cutting, or during it.\n\nQuill leans over the stool to look and goes quiet for once, her pencil stub stopped halfway to her lip. 'Oh,' she says, very small. 'That's not — that doesn't prove you did it. It could be from just laying your arm on the open book this morning. Dust settles.' She does not sound sure, and she does not sound like she is trying to be kind. She sounds like someone choosing her words carefully and hoping you'll let her.",
-      "sceneSummary": "Vell checked her hands and sleeve and found fresh paper dust on her right cuff in a band matching the notebook's gutter, which neither proves nor clears her.",
+      "narration": "You hold the cuff up into the grey light, the pale band plain along the inner edge, and put the question to her flat: did you see anyone near the table or the notebook before I woke? Did you? You aim Verity at the answer the way you'd aim it at a column of figures, listening for the wrong note.\n\nQuill answers before you finish, and that is the first trouble. 'No, nobody, I was by the door the whole time, the whole time since before it was light, I'd have said, I would have said at once.' Four versions of the same sentence, each a little rounder than the last. Verity gives you nothing clean. You hear the shape of a lie in it and then the shape of plain fear, and from this side of the table the two sound the same. You can't tell whether she is covering for someone or only dreading that you will think she is.\n\nYou press a breath too hard. Her mouth tightens, and the pencil stub that had been still in her fingers begins to tap the stool. 'You're asking me like I'm a ledger you've found a slip in,' she says, quieter. 'I came here because you let me ask my questions. I don't know what I'd do with being asked back.' The room is no clearer than it was. The cuff dust is still unexplained, the shutter still loose, and between you and the only other person here there is now a cold place that wasn't there a minute ago.",
+      "sceneSummary": "Vell showed Quill the paper dust on her cuff and asked whether she'd seen anyone near the notebook; Verity read only a tangle of fear and a possible lie, and the pressing cost her some of Quill's trust.",
       "choices": [
         {
-          "label": "Ask Quill, plainly, whether she saw anyone near the table or the notebook before you woke",
+          "label": "Apologise plainly, say you asked like a clerk, and tell Quill what you actually fear",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "comfort",
+            "negotiate",
             "careful"
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Turn back through the blue notebooks on the shelf for any earlier entry that mentions a page, a cut, or a 'y'",
+          "label": "Use Plain Seeing on the window shutter and the sill for what was added or staged",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
+            "scout",
             "study",
-            "scout"
+            "careful"
           ],
           "abilityId": "the_plain_seeing",
           "energyCost": 4,
@@ -174,31 +178,50 @@
           "emergenceId": null
         },
         {
-          "label": "Take the notebook down to the lane and ask who in the registry would know your hand well enough to copy it",
+          "label": "Go down to the lane and ask who was awake before dawn near this stair",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
+            "persuade",
             "travel",
-            "persuade"
+            "scout"
           ],
           "abilityId": null,
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
+        },
+        {
+          "label": "Say nothing, sit, and read the last three days of your own notebook for what you were afraid of",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "plan",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "energy": -6
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Fresh paper dust on Vell's right cuff, in a band the width of the notebook's gutter: her sleeve touched the table after yesterday's washing, which neither proves nor clears her."
+          "note": "Pressed Quill about anyone near the table; Verity could not separate fear from falsehood in her answer, and the questioning strained their footing."
         }
       ],
       "scene": {
@@ -206,7 +229,7 @@
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "perched on the spare stool by the door, pencil stub stilled, cautiously offering that dust settles and the cuff proves nothing"
+            "state": "perched on the spare stool by the door, tapping her pencil stub against it, stung and wary after being questioned"
           }
         ],
         "objects": [
@@ -224,21 +247,21 @@
           "Who cut the page, and why they copied her hand but pulled the blade upward",
           "What the cut page's last line said, ending in a 'y'",
           "Whether the shutter was the way in, or whether it was only ever loose",
-          "Whether the paper dust on her cuff came from this morning or from the cutting itself"
-        ]
+          "Whether the paper dust on her cuff came from this morning or from the cutting itself",
+          "Whether Quill's fear is guilt or only fear, and whether Vell has hurt her by asking"
+        ],
+        "npcsPresent_note": "Quill's cooperation is intact but her trust is bruised"
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "quill",
-          "note": "Saw the paper dust on Vell's cuff and carefully offered that it proves nothing, without sounding certain.",
-          "learned": []
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Fine white paper dust sits on the inner edge of Vell's right cuff in a band the width of her notebook's gutter; it lifts clean and was not rubbed in, so her sleeve touched the table after yesterday's washing."
+          "note": "Vell questioned her sharply about anyone near the notebook; Quill answered in rounded, repeated denials and then said she did not want to be asked back like a ledger with a slip in it.",
+          "learned": [
+            "Quill answers pressure by repeating herself in rounder and rounder sentences",
+            "Quill was by the door since before light and says she saw no one"
+          ],
+          "relationshipDelta": -1
         }
       ],
       "codexUpdates": [
@@ -246,22 +269,14 @@
           "topic": "the-missing-page",
           "label": "The Missing Page",
           "kind": "lore",
-          "fact": "Fresh paper dust sits on Vell's right cuff in a band matching the notebook's gutter; it is loose, not ground in, so her sleeve touched the table after yesterday's washing. It neither proves nor clears her.",
+          "fact": "Verity heard fear and possible falsehood in Quill's denial of seeing anyone near the notebook, and could not separate them; the question strained Quill's trust.",
           "links": [
             "the-unblinking-stone"
           ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "Paper dust from the cut lay on the inner edge of Vell's right cuff, matching the notebook's gutter.",
-          "flag": {}
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quick check of hands and sleeve"
-      },
+      "factUpdates": [],
+      "placeUpdates": [],
       "sceneEnded": false
     },
     "sceneState": {
@@ -269,7 +284,7 @@
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "perched on the spare stool by the door, pencil stub stilled, cautiously offering that dust settles and the cuff proves n"
+          "state": "perched on the spare stool by the door, tapping her pencil stub against it, stung and wary after being questioned"
         }
       ],
       "objects": [
@@ -287,10 +302,11 @@
         "Who cut the page, and why they copied her hand but pulled the blade upward",
         "What the cut page's last line said, ending in a 'y'",
         "Whether the shutter was the way in, or whether it was only ever loose",
-        "Whether the paper dust on her cuff came from this morning or from the cutting itself"
+        "Whether the paper dust on her cuff came from this morning or from the cutting itself",
+        "Whether Quill's fear is guilt or only fear, and whether Vell has hurt her by asking"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -300,7 +316,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null
   },
   "companions": [
@@ -323,7 +339,8 @@
         "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain.",
         "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'.",
         "The door was barred from inside with no marks, but one shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill holds no trace, so the window is neither proven nor cleared as the way in.",
-        "Fresh paper dust on Vell's right cuff, in a band the width of the notebook's gutter: her sleeve touched the table after yesterday's washing, which neither proves nor clears her."
+        "Fresh paper dust on Vell's right cuff, in a band the width of the notebook's gutter: her sleeve touched the table after yesterday's washing, which neither proves nor clears her.",
+        "Pressed Quill about anyone near the table; Verity could not separate fear from falsehood in her answer, and the questioning strained their footing."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -1463,7 +1480,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 6,
+    "turnsSinceOffer": 7,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2189,7 +2206,8 @@
           "[d1] Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read.",
           "[d1] The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'.",
           "[d1] The door was barred from inside with no marks, but a shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill held no trace, so the window is neither proven nor cleared as the way in.",
-          "[d1] Fresh paper dust sits on Vell's right cuff in a band matching the notebook's gutter; it is loose, not ground in, so her sleeve touched the table after yesterday's washing. It neither proves nor clears her."
+          "[d1] Fresh paper dust sits on Vell's right cuff in a band matching the notebook's gutter; it is loose, not ground in, so her sleeve touched the table after yesterday's washing. It neither proves nor clears her.",
+          "[d1] Verity heard fear and possible falsehood in Quill's denial of seeing anyone near the notebook, and could not separate them; the question strained Quill's trust."
         ],
         "links": [
           "the-unblinking-stone"
@@ -2724,18 +2742,19 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.625426953124999,
-    "patient": 12.65163046875,
-    "craft": 0.9268593749999999,
-    "generous": 0.9268593749999999,
-    "cautious": 2.925625,
-    "strategic": 0.975
+    "cerebral": 16.259791279296874,
+    "patient": 12.335339707031249,
+    "craft": 0.9036878906249999,
+    "generous": 0.9036878906249999,
+    "cautious": 2.852484375,
+    "strategic": 0.9506249999999999,
+    "social": 1
   },
   "aptitudes": [
     "scholar",
     "long_game"
   ],
-  "actionCount": 4,
+  "actionCount": 5,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2949,14 +2968,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797090867939,
-  "rev": 37,
+  "updatedAt": 1797090970892,
+  "rev": 38,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 6
+    "the_stark_reach": 7
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3094,10 +3113,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T15:31:00.724Z",
+      "lastAt": "2026-12-12T15:56:10.886Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 6
+      "beats": 7
     }
   ],
   "filmsUnlocked": {
@@ -3134,39 +3153,41 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 4,
-    "choices": 4,
-    "questUpdates": 4,
-    "scene": 4,
+    "sceneSummary": 5,
+    "choices": 5,
+    "questUpdates": 5,
+    "scene": 5,
     "factUpdates": 4,
-    "codexUpdates": 4,
+    "codexUpdates": 5,
     "placeUpdates": 4,
-    "sceneEnded": 4,
+    "sceneEnded": 5,
     "generateRequest": 1,
-    "characterDeltas": 2,
-    "npcUpdates": 3,
+    "characterDeltas": 3,
+    "npcUpdates": 4,
     "timeOps": 3
   },
-  "_opTurns": 4,
+  "_opTurns": 5,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 0.5
+    "quill": 0.75
   },
   "bondLogFrom": 0,
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "the_plain_seeing": 1
+      "the_plain_seeing": 1,
+      "verity": 1
     },
     "coActivations": {
       "true_ground+verity": 0
     },
     "aspirations": [],
     "lastUsed": {
-      "the_plain_seeing": 165
+      "the_plain_seeing": 165,
+      "verity": 165
     }
   },
   "teachers": {},
@@ -3188,6 +3209,14 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 1
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 4
     }
   ],
   "skillUses": {
@@ -3195,7 +3224,10 @@
     "study": 3,
     "help": 1,
     "careful": 3,
-    "scout": 1
+    "scout": 1,
+    "investigate": 1,
+    "analyze": 1,
+    "persuade": 1
   },
   "purse": {
     "crystal": 0,

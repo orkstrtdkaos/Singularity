@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 5,
-  "xp": 432,
+  "xp": 437,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -65,7 +65,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4498862936443492,
+    "falsehood_truth": 0.4373919789621317,
     "emotional_logical": -0.029130482844624397,
     "concrete_abstract": -0.004538722536259756,
     "chaos_order": 0.11766956249999999,
@@ -76,7 +76,7 @@
   "maxHealth": 45,
   "health": 45,
   "maxEnergy": 144,
-  "energy": 139,
+  "energy": 136,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -183,18 +183,23 @@
         "player": "Ask the clerk's name, plainly, and let Verity listen to the answer",
         "summary": "Vell asked the unseen clerk's name under Verity and was answered; the clerk gave it truthfully, as Sennet Pennock, registry clerk.",
         "narration": "You set the pen down and turn your face to the clerk without lifting your hand from the table. Verity comes up quietly under the question, the way it does when it has only to listen. 'Now the name,' you say. 'Not what you did. Who you are.'"
+      },
+      {
+        "player": "Answer the clerk's earlier request: promise to tell Pennock when she next wakes with a gap",
+        "summary": "Vell promised Sennet Pennock, under a Standing Word, to tell them in person on any morning she wakes with an unaccounted gap.",
+        "narration": "You turn your hand over on the table, palm up, and keep your eyes on the clerk. \"When I wake with a gap I cannot account for, I will tell you. Not the next day, and not by leaving it for you to find. I will say it to you plainly, in person, that morning.\" The Standing Word settles the way it does in a small room: no weight, only the thing now being on the record. You mean it narrow, and it holds narrow. It binds you to the telling and to nothing else."
       }
     ],
     "lastTurn": {
-      "narration": "You set the pen down and turn your face to the clerk without lifting your hand from the table. Verity comes up quietly under the question, the way it does when it has only to listen. 'Now the name,' you say. 'Not what you did. Who you are.'",
-      "sceneSummary": "Vell asked the unseen clerk's name under Verity and was answered; the clerk gave it truthfully, as Sennet Pennock, registry clerk.",
+      "narration": "You turn your hand over on the table, palm up, and keep your eyes on the clerk. \"When I wake with a gap I cannot account for, I will tell you. Not the next day, and not by leaving it for you to find. I will say it to you plainly, in person, that morning.\" The Standing Word settles the way it does in a small room: no weight, only the thing now being on the record. You mean it narrow, and it holds narrow. It binds you to the telling and to nothing else.",
+      "sceneSummary": "Vell promised Sennet Pennock, under a Standing Word, to tell them in person on any morning she wakes with an unaccounted gap.",
       "choices": [
         {
-          "label": "Ask what Sennet Pennock wanted with her, and why a clerk would mark her places at all",
+          "label": "Ask Pennock why a registry clerk has been marking your places at all",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.4
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -210,15 +215,15 @@
           "emergenceId": null
         },
         {
-          "label": "Turn to Quill and ask what she recognised in the cut page and has not said",
+          "label": "Turn to Quill and ask what she recognised in the cut page",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "careful"
+            "comfort",
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -228,39 +233,37 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Pennock plainly whether the stop in the page was hers or yours",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Check whether the pay-book's redirecting line and the scented leaf are Pennock's hand",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
           },
-          "difficulty": "hard",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "study"
+            "study",
+            "careful"
           ],
-          "abilityId": "unbearable_word",
-          "spend": "standard",
+          "abilityId": "the_plain_seeing",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Answer the clerk's earlier request: promise to tell Pennock when she next wakes with a gap",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
+          "label": "Tell Pennock the room is theirs until morning and write up the day in both books",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
-            "careful"
+            "careful",
+            "craft"
           ],
-          "abilityId": "standing_word",
+          "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": true,
@@ -270,14 +273,15 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 3
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
-      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-cut-page",
-          "note": "The unseen clerk gave a name under Verity: Sennet Pennock, registry clerk. The reason behind the marking is still unasked."
+          "note": "Vell bound herself under a Standing Word to tell Sennet Pennock in person whenever she wakes with an unaccounted gap, in exchange for the marking ending. The reason for the marking is still unasked."
         }
       ],
       "scene": {
@@ -285,16 +289,16 @@
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "standing close at Vell's shoulder, having read the copy along with her, watching the clerk"
+            "state": "standing close at Vell's shoulder, watching the clerk"
           },
           {
             "name": "Sennet Pennock",
-            "state": "standing at the table's edge in the lamplight, hand held still, having just given a name"
+            "state": "standing at the table's edge in the lamplight, hand held still, having heard the promise"
           }
         ],
         "objects": [
           "the registry pay-book on the table",
-          "the new blue notebook holding the copied page, shelved with the old leaf in its gutter",
+          "the new blue notebook holding the copied page, shelved with the old leaf",
           "the shelf of blue notebooks",
           "the shutter, closed slightly off its old line, eye-screw turned back in",
           "the lit lamp",
@@ -302,7 +306,6 @@
         ],
         "threads": [
           "Why a registry clerk has been marking Vell's places.",
-          "The clerk has asked to be told when Vell wakes with a gap, and has not been answered.",
           "Quill has recognised something in the cut page and has not said it.",
           "Whether the stop in the page was Vell's own or the clerk's."
         ]
@@ -312,46 +315,22 @@
           "op": "update",
           "npcId": "the-unseen-clerk",
           "here": true,
-          "revealName": "Sennet Pennock",
-          "note": "Gave their name under Verity when Vell asked plainly for who they are.",
-          "learned": [
-            "Is called Sennet Pennock, a clerk of the registry."
-          ],
+          "note": "Heard Vell promise, under a Standing Word, to tell them in person whenever she wakes with a gap she cannot account for.",
           "relationshipDelta": 1
-        },
-        {
-          "op": "update",
-          "npcId": "companion-quill",
-          "here": true,
-          "note": "Stood at Vell's shoulder while the clerk named themselves."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The unseen clerk gave their name to Vell under Verity, and it held true: Sennet Pennock, a clerk of the registry.",
-          "subjectId": "the-unseen-clerk",
-          "by": "Sennet Pennock",
-          "to": "Vell",
+          "text": "Vell promised Sennet Pennock under a Standing Word that on any morning she wakes with an unaccounted gap she will tell them in person that morning.",
+          "by": "Vell",
+          "to": "Sennet Pennock",
           "at": "Vell's copyist's room"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-unseen-clerk",
-          "label": "The Unseen Clerk",
-          "kind": "person",
-          "entityId": "the-unseen-clerk",
-          "fact": "Named under Verity as Sennet Pennock, a registry clerk; the name held true.",
-          "links": [
-            "the-missing-page",
-            "verity"
-          ]
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a brief exchange in the dark and lamplight"
+        "why": "a brief exchange across the table"
       },
       "sceneEnded": false
     },
@@ -360,16 +339,16 @@
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "standing close at Vell's shoulder, having read the copy along with her, watching the clerk"
+          "state": "standing close at Vell's shoulder, watching the clerk"
         },
         {
           "name": "Sennet Pennock",
-          "state": "standing at the table's edge in the lamplight, hand held still, having just given a name"
+          "state": "standing at the table's edge in the lamplight, hand held still, having heard the promise"
         }
       ],
       "objects": [
         "the registry pay-book on the table",
-        "the new blue notebook holding the copied page, shelved with the old leaf in its ",
+        "the new blue notebook holding the copied page, shelved with the old leaf",
         "the shelf of blue notebooks",
         "the shutter, closed slightly off its old line, eye-screw turned back in",
         "the lit lamp",
@@ -377,12 +356,11 @@
       ],
       "threads": [
         "Why a registry clerk has been marking Vell's places.",
-        "The clerk has asked to be told when Vell wakes with a gap, and has not been answered.",
         "Quill has recognised something in the cut page and has not said it.",
         "Whether the stop in the page was Vell's own or the clerk's."
       ]
     },
-    "beats": 9,
+    "beats": 10,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -394,7 +372,7 @@
     "day": 3,
     "hour": 1,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -548,14 +526,14 @@
       "stageIndex": 0,
       "completedStages": [],
       "progress": [
-        "Vell's sealed challenge is intact in the pay-book, but the unseen clerk has already been to the book and written a new line redirecting her to where the leaf was cut.",
         "Vell took the redirected pay-book and her sealed challenge and returned to her own room, where the first cut was made; the door is barred but the shutter and the air have changed.",
         "Vell challenged the unseen clerk in the dark of her own room and the clerk answered, standing among her shelves.",
         "Under Verity, the unseen clerk named Vell's own decision the morning the place was marked: she resolved to stop finishing the sentence, and the clerk cut the leaf cleanly.",
         "The unseen clerk surrendered the cut page, folded, onto the table in Vell's room. It lies unread.",
         "Vell opened the cut page and read it with Plain Seeing: it is in her own hand, unaltered, and breaks off mid-line at a tick before the unwritten word.",
         "Vell copied the cut page into a new blue notebook, kept the stop as an empty bracket, and under a Standing Word ended the unseen clerk's marking of her places; she now keeps two books, one for days and one for unaccounted sleeps.",
-        "The unseen clerk gave a name under Verity: Sennet Pennock, registry clerk. The reason behind the marking is still unasked."
+        "The unseen clerk gave a name under Verity: Sennet Pennock, registry clerk. The reason behind the marking is still unasked.",
+        "Vell bound herself under a Standing Word to tell Sennet Pennock in person whenever she wakes with an unaccounted gap, in exchange for the marking ending. The reason for the marking is still unasked."
       ],
       "aliases": [
         "The Missing Page"
@@ -765,7 +743,7 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d3] Answered Vell's challenge from among the notebook shelves in her room.",
         "[d3] Answered Vell's demand under Verity: told her she had decided to stop finishing the sentence, and that they marked the place so the cut would be clean.",
@@ -773,7 +751,8 @@
         "[d3] stood silent at the table's edge while Vell opened and read the surrendered leaf",
         "[d3] Accepted Vell's Standing Word that they mark her places no more, and asked to be told when she wakes with a gap she cannot account for.",
         "[d3] Their name is revealed: Sennet Pennock (was known as \"The Unseen Clerk\")",
-        "[d3] Gave their name under Verity when Vell asked plainly for who they are."
+        "[d3] Gave their name under Verity when Vell asked plainly for who they are.",
+        "[d3] Heard Vell promise, under a Standing Word, to tell them in person whenever she wakes with a gap she cannot account for."
       ],
       "knownFacts": [
         "Marked the place of the cut at Vell's own stated decision to stop finishing",
@@ -795,7 +774,7 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "met": 6,
+      "met": 7,
       "aliases": [
         "The Unseen Clerk"
       ],
@@ -2094,7 +2073,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 55,
+    "turnsSinceOffer": 56,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3583,16 +3562,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 34.1336072859362,
-    "patient": 3.947833432772836,
-    "craft": 0.2892185665035044,
-    "generous": 1.4483247160242827,
-    "cautious": 18.625884591556087,
-    "strategic": 10.74849461700114,
-    "social": 15.376280155637083,
-    "risky": 4.780551582800738,
-    "carousing": 0.37254609219269774,
-    "ruthless": 1.7712355085707052
+    "cerebral": 33.28026710378779,
+    "patient": 3.849137596953515,
+    "craft": 0.2819881023409168,
+    "generous": 1.4121165981236756,
+    "cautious": 19.160237476767183,
+    "strategic": 10.479782251576111,
+    "social": 15.991873151746155,
+    "risky": 4.66103779323072,
+    "carousing": 0.3632324398878803,
+    "ruthless": 1.7269546208564375
   },
   "aptitudes": [
     "strategist",
@@ -3602,7 +3581,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 50,
+  "actionCount": 51,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3820,14 +3799,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797105129637,
-  "rev": 118,
+  "updatedAt": 1797105173746,
+  "rev": 119,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 55
+    "the_stark_reach": 56
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3984,10 +3963,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T19:52:09.536Z",
+      "lastAt": "2026-12-12T19:52:53.622Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 55
+      "beats": 56
     }
   ],
   "filmsUnlocked": {
@@ -4258,30 +4237,39 @@
       "by": "Sennet Pennock",
       "to": "Vell",
       "at": "Vell's copyist's room"
+    },
+    {
+      "id": "f43",
+      "text": "Vell promised Sennet Pennock under a Standing Word that on any morning she wakes with an unaccounted gap she will tell them in person that morning.",
+      "day": 3,
+      "subjectId": null,
+      "by": "Vell",
+      "to": "Sennet Pennock",
+      "at": "Vell's copyist's room"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 47,
-    "choices": 46,
-    "questUpdates": 45,
-    "scene": 46,
-    "factUpdates": 34,
+    "sceneSummary": 48,
+    "choices": 47,
+    "questUpdates": 46,
+    "scene": 47,
+    "factUpdates": 35,
     "codexUpdates": 41,
     "placeUpdates": 27,
-    "sceneEnded": 46,
+    "sceneEnded": 47,
     "generateRequest": 1,
-    "characterDeltas": 37,
-    "npcUpdates": 41,
-    "timeOps": 41,
+    "characterDeltas": 38,
+    "npcUpdates": 42,
+    "timeOps": 42,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
     "moveTo": 1
   },
-  "_opTurns": 47,
+  "_opTurns": 48,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -4301,7 +4289,7 @@
       "held_truth": 3,
       "scholars_margin": 5,
       "unbearable_word": 1,
-      "standing_word": 5
+      "standing_word": 6
     },
     "coActivations": {
       "true_ground+verity": 0,
@@ -4536,7 +4524,7 @@
     "craft": 1,
     "study": 24,
     "help": 2,
-    "careful": 32,
+    "careful": 33,
     "scout": 8,
     "investigate": 21,
     "analyze": 10,
@@ -4551,7 +4539,8 @@
     "give": 1,
     "comfort": 1,
     "threaten": 2,
-    "finesse": 1
+    "finesse": 1,
+    "negotiate": 1
   },
   "purse": {
     "crystal": 0,
@@ -4641,5 +4630,5 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 9
+  "_sincePair": 10
 }

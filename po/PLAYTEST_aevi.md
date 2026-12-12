@@ -34,6 +34,36 @@ No turns. Live play saved Vell and Halvard at 12:42–12:43, eight minutes befor
 | U1 too many buttons | **Still true:** 94 buttons on Vell's play screen (dev tools add about 12). Repeated names: Quill ×7, ✦ ×9, ✎ ×5, ⇊ ×4, ＋ ×4, ⚙ ×3. | Script. |
 | F13, F16, F26, F27 | Not re-checked: they need a turn. | — |
 
+### First looks: the Codex and Play-style (from "Not yet touched")
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Play screen → Codex & Library | Opened the section, pressed "50 topics discovered — open Codex" | "Codex — what Vell Saumblau knows": a search box, then PEOPLE (Dren Marr, 10 facts; Quill, 4; Lyle Haskett; Hollin Varrow; Aske Verrin), then places, lore and factions, each with dated facts and link chips | ~1.6 s | **As a player:** this is the case file I'd keep by hand, written well and in order. Quill's three facts are the whole mystery in three lines. **But I landed halfway down the page** (F64), among factions Vell knows only "by reputation". |
+| 2 | Codex | Read the entries | Marr is "**also: The Missing Page**" (F65). A link chip reads "**the-unblinking-stone**" (F66). Every fact starts "[d2]", "[d1]" or "[d0]" (F67) | — | The people are right and the facts are right; the labels around them are machine-made. |
+| 3 | Play screen → Play-style | Opened it, tapped Scholar | Five chips: Silver Tongue, Scholar, Sage, Stalwart, Long Game. Two are ringed. A tap opens a popover: "scholar · from where you came from — it does not fade · lineage. Study and investigation compound into insight. mental bonus +5" | under 1 s | **Good:** these are real buttons, so phones can open them (unlike U2's hover-only chips), and the first lines are well written. **But** the numbers are engine words (F68). |
+
+### Interface review: the play screen, the Codex and Play-style (Impeccable lens)
+
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent; the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of 2.28.7 with Vell's save loaded, measuring contrast, targets, fonts, labels, landmarks and sideways overflow at 1264 and 390 px.) **Not checked:** 768 px this run, a real screen reader, touch gestures, performance, theming tokens, anything after a turn.
+
+**Mode:** Operate (the play screen); Read (the Codex).
+
+| Screen | Contrast below AA | Targets under 24 px | Unlabeled | Font sizes | Overflow at 390 |
+|---|---|---|---|---|---|
+| Play (Vell) | 24 (worst 1.26:1, "neutral") | 55 of 111 | 1 → **0 on the branch** | 10 (9.5–24) | none |
+| Codex | **52**, nearly all the "N facts" and "by reputation" meta at 4.20:1, 12 px; "· also:" at 3.78:1 | 46 of 106 (the link chips are 18–20 px tall) | 1 → **0 on the branch** | 7 (10–21) | none; 7,194 px tall at 390 |
+
+**Cognitive load, Codex:** fails single focus (it opens mid-page), chunking (50 topics in one scroll, no collapse by kind) and progressive disclosure (every fact of every topic is open at once). Grouping and hierarchy pass: the kind headings and the topic cards read clearly. **3 of 8: moderate.**
+
+**What works:** the Codex's prose is the best summary of Vell's case anywhere in the game, better than the quest log. The Play-style popover is the right pattern for U2's chips: a real button that opens text on tap.
+
+- **F64 [P2] The Codex opens halfway down.** Play screen → "open Codex" (`app.js` 29313, `renderCodexScreen` 26115) keeps the play screen's scroll: at 1264 px the page was at 1004 px before and 1073 px after, so the title, the search box and PEOPLE are above the fold and the player sees "The Gralloch Crown · by reputation". A note in `app.js` (~25093, §238) limits the page to one self-scroll, so this is a design call, not a one-line fix. *Fix:* a screen that opens fresh starts at its top; only a re-render of the same screen keeps scroll. (`/impeccable layout`) → **P31**.
+- **F65 [P2] The Codex says a person is also called a quest.** "Dren Marr · also: The Missing Page". In Vell's save, `codex.topics["dren-marr"].aliases` is `["The Missing Page"]`. Probably a codex update whose `entityId` resolved to Marr while its label was the quest's (`engine/codex.js`: resolve step 1, then `recordAlias`). An alias that names another topic should not be recorded. (engine) → **P32**.
+- **F66 [P3] A place shows as a slug.** The link chip under Marr reads "the-unblinking-stone": the topic's `label` is stored as its id (`codex.topics["the-unblinking-stone"].label`). *Fix:* write the place's name when the topic is made; on display, fall back to the place's own name when a label equals its id. (`/impeccable clarify`) → **P32**.
+- **F67 [P3] "[d2]" in front of every fact.** Engine shorthand for the day; "[d0]" on world-reputation facts reads as nothing. The play screen says "Day 2". *Fix:* "Day 2", or a quiet date only on facts from today. Same family as F16. (`/impeccable clarify`)
+- **F68 [P3] Play-style speaks engine.** The popovers end "mental bonus +5", "sense tier bonus +1", "defense bonus +5, **planned action bonus −2**" (a penalty labelled bonus), "sustained action bonus +6, burst penalty −4". The ring on Scholar and Long Game means "lineage", and nothing outside the popover says so; Scholar and Sage ("Deeper scholar") are both held, and whether they stack isn't said. *Fix:* plain words ("+5 when you study or investigate", "−2 when you act on a plan"), a one-line key under the chips, and "Sage replaces Scholar" or "stacks with". (`/impeccable clarify`)
+- **F2, wider:** the Codex has the most sub-AA text of any screen measured (52), all from the same 4.20:1 meta grey.
+
 ## Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 on main · regression and review from the repo and a local copy (1264, 768, 390 px)
 
 No turns: Vell and Halvard were saved by live play at 11:42, so this run took no turns, changed no saves and didn't open Erik's Chrome. I checked from code on origin, and from a copy of the site served inside my own workspace, where nothing can reach the family's saves (no key; the live site sits behind Cloudflare Access).

@@ -12,6 +12,22 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — in progress, started 2026-12-12 11:48 CST (17:48 UTC).** Scheduled run, review and regression only: Vell and Halvard were saved by live play at 11:42, so no turns and no save changes this run.
 
+## Session 6 (in progress), regression from the repo and a local copy · v2.28.7 on main
+
+No turns: Vell and Halvard were saved by live play at 11:42, so this run took no turns, changed no saves and didn't open Erik's Chrome. I checked from code on origin, and from a copy of the site served inside my own workspace, where nothing can reach the family's saves (no key; the live site sits behind Cloudflare Access).
+
+### Regression (the open findings a player can see, not re-checked in the last three runs)
+
+| Finding | Now (2.28.7) | How I know |
+|---|---|---|
+| F7 raw markdown in the Library | **Still open on main, and the cause found.** `docs/EXESA.md` was balanced on 10-06 (`ef506612b`); the next day "SNG-670/671/674 squashed for rebase" (`7d63778ec`) carried the old file back, so 36 paragraphs show `**` again. `---` was never drawn as a rule. A second page, `power_systems.md`, has had 10 unpaired paragraphs since the SNG-538 pass on 09-12. | Local render, 1264 and 390 px; paragraph count per file; `git log` per file. **Fixed on the branch** (EXESA restored, `---` → rule, a smoke guard); power_systems → **P28**. |
+| F11 stale "(Pollinations, free)" in Settings | Still open on main. | `app.js` Settings. **Fixed on the branch.** |
+| F38 "of the the" in origin labels | Still open on main: 20 of 23 non-valley `homeRegion` ids start with `the_`. | Code, plus the Quick start page rendered locally. **Fixed on the branch**; the rendered list now reads "The Rootkin — of the quickwood" and "The Unmakers — of the unmade". |
+| F6 two buttons called Act | Still open. | `app.js` `#mode-act` and `#freeform-go`. |
+| F9 map hard to find | Still open: the only Open Map button is inside the "Map & Rest" section, which starts closed. | `app.js` sidebar. |
+| F12 / P8 browser dialogs | Still open: 14 `prompt(` and 23 `confirm(` calls in `app.js`; "+ New player" is still one. | Code count, and the local page raised the prompt. |
+| F2, F3, F5, F13, F16 | Not re-checked: they need the play screen with a character loaded, which this run didn't open. | — |
+
 **Session 5 — stopped, started 2026-12-12 10:49 CST (16:49 UTC); the run ended at 10:50 on the account's usage limit.** Scheduled run, review only: Session 4's live play saved Vell at 10:45, so no turns and no save changes this run.
 
 ---

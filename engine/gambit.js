@@ -74,6 +74,7 @@ export function assessGambit(actions, { character, location, rules, aptitudeMods
   let weakIndex = null;
   if (assessed.length && assessed[0].sense.tier >= 2) {
     weakIndex = assessed.reduce((min, a, i) => a.chance < assessed[min].chance ? i : min, 0);
+    if (assessed.length > 1 && assessed.every(a => a.chance === assessed[0].chance)) weakIndex = null;   // CCODE-749 (U17): two steps at the same odds have no weakest
   }
   return { steps: assessed, weakIndex };
 }

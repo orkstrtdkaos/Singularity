@@ -84,11 +84,25 @@ export function recommendSkills(character, learnable = [], opts = {}) {
       : isPrimaryNative ? `your ${prettyTrad(trad)} by-right basic`
       : suitsStyle ? "suits how you play"
       : "a craft within your reach";
-    return { abilityId: ab.id, name: ab.name || ab.id, families: fams, why, score, cost: effectiveCost ? effectiveCost(ab) : (ab.energyCost ?? null) };
+    const gaps = fams.filter(f => missing.has(f)).map(f => ({ family: f, verb: (ab.functions || []).find(v => familyOfVerb(v, fnIndex) === f) || null }));
+    return { abilityId: ab.id, name: ab.name || ab.id, families: fams, why, score, cost: effectiveCost ? effectiveCost(ab) : (ab.energyCost ?? null), gaps, ripe: isRipe };
   }).filter(s => s.score > 0);
 
   scored.sort((a, b) => b.score - a.score || (a.cost ?? 99) - (b.cost ?? 99));
-  return scored.slice(0, Math.max(0, max));
+  // ⛔ CCODE-749 (Aevi's U6, F31): a kit with three gaps was shown four crafts for the same one, each tagged with the first family on its list. A
+  // gap already answered by a craft above stops counting, so the next pick goes to one still open, and the tag names the function that does it
+  // ("Open fills your MOVE gap") because the chips beside it show functions, never families.
+  const picked = [], answered = new Set(), pool = [...scored];
+  while (pool.length && picked.length < max) {
+    const worth = s => s.score - (s.gaps.length && s.gaps.every(g => answered.has(g.family)) ? 3 : 0);
+    const next = pool.reduce((best, s) => (worth(s) > worth(best) ? s : best), pool[0]);
+    pool.splice(pool.indexOf(next), 1);
+    const gap = next.gaps.find(g => !answered.has(g.family)) || null;
+    if (!next.ripe && next.gaps.length) next.why = gap ? `fills your ${gap.family} gap${gap.verb ? ` (${prettyTrad(gap.verb)})` : ""}` : `another way to ${next.gaps[0].family}`;
+    for (const g of next.gaps) answered.add(g.family);
+    const { gaps, ripe: _r, ...rest } = next; picked.push(rest);
+  }
+  return picked;
 }
 
 function prettyTrad(t) { return String(t || "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()); }

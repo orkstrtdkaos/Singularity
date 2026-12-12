@@ -13,6 +13,21 @@ export function ensureFacts(character) {
   return character;
 }
 
+const words = s => new Set(String(s || "").toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) || []);
+/** ⛔ CCODE-750 (Aevi's F28) — WHICH ONE ENDED. Every fact about a person carries that person's id, and "resolve" retired by id: one settled point
+ *  about Marr would have taken all nine facts about him, pinned ones too. The text says which; with no text, only a subject with a single fact. */
+function factEnded(facts, u) {
+  const mine = u.subjectId ? facts.filter(f => f.subjectId === u.subjectId || f.id === u.subjectId) : [];
+  const text = String(u.text || "").trim().toLowerCase();
+  if (!text) return mine.length === 1 ? mine[0] : facts.find(f => f.id === u.subjectId && f.subjectId !== u.subjectId) || null;
+  const pool = mine.length ? mine : facts;
+  const exact = pool.find(f => f.text.toLowerCase().includes(text.slice(0, 60)));
+  if (exact) return exact;
+  const want = words(text); let best = null, top = 0;
+  for (const f of pool) { const has = words(f.text), n = [...want].filter(w => has.has(w)).length; if (n > top) { best = f; top = n; } }
+  return want.size && top / want.size >= 0.6 ? best : null;
+}
+
 /** Apply GM factUpdates ops. op "add" pins a fact; op "resolve" retires one
  *  (matched by id or fuzzy text). Clamped and deduped. Returns notes. */
 export function applyFactUpdates(character, updates = [], ctx = {}) {
@@ -20,11 +35,9 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
   const notes = [];
   for (const u of (updates || []).slice(0, 5)) {
     if (u.op === "resolve") {
-      const before = character.establishedFacts.length;
-      const key = (u.subjectId || u.text || "").toLowerCase().slice(0, 40);
-      character.establishedFacts = character.establishedFacts.filter(f =>
-        !(f.id === u.subjectId || (key && f.text.toLowerCase().includes(key))));
-      if (character.establishedFacts.length < before) notes.push("fact resolved");
+      const gone = factEnded(character.establishedFacts, u);
+      if (gone) { character.establishedFacts = character.establishedFacts.filter(f => f !== gone); notes.push("fact resolved"); }
+      else notes.push("nothing resolved: it did not say which fact ended");
       continue;
     }
     // default: add
@@ -36,7 +49,10 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
       id: u.subjectId ? String(u.subjectId).slice(0, 40) : "f" + (character.establishedFacts.length + 1),
       text,
       day: ctx.day ?? null,
-      subjectId: u.subjectId ? String(u.subjectId).slice(0, 40) : null
+      subjectId: u.subjectId ? String(u.subjectId).slice(0, 40) : null,
+      // ⛔ CCODE-750 (F28, F46): WHO DID IT, TO WHAT, AND WHERE. "The grey on Vell's palm" lost whose hand made it within a day, and a stub that lives on
+      // Marr's counter turned up in Vell's room. The place is the engine's own when the GM leaves it out.
+      ...Object.fromEntries([["by", u.by], ["to", u.to], ["at", u.at || ctx.placeName]].filter(([, v]) => v && typeof v === "string" && v.trim()).map(([k, v]) => [k, smartClamp(v.trim(), 80)]))
     });
     notes.push(`established: ${text}`);
   }
@@ -73,7 +89,7 @@ export function factsForGM(character, budget = CAP) {
   const room = Math.max(0, budget - pinned.length);
   const shown = [...pinned, ...rest.slice(-room)];
   const hidden = facts.length - shown.length;
-  const line = f => `- ${f.text}${f.day != null ? ` (day ${f.day})` : ""}`;
+  const line = f => { const how = [f.by && `done by ${f.by}`, f.to && `to ${f.to}`, f.at && `at ${f.at}`].filter(Boolean).join(", "); return `- ${f.text}${how ? ` [${how}]` : ""}${f.day != null ? ` (day ${f.day})` : ""}`; };
   return shown.map(line).join("\n") + (hidden > 0
     ? `\n- (…and ${hidden} more you established earlier — still true; ask if it matters)` : "");
 }

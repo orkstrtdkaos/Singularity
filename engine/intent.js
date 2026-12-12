@@ -234,6 +234,35 @@ export function guessedDestination(text, locations = {}, hereId = null) {
   return local ? local.l.name : null;   // named a place, but not one around here: no departure on a guess
 }
 
+/** ⛔ CCODE-749 (Aevi's F53) — THE HOUSE TWO DOORS DOWN IS NOT A JOURNEY. A door, a house or a yard the world has no record of was asked about as
+ *  "hours on the road", then offered again as somewhere to arrive while the telling already stood on its threshold. A building is somewhere
+ *  WITHIN where you are, unless the player's own words say otherwise. Only ever asked of a place with no record. */
+const A_BUILDING = /\b(?:doors?|doorstep|threshold|house|home|cottage|rooms?|kitchen|yard|garden|stables?|barn|cellar|loft|attic|porch|steps|stairs|shop|stall|workshop|counter|bench|well|fire|hearth|alley|lane|gate)\s*$/i;
+const FAR_WORDS = /\b(?:ride|road|roads|journey|travel|days?|miles|leagues|sail|fly|set out|leave town|another (?:town|village|city)|next (?:town|village|city))\b/i;
+export function isNearStep(ref, words = "") {
+  const r = String(ref || "").trim(), w = String(words || "");
+  if (!r || FAR_WORDS.test(w)) return false;
+  return A_BUILDING.test(r) || /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
+}
+
+/** ⛔ CCODE-749 (Aevi's F41, F48) — THE TELLING WENT SOMEWHERE AND THE HEADER DID NOT. A scene whose setting names a recorded place other than the one
+ *  on the header: the narrator is asked to settle it next beat. Null when the setting also names where they are, or anywhere that holds it. */
+export function placeSlip(setting, hereId, locations = {}) {
+  const hay = String(setting || "").toLowerCase(), here = locations?.[hereId];
+  if (!hay || !here) return null;
+  const part = l => [...placeNamesOf(l), ...String(l?.name || "").toLowerCase().split(/\s+[—–-]\s+/)].map(s => s.replace(/^the\s+/, "").trim()).filter(n => n.length > 4);
+  const near = new Set([hereId, here.parentId, here.parent, here.communityId].filter(Boolean));
+  if (part(here).some(n => wholeWordIn(hay, n))) return null;
+  let best = null, len = 0;
+  for (const [id, l] of Object.entries(locations)) {
+    if (near.has(id) || l?.parentId === hereId || l?.parent === hereId) continue;
+    const whole = String(l?.name || "").toLowerCase().replace(/^the\s+/, "").trim();
+    const hit = Math.max(0, ...part(l).filter(n => wholeWordIn(hay, n)).map(n => n.length));
+    if (hit > len && (wholeWordIn(hay, whole) || part(l).filter(n => n !== whole).every(n => wholeWordIn(hay, n)))) { best = { id, name: l.name }; len = hit; }
+  }
+  return best;
+}
+
 export function departureGateFor(travelIntent, character, locations) {
   if (!travelIntent || (!travelIntent.destId && !travelIntent.ref)) return null; // not a travel intent
   const here = locations?.[character?.currentLocationId];

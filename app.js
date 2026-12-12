@@ -78,7 +78,7 @@ import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regi
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
 import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
-import { companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
+import { applyLadderGrants, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
 import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
@@ -114,7 +114,7 @@ import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDe
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
-import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
+import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, isNearStep, placeSlip, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
@@ -1226,9 +1226,12 @@ async function renderPlayerPick(msg = "") {
   const last = lastPlayerKey();
   const players = new Map();
   for (const p of listPlayers()) players.set(p.playerKey, { playerKey: p.playerKey, displayName: p.displayName, local: true, remoteProfile: null });
+  const seats = [];   // ⛔ CCODE-749 (Aevi's F24): a name keeps the row it was first drawn in; the family's names arrive BELOW, never under a finger
   const draw = (lookingRemote) => {
     const list = [...players.values()].filter(p => !p.hidden)
-      .sort((a, b) => (b.playerKey === last) - (a.playerKey === last) || String(a.displayName).localeCompare(String(b.displayName)));
+      .sort((a, b) => (seats.indexOf(a.playerKey) >>> 0) - (seats.indexOf(b.playerKey) >>> 0)
+        || (b.playerKey === last) - (a.playerKey === last) || String(a.displayName).localeCompare(String(b.displayName)));
+    for (const p of list) if (!seats.includes(p.playerKey)) seats.push(p.playerKey);
     app.innerHTML = `<div class="screen pick-screen">${titleHero()}<div class="wn-shell" id="wn-shell">${whatsNewBannerHtml()}</div>
       <div class="pick-card">
         <h2>Who's playing?</h2>
@@ -5215,7 +5218,7 @@ function domainCircleSVG(idx, { primary = null, secondary = null, tertiary = nul
       return `<g class="gc-node gc-${role}" ${selectable(nd.t) ? `data-dom="${esc(nd.t)}"` : ""}>
         <title>${esc(traditionLabel(nd.t))}${st?.pole ? " — " + esc(st.pole) : ""}${closed.has(nd.t) ? " (CLOSED — the far pole of an axis you chose)" : ""}</title>
         <circle cx="${nd.x}" cy="${nd.y}" r="10"/>
-        <text x="${nd.x}" y="${nd.y - 14}" text-anchor="middle" class="gc-label">${esc(st?.pole || nd.t).slice(0, 10)}</text></g>`; }).join("")}
+        <text x="${nd.x}" y="${nd.y - 14}" text-anchor="${nd.x > cx + R * 0.8 ? "start" : nd.x < cx - R * 0.8 ? "end" : "middle"}" class="gc-label">${esc(st?.pole || nd.t)}</text></g>`; }).join("")}
     <text x="${cx}" y="${cy - 4}" text-anchor="middle" class="gc-center">${esc(centerTop)}</text>
     <text x="${cx}" y="${cy + 14}" text-anchor="middle" class="gc-center-sub">${esc(centerSub)}</text>
   </svg>`;
@@ -9721,6 +9724,8 @@ function renderCreate() {
 
   /** SNG-063 quick-start step 1: NAME → FORM → ORIGIN → BACKGROUND → attributes.
    *  NO abilities here — abilities come AFTER domains (the order fix), filtered by them. */
+  // CCODE-749 (F62): a grey button that says what it is waiting for
+  const nextWhy = left => { const need = [!state.name.trim() && "a name", left > 0 && `${left} more point${left === 1 ? "" : "s"} placed`].filter(Boolean); return need.length ? `Still needed: ${need.join(" and ")}.` : ""; };
   function draw() {
     const spent = Object.values(state.attrs).reduce((a, b) => a + b, 0);
     const left = POOL - spent;
@@ -9760,21 +9765,24 @@ function renderCreate() {
             <span style="text-transform:capitalize">${k}</span>
           </div>`).join("")}</div>
       <button class="btn" id="c-done" ${valid ? "" : "disabled"}>Next: your domains on the great circle</button>
+      <p class="hint" id="c-why" role="status">${nextWhy(left)}</p>
     </div>`);
 
-    document.getElementById("c-name").oninput = e => { state.name = e.target.value; document.getElementById("c-done").disabled = !(state.name.trim() && left === 0); };
+    document.getElementById("c-name").oninput = e => { state.name = e.target.value; document.getElementById("c-done").disabled = !(state.name.trim() && left === 0); document.getElementById("c-why").textContent = nextWhy(left); };
     document.getElementById("c-form").oninput = e => { state.form = e.target.value; };
     document.getElementById("c-sex").onchange = e => { state.sex = e.target.value; };
     document.getElementById("c-origin").onchange = e => { state.origin = e.target.value; state.domains = { primary: null, secondary: null, tertiary: null }; state.startingLocation = defaultStart(state.origin); draw(); };
     const slSel = document.getElementById("c-startloc"); if (slSel) slSel.onchange = e => { state.startingLocation = e.target.value; draw(); };
     document.getElementById("c-bg").onchange = e => { state.background = e.target.value; draw(); };
-    for (const b of app.querySelectorAll("[data-inc]")) b.onclick = () => { const k = b.dataset.inc; if (state.attrs[k] < 4 && left > 0) state.attrs[k]++; draw(); };
-    for (const b of app.querySelectorAll("[data-dec]")) b.onclick = () => { const k = b.dataset.dec; if (state.attrs[k] > 1) state.attrs[k]--; draw(); };
+    // CCODE-749 (F40): points the player moved here are their word on it, and are not asked for again; untouched ones still are (R2)
+    for (const b of app.querySelectorAll("[data-inc]")) b.onclick = () => { const k = b.dataset.inc; if (state.attrs[k] < 4 && left > 0) { state.attrs[k]++; state._attrsPlaced = true; } draw(); };
+    for (const b of app.querySelectorAll("[data-dec]")) b.onclick = () => { const k = b.dataset.dec; if (state.attrs[k] > 1) { state.attrs[k]--; state._attrsPlaced = true; } draw(); };
     document.getElementById("c-done").onclick = () => { state.form = document.getElementById("c-form").value.trim();
       // ⛔ R2 — QUICK START'S ALLOCATION IS NOW A SEED, NOT THE FINAL WORD. The player still passes through
       // the dedicated step and confirms; arriving with points already placed is the whole difference between
       // this path and the other two.
       state.attrsSeeded = true;
+      if (state._attrsPlaced) state.attrsConfirmed = true;
       renderDomainStep(); };
   }
 
@@ -10060,7 +10068,7 @@ function renderCreate() {
       status.textContent = "The valley weaves the land into your words…";
       try {
         // SNG-220 §2a: the player's typed words go IN as the seed; §2b: the weave ENRICHES them, never replaces.
-        const draft = await generateBio({ name: state.name, origin: state.origin, background: state.background, attributes: state.attrs, bio: read() });
+        const draft = await generateBio({ name: state.name, origin: state.origin, background: state.background, attributes: state.attrs, bio: read(), startsAt: CONTENT.locations?.[state.startingLocation || defaultStart(state.origin)]?.name || null });
         if (finished) return;   // ⛑ Begin was pressed while the weave was still out: the form is gone, and a late draft must not redraw it over the first scene
         renderBioStep({ ...read(), ...Object.fromEntries(Object.entries(draft).filter(([, v]) => v)) }, before);
       } catch (err) {
@@ -10167,6 +10175,9 @@ function renderCreate() {
       else if (!/(came|left|here)/i.test(character.bio.story || "")) character.bio.story = ((character.bio.story || "") + " " + character.whyHere).trim();
     }
     ensureSubAttributes(character);
+    // ⛔ CCODE-749 (Aevi's F32): what their first ranks are worth is theirs from the start. A character is born past the reconcile step that pays it,
+    // so it waited for the first raise and came all at once: Reason said +8 and gave 24, and Wits gave eight health.
+    if (applyLadderGrants(character, CONTENT.rules.subAttributeLadder).length) { character.health = character.maxHealth; character.energy = character.maxEnergy; }
     ensureCodex(character);
     // ⛔ CCODE-483 (ERIK) — WHAT THEY HAVE ALREADY HEARD OF. "Your codex will list the powers of the region
     // you start in or are from, as well as some of the bigger powers in the world." A crown is a name you
@@ -10628,6 +10639,8 @@ async function startScene(prompt = "(Scene opening — set the scene where the c
   sceneArtCount = 0;           // SNG-035: fresh moment-art budget each scene
   sceneEncounterFired = false; // SNG-075: one narrative encounter per scene, reset here
   quietTurns = 0; pressureStreak = 0; // SNG-080: a fresh scene starts the idle count over
+  // ⛔ CCODE-749 (F41): "Begin in The Scour", and the first telling opened in rooms the weave had written for him in another town
+  if (!(character.chronicle || []).length && !sceneTurns.length) { const at = CONTENT.locations?.[character.currentLocationId]?.name; if (at) prompt += ` (THIS IS THEIR FIRST SCENE, and it happens IN ${at}: the place they chose to begin. If their story has them living elsewhere, they have come to ${at} today, and the scene shows why.)`; }
   if (news.length) prompt += ` (Since the character last played, the world moved: ${news.map(n => n.text).join(" / ")} — let the scene reflect what applies here.)`;
   renderPlay(null, { thinking: "The valley takes shape…", newsFlash: news, aside });
   const result = await runGM({ resolution: null, playerInput: prompt });
@@ -10888,7 +10901,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   // env.ephemera so a registry row can never double-fire them.
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -11904,6 +11917,7 @@ function applyTurn(turn, resolution, playerWords = null) {
   }
   // people & places remember (typed ops, clamped)
   const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc,   // CCODE-385: a change to a person is stamped with the world's day
+    placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     npcs: CONTENT.npcs || {},   // ⛔ CCODE-421: a person met or revealed under an authored person's name is that person — one id
     // R49: what counts as a story that already exists — the quests this character holds and the arcs the world has
@@ -12880,7 +12894,14 @@ function applyTurn(turn, resolution, playerWords = null) {
     // Cairnhold (where he already stood) instead of falling through resolve→routeGmMoveTo's hub branch.
     // (parentId is always a real location — places.js sets it to the location or a resolveLocationId id.)
     const subParent = findSubPlaceParent(character, moveRef);
-    const subParentId = subParent && CONTENT.locations[subParent.parentId] ? subParent.parentId : null;
+    // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
+    const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
+      && isNearStep(moveRef, `${resolution?.action?.label || ""} ${resolution?.action?.exactWords || ""}`);
+    if (doorstep) {
+      applyPlaceUpdates(character, character.currentLocationId, [{ subPlace: { name: moveRef, visited: true } }], { day: readClock(character.clock).day, resolveLocationId, locations: CONTENT.locations });
+      const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
+    }
+    const subParentId = doorstep ? character.currentLocationId : subParent && CONTENT.locations[subParent.parentId] ? subParent.parentId : null;
     // CCODE-10: a transit FROM A WAYGATE is routed by the gate network, not by name-matching. Without
     // this, "you step through the waygate" minted a place called "Waygate" and "you arrive at the
     // Center" minted one called "Center" — the GM-offer half of SNG-148's REACHABLE link was never
@@ -13016,6 +13037,9 @@ function applyTurn(turn, resolution, playerWords = null) {
     // ✅ §176 (Erik 2026-09-12: "Huginn and Maren are both in the scene when they're the same, and the runner and Corvin are as well"):
     // a person present under two names is present once — the record's name keeps the seat, the other folds in, and it is said.
     const col = collapseScenePresence(sceneState, character.npcRegistry || {});
+    // CCODE-749 (F48): the setting and the header name two places — asked about next beat, and only then
+    const slip = placeSlip(sceneState.setting, character.currentLocationId, CONTENT.locations);
+    if (slip) character._placeSlip = slip; else delete character._placeSlip;
     if (col.collapsed.length) {
       sceneState = col.scene;
       character._correctionAside = [character._correctionAside, `One person, one seat: ${col.collapsed.map(x => `${x.dropped} is ${x.kept}`).join("; ")}.`].filter(Boolean).join(" ");
@@ -13241,6 +13265,11 @@ function spendOf(choice = {}) {
 }
 
 /** ⛔ CCODE-746 (Aevi's F20, P24) — WHERE THE ENERGY WENT, by part: each craft, how hard, the world's own pull on it, and anything the scene took. */
+/** ⛔ CCODE-749 (Aevi's U17): "After 'Run it', the beat shows no roll lines at all." Every step, in order, with what it took to get past it. */
+function gambitRollsHtml(r) {
+  return r.gambitRolls.map(s => `<div class="roll-receipt">Step ${s.index + 1}, ${esc(s.label)}: ${s.roll} vs ${s.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...s.breakdown, roll: s.roll, degree: s.degree })}" tabindex="0" role="button" title="Why this number?">${s.chance}</span>` : s.chance} — <span class="${s.degree}">${s.degree.replace("_", " ")}</span>${s.viaFallback ? " · by your fallback" : s.rerolled ? " · on a second try" : s.tried ? " · and you tried again" : ""}</div>`).join("")
+    + (r.energyTaken ? `<div class="roll-energy">Energy −${r.energyTaken}: the whole plan</div>` : "");
+}
 function energyLineHtml(r) {
   if (r?.energyTaken == null) return "";
   const drains = r.energyDrains || [], total = r.energyTaken + drains.reduce((n, d) => n + d.cost, 0);
@@ -13281,7 +13310,7 @@ function craftChanceHere(ab, owned) {
   const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character);
   const aff = affinityFor(action, location);
   const ground = substrateForAction({ abilityId: ab.id }, location);
-  const chance = successChance({ character, action, location, rules, aptitudeMods: mods, equipmentBonus: (equip?.bonus || 0) + (comp?.bonus || 0) + (aff?.bonus || 0), substratePenalty: ground?.chancePenalty || 0 });
+  const chance = successChance({ character, action, location, rules, aptitudeMods: mods, skillBonus: skillBonus(character, action.tags, rules).bonus, equipmentBonus: (equip?.bonus || 0) + (comp?.bonus || 0) + (aff?.bonus || 0), substratePenalty: ground?.chancePenalty || 0 });
   // ⛔ CCODE-414 — AND THE FIVE WAYS IT LANDS, graded exactly as `resolveAction` grades it (`outcomeOdds`), for the bar on every skill.
   const crit = critProfile({ rules, action, character, aptitudeMods: mods });
   const odds = outcomeOdds({ chance, critSuccess: crit.successChance, critFail: crit.failChance, partialBand: rules.d100?.partialBand });
@@ -14293,6 +14322,7 @@ function travelIntentOf(action) {
     // destination — redirect to their PLACE if it's recoverable (§3c), else no travel intent (no phantom).
     const person = personDestination(ref, action, { npcRegistry: character.npcRegistry, locations: CONTENT.locations });
     if (person.isPerson) return person.destId ? { ref: CONTENT.locations[person.destId].name, name: CONTENT.locations[person.destId].name, destId: person.destId } : null;
+    if (isNearStep(ref, contactText)) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
     return { ref, name: titleize(ref), destId: null }; // a genuinely new PLACE — mint on arrival (SNG-117)
   }
   // (2) a GUESS from tag/phrase — must resolve to a real place to be trusted as a destination
@@ -14683,7 +14713,7 @@ let roadWalking = false;   // one walk at a time: a second tap must never walk a
 
 /** The context a perilous leg's plan is assessed and run in — a declared gambit's own, at the leg's end. */
 function roadCtx(locId) {
-  return { ...gambitCtx(), location: CONTENT.locations[locId] || hereNow() };
+  return gambitCtx(CONTENT.locations[locId] || hereNow());
 }
 
 /** What a line on the journey's quest is written with. */
@@ -20673,7 +20703,7 @@ function renderLevelUp(status = "") {
       const spinner = reachableNow.length >= 2 ? `<div class="sug-spinner hint" id="lvl-suggest-spin"><span class="spin-dot"></span> reasoning about your next crafts…</div>` : "";
       return `<div class="cs-block sug-block" id="lvl-suggest"${suggestions.length ? "" : ' style="display:none"'}>
         <h3 class="codex-title" style="font-size:15px">Suggested for you <span class="hint" style="text-transform:none">— what would round out your kit</span></h3>
-        ${spinner}<div class="hint" style="margin-bottom:6px">${gap}</div>${rows}</div>`;
+        ${spinner}<div class="hint" style="margin-bottom:6px">${gap}</div>${rows}</div>`;   // ⛔ CCODE-749 (F30): the reasoned list never replaces this one unasked; the spinner's own line becomes its button
     })()}
 
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Your crafts ${infoDot("ability.ranks")} <span class="hint" style="text-transform:none">— depth is earned through use, not points</span></h3>
@@ -20776,9 +20806,13 @@ function renderLevelUp(status = "") {
       // level grants another (Erik's ask); save so it survives a reload too.
       character._suggestCache = { level: character.level, picks: picks.map(p => ({ abilityId: p.abilityId, why: p.why, fit: p.fit })), note: res?.note || "" };
       try { saveCharacter(character); } catch { /* the cache is a convenience */ }
-      box.style.display = "";
-      box.innerHTML = reasonedPicksHTML(picks, res?.note); // shared renderer — carries the skill-point cost (Erik's ask)
-      bindLearn();
+      const show = () => { box.style.display = ""; box.innerHTML = reasonedPicksHTML(picks, res?.note); bindLearn(); }; // shared renderer — carries the skill-point cost (Erik's ask)
+      // ⛔ CCODE-749 (Aevi's F30): it swapped the rows under her pointer and her first Learn landed on nothing. The line that said "reasoning…" says
+      // "ready" in the same place, and the swap is hers to take. Nothing on the quick list (it was never shown): show it.
+      const line = document.getElementById("lvl-suggest-spin");
+      if (!line || box.style.display === "none") { show(); return; }
+      line.innerHTML = `✨ Suggestions reasoned from how you play are ready. <button class="link-btn" id="lvl-suggest-show">Show them</button>`;
+      document.getElementById("lvl-suggest-show").onclick = show;
     } catch (e) { spin(); console.warn("[level-up] reasoned suggestion unavailable — heuristic stands:", e?.message || e); } // observable, not silent (why Silas kept the heuristic)
   })();
 }
@@ -26419,17 +26453,22 @@ You can undo this — the Codex keeps a receipt.`)) return;
 const isMyCompanion = p => activeCompanions(character, CONTENT.companions).some(c => (p.id === c.id || String(p.id).startsWith(`${c.id}_`) || String(p.id).startsWith(`${c.id}-`) || p.id === `companion-${c.id}`)
   && [c.name, c.canonicalName].some(n => n && String(n).toLowerCase() === String(p.name || "").toLowerCase()));
 
+const placeSlipLine = () => (character._placeSlip && character._placeSlip.id !== character.currentLocationId
+  ? `## WHERE ARE THEY?\nThe header says ${CONTENT.locations?.[character.currentLocationId]?.name || character.currentLocationId}. Your last scene was set in ${character._placeSlip.name}. If the story took them there, emit "moveTo" {"location": "${character._placeSlip.id}"} this turn. If it did not, put the setting back where they are. Do not mention this to the player.` : null);
+
 /** The words that say who an action is aimed at: the button's, and the player's own when they typed it. */
 const aimWords = c => [c?.label, c?.exactWords].filter(Boolean).join(". ");
 
-function gambitCtx() {
-  const location = hereNow();
+function gambitCtx(location = hereNow()) {
   const mods = aptitudeMods(character, CONTENT.rules.playerAptitudes);
   const comps = activeCompanions(character, CONTENT.companions);
   return {
     character, location, rules: CONTENT.rules, aptitudeMods: mods,
     bonuses: (action) => equipmentBonus(character, action.tags || [], CONTENT.rules, action.attribute).bonus +
                          companionBonus(comps, action.tags || [], CONTENT.rules, character, aimWords(action)).bonus
+                         // ⛔ CCODE-749 (Aevi's U17): the plan read a step at 100 and the same act on the play screen stood at 70. The plan never
+                         // counted the place, the ground under a craft, or training; now it pays every term a single choice does.
+                         + skillBonus(character, action.tags || [], CONTENT.rules).bonus + affinityFor(action, location).bonus - substratePenaltyFor(action, location)
   };
 }
 
@@ -26602,7 +26641,7 @@ function openGambitBuilder() {
 async function runGambit() {
   const g = gambitDraft;
   const ctx = gambitCtx();
-  const run = { receipts: [], adaptLeft: adaptationPointsFor(profile, CONTENT.rules), fallbackUsed: {} , abandoned: false };
+  const run = { receipts: [], tries: [], adaptLeft: adaptationPointsFor(profile, CONTENT.rules), fallbackUsed: {} , abandoned: false };
   let index = 0;
   const step = () => {
     const res = executeGambit(g.actions, ctx, Math.random, index);
@@ -26628,6 +26667,7 @@ async function runGambit() {
       run.fallbackUsed[failed.index] = true;
       const [fbAction] = await parseGambitSteps([g.steps[failed.index].fallback], character, ctx.location, { catalog: fullCatalog(), table: CONTENT.rules?.craftSubAttributes, spectrumIds: spectrumIdsOf(CONTENT) });
       const r = rerollStep(fbAction, ctx);
+      run.tries.push({ ...failed, label: a.label });
       if (r.degree === "failure" || r.degree === "crit_failure") {
         renderComplication({ ...r, index: failed.index });
       } else {
@@ -26639,6 +26679,7 @@ async function runGambit() {
     if (ad) ad.onclick = () => {
       run.adaptLeft--;
       const r = rerollStep(g.actions[failed.index], ctx);
+      run.tries.push({ ...failed, label: a.label });
       if (r.degree === "failure" || r.degree === "crit_failure") {
         renderComplication({ ...r, index: failed.index });
       } else {
@@ -26689,6 +26730,9 @@ async function finishGambit(run) {
   }
   saveProfile(profile); saveCharacter(character);
   const resolution = gambitResolutionForGM(g.goal, run.receipts, g.actions, outcome);
+  resolution.gambitRolls = [...run.tries.map(t => ({ ...t, tried: true })), ...run.receipts.map(r => ({ ...r, label: r.viaFallback || g.actions[r.index].label }))]
+    .sort((x, y) => x.index - y.index).map(({ index, label, roll, chance, degree, breakdown, tried, viaFallback, rerolled }) => ({ index, label, roll, chance, degree, breakdown, tried, viaFallback, rerolled }));
+  resolution.energyTaken = cost;
   // novel steps inside a gambit carry the same stakes: backlash on crit failure,
   // a mintable technique on crit success
   for (const r of run.receipts) {
@@ -26707,7 +26751,7 @@ async function finishGambit(run) {
   const gLabel = `GAMBIT: ${g.goal} (${outcome.replace("_", " ")}${bonusXp ? `, +${bonusXp} xp` : ""})`;
   renderPlay(null, { thinking: "The run unfolds…", playerBeat: { label: gLabel } });
   const result = await runGM({ resolution, playerInput: null });
-  if (result) renderPlay(result.turn, { playerBeat: { label: gLabel }, degraded: result.degraded });
+  if (result) renderPlay(result.turn, { playerBeat: { label: gLabel, resolution }, degraded: result.degraded });
 }
 
 function useItem(name) {
@@ -28909,7 +28953,8 @@ function renderPlay(turn, opts = {}) {
     // whole. Falls back to the label for choice-button beats, which have no typed words.
     const said = opts.playerBeat.playerWords || opts.playerBeat.resolution?.action?.playerWords || opts.playerBeat.label;
     main += `<div class="beat player-action">▸ ${esc(said)}</div>`;
-    if (opts.playerBeat.resolution) {
+    if (opts.playerBeat.resolution?.gambitRolls) main += gambitRollsHtml(opts.playerBeat.resolution);
+    else if (opts.playerBeat.resolution) {
       const r = opts.playerBeat.resolution;
       // SNG-169 §2c: the item that aided the roll is now tappable. `entityHover`'s item branch and
       // `itemDetail` were fully written and reached by nothing — a 12th built-never-reached. The
@@ -29112,7 +29157,8 @@ function renderPlay(turn, opts = {}) {
         const aff = affinityFor(action, location);
         // SNG-116: the preview must include the SAME substrate penalty the resolve path applies — else "how
         // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.
-        const chance = successChance({ character, action, location, rules, aptitudeMods: mods, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) });   // CCODE-746: and how hard it will be spent
+        const chance = successChance({ character, action, location, rules, aptitudeMods: mods, skillBonus: skillBonus(character, action.tags, rules).bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) });   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
+          // CCODE-746: and how hard it will be spent
         const sense = senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five

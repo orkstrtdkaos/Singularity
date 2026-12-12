@@ -10,11 +10,71 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Session 8 — in progress, started 2026-12-12 13:49 CST (19:49 UTC).** Scheduled run. Live play saved Vell and Halvard at 13:39–13:40, so no turns and no save changes: review and regression only.
+**Session 8 — 2026-12-12, 13:49 to 14:30 CST · v2.29.1 (main) · no turns (live play saved Vell and Halvard at 13:39–13:40); Vell's save loaded into a local copy at 1264 and 390 px.** Regression for 2.29.0–2.29.1, and first looks at the Quest Log's own-story page and the Map. Many fixes confirmed: F1, F2 (play screen), F10, F12, F63, F64–F67. Fixed on a new branch, draft **PR #2**: tap-to-explain never fired on the play screen or the sheet (F77). New: F77–F80, P34. The full block is below.
 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 8 — 2026-12-12, 13:49 to 14:30 CST · v2.29.1 on main · regression and review from a local copy (1264 and 390 px)
+
+No turns. Live play saved Vell and Halvard at 13:39–13:40, ten minutes before this run, and went on while it ran (Vell 46–49, Klee 41–42 above). So I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 13:40) into a local copy of 2.29.1**, served from my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model. This time I used `?dev=0`, so none of the developer panels are in the counts. Anything I pressed there, including "Mark this stage met", changed only that throwaway copy.
+
+### Regression (2.29.0 and 2.29.1, open findings a player can see)
+
+| Finding | Now (2.29.1) | How I know |
+|---|---|---|
+| F1 / P18 the game buried on a phone | **Fixed (2.29.0).** At 390 px the story starts **582 px** down, on the first screen (Session 7: 2,658). The first choice is at 2,104 px, and what lies above it is the story itself. At 1264 px: 366 and 1,120. | Measured, play screen. |
+| F2 text you can't read | **Fixed on the play screen (2.29.0, CCODE-751):** 0 texts under AA, down from 24. `--ink-dim` is now #969283 (4.85:1). The "neutral" badge is no longer drawn in its own background. One new case on the quest page: **F78**. | Contrast script, 1264 and 390. |
+| F3 small targets | **Still open:** 48 of 90 controls are under 24 px at 1264 (48 of 92 at 390): ✦ Boost 13×12, attribute + 18×18, ⓘ 16×16, "Open the wheel" and "Level Up" 15 px tall. **On the Map, all ten field toggles are 22–23 px tall** ("✓ crystal lattice 47%"). | Script. |
+| F10 one mystery, two quests | **Fixed for Vell by the fold (2.29.1).** The Quest Log shows one quest, "The Cut Page, stage 1 of 3". The scene says: "✦ Your own story has begun: The Cut Page… What you were following as The Missing Page is part of it." | Local copy. |
+| F12 / P8 browser dialogs | **Fixed (2.29.1).** "+ New player" opens the game's own box: "Who is playing? A new player on this device. Never mind / Add player". Focus lands in the field and Escape closes it. The box has no accessible name: **F80**. | Local copy. |
+| F17 too many font sizes | **Still open:** 11 sizes on the play screen (9.5–24 px), 10 on the quest page and 9 on the sheet. | Script. |
+| F60 / F63 screen reader | **Fixed in code (2.29.0, CCODE-751):** `#said` (`role="status"`, `aria-live`) sits outside the redraw and is given only what is new. Every screen has one `<main>`, and the top bar is a `<nav aria-label="Game menu">`. **Not checked with a real screen reader.** | Code and script. |
+| F61 unlabeled fields | **0 on the play screen, the quest page and the map.** The character sheet still has **one unlabeled `<select>`**. | Script. |
+| F64 the Codex opens mid-page | **Fixed (2.29.1):** opened from a play screen scrolled to 1,524 px, it lands at 0. | Script. |
+| F65, F66, F67 Codex labels | **Fixed (2.29.1):** no "also:" anywhere, no slug chips, and facts read "Day N" (15 of them), with no "[dN]". | Codex text. |
+| U2 tap instead of hover | **CCODE-751 built it, but it never fired on the play screen or the sheet** (F77). **Fixed on the branch, PR #2.** With the fix, tapping "⛰ Precursor thin 62%" opens "Precursor lattice — thin here: a craft drawing on it runs at 62% of its strength. The substrate feeds this, and it stands at 46% here…". That tooltip shows U3 (62% and 46%) to anyone who taps it. | Local copy, before and after. |
+| U20 the map's words | **Better:** the legend is plain now ("The ground as it is. Over it, how strongly each kind of power runs…"). Still there: "3 places in this region"; the place name printed twice (as a crumb and as the title); and the map's field numbers ("crystal lattice 47%") don't match the play screen's ("Precursor thin 62%") for the same place (U3). | Map text. |
+| F71 the clock | **Not re-checked after a turn.** A save loaded as of 13:40 still reads "Day 3, deep night" over a dawn telling. CCode's fix counts quarter-hours from the next beat on, so a stale clock stays until then. | Header. |
+| P21 pronouns | **Built (2.29.1):** "Spoken of as" sits in the ✎ Appearance box (`app.js` ~23221). I didn't open it. | Code. |
+
+### First looks: the own-story page in the Quest Log, and the Map (from "Not yet touched")
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Play → 📜 Quest Log | Opened it | "ACTIVE (1) · The Cut Page · stage 1 of 3" and nothing else. Nothing far off and nothing available, so F72's new group couldn't be seen on Vell. | ~1.0 s | One quest where there were two. |
+| 2 | Quest Log → The Cut Page | Opened the quest | ACTIVE · PERSONAL, the premise, "What's at stake", three stages with ▶ and ○, "Mark this stage met", the three routes (Read, Burn, Copy) and "This isn't finished yet. Play it…" | ~0.9 s | **The best-written page in the game after the Codex.** The stakes line is the whole of Vell in two sentences. It reads like a case file. |
+| 3 | The Cut Page (local copy only) | "Mark this stage met" three times | No confirm boxes. Each stage ticks ✓, then "**Resolve — decide what the truth is for.** Every stage is behind you. Every ending is a real ending…", with Read, Burn and Copy as buttons | instant | Erik's path to record the Copy ending works with no model. **But the three routes now show twice**, once as "How you might go through it" and again as the buttons (F79). I didn't press Copy: the live session decides Vell's ending. |
+| 4 | Play → Map | Opened it from the sheet's Map button | "The Told Ground · 3 places in this region, on real ground · Day 3. Gold ring: you are here." Field toggles, ground/wells/sinks/gates, "Show what you know", Connections, "◎ me" | ~1.6 s | It lands at the top, the legend is plain, and the Map button now sits where a player looks (F9). The toggles are each just under 24 px. |
+| 5 | Map & Rest → Breather (local copy) | Pressed it at full energy (144/144) | Nothing visible changed: the clock still read "Day 3, deep night" | — | **Unverified.** It may need a model call, which the copy blocks, or it may do nothing at full energy without saying so. Owed on a live run. |
+
+### Interface review: the play screen (regression), the Quest Log and own-story page, the Map, the new question box (Impeccable lens)
+
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent, and the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of 2.29.1 with Vell's save loaded and developer mode off, measuring contrast, targets, fonts, labels, landmarks and sideways overflow at 1264 and 390 px.) **Not checked:** 768 px (no time this run), a real screen reader, touch gestures, performance, theming tokens, anything after a live turn.
+
+**Mode:** Operate (play, Quest Log, Map); Read (the quest page).
+
+| Screen | Contrast below AA | Targets under 24 px | Unlabeled | Font sizes | Overflow at 390 |
+|---|---|---|---|---|---|
+| Play (Vell) | **0** (was 24) | 48 of 90 | 0 | 11 (9.5–24) | none |
+| Quest Log list | 0 | the version chip only | 0 | 7 | none |
+| The Cut Page | **1**: "What's at stake", 3.49:1 at 11 px | the version chip only | 0 | 10 (10–22) | none |
+| Map | 0 | **11** (the version chip, plus all ten field and layer toggles at 22–23 px) | 0 | 7 (11–22) | none |
+| Character sheet | 0 | 20 (ⓘ 16×16, + 18×18) | **1 select** | 9 | not measured |
+
+**Cognitive load, the own-story page:** it passes single focus, grouping, hierarchy, one thing at a time and minimal choices (three endings). It fails chunking only after resolving, when the routes show twice. **1 of 8, low.** The play screen is still high (U1: 90 controls; Quill ×5, ✦ ×9, + ×8).
+
+**What works:** 2.29.0–2.29.1 cleared most of what this log has asked for on the phone and for the screen reader, in two releases. The own-story page is the right shape for P33: stages, stakes and routes, all visible, with a manual "met" for when the GM misses one.
+
+- **F77 [P2] Tap-to-explain never fires on the play screen or the sheet.** `app.js` ~1499: the click handler skips a titled element if an ancestor matches `DOES_SOMETHING`, and `[tabindex]` matched the `tabindex="-1"` wrappers `.play` (~28844) and `.sheet` (~28588). So U2's fix was dead exactly where it was meant to work, and no chip, badge or meter explained itself on a tap. *Fix:* `[tabindex]:not([tabindex='-1'])`. **Fixed on the branch `aevi/playtest-20261212-s8`, draft PR #2** (smoke green; checked before and after in the local copy; real controls still navigate). (`/impeccable harden`)
+- **F78 [P3] "What's at stake" on a quest page is 3.49:1 at 11 px.** The Quest Log's own-story page, the small caps label over the stakes. *Fix:* use `--ink-dim` (4.85:1) or lift it to 12 px bold or larger. (`/impeccable polish`)
+- **F79 [P3] Once every stage is met, the three endings show twice.** The own-story page keeps "How you might go through it" (Read, Burn, Copy as text) above "Resolve", which lists the same three as buttons. *Fix:* when Resolve is showing, drop the routes list or fold it into the buttons. The page also has two Backs (top and bottom). (`/impeccable distill`)
+- **F80 [P3] The game's own question boxes have no name.** "+ New player" opens a `<dialog>` with no `aria-labelledby` or `aria-label`, so a screen reader says "dialog" without "Who is playing?". The "Detail" card already does this right (`role="dialog" aria-label="Detail"`). *Fix:* give `askText`'s title an id and point `aria-labelledby` at it. (`/impeccable harden`) → **P34**.
+- **F3, wider:** the Map's ten field and layer toggles are 22–23 px tall, a pixel or two short of 24.
+- **U3, more visible now:** with F77 fixed, one tap shows both "62% of its strength" and "stands at 46% here" for the same chip.
+
+**Housekeeping.** PR #1's four fixes are on main, and its branch no longer shares history with main since 2.29.0 rewrote it, so it can't take new commits. Today's fix went to a new branch, and **PR #1 can be closed**. A force-push to reuse the old branch was refused, as it should be.
 
 ## Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 on main · regression and review from a local copy (1264, 768 and 390 px)
 
@@ -714,9 +774,10 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 | P32 | 12-12 | **Codex labels: a person aliased to a quest, a place labelled by its slug** (F65, F66). Engine and saves, so CCode's. | Repro from Vell's save on origin (`characters/player-8q2q06/char-mxkh6igz.json`): `codex.topics["dren-marr"].aliases` = `["The Missing Page"]`; `codex.topics["the-unblinking-stone"].label` = `"the-unblinking-stone"`. Likely causes, to trace: in `engine/codex.js` an update resolved by `entityId` (step 1) records its own label as an alias (`recordAlias`), even when that label is another topic's; and a place topic is minted with its id as label. Proposed: `recordAlias` refuses a name that is another topic's label or alias; place topics take the place's display name; a one-off repair for existing saves (alias equal to another topic's label → drop; label equal to id → the place's name). Done when: Vell's Codex shows Marr with no "also:", the chip reads "The Unblinking Stone", and a smoke check holds both rules on a fixture. |
 | P14 | 12-12 | **`docs/SKILLS.md` and `docs/APPARATUS.md` are stale** (the second says v2.22.15), and were before today. | A regeneration pass, CCode's tooling. |
 | P33 | 12-12 | **The free narrative swirls because the personal arc isn't steering it** (Erik, 12-12: "Where's the plot?… How long will this swirl?"). Both characters carry an SNG-133 `personalArc` with three stages, three routes and outcomes, but the GM is running a **separate quest object with no stages** ("The Missing Page", "The Stay on the Mast"), and the arc's only instruction is `notes_for_gm: "surface it as a slow gravity across sessions"`. Result: **Vell** spent 35 turns inside stage s1 (the cut, then more cuts, ticks, marks). Stage s2 ("the registry's tallies — the valley's accounts show a sleep where Vell was paid for a copy she has no memory of making") never surfaced, even though reading the tallies is her livelihood. **Halvard** actually **completed** his arc's s3 at turn 17–18 ("stand before the witnesses and speak the ending aloud": the "release" route, Unmakers +1), but nothing recorded it. The GM kept going with an improvised sequel (sleepers, a mast, a rigger) that has no spine. Every offered choice is a "look closer" variant; none advances a stage; no NPC acts on their own. **Needs Erik** on the design; the pieces exist (quests already lay their story out in advance). | (1) Bind the GM's active quest to the arc and track `arc.stage`. (2) A beat budget per stage (say 6–10 beats). Past it, at least one offered choice per turn must advance the stage, and the world pushes: the arc's legend NPC (Vell's "Ledger-Keeper of the Unblinking Stone"; Halvard's "younger seal-keeper") makes a move of their own. (3) Detect completion: when a beat meets the last stage's objective, offer the routes as an outcome card and apply its effects, then let any sequel be a new arc with its own stages. (4) Change "slow gravity" to "steady gravity: the next stage is in reach within the budget". Done when: a replay of Vell's first 20 beats reaches s2 by beat ~10, and Halvard's turn 18 closes "The Stay at Ness Siding" with the release outcome. |
+| P34 | 12-12 | **The game's own question boxes have no accessible name** (F80). 2.29.1 replaced the browser prompts with an in-page `<dialog>` (`askText` and friends). Ready for CCode; mechanical. | Repro: Who's playing → "+ New player"; the open `<dialog>` has neither `aria-labelledby` nor `aria-label`. Proposed: the box's title gets an id, and the dialog points `aria-labelledby` at it, with `aria-describedby` on the hint line. Check that it's opened with `showModal()`, so focus is trapped and Escape works (it does today). Done when: every `askText`/confirm box the game opens has an accessible name equal to its title, and a smoke check asserts it for one box. |
 
 ## Not yet touched (so I know what I haven't seen)
 
-Play the opening (the second door) · the wheel in play · Codex and Play-style after a turn (first look, read-only, in Session 7) · Plan · a fight · a skill battle ·
+Play the opening (the second door) · the wheel in play · Codex and Play-style after a turn (first look, read-only, in Session 7) · the Quest Log after a turn (own-story page and Resolve, read-only, in Session 8; a far-off quest group and "This is done / Let it go" not yet seen) · the Map in use (read-only first look in Session 8) · rest (Breather unverified in Session 8) · Plan · a fight · a skill battle ·
 travel · a hold · a party · read-aloud · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
 and measured in Session 6) · the play screen at 390 px with a live turn (measured read-only at 2.28.7 in Session 7).

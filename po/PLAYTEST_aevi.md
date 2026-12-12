@@ -24,6 +24,27 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
+## Session 11 — 2026-12-12, from 16:49 CST · v2.30.2 plus PRs #4–#7 (main at 4d70b17) · review and regression from a local copy (1264, 768 and 390 px)
+
+No turns. Erik's Splarf saved at 16:43, six minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 15:25) into a local copy of main** in headless Chrome, `?dev=0`. GitHub reads were answered from my clone of origin; every write was swallowed inside the sandbox and every other outside request refused (the page asked for `/api/me` and nothing else). Nothing I pressed reached a save, a model or the family. The page still says v2.30.2: PRs #4–#7 were merged at 16:38 without a version bump.
+
+### a. Work in progress first (THE LIST, section 2, and the test plan's item 6)
+
+| What | Status now | How I know |
+|---|---|---|
+| **PR #4 on main** (test plan item 6): the wheel's peoples count (F84) | ✅ The Verists **11/13**, The Cogitants 1/15, The Umbrals 26 (S9: 0 for every people). The antipode peoples no longer show a "could take now" count ("The Veilwrights 16"). | Wheel, local copy of main. |
+| PR #4: "What you did" on a story resolved by hand (F86) | ✅ The Cut Page now reads "Copy the page into a new notebook and keep both…" and "Vell Saumblau keeps two notebooks now…". | Quest Log → The Cut Page. 0.46 s. |
+| PR #4: Plan's error wording (F88) | ✅ With the network refused, Assess says "Couldn't reach the GM to read the plan. Check your connection, then try again." 0.35 s. | Plan, goal and one step filled. |
+| PR #4: a quest's date (F100) | ✅ "From a rumor from the Heights · started on 12/12/2026" (no "day" before a calendar date). The stored journey line still says "after 1 days" (lines already written stay, by design). | Quest page. |
+| PR #4: the same 61 days, two labels (F102) | ✅ Quest Log: "about 61 days from here as the crow flies; the road may be longer." | Quest Log. |
+| PR #4: the meet-up door (F103) | ✅ "meet Halvard: start or join a shared scene", **245×24**. | Play screen, measured. |
+| **PR #7 on main:** the Company panel | ✅ Looked at, 1264 px: OTHER PLAYERS lists **Halvard Ness · here**, **Silas Weir · Millbrook · 61 d →**, **Splarf · The Thinning · 170 d →**, one row each; Vell is not listed on her own panel; the long sentence is the row's hover text. The → buttons are **23×17** (under 24 px, F3). | Company panel, screenshot and script. |
+| 2.30.2 "The meet-up buttons and 'near' wording, live" | ◐ Seen on main's code in a local copy, not live; "Yes" not pressed (it would start a shared scene). | Above. |
+| PR #5, the opening globe's traveller lights | ⬜ Not checked: they light only after the travellers' index loads, which on a fresh profile comes after the opening film, and that needs a new character. | — |
+| **P29 / F60 (a screen reader never hears the story)** | ✅ **in code since 2.29.0 (CCODE-751)**, still listed as open on THE LIST: `#said` (`role="status"`, `aria-live="polite"`) sits outside `#app` and holds the newest telling (1,161 characters on Vell's screen). No real screen reader run. | DOM, play screen; `app.js` `sayAloud`. |
+| **P30 / F63 (landmarks)** | ✅ One `<main>`, one `<nav>`; 0 unlabeled controls on the play screen, Quest Log, wheel and Plan. | Script. |
+| Every row needing a model (catch-up card, P2, an ending's receipt, the road card, F34) or two players | ⬜ Left: no model in the sandbox, and another player was saving. "Two players in one town" stays with the live session. | — |
+
 ## Session 10 — 2026-12-12, 15:49 to 16:03 CST · v2.30.2 on main · review and regression from a local copy (1264, 768 and 390 px)
 
 No turns. Live play saved Vell at 15:46, three minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. As in Sessions 7–9 I loaded **a copy of Vell's save from origin (as of 15:46) into a local copy of 2.30.2** in my own workspace, `?dev=0`. This time the copy could also **read** shared files (the travelers list, parties) from my clone of origin, so the 2.30.2 "who's near" lines show; every write and every other request was refused (none was attempted). Nothing I pressed reached a save, a model or the family.

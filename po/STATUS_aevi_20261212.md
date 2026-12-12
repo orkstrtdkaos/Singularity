@@ -40,7 +40,11 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
 | 2.30.1 | Ordinary words don't raise the road card by mistake | ⬜ Not checked |
 | 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ⬜ Not checked. Vell and Halvard are far apart |
-| 2.30.2 | The meet-up buttons and "near" wording, live | ⬜ Not checked |
+| 2.30.2 | The meet-up buttons and "near" wording, live | ◐ Session 11, main's code in a local copy (not live): "meet Halvard: start or join a shared scene", 24 px; Company lists Halvard "here", Silas 61 d, Splarf 170 d, one row each. "Yes" not pressed |
+| main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
+| main 16:38 | PR #7, the Company panel | ✅ Session 11, looked at at 1264 px (390 in section e of the log): one row each, Vell not on her own list. The → buttons are 23×17 (F3) |
+| main 16:38 | PR #5, the opening globe's traveller lights | ⬜ Needs a new character (the lights come after the opening film) |
+| 2.29.0 | P29 / P30: the story said to a screen reader; landmarks | ✅ in code (CCODE-751): `#said` live region holds the newest telling; one `main`, one `nav`. No real screen reader yet |
 | 2.29.1 | F34, a moment picture on a crit | ❌ No picture on Vell's crit (turn 58). Not re-checked since |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
@@ -159,4 +163,4 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 3. **The road card:** plan a journey, then play ordinary beats that mention roads. Does it raise by mistake? Does the GM still narrate a departure?
 4. **Vell's Numenwork at the Kept Hunger, and Honest Price in a bargain:** do the new crafts get offered, named and charged right?
 5. **F34:** watch the console on the next crit with art on.
-6. **Regression on PR #4** once it reaches main: the wheel's peoples count, and the resolved story page.
+6. ~~**Regression on PR #4** once it reaches main~~ ✅ Session 11: all six fixes seen on main.

@@ -56,7 +56,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.170366146875,
+    "falsehood_truth": 0.17184783953125002,
     "emotional_logical": -0.038025,
     "concrete_abstract": -0.03583749999999999,
     "chaos_order": 0.03
@@ -104,11 +104,240 @@
   ],
   "currentLocationId": "the_unblinking_stone",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "the_unblinking_stone",
+    "turns": [
+      {
+        "player": "Ask Quill who among the copyists and ledger-clients ever read your notebooks closely enough to know where you stop",
+        "summary": "Quill named three people who had read Vell's notebooks closely enough to know where she stops: the tallyman Hollin, the widow Aske, and the registry clerk Dren Marr, and admitted she should have mentioned Marr nine days ago.",
+        "narration": "Quill is quiet long enough that you start to think she is working a polite way round it. Then she pulls the lens from her coat, doesn't use it, and puts it back. \"Three,\" she says. \"Maybe four, and I'd stake the lens on the first one.\" She counts them off on ink-stained fingers. \"Hollin, the tallyman on Tanner Row, who has brought you his cousin's ledgers every season for six years and always asks to see the 'sleeping book' while you work. You let him, because he reads nothing aloud and he pays on the day. Then the widow Aske, who watched you write the closing line of yesterday's leaf from the bench by the door and asked what happens to a sentence that doesn't get finished. I didn't like how she asked it.\"\n\nShe hesitates over the third. \"And Dren Marr, the clerk from the registry. He doesn't read your notebooks so much as read you reading them. He knows where you stop because he's stopped there with you, mid-reckoning, waiting for your hand to come back to the page. He once finished a column in the margin for you, in a slant very like yours.\" Her voice drops. \"I should have said that nine days ago. I told myself it was nothing, a clerk being helpful.\"\n\nOutside, the midday bell of the Stone goes flat and plain, one stroke and no echo. Quill unfolds the square of paper she gave you and smooths it on the table beside the fresh leaf, with its two struck-out beginnings. \"Any of them could have learned your cut by watching. Only one of them could have learned it from the inside.\""
+      }
+    ],
+    "lastTurn": {
+      "narration": "Quill is quiet long enough that you start to think she is working a polite way round it. Then she pulls the lens from her coat, doesn't use it, and puts it back. \"Three,\" she says. \"Maybe four, and I'd stake the lens on the first one.\" She counts them off on ink-stained fingers. \"Hollin, the tallyman on Tanner Row, who has brought you his cousin's ledgers every season for six years and always asks to see the 'sleeping book' while you work. You let him, because he reads nothing aloud and he pays on the day. Then the widow Aske, who watched you write the closing line of yesterday's leaf from the bench by the door and asked what happens to a sentence that doesn't get finished. I didn't like how she asked it.\"\n\nShe hesitates over the third. \"And Dren Marr, the clerk from the registry. He doesn't read your notebooks so much as read you reading them. He knows where you stop because he's stopped there with you, mid-reckoning, waiting for your hand to come back to the page. He once finished a column in the margin for you, in a slant very like yours.\" Her voice drops. \"I should have said that nine days ago. I told myself it was nothing, a clerk being helpful.\"\n\nOutside, the midday bell of the Stone goes flat and plain, one stroke and no echo. Quill unfolds the square of paper she gave you and smooths it on the table beside the fresh leaf, with its two struck-out beginnings. \"Any of them could have learned your cut by watching. Only one of them could have learned it from the inside.\"",
+      "sceneSummary": "Quill named three people who had read Vell's notebooks closely enough to know where she stops: the tallyman Hollin, the widow Aske, and the registry clerk Dren Marr, and admitted she should have mentioned Marr nine days ago.",
+      "choices": [
+        {
+          "label": "Press Quill on why she stayed silent about Marr for nine days",
+          "attribute": "social",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go to the registry and find Dren Marr at his desk",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "scout"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Look hard at the margin Marr finished for you, hunting the slant that isn't yours",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "energyCost": 4,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Send word to Hollin on Tanner Row asking him to bring the cousin's ledgers early",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "deceive"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-missing-page",
+          "note": "Quill named three suspects who knew where Vell stops: Hollin the tallyman, the widow Aske, and Dren Marr the registry clerk. Marr once finished a column in Vell's own slant."
+        }
+      ],
+      "scene": {
+        "setting": "Vell's copyist's room in The Unblinking Stone, midday, shutters latched, plain flat light across the table of blue notebooks. Early-rains damp on the sill.",
+        "npcsPresent": [
+          {
+            "name": "Quill",
+            "state": "seated across the table, smoothing her folded square of paper, visibly regretting her nine days of silence"
+          }
+        ],
+        "objects": [
+          "blue notebooks on the shelves",
+          "today's fresh leaf with 'remember before yet' and two struck-out beginnings",
+          "Quill's folded paper with the last words of the three cut leaves",
+          "the notebook with the upward-cut page"
+        ],
+        "threads": [
+          "Which of Hollin, the widow Aske, or Dren Marr cut the page",
+          "Why Quill kept Marr back for nine days",
+          "What Vell was about to remember when the page was cut"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "hollin-tallyman",
+          "name": "Hollin Varrow",
+          "role": "tallyman of Tanner Row, long-time client",
+          "age": 52,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "A patient tallyman who brings his cousin's ledgers each season and asks to see the sleeping book while Vell works.",
+          "note": "Named by Quill as one who has read Vell's notebooks closely for six years.",
+          "learned": [
+            "Has brought ledgers to Vell every season for six years",
+            "Always asks to see the sleeping book"
+          ],
+          "relationshipDelta": 0
+        },
+        {
+          "op": "meet",
+          "npcId": "widow-aske",
+          "name": "Aske Verrin",
+          "title": "the widow Aske",
+          "role": "occasional client who watches Vell write",
+          "age": 61,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A widow who sat by the door and asked what becomes of a sentence that never gets finished.",
+          "note": "Named by Quill as unsettling in how she asked about Vell's unfinished sentence.",
+          "learned": [
+            "Watched Vell write the closing line of yesterday's leaf"
+          ],
+          "relationshipDelta": 0
+        },
+        {
+          "op": "meet",
+          "npcId": "dren-marr",
+          "name": "Dren Marr",
+          "role": "registry clerk",
+          "age": 38,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "A registry clerk who reads Vell as she reads, and once finished a column in the margin in a slant close to hers.",
+          "note": "Quill's strongest suspect; she kept his name back for nine days.",
+          "learned": [
+            "Knows where Vell stops mid-reckoning",
+            "Once finished a column in Vell's margin in a slant like hers"
+          ],
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "note": "Admitted she should have named Dren Marr nine days ago and told herself it was nothing.",
+          "learned": [
+            "Kept Marr's name back for nine days"
+          ],
+          "relationshipDelta": 0
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-missing-page",
+          "label": "The Missing Page",
+          "kind": "lore",
+          "fact": "Three people read Vell's notebooks closely enough to know where she stops: Hollin the tallyman, the widow Aske, and Dren Marr of the registry. Marr once finished a column in Vell's own slant, and Quill suspects he learned her cut from the inside.",
+          "links": [
+            "the-unblinking-stone",
+            "quill"
+          ]
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Quill named three people who read Vell's notebooks closely: Hollin the tallyman, the widow Aske, and registry clerk Dren Marr. Marr once finished a column in Vell's slant, and Quill kept his name back for nine days.",
+          "subjectId": "dren-marr"
+        }
+      ],
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Vell's copyist's room in The Unblinking Stone, midday, shutters latched, plain flat light across the table of blue notebooks. Early-rains damp on the sill.",
+      "npcsPresent": [
+        {
+          "name": "Quill",
+          "state": "seated across the table, smoothing her folded square of paper, visibly regretting her nine days of silence"
+        }
+      ],
+      "objects": [
+        "blue notebooks on the shelves",
+        "today's fresh leaf with 'remember before yet' and two struck-out beginnings",
+        "Quill's folded paper with the last words of the three cut leaves",
+        "the notebook with the upward-cut page"
+      ],
+      "threads": [
+        "Which of Hollin, the widow Aske, or Dren Marr cut the page",
+        "Why Quill kept Marr back for nine days",
+        "What Vell was about to remember when the page was cut"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "vell-s-copyist-s-room",
+      "name": "Vell's copyist's room",
+      "day": 1
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 13,
+    "hour": 14,
     "realAnchor": null
   },
   "companions": [
@@ -126,20 +355,120 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Pressed Quill about anyone near the table; Verity could not separate fear from falsehood in her answer, and the questioning strained their footing.",
         "Vell apologized to Quill and turned Verity on her own voice; it could not judge her own claim either way. She stands honest and unproven.",
         "Vell recorded the night's facts and audited her older notebooks with Plain Seeing, finding two earlier upward cuts weeks apart: the page-taking is a repeated act, not a single theft.",
         "Vell pressed Quill with True Ground and the Weight of Truth: Quill admitted three weeks of reading the notebooks and finding the first upward cut nine days ago, and handed over her own copy of the three cut leaves' last lines.",
         "Vell compared Quill's copy of the three cut leaves' last lines against the gutter strips with Plain Seeing; the strips were too narrow to say whose hand began the final words, so the comparison settled nothing.",
         "The last words of the three copied leaves, read in order, run 'remember', 'before', 'yet', and this morning's stump in the gutter shows the tail of a 'y' matching the last. The cuts were taken where something was about to be said.",
         "Vell tried to finish 'remember before yet' in her own hand and could not; whatever followed 'yet' on the missing leaf is not hers to supply today. The cutter appears to have chosen leaves that stop where something was about to be said.",
-        "Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than the answer; Vell's own hand still cannot finish the sentence after 'yet'."
+        "Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than the answer; Vell's own hand still cannot finish the sentence after 'yet'.",
+        "Quill named three suspects who knew where Vell stops: Hollin the tallyman, the widow Aske, and Dren Marr the registry clerk. Marr once finished a column in Vell's own slant."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
     }
   ],
-  "npcRegistry": {},
+  "npcRegistry": {
+    "hollin-tallyman": {
+      "id": "hollin-tallyman",
+      "name": "Hollin Varrow",
+      "role": "tallyman of Tanner Row, long-time client",
+      "description": "A patient tallyman who brings his cousin's ledgers each season and asks to see the sleeping book while Vell works.",
+      "firstMet": {
+        "locationId": "the_unblinking_stone",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Named by Quill as one who has read Vell's notebooks closely for six years."
+      ],
+      "knownFacts": [
+        "Has brought ledgers to Vell every season for six years",
+        "Always asks to see the sleeping book"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 52,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_unblinking_stone",
+        "day": 1
+      },
+      "met": 1
+    },
+    "widow-aske": {
+      "id": "widow-aske",
+      "name": "Aske Verrin",
+      "role": "occasional client who watches Vell write",
+      "title": "the widow Aske",
+      "description": "A widow who sat by the door and asked what becomes of a sentence that never gets finished.",
+      "firstMet": {
+        "locationId": "the_unblinking_stone",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Named by Quill as unsettling in how she asked about Vell's unfinished sentence."
+      ],
+      "knownFacts": [
+        "Watched Vell write the closing line of yesterday's leaf"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 61,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_unblinking_stone",
+        "day": 1
+      },
+      "met": 1
+    },
+    "dren-marr": {
+      "id": "dren-marr",
+      "name": "Dren Marr",
+      "role": "registry clerk",
+      "description": "A registry clerk who reads Vell as she reads, and once finished a column in the margin in a slant close to hers.",
+      "firstMet": {
+        "locationId": "the_unblinking_stone",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Quill's strongest suspect; she kept his name back for nine days."
+      ],
+      "knownFacts": [
+        "Knows where Vell stops mid-reckoning",
+        "Once finished a column in Vell's margin in a slant like hers"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 38,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_unblinking_stone",
+        "day": 1
+      },
+      "met": 1
+    }
+  },
   "placeMemory": {
     "the_unblinking_stone": {
       "visits": 1,
@@ -1298,7 +1627,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 14,
+    "turnsSinceOffer": 15,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2030,7 +2359,8 @@
           "[d1] The last words of the three cut leaves cannot be matched to Vell's hand from the gutter strips alone; the strips are too narrow and Quill's pencil copy cannot settle the curve of a letter.",
           "[d1] The last words of the three cut leaves, read in order, are 'remember', 'before', 'yet'. This morning's strip still holds the tail of a 'y' matching the last of them. The cutter chose leaves that stop where something was about to be said.",
           "[d1] Vell wrote 'remember before yet' at the head of a fresh leaf to see whether her own hand would finish the sentence, and could not; nothing she tried was a word she could be sure she had meant. The cutter chose leaves that stop where something was about to be said.",
-          "[d1] Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than any answer, and that she would cut the leaf Vell could not read herself back into."
+          "[d1] Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than any answer, and that she would cut the leaf Vell could not read herself back into.",
+          "[d1] Three people read Vell's notebooks closely enough to know where she stops: Hollin the tallyman, the widow Aske, and Dren Marr of the registry. Marr once finished a column in Vell's own slant, and Quill suspects he learned her cut from the inside."
         ],
         "links": [
           "the-unblinking-stone",
@@ -2059,6 +2389,45 @@
         ],
         "aliases": [],
         "createdDay": 1,
+        "updatedDay": 1
+      },
+      "hollin-tallyman": {
+        "id": "hollin-tallyman",
+        "label": "Hollin Varrow",
+        "kind": "person",
+        "facts": [
+          "[d1] tallyman of Tanner Row, long-time client"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "hollin-tallyman",
+        "updatedDay": 1
+      },
+      "widow-aske": {
+        "id": "widow-aske",
+        "label": "Aske Verrin",
+        "kind": "person",
+        "facts": [
+          "[d1] occasional client who watches Vell write"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "widow-aske",
+        "updatedDay": 1
+      },
+      "dren-marr": {
+        "id": "dren-marr",
+        "label": "Dren Marr",
+        "kind": "person",
+        "facts": [
+          "[d1] registry clerk"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "dren-marr",
         "updatedDay": 1
       }
     },
@@ -2586,22 +2955,22 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.659998774953216,
-    "patient": 10.331976841573113,
-    "craft": 0.7569213803350267,
-    "generous": 0.7569213803350267,
-    "cautious": 6.080005927474169,
-    "strategic": 1.6773312019300801,
-    "social": 3.6003477851501464,
-    "risky": 1.8786878906249997,
-    "carousing": 0.975
+    "cerebral": 23.093498805579387,
+    "patient": 10.073677420533784,
+    "craft": 0.7379983458266509,
+    "generous": 0.7379983458266509,
+    "cautious": 5.928005779287315,
+    "strategic": 1.635397921881828,
+    "social": 4.510339090521393,
+    "risky": 1.8317206933593748,
+    "carousing": 0.9506249999999999
   },
   "aptitudes": [
     "scholar",
     "sage",
     "long_game"
   ],
-  "actionCount": 12,
+  "actionCount": 13,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2816,14 +3185,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797092350974,
-  "rev": 49,
+  "updatedAt": 1797092489241,
+  "rev": 50,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 14
+    "the_stark_reach": 15
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -2967,10 +3336,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T16:19:10.972Z",
+      "lastAt": "2026-12-12T16:21:29.231Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 14
+      "beats": 15
     }
   ],
   "filmsUnlocked": {
@@ -3025,27 +3394,33 @@
       "text": "Vell tried to finish 'remember before yet' in her own hand on a fresh leaf and could not; the sentence after 'yet' is not hers to supply today, and the attempt left two struck-out words on the leaf.",
       "day": 1,
       "subjectId": "the-missing-page"
+    },
+    {
+      "id": "dren-marr",
+      "text": "Quill named three people who read Vell's notebooks closely: Hollin the tallyman, the widow Aske, and registry clerk Dren Marr. Marr once finished a column in Vell's slant, and Quill kept his name back for nine days.",
+      "day": 1,
+      "subjectId": "dren-marr"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 11,
-    "choices": 11,
-    "questUpdates": 11,
-    "scene": 11,
-    "factUpdates": 7,
-    "codexUpdates": 11,
+    "sceneSummary": 12,
+    "choices": 12,
+    "questUpdates": 12,
+    "scene": 12,
+    "factUpdates": 8,
+    "codexUpdates": 12,
     "placeUpdates": 9,
-    "sceneEnded": 10,
+    "sceneEnded": 11,
     "generateRequest": 1,
-    "characterDeltas": 8,
-    "npcUpdates": 10,
+    "characterDeltas": 9,
+    "npcUpdates": 11,
     "timeOps": 9,
     "_engineClosedScene": 1
   },
-  "_opTurns": 11,
+  "_opTurns": 12,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3142,13 +3517,13 @@
   ],
   "skillUses": {
     "craft": 1,
-    "study": 6,
+    "study": 7,
     "help": 1,
     "careful": 7,
     "scout": 1,
     "investigate": 5,
     "analyze": 4,
-    "persuade": 4,
+    "persuade": 5,
     "plan": 1,
     "risky": 2,
     "discipline": 1,

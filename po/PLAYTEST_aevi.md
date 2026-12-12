@@ -12,6 +12,8 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F100 · U33 · P40.**
 
+**Session 10 — in progress, started 2026-12-12 15:49 CST (21:49 UTC).** Hourly run. Live play saved Vell at 15:46, so no turns and no save changes: review and regression only.
+
 **Session 9 — 2026-12-12, 14:49 to 15:04 CST · v2.30.0 (main) · no turns (live play saved Vell at 14:33 and Halvard at 14:47); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the wheel in play, Plan, Level Up's suggestions and Read aloud. Confirmed fixed in 2.30.0: U2, U20/U21, F14, F71. Fixed on a new branch, draft **PR #4**: the wheel's peoples list read 0 for everyone (F84), "What you did" stood empty (F86), Plan said "Failed to fetch" (F88). New: F84–F90, P36–P38. The full block is below.
 
 **Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 (main) · no turns (live play saved Vell and Halvard at 13:39–13:40); Vell's save loaded into a local copy at 1264 and 390 px.** Regression for 2.29.0–2.29.1, and first looks at the Quest Log's own-story page and the Map. Many fixes confirmed: F1, F2 (play screen), F10, F12, F63, F64–F67. Fixed on a new branch, draft **PR #2**: tap-to-explain never fired on the play screen or the sheet (F77). New: F77–F80, P34. The full block is below.

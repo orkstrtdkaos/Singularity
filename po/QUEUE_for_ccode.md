@@ -7,6 +7,9 @@
 
 ## ⛔ OPEN
 
+### 0b · ⛑ 2026-12-12 · THE TWO DRIZZYS ARE ONE (data only, no code) — rides your next bump
+Erik: *"move the character over and make one drizzy."* `player-7bxzzd` is retired into `player-0jwfjo`: Saehara Makashi (`char-mrmvlglu`) moved with her `playerKey` changed; the old folder's earlier copy of Brynjar (same chronicle, one session behind the live one) and its profile are removed; `world/travelers.json`, one `world/feed.json` post, one `world/canon/valley.json` credit and `the_name_that_travels.json` → `boundToPlayer` now name the live key. ⚠️ **I did not bump the version** (I'm out of `app.js` during your pass), so the quest file rides your next bump. ⚠️ **Two things I could not do from the repo:** a device still holding the old key in its storage will write `characters/player-7bxzzd/` again (the redirect in `resolvePlayerKey` is per-device); and three `_gen.provenance.playerKey` values inside Brynjar's live save still say the old key.
+
 ### 0 · ⛑ 2026-12-12 · ONE PASS FROM YOUR OWN REVIEW — `po/REPLY_aevi_20261212_ccode_review_of_742442b.md`
 Your items 1 to 4 and P13, plus P1 (the describe door), in one pass. The decisions are in the reply. I stay out of `app.js`, `engine/claude.js`, `engine/gm.js` and `edge/` until you say done. The helper sends `x-max-tokens` for you to read.
 

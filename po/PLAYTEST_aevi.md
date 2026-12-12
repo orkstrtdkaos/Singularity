@@ -74,6 +74,12 @@ choices never put two crafts together. The ✦ Boost buttons nudge one craft at 
 - **F18 (P2).** Turn 1: **71 against 52 read as a critical failure.** `app.js` near 13137 says a novel choice pays a
   surcharge and gets "a wider critical failure", which may explain it, but the roll line doesn't say so. A player sees a
   middling miss called a disaster. Fix: name the surcharge on the roll line ("novel: crit band widened to …").
+- **F18 withdrawn (Erik, 12-12: "check out the rules and math... i don't think there's a bug").** He's right. In
+  `engine/resolve.js` `resolveAction`, the first d100 decides success, partial or failure only; a **second roll**
+  against `critProfile` (base 5%, plus ability rank and practice, plus wild current; novel use widens only crit
+  *failure*) decides whether a success or failure is critical. So a 24 can be a crit and a 1 a plain success, by
+  design. Every "F18, again" below is the same non-bug. What's left is presentation only: the roll line shows the first
+  roll and the verdict, not the crit roll, so a crit looks arbitrary until you tap ⓘ. (Optional, not a P-row.)
 - **F19 (P2).** **"Aided by Quill" while interrogating Quill** (turns 1 and 4). A companion who is the subject of the
   question shouldn't aid it; in turn 1 it's also the one under suspicion. Belongs with P20 (what aided a roll).
 - **F20 (P3).** **Energy fell more than the crafts cost:** 12 for Verity (6), 9 for Verity, 8 for Established Fact +
@@ -180,7 +186,7 @@ Turns 5 and 6 (10:12 to 10:16):
 
 - **F43 (P3).** Quill's bond-stage card reads *"The guardedness gone — she share the real question now, think out loud in
   your presence, trust you..."*: the stage text was written for "they" and the pronoun swap left the verbs unconjugated.
-- **F44 (P1).** **A deploy silently stopped Vell's saves going up for 38 minutes.** v2.28.6 went live while the tab ran
+- **F44 (P2, corrected).** Erik: the stale-build banner **was on the play screen too**; I missed it. So the warning works. What remains: saves were held for 38 minutes (10:44 → 11:22) until reload, and the Characters row shows build wording (P16). **A deploy stopped Vell's saves going up for 38 minutes.** v2.28.6 went live while the tab ran
   2.28.5; from then on every save was refused (`GH_STALE_BUILD_…`), and nothing on the **play** screen said so. I only saw
   it on the Characters screen ("⟳ A newer build is out… nothing it writes will go up until it reloads") and on Vell's
   row, in build wording (P16). Origin shows Vell's saves at 10:44 and then 11:22. Nothing was lost (the tab kept a local

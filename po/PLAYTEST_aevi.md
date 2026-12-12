@@ -18,6 +18,25 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
+## Session 9 — 2026-12-12, from 14:49 CST · v2.30.0 on main · review and regression from a local copy (1264, 768 and 390 px)
+
+No turns. Live play saved Vell at 14:33 and Halvard at 14:47, two minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. As in Sessions 7 and 8, I loaded **a copy of Vell's save from origin (as of 14:33) into a local copy of 2.30.0** in my own workspace, with `?dev=0` and every request that isn't to the local copy blocked (the page asked only for the art service, and was refused). Nothing I pressed there reached a save, a model or the family.
+
+### a. Vell's story (read, not played)
+
+| Where | What I saw | Read |
+|---|---|---|
+| Play screen, as saved at 14:33 | Day 5, dawn, at Harmonic Heights. Vell backed away from the Kept Hunger at the drainage cut; it let her go ("Quill… whispers that it let you go, and that it has no business letting anyone go"). Corvin Aldertide waits on the lawspeaker's bench "the way a man watches the first honest face in a long wait." Four choices: go to Corvin, ask Quill about the Ashwarden vessel, read the Hunger with **Plain Seeing (3 energy, ~100 in a hundred)**, or warn the terrace hands (~40). Quests: "The Lawspeaker's Seal" and **"Journey to Harmonic Heights — about 1 day on foot… 1 ration short"**. | The telling is good: the monster's mercy is the uncanny part, and Quill says so. **But a journey to the place she is standing in is still open** in the Quests panel (F85 below), and Corvin is still the stand-in for Halvard (F82). Load from the roster to the full play screen: **1.7 s**. |
+
+### b. First looks: the wheel in play, and Plan (from "Not yet touched")
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Play → Abilities → "Open the wheel" | Opened it | "The Skill Wheel", 8 function filters plus "Attainable", "…or by exact function", zoom +/−/⤢, the wheel (24 poles, Folk at the centre, a Precursor ring) and **"THE PEOPLES 24 · BY AXIS"** beside it. Lands at the top. | 1.6 s | Beautiful, and dense: 428 craft nodes at once. As a player I want to find "what can I take with my 5 points", and the Attainable filter is the way, but nothing points me to it first. |
+| 2 | The peoples list beside the wheel | Read it; tapped The Verists | **Every people reads 0.** The Verists' tooltip: "The Verists — 0 crafts, none you can take right now", while Vell owns nine crafts and has 5 points. Tapping holds the people on the wheel (that part works). | instant | **F84 (P2), a bug.** The list counts from fields the wheel's nodes don't have. Fixed on a branch (see below). |
+| 3 | The wheel by keyboard | Tabbed through the page (60 stops) | Filters, zoom, the 24 peoples, Back and List view all take focus. **No craft node does** (0 of 428 are focusable). | — | The List view is the keyboard path, so this passes WCAG as an equivalent, but nothing tells a keyboard player that. Small: a line "Using a keyboard? List view has every craft." |
+| 4 | Play → ⚙ Plan | Opened it, pressed Assess empty, then wrote a goal and two steps and pressed Assess | "Plan a Gambit": goal, steps with fallbacks, + step, ▲ ▼ remove, Fill from our conversation, Assess, GM look at this, Run it, Start over. Empty: "Give the plan a goal and at least one step." Filled: **"Couldn't read the plan (Failed to fetch) — try again."** (the copy has no model). **Run it stays disabled** until a plan is assessed. | 1.2 s to open | Clear and well gated. Two small things: the error passes the browser's own words ("Failed to fetch") to the player, and the disabled Run gives no reason. The goal's example ("get the falsified purity logs out…") is someone else's story; Vell's own quest would be a kinder example. Assessing and running are owed on a live run. |
+
 ## Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 on main · regression and review from a local copy (1264 and 390 px)
 
 No turns. Live play saved Vell and Halvard at 13:39–13:40, ten minutes before this run, and went on while it ran (Vell 46–49, Klee 41–42 above). So I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 13:40) into a local copy of 2.29.1**, served from my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model. This time I used `?dev=0`, so none of the developer panels are in the counts. Anything I pressed there, including "Mark this stage met", changed only that throwaway copy.

@@ -20,6 +20,7 @@ const MODEL_MAP = {
   // A fast, cheap beat that lands in a second, so the player is never staring at a dead panel.
   "combat-quick-beat": "claude-haiku-4-5-20251001",
   "intent-parse": "claude-haiku-4-5-20251001",
+  "story-lived": "claude-sonnet-4-6",   // CCODE-760: has this stage of their own story already been played? Judgement, a yes or no each, rarely asked
   "codex-adjudicate": "claude-sonnet-4-6",   // SNG-153: identity judgement — worth Sonnet, one batched call
   "chronicle-compress": "claude-haiku-4-5-20251001",
   "codex-summarise": "claude-haiku-4-5-20251001",   // SPEC_codex §3a: compression, not judgement — cheap, one batched call on codex open
@@ -35,7 +36,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-4-6"
 };
 
-const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "gm-retell": 4000, "codex-adjudicate": 1600, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "gm-retell": 4000, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

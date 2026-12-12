@@ -2448,7 +2448,7 @@ console.log("\n── §179 · labelled rows and chips on the holding card; Hugi
     /\.known-npc \.npc-name \{[^}]*text-overflow: ellipsis[^}]*white-space: nowrap/.test(css179) && /\.known-npc \.rep-band \{[^}]*white-space: nowrap/.test(css179) && /\.npc-ctls \{/.test(css179) && /\.npc-ctl \{[^}]*background: none/.test(css179)
     && /<span class="npc-ctls"><button class="npc-ctl" data-setname=/.test(app179) && /<\/button>\$\{imagesEnabled\(\)[^\n]*<\/span>` : "";/.test(app179));
   check("§179: …a person whose name is only \"—\" is shown by what they are, in parentheses, and every name and standing carries its full text as a title",
-    /const shownName = \(p\) => \{[^\n]*nameIsUnknown\(rec\)[^\n]*`\(\$\{role\.slice\(0, 28\)\}\)`/.test(app179)
+    /const shownName = \(p\) => \{[^\n]*nameIsUnknown\(rec\)[^\n]*roleInBrief\(rec\?\.role\)[^\n]*`\(\$\{role\}\)`/.test(app179)
     // ⛑ CCODE-477 finishes what this gate's own comment below started. It asserted the CLAIM for the partner
     // row and went on pinning the SPELLING for the ordinary one — `title="${esc(shownName(p))}"` exactly — so
     // SNG-638 N5 reddened it by making the hover carry the WHOLE name and the office, which is strictly more
@@ -2543,7 +2543,7 @@ console.log("\n── §182 · the reverse schema gate: what the engine reads of
   const schema182 = rj("schemas/ability.schema.json");
   const top182 = new Set(Object.keys(schema182.properties || {})), rank182 = new Set(Object.keys(schema182.properties?.tree?.items?.properties || {}));
   // ⛔ THE ENGINE'S OWN STAMPS — written by the engine, never by content, so never in the schema. Each names its writer; add one only with its writer.
-  const RUNTIME182 = { minted: "braids.js mints a braid onto customAbilities; reconcile.js reads it", subAttributeByFunction: "state.js stamps it at load (§166)", image: "app.js stamps the gallery portrait" };
+  const RUNTIME182 = { minted: "braids.js mints a braid onto customAbilities; reconcile.js reads it", subAttributeByFunction: "state.js stamps it at load (§166)", image: "app.js stamps the gallery portrait", packSystem: "state.js stamps the file a craft comes from at load (CCODE-219)" };
   const JS182 = new Set("length map filter find some every forEach slice join push includes reduce flatMap sort indexOf toLowerCase toUpperCase trim split replace startsWith endsWith keys values entries hasOwnProperty toString concat at test match size add has get set delete call apply bind then catch constructor prototype".split(" "));
   // the names the engine binds a craft to; a craft bound to another name escapes this scan, which is a naming defect worth a name
   const VARS182 = ["ability", "ab", "abDef", "abilityDef", "craft"];
@@ -3885,7 +3885,8 @@ console.log("\n── §31B · every craft is asked its people, not its physics 
   // ⚠️ SYSTEM CHECKS ARE NOT BYPASSES AND MUST SURVIVE. `powerSystem === "precursor"` asks a real question
   // about physics; SNG-381 settled that precursor/learned/combination are NOT traditions. ⛔ A sweep that
   // removed these would have traded a display bug for a logic one.
-  const sysChecks = (app31.match(/powerSystem\s*[=!]==\s*"/g) || []);
+  // CCODE-759: "is this one of the six Precursor Arts" is asked through `isPrecursorArt` now — the same question, so it counts
+  const sysChecks = (app31.match(/powerSystem\s*[=!]==\s*"|isPrecursorArt\(/g) || []);
   check("§31B: the powerSystem SYSTEM checks are untouched — they ask a different question",
     sysChecks.length >= 8, `${sysChecks.length} system checks`);
 }
@@ -4682,7 +4683,7 @@ console.log("\n── §41 · R24 · sex is set at generation ──");
 
   // ⛔ AND PC CREATION ASKS FOR IT — the fourth door, again.
   const app41 = readFileSync(join(root, "app.js"), "utf8");
-  check("§41: character creation offers a sex control", /id="c-sex"/.test(app41));
+  check("§41: character creation offers a sex control", app41.includes('sexField("c-sex")') && /id="\$\{id\}"/.test(app41));
   check("§41: …it is bound", /getElementById\(\"c-sex\"\)\.onchange/.test(app41));
   check("§41: …and it reaches the character record", /sex:\s*state\.sex\s*\|\|\s*undefined/.test(app41));
 }
@@ -8948,7 +8949,7 @@ console.log("\n── §79 · the spread reads its dial · a busy pass is bounde
   const app79 = rd("app.js"), css79 = rd("style.css");
   check("§79: ⛔ …and the digest SCROLLS — the body has a height of its own and the title stays outside it",
     /<div class="news-body">\$\{body\}<\/div>/.test(app79) && /\.news-body \{[^}]*max-height:[^}]*overflow-y: auto/.test(css79)
-    && /news-title[^]{0,80}news-body/.test(app79));
+    && /news-title[^]{0,160}news-body/.test(app79));
 }
 
 /* ═════ §80 — A PARTY MEMBER FIGHTS FROM THEIR OWN SHEET (SPEC_party_mode_phase2 §6 / R36, 2026-09-05) ═════ */
@@ -23907,7 +23908,7 @@ console.log("\n── §297 · a gate leads to the hub through the network, and 
   check("§297: ⛔ …and a label's box is measured from the string it DRAWS, badge and all — not from the bare name",
     // ✅ CCODE-657: the drawn string is trimmed, because a place not heard of has its name WITHHELD (an empty name) and
     // may still carry a tally — "+2" is what it draws, and what the box measures
-    /const text416 = \(m, by\) => \(m\.name \+ \(by\[m\.id\] \? ` \+\$\{by\[m\.id\]\}` : ""\)\)\.trim\(\);/.test(paint297)
+    /const text416 = \(m, by\) => \(m\.name \+ \(by\[m\.id\] \? ` \+\$\{by\[m\.id\]\} more` : ""\)\)\.trim\(\);/.test(paint297)
     && /ctx\.measureText\(text416\(m, by\)\)\.width/.test(paint297)
     && /const pass2 = placeLabels\(boxes416\(kept1, pass1\.hiddenBy\)\);/.test(paint297)
     && !/w: ctx\.measureText\(m\.name\)\.width/.test(paint297));
@@ -24513,6 +24514,7 @@ console.log("\n── §306 · the fire tests, sealed — every door applyTurn c
     _reportingLegs: "autoVerifyLeg returns first while a fire test runs",
     CONTENT: "mintTransitLocation returns first while a fire test runs",
     // ⛑ CCODE-725: the turn's affiliate sweep calls `affiliateNpc` directly now (it reached the turn only as a callback before)
+    _livedAsking: "asked on a timer after the beat, and the timer is not set while a fire test runs (CCODE-760)",
     _peopleVocab: "a memo of the people vocabulary, built from CONTENT.npcs alone — nothing of the character is in it",
   };
   const reached306 = Object.keys(reach306?.written || {});
@@ -38980,6 +38982,120 @@ console.log("\n── §445 · the clock keeps the quarter-hours, and a quest ca
   const Q = await import("../engine/quests.js"), c = { quests: [{ id: "x", title: "The Stay", status: "active", progress: [] }] };
   Q.applyQuestUpdates(c, [{ op: "fail", questId: "x", note: "You let this go." }]);
   check("§445: a quest the GM made can be called done or let go (U23), and what happened stays", c.quests[0].status === "failed" && c.quests[0].progress.includes("You let this go.") && /id="quest-letgo"/.test(app) && /This is done<\/button>/.test(app), JSON.stringify(c.quests[0]));
+}
+
+/* ═════ §446 — WHAT YOU SAID CARRIES FORWARD, A TRADE HAS ITS TOOLS, AND A TAP EXPLAINS (CCODE-758) ═════ */
+// Aevi's playtest list, 2026-12-12: P2, P5, U2, U7, U11, U20, U21, F15, F16.
+console.log("\n── §446 · your description carries forward, your trade is in your bag, a tap explains (CCODE-758) ──");
+{
+  const G = await import("../engine/gm.js"), TV = await import("../engine/travelers.js"), F = await import("../engine/field.js"), app = rd("app.js");
+  const at = (p, m, s, r, bio, sex) => G.carriedFrom({ attributes: { physical: p, mental: m, social: s, practical: r }, bio, sex });
+  const sum = c => Object.values(c.attrs || {}).reduce((a, b) => a + b, 0);
+  const fair = at(2, 4, 2, 4), over = at(4, 4, 3, 3), under = at(1, 4, 1, 2), wild = at(9, -3, 2.6, 3);
+  check("§446: ⛔ THE FOUR ATTRIBUTES COME FROM THE WORDS (P2), and they always spend exactly the pool, 1 to 4 each",
+    JSON.stringify(fair.attrs) === '{"physical":2,"mental":4,"social":2,"practical":4}' && [fair, over, under, wild].every(c => sum(c) === 12 && Object.values(c.attrs).every(n => n >= 1 && n <= 4)), JSON.stringify([over, under, wild].map(c => c.attrs)));
+  check("§446: …a reading that spent too much keeps its lean, and the two lowest share the cut", JSON.stringify(over.attrs) === '{"physical":4,"mental":4,"social":2,"practical":2}', JSON.stringify(over.attrs));
+  let every = true; for (let a = 0; a <= 5; a++) for (let b = 0; b <= 5; b++) for (let c = 0; c <= 5; c++) for (let d = 0; d <= 5; d++) { const x = at(a, b, c, d); if (sum(x) !== 12) every = false; }
+  check("§446: …whatever four numbers arrive, all 1,296 settle", every);
+  const bare = G.carriedFrom({}), odd = G.carriedFrom({ attributes: { physical: 3, mental: "lots" }, bio: { story: 7, hometown: "  Millbrook  ", villain: "x" }, sex: "dragon" });
+  check("§446: a reading without them leaves those steps asking as they did", bare.attrs === null && bare.told === 0 && bare.sex === "" && odd.attrs === null);
+  check("§446: …only the six story fields, only text, trimmed; an unlisted sex is unset", odd.bio.hometown === "Millbrook" && odd.bio.story === "" && odd.told === 1 && !("villain" in odd.bio) && odd.sex === "");
+  const gm = rd("engine/gm.js");
+  check("§446: the reader is told to leave a field empty rather than invent one", /Leave a field as an empty string when their words do not say; never invent/.test(gm) && /add up to exactly 12/.test(gm));
+  check("§446: ⚑ and the later screens open on it", /state\.bioDraft = said\.told \? said\.bio : null/.test(app) && /story: "", \.\.\.\(state\.bioDraft \|\| \{\}\) \}, revertTo/.test(app) && /state\.attrs = said\.attrs; state\.attrsSeeded = true; state\.attrsConfirmed = false/.test(app));
+  check("§446: every door asks for sex, which R24 says is set at generation; two of the three never did", ["c-sex", "dr-sex", "p-sex"].every(id => app.includes(`\${sexField("${id}")}`) && app.includes(`getElementById("${id}").onchange`)));
+
+  const bgs = JSON.parse(rd("content/packs/core/rules/backgrounds.json")).backgrounds;
+  const items = new Set(readdirSync(join(root, "content/packs")).flatMap(p => { try { return readdirSync(join(root, "content/packs", p, "items")).flatMap(f => (JSON.parse(rd(`content/packs/${p}/items/${f}`)).items || []).map(i => i.id)); } catch { return []; } }));
+  const bad = bgs.filter(b => !(b.startingGear?.length >= 2) || b.startingGear.some(id => !items.has(id) || id === "travelers_pack" || id === "waterskin")).map(b => b.id);
+  check(`§446: ⛔ EVERY BACKGROUND BRINGS TWO THINGS OF ITS OWN (F15), and every one is a real item — ${bgs.length} backgrounds`, bgs.length >= 40 && !bad.length, bad.join(", "));
+  check("§446: …the archivist has a notebook and a blade, and the list is read off the background", bgs.find(b => b.id === "archivist").startingGear.includes("writing_case") && /backgroundById\(background\)\?\.startingGear/.test(app) && !/GEAR_BY_BACKGROUND/.test(app));
+
+  const who = { name: "Bramble", where: { settlementName: "Cairnhold", sinceWorldDay: 165 }, updatedAt: new Date(0).toISOString() };
+  check("§446: one clock in the line a player reads (F16); the GM still has the world-day", !/world-day/.test(TV.travelerHereLine(who, { now: 7200000, days: false })) && /since world-day 165/.test(TV.travelerHereLine(who, { now: 7200000 })) && /travelerHereLine\(c, \{ days: false \}\)/.test(app));
+  check("§446: ⛔ A SCREEN THAT CAN HOLD FOCUS IS NOT A BUTTON (U2): tabindex -1 no longer stops a tap from explaining", /\[tabindex\]:not\(\[tabindex='-1'\]\)/.test(app) && /<div tabindex="-1" class="play/.test(app));
+  const rules446 = JSON.parse(rd("content/packs/core/rules/resolution.json"));
+  const nov = new Function("CONTENT", "esc", app.slice(app.indexOf("function noveltyLineHtml(r)"), app.indexOf("function choiceRoll(")) + "; return noveltyLineHtml;")({ rules: rules446 }, s => s);
+  const duo = nov({ action: { novel: true, abilityId: "a", comboAbilities: ["a", "b"] } }), solo = nov({ action: { novel: true } });
+  check("§446: a new use says what it costs AND what it pays, with the rules' own numbers; two crafts are called two crafts; the why-popover says it too (U11)",
+    duo.includes("Two crafts joined") && solo.includes("Something you haven't done before") && [duo, solo].every(s => s.includes(`${rules446.novel.difficultySurcharge} harder to land`) && s.includes(`${rules446.xp.novelBonus} more experience`) && s.includes(`${rules446.novel.discoveryBonus} easier every time after`)) && nov({ action: {} }) === "" && /New ground costs, and it pays\. \$\{noveltyPays\(\)\}/.test(app), duo);
+  check("§446: somebody whose story opens here has not been away (P5)", /newborn \? "What people are talking about" : "While you were away…"/.test(app));
+  check("§446: the map calls the lattice what the place chips call it; a source on a place wears no second name; a count says more (U20)", F.KIND_LABEL.precursor === "Precursor lattice" && /drawnHere\.has\(s\.id\) \? \(well \? "well" : "sink"\) : s\.name/.test(app) && (app.match(/ \+\$\{(?:by\[m\.id\]|more0|more)\} more`/g) || []).length === 3);
+  check("§446: a people missing from the craft list is accounted for (U7), and Settings says who has the last word on the model (U21)", /ownPeoplesMissing\(byTrad, learnable\)\.map/.test(app) && /family models page has the last word/.test(app));
+}
+
+/* ═════ §447 — THE STORY-ONLY DOOR IS FOR THE SIX PRECURSOR ARTS (CCODE-759) ═════ */
+// Found under Aevi's U7: Halvard, an Unmaker, had none of his own people's crafts to learn and never would have.
+console.log("\n── §447 · a people's own crafts are theirs to learn; the story-only door is for the six (CCODE-759) ──");
+{
+  const P = await import("../engine/progression.js"), S = await import("../engine/skilltree.js"), T = await import("../engine/traditions.js"), app = rd("app.js");
+  const rules = JSON.parse(rd("content/packs/core/rules/resolution.json")), cat = {};
+  for (const p of readdirSync(join(root, "content/packs"))) { let fs = []; try { fs = readdirSync(join(root, "content/packs", p, "abilities")); } catch { continue; }
+    for (const f of fs.filter(f => f.endsWith(".json"))) { const pack = JSON.parse(rd(`content/packs/${p}/abilities/${f}`)); for (const a of pack.abilities || []) cat[a.id] = { ...a, powerSystem: a.powerSystem || pack.powerSystem, ...(pack.powerSystem ? { packSystem: pack.powerSystem } : {}) }; } }
+  const trad = JSON.parse(rd("content/packs/core/rules/traditions.json")), idx = T.buildTraditionIndex(trad, JSON.parse(rd("content/packs/core/rules/traditions_v2.json")));
+  const arts = Object.values(cat).filter(S.isPrecursorArt).map(a => a.id).sort(), named = [...trad.specialSystems.find(s => s.traditionId === "precursor").abilities].sort();
+  check("§447: ⛔ THE GATED CRAFTS ARE EXACTLY THE ONES traditions.json NAMES", arts.join() === named.join() && arts.length === 6, arts.join());
+  const runs = Object.values(cat).filter(a => a.powerSystem === "precursor" && !S.isPrecursorArt(a));
+  check(`§447: …and what merely draws on the lattice is an ordinary craft of its people — ${runs.length} of them`, runs.length > 90 && runs.every(a => a.tradition));
+  const pc = (t, level = 5) => ({ origin: t, nativeTradition: t, domains: { primary: t, secondary: null, tertiary: null }, level, skillPoints: 20, abilities: [], attributes: { physical: 4, mental: 4, social: 4, practical: 4 }, precursorAccess: [] });
+  const can = (c, id) => P.canLearnAbility(c, id, cat, rules, { traditionIndex: idx });
+  const shut = []; let peoples = 0;
+  for (const t of T.ringOrder(idx)) { const own = Object.values(cat).filter(a => a.tradition === t && !S.isPrecursorArt(a) && S.abilityTier(a) <= 2 && !a.companionTaught && a.powerSystem !== "learned"); if (!own.length) continue; peoples++;
+    const c = pc(t), no = own.filter(a => ["domain"].includes(can(c, a.id).gate)); if (no.length) shut.push(`${t}: ${no.map(a => a.id).join(" ")}`); }
+  check(`§447: ⛔ NO PEOPLE IS SHUT OUT OF ITS OWN FIRST TWO TIERS — ${peoples} peoples`, peoples >= 24 && !shut.length, shut.join(" · "));
+  const un = pc("unmaker", 3); const got = P.learnAbility(un, "clean_removal", cat, rules, { traditionIndex: idx });
+  check("§447: …an Unmaker at level 3 learns the next Unmaker craft with a point", got.ok && un.abilities.some(a => a.abilityId === "clean_removal"), JSON.stringify(got));
+  const la = pc("lattice", 20);
+  check("§447: ⚑ THE SIX STAY SHUT, to the Lattice's own people too, until the story opens one", named.every(id => can(la, id).ok === false) && (() => { la.precursorAccess = ["latticespeak"]; return can(la, "latticespeak").gate !== "domain" && can(la, "foreclose").gate === "domain"; })());
+  check("§447: a native's own craft is not cross-class, and only the six leave the precursor's mark on you", !S.isCrossClass(cat.fault_sense, { nativeTradition: "unmaker" }) && S.isCrossClass(cat.foreclose, { nativeTradition: "unmaker" }) && /if \(isPrecursorArt\(ab\)\) \{\s*const drift/.test(app));
+  check("§447: the wheel draws them on their people's spoke, not sealed outside the ring", /if \(isPrecursorArt\(ab\)\) \{ precursor\.push\(ab\); continue; \}/.test(app) && !/ab\??\.powerSystem === "precursor"/.test(app));
+}
+
+/* ═════ §448 — A STORY TAKEN UP MIDWAY ASKS WHAT HAS ALREADY BEEN LIVED, AND A NAME IS SAID BEFORE IT IS LISTED (CCODE-760) ═════ */
+// Aevi's check of 2.29.1 with a real model, 2026-12-12: two characters, two beats each, no stage reported; F74, F75; 60 xp where the ending said 100.
+console.log("\n── §448 · the stages already lived, and a name the story never said (CCODE-760) ──");
+{
+  const Q = await import("../engine/quests.js"), N = await import("../engine/npcs.js"), app = rd("app.js");
+  const st = (id, objective) => ({ id, objective });
+  const who = (over = {}) => ({ name: "Vell", actionCount: 49, quests: [{ id: "mule", title: "The Lame Mule", summary: "A carter wants help north.", status: "active", progress: [] }], npcRegistry: {},
+    chronicle: ["Vell read the cut page with Plain Seeing: it is in her own hand.", { summary: "The registry's tallies showed a sleep she was paid for." }, { kind: "quest_resolved", summary: "something else entirely" }],
+    deeds: [{ description: "Challenged the clerk under Verity." }],
+    personalArc: { id: "the-cut-page", arcId: "a1", name: "The Cut Page", premise: "A page was cut from her notebook.", stakes: "Who she is stands on it.", stages: [st("s1", "Find the clean cut"), st("s2", "Read the registry's tallies"), st("s3", "Find the page itself")],
+      outcomes: [{ id: "copy", name: "Copy", summary: "Keep both.", effects: [{ type: "xp", amount: 100 }] }, { id: "burn", name: "Burn", summary: "Let it go." }] }, ...over });
+  const v = who(), took = Q.takeUpPersonalArc(v, {}), own = Q.ownStoryQuest(v);
+  check("§448: ⛔ A STORY TAKEN UP MIDWAY IS ASKED ABOUT ONCE — the GM was asked in passing and answered for neither of two characters", !!took && !!own && Q.livedStagesOwed(v) === own);
+  const ask = Q.buildLivedStagesPrompt(v, own);
+  check("§448: the question has every open stage and everything the save remembers: scenes, deeds, notes", ["s1: Find the clean cut", "s2: ", "s3: ", "in her own hand", "a sleep she was paid for", "Challenged the clerk under Verity"].every(t => ask.includes(t)) && !/something else entirely|undefined|\[object/.test(ask), ask.slice(0, 600));
+  const yes = (id, because = "Vell did exactly this in the registry.") => ({ id, met: true, because });
+  Q.noteLivedStages(v, own.id, { stages: [yes("s1"), { id: "s2", met: false, because: "" }, yes("s3"), yes("s9"), { id: "s2", met: "true", because: "She read the tallies there." }] });
+  check("§448: only a plain yes, with its reason, for a stage that is there; and nothing is marked by it", JSON.stringify(Object.keys(own.lived)) === '["s1","s3"]' && own.stageIndex === 0 && !own.completedStages?.length && Q.livedStagesOwed(v) === null, JSON.stringify(own.lived));
+  check("§448: ⛔ THE CARD OFFERS ONLY WHAT IS NEXT — a yes beyond a no waits its turn (Halvard: first and third played, second not)", Q.livedAhead(v).stages.map(s => s.id).join() === "s1" && Q.livedAhead(v).rest === 2);
+  check("§448: …and meanwhile the GM is told not to stage them again", /ALREADY LIVED, by the record: s1 \(Vell did exactly this in the registry\.\) \/ s3/.test(Q.structuredQuestsForGM(v, {})));
+  const a1 = Q.answerLivedStages(v, true);
+  check("§448: yes closes it through the one applier, with the reason in the log", a1.done === 1 && own.completedStages.join() === "s1" && own.stageIndex === 1 && own.progress.some(p => /↳ Vell did exactly/.test(p)) && !a1.awaitingResolution && /tallies/.test(a1.next), JSON.stringify(a1));
+  check("§448: …the third is offered when the second closes, and the last yes opens the endings without choosing one", Q.livedAhead(v) === null && Q.completeQuestStage(v, own.id, "s2").ok && Q.livedAhead(v).stages[0].id === "s3" && Q.answerLivedStages(v, true).awaitingResolution === true && own.status === "active");
+  const h = who({ name: "Halvard" }); Q.takeUpPersonalArc(h, {}); const hq = Q.ownStoryQuest(h); Q.noteLivedStages(h, hq.id, { stages: [yes("s1"), yes("s2")] });
+  const no = Q.answerLivedStages(h, false); h.actionCount += 50;
+  check("§448: ⛔ 'NOT YET' IS AN ANSWER — nothing is marked, and that stage is never asked about again", no.done === 0 && hq.stageIndex === 0 && Q.livedAhead(h) === null && Q.livedStagesOwed(h) === null);
+  const s = who(); Q.takeUpPersonalArc(s, {}); const sq = Q.ownStoryQuest(s); Q.noteLivedStages(s, sq.id, { stages: [] });
+  const at = (n) => { s.actionCount = 49 + n; return !!Q.livedStagesOwed(s); };
+  check("§448: a stage that has run its length without closing is asked about again, and not before", !at(1) && !at(Q.STAGE_BEATS - 1) && at(Q.STAGE_BEATS));
+  const fresh = who({ actionCount: 2, chronicle: [], deeds: [] }); Q.takeUpPersonalArc(fresh, {});
+  check("§448: a story that begins with its character is not asked about, nor one with nothing on record", Q.livedStagesOwed(fresh) === null);
+  for (const junk of [null, {}, { stages: "s1" }, { stages: [null, 3, { id: "s1", met: true }] }]) Q.noteLivedStages(s, sq.id, junk);
+  check("§448: an answer that cannot be read marks nothing", !sq.lived && Q.livedAhead(s) === null);
+  check("§448: ⚑ it is asked off the play loop, at the start and after a beat; the card never shows in a fight; the player's click is the only thing that marks",
+    (app.match(/setTimeout\(\(\) => maybeAskLivedStages\(\)/g) || []).length === 2 && /if \(!_fireTestDry\) setTimeout\(\(\) => maybeAskLivedStages/.test(app) && /const a = activeEnc\(\) \? null : livedAhead\(character\)/.test(app) && (app.match(/answerLivedStages\(character/g) || []).length === 1 && /"story-lived": "claude-sonnet/.test(rd("engine/claude.js")));
+
+  const p = who(); Q.takeUpPersonalArc(p, {}); const pq = Q.ownStoryQuest(p); for (const x of ["s1", "s2", "s3"]) Q.completeQuestStage(p, pq.id, x);
+  const end = Q.resolveStructuredQuest(p, pq.id, "copy", {});
+  check("§448: an ending reports the experience it pays (Vell: written 100, paid 60)", end.ok && end.xp === 60 && end.applied.find(x => x.type === "xp").amount === 60, JSON.stringify([end.xp, end.applied]));
+  check("§448: …and a large ending is a large deed; every one had weighed the same", p.deeds.at(-1).weight === 3, JSON.stringify(p.deeds.at(-1)));
+
+  check("§448: what somebody is, cut between words (F74)", N.roleInBrief("unseen registry clerk whose hand marked the ticks and the pay-book") === "unseen registry clerk" && N.roleInBrief("second clerk, registry hall") === "second clerk" && N.roleInBrief("keeper of the long northern road and of the gate beyond it") === "keeper of the long northern road" && N.roleInBrief("") === "");
+  const before = { clerk: { name: "The Unseen Clerk", nameRevealed: false }, marr: { name: "Dren Marr", nameRevealed: true } };
+  const reg = { clerk: { name: "Sennet Pennock", nameRevealed: true }, marr: { name: "Dren Marr", nameRevealed: true }, newcomer: { name: "Ilse", nameRevealed: true } };
+  check("§448: ⛔ A NAME THE TELLING NEVER SAID IS SAID (F75), and one it did say is not said twice", N.namesLearnedUnsaid(before, reg, "\"Now the name… Who you are.\"").map(x => x.now).join() === "Sennet Pennock" && !N.namesLearnedUnsaid(before, reg, "\"Sennet,\" she says.").length && !N.namesLearnedUnsaid(before, reg, "It was Pennock's hand.").length && /namesLearnedUnsaid\(namesBefore, character\.npcRegistry, turn\.narration\)/.test(app));
 }
 
 /* ══════════ REPORT ══════════ */

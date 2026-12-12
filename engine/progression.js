@@ -9,7 +9,7 @@
 
 import { applyLadderGrants } from "./ladder.js";
 import { slugify } from "./quests.js";
-import { meetsLearnGate, meetsRank3Gate, atCapacity, skillPointCost, learnPointCost, rankExpression, forkPending, abilityTier, tierPrice } from "./skilltree.js";
+import { meetsLearnGate, meetsRank3Gate, atCapacity, skillPointCost, learnPointCost, rankExpression, forkPending, abilityTier, tierPrice, isPrecursorArt } from "./skilltree.js";
 import { domainAccess, traditionOf, isFolkTradition, antipodeOf, isPoleTradition } from "./traditions.js";
 import { standingWithPeople } from "./reputation.js";
 import { trainerFor } from "./company.js";
@@ -584,7 +584,7 @@ export function unlockLevelFor(ability, rules, catalog = null) {
   // list; the ordinary shelf curve must not gate them a second time. Same for `learned`, which is
   // GM-granted and, as the existing comment says, "already personal".
   const sys = ability?.powerSystem;
-  if (sys === "combination" || sys === "learned" || sys === "precursor"
+  if (sys === "combination" || sys === "learned" || isPrecursorArt(ability)
       || sys === "living_current" || sys === "wild_current") return ability?.levelReq || 1;
 
   const bands = rules?.leveling?.tierUnlockBands;
@@ -616,7 +616,7 @@ export function effectiveLevelReq(ab, character, rules, catalog = null) {
   // be computed and every craft in a tier lands on its band START — coarser, but never wrong.
   const base = unlockLevelFor(ab, rules, catalog);
   if (sys === "learned") return base; // GM-granted, already personal
-  if (sys === "precursor") {
+  if (isPrecursorArt(ab)) {
     // SNG-011: the Precursor tier is never offered at creation or ordinary
     // level-up — access is unlocked per-ability in fiction (remnant, quest,
     // Old Roads mastery, a teacher). See character.precursorAccess.
@@ -841,7 +841,7 @@ export function canLearnAbility(character, abilityId, catalog, rules, opts = {})
   // SNG-131: precursor AND living_current are per-ability innate-access systems (seeded by origin, then
   // grown) — both route to effectiveLevelReq's access gate, NOT the domain gate (else any rootkin-domain
   // character could learn the living current, defeating "innate to the people").
-  const innateAccess = ab.powerSystem === "precursor" || ab.powerSystem === "living_current" || ab.powerSystem === "wild_current";
+  const innateAccess = isPrecursorArt(ab) || ab.powerSystem === "living_current" || ab.powerSystem === "wild_current";
   let req = ab.accord ? (ab.levelReq || 1)
     : innateAccess ? effectiveLevelReq(ab, character, rules, opts.catalog || catalog || null)
     : (character?.domains?.primary && idx) ? (domainGateFor(ab, character, idx).allowed ? (ab.levelReq || 1) : null)

@@ -403,6 +403,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 /* the decision strip is NOT an encounter — it pins its own gold hue so a live encounter's colour can't bleed in */
 .enc-frame-decision { --enc-hue: #7a5f2a; border-color: #7a5f2a; background: linear-gradient(180deg, rgba(212,162,74,0.12), var(--panel)); }
 .enc-frame-decision .enc-frame-title { color: #e0b25a; }
+.lived-stage { margin-top: 8px; padding-left: 10px; border-left: 2px solid #7a5f2a; font-size: 14px; line-height: 1.45; }
 .dec-roads { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .dec-road { display: block; width: 100%; text-align: left; background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; cursor: pointer; font-family: var(--font-ui); transition: border-color .15s, background .15s; }
 .dec-road:hover { border-color: #e0b25a; background: rgba(212,162,74,0.10); }

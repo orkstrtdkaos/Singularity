@@ -22,6 +22,10 @@
    "name": "Duelist",
    "category": "martial",
    "description": "One blade, one opponent, one exchange. You were trained for the moment where it is only the two of you and everything is decided in about a second.",
+   "startingGear": [
+    "belt_knife",
+    "healing_draught"
+   ],
    "gmHint": "Reads a single opponent perfectly and a melee badly. Contemptuous of brawls. Has killed, formally, and it was witnessed.",
    "affinity": [
     "FIGHT"
@@ -45,6 +49,10 @@
    "name": "Line-Soldier",
    "category": "martial",
    "description": "You stood in a line with people on either side of you and you did not step back. That is the whole art and it is harder than it sounds.",
+   "startingGear": [
+    "belt_knife",
+    "dried_rations"
+   ],
    "gmHint": "Thinks in formations. Trusts the person beside them instantly and completely, which has been exploited.",
    "affinity": [
     "FIGHT"
@@ -67,6 +75,10 @@
    "name": "Skirmisher",
    "category": "martial",
    "description": "You fought in the gaps — flanks, woods, night. Never a fair fight if you could help it, and you could usually help it.",
+   "startingGear": [
+    "belt_knife",
+    "smoke_bead"
+   ],
    "gmHint": "Instinctively finds the angle nobody is watching. Uncomfortable in the open. Bad at ceremony.",
    "affinity": [
     "FIGHT",
@@ -90,6 +102,10 @@
    "name": "Warden / Guard",
    "category": "martial",
    "description": "You protected a place, or a person, or a road, for years, and mostly nothing happened, and you stayed ready anyway.",
+   "startingGear": [
+    "belt_knife",
+    "storm_glass"
+   ],
    "gmHint": "Watches doors. Has the specific patience of someone who has waited a decade for one bad night.",
    "affinity": [
     "FIGHT",
@@ -114,6 +130,10 @@
    "name": "Hunter",
    "category": "martial",
    "description": "You tracked, waited, and killed what you needed and nothing you didn't. The old Valley ethic in a single motion.",
+   "startingGear": [
+    "belt_knife",
+    "hemp_rope"
+   ],
    "gmHint": "Reads ground and weather. Uneasy about hunting people, and has, and doesn't discuss it.",
    "affinity": [
     "EXPLORE",
@@ -137,6 +157,10 @@
    "name": "Bodyguard",
    "category": "martial",
    "description": "Your job was for somebody else to survive. Sometimes they did.",
+   "startingGear": [
+    "belt_knife",
+    "healing_draught"
+   ],
    "gmHint": "Places themselves between people and doors without noticing they are doing it. Cannot enjoy a meal facing away from the room.",
    "affinity": [
     "FIGHT",
@@ -160,6 +184,10 @@
    "name": "War-Leader",
    "category": "martial",
    "description": "You gave the orders. Some of them got people killed and some of them were right and a few were both.",
+   "startingGear": [
+    "belt_knife",
+    "writing_case"
+   ],
    "gmHint": "Assesses a fight as a problem of resources and morale. Carries a specific list of names.",
    "affinity": [
     "FIGHT",
@@ -184,6 +212,10 @@
    "name": "Arena Fighter",
    "category": "martial",
    "description": "You fought for a crowd, for money, under rules — and you have thought a great deal about the difference between a contest and a killing.",
+   "startingGear": [
+    "belt_knife",
+    "healing_draught"
+   ],
    "gmHint": "Performs. Knows exactly how to make a fight look better than it is. Has met the Coliseum's champions.",
    "affinity": [
     "FIGHT",
@@ -208,6 +240,10 @@
    "name": "Temple-Trained",
    "category": "practitioner",
    "description": "You learned your craft properly, in a house of it, from people who had done it for generations. You know the forms. You also know what the forms cost.",
+   "startingGear": [
+    "writing_case",
+    "clarity_tea"
+   ],
    "gmHint": "Cites the correct method. Genuinely pained by sloppy practice. Has a teacher whose approval still matters.",
    "affinity": [
     "INVESTIGATE"
@@ -231,6 +267,10 @@
    "name": "Self-Taught / Hedge-Practitioner",
    "category": "practitioner",
    "description": "Nobody taught you. You worked it out, alone, from wreckage and stubbornness, and you have gaps a temple-trained practitioner would find horrifying and instincts they will never have.",
+   "startingGear": [
+    "tool_roll",
+    "dried_rations"
+   ],
    "gmHint": "Unorthodox and effective. Bristles at correction. Occasionally does something no trained practitioner would think to try, and it works.",
    "affinity": [
     "EXPLORE"
@@ -254,6 +294,10 @@
    "name": "Lineage-Taught",
    "category": "practitioner",
    "description": "Your craft came down through your family, and it came with obligations, and you did not get to decline either.",
+   "startingGear": [
+    "clarity_tea",
+    "trade_tokens"
+   ],
    "gmHint": "Carries the family's reputation whether they want it or not. Someone, somewhere, is owed.",
    "affinity": [
     "SOCIAL"
@@ -269,6 +313,10 @@
    "name": "Precursor-Marked",
    "category": "practitioner",
    "description": "Something in the old lattice touched you and did not entirely let go. You did not ask for this and you cannot give it back.",
+   "startingGear": [
+    "prism_chip",
+    "dried_rations"
+   ],
    "gmHint": "The old works notice them. Address-Sense comes unbidden. Something is faintly, permanently different about them, and people can tell.",
    "affinity": [
     "INVESTIGATE",
@@ -289,6 +337,10 @@
    "name": "Battlefield-Taught",
    "category": "practitioner",
    "description": "You learned your craft while it was being used on you. There was no theory and there was no second attempt.",
+   "startingGear": [
+    "belt_knife",
+    "healing_draught"
+   ],
    "gmHint": "Fast, brutal, and effective under pressure; theoretically shaky. Cannot explain WHY it works, only THAT it does.",
    "affinity": [
     "FIGHT"
@@ -311,6 +363,10 @@
    "name": "Apprenticed to a Legend",
    "category": "practitioner",
    "description": "You were taught by one of the great ones. You were not their best student. You are still better than almost everyone else.",
+   "startingGear": [
+    "writing_case",
+    "clarity_tea"
+   ],
    "gmHint": "Name-drops nothing, ever, and it comes out anyway. Measures themselves against an impossible standard, permanently.",
    "affinity": [
     "INVESTIGATE",
@@ -334,6 +390,10 @@
    "name": "Found It By Accident",
    "category": "practitioner",
    "description": "You did a thing you should not have been able to do, once, in a bad moment, and you have spent every year since trying to understand what happened.",
+   "startingGear": [
+    "prism_chip",
+    "dried_rations"
+   ],
    "gmHint": "Genuinely does not know their own ceiling. Frightened of their own craft in a way trained practitioners find superstitious.",
    "affinity": [
     "EXPLORE"
@@ -349,6 +409,10 @@
    "name": "Craftsman / Artisan",
    "category": "craft",
    "description": "Making, mending, material sense. Your hands know things your mouth cannot explain.",
+   "startingGear": [
+    "tool_roll",
+    "belt_knife"
+   ],
    "gmHint": "Assesses everything by how it was made. Physically pained by shoddy work.",
    "affinity": [
     "EXPLORE",
@@ -372,6 +436,10 @@
    "name": "Mechanist / Engineer",
    "category": "craft",
    "description": "Systems, pressure, tolerance, failure. You have taken apart things that were not supposed to be taken apart.",
+   "startingGear": [
+    "tool_roll",
+    "prism_chip"
+   ],
    "gmHint": "Sees the mechanism under everything, including institutions and people. This is sometimes a gift.",
    "affinity": [
     "INVESTIGATE"
@@ -394,6 +462,10 @@
    "name": "Smith",
    "category": "craft",
    "description": "Heat, metal, and the specific stubbornness of a material that must be persuaded rather than forced.",
+   "startingGear": [
+    "tool_roll",
+    "belt_knife"
+   ],
    "gmHint": "Strong hands, long patience, and an unnerving stillness. Judges a person by their tools.",
    "affinity": [
     "EXPLORE",
@@ -417,6 +489,10 @@
    "name": "Builder",
    "category": "craft",
    "description": "Walls, roofs, bridges — things that must hold with people underneath them.",
+   "startingGear": [
+    "tool_roll",
+    "hemp_rope"
+   ],
    "gmHint": "Assesses every structure for load and failure, unconsciously, always. Sleeps badly under bad beams.",
    "affinity": [
     "EXPLORE"
@@ -439,6 +515,10 @@
    "name": "Trader / Merchant",
    "category": "craft",
    "description": "Roads, prices, and the exact moment a deal turns. You have been cheated and you learned from it.",
+   "startingGear": [
+    "trade_tokens",
+    "toll_chits"
+   ],
    "gmHint": "Prices everything reflexively, including favors. Knows what a thing is worth to THIS person, which is different.",
    "affinity": [
     "SOCIAL"
@@ -462,6 +542,10 @@
    "name": "Farmer / Herder",
    "category": "craft",
    "description": "Seasons, soil, animals, and the patience of people who cannot hurry the thing they depend on.",
+   "startingGear": [
+    "greenlore_satchel",
+    "dried_rations"
+   ],
    "gmHint": "Unhurried in a way that infuriates cities. Right about the weather. Right about the animal.",
    "affinity": [
     "EXPLORE"
@@ -484,6 +568,10 @@
    "name": "River-Runner",
    "category": "craft",
    "description": "The waterways, the crossings, the currents. You have pulled people out and you have failed to.",
+   "startingGear": [
+    "channel_pole",
+    "hemp_rope"
+   ],
    "gmHint": "Reads water the way others read faces. Uncomfortable far from it.",
    "affinity": [
     "EXPLORE",
@@ -507,6 +595,10 @@
    "name": "Survivalist",
    "category": "craft",
    "description": "You have been cold, hungry, and alone, and you came back, and you know exactly what that took.",
+   "startingGear": [
+    "hemp_rope",
+    "dried_rations"
+   ],
    "gmHint": "Always knows the exits, the water, and the days of food. Finds comfort suspicious.",
    "affinity": [
     "EXPLORE"
@@ -529,6 +621,10 @@
    "name": "Scholar",
    "category": "learned",
    "description": "Years with the records, and the knowledge of how much of what everyone believes is simply not in them.",
+   "startingGear": [
+    "writing_case",
+    "clarity_tea"
+   ],
    "gmHint": "Cites sources unprompted. Delighted by a primary document. Distrusts a story with no paper.",
    "affinity": [
     "INVESTIGATE"
@@ -551,6 +647,10 @@
    "name": "Archivist",
    "category": "learned",
    "description": "You keep what would otherwise be lost, and you have watched people try very hard to lose specific things.",
+   "startingGear": [
+    "writing_case",
+    "trade_tokens"
+   ],
    "gmHint": "Notices what is MISSING from a record, which is a rarer skill than reading one.",
    "affinity": [
     "INVESTIGATE"
@@ -573,6 +673,10 @@
    "name": "Physician",
    "category": "learned",
    "description": "You have had your hands inside someone who was dying. Sometimes it worked.",
+   "startingGear": [
+    "medics_satchel",
+    "healing_draught"
+   ],
    "gmHint": "Triages automatically, including people who did not ask. Does not flinch, and that unsettles people.",
    "affinity": [
     "INVESTIGATE",
@@ -596,6 +700,10 @@
    "name": "Lawspeaker",
    "category": "learned",
    "description": "You know what the rules actually say, as opposed to what everyone assumes, and the gap is where you live.",
+   "startingGear": [
+    "writing_case",
+    "trade_tokens"
+   ],
    "gmHint": "Finds the clause. Infuriating and indispensable in roughly equal measure.",
    "affinity": [
     "SOCIAL",
@@ -619,6 +727,10 @@
    "name": "Cartographer",
    "category": "learned",
    "description": "You made maps, which means you have been to the edges of them.",
+   "startingGear": [
+    "writing_case",
+    "storm_glass"
+   ],
    "gmHint": "Cannot stop orienting. Deeply disturbed by a place that resists being mapped.",
    "affinity": [
     "EXPLORE"
@@ -641,6 +753,10 @@
    "name": "Envoy / Diplomat",
    "category": "social",
    "description": "You spoke for people who could not be in the room, to people who did not want them there.",
+   "startingGear": [
+    "writing_case",
+    "trade_tokens"
+   ],
    "gmHint": "Reads a table instantly. Never says the first thing. Has sold something out and thinks about it.",
    "affinity": [
     "SOCIAL"
@@ -663,6 +779,10 @@
    "name": "Performer / Storyteller",
    "category": "social",
    "description": "You have held a room. You know the true thing and the thing they will listen to are not always the same.",
+   "startingGear": [
+    "reed_pipe",
+    "trade_tokens"
+   ],
    "gmHint": "Shapes events into narrative instinctively. Sometimes the shaping is the lie.",
    "affinity": [
     "SOCIAL"
@@ -685,6 +805,10 @@
    "name": "Devotee",
    "category": "social",
    "description": "You gave years to a practice, an order, or a certainty — and you either kept it or you did not, and either way it shaped you.",
+   "startingGear": [
+    "clarity_tea",
+    "dried_rations"
+   ],
    "gmHint": "Has a discipline. Keeps it, or misses it. Reacts strongly to other people's faith.",
    "affinity": [
     "SOCIAL",
@@ -709,6 +833,10 @@
    "name": "Community Organizer",
    "category": "social",
    "description": "You held a group of people together through something. It worked, mostly.",
+   "startingGear": [
+    "trade_tokens",
+    "dried_rations"
+   ],
    "gmHint": "Reads a room's factions instantly. Cannot stop trying to fix them.",
    "affinity": [
     "SOCIAL"
@@ -731,6 +859,10 @@
    "name": "Broker / Fixer",
    "category": "social",
    "description": "You know who wants what and who has it, and you take a cut for closing the distance.",
+   "startingGear": [
+    "trade_tokens",
+    "toll_chits"
+   ],
    "gmHint": "Knows a guy. Genuinely knows a guy. Owes and is owed, extensively.",
    "affinity": [
     "SOCIAL"
@@ -753,6 +885,10 @@
    "name": "Spy / Listener",
    "category": "social",
    "description": "You were somewhere you should not have been, listening, for years, and nobody ever knew.",
+   "startingGear": [
+    "writing_case",
+    "smoke_bead"
+   ],
    "gmHint": "Remembers everything anyone says near them. Lies smoothly and dislikes doing it.",
    "affinity": [
     "SOCIAL",
@@ -776,6 +912,10 @@
    "name": "Smuggler / Thief",
    "category": "marginal",
    "description": "You moved what was not supposed to move. You were caught once, and only once.",
+   "startingGear": [
+    "smoke_bead",
+    "hemp_rope"
+   ],
    "gmHint": "Notices the locks, the sightlines, the guard's habits. Cannot walk into a room without casing it.",
    "affinity": [
     "CHASE",
@@ -800,6 +940,10 @@
    "name": "Street-Raised",
    "category": "marginal",
    "description": "Nobody raised you and you raised yourself, and you are not going to make a speech about it.",
+   "startingGear": [
+    "belt_knife",
+    "smoke_bead"
+   ],
    "gmHint": "Trusts slowly and completely. Very hard to shock. Hoards small things.",
    "affinity": [
     "CHASE",
@@ -816,6 +960,10 @@
    "name": "Exile",
    "category": "marginal",
    "description": "You cannot go home. You know exactly why. You may or may not think it was fair.",
+   "startingGear": [
+    "belt_knife",
+    "dried_rations"
+   ],
    "gmHint": "Guarded about their own past in a way that reads as arrogance. Reacts badly to being judged by strangers.",
    "affinity": [
     "SOCIAL"
@@ -837,6 +985,10 @@
    "name": "Ruin-Picker",
    "category": "marginal",
    "description": "You went into the Precursor places and came out with things, and you are still here, which puts you in a small category.",
+   "startingGear": [
+    "hemp_rope",
+    "prism_chip"
+   ],
    "gmHint": "Fearless about old tech in a way that alarms sensible people. Has an unexplained scar and a rule about doors.",
    "affinity": [
     "EXPLORE",
@@ -860,6 +1012,10 @@
    "name": "Drifter",
    "category": "marginal",
    "description": "You have been everywhere and stayed nowhere and it stopped being a phase some time ago.",
+   "startingGear": [
+    "hemp_rope",
+    "dried_rations"
+   ],
    "gmHint": "Knows a little about everywhere and belongs nowhere. Leaves before it gets hard.",
    "affinity": [
     "EXPLORE"
@@ -882,6 +1038,10 @@
    "name": "Former Professional",
    "category": "marginal",
    "description": "Pre-Transition career skills, and the connections that came with them — some of which still answer.",
+   "startingGear": [
+    "prism_chip",
+    "trade_tokens"
+   ],
    "gmHint": "Knows procedure and who to call. Uneasy with how little of it still works.",
    "affinity": [
     "SOCIAL",

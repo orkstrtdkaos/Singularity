@@ -1227,13 +1227,43 @@ Reply with ONLY JSON:
  "origin":{"id":"id","why":"which people they are FROM"},
  "background":{"id":"id","why":"one sentence"},
  "form":"a short physical-form description for the portrait drawn from their words, or empty string",
+ "sex":"female, male or none, ONLY if their words say which; otherwise empty string",
+ "attributes":{"physical":n,"mental":n,"social":n,"practical":n},
+ "bio":{"hometown":"","residence":"","livelihood":"","hobbies":"","motivation":"","story":""},
  "companion":{"id":"id","why":"one sentence"} or null,
  "folk":[{"name":"folk craft name","why":"free — a folk craft, open to all"}],
  "notDomains":[{"label":"the trait they named","why":"why it needs no domain"}]}
+ATTRIBUTES: four whole numbers from 1 to 4 that add up to exactly 12. Lean them the way their words lean: what they are good at goes up, and something has to come down to pay for it.
+BIO: carry over what their words already told you, so they are not asked for it twice. hometown: where they are from. residence: where they live now. livelihood: how they make money. hobbies: what they do for joy. motivation: why they stepped out of ordinary life. story: their life so far, two or three sentences at most. Write it in the third person and keep their own words where you can. ⛔ Leave a field as an empty string when their words do not say; never invent a place, a person or an event to fill it.
 Use ONLY ids from the lists below. The SECONDARY must be a ring-neighbour of your PRIMARY (the ring lists each people's neighbours). The tertiary is free: it may be any people on the ring except the antipode of your primary or secondary. If the person's words point at a people that is not a neighbour of the primary, choose the neighbour that carries the most of what they described, and say in its "why" what was set aside. Never suggest a people that is the antipode of one you already chose.`;
   const content = `THE RING — id · people · pole (axis) · craft · antipode · neighbours:\n${ring}\n\nFOLK CRAFTS (free, open to all — never a domain):\n${folk}\n\nBACKGROUNDS — id · name:\n${backgrounds}\n\nSTARTING COMPANIONS — id · name · role:\n${companions}\n\nPLAYER'S DESCRIPTION:\n"${description}"`
     + (correction ? `\n\nYOUR LAST READING PUT THE SECONDARY WHERE IT CANNOT GO: you chose "${correction.picked}" beside the primary "${correction.primary}", and they are not neighbours. The only peoples that can stand second to ${correction.primary} are: ${correction.legal.join(", ")}. Give the whole reading again in the same JSON. Keep ${correction.primary} as the primary, choose the secondary from that list, and write its "why" and "cost" about the people you choose now.` : "");
-  return callClaudeJSON([{ role: "user", content }], { task: "describe-build", system: sys, maxTokens: 1500 });
+  return callClaudeJSON([{ role: "user", content }], { task: "describe-build", system: sys, maxTokens: 2200 });
+}
+
+/** CCODE-758 (Aevi's P2: "describing yourself should carry forward") — WHAT A DESCRIPTION ALREADY SAID, read off the same reply: the four
+ *  attributes, the six story fields and the sex, each settled before a screen sees it. The engine owns the sum (1 to 4 each, `pool` in all):
+ *  points too many or too few are shared out from the lowest up, so the lean the words gave is kept. A reply without them gives null
+ *  and blanks, and those steps ask as they always did. PURE. */
+export const BIO_FIELDS = ["hometown", "residence", "livelihood", "hobbies", "motivation", "story"];
+export function carriedFrom(sug, { pool = 12, min = 1, max = 4 } = {}) {
+  const KEYS = ["physical", "mental", "social", "practical"];
+  const raw = KEYS.map(k => Number(sug?.attributes?.[k]));
+  let attrs = null;
+  if (raw.every(Number.isFinite)) {
+    const v = raw.map(n => Math.min(max, Math.max(min, Math.round(n))));
+    const sum = () => v.reduce((a, b) => a + b, 0);
+    // one point each, round and round from the lowest up, so two equal attributes share the change (4/4/3/3 becomes 4/4/2/2, not 4/4/1/3)
+    const order = [0, 1, 2, 3].sort((a, b) => v[a] - v[b]);
+    for (let turn = 0; sum() !== pool && turn < 40; turn++) {
+      const i = order[turn % 4], step = sum() > pool ? -1 : 1;
+      if (v[i] + step >= min && v[i] + step <= max) v[i] += step;
+    }
+    if (sum() === pool) attrs = Object.fromEntries(KEYS.map((k, i) => [k, v[i]]));
+  }
+  const bio = Object.fromEntries(BIO_FIELDS.map(k => [k, typeof sug?.bio?.[k] === "string" ? sug.bio[k].trim().slice(0, k === "story" ? 900 : 240) : ""]));
+  const sex = ["female", "male", "none"].includes(sug?.sex) ? sug.sex : "";
+  return { attrs, bio, sex, told: Object.values(bio).filter(Boolean).length };
 }
 
 /** CCODE-742 (Aevi's ruling, 2026-12-12: "the reasons on the card must be about the people on the card") — A READING THAT

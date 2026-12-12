@@ -1056,6 +1056,27 @@ export function nameIsUnknown(n) {
   return /unknown|unnamed|\bthe\b|warden|keeper|stranger|figure|man|woman|guard|clerk|scout|elder|apprentice|dock-?master/.test(name);
 }
 
+/** PURE. CCODE-760 (Aevi's F74: "(unseen registry clerk whose )") — what somebody is, short enough for a list: the phrase before it turns into
+ *  a sentence about them, cut only between words and never left hanging on a small one. */
+export function roleInBrief(role, max = 36) {
+  let s = String(role || "").split(/[,;:(—]|\s+-\s+|\s+(?:who|whose|whom|that|which|where|when|while)\b/i)[0].replace(/\s+/g, " ").trim();
+  if (s.length > max) s = s.slice(0, max + 1).replace(/\s+\S*$/, "");
+  while (/\s(?:a|an|the|of|to|in|on|at|for|and|or|by|with|from|his|her|their|its)$/i.test(s)) s = s.replace(/\s+\S+$/, "");
+  return s;
+}
+
+/** PURE. CCODE-760 (F75: "the name was revealed by the sidebar, not the story") — who got a name this beat that the telling never says.
+ *  `before` is id → { name, nameRevealed } from before the beat landed. Any one word of the name in the telling counts as said. */
+export function namesLearnedUnsaid(before, registry, narration) {
+  const told = new Set(String(narration || "").toLowerCase().match(/[\p{L}'’-]+/gu) || []);
+  return Object.entries(before || {}).flatMap(([id, was]) => {
+    const n = registry?.[id];
+    if (!n?.nameRevealed || was?.nameRevealed || !was?.name || n.name === was.name) return [];
+    const words = String(n.name).toLowerCase().match(/[\p{L}'’-]{3,}/gu) || [];
+    return words.some(w => told.has(w) || told.has(`${w}'s`) || told.has(`${w}’s`)) ? [] : [{ id, was: was.name, now: n.name }];
+  });
+}
+
 /** SNG-119: the people you know who belong to a PLACE — registry NPCs first-met/last-seen there, or whose
  *  authored home/community matches it. So a location's header shows who you'd actually find there (Pell under
  *  her community), not everyone you've ever met. Pure. */

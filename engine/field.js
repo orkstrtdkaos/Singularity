@@ -33,7 +33,7 @@ export const TERRAIN_FEATURE_FLOOR_DEG = 0.25;
 /** The six registers the ground can be read in, and the words a reader sees. `body` is off by default. */
 export const FIELD_KINDS = ["precursor", "nanite", "veil", "wild", "metaphysical", "body"];
 export const KIND_LABEL = {
-  precursor: "crystal lattice", nanite: "ordered nanite", veil: "the veil",
+  precursor: "Precursor lattice", nanite: "ordered nanite", veil: "the veil",
   wild: "wild nanite", metaphysical: "meaning", body: "body",
 };
 

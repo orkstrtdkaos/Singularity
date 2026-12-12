@@ -1226,7 +1226,7 @@ check('not ready for rank 3 below 16 uses', practiceRankReady(ranker, 'sonic_res
 // --- SNG-011: precursor gate + peril data ---
 const preCat = {};
 const prePack = JSON.parse(readFileSync(join(root, 'content/packs/core/abilities/precursor.json'), 'utf8'));
-for (const a of prePack.abilities) preCat[a.id] = { ...a, powerSystem: 'precursor' };
+for (const a of prePack.abilities) preCat[a.id] = { ...a, powerSystem: 'precursor', packSystem: prePack.powerSystem };   // CCODE-759: stamped as the loader stamps it
 const mundane = { origin: 'valley', level: 5, abilities: [], skillPoints: 5 };
 check('precursor closed without access (even valley, even high level)', effectiveLevelReq(preCat.latticespeak, mundane, rules) === null);
 mundane.precursorAccess = ['latticespeak'];
@@ -1714,7 +1714,7 @@ check("fresh character: no phantom xp or levels", fsum.xpGained === 0 && fresh.l
 {
   const cap5 = JSON.parse(readFileSync(join(root, "content/packs/core/rules/skill_capacity.json"), "utf8"));
   const cat5 = {};
-  for (const g of ["harmonic","radiant","valley_craft","precursor"]) { const pk = JSON.parse(readFileSync(join(root, "content/packs/core/abilities/"+g+".json"),"utf8")); for (const a of pk.abilities) cat5[a.id] = {...a, powerSystem: pk.powerSystem}; }
+  for (const g of ["harmonic","radiant","valley_craft","precursor"]) { const pk = JSON.parse(readFileSync(join(root, "content/packs/core/abilities/"+g+".json"),"utf8")); for (const a of pk.abilities) cat5[a.id] = {...a, powerSystem: pk.powerSystem, packSystem: pk.powerSystem}; }   // CCODE-759: stamped as the loader stamps it
   const harm = { origin: "harmonic" };
   const rad = { origin: "radiant" };
   const val = { origin: "valley" };
@@ -3916,7 +3916,7 @@ await (async () => {
     /braidCut = \(character\.braidDiscount && String\(ab\.powerSystem \|\| ""\)\.startsWith\("reach_"\)\)/.test(appSrc131)
     // SNG-260 §D moved the distance term into learnPointCost; the floor and the subtraction are unchanged.
     && /Math\.max\(1, learnPointCost\([\s\S]{0,160}\) - braidCut\)/.test(appSrc131));
-  check("SNG-131: precursor + living_current both route to the innate-access gate (not the domain gate)", /const innateAccess = ab\.powerSystem === "precursor" \|\| ab\.powerSystem === "living_current"/.test(appSrc131));
+  check("SNG-131: precursor + living_current both route to the innate-access gate (not the domain gate)", /const innateAccess = isPrecursorArt\(ab\) \|\| ab\.powerSystem === "living_current"/.test(appSrc131));
 
   // end-to-end on the REAL authored content (origins.json + precursor.json + living_current.json)
   const rj131 = (rel) => JSON.parse(readFileSync(join(root, rel), "utf8"));
@@ -7578,7 +7578,7 @@ await (async () => {
       (() => { const m = body386("drawFieldLens(").match(/const LINE = \{ precursor: "([^"]+)", veil: "([^"]+)" \}/); return !!m && m[1] !== m[2]; })()
       && /kinds\.has\("wild"\) && lens\.grids\.wild/.test(body386("drawFieldLens(")) && /kinds\.has\("nanite"\) && lens\.grids\.nanite/.test(body386("drawFieldLens(")));
     check("386: the caption says what the colours and the numbers mean, in a player's words (CCODE-752, Aevi's U20)",
-      /how strongly each kind of power runs/.test(map386) && /feeds the power around it \(\+\) or drains it \(−\)/.test(map386) && !/EVALUATED|re-renders/.test(map386.match(/⛰ The ground as it is\.[^<]*/)?.[0] || "EVALUATED")
+      /how strongly each kind of power runs/.test(map386) && /A well feeds the power around it and a sink drains it, by the number beside it/.test(map386) && !/EVALUATED|re-renders/.test(map386.match(/⛰ The ground as it is\.[^<]*/)?.[0] || "EVALUATED")
       && !/interpolation, not a claim about reach/.test(map386));
   }
 

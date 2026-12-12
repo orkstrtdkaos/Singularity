@@ -12,11 +12,11 @@ import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
 import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
-import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
@@ -122,7 +122,7 @@ import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dr
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
-import { heardOnly, collapseScenePresence, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
+import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
 import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace } from "./engine/places.js";
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
@@ -161,7 +161,7 @@ import { needsBackfill, runBackfill, summaryLines } from "./engine/backfill.js";
 import { ensureFacts, applyFactUpdates, factsForGM } from "./engine/facts.js";
 import { notePerception, perceivedVectors, vectorSummary } from "./engine/vectors.js";
 import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: domain → tradition → tier → function family, each part collapsible
-import { tierPrice, isCrossClass, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
+import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf } from "./engine/party.js";
 import { noteHeard, unheardOf, unheardBeat, partyBondOf } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
@@ -212,7 +212,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.29.1";
+const APP_VERSION = "2.30.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -274,6 +274,7 @@ app.addEventListener("click", e => { const el = e.target.closest?.("[data-verb]"
 // SNG-244: tap a road in the in-play quest DECISION strip → the shared resolve path (same ending-selection as the
 // quest detail). data-qdecide = "questId::outcomeId". A shortcut to the existing resolve, never a parallel path.
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-qdecide]"); if (el) { e.preventDefault(); e.stopPropagation(); const [qid, oid] = String(el.dataset.qdecide).split("::"); resolveQuestOutcome(qid, oid); } });
+app.addEventListener("click", e => { const el = e.target.closest?.("[data-lived]"); if (el) { e.preventDefault(); e.stopPropagation(); answerLivedStrip(el.dataset.lived === "yes"); } });   // CCODE-760
 // SNG-215 §A1: toggle a craft BOOST — a player nudge that WEIGHTS the GM's craft suggestions (SNG-214), never
 // an override, never a roll change. Targeted DOM update + persist; no full re-render (keeps sidebar scroll).
 app.addEventListener("click", e => {
@@ -722,6 +723,7 @@ function showBreakdownPopover(bd) {
       ? `\nNo opposed roll here — "difficulty" is the task's own hardness, set by the GM from the fiction.`
       : "";
   const foot = `   ────────────\n   total   ${bd.total}`;
+  const pays = !theirs && comps.some(c => /^novel use/.test(String(c.label))) ? `\n\nNew ground costs, and it pays. ${noveltyPays()}` : "";   // CCODE-758 (U11)
   // SNG-258 §4/§4b + §9 — THE SECOND ROLL, SHOWN. Crits stopped being a position on the first roll (1-5 /
   // 96+) and became their own roll with their own dials, which made them INVISIBLE: the player could see the
   // chance they had to beat and had no way to learn that a master crits harder and fumbles softer. §9 asks for
@@ -764,7 +766,7 @@ function showBreakdownPopover(bd) {
   showPopoverText(
     `${title}\n\n`
     + `${subj} ${verb} on ${bd.total} or under, on a d100. ${rolled}\n\n`
-    + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}\n\n`
+    + `WHAT BUILT THE ${bd.total}\n${lines.join("\n")}\n${foot}${oppLine}${pays}\n\n`
     + `────────────\nTWO NUMBERS, TWO QUESTIONS — this is the first one.\n`
     + `· ${bd.total}% (here) — whether ${theirs ? "their" : "your"} own roll succeeds at all.\n`
     + `· the % on a move card — whether that move BEATS the other side's move this round. It weighs both stacks against each other, so it is almost never the same number.`
@@ -1438,7 +1440,7 @@ function chrome(inner, { hero = false, part = "" } = {}) {
         ${devEnabled() ? `<button id="nav-dev" title="Dev preview-legs checklist">🧪 Legs</button>` : ""}
         ${devEnabled() ? `<button id="nav-machine" title="SNG-186 §2f — see the machine: the assembled prompt, raw response, parsed result and ops fired for recent model calls">🔬 Machine</button>` : ""}
         ${devEnabled() ? `<button id="nav-author" title="SNG-207b — AUTHOR god-mode: set anything on this character (xp, level, items, abilities, world arcs), no fairness check. Dev only.">⚙ Author</button>` : ""}
-      </div>
+      </nav>
     </div>
     ${/* ✅ ERIK 2026-10-01 — THE RAIL ABOVE THE SCREEN IS THE SCREEN'S WIDTH. ⛔ The banner and the what's-new band are
           SIBLINGS of `inner`, so nothing tied them to it, and either fixed width is wrong half the time: pinned at 640
@@ -1495,8 +1497,10 @@ function sayAloud(text) {
 }
 
 /** ⛔ CCODE-751 (Aevi's U2): A PHONE CANNOT HOVER, and half the family plays on one. Anything that only explains itself in a tooltip says the same
- *  words when it is tapped. A thing that already does something on a tap keeps doing that. */
-const DOES_SOMETHING = "button, a, input, select, textarea, label, summary, img, svg, [role=button], [tabindex], [data-entity], [data-breakdown], .entity-hover, [draggable=true]";
+ *  words when it is tapped. A thing that already does something on a tap keeps doing that.
+ *  ⛔ CCODE-758: `tabindex="-1"` IS NOT A CONTROL. The play screen itself wears one, so that focus can be put on a new telling; every chip
+ *  inside it counted as "inside something that already answers a tap", and nothing on the whole screen explained itself. */
+const DOES_SOMETHING = "button, a, input, select, textarea, label, summary, img, svg, [role=button], [tabindex]:not([tabindex='-1']), [data-entity], [data-breakdown], .entity-hover, [draggable=true]";
 document.addEventListener("click", ev => {
   const el = ev.target?.closest?.("[title]");
   if (!el || !app.contains(el) || ev.defaultPrevented || String(window.getSelection?.() || "")) return;
@@ -4739,7 +4743,7 @@ function renderSettings(note = "") {
         <option value="standard" ${(!profile.narrationTier || profile.narrationTier === "standard") ? "selected" : ""}>Standard — Sonnet, the normal telling</option>
         <option value="rich" ${profile.narrationTier === "rich" ? "selected" : ""}>Rich — Sonnet, fuller + more vivid every beat</option>
       </select>
-      <div class="hint">Which model tells each beat. <strong>Fast</strong> = Haiku (cheaper &amp; faster — try it and see if the telling holds up for you). <strong>Standard</strong> = Sonnet. <strong>Rich</strong> = Sonnet, told fuller. Whatever your default, you can arm just ONE beat richer with the <strong>✦ Rich</strong> toggle by the input, or tap <strong>✦ Tell it again, richer</strong> on any turn to re-tell that beat beautifully — same events, richer prose. So: cheap by default, beautiful where it matters.</div></div>
+      <div class="hint">${usingFamilyKey() ? "<strong>You are playing on the family key, so the family models page has the last word on which model answers.</strong> This still chooses between its quick telling and its normal one, and how full the telling is. " : ""}Which model tells each beat. <strong>Fast</strong> = Haiku (cheaper &amp; faster — try it and see if the telling holds up for you). <strong>Standard</strong> = Sonnet. <strong>Rich</strong> = Sonnet, told fuller. Whatever your default, you can arm just ONE beat richer with the <strong>✦ Rich</strong> toggle by the input, or tap <strong>✦ Tell it again, richer</strong> on any turn to re-tell that beat beautifully — same events, richer prose. So: cheap by default, beautiful where it matters.</div></div>
     <div class="field"><label>Developer mode</label>
       <label class="rating-check"><input type="checkbox" id="set-dev" ${(() => { try { return localStorage.getItem("singularity.devPersist") === "1"; } catch { return false; } })() ? "checked" : ""}> Show developer tools (the 🧪 Legs panel, test-encounter buttons, the scenario runner)</label>
       <div class="hint">Off by default — normal play never shows dev tools. ${isDevMode() ? `<strong>Dev mode is currently ON</strong>${(() => { try { return new URLSearchParams(location.search).get("dev") === "1"; } catch { return false; } })() ? " for this URL (reload without <code>?dev=1</code> for a clean player view)" : /^(localhost|127\\.0\\.0\\.1)/.test(location.hostname) ? " because this is a local dev host" : ""}. ` : ""}Ticking this box is a deliberate, persistent opt-in on this browser; untick + Save to turn it fully off.</div></div>
@@ -5354,9 +5358,24 @@ function domainVerdict(ability) {
  *  Returns null when the ability is not accessible. Precursor keeps its per-ability fiction gate. */
 function learnLevelReq(ability) {
   if (ability?.accord) return ability.levelReq || 1;
-  if (ability?.powerSystem === "precursor") return effectiveLevelReq(ability, character, CONTENT.rules);
+  if (isPrecursorArt(ability)) return effectiveLevelReq(ability, character, CONTENT.rules);
   if (character?.domains?.primary && CONTENT.traditionIndex) return domainVerdict(ability).allowed ? (ability.levelReq || 1) : null;
   return effectiveLevelReq(ability, character, CONTENT.rules);
+}
+
+/** CCODE-758 (Aevi's U7: "the plain craft list leaves out his own domain. Maybe he knows them all, but then say so") — one line for each of the
+ *  character's own peoples the list has nothing from, with the reason. */
+function ownPeoplesMissing(byTrad, learnable) {
+  const d = character.domains || {}, own = [...new Set([d.primary, d.secondary, d.tertiary].filter(Boolean))];
+  const held = new Set((character.abilities || []).map(a => a.abilityId));
+  return own.filter(t => !byTrad[t]).map(t => {
+    const left = Object.values(CONTENT.abilities || {}).filter(ab => abilityGroupKey(ab) === t && !held.has(ab.id)), who = traditionLabel(t);
+    if (!left.length) return `${who}: not listed, because you already know every craft they teach.`;
+    if (learnable.some(ab => abilityGroupKey(ab) === t)) return `${who}: not listed, because nothing of theirs is within your points yet.`;
+    const open = left.map(learnLevelReq).filter(n => n != null && n > character.level);
+    return open.length ? `${who}: nothing to learn at your level. ${open.length === 1 ? "Their next craft opens" : `${open.length} more crafts open`} from level ${Math.min(...open)}.`
+      : `${who}: the crafts of theirs you don't have are not open to you yet.`;
+  });
 }
 
 /** A stable color for a tradition/class id — known power-systems keep their authored color; a
@@ -7420,16 +7439,11 @@ function questOfferContext(character, sceneState) {
 
 // ---------- character creation ----------
 
-const GEAR_BY_BACKGROUND = {
-  "former-professional": ["prism_chip", "trade_tokens"],
-  "community-organizer": ["trade_tokens", "dried_rations"],
-  "craftsman": ["belt_knife", "hemp_rope"],
-  "survivalist": ["hemp_rope", "dried_rations"],
-  "medic": ["medics_satchel", "healing_draught"]
-};
-
+/** CCODE-758 (Aevi's F15: "the copyist has no notebook or blade") — WHAT A TRADE PUTS IN YOUR BAG IS WRITTEN ON THE BACKGROUND
+ *  (`startingGear`, backgrounds.json). It was a table of five here: three of the five named backgrounds that no longer exist, so 38 of 40
+ *  began with a pack and a waterskin and nothing that was theirs. */
 function startingGear(background) {
-  const ids = ["travelers_pack", "waterskin", ...(GEAR_BY_BACKGROUND[background] || [])];
+  const ids = ["travelers_pack", "waterskin", ...(backgroundById(background)?.startingGear || [])];
   return ids.map(id => CONTENT.items[id]).filter(Boolean).map(it => fromCatalog(it));
 }
 
@@ -9834,6 +9848,9 @@ function renderCreate() {
     prologue: { openingId: null, step: 0, tags: {}, granted: [], reasons: [] } };
   const POOL = 12;
 
+  /** R24: sex is set at generation, so every door asks (CCODE-758: two of the three never did). */
+  const sexField = id => `<div class="field"><label for="${id}">Sex <span class="hint" style="text-transform:none">(set now, not later: romance needs it, and "none" is a real answer)</span></label>
+        <select id="${id}">${[["", "— unset (cannot be romanced) —"], ["female", "female"], ["male", "male"], ["none", "none — this character has no sex"]].map(([v, l]) => `<option value="${v}" ${state.sex === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>`;
   const ORIGINS = () => CONTENT.origins?.length ? CONTENT.origins : originsFallback();
   const BGS = () => CONTENT.backgrounds?.length ? CONTENT.backgrounds : backgroundsFallback();
   function maxAbilities() { return 2; } // SNG-063: fixed count, now filtered by domains
@@ -9855,13 +9872,7 @@ function renderCreate() {
     chrome(`<div class="screen">
       <h2>New Character</h2>
       <div class="field"><label>Name</label><input id="c-name" value="${esc(state.name)}"></div>
-      <div class="field"><label>Sex <span class="hint" style="text-transform:none">(set now, not later — romance needs it, and "none" is a real answer)</span></label>
-        <select id="c-sex">
-          <option value="" ${state.sex === "" ? "selected" : ""}>— unset (cannot be romanced) —</option>
-          <option value="female" ${state.sex === "female" ? "selected" : ""}>female</option>
-          <option value="male" ${state.sex === "male" ? "selected" : ""}>male</option>
-          <option value="none" ${state.sex === "none" ? "selected" : ""}>none — this character has no sex</option>
-        </select></div>
+      ${sexField("c-sex")}
       <div class="field"><label>Form / appearance <span class="hint" style="text-transform:none">(leads the portrait — blank = an ordinary person)</span></label>
         <textarea id="c-form" rows="2" style="width:100%" placeholder="e.g. a towering treefolk of bark and heartwood">${esc(state.form)}</textarea></div>
       <div class="field"><label>Origin — which people are you from?</label>
@@ -9960,7 +9971,7 @@ function renderCreate() {
     const grantSet = new Set(grantIds);
     const choosable = creationChoosable(state, grantSet);
     state.abilities = state.abilities.filter(id => choosable.some(a => a.id === id)).slice(0, maxAbilities());
-    const abTitle = (a) => { const r1 = a.tree?.find(x => x.rank === 1); return esc(playerText((r1 ? "Rank 1 “" + r1.name + "” — CAN: " + r1.grants + " | CANNOT: " + r1.cannot : a.description) + (a.notFor ? " | NOT FOR: " + a.notFor : ""))); };
+    const abTitle = (a) => { const r1 = a.tree?.find(x => x.rank === 1); return esc(playerText((r1 ? "Rank 1 “" + r1.name + "” — CAN: " + r1.grants + (r1.cannot ? " | CANNOT: " + r1.cannot : "") : a.description) + (a.notFor ? " | NOT FOR: " + a.notFor : ""))); };
     const abBtn = (a, extraCls = "", whyHtml = "") => `<button class="opt ${extraCls} ${state.abilities.includes(a.id) ? "selected" : ""}" data-ab="${a.id}" title="${abTitle(a)}">${esc(a.name)}${whyHtml}</button>`;
     // SNG-192 §4: the archetype LENS (optional front door) — pick a shape (Magus, Shadow, Seer…) and the
     // suggestions lean toward its coreFunctions. A lens, never a class: it biases, the player changes any of it.
@@ -10156,7 +10167,7 @@ function renderCreate() {
     document.getElementById("form-done").onclick = () => { state.form = document.getElementById("form-text").value.trim(); renderBioStep(); };
   }
 
-  function renderBioStep(bio = { hometown: "", residence: "", livelihood: "", hobbies: "", motivation: "", story: "" }, revertTo = null) {
+  function renderBioStep(bio = { hometown: "", residence: "", livelihood: "", hobbies: "", motivation: "", story: "", ...(state.bioDraft || {}) }, revertTo = null) {
     const FIELDS = [
       ["hometown", "Where are they from?", "e.g. a fishing hamlet two days upriver"],
       ["residence", "Where do they live now?", "e.g. a rented loft over the Millbrook cooperage"],
@@ -10166,7 +10177,7 @@ function renderCreate() {
     ];
     chrome(`<div class="screen">
       <h2>${esc(state.name)}'s Story</h2>
-      <p class="hint" style="margin-bottom:14px">This is what makes them a character and not a bystander. The GM grounds every scene in it. Fill it in, or let the valley weave a draft you can edit.</p>
+      <p class="hint" style="margin-bottom:14px">This is what makes them a character and not a bystander. The GM grounds every scene in it. Fill it in, or let the valley weave a draft you can edit.${state.bioDraft ? " <strong>What you said about yourself is already here.</strong> Change anything you like." : ""}</p>
       ${FIELDS.map(([k, label, ph]) => `<div class="field"><label>${label}</label><input id="bio-${k}" value="${esc(bio[k])}" placeholder="${esc(ph)}"></div>`).join("")}
       <div class="field"><label>Their story so far</label><textarea id="bio-story" rows="4" style="width:100%" placeholder="A few sentences tying it together">${esc(bio.story)}</textarea></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -10446,6 +10457,11 @@ function renderCreate() {
         const sug = await readDescription({ description: state._describeText, ring, folk, backgrounds: bgs, companions: comps }, idx);
         if (!btn.isConnected) return;   // they left while it was reading: a late answer must not pull them back
         state._suggestion = sug;
+        // CCODE-758 (P2): what the words already said is not asked for again. A new reading replaces the last one's answers
+        const said = carriedFrom(sug, { pool: POOL });
+        if (said.attrs) { state.attrs = said.attrs; state.attrsSeeded = true; state.attrsConfirmed = false; }
+        state.bioDraft = said.told ? said.bio : null;
+        if (said.sex) state.sex = said.sex;
         renderDescribeReveal();
       } catch (e) {
         btn.disabled = false;
@@ -10504,6 +10520,7 @@ function renderCreate() {
       </div>
       ${folk.length ? `<div class="hint" style="margin:6px 0">${folk.map(f => `<div>✓ <strong>${esc(f.name)}</strong> — ${esc(f.why || "free; a folk craft, open to all")}</div>`).join("")}</div>` : ""}
       ${notDom.length ? `<div class="hint" style="margin:6px 0">${notDom.map(n => `<div>· <strong>${esc(n.label)}</strong> isn't a domain — ${esc(n.why || "it's how you play, not a pole")}</div>`).join("")}</div>` : ""}
+      ${sexField("dr-sex")}
       <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap">
         <button class="btn secondary" id="dr-rewrite">← Rewrite</button>
         <button class="btn secondary" id="dr-adjust">Adjust on the circle</button>
@@ -10511,6 +10528,7 @@ function renderCreate() {
       </div>
     </div>`);
     document.getElementById("dr-rewrite").onclick = () => renderDescribeDoor();
+    document.getElementById("dr-sex").onchange = e => { state.sex = e.target.value; };
     document.getElementById("dr-adjust").onclick = () => { state.domainReturn = null; renderDomainStep(); };
     document.getElementById("dr-confirm").onclick = () => renderAbilityStep();
   }
@@ -10525,6 +10543,7 @@ function renderCreate() {
       <h2>Before the scene</h2>
       <p class="hint" style="margin-bottom:12px">A few things, then we begin. Who you become on the circle, and what you can do, you'll find out by playing.</p>
       <div class="field"><label>Name</label><input id="p-name" value="${esc(state.name)}"></div>
+      ${sexField("p-sex")}
       <div class="field"><label>What do they look like? <span class="hint" style="text-transform:none">(form/species — leads the portrait; blank = an ordinary person)</span></label>
         <textarea id="p-form" rows="2" style="width:100%" placeholder="e.g. a towering treefolk of bark and heartwood, moss-bearded">${esc(state.form)}</textarea></div>
       <div class="field"><label>Which people are you from? <span class="hint" style="text-transform:none">(origin is who your people are)</span></label>
@@ -10542,6 +10561,7 @@ function renderCreate() {
     const nm = document.getElementById("p-name");
     nm.oninput = () => { state.name = nm.value; document.getElementById("p-go").disabled = !state.name.trim(); };
     document.getElementById("p-form").oninput = e => { state.form = e.target.value; };
+    document.getElementById("p-sex").onchange = e => { state.sex = e.target.value; };
     document.getElementById("p-origin").onchange = e => { state.origin = e.target.value; state.startingLocation = defaultStart(state.origin); renderPrologueIntro(); };
     const pSl = document.getElementById("p-startloc"); if (pSl) pSl.onchange = e => { state.startingLocation = e.target.value; renderPrologueIntro(); };
     document.getElementById("p-back").onclick = () => renderCreateDoor();
@@ -10714,6 +10734,49 @@ function takeUpOwnStory() {
   return `✦ Your own story has begun: ${r.title}. It has its place in your quest log, and how it ends is yours to choose.${r.folded.length ? ` What you were following as ${r.folded.join(" and ")} is part of it.` : ""}`;
 }
 
+/** CCODE-760 (Aevi's check of P33: "the catch-up did not happen") — ask, off the play loop, which stages of their own story they have already
+ *  lived. The answer waits on the quest as a card; nothing is marked until the player says so. Two failures and it rests for the session. */
+const _livedTries = new Map();
+let _livedAsking = false;
+async function maybeAskLivedStages() {
+  const who = character, q = livedStagesOwed(who);
+  if (!q || _livedAsking || !getApiKey() || (_livedTries.get(who.id) || 0) >= 2) return;
+  _livedAsking = true;
+  try {
+    const verdict = await callClaudeJSON([{ role: "user", content: buildLivedStagesPrompt(who, q) }], { task: "story-lived", maxTokens: 1000 });
+    if (character !== who) return;
+    const found = noteLivedStages(who, q.id, verdict);
+    saveCharacter(who);
+    if (found) paintLivedStrip();
+  } catch (err) {
+    _livedTries.set(who.id, (_livedTries.get(who.id) || 0) + 1);
+    console.warn("[quests] the stages already lived were not read:", err?.message || err);   // prose-cap-ok: a console diagnostic
+  } finally { _livedAsking = false; }
+}
+/** The card itself, in the slot a story's endings use. */
+function livedStripHtml() {
+  const a = activeEnc() ? null : livedAhead(character);
+  if (!a) return "";
+  const many = a.stages.length > 1;
+  return `<div class="enc-frame enc-strip enc-frame-decision" id="lived-strip">
+    <div class="enc-frame-top"><span class="enc-frame-title">✦ ${esc(a.title)}</span><span class="enc-frame-kind">your own story</span></div>
+    <div class="enc-frame-win">You may already have done ${many ? `these ${a.stages.length} parts` : "this part"} of it:</div>
+    ${a.stages.map(s => `<div class="lived-stage">${esc(s.because)}<span class="dec-road-hint">${esc(s.objective)}</span></div>`).join("")}
+    <div class="dec-roads"><button class="dec-road" data-lived="yes"><span class="dec-road-name">Yes, ${many ? "mark them done" : "mark it done"}</span><span class="dec-road-hint">${a.rest ? "The story goes on from there." : "How it ends is then yours to choose."}</span></button>
+      <button class="dec-road" data-lived="no"><span class="dec-road-name">Not yet</span><span class="dec-road-hint">It stays open. You can mark it yourself in the quest log whenever it's true.</span></button></div></div>`;
+}
+/** An answer that comes back while the player is reading or typing goes in above the telling; nothing else on the screen is redrawn. */
+function paintLivedStrip() {
+  if (document.getElementById("lived-strip")) return;
+  document.querySelector(".play .transcript")?.insertAdjacentHTML("beforebegin", livedStripHtml());
+}
+function answerLivedStrip(yes) {
+  const r = answerLivedStages(character, yes, { defs: CONTENT?.quests || null });
+  saveCharacter(character);
+  if (!r.done) { document.getElementById("lived-strip")?.remove(); return; }
+  renderPlay(character.activeScene?.lastTurn || null, { aside: `✦ ${r.title}: ${r.done === 1 ? "that part is" : `${r.done} parts are`} done. ${r.awaitingResolution ? "Every part is behind you, and how it ends is yours to choose." : r.next ? `Next: ${r.next}` : ""}` });
+}
+
 async function enterPlay() {
   forgetLastCharacter();
   sceneTurns = [];
@@ -10727,6 +10790,7 @@ async function enterPlay() {
   // ⛔ SNG-648 — AND THE NEMESIS IS CHOSEN HERE, off the load path, for the same reason the summariser is: it is a
   // model call and the play loop must not wait on it. Reconcile staked the shortlist; this judges it once.
   setTimeout(() => maybeChooseNemesis(), 2500);
+  setTimeout(() => maybeAskLivedStages(), 3500);   // CCODE-760: asks only when it is owed
   pruneEmptyGalleryTiles(character); // SNG-136: drop any failed-gen blank tiles
   noteArtifactMarks(character);       // ⛔ SNG-642 §5 (C16): an artifact in your hands IS its mark, caught up on load
   ensureBondPortraits(character);    // SNG-136: retro backfill — an already-devoted bond (Pell) gets its portrait once
@@ -12071,7 +12135,9 @@ function applyTurn(turn, resolution, playerWords = null) {
     // R49: what counts as a story that already exists — the quests this character holds and the arcs the world has
     questIds: new Set((character.quests || []).map(q => q && q.id).filter(Boolean)),
     arcIds: new Set([...(CONTENT.greaterArcs || []).map(a => a && a.id), ...Object.keys(character.generated?.arc || {})].filter(Boolean)) };
+  const namesBefore = Object.fromEntries(Object.entries(character.npcRegistry || {}).map(([id, n]) => [id, { name: n?.name, nameRevealed: !!n?.nameRevealed }]));
   applyStep("npcUpdates", () => applyNpcUpdates(character, turn.npcUpdates || [], memCtx));
+  for (const l of namesLearnedUnsaid(namesBefore, character.npcRegistry, turn.narration)) turn.narration = (turn.narration || "") + `\n\n*✦ You have a name for ${l.was.replace(/^The /, "the ")}: ${l.now}.*`;   // CCODE-760 (F75)
   // legacy relationshipDeltas: tolerated but may only UPDATE existing people — this path once minted
   // duplicate id-named registry entries. SNG-195 G4: intentionally NOT in the contract or SALVAGEABLE_OPS
   // (the model is told to use npcUpdates.relationshipDelta); this inbound tolerance stays for old replies.
@@ -12902,6 +12968,7 @@ function applyTurn(turn, resolution, playerWords = null) {
   // CCODE-753: an arc written in the background while play went on is taken up here, so the next beat is told with it
   const ownStory = takeUpOwnStory();
   if (ownStory) turn.narration = (turn.narration || "") + `\n\n*${ownStory}*`;
+  if (!_fireTestDry) setTimeout(() => maybeAskLivedStages(), 1500);   // CCODE-760; a fire test's copy asks nothing
   // SNG-032 narrative-driven time: when the fiction moves time (a night's sleep, a
   // journey montage, a long vigil — or a quick exchange), the GM declares it via
   // timeOps.hoursPassed and the engine advances the clock to match, INSTEAD of the fixed
@@ -13432,7 +13499,12 @@ function energyLineHtml(r) {
 /** …and what a new use of a craft paid for being new (P24): both are on the dice already, and neither was ever said. */
 function noveltyLineHtml(r) {
   const n = CONTENT.rules?.novel;
-  return r?.action?.novel && !r.usedDiscovery && n ? `<div class="roll-energy">Something you haven't done before: ${n.difficultySurcharge} harder to land, and a critical failure ${n.critFailWiden} likelier.</div>` : "";
+  return r?.action?.novel && !r.usedDiscovery && n ? `<div class="roll-energy">${(r.action.comboAbilities || []).length > 1 ? "Two crafts joined in a way that is new to you" : "Something you haven't done before"}: ${n.difficultySurcharge} harder to land, and a critical failure ${n.critFailWiden} likelier. ${noveltyPays()}</div>` : "";
+}
+/** CCODE-758 (Aevi's U11: "a second craft in a combo shows up only as a penalty") — and what it pays, which nothing on the screen ever said. */
+function noveltyPays() {
+  const n = CONTENT.rules?.novel, xp = CONTENT.rules?.xp?.novelBonus;
+  return `It pays ${xp ? `${xp} more experience however it goes, and ` : ""}a critical success makes it a technique you keep${n?.discoveryBonus ? `, ${n.discoveryBonus} easier every time after` : ""}.`;
 }
 
 function choiceRoll(c = {}) {
@@ -13942,7 +14014,7 @@ async function onChoice(choice) {
     // SNG-011: precursor peril — using these changes you (extra alignment drift along the ability's axes)
     for (const id of usedIds) {
       const ab = fullCatalog()[id];
-      if (ab?.powerSystem === "precursor") {
+      if (isPrecursorArt(ab)) {
         const drift = CONTENT.rules.precursor?.perilDrift ?? 0.05;
         const band = CONTENT.rules.precursor?.bandNotice ?? 0.4;
         character.precursorAxes = character.precursorAxes || [];
@@ -16930,7 +17002,8 @@ function paintRegionMap(regionId) {
   // survivor will SAY; pass 2 re-places the survivors at their true drawn widths. A wider box can only hide more, so
   // pass 2 never resurrects what pass 1 dropped. ⚠️ AND A SURVIVOR DROPPED IN PASS 2 HANDS ITS TALLY ON, through
   // `hiddenInto` — the pairing the engine always had — so no place vanishes off the screen uncounted.
-  const text416 = (m, by) => (m.name + (by[m.id] ? ` +${by[m.id]}` : "")).trim();
+  // CCODE-758 (U20): "+1" beside a name and "+0.20" beside another are two different things, so the count says "more"
+  const text416 = (m, by) => (m.name + (by[m.id] ? ` +${by[m.id]} more` : "")).trim();
   // ✅ AEVI (the Numinous Reach): a label past the settled middle — the 0.30 ellipse the fade and the roads share — sets in italic
   const fading416 = regionLook(regionId, CONTENT)?.look === "fading";
   const pastSettled416 = (b) => fading416 && !!b && Math.hypot((b.x - W / 2) / W, (b.y - H / 2) / H) > 0.30;
@@ -16964,7 +17037,7 @@ function paintRegionMap(regionId) {
   for (const m of marks416) {
     if (!labels416.shown.has(m.id)) continue;
     const more0 = labels416.hiddenBy[m.id];
-    const txt0 = m.name + (more0 ? ` +${more0}` : "");
+    const txt0 = m.name + (more0 ? ` +${more0} more` : "");
     // ⛔ M10 — ✅ AEVI: *"landmarks unreadable … the mock has DARK SERIF WITH A LIGHT HALO."* On the city's
     // own cream paper the `place` style is cream ink in a dark halo, which is a smudge round every letter.
     // ⛑ THE GROUND DECIDES, not the kind of thing: same serif, ink and halo swapped, wherever a city is drawn.
@@ -17111,7 +17184,9 @@ function paintRegionMap(regionId) {
     // powers, the named ground and the road exits … the screen shows them overprinting"* — and she was right:
     // "Archive Hollow +0.20" was drawn over "The Disputed Zone… +3". A pass that does not reserve is a pass
     // the space cannot see, and one such pass is enough to put the map back where it started.
-    const label = `${s.name} ${s.strength >= 0 ? "+" : ""}${s.strength.toFixed(2)}`;
+    // CCODE-758 (U20): …and the name goes with the marker. Aevi's round-2 ruling was "wears only 'well +0.20' beside it"; the second name was
+    // still drawn over the place's own, and said aloud the name of a place the character knows only as a "?".
+    const label = `${drawnHere.has(s.id) ? (well ? "well" : "sink") : s.name} ${s.strength >= 0 ? "+" : ""}${s.strength.toFixed(2)}`;
     ctx.textAlign = "center";
     const sw = (drawLabel(ctx, label, -9999, -9999, "source", { well })?.w) || 0;
     const sbox = (_labelSpace || labelSpace()).place(p.x, Math.max(11, p.y - 9), sw, 12,
@@ -17432,7 +17507,7 @@ function paintRegionMap(regionId) {
     // over light ground was the one that disappeared. ⛑ QUEUED, like every other pass: the box was reserved
     // above, and the ink waits until the whole frame has had its say.
     const kindM = city ? "landmark" : "place";
-    queueLabel(ctx, m.name + (more ? ` +${more}` : ""), placeBox.get(m.id), kindM,
+    queueLabel(ctx, m.name + (more ? ` +${more} more` : ""), placeBox.get(m.id), kindM,
       { here: m.id === here, raw: true, align: "center", italic: pastSettled416(placeBox.get(m.id)), ...(m.view && m.view.labelAlpha < 1 ? { alpha: m.view.labelAlpha } : {}) });   // ✅ S5: a ruin's name greyed   // ✅ italic past the settled middle (the Numinous Reach)
     // ⛑ M10's OTHER HALF — THE ITALIC LINE UNDER A LANDMARK, read and not invented. ⚠️ Aevi's mock lines
     // ("a bench from every reach" for the Coliseum) are HERS, written for the mock: nothing in content
@@ -19852,7 +19927,7 @@ function renderMap(selectedId = null) {
     ${/* ⛑ the name under the pointer stays as the quiet fallback; the chip is what carries the verbs. */""}
     <div id="region-map-readout" class="hint" style="min-height:14px;margin:2px 0 6px"></div>
     ${fieldPanel(regionExtent(focusRegion, CONTENT.locations, { authored: (_regionMaps && _regionMaps[focusRegion]) || null }))}
-    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A number beside a name is how much that spot feeds the power around it (+) or drains it (−). Connections draws the threads between places, which the ground does not show.</p>
+    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A well feeds the power around it and a sink drains it, by the number beside it. “+2 more” means two more places stand too close together to name. Connections draws the threads between places, which the ground does not show.</p>
     <div style="margin-bottom:8px"><button class="opt ${mapShowKG ? "selected" : ""}" id="map-kg-toggle" title="People you've met (solid) and threads you've only heard of (dimmed diamonds) — where they live">${mapShowKG ? "✓ " : ""}Show what you know</button>
       <button class="opt ${mapShowLinks ? "selected" : ""}" id="map-links-toggle" title="The threads between places — which places CONNECT, which the ground does not say" style="margin-left:6px">${mapShowLinks ? "✓ " : ""}Connections</button>
       <button class="opt" id="rm-me" title="Centre the map on where you stand" style="margin-left:6px">◎ me</button>
@@ -19923,7 +19998,7 @@ function buildWheelModel(sheet = character) {
   for (const ab of Object.values(cat)) {
     if (ab.minted && Array.isArray(ab.minted.from) && ab.minted.from.length === 2) { braidAbs.push(ab); continue; } // SNG-202: placed between its two axes, not on a parent's spoke
     const trad = traditionOf(ab, idx);
-    if (ab.powerSystem === "precursor") { precursor.push(ab); continue; }
+    if (isPrecursorArt(ab)) { precursor.push(ab); continue; }
     if (trad && isFolkTradition(trad, idx)) { folk.push(ab); continue; }
     if (trad && posOf(trad) >= 0) { (byTrad[trad] = byTrad[trad] || []).push(ab); continue; }
     if (!trad || ab.powerSystem === "learned") { folk.push(ab); continue; } // ungoverned/learned → centre
@@ -19940,14 +20015,14 @@ function buildWheelModel(sheet = character) {
     const g = isOwned ? { ok: false, gate: "owned" } : canLearnAbility(sheet, ab.id, cat, CONTENT.rules, { attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: idx });
     nodes.push({ id: ab.id, name: ab.name, tier: tierOf(abilityTier(ab)), levelReq: ab.levelReq || 1, cls: abilityGroupKey(ab, "learned"),
       x, y, ang, owned: isOwned, band: v.band, allowed: v.allowed, penalty: v.penalty, closed: v.band === "closed",
-      barred: !v.allowed && v.band !== "closed", dim: v.penalty > 1, isFolk: trad && isFolkTradition(trad, idx), isPrecursor: ab.powerSystem === "precursor",
+      barred: !v.allowed && v.band !== "closed", dim: v.penalty > 1, isFolk: trad && isFolkTradition(trad, idx), isPrecursor: isPrecursorArt(ab),
       // SNG-124: function overlay + cost-at-a-glance.
       functions: ab.functions || [], families: familiesOfAbility(ab, FN_INDEX), energyCost: ab.energyCost ?? null,
       effCost: (() => { try { return effectiveEnergyCost(ab, sheet, CONTENT.rules); } catch { return ab.energyCost ?? null; } })(),
       reachable: g.ok, learnGate: g.ok ? null : (g.gate || "blocked"), learnGateWhy: g.ok ? null : (g.why || null),
       aspirational: !isOwned && !g.ok && g.gate === "standing", // blocked only by standing → earnable "later"
       recommended: wheelRecommended.has(ab.id), // SNG-218 §3: a level-up suggestion pick, lit on the wheel
-      precursorUnlocked: ab.powerSystem === "precursor" && (sheet?.precursorAccess || []).includes(ab.id), // SNG-129: narrative-earned
+      precursorUnlocked: isPrecursorArt(ab) && (sheet?.precursorAccess || []).includes(ab.id), // SNG-129: narrative-earned
       ...extra });
   };
   // spokes: SNG-202B §1 — the tradition ANCHORS (a pure craft stays on its ring-angle, the degenerate case =
@@ -20886,6 +20961,7 @@ function renderLevelUp(status = "") {
       ${Object.keys(byTrad).length
         ? `<details class="learn-list-fallback" data-fold="learn:list"${sectionOpen("learn:list", false) ? " open" : ""}><summary class="hint">Or browse as a plain list ↴</summary><div style="margin-top:6px">${Object.keys(byTrad).sort((a, b) => traditionLabel(a).localeCompare(traditionLabel(b))).map(k => `<details class="learn-group" data-fold="learn:${esc(k)}"${sectionOpen("learn:" + k, false) ? " open" : ""}><summary>${esc(traditionLabel(k))} <span class="cost">(${byTrad[k].length})</span></summary>${byTrad[k].sort((a, b) => (a.levelReq || 1) - (b.levelReq || 1)).map(learnRow).join("")}</details>`).join("")}</div></details>`
         : "<div class='insight'>nothing new to learn at this level — play on; the crafts you hold deepen as you use them</div>"}
+      ${ownPeoplesMissing(byTrad, learnable).map(w => `<div class="hint learn-own-why" style="margin-top:6px">${esc(w)}</div>`).join("")}
     </div>
 
     <button class="btn secondary" id="lvl-back">Done</button>
@@ -28689,7 +28765,7 @@ function renderPlay(turn, opts = {}) {
           // SNG-202 §3 / SNG-201: a braid names its parents + who found it first (the list echo of the wheel).
           const braidLine = (ab.minted && (ab.minted.from || []).length === 2)
             ? `<div class="hint braid-parents">⧉ braid of ${esc((ab.minted.sourceNames || []).join(" × ") || "two crafts")}${ab.minted.namedBy === "player" ? " · your name for it" : ab.minted.adoptedFrom?.characterName ? ` · first found by ${esc(ab.minted.adoptedFrom.characterName)}` : ab.minted.firstFinder ? " · you found it first" : ""}</div>` : "";
-          return `<div class="ability${on ? " boosted" : ""}" title="${esc(playerText(rank ? "CAN: " + rank.grants + " | CANNOT: " + rank.cannot : ab?.description || ""))}">
+          return `<div class="ability${on ? " boosted" : ""}" title="${esc(playerText(rank ? "CAN: " + rank.grants + (rank.cannot ? " | CANNOT: " + rank.cannot : "") : ab?.description || ""))}">
             <button class="craft-boost${on ? " on" : ""}" data-boost="${esc(a.abilityId)}" title="${on ? "Boosted — the GM leans toward suggesting this when it fits (tap to clear). A nudge, never a force." : "Boost — nudge the GM to surface this craft in your options when it fits. Never forces it, never changes a roll."}">✦</button>
             <span class="name entity-hover" data-entity="skill:${esc(a.abilityId)}">${esc(ab?.name || a.abilityId)}</span> <span class="tier-badge" title="Tier ${tierOf(abilityTier(ab))}">${tierOf(abilityTier(ab))}</span> rank ${a.level}${rank ? ` — <em>${esc(rank.name)}${rank.forked ? " ⑂" : ""}</em>` : ""}
             <span class="cost">(${effectiveEnergyCost(ab, character, CONTENT.rules)} energy${effectiveEnergyCost(ab, character, CONTENT.rules) < ab.energyCost ? `, was ${ab.energyCost}` : ""})</span>${rollChip(ab)}${(() => { const ch = craftChanceHere(ab, a); return ch ? ` <span class="cost craft-chance" title="How this craft lands here, unopposed — ${esc(oddsSaid(ch.odds))}${ch.ground ? ` — the ground ${ch.ground > 0 ? "costs it " : "lends it +"}${Math.abs(ch.ground)}` : ""}">${ch.off ? "will not answer here" : `${oddsBarHtml(ch.odds)} ${ch.chance}% here`}</span>` : ""; })()}
@@ -28789,7 +28865,7 @@ function renderPlay(turn, opts = {}) {
       // §179 (Erik 2026-09-12, "the WHO'S HERE list too"): the controls in one cluster that never wraps; a name that is only "—" shows
       // what the person is, in parentheses, until the story gives one.
       const peopleCtl = (p) => p.id ? `<span class="npc-ctls"><button class="npc-ctl" data-setname="${esc(p.id)}" title="Set or extend this person's name (e.g. Pell → Pell Ran Marsh)">✎</button><button class="npc-ctl" data-mergenpc="${esc(p.id)}" title="This is the same person as someone else you know — merge them">⇊</button>${imagesEnabled() && character.npcRegistry?.[p.id]?.image ? `<button class="npc-ctl" data-repic="${esc(p.id)}" title="Look at ${esc(p.name)}'s picture — and draw it again if it isn't them">↻</button>` : ""}</span>` : "";
-      const shownName = (p) => { const rec = p.id ? character.npcRegistry?.[p.id] : null; const bare = !p.name || p.name === "—" || (rec && nameIsUnknown(rec)); const role = String(rec?.role || "").split(/[,;—]/)[0].trim(); return bare && role ? `(${role.slice(0, 28)})` : (p.name || "someone"); };
+      const shownName = (p) => { const rec = p.id ? character.npcRegistry?.[p.id] : null; const bare = !p.name || p.name === "—" || (rec && nameIsUnknown(rec)); const role = roleInBrief(rec?.role); return bare && role ? `(${role})` : (p.name || "someone"); };
       // ⛑ SNG-638 N5 — THE OFFICE IS SHOWN, and the WHOLE name is what the hover says. A row reading "Maren"
       // beside another row reading "Maren" is the defect Erik named; "Maren · Tuning-Warden of the Lower
       // Terrace" and a hover of "Maren Oriel Vasse" tell them apart without lengthening the line.
@@ -28849,7 +28925,7 @@ function renderPlay(turn, opts = {}) {
       let here359 = [];
       try { here359 = travelersHere(sharedTravelers.index, { selfId: character.id, where: whereOf(character, CONTENT.locations || {}) }); } catch { here359 = []; }
       if (!here359.length) return "";
-      return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">look for a shared scene</button></div>`;
+      return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">look for a shared scene</button></div>`;
     })()}
     ${(() => {
       // ⛔ CCODE-383 — A HOLD NEARBY IS KNOWN (Erik: "PCs should hear about what it is and who's running it"). One quiet line.
@@ -29119,7 +29195,7 @@ function renderPlay(turn, opts = {}) {
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>
         <div class="enc-frame-win">Every stage is behind you — what it was all for is yours to decide. This is permanent.</div>
         <div class="dec-roads">${roads}</div>${more}</div>`;
-    })()}<div class="transcript">`;
+    })()}${livedStripHtml()}<div class="transcript">`;
   if (opts.newsFlash?.length) {
     // ⛔ SNG-364 — THREE SECTIONS, THREE EXISTING SOURCES (Erik). The digest was one undifferentiated list,
     // so "your steward finished the forge" sat between a distant arc and a stranger's deed reading exactly
@@ -29137,7 +29213,9 @@ function renderPlay(turn, opts = {}) {
     // so a long digest simply ran past whatever contained it and the rest was unreachable. ⚠️ The TITLE stays put and the
     // BODY scrolls, because a heading that scrolls away takes the only label the list has with it. ⚑ Fixing the flood (§1)
     // does not make this unnecessary: a genuine week away should produce more news than fits on a screen.
-    if (body) main += `<div class="news-flash"><div class="news-title">While you were away…</div><div class="news-body">${body}</div></div>`;
+    // CCODE-758 (Aevi's P5): somebody whose story opens on this screen has not been away. The news is true either way; the heading was not
+    const newborn = (character.level || 1) === 1 && !character.xp && sceneTurns.length <= 1;
+    if (body) main += `<div class="news-flash"><div class="news-title">${newborn ? "What people are talking about" : "While you were away…"}</div><div class="news-body">${body}</div></div>`;
   }
   if (opts.playerBeat) {
     // SNG-181: render what the player TYPED, in full — not the compact action label. `label` is a

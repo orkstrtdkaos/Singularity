@@ -131,10 +131,10 @@ export function agoWords(ms) {
 }
 
 /** One line per traveler here, for the player and for the GM alike — what anyone in town could honestly say. */
-export function travelerHereLine(c, { now = Date.now() } = {}) {
+export function travelerHereLine(c, { now = Date.now(), days = true } = {}) {   // CCODE-758 (F16): the player's line keeps one clock; the world-day is for the GM
   const w = c?.where || {};
   const at = w.placeName && w.placeName !== w.settlementName ? `at ${w.placeName}` : "about the place";
-  return `${c.name} is in ${w.settlementName || "this place"}${w.sinceWorldDay != null ? ` (since world-day ${w.sinceWorldDay})` : ""} — last seen ${at}, ${agoWords((Number(now) || Date.now()) - (+new Date(c.updatedAt) || 0))}`;
+  return `${c.name} is in ${w.settlementName || "this place"}${days && w.sinceWorldDay != null ? ` (since world-day ${w.sinceWorldDay})` : ""} — last seen ${at}, ${agoWords((Number(now) || Date.now()) - (+new Date(c.updatedAt) || 0))}`;
 }
 
 /** ⛔ CCODE-359 — ANOTHER TRAVELER IS HERE. Null when nobody is. */

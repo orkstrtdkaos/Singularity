@@ -109,6 +109,10 @@
       "type": "boolean",
       "description": "13% — the fiction has given the character their real name."
     },
+    "heardOf": {
+      "type": "boolean",
+      "description": "CCODE-748: named in front of the character and never met. False once they have been in a beat's own cast; absent on everybody met the ordinary way. Read by heardOnly (engine/npcs.js)."
+    },
     "age": {
       "type": [
         "number",

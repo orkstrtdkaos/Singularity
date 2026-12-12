@@ -247,11 +247,22 @@ export function homeClassOf(character) {
 
 const CLASS_SYSTEMS = ["harmonic", "radiant", "valley_craft", "precursor"];
 
+/** ⛔ CCODE-759 — A PRECURSOR ART IS ONE OF THE SIX, NOT EVERYTHING THE LATTICE POWERS. The story-only door (SNG-011: "a live remnant answers, a
+ *  quest concludes, a teacher") was built when `powerSystem: "precursor"` meant the six crafts in precursor.json and nothing else. SNG-524 and
+ *  the audits after it put the true POWER SOURCE on every craft, and 107 ordinary crafts of the Blazeborn, Umbrals, Wrights, Horizon, Unmakers
+ *  and Hourkeepers became "precursor" too. Every one of them went behind that door: an Unmaker could never learn a second Unmaker craft by
+ *  levelling, and the wheel drew all 107 as sealed, outside the ring. ⚠️ So this asks WHICH FILE A CRAFT COMES FROM (`packSystem`, CCODE-219),
+ *  which is what the door is about; what it runs on is another question. Unstamped and belonging to no people counts as one. PURE. */
+export function isPrecursorArt(ability) {
+  if (ability?.powerSystem !== "precursor") return false;
+  return ability.packSystem ? ability.packSystem === "precursor" : !ability.tradition;
+}
+
 /** Is this ability outside the character's home class? Only the four class systems
  *  count; learned/discovery (earned techniques) are never "cross-class". */
 export function isCrossClass(ability, character) {
   const sys = ability?.powerSystem;
-  if (!sys || !CLASS_SYSTEMS.includes(sys)) return false;
+  if (!sys || !CLASS_SYSTEMS.includes(sys) || (sys === "precursor" && !isPrecursorArt(ability))) return false;
   return sys !== homeClassOf(character);
 }
 

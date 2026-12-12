@@ -221,7 +221,7 @@ export function takeUpPersonalArc(character, { wait = false, worldDay = null, no
   const r = startStructuredQuest(character, arc, { worldDay, nowISO });
   if (!r.ok) return null;
   const folded = foldIntoOwnStory(character, r.quest);
-  if (beat > 3) r.quest.takenUpAt = beat;      // mid-story: the first beats after this may report stages already lived
+  if (beat > 3) r.quest.takenUpAt = beat;      // mid-story: stages may have been lived already, and `livedStagesOwed` asks
   return { title: r.quest.title, folded };
 }
 
@@ -236,10 +236,12 @@ function ownStoryPace(character, q, stage) {
   const on = Math.max(0, beat - (Number(q.stageStartedAt) || 0));
   const next = (q.stages || [])[si + 1];
   let out = `\n  ⟡ THIS IS ${who.toUpperCase()}'S OWN STORY, and it is the plot of the free play. Anything you invent about the same matter belongs to THIS quest; never open a second one for it. Stage ${si + 1} of ${n}, ${on} beat(s) in; a stage runs about ${STAGE_BEATS}.`;
-  if (q.takenUpAt != null && beat - q.takenUpAt <= 2) {
-    out += `\n  TAKEN UP MID-STORY: what has already been told may have met this stage and later ones. If it has, report those stages THIS BEAT, in order, one stageOp each, with what happened as the evidence. Do not make ${who} live them twice.`;
+  // CCODE-760: the engine asks about stages already lived (below) and the player answers. This only keeps them from being staged twice.
+  const lived = (q.stages || []).slice(si).filter(s => q.lived?.[s.id]);
+  if (lived.length) out += `\n  ALREADY LIVED, by the record: ${lived.map(s => `${s.id} (${q.lived[s.id]})`).join(" / ")}. Do not stage it a second time; tell what follows from it.`;
+  else if (q.takenUpAt != null && beat - q.takenUpAt <= 2) {
     const told = (q.folded || []).flatMap(f => f.progress || []).slice(-6);
-    if (told.length) out += `\n  ALREADY TOLD: ${told.join(" / ")}`;
+    if (told.length) out += `\n  ALREADY TOLD: ${told.join(" / ")}. Do not make ${who} live any of it twice.`;
   }
   if (next?.objective) out += `\n  WITHIN REACH once this stage closes: ${next.objective}`;
   if (on >= STAGE_BEATS) {
@@ -249,6 +251,90 @@ function ownStoryPace(character, q, stage) {
     out += `\n  At least one choice you offer this beat must be a step that would CLOSE this stage, not another look at what is already known.`;
   }
   return out;
+}
+
+/* ═════ CCODE-760 (P33, part two) · WHICH STAGES HAS THE TELLING ALREADY BEEN THROUGH? ═════
+ * CCODE-753 asked the GM to report them as it told the next beat. ⚑ MEASURED live by Aevi, 2026-12-12: two characters, two beats each,
+ * none reported, though Vell had played all three stages and her ending. One more request among a beat's hundred is not asked, it is
+ * mentioned. Her remedy, both halves of it: a question of its own with a yes or no for EACH stage, read off the save's own record,
+ * and the answer put to the player as a card. ⛑ The reader proposes, the player says so, the engine marks. Nothing closes by itself. */
+
+/** PURE. What the save remembers being told: the story's notes, the scenes' summaries, the deeds. Each once. */
+export function toldSoFar(character, q) {
+  const text = (x) => String((typeof x === "string" ? x : x?.summary || x?.description) || "").trim();
+  const lines = [...(character?.chronicle || []).filter(x => x?.kind !== "quest_resolved").slice(-12), ...(character?.deeds || []).slice(-12),
+    ...(q?.folded || []).flatMap(f => [f.summary, ...(f.progress || [])]), ...(q?.progress || [])].map(text).filter(Boolean);
+  return [...new Set(lines)].map(l => smartClamp(l, 700));
+}
+
+/** PURE. The story whose stages should be asked about now, or null: once when it is taken up mid-story, and again when a stage has run its
+ *  length without closing. A stage the player has said "not yet" to is theirs to mark, and is not asked about again. */
+export function livedStagesOwed(character) {
+  const q = ownStoryQuest(character);
+  if (!q || q.status !== "active" || !q.structured || q.awaitingResolution) return null;
+  const beat = Number(character.actionCount) || 0, open = (q.stages || []).slice(q.stageIndex || 0);
+  if (!open.length || (q.livedNo || []).includes(open[0].id) || q.lived?.[open[0].id]) return null;
+  const due = q.livedAskedAt == null && q.takenUpAt != null ? true : beat - Math.max(Number(q.stageStartedAt) || 0, Number(q.livedAskedAt) || 0) >= STAGE_BEATS;
+  return due && toldSoFar(character, q).length >= 2 ? q : null;
+}
+
+/** PURE. The question: one yes or no per stage still open, judged on what the record says happened. */
+export function buildLivedStagesPrompt(character, q) {
+  const who = character?.name || "the character", open = (q.stages || []).slice(q.stageIndex || 0);
+  return `A character's own story was planned in stages. Then the story was played, and the plan was not followed word for word. Say, for EACH stage, whether ${who} has ALREADY lived it.
+
+THE STORY: ${q.title}. ${smartClamp(String(q.premise || q.summary || ""), 500)}
+
+STAGES:
+${open.map(s => `- ${s.id}: ${s.objective || ""}${s.condition && s.condition !== s.objective ? ` (it is met when: ${s.condition})` : ""}`).join("\n")}
+
+THE RECORD of what has been told:
+${toldSoFar(character, q).map((l, i) => `${i + 1}. ${l}`).join("\n")}
+
+HOW TO JUDGE
+- Judge by what the stage is FOR, not its wording. The telling may have got there with other people, in another place, by another road.
+- It must have HAPPENED in the record. Begun, asked for, planned or promised is "no".
+- Take each stage by itself. A later one can be a yes while an earlier one is a no.
+- If the record does not say, the answer is no.
+
+Return ONLY JSON, one entry for every stage above:
+{"stages":[{"id":"${open[0]?.id || "s1"}","met":true or false,"because":"if met: one plain sentence, past tense, saying what ${who} did, taken from the record. If not: empty"}]}`;
+}
+
+/** Keep the answer on the quest. Only an open stage, only a true yes, only with its reason. Mutates; → how many were found. */
+export function noteLivedStages(character, questId, verdict) {
+  const q = (character?.quests || []).find(x => x?.id === questId);
+  if (!q || q.status !== "active") return 0;
+  q.livedAskedAt = Number(character.actionCount) || 0;
+  const open = new Set((q.stages || []).slice(q.stageIndex || 0).map(s => s.id)), found = {};
+  for (const r of Array.isArray(verdict?.stages) ? verdict.stages : []) {
+    const because = smartClamp(normalizeProse(String(r?.because || "")).trim(), 260);
+    if (r?.met === true && because.length >= 12 && open.has(r.id) && !(q.livedNo || []).includes(r.id)) found[r.id] = because;
+  }
+  if (Object.keys(found).length) q.lived = found; else delete q.lived;
+  return Object.keys(found).length;
+}
+
+/** PURE. The stages the card may offer: those lived, in a row, from the one that is open. A yes beyond a no waits its turn. */
+export function livedAhead(character) {
+  const q = ownStoryQuest(character);
+  if (!q || q.status !== "active" || q.awaitingResolution) return null;
+  const run = [];
+  for (const s of (q.stages || []).slice(q.stageIndex || 0)) { if (!q.lived?.[s.id]) break; run.push({ id: s.id, objective: s.objective || "", because: q.lived[s.id] }); }
+  return run.length ? { questId: q.id, title: q.title, stages: run, of: (q.stages || []).length, rest: (q.stages || []).length - (q.stageIndex || 0) - run.length } : null;
+}
+
+/** The player's answer. Yes closes them in order through the one applier; not yet drops them and never asks about the open one again. */
+export function answerLivedStages(character, yes, ctx = {}) {
+  const ahead = livedAhead(character), q = ownStoryQuest(character);
+  if (!ahead) return { done: 0 };
+  if (!yes) { q.livedNo = [...new Set([...(q.livedNo || []), ahead.stages[0].id])]; for (const s of ahead.stages) delete q.lived[s.id]; return { done: 0, title: q.title }; }
+  let done = 0;
+  for (const s of ahead.stages) {
+    if (!completeQuestStage(character, q.id, s.id, ctx).ok) break;
+    q.progress = [...(q.progress || []), `↳ ${s.because}`].slice(-12); delete q.lived[s.id]; done++;
+  }
+  return { done, title: q.title, awaitingResolution: !!q.awaitingResolution, next: (q.stages || [])[q.stageIndex || 0]?.objective || null };
 }
 
 /** SNG-BATCH-7 Phase 3 reconcile: collapse duplicate quests a pre-resolver save minted
@@ -1042,7 +1128,8 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
         break;
       }
       case "xp": {
-        xp += Math.max(0, Math.min(60, e.amount | 0)); applied.push({ type: "xp", amount: e.amount | 0 });
+        // CCODE-760: what is reported is what is paid. A personal story may have been written with 80 to 120; the ceiling on an ending is 60.
+        const paid = Math.max(0, Math.min(60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
         break;
       }
       // SNG-235 §3: resolve a personal/greater arc's FATE when the quest that carries it ends.
@@ -1145,7 +1232,7 @@ function applyQuestProse(character, quest, prose, ctx = {}) {
 /** SNG-282: how big was this outcome? Read off the xp the outcome carries — the one number already stated
  *  about its scale. Not a judgement of the outcome, just its size. */
 function xpHint(outcome, ctx = {}) {
-  const eff = (outcome?.effects || []).find(e => e?.kind === "xp" || e?.xp != null);
+  const eff = (outcome?.effects || []).find(e => e?.type === "xp" || e?.kind === "xp" || e?.xp != null);   // CCODE-760: effects say `type`; `kind` alone never matched, so every ending weighed the same
   return eff?.xp ?? eff?.amount ?? ctx.xpReward ?? 30;
 }
 /** ⛔ R37a'S MISSING SIBLING, AND ERIK FOUND IT BY READING A ROSTER: "I ran a quest for Aldric so he should be leveled out."

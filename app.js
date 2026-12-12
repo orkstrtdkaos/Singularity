@@ -214,7 +214,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.1";
+const APP_VERSION = "2.31.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6463,7 +6463,12 @@ function partyNameOf(id) { return sharedScene?.party?.find(m => m.characterId ==
 const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", RESTORE: "mending" };
 
 /** ⛔ THE PANEL. Scene mode above the rule, battle mode below it; the seam is absolute (§2). */
+/** Who is here and whose turn it is, for the side panel. */
+const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
+/** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
+function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
 function renderPartyPanel() {
+  paintSideParty();
   let el = document.getElementById("party-panel");
   if (!sharedScene || !character?.sharedSceneId) { if (el) { el.remove(); document.body.style.paddingBottom = ""; } return; }
   if (!el) {
@@ -6717,7 +6722,8 @@ function publishPartyBeat(label, degree, summary) {
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
     // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
     // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
-    .then(next => { if (next) { sharedScene = next; } });
+    .then(next => { if (next) { sharedScene = next; } })
+    .then(paintSideParty);   // CCODE-770 (U34): my turn has passed, so the side panel says whose it is now; what they did is still the poll's to show
 }
 
 /** World-tick choke point: run whenever the character (re)enters play or the
@@ -28961,7 +28967,7 @@ function renderPlay(turn, opts = {}) {
         .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]));
       if (!partyOn && !comps.length && !roster.length && !recruitable.length) return ""; // truly solo → the section disappears
       const count = (sharedScene?.party?.length || 0) + comps.length + roster.length;
-      const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
+      const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `<div id="side-party">${sidePartyHTML()}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
         // ⛔ AEVI 12-12 (P34): where the other players' characters are, so meeting one is a choice and not a guess.
         const all = otherTravelersNear();
         if (!all.length) return "";

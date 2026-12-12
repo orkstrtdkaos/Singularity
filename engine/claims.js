@@ -114,6 +114,51 @@ export function makeClaim(character, u, ctx = {}) {
   return { note: `${who.name} says: ${text}`, claim };
 }
 
+/* ── somebody's word, folded inside a fact (CCODE-770, Aevi's F108) ── */
+
+/** The first live use, 2026-12-12: Verity broke Corvin's story, and the GM filed only the truth that replaced it ("…His earlier claim that it was
+ *  never opened was false"), and before that a clue with his word inside ("…though he has said twice it was never opened"). So the lie itself was
+ *  never on record, and nor was the next thing he said ("he says he did not open it himself"). Those shapes are read here: whose word, what they
+ *  said, whether the line itself calls it false, and the line without it. ⛔ Only these three shapes, only a person already met, and never the character's own word. Null for a plain fact. Pure. */
+const NAME = "\\p{Lu}[\\p{L}’'-]+(?: \\p{Lu}[\\p{L}’'-]+){0,3}";
+const CALLED_FALSE = new RegExp(`(?:^|[.;,] *| and )(?<who>[Hh]is|[Hh]er|[Tt]heir|${NAME}[’']s?) (?:(?:earlier|first|own|old|repeated|original|sworn) )*(?:claim|word|story|statement|account|insistence) that (?<what>[^.;]{8,180}?) (?:was|is|were) (?:an? |flatly )?(?<verdict>false|untrue|lie|not so|not true|wrong|mistaken|mistake)\\b\\.?`, "u");
+const GOES_AGAINST = new RegExp(`[,;] *(?:even though|though|although|but|while|yet) (?<who>he|she|they|${NAME}) (?:(?:has|had|have|still) )?(?:said|says|claimed|claims|sworn|swore|swears|insisted|insists|maintained|maintains)(?: (?:once|twice|three times|again|before|all along|repeatedly|more than once))?(?: that)? (?<what>[^.;]{8,180})(?:\\.|(?=;)|$)`, "u");
+const SAYS_NOW = new RegExp(`[;.] +(?<who>[Hh]e|[Ss]he|[Tt]hey|${NAME}) (?:(?:still|now|also|only) )?(?:says|said|claims|claimed|insists|insisted|swears|swore|maintains|maintained)(?: that)? (?<what>[^.;]{8,180})(?:\\.|(?=;)|$)`, "u");
+const THEY = { he: "he", his: "he", she: "she", her: "she", they: "they", their: "they" };
+export function wordsWithin(u, character) {
+  const found = []; let rest = String(u?.text || "").trim();
+  const to = String(u?.to || "").trim(), thing = to && !whoSaid(character, to, { known: true }) ? to : null, reg = character?.npcRegistry || {};
+  for (const shape of [CALLED_FALSE, GOES_AGAINST, SAYS_NOW]) {
+    const m = shape.exec(rest);
+    if (!m || /^(?:nothing|goodbye|yes|no|so|little|farewell|thank|grace)\b/i.test(m.groups.what) || m.groups.what.split(" ").length < 3) continue;
+    const left = (rest.slice(0, m.index) + ". " + rest.slice(m.index + m[0].length)).replace(/\s*[.;](?:\s*[.;])+/g, ".").replace(/\s+/g, " ").trim(), as = THEY[m.groups.who.toLowerCase()];
+    let who = as ? null : whoSaid(character, m.groups.who.replace(/[’']s?$/, ""), { known: true });
+    if (as) {   // "he": the one this line is about, or the one it names, if that is plainly one person
+      const spoken = new Set(plain(left).split(" ")), about = whoSaid(character, u.subjectId, { known: true });
+      const all = [...new Set([about && !about.self ? about.id : null, ...Object.keys(reg).filter(i => namedIn(spoken, reg[i]))].filter(Boolean))];
+      const fits = all.filter(i => !reg[i]?.pronouns || as === "they" || plain(reg[i].pronouns).split(" ").includes(as));
+      who = fits.length === 1 ? { id: fits[0], name: reg[fits[0]].name || fits[0] } : null;
+    }
+    if (!who || who.self) continue;
+    const what = thing ? (/^(?:it|this|that|they)\b/i.test(m.groups.what) ? m.groups.what.replace(/^\w+/, thing) : m.groups.what.replace(/\bit\b/, thing)) : m.groups.what;
+    const lied = m.groups.verdict === "lie" || /\b(?:admit|confess|lied\b|lying\b)/i.test(left);
+    found.push({ who, text: `${cap(what).replace(/[\s,]+$/, "")}.`, ...(m.groups.verdict ? { truth: "false", ...(lied ? { speakerBelieves: false } : {}) } : {}) });
+    rest = left;
+  }
+  return found.length ? { found, rest } : null;
+}
+/** Put that word on record beside the fact. The line called it false: seen through, if a craft that sees through people was won on that person
+ *  this beat, and shown false if not. Otherwise it stays open, and what goes against it is a clue. */
+export function fileWordWithin(character, w, rest, ctx = {}) {
+  const had = claimsOf(character).find(f => f.saidBy === w.who.id && sameThing(f.text, w.text));
+  if (had && (had.status !== "open" || !w.truth)) return null;
+  const made = had ? { claim: had } : makeClaim(character, { text: w.text, saidBy: w.who.id, truth: w.truth, speakerBelieves: w.speakerBelieves }, ctx), f = made.claim;
+  if (!f || !w.truth) return made;
+  const r = ctx.reading, on = r?.won && r.live && (!r.people.length || r.people.includes(w.who.name)), how = smartClamp(rest, 200);
+  const seen = on && f.truth !== "true" ? exposeClaim(character, { id: f.id, how, truth: "false", speakerBelieves: w.speakerBelieves }, { ...ctx, made: [f.id] }) : null;
+  return seen && !seen.refused ? seen : refuteClaim(character, { id: f.id, how }, ctx);
+}
+
 /** A beat showed it was so. ⛔ Not if the GM decided it was a lie: evidence that LOOKS right is another lie, not the truth. */
 export function confirmClaim(character, u, ctx = {}) {
   const f = claimNamed(character, u);
@@ -268,7 +313,8 @@ export function readingForGM(character, r) {
   return [`${r.craft} LANDED${r.people.length ? ` on ${r.people.join(" and ")}` : ""}. The player has earned an answer: give it THIS beat, in words that can't be missed, as this craft gives it ${can}`,
     ...list.map(f => `${said(f)}\n  → ${verdict(f)}${["claim", "thing", "stand"].includes(r.reach[f.id]) ? since(f) : ""}`),
     ...(seen ? [`Send factUpdates "expose" with the id of each claim it answered, and "how": what gave it away.${r.live ? ` Anything they claim DURING this beat is read as they say it: send "claim" with its truth, then "expose" with its "text", in the same list.` : ""}`] : []),
-    ...(r.live ? [`Somebody caught in a lie knows they were seen, and it shows in what they do next. Somebody honestly wrong has just learned something.`] : []),
+    ...(r.live ? [`⛔ PUT THE LIE ON RECORD. If the telling shows that something they said, now or on an earlier day, isn't so, the truth alone is not enough: the record needs what they SAID. Send both, in this order, before any "add" for what is so instead: {"op":"claim","saidBy":"${r.people.length === 1 ? r.people[0] : "who said it"}","text":"what they said, in plain words","truth":false,"speakerBelieves":false}, {"op":"expose","text":"the same words","how":"what gave it away"}.`,
+      `Somebody caught in a lie knows they were seen, and it shows in what they do next. Somebody honestly wrong has just learned something.`] : []),
     ...(r.degree === "crit_success" ? [`A CRITICAL: show the reason under it as well. Why they say it, or who gave it to them.`] : [])].join("\n");
 }
 
@@ -286,7 +332,13 @@ function settleByCraft(character, f, r, reach, u, ctx) {
 /** ⛔ THE GATE. A lie is seen through only when a craft that sees through them was rolled and won on this beat. `ctx.reading` is that
  *  roll; `ctx.made` the claims made while it was running. Without one, what evidence shows is a refute. */
 export function exposeClaim(character, u, ctx = {}) {
-  const r = ctx.reading, f = claimNamed(character, u);
+  const r = ctx.reading; let f = claimNamed(character, u);
+  if (!f && r?.won && r.live && u.text) {   // never filed: the one who said it has to be named, or these may be the words of the truth and not of the lie
+    if (!u.saidBy) return { refused: `"expose" found no claim like "${smartClamp(String(u.text), 80)}". What they SAID goes first: "claim" with "saidBy", "truth" and "speakerBelieves", then "expose" with the same words.` };
+    const filed = makeClaim(character, { ...u, id: undefined, truth: u.truth ?? (r.live === "claim" ? false : undefined), speakerBelieves: u.speakerBelieves ?? false }, ctx);
+    if (!filed.claim) return filed;
+    f = filed.claim; ctx = { ...ctx, made: [...(ctx.made || []), f.id] };
+  }
   if (!f) return null;
   if (!r?.won) return { refused: `${f.id} can't be exposed: no craft that sees through people was used and won this beat. What a beat shows is "refute" or "confirm".` };
   const reach = r.reach[f.id] || ((ctx.made || []).includes(f.id) ? r.live : null);

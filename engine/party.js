@@ -467,7 +467,7 @@ export function partyBlockForGM(scene, myCharacterId) {
       + (pool.down ? " IT IS DOWN." : "")
     : "";
   const recent = scene.beats.slice(-4).map(b => `[${b.name}] ${b.summary}`).join("\n");
-  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\nWeave party members into the narration as present, active companions controlled by OTHER PLAYERS — never decide their actions, never voice major choices for them.`;
+  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. Write no words for them, quoted or reported, and no thoughts, feelings, judgement or decision; don't have them agree, refuse, take, read or explain anything. What you may show: that they are there and where they stand, and what their own last action above already did. When the character speaks to one of them, shows them something or asks them something, tell it as far as it reaches them and stop there: they answer on their own turn. Everybody else in the scene is yours, and may speak to them.`;
 }
 
 // ---------- transport (thin; every failure degrades to solo play) ----------

@@ -593,7 +593,7 @@ working papers; **this is the answer.**
 | 09-30 | ✅ **GUARDING IS THE WATCH (CCODE-568)** | ✅ **ERIK:** *"yes, merge guarding into the watch - proceed."* ⛑ They were one mechanism wearing two controls: `workMods().watch` folded everyone at the Guarding job into the SAME watch `holding.garrison` feeds, and the `guard` kind reached **nothing else** — a second door onto one room, which is what he saw on the card as "post a guard" beside "put someone to Guarding". ⚡ **MEASURED BEFORE TOUCHING IT:** both cost 3 a pass (`garrisonUpkeepPerHand` equals `wagePerHand`) and **zero person-assignments in the live saves sat on guard-work**, so the merge moves nobody and changes nobody's keep. Retired from `WORK_KINDS` and from Aevi's authored `holdWork.kinds` together, because a dead authored key reads as a live feature; `workMods().watch` now reads `patrol` alone. | `§330`, re-pointed and extended: the offered kinds are seven; and **GUARDING IS THE WATCH** asserted as the READER BOTH WAYS — patrol joins the watch, the garrison IS it, and putting somebody to "guard" is refused in words — rather than as a bare absence, which would fire the day Erik changes his mind. Step 92 moves anyone a save still holds at `work.guard` onto the watch, driven through the runner with the version moving | ⛔ **A RETIRED KIND STRANDS WHOEVER WAS ON IT** — not counted by the watch, not assignable, not rendered: a paid hand who does nothing on a screen that cannot show them. The migration was written for a population of ZERO, which is exactly when it is cheap. ⚠️ And re-pointing §330's fixture, I first put the band's hands in `tended.garrison` ALONE — a posted hand costs upkeep, so the "kept accounts are a tenth less" comparison started measuring the watch's wage bill instead. The garrison sits on BOTH fixtures now. ⬜ **PATROLLING IS IN THE SAME POSITION AND WAS LEFT ALONE:** it too reaches only the watch, and its own line promises eyes on the road that nothing implements — that goes to Erik as its own question rather than being answered in passing |
 | 12-12 | ✅ **SAID, SHOWN AND HELD — LIES AND MYSTERIES CAN BE PLAYED (CCODE-764 to 769, `po/SPEC_aevi_said_and_shown.md`)** | Erik: *"we need lies and mysteries!"*, from Klee's P27: "Dren Marr claims Vell left the leaf" was filed beside the real facts and the next telling built on it. ⛑ A ledger line is now **shown**, **said** or **held**, and it has its days. Erik's rulings the same afternoon: the truth of a claim is fixed when it is made; a lie reaches as far as its craft's power, rank and intensity say; plain labels in the Codex; and *"true claims need to be timestamped as well... truth and fictions can change through time and action."* Dry run over every real save: 4 of 347 lines were somebody's word filed as fact, all in Vell's. No save is changed; they are put right in play. | §9b, below | `how_it_works.mjs` §452–§457 |
 
-**Last verified: 2026-12-13 · v2.31.1 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.31.2 · 432 crafts.**
 
 ---
 
@@ -2241,7 +2241,7 @@ ancestry.
 
 ## 9b · WHAT IS SO, WHAT IS SAID, AND WHAT IS HELD
 
-*`engine/facts.js`, `engine/claims.js`, `engine/held_world.js` · CCODE-764 to 769 · `po/SPEC_aevi_said_and_shown.md`*
+*`engine/facts.js`, `engine/claims.js`, `engine/held_world.js` · CCODE-764 to 770 · `po/SPEC_aevi_said_and_shown.md`*
 
 Every line in a character's ledger is one of three kinds. A line with no mark is **shown**.
 
@@ -2254,6 +2254,8 @@ Every line in a character's ledger is one of three kinds. A line with no mark is
 **Everything has its days.** A fact is so from its day. When something in the story changes it, the GM sends `change` with what is so now and what changed it: the new fact starts that day, and the old one is kept as "no longer so", with both days. `change` without a cause is refused. If the old truth was never written down, the new one is still kept, from today; a `change` that names nothing and says nothing new is refused and the GM is told why. A claim's truth is about the day it was said, so a lie told on day 3 was a lie on day 3, whatever is so by day 9. A character who goes and makes their own lie true has a true thing from that day on.
 
 **Seeing through a claim** takes a craft that does that, rolled and won on that beat. What each can tell is read off its own sheet (`READS` in `claims.js`): whether it is so, whether the speaker believes it, or only a hint. A failed roll says nothing, and a partial shows one honest detail. What evidence shows needs no craft.
+
+**A claim folded inside a fact is filed beside it** (`wordsWithin`). The GM often writes both in one line: "…admitted it was opened once. His earlier claim that it was never opened was false", "…though he has said it was never opened", "…he says he did not open it himself". The fact stays as written, and what was said goes on record as that person's word: seen through if a craft landed on them that beat, shown false if not, and open when nothing has called it false.
 
 **Making a lie hold** takes Falsecraft, Wrong Reality, Made Truth or Necessary Fiction, rolled and won. Typed, it is only something the character said. How far it reaches is the craft's own `scope` at that rank and intensity, and how long is its `duration` and its own words ("unwatched", "dissolves when unattended"). A lie asked to reach further is cut down, and the GM is told.
 
@@ -2458,7 +2460,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,147 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 30,153 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

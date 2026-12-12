@@ -104,14 +104,19 @@
         "player": null,
         "summary": "Vell wakes in her copyist's room in The Unblinking Stone to find a page cut from her own notebook, in her own style of cut, with Quill waiting quietly beside her.",
         "narration": "The rain started before light and hasn't stopped. It runs off the eave outside your one window and drums on the sill, and the room smells of wet stone and old paper. You sit on the edge of the cot with this morning's notebook open across your knees, doing what you do every day: reading yourself back in your own blue ink.\n\nThe entries run in order, each in your small square hand, until the last. Between yesterday's closing line and the blank leaf after it, a page is gone. The cut is clean, a single stroke close against the stitching, with no tearing and no ragged fibers. You know that stroke, because it is how you cut. A thin strip of paper still stands in the binding. Yesterday's last line ends mid-thought: *Tomorrow I must remember to*\n\nQuill is perched on the stool by the shelves, coat buttoned wrong, pulling a lens out of one pocket and putting it back. She has been waiting for you to look up. \"I read your first page over your shoulder, sorry. It says I'm to be trusted with questions. It's a nice thing to find about yourself written down.\" She doesn't come closer, and for once she isn't talking fast. \"It's the page, isn't it?\"\n\nThe door is latched from the inside. The shelves of blue notebooks look undisturbed and your waterskin hangs on its peg. Nothing else in the room is out of place except the missing leaf. Either someone knows your hand that well, or you took the page out yourself, and neither answer is comfortable."
+      },
+      {
+        "player": null,
+        "summary": "Vell wakes in her copyist's room in The Unblinking Stone to find a page cut from her notebook in her own style, with a faint pressed impression left on the facing leaf. Quill points it out.",
+        "narration": "The rain has been at the shutters since before you woke, steady and not hard. Grey light lies across the table, and your notebooks stand on the shelves in a row of blue-inked spines, one for every day you can't remember. The one you read yourself back from this morning lies open under your hand. Between yesterday's last line and the page that should follow, a single leaf has been cut out at the gutter. The cut is clean, with a hair's width of paper left standing. It is the cut you would make, with the blade held flat and one pull, and you can't tell whether that proves someone else's skill or your own.\n\nQuill is perched on the spare stool by the door, knees up inside her many-pocketed coat, watching you read. She has a notebook of her own open and hasn't written in it. \"Oh. Oh, that's interesting, I mean, it's *terrible*, I'm sorry, but the edge...\" She stops, wets her lips, starts again slower. \"Footnote: you press hard when you write. Look at the facing page, in the side light. Something came through.\"\n\nShe's right. When you tilt the notebook toward the window, there is a faint ridge in the paper, pale ruts where a hard nib once bore down on the leaf that is now gone. Most of it is too shallow to read. Down in the lane, someone is working the cistern pump, and the notice posted beside it still carries the old words about boiling. Beneath them, in a Verist hand, a newer line says the water is answered, with the name Silas Weir and the date. You boiled your waterskin last night anyway. Habit outlasts the news.\n\nYour notebook can't say what was written on that page, and nothing else in the room can say it yet. Quill waits, for once not talking."
       }
     ],
     "lastTurn": {
-      "narration": "The rain started before light and hasn't stopped. It runs off the eave outside your one window and drums on the sill, and the room smells of wet stone and old paper. You sit on the edge of the cot with this morning's notebook open across your knees, doing what you do every day: reading yourself back in your own blue ink.\n\nThe entries run in order, each in your small square hand, until the last. Between yesterday's closing line and the blank leaf after it, a page is gone. The cut is clean, a single stroke close against the stitching, with no tearing and no ragged fibers. You know that stroke, because it is how you cut. A thin strip of paper still stands in the binding. Yesterday's last line ends mid-thought: *Tomorrow I must remember to*\n\nQuill is perched on the stool by the shelves, coat buttoned wrong, pulling a lens out of one pocket and putting it back. She has been waiting for you to look up. \"I read your first page over your shoulder, sorry. It says I'm to be trusted with questions. It's a nice thing to find about yourself written down.\" She doesn't come closer, and for once she isn't talking fast. \"It's the page, isn't it?\"\n\nThe door is latched from the inside. The shelves of blue notebooks look undisturbed and your waterskin hangs on its peg. Nothing else in the room is out of place except the missing leaf. Either someone knows your hand that well, or you took the page out yourself, and neither answer is comfortable.",
-      "sceneSummary": "Vell wakes in her copyist's room in The Unblinking Stone to find a page cut from her own notebook, in her own style of cut, with Quill waiting quietly beside her.",
+      "narration": "The rain has been at the shutters since before you woke, steady and not hard. Grey light lies across the table, and your notebooks stand on the shelves in a row of blue-inked spines, one for every day you can't remember. The one you read yourself back from this morning lies open under your hand. Between yesterday's last line and the page that should follow, a single leaf has been cut out at the gutter. The cut is clean, with a hair's width of paper left standing. It is the cut you would make, with the blade held flat and one pull, and you can't tell whether that proves someone else's skill or your own.\n\nQuill is perched on the spare stool by the door, knees up inside her many-pocketed coat, watching you read. She has a notebook of her own open and hasn't written in it. \"Oh. Oh, that's interesting, I mean, it's *terrible*, I'm sorry, but the edge...\" She stops, wets her lips, starts again slower. \"Footnote: you press hard when you write. Look at the facing page, in the side light. Something came through.\"\n\nShe's right. When you tilt the notebook toward the window, there is a faint ridge in the paper, pale ruts where a hard nib once bore down on the leaf that is now gone. Most of it is too shallow to read. Down in the lane, someone is working the cistern pump, and the notice posted beside it still carries the old words about boiling. Beneath them, in a Verist hand, a newer line says the water is answered, with the name Silas Weir and the date. You boiled your waterskin last night anyway. Habit outlasts the news.\n\nYour notebook can't say what was written on that page, and nothing else in the room can say it yet. Quill waits, for once not talking.",
+      "sceneSummary": "Vell wakes in her copyist's room in The Unblinking Stone to find a page cut from her notebook in her own style, with a faint pressed impression left on the facing leaf. Quill points it out.",
       "choices": [
         {
-          "label": "Look at the cut edge and the strip left in the binding, and let the Plain Seeing tell you what is actually there",
+          "label": "Read the cut itself with Cleared Look: whose blade, whose hand, and when",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
@@ -130,31 +135,16 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Quill plainly what she saw or heard in the night",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go back through the earlier notebooks for any other cut, or any change in your hand",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Ask Quill for a soft pencil and lift the pressed impression off the facing page",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
+            "craft",
             "study",
-            "scout"
+            "help"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -163,19 +153,36 @@
           "emergenceId": null
         },
         {
-          "label": "Search the room for the missing leaf: under the cot, the stove, the floorboards, the shelf backs",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Pull down the past weeks of notebooks and compare how you cut, how you press, and what the ink was doing",
+          "attribute": "mental",
+          "subAttribute": "reason",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "study",
             "careful"
           ],
           "abilityId": null,
           "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go down to the lane and ask at the pump whether anyone saw a visitor at your door in the night",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "persuade"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
@@ -188,43 +195,38 @@
           "op": "start",
           "questId": "the-missing-page",
           "title": "The Missing Page",
-          "summary": "A page has been cut from Vell's own notebook, in her own style of cut. Find out who took it, and what it said.",
-          "giver": "Vell herself",
-          "note": "Found the cut leaf this morning; the door was latched from the inside."
+          "summary": "A leaf was cut cleanly from Vell's own notebook, in her own manner. Learn what it said and who took it, and whether the hand was hers.",
+          "giver": "Vell Saumblau",
+          "note": "Found the cut at the gutter and a faint pressed impression on the facing leaf.",
+          "xpReward": 30
         }
       ],
       "scene": {
-        "setting": "Vell's one-room copyist's lodging in The Unblinking Stone, indoors on a rainy early-rains morning. Gray light comes through the single window; the door is latched from the inside.",
+        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Light comes weakly through rain-streaked shutters onto the table where the notebook lies open.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "perched on the stool by the shelves, quiet, watching Vell and fidgeting with a lens"
+            "state": "perched on the spare stool by the door, notebook open and unwritten in, quiet and waiting"
           }
         ],
         "objects": [
-          "this morning's notebook, open, with a clean-cut stub and a thin strip of paper left in the binding",
-          "shelves of blue-inked notebooks, apparently undisturbed",
-          "waterskin on its peg",
-          "the cot, the window, the latched door"
+          "the open notebook with a clean-cut gutter and a pressed impression on the facing page",
+          "shelves of blue-inked daily notebooks",
+          "Traveler's Pack",
+          "Waterskin",
+          "the cistern pump and the notice about the water, down in the lane"
         ],
         "threads": [
-          "Who cut the page, or did Vell cut it herself?",
-          "Yesterday's last line breaks off: 'Tomorrow I must remember to'",
-          "Quill is waiting for Vell to say something about it"
+          "What was written on the missing page, and who cut it",
+          "Whether the cut was Vell's own hand or a copy of it"
         ]
       },
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "A page was cut cleanly from Vell's notebook between yesterday's last entry and today's blank leaf; the cut matches Vell's own way of cutting, and the door was latched from the inside."
-        }
-      ],
       "codexUpdates": [
         {
           "topic": "the-missing-page",
           "label": "The Missing Page",
           "kind": "mystery",
-          "fact": "Vell's notebook has a page cut out clean against the stitching, in her own style of cut. Her last line reads 'Tomorrow I must remember to' and breaks off.",
+          "fact": "A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it.",
           "links": [
             "the-unblinking-stone",
             "the-missing-page"
@@ -233,46 +235,38 @@
       ],
       "placeUpdates": [
         {
-          "note": "Vell's copyist's room, with its shelves of blue notebooks, is where she woke to the missing page.",
+          "note": "Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out.",
           "subPlace": {
             "name": "Vell's copyist's room",
             "parent": "the_unblinking_stone",
-            "note": "One room with a cot, a window, and shelves of blue-inked notebooks.",
+            "note": "A rented room of shelves and blue-inked notebooks.",
             "visited": true
           }
         }
       ],
-      "sceneEnded": false,
-      "generateRequest": [
-        {
-          "type": "arc",
-          "hint": "Vell's notebook has a page cut out clean against the stitching, in her own style of cut. Her last line reads 'Tomorrow I must remember to' and breaks off.",
-          "fromMystery": true,
-          "why": "R49 — a mystery must arrive with its story, not as a hook: The Missing Page"
-        }
-      ]
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Vell's one-room copyist's lodging in The Unblinking Stone, indoors on a rainy early-rains morning. Gray light comes through the single window; the door is latched from the inside.",
+      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Light comes weakly through rain-streaked shutters onto the table where the notebook lies open.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "perched on the stool by the shelves, quiet, watching Vell and fidgeting with a lens"
+          "state": "perched on the spare stool by the door, notebook open and unwritten in, quiet and waiting"
         }
       ],
       "objects": [
-        "this morning's notebook, open, with a clean-cut stub and a thin strip of paper l",
-        "shelves of blue-inked notebooks, apparently undisturbed",
-        "waterskin on its peg",
-        "the cot, the window, the latched door"
+        "the open notebook with a clean-cut gutter and a pressed impression on the facing",
+        "shelves of blue-inked daily notebooks",
+        "Traveler's Pack",
+        "Waterskin",
+        "the cistern pump and the notice about the water, down in the lane"
       ],
       "threads": [
-        "Who cut the page, or did Vell cut it herself?",
-        "Yesterday's last line breaks off: 'Tomorrow I must remember to'",
-        "Quill is waiting for Vell to say something about it"
+        "What was written on the missing page, and who cut it",
+        "Whether the cut was Vell's own hand or a copy of it"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -282,7 +276,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 9,
+    "hour": 10,
     "realAnchor": null
   },
   "companions": [
@@ -300,7 +294,8 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Found the cut leaf this morning; the door was latched from the inside."
+        "Found the cut leaf this morning; the door was latched from the inside.",
+        "Found the cut at the gutter and a faint pressed impression on the facing leaf."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -311,7 +306,8 @@
     "the_unblinking_stone": {
       "visits": 1,
       "notes": [
-        "[d1] Vell's copyist's room, with its shelves of blue notebooks, is where she woke to the missing page."
+        "[d1] Vell's copyist's room, with its shelves of blue notebooks, is where she woke to the missing page.",
+        "[d1] Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out."
       ],
       "flags": {},
       "subPlaces": {
@@ -321,7 +317,7 @@
           "day": 1,
           "lastSeen": 1,
           "visited": true,
-          "note": "One room with a cot, a window, and shelves of blue-inked notebooks."
+          "note": "A rented room of shelves and blue-inked notebooks."
         }
       },
       "lastEntered": {
@@ -1308,7 +1304,12 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 1
+    "turnsSinceOffer": 2,
+    "worldMovedOnSeen": {
+      "water_crisis": {
+        "beats": 1
+      }
+    }
   },
   "domains": {
     "primary": "verist",
@@ -2018,6 +2019,22 @@
         "createdDay": 1,
         "entityId": "the-unblinking-stone",
         "updatedDay": 1
+      },
+      "the-missing-page": {
+        "id": "the-missing-page",
+        "label": "The Missing Page",
+        "kind": "lore",
+        "facts": [
+          "[d1] Vell kept her notebook the way she kept everything, in a small square hand that filled every margin and never wasted a line. Someone has taken a single page fro",
+          "[d1] A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it."
+        ],
+        "links": [
+          "the-unblinking-stone"
+        ],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "the-missing-page",
+        "updatedDay": 1
       }
     },
     "deferredMysteries": []
@@ -2701,8 +2718,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797083672021,
-  "rev": 6,
+  "updatedAt": 1797083676271,
+  "rev": 8,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -2776,7 +2793,48 @@
     "schemaVersion": 1,
     "npc": {},
     "location": {},
-    "arc": {},
+    "arc": {
+      "the-missing-page": {
+        "id": "the-missing-page",
+        "name": "The Missing Page",
+        "scale": "local",
+        "pressure": "slow, quiet, personal",
+        "tendency": "Vell kept her notebook the way she kept everything, in a small square hand that filled every margin and never wasted a line. Someone has taken a single page from it, cut clean against the stitching with a blade sharp enough to leave no fray, and matched the cut to her own habit of trimming. The page was not torn out in haste. It was removed with care, and the last thing written before the gap, 'Tomorrow I must remember to', reads like a note to herself that was never finished. At the Unblinking Stone, where the stillness is so deep that a thought set down stays set down, a lost sentence is not a small thing. Untended, the question of what she meant to remember goes unanswered, and the people who might have reason to hide that page have time to settle their stories around the gap.",
+        "hingeNpcs": [
+          "vell",
+          "the_stone_keeper",
+          "the_one_who_cut_the_stitch"
+        ],
+        "ifIgnored": "The page stays missing. Vell's notes continue in the same square hand, but whatever she was afraid of forgetting is lost, and the Stone's quiet settles over the gap until nobody remembers that there was a gap at all.",
+        "ifEngaged": "Following the cut leads back through the Stone's keepers and the people who handled her notebook in the last weeks before it was sealed. Each one has a reason to want the page gone, and none of those reasons is the same. Finding the page means deciding what Vell was trying to remember, and whether remembering it would help or hurt the people around her.",
+        "schemaVersion": 1,
+        "crossesRegions": [
+          "The Unblinking Stone"
+        ],
+        "_gen": {
+          "entityId": "the-missing-page",
+          "type": "arc",
+          "birthWeight": 1,
+          "engagementScore": 0,
+          "tier": "fresh",
+          "rating": "PG-13",
+          "provenance": {
+            "playerKey": "player-8q2q06",
+            "characterId": "char-mxkh6igz",
+            "locationId": "the_unblinking_stone",
+            "day": 1,
+            "worldDay": null,
+            "hint": "Vell's notebook has a page cut out clean against the stitching, in her own style of cut. Her last line reads 'Tomorrow I",
+            "why": "R49 — a mystery must arrive with its story, not as a hook: The Missing Page"
+          },
+          "attentionHistory": [],
+          "createdDay": 1,
+          "repaired": true,
+          "stubbed": false,
+          "romanceEligible": true
+        }
+      }
+    },
     "creature": {},
     "item": {}
   },
@@ -2798,24 +2856,23 @@
   "damagesClosed": {},
   "opLossPending": false,
   "_opUnknown": {
-    "sceneSummary": 1
+    "sceneSummary": 2
   },
   "_applyFailures": null,
   "sessions": [
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T13:54:32.011Z",
+      "lastAt": "2026-12-12T13:54:36.269Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 1
+      "beats": 2
     }
   ],
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_light_dark": 165
   },
-  "_correctionAside": "A film about Where Power Comes From is in the Library. A film about Light and Dark is in the Library.",
   "establishedFacts": [
     {
       "id": "f1",
@@ -2828,16 +2885,16 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 1,
-    "choices": 1,
-    "questUpdates": 1,
-    "scene": 1,
+    "sceneSummary": 2,
+    "choices": 2,
+    "questUpdates": 2,
+    "scene": 2,
     "factUpdates": 1,
-    "codexUpdates": 1,
-    "placeUpdates": 1,
-    "sceneEnded": 1,
+    "codexUpdates": 2,
+    "placeUpdates": 2,
+    "sceneEnded": 2,
     "generateRequest": 1
   },
-  "_opTurns": 1,
+  "_opTurns": 2,
   "_opCountingSince": "2026-12-12T13:54:32.024Z"
 }

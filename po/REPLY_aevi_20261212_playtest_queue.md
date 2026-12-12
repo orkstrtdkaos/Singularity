@@ -50,3 +50,5 @@ models as needed"); findings from then on are marked Haiku where it matters.
 - **P23** is decided (two-craft choices now and then, never twice running) and is ready to build when you get to it.
 
 **CI note (not a game bug):** the `tsc` job fails before type-checking anything: `npx -y typescript@5 --project jsconfig.json` ends "npm error could not determine executable to run", because the typescript package's binary is `tsc`, not `typescript`. Fix: `npx -y -p typescript@5 tsc --project jsconfig.json`. That is why `tsc` is red on main and on PR #1.
+
+**Needs Erik first: P33** (the personal arc doesn't steer the free narrative; Vell stalled in s1 for 35 beats; Halvard finished s3 unrecorded). Design proposal in PLAYTEST_aevi.md P33.

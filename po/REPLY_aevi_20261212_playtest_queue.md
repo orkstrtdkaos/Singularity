@@ -48,3 +48,5 @@ models as needed"); findings from then on are marked Haiku where it matters.
 - **F34.** Moment art fires only when the GM asks for it; Erik expects crits to tend to make pictures. How often is his.
 - **P26.** A per-player model profile for playtest players. Mechanism is his; meanwhile the family-wide page is in use.
 - **P23** is decided (two-craft choices now and then, never twice running) and is ready to build when you get to it.
+
+**CI note (not a game bug):** the `tsc` job fails before type-checking anything: `npx -y typescript@5 --project jsconfig.json` ends "npm error could not determine executable to run", because the typescript package's binary is `tsc`, not `typescript`. Fix: `npx -y -p typescript@5 tsc --project jsconfig.json`. That is why `tsc` is red on main and on PR #1.

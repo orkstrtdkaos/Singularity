@@ -98,7 +98,7 @@ export function applyStateOps(character, ops = [], ctx = {}) {
       }
       case "removeEntity": {
         const id = op.id; let removed = false;
-        if (op.kind === "companion") { const before = (character.companions || []).length; character.companions = (character.companions || []).filter(c => c !== id && c?.id !== id); if (character.companionNames) delete character.companionNames[id]; removed = character.companions.length !== before; }
+        if (op.kind === "companion") { const before = (character.companions || []).length; character.companions = (character.companions || []).filter(c => c !== id && c?.id !== id); if (character.companionNames) delete character.companionNames[id]; if (character.companionGenders) delete character.companionGenders[id]; removed = character.companions.length !== before; }
         else if (op.kind === "quest") { const before = (character.quests || []).length; character.quests = (character.quests || []).filter(q => q.id !== id); removed = character.quests.length !== before; }
         else if (op.kind === "codex") { if (character.codex?.topics?.[id]) { delete character.codex.topics[id]; removed = true; } }
         else if (op.kind === "npc") { if (character.npcRegistry?.[id]) { delete character.npcRegistry[id]; removed = true; } }
@@ -286,6 +286,17 @@ export function applyStateOps(character, ops = [], ctx = {}) {
       // Free-string + inclusive; never guessed. Clears a baked portrait so it re-mints with the right gender.
       case "correctNpcGender": {
         const n = character.npcRegistry?.[op.id];
+        // ⛔ CCODE-747 (Aevi's F35): a companion is not a row in the registry, so the one tool for a wrong gender could not reach them
+        if ((character.companions || []).some(x => (x?.id || x) === op.id)) {
+          const said = String(op.gender || op.sex || op.pronouns || "").toLowerCase();
+          const g = /\b(woman|female|she|girl|lady)\b/.test(said) ? "female" : /\b(man|male|he|boy)\b/.test(said) ? "male" : /\b(neither|none|nonbinary|non-binary|they)\b/.test(said) ? "neither" : null;
+          if (!g) { refused.push({ op, reason: `a companion is female, male or neither — "${said}" is none of them` }); break; }
+          const was = character.companionGenders?.[op.id] || null;
+          character.companionGenders = { ...(character.companionGenders || {}), [op.id]: g };
+          log(character, { kind: "gender", id: op.id, from: { gender: was }, to: { gender: g }, why }, ctx);
+          applied.push({ npcGender: op.id });
+          break;
+        }
         if (!n) { refused.push({ op, reason: `no known person "${op.id}"` }); break; }
         if (op.gender == null && op.pronouns == null && op.sex == null) { refused.push({ op, reason: "correctNpcGender needs a sex, a gender and/or pronouns" }); break; }
         const from = { sex: n.sex, gender: n.gender, pronouns: n.pronouns };

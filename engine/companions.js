@@ -4,6 +4,7 @@
 // with them. Same law as everywhere: data describes, engine computes, GM narrates.
 
 import { isPartnerAdjacent, relationshipLabel } from "./npcs.js";
+import { swapPronouns } from "./pronouns.js";
 import { smartClamp } from "./namematch.js"; // SNG-200B §2c: a companion's witnessed-deed memory is model prose
 
 /** SNG-108: romantic partners at the party-adjacent stage travel with you in all but the mechanics.
@@ -207,23 +208,51 @@ export function companionsForGM(activeCompanions, character = null, rules = null
 
 function companionLine(c) {
   return (c =>
-    `### ${c.name} — ${c.role}\nAppearance: ${c.appearance}\nPersona: ${c.persona}\nVoice: ${c.voiceHints}\nKnows: ${(c.knowledge || []).join("; ")}\nBoundaries: ${c.boundaries}\n${c.hooks || ""}`
+    `### ${c.name} [${c.id}] — ${c.role}${c.gender ? `\nGender: ${c.gender}, ${c.pronouns || COMPANION_GENDERS[c.gender] || ""}${c.gender === "neither" ? ". This is the player's choice and outranks any she or he in the lines below" : ""}` : ""}\nAppearance: ${c.appearance}\nPersona: ${c.persona}\nVoice: ${c.voiceHints}\nKnows: ${(c.knowledge || []).join("; ")}\nBoundaries: ${c.boundaries}\n${c.hooks || ""}`
   )(c);
 }
+
+/** ⛔ CCODE-747 (ERIK, 2026-12-12, through Aevi's P25) — WHO YOUR COMPANION IS, AT YOUR TABLE: "document this as an option in the character build to
+ *  set the gender of the Quill companion." The content says what they are by default; the player may say otherwise, when they choose them or
+ *  later on Repair, and everything follows: the card, the portrait, and what the GM is told. Kept on the character (`companionGenders`), never
+ *  on the shared record, so one player's Quill does not change another's. */
+export const COMPANION_GENDERS = { female: "she/her", male: "he/him", neither: "they/them" };
+const FAMILY = { female: "fem", male: "masc" };
+// what a swap must not touch: ids, tags, numbers' labels, and the authors' notes to each other
+const NOT_PROSE = /^(_|id$|name$|canonicalName$|assistTags$|axes$|attribute$|kind$|tradition|sex$|gender$|pronouns$)/;
+const inProse = (v, f, key = "") => NOT_PROSE.test(key) ? v : typeof v === "string" ? f(v) : Array.isArray(v) ? v.map(x => inProse(x, f)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, inProse(x, f, k)])) : v;
+
+/** Text written about a companion, read in the gender chosen for them. Unchanged where nothing was chosen, or where no swap is safe. */
+export function companionProse(base, chosen, text) {
+  const own = String(base?.gender || "").toLowerCase();
+  return chosen !== own && FAMILY[chosen] && FAMILY[own] ? swapPronouns(text, FAMILY[own]) : text;
+}
+
+/** One companion as this character knows them: the name they were given, and the gender. `base` is the content's record, and is not changed. */
+export function companionAs(base, character = {}) {
+  if (!base) return null;
+  const entry = (character?.companions || []).find(e => e && typeof e === "object" && e.id === base.id);
+  const dn = character?.companionNames?.[base.id] || entry?.displayName || null;
+  const chosen = character?.companionGenders?.[base.id] || null, own = String(base.gender || "").toLowerCase() || null;
+  let c = base;
+  if (chosen && COMPANION_GENDERS[chosen] && chosen !== own) {
+    if (FAMILY[chosen] && FAMILY[own]) c = inProse(base, s => swapPronouns(s, FAMILY[own]));
+    // ⛑ sex follows gender (CCODE-468) only for somebody who HAS one: Aevi and Coil were ruled to have none, and a word here does not give them one
+    c = { ...c, gender: chosen, genderChosen: true, ...(base.sex && FAMILY[chosen] ? { sex: chosen } : {}) };
+  }
+  if (c.gender && !c.pronouns && COMPANION_GENDERS[c.gender]) c = { ...c, pronouns: COMPANION_GENDERS[c.gender] };
+  return dn ? { ...c, name: dn, canonicalName: base.name } : c;
+}
+
+/** The seed their portrait is drawn and kept under. A chosen gender has its own, or the old face (yours, or the world's) would still be shown. */
+export const companionArtSeed = c => `companion-${c.id}${c.genderChosen ? `-${c.gender}` : ""}`;
 
 /** Resolve a character's companion ids against the loaded content. */
 export function activeCompanions(character, companionCatalog = {}) {
   // SNG-057: entries are string ids (recruitment/backfill shape); the player's chosen name lives in
   // character.companionNames[id] (an object entry with displayName is also honored, defensively).
   // A renamed companion presents as `name` (GM + portraits use it); its authored name is kept.
-  const names = character.companionNames || {};
-  return (character.companions || []).map(entry => {
-    const id = typeof entry === "string" ? entry : entry?.id;
-    const base = companionCatalog[id];
-    if (!base) return null;
-    const dn = names[id] || (typeof entry === "object" ? entry.displayName : null);
-    return dn ? { ...base, name: dn, canonicalName: base.name } : base;
-  }).filter(Boolean);
+  return (character.companions || []).map(entry => companionAs(companionCatalog[typeof entry === "string" ? entry : entry?.id], character)).filter(Boolean);
 }
 
 /** SNG-361 — IS THIS CHARACTER'S BOND HISTORY FOUNDED, OR A BOUND?

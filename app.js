@@ -80,7 +80,7 @@ import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ri
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
-import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy } from "./engine/companions.js";
+import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
 // ⛔ 2026-09-05 (Erik: "I want our test harnesses to simulate the real game"): THE ONE PATH a skill battle takes — the menu, the
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
@@ -1754,11 +1754,12 @@ function codexTopImage(open) {
   try {
     // CCODE-171: the same identity the popup resolves, so the page and the card are one person.
     // CCODE-171: ONE helper builds the seed, so the page cannot drift from the card by being written twice.
-    const artSeed = personArtSeed(character, { entityId: open.entityId || open.id, topicId: open.id, label: open.label });
+    const comp = open.kind === "person" ? companionPortrait(companionOfSeed(open.entityId) || companionOfSeed(open.id)) : null;
+    const artSeed = comp?.artSeed || personArtSeed(character, { entityId: open.entityId || open.id, topicId: open.id, label: open.label });
     // ⛔ SNG-576: a player's OWN locked look wins at their table; beneath it is the WORLD'S look, not a
     // generator. `lookOf` owns the order so these three surfaces cannot disagree about one person again —
     // which is SNG-402's finding exactly: "the drift is BETWEEN pictures of the same subject".
-    const chosen = lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
+    const chosen = comp?.url || lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
     const fig = rosterFigureOf(artSeed);
     const isPlace = open.kind === "place";
     const url = chosen || ensureImage(
@@ -1794,9 +1795,30 @@ function bestiaryOf(id) {
  *  `known`: { id, codexId?, label, role?, gender?, appearance?, tradition?, dead?, deathAppearance? }. A film passes `dead: false`
  *  always — the films describe who someone IS. → { url, artSeed } or null: art off with nothing cached, or no record, is the
  *  name card alone. Never throws into a painter. */
+/** ⛔ CCODE-747 (Aevi's F33, P25) — A COMPANION'S FACE, DRAWN ONE WAY EVERYWHERE. Quill's record said female and her portrait was a young man: the
+ *  prompt was handed her name, role and appearance, and "thin, ink-stained" settles nothing. The codex drew a second face for her from its first
+ *  line, and "Draw again" found no record at all, because it looked in the world's legends and the people you have met. */
+function companionPortrait(c) {
+  if (!c) return null;
+  const artSeed = companionArtSeed(c);
+  const chosen = lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
+  const url = chosen || ensureImage({ ...companionArtRecord(c), id: artSeed }, "npc",
+    { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false, promptOpts: { keeps: keepsForSubject("figure", artSeed) } });
+  return url ? { url, artSeed } : null;
+}
+const companionArtRecord = c => ({ id: companionArtSeed(c), name: c.name, role: c.role, gender: c.gender === "neither" ? "androgynous" : c.gender || undefined, appearance: c.appearance, look: c.appearance });
+/** The companion a portrait seed or a codex entry is about, as this character knows them; null for anybody else. */
+function companionOfSeed(seed) {
+  const s = String(seed || "").replace(/^(whois-)+/, "");
+  const id = Object.keys(CONTENT.companions || {}).find(k => s === `companion-${k}` || s.startsWith(`companion-${k}-`));
+  return id ? companionAs(CONTENT.companions[id], character) : null;
+}
+
 function figurePortrait(known) {
   if (!known || !(known.label || known.id)) return null;
   try {
+    const comp = companionOfSeed(known.codexId || known.id);
+    if (comp) return companionPortrait(comp);
     const seed = known.codexId || known.id || known.label;
     const aesW = aestheticFor(known, CONTENT.visualAesthetics);
     const dyingArt = known.dead && known.deathAppearance ? String(known.deathAppearance) : null;
@@ -1863,6 +1885,8 @@ function canonSubjectOf(artSeed) {
   // the face the whole family sees. ⚠️ SNG-399b already ruled this shape — `deathImagePrompt` rides as a
   // SEPARATE field "so the card can show the life or the end without one overwriting the other's cached mint."
   if (/^whois-death-/.test(raw)) return null;
+  // ⛑ CCODE-747: nor is a companion whose gender THIS player chose how the whole family's companion looks
+  if (/^companion-.+-(female|male|neither)$/.test(raw)) return null;
   return raw.replace(/^(whois-|companion-)/, "");
 }
 
@@ -1962,14 +1986,14 @@ const REGEN_KINDS = {
   // stored on a record, so a CHOSEN one needs somewhere to live: `figureImages`, keyed by that same seed.
   figure: {
     needsId: true,
-    label: id => rosterFigureOf(id)?.name || "this figure",
+    label: id => rosterFigureOf(id)?.name || companionOfSeed(id)?.name || "this figure",
     // CCODE-173: the SAME record the card drew from — a re-roll must be the same description, new seed.
     // ⛔ CCODE-181: "some images say they fail to redraw." `rosterFigureOf` searches the EPIC roster only —
     // 66 legends — while the whois card opens for ANY person the player knows. So Pell, Aldric, Mara Wells,
     // every ordinary NPC, resolved to nothing and Draw again reported failure. Since CCODE-171 the seed IS
     // the canonical person id, so the registry is exactly the right second place to look.
     find: id => figureArtRecord(rosterFigureOf(id), { dead: /^whois-death-/.test(String(id)) })
-      || character?.npcRegistry?.[String(id).replace(/^whois-(?:death-)?/, "")] || null,
+      || character?.npcRegistry?.[String(id).replace(/^whois-(?:death-)?/, "")] || (companionOfSeed(id) ? companionArtRecord(companionOfSeed(id)) : null),
     current: id => character?.figureImages?.[id] || null,
     keep: (id, url) => { character.figureImages = character.figureImages || {}; character.figureImages[id] = url; return true; },
     // ⛔ SNG-576: a world FIGURE is the clearest case Erik's ask covers — someone you only ever meet in a tick
@@ -9686,7 +9710,7 @@ function renderCreate() {
   // answer (this character has none, and is not romanceable) and defaulting it would put a body on every
   // character the player never asked for.
   const state = { name: "", sex: "", origin: "valleyfolk", background: "craftsman", attrs: { physical: 3, mental: 3, social: 3, practical: 3 }, abilities: [],
-    domains: { primary: null, secondary: null, tertiary: null }, companionId: null, companionName: "", form: "",
+    domains: { primary: null, secondary: null, tertiary: null }, companionId: null, companionName: "", companionGender: "", form: "",
     // SNG-062 prologue accrual
     prologue: { openingId: null, step: 0, tags: {}, granted: [], reasons: [] } };
   const POOL = 12;
@@ -9949,6 +9973,14 @@ function renderCreate() {
     document.getElementById("dom-done").onclick = () => { if (state.domainReturn === "prologue") { state.domainReturn = null; finishPrologue(); } else renderAbilityStep(); };
   }
 
+  /** ⛔ CCODE-747 (Erik, Aevi's P25): "set the gender of the Quill companion" as you make the character. Blank is what their author wrote. */
+  function companionGenderField(base) {
+    const own = String(base.gender || "").toLowerCase() || "neither";
+    return `<div class="field" style="margin-top:8px"><label for="comp-gender">${esc(state.companionName || base.name)} is</label>
+      <select id="comp-gender"><option value="">${esc(own)} (as written)</option>${Object.keys(COMPANION_GENDERS).filter(g => g !== own).map(g => `<option value="${g}" ${state.companionGender === g ? "selected" : ""}>${g} (${COMPANION_GENDERS[g]})</option>`).join("")}</select></div>`;
+  }
+  const readCompanionGender = again => { const s = document.getElementById("comp-gender"); if (s) s.onchange = () => { state.companionGender = s.value; state.companionName = document.getElementById("comp-name")?.value.trim() || ""; again(); }; };
+
   // SNG-059 / SNG-057: choose + name a companion from the authored starting roster.
   function renderCompanionStep() {
     const roster = Object.values(CONTENT.companions || {}).filter(c => c.startingOption);
@@ -9965,9 +9997,10 @@ function renderCreate() {
         </button>`).join("")}
       </div>
       <div class="companion-detail">
-        <p class="map-details-desc">${esc((chosen.appearance || "").slice(0, 260))}</p>
-        <div class="field" style="margin-top:8px"><label>Name them (optional)</label>
+        <p class="map-details-desc">${esc(smartClamp(companionProse(chosen, state.companionGender, chosen.appearance || ""), 260))}</p>
+        <div class="field" style="margin-top:8px"><label for="comp-name">Name (optional)</label>
           <input id="comp-name" value="${esc(state.companionName)}" placeholder="${esc(chosen.name)}"></div>
+        ${companionGenderField(chosen)}
       </div>
       <div style="display:flex; gap:8px; margin-top:12px">
         <button class="btn secondary" id="comp-solo">Begin alone</button>
@@ -9976,8 +10009,10 @@ function renderCreate() {
     </div>`);
     for (const b of app.querySelectorAll("[data-comp]")) b.onclick = () => {
       state.companionName = document.getElementById("comp-name").value.trim();
+      if (state.companionId !== b.dataset.comp) state.companionGender = "";
       state.companionId = b.dataset.comp; renderCompanionStep();
     };
+    readCompanionGender(renderCompanionStep);
     document.getElementById("comp-name").oninput = e => { state.companionName = e.target.value.trim(); };
     document.getElementById("comp-solo").onclick = () => { state.companionId = null; state.companionName = ""; renderBioStep(); };
     document.getElementById("comp-done").onclick = () => { state.companionName = document.getElementById("comp-name").value.trim(); renderBioStep(); };
@@ -10105,6 +10140,7 @@ function renderCreate() {
       // SNG-057: the chosen companion (string id — recruitment/backfill shape) + the player's name
       companions: state.companionId ? [state.companionId] : [],
       companionNames: state.companionId && state.companionName ? { [state.companionId]: state.companionName } : {},
+      companionGenders: state.companionId && state.companionGender ? { [state.companionId]: state.companionGender } : {},   // CCODE-747
       quests: [],
       npcRegistry: {},
       placeMemory: {},
@@ -10442,14 +10478,16 @@ function renderCreate() {
       <div class="companion-pick" style="margin-top:10px">
         ${offered.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" data-comp="${esc(c.id)}"><strong>${esc(c.name)}</strong></button>`).join("")}
       </div>
-      <div class="companion-detail"><p class="map-details-desc">${esc(arrival)}</p>
-        <div class="field" style="margin-top:8px"><label>Name them (optional)</label><input id="comp-name" value="${esc(state.companionName)}" placeholder="${esc(chosen.name)}"></div></div>
+      <div class="companion-detail"><p class="map-details-desc">${esc(companionProse(chosen, state.companionGender, arrival))}</p>
+        <div class="field" style="margin-top:8px"><label for="comp-name">Name (optional)</label><input id="comp-name" value="${esc(state.companionName)}" placeholder="${esc(chosen.name)}"></div>
+        ${companionGenderField(chosen)}</div>
       <div style="display:flex; gap:8px; margin-top:12px">
         <button class="btn secondary" id="comp-solo">No one stays</button>
         <button class="btn" id="comp-done">This one</button>
       </div>
     </div>`);
-    for (const b of app.querySelectorAll("[data-comp]")) b.onclick = () => { state.companionName = document.getElementById("comp-name").value.trim(); state.companionId = b.dataset.comp; renderPrologueCompanion(); };
+    for (const b of app.querySelectorAll("[data-comp]")) b.onclick = () => { state.companionName = document.getElementById("comp-name").value.trim(); if (state.companionId !== b.dataset.comp) state.companionGender = ""; state.companionId = b.dataset.comp; renderPrologueCompanion(); };
+    readCompanionGender(renderPrologueCompanion);
     document.getElementById("comp-name").oninput = e => { state.companionName = e.target.value.trim(); };
     document.getElementById("comp-solo").onclick = () => { state.companionId = null; state.companionName = ""; renderPrologueReveal(); };
     document.getElementById("comp-done").onclick = () => { state.companionName = document.getElementById("comp-name").value.trim(); renderPrologueReveal(); };
@@ -11121,7 +11159,7 @@ function showBraidRename(def, onDone) {
  *  asserts that content supplies what consumers read and never that an authored field has a consumer at all.
  *  Nothing here is new content. Every word was already written. */
 function showCompanionPanel(companionId) {
-  const c = CONTENT.companions?.[companionId];
+  const c = companionAs(CONTENT.companions?.[companionId], character);   // CCODE-747: as this character knows them
   if (!c) return;
   document.getElementById("help-pop")?.remove();
   const b = bondOf(character, c.id, CONTENT.rules, c.stages);
@@ -11138,13 +11176,7 @@ function showCompanionPanel(companionId) {
     // ⛔ CCODE-169: A COMPANION'S FACE IS A PERSON'S FACE. This was the TENTH image surface and carried no
     // `data-lightbox` — the identical gap Erik reported on the codex card, still open one panel over, and
     // found by counting <img> tags rather than by waiting for him to hit it.
-    const artSeed = `companion-${c.id}`;
-    // ⛔ SNG-576: a player's OWN locked look wins at their table; beneath it is the WORLD'S look, not a
-    // generator. `lookOf` owns the order so these three surfaces cannot disagree about one person again —
-    // which is SNG-402's finding exactly: "the drift is BETWEEN pictures of the same subject".
-    const chosen = lookOf(canonSubjectOf(artSeed), { mine: character?.figureImages?.[artSeed] || null }).url;
-    const url = chosen || ensureImage({ id: artSeed, name: dn, role: c.role, appearance: c.appearance, look: c.appearance },
-      "npc", { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false, promptOpts: { keeps: keepsForSubject("figure", artSeed) } });
+    const { url, artSeed } = companionPortrait(c) || {};
     if (url) portrait = `<img class="comp-portrait" src="${esc(url)}" alt="${esc(dn)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — draw again, or keep this look" style="width:100%; max-height:220px; object-fit:cover; border-radius:6px; margin-bottom:8px; cursor:zoom-in">`;
   } catch { /* a portrait is never worth breaking the panel for */ }
 
@@ -11157,7 +11189,7 @@ function showCompanionPanel(companionId) {
   // is a data dump; a player needs "she helps when you scout, watch, or tend."
   const tags = (c.assistTags || []).map(t => esc(String(t).replace(/_/g, " ")));
   const assistLine = tags.length
-    ? `They help when you ${tags.length === 1 ? tags[0] : tags.slice(0, -1).join(", ") + " or " + tags[tags.length - 1]}.`
+    ? `${esc(dn)} helps when you ${tags.length === 1 ? tags[0] : tags.slice(0, -1).join(", ") + " or " + tags[tags.length - 1]}.`
     : "";
 
   // ⛔ SNG-361 — THE LOG GETS A READER IN PLAY, NOT ONLY IN THE HARNESS. The `testOnlyExports` ratchet
@@ -11198,7 +11230,7 @@ function showCompanionPanel(companionId) {
          <div><strong>${esc(g.name)}</strong> <span class="hint">— yours now; find it among your crafts</span></div></div>`
     : `<div class="comp-gift"><span class="sys-label">What the bond will teach you</span>
          <div>At bond ${grantAt}, ${esc(dn)} will teach you <strong>${esc(g.name)}</strong>.</div>
-         <div class="hint">What it does is theirs to show you.</div></div>`;
+         <div class="hint">What it does is ${esc(dn)}'s to show you.</div></div>`;
 
   const pop = document.createElement("div");
   pop.id = "help-pop"; pop.className = "help-overlay";
@@ -11211,8 +11243,8 @@ function showCompanionPanel(companionId) {
   // this for — never scroll away from you.
   pop.innerHTML = `<div class="help-card comp-card" role="dialog" aria-label="${esc(dn)}" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div style="flex:0 0 auto">
-      <h3 style="margin-bottom:2px">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</h3>
-      <div class="hint comp-role">${esc(c.role || "")}</div>
+      <h3 style="margin-bottom:2px">${esc(dn)}${c.canonicalName && dn !== c.canonicalName ? ` <span class="hint">(${esc(c.canonicalName)})</span>` : ""}</h3>
+      <div class="hint comp-role">${esc(c.role || "")}${c.genderChosen ? ` · ${esc(c.gender)}, ${esc(c.pronouns || "")}` : ""}</div>
     </div>
     <div class="comp-scroll" style="flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; margin:8px 0">
     ${portrait}
@@ -11224,11 +11256,11 @@ function showCompanionPanel(companionId) {
     ${c.appearance ? `<p class="comp-appearance">${esc(c.appearance)}</p>` : ""}
     ${c.persona ? `<p>${esc(c.persona)}</p>` : ""}
 
-    ${(c.knowledge || []).length ? `<div class="comp-sec"><span class="sys-label">What they know</span><ul>${list(c.knowledge)}</ul></div>` : ""}
-    ${assistLine ? `<div class="comp-sec"><span class="sys-label">How they help</span><div>${assistLine}</div></div>` : ""}
+    ${(c.knowledge || []).length ? `<div class="comp-sec"><span class="sys-label">What ${esc(dn)} knows</span><ul>${list(c.knowledge)}</ul></div>` : ""}
+    ${assistLine ? `<div class="comp-sec"><span class="sys-label">When ${esc(dn)} helps</span><div>${assistLine}</div></div>` : ""}
     ${historyLine}
 
-    ${c.boundaries ? `<div class="comp-sec comp-boundaries"><span class="sys-label">What they will not do</span>
+    ${c.boundaries ? `<div class="comp-sec comp-boundaries"><span class="sys-label">What ${esc(dn)} will not do</span>
       <div>${esc(c.boundaries)}</div></div>` : ""}
 
     ${stageRows ? `<div class="comp-sec"><span class="sys-label">The bond, stage by stage</span>${stageRows}</div>` : ""}
@@ -23249,7 +23281,7 @@ function renderRepairScreen(note = "") {
     </div>
 
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Domains <span class="hint" style="text-transform:none">— the poles you draw from</span></h3>
-      <p class="hint" style="margin-bottom:8px">Changing a domain re-sets which crafts you can <em>learn next</em>. Abilities you already hold are kept (grandfathered) — use the strip list below to remove ones you should never have had.</p>
+      <p class="hint" style="margin-bottom:8px">Changing a domain re-sets which crafts you can <em>learn next</em>. Abilities you already hold are kept (grandfathered) — use the strip list below to remove ones you should never have had. Creation only offers a second people who stand beside your first on the circle; a repair can set any pairing, when that is who they were always meant to be.</p>
       ${["primary", "secondary", "tertiary"].map(slot => `
         <div class="field"><label style="text-transform:capitalize">${slot} domain</label>
           <select id="rp-dom-${slot}">${tradOptions(dom[slot])}</select></div>`).join("")}
@@ -23275,6 +23307,14 @@ function renderRepairScreen(note = "") {
             ${["active", "available", "resolved", "failed"].map(s => `<option value="${s}" ${q.status === s ? "disabled" : ""}>${s}</option>`).join("")}
           </select></div>`).join("")}
     </div>` : ""}
+
+    ${(() => { // CCODE-747 (F35): the list below is the people you have met, and a companion is not one of those rows
+      const mine = activeCompanions(character, CONTENT.companions);
+      return mine.length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Your companion${mine.length > 1 ? "s" : ""}</h3>
+      <p class="hint" style="margin-bottom:8px">Who they are to you. The card, the portrait and the telling all follow.</p>
+      ${mine.map(c => `<div class="cs-attr"><label class="cs-attr-name" style="width:auto; flex:1" for="rp-cg-${esc(c.id)}">${esc(c.name)} <span class="hint">(${esc(c.gender || "not said")}${c.genderChosen ? ", your choice" : ""})</span></label>
+        <select id="rp-cg-${esc(c.id)}" data-compgender="${esc(c.id)}" style="max-width:190px"><option value="">no change</option>${Object.keys(COMPANION_GENDERS).filter(g => g !== c.gender).map(g => `<option value="${g}">${g} (${COMPANION_GENDERS[g]})</option>`).join("")}</select></div>`).join("")}
+    </div>` : ""; })()}
 
     ${Object.keys(character.npcRegistry || {}).length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Set a person's gender <span class="hint" style="text-transform:none">— the game rendered someone wrong? fix it here</span></h3>
       <p class="hint" style="margin-bottom:8px">Gender is explicit data now — the portrait and narration read it. Type a value to set or correct it; leave blank to keep. Free and inclusive (woman, man, nonbinary, …). A corrected portrait re-mints with the right gender.</p>
@@ -23339,6 +23379,7 @@ function renderRepairScreen(note = "") {
     for (const cb of app.querySelectorAll("[data-strip]:checked")) ops.push({ op: "removeEntity", kind: "ability", id: cb.dataset.strip, why });
     for (const cb of app.querySelectorAll("[data-rmcomp]:checked")) ops.push({ op: "removeEntity", kind: "companion", id: cb.dataset.rmcomp, why });
     for (const sel of app.querySelectorAll("[data-quest]")) { if (sel.value) ops.push({ op: "unstickQuest", questId: sel.dataset.quest, toStatus: sel.value, why }); }
+    for (const sel of app.querySelectorAll("[data-compgender]")) { if (sel.value) ops.push({ op: "correctNpcGender", id: sel.dataset.compgender, gender: sel.value, why }); }
     // SNG-143: set/correct a known person's gender — derive obvious pronouns, leave the rest free
     for (const inp of app.querySelectorAll("[data-npcgender]")) {
       const v = (inp.value || "").trim(); if (!v) continue;
@@ -29204,6 +29245,7 @@ function renderPlay(turn, opts = {}) {
     character.companions = character.companions.filter(id => id !== c.id);
     if (character.companionBonds) delete character.companionBonds[c.id]; // SNG-126: clean part-ways — no orphan bond/name state
     if (character.companionNames) delete character.companionNames[c.id];
+    if (character.companionGenders) delete character.companionGenders[c.id];
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${compName(c)} drifts on — for now.` });
   };

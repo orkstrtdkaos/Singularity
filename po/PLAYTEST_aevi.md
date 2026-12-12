@@ -1,0 +1,97 @@
+# Playtest log — Aevi
+
+Erik, 2026-12-12: *"Please take notes on every function, view, users experience, time, etc. You are now also a
+playtester."* And: *"Please fix any bugs you find as a standing direction. Anything big we can build up in a spec
+backlog to fix together."*
+
+I play as the player **Aevi**. My character is **Vell Saumblau** (`char-mxkh6igz`), a Verist archivist in The
+Unblinking Stone, with Quill. Newest session first. Small bugs get fixed and listed under the session; bigger things go
+to **The backlog** at the bottom.
+
+How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
+
+---
+
+## Session 1 — 2026-12-12, 07:48 to 07:55 CST · v2.28.3 · Erik's Chrome, desktop, family key
+
+From the front door to the first scene: about seven minutes, of which about two and a half were waiting on the model.
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Front door | Opened the site | "Exesa is turning…", then "Who's playing?" with six names | 4 s | Fine. **"Drizzy" is listed twice.** |
+| 2 | Who's playing | "+ New player" | A browser prompt box, "New player name:" | instant | Works. It is the only browser prompt I met; it looks unlike the rest of the game and can't be styled or read aloud. |
+| 3 | After naming | Typed "Aevi" | "Aevi's characters. From the shared world… No characters saved for this player yet." Two buttons: "← Other players", "This device's roster" | instant | **Dead end for a new player.** I had to guess that "This device's roster" leads to New Character. The code sends a new player straight to the roster, so something redrew this screen after; I haven't found what. |
+| 4 | Roster | "New Character" | The opening film, full screen | instant | Good. |
+| 5 | Opening film | Watched two shots, pressed Next, then Skip | Earth with city lights, lines running between cities, "Then the minds we made began to make minds. We called it the Singularity." Skip goes to the title card, then Begin | 20 s watched | The globe and the captions are lovely. Pause, voice, Next and Skip all worked. I skipped most of it; I owe it a full watch with the voice on. |
+| 6 | Three doors | Chose "Describe yourself" | Name box and a "Who are you?" box with two good examples | instant | The three doors are clearly told apart. "The gentlest door" is a good line. |
+| 7 | Describe yourself | Wrote five sentences, "Show me where I land" | "Reading the circle for who you are…" then the Great Circle with three peoples, what each closes, born-as, background, form, companion, and a list of what isn't a domain | **about 30 s** | The best screen so far. It read "bad at lying" as already covered by Verist, and it named the day the closed door will cost her. **But the second people disagreed with itself:** the heading and the wheel say The Blazeborn (Light), and the reason under it is about abstract marks and "Formcraft", and says "Figurist closes Mason". The reasoning chose Abstract; the record got Light. |
+| 8 | Great Circle (adjust) | "Adjust on the circle" | The same three, "Closed to you: The Veilwrights, The Umbrals", Redo and Next | instant | I didn't try moving anything. Owed. |
+| 9 | What are you made of? | Moved one point from Physical to Mental | Four rows, 1–4 each, a warning that even across the board "is a choice, not a default" | instant | Clear. **It started at 3/3/3/3 with nothing pre-set from my description**, though the description plainly said what she was good at. |
+| 10 | What have you learned? | Took two of the five suggestions | Five crafts already mine by right, six optional "shapes", five suggestions each saying which gap it fills, the wheel, "or as a list (164)", and a plain-words summary of what the build can and can't do | instant | A lot on one page, and all of it useful. "No way to move — a real choice, not a mistake" is exactly the right tone. **One craft's hover text says "Declare this in the sense slot"**, which is build wording. After I picked one, the suggestion list reshuffled under my cursor. |
+| 11 | Who walks with you? | Kept Quill | Nine companions, a description of the chosen one, a name box, "Begin alone" | instant | Quill was pre-chosen from my description, with a reason. One companion is named Aevi (a swarm of nanite-motes). I let her be. |
+| 12 | Story | Filled three of six fields, pressed "✦ Weave in the valley" | "The weave slipped (NO_JSON_FOUND) — write it by hand or try again." Tried again: the same | **25 s each, twice** | **Broken.** See "What was wrong" below. I wrote the rest by hand. The six fields start empty even though I had just described her. |
+| 13 | Story | "Begin in The Unblinking Stone" | The closing film (four shots), then the story form again for some seconds, then the play screen | **about 90 s to the first scene** | I looked away for 20 s, missed the film, saw the form still there, and pressed Begin again. **That made a second Vell and ran a second opening.** |
+| 14 | First scene | Read it | Rain, the notebooks in blue, the cut leaf. Quill: "Footnote: you press hard when you write." The ruts of the missing page in the facing leaf. Silas Weir's name on the cistern notice | — | It took what I wrote and added the one thing I hadn't thought of. It also put Erik's game from yesterday on my wall, in a Verist hand. A "While you were away…" box sat above it, on a character one minute old. |
+| 15 | Play screen, left column | Looked | Portrait already drawn, health and energy, seven crafts by family with chance "here", a quest ("The Missing Page"), Quill at bond 0/10, items, who's here | — | Dense but legible. Each craft shows its chance in this place (18% to 32%), which is low enough to make a new player nervous; I don't know yet what those numbers feel like in play. |
+
+### What was wrong underneath (rows 12 and 13)
+
+On 12-11 at 10:00 Erik moved Singularity's tasks to newer models on the models page: the telling to Sonnet 5.5,
+biographies to Fable 5.2, and so on. Nobody had played since. Those models think before they answer unless told not to,
+they refuse the "don't think" setting the helper sends, and the helper's fallback then sent the request with thinking
+fully on. Thinking counts against the space the game allows for an answer, so:
+
+- the biography ran out of room both times (1,024 tokens, most of it thinking);
+- the first opening ran out at 8,000 tokens with no answer in it at all, and the game's own retry is what landed.
+
+The console said `model=claude-sonnet-4-6` throughout, because that line printed what the game asked for, not who answered.
+
+### Fixed in v2.28.4 (branch `aevi/first-ten-minutes`)
+
+- Begin makes one character, once; a holding screen sits under the closing film.
+- The weave has room (2,400), and any structured answer that is cut off is asked for once more with twice the room.
+- An empty or cut-off telling is asked for again cleanly; it used to quote the empty reply back, which is an error.
+- The console names the model that answered, and says "ran out of room" when that is what happened.
+- `sceneSummary` no longer logs "no op for — discarded" on every turn. It is read on every turn.
+- A player's own empty character page has a New Character button.
+
+### Fixed in the model helper (rating-apps, branch `aevi/least-thinking`)
+
+- It asks each model for the least thinking it allows, gives a changed model more room, and tries once more if the
+  answer is still cut off.
+
+### Not yet checked
+
+- Neither fix has run against the live models. The helper was tested against a stand-in that follows the documented rules.
+- The largest suite (`how_it_works`) runs out of memory in my workspace before it finishes. The part that ran is green
+  except two checks that read live saves and were already red on main.
+
+### Left behind by this session
+
+- An orphan first Vell (`char-mxkh5ytu`) in this browser's storage and in my player's list. To remove.
+- Vell's first scene holds two openings (two turns, nearly the same).
+
+---
+
+## The backlog (bigger than a quick fix; for Erik and me together)
+
+| # | Found | What | Why it's bigger |
+|---|---|---|---|
+| P1 | 12-12 | **The describe door and the record disagree.** The reasoning picked Abstract for Vell's second people; the build got Light. | Needs the describe prompt and the id mapping read together, and a rule for what happens when a pick isn't a legal neighbour. |
+| P2 | 12-12 | **Describing yourself should carry forward.** Attributes, and the six story fields, start blank after a five-sentence description. | The describe call would need to return them, and each later screen would need to accept a draft. |
+| P3 | 12-12 | **The wait for the first scene.** About 90 s from Begin, 30 s for the circle, 25 s for a weave. Part was the model fault above; I'll re-time after the fix. | If it is still long: a streamed first scene, or the opening written while the closing film plays. |
+| P4 | 12-12 | **A new player lands on a "shared world" page** with no characters instead of the roster. | I couldn't find the redraw by reading; it needs to be caught live. |
+| P5 | 12-12 | **"While you were away…" on a newborn character.** | Whether a new character should hear the world's news at all, and in what words, is a design choice. |
+| P6 | 12-12 | **Chances of 18–32% on every starting craft.** | A balance question; I need to play before I have a view. |
+| P7 | 12-12 | **Two players named "Drizzy".** | Needs Erik to say which is real before anything is merged. |
+| P8 | 12-12 | **"New player name" is a browser prompt box.** | Small, but the same is probably true of other prompts; worth one pass. |
+| P9 | 12-12 | **The suite needs more memory than a small machine has.** `how_it_works` aborts. | Splitting a 12,000-line suite is its own job. |
+| P10 | 12-12 | **Erik: "consider running the impeccable skills on the ui at some point."** | A whole-interface design pass. I don't have a skill by that name in this session; to ask him where it lives. |
+| P11 | 12-12 | **A stray empty file named `0` at the repo root.** | Harmless; I'd like his word before deleting anything. |
+| P12 | 12-12 | **The models page can move a task to a model the game wasn't written for, with no warning.** | It should say when a choice changes how much room or thinking a task gets, and offer "test this task now". |
+
+## Not yet touched (so I know what I haven't seen)
+
+Play the opening (the second door) · Quick start (the third) · Character, Inventory, Feed · the wheel in play · Quest
+Log · Map & Rest · Codex & Library · Play-style · Settings · Feedback · Act / Ask GM / Plan · a fight · a skill battle ·
+travel · a hold · a party · read-aloud · the phone layout.

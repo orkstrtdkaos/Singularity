@@ -209,7 +209,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.28.3";
+const APP_VERSION = "2.28.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2798,7 +2798,10 @@ function saveLegStatus(map) { try { localStorage.setItem("singularity.previewLeg
 // ⛔ SNG-559 — THE ONE OP VOCABULARY. `SALVAGEABLE_OPS` is what the contract advertises; these four are dispatched and
 // deliberately NOT salvageable (a truncated reply must not half-apply them), so the vocabulary is the union and it is
 // written HERE ONCE. ⚠️ A second copy of this list is how "unknown op" becomes a false alarm that everyone learns to ignore.
-const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "gambitApt", "narration", "choices"]);
+// ⛑ 2026-12-12: `sceneSummary` is IN the reply format (gm.js, "one line for the chronicle") and was not in this set, so
+// every single turn logged "the GM emitted sceneSummary, which this engine has no op for — discarded" and counted it
+// in the dev report. It is read on every beat. The false alarm this comment warns about, by the other road.
+const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "gambitApt", "narration", "choices", "sceneSummary"]);
 
 // ⛑ SNG-559 — THE OUTPUT GOES TO THE REPO, BECAUSE ERIK SHOULD NOT HAVE TO CARRY IT. His words: "I don't want to have
 // to copy and paste anything... so make it so the outputs go back to the repo for you to read as needed." So the loop is:
@@ -4837,7 +4840,14 @@ async function renderDiscoverCharacters(entry) {
   try { files = await ghList(`characters/${entry.playerKey}/`); }
   catch (e) { body.innerHTML = `<div class="insight">Couldn't read this player's characters (${esc(String(e.message || e).slice(0, 80))}).</div>`; return; }
   const ids = files.filter(f => f.endsWith(".json")).map(f => f.replace(/\.json$/, ""));
-  if (!ids.length) { body.innerHTML = "<div class='insight'>No characters saved for this player yet.</div>"; return; }
+  if (!ids.length) {
+    // ⛑ A player with no characters is usually a NEW player, and this screen gave them a sentence and two "back"
+    // buttons. When it is their own page, the next step is offered here.
+    const mine = profile && entry.playerKey === profile.playerKey;
+    body.innerHTML = `<div class='insight'>No characters saved for this player yet.</div>${mine ? `<div style="margin-top:10px"><button class="btn" id="dc-new">New Character</button></div>` : ""}`;
+    if (mine) document.getElementById("dc-new").onclick = () => renderCreate();
+    return;
+  }
   const chars = [];
   for (const id of ids) {
     let c = null;
@@ -9996,7 +10006,15 @@ function renderCreate() {
     document.getElementById("bio-done").onclick = () => finish(read());
   }
 
+  /* ⛔ A CHARACTER IS BORN ONCE. `finish` mints an id from the clock, saves, and starts the first scene — and nothing
+   * stopped it running twice. The coda is an overlay that removes itself, and `enterPlay` then waits on the world's
+   * tick before it draws anything, so for those seconds the story form was back on screen with a live Begin button.
+   * Pressed again (Aevi, 2026-12-12, as a player) it made a SECOND character with the same name, ran a second
+   * opening scene on the family key, and put both openings into one scene. */
+  let finished = false;
   function finish(bio = null) {
+    if (finished) return;
+    finished = true;
     const rules = CONTENT.rules;
     character = {
       schemaVersion: 1,
@@ -10120,6 +10138,9 @@ function renderCreate() {
      * they stop being equal the first time the character walks anywhere — and this same function's own
      * comment (CCODE-483) says so, about a field nothing had ever written. The coda is about where they
      * BEGAN, so it asks the field that means that. ⛑ Four shots, then `enterPlay` either way. */
+    /* ⛑ AND WHAT IS UNDER THE CODA IS NO LONGER THE FORM. The film is an overlay; when it lifts, the player should
+     * be looking at the world arriving, not at the page they just finished with its button still live. */
+    chrome(`<div class="screen"><div class="thinking" style="padding:28px 4px">The valley takes shape…</div></div>`);
     renderFilm(CONTENT.opening, { mode: "coda", startId: character.startingLocation, after: () => enterPlay() });
   }
 

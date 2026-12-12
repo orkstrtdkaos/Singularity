@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 1,
-  "xp": 43,
+  "xp": 48,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -53,7 +53,7 @@
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 100,
-  "energy": 83,
+  "energy": 78,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -112,21 +112,48 @@
         "player": "I call both families in and seat them at the warm end. Each gets to say it once, uninterrupted, while I hold the boundary papers. Then I put Found Fault on the papers and on their story: a fence does not walk a yard in one night. Which made thing here has the flaw in it, the deed, the stakes, or one of the people telling me about them?",
         "summary": "Mediated hearing between the Dowells and the Pryces; Found Fault exposes a copied, lighter-inked amendment in the boundary papers.",
         "narration": "The cooper's children have stopped hammering to watch through the open shop door. You call the two farm families in from the square: the Dowell brothers, both soaked to the knee, and the widow Anwen Pryce with her grown son, who will not look at the Dowells. You seat them at the warm end of the long table, nearest the stove, and each waits while the other speaks. The Dowells say the stone fence was put up on their side of the old line in one night; the Pryces say it has stood there since before either family was born. Marrow shifts on its chair and watches Anwen's hands.\n\nHalvard holds the boundary papers flat under his palm. You run your thumb along the survey lines and then along the deeds. The fault is in the paper, not the stone: the old line is drawn in one hand and the amendment in another, and the amendment's ink sits lighter where it was copied from a smaller sheet. Found Fault opens that seam like a loose thread. It does not settle who is right, but the Dowells see the drawn line wobble and go quiet. Anwen's son finally looks up at the table and says the amendment was written by his grandfather, who was never in the room when the yard was measured."
+      },
+      {
+        "player": "Ask Anwen's son who measured the yard, and when.",
+        "summary": "Anwen's grown son admits his grandfather measured the yard the spring before the old line was cut, using a knotted cord, and that he himself held the far end as a boy.",
+        "narration": "You ask the grown son directly who measured the yard and when. He keeps his eyes on the tabletop for a long moment, then answers: his grandfather, the spring before the old line was cut, with a knotted cord and a boy to hold the far end. The boy was him. He says it flatly, as if reciting a family debt. Marrow's head tilts toward him, and the cooper's planing downstairs stops.\n\nHalvard leans in and turns the copied amendment so the date line faces the son. The ink on that copy is lighter than the survey beneath it, and the lighter ink sits exactly where the fence line bends. The son's jaw works. Anwen does not move her hands from her lap, but her gaze drops to the paper for the first time since the hearing began."
       }
     ],
     "lastTurn": {
-      "narration": "The cooper's children have stopped hammering to watch through the open shop door. You call the two farm families in from the square: the Dowell brothers, both soaked to the knee, and the widow Anwen Pryce with her grown son, who will not look at the Dowells. You seat them at the warm end of the long table, nearest the stove, and each waits while the other speaks. The Dowells say the stone fence was put up on their side of the old line in one night; the Pryces say it has stood there since before either family was born. Marrow shifts on its chair and watches Anwen's hands.\n\nHalvard holds the boundary papers flat under his palm. You run your thumb along the survey lines and then along the deeds. The fault is in the paper, not the stone: the old line is drawn in one hand and the amendment in another, and the amendment's ink sits lighter where it was copied from a smaller sheet. Found Fault opens that seam like a loose thread. It does not settle who is right, but the Dowells see the drawn line wobble and go quiet. Anwen's son finally looks up at the table and says the amendment was written by his grandfather, who was never in the room when the yard was measured.",
-      "sceneSummary": "Mediated hearing between the Dowells and the Pryces; Found Fault exposes a copied, lighter-inked amendment in the boundary papers.",
+      "narration": "You ask the grown son directly who measured the yard and when. He keeps his eyes on the tabletop for a long moment, then answers: his grandfather, the spring before the old line was cut, with a knotted cord and a boy to hold the far end. The boy was him. He says it flatly, as if reciting a family debt. Marrow's head tilts toward him, and the cooper's planing downstairs stops.\n\nHalvard leans in and turns the copied amendment so the date line faces the son. The ink on that copy is lighter than the survey beneath it, and the lighter ink sits exactly where the fence line bends. The son's jaw works. Anwen does not move her hands from her lap, but her gaze drops to the paper for the first time since the hearing began.",
+      "sceneSummary": "Anwen's grown son admits his grandfather measured the yard the spring before the old line was cut, using a knotted cord, and that he himself held the far end as a boy.",
       "choices": [
         {
-          "label": "Ask Anwen's son who measured the yard, and when.",
+          "label": "Ask the son whether anyone else was present when the cord was run, and whether the amended copy was made before or after that measuring",
           "attribute": "social",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "falsehood_truth": 0.4
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
+            "study"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Lay the lighter-inked copy beside the survey and ask Anwen to say whose hand wrote the amendment",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3,
+            "emotional_logical": -0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "risky",
             "persuade"
           ],
           "abilityId": null,
@@ -136,35 +163,20 @@
           "emergenceId": null
         },
         {
-          "label": "Set the amendment's copy beside the original survey and check the measurements.",
+          "label": "Trace the fence line on the survey with your thumb and let the Dowells answer for where the stones actually sit",
           "attribute": "practical",
           "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "fault_sense",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Tell both families the papers cannot settle this, and propose walking the line together at first light.",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "concrete_abstract": -0.3
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
-            "calm"
+            "careful",
+            "study"
           ],
-          "abilityId": null,
-          "energyCost": null,
+          "abilityId": "found_fault",
+          "energyCost": 5,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
@@ -173,10 +185,10 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": -2,
+        "energy": 0,
         "inventoryAdd": [],
         "inventoryRemove": [],
-        "xp": 5
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [],
@@ -186,35 +198,34 @@
       "arcOps": [],
       "stageOps": [],
       "scene": {
-        "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, the stove lit and warm, the long table covered with boundary papers; the two families seated at the warm end, the shop door open to the square.",
+        "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, the stove lit and warm, the long table covered with boundary papers; the two families seated at the warm end, the shop door open to the square, the cooper's planing downstairs now stopped.",
         "npcsPresent": [
           {
-            "npcId": "marrow",
             "name": "Marrow",
-            "state": "perched on the back of an empty chair, watching Anwen's hands"
+            "state": "perched on the back of an empty chair, watching the grown son"
           },
           {
             "name": "the Dowell brothers",
-            "state": "seated on the far side, soaked, gone quiet"
+            "state": "seated on the far side, soaked, listening"
           },
           {
             "name": "Anwen Pryce",
-            "state": "seated with her hands folded, not looking at the Dowells"
+            "state": "seated with hands folded, eyes now on the lighter-inked copy"
           },
           {
             "name": "Anwen's grown son",
-            "state": "seated beside his mother, has just spoken about his grandfather"
+            "state": "seated beside his mother, has just admitted his grandfather measured the yard"
           }
         ],
         "objects": [
           "boundary papers under Halvard's palm",
-          "the survey and the amended copy",
+          "the survey and the lighter-inked amended copy",
           "the stove",
           "the sealed letter to the cantor",
           "the old press-stamped seal in Halvard's coat"
         ],
         "threads": [
-          "the amendment's copied ink and who measured the yard",
+          "who wrote the lighter-inked amendment",
           "the Heights hearing due after midday"
         ]
       },
@@ -222,76 +233,52 @@
         {
           "op": "update",
           "npcId": "marrow",
-          "note": "Watched the amendment's seam and Anwen's hands without interrupting.",
-          "learned": [
-            "Anwen's hands are steady, unlike her son's"
-          ],
-          "skillsObserved": []
+          "note": "Watched the son's admission and the amended copy without interrupting."
         }
       ],
       "intentsHeard": [],
       "factUpdates": [],
       "placeUpdates": [],
-      "discovery": null,
       "codexUpdates": [],
-      "holdingOps": [],
-      "mapOps": [],
-      "holdTrades": [],
-      "debtOps": [],
-      "exchangeOps": [],
-      "partyOps": [],
-      "generateRequest": [],
-      "encounterOps": [],
-      "projectOps": [],
-      "bandOps": [],
-      "strikeOps": [],
-      "deathOps": [],
-      "newEncounter": null,
-      "unlockPrecursor": null,
-      "unlockSubstrate": null,
       "timeOps": {
-        "hoursPassed": 1,
-        "why": "the hearing ran through the late morning"
+        "hoursPassed": 0.5,
+        "why": "a short hearing exchange"
       },
-      "moveTo": null,
-      "stateOps": [],
-      "itemUpdates": [],
-      "deriveItem": null,
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, the stove lit and warm, the long table covered with boundary papers; the two families seated at the warm end, the shop door open to the square.",
+      "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, the stove lit and warm, the long table covered with boundary papers; the two families seated at the warm end, the shop door open to the square, the cooper's planing downstairs now stopped.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched on the back of an empty chair, watching Anwen's hands"
+          "state": "perched on the back of an empty chair, watching the grown son"
         },
         {
           "name": "the Dowell brothers",
-          "state": "seated on the far side, soaked, gone quiet"
+          "state": "seated on the far side, soaked, listening"
         },
         {
           "name": "Anwen Pryce",
-          "state": "seated with her hands folded, not looking at the Dowells"
+          "state": "seated with hands folded, eyes now on the lighter-inked copy"
         },
         {
           "name": "Anwen's grown son",
-          "state": "seated beside his mother, has just spoken about his grandfather"
+          "state": "seated beside his mother, has just admitted his grandfather measured the yard"
         }
       ],
       "objects": [
         "boundary papers under Halvard's palm",
-        "the survey and the amended copy",
+        "the survey and the lighter-inked amended copy",
         "the stove",
         "the sealed letter to the cantor",
         "the old press-stamped seal in Halvard's coat"
       ],
       "threads": [
-        "the amendment's copied ink and who measured the yard",
+        "who wrote the lighter-inked amendment",
         "the Heights hearing due after midday"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": null
   },
   "clock": {
@@ -320,7 +307,8 @@
         "[d1] Sits at the edge of the room watching the Heights letter.",
         "[d1] Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp.",
         "[d1] Croaked once at the seal's crack and kept its eye on the stamp; did not confirm or deny whether the stay outlasted its ending.",
-        "[d1] Watched the amendment's seam and Anwen's hands without interrupting."
+        "[d1] Watched the amendment's seam and Anwen's hands without interrupting.",
+        "[d1] Watched the son's admission and the amended copy without interrupting."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -340,7 +328,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 4
+      "met": 5
     }
   },
   "placeMemory": {
@@ -1381,7 +1369,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 4
+    "turnsSinceOffer": 5
   },
   "domains": {
     "primary": "unmaker",
@@ -2593,10 +2581,10 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.851046874999998,
-    "social": 19.537187499999998,
-    "cautious": 0.9506249999999999,
-    "strategic": 0.975
+    "cerebral": 19.354770703125,
+    "social": 20.048757812499996,
+    "cautious": 0.9268593749999999,
+    "strategic": 1.950625
   },
   "aptitudes": [
     "silver_tongue",
@@ -2604,7 +2592,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 3,
+  "actionCount": 4,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2807,8 +2795,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797096413418,
-  "rev": 11,
+  "updatedAt": 1797096687362,
+  "rev": 12,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -2838,7 +2826,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 4
+    "the_unmade": 5
   },
   "localLayouts": {
     "the_scour": {
@@ -2918,10 +2906,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T17:26:53.411Z",
+      "lastAt": "2026-12-12T17:31:27.354Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 4
+      "beats": 5
     }
   ],
   "filmsUnlocked": {
@@ -2941,15 +2929,15 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 3,
-    "choices": 3,
-    "characterDeltas": 3,
-    "scene": 3,
-    "npcUpdates": 3,
-    "timeOps": 3,
-    "sceneEnded": 2
+    "sceneSummary": 4,
+    "choices": 4,
+    "characterDeltas": 4,
+    "scene": 4,
+    "npcUpdates": 4,
+    "timeOps": 4,
+    "sceneEnded": 3
   },
-  "_opTurns": 3,
+  "_opTurns": 4,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -2974,14 +2962,28 @@
     "careful": 1,
     "discipline": 2,
     "plan": 1,
-    "negotiate": 1
+    "negotiate": 1,
+    "scout": 1,
+    "persuade": 1
   },
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
-  "companionBonds": {},
+  "companionBonds": {
+    "marrow": 0.25
+  },
   "bondLogFrom": 1,
   "teachers": {},
   "forkChoices": {},
-  "backfillVersion": 1
+  "backfillVersion": 1,
+  "bondLog": [
+    {
+      "companionId": "marrow",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 3
+    }
+  ]
 }

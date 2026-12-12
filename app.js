@@ -1416,7 +1416,7 @@ function chrome(inner, { hero = false } = {}) {
     <div class="topbar${hero ? " topbar-hero" : " topbar-band"}">
       ${hero ? "" : `${heroPlates(plates, { cycleS: BAND_CYCLE_S, slotS: BAND_SLOT_S })}<div class="tb-veil" aria-hidden="true"></div>`}
       <div class="tb-title">${hero ? "" : `<h1>${esc(GAME_MARK)}</h1><span class="sub">${esc(GAME_SUBTITLE)} — <button class="link-btn wn-stamp" data-whats-new="all" title="What's new — the notes for every update">v${esc(APP_VERSION)}</button></span>${isDevMode() ? ` <span class="dev-badge" title="Developer mode is ON. Turn it off in Settings, or reload without ?dev=1.">DEV</span>` : ""}`}</div>
-      <div class="actions">
+      <nav class="actions" aria-label="Game menu">
         <button id="nav-roster">Characters</button>
         <button id="nav-library" title="The world's guide — Exesa, its peoples, its powers, the valley">📖 Library</button>
         <button id="nav-settings">Settings</button>
@@ -1435,7 +1435,7 @@ function chrome(inner, { hero = false } = {}) {
       ${hero ? titleHero() : ""}
       <div class="wn-shell" id="wn-shell">${whatsNewBannerHtml()}</div>
     </div>
-    ${inner}`;   // ⛔ CCODE-438: every screen carries it — a reload lands on "Who's playing?", Settings or the roster, not only in play
+    <main>${inner}</main>`;   // ⛔ CCODE-438: every screen carries it — a reload lands on "Who's playing?", Settings or the roster, not only in play
   document.getElementById("nav-roster").onclick = () => renderRoster();
   // ⛔ CCODE-355 (Erik: "the library is likely redundant at the bottom of the screen and should move to the top and be an
   // entry into the lore and world pages") — one door, at the top, on every screen.
@@ -1453,6 +1453,56 @@ function chrome(inner, { hero = false } = {}) {
   // names for free and no render can forget to wire it. Best-effort: a lookup failure must never take a
   // screen down with it.
   try { linkifyKnown(app); } catch { /* names stay plain text */ }
+  tieLabels(app);
+}
+
+/** ⛔ CCODE-751 (Aevi's F61): 37 labels named nothing, so a screen reader read Settings as eleven unnamed boxes. Every screen comes through `chrome`, so
+ *  the label is tied to its control here, and a new screen's are too. One control takes the label; a group of them is named by it. */
+let _fieldN = 0;
+function tieLabels(root) {
+  for (const f of root.querySelectorAll(".field")) {
+    const label = f.querySelector("label:not([for])"), controls = [...f.querySelectorAll("input:not([type=hidden]), select, textarea")].filter(c => !c.closest("label"));
+    if (!label || label.querySelector("input, select, textarea")) continue;
+    label.id = label.id || `lab-${++_fieldN}`;
+    if (controls.length) { const c = controls[0]; c.id = c.id || `${label.id}-for`; label.htmlFor = c.id; }
+    else if (f.querySelector("button")) { f.setAttribute("role", "group"); f.setAttribute("aria-labelledby", label.id); }
+  }
+  for (const c of root.querySelectorAll("input[placeholder]:not([type=hidden]), textarea[placeholder]")) if (!c.labels?.length && !c.getAttribute("aria-label")) c.setAttribute("aria-label", c.placeholder);
+}
+
+/** ⛔ CCODE-751 (Aevi's F60): THE STORY IS SAID ALOUD TO SOMEONE WHO CANNOT SEE IT ARRIVE. The whole screen is redrawn each turn, so nothing inside it
+ *  can be a live region; `#said` sits in index.html, outside `#app`, and is handed only what is new. */
+let _saidLast = "";
+function sayAloud(text) {
+  const el = document.getElementById("said"), t = String(text || "").replace(/\s+/g, " ").trim();
+  if (!el || !t || t === _saidLast) return;
+  _saidLast = t; el.textContent = t;
+}
+
+/** ⛔ CCODE-751 (Aevi's U2): A PHONE CANNOT HOVER, and half the family plays on one. Anything that only explains itself in a tooltip says the same
+ *  words when it is tapped. A thing that already does something on a tap keeps doing that. */
+const DOES_SOMETHING = "button, a, input, select, textarea, label, summary, img, svg, [role=button], [tabindex], [data-entity], [data-breakdown], .entity-hover, [draggable=true]";
+document.addEventListener("click", ev => {
+  const el = ev.target?.closest?.("[title]");
+  if (!el || !app.contains(el) || ev.defaultPrevented || String(window.getSelection?.() || "")) return;
+  for (let n = ev.target; n && n !== el.parentElement; n = n.parentElement) if (n.onclick || n.matches(DOES_SOMETHING)) return;
+  if (el.parentElement?.closest(DOES_SOMETHING)) return;
+  showPopoverText(el.title);
+});
+
+/** How many crafts they have learned of how many they can, and the ones that never counted (U5: "2 of 3" beside a list of four). */
+function craftsHeld() {
+  const used = breadthUsed(character), free = (character.abilities || []).length - used;
+  return `${used} of ${breadthCap(character, CONTENT.skillCapacity)} learned crafts${free > 0 ? `, and ${free} more that take no room` : ""}`;
+}
+/** A point spent is spent: the first tap says what it buys, the second buys it (U8). */
+function growButton(btn, sub, spend) {
+  if (btn.dataset.sure) { spend(); return; }
+  for (const b of app.querySelectorAll(".grow-btn[data-sure]")) { delete b.dataset.sure; b.textContent = "+"; b.classList.remove("sure"); }
+  const now = character.subAttributes?.[sub] ?? 0;
+  btn.dataset.sure = "1"; btn.classList.add("sure"); btn.textContent = `${now} → ${now + 1}?`; btn.setAttribute("aria-label", `Raise ${sub} from ${now} to ${now + 1}. Tap again to spend the point.`);
+  btn.parentElement.querySelector(".grow-says")?.remove();
+  btn.insertAdjacentHTML("afterend", `<div class="grow-says hint" role="status">${esc(subRaiseTip(sub) || "")} Tap again to spend the point.</div>`);
 }
 
 // ---------- SNG-053: image lightbox (click any portrait/scene/moment art → larger view) ----------
@@ -10715,7 +10765,7 @@ function gmEnv(extra = {}) {
   // were being computed here and thrown away after one consumer took a slice of them.
   const arcFx = arcEffectsNow();
   return {
-    character, location: hereNow(), CONTENT, sceneTurns, sceneState, sceneSubPlace, sharedScene, profile,
+    character, location: hereNow(), CONTENT, sceneTurns, sceneState, sceneSubPlace, sharedScene, profile, lastRoll: _lastRoll,
     arcEffects: arcFx,                         // SNG-273/302: what a carried thing fetches HERE, with the arc in force
     arcMoods: npcMoodLines(arcFx),             // SNG-273: an advanced arc changes how people carry themselves
     sceneBeats, rules: CONTENT.rules,          // SNG-266/1d: the pacing directive reads both — a builder
@@ -20442,7 +20492,7 @@ function renderSkillGraph(selectedId = null, status = "") {
   chrome(`<div class="screen screen-ground">
     <h2>Skill Graph</h2>
     <p class="hint" style="margin-bottom:8px">Every ability by class (color) and Tier I–V (size). Filled = owned. Gold ring = aspired · teal ring = ripe to claim · 🔒 = gated. Diamonds are emergence techniques; lines link their components. <strong>Tap a node to learn it here</strong> — depth is earned by USE, never bought. Scroll to zoom, drag to pan.</p>
-    <p class="hint" style="margin-bottom:8px"><span class="grow-badge">${character.skillPoints || 0} skill point${(character.skillPoints || 0) === 1 ? "" : "s"}</span> · ${breadthUsed(character)} of ${breadthCap(character, CONTENT.skillCapacity)} crafts${atCapacity(character, CONTENT.skillCapacity) ? " — at capacity" : ""}</p>
+    <p class="hint" style="margin-bottom:8px"><span class="grow-badge">${character.skillPoints || 0} skill point${(character.skillPoints || 0) === 1 ? "" : "s"}</span> · ${craftsHeld()}${atCapacity(character, CONTENT.skillCapacity) ? " — at capacity" : ""}</p>
     ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent); margin-bottom:8px">${esc(status)}</div>` : ""}
     <div class="graph-wrap" id="graph-wrap">
       <div class="graph-zoom-ctl">
@@ -20678,7 +20728,7 @@ function renderLevelUp(status = "") {
 
   chrome(`<div class="screen">
     <h2>⬆ Level Up ${infoDot("ability.ranks")}</h2>
-    <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth is earned through use</strong>, not bought. <span class="cap-line">${breadthUsed(character)} of ${breadthCap(character, CONTENT.skillCapacity)} crafts${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
+    <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth is earned through use</strong>, not bought. <span class="cap-line">${craftsHeld()}${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
     ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent)">${esc(status)}</div>` : ""}
 
     ${(() => {
@@ -22924,7 +22974,7 @@ function renderCharacterScreen() {
         .map(t => `<div class="cs-ability" style="border-left:3px solid var(--accent)"><strong>✦ You may join:</strong> become of the ${esc(traditionLabel(t))} (enters at Tier I) <button class="grow-btn practiced" data-acquire="${esc(t)}">Join…</button></div>`).join("");
       return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Domains ${infoDot("circle.domains")}</h3>${rows}${acq}${fore}${promos}${acqs}</div>`;
     })() : ""}
-    <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Abilities ${infoDot("ability.tiers")} <span class="cap-line" style="text-transform:none">${breadthUsed(character)} of ${breadthCap(character, CONTENT.skillCapacity)} skills${atCapacity(character, CONTENT.skillCapacity) ? " — at capacity; new points learn other crafts" : ""}</span>${atCapacity(character, CONTENT.skillCapacity) ? infoDot("lock.capacity") : ""}</h3>
+    <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Abilities ${infoDot("ability.tiers")} <span class="cap-line" style="text-transform:none">${craftsHeld()}${atCapacity(character, CONTENT.skillCapacity) ? " — at capacity; new points learn other crafts" : ""}</span>${atCapacity(character, CONTENT.skillCapacity) ? infoDot("lock.capacity") : ""}</h3>
       ${character.pendingMasteryFork ? (() => { const fb = fullCatalog()[character.pendingMasteryFork]; return `<div class="cs-ability" style="border-left:3px solid var(--accent)"><strong>⑂ A defining moment for ${esc(fb?.name || character.pendingMasteryFork)}</strong> — choose its path to master it. <button class="grow-btn practiced" data-masteryfork="${esc(character.pendingMasteryFork)}">Choose path</button></div>`; })() : ""}
       ${(() => {
         // ⛔ ERIK 2026-09-12: "The skills in your character sheet should be organized by domain, then tradition, then tier and
@@ -23005,7 +23055,7 @@ function renderCharacterScreen() {
   // ⛔ A TILE IS A DOOR, not a picture: tapping a place opens its own manage screen, which is where everything about it lives.
   for (const b of app.querySelectorAll("[data-hold-open]")) b.onclick = () => renderHoldingsTab(b.dataset.holdOpen);
   wireHoldingOffers();
-  for (const btn of app.querySelectorAll("[data-grow2]")) btn.onclick = () => { if (spendSubPoint(character, btn.dataset.grow2, rules)) { saveCharacter(character); renderCharacterScreen(); } };
+  for (const btn of app.querySelectorAll("[data-grow2]")) btn.onclick = () => growButton(btn, btn.dataset.grow2, () => { if (spendSubPoint(character, btn.dataset.grow2, rules)) { saveCharacter(character); renderCharacterScreen(); } });
   // ability-arch v2: mastery of a craft that forks at rank 3 — the GM marked the defining moment; the
   // player chooses the permanent path (Law 9), then the engine lands rank 3.
   for (const btn of app.querySelectorAll("[data-masteryfork]")) btn.onclick = () => {
@@ -28359,6 +28409,7 @@ async function beginFightFromChase(chaseDef) {
 
 // ---------- play rendering ----------
 
+let _lastRoll = null;
 function renderPlay(turn, opts = {}) {
   bannerFrom("events");   // CCODE-355: the story so far rides above the scene
   // SNG-252b §2b (Erik: "move the narration to a good place INSIDE the encounter… I'm lost with everything
@@ -28370,7 +28421,7 @@ function renderPlay(turn, opts = {}) {
     ? `<button class="beat-speak" id="do-speak" title="Read this beat aloud. Narration only — choices and costs are not spoken.">${_speaking ? "⏸ Stop" : "▶ Read aloud"}</button>`
     : "";
   const beatHtml = (turn && turn.narration)
-    ? `<div class="beat">${beatSpeakCtl}${turn.narration.split(/\n\n+/).map(renderProseHtml).join("")}</div>`
+    ? `<div class="beat" id="beat-now">${beatSpeakCtl}${turn.narration.split(/\n\n+/).map(renderProseHtml).join("")}</div>`
     : "";
   let beatPlacedInRibbon = false;   // set when the ribbon takes it, so it can never render twice
 
@@ -28417,7 +28468,7 @@ function renderPlay(turn, opts = {}) {
     <div class="bar health"><div style="width:${pct(character.health, character.maxHealth)}%"></div></div>
     <div class="vital-row">Energy ${infoDot("energy.no_regen")}<span class="vital-num" data-vital="energy" tabindex="0" role="button" aria-label="Energy ${character.energy} of ${character.maxEnergy}. Tap for detail.">${character.energy} / ${character.maxEnergy}</span></div>
     <div class="bar energy"><div style="width:${pct(character.energy, character.maxEnergy)}%"></div></div>
-    <details class="sidebar-sec" data-sec="attributes"${sectionOpen("attributes", false) ? " open" : ""}><summary><span class="sec-title">Attributes</span>${character.pendingSubPoints > 0 ? ` <span class="grow-badge">+${character.pendingSubPoints} to place</span>` : ""}</summary><div class="sec-body"><div class="attr-grid">
+    <details class="sidebar-sec" data-sec="attributes"${sectionOpen("attributes", false) ? " open" : ""}><summary><span class="sec-title">Attributes</span>${character.pendingSubPoints > 0 ? ` <span class="grow-badge">${character.pendingSubPoints} point${character.pendingSubPoints === 1 ? "" : "s"} to spend</span>` : ""}</summary><div class="sec-body"><div class="attr-grid">
       ${SUBS.map(s => `<div style="text-transform:capitalize" title="${esc(SUB_DESC[s])} (${SUB_OF[s]})${subRaiseTip(s) ? ". " + esc(subRaiseTip(s)) : ""}">${s}</div><div>${(character.subAttributes?.[s] ?? 0) > 6 ? (character.subAttributes[s] + " ●●●●●●⁺") : "●".repeat(character.subAttributes?.[s] ?? 0) + "○".repeat(Math.max(0, 4 - (character.subAttributes?.[s] ?? 0)))}${character.pendingSubPoints > 0 && (character.subAttributes?.[s] ?? 0) < (CONTENT.rules.leveling?.subAttributeCap ?? 6) ? ` <button class="grow-btn" data-grow="${s}" title="${esc(subRaiseTip(s) || "Raise " + s)}">+</button>` : ""}</div>`).join("")}
     </div></div></details>
     <details class="sidebar-sec" data-sec="abilities"${sectionOpen("abilities", true) ? " open" : ""}><summary><span class="sec-title">Abilities</span>${character.skillPoints > 0 ? ` <span class="grow-badge">${character.skillPoints} skill pt</span>` : ""}</summary><div class="sec-body">
@@ -28436,8 +28487,7 @@ function renderPlay(turn, opts = {}) {
               without it would have been the migration failure this repo has recorded three times. */""}
         ${(() => {
           try {
-            const used = breadthUsed(character), capN = breadthCap(character, CONTENT.skillCapacity);
-            return ` · ${used} of ${capN} skills${atCapacity(character, CONTENT.skillCapacity)
+            return ` · ${craftsHeld()}${atCapacity(character, CONTENT.skillCapacity)
               ? ` — at capacity; points bank until your next level ${infoDot("lock.capacity")}` : ""}`;
           } catch { return ""; }
         })()}
@@ -28712,12 +28762,13 @@ function renderPlay(turn, opts = {}) {
       });
       if (!rows.length) return "";
       const GLYPH = { precursor: "⛰", nanite: "✵", veil: "◈", metaphysical: "✧" };
-      const pct1 = (v) => (v == null ? "unsurveyed" : `${Math.round(v * 100)}% of full`);
+      const pct1 = (v) => (v == null ? "unsurveyed" : `${Math.round(v * 100)}%`);
       const chips = rows.map(r => {
         const feeds = r.field === "meaning" ? "Meaning powers this" : r.field === "nanite" ? "The nanite field feeds this" : "The substrate feeds this";
         const tip = [
-          `${r.label} — ${r.level} here.`,
-          `${feeds}: ${pct1(r.fieldValue)}${r.state ? ` and ${r.state}` : ""}.`,
+          // CCODE-751 (U3): the chip says 54% and this said 41%. The first is how strong a craft runs, the second the ground it is cut from.
+          `${r.label} — ${r.level} here${r.factor != null ? `: a craft drawing on it runs at ${Math.round(r.factor * 100)}% of its strength` : ""}.`,
+          `${feeds}, and it stands at ${pct1(r.fieldValue)} here${r.state ? ` and ${r.state}` : ""}.`,
           r.ceiling != null ? `Meaning sets the ceiling and the substrate (${pct1(r.substrateValue)}) sets the penalty — a craft gets the lower of the two.` : "",
           r.ground ? `${r.ground[0].toUpperCase()}${r.ground.slice(1)}.` : "",
           r.powers.length ? `Powers ${r.powers.slice(0, 4).join(", ")}${r.powers.length > 4 ? ` and ${r.powers.length - 4} more` : ""}.` : "",
@@ -28980,7 +29031,8 @@ function renderPlay(turn, opts = {}) {
       // SNG-084 Ph2: one contextual ⓘ on the roll — why it was hard (novel), suddenly easy (discovery), or the d100-vs-chance basics.
       const rollHelp = r.action?.novel ? infoDot("roll.novel") : (r.usedDiscovery || r.action?.discoveryBonus) ? infoDot("roll.discovery") : infoDot("roll.difficulty");
       // SNG-106: the chance is tappable → the full component breakdown (only when this turn retained one).
-      const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance}</span>` : `${r.chance}`;
+      const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : `${r.chance}`;
+      _lastRoll = r;   // CCODE-751 (U14): so Ask GM can be asked about it
       main += `<div class="roll-receipt">d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span> ${rollHelp}${helpers}</div>${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
       // SNG-246 Fix D: the encounter's mechanical receipt line — the round result SHOWN (not inferred from
       // prose). SNG-252 §2b: it renders here only when the encounter has ENDED. While one is live the ribbon
@@ -29243,6 +29295,13 @@ function renderPlay(turn, opts = {}) {
   // ⚠️ ONLY THE WAITING STATE SCROLLS, and only when it is present — that is the one moment in the game where
   // the player has nothing to do and no way to tell whether anything is happening. Moving the page under them
   // at any other time would be taking the scroll away from a reader who is using it.
+  // CCODE-751 (F60): say what is new, and put the reader back at the beat they just made rather than at the top of the page
+  {
+    const told = app.querySelector("#beat-now"), mine = app.querySelector(".beat.player-action"), aside = app.querySelector(".gm-aside");
+    if (opts.thinking) sayAloud("The story is being told.");
+    else sayAloud(opts.gmAside ? aside?.textContent : told && [...told.querySelectorAll("p")].map(p => p.textContent).join(" "));
+    if (!opts.thinking && opts.playerBeat && document.activeElement === document.body) { const at = mine || told; if (at) { at.tabIndex = -1; at.focus({ preventScroll: true }); } }
+  }
   if (opts.thinking) {
     try { document.getElementById("thinking-now")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
     catch { /* an older view engine: the line is still on the page, just not centred */ }
@@ -29512,9 +29571,9 @@ function renderPlay(turn, opts = {}) {
     go.onclick = submit;
     ff.onkeydown = e => { if (e.key === "Enter") submit(); };
   }
-  for (const b of app.querySelectorAll("[data-grow]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-grow]")) b.onclick = () => growButton(b, b.dataset.grow, () => {
     if (spendSubPoint(character, b.dataset.grow, CONTENT.rules)) { saveCharacter(character); renderPlay(turn || character.activeScene?.lastTurn || null, {}); }
-  };
+  });
   // ability-arch v2: no rank-up handlers in the play ability panel — depth is earned through use
   // (rank 2 auto) and a GM-marked defining moment (rank 3), not bought here.
   // ✅ ERIK 2026-10-01 — THE `[data-learn]` HANDLER WENT WITH THE LIST IT SERVED. `data-learn` was produced in exactly

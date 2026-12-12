@@ -11,11 +11,11 @@ Everything they left is still running.
 
 ## The disagreement
 
-What is beyond the Veil is not another species. **It is the same race.
+What is beyond the Veil is not another species. **It is the same race.**
 
 An ancient disagreement between two entities of one people, who followed different paths from it. What
 came out the far end of that divergence, over spans a human lifetime cannot measure, is what the old
-books call angels and demons. Both sides began in the same place.**
+books call angels and demons. **Both sides began in the same place.**
 
 This is not a war between good and evil, and the valley's own factions are not a moral scoreboard.
 It is the oldest argument there is, still running, conducted by beings who do not die and do not forget —
@@ -28,17 +28,17 @@ people who declined to inherit an argument.
 
 **No single source explains everything.** A craft is powered by one or a mix.
 
-1. **The Precursor lattice — the built substrate that reads structured will and enacts it. Alien,
+1. **The Precursor lattice** — the built substrate that reads structured will and enacts it. Alien,
    ancient, still obeying instructions nobody living gave it. Strong where the lattice is dense.
-2. Nanite** — **separate from the lattice.** Machinery, deployed before the Transition, still
+2. **Nanite — separate from the lattice.** Machinery, deployed before the Transition, still
    running to its old specification. It goes where its makers put it and where people carry it, so it
    answers to *condition and supply*, not to ground. **It is the one source with NO best-ground at
-   all — a nanite craft works the same on a mountain and in a lattice-dense hollow, and fails instead
+   all** — a nanite craft works the same on a mountain and in a lattice-dense hollow, and fails instead
    when the supply runs short.
 
 ### Nanite does not deplete. IT GOES WILD.
 
-This is the most misunderstood thing about the world, and it is an economy rather than a fuel gauge.**
+**This is the most misunderstood thing about the world, and it is an economy rather than a fuel gauge.**
 
 Structured nanite is not spent like oil. **It is spent into purpose — a working takes ordered machinery
 and uses it up in the sense that a river is used up turning a wheel: the water is still there, it is
@@ -50,17 +50,17 @@ field, doing what it will.
   scattering.
 - **Wild nanite is what structured nanite becomes.** The Wild Half is not a separate substance. **It is
   the downstream.**
-- **Some have learned to harness the wild directly, taking it as it is rather than ordering it first.
+- **Some have learned to harness the wild directly**, taking it as it is rather than ordering it first.
   That is the Churnfolk's whole position and the Unsettled schools' bet.
 - and it runs both ways: wild nanite can be collected and PROCESSED BACK into structured nanite.
   That is an industry, a reason to hold ground, and a reason to fight over a spent yard.
 
-So a nanite user is never simply running out. They are somewhere on a loop** — ordered, spent, scattered,
-gathered, re-ordered — and their real question is not "how much is left" but "who controls the
-processing."
-3. **Wild nanite — the tangled, untended field of the Wild Half. It works, and it does not work the
+**So a nanite user is never simply running out. They are somewhere on a loop** — ordered, spent, scattered,
+gathered, re-ordered — **and their real question is not "how much is left" but "who controls the
+processing."**
+3. **Wild nanite** — the tangled, untended field of the Wild Half. It works, and it does not work the
    same way twice.
-4. Metaphysical — mind reaching past matter, opened by the Transition. It wants THIN ground:**
+4. **Metaphysical** — mind reaching past matter, opened by the Transition. **It wants THIN ground:**
    a mind reaching past matter is interfered with by a dense lattice, not helped by it. It asks little of
    the place and everything of the practitioner.
 5. **Body and technique — trained flesh, breath, hand, and years. It asks nothing of anything.
@@ -68,7 +68,7 @@ processing."
 
 ## The Veil
 
-**The Veil is a defensive work. It was put there on purpose, by the side that built everything else.
+**The Veil is a defensive work.** It was put there on purpose, by the side that built everything else.
 
 Thinning it is not a technique for finding power. It is opening a breach. The Numinous do it
 anyway, for reasons they consider good. What comes through has its own reasons.
@@ -85,8 +85,8 @@ A person is, among other things, a pattern — and a pattern is a thing that can
 - What is beyond the Veil can pull a presence back across. Similar in outcome. Not similar in
   manner, and not similar in what has hold of it afterward.
 
-This is why attending a death is work. An unattended ending is an opportunity, and there are things
-that watch for them. Not every Ashwarden holds this reason — but the ones who do are not sentimental
+**This is why attending a death is work.** An unattended ending is an opportunity, and there are things
+that watch for them. **Not every Ashwarden holds this reason — but the ones who do are not sentimental
 about it, and they do not love the Abyssals.**
 
 ## Rules the narration must respect
@@ -94,25 +94,25 @@ about it, and they do not love the Abyssals.**
 1. **Distance matters, but not for everyone.** Lattice craft weakens away from dense ground. Natural
    craft is *better* on thin ground. Nanite craft follows its machinery and its people. **Every region
    is somebody's good ground.**
-2. **Interference is real. Where fields overlap, effects distort: sound bends light, light carries
+2. **Interference is real.** Where fields overlap, effects distort: sound bends light, light carries
    sound, small time-pockets form.
 3. Cost is real. Every technique draws on something — energy, attention, condition, years. Nobody
    works all day.
 4. Skill is earned. Initiate → Apprentice → Adept → Master → Grandmaster.
-5. Combination is potent and it is not treason. Cross-source and cross-tradition braiding is rare,
-   culturally fraught, and the likely key to the valley's mysteries. Whoever tells you it is forbidden
+5. **Combination is potent and it is not treason.** Cross-source and cross-tradition braiding is rare,
+   culturally fraught, and the likely key to the valley's mysteries. **Whoever tells you it is forbidden
    is telling you about themselves.**
 
 ## The two local craft families
 
-- **Harmonic (sonic) — resonance, echo-perception, standing-wave barriers, calming or shattering tones.
+- **Harmonic (sonic)** — resonance, echo-perception, standing-wave barriers, calming or shattering tones.
 - Radiant (photonic) — light-bending, spectra-sight, coherent beams, mirage and revelation.
 
 ## The unexplored north
 
 North of the known coast the world frays out into open water, and beyond it there is land nobody on this
-map has walked: landmasses and island chains, unnamed, uncounted.** Not "five civilizations" — an
-unknown quantity of unknown things. What is out there is a question the world has not answered, and the
+map has walked: **landmasses and island chains, unnamed, uncounted. Not "five civilizations" — an
+unknown quantity of unknown things.** What is out there is a question the world has not answered, and the
 honest position is that nobody here knows.
 
 The coast is ragged, the crossing is long, and the waygate network does not reach across it.

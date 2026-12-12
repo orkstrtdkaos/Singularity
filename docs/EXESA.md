@@ -82,8 +82,8 @@ Ordered nanite has no favourite ground — it goes where its makers put it and w
 Wild nanite has one: the gaps. It thrives in the places nobody is maintaining, which is why the
 argument is really about who gets to decide what a place is for.
 
-THE VEIL** is the pure absence. **The far side is the VOID — not a place with different rules but the
-absence of the rules. Veil craft is not dark magic. It is subtraction.** It wants **thin ground, because
+**THE VEIL** is the pure absence. **The far side is the VOID** — not a place with different rules but the
+absence of the rules. Veil craft is not dark magic. **It is subtraction.** It wants **thin ground**, because
 it draws on the lack of a thing rather than the thing.
 
 METAPHYSICAL is the Veil reached from the human side — mind past matter, will made effective. It asks
@@ -212,8 +212,8 @@ answer stick.
 
 Something under the ground is stirring, and the question is whether to help it.
 
-Morvane of the Harvest Hand** and **Harrow, who makes people into mechanisms** want it awake and are**
-**working toward it. **the Choirmaster who would not return has already dissolved far enough into the
+**Morvane of the Harvest Hand** and **Harrow, who makes people into mechanisms** want it awake and are
+working toward it. **The Choirmaster who would not return** has already dissolved far enough into the
 practice that he cannot come back, and calls what is coming a homecoming.
 
 Against them: Neth, who has buried more than she has known, the deep teacher of the attending craft,
@@ -246,24 +246,24 @@ extreme starves against her.
 
 The Deepwood's Moot has been arguing for a very long time and one side is finally winning.
 
-the Thornmother of the Closing Wood would seal the wood so nothing mortal could enter again, and she has
-thought carefully about whether sealing it kills it. the Last Walker of the Sealed Wood** and **THE ONE
-Who called the first moot are what stands against her, and they are losing slowly.
+**The Thornmother of the Closing Wood** would seal the wood so nothing mortal could enter again, and she has
+thought carefully about whether sealing it kills it. **The Last Walker of the Sealed Wood** and **the One
+who called the first moot** are what stands against her, and they are losing slowly.
 
 ### The argument about what is real
 
 The Transition made fiction real once. As the substrate stirs, it may do it again — and some people are
 helping.
 
-Cinder Vael, the wright who would not stop** and **the Gate That Gapes** are on the making side.**
-****Halcyon, who built one perfect thing is not, and the difference between them is one decision made a long
+**Cinder Vael, the wright who would not stop** and **the Gate That Gapes** are on the making side.
+**Halcyon, who built one perfect thing** is not, and the difference between them is one decision made a long
 time ago.
 
 ### The argument about the grammar
 
-Block-logic is bleeding out of the Glitchlands into country that does not run on it. THE GLAD
-DISSOLUTION** and **THE UNBOUND** think that is fine. **the Still Lattice, who would order the world into
-one closed and airless proof, does not — and being right about the danger does not make it good company.
+Block-logic is bleeding out of the Glitchlands into country that does not run on it. **THE GLAD
+DISSOLUTION** and **THE UNBOUND** think that is fine. **The Still Lattice**, who would order the world into
+one closed and airless proof, does not — **and being right about the danger does not make it good company.**
 
 ---
 
@@ -404,7 +404,7 @@ tradition's home is where its disposition is thickest on the ground.
 |---|---|---|
 | **The Blazeborn** | Radiance — light through crystal | **The Blaze** |
 | **The Verists** | Verity — truth seen without an instrument | **The Unblinking Stone** |
-| **The Umbrals | Umbracraft — the buried lattice worked from beneath | The Underlight** |
+| **The Umbrals** | Umbracraft — the buried lattice worked from beneath | **The Underlight** |
 | **The Veilwrights** | Falsecraft — the convincing seeming | **The Hall of Mirrors** |
 
 *Dark is an exact mirror of Light, deliberately.*

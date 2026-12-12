@@ -130,16 +130,21 @@ export function stripTitle(o) { const c = { ...o }; for (const k of ["name", "ti
 /** Inline markdown emphasis on already-escaped text: **bold**, *italic* / _italic_. */
 export function libInline(escaped) {
   return escaped
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    // CCODE-751 (Aevi's U12): a link to a file in the repository goes nowhere from inside the game, so it reads as its own words
+    .replace(/\[([^\]]+)\]\((?!https?:)[^)\s]*\)/g, "$1")
+    .replace(/`([^`\n]+)`/g, "$1")
+    .replace(/\*\*((?:[^*]|\*(?!\*)|\*(?=\*\*))+?)\*\*(?!\*)/g, "<strong>$1</strong>")   // a bold run may hold an *italic* one
     .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
     .replace(/\b_([^_\n]+)_\b/g, "<em>$1</em>");
 }
 
 /** Minimal markdown → HTML for the .md lore (headings, lists, paragraphs, inline emphasis). */
 export function libMdToHtml(md) {
-  const lines = String(md || "").split(/\r?\n/);
-  let html = "", inList = false, inTable = false, tableHeadDone = false;
-  const closeList = () => { if (inList) { html += "</ul>"; inList = false; } };
+  const lines = String(md || "").replace(/<!--[\s\S]*?-->/g, "").split(/\r?\n/);   // CCODE-751 (U12): notes to whoever keeps the file are not the book
+  const item = [];   // ⛔ CCODE-751: an item's indented lines are the item's. They fell out of the list as a paragraph, and bold that ran on showed its asterisks
+  const closeItem = () => { if (item.length) { html += `<li>${ln(item.join(" "))}</li>`; item.length = 0; } };
+  let html = "", inList = "", inTable = false, tableHeadDone = false;
+  const closeList = () => { closeItem(); if (inList) { html += `</${inList}>`; inList = ""; } };
   const closeTable = () => { if (inTable) { html += tableHeadDone ? "</tbody></table>" : "</tr></thead></table>"; inTable = false; tableHeadDone = false; } };
   /* ⛔ EMPHASIS IS A PARAGRAPH'S, NOT A LINE'S. ✅ AEVI, from the browser: *"Even valid markdown, with bold
    * running over a soft line break inside one paragraph, shows its asterisks, because the renderer applies
@@ -171,7 +176,13 @@ export function libMdToHtml(md) {
       if (tableHeadDone) html += "</tr>";
       continue;
     }
-    else if (/^[-*]\s/.test(line)) { closeTable(); closePara(); if (!inList) { html += "<ul class='lore-list'>"; inList = true; } html += `<li>${ln(line.replace(/^[-*]\s/, ""))}</li>`; }
+    else if (/^([-*]|\d+\.)\s/.test(line)) {
+      const kind = /^\d/.test(line) ? "ol" : "ul";
+      closeTable(); closePara(); closeItem();
+      if (inList !== kind) { closeList(); html += kind === "ol" ? `<ol class='lore-list' start="${parseInt(line, 10)}">` : "<ul class='lore-list'>"; inList = kind; }
+      item.push(line.replace(/^([-*]|\d+\.)\s+/, ""));
+    }
+    else if (item.length && /^\s+\S/.test(line)) item.push(line.trim());
     else if (!line.trim()) { closeList(); closeTable(); closePara(); }
     else { closeList(); closeTable(); para.push(line); }
   }

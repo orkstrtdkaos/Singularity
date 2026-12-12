@@ -102,6 +102,7 @@ import { powersReaching } from "./powers.js";                 // whose ground th
 import { waygateBlockForGM, waygateTruthForGM } from "./waygate.js";
 import { readAloudDirective } from "./narration_voice.js";
 import { milestoneEffects } from "./ladder.js";
+import { rulesForAsk } from "./rulestalk.js";
 
 const ALL = ["turn", "ask", "quest", "gambit"];
 
@@ -614,8 +615,11 @@ export const GM_CONTEXT = [
 
   // ---- turn-only: built fresh each turn ----
   { key: "factsDetail", builder: "facts.factsForGM", carries: ["pinned findable facts"],
-    reachedBy: "always", spec: "§13", views: ["turn"],
+    reachedBy: "always", spec: "§13", views: ["turn", "ask"],   // CCODE-751: a player asks who made the mark, and the record knows
     build: (env) => factsForGM(env.character) },
+  { key: "diceRulesDetail", builder: "rulestalk.rulesForAsk", carries: ["how a roll is built, in numbers", "the last roll, part by part"],
+    reachedBy: "Ask GM", spec: "CCODE-751", views: ["ask"],
+    build: (env) => rulesForAsk({ rules: env.CONTENT.rules, intensity: env.CONTENT.intensity, help: env.CONTENT.helpText, roll: env.lastRoll }) },
   { key: "evolvedItemsDetail", builder: "evolution.evolvedItemsForGM", carries: ["evolving items' stages"],
     reachedBy: "item use", spec: "§12", views: ["turn"],
     build: (env) => evolvedItemsForGM(env.character, env.CONTENT.items, { bearers: bearersOf(env.character) }) },

@@ -27,4 +27,4 @@ jobs:
         with:
           node-version: '22'
       - name: check the files that opted in via // @ts-check
-        run: npx -y typescript@5 --project jsconfig.json
+        run: npx -y -p typescript@5 tsc --project jsconfig.json   # CCODE-751: the package's command is `tsc`; asked for by its own name, npx found nothing to run

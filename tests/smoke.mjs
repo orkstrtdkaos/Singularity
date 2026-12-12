@@ -26374,9 +26374,8 @@ await (async () => {
 check("F7: every Library markdown page pairs its ** within each paragraph, and the reader draws --- as a rule", await (async () => {
   const { LIBRARY_INDEX, libMdToHtml } = await import("../engine/library.js");
   const mds = LIBRARY_INDEX.flatMap(c => c.entries).filter(e => e.kind === "md" && e.path && existsSync(join(root, e.path)));
-  // ⬜ power_systems.md has 10 such paragraphs since the SNG-538 pass (2026-09-12); playtest backlog P28 repairs it by hand.
-  // Until then it may not get WORSE: its ceiling is 10, and every other page's is 0.
-  const ceiling = { "content/packs/valley/lore/power_systems.md": 10 };
+  // CCODE-751 (P28): power_systems.md had ten such paragraphs; its bold was put back from the version before SNG-538. The ceiling is 0 everywhere.
+  const ceiling = {};
   const odd = mds.flatMap(e => { const ps = readFileSync(join(root, e.path), "utf8").split(/\n\s*\n/).filter(p => ((p.match(/\*\*/g) || []).length % 2) === 1);
     return ps.length > (ceiling[e.path] || 0) ? ps.map(p => `${e.path}: ${p.slice(0, 50)}`) : []; });
   if (odd.length) console.log("   unpaired **:", odd.slice(0, 5));

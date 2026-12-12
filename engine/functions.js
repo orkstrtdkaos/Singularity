@@ -81,7 +81,7 @@ export function recommendSkills(character, learnable = [], opts = {}) {
     if (suitsStyle) score += 1;      // how you play
     const why = isRipe ? "ready to learn — you've practiced toward it"
       : fillsGap ? `fills your ${gapFamily} gap`
-      : isPrimaryNative ? `your ${prettyTrad(trad)} by-right basic`
+      : isPrimaryNative ? `a ${prettyTrad(trad)} basic, from your own people`
       : suitsStyle ? "suits how you play"
       : "a craft within your reach";
     const gaps = fams.filter(f => missing.has(f)).map(f => ({ family: f, verb: (ab.functions || []).find(v => familyOfVerb(v, fnIndex) === f) || null }));

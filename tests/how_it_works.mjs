@@ -38649,6 +38649,242 @@ console.log("\n── §435 · the codex merges, three at a time, and the undo k
   check("§435: …and redraws only the list they are still on — not an open entry, a half-typed search, or the story", /getElementById\("codex-close-topic"\)/.test(fn) && /document\.activeElement !== box/.test(fn));
 }
 
+/* ═════ §436 — A WORD TO THE WORLD IS KEPT UNTIL IT IS WRITTEN, AND A FAILED SEND IS SAID IN PLAIN WORDS (CCODE-745) ═════ */
+// Aevi's F50, F44, F51 and P16. Halvard's deed was taken off the save before the write was tried; the write was refused (the tab was a build
+// behind) and the screen still said the world would hear. Everything here runs the real outbox over the real sync.js and a scripted GitHub.
+console.log("\n── §436 · a word to the world waits until it is written ──");
+{
+  const realFetch = globalThis.fetch, realLS = globalThis.localStorage, realWarn = console.warn, store = new Map(); let full = false;
+  globalThis.localStorage = { getItem: k => (store.has(k) ? store.get(k) : null), setItem(k, v) { if (full && /Outbox/.test(k)) throw new Error("QuotaExceededError"); store.set(k, String(v)); }, removeItem: k => store.delete(k) };
+  store.set("singularity.gh.pat", "x");
+  const S = await import("../engine/sync.js"), O = await import("../engine/outbox.js"), W = await import("../engine/synctalk.js"), B = await import("../engine/build.js");
+  let ledger = [], down = null, loseAnswer = false, puts = 0, deployed = "0.0.1", hold = null;
+  globalThis.fetch = async (url, o = {}) => {
+    const u = String(url);
+    if (u.startsWith("version.json")) return { ok: true, status: 200, json: async () => ({ version: deployed }) };
+    if (down) throw new Error(down);
+    if (o.method === "PUT") { if (hold) await hold; puts++; ledger = JSON.parse(decodeURIComponent(escape(atob(JSON.parse(o.body).content)))); if (loseAnswer) { loseAnswer = false; throw new Error("Failed to fetch"); } return { ok: true, status: 200, json: async () => ({}) }; }
+    const text = JSON.stringify(ledger); return { ok: true, status: 200, text: async () => text, json: async () => ({ sha: "s", content: btoa(unescape(encodeURIComponent(text))) }) };
+  };
+  console.warn = () => {};
+  const row = (n, at = `2026-12-12T17:48:0${n}.000Z`) => ({ who: "halvard", at, what: `deed ${n}` }), said = () => ledger.map(r => r.what).join();
+  try {
+    const V = B.runningBuild(), next = V.replace(/\d+$/, n => String(Number(n) + 1));
+    await B.deployedBuild({ force: true }); deployed = next; await B.deployedBuild({ force: true });
+    O.keepWord("halvard", [row(1)]); const r1 = await O.sendWord("halvard");
+    check("§436: ⛔ HALVARD'S OWN CASE — one build behind, the write is refused and the deed is still here", r1.sent === 0 && r1.waiting === 1 && /GH_STALE_BUILD/.test(r1.reason) && O.wordsWaiting("halvard").length === 1 && puts === 0, JSON.stringify(r1));
+    deployed = V; await B.deployedBuild({ force: true });
+    const r2 = await O.sendWord("halvard");
+    check("§436: …and after the reload it goes up and stops waiting", r2.sent === 1 && said() === "deed 1" && !O.wordsWaiting("halvard").length && ![...store.keys()].some(k => /Outbox/.test(k)), JSON.stringify(r2));
+    loseAnswer = true; O.keepWord("halvard", [row(2)]); const r3 = await O.sendWord("halvard"), before = puts, r4 = await O.sendWord("halvard");
+    check("§436: ⛔ SENT, BUT THE ANSWER WAS LOST — sent again, it is not written twice", r3.waiting === 1 && r4.waiting === 0 && said() === "deed 1,deed 2" && puts === before, JSON.stringify({ r3, r4, said: said() }));
+    let open; hold = new Promise(r => { open = r; }); O.keepWord("halvard", [row(3)]); const first = O.sendWord("halvard"); await new Promise(r => setTimeout(r, 20)); O.keepWord("halvard", [row(4)]); const second = O.sendWord("halvard"); open(); hold = null; await first; await second;
+    check("§436: …one said while another is on its way is neither dropped nor doubled", said() === "deed 1,deed 2,deed 3,deed 4" && !O.wordsWaiting("halvard").length, said());
+    O.keepWord("halvard", [row(5)]); O.keepWord("halvard", [row(5), { who: "halvard", what: "no moment" }]); const waits = O.wordsWaiting("halvard").length; await O.sendWord("halvard");
+    check("§436: …the same deed put down twice waits once, and one that came without a time is given one, so it too is known to have gone", waits === 2 && !O.wordsWaiting("halvard").length && !O.wordsWaiting("vell").length && /deed 5,no moment$/.test(said()), said());
+    down = "Failed to fetch"; full = true; store.clear(); store.set("singularity.gh.pat", "x"); O.keepWord("vell", [row(6)]); const r5 = await O.sendWord("vell"); down = null; const r6 = await O.sendWord("vell");
+    check("§436: …and with the browser's storage full it is held for as long as the tab lives", r5.waiting === 1 && r6.sent === 1 && /deed 6/.test(said()), JSON.stringify({ r5, r6 }));
+  } finally { globalThis.fetch = realFetch; console.warn = realWarn; if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS; await B.deployedBuild({ force: true, fetchImpl: async () => ({ ok: false }) }); }
+
+  const real = "GH_STALE_BUILD_characters/player-8q2q06/char-mxkh6igz.json: this tab runs 2.28.5 and 2.28.6 is deployed — it must reload before it writes";
+  const w = W.syncReasonWords(real, "2.28.5"), every = [real, "remote-newer", "sync-off", "GH_PUT_401: Bad credentials", "GH_PUT_403: API rate limit exceeded", "GH_PUT_409", "GH_PUT_422: sha wasn't supplied", "GH_TIMEOUT", "TypeError: Failed to fetch", "GH_GET_502", "GH_SHARED_TOO_LARGE_world/x.json: 9", "", null, "anything at all"].map(r => W.syncReasonWords(r, "2.28.5"));
+  check("§436: ⛔ NO PLAYER IS SHOWN A CODE, A FILE PATH OR THE WORD 'BUILD' — every refusal sync.js can give has a sentence", every.every(x => x.say.length > 30 && !/GH_|\.json|characters\/|build|push|token|undefined|null/i.test(x.say)), every.map(x => x.say).join(" | "));
+  check("§436: …the stale tab is told to reload and that nothing is lost; once it has been, the old refusal is over (F51)", w.act === "reload" && /v2\.28\.6/.test(w.say) && /kept on this device/.test(w.say) && !w.over && W.syncReasonWords(real, "2.28.6").over === true && W.syncReasonWords(real, "2.28.10").over === true);
+  const app = rd("app.js"), ans = app.slice(app.indexOf("async function answerLedger("), app.indexOf("async function answerLedger(") + 2200);
+  check("§436: ⛔ PUT DOWN BEFORE IT IS TAKEN OFF THE SAVE, and 'the world will hear' is said only when it has been written", ans.indexOf("tellTheWorld([ev])") > 0 && ans.lastIndexOf("settle();") > ans.indexOf("tellTheWorld([ev])") && /aside: r\.waiting \?/.test(ans) && !/appendLedger\(/.test(app));
+  check("§436: …what is waiting is sent after any save that lands and whenever play is entered; the cause stays one tap down (SNG-552)", /if \(ok\) \{ tellTheWorld\(\);/.test(app) && /async function maybeTick\(\) \{\n  tellTheWorld\(\);/.test(app) && /What the game was told/.test(app));
+}
+
+/* ═════ §437 — WHAT THE PLAYER PICKED IS WHAT IS ROLLED, CHARGED AND NARRATED (CCODE-746) ═════ */
+// Aevi's F20, F23, F25, F27, F29, P23 and P24. Four separate causes: the narrator was never told which craft; an untuned craft was conserved
+// whenever the odds were good; the GM charged energy again for what the engine had charged; and the crafts' own words on it were read by nobody.
+console.log("\n── §437 · the craft you pick, how hard, and what it costs ──");
+{
+  const I = await import("../engine/intensity.js"), M = await import("../engine/craftmechanics.js"), G = await import("../engine/gm.js"), T = await import("../engine/twocraft.js");
+  const app = rd("app.js"), crafts = readdirSync(join(root, "content/packs/core/abilities")).filter(f => f.endsWith(".json")).flatMap(f => Object.values(JSON.parse(rd(`content/packs/core/abilities/${f}`)).abilities || {}));
+  const song = crafts.find(a => a.id === "worldsong"), refusing = crafts.filter(a => M.refusedIntensities(a, 3).length);
+  check("§437: ⛔ EVERY CRAFT'S OWN WORDS FOR HOLDING BACK AND FOR GIVING EVERYTHING ARE READ — 432 carried them and no code looked", crafts.length > 400 && crafts.filter(a => typeof a.intensity === "object").every(a => ["conserve", "surge"].every(k => M.intensitySays(a, k).says)) && crafts.filter(a => typeof a.intensity !== "object").map(a => a.id).sort().join() === "keening,public_grief", crafts.filter(a => !M.intensitySays(a, "surge").says).map(a => a.id).slice(0, 8).join());
+  check("§437: …and a craft that says it cannot be half-given is not, whoever asks", refusing.length >= 20 && M.refusedIntensities(song).join() === "conserve,surge"
+    && ["conserve", "surge"].every(k => I.spendFor({ intensity: k }, { refused: M.refusedIntensities(song) }).key === "standard"));
+
+  const res = over => ({ degree: "success", roll: 29, chance: 95, action: { label: "Read the leaf alone" }, crafts: [{ id: "weight_of_truth", name: "Verity", cost: 6 }], intensity: "standard", energyTaken: 6, ...over });
+  const char = { id: "c", name: "Vell", abilities: [{ abilityId: "a", level: 1 }, { abilityId: "b", level: 1 }, { abilityId: "c", level: 1 }], health: 10, maxHealth: 10, energy: 50, maxEnergy: 100, attributes: {}, subAttributes: {}, inventory: [], npcRegistry: {}, clock: {} };
+  const told = (r, more = {}) => { try { return G.tierParts({ character: char, location: { id: "x", name: "X", tags: [] }, resolution: r, rules: {}, ...more }).player.join("\n"); } catch (e) { return `THREW ${e.message}`; } };
+  check("§437: ⛔ THE NARRATOR IS TOLD WHICH CRAFT (F25) — and told plainly when there was none (F29)", /CRAFT USED: Verity\./.test(told(res())) && /CRAFT USED: Verity \+ The Plain Seeing\. These/.test(told(res({ crafts: [{ name: "Verity" }, { name: "The Plain Seeing" }] }))) && /NO CRAFT WAS USED/.test(told(res({ crafts: [] }))), told(res()).slice(0, 400));
+  check("§437: …that the energy is already taken (F20), and what a surge of THIS craft means", /ENERGY \(engine-applied\): the 6 this action cost is already taken/.test(told(res())) && /FOR VERITY, in its author's words — narrate THIS: you will know/.test(told(res({ intensity: "surge", intensitySays: [{ name: "Verity", says: "you will know" }] }))));
+
+  const apply = app.slice(app.indexOf("if (d.energy) {"), app.indexOf("if (d.energy) {") + 900);
+  const charge = new Function("d", "character", "resolution", "clampInt", "smartClamp", `${apply.slice(0, apply.indexOf("\n  if (d.xp)"))}; return character.energy;`);
+  const go = (d, r) => { const c = { energy: 50, maxEnergy: 100 }, i = console.info; console.info = () => {}; try { return [charge(d, c, r, (n, a, b) => Math.max(a, Math.min(b, n | 0)), s => s), (r?.energyDrains || []).map(x => `${x.why} ${x.cost}`).join()].join("|"); } finally { console.info = i; } };
+  check("§437: ⛔ A SECOND CHARGE FOR AN ACTION ALREADY PAID FOR IS NOT TAKEN; a drain with its own cause is, and is named", go({ energy: -4 }, { energyTaken: 2 }) === "50|" && go({ energy: -4, energyWhy: "The cold of the river." }, { energyTaken: 2 }) === "46|The cold of the river 4");
+  check("§437: …and what the scene gives, or takes on a beat nothing was rolled for, still lands", go({ energy: 10 }, { energyTaken: 2 }) === "60|" && go({ energy: -4 }, null) === "46|" && go({ energy: -4 }, { degree: "auto" }) === "46|the scene 4", [go({ energy: 10 }, { energyTaken: 2 }), go({ energy: -4 }, null), go({ energy: -4 }, { degree: "auto" })].join(" ; "));
+
+  const line = new Function("r", "esc", `${app.slice(app.indexOf("function energyLineHtml("), app.indexOf("/** …and what a new use"))}; return energyLineHtml(r).replace(/<[^>]+>/g, "");`), esc = s => String(s);
+  check("§437: ⛔ THE ROLL LINE SAYS WHERE THE ENERGY WENT, BY PART, and who chose how hard (P24, F27)",
+    line({ crafts: [{ name: "The Plain Seeing", cost: 4 }], intensity: "conserve", intensityBy: "stakes", energyTaken: 2, energyDrains: [{ why: "the cold of the river", cost: 4 }] }, esc) === "Energy −6: The Plain Seeing, conserve (for what was at stake) 2 · the cold of the river 4"
+    && line({ crafts: [{ name: "Verity", cost: 6 }, { name: "Held Truth", cost: 4 }], intensity: "surge", intensityBy: "you", energyTaken: 16, energyArc: "+1, The War" }, esc) === "Energy −16: Verity 6 + Held Truth 4, surge (you set it) 16 (+1, The War)"
+    && line({ crafts: [], energyTaken: 5 }, esc) === "Energy −5: an action without a craft 5" && line({ degree: "auto" }, esc) === "", line({ crafts: [{ name: "Verity", cost: 6 }, { name: "Held Truth", cost: 4 }], intensity: "surge", intensityBy: "you", energyTaken: 16, energyArc: "+1, The War" }, esc));
+  check("§437: …one answer for the button, the panel and the roll; nothing else in app.js works out a spend", (app.match(/spendFor\(/g) || []).length === 1 && (app.match(/spendOf\(/g) || []).length >= 5 && !/tuneSel = \{ abilityId: c\.abilityId \|\| undefined, intensity: "standard" \}/.test(app) && /aff\.bonus \+ sp\.mod/.test(app));
+
+  const st = G.sanitizeIntent({ label: "x", spend: "surge", abilityId: "a" }, char, "with everything I have"), odd = G.sanitizeIntent({ label: "x", spend: "lots" }, char, "x");
+  check("§437: …a typed action carries its own reading, and nonsense is no reading", st.spend === "surge" && odd.spend === null && I.spendFor({ spend: "surge", spendBy: "words" }).by === "words");
+
+  // P23 — sixty turns with a GM that offers a pair every single time
+  const c = { ...char, _sincePair: undefined }, stood = [];
+  for (let t = 0; t < 60; t++) { const turn = { choices: [{ label: "both", comboAbilities: ["a", "b"] }, { label: "one", abilityId: "c" }] }; const inv = T.pairInvited(c); if (T.settlePairs(turn, c)) { stood.push(t); if (!inv || !turn.choices[0].novel || turn.choices[0].abilityId) stood.push("BAD"); } else if (turn.choices[0].abilityId !== "a" || turn.choices[0].comboAbilities.length) stood.push("LEAK"); }
+  check("§437: ⛔ TWO-CRAFT CHOICES TURN UP NOW AND THEN, NEVER TWICE RUNNING, however keen the GM is (Erik on P23: 1–2 in 10)", stood.length === 10 && stood.every((t, i) => !i || t - stood[i - 1] >= 6), stood.join());
+  const strangers = { choices: [{ comboAbilities: ["a", "not_theirs"] }, { comboAbilities: ["a", "a"] }, null] }, d = { ...char };
+  check("§437: …never with a craft they don't hold, nor in a contest, nor for someone with one craft", T.settlePairs(strangers, d) === 0 && strangers.choices[0].abilityId === "a" && !T.pairInvited({ ...char, activeEncounter: {} }) && !T.pairInvited({ ...char, abilities: [{ abilityId: "a" }] }) && T.pairInvited(char));
+  check("§437: …and the GM hears of it only on a turn that is due one", /TWO CRAFTS TOGETHER/.test(told(res(), { pairDetail: T.PAIR_PROMPT })) && !/TWO CRAFTS TOGETHER/.test(told(res())) && /pairDetail: pairInvited\(character\) \? PAIR_PROMPT : null/.test(app));
+}
+
+/* ═════ §438 — A COMPANION IS WHO THE PLAYER SAYS, ON THE CARD, IN THE PORTRAIT AND IN THE TELLING (CCODE-747) ═════ */
+// Aevi's F33, F35, F43 and P25, and Erik's ruling on it.
+console.log("\n── §438 · who your companion is ──");
+{
+  const C = await import("../engine/companions.js"), P = await import("../engine/pronouns.js"), X = await import("../engine/corrections.js"), A = await import("../engine/art.js");
+  const all = Object.fromEntries(readdirSync(join(root, "content/packs/valley/companions")).map(f => JSON.parse(rd(`content/packs/valley/companions/${f}`))).map(c => [c.id, c])), app = rd("app.js");
+  const asWritten = JSON.stringify(all.quill), me = { companions: ["quill"], companionNames: { quill: "Ink" }, companionGenders: { quill: "male" } };
+  const q = C.companionAs(all.quill, me), texts = JSON.stringify([q.appearance, q.persona, q.voiceHints, q.knowledge, q.boundaries, q.stages]);
+  check("§438: ⛔ SAY QUILL IS A MAN AND EVERY LINE ABOUT HIM AGREES — the name, the card, the stages, what the GM reads", q.name === "Ink" && q.gender === "male" && q.sex === "male" && q.pronouns === "he/him" && !/\b(she|her|hers|herself)\b/i.test(texts) && /\bhe\b/.test(texts) && /Gender: male, he\/him/.test(C.companionsForGM([q])), (texts.match(/.{30}\b(she|her|hers)\b.{20}/i) || [])[0]);
+  check("§438: …and nobody else's Quill changes, nor his id, his tags or the name he is filed under", JSON.stringify(all.quill) === asWritten && q.id === "quill" && q.canonicalName === "Quill" && q.assistTags.join() === all.quill.assistTags.join() && C.companionAs(all.quill, {}).gender === "female");
+  check("§438: …the two Erik ruled to have no sex are given none by a word about gender", ["aevi", "coil"].every(id => C.companionAs(all[id], { companionGenders: { [id]: "male" } }).sex === null && C.companionAs(all[id], { companionGenders: { [id]: "male" } }).gender === "male"));
+  const n = C.companionAs(all.quill, { companionGenders: { quill: "neither" } });
+  check("§438: …'neither' is told to the GM as the player's word over the text, which is left with its verbs whole", n.persona === all.quill.persona && /Gender: neither, they\/them\. This is the player's choice and outranks/.test(C.companionsForGM([n])));
+  const prompt = c => A.npcPromptSeed({ name: c.name, role: c.role, gender: c.gender, appearance: c.appearance }, {}, {});
+  check("§438: ⛔ THE PORTRAIT IS TOLD (F33) — female as written, male when chosen, and the two never share a face", /, female,/.test(prompt(C.companionAs(all.quill, {}))) && /, male,/.test(prompt(q)) && C.companionArtSeed(C.companionAs(all.quill, {})) === "companion-quill" && C.companionArtSeed(q) === "companion-quill-male"
+    && (app.match(/companionPortrait\(/g) || []).length === 4 && /gender: c\.gender === "neither"/.test(app));
+  const save = { companions: ["quill"], npcRegistry: { coll: { id: "coll", name: "Coll" } } };
+  const ok = X.applyStateOps(save, [{ op: "correctNpcGender", id: "quill", gender: "man", why: "he is" }], {}), no = X.applyStateOps(save, [{ op: "correctNpcGender", id: "quill", gender: "tall", why: "x" }, { op: "correctNpcGender", id: "stranger", gender: "man", why: "x" }], {});
+  check("§438: ⛔ REPAIR REACHES A COMPANION (F35), by the panel or by the GM, and says no to a word that isn't one", ok.applied.length === 1 && save.companionGenders.quill === "male" && no.refused.length === 2 && !save.npcRegistry.quill && /data-compgender/.test(app) && /companionGenders: state\.companionId && state\.companionGender/.test(app));
+  X.applyStateOps(save, [{ op: "removeEntity", kind: "companion", id: "quill", why: "gone" }], {});
+  check("§438: …and it goes when they go", !save.companionGenders.quill);
+  // F43: "she share the real question now, think out loud" — a pronoun changed by hand and the verbs left behind
+  const base = /\b(she|he)(?: (?:never|always|only|still|also))? (share|think|trust|argue|want|need|know|walk|carry|speak|say|take|give|make|keep|turn|harden|hold|refuse|answer)\b/i, left = [];
+  const look = (v, at) => { if (typeof v === "string") { const m = v.match(base); if (m && !/(did|does|do|can|could|will|would|should|may|might|must|let|make|see|if)\s*$/i.test(v.slice(0, m.index))) left.push(`${at}: ${v.slice(Math.max(0, m.index - 20), m.index + 40)}`); } else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) if (!k.startsWith("_")) look(x, `${at}.${k}`); };
+  for (const c of Object.values(all)) look(c, c.id);
+  for (const f of readdirSync(join(root, "content/packs/valley/npcs")).filter(f => f.endsWith(".json"))) look(JSON.parse(rd(`content/packs/valley/npcs/${f}`)), f);
+  check("§438: ⛔ NO COMPANION OR NPC HAS A VERB LEFT OVER FROM 'THEY' (F43: \"she share the real question now\")", left.length === 0, left.join(" | "));
+  check("§438: …and the swap itself keeps an object from becoming a possessive", P.swapPronouns("She keeps her coat, and you keep her out of it. The coat is hers.", "fem") === "He keeps his coat, and you keep him out of it. The coat is his.");
+}
+
+/* ═════ §439 — WHO IS HERE, AND WHAT COUNTS AS HELP (CCODE-748) ═════ */
+// Aevi's F8, F19, F26, F37, U16 and P20.
+console.log("\n── §439 · who is here, and what helped ──");
+{
+  const N = await import("../engine/npcs.js"), I = await import("../engine/inventory.js"), C = await import("../engine/companions.js"), app = rd("app.js");
+  const R = JSON.parse(rd("content/packs/core/rules/resolution.json")), day = { locationId: "stone", day: 1 };
+  const here = c => N.knownPeopleAt(c, "stone").map(p => p.name).sort().join(), save = { name: "Vell", npcRegistry: {} };
+  const beat = (ups, cast, at = day) => N.applyNpcUpdates(save, ups, { ...at, cast });
+  beat([{ op: "meet", npcId: "hollin", name: "Hollin Varrow", role: "tallyman", note: "Named by Quill as a reader of the notebooks." }, { op: "meet", npcId: "lyle", name: "Lyle Haskett", role: "second clerk, registry hall" }], ["Quill", "the second clerk"]);
+  check("§439: ⛔ SOMEBODY NAMED IN TALK IS NOT STANDING IN THE ROOM (F26) — and somebody the cast calls by their role is", here(save) === "Lyle Haskett" && N.heardOnly(save.npcRegistry.hollin) && !save.npcRegistry.hollin.lastSeen, here(save));
+  check("§439: …they are still known of, and the narrator is told they have never met", N.relationshipLabel(save.npcRegistry.hollin) === "heard of, not met" && /Hollin Varrow[^\n]*HEARD OF ONLY: Vell has never met them/.test(N.npcRegistryForGM(save, { locationId: "stone" })) && !/Lyle Haskett[^\n]*HEARD OF ONLY/.test(N.npcRegistryForGM(save, { locationId: "stone" })));
+  beat([{ op: "update", npcId: "hollin", note: "Walks in out of the rain." }], ["Quill", "Hollin"], { locationId: "stone", day: 3 });
+  check("§439: …and the day they walk in, they are here, and that is the day you met", here(save) === "Hollin Varrow,Lyle Haskett" && !N.heardOnly(save.npcRegistry.hollin) && save.npcRegistry.hollin.firstMet.day === 3 && save.npcRegistry.hollin.lastSeen.day === 3);
+  beat([{ op: "update", npcId: "lyle", note: "Quill speaks of him." }], ["Quill"], { locationId: "mill", day: 9 });
+  check("§439: ⛔ TALKING ABOUT SOMEONE ELSEWHERE DOES NOT BRING THEM THERE", save.npcRegistry.lyle.lastSeen.day === 1 && !N.knownPeopleAt(save, "mill").some(p => p.id === "lyle"));
+  const word = { npcRegistry: {} }; N.applyNpcUpdates(word, [{ op: "meet", npcId: "a", name: "Ana Voss", here: true }, { op: "meet", npcId: "b", name: "Bo Reed", here: false }], { ...day, cast: ["Bo"] }); N.applyNpcUpdates(word, [{ op: "meet", npcId: "c", name: "Cy Ash" }], day);
+  check("§439: …the narrator's own word outranks the cast, and a beat with no cast works as it always did", here(word) === "Ana Voss,Cy Ash", here(word));
+  const old = h => ({ relationship: 0, history: h });
+  check("§439: …a save from before is read from its own history, and only where every line says so", N.heardOnly(old(["[d1] Named by Quill as unsettling."])) && !N.heardOnly(old(["[d1] Named his employer: a man in the lower Annex."])) && !N.heardOnly(old(["[d1] Described the second ford as running high."])) && !N.heardOnly(old(["[d1] Named by Quill.", "[d2] Admitted it."])) && !N.heardOnly(old([])));
+  check("§439: ⛔ A COMPANION IS LISTED ONCE (U16), and 'would come if asked' is not called an ally", (app.match(/!isMyCompanion\(p\)/g) || []).length === 2 && /Here, and might come if asked/.test(app) && /!heardOnly\(n\) && isRecruitable/.test(app) && /cast: \(turn\.scene\?\.npcsPresent/.test(app));
+
+  const bag = { inventory: [{ name: "Traveler's Pack", bonusTags: ["retreat", "careful"] }, { name: "Waterskin", bonusTags: ["weather", "travel", "survival"] }] };
+  const aid = (tags, attr) => I.equipmentBonus(bag, tags, R, attr).helpers.join();
+  check("§439: ⛔ A WATERSKIN DOES NOT HELP YOU QUESTION A CLERK (F37), nor a road pack help you read (F8)", aid(["travel", "rapport"], "social") === "" && aid(["investigate", "careful"], "mental") === "" && aid(["careful"], "physical") === "");
+  check("§439: …and on the road they help exactly as they did", aid(["travel"], "physical") === "Waterskin" && aid(["survival"], "practical") === "Waterskin" && aid(["retreat", "careful"], "physical") === "Traveler's Pack" && I.equipmentBonus(bag, ["travel"], R, "physical").bonus === 5);
+  const quill = { id: "quill", name: "Ink", canonicalName: "Quill", assistTags: ["study"] }, at = w => C.aimedAt(quill, w);
+  const onHer = ["Ask Quill who else handled the book", "Question Quill about the cut page", "Lay Verity on Quill's answer", "Watch Quill while she speaks", "Ask Ink to explain the gap", "Test whether Quill knew", "Press Ink. She is hiding something"], withHer = ["Ask Quill to hold the lamp", "Read the page with Quill", "Let Quill compare the two hands", "Have Ink trace the stroke", "Compare the cuts while Quill keeps the door", "Question the clerk with Quill beside me", "Study the quill pen on the desk"];
+  check("§439: ⛔ QUILL DOES NOT AID THE QUESTIONING OF QUILL (F19)", onHer.every(at), onHer.filter(w => !at(w)).join(" | "));
+  check("§439: …and still helps when she is asked to help, by either name", !withHer.some(at), withHer.filter(at).join(" | "));
+  check("§439: …the bonus itself goes with the name", C.companionBonus([quill], ["study"], R, null, "Ask Quill who cut it").bonus === 0 && C.companionBonus([quill], ["study"], R, null, "Ask Quill to hold the lamp").helpers.join() === "Ink" && (app.match(/aimWords\((?:c|choice|action)\)/g) || []).length === 3);
+  const gm = rd("engine/gm.js");
+  check("§439: ⛔ THE TELLING KNOWS WHAT AIDED THE ROLL, AND WHEN NOTHING DID (P20)", /AIDED BY: \$\{resolution\.equipHelpers\.join/.test(gm) && /NOTHING AIDED THIS ROLL/.test(gm) && /"here": "true when they are in the scene/.test(gm));
+}
+
+/* ═════ §440 — LEVELLING, BEGINNING, AND THE ODDS ON THE BUTTON (CCODE-749) ═════ */
+// Aevi's F24, F30–F32, F39–F41, F48, F53, F62, U6 and U17.
+console.log("\n── §440 · levelling, beginning, and the odds on the button ──");
+{
+  const L = await import("../engine/ladder.js"), F = await import("../engine/functions.js"), T = await import("../engine/intent.js"), B = await import("../engine/gambit.js"), S = await import("../engine/resolve.js"), I = await import("../engine/inventory.js");
+  const app = rd("app.js"), rules = { ...JSON.parse(rd("content/packs/core/rules/resolution.json")), subAttributeLadder: JSON.parse(rd("content/packs/core/rules/sub_attribute_ladder.json")) };
+  const born = { subAttributes: { reason: 4, strength: 3 }, maxEnergy: 100, energy: 100, maxHealth: 30, health: 30 };
+  L.applyLadderGrants(born, rules.subAttributeLadder); const before = born.maxEnergy; born.subAttributes.reason = 5; L.applyLadderGrants(born, rules.subAttributeLadder);
+  check("§440: ⛔ REASON GIVES THE EIGHT IT SAYS (F32) — the ranks a character is born with are paid at birth, not at the first raise", before === 116 && born.maxEnergy === 124 && /ensureSubAttributes\(character\);[\s\S]{0,420}applyLadderGrants\(character, CONTENT\.rules\.subAttributeLadder\)[\s\S]{0,120}character\.energy = character\.maxEnergy/.test(app));
+
+  const index = F.buildFunctionIndex(JSON.parse(rd("content/packs/core/rules/function_vocabulary.json"))), verb = f => index.byFamily[f][0];
+  const kit = { abilities: [{ abilityId: "have" }], domains: {} }, missing = ["PROTECT", "SHAPE", "INFLUENCE"], cat = { have: { id: "have", functions: index.families.filter(f => !missing.includes(f)).map(verb) } };
+  const can = [["a", ["INFLUENCE"]], ["b", ["INFLUENCE"]], ["c", ["INFLUENCE"]], ["d", ["INFLUENCE", "PROTECT"]], ["e", ["SHAPE"]]].map(([id, fs], i) => ({ id, name: id, energyCost: i, functions: fs.map(verb) }));
+  const picks = F.recommendSkills(kit, can, { fnIndex: index, catalog: cat, max: 3 }), named = picks.map(p => (p.why.match(/your (\w+) gap/) || [])[1]);
+  check("§440: ⛔ THREE GAPS GET THREE ANSWERS (U6) — not four crafts for the same one", missing.every(m => named.includes(m)), JSON.stringify(picks.map(p => [p.abilityId, p.why])));
+  check("§440: …and each names the function that fills it, since that is what the chip shows (F31)", picks.every(p => /gap \([A-Z][a-z -]+\)$/.test(p.why)));
+  check("§440: ⛔ THE LEVEL UP LIST NEVER MOVES UNDER A FINGER (F30)", /id="lvl-suggest-show"/.test(app) && /getElementById\("lvl-suggest-show"\)\.onclick = show/.test(app) && !/\n      box\.innerHTML = reasonedPicksHTML/.test(app));
+  check("§440: ⛔ …NOR DOES WHO'S PLAYING (F24): a name keeps its row and the family arrives below", /seats\.indexOf\(a\.playerKey\) >>> 0/.test(app));
+  check("§440: points moved on Quick start are not asked for twice (F40), untouched ones still are (R2), and a grey Next says why (F62)", /if \(state\._attrsPlaced\) state\.attrsConfirmed = true/.test(app) && (app.match(/state\._attrsPlaced = true/g) || []).length === 2 && /Still needed: \$\{need\.join/.test(app));
+  check("§440: the circle's labels are whole (F39)", !/gc-label">\$\{esc\([^}]*slice\(0, 10\)/.test(app));
+
+  const near = ["the Orrins' door", "The Orrins' House", "Marr's counter", "the back room"], far = [["Cairnhold", "go to Cairnhold"], ["the Old House", "ride two days to the Old House"], ["the mill", "walk to the mill"], ["Windgate Pass", "head for the pass"]];
+  check("§440: ⛔ TWO DOORS DOWN IS NOT A JOURNEY (F53)", near.every(n => T.isNearStep(n, `go with Ilse to ${n} now`)) && T.isNearStep("the cooper", "step next door to the cooper"), near.filter(n => !T.isNearStep(n, "")).join());
+  check("§440: …and a road is still a road", !far.some(([r, w]) => T.isNearStep(r, w)) && /if \(isNearStep\(ref, contactText\)\) return null/.test(app) && /const doorstep = !subParent/.test(app));
+  const at = { scour: { id: "scour", name: "The Scour" }, terrace: { id: "terrace", name: "Harmonic Heights — Lower Terrace" }, mill: { id: "mill", name: "Old Mill" }, yard: { id: "yard", name: "Scour Yard", parentId: "scour" } };
+  check("§440: ⛔ THE TELLING WENT SOMEWHERE THE HEADER DID NOT, AND THE NARRATOR IS ASKED (F41, F48)", T.placeSlip("On the Lower Terrace of the Harmonic Heights, before dawn.", "scour", at)?.id === "terrace" && T.placeSlip("Inside the Old Mill, dusk.", "scour", at)?.id === "mill" && /emit "moveTo" \{"location"/.test(app));
+  check("§440: …and says nothing when the setting names where they are, a part of it, or nowhere", !T.placeSlip("In The Scour, with the Old Mill on the skyline.", "scour", at) && !T.placeSlip("In the Scour Yard, noon.", "scour", at) && !T.placeSlip("A cold room, shutters closed.", "scour", at) && !T.placeSlip("On a lower terrace somewhere.", "scour", at));
+  check("§440: …a first scene is told where it happens, and the weave where play begins", /THIS IS THEIR FIRST SCENE, and it happens IN/.test(app) && /startsAt: CONTENT\.locations/.test(app) && /PLAY BEGINS IN \$\{startsAt\}/.test(rd("engine/gm.js")));
+
+  const who = { skills: { study: 1 }, attributes: { mental: 3 }, subAttributes: { reason: 3 }, alignment: {}, energy: 50, attunement: 9 }, act = { label: "read", attribute: "mental", subAttribute: "reason", axes: {}, difficulty: 0, tags: ["study"], intentTags: ["study"] };
+  const told = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules, skillBonus: I.skillBonus(who, ["study"], rules).bonus }), bare = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules });
+  check("§440: ⛔ THE ODDS ON THE BUTTON COUNT TRAINING, AS THE ROLL ALWAYS HAS", told - bare === 10 && (app.match(/successChance\(\{[^\n]*skillBonus: skillBonus\(character, action\.tags, rules\)\.bonus/g) || []).length === 2, `${bare} → ${told}`);
+  check("§440: …and a gambit step pays every term a single choice does (U17)", /skillBonus\(character, action\.tags \|\| \[\], CONTENT\.rules\)\.bonus \+ affinityFor\(action, location\)\.bonus - substratePenaltyFor\(action, location\)/.test(app) && /return gambitCtx\(CONTENT\.locations\[locId\] \|\| hereNow\(\)\)/.test(app));
+  const same = B.assessGambit([act, { ...act }], { character: who, location: { spectrum: {} }, rules }), odd = B.assessGambit([act, { ...act, difficulty: 30 }], { character: { ...who, attunement: 99 }, location: { spectrum: {} }, rules });
+  check("§440: ⛔ TWO STEPS AT THE SAME ODDS HAVE NO WEAKEST LINK, and the rolls are shown after", same.weakIndex === null && (odd.weakIndex === 1 || odd.steps[0].sense.tier < 2) && /resolution\.gambitRolls = /.test(app) && /gambitRollsHtml\(opts\.playerBeat\.resolution\)/.test(app), `${same.weakIndex} ${odd.weakIndex} tier ${odd.steps[0].sense.tier}`);
+}
+
+/* ═════ §441 — A FACT SAYS WHO, TO WHAT, AND WHERE (CCODE-750) ═════ */
+// Aevi's F21, F22, F28, F45, F46, F47 and F54.
+console.log("\n── §441 · who did what, to which thing, where ──");
+{
+  const X = await import("../engine/facts.js"), gm = rd("engine/gm.js"), c = {}, add = (text, more = {}, ctx = {}) => X.applyFactUpdates(c, [{ op: "add", text, ...more }], { day: 2, ...ctx });
+  add("Dren Marr finished the column on Vell's last page.", { subjectId: "dren-marr" }); add("Dren Marr cannot name who gave him the words.", { subjectId: "dren-marr" }); add("Dren Marr holds Vell's fresh leaf in his waistcoat.", { subjectId: "dren-marr" });
+  X.applyFactUpdates(c, [{ op: "resolve", subjectId: "dren-marr", text: "Marr holds Vell's fresh leaf in his waistcoat" }], {});
+  check("§441: ⛔ SETTLING ONE FACT ABOUT A PERSON LEAVES THE REST (F28) — every fact about Marr carried Marr's id, and 'resolve' took them all", c.establishedFacts.length === 2 && !c.establishedFacts.some(f => /waistcoat/.test(f.text)), JSON.stringify(c.establishedFacts.map(f => f.text)));
+  const said = X.applyFactUpdates(c, [{ op: "resolve", subjectId: "dren-marr" }], {});
+  check("§441: …and one that does not say which settles nothing, and says so", c.establishedFacts.length === 2 && /did not say which/.test(said.join()));
+  add("The grey smear on the facing leaf came from a rubbing.", { by: "Vell", to: "the facing leaf", at: "Vell's room" }); add("The lead stub has a flat side.", { to: "the lead stub" }, { placeName: "Registry hall, The Unblinking Stone" });
+  const view = X.factsForGM(c);
+  check("§441: ⛔ WHO MADE THE SMEAR, ON WHICH LEAF, IN WHICH ROOM (F28, F46) — and the engine fills in the place when the GM does not", /\[done by Vell, to the facing leaf, at Vell's room\] \(day 2\)/.test(view) && /lead stub has a flat side\. \[to the lead stub, at Registry hall, The Unblinking Stone\]/.test(view) && /placeName: \[sceneSubPlace\?\.name, location\?\.name\]/.test(rd("app.js")), view);
+  check("§441: the narrator is told to read them, to count everyone in the room, and to keep the count (F46, F54)", /WHO DID WHAT, TO WHICH THING, WHERE/.test(gm) && /two sleepers never become three/.test(gm));
+  check("§441: …that the character is 'you', that speech is not a script, and that asked-for words go on the page (F22, F45, F47)", /THE CHARACTER IS "YOU" IN EVERY SENTENCE/.test(gm) && /PUT THOSE WORDS ON THE PAGE/.test(gm) && /never a script/.test(gm));
+  check("§441: …and that a choice knows only what the player knows (F21)", /A CHOICE KNOWS ONLY WHAT THE PLAYER KNOWS/.test(gm));
+}
+
+/* ═════ §442 — WHAT THE SCREEN SAYS, TO WHOEVER IS READING IT (CCODE-751) ═════ */
+// Aevi's F2, F3, F60, F61, F63, U2–U5, U8, U10, U12–U15, P28.
+console.log("\n── §442 · what the screen says, to whoever is reading it ──");
+{
+  const app = rd("app.js"), html = rd("index.html"), css = rd("style.css"), Lb = await import("../engine/library.js"), RT = await import("../engine/rulestalk.js"), RG = await import("../engine/gm_registry.js");
+  check("§442: ⛔ THE STORY IS SAID TO SOMEONE WHO CANNOT SEE IT ARRIVE (F60) — one live region, outside the part that is redrawn", /<div id="said" class="sr-only" role="status" aria-live="polite"><\/div>\s*<div id="app">/.test(html) && /sayAloud\(opts\.gmAside \? aside\?\.textContent : told/.test(app) && /\.sr-only \{/.test(css));
+  check("§442: the page has a menu and a main part to jump to, and every label is tied to its box (F61, F63)", /<nav class="actions" aria-label="Game menu">/.test(app) && /<main>\$\{inner\}<\/main>/.test(app) && /\n  tieLabels\(app\);/.test(app) && /label\.htmlFor = c\.id/.test(app));
+  check("§442: ⛔ A PHONE CANNOT HOVER (U2): a tooltip on something that does nothing else opens on a tap, through the one pop-up", /const el = ev\.target\?\.closest\?\.\("\[title\]"\);/.test(app) && /showPopoverText\(el\.title\)/.test(app) && /ev\.defaultPrevented/.test(app));
+  check("§442: an attribute point is asked about before it is spent (U8), on a mark big enough to tap (F3)", (app.match(/=> growButton\(/g) || []).length === 2 && /if \(btn\.dataset\.sure\) \{ spend\(\); return; \}/.test(app) && /\.grow-btn::after, \.info-dot::after[^}]*inset: -6px/.test(css));
+  check("§442: ⛔ '2 OF 3' BESIDE A LIST OF FOUR (U5): the count says which crafts take no room, in all four places", (app.match(/craftsHeld\(\)/g) || []).length === 5 && !/of \$\{breadthCap\(character, CONTENT\.skillCapacity\)\} skills/.test(app));
+  const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ink = (css.match(/--ink-dim: (#\w{6})/) || [])[1], on = (css.match(/--panel2: (#\w{6})/) || [])[1];
+  check("§442: the small grey text can be read on the lightest panel (F2)", (lum(ink) + 0.05) / (lum(on) + 0.05) >= 4.5, `${ink} on ${on}`);
+
+  const rules = JSON.parse(rd("content/packs/core/rules/resolution.json")), told = RT.rulesForAsk({ rules, intensity: JSON.parse(rd("content/packs/core/rules/intensity_scaling.json")), help: { "roll.novel": { short: "You are **reaching**." } }, roll: { roll: 32, chance: 33, degree: "success", intensity: "standard", energyTaken: 7, action: { label: "read the house" }, breakdown: { components: [{ label: "agility 3", value: 30 }, { label: "novel use (surcharge)", value: -15 }] } } });
+  check("§442: ⛔ ASK GM KNOWS THE RULES THE ENGINE APPLIES (U14) — the surcharge it said did not exist, and the roll it was asked about", told.includes(`−${rules.novel.difficultySurcharge}`) && /novel use \(surcharge\) -15/.test(told) && /rolled 32 against 33 \(success\)/.test(told) && /- You are reaching\./.test(told), told.slice(0, 200));
+  const row = RG.GM_CONTEXT.find(r => r.key === "diceRulesDetail");
+  check("§442: …and only Ask GM is sent them; a turn is not", row?.views.join() === "ask" && /HOW THE DICE WORK HERE/.test(rd("engine/gm.js")) && !/undefined|NaN/.test(told));
+
+  const guide = Lb.libMdToHtml(rd("docs/PLAYERS_GUIDE.md"));
+  check("§442: ⛔ THE PLAYER'S GUIDE OPENS ON THE GAME (U12), not on who owns which part of the file", !/CCode|Aevi owns|FIELD_REFERENCE|, , /.test(guide.slice(0, 3000)) && /What it is like to play/.test(guide.slice(0, 300)), guide.slice(0, 400));
+  check("§442: …and names every mark the play screen uses (U13)", ["why?", "Conserve", "Surge", "Kept Count", "Ask GM", "new use", "Feed", "✦ beside a craft"].every(w => guide.includes(w)));
+  const odd = Lb.LIBRARY_INDEX.flatMap(c => c.entries).filter(e => e.kind === "md" && e.path).flatMap(e => (Lb.libMdToHtml(rd(e.path)).match(/.{0,30}\*\*.{0,20}/g) || []).map(x => `${e.path}: ${x}`));
+  check("§442: ⛔ NO PAGE IN THE LIBRARY SHOWS AN ASTERISK (P28) — read through the reader, not counted in the file", odd.length === 0, odd.slice(0, 4).join(" | "));
+  check("§442: …because an item keeps its own second line, a numbered list is one, and bold may hold an italic", Lb.libMdToHtml("- **one\n  two** x\n- three").replace(/\s+/g, " ") === "<ul class='lore-list'><li><strong>one two</strong> x</li><li>three</li></ul>" && /^<ol class='lore-list' start="1"><li>a<\/li><li>b<\/li><\/ol>$/.test(Lb.libMdToHtml("1. a\n2. b")) && Lb.libMdToHtml("**a *b* c**") === `<p class="lore-p"><strong>a <em>b</em> c</strong></p>`, Lb.libMdToHtml("**a *b* c**"));
+  check("§442: crafts a people can learn are not called 'by right', which reads as free (U15)", !/`[^`]*by-right basic`/.test(rd("engine/functions.js")));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

@@ -1,14 +1,13 @@
 # Singularity — The Arcs of Exesa · a player's guide
 
-What it is like to play, from the first screen to the far end. This is the nouns-and-verbs manual,
-not the machine one. If you want to know which JSON field carries a number, that is
-[`FIELD_REFERENCE.md`](FIELD_REFERENCE.md) and it is not written for you.
+What it is like to play, from the first screen to the far end. Read it through, or look up the one thing you want.
 
-**STATUS. CCode owns Parts I–IX (what things are and how they work). Aevi owns Parts X–XII — the
-world, its people, and its traditions**, now written. Nothing in this file invents lore: every
-place, person and belief in X–XII is drawn from authored content — , ,
-, the nine companion files and — and where the world has not decided
-something, the guide says so rather than filling it in.
+<!-- For whoever keeps this file; the game's Library leaves it out.
+This is the nouns-and-verbs manual, not the machine one: which JSON field carries a number is in FIELD_REFERENCE.md.
+CCode owns Parts I–IX (what things are and how they work). Aevi owns Parts X–XII, the world, its people and its traditions.
+Nothing here invents lore: every place, person and belief in X–XII is drawn from authored content, and where the world has
+not decided something, the guide says so rather than filling it in.
+-->
 
 Last verified: 2026-12-12 · v2.28.7 · 441 crafts · 183 places · 209 people · 9 companions.
 
@@ -36,8 +35,8 @@ roll shows you its terms, and every blow shows you what stopped it.**
 
 # Part I½ · Where everything is
 
-Read this once and you will never hunt for a button again.** **Singularity does not have menus in
-the usual sense.** It has **places you go, and each one answers a different question.
+**Read this once and you will never hunt for a button again. Singularity does not have menus in
+the usual sense.** It has **places you go**, and each one answers a different question.
 
 ## The one you are in most
 
@@ -54,11 +53,11 @@ character's — the two numbers are different counts of different things.
 A fight is not a different game, it is a different rhythm. You get **three phases every turn, in this
 order:**
 
-**| phase | what it is for | the catch |
+| phase | what it is for | the catch |
 |---|---|---|
-| ◎ SENSE** | read them before you commit | **it costs the craft's energy** — skipping it is a real choice |
-| **⚔ ACTION | your actual move | this is the one you always get |
-| ✦ BONUS** | **a FULL extra action** | **earned by a good read — this is what sensing buys** |
+| ◎ **SENSE** | read them before you commit | **it costs the craft's energy** — skipping it is a real choice |
+| ⚔ **ACTION** | your actual move | this is the one you always get |
+| ✦ **BONUS** | **a FULL extra action** | **earned by a good read — this is what sensing buys** |
 
 That is the whole combat economy. Spend energy to look, and a good look pays for a second move.
 Most players never sense, and most players never see the bonus. They are the same sentence.
@@ -67,20 +66,20 @@ Most players never sense, and most players never see the bonus. They are the sam
 
 | when you want to know | go to |
 |---|---|
-| who am I, and why is that number that number** | your **character sheet** — tap any trait and it tells you the lore AND the mechanics, in place |
-| **what can I do** | your **crafts — as a wheel, or as a graph if you want to see how they connect |
-| what am I carrying** | your **inventory** |
+| **who am I, and why is that number that number** | your **character sheet** — tap any trait and it tells you the lore AND the mechanics, in place |
+| **what can I do** | your **crafts** — as a wheel, or as a graph if you want to see how they connect |
+| **what am I carrying** | your **inventory** |
 | **who is with me** | your **roster** — **everyone here participates, and everyone here can fall** |
 | **where am I, and what is out there** | the **map** — the valley, then a place inside it |
 | **what have I actually done** | the **chronicle**, and your **quest log** |
 | **what does the world know** | the **codex** — what has been established as true |
-| **what have I seen** | the **gallery** and the **library |
+| **what have I seen** | the **gallery** and the **library** |
 
 ## Things that interrupt you, and mean something
 
-- You have found something** — an acquisition. Take it or leave it.
+- **You have found something** — an acquisition. Take it or leave it.
 - **Something has changed about you** — a promotion, a level. **This is a choice, not a notification.**
-- **A fork — the story could go two ways and it is asking which.
+- **A fork** — the story could go two ways and it is asking which.
 
 ## One thing the game cannot yet ask you
 
@@ -115,8 +114,8 @@ Neither is a class. Neither locks anything. They open doors and they tilt you; t
 
 ## What you practise
 
-A TRADITION is a way of working — a body of craft with a shared idea behind it. There are 24
-pole-traditions standing on a ring, in 12 opposed pairs**, gathered into **14 domains.
+**A TRADITION** is a way of working — a body of craft with a shared idea behind it. **There are 24
+pole-traditions standing on a ring, in 12 opposed pairs**, gathered into **14 domains.**
 
 **The ring is the map and the map is the ring. Two traditions beside each other on the ring are kin —
 their crafts sit comfortably together. Directly across the ring is your ANTIPODE**. How far apart two
@@ -132,9 +131,9 @@ There is no north here. The compass runs on the world's own structure, and it ha
 | | |
 |---|---|
 | hubward | toward the Crossing — the world's centre and its waygate hub |
-| outward** | away from the Crossing, toward one of the poles |
+| **outward** | away from the Crossing, toward one of the poles |
 | **spinward** | one way around the circuit |
-| **widdershins | the other way |
+| **widdershins** | the other way |
 
 Hubward and outward are one axis; spinward and widdershins are the other, lateral to it.
 
@@ -156,9 +155,9 @@ Traditions are what you know. A vocation is what you are FOR — and there are e
 
 | | |
 |---|---|
-| **the KEEPER | holds a thing so it does not fall — a death, a shelter, a wood, a peace |
+| **the KEEPER** | holds a thing so it does not fall — a death, a shelter, a wood, a peace |
 | the MAKER | builds. Things, light, stone, mechanism, flesh, form |
-| the READER** | knows before acting |
+| **the READER** | knows before acting |
 | **the EDGE** | ends fights |
 | **the BROKER** | deals |
 | **the WALKER** | goes where others do not |
@@ -181,15 +180,15 @@ the dark.
 
 ## Where a craft comes from, and where you learn it
 
-These are two different questions and the game keeps them apart.****
+**These are two different questions and the game keeps them apart.**
 
-- ****LINEAGE — whose craft this descends from. It is permanent, and it decides how the craft is powered and
+- **LINEAGE** — whose craft this descends from. It is permanent, and it decides how the craft is powered and
  where it sits on the ring.
 - ACCESS — where you can actually be taught it: a school, a place, a person, or the wilds.
 
-A foothill is a place, not a people.** The Harmonic Heights and the Radiant Plateau teach crafts they
+**A foothill is a place, not a people.** The Harmonic Heights and the Radiant Plateau teach crafts they
 did not invent — *"Hardline teaches the Edge; it does not own it."* **That is what makes a foothill worth
-travelling to.
+travelling to.**
 
 And some crafts are **folk-accessible — open to anyone in the valley, whoever their people are. That is a
 fact about the learning**, never about the lineage.
@@ -227,11 +226,24 @@ want to know why a roll was 62 and not 80, the answer is on the screen.
 How well you succeed matters, not just whether. A near miss, a clean success and a critical are three
 different outcomes and the fiction reflects all three.
 
+## The small marks on the play screen
+
+- **why?** beside the number on a roll opens every part of it: the attribute, the craft's rank, your training, the tool, the place, and what stood against you. A critical is a second roll after the first, and its parts are there too.
+- **The spend on a craft.** A craft can be used lightly, plainly or hard. *Conserve* costs less and lands a little less often. *Standard* is the craft as written. *Surge* costs more, lands more often, and can recoil on you when it slips. The button says which the GM had in mind and what it costs; ⚙ beside it lets you choose.
+- **A new use.** Two crafts together, or one put to work it isn't known for, is 15 harder the first time, and a slip is worse. Do it brilliantly and it can become a technique of your own, which then pays you back every time.
+- **✦ beside a craft** is a hint to the GM: *offer me this when it fits*. It never forces anything and never changes a roll.
+- **Energy** is under every roll, with what took it. An action with no craft costs a little too.
+- **⧗ is the Kept Count**, the world's own tally of days. Everyone playing shares it. Your own days on the road are beside it.
+- **Ask GM** is for questions, and for putting right something the game has wrong. The story doesn't move while you ask. It knows how the dice work and how your last roll was built.
+- **Feed** is what the rest of the family chose to share from their own games.
+
+On a phone, tap anything that looks like it has more to say.
+
 ---
 
 # PART IV · CRAFTS
 
-A craft is a thing you can do.** Not a spell list — a practice. **387 of them.
+**A craft is a thing you can do.** Not a spell list — a practice. **387 of them.**
 
 ## Three ranks
 
@@ -240,8 +252,8 @@ You learn a craft at **rank 1** and grow into **2** and **3**.
 **Ranks are additive** — you never lose a lower rank's use. You do not learn to burn down a hall and
 thereby forget how to light a candle.
 
-Each rank says how it grows you** — it may **ADD** something new you can do, **DEEPEN** what you already
-did, or **EXTEND its reach: further, longer, wider, more of them at once.
+**Each rank says how it grows you** — it may **ADD** something new you can do, **DEEPEN** what you already
+did, or **EXTEND** its reach: further, longer, wider, more of them at once.
 
 ## What it costs
 
@@ -286,9 +298,9 @@ radiance and judgement and impact. The word people use for an effect is the mix.
 
 | family | what it is |
 |---|---|
-| **PHYSICS | the fabric of the world — matter, force, space, time, and the two kinds of light |
+| **PHYSICS** | the fabric of the world — matter, force, space, time, and the two kinds of light |
 | ELEMENTAL | the energies moving through it — heat, cold, lightning, corrosion |
-| VITAL** | life ended, grown, or moved |
+| **VITAL** | life ended, grown, or moved |
 | **INTRINSIC** | **harm that requires a WILL to make it.** A rockfall cannot do this |
 
 Heat and cold are siblings, not opposites. A ward against fire is not a ward against ice, and it
@@ -301,8 +313,8 @@ lightning. A cold ward stops only cold — and is cheaper and sharper for it. Wa
 one:
 
 - **RESIST** — you are harder to land on. It moves the roll.
-- **SOAK — it lands and takes less off you. It moves the damage.
-- IMMUNITY** — that kind does not touch you.
+- **SOAK** — it lands and takes less off you. It moves the damage.
+- **IMMUNITY** — that kind does not touch you.
 
 **Partial warding is the point. A shield answers the physical half of a psionic strike and the mind
 half goes straight through.** The interesting thing about a ward is the list of what it does NOT stop. And a blow whose every part is answered lands nothing. Armour can fully answer. Immunity means
@@ -349,17 +361,17 @@ thread in them to cut.
 
 Some crafts do not wound you. They STOP you — stagger you, cost you your action, put you out.
 
-A failed resist degrades; It does not negate.** You do not shrug it off. **You take the lesser
-version — the thing that would have knocked you out costs you your turn instead.
+**A failed resist degrades; It does not negate.** You do not shrug it off. **You take the lesser
+version** — the thing that would have knocked you out costs you your turn instead.
 
 ---
 
 # PART VI · The people with you
 
-Nine companions.** They are people, not equipment.**
+**Nine companions.** They are people, not equipment.
 
-****Everything participates. Being able to swing is not the same as taking part. Four of the nine do not
-fight and all nine contribute — healing is acting, distracting is acting, knowing something is acting.
+**Everything participates.** Being able to swing is not the same as taking part. Four of the nine do not
+fight and **all nine contribute** — healing is acting, distracting is acting, knowing something is acting.
 
 And losing one costs something specific. Not "you are down a body" — each of them, when they go
 down, takes a named thing out of the world with them.
@@ -369,11 +381,11 @@ down, takes a named thing out of the world with them.
 You can only pay attention to so many people. The ones you bring FORWARD act blow by blow. The rest are
 FOLDED — still in the fight, still contributing, just not narrated one swing at a time.
 
-A folded companion is not safe.** They add to your blows when you are winning and **they take losses
-when you are not.** Including the ones who cannot fight — being unable to swing is not being
-protected, and the reverse would make non-combatants the smart thing to hide behind.**
+**A folded companion is not safe.** They add to your blows when you are winning and **they take losses
+when you are not. Including the ones who cannot fight — being unable to swing is not being
+protected**, and the reverse would make non-combatants the smart thing to hide behind.
 
-****Parting. The ✕ beside a name in your company parts you on the day you press it; they move to your former company, and you can
+**Parting.** The ✕ beside a name in your company parts you on the day you press it; they move to your former company, and you can
 ask them again from their record.
 
 ## Playing with other people
@@ -417,8 +429,8 @@ Some crafts are WORKS, not workings. They take days. You come back to them.
 **A project finishes on a threshold, never on a date.** A date can only be waited out. **A threshold can
 be:**
 
-- **INTERRUPTED — something stops the work. What you banked is kept.
-- RESUMED** — you take it up again.
+- **INTERRUPTED** — something stops the work. What you banked is kept.
+- **RESUMED** — you take it up again.
 - **SABOTAGED** — someone sets you back. **A setback, never a deletion.**
 - INHERITED — the work passes to someone else and continues in their hands.
 
@@ -433,13 +445,13 @@ produce, they cost, and they can be taken. What a hold gives you depends on what
 temple draws pilgrims. A wall and a watch make it hard to rob. A bare post with nothing on it yields
 nothing — and a post is the cheapest place to build, because a post costs nothing to keep.
 
-A hold needs someone to keep it.** Left unkept it **slips**, and it can never rise above *holding* —
-nobody is there to make it thrive. Kept and worked, it climbs. And how far it can fall depends on your standing. Early on, an unkept hold slides all the way to
-failing. **Once your name carries enough weight, it stops at *holding* and goes no further — the place
+**A hold needs someone to keep it.** Left unkept it **slips**, and it can never rise above *holding* —
+nobody is there to make it thrive. **Kept and worked, it climbs. And how far it can fall depends on your standing.** Early on, an unkept hold slides all the way to
+failing. **Once your name carries enough weight, it stops at *holding* and goes no further** — the place
 keeps standing because of who is known to hold it, even when nobody is there.
 
-And your store is the first thing you own that is worth stealing and cannot run away.** A raid that
-goes unnoticed takes what it came for. **A raid that is SEEN is a fight — and if you win, they take
+**And your store is the first thing you own that is worth stealing and cannot run away.** A raid that
+goes unnoticed takes what it came for. **A raid that is SEEN is a fight** — and if you win, they take
 nothing and what they carried is yours.
 
 Small claims are different. A room, a shop, a shrine you were given on the road.
@@ -455,9 +467,9 @@ can go and take them back.
 
 **Death is a ladder, not a switch.**
 
-**| how far gone | what it means | who can still reach |
+| how far gone | what it means | who can still reach |
 |---|---|---|
-| the Threshold** | dead about a day | a rank-1 working |
+| **the Threshold** | dead about a day | a rank-1 working |
 | **the Near Dark** | about a month | rank 2 |
 | **the Deep Dark** | months; The road is nearly closed | rank 3 |
 | **SEALED** | **nothing, at any rank** | — |
@@ -512,9 +524,9 @@ bank, a fen to the south the road has to go round. Ordinary on purpose.
 
 | | |
 |---|---|
-| **Echo River Crossing | the old stone-and-cable bridge where the Echo narrows. Everyone crosses here**, which is why everyone meets here |
+| **Echo River Crossing** | the old stone-and-cable bridge where the Echo narrows. **Everyone crosses here**, which is why everyone meets here |
 | **Waystone** | bridge-builders and road-walkers. A bridge needs a road, and a road needs somebody who will keep it |
-| **Greywater | a town on stilts over the southern marsh. Dead flat, and the water is the only direction that matters** |
+| **Greywater** | a town on stilts over the southern marsh. Dead flat, and **the water is the only direction that matters** |
 | **Archive Hollow** | a collapsed limestone sink, **opened by spring floods.** Something was under there and now it is not |
 | **Greypool** | still grey water and wide windows. **The water is what the dying look at** |
 | **Thinwater** | *"the water runs thin here, and so does everything else"* |
@@ -534,12 +546,12 @@ the Deepwood and the water is somebody else's problem, and stays that way.
 |---|---|---|
 | The Second River | high | contamination spreading from the Echo outward — well-water, then gardens, then the cities' lower districts |
 | The Patient Buyer | medium | someone buying pass-debts cheaply and patiently, assembling the free crossroads by arithmetic instead of force |
-| **The Long Reach | medium | two aligned cities extending quiet control over unaligned places — safety in exchange for autonomy** |
+| **The Long Reach** | medium | two aligned cities extending quiet control over unaligned places — **safety in exchange for autonomy** |
 | The Question of Knowledge | medium | the Lost Archive, and the pressure to seize, burn or open it building from every side |
 | What Sleeps Under | slow-building | the Precursor lattice stirring beneath the valley |
 | The Failing Accord | slow-building | the Green Accord failing as the Old Stag dies |
 
-ARCS RESOLVE.** Not "advance" — **finish. One way or another, and the result is permanent: a valley
+**ARCS RESOLVE.** Not "advance" — **finish.** One way or another, and the result is permanent: a valley
 where the Second River was answered is a different valley from one where it was not, and neither goes back.
 
 And closed arcs leave wakes. What a resolution changes becomes the ground the next arc rises from.
@@ -548,8 +560,8 @@ list a season in.
 
 ## What you should expect to know
 
-About as much as anyone standing where you are.** **A Millbrook farmer knows the river is not
-behaving. A Deepwood walker knows the Moot has been arguing for a very long time and that the argument has
+**About as much as anyone standing where you are. A Millbrook farmer knows the river is not
+behaving.** A Deepwood walker knows the Moot has been arguing for a very long time and that the argument has
 started to have a winner.
 
 You are not owed the shape of it. Which arc you meet, whether you engage, and whether it resolves for
@@ -561,10 +573,10 @@ Ten accords hold the valley together and they are things you deal with, not fact
 
 - **The Water Authority** decides who gets the river. Since the shoreline moved, that decision is
  worth more than it was, and everyone knows it.
-- **The Masons' road-and-bridge accord keeps the crossings open. They are the reason you can get**
-** anywhere, and they are owed by everyone.**
-**- The burying trades at Greyhearth** handle every road's dead. Nobody finds it grim. Everyone there
- has handled it. An accord is a standing arrangement, not a membership. You do not sign up. You come to it with
+- **The Masons' road-and-bridge accord** keeps the crossings open. They are the reason you can get
+ anywhere, and they are owed by everyone.
+- **The burying trades at Greyhearth** handle every road's dead. **Nobody finds it grim. Everyone there
+ has handled it. An accord is a standing arrangement, not a membership.** You do not sign up. You come to it with
 something it wants, or you come to it needing something, and either way it remembers which.
 
 ---
@@ -578,15 +590,15 @@ one goes down, you lose the specific thing they were doing, not a percentage.
 
 | | what it is | what it costs when it goes down |
 |---|---|---|
-| Aevi** | a curious swarm of nanite-motes | **the perimeter goes dark — no warning breath before danger. It is scattered, not killed; the motes drift back over hours, dimmer, and wary of that ground |
+| **Aevi** | a curious swarm of nanite-motes | **the perimeter goes dark** — no warning breath before danger. It is scattered, not killed; the motes drift back over hours, dimmer, and wary of that ground |
 | Bristle | a scarred marsh-hound with more sense than most people | the pack-read is gone — no plain answer on whether a danger is people-shaped or place-shaped. And the party fights the rest of it angry |
-| **Coil | a Precursor maintenance-thing that has adopted you | Precursor mechanisms stop answering, and anything Coil was quietly keeping working starts failing** |
-| **Ember | a Glade-touched fox-thing that chose to walk out of the Glade | you walk onto Precursor-active ground blind. It goes back to the Glade to heal, and whether it returns is a real question** |
-| **Hush | a thing of the deep dark that finds you interesting | the kept dark lifts and you are abruptly present**, mid-scene, at the worst moment |
+| **Coil** | a Precursor maintenance-thing that has adopted you | Precursor mechanisms stop answering, and **anything Coil was quietly keeping working starts failing** |
+| **Ember** | a Glade-touched fox-thing that chose to walk out of the Glade | you walk onto Precursor-active ground blind. **It goes back to the Glade to heal, and whether it returns is a real question** |
+| **Hush** | a thing of the deep dark that finds you interesting | the kept dark lifts and **you are abruptly present**, mid-scene, at the worst moment |
 | Marrow | a carrion bird that attends endings, including yours | nothing is attended — in a fight where people are dying, you lose the only thing that knows the schedule |
 | Quill | a disgraced Heights scholar chasing a question the colleges closed | no surfaced fragment, no unexpected approach. Going down confirms something they already suspect about themselves |
-| **Sprig | a Rootkin cutting slowly becoming someone | the rooting stops and what it had rooted is at risk** — a wound it was closing right may close wrong |
-| **Tal | a road-met apprentice who would not be shaken off | a second pair of hands becomes one. They went down doing your work, beside you** |
+| **Sprig** | a Rootkin cutting slowly becoming someone | the rooting stops and **what it had rooted is at risk** — a wound it was closing right may close wrong |
+| **Tal** | a road-met apprentice who would not be shaken off | a second pair of hands becomes one. **They went down doing your work, beside you** |
 
 **Four of the nine cannot swing** — Aevi, Coil, Marrow and Sprig. **They are still in the fight**, because
 healing is acting and watching is acting, **and they can still be hurt.** Being unable to fight is not
@@ -660,7 +672,7 @@ craft is that claim applied until it works.
 |---|---|
 | The God-Named — `Service` | heavily augmented humans who never wanted the Transition. They serve, and the question of whom is the whole of them |
 | The Bargainers — `Terms` | the god-named who went DOWN instead of up. Augmented the same way and answering to something else |
-| Valley folk** | **no tradition at all — most people. The crafts in this guide are what a few can do, not what everyone does |
+| **Valley folk** | **no tradition at all** — most people. The crafts in this guide are what a few can do, not what everyone does |
 
 ## What this means at a table
 

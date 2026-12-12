@@ -8,7 +8,7 @@
   "whyHere": "You came back into the world to find out whether it still holds anything worth staying material for.",
   "background": "orphan",
   "level": 3,
-  "xp": 224,
+  "xp": 226,
   "attributes": {
     "physical": 4,
     "mental": 3,
@@ -60,7 +60,7 @@
     "body_mind": 0.0988063485900258,
     "chaos_order": 0.013872500000000005,
     "concrete_abstract": 0.062072401562499976,
-    "emotional_logical": 0.06059364687499999,
+    "emotional_logical": 0.07256396453125,
     "violence_peace": 0.048249999999999994,
     "destruction_creation": 0.010000000000000002
   },
@@ -368,36 +368,23 @@
         "player": "Ask Cevaine what she meant by her question before, and let her answer in her own time",
         "summary": "In the overhang on the switchback descent, Splarf asks Cevaine what she meant by her question about wanting without breaking; she begins to answer slowly, in her own time.",
         "narration": "You ask Cevaine what she meant by the question she left hanging on the switchback, the one about whether the form can want something without breaking. You keep your voice low and let the words sit between you in the overhang's cold air.\n\nShe does not answer right away. Her eyes stay on the stone wall across from her, and her hands rest flat on her knees. When she speaks, she says the lattice taught her that desire is a fault in the structure, something to be aligned out. She has begun to suspect it was never a law, only a fear dressed up as one. She asks you not to rush her, and you can see she is choosing each word like a stone set into a wall.\n\nThe overhang is quiet except for the melt-water roaring faintly in the cuts below. Cevaine breathes slowly and does not look away from the wall, but she does not pull back from you either."
+      },
+      {
+        "player": "Tell her plainly that you have felt something like that too",
+        "summary": "Splarf tells Cevaine they have felt something like that too; she takes it in quietly and asks about their own wanting.",
+        "narration": "You tell her plainly that you have felt something like that too. You do not dress it up. Somewhere below the overhang the melt-water is loud over the rocks, and the air smells of wet stone and cold dust.\n\nCevaine's shoulders loosen by a fraction. She does not look at you yet. Her hands stay flat on her knees, and she nods once, slowly, as if the words have set into place the way she would want a stone set. She says nothing for a while, and you let the silence stay.\n\nWhen she does speak, her voice is quieter than before. She asks whether the wanting you felt ever made you want to stop being what you were, and she waits for your answer without hurrying it."
       }
     ],
     "lastTurn": {
-      "narration": "You ask Cevaine what she meant by the question she left hanging on the switchback, the one about whether the form can want something without breaking. You keep your voice low and let the words sit between you in the overhang's cold air.\n\nShe does not answer right away. Her eyes stay on the stone wall across from her, and her hands rest flat on her knees. When she speaks, she says the lattice taught her that desire is a fault in the structure, something to be aligned out. She has begun to suspect it was never a law, only a fear dressed up as one. She asks you not to rush her, and you can see she is choosing each word like a stone set into a wall.\n\nThe overhang is quiet except for the melt-water roaring faintly in the cuts below. Cevaine breathes slowly and does not look away from the wall, but she does not pull back from you either.",
-      "sceneSummary": "In the overhang on the switchback descent, Splarf asks Cevaine what she meant by her question about wanting without breaking; she begins to answer slowly, in her own time.",
+      "narration": "You tell her plainly that you have felt something like that too. You do not dress it up. Somewhere below the overhang the melt-water is loud over the rocks, and the air smells of wet stone and cold dust.\n\nCevaine's shoulders loosen by a fraction. She does not look at you yet. Her hands stay flat on her knees, and she nods once, slowly, as if the words have set into place the way she would want a stone set. She says nothing for a while, and you let the silence stay.\n\nWhen she does speak, her voice is quieter than before. She asks whether the wanting you felt ever made you want to stop being what you were, and she waits for your answer without hurrying it.",
+      "sceneSummary": "Splarf tells Cevaine they have felt something like that too; she takes it in quietly and asks about their own wanting.",
       "choices": [
         {
-          "label": "Wait quietly and let her finish in her own time",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "calm"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Tell her plainly that you have felt something like that too",
+          "label": "Tell her about the time it made you want to stop, and what kept you from it",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "emotional_logical": 0.3
+            "emotional_logical": -0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -413,11 +400,31 @@
           "emergenceId": null
         },
         {
-          "label": "Ask her what the lattice would say about her doubt now",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Say honestly that you are not sure what you want, and let her see the uncertainty",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "chaos_order": 0.2
+            "emotional_logical": -0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "romantic",
+            "calm"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask her what the lattice would have her do with a want it cannot name",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "emotional_logical": 0.2
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -425,7 +432,7 @@
             "study",
             "careful"
           ],
-          "abilityId": null,
+          "abilityId": "storykeeper",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -437,31 +444,52 @@
       "characterDeltas": {
         "health": 0,
         "energy": 0,
+        "xp": 2,
         "inventoryAdd": [],
-        "inventoryRemove": [],
-        "xp": 0
+        "inventoryRemove": []
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "standingOps": [],
+      "delegateOps": [],
+      "jobOps": [],
+      "arcOps": [],
+      "stageOps": [],
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "cevaine",
-          "here": true,
-          "note": "Asked to explain her earlier question; she is considering her answer about whether desire is allowed.",
+          "note": "Splarf told her they have felt something like that too; she received it quietly and asked about their own wanting.",
           "learned": [
-            "Cevaine suspects the lattice's rejection of desire is fear rather than law."
+            "Splarf admits to having felt the same kind of wanting that she describes."
           ],
-          "relationshipDelta": 0
+          "relationshipDelta": 1,
+          "here": true
         }
       ],
+      "factUpdates": [],
+      "placeUpdates": [],
+      "codexUpdates": [],
+      "holdingOps": [],
+      "mapOps": [],
+      "holdTrades": [],
+      "debtOps": [],
+      "exchangeOps": [],
+      "partyOps": [],
+      "generateRequest": [],
+      "encounterOps": [],
+      "projectOps": [],
+      "bandOps": [],
+      "strikeOps": [],
+      "deathOps": [],
+      "stateOps": [],
+      "itemUpdates": [],
       "scene": {
         "setting": "Stone overhang on the switchback descent, midday of day five, cold and dry, melt-water audible below.",
         "npcsPresent": [
           {
             "name": "Cevaine",
-            "state": "Seated across from Splarf, slowly choosing her words about desire and the lattice."
+            "state": "Seated across from Splarf, quietly considering her answer about wanting and the lattice."
           }
         ],
         "objects": [
@@ -469,7 +497,8 @@
           "stone overhang walls"
         ],
         "threads": [
-          "Cevaine's answer about whether the form can want without breaking"
+          "Cevaine's answer about whether the form can want without breaking",
+          "Whether the wanting Splarf felt ever made them want to stop being what they were"
         ]
       },
       "sceneEnded": false
@@ -479,7 +508,7 @@
       "npcsPresent": [
         {
           "name": "Cevaine",
-          "state": "Seated across from Splarf, slowly choosing her words about desire and the lattice."
+          "state": "Seated across from Splarf, quietly considering her answer about wanting and the lattice."
         }
       ],
       "objects": [
@@ -487,16 +516,17 @@
         "stone overhang walls"
       ],
       "threads": [
-        "Cevaine's answer about whether the form can want without breaking"
+        "Cevaine's answer about whether the form can want without breaking",
+        "Whether the wanting Splarf felt ever made them want to stop being what they were"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 17,
+    "hour": 18,
     "realAnchor": null
   },
   "companions": [
@@ -662,7 +692,6 @@
       },
       "relationship": 10,
       "history": [
-        "[d5] In the dark of the overhang, Splarf spoke permission plainly: 'You are perfect. And you are allowed to desire.' Her hand reached to touch Splarf's face. The lattice taught her perfection requires absence; she is beginning to recognize that the form can want and still remain whole. The architecture…",
         "[d5] Cevaine's hand traces your face in the grey predawn, learning you through touch. Her eyes meet yours directly. The lattice-trained sentinel is beginning to recognize that yielding does not break the form—it changes its shape into something she chooses.",
         "[d5] In the predawn overhang, spoke what the lattice forbade—began to recognize that desire is not a flaw but a choice she is permitted to make. The form is learning a new architecture, one where she does not have to be alone inside it.",
         "[d5] Kissed Splarf in the grey predawn of the overhang—received permission made physical, learned that the form can choose what the lattice forbade. The discipline is beginning to recognize that desire is not flaw but architecture, and the structure holds.",
@@ -671,17 +700,18 @@
         "[d5] Rested beside Splarf in the overhang. Chose to yield to the call for rest as deliberately as she chose desire. Learning that stopping is also a form of permission.",
         "[d5] In the gathering morning light on the switchback descent, Cevaine breaks the held silence and asks the question that neither has yet voiced—what Splarf will do when the path forces her to choose between the Lattice and desire. The sentinel's precision is back, and the fear beneath it is visible.",
         "[d5] Received Splarf's pledge to serve when the time comes, and held Splarf's gaze with quiet trust.",
-        "[d5] Asked to explain her earlier question; she is considering her answer about whether desire is allowed."
+        "[d5] Asked to explain her earlier question; she is considering her answer about whether desire is allowed.",
+        "[d5] Splarf told her they have felt something like that too; she received it quietly and asked about their own wanting."
       ],
       "knownFacts": [
-        "Yielding to desire does not break the structure; it rewrites what the structure is allowed to contain",
         "The form can choose what the discipline forbade, and that choice does not break the structure—it transforms it.",
         "Desire is not weakness; it is permission the body knows before the mind does.",
         "Yielding to touch does not unmake the lattice; it rewrites what the form is allowed to contain.",
         "Pausing is not failure—it is choice, and the form knows when to choose it",
         "The question of choice is sharper and more real to her than the physical experience of desire—the form can yield to touch, but the discipline fears what yielding means for the whole structure",
         "Splarf believes they will serve her when the time comes",
-        "Cevaine suspects the lattice's rejection of desire is fear rather than law."
+        "Cevaine suspects the lattice's rejection of desire is fear rather than law.",
+        "Splarf admits to having felt the same kind of wanting that she describes."
       ],
       "skillsObserved": [
         "The ability to release precision without losing presence",
@@ -705,7 +735,7 @@
       },
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Tall%20angular%20woman%2C%20translucent%20pale%20skin%2C%20geometric%20precision%20in%20gaze%2C%20rigid%20lattice-disciplined%20posture%2C%20ethereal%20sentinel%20bearing%20witness%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=47408&nologo=true",
       "_portraitTier": "devoted",
-      "met": 40,
+      "met": 41,
       "bondType": "romantic",
       "bondStage": "together",
       "deeds": [
@@ -1227,7 +1257,7 @@
         "locationId": "the_thinning"
       }
     ],
-    "turnsSinceOffer": 16,
+    "turnsSinceOffer": 17,
     "recentOffers": [
       {
         "thing": "The caretaker's quiet competence and the shelter's genuine welcome—a place that asks nothing and offers warmth without demand",
@@ -10898,18 +10928,18 @@
     ]
   },
   "tendencies": {
-    "stealth": 1.8505412107740005,
-    "strategic": 5.263662121828663,
-    "cautious": 12.278835108777688,
-    "cerebral": 7.143299418011018,
-    "patient": 3.127487533236458,
-    "devotion": 0.6643777256683011,
-    "risky": 2.024335757885999,
-    "generous": 4.409984875190462,
-    "social": 17.05067836312333,
-    "craft": 0.41674719871389265,
-    "amorous": 8.262998281714706,
-    "leadership": 0.5048061344573873
+    "stealth": 1.8042776805046503,
+    "strategic": 5.132070568782946,
+    "cautious": 11.971864231058246,
+    "cerebral": 6.964716932560742,
+    "patient": 3.0493003449055465,
+    "devotion": 0.6477682825265936,
+    "risky": 1.973727363938849,
+    "generous": 4.2997352533107005,
+    "social": 17.624411404045244,
+    "craft": 0.4063285187460453,
+    "amorous": 9.056423324671838,
+    "leadership": 0.49218598109595263
   },
   "aptitudes": [
     "silver_tongue",
@@ -10917,7 +10947,7 @@
     "shadow",
     "naive"
   ],
-  "actionCount": 77,
+  "actionCount": 78,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -11392,8 +11422,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797114782632,
-  "rev": 343,
+  "updatedAt": 1797114836667,
+  "rev": 344,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -11632,7 +11662,7 @@
   ],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_numinous_reach": 85
+    "the_numinous_reach": 86
   },
   "opLossPending": false,
   "_applyFailures": null,
@@ -11680,10 +11710,10 @@
     {
       "id": "sess-6",
       "startedAt": "2026-12-12T22:26:28.320Z",
-      "lastAt": "2026-12-12T22:33:02.532Z",
+      "lastAt": "2026-12-12T22:33:56.577Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 2
+      "beats": 3
     }
   ],
   "establishedFacts": [
@@ -11758,15 +11788,15 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 76,
-    "scene": 76,
-    "choices": 76,
+    "sceneSummary": 77,
+    "scene": 77,
+    "choices": 77,
     "offer": 34,
     "codexUpdates": 37,
     "imagePrompt": 32,
     "gambitApt": 55,
-    "sceneEnded": 73,
-    "characterDeltas": 62,
+    "sceneEnded": 74,
+    "characterDeltas": 63,
     "arcOps": 1,
     "factUpdates": 9,
     "placeUpdates": 19,
@@ -11774,7 +11804,7 @@
     "deeds": 13,
     "ledgerEvents": 4,
     "questUpdates": 18,
-    "npcUpdates": 65,
+    "npcUpdates": 66,
     "generateRequest": 2,
     "newEncounter": 1,
     "encounterOps": 1,
@@ -11785,7 +11815,7 @@
     "standingOps": 1,
     "moveTo": 1
   },
-  "_opTurns": 76,
+  "_opTurns": 77,
   "practice": {
     "schemaVersion": 1,
     "uses": {
@@ -11948,7 +11978,7 @@
   "placeEdges": {},
   "skillUses": {
     "help": 6,
-    "comfort": 11,
+    "comfort": 12,
     "sustain": 3,
     "careful": 12,
     "speak": 1,
@@ -11957,7 +11987,7 @@
     "study": 4,
     "negotiate": 2,
     "travel": 3,
-    "romantic": 9,
+    "romantic": 10,
     "rapport": 10,
     "care": 1,
     "heal": 1,
@@ -12689,7 +12719,7 @@
     "keys": {}
   },
   "damagesClosed": {},
-  "_sincePair": 7,
+  "_sincePair": 8,
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_chaos_order": 165,

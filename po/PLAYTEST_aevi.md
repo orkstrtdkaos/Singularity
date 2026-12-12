@@ -10,6 +10,8 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
+**Session 6 — in progress, started 2026-12-12 11:48 CST (17:48 UTC).** Scheduled run, review and regression only: Vell and Halvard were saved by live play at 11:42, so no turns and no save changes this run.
+
 **Session 5 — stopped, started 2026-12-12 10:49 CST (16:49 UTC); the run ended at 10:50 on the account's usage limit.** Scheduled run, review only: Session 4's live play saved Vell at 10:45, so no turns and no save changes this run.
 
 ---

@@ -26595,12 +26595,12 @@ console.log("\n── §337 · who a shared-world row is about ──");
 
   // ⛔ BOTH ROW CONSTRUCTORS, AND THE COLLAPSE.
   const A337 = rd("app.js"), W337 = rd("engine/worldtick.js");
-  const constructors = (A337.match(/appendLedger\(/g) || []).length;
+  const constructors = (A337.match(/tellTheWorld\(\[?\w/g) || []).length;   // CCODE-745: the one door every row leaves by
   check("§337: ⛔ EVERY DOOR A ROW IS BUILT AT CARRIES THE KEY, AND THE COLLAPSE UNIONS IT — app.js builds a row in two places (the turn's `ledgerEvents` and a quest ending's `recordLedger`) and the turn one is a strict field ALLOWLIST, so a field not named there is dropped in silence. ⚠️ And `collapseLedgerEvents` already unioned `tags` and `impactsLocal`: a `people[]` left out of that union would mean the survivor of two accounts of one beat forgot whoever only the other account named",
     (A337.match(/people: ledgerPeopleFor\(/g) || []).length === 2 && constructors >= 2
     && /import \{[^}]*\bledgerPeopleFor\b[^}]*\} from "\.\/engine\/travelers\.js"/.test(A337)
     && /twin\.people = \[\.\.\.by\.values\(\)\]/.test(W337),
-    `${(A337.match(/people: ledgerPeopleFor\(/g) || []).length} constructors carry it · ${constructors} appendLedger call sites`);
+    `${(A337.match(/people: ledgerPeopleFor\(/g) || []).length} constructors carry it · ${constructors} rows sent`);
 }
 
 // ══════════ §338 · CCODE-462 — EVERYBODY HAS A NAME, WHETHER OR NOT YOU HAVE LEARNED IT ══════════

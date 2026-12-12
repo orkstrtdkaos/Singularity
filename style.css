@@ -1113,6 +1113,10 @@ img[data-lightbox] { cursor: zoom-in; }
 .tune-ab.sel, .tune-int.sel { border-color: #d4a24a; color: #f0e4d0; background: #33260f; }
 .tune-int.intensity-conserve.sel { border-color: #5aa8a0; }
 .tune-int.intensity-surge.sel { border-color: #d46a4a; }
+.roll-energy { font-size: 11px; color: var(--ink-dim); margin: 2px 0 2px 2px; }
+.choice .spend-tag { color: var(--ink-dim); font-size: 12px; }
+.sync-cause { margin-top: 4px; font-size: 11px; color: var(--ink-dim); }
+.sync-cause code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .tune-warn { font-size: 11px; color: #d46a4a; margin: 2px 0 6px; }
 .tune-commit { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #d4a24a; background: #33260f; color: #f0e4d0; cursor: pointer; font-size: 13px; text-transform: capitalize; }
 .tune-commit:hover { background: #4a3612; }

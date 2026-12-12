@@ -83,6 +83,16 @@ export function refusalOf(authoredIntensity, rank = 1) {
   return { refused: num(rank, 1) >= from, fromRank: from, marker: `REFUSED at r${from}` };
 }
 
+/** ⛔ CCODE-746 — WHAT HOLDING THIS CRAFT BACK, OR GIVING IT EVERYTHING, MEANS, IN ITS AUTHOR'S WORDS. ⚑ All 432 crafts carry `intensity` at their
+ *  root and NOTHING READ ONE: `mechanicFor` looks under `mechanic`, where none is written. So a craft whose author says "it cannot be half-sung"
+ *  was half-sung at a discount, and every surge was narrated from one generic line. `{ refused, says }`; `says` is null when nothing is authored. */
+export function intensitySays(ability, key, rank = 1) {
+  const own = ability?.intensity?.[key] ?? ability?.mechanic?.intensity?.[key];
+  const says = typeof own === "string" ? own : own?.note || null;
+  return { refused: refusalOf(own, rank).refused, says };
+}
+export const refusedIntensities = (ability, rank = 1) => ["conserve", "surge"].filter(k => intensitySays(ability, k, rank).refused);
+
 /** THE RESOLVED MECHANIC for one craft using one of its verbs, at a tier / rank / intensity.
  *
  *  Returns `{ verb, shape, operative, authored, fields, special }` where `fields` carries only the

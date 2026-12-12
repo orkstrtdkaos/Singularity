@@ -1,7 +1,7 @@
 // intensity.js — SNG-015 Part A. An ability use resolves at one of three intensities:
 // Conserve / Standard / Surge. Energy scales, effect scales, and Surge alone carries a
-// backlash risk paid by the ability's Tier. AUTO picks the minimum intensity the task
-// needs (via the comfort read) and NEVER auto-surges — surge is always deliberate.
+// backlash risk. `spendFor` says which one an action is spent at, for the roll, the
+// preview on the button and the tune panel alike.
 //
 // Pure functions (rng injectable). Intensity scales the ROLL/effect and energy only —
 // it never bypasses attribute gates or levelReq (those are enforced at learn/rank time;
@@ -30,14 +30,20 @@ export function effectMod(intensity, rules = {}) {
   return intensityStep(rules, intensity).effectMod ?? 0;
 }
 
-/** AUTO: the minimum intensity that still clears the task comfortably, via the standard-
- *  intensity success chance. Easy/comfortable → conserve; otherwise → standard. NEVER surge. */
-export function autoIntensity(standardChance, rules = {}) {
-  const floor = rules.autoConserveFloor ?? 70;
-  const conserveMod = effectMod("conserve", rules); // negative
-  // conserve is auto-picked only if it STILL clears comfortably at its reduced effect
-  if ((standardChance + conserveMod) >= floor) return "conserve";
-  return "standard";
+/** ⛔ CCODE-746 (ERIK, 2026-12-12, through Aevi's F27) — HOW HARD A CRAFT IS SPENT WHEN THE PLAYER HAS NOT SAID: THE GM READS IT FROM WHAT IS
+ *  AT STAKE. It replaces `autoIntensity`, which asked only "would a conserved roll still clear 70?" — so a character good at their craft was
+ *  conserved at every turning point they had. ⚑ MEASURED: forty untuned turns by Vell and Klee, forty of them conserved, the ending of a
+ *  stay of the dead among them. ⚠️ And the tune panel opened on Standard for the same choice, so there were two answers to one question.
+ *
+ *  ⛑ ONE ANSWER, in this order: what the PLAYER set; what the GM marked the choice with (`spend`); else the craft as written.
+ *  ⛑ SURGE IS STILL NEVER SPRUNG ON ANYONE. It can turn on you, so it is the player's own act: a choice marked surge says so on its button,
+ *  with its price, before it is tapped, and a typed action is read as one only when the player's own words give it everything.
+ *  ⛑ `refused`: what the craft's author says it cannot be (a last light "cannot be half-given"). It is then spent as written. */
+export function spendFor(choice = {}, { refused = [] } = {}) {
+  for (const [key, by] of [[choice?.intensity, "you"], [choice?.spend, choice?.spendBy || "stakes"]]) {
+    if (INTENSITIES.includes(key)) return refused.includes(key) ? { key: "standard", by: "craft" } : { key, by };
+  }
+  return { key: "standard", by: "craft" };
 }
 
 // ⛔ `tierNum` WENT WITH THE FUNCTIONS THAT USED IT. R18 merged surge backlash into
@@ -86,7 +92,10 @@ export function intensityOptions(baseCost, rules = {}) {
       energy: scaledEnergy(baseCost, key, rules),
       effectMod: step.effectMod ?? 0,
       backlashChance: step.backlashChance ?? 0,
-      warn: key === "surge" ? "backlash risk" : null
+      warn: key === "surge" ? "if it slips, it can turn on you" : null,
+      says: key === "conserve" ? `held back: cheaper, and ${Math.abs(step.effectMod ?? 0)} harder to land`
+        : key === "surge" ? `everything you have: ${step.effectMod ?? 0} likelier to land, dearer, and if it slips it can turn on you`
+        : "the craft as written"
     };
   });
 }

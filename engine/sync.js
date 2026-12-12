@@ -407,8 +407,12 @@ export async function pushMergedFile(path, mergeFn, message) {
   }
 }
 
+/** The same deed, told twice: who, the moment to the millisecond, and the words. A row with no moment is never taken for another. */
+export function ledgerRowKey(r) { return r?.at ? `${r.who}|${r.at}|${r.what}` : Symbol("untimed"); }
+
 /** Append events to this month's ledger file. Read-modify-write with retry —
- *  append-only means a retry can never destroy someone else's entry. */
+ *  append-only means a retry can never destroy someone else's entry.
+ *  ⛑ CCODE-745: a row the month already holds is left out, so a send whose answer was lost can simply be sent again. */
 export async function appendLedger(events, characterId) {
   if (!events?.length) return null;
   const month = new Date().toISOString().slice(0, 7);
@@ -419,9 +423,11 @@ export async function appendLedger(events, characterId) {
     const { remote, sha } = await readForMerge(path);
     if (remote != null && !Array.isArray(remote)) throw new Error(`GH_LEDGER_NOT_A_LIST_${path}`);
     const arr = Array.isArray(remote) ? [...remote] : [];
-    arr.push(...events);
+    const held = new Set(arr.map(ledgerRowKey)), fresh = events.filter(e => !held.has(ledgerRowKey(e)));
+    if (!fresh.length) return { already: events.length };
+    arr.push(...fresh);
     try {
-      return await ghPut(path, JSON.stringify(arr, null, 2), `ledger: ${events.length} event(s) from ${characterId}`, sha);
+      return await ghPut(path, JSON.stringify(arr, null, 2), `ledger: ${fresh.length} event(s) from ${characterId}`, sha);
     } catch (err) {
       if (!/409|422/.test(err.message) || attempt === 2) throw err;
     }

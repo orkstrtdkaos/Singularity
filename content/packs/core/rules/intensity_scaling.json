@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "note": "Variable-power ability use (Erik ratified 2026-07-06: three steps; Surge carries backlash; auto-default = minimum intensity the task needs via the sense filter). Conserve/Standard/Surge scale energy and effect. Surge risks backlash (reuse the existing novel-use/backlash system). AUTO never selects Surge — surge is always a deliberate player choice. Selectable via the action intensity dial. Tunable; shape ratified, numbers Aevi's.",
+  "note": "Variable-power ability use (Erik ratified 2026-07-06: three steps; Surge carries backlash; ⛔ the auto-default was replaced 2026-12-12 — see autoRule). Conserve/Standard/Surge scale energy and effect. Surge risks backlash (reuse the existing novel-use/backlash system). Surge is never sprung on a player: a choice that surges says so on its button, with its price. Selectable via the action intensity dial. Tunable; shape ratified, numbers Aevi's.",
   "steps": {
     "conserve": {"energyMult": 0.6, "effectMod": -8,  "backlashChance": 0.0,  "note": "Lower energy, reduced effect — easy tasks or husbanding energy."},
     "standard": {"energyMult": 1.0, "effectMod": 0,   "backlashChance": 0.0,  "note": "The ability as written."},
     "surge":    {"energyMult": 1.6, "effectMod": 10,  "backlashChance": 0.25, "note": "Amplified reach/scope/bonus; backlash risk. Never auto-selected."}
   },
-  "autoRule": "Engine picks the minimum intensity that clears the task difficulty via the sense filter: trivial/easy -> conserve, standard -> standard, hard-but-doable -> standard. NEVER auto-surge. Player may override to any step at the action point.",
+  "autoRule": "CCODE-746 (Erik, 2026-12-12): untuned, the GM picks the spend from what is at STAKE, never from how easy the roll looks, and marks it on the choice (`spend`). The button shows it before it is tapped. With no mark, Standard. Player may override to any step at the action point.",
   "_surgeBacklashByTier_SUPERSEDED": "⛔ SUPERSEDED BY R18/R18b (Erik 2026-09-01). This table scaled a surged slip's harm by TIER while the crit-failure door scaled by RUNG — two tables for one fiction. Backlash is now ONE function (`progression.applyBacklash`): a fraction of the wielder's max pool, keyed on the craft's own rung, scaled by rank, intensity and which kind of failure it was. ⚠️ TIER DROPS OUT ENTIRELY, surge included: `harmRung` already scales per rank, so tier double-counted depth. KEPT AS A RECORD of what the numbers were — nothing reads it.",
   "surgeBacklashByTier": {
     "1": {"health": 3,  "energy": 4},

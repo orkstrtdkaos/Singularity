@@ -36,7 +36,7 @@ import { combinationThresholdMet, ripeAxisTouchCombinations } from "../engine/pr
 import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, familyClass, FUNCTION_FAMILIES, FAMILY_COLOR, FAMILY_GLYPH, FAMILY_SHAPE, shapeOfFamily } from "../engine/functions.js";
 import { arcSeed, fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc } from "../engine/personalArc.js";
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph } from "../engine/entityDetail.js";
-import { INTENSITIES, scaledEnergy, effectMod, autoIntensity, shouldBacklash, intensityOptions } from "../engine/intensity.js";
+import { INTENSITIES, scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "../engine/intensity.js";
 import { validate, missingRequired, defaultFor } from "../engine/genschema.js";
 import { generate, ensureGenerated, resolveExisting, mintId, repairEntity, stubEntity, birthWeightOf, buildGeneratePrompt, generatedRecords, GEN_TYPES, isMinorEntity, enforceFloors, recordAttention, effectiveWeight, recomputeTier, isDormant, isSurfaceable, livingWorldForGM, findGenerated, nominationsFor } from "../engine/generate.js";
 import { applyCodexUpdates as applyCodexUpdatesGen } from "../engine/codex.js";
@@ -1657,12 +1657,11 @@ check("fresh character: no phantom xp or levels", fsum.xpGained === 0 && fresh.l
   check("conserve effectMod is negative", effectMod("conserve", iRules) < 0);
   check("surge effectMod is positive", effectMod("surge", iRules) > 0);
 
-  // AUTO picks the minimum intensity that clears the task, and NEVER surges
-  check("auto picks conserve on an easy task", autoIntensity(95, iRules) === "conserve");
-  check("auto picks standard on a hard-but-doable task", autoIntensity(50, iRules) === "standard");
-  let sawSurge = false;
-  for (let ch = 0; ch <= 100; ch += 5) if (autoIntensity(ch, iRules) === "surge") sawSurge = true;
-  check("auto NEVER selects surge at any difficulty", sawSurge === false);
+  // ⛔ CCODE-746 (Erik, 2026-12-12): the engine no longer guesses from the odds. The player's setting, else the GM's reading of the stakes,
+  // else the craft as written — and the engine on its own still never surges anybody.
+  check("an untuned, unmarked use is spent as written", spendFor({}).key === "standard" && spendFor({ spend: "all of it" }).key === "standard");
+  check("the GM's reading of the stakes stands, and the player's own setting beats it", spendFor({ spend: "conserve" }).key === "conserve" && spendFor({ spend: "surge", intensity: "conserve" }).key === "conserve");
+  check("a craft its author says cannot be held back is not", spendFor({ spend: "conserve" }, { refused: ["conserve"] }).key === "standard");
 
   // surge backlash pays by the ability's Tier (higher tier hurts more)
   const t1 = { levelReq: 1 }, t4 = { levelReq: 4 };

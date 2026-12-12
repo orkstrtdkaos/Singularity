@@ -25,13 +25,16 @@ import { unearnedDepth, generate, ensureGenerated, commitPlace, bornDeps, mintWo
 import { checkBorn, describeBorn, contractedTypes } from "./engine/borncontract.js";
 import { drawAxis, resolvePick, readOfPick, championPick, drawBackgroundAxis, benchBout, benchAxis } from "./engine/coliseum.js"; // SNG-149: the Coliseum blind grid · SNG-669: the bench
 import { critFor } from "./engine/craftmechanics.js"; // CCODE-76: a craft's own critical, in its own words
-import { authoredBlock } from "./engine/craftmechanics.js";                 // CCODE-311: the rank-walking reader a guard block needs
+import { authoredBlock, refusedIntensities, intensitySays } from "./engine/craftmechanics.js";                 // CCODE-311: the rank-walking reader a guard block needs
 import { protectionFromCraft, tickProtections } from "./engine/intercept.js"; // CCODE-311: the writer state.protections never had
 import { receiptLine, roundVerdict, SB_VERB } from "./engine/roundreceipt.js"; // the round receipt, extracted so it can be simulated (it shipped a permanent "it's even" because nothing could test it)   // SNG-250 §4: the born-whole gate + which types it covers
 import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscoveryAbility, braidsAwaitingMoment } from "./engine/braids.js"; // SNG-197 p2: in-play braid mint + the moment; SNG-226: a discovery becomes a usable craft; SNG-592: whose moment a ledger row is
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
-import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, appendLedger, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
+import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
+import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
+import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
+import { syncReasonWords } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
 import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH } from "./engine/feed.js"; // SNG-168 §2: the world feed (post a turn to the family — never canon)
 // ⚠️ `composeImagePrompt` ONLY. I imported `COMPOSED_MAX` beside it and never called it — the
 // importedNeverCalled ratchet caught it on the next run, which is the same "built, shipped, unreachable"
@@ -161,7 +164,7 @@ import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: dom
 import { tierPrice, isCrossClass, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf } from "./engine/party.js";
 import { noteHeard, unheardOf, unheardBeat, partyBondOf } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
-import { INTENSITIES, scaledEnergy, effectMod, autoIntensity, shouldBacklash, intensityOptions } from "./engine/intensity.js";
+import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
 import { locationAffinity, affinityReceipt } from "./engine/affinities.js";
 import { rollTrigger, pickEncounter, buildOffer, rollNarrativeTime, classifyNarrativeKind, canIncapacitate, resolvePacing, beatHours, deriveDangerLevel, eligibleEncountersFor, generatedCreatureEncounters, synthesizeDuelDef, synthesizeChallengeDef, synthesizeStandoffDef, synthesizePuzzleDef, foundLevelCapFor, dangerOf, knowsStoryRule, learnStoryRule } from "./engine/random_encounters.js"; // SNG-225: mint/backfill a real dangerLevel so the encounter pool isn't starved; SNG-231: eligibleEncountersFor = the offerable pool the GM can invite
@@ -909,6 +912,8 @@ let mapShowLinks = false; // ✅ SNG-678: "Connections" — the threads between 
 let _lightboxWired = false; // SNG-053: one-time lightbox click delegation (referenced by boot)
 let tuneOpen = null;             // SNG-015 Part B: index of the choice whose tune panel is open
 let tuneSel = { abilityId: undefined, intensity: "standard" }; // current tune selection
+/** The choice as the panel has it set. One craft picked stands alone; none picked keeps a two-craft choice's pair. */
+const tuned = c => ({ ...c, abilityId: tuneSel.abilityId || null, intensity: tuneSel.intensity, comboAbilities: tuneSel.abilityId ? [] : (c.comboAbilities || []), energyCost: tuneSel.abilityId === c.abilityId ? c.energyCost : null });
 let movesOpen = false;           // SNG-252b §2a: COLLAPSED by default. SNG-252 opened them (Erik's earlier ask); seeing it built he reversed it — ~5 full-width cards ate the screen before he had chosen to look. The collapsed affordance SUMMARISES what is behind it, so nothing is lost by folding it away.
 let _richNextTurn = false;       // SNG-242 §5: armed by the "✦ Rich" toggle — the NEXT turn is told at the flagship tier, then cleared
 let pendingPartyBeats = [];      // shared-scene: other players' new beats awaiting catch-up (non-destructive)
@@ -1130,13 +1135,22 @@ async function flushSync() {
     // ⛔ SNG-553: THE SAVE'S VERDICT AND THE PROFILE'S ARE NOT THE SAME VERDICT. The character can land while the
     // profile (shared by every character on this key) refuses — which is how one failing file came to wear Silas's
     // name on one screen and Usnea's on the next. The save decides `ok`; the profile gets its own sentence.
-    if (ok) { clearSyncNote(); if (r?.profileFailed) showSyncNote(`profile-only:${r.profileFailed}`); }
+    if (ok) { tellTheWorld(); clearSyncNote(); if (r?.profileFailed) showSyncNote(`profile-only:${r.profileFailed}`); }
     else { _syncDirty = true; showSyncNote(r?.profileFailed && r?.reason ? `${r.reason} (and the profile: ${r.profileFailed})` : r?.reason); }
   } catch (err) {
     _syncDirty = true;
     noteLastPush(id, { at: Date.now(), rev, ok: false, reason: err?.message || "the push failed" });
     showSyncNote(err?.message);
   } finally { _syncInFlight = false; }
+}
+
+/** ⛔ CCODE-745 — THE ONE DOOR TO THE WORLD'S LEDGER. The rows are put down on this device first and leave only once they are written, so
+ *  a refused write waits instead of vanishing (F50). Called with nothing, it sends whatever is still waiting: after a save has gone up, and
+ *  whenever play is entered. Never throws, never blocks a turn. */
+async function tellTheWorld(rows = []) {
+  if (_fireTestDry || !character?.id || !syncEnabled()) return { sent: 0, waiting: 0, reason: "sync-off" };
+  if (rows.length) keepWord(character.id, rows);
+  return sendWord(character.id);
 }
 
 function agoWords(at) {
@@ -1162,13 +1176,12 @@ function syncNoteLine(reason) {
   // ⛔ SNG-553: A PROFILE THAT FAILS IS NOT A SAVE THAT FAILS, and saying so in the same words cost a morning of
   // looking at the wrong file. The profile carries the character LIST; losing a write to it loses nothing of play.
   if (String(reason || "").startsWith("profile-only:")) {
-    return `Your save went up. It is the player profile — the character list — that is not: ${String(reason).slice("profile-only:".length)}. Play is safe; nothing of this character is at risk.`;
+    return "Your save went up. Only the list of your characters didn't, and nothing in this character's story is at risk.";
   }
-  const why = reason === "remote-newer"
-    ? "Another device holds a fresher copy, so this one was not sent. Reload to take theirs in — nothing here is lost; this copy is kept as a recovery copy when you do."
-    : `Your save is not going up: ${reason || "the network refused it"}.`;
-  return `${why} ${when}`;
+  return `${syncReasonWords(reason, runningBuild()).say} ${when}`;
 }
+/** ⛑ SNG-552 stands: the cause stays on the screen, one tap down, in the machine's own words. */
+const syncCauseHtml = reason => (reason ? `<details class="sync-cause"><summary>What the game was told</summary><code>${esc(String(reason).slice(0, 400))}</code></details>` : "");
 
 function showSyncNote(reason) {
   const line = syncNoteLine(reason);
@@ -1179,9 +1192,13 @@ function showSyncNote(reason) {
   }
   el.textContent = "";
   const span = document.createElement("span"); span.textContent = line + " ";
-  const btn = document.createElement("button"); btn.className = "opt"; btn.textContent = "Try again now";
-  btn.onclick = () => { btn.disabled = true; btn.textContent = "Sending…"; _syncDirty = true; flushSync().then(() => { btn.disabled = false; btn.textContent = "Try again now"; }); };
+  const btn = document.createElement("button"); btn.className = "opt";
+  const reload = syncReasonWords(reason, runningBuild()).act === "reload" && !String(reason || "").startsWith("profile-only:");
+  btn.textContent = reload ? "Reload now" : "Try again now";
+  btn.onclick = reload ? () => location.replace(`${location.pathname}?v=${Date.now()}`) : () => {   // a fresh address, or the old code comes back from the cache
+    btn.disabled = true; btn.textContent = "Sending…"; _syncDirty = true; flushSync().then(() => { btn.disabled = false; btn.textContent = "Try again now"; }); };
   el.append(span, btn);
+  if (reason && !/^(remote-newer|sync-off)$/.test(reason)) el.insertAdjacentHTML("beforeend", syncCauseHtml(reason));
 }
 function clearSyncNote() { document.getElementById("sync-note")?.remove(); }
 
@@ -4718,7 +4735,11 @@ function renderRoster() {
           if (!info) return `<div class="hint">nothing sent up from this device yet — it goes up as you play</div>`;
           return info.ok
             ? `<div class="hint">last sent up ${esc(agoWords(info.at))}</div>`
-            : `<div class="hint" style="color:var(--warn,#e0b25a)">not going up: ${esc(info.reason || "the network refused it")} · ${info.lastOkAt ? `last good copy ${esc(agoWords(info.lastOkAt))}` : "none has ever gone up from here"}</div>`;
+            : (() => {
+              const w = syncReasonWords(info.reason, runningBuild()), last = info.lastOkAt ? `Last sent up ${esc(agoWords(info.lastOkAt))}.` : "No copy has gone up from here yet.";
+              // F51: the list kept showing a refusal from before the reload that cured it
+              return w.over ? `<div class="hint">${esc(w.say)} ${last}</div>` : `<div class="hint" style="color:var(--warn,#e0b25a)">${esc(w.say)} ${last}${syncCauseHtml(info.reason)}</div>`;
+            })();
         })()}
         </div>
         <div class="roster-actions"><button class="btn" data-play="${esc(c.id)}">Play</button><button class="roster-del-icon" data-del="${esc(c.id)}" title="Delete ${esc(c.name)} from this device" aria-label="Delete ${esc(c.name)}">🗑</button></div>
@@ -7028,8 +7049,10 @@ function showWhatsNew({ all = false } = {}) {
 /** The banner that carries it: what is out, what it costs to wait, and the button. */
 function newBuildBannerHtml() {
   if (!_buildOffer) return "";
-  return `<div class="arrive-banner build-banner">⟳ A newer build is out (<strong>v${esc(_buildOffer)}</strong>). This tab keeps playing, but
-    <strong>nothing it writes will go up</strong> until it reloads. <button class="btn arrive-btn" id="build-reload">Reload now</button>
+  // F44: thirty-eight minutes of one evening sat on one device with this banner up. It now says how long, which is the part that grows.
+  const info = character?.id ? lastPushInfo(character.id) : null, since = info && !info.ok && info.lastOkAt ? ` The last copy went up ${esc(agoWords(info.lastOkAt))}.` : "";
+  return `<div class="arrive-banner build-banner">⟳ A new version of the game is out (<strong>v${esc(_buildOffer)}</strong>). You can keep playing, but
+    <strong>your play stays on this device</strong> until you reload.${since} <button class="btn arrive-btn" id="build-reload">Reload now</button>
     <button class="btn secondary" id="build-later">Not yet</button></div>`;
 }
 
@@ -7056,6 +7079,7 @@ function armBuildWatch() {
 }
 
 async function maybeTick() {
+  tellTheWorld();   // CCODE-745: anything that could not be sent last time goes now
   const currentDay = readClock(character.clock).day;
   settleJobsNow();   // ⛔ CCODE-420: …and on a journey, a rest, or opening the game after the days went by
   runQuestDeadlines();   // ⛔ CCODE-459b: …and a patient nobody treated for a week is not still waiting
@@ -10826,7 +10850,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   // env.ephemera so a registry row can never double-fire them.
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -11669,11 +11693,21 @@ function applyTurn(turn, resolution, playerWords = null) {
   // the World-Authorship Chronicle reads these boundaries for its per-session log.
   try { touchSession(character, { nowISO: new Date().toISOString(), worldDay: absoluteWorldDay() }); } catch { /* session marker is best-effort */ }
 
+  settlePairs(turn, character);   // CCODE-746: a two-craft choice stands only on a turn that was due one, and only with two crafts they hold
   // deltas from the GM (bounded trust: clamp everything)
   _applyPhase = "characterDeltas";
   const d = turn.characterDeltas || {};
   if (d.health) character.health = Math.max(0, Math.min(character.maxHealth, character.health + clampInt(d.health, -20, 15)));
-  if (d.energy) character.energy = Math.max(0, Math.min(character.maxEnergy, character.energy + clampInt(d.energy, -20, 40)));
+  // ⛔ CCODE-746 (Aevi's F20): A CRAFT THAT SAID "2 ENERGY" TOOK SIX. The engine took its two and the GM, never told, took four more for the same act —
+  // on most turns, on two models. It is told now; and a charge on an action already paid for, with no cause of its own named, is not taken.
+  if (d.energy) {
+    const by = clampInt(d.energy, -20, 40), why = typeof d.energyWhy === "string" ? smartClamp(d.energyWhy.trim().replace(/[.]+$/, ""), 60) : "", had = character.energy;
+    if (by < 0 && resolution?.energyTaken != null && !why) console.info(`[turn] the GM charged ${-by} energy again for an action already paid for — not taken`);
+    else {
+      character.energy = Math.max(0, Math.min(character.maxEnergy, had + by));
+      if (by < 0 && resolution && had > character.energy) (resolution.energyDrains ||= []).push({ why: why || "the scene", cost: had - character.energy });
+    }
+  }
   if (d.xp) character.xp += Math.max(0, Math.min(25, d.xp | 0));
   // SNG-246 BUG2: surface GM inventory changes as a mechanical note in the flow — a theft (inventoryRemove) was
   // SILENT, so a legitimate outcome ("the raider took your Waterskin") felt like a broken button. Same italic
@@ -13035,7 +13069,7 @@ function applyTurn(turn, resolution, playerWords = null) {
     // Lenient by construction: unanswered means it never propagates (nothing is imposed by inaction).
     const { pass, hold } = splitLedgerEvents(events);
     if (hold.length) { character._pendingLedger = [...(character._pendingLedger || []), ...hold].slice(-4); saveCharacter(character); }
-    if (pass.length) appendLedger(pass, character.id).catch(err => console.warn("[ledger]", err.message));
+    if (pass.length) tellTheWorld(pass);
     // ⛔ A REFUSED PUSH IS SAID, NOT LOGGED. §117 made the guard refuse a stale copy; the refusal reached only the console,
     // so a player whose tab was out-raced never learned their save did not go up. Once per session, on the play surface,
     // and kept for the next start of play. Off the critical path: applyTurn never waits on the network.
@@ -13156,6 +13190,36 @@ function noveltyOf(choice) {
   if (!choice?.novel) return { novel: false };
   const ids = [choice.abilityId, ...(choice.comboAbilities || [])].filter(Boolean);
   return knownDiscovery(character, ids, choice.noveltyHint || "") ? { novel: false, discoveryBonus: CONTENT.rules.novel?.discoveryBonus ?? 10 } : { novel: true };
+}
+
+/** ⛔ CCODE-746 — WHAT A CHOICE SPENDS: the crafts it uses, how hard, and the energy that takes. ⚑ The roll, the button and the tune panel each
+ *  worked this out alone and gave three answers: the panel opened on Standard, the roll conserved, and the button said nothing. */
+function spendOf(choice = {}) {
+  const cat = fullCatalog(), owned = id => (character?.abilities || []).find(a => a.abilityId === id);
+  const pair = (choice.comboAbilities || []).filter((id, i, a) => owned(id) && a.indexOf(id) === i);
+  const ids = pair.length > 1 ? pair : owned(choice.abilityId) ? [choice.abilityId] : pair;
+  const crafts = ids.map(id => ({ id, name: cat[id]?.name || id, level: owned(id).level || 1, cost: (ids.length === 1 && Number.isFinite(choice.energyCost) && choice.energyCost > 0) ? choice.energyCost : effectiveEnergyCost(cat[id], character, CONTENT.rules) }));
+  if (!crafts.length) return { crafts, key: "standard", by: "craft", energy: CONTENT.rules.energy?.defaultActionCost ?? 5, mod: 0, level: 0 };
+  const refused = crafts.flatMap(c => refusedIntensities(cat[c.id], c.level)), base = crafts.reduce((n, c) => n + c.cost, 0);
+  let { key, by } = spendFor(choice, { refused });
+  // a character too tired for it as written still has the held-back version, unless they set it themselves
+  if (by !== "you" && key !== "conserve" && !refused.includes("conserve") && scaledEnergy(base, key, CONTENT.intensity) > character.energy && scaledEnergy(base, "conserve", CONTENT.intensity) <= character.energy) { key = "conserve"; by = "tired"; }
+  return { crafts, key, by, base, energy: scaledEnergy(base, key, CONTENT.intensity), mod: effectMod(key, CONTENT.intensity), level: Math.min(...crafts.map(c => c.level)) };
+}
+
+/** ⛔ CCODE-746 (Aevi's F20, P24) — WHERE THE ENERGY WENT, by part: each craft, how hard, the world's own pull on it, and anything the scene took. */
+function energyLineHtml(r) {
+  if (r?.energyTaken == null) return "";
+  const drains = r.energyDrains || [], total = r.energyTaken + drains.reduce((n, d) => n + d.cost, 0);
+  if (!total) return "";
+  const how = !r.crafts?.length ? `an action without a craft ${r.energyTaken}`
+    : `${r.crafts.map(c => (r.crafts.length > 1 ? `${esc(c.name)} ${c.cost}` : esc(c.name))).join(" + ")}, <span class="intensity-${esc(r.intensity)}">${esc(r.intensity)}</span>${({ you: " (you set it)", stakes: " (for what was at stake)", tired: " (all you had left to give)", words: r.intensity === "standard" ? "" : " (as you put it)" })[r.intensityBy] || ""} ${r.energyTaken}${r.energyArc ? ` (${esc(r.energyArc)})` : ""}`;
+  return `<div class="roll-energy">Energy −${total}: ${[how, ...drains.map(d => `${esc(d.why)} ${d.cost}`)].join(" · ")}</div>`;
+}
+/** …and what a new use of a craft paid for being new (P24): both are on the dice already, and neither was ever said. */
+function noveltyLineHtml(r) {
+  const n = CONTENT.rules?.novel;
+  return r?.action?.novel && !r.usedDiscovery && n ? `<div class="roll-energy">Something you haven't done before: ${n.difficultySurcharge} harder to land, and a critical failure ${n.critFailWiden} likelier.</div>` : "";
 }
 
 function choiceRoll(c = {}) {
@@ -13331,33 +13395,12 @@ async function onChoice(choice) {
 
   // ability gating + energy (combos draw from every ability involved; practiced
   // power costs less — effectiveEnergyCost scales with level and rank)
-  let abilityLevel = 0, energyCost = choice.energyCost;
-  if (choice.abilityId) {
-    const owned = character.abilities.find(a => a.abilityId === choice.abilityId);
-    if (!owned) { choice.abilityId = null; }
-    else {
-      abilityLevel = owned.level;
-      energyCost = energyCost ?? effectiveEnergyCost(fullCatalog()[choice.abilityId], character, CONTENT.rules);
-    }
-  }
-  if ((choice.comboAbilities || []).length > 1) {
-    energyCost = choice.comboAbilities.reduce((sum, id) => sum + effectiveEnergyCost(fullCatalog()[id], character, CONTENT.rules), 0);
-    abilityLevel = Math.min(...choice.comboAbilities.map(id => character.abilities.find(a => a.abilityId === id)?.level ?? 1));
-  }
-  // SNG-015 variable power: only ability/combo uses scale. Player may set choice.intensity
-  // via the tune dial; otherwise AUTO picks the minimum intensity the task needs (never surge).
-  const usesAbility = !!(choice.abilityId || (choice.comboAbilities || []).length);
-  let intensity = "standard";
+  if (choice.abilityId && !character.abilities.some(a => a.abilityId === choice.abilityId)) choice.abilityId = null;
+  // ⛔ CCODE-746: what it uses, how hard and for how much — the same answer the button gave before it was tapped
+  const spend = spendOf(choice);
+  const usesAbility = spend.crafts.length > 0, intensity = spend.key, abilityLevel = spend.level;
+  let energyCost = usesAbility ? spend.energy : choice.energyCost;
   if (usesAbility) {
-    intensity = INTENSITIES.includes(choice.intensity) ? choice.intensity : null;
-    if (!intensity) {
-      // ⛔ CCODE-415: and the novelty the roll pays — auto-intensity read a novel choice 15 points easier than the dice would
-      const pAction = { label: choice.label, ...choiceRoll(choice), ...noveltyOf(choice), axes: choice.axes || {}, difficulty: choice.difficulty || 0, tags: choice.intentTags || [], abilityLevel };
-      const pe = equipmentBonus(character, pAction.tags, CONTENT.rules).bonus + companionBonus(activeCompanions(character, CONTENT.companions), pAction.tags, CONTENT.rules, character).bonus + affinityFor(pAction, location).bonus;
-      const stdChance = successChance({ character, action: pAction, location, rules: CONTENT.rules, aptitudeMods: mods, equipmentBonus: pe, substratePenalty: substratePenaltyFor(choice, location) }); // SNG-116: AUTO-intensity must see the real (substrate-inclusive) chance
-      intensity = autoIntensity(stdChance, CONTENT.intensity);
-    }
-    if (energyCost != null) energyCost = scaledEnergy(energyCost, intensity, CONTENT.intensity);
     // SNG-273 — THE WORLD IS ON THE BILL. Erik: "a player should never have to visit a tab to learn why
     // something got harder", so the arc's name rides the cost at the moment it is paid. `crossDomain` is the
     // flag the poles-pull effect keys on — the world pulling apart makes BORROWING from another people
@@ -13609,7 +13652,9 @@ async function onChoice(choice) {
   // silently do nothing. Both lists are kept: equipHelpers stays for the bond-growth check above.
   if (equip.bonus + comp.bonus > 0) { resolution.equipHelpers = [...equip.helpers, ...comp.helpers]; resolution.itemHelpers = [...equip.helpers]; }
   if (aff.bonus !== 0) resolution.locationAffinity = affinityReceipt(aff);
-  if (usesAbility) { resolution.intensity = intensity; resolution.energySpent = energyCost; }
+  if (usesAbility) { resolution.intensity = intensity; resolution.intensityBy = spend.by; resolution.energySpent = energyCost; }
+  if (usesAbility && intensity !== "standard") resolution.intensitySays = spend.crafts.map(c => ({ name: c.name, says: intensitySays(fullCatalog()[c.id], intensity, c.level).says })).filter(x => x.says);
+  resolution.crafts = spend.crafts.map(c => ({ id: c.id, name: c.name, cost: c.cost }));   // the narrator and the roll line both name them
   // SNG-090: surface the substrate when it bit (starved/crowded) — a receipt line + a note the GM
   // narrates so the fiction matches ("the lattice is thin here; your craft runs at a fraction").
   if (substrate && substrate.side !== "full" && substrate.side !== "neutral") {
@@ -13668,7 +13713,10 @@ async function onChoice(choice) {
     const heldAb = fullCatalog()[choice.abilityId] || fullCatalog()[(choice.comboAbilities || [])[0]];
     if (heldAb?.conserveSuppresses) resolution.conserveNote = smartClamp(String(heldAb.conserveSuppresses), 300);
   }
-  character.energy = applyEnergyCost(character, (choice.abilityId || (choice.comboAbilities || []).length > 1) ? energyCost : undefined, CONTENT.rules);
+  { const before = Number(character.energy) || 0;
+    character.energy = applyEnergyCost(character, usesAbility ? energyCost : undefined, CONTENT.rules);
+    resolution.energyTaken = before - character.energy;
+    if (usesAbility && pendingArcCostNote?.text) resolution.energyArc = pendingArcCostNote.text; }
   // SNG-010: practice ledger — the single counting site
   {
     const usedIds = [choice.abilityId, ...(choice.comboAbilities || [])].filter(Boolean);
@@ -13854,7 +13902,7 @@ async function onFreeform(text) {
   await onChoice({
     label: intent.label || text, attribute: intent.attribute, subAttribute: intent.subAttribute,
     axes: intent.axes, difficulty: intent.difficulty, intentTags: intent.intentTags,
-    abilityId: intent.abilityId, energyCost: null,
+    abilityId: intent.abilityId, energyCost: null, spend: intent.spend || null, spendBy: "words",
     novel: !!intent.novelUse || (intent.comboAbilities || []).length > 1,
     comboAbilities: (intent.comboAbilities || []).filter(id => character.abilities.some(a => a.abilityId === id)),
     noveltyHint: intent.noveltyHint || "",
@@ -14312,11 +14360,17 @@ async function answerIntent(optionId) {
 async function answerLedger(send) {
   const held = character._pendingLedger || [];
   if (!held.length) return;
-  const ev = held[0];
-  character._pendingLedger = held.slice(1);
-  saveCharacter(character);
-  if (send) appendLedger([ev], character.id).catch(err => console.warn("[ledger]", err.message));
-  renderPlay(character.activeScene?.lastTurn || null, { aside: send ? "Word of it travels — the world will hear." : "It stays local — a story this valley keeps." });
+  const who = character, ev = held[0], turnThen = character.activeScene?.lastTurn || null;
+  const settle = () => { who._pendingLedger = (who._pendingLedger || []).filter(e => e !== ev); saveCharacter(who); };
+  if (!send) { settle(); renderPlay(turnThen, { aside: "It stays local — a story this valley keeps." }); return; }
+  if (!syncEnabled()) { renderPlay(turnThen, { aside: "This device isn't connected to the shared world, so there is nowhere to send it yet. The question is kept." }); return; }
+  // ⛔ F50: IT IS PUT DOWN BEFORE IT IS TAKEN OFF THE SAVE, and the line on the screen waits for the answer instead of assuming it
+  for (const b of document.querySelectorAll("#ledger-send, #ledger-hold")) { b.disabled = true; if (b.id === "ledger-send") b.textContent = "Sending…"; }
+  const going = tellTheWorld([ev]);
+  settle();
+  const r = await raceTimeout(going, 9000, "GH_TIMEOUT").catch(e => ({ waiting: 1, reason: e.message }));
+  if (character !== who || busy || (who.activeScene?.lastTurn || null) !== turnThen) return;   // they have played on; the word keeps itself
+  renderPlay(turnThen, { aside: r.waiting ? `Word of it is kept here, not yet sent. ${syncReasonWords(r.reason, runningBuild()).say}` : "Word of it travels — the world will hear." });
 }
 
 /** CCODE-03: close the current scene on the player's say-so. The GM writes the closing beat and
@@ -23555,7 +23609,7 @@ function questResolveCtx() {
         // the kind of row another player's GM will be handed, and exactly the kind that names people.
         people: ledgerPeopleFor({ what: String(ev?.what || ""), registry: character.npcRegistry || {},
           presentNames: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean) }) };
-      if (row.what) appendLedger([row], character.id).catch(err => console.warn("[ledger]", err?.message));
+      if (row.what) tellTheWorld([row]);
     },
   };
 }
@@ -28818,7 +28872,6 @@ function renderPlay(turn, opts = {}) {
           : esc(h)).join(", ")}`
         : "";
       const locBits = r.locationAffinity?.length ? `<div class="roll-affinity">${r.locationAffinity.map(esc).join(" · ")} ${infoDot("roll.spectral_fit")}</div>` : "";
-      const intBit = r.intensity && r.intensity !== "standard" ? ` · <span class="intensity-${esc(r.intensity)}">${esc(r.intensity)}</span>${r.energySpent != null ? ` (${r.energySpent} energy)` : ""}` : "";
       const blBit = r.surgeBacklash ? `<div class="roll-backlash">⚡ surge backlash: ${r.backlash.health} health, ${r.backlash.energy} energy</div>` : "";
       // SNG-090: the substrate receipt — the lattice thin (starved) or crowding (interference) here.
       // BATCH-13 invariant 5: name the CARRIED cause. The ground reading differently because of what
@@ -28832,7 +28885,7 @@ function renderPlay(turn, opts = {}) {
       const rollHelp = r.action?.novel ? infoDot("roll.novel") : (r.usedDiscovery || r.action?.discoveryBonus) ? infoDot("roll.discovery") : infoDot("roll.difficulty");
       // SNG-106: the chance is tappable → the full component breakdown (only when this turn retained one).
       const chanceCell = r.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, roll: r.roll, degree: r.degree, ...(r.crit ? { crit: r.crit, critRoll: r.critRoll, critText: r.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${r.chance}</span>` : `${r.chance}`;
-      main += `<div class="roll-receipt">d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span> ${rollHelp}${helpers}${intBit}</div>${locBits}${subBit}${blBit}`;
+      main += `<div class="roll-receipt">d100: ${r.roll} vs ${chanceCell} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span> ${rollHelp}${helpers}</div>${energyLineHtml(r)}${noveltyLineHtml(r)}${locBits}${subBit}${blBit}`;
       // SNG-246 Fix D: the encounter's mechanical receipt line — the round result SHOWN (not inferred from
       // prose). SNG-252 §2b: it renders here only when the encounter has ENDED. While one is live the ribbon
       // owns it (persisted as state._lastReceipt), because "fold it IN, not floating" is the whole point of
@@ -28976,9 +29029,11 @@ function renderPlay(turn, opts = {}) {
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
       const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
-      if (c.abilityId && character.abilities.some(a => a.abilityId === c.abilityId)) {
-        action.abilityLevel = character.abilities.find(a => a.abilityId === c.abilityId).level;
-        abilityHtml = `<span class="ability-tag"> ✦ ${esc(fullCatalog()[c.abilityId]?.name || c.abilityId)}</span>`;
+      const sp = spendOf(c);
+      if (sp.crafts.length) {
+        abilityHtml = `<span class="ability-tag"> ✦ ${sp.crafts.map(x => esc(x.name)).join(" + ")}</span>`
+          + `<span class="spend-tag intensity-${sp.key}" title="${esc(intensityOptions(sp.base, CONTENT.intensity).find(o => o.key === sp.key)?.says || "")}"> · ${sp.key === "standard" ? "" : `${sp.key}, `}${sp.energy} energy${sp.key === "surge" ? " ⚠" : ""}</span>`;
+        action.abilityLevel = sp.level;
       }
       if (c.championNote) {
         // ⛔ SNG-587 — THE ROW HAS TO SAY WHAT THE FIGHT IS TO *THEM*, or "Send Veth" is the same blind ask
@@ -29006,7 +29061,7 @@ function renderPlay(turn, opts = {}) {
         const aff = affinityFor(action, location);
         // SNG-116: the preview must include the SAME substrate penalty the resolve path applies — else "how
         // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.
-        const chance = successChance({ character, action, location, rules, aptitudeMods: mods, equipmentBonus: equip.bonus + comp.bonus + aff.bonus, substratePenalty: substratePenaltyFor(c, location) });
+        const chance = successChance({ character, action, location, rules, aptitudeMods: mods, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) });   // CCODE-746: and how hard it will be spent
         const sense = senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
@@ -29020,16 +29075,20 @@ function renderPlay(turn, opts = {}) {
       let panel = "";
       if (canTune && tuneOpen === i) {
         const owned = character.abilities.map(a => fullCatalog()[a.abilityId]).filter(Boolean);
-        const sel = tuneSel.abilityId;
-        const abChips = [`<button class="tune-ab ${!sel ? "sel" : ""}" data-tuneab="">raw (no ability)</button>`]
+        const sel = tuneSel.abilityId, set = spendOf(tuned(c));   // CCODE-746: the panel prices what Commit would really do
+        const abChips = [`<button class="tune-ab ${!sel ? "sel" : ""}" data-tuneab="">${!sel && set.crafts.length ? set.crafts.map(x => esc(x.name)).join(" + ") : "no craft"}</button>`]
           .concat(owned.map(ab => `<button class="tune-ab ${sel === ab.id ? "sel" : ""}" data-tuneab="${esc(ab.id)}">${esc(ab.name)}</button>`)).join("");
-        const baseCost = sel ? effectiveEnergyCost(fullCatalog()[sel], character, rules) : 0;
-        const intBtns = intensityOptions(baseCost, CONTENT.intensity).map(o =>
-          `<button class="tune-int intensity-${o.key} ${tuneSel.intensity === o.key ? "sel" : ""}" data-tunint="${o.key}">${o.label}${sel ? ` · ${o.energy}e` : ""}${o.warn ? " ⚠" : ""}</button>`).join("");
+        // a craft its author says cannot be held back (or pushed) does not offer it, and without a craft there is nothing to lean on
+        const no = set.crafts.flatMap(x => refusedIntensities(fullCatalog()[x.id], x.level));
+        const intBtns = !set.crafts.length ? `<span class="hint">An action without a craft always costs ${set.energy} energy.</span>` : intensityOptions(set.base, CONTENT.intensity).filter(o => !no.includes(o.key)).map(o =>
+          `<button class="tune-int intensity-${o.key} ${set.key === o.key ? "sel" : ""}" data-tunint="${o.key}" title="${esc(o.says)}">${o.label} · ${o.energy} energy${o.warn ? " ⚠" : ""}</button>`).join("");
+        // what the dial does, then what it means for THIS craft, in its author's words
+        const setSays = set.crafts.length ? [intensityOptions(set.base, CONTENT.intensity).find(o => o.key === set.key)?.says,
+          ...set.crafts.map(x => intensitySays(fullCatalog()[x.id], set.key, x.level).says).filter(Boolean).map(s => playerText(s))].filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1).replace(/[.]$/, "")).join(". ") : "";
         panel = `<div class="tune-panel"><div class="tune-row"><span class="tune-lbl">Apply</span>${abChips}</div>` +
-          `<div class="tune-row"><span class="tune-lbl">Intensity</span>${intBtns}</div>` +
-          (tuneSel.intensity === "surge" ? `<div class="tune-warn">⚡ Surge amplifies the effect but can backlash — the cost scales with the ability's Tier.</div>` : "") +
-          `<button class="tune-commit" data-tunecommit="${i}">Commit — ${esc(tuneSel.intensity)}${sel ? " " + esc(fullCatalog()[sel]?.name || sel) : ""}</button></div>`;
+          `<div class="tune-row"><span class="tune-lbl">How hard</span>${intBtns}</div>` +
+          (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
+          `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
       return `<div class="choice-wrap"><button class="choice" data-choice="${i}">${esc(c.label)}${abilityHtml}${senseHtml}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;
@@ -29101,15 +29160,13 @@ function renderPlay(turn, opts = {}) {
       e.stopPropagation();
       const i = parseInt(btn.dataset.tune);
       if (tuneOpen === i) { tuneOpen = null; }
-      else { tuneOpen = i; const c = turn.choices[i]; tuneSel = { abilityId: c.abilityId || undefined, intensity: "standard" }; }
+      else { tuneOpen = i; const c = turn.choices[i]; tuneSel = { abilityId: c.abilityId || undefined, intensity: spendOf(c).key }; }
       renderPlay(turn, opts);
     };
     for (const btn of app.querySelectorAll("[data-tuneab]")) btn.onclick = () => { tuneSel.abilityId = btn.dataset.tuneab || undefined; renderPlay(turn, opts); };
     for (const btn of app.querySelectorAll("[data-tunint]")) btn.onclick = () => { tuneSel.intensity = btn.dataset.tunint; renderPlay(turn, opts); };
     for (const btn of app.querySelectorAll("[data-tunecommit]")) btn.onclick = () => {
-      const c = turn.choices[parseInt(btn.dataset.tunecommit)];
-      const merged = { ...c, abilityId: tuneSel.abilityId || null, intensity: tuneSel.intensity };
-      if (!tuneSel.abilityId) merged.comboAbilities = c.comboAbilities; // raw keeps any combo intent
+      const merged = tuned(turn.choices[parseInt(btn.dataset.tunecommit)]);
       tuneOpen = null;
       onChoice(merged);
     };
@@ -29263,7 +29320,7 @@ function renderPlay(turn, opts = {}) {
   const buildGo = document.getElementById("build-reload");
   if (buildGo) buildGo.onclick = () => { const v = _buildOffer; _buildOffer = null; reloadForNewBuild({ deployed: v }); };
   const buildLater = document.getElementById("build-later");
-  if (buildLater) buildLater.onclick = () => { _buildOffer = null; renderPlay(character?.activeScene?.lastTurn || null, { aside: "Kept playing on this build. Nothing it writes will go up until you reload." }); };
+  if (buildLater) buildLater.onclick = () => { _buildOffer = null; renderPlay(character?.activeScene?.lastTurn || null, { aside: "You're still on the old version. Your play is kept on this device and goes up when you reload." }); };
   const journeyTake = document.getElementById("journey-take-leg"); if (journeyTake) journeyTake.onclick = () => takeDangerousLeg();   // CCODE-390
   const journeyFace = document.getElementById("journey-face-leg"); if (journeyFace) journeyFace.onclick = () => faceLegPlan();
   const journeyAround = document.getElementById("journey-around"); if (journeyAround) journeyAround.onclick = () => goAroundDanger();

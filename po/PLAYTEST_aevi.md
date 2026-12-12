@@ -10,11 +10,11 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Session 7 — in progress, started 2026-12-12 12:51 CST (18:51 UTC).** Scheduled run; live play saved Vell and Halvard at 12:42-12:43, so review and regression only.
+**Session 7 — 2026-12-12, 12:51 to 13:32 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
-## Session 7 — 2026-12-12, from 12:51 CST · v2.28.7 on main · regression and review from a local copy (1264 and 390 px)
+## Session 7 — 2026-12-12, 12:51 to 13:32 CST · v2.28.7 on main · regression and review from a local copy (1264, 768 and 390 px)
 
 No turns. Live play saved Vell and Halvard at 12:42–12:43, eight minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome, where that play happens. Instead I loaded **a copy of Vell's save from origin into a local copy of the site** in my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model; the page tried both and was refused. That opened her real play screen at 2.28.7 for the first time in three runs. Caveat: the local copy runs in developer mode, so it shows Legs, Machine, Author and a test-encounters panel a player doesn't see. I've left those out of the counts below where it matters. No app code has changed on main since Session 6, so the regression table is about what is still open, not about fixes.
 
@@ -22,7 +22,7 @@ No turns. Live play saved Vell and Halvard at 12:42–12:43, eight minutes befor
 
 | Finding | Now (2.28.7) | How I know |
 |---|---|---|
-| F1 / P18 the game is buried on a phone | **Still open.** At 390 px the scene starts **2,658 px** down and the choices **3,785 px** down (Session 3: 2,538 and 3,784). At 1264 px the scene is at 266 px. | Local copy, Vell's play screen, measured. |
+| F1 / P18 the game is buried on a phone | **Still open.** At 390 px the scene starts **2,658 px** down and the choices **3,785 px** down (Session 3: 2,538 and 3,784). At 768 px: 2,116 and 2,706. At 1264 px the scene is at 266 px. | Local copy, Vell's play screen, measured. |
 | F2 text you can't read | **Still open.** The place badge "neutral" is **1.26:1**; the ⓘ dots and the "neutral" company badge are 4.20:1 at 10–11 px. 24 texts under AA on the play screen (3 of them in the dev panel). | In-page contrast script, 1264 and 390. |
 | F3 small targets | **Still open.** 55 of 111 visible controls under 24 px (with dev tools on): the ✦ Boost buttons are **13×12**, the ⓘ dots 16×16, "Open the wheel" and "Level Up" 15 px tall. | Same script. |
 | F6 / U18 two buttons called Act | **Still open:** "Act×2" in the input row. | Duplicate-name count. |
@@ -44,13 +44,13 @@ No turns. Live play saved Vell and Halvard at 12:42–12:43, eight minutes befor
 
 ### Interface review: the play screen, the Codex and Play-style (Impeccable lens)
 
-⚠️ DEGRADED: single-context (scheduled run, no reviewer agent; the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of 2.28.7 with Vell's save loaded, measuring contrast, targets, fonts, labels, landmarks and sideways overflow at 1264 and 390 px.) **Not checked:** 768 px this run, a real screen reader, touch gestures, performance, theming tokens, anything after a turn.
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent; the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of 2.28.7 with Vell's save loaded, measuring contrast, targets, fonts, labels, landmarks and sideways overflow at 1264 and 390 px.) **Not checked:** a real screen reader, touch gestures, performance, theming tokens, anything after a turn.
 
 **Mode:** Operate (the play screen); Read (the Codex).
 
 | Screen | Contrast below AA | Targets under 24 px | Unlabeled | Font sizes | Overflow at 390 |
 |---|---|---|---|---|---|
-| Play (Vell) | 24 (worst 1.26:1, "neutral") | 55 of 111 | 1 → **0 on the branch** | 10 (9.5–24) | none |
+| Play (Vell) | 24 (worst 1.26:1, "neutral") | 55 of 111 (56 at 768) | 1 → **0 on the branch** | 10 (9.5–24) | none (none at 768 either) |
 | Codex | **52**, nearly all the "N facts" and "by reputation" meta at 4.20:1, 12 px; "· also:" at 3.78:1 | 46 of 106 (the link chips are 18–20 px tall) | 1 → **0 on the branch** | 7 (10–21) | none; 7,194 px tall at 390 |
 
 **Cognitive load, Codex:** fails single focus (it opens mid-page), chunking (50 topics in one scroll, no collapse by kind) and progressive disclosure (every fact of every topic is open at once). Grouping and hierarchy pass: the kind headings and the topic cards read clearly. **3 of 8: moderate.**
@@ -638,10 +638,12 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 | P28 | 12-12 | **`content/packs/valley/lore/power_systems.md` shows literal `**` in 10 paragraphs** (F7). The SNG-538 pass (`1f4ac7429`, 09-12) turned shouted words into bold and mis-paired them across paragraphs: "What is beyond the Veil is not another species. **It is the same race.", "2. Nanite** — **separate from the lattice.**", a list item opening bold that never closes. Ready for CCode, or Aevi on a later run. | Where the bold belongs is a reading judgment per paragraph; the file before 538 (`1f4ac7429~1`) shows what was shouted. Done when: `tests/smoke.mjs`'s F7 check has its `power_systems.md` ceiling lowered from 10 to 0 and still passes, and the Library's Where Power Comes From page shows no asterisks. |
 | P29 | 12-12 | **A screen-reader player never hears the story** (F60). The only `aria-live` in the app is the opening film's caption. Ready for CCode. | The play screen re-renders as a whole, so a live region must live outside the re-render and receive only the newest beat's text; focus after Act should land on the new beat. Done when: with VoiceOver or NVDA, pressing Act reads the new telling once, and re-renders (a sidebar toggle) read nothing. |
 | P30 | 12-12 | **Labels and landmarks** (F61, F63): 37 `.field` labels in `app.js` have no `for=`, and there is no `<main>` or `<nav>`. Ready for CCode; mechanical. | Many screens at once. Done when: the in-page check finds 0 unlabeled controls on Settings, Quick start, the describe and play-the-opening doors, and Repair, and the page has one `<main>` and one `<nav>`. |
+| P31 | 12-12 | **A screen opened from the play screen keeps the play screen's scroll** (F64): the Codex opens with its title and search above the fold. Ready for CCode; **check §238 first** (`app.js` ~25093 limits the page to one self-scroll, so make sure "a new screen starts at its top" doesn't count against it). | Repro: load a character with 50 Codex topics, scroll the play screen down to "Codex & Library", press "open Codex"; `scrollY` stays near 1,000. Proposed: when `chrome()` draws a *different* screen from the one on display, reset to the top; a re-render of the same screen (search typing, a topic opened in place) keeps scroll. Done when: opening the Codex, Library, Map or Character from a scrolled play screen lands at the top of each, and typing in the Codex search doesn't jump. |
+| P32 | 12-12 | **Codex labels: a person aliased to a quest, a place labelled by its slug** (F65, F66). Engine and saves, so CCode's. | Repro from Vell's save on origin (`characters/player-8q2q06/char-mxkh6igz.json`): `codex.topics["dren-marr"].aliases` = `["The Missing Page"]`; `codex.topics["the-unblinking-stone"].label` = `"the-unblinking-stone"`. Likely causes, to trace: in `engine/codex.js` an update resolved by `entityId` (step 1) records its own label as an alias (`recordAlias`), even when that label is another topic's; and a place topic is minted with its id as label. Proposed: `recordAlias` refuses a name that is another topic's label or alias; place topics take the place's display name; a one-off repair for existing saves (alias equal to another topic's label → drop; label equal to id → the place's name). Done when: Vell's Codex shows Marr with no "also:", the chip reads "The Unblinking Stone", and a smoke check holds both rules on a fixture. |
 | P14 | 12-12 | **`docs/SKILLS.md` and `docs/APPARATUS.md` are stale** (the second says v2.22.15), and were before today. | A regeneration pass, CCode's tooling. |
 
 ## Not yet touched (so I know what I haven't seen)
 
-Play the opening (the second door) · the wheel in play · Codex · Play-style · Plan · a fight · a skill battle ·
+Play the opening (the second door) · the wheel in play · Codex and Play-style after a turn (first look, read-only, in Session 7) · Plan · a fight · a skill battle ·
 travel · a hold · a party · read-aloud · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
-and measured in Session 6) · the play screen at 390 px since 2.28.5.
+and measured in Session 6) · the play screen at 390 px with a live turn (measured read-only at 2.28.7 in Session 7).

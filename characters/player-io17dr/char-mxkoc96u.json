@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 1,
-  "xp": 48,
+  "xp": 69,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -42,18 +42,19 @@
     }
   ],
   "alignment": {
-    "destruction_creation": -0.1675,
+    "destruction_creation": -0.21750000000000003,
     "concrete_abstract": 0.12840625,
     "death_life": -0.015,
-    "chaos_order": 0.044000000000000004,
+    "chaos_order": 0.0718,
     "emotional_logical": -0.020000000000000004,
-    "falsehood_truth": 0.03
+    "falsehood_truth": 0.03,
+    "violence_peace": -0.010000000000000002
   },
   "attunement": 1,
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 100,
-  "energy": 78,
+  "energy": 70,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -85,7 +86,23 @@
       "pinned": true
     }
   ],
-  "deeds": [],
+  "deeds": [
+    {
+      "at": "2026-12-12T17:35:11.299Z",
+      "locationId": "the_scour",
+      "communityId": "valley.middlewater",
+      "description": "Took the grip of an old boundary feud off two farm families with Ended Burden and sealed its end at first light.",
+      "tags": [
+        "mediation",
+        "mercy"
+      ],
+      "weight": 2,
+      "spread": [],
+      "_bonusApplied": 0.15,
+      "day": 1,
+      "worldDay": 165
+    }
+  ],
   "relationships": {},
   "chronicle": [],
   "currentLocationId": "the_scour",
@@ -117,23 +134,42 @@
         "player": "Ask Anwen's son who measured the yard, and when.",
         "summary": "Anwen's grown son admits his grandfather measured the yard the spring before the old line was cut, using a knotted cord, and that he himself held the far end as a boy.",
         "narration": "You ask the grown son directly who measured the yard and when. He keeps his eyes on the tabletop for a long moment, then answers: his grandfather, the spring before the old line was cut, with a knotted cord and a boy to hold the far end. The boy was him. He says it flatly, as if reciting a family debt. Marrow's head tilts toward him, and the cooper's planing downstairs stops.\n\nHalvard leans in and turns the copied amendment so the date line faces the son. The ink on that copy is lighter than the survey beneath it, and the lighter ink sits exactly where the fence line bends. The son's jaw works. Anwen does not move her hands from her lap, but her gaze drops to the paper for the first time since the hearing began."
+      },
+      {
+        "player": "I set the papers down and look at both families the way I'd look at a load-bearing wall: Ended Burden, what is this quarrel actually costing each of them, under the yard? Then I say it plainly: \"The papers can't settle a yard. Your feet can. First light, both families, the son holds the cord again. Whatever the stones say, the amendment is struck and this ends there, under my seal. Not argued again.\"",
+        "summary": "Halvard eased the Dowell-Pryce burden with Ended Burden and set first light at the boundary line; the amendment is struck under his seal.",
+        "narration": "The Dowells look at each other first, then at the son, who has gone very still with his hands flat on the table. Anwen does not look up. Her fingers loosen in her lap, and for a moment the room holds only the stove ticking and the cooper's plane started again downstairs.\n\nUnder your palm the papers feel heavier than they should. The quarrel has run for the better part of two lifetimes, and each family has carried its half so long that setting it down leaves their hands feeling empty. Ended Burden lets you take the grip off, not the grievance. Anwen's shoulders drop an inch. The younger Dowell exhales as if someone had let go of a rope he forgot he was holding. Neither family is lighter in any way you could weigh, but each has stopped pulling against the other.\n\nYour order lands, and not cleanly. The son says \"first light\" under his breath. The elder Dowell nods once, short and hard. Anwen stands, takes her son's sleeve, and says without turning, \"You'll stand at the line yourself, Lawspeaker.\" Marrow ruffles its feathers and croaks once, low, at the amended copy still under your palm.\n\n*✦ The Unmakers: +1 — ended a feud cleanly under lawspeaker's seal.*"
       }
     ],
     "lastTurn": {
-      "narration": "You ask the grown son directly who measured the yard and when. He keeps his eyes on the tabletop for a long moment, then answers: his grandfather, the spring before the old line was cut, with a knotted cord and a boy to hold the far end. The boy was him. He says it flatly, as if reciting a family debt. Marrow's head tilts toward him, and the cooper's planing downstairs stops.\n\nHalvard leans in and turns the copied amendment so the date line faces the son. The ink on that copy is lighter than the survey beneath it, and the lighter ink sits exactly where the fence line bends. The son's jaw works. Anwen does not move her hands from her lap, but her gaze drops to the paper for the first time since the hearing began.",
-      "sceneSummary": "Anwen's grown son admits his grandfather measured the yard the spring before the old line was cut, using a knotted cord, and that he himself held the far end as a boy.",
+      "narration": "The Dowells look at each other first, then at the son, who has gone very still with his hands flat on the table. Anwen does not look up. Her fingers loosen in her lap, and for a moment the room holds only the stove ticking and the cooper's plane started again downstairs.\n\nUnder your palm the papers feel heavier than they should. The quarrel has run for the better part of two lifetimes, and each family has carried its half so long that setting it down leaves their hands feeling empty. Ended Burden lets you take the grip off, not the grievance. Anwen's shoulders drop an inch. The younger Dowell exhales as if someone had let go of a rope he forgot he was holding. Neither family is lighter in any way you could weigh, but each has stopped pulling against the other.\n\nYour order lands, and not cleanly. The son says \"first light\" under his breath. The elder Dowell nods once, short and hard. Anwen stands, takes her son's sleeve, and says without turning, \"You'll stand at the line yourself, Lawspeaker.\" Marrow ruffles its feathers and croaks once, low, at the amended copy still under your palm.\n\n*✦ The Unmakers: +1 — ended a feud cleanly under lawspeaker's seal.*",
+      "sceneSummary": "Halvard eased the Dowell-Pryce burden with Ended Burden and set first light at the boundary line; the amendment is struck under his seal.",
       "choices": [
         {
-          "label": "Ask the son whether anyone else was present when the cord was run, and whether the amended copy was made before or after that measuring",
-          "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
+          "label": "Walk the boundary line with both families before dawn and check the stones",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "careful",
+            "plan"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Marrow what the lighter-inked amendment was meant to hide",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
             "study"
           ],
           "abilityId": null,
@@ -143,148 +179,205 @@
           "emergenceId": null
         },
         {
-          "label": "Lay the lighter-inked copy beside the survey and ask Anwen to say whose hand wrote the amendment",
+          "label": "Go up to the Heights and tell the cantor the stay will be spoken after midday",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3,
-            "emotional_logical": -0.2
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "risky",
-            "persuade"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Trace the fence line on the survey with your thumb and let the Dowells answer for where the stones actually sit",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "concrete_abstract": -0.3
-          },
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "study"
+            "travel"
           ],
-          "abilityId": "found_fault",
-          "energyCost": 5,
+          "abilityId": null,
+          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
       ],
-      "deeds": [],
+      "deeds": [
+        {
+          "description": "Took the grip of an old boundary feud off two farm families with Ended Burden and sealed its end at first light.",
+          "tags": [
+            "mediation",
+            "mercy"
+          ],
+          "weight": 2,
+          "communityId": "valley.middlewater"
+        }
+      ],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
+        "energy": -4,
         "inventoryAdd": [],
         "inventoryRemove": [],
-        "xp": 0
+        "xp": 10
       },
-      "ledgerEvents": [],
+      "ledgerEvents": [
+        {
+          "what": "The Dowell and Pryce families agreed to settle their boundary at first light under Halvard's seal.",
+          "tags": [
+            "boundary",
+            "hearing"
+          ],
+          "visibility": "witnessed",
+          "spectrumDeltas": {},
+          "impactsLocal": false
+        }
+      ],
       "questUpdates": [],
-      "standingOps": [],
+      "standingOps": [
+        {
+          "people": "unmaker",
+          "delta": 1,
+          "why": "ended a feud cleanly under lawspeaker's seal"
+        }
+      ],
       "delegateOps": [],
       "jobOps": [],
       "arcOps": [],
       "stageOps": [],
       "scene": {
-        "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, the stove lit and warm, the long table covered with boundary papers; the two families seated at the warm end, the shop door open to the square, the cooper's planing downstairs now stopped.",
+        "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, stove lit, long table covered with boundary papers, shop door open to the square.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "perched on the back of an empty chair, watching the grown son"
+            "state": "perched on the back of an empty chair, watching the amended copy"
           },
           {
-            "name": "the Dowell brothers",
-            "state": "seated on the far side, soaked, listening"
+            "name": "Dowell brothers",
+            "state": "seated on the far side, soaked, quiet after the ruling"
           },
           {
             "name": "Anwen Pryce",
-            "state": "seated with hands folded, eyes now on the lighter-inked copy"
+            "state": "standing, hand on her son's sleeve"
           },
           {
             "name": "Anwen's grown son",
-            "state": "seated beside his mother, has just admitted his grandfather measured the yard"
+            "state": "staring at the tabletop, jaw tight"
           }
         ],
         "objects": [
           "boundary papers under Halvard's palm",
-          "the survey and the lighter-inked amended copy",
-          "the stove",
-          "the sealed letter to the cantor",
-          "the old press-stamped seal in Halvard's coat"
+          "lighter-inked amended copy",
+          "stove",
+          "sealed letter to the cantor",
+          "old press-stamped seal in Halvard's coat"
         ],
         "threads": [
           "who wrote the lighter-inked amendment",
-          "the Heights hearing due after midday"
+          "first light at the boundary line",
+          "Heights hearing after midday"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
+          "npcId": "anwen-pryce",
+          "note": "Accepted the settlement and asked Halvard to stand at the line himself.",
+          "relationshipDelta": 1,
+          "learned": [
+            "Her family's claim rests on a grandfather's knotted-cord measurement."
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "anwen-pryce-son",
+          "note": "Admitted his grandfather measured the yard and that he held the cord as a boy.",
+          "relationshipDelta": 1,
+          "learned": [
+            "He was the boy who held the far end of the measuring cord."
+          ]
+        },
+        {
+          "op": "update",
           "npcId": "marrow",
-          "note": "Watched the son's admission and the amended copy without interrupting."
+          "note": "Croaked at the amended copy; watched Anwen's hands throughout.",
+          "relationshipDelta": 0,
+          "learned": []
         }
       ],
-      "intentsHeard": [],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
+      "intentsHeard": [
+        "Halvard"
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The Dowell and Pryce boundary dispute is to be settled at first light at the old line, under Halvard's seal, and is not to be argued again.",
+          "subjectId": "valley.middlewater"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The disputed yard boundary in Middlewater has a settled line due at first light.",
+          "flag": {
+            "boundary_settled_pending": true
+          }
+        }
+      ],
+      "discovery": null,
+      "codexUpdates": [
+        {
+          "topic": "middlewater-boundary-feud",
+          "label": "The Middlewater Boundary Feud",
+          "kind": "event",
+          "entityId": "valley.middlewater",
+          "fact": "The Dowell and Pryce yard dispute traces to a knotted-cord measurement and a lighter-inked amendment; it was ended under Halvard's seal with first light set at the line.",
+          "links": [
+            "halvard-ness",
+            "anwen-pryce"
+          ]
+        }
+      ],
+      "moveTo": null,
       "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "a short hearing exchange"
+        "hoursPassed": 1,
+        "why": "the hearing and the settlement took about an hour"
       },
+      "gambitOps": null,
+      "newAbility": null,
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, the stove lit and warm, the long table covered with boundary papers; the two families seated at the warm end, the shop door open to the square, the cooper's planing downstairs now stopped.",
+      "setting": "Halvard's front room above the cooper's shop in Middlewater, late morning, stove lit, long table covered with boundary papers, shop door open to the square.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched on the back of an empty chair, watching the grown son"
+          "state": "perched on the back of an empty chair, watching the amended copy"
         },
         {
-          "name": "the Dowell brothers",
-          "state": "seated on the far side, soaked, listening"
+          "name": "Dowell brothers",
+          "state": "seated on the far side, soaked, quiet after the ruling"
         },
         {
           "name": "Anwen Pryce",
-          "state": "seated with hands folded, eyes now on the lighter-inked copy"
+          "state": "standing, hand on her son's sleeve"
         },
         {
           "name": "Anwen's grown son",
-          "state": "seated beside his mother, has just admitted his grandfather measured the yard"
+          "state": "staring at the tabletop, jaw tight"
         }
       ],
       "objects": [
         "boundary papers under Halvard's palm",
-        "the survey and the lighter-inked amended copy",
-        "the stove",
-        "the sealed letter to the cantor",
-        "the old press-stamped seal in Halvard's coat"
+        "lighter-inked amended copy",
+        "stove",
+        "sealed letter to the cantor",
+        "old press-stamped seal in Halvard's coat"
       ],
       "threads": [
         "who wrote the lighter-inked amendment",
-        "the Heights hearing due after midday"
+        "first light at the boundary line",
+        "Heights hearing after midday"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 9,
+    "hour": 10,
     "realAnchor": null
   },
   "companions": [
@@ -308,7 +401,8 @@
         "[d1] Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp.",
         "[d1] Croaked once at the seal's crack and kept its eye on the stamp; did not confirm or deny whether the stay outlasted its ending.",
         "[d1] Watched the amendment's seam and Anwen's hands without interrupting.",
-        "[d1] Watched the son's admission and the amended copy without interrupting."
+        "[d1] Watched the son's admission and the amended copy without interrupting.",
+        "[d1] Croaked at the amended copy; watched Anwen's hands throughout."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -328,14 +422,18 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 5
+      "met": 6
     }
   },
   "placeMemory": {
     "the_scour": {
       "visits": 1,
-      "notes": [],
-      "flags": {},
+      "notes": [
+        "[d1] The disputed yard boundary in Middlewater has a settled line due at first light."
+      ],
+      "flags": {
+        "boundary_settled_pending": true
+      },
       "vectorsKnown": [
         "destruction_creation"
       ]
@@ -1369,7 +1467,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 5
+    "turnsSinceOffer": 6
   },
   "domains": {
     "primary": "unmaker",
@@ -2092,6 +2190,22 @@
         "aliases": [],
         "createdDay": 1,
         "updatedDay": 1
+      },
+      "valley-middlewater": {
+        "id": "valley-middlewater",
+        "label": "The Middlewater Boundary Feud",
+        "kind": "event",
+        "facts": [
+          "[d1] The Dowell and Pryce yard dispute traces to a knotted-cord measurement and a lighter-inked amendment; it was ended under Halvard's seal with first light set at the line."
+        ],
+        "links": [
+          "halvard-ness",
+          "anwen-pryce"
+        ],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "valley-middlewater",
+        "updatedDay": 1
       }
     }
   },
@@ -2581,10 +2695,11 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.354770703125,
-    "social": 20.048757812499996,
-    "cautious": 0.9268593749999999,
-    "strategic": 1.950625
+    "cerebral": 20.870901435546873,
+    "social": 20.547538867187495,
+    "cautious": 0.9036878906249999,
+    "strategic": 1.901859375,
+    "ruthless": 1
   },
   "aptitudes": [
     "silver_tongue",
@@ -2592,7 +2707,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 4,
+  "actionCount": 5,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2608,7 +2723,7 @@
     "sage": 1
   },
   "peopleDisposition": {
-    "unmaker": 4,
+    "unmaker": 5,
     "ashwarden": 2,
     "verist": 1,
     "wright": -1
@@ -2640,6 +2755,13 @@
         }
       ],
       "text": "Your birth and training are known: unmaker +4, ashwarden +2, verist +1, wright -1."
+    },
+    {
+      "at": 165,
+      "kind": "act",
+      "people": "unmaker",
+      "delta": 1,
+      "text": "ended a feud cleanly under lawspeaker's seal"
     }
   ],
   "nativeGrantsVersion": 2,
@@ -2795,8 +2917,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797096687362,
-  "rev": 12,
+  "updatedAt": 1797096911309,
+  "rev": 13,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -2826,7 +2948,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 5
+    "the_unmade": 6
   },
   "localLayouts": {
     "the_scour": {
@@ -2906,10 +3028,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T17:31:27.354Z",
+      "lastAt": "2026-12-12T17:35:11.299Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 5
+      "beats": 6
     }
   ],
   "filmsUnlocked": {
@@ -2923,21 +3045,34 @@
       "text": "The seal on Halvard's old stay has a hairline flaw through the stamp's left arm, poured too fast.",
       "day": 1,
       "subjectId": null
+    },
+    {
+      "id": "valley.middlewater",
+      "text": "The Dowell and Pryce boundary dispute is to be settled at first light at the old line, under Halvard's seal, and is not to be argued again.",
+      "day": 1,
+      "subjectId": "valley.middlewater"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 4,
-    "choices": 4,
-    "characterDeltas": 4,
-    "scene": 4,
-    "npcUpdates": 4,
-    "timeOps": 4,
-    "sceneEnded": 3
+    "sceneSummary": 5,
+    "choices": 5,
+    "characterDeltas": 5,
+    "scene": 5,
+    "npcUpdates": 5,
+    "timeOps": 5,
+    "sceneEnded": 4,
+    "deeds": 1,
+    "ledgerEvents": 1,
+    "standingOps": 1,
+    "intentsHeard": 1,
+    "factUpdates": 1,
+    "placeUpdates": 1,
+    "codexUpdates": 1
   },
-  "_opTurns": 4,
+  "_opTurns": 5,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -2945,32 +3080,34 @@
       "found_fault": 3,
       "given_way": 2,
       "fault_sense": 3,
-      "ended_burden": 2
+      "ended_burden": 3
     },
     "coActivations": {},
     "aspirations": [],
     "lastUsed": {
       "found_fault": 165,
-      "fault_sense": 165
+      "fault_sense": 165,
+      "ended_burden": 165
     }
   },
   "precursorAxes": [],
   "skillUses": {
     "study": 2,
-    "investigate": 3,
-    "analyze": 3,
+    "investigate": 4,
+    "analyze": 4,
     "careful": 1,
-    "discipline": 2,
+    "discipline": 3,
     "plan": 1,
     "negotiate": 1,
     "scout": 1,
-    "persuade": 1
+    "persuade": 2,
+    "threaten": 1
   },
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "marrow": 0.25
+    "marrow": 0.75
   },
   "bondLogFrom": 1,
   "teachers": {},
@@ -2984,6 +3121,23 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 3
+    },
+    {
+      "companionId": "marrow",
+      "kind": "deed",
+      "delta": 0.5,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 4
     }
-  ]
+  ],
+  "companionMemory": {
+    "marrow": [
+      {
+        "text": "Took the grip of an old boundary feud off two farm families with Ended Burden and sealed its end at first light.",
+        "weight": 2,
+        "day": 1
+      }
+    ]
+  }
 }

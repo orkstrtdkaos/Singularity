@@ -122,7 +122,7 @@ import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dr
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
-import { collapseScenePresence, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
+import { heardOnly, collapseScenePresence, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
 import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace } from "./engine/places.js";
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
@@ -11904,6 +11904,7 @@ function applyTurn(turn, resolution, playerWords = null) {
   }
   // people & places remember (typed ops, clamped)
   const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc,   // CCODE-385: a change to a person is stamped with the world's day
+    cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     npcs: CONTENT.npcs || {},   // ⛔ CCODE-421: a person met or revealed under an authored person's name is that person — one id
     // R49: what counts as a story that already exists — the quests this character holds and the arcs the world has
     questIds: new Set((character.quests || []).map(q => q && q.id).filter(Boolean)),
@@ -13276,7 +13277,7 @@ function craftChanceHere(ab, owned) {
     ...choiceCritTerms({ abilityId: ab.id }) };
   const rules = CONTENT.rules;
   const mods = aptitudeMods(character, rules.playerAptitudes);
-  const equip = equipmentBonus(character, action.tags, rules);
+  const equip = equipmentBonus(character, action.tags, rules, action.attribute);
   const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character);
   const aff = affinityFor(action, location);
   const ground = substrateForAction({ abilityId: ab.id }, location);
@@ -13671,11 +13672,11 @@ async function onChoice(choice) {
       return;
     }
   }
-  const equip = equipmentBonus(character, action.intentTags, CONTENT.rules);
+  const equip = equipmentBonus(character, action.intentTags, CONTENT.rules, action.attribute);
   // SNG-339 — TRAINING, ON THE SAME TAGS THE GEAR MATCHES. The old skill term keyed on `action.skillId`,
   // which nothing ever wrote, so up to 10 points a rank were unreachable for every character ever made.
   const trained = skillBonus(character, action.intentTags, CONTENT.rules);
-  const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.intentTags, CONTENT.rules, character);
+  const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.intentTags, CONTENT.rules, character, aimWords(choice));
   const aff = affinityFor(action, location);
   const iMod = usesAbility ? effectMod(intensity, CONTENT.intensity) : 0;
   const resolution = resolveAction({ character, action, location, rules: CONTENT.rules, aptitudeMods: mods, skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod, substratePenalty: substrate?.chancePenalty || 0 });
@@ -24237,7 +24238,7 @@ function showPartyAddPicker() {
   for (const cid of (character.companions || [])) already.add(String(cid));
   const ctx = obCtx();
   const rows = Object.entries(reg)
-    .filter(([id, n]) => !already.has(String(id)) && isRecruitable({ ...n, id }))
+    .filter(([id, n]) => !already.has(String(id)) && !heardOnly(n) && isRecruitable({ ...n, id }))
     .map(([id, n]) => {
       const does = contributionsOf({ ...n, id }, { evidence: true });
       // ⛑ THE BOND IS SHOWN, NEVER USED AS A BAR — it is what the player is deciding about, and the card says
@@ -26413,14 +26414,22 @@ You can undo this — the Codex keeps a receipt.`)) return;
 
 // ---------- gambits: declared multi-step plans ----------
 
+/** CCODE-748 (Aevi's U16): the story also keeps a record of a companion as a person, so Marrow stood in Company twice and in Who's here. A
+ *  record the story has given a name of its own is somebody to keep in view, and stays. */
+const isMyCompanion = p => activeCompanions(character, CONTENT.companions).some(c => (p.id === c.id || String(p.id).startsWith(`${c.id}_`) || String(p.id).startsWith(`${c.id}-`) || p.id === `companion-${c.id}`)
+  && [c.name, c.canonicalName].some(n => n && String(n).toLowerCase() === String(p.name || "").toLowerCase()));
+
+/** The words that say who an action is aimed at: the button's, and the player's own when they typed it. */
+const aimWords = c => [c?.label, c?.exactWords].filter(Boolean).join(". ");
+
 function gambitCtx() {
   const location = hereNow();
   const mods = aptitudeMods(character, CONTENT.rules.playerAptitudes);
   const comps = activeCompanions(character, CONTENT.companions);
   return {
     character, location, rules: CONTENT.rules, aptitudeMods: mods,
-    bonuses: (action) => equipmentBonus(character, action.tags || [], CONTENT.rules).bonus +
-                         companionBonus(comps, action.tags || [], CONTENT.rules, character).bonus
+    bonuses: (action) => equipmentBonus(character, action.tags || [], CONTENT.rules, action.attribute).bonus +
+                         companionBonus(comps, action.tags || [], CONTENT.rules, character, aimWords(action)).bonus
   };
 }
 
@@ -28494,7 +28503,7 @@ function renderPlay(turn, opts = {}) {
       const roster = companyRoster(character, { rules: CONTENT.rules });
       const inRoster = id => roster.some(r => r.npcId === id);
       const recruitable = (knownPeopleAt(character, character.currentLocationId, { locations: CONTENT.locations, npcs: CONTENT.npcs }) || [])
-        .filter(p => !inRoster(p.id) && isRecruitable(character.npcRegistry?.[p.id]));
+        .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]));
       if (!partyOn && !comps.length && !roster.length && !recruitable.length) return ""; // truly solo → the section disappears
       const count = (sharedScene?.party?.length || 0) + comps.length + roster.length;
       const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>`}</div>` : "";
@@ -28506,9 +28515,10 @@ function renderPlay(turn, opts = {}) {
         // and appearance and hover does not exist on touch. And the badge reads as PROGRESS, not a score:
         // every number in it (`bond 4/10 · s2 · next at 7`) was already computed and never said.
         return `<div class="company-row"><span class="company-name comp-open" data-companion="${esc(id)}" role="button" tabindex="0" title="Tap for who they are, what they know, and what they will not do">${esc(dn)}${dn !== c.name ? ` <span class="hint">(${esc(c.name)})</span>` : ""}</span><span class="company-badge ${b.bond >= 3 ? "on" : ""}" title="bond grows through shared deeds, assists, and encounters">bond ${b.bond}/${mx}${b.stage > 1 ? ` · s${b.stage}` : ""}${nx != null ? ` · next ${nx}` : ""}</span><span class="company-actions">${Number(c.substrateAura) ? `<button class="company-action aura-toggle ${character.aurasOff?.[id] ? "" : "on"}" data-aura-toggle="${esc(id)}" aria-pressed="${!character.aurasOff?.[id]}" title="${esc(dn)}'s aura ${Number(c.substrateAura) > 0 ? "thickens" : "thins"} the ground around you by ${Math.abs(Number(c.substrateAura))}. ${character.aurasOff?.[id] ? "Stilled — tap to let it work again." : "Working — tap to still it."}">aura ${character.aurasOff?.[id] ? "off" : "on"}</button>` : ""}<button class="company-action companion-rename" data-rename="${esc(id)}" title="Name them">✎</button><button class="company-action companion-part" data-part="${esc(id)}" title="Part ways">✕</button></span></div>`; }).join("")}</div>` : "";
-      const allyBody = (roster.length || recruitable.length) ? `<div class="company-group"><div class="sys-label">Allies</div>${
+      // CCODE-748 (F26): somebody who would come if asked is not yet an ally, so the two stopped sharing a heading
+      const allyBody = (roster.length || recruitable.length) ? `<div class="company-group">${roster.length ? `<div class="sys-label">Allies</div>` : ""}${
         roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer — their presence lets you learn this people's capstones">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
-      }${recruitable.map(p => `<div class="company-row" title="${esc(p.label || "at your side")}"><span class="company-name">${esc(p.name)}</span><span class="company-badge hint">${esc(p.label || "at your side")}</span><span class="company-actions"><button class="company-action recruit" data-recruit="${esc(p.id)}" title="Ask them to travel with you">＋</button></span></div>`).join("")}</div>` : "";
+      }${recruitable.length ? `<div class="sys-label">Here, and might come if asked</div>` : ""}${recruitable.map(p => `<div class="company-row" title="${esc(p.label || "at your side")}"><span class="company-name">${esc(p.name)}</span><span class="company-badge hint">${esc(p.label || "at your side")}</span><span class="company-actions"><button class="company-action recruit" data-recruit="${esc(p.id)}" title="Ask them to travel with you">＋</button></span></div>`).join("")}</div>` : "";
       // ⛔ SNG-355 §1d — THOSE WHO TRAVELLED WITH YOU. Departure is a status now, so the roster can say
       // what it never could: who walked with you, and for how long. Aevi: a companion panel that cannot
       // say "travelled with you, days 17–34" is missing the interesting half.
@@ -28536,7 +28546,7 @@ function renderPlay(turn, opts = {}) {
       // CCODE-05: a partner is shown ONCE. The banner and the who's-here list were both rendering
       // them, so Pell appeared twice — the same person, listed as two people.
       const partnerIds = new Set(partners.map(p => p.id).filter(Boolean));
-      const hereRest = hereP.filter(p => !partnerIds.has(p.id));
+      const hereRest = hereP.filter(p => !partnerIds.has(p.id) && !isMyCompanion(p));   // CCODE-748 (U16): they are in Company already
       // Per-person controls: the GM is supposed to emit revealName/nameExtend when the fiction
       // learns a name, and it intermittently doesn't — leaving "Broad Opportunist" beside the same
       // person's real name. Only the player knows they are the same, so give the player the verbs.
@@ -29097,8 +29107,8 @@ function renderPlay(turn, opts = {}) {
       } else {
         // ⛔ CCODE-379: "how hard" prices the sub the roll will use · ⛔ CCODE-415: and the novelty and crit terms the roll will pay
         Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
-        const equip = equipmentBonus(character, action.tags, rules);
-        const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character);
+        const equip = equipmentBonus(character, action.tags, rules, action.attribute);
+        const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character, aimWords(c));
         const aff = affinityFor(action, location);
         // SNG-116: the preview must include the SAME substrate penalty the resolve path applies — else "how
         // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.

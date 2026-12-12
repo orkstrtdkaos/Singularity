@@ -26,6 +26,12 @@
   "equipmentBonusCap": 10,
   "companionBonus": 5,
   "companionBonusCap": 10,
+  "aid": {
+   "_note": "CCODE-748 (Aevi's F8, F37, P20). A tool helps the work it is for. 'manner' tags say HOW a thing is done, not what is being done, so they never earn a tool's bonus alone (a road pack's 'careful' was aiding reading and listening). 'road' tags are for moving and weathering, so they count on physical and practical rolls only (a waterskin was aiding a question put to a clerk).",
+   "manner": ["careful"],
+   "road": ["retreat", "weather", "travel", "survival"],
+   "roadOn": ["physical", "practical"]
+  },
   "evoStageStep": 2
  },
  "spectrumModifier": {

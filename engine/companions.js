@@ -169,13 +169,26 @@ export function growBond(character, companionId, kind, rules, stages = null, opt
   return { bond: after, events };
 }
 
-export function companionBonus(activeCompanions, actionTags = [], rules, character = null) {
+/** ⛔ CCODE-748 (Aevi's F19) — "AIDED BY QUILL" WHILE QUESTIONING QUILL. Is this action aimed AT the companion? Read from the choice's own words: they
+ *  are asked, watched, tested or doubted, or a craft is laid on them. "Ask Quill to hold the lamp" and "with Quill" are help, and stay help. */
+export function aimedAt(c, words = "") {
+  const text = String(words || ""); if (!text) return false;
+  const names = [...new Set([c?.name, c?.canonicalName].filter(Boolean).flatMap(n => [String(n), String(n).split(/\s+/)[0]]))].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!names.length) return false;
+  const who = `(?:${names.join("|")})(?![\\p{L}])`;
+  const doing = "ask|question|press|confront|watch|study|read|test|tell|accuse|challenge|probe|interrogate|examine|search|catch|corner|warn|face|doubt|demand|call out|look at|listen to";
+  const helps = "(?!\\s+to\\s+(?!explain|tell|answer|say|admit|swear|account|confess|own|repeat|look\\s+(?:at\\s+)?(?:me|you)))(?!\\s+(?:and\\s+(?:I|me|you)|for\\s+help)\\b)";
+  return new RegExp(`\\b(?:${doing})\\b(?:\\s+(?:of|at|on|to))?\\s+${who}${helps}`, "iu").test(text)
+    || new RegExp(`\\b(?:on|from|whether|if|of|about)\\s+${who}(?:['’]s\\s+(?:answer|words?|face|hands?|story|claim|account|denial|silence|eyes)|\\s*(?:[.,;:?!]|$)|\\s+(?:is|was|did|has|had|knows?|knew|lied|lies|cut|took|told))`, "iu").test(text);
+}
+
+export function companionBonus(activeCompanions, actionTags = [], rules, character = null, words = "") {
   const per = rules.baseChance.companionBonus ?? 5;
   const cap = rules.baseChance.companionBonusCap ?? 10;
   let bonus = 0;
   const helpers = [];
   for (const c of activeCompanions || []) {
-    if ((c.assistTags || []).some(t => actionTags.includes(t))) {
+    if ((c.assistTags || []).some(t => actionTags.includes(t)) && !aimedAt(c, words)) {
       bonus += per;
       helpers.push(c.name);
     }

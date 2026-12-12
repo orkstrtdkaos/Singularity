@@ -398,6 +398,26 @@ export function rekeyPerson(character, fromId, toId) {
   return { ok: true, moved };
 }
 
+/** ⛔ CCODE-748 (Aevi's F26) — NAMED IS NOT MET. Quill named three people in Vell's room and all three stood under "Who's here", each with a
+ *  button asking them to travel. A person is here when the beat's own cast says so; `heardOf` marks one who has only been talked about. A record
+ *  older than the mark is read from its own history: nothing between you, and every line of it says somebody else named them. */
+export function heardOnly(n) {
+  if (!n || n.heardOf === false) return false;
+  if (n.heardOf) return true;
+  const h = Array.isArray(n.history) ? n.history : [];
+  return !Number(n.relationship) && !n.bondType && h.length > 0 && h.every(x => /^\[d[^\]]*\]\s*(?:named|mentioned|spoken of) by\b/i.test(String(x)));
+}
+const NOT_A_GIVEN_NAME = /^(?:the|a|an|of|and|old|young|lord|lady|ser|sir|captain|elder|master|mistress|warden|clerk|keeper|guard|scout|runner|man|woman)$/i;
+/** Is this person in the beat's cast? By any part of a name they go by, or by the role the cast calls them until a name is learned. */
+export function inCast(n, names = []) {
+  const words = [n?.name, ...(n?.aliases || [])].flatMap(s => String(s || "").toLowerCase().split(/[^\p{L}'’-]+/u)).filter(w => w.length > 2 && !NOT_A_GIVEN_NAME.test(w));
+  const role = String(n?.role || "").toLowerCase().split(/[,;(—]/)[0].replace(/^(?:the|a|an)\s+/, "").trim();
+  return names.some(s => {
+    const l = String(s || "").toLowerCase(), parts = l.split(/[^\p{L}'’-]+/u);
+    return words.some(w => parts.includes(w)) || (role.length > 3 && l.replace(/^(?:the|a|an)\s+/, "").trim() === role);
+  });
+}
+
 export function applyNpcUpdates(character, updates = [], ctx = {}) {
   character.npcRegistry = character.npcRegistry || {};
   const reg = character.npcRegistry;
@@ -806,11 +826,18 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
     // ⛑ ONE DELIBERATE DIFFERENCE: `noteSeen` keeps the last known location when a meet carries none
     // (`locationId ?? n.lastSeen?.locationId`), where this line nulled it — losing a place we knew for no
     // reason. Everything else is identical.
-    noteSeen(character, n.id, ctx.day ?? null, ctx.locationId || null);
+    // ⛔ CCODE-748: …AND ONLY WHEN THEY WERE. The GM's own word first ("here"), then the beat's cast; with neither, a sighting as it always was.
+    const said = typeof u.here === "boolean" ? u.here : null;
+    const here = said ?? (Array.isArray(ctx.cast) && ctx.cast.length ? inCast(n, ctx.cast) : null);
+    if (here === false) { if (!n.lastSeen) n.heardOf = true; }
+    else {
+      if (here && heardOnly(n)) { n.firstMet = { locationId: ctx.locationId || null, day: ctx.day ?? null }; n.heardOf = false; }
+      noteSeen(character, n.id, ctx.day ?? null, ctx.locationId || null);
+    }
     // SNG-333 — ⚠️ COUNT THE MEETINGS. Erik: "if you interface with the NPCs then it should count those
     // interactions and keep the ones you meet more than once from dropping off." This is the only new
     // field, and it is written at the one place every interaction already passes through.
-    n.met = (Number(n.met) || 0) + 1;
+    if (here !== false) n.met = (Number(n.met) || 0) + 1;
     // ✅ SNG-664 §2.2 — AND THE GM CAN FINALLY SAY "NOT THEM". `distinctFrom` was read in four places and written only
     // by one hand-rolled reconcile step; the matcher has honoured it since CCODE-423 and nothing in play could set it.
     if (Array.isArray(u.distinctFrom) && u.distinctFrom.length) {
@@ -1037,6 +1064,7 @@ export function knownPeopleAt(character, locId, { locations = {}, npcs = {} } = 
   const community = locations[locId]?.communityId || null;
   const out = [];
   for (const n of Object.values(character?.npcRegistry || {})) {
+    if (heardOnly(n)) continue;   // CCODE-748: named in front of you is not standing in front of you
     const cat = npcs[n.id];
     const here = n.firstMet?.locationId === locId || n.lastSeen?.locationId === locId
       || cat?.homeLocation === locId || (community && cat?.communityId === community);
@@ -1109,6 +1137,7 @@ export function advanceBond(n, { bondType, bondStage } = {}, rules = null, day =
 /** SNG-108: human label combining the bond's KIND, romantic STAGE, and score band — "committed
  *  partner · devoted", "rival · wary", or just the band for a plain acquaintance. */
 export function relationshipLabel(n) {
+  if (heardOnly(n)) return "heard of, not met";
   const band = relationshipBand(n?.relationship ?? 0);
   const type = n?.bondType && n.bondType !== "platonic" ? n.bondType : null;
   if (type === "romantic" && n.bondStage) {
@@ -1225,6 +1254,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
             n.worldLife.role && n.worldLife.role !== n.role ? n.worldLife.role : null,
             n.worldLife.status && n.worldLife.status !== n.status ? `${n.worldLife.status}${n.worldLife.statusNote ? ` — ${smartClamp(n.worldLife.statusNote, 140)}` : ""}` : null,
           ].filter(Boolean).join("; ")}.` : "") +
+      (heardOnly(n) ? ` HEARD OF ONLY: ${character.name || "this character"} has never met them. They are not in the scene unless you bring them into it.` : "") +
       (n.bondType && n.bondType !== "platonic" ? ` BOND: ${relationshipLabel(n)} — established fact; honor the KIND of this relationship.` : "") +
       (desc ? ` ${desc}` : "") +
       (temper ? ` TEMPER: ${temper}.` : "") +

@@ -675,7 +675,15 @@ export function skillBonus(character, actionTags = [], rules = {}) {
   return { bonus: Math.min(cap, best.b), trained: [`${best.tag} ${best.rank}`] };
 }
 
-export function equipmentBonus(character, actionTags = [], rules) {
+/** ⛔ CCODE-748: the action's tags that can earn a TOOL's help on this kind of roll — the lists are the rules file's (`baseChance.aid`). */
+export function aidTags(actionTags = [], rules, attribute = null) {
+  const a = rules?.baseChance?.aid; if (!a) return actionTags;
+  const road = !attribute || (a.roadOn || []).includes(attribute);
+  return (actionTags || []).filter(t => !(a.manner || []).includes(t) && (road || !(a.road || []).includes(t)));
+}
+
+export function equipmentBonus(character, allTags = [], rules, attribute = null) {
+  const actionTags = aidTags(allTags, rules, attribute);
   const per = rules.baseChance.equipmentBonus ?? 5;
   // ⛔ SNG-356 §1c — THE LADDER PAID INTO A FIELD NOTHING READ. `sub_attribute_ladder.json` authors
   // craft → `equipmentBonusCap`, and `applyLadderGrants` has been writing `character.equipmentBonusCap`

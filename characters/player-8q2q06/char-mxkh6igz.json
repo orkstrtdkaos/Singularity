@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 1,
-  "xp": 0,
+  "xp": 2,
   "attributes": {
     "physical": 2,
     "mental": 4,
@@ -60,7 +60,7 @@
   "maxHealth": 25,
   "health": 25,
   "maxEnergy": 100,
-  "energy": 100,
+  "energy": 95,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -109,80 +109,83 @@
         "player": null,
         "summary": "Vell wakes in her copyist's room in The Unblinking Stone to find a page cut from her notebook in her own style, with a faint pressed impression left on the facing leaf. Quill points it out.",
         "narration": "The rain has been at the shutters since before you woke, steady and not hard. Grey light lies across the table, and your notebooks stand on the shelves in a row of blue-inked spines, one for every day you can't remember. The one you read yourself back from this morning lies open under your hand. Between yesterday's last line and the page that should follow, a single leaf has been cut out at the gutter. The cut is clean, with a hair's width of paper left standing. It is the cut you would make, with the blade held flat and one pull, and you can't tell whether that proves someone else's skill or your own.\n\nQuill is perched on the spare stool by the door, knees up inside her many-pocketed coat, watching you read. She has a notebook of her own open and hasn't written in it. \"Oh. Oh, that's interesting, I mean, it's *terrible*, I'm sorry, but the edge...\" She stops, wets her lips, starts again slower. \"Footnote: you press hard when you write. Look at the facing page, in the side light. Something came through.\"\n\nShe's right. When you tilt the notebook toward the window, there is a faint ridge in the paper, pale ruts where a hard nib once bore down on the leaf that is now gone. Most of it is too shallow to read. Down in the lane, someone is working the cistern pump, and the notice posted beside it still carries the old words about boiling. Beneath them, in a Verist hand, a newer line says the water is answered, with the name Silas Weir and the date. You boiled your waterskin last night anyway. Habit outlasts the news.\n\nYour notebook can't say what was written on that page, and nothing else in the room can say it yet. Quill waits, for once not talking."
+      },
+      {
+        "player": "Ask Quill for a soft pencil and lift the pressed impression off the facing page",
+        "summary": "Vell tried to lift the pressed impression from the facing leaf with Quill's soft pencil, but the graphite was too soft and heavy-handed and smeared the page, leaving the impression harder to read.",
+        "narration": "Quill digs through three pockets before she comes up with a stub of soft graphite wrapped in a twist of paper, and she hands it over with a quick, apologetic 'oh, careful, it's brittle.' You tilt the notebook toward the grey window, lay the pencil nearly flat, and drag it lightly across the facing leaf the way you've lifted a smudged ledger stamp a hundred times.\n\nThe graphite catches on the dents, and then it catches everything. The pencil is too soft and your hand is too heavy, and the whole leaf greys over in one pass. The faint ridges you could see a moment ago sink into a flat smear. You turn the page against the light and find nothing. No letters, no strokes, only a dull grey sheet that will not give the impression back. Whatever the cut page held is still pressed into that paper, but you have made it harder to read.\n\nQuill winces as if the leaf were her own. 'No, that's — that was the right idea, it's only that graphite that soft wants a lighter wrist, or a sideways light, and I should have said.' She wraps the pencil stub back into its paper and says nothing more. Rain keeps drumming on the sill, and the strip of paper still standing in the binding is the only part of the page you can still be sure of."
       }
     ],
     "lastTurn": {
-      "narration": "The rain has been at the shutters since before you woke, steady and not hard. Grey light lies across the table, and your notebooks stand on the shelves in a row of blue-inked spines, one for every day you can't remember. The one you read yourself back from this morning lies open under your hand. Between yesterday's last line and the page that should follow, a single leaf has been cut out at the gutter. The cut is clean, with a hair's width of paper left standing. It is the cut you would make, with the blade held flat and one pull, and you can't tell whether that proves someone else's skill or your own.\n\nQuill is perched on the spare stool by the door, knees up inside her many-pocketed coat, watching you read. She has a notebook of her own open and hasn't written in it. \"Oh. Oh, that's interesting, I mean, it's *terrible*, I'm sorry, but the edge...\" She stops, wets her lips, starts again slower. \"Footnote: you press hard when you write. Look at the facing page, in the side light. Something came through.\"\n\nShe's right. When you tilt the notebook toward the window, there is a faint ridge in the paper, pale ruts where a hard nib once bore down on the leaf that is now gone. Most of it is too shallow to read. Down in the lane, someone is working the cistern pump, and the notice posted beside it still carries the old words about boiling. Beneath them, in a Verist hand, a newer line says the water is answered, with the name Silas Weir and the date. You boiled your waterskin last night anyway. Habit outlasts the news.\n\nYour notebook can't say what was written on that page, and nothing else in the room can say it yet. Quill waits, for once not talking.",
-      "sceneSummary": "Vell wakes in her copyist's room in The Unblinking Stone to find a page cut from her notebook in her own style, with a faint pressed impression left on the facing leaf. Quill points it out.",
+      "narration": "Quill digs through three pockets before she comes up with a stub of soft graphite wrapped in a twist of paper, and she hands it over with a quick, apologetic 'oh, careful, it's brittle.' You tilt the notebook toward the grey window, lay the pencil nearly flat, and drag it lightly across the facing leaf the way you've lifted a smudged ledger stamp a hundred times.\n\nThe graphite catches on the dents, and then it catches everything. The pencil is too soft and your hand is too heavy, and the whole leaf greys over in one pass. The faint ridges you could see a moment ago sink into a flat smear. You turn the page against the light and find nothing. No letters, no strokes, only a dull grey sheet that will not give the impression back. Whatever the cut page held is still pressed into that paper, but you have made it harder to read.\n\nQuill winces as if the leaf were her own. 'No, that's — that was the right idea, it's only that graphite that soft wants a lighter wrist, or a sideways light, and I should have said.' She wraps the pencil stub back into its paper and says nothing more. Rain keeps drumming on the sill, and the strip of paper still standing in the binding is the only part of the page you can still be sure of.",
+      "sceneSummary": "Vell tried to lift the pressed impression from the facing leaf with Quill's soft pencil, but the graphite was too soft and heavy-handed and smeared the page, leaving the impression harder to read.",
       "choices": [
         {
-          "label": "Read the cut itself with Cleared Look: whose blade, whose hand, and when",
+          "label": "Read the standing strip of paper in the binding and the cut's edge for whatever the page left behind",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "easy",
+          "axes": {},
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
           "abilityId": "the_plain_seeing",
-          "energyCost": 4,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill for a soft pencil and lift the pressed impression off the facing page",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "craft",
-            "study",
-            "help"
-          ],
-          "abilityId": null,
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Pull down the past weeks of notebooks and compare how you cut, how you press, and what the ink was doing",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go down to the lane and ask at the pump whether anyone saw a visitor at your door in the night",
+          "label": "Ask Quill what a scholar of the Heights would do to recover a ruined impression",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
-            "persuade"
+            "persuade",
+            "study"
           ],
           "abilityId": null,
           "energyCost": null,
           "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go through the blue notebooks on the shelves for any entry that mentions what you meant to write",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "plan"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Step down into the lane and ask the neighbors whether anyone saw or heard anything in the night",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "persuade",
+            "travel"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
@@ -192,25 +195,22 @@
       "ledgerEvents": [],
       "questUpdates": [
         {
-          "op": "start",
+          "op": "progress",
           "questId": "the-missing-page",
-          "title": "The Missing Page",
-          "summary": "A leaf was cut cleanly from Vell's own notebook, in her own manner. Learn what it said and who took it, and whether the hand was hers.",
-          "giver": "Vell Saumblau",
-          "note": "Found the cut at the gutter and a faint pressed impression on the facing leaf.",
-          "xpReward": 30
+          "note": "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain."
         }
       ],
       "scene": {
-        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Light comes weakly through rain-streaked shutters onto the table where the notebook lies open.",
+        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf now smeared grey.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "perched on the spare stool by the door, notebook open and unwritten in, quiet and waiting"
+            "state": "perched on the spare stool by the door, wrapping the pencil stub back in its paper, apologetic and watching the page"
           }
         ],
         "objects": [
-          "the open notebook with a clean-cut gutter and a pressed impression on the facing page",
+          "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
+          "the thin strip of paper standing in the binding",
           "shelves of blue-inked daily notebooks",
           "Traveler's Pack",
           "Waterskin",
@@ -218,44 +218,51 @@
         ],
         "threads": [
           "What was written on the missing page, and who cut it",
-          "Whether the cut was Vell's own hand or a copy of it"
+          "Whether the cut was Vell's own hand or a copy of it",
+          "Whether the smeared impression can still be read some other way"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "quill",
+          "note": "Lent Vell a soft pencil to lift the impression; it smeared the page, and she took the blame for not warning about the graphite.",
+          "relationshipDelta": 0
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short, careful attempt at the page"
+      },
+      "placeUpdates": [
+        {
+          "note": "The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page."
+        }
+      ],
       "codexUpdates": [
         {
           "topic": "the-missing-page",
           "label": "The Missing Page",
-          "kind": "mystery",
-          "fact": "A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it.",
+          "kind": "lore",
+          "fact": "Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read.",
           "links": [
-            "the-unblinking-stone",
-            "the-missing-page"
+            "the-unblinking-stone"
           ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out.",
-          "subPlace": {
-            "name": "Vell's copyist's room",
-            "parent": "the_unblinking_stone",
-            "note": "A rented room of shelves and blue-inked notebooks.",
-            "visited": true
-          }
         }
       ],
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Light comes weakly through rain-streaked shutters onto the table where the notebook lies open.",
+      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf now smeared grey.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "perched on the spare stool by the door, notebook open and unwritten in, quiet and waiting"
+          "state": "perched on the spare stool by the door, wrapping the pencil stub back in its paper, apologetic and watching the page"
         }
       ],
       "objects": [
-        "the open notebook with a clean-cut gutter and a pressed impression on the facing",
+        "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
+        "the thin strip of paper standing in the binding",
         "shelves of blue-inked daily notebooks",
         "Traveler's Pack",
         "Waterskin",
@@ -263,10 +270,11 @@
       ],
       "threads": [
         "What was written on the missing page, and who cut it",
-        "Whether the cut was Vell's own hand or a copy of it"
+        "Whether the cut was Vell's own hand or a copy of it",
+        "Whether the smeared impression can still be read some other way"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -295,7 +303,8 @@
       "status": "active",
       "progress": [
         "Found the cut leaf this morning; the door was latched from the inside.",
-        "Found the cut at the gutter and a faint pressed impression on the facing leaf."
+        "Found the cut at the gutter and a faint pressed impression on the facing leaf.",
+        "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -307,7 +316,8 @@
       "visits": 1,
       "notes": [
         "[d1] Vell's copyist's room, with its shelves of blue notebooks, is where she woke to the missing page.",
-        "[d1] Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out."
+        "[d1] Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out.",
+        "[d1] The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page."
       ],
       "flags": {},
       "subPlaces": {
@@ -379,10 +389,31 @@
         "text": "Across the valley, What Wakes Beneath moved forward to Awake: The engine of the imagined world has turned over. Whether it was met, sealed, or unleashed is now the shape of the world to come.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "yours"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.28.3",
+    "updatesToldTo": "2.28.5",
     "pressureQueue": [
       {
         "source": "threat-attack",
@@ -395,6 +426,21 @@
           "type": "encounter",
           "encounterId": "beast_cinder_mote_drift",
           "name": "a cinder-mote drift"
+        },
+        "addedDay": 1,
+        "locationId": "the_unblinking_stone"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_hollow_pace",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a hollow-pace has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_hollow_pace",
+          "name": "a hollow-pace"
         },
         "addedDay": 1,
         "locationId": "the_unblinking_stone"
@@ -416,6 +462,38 @@
         "tier": "event",
         "section": "world",
         "loggedAt": "2026-12-12T13:53:52.952Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "yours",
+        "loggedAt": "2026-12-12T14:53:12.789Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T14:53:12.789Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T14:53:12.789Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.28.5",
+        "worldDay": 165,
+        "text": "The game was updated to v2.28.5 — 4 fixed.",
+        "loggedAt": "2026-12-12T14:53:12.789Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -428,10 +506,19 @@
         "actor": "char-mrum8y4d"
       }
     },
-    "seatPress": {},
-    "seatsSaid": [],
+    "seatPress": {
+      "Life / Death": {
+        "by": "morvane_the_harvest",
+        "target": "neth_the_stayed",
+        "since": 165,
+        "why": "Neth, Who Has Buried More Than She Has Known is still in the way"
+      }
+    },
+    "seatsSaid": [
+      "Life / Death|morvane_the_harvest|presses"
+    ],
     "debts": {},
-    "lastGenCount": 3973,
+    "lastGenCount": 3974,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -456,7 +543,7 @@
       }
     },
     "newsSpread": {},
-    "lastSharedReadAt": "2026-12-12T13:53:48.317Z",
+    "lastSharedReadAt": "2026-12-12T14:53:07.496Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1304,10 +1391,10 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 2,
+    "turnsSinceOffer": 3,
     "worldMovedOnSeen": {
       "water_crisis": {
-        "beats": 1
+        "beats": 2
       }
     }
   },
@@ -2026,7 +2113,8 @@
         "kind": "lore",
         "facts": [
           "[d1] Vell kept her notebook the way she kept everything, in a small square hand that filled every margin and never wasted a line. Someone has taken a single page fro",
-          "[d1] A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it."
+          "[d1] A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it.",
+          "[d1] Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read."
         ],
         "links": [
           "the-unblinking-stone"
@@ -2071,7 +2159,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2081,7 +2169,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_harmonic_heights": {
@@ -2091,7 +2179,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_millbrook_council": {
@@ -2109,7 +2197,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_grovehome_moot": {
@@ -2130,11 +2218,15 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "crusade",
-      "lastVerbDay": 1
+      "lastVerbDay": 1,
+      "lost": {
+        "0": 30
+      },
+      "shrankDay": 1
     },
     "power_pressureholt_schedule": {
       "known": {
@@ -2175,7 +2267,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_seraphic_orders": {
@@ -2185,7 +2277,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_deepwood_moot": {
@@ -2195,9 +2287,13 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 8
+      },
+      "shrankDay": 1
     },
     "power_keepers_of_the_slow_hour": {
       "known": {
@@ -2206,7 +2302,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_wayhouse_compact": {
@@ -2216,7 +2312,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_bedrock_assize": {
@@ -2234,7 +2330,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_halls_of_wellspring": {
@@ -2244,7 +2340,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_court_of_the_turned_coat": {
@@ -2254,7 +2350,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_stillhold_calm": {
@@ -2272,7 +2368,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_table_of_kept_terms": {
@@ -2386,7 +2482,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_drowned_crown": {
@@ -2433,20 +2529,24 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 14
+      },
+      "shrankDay": 1
     },
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_vacated_custody": {
@@ -2467,13 +2567,13 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_the_scouring": {
@@ -2488,7 +2588,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_hand_of_the_open_figure": {
@@ -2498,7 +2598,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_council_of_mavens": {
@@ -2508,19 +2608,21 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 13,
-    "patient": 14
+    "cerebral": 13.674999999999999,
+    "patient": 13.65,
+    "craft": 1,
+    "generous": 1
   },
   "aptitudes": [
     "scholar",
     "long_game"
   ],
-  "actionCount": 0,
+  "actionCount": 1,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2569,7 +2671,7 @@
       "text": "Your birth and training are known: verist +4, blazeborn +2, cogitant +1, veilwright -1."
     }
   ],
-  "nativeGrantsVersion": 1,
+  "nativeGrantsVersion": 2,
   "reconcileVersion": 97,
   "gallery": [
     {
@@ -2718,14 +2820,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797083676271,
-  "rev": 8,
+  "updatedAt": 1797087242715,
+  "rev": 12,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 2
+    "the_stark_reach": 3
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -2863,10 +2965,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T13:54:36.269Z",
+      "lastAt": "2026-12-12T14:54:02.709Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 2
+      "beats": 3
     }
   ],
   "filmsUnlocked": {
@@ -2893,8 +2995,43 @@
     "codexUpdates": 2,
     "placeUpdates": 2,
     "sceneEnded": 2,
-    "generateRequest": 1
+    "generateRequest": 1,
+    "npcUpdates": 1,
+    "timeOps": 1
   },
   "_opTurns": 2,
-  "_opCountingSince": "2026-12-12T13:54:32.024Z"
+  "_opCountingSince": "2026-12-12T13:54:32.024Z",
+  "itemReclaimVersion": 1,
+  "nameRepairVersion": 1,
+  "customAbilities": {},
+  "companionBonds": {
+    "quill": 0.25
+  },
+  "bondLogFrom": 0,
+  "practice": {
+    "schemaVersion": 1,
+    "uses": {},
+    "coActivations": {
+      "true_ground+verity": 0
+    },
+    "aspirations": []
+  },
+  "teachers": {},
+  "forkChoices": {},
+  "backfillVersion": 1,
+  "bondLog": [
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 0
+    }
+  ],
+  "skillUses": {
+    "craft": 1,
+    "study": 1,
+    "help": 1
+  }
 }

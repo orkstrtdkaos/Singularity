@@ -154,6 +154,11 @@ export function travelersNear(index, { selfId = null, selfPlayerKey = null, self
       return { ...c, days: Number.isFinite(days) ? days : null };
     })
     .filter(c => c.days == null ? maxDays === Infinity : c.days <= maxDays)
+    // ⛔ AEVI 12-12: ONE CARD PER CHARACTER. A player who remade a character leaves the old card in the index
+    // (same player, same name, another id), and Erik saw "Vell Saumblau" listed twice in two places. Keep the newest.
+    .filter((c, _i, arr) => !arr.some(o => o !== c && o.playerKey && o.playerKey === c.playerKey
+      && String(o.name || "").trim().toLowerCase() === String(c.name || "").trim().toLowerCase()
+      && ((+new Date(o.updatedAt) || 0) > (+new Date(c.updatedAt) || 0) || ((+new Date(o.updatedAt) || 0) === (+new Date(c.updatedAt) || 0) && String(o.id) > String(c.id)))))
     .sort((a, b) => (a.days ?? Infinity) - (b.days ?? Infinity));
 }
 

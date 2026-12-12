@@ -37,6 +37,8 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 
 | 12 | Typed: hear both families once each, then Found Fault on the papers and the story ("a fence does not walk a yard in one night") | Found Fault | 28 vs 22, partial | 90 → 83 | The fault is in the paper: the amendment is in another hand, copied lighter from a smaller sheet. Anwen Pryce's son: his grandfather wrote it, and was never in the room when the yard was measured. | ~25 s |
 
+| 13 | Offered choice: ask Anwen's son who measured the yard, and when | none | 38 vs 50, success, aided by Marrow | 83 → 78 | His grandfather, with a knotted cord, the spring before the line was cut; the boy holding the far end was him. The copy's lighter ink sits exactly where the fence bends. **"Halvard leans in" again (F45, twice now).** | ~25 s |
+
 - **F45 (P3).** Klee's turn 12 telling slips from "you" to **"Halvard holds the boundary papers…"** for one sentence,
   then back to "you". Haiku telling; a person check in the GM prompt or a post-pass would catch it.
 
@@ -190,6 +192,8 @@ Turns 5 and 6 (10:12 to 10:16):
 | 17 | Offered choice (v2.28.6): quietly ask the second clerk about Marr's stub and ruler | none | 19 vs 61, success | 93 → 88 | — | The stub never leaves the counter; **the ruler was out of its drawer for an hour before the bell two days ago**, and the clerk won't say who asked for it. | ~25 s |
 
 | 18 | Offered choice (no roll): ask Quill quietly whether the ruler's hour matches her night | none | — | 88 | — | Quill: "I was watching the notebook, and then I was watching you not watch me." Marr hasn't looked at the ruler, "which is its own kind of looking." | ~25 s |
+
+| 19 | Typed: Unbearable Word on Marr: "You finished a column in my margin once, in my own slant, and you traced it first. You already knew where I stop." | Unbearable Word (first use) | 1 vs 48, success | 88 → 78 | 139 → 160 | His hand creases the ledger; a short exhale; "I finished one column. One." His eyes stay on the ruler's brass edge. The other clerk puts his pen down. Strong first use of the craft. | ~25 s |
 
 - **F46 (P2), continuity (Haiku).** In turn 18 Quill says *"I came in around the second bell. **The stub was on the
   counter then.**"* "The night she came in" is her one night visit to **Vell's room**; the stub lives on **Marr's counter**

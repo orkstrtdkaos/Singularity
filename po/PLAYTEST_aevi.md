@@ -64,6 +64,30 @@ No turns. Live play saved Vell at 15:46, three minutes before this run, so I too
 | F85 / P36 a journey to where she stands | **Half fixed by the 2.30.2 fold:** nothing is active now, but Completed lists **two** "Journey to Harmonic Heights", and the second still reads as an unwalked plan: "about 1 day on foot · 1 ration… you carry 0 (1 short)… · alone. Ready yourself… and set out when you are ready." The first says "after **1 days** on the road" (F100). P36 stays open for the duplicate id. | Quest Log. |
 | F82 the invented stand-in | **The code is in (2.30.2: the GM is told who is near), but Vell's story still has Corvin** on the bench, holding the seal and the errand that are Halvard's, with Halvard listed "here" in the same place. → **F101**. | Play screen, party panel, quest page. |
 
+### d. Interface review: the play screen with the 2.30.2 meet-up, the party panel, the Quest Log, a GM-made quest page, the sheet and the Map (Impeccable lens)
+
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent, and the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of 2.30.2 with Vell's save loaded and developer mode off, measuring contrast, targets, fonts, labels and sideways overflow at 1264, 768 and 390 px.) **Not checked:** a real screen reader, touch gestures, performance, theming tokens, the World Map's canvas, anything after a live turn, and the meet-up's "Yes" (it would start a shared scene).
+
+**Mode:** Operate (play, party, Quest Log, Map); Read (the quest page).
+
+| Screen | Contrast below AA | Targets under 24 px | Unlabeled | Font sizes | Overflow at 390 / 768 |
+|---|---|---|---|---|---|
+| Play (Vell) | 0 | **50 of 102** at 1264 (S9: 45 of 84); 51 of 104 at 768; 50 of 104 at 390. New ones: "meet them…" **225×15**, "plan the way" **76×15** | 0 | 10 (9.5–24) | none / none |
+| Quest Log | 0 | 6 of 20 (place and people chips 20 px tall) | 0 | 7 (12–22) | none / none |
+| Quest page (The Lawspeaker's Seal) | 0 | 6 of 17 (chips 22–23 px) | 0 | 8 (10–22) | none |
+| Character sheet | 0 | 19 of 55 (ⓘ 16×16; "The 5 kinds of money" 19 px tall) | 0 | 9 | none |
+| Map | 0 | **1 of 25**, the version chip | 0 | 7 (11–22) | none |
+
+**Cognitive load, the party panel:** passes all 8: two named people, each with where and how far, one action each. **The meet-up line** passes too, but it says one thing twice: "Halvard Ness is in Harmonic Heights — Lower Terrace", the place in the header just below it. When the friend is in the same place, "Halvard Ness is here" is the whole news. At 390 px the line and the first-visit update banner push the story to **797 px** (S8: 582); the banner is once per update, the line stays while he's here.
+
+**What works:** the 2.30.2 meet-up is findable from two places, honest about distance ("as the crow flies"), and opens the game's own box with a name. The Quest Log's "Heard of here, and far off" fixes the 86-day "available here" for good. The sheet and Play-style read in plain words now.
+
+- **F100 [P3] A quest's date and a journey's day count.** The Lawspeaker's Seal: "started **day 12/12/2026**" (a calendar date behind "day", `app.js` ~23831, every GM-made quest). A finished journey: "after **1 days** on the road" (`app.js` 15084). **Fixed on the branch, PR #4** ("started Day N" or "started on <date>"; singular for 1, new journeys only). (`/impeccable clarify`)
+- **F101 [P2] The stand-in outlives the fix.** 2.30.2 tells the GM who is near, but Vell's scene and quest were written before it: Corvin Aldertide, "a lawspeaker… asking for a Verist to read his seal", sits on the bench with Halvard's errand while Halvard is listed "· here" in the party panel and the top line. Who's here lists Hessa and Corvin, not Halvard. Two characters wrote two halves of one meeting and each got a stranger (F82). What to do with a stand-in already in a save is a story call → **P40, needs Erik**. (`/impeccable harden`, for the engine side)
+- **F102 [P3] The same 61 days, two labels.** Party panel: Millbrook "about 61 days away, **as the crow flies**". Quest Log: "about 61 days **on foot** from here". Both are `walkingDays`, a straight line. **Fixed on the branch, PR #4:** the Quest Log says "from here as the crow flies; the road may be longer." (`/impeccable clarify`)
+- **F103 [P2] The meet-up's doors are 15 px tall, and two of them do one thing.** "meet them: start or join a shared scene" (225×15) and "plan the way" (76×15) are link text under the 24 px minimum, on the feature that matters most when two players share a town. "Find or start a party here" opens the same box with other words. **Fixed on the branch, PR #4:** both doors 24 px, and with one friend here the button names them ("meet Halvard: start or join a shared scene"). Left for Erik: one name for the one action, and "is here" instead of repeating the place. (`/impeccable adapt`, `/impeccable clarify`)
+- **F3 / F17, wider:** the play screen's small targets rose to 50 with the party panel and the meet-up line; 10 font sizes.
+
 ## Session 9 — 2026-12-12, 14:49 to 15:04 CST · v2.30.0 on main · review and regression from a local copy (1264, 768 and 390 px)
 
 No turns. Live play saved Vell at 14:33 and Halvard at 14:47, two minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. As in Sessions 7 and 8, I loaded **a copy of Vell's save from origin (as of 14:33) into a local copy of 2.30.0** in my own workspace, with `?dev=0` and every request that isn't to the local copy blocked (the page asked only for the art service, and was refused). Nothing I pressed there reached a save, a model or the family.

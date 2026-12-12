@@ -10,6 +10,8 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
+**Session 9 — in progress, started 2026-12-12 14:49 CST (20:49 UTC).** Scheduled run. Live play saved Vell at 14:33 and Halvard at 14:47, so no turns and no save changes this run: review and regression only.
+
 **Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 (main) · no turns (live play saved Vell and Halvard at 13:39–13:40); Vell's save loaded into a local copy at 1264 and 390 px.** Regression for 2.29.0–2.29.1, and first looks at the Quest Log's own-story page and the Map. Many fixes confirmed: F1, F2 (play screen), F10, F12, F63, F64–F67. Fixed on a new branch, draft **PR #2**: tap-to-explain never fired on the play screen or the sheet (F77). New: F77–F80, P34. The full block is below.
 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.

@@ -26831,7 +26831,13 @@ function renderGambitBuilder(status = "") {
       g.actions = actions;
       g.assessed = assessGambit(actions, gambitCtx());
     } catch (err) {
-      renderGambitBuilder("Couldn't read the plan (" + String(err?.message || err).slice(0, 60) + ") — try again.");
+      // ⛑ AEVI F88 (Session 9): "Failed to fetch" is the browser talking, not the game. A lost connection gets a
+      // player's sentence; any other reason keeps its words, and the raw error still goes to the console.
+      console.warn("[gambit] plan reader failed:", err);
+      const why88 = String(err?.message || err);
+      renderGambitBuilder(/failed to fetch|networkerror|load failed|network request failed/i.test(why88)
+        ? "Couldn't reach the GM to read the plan. Check your connection, then try again."
+        : "Couldn't read the plan (" + why88.slice(0, 60) + ") — try again.");
       return;
     }
     renderGambitBuilder();

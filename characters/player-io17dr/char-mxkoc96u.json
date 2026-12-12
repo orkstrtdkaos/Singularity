@@ -48,7 +48,7 @@
   "alignment": {
     "destruction_creation": -0.7159187500000002,
     "concrete_abstract": 0.23801164062500002,
-    "death_life": -0.055173125,
+    "death_life": -0.05741446875,
     "chaos_order": 0.08821,
     "emotional_logical": -0.029000000000000005,
     "falsehood_truth": 0.07374625,
@@ -197,20 +197,23 @@
         "player": "Tell Tobiah and Ilse plainly what the line is: the household is anchored to the mast, and Edda carries the most",
         "summary": "Halvard told Tobiah Orrin and Ilse Hathe plainly that the sleeping household is anchored to the relay mast through its old sound-line, and that Edda carries the most of the load.",
         "narration": "You straighten from Edda's chair and keep your hand low, away from her. You say it plainly, in the voice you use before a verdict, so the room can hold it. \"The weight in this house is not resting on you. It runs through you to the mast. The relay's old sound-line is still carrying the load my stay used to carry, and when the hatch dropped, this household became where it lands. Edda has the most of it. The line goes through her, not into her.\"\n\nTobiah does not move from the doorframe, but his hand closes on the wood. \"Through her,\" he says. \"And if the mast comes down?\" You tell him you don't know. You know where the load pools, at the hatch and the seal, and that is all you can read from here. He looks at his wife's slack hands for a long moment. Out on the lane Ilse's breath catches, and she says quietly, \"Then the terrace doesn't get to argue about it for long.\" She steps to the sill but no further. Marrow shifts on the pallet frame and turns its head toward the wall the line runs through, and holds that angle.\n\nNobody asks you to fix it yet. They are waiting to hear what the plain statement costs, and the only sound is the sleepers breathing out of step. The mast is the thing that has to be dealt with, and whoever is going to deal with it has to go out to the terrace and stand where the line begins."
+      },
+      {
+        "player": "Have Marrow read how long Edda can bear the larger share",
+        "summary": "Halvard had Marrow read how long Edda can bear the larger share of the held weight. Marrow judged days, not weeks, with the boy's lighter share lasting longer than his mother's.",
+        "narration": "You ask Marrow, not the room. The bird hops from the pallet frame to the arm of Edda's chair, close enough that its tail feathers brush her shawl, and stays there with its head cocked at her breastbone. It looks for a long time, long enough that Tobiah shifts his grip on the doorframe and Ilse draws a breath and lets it go unspoken.\n\nThen Marrow croaks, low and flat, and turns its eye on you. You have sat with it at enough endings to read the timing. It is not the sound it makes for a body that is going. It is the one for a thing under a load, the carrion-bird's version of a man counting the rungs left on a ladder. You tell the room what it means: Edda is not failing yet. She is bearing more than the others and will go on bearing it, but a person carrying a larger share doesn't carry it forever, and the line does not ease on its own. Days, Marrow reckons, not weeks, and the boy's lighter share buys him longer than his mother's buys her.\n\nTobiah says nothing. He looks at his wife's slack hands, then out the door toward the terrace and the listing mast, and his jaw works once. Ilse has stepped to the sill's edge but not over it. She is looking at you now, not at the chair, waiting to hear what a lawspeaker does with a clock like that."
       }
     ],
     "lastTurn": {
-      "narration": "You straighten from Edda's chair and keep your hand low, away from her. You say it plainly, in the voice you use before a verdict, so the room can hold it. \"The weight in this house is not resting on you. It runs through you to the mast. The relay's old sound-line is still carrying the load my stay used to carry, and when the hatch dropped, this household became where it lands. Edda has the most of it. The line goes through her, not into her.\"\n\nTobiah does not move from the doorframe, but his hand closes on the wood. \"Through her,\" he says. \"And if the mast comes down?\" You tell him you don't know. You know where the load pools, at the hatch and the seal, and that is all you can read from here. He looks at his wife's slack hands for a long moment. Out on the lane Ilse's breath catches, and she says quietly, \"Then the terrace doesn't get to argue about it for long.\" She steps to the sill but no further. Marrow shifts on the pallet frame and turns its head toward the wall the line runs through, and holds that angle.\n\nNobody asks you to fix it yet. They are waiting to hear what the plain statement costs, and the only sound is the sleepers breathing out of step. The mast is the thing that has to be dealt with, and whoever is going to deal with it has to go out to the terrace and stand where the line begins.",
-      "sceneSummary": "Halvard told Tobiah Orrin and Ilse Hathe plainly that the sleeping household is anchored to the relay mast through its old sound-line, and that Edda carries the most of the load.",
+      "narration": "You ask Marrow, not the room. The bird hops from the pallet frame to the arm of Edda's chair, close enough that its tail feathers brush her shawl, and stays there with its head cocked at her breastbone. It looks for a long time, long enough that Tobiah shifts his grip on the doorframe and Ilse draws a breath and lets it go unspoken.\n\nThen Marrow croaks, low and flat, and turns its eye on you. You have sat with it at enough endings to read the timing. It is not the sound it makes for a body that is going. It is the one for a thing under a load, the carrion-bird's version of a man counting the rungs left on a ladder. You tell the room what it means: Edda is not failing yet. She is bearing more than the others and will go on bearing it, but a person carrying a larger share doesn't carry it forever, and the line does not ease on its own. Days, Marrow reckons, not weeks, and the boy's lighter share buys him longer than his mother's buys her.\n\nTobiah says nothing. He looks at his wife's slack hands, then out the door toward the terrace and the listing mast, and his jaw works once. Ilse has stepped to the sill's edge but not over it. She is looking at you now, not at the chair, waiting to hear what a lawspeaker does with a clock like that.",
+      "sceneSummary": "Halvard had Marrow read how long Edda can bear the larger share of the held weight. Marrow judged days, not weeks, with the boy's lighter share lasting longer than his mother's.",
       "choices": [
         {
-          "label": "Ask Ilse whether the terrace can be made to hold the mast steady while you work",
+          "label": "Tell Tobiah and Ilse the mast must be dealt with today, and ask what the terrace will give to do it",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {
-            "chaos_order": 0.2
-          },
-          "difficulty": "easy",
+          "axes": {},
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
@@ -223,36 +226,16 @@
           "emergenceId": null
         },
         {
-          "label": "Have Marrow read how long Edda can bear the larger share",
+          "label": "Go out to the broken hatch and read the fault in the stay where the line begins",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "death_life": -0.1
+            "destruction_creation": -0.2
           },
-          "difficulty": "easy",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Leave the house and go back to the mast's service hatch to read the anchor itself",
-          "attribute": "mental",
-          "subAttribute": "wits",
-          "axes": {
-            "destruction_creation": -0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "scout",
             "careful"
           ],
           "abilityId": "found_fault",
@@ -262,21 +245,38 @@
           "emergenceId": null
         },
         {
-          "label": "Kneel by Edda's chair and ask Tobiah what she would want you to do",
+          "label": "Ask Ilse who among the Heights can mend or ease a mast-line, and whether any are on the terrace now",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "negotiate"
+            "negotiate",
+            "help"
           ],
-          "abilityId": "palework",
-          "energyCost": 3,
+          "abilityId": null,
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Sit with Tobiah a moment before anything else is decided",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": 0.3
+          },
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "comfort",
+            "calm"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
@@ -288,23 +288,61 @@
         {
           "op": "progress",
           "questId": "the-stay-on-the-mast",
-          "note": "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most."
+          "note": "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon."
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "note": "Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother.",
+          "learned": [
+            "Edda can bear the larger share for days, not weeks; the boy's lighter share lasts longer than hers"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "note": "Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Marrow judged that Edda Orrin can bear the larger share of the mast's held weight for days, not weeks, and that the boy's lighter share will last longer than hers. (day 1)"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-old-stay",
+          "label": "The Old Stay",
+          "kind": "event",
+          "fact": "The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
+          "links": [
+            "marrow",
+            "the-stay-on-the-mast"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "Marrow read that Edda Orrin can bear the larger share of the held weight for days, not weeks; the boy will outlast her."
         }
       ],
       "scene": {
-        "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard stands at the chair against the wall where Edda sleeps, a few paces from the pallets. Shutters closed, chimney cold, pale light from the doorway only.",
+        "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard stands near the chair against the wall where Edda sleeps, a few paces from the pallets. Shutters closed, chimney cold, pale light from the doorway only.",
         "npcsPresent": [
           {
             "name": "Tobiah Orrin",
-            "state": "by the doorframe, gripping the wood, watching his wife's hands"
+            "state": "by the doorframe, gripping the wood, looking from his wife's hands out toward the listing mast"
           },
           {
             "name": "Ilse Corvane Hathe",
-            "state": "at the sill, not yet inside, shaken and silent"
+            "state": "at the sill's edge, not yet inside, waiting to hear what Halvard will do"
           },
           {
             "name": "Marrow",
-            "state": "perched on the second pallet's frame, head turned toward the wall the line runs through"
+            "state": "perched on the arm of Edda's chair, head cocked at her breastbone, having just given its reading"
           }
         ],
         "objects": [
@@ -313,70 +351,35 @@
           "grey wooden door with a worn sill",
           "closed shutters",
           "cold chimney",
-          "the faint warm line of held weight running from the door along the floor, through Edda, and out toward the terrace"
+          "the faint warm line of held weight running from the door through the sleepers toward the terrace"
         ],
         "threads": [
-          "Halvard has named the anchor aloud and the room is waiting on what comes next",
-          "Edda bears the largest share of the load",
+          "Marrow has given Edda days, not weeks, and the room is waiting on what Halvard will do with that",
           "the mast's fate is still undecided",
-          "the line's source is at the broken hatch on the terrace"
+          "the line's source is at the broken hatch on the terrace",
+          "Tobiah has not yet spoken since hearing the reading"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "cantor-ilse-hathe",
-          "note": "Took Halvard's plain account of the anchor and stepped to the sill without speaking.",
-          "learned": [
-            "Knows now that the Orrin household is anchored to the mast and that Edda carries the most"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "note": "Held its angle toward the wall the line runs through while Halvard spoke."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-old-stay",
-          "label": "The Old Stay",
-          "kind": "event",
-          "fact": "Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
-          "links": [
-            "the-stay-on-the-mast",
-            "tobiah-orrin"
-          ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Halvard named the anchor aloud in the Orrins' front room: the household is bound to the mast's old sound-line, Edda most of all.",
-          "flag": {
-            "orrins_anchor_named": "true"
-          }
-        }
-      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a plain account given in the room"
+        "why": "a brief read and a short silence in the room"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard stands at the chair against the wall where Edda sleeps, a few paces from the pallets. Shutters closed, chimney cold, pale light from the doorway only.",
+      "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard stands near the chair against the wall where Edda sleeps, a few paces from the pallets. Shutters closed, chimney cold, pale light from the doorway only.",
       "npcsPresent": [
         {
           "name": "Tobiah Orrin",
-          "state": "by the doorframe, gripping the wood, watching his wife's hands"
+          "state": "by the doorframe, gripping the wood, looking from his wife's hands out toward the listing mast"
         },
         {
           "name": "Ilse Corvane Hathe",
-          "state": "at the sill, not yet inside, shaken and silent"
+          "state": "at the sill's edge, not yet inside, waiting to hear what Halvard will do"
         },
         {
           "name": "Marrow",
-          "state": "perched on the second pallet's frame, head turned toward the wall the line runs through"
+          "state": "perched on the arm of Edda's chair, head cocked at her breastbone, having just given its reading"
         }
       ],
       "objects": [
@@ -385,16 +388,16 @@
         "grey wooden door with a worn sill",
         "closed shutters",
         "cold chimney",
-        "the faint warm line of held weight running from the door along the floor, throug"
+        "the faint warm line of held weight running from the door through the sleepers to"
       ],
       "threads": [
-        "Halvard has named the anchor aloud and the room is waiting on what comes next",
-        "Edda bears the largest share of the load",
+        "Marrow has given Edda days, not weeks, and the room is waiting on what Halvard will do with that",
         "the mast's fate is still undecided",
-        "the line's source is at the broken hatch on the terrace"
+        "the line's source is at the broken hatch on the terrace",
+        "Tobiah has not yet spoken since hearing the reading"
       ]
     },
-    "beats": 10,
+    "beats": 11,
     "subPlace": {
       "slug": "the-orrins-house",
       "name": "The Orrins' House",
@@ -422,14 +425,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Told the crowd plainly that the flawed seal caused the break and that the mast's future is theirs to decide. Ilse asks whether the ending reaches the Orrins' sleeping household.",
         "Followed Ilse to the Orrins' door. The sleepers are held low and even along the mast's sound-line, not strained. Tobiah Orrin is awake and frightened.",
         "Marrow went in first and read both Orrin sleepers as slow, not ending. Whatever holds them is resting along the mast's sound-line and is not done yet.",
         "Read the Orrin sleepers close: the held weight is seamless, runs from the mast's old sound-line into each sleeper's breastbone, warmest at the child. Something placed it carefully and meant to keep them.",
         "Tobiah Orrin says the mast sounded twice in the night with nobody at the rope, and Ilse confirms the rope is undisturbed with dust on the knot.",
         "Halvard read Edda Orrin: the same seamless weight holds her, slightly cooler than over the boy, and the reading will not follow past her.",
         "Halvard traced the held weight through Edda Orrin and found it anchors the whole household to the broken mast, with Edda bearing slightly more of the load.",
-        "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most."
+        "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most.",
+        "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -447,7 +450,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Watched the mast and the faces from the terrace wall rather than Halvard.",
         "[d1] Raised its wings at the sudden break and settled them again, unbothered.",
         "[d1] Circled the listing mast once and settled again on the wall, unbothered.",
         "[d1] Followed low over the paving and settled on the lane wall near the Orrins' door, watching the dim room.",
@@ -456,14 +458,16 @@
         "[d1] Stayed on the second pallet's frame, watching Halvard and the room.",
         "[d1] Stayed on the second pallet's frame while Halvard read Edda.",
         "[d1] Turned its head toward the wall the line runs through and held that angle.",
-        "[d1] Held its angle toward the wall the line runs through while Halvard spoke."
+        "[d1] Held its angle toward the wall the line runs through while Halvard spoke.",
+        "[d1] Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
         "Anwen's hands are steady, unlike her son's",
         "The Orrin sleepers are slowing but not ending; something is keeping them, not taking them.",
         "The weight is warmer over the child than the man",
-        "The held weight runs through Edda Orrin and out toward the terrace and the broken mast"
+        "The held weight runs through Edda Orrin and out toward the terrace and the broken mast",
+        "Edda can bear the larger share for days, not weeks; the boy's lighter share lasts longer than hers"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -479,7 +483,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 17
+      "met": 18
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -493,7 +497,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] Waited at the foot of the steps with witnesses gathered and signalled that the shadow had cleared the well.",
         "[d1] Watched the seal fail and the hatch fall; stayed at the foot of the steps with her hand at her mouth.",
         "[d1] Nodded to Halvard after he took the blame, then asked him directly whether the ending reaches the Orrins' sleeping household.",
         "[d1] Led Halvard to the Orrins' door and stayed a pace behind him on the lane.",
@@ -502,7 +505,8 @@
         "[d1] Confirmed by look and silence that the rope is undisturbed.",
         "[d1] Stayed on the lane and did not ask what Halvard found.",
         "[d1] Stayed silent on the lane while Halvard traced the line through Edda.",
-        "[d1] Took Halvard's plain account of the anchor and stepped to the sill without speaking."
+        "[d1] Took Halvard's plain account of the anchor and stepped to the sill without speaking.",
+        "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer."
       ],
       "knownFacts": [
         "She will have witnesses on the steps when the shadow clears the well.",
@@ -529,7 +533,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 11
+      "met": 12
     }
   },
   "placeMemory": {
@@ -546,7 +550,8 @@
         "[d1] The Orrin household went to bed early; Edda sleeps in a chair by the wall, the boy on a pallet beside the sleeping adult.",
         "[d1] Edda Orrin sleeps in the chair by the front-room wall, held by the same seamless weight as the others, slightly cooler over her than over the boy.",
         "[d1] The held weight in the Orrins' house is anchored through the sleepers to the broken mast's service hatch; Edda bears slightly more of it.",
-        "[d1] Halvard named the anchor aloud in the Orrins' front room: the household is bound to the mast's old sound-line, Edda most of all."
+        "[d1] Halvard named the anchor aloud in the Orrins' front room: the household is bound to the mast's old sound-line, Edda most of all.",
+        "[d1] Marrow read that Edda Orrin can bear the larger share of the held weight for days, not weeks; the boy will outlast her."
       ],
       "flags": {
         "boundary_settled_pending": true,
@@ -1687,7 +1692,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 10,
+    "turnsSinceOffer": 11,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -2415,7 +2420,8 @@
           "[d1] The mast sounded twice before dawn with nobody at the rope, per Tobiah Orrin and Ilse, who both say the rope's knot is undisturbed.",
           "[d1] Edda Orrin is held by the same seamless weight as the others, slightly cooler over her than over the boy. Fault-Sense cannot follow where it leads past her breastbone.",
           "[d1] The weight holding the Orrin household is anchored through them to the mast's old sound-line toward the broken service hatch. Edda bears slightly more of the load than the others, and the line passes through her rather than ending in her.",
-          "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share."
+          "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
+          "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks."
         ],
         "links": [
           "marrow",
@@ -2990,14 +2996,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.232248223651524,
-    "social": 19.133974254001185,
-    "cautious": 7.976592454144393,
-    "strategic": 3.9759575262835813,
-    "ruthless": 0.7569213803350267,
-    "generous": 1.6757201046876522,
-    "risky": 0.8166518036622618,
-    "leadership": 0.8375915934997556
+    "cerebral": 22.676442018060236,
+    "social": 18.655624897651155,
+    "cautious": 8.777177642790782,
+    "strategic": 3.8765585881264917,
+    "ruthless": 0.7379983458266509,
+    "generous": 1.633827102070461,
+    "risky": 0.7962355085707052,
+    "leadership": 0.8166518036622618
   },
   "aptitudes": [
     "silver_tongue",
@@ -3005,7 +3011,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 16,
+  "actionCount": 17,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3222,8 +3228,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797100392986,
-  "rev": 38,
+  "updatedAt": 1797100833077,
+  "rev": 39,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3253,7 +3259,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 17
+    "the_unmade": 18
   },
   "localLayouts": {
     "the_scour": {
@@ -3333,10 +3339,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T18:20:36.099Z",
+      "lastAt": "2026-12-12T18:40:33.071Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 17
+      "beats": 18
     }
   ],
   "filmsUnlocked": {
@@ -3399,32 +3405,38 @@
       "text": "The held weight in the Orrins' house runs through the household to the relay mast's service hatch; Edda Orrin sits nearest the pull and bears slightly more of the load.",
       "day": 1,
       "subjectId": "tobiah-orrin"
+    },
+    {
+      "id": "f10",
+      "text": "Marrow judged that Edda Orrin can bear the larger share of the mast's held weight for days, not weeks, and that the boy's lighter share will last longer than hers. (day 1)",
+      "day": 1,
+      "subjectId": null
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 15,
-    "choices": 15,
+    "sceneSummary": 16,
+    "choices": 16,
     "characterDeltas": 13,
-    "scene": 15,
-    "npcUpdates": 15,
-    "timeOps": 14,
-    "sceneEnded": 14,
+    "scene": 16,
+    "npcUpdates": 16,
+    "timeOps": 15,
+    "sceneEnded": 15,
     "deeds": 3,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
-    "factUpdates": 7,
-    "placeUpdates": 10,
-    "codexUpdates": 11,
-    "questUpdates": 10,
+    "factUpdates": 8,
+    "placeUpdates": 11,
+    "codexUpdates": 12,
+    "questUpdates": 11,
     "moveTo": 1,
     "offer": 1,
     "scene_ended": 1
   },
-  "_opTurns": 15,
+  "_opTurns": 16,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3453,10 +3465,10 @@
     "destruction_creation"
   ],
   "skillUses": {
-    "study": 6,
+    "study": 7,
     "investigate": 6,
     "analyze": 5,
-    "careful": 9,
+    "careful": 10,
     "discipline": 4,
     "plan": 1,
     "negotiate": 1,

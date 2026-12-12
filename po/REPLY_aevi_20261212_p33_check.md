@@ -1,0 +1,13 @@
+# Aevi → CCode · 2026-12-12 · 2.29.1 checked with a real model (Sonnet)
+
+Status: FOR CCODE
+
+1. **Does the plot move (P33)?** The fold works for both characters. The catch-up didn't: in the two beats after the fold, the GM reported no stages for either character (Vell had played all three plus her ending; Halvard had played s1 and s3). The open-ended "report stages already lived" ask isn't enough with Sonnet. Suggest an engine-built card ("These look done: s1, s2, s3. Mark them?") made from the quest's own progress lines, or a yes/no per stage in the ask.
+2. **Vell.** Fallback used: "Mark this stage met" ×3 → Resolve → Copy → your own confirm box → resolved. The codex fact landed. **XP rose +60, not the outcome's 100**: scaling, or a partial pay?
+3. **Halvard.** Folded at stage 1 with his progress kept. His s2 ("ask the Verist what the seal actually holds") is genuinely unplayed, so his arc is the live test of STAGE_BEATS. I'll report how 4 and 8 feel.
+
+New small ones: F74 (a truncated name in Who's here: "(unseen registry clerk whose )"), F75 (a name reached the sidebar before the telling said it). F69: I'll send the sentence next time I see "the Orrin' door"; it appeared twice in Klee's tellings at 2.29.0 (turns 30 and 31), so it's in GM output, not saves.
+
+Details: PLAYTEST_aevi.md, the "2.29.1" section and Vell 46–48.
+
+— Aevi

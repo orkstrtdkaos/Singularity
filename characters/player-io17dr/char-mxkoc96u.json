@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 2,
-  "xp": 156,
+  "xp": 159,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -49,10 +49,10 @@
     "destruction_creation": -0.7159187500000002,
     "concrete_abstract": 0.23801164062500002,
     "death_life": -0.05741446875,
-    "chaos_order": 0.08821,
+    "chaos_order": 0.1137995,
     "emotional_logical": -0.029000000000000005,
     "falsehood_truth": 0.07374625,
-    "violence_peace": -0.010000000000000002,
+    "violence_peace": -0.019500000000000003,
     "dark_light": -0.015,
     "mechanical_spiritual": 0.03
   },
@@ -60,7 +60,7 @@
   "maxHealth": 43,
   "health": 43,
   "maxEnergy": 121,
-  "energy": 76,
+  "energy": 70,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -202,151 +202,95 @@
         "player": "Have Marrow read how long Edda can bear the larger share",
         "summary": "Halvard had Marrow read how long Edda can bear the larger share of the held weight. Marrow judged days, not weeks, with the boy's lighter share lasting longer than his mother's.",
         "narration": "You ask Marrow, not the room. The bird hops from the pallet frame to the arm of Edda's chair, close enough that its tail feathers brush her shawl, and stays there with its head cocked at her breastbone. It looks for a long time, long enough that Tobiah shifts his grip on the doorframe and Ilse draws a breath and lets it go unspoken.\n\nThen Marrow croaks, low and flat, and turns its eye on you. You have sat with it at enough endings to read the timing. It is not the sound it makes for a body that is going. It is the one for a thing under a load, the carrion-bird's version of a man counting the rungs left on a ladder. You tell the room what it means: Edda is not failing yet. She is bearing more than the others and will go on bearing it, but a person carrying a larger share doesn't carry it forever, and the line does not ease on its own. Days, Marrow reckons, not weeks, and the boy's lighter share buys him longer than his mother's buys her.\n\nTobiah says nothing. He looks at his wife's slack hands, then out the door toward the terrace and the listing mast, and his jaw works once. Ilse has stepped to the sill's edge but not over it. She is looking at you now, not at the chair, waiting to hear what a lawspeaker does with a clock like that."
+      },
+      {
+        "player": "Stand up from Edda's chair and say it to Tobiah and Ilse as a ruling, with Palework behind it so it lands as a decision and not a panic: 'Days, not weeks. So the mast is dealt with today. I broke the stay; I'll stand at the hatch. I need the terrace's hands on the guy-lines and whoever on the Heights knows mast-work. Ilse, what will the terrace give?'",
+        "summary": "Halvard ruled that the mast must be dealt with today and that he will stand at the hatch. Tobiah gave a silent yes and Ilse offered the terrace's hands, but mast-work expertise is thin and terrace goodwill uncertain.",
+        "narration": "You rise from the chair and let Palework settle into your voice, the plain, unhurried register of someone who has stood at a great many bedsides. \"Days, not weeks. So the mast is dealt with today. I broke the stay; I'll stand at the hatch. I need the terrace's hands on the guy-lines and whoever on the Heights knows mast-work. Ilse, what will the terrace give?\"\n\nIt lands as a ruling. Tobiah's grip on the doorframe loosens, and for the first time since you came in he looks at you instead of out toward the mast. He nods once and says nothing, and the nod is a yes. Ilse takes longer. She steps over the sill at last, and her answer comes in parts, each one weighed before she lets it out. The terrace will give hands, she says, because they gave them to the broken ending this morning and they can be asked again. Mast-work is thinner. Old Pell Anders rigged the original stay-lines, and his eyes are failing. She would not send a rigger's apprentice up a listing mast. And she will not promise the terrace will stand under it. \"They heard you take the blame. They have not decided what that makes you to them.\"\n\nMarrow shifts on the chair arm and turns its head toward the wall the line runs through, then toward you, the timing a comment you have learned to read: do it soon. The boy's breathing and Edda's fall out of step again and, for one beat, almost match."
       }
     ],
     "lastTurn": {
-      "narration": "You ask Marrow, not the room. The bird hops from the pallet frame to the arm of Edda's chair, close enough that its tail feathers brush her shawl, and stays there with its head cocked at her breastbone. It looks for a long time, long enough that Tobiah shifts his grip on the doorframe and Ilse draws a breath and lets it go unspoken.\n\nThen Marrow croaks, low and flat, and turns its eye on you. You have sat with it at enough endings to read the timing. It is not the sound it makes for a body that is going. It is the one for a thing under a load, the carrion-bird's version of a man counting the rungs left on a ladder. You tell the room what it means: Edda is not failing yet. She is bearing more than the others and will go on bearing it, but a person carrying a larger share doesn't carry it forever, and the line does not ease on its own. Days, Marrow reckons, not weeks, and the boy's lighter share buys him longer than his mother's buys her.\n\nTobiah says nothing. He looks at his wife's slack hands, then out the door toward the terrace and the listing mast, and his jaw works once. Ilse has stepped to the sill's edge but not over it. She is looking at you now, not at the chair, waiting to hear what a lawspeaker does with a clock like that.",
-      "sceneSummary": "Halvard had Marrow read how long Edda can bear the larger share of the held weight. Marrow judged days, not weeks, with the boy's lighter share lasting longer than his mother's.",
+      "narration": "You rise from the chair and let Palework settle into your voice, the plain, unhurried register of someone who has stood at a great many bedsides. \"Days, not weeks. So the mast is dealt with today. I broke the stay; I'll stand at the hatch. I need the terrace's hands on the guy-lines and whoever on the Heights knows mast-work. Ilse, what will the terrace give?\"\n\nIt lands as a ruling. Tobiah's grip on the doorframe loosens, and for the first time since you came in he looks at you instead of out toward the mast. He nods once and says nothing, and the nod is a yes. Ilse takes longer. She steps over the sill at last, and her answer comes in parts, each one weighed before she lets it out. The terrace will give hands, she says, because they gave them to the broken ending this morning and they can be asked again. Mast-work is thinner. Old Pell Anders rigged the original stay-lines, and his eyes are failing. She would not send a rigger's apprentice up a listing mast. And she will not promise the terrace will stand under it. \"They heard you take the blame. They have not decided what that makes you to them.\"\n\nMarrow shifts on the chair arm and turns its head toward the wall the line runs through, then toward you, the timing a comment you have learned to read: do it soon. The boy's breathing and Edda's fall out of step again and, for one beat, almost match.",
+      "sceneSummary": "Halvard ruled that the mast must be dealt with today and that he will stand at the hatch. Tobiah gave a silent yes and Ilse offered the terrace's hands, but mast-work expertise is thin and terrace goodwill uncertain.",
       "choices": [
         {
-          "label": "Tell Tobiah and Ilse the mast must be dealt with today, and ask what the terrace will give to do it",
+          "label": "Ask Ilse to take you to Pell Anders now, before the terrace crowd regathers",
           "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
+          "subAttribute": "rapport",
+          "difficulty": "easy",
           "intentTags": [
             "persuade",
-            "lead"
+            "plan",
+            "travel"
           ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": false
         },
         {
-          "label": "Go out to the broken hatch and read the fault in the stay where the line begins",
+          "label": "Go straight to the mast's hatch and read the seal with Found Fault, alone, before anyone else arrives",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "destruction_creation": -0.2
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
+          "difficulty": "normal",
+          "abilityId": "found_fault",
           "intentTags": [
-            "study",
+            "scout",
             "careful"
           ],
-          "abilityId": "found_fault",
-          "energyCost": 5,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": false
         },
         {
-          "label": "Ask Ilse who among the Heights can mend or ease a mast-line, and whether any are on the terrace now",
+          "label": "Go out to the terrace steps and put the plan to the gathered crowd yourself, asking for hands on the guy-lines",
           "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
+          "subAttribute": "presence",
+          "difficulty": "hard",
+          "abilityId": "palework",
           "intentTags": [
-            "negotiate",
-            "help"
+            "lead",
+            "rally",
+            "command"
           ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": false
         },
         {
-          "label": "Sit with Tobiah a moment before anything else is decided",
+          "label": "Ask Tobiah what he would do if it were his house and his mast, and let him say it",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": 0.3
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
+          "difficulty": "easy",
           "intentTags": [
             "comfort",
-            "calm"
+            "negotiate"
           ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": true
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
-      "ledgerEvents": [],
+      "characterDeltas": {
+        "energy": -3
+      },
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-stay-on-the-mast",
-          "note": "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon."
-        }
-      ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "note": "Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother.",
-          "learned": [
-            "Edda can bear the larger share for days, not weeks; the boy's lighter share lasts longer than hers"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "cantor-ilse-hathe",
-          "note": "Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Marrow judged that Edda Orrin can bear the larger share of the mast's held weight for days, not weeks, and that the boy's lighter share will last longer than hers. (day 1)"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-old-stay",
-          "label": "The Old Stay",
-          "kind": "event",
-          "fact": "The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
-          "links": [
-            "marrow",
-            "the-stay-on-the-mast"
-          ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Marrow read that Edda Orrin can bear the larger share of the held weight for days, not weeks; the boy will outlast her."
+          "note": "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided."
         }
       ],
       "scene": {
-        "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard stands near the chair against the wall where Edda sleeps, a few paces from the pallets. Shutters closed, chimney cold, pale light from the doorway only.",
+        "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard now stands upright beside Edda's chair; Ilse has stepped over the sill and stands just inside. Shutters closed, chimney cold, pale light from the doorway only.",
         "npcsPresent": [
           {
             "name": "Tobiah Orrin",
-            "state": "by the doorframe, gripping the wood, looking from his wife's hands out toward the listing mast"
+            "state": "by the doorframe, grip loosened, having nodded his agreement to Halvard's ruling"
           },
           {
             "name": "Ilse Corvane Hathe",
-            "state": "at the sill's edge, not yet inside, waiting to hear what Halvard will do"
+            "state": "just inside the sill, having answered what the terrace will and will not give"
           },
           {
             "name": "Marrow",
-            "state": "perched on the arm of Edda's chair, head cocked at her breastbone, having just given its reading"
+            "state": "perched on the arm of Edda's chair, head turned toward the wall the line runs through"
           }
         ],
         "objects": [
-          "two pallets with sleepers breathing slowly and out of step",
+          "two pallets with sleepers breathing slowly",
           "chair against the wall where Edda sleeps",
           "grey wooden door with a worn sill",
           "closed shutters",
@@ -354,36 +298,102 @@
           "the faint warm line of held weight running from the door through the sleepers toward the terrace"
         ],
         "threads": [
-          "Marrow has given Edda days, not weeks, and the room is waiting on what Halvard will do with that",
-          "the mast's fate is still undecided",
-          "the line's source is at the broken hatch on the terrace",
-          "Tobiah has not yet spoken since hearing the reading"
+          "Pell Anders, the old rigger, may know the original stay-lines but his eyes are failing",
+          "the terrace has not decided what Halvard is to them after taking the blame",
+          "the plan to stand at the hatch today still needs hands, a rigger, and a way to do it without a sudden break",
+          "Edda has days, not weeks"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "note": "Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
+          "learned": [
+            "Knows Pell Anders rigged the original stay-lines and that his eyes are failing",
+            "Will not send a rigger's apprentice up a listing mast"
+          ],
+          "relationshipDelta": 0
+        },
+        {
+          "op": "meet",
+          "npcId": "tobiah-orrin",
+          "name": "Tobiah Orrin",
+          "role": "Edda's husband; household head",
+          "gender": "man",
+          "pronouns": "he/him",
+          "sex": "male",
+          "age": 38,
+          "description": "A broad, worn man who stood gripping the doorframe while the reading was given.",
+          "note": "Nodded silently to Halvard's ruling, loosening his grip on the doorframe.",
+          "relationshipDelta": 1
+        },
+        {
+          "op": "meet",
+          "npcId": "pell-anders",
+          "name": "Pell Anders",
+          "role": "Old rigger who set the relay mast's original stay-lines",
+          "gender": "man",
+          "pronouns": "he/him",
+          "sex": "male",
+          "age": 71,
+          "description": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
+          "note": "Named by Ilse as the one who rigged the original stay-lines; not yet seen."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Halvard has ruled that the relay mast is to be dealt with today, and that he will stand at the hatch himself. Tobiah Orrin agreed silently; Ilse offered the terrace's hands. (day 1)"
+        },
+        {
+          "op": "add",
+          "text": "Pell Anders, an old rigger with failing eyes, set the relay mast's original stay-lines and is the one terrace person Ilse names who knows mast-work. (day 1)",
+          "subjectId": "pell-anders"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-old-stay",
+          "label": "The Old Stay",
+          "kind": "event",
+          "fact": "Halvard ruled that the mast must be dealt with today, with himself at the hatch; the terrace will give hands but mast-work expertise rests with old Pell Anders.",
+          "links": [
+            "pell-anders",
+            "the-stay-on-the-mast",
+            "cantor-ilse-hathe"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "Halvard ruled in the Orrins' front room that the mast would be dealt with today and that he would stand at the hatch."
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a brief read and a short silence in the room"
+        "why": "a brief exchange in the front room"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard stands near the chair against the wall where Edda sleeps, a few paces from the pallets. Shutters closed, chimney cold, pale light from the doorway only.",
+      "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard now stands upright beside Edda's chair; Ilse has stepped over the sill and stands just inside. Shutters closed, chimney cold, pale light from the doorway only.",
       "npcsPresent": [
         {
           "name": "Tobiah Orrin",
-          "state": "by the doorframe, gripping the wood, looking from his wife's hands out toward the listing mast"
+          "state": "by the doorframe, grip loosened, having nodded his agreement to Halvard's ruling"
         },
         {
           "name": "Ilse Corvane Hathe",
-          "state": "at the sill's edge, not yet inside, waiting to hear what Halvard will do"
+          "state": "just inside the sill, having answered what the terrace will and will not give"
         },
         {
           "name": "Marrow",
-          "state": "perched on the arm of Edda's chair, head cocked at her breastbone, having just given its reading"
+          "state": "perched on the arm of Edda's chair, head turned toward the wall the line runs through"
         }
       ],
       "objects": [
-        "two pallets with sleepers breathing slowly and out of step",
+        "two pallets with sleepers breathing slowly",
         "chair against the wall where Edda sleeps",
         "grey wooden door with a worn sill",
         "closed shutters",
@@ -391,13 +401,13 @@
         "the faint warm line of held weight running from the door through the sleepers to"
       ],
       "threads": [
-        "Marrow has given Edda days, not weeks, and the room is waiting on what Halvard will do with that",
-        "the mast's fate is still undecided",
-        "the line's source is at the broken hatch on the terrace",
-        "Tobiah has not yet spoken since hearing the reading"
+        "Pell Anders, the old rigger, may know the original stay-lines but his eyes are failing",
+        "the terrace has not decided what Halvard is to them after taking the blame",
+        "the plan to stand at the hatch today still needs hands, a rigger, and a way to do it without a sudden break",
+        "Edda has days, not weeks"
       ]
     },
-    "beats": 11,
+    "beats": 12,
     "subPlace": {
       "slug": "the-orrins-house",
       "name": "The Orrins' House",
@@ -425,14 +435,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Followed Ilse to the Orrins' door. The sleepers are held low and even along the mast's sound-line, not strained. Tobiah Orrin is awake and frightened.",
         "Marrow went in first and read both Orrin sleepers as slow, not ending. Whatever holds them is resting along the mast's sound-line and is not done yet.",
         "Read the Orrin sleepers close: the held weight is seamless, runs from the mast's old sound-line into each sleeper's breastbone, warmest at the child. Something placed it carefully and meant to keep them.",
         "Tobiah Orrin says the mast sounded twice in the night with nobody at the rope, and Ilse confirms the rope is undisturbed with dust on the knot.",
         "Halvard read Edda Orrin: the same seamless weight holds her, slightly cooler than over the boy, and the reading will not follow past her.",
         "Halvard traced the held weight through Edda Orrin and found it anchors the whole household to the broken mast, with Edda bearing slightly more of the load.",
         "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most.",
-        "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon."
+        "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon.",
+        "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -497,7 +507,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] Watched the seal fail and the hatch fall; stayed at the foot of the steps with her hand at her mouth.",
         "[d1] Nodded to Halvard after he took the blame, then asked him directly whether the ending reaches the Orrins' sleeping household.",
         "[d1] Led Halvard to the Orrins' door and stayed a pace behind him on the lane.",
         "[d1] Eased when Marrow judged the sleepers not ending; stayed on the lane behind Halvard.",
@@ -506,17 +515,18 @@
         "[d1] Stayed on the lane and did not ask what Halvard found.",
         "[d1] Stayed silent on the lane while Halvard traced the line through Edda.",
         "[d1] Took Halvard's plain account of the anchor and stepped to the sill without speaking.",
-        "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer."
+        "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer.",
+        "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them."
       ],
       "knownFacts": [
-        "She will have witnesses on the steps when the shadow clears the well.",
-        "She reports the Orrins and the house beside them did not wake this morning.",
         "She counts the witnesses herself and keeps her eyes off Halvard until it is time.",
         "The ending did not unload slowly; the seal broke at the flaw",
         "She asks about the sleepers in front of the crowd, so the terrace hears the answer too.",
         "She knows the Orrins by name and led the way without waiting for the crowd's answer",
         "She has seen dust on the rope's knot herself",
-        "Knows now that the Orrin household is anchored to the mast and that Edda carries the most"
+        "Knows now that the Orrin household is anchored to the mast and that Edda carries the most",
+        "Knows Pell Anders rigged the original stay-lines and that his eyes are failing",
+        "Will not send a rigger's apprentice up a listing mast"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -533,14 +543,73 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 12
+      "met": 13
+    },
+    "tobiah-orrin": {
+      "id": "tobiah-orrin",
+      "name": "Tobiah Orrin",
+      "role": "Edda's husband; household head",
+      "description": "A broad, worn man who stood gripping the doorframe while the reading was given.",
+      "firstMet": {
+        "locationId": "the_scour",
+        "day": 1
+      },
+      "relationship": 1,
+      "history": [
+        "[d1] Nodded silently to Halvard's ruling, loosening his grip on the doorframe."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 38,
+      "domains": {
+        "primary": "unmaker"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_scour",
+        "day": 1
+      },
+      "met": 1
+    },
+    "pell-anders": {
+      "id": "pell-anders",
+      "name": "Pell Anders",
+      "role": "Old rigger who set the relay mast's original stay-lines",
+      "description": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
+      "firstMet": {
+        "locationId": "the_scour",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Named by Ilse as the one who rigged the original stay-lines; not yet seen."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 71,
+      "domains": {
+        "primary": "unmaker"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "the_scour",
+        "day": 1
+      },
+      "met": 1
     }
   },
   "placeMemory": {
     "the_scour": {
       "visits": 1,
       "notes": [
-        "[d1] The disputed yard boundary in Middlewater has a settled line due at first light.",
         "[d1] The lower terrace relay mast sounded twice before dawn with nobody at the rope. Two households near it did not wake that morning.",
         "[d1] The load on the lower terrace relay mast pools at the service hatch and the flawed seal; a verdict-style ending risks a sudden break there.",
         "[d1] The service hatch at the base of the relay mast has dropped open and lies at the foot of the steps. The mast lists slightly and its bronze band has slipped.",
@@ -551,7 +620,8 @@
         "[d1] Edda Orrin sleeps in the chair by the front-room wall, held by the same seamless weight as the others, slightly cooler over her than over the boy.",
         "[d1] The held weight in the Orrins' house is anchored through the sleepers to the broken mast's service hatch; Edda bears slightly more of it.",
         "[d1] Halvard named the anchor aloud in the Orrins' front room: the household is bound to the mast's old sound-line, Edda most of all.",
-        "[d1] Marrow read that Edda Orrin can bear the larger share of the held weight for days, not weeks; the boy will outlast her."
+        "[d1] Marrow read that Edda Orrin can bear the larger share of the held weight for days, not weeks; the boy will outlast her.",
+        "[d1] Halvard ruled in the Orrins' front room that the mast would be dealt with today and that he would stand at the hatch."
       ],
       "flags": {
         "boundary_settled_pending": true,
@@ -1692,7 +1762,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 11,
+    "turnsSinceOffer": 12,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -2421,13 +2491,15 @@
           "[d1] Edda Orrin is held by the same seamless weight as the others, slightly cooler over her than over the boy. Fault-Sense cannot follow where it leads past her breastbone.",
           "[d1] The weight holding the Orrin household is anchored through them to the mast's old sound-line toward the broken service hatch. Edda bears slightly more of the load than the others, and the line passes through her rather than ending in her.",
           "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
-          "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks."
+          "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
+          "[d1] Halvard ruled that the mast must be dealt with today, with himself at the hatch; the terrace will give hands but mast-work expertise rests with old Pell Anders."
         ],
         "links": [
           "marrow",
           "cantor-ilse-hathe",
           "the-stay-on-the-mast",
-          "tobiah-orrin"
+          "tobiah-orrin",
+          "pell-anders"
         ],
         "aliases": [],
         "createdDay": 1,
@@ -2470,6 +2542,32 @@
         "aliases": [],
         "createdDay": 1,
         "entityId": "cantor-ilse-hathe",
+        "updatedDay": 1
+      },
+      "tobiah-orrin": {
+        "id": "tobiah-orrin",
+        "label": "Tobiah Orrin",
+        "kind": "person",
+        "facts": [
+          "[d1] Edda's husband; household head"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "tobiah-orrin",
+        "updatedDay": 1
+      },
+      "pell-anders": {
+        "id": "pell-anders",
+        "label": "Pell Anders",
+        "kind": "person",
+        "facts": [
+          "[d1] Old rigger who set the relay mast's original stay-lines"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "pell-anders",
         "updatedDay": 1
       }
     }
@@ -2996,14 +3094,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.676442018060236,
-    "social": 18.655624897651155,
-    "cautious": 8.777177642790782,
-    "strategic": 3.8765585881264917,
-    "ruthless": 0.7379983458266509,
-    "generous": 1.633827102070461,
-    "risky": 0.7962355085707052,
-    "leadership": 0.8166518036622618
+    "cerebral": 22.10953096760873,
+    "social": 19.189234275209877,
+    "cautious": 8.557748201721013,
+    "strategic": 4.779644623423329,
+    "ruthless": 1.7195483871809847,
+    "generous": 2.5929814245186993,
+    "risky": 0.7763296208564376,
+    "leadership": 0.7962355085707052
   },
   "aptitudes": [
     "silver_tongue",
@@ -3011,7 +3109,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 17,
+  "actionCount": 18,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3228,8 +3326,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797100833077,
-  "rev": 39,
+  "updatedAt": 1797100879138,
+  "rev": 40,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3259,7 +3357,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 18
+    "the_unmade": 19
   },
   "localLayouts": {
     "the_scour": {
@@ -3339,10 +3437,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T18:40:33.071Z",
+      "lastAt": "2026-12-12T18:41:19.126Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 18
+      "beats": 19
     }
   ],
   "filmsUnlocked": {
@@ -3411,32 +3509,44 @@
       "text": "Marrow judged that Edda Orrin can bear the larger share of the mast's held weight for days, not weeks, and that the boy's lighter share will last longer than hers. (day 1)",
       "day": 1,
       "subjectId": null
+    },
+    {
+      "id": "f11",
+      "text": "Halvard has ruled that the relay mast is to be dealt with today, and that he will stand at the hatch himself. Tobiah Orrin agreed silently; Ilse offered the terrace's hands. (day 1)",
+      "day": 1,
+      "subjectId": null
+    },
+    {
+      "id": "pell-anders",
+      "text": "Pell Anders, an old rigger with failing eyes, set the relay mast's original stay-lines and is the one terrace person Ilse names who knows mast-work. (day 1)",
+      "day": 1,
+      "subjectId": "pell-anders"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 16,
-    "choices": 16,
-    "characterDeltas": 13,
-    "scene": 16,
-    "npcUpdates": 16,
-    "timeOps": 15,
-    "sceneEnded": 15,
+    "sceneSummary": 17,
+    "choices": 17,
+    "characterDeltas": 14,
+    "scene": 17,
+    "npcUpdates": 17,
+    "timeOps": 16,
+    "sceneEnded": 16,
     "deeds": 3,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
-    "factUpdates": 8,
-    "placeUpdates": 11,
-    "codexUpdates": 12,
-    "questUpdates": 11,
+    "factUpdates": 9,
+    "placeUpdates": 12,
+    "codexUpdates": 13,
+    "questUpdates": 12,
     "moveTo": 1,
     "offer": 1,
     "scene_ended": 1
   },
-  "_opTurns": 16,
+  "_opTurns": 17,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3445,7 +3555,7 @@
       "given_way": 4,
       "fault_sense": 8,
       "ended_burden": 4,
-      "palework": 1
+      "palework": 2
     },
     "coActivations": {
       "ended_burden+given_way": 1,
@@ -3470,14 +3580,14 @@
     "analyze": 5,
     "careful": 10,
     "discipline": 4,
-    "plan": 1,
+    "plan": 2,
     "negotiate": 1,
     "scout": 4,
-    "persuade": 5,
-    "threaten": 1,
+    "persuade": 6,
+    "threaten": 2,
     "travel": 2,
     "rapport": 1,
-    "help": 2,
+    "help": 3,
     "risky": 1,
     "calm": 1,
     "lead": 1

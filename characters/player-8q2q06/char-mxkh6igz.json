@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 3,
-  "xp": 248,
+  "xp": 261,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -64,8 +64,8 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.37472657960118144,
-    "emotional_logical": -0.04481608685583984,
+    "falsehood_truth": 0.38099025062112235,
+    "emotional_logical": -0.022575282513047842,
     "concrete_abstract": -0.05404562499999999,
     "chaos_order": 0.03,
     "dark_light": 0.025,
@@ -75,7 +75,7 @@
   "maxHealth": 35,
   "health": 35,
   "maxEnergy": 134,
-  "energy": 92,
+  "energy": 89,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -155,97 +155,117 @@
         "player": "Tell Haskett only that it is a warning, and ask him to keep Marr at the counter while you speak to Quill apart",
         "summary": "Vell told Haskett only that the leaf was a warning and had him keep Marr at the counter; she drew Quill apart to the far end of the long desk.",
         "narration": "You rise from the stove with the leaf already folded into the blue notebook and keep your face level. To Haskett you say only that it is a warning, and that you need Marr held where he stands while you speak to Quill apart. You give him nothing about the hand, the scent, or the line about the sentence.\n\nHaskett takes it the way he takes a copying order. He nods once, caps his own pen, and walks to the counter, where he sets himself beside Marr and starts a low, dull talk about the Friday basket and the broom boy. It is ordinary registry grumbling, the kind of talk a man like Marr can't walk out of without it showing. Marr's hand stays flat over his waistcoat. His eyes follow you as far as the stove and then, because Haskett asks him a question about the ledger count, they don't.\n\nQuill has already moved. She's at the dry end of the long desk, as far from the counter as the hall allows, her coat pockets drawn in tight. Up close, the stillness you saw is worse: she holds herself the way a person does when she's been caught reaching for a shelf that isn't there. \"Is it bad?\" she says, barely above the damp. \"You went white at the stove. Not white. The other thing, careful. Is it about me?\"\n\nBehind you there is only Haskett's voice, even and unhurried, keeping Marr where he is."
+      },
+      {
+        "player": "I take the leaf out of the notebook and hand it to Quill, open, the whole thing, including the line about 'she'. I don't hold Verity over her. I tell her: 'I'm not going to read you. You're my friend, and I'd rather be lied to by you than check you. Tell me what you see in it.'",
+        "summary": "Vell handed Quill the scented leaf whole, without Verity, trusting her to say what she saw. Quill read it, disowned the hand, and admitted a gap in her own account she cannot explain.",
+        "narration": "You take the leaf from the blue notebook and hold it out to her open, the whole sheet, the tall square hand and the sweetness coming up off it. You keep Verity down. 'I'm not going to read you,' you say. 'You're my friend, and I'd rather be lied to by you than check you. Tell me what you see in it.'\n\nQuill doesn't take it at once. She looks at your open palm, then at the leaf, and something in her shoulders lets go. She takes it by the edges, the way she handles every page, and reads it twice, her lips moving a little at the line about the sentence. At 'she' her thumb stops against the margin. 'It's not my hand,' she says first, quickly, and then, slower, 'and I can't tell you why I said that first.' She turns the sheet to the lamp. The slant is hurried, the strokes lean forward, the capitals stand square, and she says it reads like someone writing faster than they wanted to be seen thinking. 'The scent is wrong for paper. Nobody perfumes a warning. They perfume a gift, or a funeral.'\n\nThen she tells you the rest without being asked. Her fingers have gone cold on the leaf. 'I carry something and don't know it, that's what you're afraid it says about me. I don't know that it's me. But there's a hole in my own account, Vell. Nine days I sat on the first cut, and I can tell you every reason I gave myself, and none of them were ever the reason.' She does not look away from you saying it. She holds the leaf out again, and the 'she' sits between you on the cold paper, unanswered.\n\nAcross the hall Haskett's low voice keeps going on about brooms and Fridays, and Marr's flat hand hasn't moved from his waistcoat."
       }
     ],
     "lastTurn": {
-      "narration": "You rise from the stove with the leaf already folded into the blue notebook and keep your face level. To Haskett you say only that it is a warning, and that you need Marr held where he stands while you speak to Quill apart. You give him nothing about the hand, the scent, or the line about the sentence.\n\nHaskett takes it the way he takes a copying order. He nods once, caps his own pen, and walks to the counter, where he sets himself beside Marr and starts a low, dull talk about the Friday basket and the broom boy. It is ordinary registry grumbling, the kind of talk a man like Marr can't walk out of without it showing. Marr's hand stays flat over his waistcoat. His eyes follow you as far as the stove and then, because Haskett asks him a question about the ledger count, they don't.\n\nQuill has already moved. She's at the dry end of the long desk, as far from the counter as the hall allows, her coat pockets drawn in tight. Up close, the stillness you saw is worse: she holds herself the way a person does when she's been caught reaching for a shelf that isn't there. \"Is it bad?\" she says, barely above the damp. \"You went white at the stove. Not white. The other thing, careful. Is it about me?\"\n\nBehind you there is only Haskett's voice, even and unhurried, keeping Marr where he is.",
-      "sceneSummary": "Vell told Haskett only that the leaf was a warning and had him keep Marr at the counter; she drew Quill apart to the far end of the long desk.",
+      "narration": "You take the leaf from the blue notebook and hold it out to her open, the whole sheet, the tall square hand and the sweetness coming up off it. You keep Verity down. 'I'm not going to read you,' you say. 'You're my friend, and I'd rather be lied to by you than check you. Tell me what you see in it.'\n\nQuill doesn't take it at once. She looks at your open palm, then at the leaf, and something in her shoulders lets go. She takes it by the edges, the way she handles every page, and reads it twice, her lips moving a little at the line about the sentence. At 'she' her thumb stops against the margin. 'It's not my hand,' she says first, quickly, and then, slower, 'and I can't tell you why I said that first.' She turns the sheet to the lamp. The slant is hurried, the strokes lean forward, the capitals stand square, and she says it reads like someone writing faster than they wanted to be seen thinking. 'The scent is wrong for paper. Nobody perfumes a warning. They perfume a gift, or a funeral.'\n\nThen she tells you the rest without being asked. Her fingers have gone cold on the leaf. 'I carry something and don't know it, that's what you're afraid it says about me. I don't know that it's me. But there's a hole in my own account, Vell. Nine days I sat on the first cut, and I can tell you every reason I gave myself, and none of them were ever the reason.' She does not look away from you saying it. She holds the leaf out again, and the 'she' sits between you on the cold paper, unanswered.\n\nAcross the hall Haskett's low voice keeps going on about brooms and Fridays, and Marr's flat hand hasn't moved from his waistcoat.",
+      "sceneSummary": "Vell handed Quill the scented leaf whole, without Verity, trusting her to say what she saw. Quill read it, disowned the hand, and admitted a gap in her own account she cannot explain.",
       "choices": [
         {
-          "label": "Show Quill the leaf under Verity and watch what she does with it",
+          "label": "Tell her you believe her, and ask what she remembers of the nine days she sat on the first cut",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "comfort",
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Quill to read the leaf aloud and mark which words in it you could have written yourself",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.5
+            "falsehood_truth": 0.3
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
+            "plan"
           ],
-          "abilityId": "verity",
-          "energyCost": null,
+          "abilityId": "scholars_margin",
+          "energyCost": 3,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Tell her only that it names Marr and an unnamed 'she', and ask who 'she' could be",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Keep the leaf shut and ask her plainly what she wasn't able to say about the sweet smell",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Cross back to the counter and let Marr see the leaf's fold and scent, watching his hands, not his face",
+          "attribute": "mental",
+          "subAttribute": "wits",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.2
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "scout",
             "risky"
           ],
-          "abilityId": null,
-          "energyCost": null,
+          "abilityId": "the_plain_seeing",
+          "energyCost": 4,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Say nothing yet; study Quill's hands and pockets for what she is reaching for",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
+          "label": "Fold the leaf away and walk out to the street with Quill, away from both clerks, to decide what to do with it",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {
+            "chaos_order": 0.1
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "travel",
             "careful"
           ],
-          "abilityId": "the_plain_seeing",
+          "abilityId": null,
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "energy": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-missing-page",
+          "note": "Vell showed Quill the whole scented leaf unmonitored; Quill disowned the hand and admitted she cannot account for her own nine days of silence."
+        }
+      ],
       "scene": {
-        "setting": "Inside the registry hall, morning, early rains; Vell has moved from the cold stove to the dry far end of the long desk, away from the counter. Cold stone, damp ink and lamp oil, the sweet smell faint now, shutters propped.",
+        "setting": "Inside the registry hall, morning, early rains; Vell and Quill stand at the dry far end of the long desk, away from the counter. Cold stone, damp ink and lamp oil, the sweet smell strong again off the open leaf, shutters propped.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "standing close to Vell at the far end of the long desk, pockets drawn in, asking whether the leaf is about her"
+            "state": "holding the open scented leaf by its edges, having just said she cannot account for her own nine days"
           },
           {
             "name": "Lyle Haskett",
-            "state": "at the counter beside Marr, pen capped, keeping him talking about the Friday basket"
+            "state": "at the counter beside Marr, pen capped, still keeping him talking about the Friday basket"
           },
           {
             "name": "Dren Marr",
@@ -253,7 +273,8 @@
           }
         ],
         "objects": [
-          "the scented leaf folded into the blue notebook",
+          "the scented leaf, open in Quill's hands",
+          "the blue notebook",
           "the cold stove and spent-leaf basket across the hall",
           "Marr's ruler and lead stub on the counter",
           "the long desk"
@@ -261,41 +282,58 @@
         "threads": [
           "who wrote the leaf, and who 'she' is",
           "what Marr carries without knowing",
-          "whether and how to show Quill the leaf",
-          "Quill's question: is it about her"
+          "Quill's gap in her own account of the nine days",
+          "whether to show Marr or Haskett the leaf"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "second-clerk",
-          "note": "Took Vell's word that the leaf was only a warning and moved to the counter to keep Marr talking about the Friday basket.",
+          "npcId": "companion-quill",
+          "note": "Vell gave her the whole leaf unread by Verity and told her she'd rather be lied to by a friend than check her; Quill read it, disowned the hand, and admitted a hole in her own account of the nine days.",
           "learned": [
-            "Vell has told him only that the leaf is a warning"
-          ]
-        },
+            "Quill cannot say why she kept the first cut secret, only that none of her stated reasons were the real one",
+            "Quill reads the scent as meant for a gift or a funeral, not a warning"
+          ],
+          "relationshipDelta": 1
+        }
+      ],
+      "factUpdates": [
         {
-          "op": "update",
-          "npcId": "dren-marr",
-          "note": "Held at the counter by Haskett's talk while Vell spoke to Quill apart; hand still over his waistcoat."
+          "op": "add",
+          "text": "Vell gave Quill the whole scented leaf without Verity and told her she trusted her; Quill said it is not her hand, and admitted she cannot explain her own nine days of silence about the first cut.",
+          "subjectId": "companion-quill"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-missing-page",
+          "label": "The Missing Page",
+          "kind": "lore",
+          "fact": "Vell chose to trust Quill with the whole scented leaf, Verity withheld; Quill disowned the hand and admitted a gap in her own account she cannot explain, so she may be one of those who carries something unknowingly.",
+          "links": [
+            "companion-quill",
+            "verity"
+          ],
+          "entityId": "the-missing-page"
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quick word to Haskett and a few steps across the hall"
+        "why": "a short, quiet exchange at the desk"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Inside the registry hall, morning, early rains; Vell has moved from the cold stove to the dry far end of the long desk, away from the counter. Cold stone, damp ink and lamp oil, the sweet smell faint now, shutters propped.",
+      "setting": "Inside the registry hall, morning, early rains; Vell and Quill stand at the dry far end of the long desk, away from the counter. Cold stone, damp ink and lamp oil, the sweet smell strong again off the open leaf, shutters propped.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "standing close to Vell at the far end of the long desk, pockets drawn in, asking whether the leaf is about her"
+          "state": "holding the open scented leaf by its edges, having just said she cannot account for her own nine days"
         },
         {
           "name": "Lyle Haskett",
-          "state": "at the counter beside Marr, pen capped, keeping him talking about the Friday basket"
+          "state": "at the counter beside Marr, pen capped, still keeping him talking about the Friday basket"
         },
         {
           "name": "Dren Marr",
@@ -303,7 +341,8 @@
         }
       ],
       "objects": [
-        "the scented leaf folded into the blue notebook",
+        "the scented leaf, open in Quill's hands",
+        "the blue notebook",
         "the cold stove and spent-leaf basket across the hall",
         "Marr's ruler and lead stub on the counter",
         "the long desk"
@@ -311,11 +350,11 @@
       "threads": [
         "who wrote the leaf, and who 'she' is",
         "what Marr carries without knowing",
-        "whether and how to show Quill the leaf",
-        "Quill's question: is it about her"
+        "Quill's gap in her own account of the nine days",
+        "whether to show Marr or Haskett the leaf"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": {
       "slug": "the-registry-counter",
       "name": "The registry counter",
@@ -343,14 +382,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Quill truthfully denied telling Marr which page to finish; she admitted only asking him what a voiding stroke means. Marr claims Vell herself left the unfinished leaf on his counter before opening and never came back for it. That claim is not yet tested.",
         "Under Verity Marr gave a true morning but a hollow quotation of Vell's words, and admitted he never saw her leave: the claim that she left the leaf herself is shown to be words he was handed, not something he witnessed.",
         "Marr cannot name who handed him the words he attributed to Vell; the quotation arrived in him as certain memory, with her cadence and no source.",
         "Marr's account of the morning is true in every sensory detail except the quoted sentence, which arrived whole with no surrounding sensation and a gap where his hand left the ruler; the sentence was placed in him, not remembered.",
         "Marr's false quotation has been corrected under a Standing Word and Haskett independently confirms a sweet flower-going-over smell in the registry two mornings ago; the placing of the sentence is real and was done around that hour.",
         "Quill could not name what a placed memory and the sweet smell share; Haskett says the smell was strongest by the cold stove, where spent leaves are kept.",
         "At the registry's cold stove Vell found a scented leaf addressed to her in a tall, square, hurried hand. Haskett, heard under Verity, says the stove-door opened silently two mornings ago, though its hinge always sticks.",
-        "The scented leaf, read alone, warns Vell not to finish the sentence and says Marr and an unnamed 'she' carry something unknowingly; it is unsigned."
+        "The scented leaf, read alone, warns Vell not to finish the sentence and says Marr and an unnamed 'she' carry something unknowingly; it is unsigned.",
+        "Vell showed Quill the whole scented leaf unmonitored; Quill disowned the hand and admitted she cannot account for her own nine days of silence."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -1794,7 +1833,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 36,
+    "turnsSinceOffer": 37,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2527,7 +2566,8 @@
           "[d2] A sweet, flower-going-over smell was present in the registry on the morning Marr's ruler left its drawer; Marr smelled it and Haskett independently confirmed it, taking it for damp. It was gone before the shutters were propped.",
           "[d2] Quill could not say what a sweet smell and a placed memory share; Haskett puts the smell strongest by the registry's cold stove, among the spent leaves.",
           "[d2] A scented leaf addressed to Vell in a tall, square, hurried hand was found slid down the side of the registry's spent-leaf basket at the cold stove; the sweet smell comes from it alone. Haskett says the stove-door, whose hinge always sticks, opened silently before opening two mornings ago.",
-          "[d2] The scented leaf, read alone, is unsigned and in a tall, square, hurried hand. It tells Vell the page was not stolen from her, warns her not to finish the sentence, asks who benefits from her finishing it, and says Marr carries something unknowingly and so does an unnamed 'she'. The scent was…"
+          "[d2] The scented leaf, read alone, is unsigned and in a tall, square, hurried hand. It tells Vell the page was not stolen from her, warns her not to finish the sentence, asks who benefits from her finishing it, and says Marr carries something unknowingly and so does an unnamed 'she'. The scent was…",
+          "[d2] Vell chose to trust Quill with the whole scented leaf, Verity withheld; Quill disowned the hand and admitted a gap in her own account she cannot explain, so she may be one of those who carries something unknowingly."
         ],
         "links": [
           "the-unblinking-stone",
@@ -3236,23 +3276,24 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.429176115008456,
-    "patient": 6.071281275857035,
-    "craft": 0.4447825110517975,
-    "generous": 1.2017038913868243,
-    "cautious": 14.7905300825189,
-    "strategic": 7.667648272653047,
-    "social": 10.891413169377394,
-    "risky": 3.4164853071897667,
-    "carousing": 0.572929976008282
+    "cerebral": 31.643446712133244,
+    "patient": 5.919499243960609,
+    "craft": 0.43366294827550256,
+    "generous": 2.1716612941021536,
+    "cautious": 15.420766830455928,
+    "strategic": 7.47595706583672,
+    "social": 11.619127840142959,
+    "risky": 3.3310731745100224,
+    "carousing": 0.558606726608075
   },
   "aptitudes": [
+    "silver_tongue",
     "scholar",
     "sage",
     "stalwart",
     "long_game"
   ],
-  "actionCount": 33,
+  "actionCount": 34,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3266,7 +3307,8 @@
     "scholar": 1,
     "long_game": 1,
     "sage": 1,
-    "stalwart": 1
+    "stalwart": 1,
+    "silver_tongue": 1
   },
   "peopleDisposition": {
     "verist": 4,
@@ -3468,14 +3510,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797099566875,
-  "rev": 91,
+  "updatedAt": 1797099639503,
+  "rev": 92,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 36
+    "the_stark_reach": 37
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3565,7 +3607,7 @@
           "entityId": "the-missing-page",
           "type": "arc",
           "birthWeight": 1,
-          "engagementScore": 3,
+          "engagementScore": 4,
           "tier": "established",
           "rating": "PG-13",
           "provenance": {
@@ -3581,6 +3623,10 @@
             {
               "kind": "fact",
               "day": 1
+            },
+            {
+              "kind": "fact",
+              "day": 2
             },
             {
               "kind": "fact",
@@ -3628,10 +3674,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T18:19:26.871Z",
+      "lastAt": "2026-12-12T18:20:39.499Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 36
+      "beats": 37
     }
   ],
   "filmsUnlocked": {
@@ -3806,29 +3852,35 @@
       "text": "The scented leaf says the page was not stolen from Vell, warns her not to finish the sentence, and says Marr and an unnamed 'she' carry something unknowingly. It is unsigned, and the scent was added after the ink dried.",
       "day": 2,
       "subjectId": "the-missing-page"
+    },
+    {
+      "id": "companion-quill",
+      "text": "Vell gave Quill the whole scented leaf without Verity and told her she trusted her; Quill said it is not her hand, and admitted she cannot explain her own nine days of silence about the first cut.",
+      "day": 2,
+      "subjectId": "companion-quill"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 30,
-    "choices": 30,
-    "questUpdates": 28,
-    "scene": 29,
-    "factUpdates": 22,
-    "codexUpdates": 27,
+    "sceneSummary": 31,
+    "choices": 31,
+    "questUpdates": 29,
+    "scene": 30,
+    "factUpdates": 23,
+    "codexUpdates": 28,
     "placeUpdates": 19,
-    "sceneEnded": 29,
+    "sceneEnded": 30,
     "generateRequest": 1,
-    "characterDeltas": 24,
-    "npcUpdates": 28,
-    "timeOps": 25,
+    "characterDeltas": 25,
+    "npcUpdates": 29,
+    "timeOps": 26,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1
   },
-  "_opTurns": 30,
+  "_opTurns": 31,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3841,7 +3893,7 @@
     "schemaVersion": 1,
     "uses": {
       "the_plain_seeing": 6,
-      "verity": 10,
+      "verity": 11,
       "established_fact": 1,
       "weight_of_truth": 5,
       "true_ground": 1,
@@ -4026,9 +4078,9 @@
     "craft": 1,
     "study": 17,
     "help": 2,
-    "careful": 21,
+    "careful": 22,
     "scout": 6,
-    "investigate": 13,
+    "investigate": 14,
     "analyze": 8,
     "persuade": 15,
     "plan": 3,
@@ -4036,7 +4088,9 @@
     "discipline": 1,
     "gamble": 1,
     "travel": 1,
-    "prepare": 1
+    "prepare": 1,
+    "rapport": 1,
+    "give": 1
   },
   "purse": {
     "crystal": 0,

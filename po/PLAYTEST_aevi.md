@@ -42,6 +42,12 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 | 14 | Typed (Haiku): Ended Burden on both families; propose walking the line at first light, the amendment struck, ended under his seal | Ended Burden | 36 vs 29, partial | 78 → 70 | Each family's grip comes off "not the grievance". Anwen: "You'll stand at the line yourself, Lawspeaker." **"✦ The Unmakers: +1 — ended a feud cleanly under lawspeaker's seal."** | ~25 s |
 | 15 | Offered choice (**Fable**): go up to the Heights and tell the cantor | none | 21 vs 73, success, "aided by Waterskin" | 70 → 65 | Two hours up the terrace road; Cantor Ilse Hathe; the **relay mast** his crew left standing under his stay, ribbons and children's shoes on the struts; it sounded twice before dawn with nobody at the rope, and the Orrins "won't get up". Marrow "says nothing at all". | **~45 s** |
 
+| 16 | Offered choice (**Sonnet**): read the mast and the crowd with Fault-Sense | Fault-Sense | 4 vs 79, success, "aided by Traveler's Pack, Marrow · **conserve (2 energy)**" | 65 → 60 | The strain runs down the north stays and pools at the barred hatch, at **his own flawed seal**: "everything the mast has leaned on for fifteen years leans on that wax." The crowd keeps a hand near the post. A quest has appeared: **The Stay on the Mast** (F49 resolved on its own once he went up). | ~30 s |
+
+- **F27, narrowed.** Klee has **never opened the tune panel**, and his roll lines say "conserve (2 energy)" too. So
+  it's not a carry-over from Vell's tab: the line names Conserve on untuned turns for both characters. Either the
+  default intensity is Conserve and the panel shows Standard, or the label is wrong. Check what an untuned choice sends.
+
 - **F48 (P2).** **Narrated travel doesn't move the character.** Turn 15 walks two hours up to the Heights terraces; the
   place header still reads **The Scour** (where he never was; F41). A telling that moves the character should move the
   place, or offer the map.
@@ -207,13 +213,15 @@ Turns 5 and 6 (10:12 to 10:16):
 | 20 | Offered choice (Haiku): press Marr gently on the one column | Weight of Truth (as offered) | 78 vs 83, success, "conserve (2 energy)" untuned | 78 → 76 | 160 → 173 | He finished it "because her hand was so easy to copy", the last page she'd left unfinished; "I thought it would help. It didn't." **The telling is weak: see F47.** | ~25 s |
 | 21 | Typed (**Fable**): ask Quill at full voice whether she told him which page; Verity on her, openly | Verity | 69 vs 82, success, "conserve (4 energy)" untuned | 76 → 72 | Quill: "I never told him there were pages." True, and full of fear. She did ask Marr eight days ago what one straight line means, and let Vell think she'd worked it out: "a small vanity, not a plot." Then Marr: **"The leaf was on my counter because you left it there. You came in before opening… You weren't [back]."** Vell has no entry that puts her in the hall before today. | **~45 s** |
 
+| 22 | Offered choice (**Sonnet**): Verity on Marr, "say it again: which morning, and what exactly did I say" | Verity | 21 vs 88, success | 72 → 62 | 173 → 183 | Two days ago, before the shutters were propped, the morning the ruler left its drawer. **Verity splits it:** the morning, the leaf and the ruler are true as far as he knows; the words he puts in her mouth are "a line someone else fixed for him." "I didn't see you go out… when I looked up the leaf was there and the door was open." The telling keeps **said and shown apart** on its own (cf. P27). | ~30 s |
+
 - **F47 (P2), Haiku telling quality.** Turn 20 shows three failures the Fable turns don't: third person ("without
   looking at Vell"), **script-style dialogue** (`Marr: "I thought it would help."`), and a **meta sentence** that
   narrates the design ("What has changed is that he has now given a reason…"). With F45 (person slips) and F46
   (places merged), Haiku is fine for short beats but drifts on a long scene. Fable turn 21 was the strongest beat of
   the session.
 - **Fable stretch (one in four), 11:38 CST:** Game master's telling set to **Fable** on the models page for turns 15
-  and 21. Tellings ~45 s against Haiku's ~25 s.
+  and 21. Tellings ~45 s against Haiku's ~25 s. **Sonnet from 11:41 CST** (the family's original setting): ~30 s, prose close to Fable's, no drift seen in two turns.
 - **F46 (P2), continuity (Haiku).** In turn 18 Quill says *"I came in around the second bell. **The stub was on the
   counter then.**"* "The night she came in" is her one night visit to **Vell's room**; the stub lives on **Marr's counter**
   at the registry, where she wasn't. The telling has merged the two places. The scene facts hold both; the GM should be

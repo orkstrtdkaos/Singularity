@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 542,
+  "xp": 547,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -71,8 +71,8 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.41409210300948357,
-    "emotional_logical": -0.029130482844624397,
+    "falsehood_truth": 0.4233874978590094,
+    "emotional_logical": -0.03767395870239318,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
     "dark_light": 0.00875,
@@ -83,7 +83,7 @@
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 122,
+  "energy": 117,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -181,106 +181,124 @@
         "player": "Go down to the lower terrace and ask openly for the lawspeaker",
         "summary": "Vell came down onto the lower terrace of Harmonic Heights, asked openly for the lawspeaker, and was pointed to a man waiting on a bench outside the Warden Council's hall with a wrapped bundle on his knees.",
         "narration": "The cut lets you out onto the terrace by a flight of worn steps, and the mud of the slope gives way to flagstones still dark with the morning's rain. Below the rail the stilts of Greywater stand in their pale water. You do not look for a back way or a quiet word. You walk to the first person who looks like they belong here, a woman hauling a coil of rope along the wall, and ask plainly where a lawspeaker is waiting for a Verist to read his seal.\n\nShe stops hauling. Your grey coat does the rest, and nothing in her face asks you to explain it. \"The Warden Council's hall,\" she says, and points with her chin along the terrace to a long low building with its shutters already propped. \"He's been sitting on the bench outside it since the rains started. Won't go in. Says the seal is for the one who comes, not for the ones who sent for him.\" She goes back to her rope.\n\nQuill drops her voice beside you, for once keeping to a single sentence. \"A standing seal read on the terrace, in the open. They'll all be listening.\" Ahead, on a bench by the hall door, a man in a lawspeaker's dull blue sits with both hands flat on a cloth-wrapped bundle on his knees. He has seen the coat. He does not get up. He lifts one hand off the bundle, slowly, as though to show it holds nothing."
+      },
+      {
+        "player": "I go along the terrace to the bench outside the Warden Council's hall, stop in front of the man sitting there, and ask him plainly for his name and whose seal it is before I read anything.",
+        "summary": "Vell asked the lawspeaker plainly for his name and whose seal it was; he gave his name, Corvin Aldertide, and would not say whose seal it is until it is read in the open.",
+        "narration": "You cross the flagstones at an easy pace, past the woman and her rope, and stop in front of the bench where the lawspeaker sits. He is in dull blue, very still, both hands flat on a cloth-wrapped bundle across his knees. When he sees the grey of your coat, one hand lifts from the cloth and opens toward you, palm out and empty. Quill stays a half-step behind you, for once saying nothing.\n\n\"I'm Vell,\" you say. \"A Verist. Before I read anything, I want your name, and whose seal it is.\"\n\nHe takes it as a courtesy and not a demand. \"Corvin Aldertide, lawspeaker of the lower terrace.\" His voice is dry and careful, the voice of someone who has said the same sentence to the same shut door many times. \"The seal is a standing seal, and it is in dispute. I hold it. I do not own it, and I will not say whose it is until it has been read where others can hear the reading.\" He glances at the propped shutters of the hall behind him and does not go on. \"I have waited on this bench since the rains began rather than carry it inside. It is for the one who comes, not for the ones who sent for me.\"\n\nHis answer is half an answer, but it is a true half. You can hear the line where he stops, and he has made no attempt to hide it. His hand stays open on the cloth."
       }
     ],
     "lastTurn": {
-      "narration": "The cut lets you out onto the terrace by a flight of worn steps, and the mud of the slope gives way to flagstones still dark with the morning's rain. Below the rail the stilts of Greywater stand in their pale water. You do not look for a back way or a quiet word. You walk to the first person who looks like they belong here, a woman hauling a coil of rope along the wall, and ask plainly where a lawspeaker is waiting for a Verist to read his seal.\n\nShe stops hauling. Your grey coat does the rest, and nothing in her face asks you to explain it. \"The Warden Council's hall,\" she says, and points with her chin along the terrace to a long low building with its shutters already propped. \"He's been sitting on the bench outside it since the rains started. Won't go in. Says the seal is for the one who comes, not for the ones who sent for him.\" She goes back to her rope.\n\nQuill drops her voice beside you, for once keeping to a single sentence. \"A standing seal read on the terrace, in the open. They'll all be listening.\" Ahead, on a bench by the hall door, a man in a lawspeaker's dull blue sits with both hands flat on a cloth-wrapped bundle on his knees. He has seen the coat. He does not get up. He lifts one hand off the bundle, slowly, as though to show it holds nothing.",
-      "sceneSummary": "Vell came down onto the lower terrace of Harmonic Heights, asked openly for the lawspeaker, and was pointed to a man waiting on a bench outside the Warden Council's hall with a wrapped bundle on his knees.",
+      "narration": "You cross the flagstones at an easy pace, past the woman and her rope, and stop in front of the bench where the lawspeaker sits. He is in dull blue, very still, both hands flat on a cloth-wrapped bundle across his knees. When he sees the grey of your coat, one hand lifts from the cloth and opens toward you, palm out and empty. Quill stays a half-step behind you, for once saying nothing.\n\n\"I'm Vell,\" you say. \"A Verist. Before I read anything, I want your name, and whose seal it is.\"\n\nHe takes it as a courtesy and not a demand. \"Corvin Aldertide, lawspeaker of the lower terrace.\" His voice is dry and careful, the voice of someone who has said the same sentence to the same shut door many times. \"The seal is a standing seal, and it is in dispute. I hold it. I do not own it, and I will not say whose it is until it has been read where others can hear the reading.\" He glances at the propped shutters of the hall behind him and does not go on. \"I have waited on this bench since the rains began rather than carry it inside. It is for the one who comes, not for the ones who sent for me.\"\n\nHis answer is half an answer, but it is a true half. You can hear the line where he stops, and he has made no attempt to hide it. His hand stays open on the cloth.",
+      "sceneSummary": "Vell asked the lawspeaker plainly for his name and whose seal it was; he gave his name, Corvin Aldertide, and would not say whose seal it is until it is read in the open.",
       "choices": [
         {
-          "label": "Cross the terrace and sit beside him before he says a word",
+          "label": "Ask him to unwrap the seal here on the terrace, in the open, and say you will read it where anyone passing can hear",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask who sent for him, and why he will not carry the seal into the hall that disputes it",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Use Verity before he unwraps it, so no false claim about the seal can stand once it is shown",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.5
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "plan"
+          ],
+          "abilityId": "verity",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Take the seat beside him on the bench and let him decide for himself when he is ready",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
             "violence_peace": 0.2
           },
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
+            "comfort",
             "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
-          "trivial": false
-        },
-        {
-          "label": "Read the bundle and the man together before you speak, with Held Clarity",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
-          "trivial": false
-        },
-        {
-          "label": "Ask Quill what a standing seal's disputes usually turn on, quietly, before you reach him",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": 0.1
-          },
-          "difficulty": "very easy",
-          "intentTags": [
-            "study",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true
-        },
-        {
-          "label": "Say plainly across the terrace what you are and that you came for the seal",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "persuade",
-            "lead"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Vell reached the lower terrace, asked openly, and found the lawspeaker waiting on the bench outside the Warden Council's hall with the seal wrapped on his knees."
-        },
-        {
-          "op": "progress",
-          "questId": "journey-gen-harmonic-heights-165",
-          "note": "Vell has arrived on the lower terrace of Harmonic Heights."
+          "note": "Vell reached the bench and learned the lawspeaker's name, Corvin Aldertide; he holds a disputed standing seal and will only have it read in the open."
         }
       ],
       "scene": {
-        "setting": "Outdoors on the lower terrace of Harmonic Heights, midday in the early rains, flagstones dark and wet, mud on the verges and the first green coming. The stilts of Greywater stand below the rail. A long low hall with propped shutters stands along the terrace wall.",
+        "setting": "Outdoors on the lower terrace of Harmonic Heights, midday in the early rains, flagstones dark and wet, mud on the verges and the first green coming. You stand before the bench outside the Warden Council's hall, the stilts of Greywater below the rail.",
         "npcsPresent": [
           {
-            "name": "Quill",
-            "state": "walking beside Vell, keeping her voice low"
+            "name": "Corvin Aldertide, the lawspeaker",
+            "state": "seated on the bench, one hand open on the cloth-wrapped bundle, waiting to be asked what he will say"
           },
           {
-            "name": "the lawspeaker",
-            "state": "seated on the bench by the hall door, one hand lifted from a cloth-wrapped bundle on his knees"
+            "name": "Quill",
+            "state": "half a step behind Vell, silent, watching the lawspeaker's hands"
           },
           {
             "name": "the rope-hauling woman",
-            "state": "going back to hauling a coil of rope along the wall"
+            "state": "going back to hauling a coil of rope along the terrace wall"
           }
         ],
         "objects": [
@@ -297,83 +315,50 @@
       },
       "npcUpdates": [
         {
-          "op": "meet",
-          "npcId": "rope-hauling-woman",
-          "here": true,
-          "name": "Hessa Dunmarrow",
-          "role": "terrace hand",
-          "age": 40,
-          "sex": "female",
-          "gender": "woman",
-          "pronouns": "she/her",
-          "description": "A weathered woman hauling rope along the terrace wall, unbothered by a grey coat.",
-          "note": "Told Vell where the lawspeaker waits and that he will not go inside.",
-          "relationshipDelta": 0
-        },
-        {
-          "op": "meet",
+          "op": "update",
           "npcId": "the-lawspeaker-of-the-lower-terrace",
           "here": true,
           "name": "Corvin Aldertide",
-          "title": "Lawspeaker",
-          "role": "lawspeaker holding a disputed standing seal",
-          "age": 58,
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "description": "A lawspeaker in dull blue who sits very still with both hands on a cloth-wrapped bundle, and shows his empty hand when he sees a Verist.",
-          "note": "Has waited on the bench outside the Warden Council's hall since the rains started; will not go in until the one who comes arrives.",
-          "relationshipDelta": 0
+          "note": "Gave his name when asked plainly; would not say whose the seal is until it is read in the open.",
+          "learned": [
+            "Will not carry the seal inside the hall; has waited on the bench since the rains began.",
+            "Says the seal is for the one who comes, not for the ones who sent for him."
+          ],
+          "relationshipDelta": 1
         }
       ],
       "codexUpdates": [
         {
-          "topic": "harmonic-heights-terrace",
-          "label": "Harmonic Heights — Lower Terrace",
-          "kind": "place",
-          "entityId": "harmonic_heights_terrace",
-          "fact": "The Warden Council's hall stands along the lower terrace wall, and the lawspeaker has waited on the bench outside it rather than go in.",
+          "topic": "standing-seals",
+          "label": "Standing Seals",
+          "kind": "lore",
+          "fact": "The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall.",
           "links": [
             "quest-the-lawspeakers-seal",
-            "standing-seals"
+            "harmonic-heights-terrace"
           ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "The Warden Council's hall stands along the lower terrace wall with its shutters propped; a lawspeaker waits on the bench outside it.",
-          "subPlace": {
-            "name": "The Warden Council's hall",
-            "parent": "harmonic_heights_terrace",
-            "note": "A long low hall on the lower terrace where the public meets the council.",
-            "visited": false
-          }
         }
       ],
       "moveTo": {
         "location": "harmonic_heights_terrace",
-        "why": "came down the drainage cut onto the lower terrace of Harmonic Heights"
-      },
-      "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "the last stretch down the cut and across the terrace"
+        "why": "the scene is already on the lower terrace of Harmonic Heights; this keeps the header with the fiction"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower terrace of Harmonic Heights, midday in the early rains, flagstones dark and wet, mud on the verges and the first green coming. The stilts of Greywater stand below the rail. A long low hall with propped shutters stands along the terrace wall.",
+      "setting": "Outdoors on the lower terrace of Harmonic Heights, midday in the early rains, flagstones dark and wet, mud on the verges and the first green coming. You stand before the bench outside the Warden Council's hall, the stilts of Greywater below the rail.",
       "npcsPresent": [
         {
-          "name": "Quill",
-          "state": "walking beside Vell, keeping her voice low"
+          "name": "Corvin Aldertide, the lawspeaker",
+          "state": "seated on the bench, one hand open on the cloth-wrapped bundle, waiting to be asked what he will say"
         },
         {
-          "name": "the lawspeaker",
-          "state": "seated on the bench by the hall door, one hand lifted from a cloth-wrapped bundle on his knees"
+          "name": "Quill",
+          "state": "half a step behind Vell, silent, watching the lawspeaker's hands"
         },
         {
           "name": "the rope-hauling woman",
-          "state": "going back to hauling a coil of rope along the wall"
+          "state": "going back to hauling a coil of rope along the terrace wall"
         }
       ],
       "objects": [
@@ -388,7 +373,7 @@
         "the two notebooks and the unaccounted sleeps"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -398,7 +383,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 13,
+    "hour": 14,
     "realAnchor": null,
     "part": 0.75
   },
@@ -611,7 +596,8 @@
         "On the road to the Heights, Vell has learned from Quill that a standing seal is a spoken form fixed to a physical mark, and that a lawspeaker would want a Verist to hear whether the word beneath it still holds true.",
         "Vell has returned to the Verists' waygate in Plainyard at dawn and read its posted failure rate, the first plain fact about getting to the Heights.",
         "The Plainyard keeper told Vell the price of the gate is a true, plain statement of destination and reason, and accepted the lawspeaker's seal as a real one.",
-        "Vell reached the lower terrace, asked openly, and found the lawspeaker waiting on the bench outside the Warden Council's hall with the seal wrapped on his knees."
+        "Vell reached the lower terrace, asked openly, and found the lawspeaker waiting on the bench outside the Warden Council's hall with the seal wrapped on his knees.",
+        "Vell reached the bench and learned the lawspeaker's name, Corvin Aldertide; he holds a disputed standing seal and will only have it read in the open."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -621,7 +607,7 @@
       "id": "journey-gen-harmonic-heights-165",
       "kind": "journey",
       "structured": false,
-      "status": "active",
+      "status": "resolved",
       "title": "Journey to Harmonic Heights",
       "summary": "On the road: 1 of 2 legs walked, 1 day out · you are at The Unblinking Stone · about 1 days ahead, 1 ration for it — you carry 0 (1 short) · 1 day walked hungry so far.",
       "progress": [
@@ -629,12 +615,26 @@
         "Stopped at The Unblinking Stone — the road held something.",
         "Vell wrote her truthful line, passed the keeper's nod, and stepped through the Plainyard waygate; the road to Harmonic Heights is open again.",
         "Vell read the real route and cut across the drainage line; the Heights terraces are in sight and the walk is shorter than posted.",
-        "Vell has arrived on the lower terrace of Harmonic Heights."
+        "Vell has arrived on the lower terrace of Harmonic Heights.",
+        "Set down at The Unblinking Stone for a journey to Harmonic Heights — Lower Terrace — 1 leg walked, 0 days on the road."
       ],
       "giver": null,
       "startedAt": "2026-12-12T20:09:53.332Z",
       "startedAtDay": 3,
       "journeyDestId": "gen-harmonic-heights"
+    },
+    {
+      "id": "journey-harmonic_heights_terrace-165",
+      "kind": "journey",
+      "structured": false,
+      "status": "active",
+      "title": "Journey to Harmonic Heights — Lower Terrace",
+      "summary": "about 268.1 days on foot, by way of Axis Gate · 135 rations for the road — you carry 0 (135 short) · 264 nights in the open, 4 under a roof · the worst of the road: The Sunken Choir (perilous) · alone. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "progress": [],
+      "giver": null,
+      "startedAt": "2026-12-12T20:18:56.536Z",
+      "startedAtDay": 3,
+      "journeyDestId": "harmonic_heights_terrace"
     }
   ],
   "npcRegistry": {
@@ -937,11 +937,15 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
-        "[d3] Has waited on the bench outside the Warden Council's hall since the rains started; will not go in until the one who comes arrives."
+        "[d3] Has waited on the bench outside the Warden Council's hall since the rains started; will not go in until the one who comes arrives.",
+        "[d3] Gave his name when asked plainly; would not say whose the seal is until it is read in the open."
       ],
-      "knownFacts": [],
+      "knownFacts": [
+        "Will not carry the seal inside the hall; has waited on the bench since the rains began.",
+        "Says the seal is for the one who comes, not for the ones who sent for him."
+      ],
       "skillsObserved": [],
       "status": "active",
       "sex": "male",
@@ -956,7 +960,7 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
@@ -2296,7 +2300,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 65,
+    "turnsSinceOffer": 66,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3230,12 +3234,14 @@
         "label": "Standing Seals",
         "kind": "lore",
         "facts": [
-          "[d3] Quill says a lawspeaker's standing seal is not a mere mark: it is a spoken form fixed to a physical mark, and the mark is only the receipt. A disputed one would call for a Verist to hear whether the word under it still holds true."
+          "[d3] Quill says a lawspeaker's standing seal is not a mere mark: it is a spoken form fixed to a physical mark, and the mark is only the receipt. A disputed one would call for a Verist to hear whether the word under it still holds true.",
+          "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
           "companion-quill",
-          "harmonic-heights"
+          "harmonic-heights",
+          "harmonic-heights-terrace"
         ],
         "aliases": [],
         "createdDay": 3,
@@ -3899,16 +3905,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.70677074455466,
-    "patient": 3.1434051610963123,
-    "craft": 0.23028609238800818,
-    "generous": 1.1532075668391173,
-    "cautious": 18.476555384624188,
-    "strategic": 11.252020364596518,
-    "social": 14.9866514283116,
-    "risky": 3.8064449207798345,
-    "carousing": 0.2966344271830815,
-    "ruthless": 1.4103206059652873
+    "cerebral": 30.93910147594079,
+    "patient": 3.0648200320689045,
+    "craft": 0.22452894007830798,
+    "generous": 1.1243773776681394,
+    "cautious": 18.014641500008583,
+    "strategic": 10.970719855481605,
+    "social": 14.611985142603809,
+    "risky": 3.7112837977603386,
+    "carousing": 0.2892185665035044,
+    "ruthless": 1.3750625908161551
   },
   "aptitudes": [
     "strategist",
@@ -3918,7 +3924,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 59,
+  "actionCount": 60,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -4160,14 +4166,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106695219,
-  "rev": 146,
+  "updatedAt": 1797106736634,
+  "rev": 147,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 65
+    "the_stark_reach": 66
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4461,10 +4467,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T20:18:15.194Z",
+      "lastAt": "2026-12-12T20:18:56.527Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 65
+      "beats": 66
     }
   ],
   "filmsUnlocked": {
@@ -4758,29 +4764,29 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": {
-    "ref": "harmonic_heights_terrace",
-    "name": "Harmonic Heights — Lower Terrace",
-    "destId": "harmonic_heights_terrace"
+    "ref": "Harmonic Heights, the lower terrace",
+    "name": "Harmonic Heights",
+    "destId": "gen-harmonic-heights"
   },
   "_opEmitted": {
-    "sceneSummary": 57,
-    "choices": 56,
-    "questUpdates": 53,
-    "scene": 56,
+    "sceneSummary": 58,
+    "choices": 57,
+    "questUpdates": 54,
+    "scene": 57,
     "factUpdates": 36,
-    "codexUpdates": 48,
+    "codexUpdates": 49,
     "placeUpdates": 28,
-    "sceneEnded": 55,
+    "sceneEnded": 56,
     "generateRequest": 1,
-    "characterDeltas": 44,
-    "npcUpdates": 48,
+    "characterDeltas": 45,
+    "npcUpdates": 49,
     "timeOps": 49,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
-    "moveTo": 6
+    "moveTo": 7
   },
-  "_opTurns": 57,
+  "_opTurns": 58,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -5055,14 +5061,14 @@
     "help": 2,
     "careful": 36,
     "scout": 9,
-    "investigate": 22,
+    "investigate": 23,
     "analyze": 10,
     "persuade": 25,
     "plan": 9,
     "risky": 8,
     "discipline": 2,
     "gamble": 1,
-    "travel": 11,
+    "travel": 12,
     "prepare": 2,
     "rapport": 1,
     "give": 1,
@@ -5159,7 +5165,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 19,
+  "_sincePair": 20,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -5179,61 +5185,98 @@
   "_opLedger": {
     "moveTo": {
       "applied": 1,
-      "rejected": 4,
-      "lastWhy": "refused-unearned"
+      "rejected": 5,
+      "lastWhy": "journey-planned"
     }
   },
   "journey": {
-    "id": "journey-gen-harmonic-heights-165",
-    "destId": "gen-harmonic-heights",
-    "destName": "Harmonic Heights",
-    "fromId": "the_unblinking_stone_gate_yard",
-    "fromName": "Plainyard",
+    "id": "journey-harmonic_heights_terrace-165",
+    "destId": "harmonic_heights_terrace",
+    "destName": "Harmonic Heights — Lower Terrace",
+    "fromId": "the_unblinking_stone",
+    "fromName": "The Unblinking Stone",
     "createdWorldDay": 165,
     "options": [
       {
         "key": "road-0",
         "kind": "road",
-        "label": "on foot, by way of The Unblinking Stone",
-        "days": 1.1,
+        "label": "on foot, by way of Axis Gate",
+        "days": 268.1,
         "energy": 0,
         "path": [
-          "the_unblinking_stone_gate_yard",
           "the_unblinking_stone",
-          "gen-harmonic-heights"
+          "the_axis_gate",
+          "echo_river_crossing",
+          "millbrook",
+          "sunken_choir",
+          "harmonic_heights_terrace"
         ],
         "gate": null,
         "worst": {
-          "id": "the_unblinking_stone",
-          "name": "The Unblinking Stone",
-          "level": 2
+          "id": "sunken_choir",
+          "name": "The Sunken Choir",
+          "level": 3
         },
-        "nights": 1,
-        "roofs": 1,
-        "camps": 0,
+        "nights": 268,
+        "roofs": 4,
+        "camps": 264,
         "legs": [
           {
             "i": 0,
-            "fromId": "the_unblinking_stone_gate_yard",
-            "toId": "the_unblinking_stone",
-            "fromName": "Plainyard",
-            "toName": "The Unblinking Stone",
-            "days": 0.06250000001967321,
+            "fromId": "the_unblinking_stone",
+            "toId": "the_axis_gate",
+            "fromName": "The Unblinking Stone",
+            "toName": "Axis Gate",
+            "days": 126.98185481968004,
             "danger": 2,
+            "roof": true,
+            "gate": null,
+            "straight": true
+          },
+          {
+            "i": 1,
+            "fromId": "the_axis_gate",
+            "toId": "echo_river_crossing",
+            "fromName": "Axis Gate",
+            "toName": "Echo River Crossing",
+            "days": 53.85927675240769,
+            "danger": 0,
             "roof": true,
             "gate": null
           },
           {
-            "i": 1,
-            "fromId": "the_unblinking_stone",
-            "toId": "gen-harmonic-heights",
-            "fromName": "The Unblinking Stone",
-            "toName": "Harmonic Heights",
-            "days": 1.0001426262325634,
-            "danger": 2,
-            "roof": false,
+            "i": 2,
+            "fromId": "echo_river_crossing",
+            "toId": "millbrook",
+            "fromName": "Echo River Crossing",
+            "toName": "Millbrook",
+            "days": 0.9079934776103253,
+            "danger": 0,
+            "roof": true,
+            "gate": null
+          },
+          {
+            "i": 3,
+            "fromId": "millbrook",
+            "toId": "sunken_choir",
+            "fromName": "Millbrook",
+            "toName": "The Sunken Choir",
+            "days": 33.465871561255774,
+            "danger": 3,
+            "roof": true,
             "gate": null,
             "straight": true
+          },
+          {
+            "i": 4,
+            "fromId": "sunken_choir",
+            "toId": "harmonic_heights_terrace",
+            "fromName": "The Sunken Choir",
+            "toName": "Harmonic Heights — Lower Terrace",
+            "days": 52.92372715688736,
+            "danger": 0,
+            "roof": true,
+            "gate": null
           }
         ]
       }
@@ -5241,49 +5284,11 @@
     "chosenKey": "road-0",
     "soleWay": true,
     "rations": {
-      "needed": 1,
+      "needed": 135,
       "carried": 0
     },
     "company": [],
-    "crafts": {},
-    "underway": {
-      "startedWorldDay": 165,
-      "fromId": "the_unblinking_stone_gate_yard",
-      "fromName": "Plainyard",
-      "wayKey": "road-0",
-      "legIndex": 1,
-      "daysWalked": 0.06250000001967321,
-      "countedDays": 1,
-      "foodDaysLeft": 0,
-      "rationsEaten": 0,
-      "foraged": 0,
-      "hungryDays": 1,
-      "healthTaken": 0,
-      "legs": [
-        {
-          "i": 0,
-          "fromName": "Plainyard",
-          "toId": "the_unblinking_stone",
-          "toName": "The Unblinking Stone",
-          "days": 0.06250000001967321,
-          "danger": 2,
-          "roof": true
-        }
-      ],
-      "stops": [
-        {
-          "atId": "the_unblinking_stone",
-          "atName": "The Unblinking Stone",
-          "why": "encounter",
-          "note": null,
-          "worldDay": 165,
-          "daysWalked": 0.1,
-          "legsWalked": 1
-        }
-      ],
-      "pending": null,
-      "inGambit": null
-    }
+    "crafts": {}
   },
   "_pendingIntent": null,
   "locationImages": {

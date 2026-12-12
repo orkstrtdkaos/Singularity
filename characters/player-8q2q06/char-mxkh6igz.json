@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 524,
+  "xp": 529,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -70,7 +70,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4175589479626577,
+    "falsehood_truth": 0.43168100056452474,
     "emotional_logical": -0.029130482844624397,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
@@ -82,7 +82,7 @@
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 135,
+  "energy": 130,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -163,199 +163,18 @@
       "worldDay": 165,
       "at": "2026-12-12T19:54:36.785Z"
     },
-    "Vell wrote the day into both books, left Sennet Pennock the room, and set out with Quill before dawn for Harmonic Heights, where a lawspeaker seeks a Verist to read his seal."
+    "Vell wrote the day into both books, left Sennet Pennock the room, and set out with Quill before dawn for Harmonic Heights, where a lawspeaker seeks a Verist to read his seal.",
+    "Vell wrote one honest line about the thing at the gate in her second book, nodded to the Plainyard keeper, and went through the waygate with Quill toward Harmonic Heights."
   ],
   "currentLocationId": "the_unblinking_stone",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": {
-    "locationId": "the_unblinking_stone",
-    "turns": [
-      {
-        "player": null,
-        "summary": "At the Plainyard gate the veil went thin for a breath; Vell glimpsed something she cannot describe, and the keeper watched her face rather than the thing.",
-        "narration": "You are standing in the wet flagstones of Plainyard with Quill at your elbow and the board of failure rates at your back when the air in front of you stops being air. There is no sound and no light that you could point to. The yard is still there, the grey-coated keeper with her broom is still there, and laid over them, or under them, is something that has edges you cannot find. It is large. It is attending to you the way you attend to a line in a ledger you have not yet read. Your eyes go to it and slide off and come back, and each time they come back it is a little more than they can hold.\n\nIt lasts about as long as one breath. Then the yard is only a yard, damp and bare, and the broom is still moving in the keeper's hands, and your pulse is loud in your ears. Quill has gone quiet, which she never does. \"Oh,\" she says, not to you. \"Oh, I wasn't looking.\" Her pencil is already out and not writing. Across the flagstones the keeper has stopped sweeping. She is not looking at the place you were looking. She is looking at your face, and her own is perfectly level.\n\nYou reach for your notebook out of habit and find that you do not know what you would write. A Verist ought to be able to say what was there, and you cannot. The nearest honest sentence is that something was, and that you will want to look again."
-      }
-    ],
-    "lastTurn": {
-      "narration": "You are standing in the wet flagstones of Plainyard with Quill at your elbow and the board of failure rates at your back when the air in front of you stops being air. There is no sound and no light that you could point to. The yard is still there, the grey-coated keeper with her broom is still there, and laid over them, or under them, is something that has edges you cannot find. It is large. It is attending to you the way you attend to a line in a ledger you have not yet read. Your eyes go to it and slide off and come back, and each time they come back it is a little more than they can hold.\n\nIt lasts about as long as one breath. Then the yard is only a yard, damp and bare, and the broom is still moving in the keeper's hands, and your pulse is loud in your ears. Quill has gone quiet, which she never does. \"Oh,\" she says, not to you. \"Oh, I wasn't looking.\" Her pencil is already out and not writing. Across the flagstones the keeper has stopped sweeping. She is not looking at the place you were looking. She is looking at your face, and her own is perfectly level.\n\nYou reach for your notebook out of habit and find that you do not know what you would write. A Verist ought to be able to say what was there, and you cannot. The nearest honest sentence is that something was, and that you will want to look again.",
-      "sceneSummary": "At the Plainyard gate the veil went thin for a breath; Vell glimpsed something she cannot describe, and the keeper watched her face rather than the thing.",
-      "choices": [
-        {
-          "label": "Hold the plain seeing on the spot and look again, for whatever the veil left behind",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask the keeper plainly whether she saw it too, and what she was watching in your face",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
-            "study"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Take out the blue notebook and write down only what you can swear to, gaps and all",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "study"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill what she half-saw, and let her think out loud before you say a word of your own",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": 0.2
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "help",
-            "study"
-          ],
-          "abilityId": "scholars_margin",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
-      "ledgerEvents": [],
-      "questUpdates": [],
-      "codexUpdates": [
-        {
-          "topic": "the-unblinking-stone",
-          "label": "The Unblinking Stone",
-          "kind": "place",
-          "entityId": "the_unblinking_stone",
-          "fact": "At the Plainyard gate the veil went thin for the length of a breath, with no warning; what showed through could not be described afterward, and the gate keeper watched the viewer's face rather than the thing itself.",
-          "links": [
-            "quest-the-lawspeakers-seal",
-            "companion-quill"
-          ]
-        }
-      ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "plainyard-keeper",
-          "here": true,
-          "note": "Stopped sweeping when the veil thinned and watched Vell's face rather than the place she was looking; said nothing.",
-          "learned": [
-            "Did not look toward the thinning; watched Vell's face instead"
-          ]
-        }
-      ],
-      "scene": {
-        "setting": "Outdoors in Plainyard, the bare gate-yard outside The Unblinking Stone, on wet flagstones in early-rains morning light, with the failure-rate board behind you and the waygate ahead.",
-        "npcsPresent": [
-          {
-            "name": "Quill",
-            "state": "silent, pencil out but not writing, shaken by what she half-saw"
-          },
-          {
-            "name": "Ansel Brae Tollen",
-            "state": "the gate-yard keeper, stopped sweeping, watching your face with a level look"
-          }
-        ],
-        "objects": [
-          "the board posting the gate's failure rate",
-          "the plain waygate",
-          "the keeper's broom",
-          "the blue notebook in your hand"
-        ],
-        "threads": [
-          "What showed through the veil, and why it cannot be described",
-          "Whether the keeper saw it or only saw you seeing it",
-          "The road to Harmonic Heights and the lawspeaker's seal still waits"
-        ]
-      },
-      "sceneEnded": false
-    },
-    "sceneState": {
-      "setting": "Outdoors in Plainyard, the bare gate-yard outside The Unblinking Stone, on wet flagstones in early-rains morning light, with the failure-rate board behind you and the waygate ahead.",
-      "npcsPresent": [
-        {
-          "name": "Quill",
-          "state": "silent, pencil out but not writing, shaken by what she half-saw"
-        },
-        {
-          "name": "Ansel Brae Tollen",
-          "state": "the gate-yard keeper, stopped sweeping, watching your face with a level look"
-        }
-      ],
-      "objects": [
-        "the board posting the gate's failure rate",
-        "the plain waygate",
-        "the keeper's broom",
-        "the blue notebook in your hand"
-      ],
-      "threads": [
-        "What showed through the veil, and why it cannot be described",
-        "Whether the keeper saw it or only saw you seeing it",
-        "The road to Harmonic Heights and the lawspeaker's seal still waits"
-      ]
-    },
-    "beats": 1,
-    "subPlace": {
-      "slug": "vell-s-copyist-s-room",
-      "name": "Vell's copyist's room",
-      "day": 3
-    }
-  },
+  "activeScene": null,
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null,
-    "part": 0.75
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -580,7 +399,8 @@
       "summary": "On the road: 1 of 2 legs walked, 1 day out · you are at The Unblinking Stone · about 1 days ahead, 1 ration for it — you carry 0 (1 short) · 1 day walked hungry so far.",
       "progress": [
         "Reached The Unblinking Stone — day 1 of the road.",
-        "Stopped at The Unblinking Stone — the road held something."
+        "Stopped at The Unblinking Stone — the road held something.",
+        "Vell wrote her truthful line, passed the keeper's nod, and stepped through the Plainyard waygate; the road to Harmonic Heights is open again."
       ],
       "giver": null,
       "startedAt": "2026-12-12T20:09:53.332Z",
@@ -816,11 +636,12 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d3] Seen sweeping the yard as Vell read the board; has not yet spoken to you.",
         "[d3] Answered plainly that the gate's price is a true, whole statement of destination and reason; approved of the lawspeaker's seal as a reason and left the choice to Vell.",
-        "[d3] Stopped sweeping when the veil thinned and watched Vell's face rather than the place she was looking; said nothing."
+        "[d3] Stopped sweeping when the veil thinned and watched Vell's face rather than the place she was looking; said nothing.",
+        "[d3] Nodded Vell through the gate once she had written her true line; stayed behind at her broom."
       ],
       "knownFacts": [
         "Asks every traveller what they came for and waits for a whole answer",
@@ -2167,7 +1988,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 62,
+    "turnsSinceOffer": 63,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3724,16 +3545,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 32.1042722846221,
-    "patient": 3.3914585598233953,
-    "craft": 0.24845850255116445,
-    "generous": 1.2442098531280619,
-    "cautious": 17.857002724522463,
-    "strategic": 11.088003899832723,
-    "social": 15.090370562752952,
-    "risky": 4.106820326200871,
-    "carousing": 0.3200425384736293,
-    "ruthless": 1.5216122790636792
+    "cerebral": 32.301665477506546,
+    "patient": 3.3066720958278104,
+    "craft": 0.24224703998738534,
+    "generous": 1.2131046067998603,
+    "cautious": 18.4105776564094,
+    "strategic": 10.810803802336904,
+    "social": 14.713111298684128,
+    "risky": 4.004149818045849,
+    "carousing": 0.3120414750117885,
+    "ruthless": 1.4835719720870872
   },
   "aptitudes": [
     "strategist",
@@ -3743,7 +3564,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 56,
+  "actionCount": 57,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3977,14 +3798,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106213338,
-  "rev": 142,
+  "updatedAt": 1797106594238,
+  "rev": 143,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 62
+    "the_stark_reach": 63
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4278,10 +4099,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T20:10:13.308Z",
+      "lastAt": "2026-12-12T20:16:34.102Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 62
+      "beats": 63
     }
   ],
   "filmsUnlocked": {
@@ -4575,30 +4396,30 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 54,
-    "choices": 53,
-    "questUpdates": 50,
-    "scene": 53,
+    "sceneSummary": 55,
+    "choices": 54,
+    "questUpdates": 51,
+    "scene": 54,
     "factUpdates": 36,
     "codexUpdates": 46,
     "placeUpdates": 27,
-    "sceneEnded": 52,
+    "sceneEnded": 53,
     "generateRequest": 1,
-    "characterDeltas": 42,
-    "npcUpdates": 46,
-    "timeOps": 46,
+    "characterDeltas": 43,
+    "npcUpdates": 47,
+    "timeOps": 47,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
-    "moveTo": 3
+    "moveTo": 4
   },
-  "_opTurns": 54,
+  "_opTurns": 55,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 6.5
+    "quill": 6.75
   },
   "bondLogFrom": 0,
   "practice": {
@@ -4851,13 +4672,21 @@
       "day": 3,
       "worldDay": 165,
       "actionCount": 51
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 3,
+      "worldDay": 165,
+      "actionCount": 56
     }
   ],
   "skillUses": {
     "craft": 1,
-    "study": 26,
+    "study": 27,
     "help": 2,
-    "careful": 34,
+    "careful": 35,
     "scout": 8,
     "investigate": 22,
     "analyze": 10,
@@ -4866,7 +4695,7 @@
     "risky": 8,
     "discipline": 2,
     "gamble": 1,
-    "travel": 8,
+    "travel": 9,
     "prepare": 2,
     "rapport": 1,
     "give": 1,
@@ -4963,7 +4792,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 16,
+  "_sincePair": 17,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -4983,7 +4812,7 @@
   "_opLedger": {
     "moveTo": {
       "applied": 1,
-      "rejected": 1,
+      "rejected": 2,
       "lastWhy": "journey-planned"
     }
   },
@@ -5093,5 +4922,9 @@
   "locationImages": {
     "the_unblinking_stone_gate_yard": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Plainyard%3A%20A%20bare%20stone%20yard%20with%20a%20wall%20and%20a%20gate%20arch%20and%20nothing%20else%3A%20no%20ornament%2C%20no%20benches%2C%20no%20shade.%20A%20Verist%20stands%20at%20the%20city%20door%20and%20asks%20one%20question%20of%20everyone%20who%20comes%20through.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=10334&nologo=true",
     "the_unblinking_stone": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Unblinking%20Stone%3A%20Buildings%20of%20unadorned%20grey%20stone%20%E2%80%94%20no%20carving%2C%20no%20paint%2C%20no%20hangings%2C%20no%20furnishings%20beyond%20the%20plain%20necessary.%20Square%20openings%2C%20flat%20lintels%2C%20straight%20streets.%20Hard%20daylight%2C%20nothing%20softened.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=16019&nologo=true"
+  },
+  "_placeSlip": {
+    "id": "gen-harmonic-heights",
+    "name": "Harmonic Heights"
   }
 }

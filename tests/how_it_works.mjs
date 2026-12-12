@@ -24473,12 +24473,18 @@ console.log("\n── §305 · the people Erik named — two joins by his word, 
       && (o304.notes || []).length === 1 && !(again304.notes || []).length
       && JSON.stringify(Object.entries(silas304.npcRegistry).filter(([k]) => k !== "cassiel-ord" && k !== "veth-ondra")) === others304));
   // ⚠️ HIS RUNG IS AEVI'S TO SET, and the arithmetic is recorded here so the note to her cannot drift from the engine: play adds growth
-  // on top of an authored rung, so `leader` (floor 12) reads 15 on Silas's save today where an authored `level: 15` would read 18.
+  // on top of an authored rung, so `leader` (floor 12) read 15 on Silas's save the day Erik ruled it, where an authored `level: 15` read 18.
+  // ⚠️ AND THIS FIXTURE INHERITED LIVE PLAY TOO: it counted on the meetings the save held that day (12, worth three levels). Silas met him a
+  // sixteenth time, he grew a level as the rule says he should, and the gate went red on the rule WORKING. So the copy goes back to that day.
+  if (silas304.npcRegistry?.["cassiel-ord"]) {
+    const { standing: _s304, completions: _c304, conditionSteps: _k304, ...then304 } = silas304.npcRegistry["cassiel-ord"];
+    silas304.npcRegistry["cassiel-ord"] = { ...then304, met: 12 };
+  }
   const cas = npcs304["cassiel-ord"], keep304 = { tier: cas.tier, level: cas.level };
   const at = (tier, level) => { cas.tier = tier; if (level === undefined) delete cas.level; else cas.level = level; return F304.levelOfPerson(silas304, "cassiel-ord", { content: CT304 }); };
   const asLeader = at("leader"), asLevel15 = at("notable", 15);
   cas.tier = keep304.tier; if (keep304.level === undefined) delete cas.level; else cas.level = keep304.level;
-  check("§305: ⚑ Cassiel's rung is the author's — and the one that reads Erik's 15 on Silas's save today is `leader`, not an authored `level: 15`",
+  check("§305: ⚑ Cassiel's rung is the author's — and the one that read Erik's 15 on Silas's save the day he ruled it is `leader`, not an authored `level: 15`",
     asLeader === 15 && asLevel15 === 18 && cas.pronouns === "he/him", JSON.stringify({ asLeader, asLevel15, now: cas.tier }));
 }
 

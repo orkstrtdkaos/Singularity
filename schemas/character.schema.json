@@ -42,6 +42,15 @@
       "description": "SNG-679 Part R · R3 (CCODE-682, `mending.js`): the reckoning for each thing this character broke that the locals spent on, keyed by the thing's map key — the damage it is about, its state (owed, asking, sent, found, settled, forgiven), the day it began, how it was seen, and what has been paid. The damages debt itself lives in `worldState.debts`.",
       "additionalProperties": { "type": "object" }
     },
+    "damagesClosed": {
+      "type": "object",
+      "description": "SNG-679 Part R · R3 (CCODE-737, `mending.js closeDamages`): the damages owed to this character's holds that are finished with, order id → how it ended, so a paid or forgiven reckoning is written into the hold's history once. Written empty on the first pass. Declared 2026-12-12 when live saves carried it.",
+      "additionalProperties": { "type": "string", "enum": ["paid", "forgiven"] }
+    },
+    "startingLocation": {
+      "type": "string",
+      "description": "Where this character BEGAN, as a location id, written once at birth (`finishOnce` in app.js, CCODE-483). ⚠️ Not where they are: `currentLocationId` is that, and the two part the first time they travel. `powers.js` reads it for the region they came from. Saves born before CCODE-483 do not have it. Declared 2026-12-12 when the first character born since then synced."
+    },
     "localLayouts": { "type": "object", "description": "SNG-678 L1 (CCODE-639): the generated local layouts, one per place id, cached on the save so a grown place's local map draws the same on a reload (localLayoutFor: authored canon → this cache → generated). Declared 2026-10-07 when Loki's play wrote the first one." },
     "caravans": { "type": "array", "description": "SNG-654 lever A (CCODE-542): the standing trade runs and loads in transit, written by engine/caravan.js. Declared by Aevi 2026-09-28 when a live save first carried it." },
     "schemaVersion": {

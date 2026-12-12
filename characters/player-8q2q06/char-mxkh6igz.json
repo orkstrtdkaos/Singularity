@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 5,
-  "xp": 437,
+  "xp": 497,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -125,14 +125,38 @@
       }
     }
   ],
-  "deeds": [],
+  "deeds": [
+    {
+      "at": "2026-12-12T19:54:36.785Z",
+      "locationId": "the_unblinking_stone",
+      "communityId": "verist.stone",
+      "description": "The Cut Page — Copy",
+      "tags": [
+        "quest",
+        "resolution",
+        "copy"
+      ],
+      "weight": 2,
+      "spread": []
+    }
+  ],
   "relationships": {},
   "chronicle": [
     "Quill told Vell the cutter chose the three leaves that stop mid-thought, taking the question rather than any answer, and said she would cut the leaf Vell could not read herself back into.",
     "Vell barred the room, wrote the day down, and slept eight hours with Quill keeping watch; she woke to an untouched notebook and an unfinished sentence.",
     "Vell wrote the sentence she actually said on a fresh leaf and gave it to Marr under a Standing Word, fixing the account; Lyle Haskett independently confirmed a faint sweet, flower-going-over smell in the registry two mornings ago.",
     "At the registry hall, Vell traced the cut pages to their source: Marr admitted finishing her margin and, under Verity, could not name who put her false quoted words in him. She found the scented leaf by the cold stove, five pre-set upright ticks in one tall square hand at every break, and a paid copying day twelve days back in the registry pay-book that her own notebook does not record, initialed in a hand not on the roll. Quill's nine-day gap proved a blank, not a concealment, ending cleanly at 'yet'. Vell fixed the ticks under a Standing Word and left a sealed challenge in the pay-book summoning the unseen clerk to the counter alone at first light tomorrow, then left the hall with Quill.",
-    "Vell barred a room near the registry, wrote the day down, and slept eight hours under Quill's watch; she woke to an untouched notebook and the hour of her challenge arriving."
+    "Vell barred a room near the registry, wrote the day down, and slept eight hours under Quill's watch; she woke to an untouched notebook and the hour of her challenge arriving.",
+    {
+      "kind": "quest_resolved",
+      "questId": "the-cut-page",
+      "title": "The Cut Page",
+      "outcome": "Copy",
+      "summary": "Copy the page into a new notebook and keep both. Become the registrar of her own forgetting, and let the count be honest for once.",
+      "narration": [],
+      "worldDay": 165,
+      "at": "2026-12-12T19:54:36.785Z"
+    }
   ],
   "currentLocationId": "the_unblinking_stone",
   "startingLocation": "the_unblinking_stone",
@@ -383,7 +407,7 @@
       "id": "the-cut-page",
       "title": "The Cut Page",
       "structured": true,
-      "status": "active",
+      "status": "resolved",
       "premise": "Vell Saumblau wakes to find the page of her own notebook cut out clean, in the same hand she uses to cut her own pages. Every morning she reads herself back from blue ink, and this morning a day of herself is gone. Either someone knows her hand well enough to forge its absence, or she tore it out in a sleep she cannot remember and wrote nothing down about why.",
       "stakes": "To learn what she wrote and who she was before she chose to forget it, or to accept that the woman in the notebook was never the whole of her and decide whether the missing page is a theft or a mercy.",
       "axis": null,
@@ -564,7 +588,11 @@
         }
       ],
       "takenUpAt": 49,
-      "awaitingResolution": true
+      "awaitingResolution": true,
+      "outcomeId": "copy",
+      "outcomeName": "Copy",
+      "resolvedAt": "2026-12-12T19:54:36.785Z",
+      "resolvedWorldDay": 165
     }
   ],
   "npcRegistry": {
@@ -2986,6 +3014,19 @@
         "createdDay": 3,
         "entityId": "the-unseen-clerk",
         "updatedDay": 3
+      },
+      "vell-saumblau-keeps-two-notebooks-now-o": {
+        "id": "vell-saumblau-keeps-two-notebooks-now-o",
+        "label": "",
+        "kind": "lore",
+        "facts": [
+          "[d3] Vell Saumblau keeps two notebooks now, one for the day and one for the sleeps she cannot account for, and the registry will not audit the second."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 3,
+        "entityId": "vell-saumblau-keeps-two-notebooks-now-o",
+        "updatedDay": 3
       }
     },
     "deferredMysteries": []
@@ -3606,7 +3647,7 @@
   },
   "peopleDisposition": {
     "verist": 4,
-    "blazeborn": 2,
+    "blazeborn": 4,
     "cogitant": 1,
     "veilwright": -1
   },
@@ -3804,8 +3845,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797105226631,
-  "rev": 122,
+  "updatedAt": 1797105276787,
+  "rev": 123,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -4635,5 +4676,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 10
+  "_sincePair": 10,
+  "worldEvents": [],
+  "locationState": {}
 }

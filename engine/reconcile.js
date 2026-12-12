@@ -3379,9 +3379,62 @@ export const CHARACTER_STEPS = [
       return moved ? { notes: [`dials-on-one-scale: ${moved} grown person(s) brought onto 0..1`] } : {};
     }
   },
+  {
+    version: 98, id: "made-up-copy-into-its-real-place", playerFacing: true,
+    // ⛔ CCODE-763 (Aevi's F83). The GM sent Vell to `harmonic_heights`; the name lookup missed, and a second Harmonic Heights was made a day's walk from the town she
+    // left. Version 19 folds a copy into the real place whose file `supersedes` it, but it ran once per save, carried no rooms, and marked every place it touched as a
+    // claim won back. This folds that one copy, whole: the rooms, the notes, the people last seen there, the quests that point at it.
+    // ⚠️ NAMED, NOT GENERAL: run over every declared copy it also took Silas's old "Center", and with it roads he has walked. Another copy is another decision.
+    // ⚠️ THE ROAD TO THE COPY DOES NOT COME WITH IT. It ran to a place that was never there, and kept, it would join two towns a season apart by a day's walk.
+    apply: (c, ctx) => {
+      const locs = ctx.content?.locations || {}, joined = [];
+      for (const [canonId, loc] of Object.entries(locs)) for (const genId of (loc?.supersedes || [])) {
+        const rec = c.generated?.location?.[genId];
+        if (genId !== "gen-harmonic-heights" || c.locationAliases?.[genId] === canonId || !(rec || c.placeMemory?.[genId] || c.currentLocationId === genId)) continue;
+        foldPlace(c, genId, canonId);
+        joined.push(loc.name || canonId);
+      }
+      return joined.length ? { notes: joined.map(n => `The game had made a second ${n}, in the wrong part of the world. There is one again. What you did there is kept.`) } : {};
+    }
+  },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content
   // lands with SNG-017), Reach-tradition eligibility surfacing, universal-role tagging.
 ];
+
+/** ⛔ CCODE-763 — ONE PLACE WAS WRITTEN DOWN UNDER TWO IDS: everything this save says of `genId` is said of `canonId`. Where both have something to say, notes and rooms
+ *  are joined and the fuller value stays. The copy's own record is kept, marked, so nothing that still holds the old id is left pointing at nothing. Mutates `c`. */
+export function foldPlace(c, genId, canonId) {
+  const merge = (a, b) => {
+    if (a == null) return b;
+    if (b == null) return a;
+    if (Array.isArray(a) && Array.isArray(b)) return [...a, ...b.filter(x => !a.some(y => JSON.stringify(y) === JSON.stringify(x)))];
+    if (typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) { const o = { ...a }; for (const [k, v] of Object.entries(b)) o[k] = merge(a[k], v); return o; }
+    return typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a;
+  };
+  for (const [from, to] of Object.entries(c.placeEdges || {})) c.placeEdges[from] = (to || []).filter(x => x !== genId);
+  if (c.placeEdges) delete c.placeEdges[genId];
+  if (c.localLayouts) delete c.localLayouts[genId];   // drawn for a stopping place on a road; the real place has its own
+  // a plan to walk to the copy is a plan along a road that was never there: done if they are standing at it, and gone if they never set out
+  if (c.journey?.destId === genId) c.journey = null;
+  const there = [genId, canonId].includes(c.currentLocationId), toCopy = (q) => q?.journeyDestId === genId && q.status === "active";
+  if (there) for (const q of (c.quests || []).filter(toCopy)) q.status = "completed";
+  else if (Array.isArray(c.quests)) c.quests = c.quests.filter(q => !toCopy(q));
+  const walk = (o) => {
+    if (!o || typeof o !== "object") return;
+    for (const k of Object.keys(o)) {
+      if (o[k] === genId) o[k] = canonId; else walk(o[k]);
+      if (k === genId) { const v = o[genId]; delete o[genId]; o[canonId] = merge(o[canonId], v); }
+    }
+  };
+  for (const [k, v] of Object.entries(c)) {
+    if (k === "generated" || k === "locationAliases" || k === "placeEdges") continue;
+    if (v === genId) c[k] = canonId; else walk(v);
+  }
+  for (const [kind, recs] of Object.entries(c.generated || {})) if (kind !== "location") walk(recs);
+  if (Array.isArray(c.knownPlaces)) c.knownPlaces = [...new Set(c.knownPlaces)];
+  if (c.generated?.location?.[genId]) c.generated.location[genId].supersededBy = canonId;
+  c.locationAliases = { ...(c.locationAliases || {}), [genId]: canonId };
+}
 
 /** Highest registered step version for a kind — a freshly-created entity stamps this so
  *  no migration step (e.g. seed-from-aggregate) fires on something born current. */

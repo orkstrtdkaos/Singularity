@@ -401,21 +401,24 @@ ${invitationsDetail}`);
   if (bandsJoinedDetail) world.push(`## BANDS THIS CHARACTER CHOSE TO JOIN — led by another traveler. A member, not a subordinate: the leader cannot command this character, and this character does not speak for the leader.
 ${bandsJoinedDetail}`);
   // ⛔ CCODE-359: another player's character is in this same town. People may speak of them; nobody may speak FOR them.
-  if (travelersHereDetail) world.push(`## ANOTHER TRAVELER IS HERE — a player's character is in this same place, seen recently (real time).
+  if (travelersHereDetail) world.push(`## ${/^- (?!NOT HERE)/m.test(travelersHereDetail) ? "ANOTHER TRAVELER IS HERE — a player's character is in this same place" : "ANOTHER TRAVELER IS NEAR — a player's character is a short walk from here"}, seen recently (real time).
 - People here may mention them the way townsfolk mention a newcomer, and if this character goes looking, say honestly where they were last seen.
 - ⛔ NEVER voice them, move them, describe what they are doing right now, or decide anything for them — they belong to someone else's game, and what they do next is that player's.
 - If the two should meet in person, the players can open a shared scene together; do not stage the meeting yourself.
+- ⛔ NO DOUBLES. Never make up a person with this traveler's name, or with their trade AND their errand. If this character is looking for someone like that, people here say it is this traveler, and where they were last seen.
 ${travelersHereDetail}`);
   // ⛔ CCODE-383: another traveler's hold nearby — known here, open to a visit, and never the GM's to take.
   // ⛔ CCODE-387: a journey agreed and not yet walked — the character is still here, readying it
   if (journeyDetail) world.push(`## A JOURNEY IS PLANNED — agreed, and not yet begun. The character is still here, readying it.
 - Let it be readied as the fiction allows: rations to buy, people to gather, affairs to settle, word to leave.
 - ⛔ Never move them and never narrate the departure or the road: setting out is the player's, from the journey card, and the engine walks the road when they do.
+- ⛔ Never offer a choice that sets out, walks the road, or leaves town: the card beside your choices is that door. Offer what there is to do here first.
 ${journeyDetail}`);
   // ⛔ CCODE-390: a journey on the road and stopped — the character stands where it stopped, and the road waits for the player
   if (journeyUnderwayDetail) world.push(`## A JOURNEY IS ON THE ROAD — stopped part-way, and waiting. The character stands where the road stopped.
 - Play what is here: the road stopped for a reason, and this scene is that reason.
 - ⛔ Never move them on and never walk the rest of the road for them: taking it up again is the player's, from the journey card, and the engine walks it.
+- ⛔ Never offer a choice that goes on down the road: the card beside your choices is that door.
 ${journeyUnderwayDetail}`);
   if (powersHereDetail) world.push(`## POWERS THAT HOLD THIS GROUND — somebody claims this place, and the character can see it.
 - These are forces, not people: a toll gang, a barony, a crown, a council. They can be dealt with, paid, allied with, defied or broken.

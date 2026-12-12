@@ -148,15 +148,18 @@ export function resolveLocationId(ref, locations = {}, { here = null } = {}) {
   ref = locationRefToString(ref);
   if (!ref) return null;
   const raw = String(ref).trim();
-  if (locations[raw]) return raw;
+  // ⛔ CCODE-763: a made-up copy that has been folded into its real place answers as the real place, by id and by name alike.
+  const real = (k) => { const s = k ? locations[k]?.supersededBy : null; return s && locations[s] ? s : k; };
+  if (locations[raw]) return real(raw);
   const slug = raw.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/(^_|_$)/g, "");
-  if (locations[slug]) return slug;
+  if (locations[slug]) return real(slug);
   const lc = raw.toLowerCase();
   // ⛔ THE NEAREST OF SEVERAL (Erik 2026-09-06). Two places that answer to one word were decided by file order,
   // position-blind — that is how a name once minted a second Hub. Told where the character stands (`here`: a record
   // or an id), each tier below hands back the CLOSEST match by walking days; not told, it behaves exactly as before.
   const hereLoc = here && typeof here === "object" ? here : (here ? locations[here] : null);
   const pick = (keys) => {
+    keys = [...new Set(keys.map(real))];
     if (keys.length <= 1 || !hereLoc?.worldPos) return keys[0] ?? null;
     let best = keys[0], bestD = Infinity;
     for (const k of keys) { const d = walkingDays(hereLoc, locations[k]); if (d != null && d < bestD) { best = k; bestD = d; } }
@@ -174,6 +177,19 @@ export function resolveLocationId(ref, locations = {}, { here = null } = {}) {
   if (byAliasSlug.length) return pick(byAliasSlug);
   const loose = Object.entries(locations).filter(([, l]) => { const n = (l.name || "").toLowerCase(); return n && (n.includes(lc) || lc.includes(n)); }).map(([k]) => k);
   if (loose.length) return pick(loose);
+  // ⛔ CCODE-763 (Aevi's F83) — A NAME WRITTEN AS AN ID IS STILL THAT NAME. The GM sent Vell to `harmonic_heights`. "Harmonic Heights" finds the Lower Terrace on the
+  // pass above; the same words with an underscore found nothing, so a second Harmonic Heights was made a day's walk from where she stood, and every road, card and
+  // meeting key pointed at a place nobody else was in. Read as words, and only once every pass above has missed, so nothing that resolved before resolves differently.
+  // ⚠️ Two words or more, and from the front: "the lower terrace" is any town's.
+  const wordsOf = (x) => String(x || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "");
+  const want = wordsOf(raw);
+  if (want.split(" ").length < 2) return null;
+  const bag = (w) => w.split(" ").filter(x => !/^(?:the|of|in|at|on)$/.test(x)).sort().join(" ");
+  const named = Object.entries(locations).flatMap(([k, l]) => [l?.name, ...(l?.aliases || [])].map(wordsOf).filter(Boolean).map(w => [k, w]));
+  for (const test of [(w) => w === want, (w) => bag(w) === bag(want), (w) => w.startsWith(`${want} `), (w) => w.includes(" ") && want.startsWith(`${w} `)]) {
+    const hit = named.filter(([, w]) => test(w)).map(([k]) => k);
+    if (hit.length) return pick(hit);
+  }
   return null;
 }
 

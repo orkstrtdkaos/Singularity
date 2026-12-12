@@ -2943,7 +2943,7 @@ console.log("\n── §187 · five kinds of carriage, a crew that is the engine
   const app187 = rd("app.js").replace(/^\s*\/\/.*$/gm, "");
   check("§187: ⛔ the page reads it — the card says what she is and where, the control sails her, and a refusal is SAID not swallowed",
     /const car = carriageOf\(h\); const voy = voyageOf\(h\);/.test(app187) && /data-hold-sail=/.test(app187) && /const r = sailHolding\(character, h, to, \{/.test(app187)
-    && /stays where she is — \$\{r\.why\}/.test(app187) && /character\.currentLocationId = to; advanceClock/.test(app187));
+    && /stays where she is — \$\{r\.why\}/.test(app187) && /character\.currentLocationId = to; sceneSubPlace = null; advanceClock/.test(app187));
   check("§187: ⛔ the world brings her in on the pass that already advances holdings, and says so as news",
     /voyageTick\(character, \{ worldDay: absoluteWorldDay\(now\)/.test(rd("engine/worldtick.js")) && /for \(const n of vt\.notes\) news\.push\(stampNews\(n,/.test(rd("engine/worldtick.js")));
   check("§187: ⛔ the GM has both ops with their contract, and a willed carriage records the bearer as steward — you hold it WITH them",
@@ -19613,7 +19613,8 @@ console.log("\n── §245 · a fellow traveler is a person the world has a rec
   const card245 = T245.travelerCard(full245, { playerKey: "pk", now: 1 });
   // ⚠️ CCODE-359 ADDED `where`, ON ERIK'S WORD ("it would be great to have Adelheid and he meet"): a town and a place, published so
   // two travelers can find each other. It is only ever what `whereOf` derives — never coordinates, a route, a pack or a bond.
-  const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "pronouns", "updatedAt", "where"]);
+  // ⚠️ CCODE-763 added `background`, their trade: who they are, so another player's GM can tell them from somebody it makes up.
+  const allowed245 = new Set(["id", "name", "playerKey", "level", "origin", "background", "pronouns", "updatedAt", "where"]);
   check("§245: ⛔ the card carries nothing from the save but who they are (and, with CCODE-359, which town) — no pack, no bonds",
     Object.keys(card245).every(k => allowed245.has(k)) && !("currentLocationId" in card245) && !("pronouns" in card245),
     Object.keys(card245).join(","));
@@ -20286,7 +20287,7 @@ console.log("\n── §251 · another traveler is here, and the town can find t
     /## ANOTHER TRAVELER IS HERE/.test(p251) && p251.includes(gm251) && /NEVER voice them, move them/.test(p251));
   const A251 = rd("app.js").replace(/\r\n/g, "\n");
   check("§251: ⛔ the play screen says who is here with a door to a shared scene, and a scene the player opens carries its town",
-    /here359 = travelersHere\(sharedTravelers\.index, \{ selfId: character\.id, where: whereOf\(character, CONTENT\.locations \|\| \{\}\) \}\);/.test(A251)
+    /here359 = travelersHere\(sharedTravelers\.index, \{ selfId: character\.id, self: character, where: whereOf\(character, CONTENT\.locations \|\| \{\}\) \}\);/.test(A251)
     && /id="traveler-meet"/.test(A251) && /scene\.communityId = CONTENT\.locations\?\.\[character\.currentLocationId\]\?\.communityId \|\| null;/.test(A251)
     && /syncTravelers\(\{ character, profile, locations: CONTENT\.locations \}\)/.test(A251));
 }
@@ -38264,8 +38265,8 @@ console.log("\n── §430 · a person's four dials — one scale, a guard, the
   const step = RC.CHARACTER_STEPS.find((s) => s.id === "dials-on-one-scale");
   const save = { generated: { npc: { a: { personality: { warmth: -0.4, trust: 0.9, candor: 0, patience: 0.4 } }, b: { name: "no dials" } } } };
   const r = step?.apply(save, {});
-  check("§430: ⛔ THE SAVES — a grown person's dials (written against a schema that said −1..1) come over by (x + 1) / 2, once, as the newest step",
-    !!step && step.version === Math.max(...RC.CHARACTER_STEPS.map((s) => s.version)) && JSON.stringify(save.generated.npc.a.personality) === JSON.stringify({ warmth: 0.3, trust: 0.95, candor: 0.5, patience: 0.7 })
+  check("§430: ⛔ THE SAVES — a grown person's dials (written against a schema that said −1..1) come over by (x + 1) / 2, once, at version 97",
+    !!step && step.version === 97 && new Set(RC.CHARACTER_STEPS.map((s) => s.version)).size === RC.CHARACTER_STEPS.length && JSON.stringify(save.generated.npc.a.personality) === JSON.stringify({ warmth: 0.3, trust: 0.95, candor: 0.5, patience: 0.7 })
     && /1 grown person/.test(r?.notes?.[0] || ""), JSON.stringify(save.generated.npc.a.personality));
 
   // ── the GM is told ──
@@ -39096,6 +39097,129 @@ console.log("\n── §448 · the stages already lived, and a name the story ne
   const before = { clerk: { name: "The Unseen Clerk", nameRevealed: false }, marr: { name: "Dren Marr", nameRevealed: true } };
   const reg = { clerk: { name: "Sennet Pennock", nameRevealed: true }, marr: { name: "Dren Marr", nameRevealed: true }, newcomer: { name: "Ilse", nameRevealed: true } };
   check("§448: ⛔ A NAME THE TELLING NEVER SAID IS SAID (F75), and one it did say is not said twice", N.namesLearnedUnsaid(before, reg, "\"Now the name… Who you are.\"").map(x => x.now).join() === "Sennet Pennock" && !N.namesLearnedUnsaid(before, reg, "\"Sennet,\" she says.").length && !N.namesLearnedUnsaid(before, reg, "It was Pennock's hand.").length && /namesLearnedUnsaid\(namesBefore, character\.npcRegistry, turn\.narration\)/.test(app));
+}
+/* ═════ §449 — THE ROAD THE ENGINE WALKS, AND THE ROOM LEFT BEHIND (CCODE-761) ═════ */
+// Aevi's live Vell, turns 49 to 56: the telling took the hubward road, the header said "Vell's copyist's room", first in town and then at Plainyard.
+console.log("\n── §449 · the planned road, the room left behind, and a traveler told about herself (CCODE-761) ──");
+{
+  const I = await import("../engine/intent.js"), P = await import("../engine/places.js"), T = await import("../engine/travelers.js"), GM449 = rd("engine/gm.js"), app = rd("app.js");
+  const yes = ["Walk the hubward road and use the hours to ask Quill what she remembers of seals and lawspeakers", "Set out at once", "I press on", "Walk on in silence and listen to the road ahead", "Leave town", "Take the north road", "We start down the old mill path", "begin the journey", "write up the day, then set off"];
+  const no = ["Read the road ahead for tracks", "Stop at the next rise and write the walk into both notebooks", "Ask the keeper about the road", "Watch the road from the window", "Take the cup", "Set out the plates and the cups".replace("Set out", "Lay out"), "Walk over to the window", "Follow her to the kitchen", "Take the road home to heart".replace("Take", "Draw"), "Move closer to the fire"];
+  check("§449: ⛔ words that take the road are heard, in the offered choice that started this and in plain typing", yes.every(I.takesTheRoad), yes.filter(x => !I.takesTheRoad(x)).join(" | "));
+  check("§449: …and words that only look at a road, or move across a room, are not", !no.some(I.takesTheRoad), no.filter(I.takesTheRoad).join(" | "));
+  check("§449: they are asked about only while a journey waits, never of talk, a message, or an answer already given",
+    /if \(!j\?\.destId \|\| j\.destId === character\.currentLocationId \|\| j\.underway\?\.pending/.test(app) && /action\.departureDeclined \|\| isSpeechAct\(action\.label\) \|\| travelIntentOf\(action\)\) return null;/.test(app) && /!isRemoteContact\(said\.join\(" "\)\) && said\.some\(takesTheRoad\) \? j : null/.test(app));
+  check("§449: ⛔ 'STAY' IS HEARD — the answer is written on the choice, and the action that is read carries it (CCODE-464 came straight back)", /departureDeclined: !!choice\.departureDeclined/.test(app));
+  check("§449: a place a day's walk off raises the journey card wherever it lies, neighbours in one region included", /departureGateFor\(ti387, character, CONTENT\.locations\) \|\| \(plan387 \? \{ kind: "departure" \} : null\)/.test(app));
+  check("§449: and the GM is told not to offer the road as a choice, planned or stopped", (GM449.match(/⛔ Never offer a choice that (?:sets out, walks the road|goes on down the road)/g) || []).length === 2);
+
+  const v = { placeMemory: {}, codex: { topics: {} } }, ROOM = "Vell's copyist's room", at = "the_unblinking_stone";
+  P.applyPlaceUpdates(v, at, [{ subPlace: { name: ROOM, visited: true } }], { day: 3 });
+  const then = P.lastEnteredSubPlace(v, at);
+  P.applyPlaceUpdates(v, at, [{ note: "The registry is shut at night." }], { day: 3 });
+  check("§449: ⛔ A ROOM REMEMBERED IS NOT A ROOM ENTERED — a beat that records nothing about it leaves the memory alone and moves nobody", P.enteredThisBeat(v, at, then) === null && P.lastEnteredSubPlace(v, at)?.name === ROOM);
+  P.applyPlaceUpdates(v, at, [{ subPlace: { name: ROOM, visited: true } }], { day: 3 });
+  check("§449: …and walking back into the same room is an entry", P.enteredThisBeat(v, at, then)?.name === ROOM);
+  check("§449: the first room of a town never visited is an entry too", P.enteredThisBeat(v, at, null)?.name === ROOM);
+  check("§449: going outdoors leaves the room; a garden that names itself does not", I.leftTheRoom("Outdoors on the hubward road beyond the registry town, deep night", ROOM) && I.leftTheRoom("Outside, in fine mist", ROOM)
+    && !I.leftTheRoom("Outdoors in Vell's copyist's room yard", ROOM) && !I.leftTheRoom("Vell's copyist's room near the registry, deep night", ROOM) && !I.leftTheRoom("Outdoors in the walled garden, at dusk", "The Walled Garden") && !I.leftTheRoom("", ROOM) && !I.leftTheRoom(null, null));
+  check("§449: ⛔ every door that changes the place leaves the room: the GM's move, and both rides with a moving hold", /character\.currentLocationId = destId;\n {6}sceneSubPlace = null;/.test(app) && (app.match(/character\.currentLocationId = to; sceneSubPlace = null;/g) || []).length === 2);
+
+  const now = Date.parse("2026-12-12T20:00:00Z"), card = (id, name, playerKey) => ({ id, name, playerKey, level: 5, updatedAt: new Date(now - 36e5).toISOString(), where: { communityId: "c.stone", settlementId: at, settlementName: "The Unblinking Stone" } });
+  const idx = { travelers: { a: card("a", "Vell Saumblau", "p1"), b: card("b", "Vell Saumblau", "p1"), c: card("c", "Orrin Tace", "p1"), d: card("d", "Vell Saumblau", "p2"), e: card("e", "Halvard Ness", "p3") } };
+  const self = { id: "b", name: "Vell Saumblau", playerKey: "p1" }, where = { communityId: "c.stone", settlementId: at };
+  check("§449: ⛔ VELL IS NOT TOLD THAT VELL IS IN TOWN — her older copy is her; her player's other character, and another player's namesake, are not", T.travelersHere(idx, { selfId: "b", self, where, now }).map(c => c.id).sort().join() === "c,d,e", T.travelersHere(idx, { selfId: "b", self, where, now }).map(c => c.id).join());
+  check("§449: …nor is the GM told that her own name belongs to another player", !/Vell Saumblau is in/.test(T.travelersHereForGM({ travelers: { a: idx.travelers.a, b: idx.travelers.b } }, { character: self, where, now }) || ""));
+}
+/* ═════ §450 — WHOSE ROADS, WHOSE WORDS, AND THE BOX THAT SAYS ITS NAME (CCODE-762) ═════ */
+console.log("\n── §450 · the plan says whose roads it measures, the arc that ran on, the named box (CCODE-762) ──");
+{
+  const J = await import("../engine/journeyplan.js"), Q = await import("../engine/quests.js"), app = rd("app.js"), css = rd("style.css");
+  const way = (days) => ({ chosenKey: "r", options: [{ key: "r", days, label: "on foot" }] });
+  check("§450: ⛔ A LONG ROAD SAYS WHOSE ROADS IT MEASURES BY (Erik: the planner routes by what the character knows), and a short one is left alone", /roads and gates you know\. Ask around/.test(J.roadsYouKnowLine(way(268.1), {})) && J.roadsYouKnowLine(way(1.1), {}) === null && J.roadsYouKnowLine(null, {}) === null);
+  const L = { here: { name: "The Unblinking Stone", worldPos: { colatitude: 60, longitude: 20 } }, far: { name: "Harmonic Heights — Lower Terrace", worldPos: { colatitude: 40, longitude: 60 } } };
+  const c = { currentLocationId: "here", knownPlaces: ["here"] };
+  const typed = J.journeyDestName(c, "far", L, "here", "the lower terrace"), untold = J.journeyDestName(c, "far", L, "here");
+  check("§450: the player's own word labels the plan, in quotation marks, and the record's name is not handed over", /^“the lower terrace”/.test(typed) && !/Harmonic/.test(typed) && /^a place you have not heard of/.test(untold), `${typed} · ${untold}`);
+  check("§450: …and once it is heard of, the place has its name", J.journeyDestName({ ...c, knownPlaces: ["here", "far"] }, "far", L, "here", "the lower terrace") === L.far.name);
+  check("§450: only a word the player really typed is kept", /function saidPlace\(ti, action\)[\s\S]{0,200}normName\(action\?\.exactWords \|\| ""\)\.includes\(normName\(ref\)\) \? ref : null/.test(app));
+
+  const arcs = JSON.parse(rd("content/packs/valley/lore/greater_arcs.json")).arcs, q = { id: "what-the-water-remembers", title: "W", structured: true, arcId: "arc_what_wakes_beneath", status: "active", stakes: "s", stages: [{ id: "s1", objective: "o" }], outcomes: [], routes: [], stageIndex: 0 };
+  const ran = Q.questArcRanOn(q, arcs, () => 4);
+  check("§450: ⛔ A QUEST WHOSE ARC HAS REACHED ITS LAST STAGE SAYS SO — and at any stage before, or once it is over, it says nothing", ran?.arc === "What Wakes Beneath" && ran.stage === "Awake" && Q.questArcRanOn(q, arcs, () => 3) === null && Q.questArcRanOn({ ...q, status: "resolved" }, arcs, () => 4) === null && Q.questArcRanOn({ ...q, arcId: null }, arcs, () => 4) === null && Q.questArcRanOn(q, arcs) === null, JSON.stringify(ran));
+  const told = Q.structuredQuestsForGM({ quests: [q], abilities: [] }, { arcs, stageOf: () => 4 });
+  check("§450: the GM hears it, and the registry row hands the arcs over", /THE WORLD HAS MOVED PAST THIS QUEST'S OPENING: What Wakes Beneath now stands at its last stage, "Awake"/.test(told) && !/MOVED PAST/.test(Q.structuredQuestsForGM({ quests: [q], abilities: [] }, {})) && /arcs: env\.CONTENT\.greaterArcs, stageOf:/.test(rd("engine/gm_registry.js")));
+  check("§450: at the decision the ways through are put away, so the endings are said once", /routes\.length && !atDecision \?/.test(app));
+
+  check("§450: ⛔ EVERY BOX THE GAME OPENS IS NAMED BY ITS OWN QUESTION, described by its hint (P34)", /d\.setAttribute\("aria-labelledby", name762\.id\)/.test(app) && /d\.setAttribute\("aria-describedby", hint762\.id\)/.test(app) && /<div id="gb-words">/.test(app) && /<h3 id="gb-title">/.test(app)
+    && [...app.matchAll(/gameBox\(`([\s\S]{0,40})/g)].every(m => /^(?:<h3 id="gb-title">|\$\{boxWords\()/.test(m[1])), [...app.matchAll(/gameBox\(`([\s\S]{0,40})/g)].map(m => m[1]).join(" | "));
+  check("§450: the world map can be asked for a place by name, and lists only places heard of", /<label for="globe-find">Find a place<\/label>/.test(app) && /function findablePlaces\(\)[\s\S]{0,400}isPlaceKnown\(character, id, CONTENT\.locations\)/.test(app));
+  check("§450: the map's field buttons clear 24 px, and the stakes label clears AA", /\.field-kind \{[^}]*min-height: 26px/.test(css) && /\.field-mark \{[^}]*min-height: 26px/.test(css) && /\.quest-stakes-label \{[^}]*color: var\(--ink-dim\)/.test(css));
+  check("§450: the one checked module is clean: every glyph in a property note sits behind its dash (P35)", !/@(?:property|typedef) \{[^}]*\} \S+ +[^\x00-\x7F]/.test(rd("engine/targeting.js")));
+}
+
+// ⛔ AEVI 2026-12-12 (P34, Erik: "There already is a meet up feature… modify it so it's more user friendly"; F76).
+console.log("\n── §AEVI-P34 · where the other players' characters are, and the way to them ──");
+{
+  const TN = await import("../engine/travelers.js");
+  const now = Date.now(), iso = new Date(now - 3600e3).toISOString();
+  const locs = { a: { id: "a", worldPos: { colatitude: 18, longitude: 107, depth: 0 } }, b: { id: "b", worldPos: { colatitude: 18.1, longitude: 107.1, depth: 0 } },
+    c: { id: "c", worldPos: { colatitude: 60, longitude: 20, depth: 0 } } };
+  const idx = { travelers: {
+    me: { id: "me", name: "Vell", playerKey: "p1", where: { locationId: "a" }, updatedAt: iso },
+    oldme: { id: "oldme", name: "Vell", playerKey: "p1", where: { locationId: "a" }, updatedAt: iso },
+    hal: { id: "hal", name: "Halvard", playerKey: "p2", where: { locationId: "b", placeName: "B" }, updatedAt: iso },
+    far: { id: "far", name: "Far", playerKey: "p3", where: { locationId: "c" }, updatedAt: iso },
+    stale: { id: "stale", name: "Stale", playerKey: "p4", where: { locationId: "b" }, updatedAt: new Date(now - 9 * 864e5).toISOString() } } };
+  const opts = { selfId: "me", selfPlayerKey: "p1", selfName: "Vell", fromLocationId: "a", locations: locs, now };
+  const all = TN.travelersNear(idx, opts);
+  check("§AEVI-P34: other players' characters, nearest first, with the walk from here", all.map(c => c.name).join(",") === "Halvard,Far" && all[0].days < 1 && all[1].days > 50, all.map(c => `${c.name}:${c.days}`).join(" "));
+  check("§AEVI-P34: ⛔ an older card of this same character (same player, same name) is not another traveler (F76)", !all.some(c => c.id === "oldme"));
+  check("§AEVI-P34: a card not seen for days is not listed", !all.some(c => c.id === "stale"));
+  check("§AEVI-P34: 'nearby' keeps to a few days' walk", TN.travelersNear(idx, { ...opts, maxDays: 3 }).map(c => c.name).join(",") === "Halvard");
+  const appSrc = rd("app.js");
+  check("§AEVI-P34: the play screen offers 'go meet them' and the party panel 'plan the way', both through the journey planner",
+    /data-meet-loc=/.test(appSrc) && /go meet them/.test(appSrc) && /plan the way/.test(appSrc) && /if \(planJourneyTo\(loc, \{ said: [^}]*\}\)\) return;/.test(appSrc) && /await travelTo\(loc\);/.test(appSrc));
+}
+
+/* ═════ §451 — ONE HARMONIC HEIGHTS, AND THE OTHER PLAYERS NEAR IT (CCODE-763; with Aevi's §AEVI-P34) ═════ */
+// Vell and Halvard were each looking for the other on one terrace. She stood at a made-up copy of it, and her GM made up a lawspeaker in his place.
+console.log("\n── §451 · a name written as an id, the copy folded in, and who is a short walk away (CCODE-763) ──");
+{
+  const S = await import("../engine/state.js"), R = await import("../engine/reconcile.js"), T = await import("../engine/travelers.js"), G = await import("../engine/gm.js");
+  const { loadContentHeadless: lch451 } = await import("./headless_content.mjs"); const C = await lch451(), L = C.locations, HH = "harmonic_heights_terrace", at = { here: L.the_unblinking_stone };
+  const bare = { ...L, [HH]: { ...L[HH], aliases: undefined } };   // ⚠️ without the alias this fix also adds, so the rule is what is tested
+  const said = ["harmonic_heights", "harmonic-heights", "the Harmonic Heights", "harmonic_heights_lower_terrace", "Harmonic Heights lower terrace", "the lower terrace of Harmonic Heights"];
+  check("§451: ⛔ A NAME WRITTEN AS AN ID IS STILL THAT NAME (F83) — the spelling that made a second Harmonic Heights, and its cousins, find the real one", said.every(x => S.resolveLocationId(x, bare, at) === HH), said.map(x => `${x}→${S.resolveLocationId(x, bare, at)}`).join(" "));
+  check("§451: …and a place that is nowhere is still nowhere, and half a name that any town could use is not taken for one far off", ["nowhere at all", "castle_nowhere", "lower_terrace", "the_market_square", "the Heights"].every(x => S.resolveLocationId(x, bare, at) === null), ["nowhere at all", "castle_nowhere", "lower_terrace", "the_market_square", "the Heights"].map(x => `${x}→${S.resolveLocationId(x, bare, at)}`).join(" "));
+  const withCopy = { ...L, "gen-harmonic-heights": { id: "gen-harmonic-heights", name: "Harmonic Heights", supersededBy: HH } };
+  check("§451: a folded copy answers as the real place, by id and by name", S.resolveLocationId("gen-harmonic-heights", withCopy, at) === HH && S.resolveLocationId("Harmonic Heights", withCopy, at) === HH);
+
+  const GEN = "gen-harmonic-heights", mk = (over = {}) => ({ id: "v", name: "Vell", reconcileVersion: 97, currentLocationId: GEN, activeScene: { locationId: GEN }, knownPlaces: [GEN, "the_unblinking_stone"],
+    placeMemory: { [GEN]: { visits: 2, notes: ["the ground frosted white"], subPlaces: { bench: { name: "The bench", parentId: GEN } }, lastVisit: 5 }, [HH]: { visits: 1, notes: ["the hall"], subPlaces: { hall: { name: "The hall", parentId: HH } } } },
+    placeEdges: { the_unblinking_stone: [GEN] }, npcRegistry: { corvin: { name: "Corvin", lastSeen: { locationId: GEN } } }, quests: [{ id: "j", title: "Journey", status: "active", journeyDestId: GEN }, { id: "k", title: "Seal", status: "active" }],
+    generated: { location: { [GEN]: { id: GEN, name: "Harmonic Heights", connections: ["the_unblinking_stone"] } }, npc: {} }, ...over });
+  const v = mk(), r = R.reconcile(v, "character", { content: C }), m = v.placeMemory[HH];
+  check("§451: ⛔ THE COPY IS FOLDED INTO THE REAL PLACE, WHOLE — where she stands, the rooms, the notes, who she met there", v.currentLocationId === HH && v.activeScene.locationId === HH && v.npcRegistry.corvin.lastSeen.locationId === HH && m.visits === 2 && m.notes.length === 2
+    && m.subPlaces.bench.parentId === HH && m.subPlaces.hall && !v.placeMemory[GEN] && v.knownPlaces.join() === `${HH},the_unblinking_stone` && r.notes.some(n => /There is one again/.test(n)), JSON.stringify({ at: v.currentLocationId, m, k: v.knownPlaces }));
+  check("§451: ⛔ …but not the road to it, which would join two towns a season apart by a day's walk; and no claim nobody made", !v.placeEdges.the_unblinking_stone.length && !S.canTravelBetween("the_unblinking_stone", HH, L, v.placeEdges) && !m.claim);
+  check("§451: the journey quest is done, for she is there; one never begun is gone with its road, and her other work is untouched", v.quests[0].status === "completed" && v.quests[1].status === "active"
+    && (() => { const w = mk({ currentLocationId: "the_unblinking_stone", journey: { destId: GEN } }); R.reconcile(w, "character", { content: C }); return w.journey === null && w.quests.length === 1 && w.currentLocationId === "the_unblinking_stone"; })());
+  const silas = { id: "s", name: "Silas", reconcileVersion: 97, currentLocationId: "millbrook", knownPlaces: ["gen-center"], placeEdges: { millbrook: ["gen-center"] }, generated: { location: { "gen-center": { id: "gen-center", name: "Center" } } } };
+  R.reconcile(silas, "character", { content: C });
+  check("§451: ⚠️ NO OTHER COPY IS TOUCHED — Silas's old Center keeps the roads he has walked", silas.placeEdges.millbrook.join() === "gen-center" && silas.knownPlaces.join() === "gen-center" && !silas.generated.location["gen-center"].supersededBy);
+
+  const now = Date.now(), iso = new Date(now - 36e5).toISOString(), locs = { a: { id: "a", name: "A", worldPos: { colatitude: 18, longitude: 107, depth: 0 } }, b: { id: "b", name: "B", worldPos: { colatitude: 18.1, longitude: 107.1, depth: 0 } } };
+  const hal = { id: "h", name: "Halvard Ness", playerKey: "p2", level: 3, origin: "unmaker", background: "lawspeaker", where: { locationId: "b", placeName: "B", settlementId: "b", settlementName: "B" }, updatedAt: iso };
+  const vell = { id: "v", name: "Vell", playerKey: "p1", currentLocationId: "a" }, whereA = { locationId: "a", settlementId: "a", settlementName: "A" };
+  const brief = (idx, where = whereA) => T.travelersHereForGM({ travelers: idx }, { character: vell, where, now, origins: [], locations: locs });
+  const near = brief({ h: hal }), turn = (d) => G.buildTurnContext({ character: { id: "t", name: "T", origin: "valley", background: "smith", level: 1, attributes: { physical: 3, mental: 3, social: 3, practical: 3 }, health: 10, maxHealth: 10, energy: 5, maxEnergy: 5, abilities: [], alignment: {}, inventory: [], quests: [] },
+    location: { id: "millbrook", name: "Millbrook", descriptionSeed: "a mill town", spectrum: {}, encounterFlavor: "quiet" }, region: { id: "valley", name: "The Valley" }, rules: {}, lore: "", timeLabel: "Day 1", recentTurns: [], sceneState: {}, resolution: null, playerInput: null, travelersHereDetail: d });
+  check("§451: ⛔ THE GM KNOWS WHO IS A SHORT WALK AWAY, AND THEIR TRADE (F82), and nobody is listed for an empty road", /^- NOT HERE, BUT NEAR: Halvard Ness was last seen at B, .* away\. Another traveler — a player's character, level 3, a lawspeaker\./.test(near || "") && brief({}) === null, near);
+  check("§451: …under a header that says near and not here, and the rule against doubles", /## ANOTHER TRAVELER IS NEAR/.test(turn(near)) && !/TRAVELER IS HERE/.test(turn(near)) && /NO DOUBLES/.test(turn(near)) && /## ANOTHER TRAVELER IS HERE/.test(turn(brief({ h: hal }, { locationId: "b", settlementId: "b", settlementName: "B" }))));
+  check("§451: the card says the trade, and a card without one is due again", T.travelerCard({ id: "h", name: "H", background: "lawspeaker" }, { now }).background === "lawspeaker" && T.cardChanged({ ...hal, background: undefined }, hal, { now }));
+  const app = rd("app.js");
+  check("§451: a walk that ends the scene is asked about first, never mid-fight, and a place this world has no record of has no button", /if \(activeEnc\(\)\) \{[^}]*Finish here first/.test(app) && /if \(await askYes\(`Walk to \$\{to\.name\}\?/.test(app) && /CONTENT\.locations\?\.\[c\.where\.locationId\] && c\.where\.locationId !== character\.currentLocationId \?/.test(app));
 }
 
 /* ══════════ REPORT ══════════ */

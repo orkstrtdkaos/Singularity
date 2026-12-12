@@ -24584,7 +24584,7 @@ await (async () => {
     check("record 663: ⛔ LAYING A PLAN IS NOT HEARING OF A PLACE — a plan to a place not heard of names it \"a place you have not heard of\" with the world's own bearing, in the plan and the quest line; the moment the place is heard of, the refresh takes the name",
       /^a place you have not heard of, (hubward|outward)( and (spinward|widdershins))? from here$/.test(withheld) && heard === "The Far Hall"
       && stillWithheld && ch663b.journey.destName === "The Far Hall" && ch663b.quests[0].title === "Journey to The Far Hall"
-      && /destName: journeyDestName\(character, destId, locations, fromId\)/.test(readFileSync(join(root, "engine/journeyplan.js"), "utf8"))
+      && /destName: journeyDestName\(character, destId, locations, fromId, said\)/.test(readFileSync(join(root, "engine/journeyplan.js"), "utf8"))
       && /locations: CONTENT\.locations \}\);\s*\/\/[^\n]*heard of/.test(srcR));
     const ML663 = await import("../engine/maplabel.js");
     const fonts663 = []; const fake663 = { save() {}, restore() {}, measureText: (t) => ({ width: String(t).length * 7 }), fillText() {}, strokeText() {}, beginPath() {}, arc() {}, fill() {}, stroke() {}, rect() {}, set font(v) { fonts663.push(v); }, get font() { return fonts663[fonts663.length - 1] || ""; } };

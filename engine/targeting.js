@@ -11,7 +11,7 @@
  * @typedef {Object} Ally                     an entry in the party roster a foe may aim at
  * @property {string}   id
  * @property {string}  [name]
- * @property {boolean} [downed]               ⛔ the downed are never targets, and a taunt cannot revive one
+ * @property {boolean} [downed]             - ⛔ the downed are never targets, and a taunt cannot revive one
  * @property {boolean} [present]              `false` removes them from the round entirely
  * @property {number}  [threatDealt]          what they have actually done to it — the `threat` policy's input
  * @property {string[]}[contributions]        MARTIAL · HARM · RESTORE … — ⚠️ `healer` looks for RESTORE HERE,
@@ -29,12 +29,12 @@
  * @property {string}  fallback               what a policy degrades TO — "threat", never randomness
  */
 /**
- * @typedef {Object} TargetChoice             ⛔ THE RETURN SHAPE. The ally is under `.target`, not the root.
+ * @typedef {Object} TargetChoice           - ⛔ THE RETURN SHAPE. The ally is under `.target`, not the root.
  * @property {Ally}    target
  * @property {string}  policy                 the policy ACTUALLY used — "taunted"/"only"/"blind" are outcomes
  * @property {string}  why                    a receipt line, always present
  * @property {boolean} [taunted]
- * @property {boolean} [blindly]              ⚠️ `blind` here means CANNOT SEE — the no-preference policy is
+ * @property {boolean} [blindly]            - ⚠️ `blind` here means CANNOT SEE — the no-preference policy is
  *                                            `mindless`, renamed on Erik's 2026-08-28 ruling
  * @property {string}  [blinded]              the policy it WANTED but could not support
  * @property {number}  [hiddenFrom]
@@ -117,7 +117,7 @@ export const POLICY_ALIASES = { blind: "mindless" };
 export const canonPolicy = (p) => POLICY_ALIASES[String(p || "")] || p || "threat";
 
 /** How well the foe reads your side this round. `tier` is theirs, earned the same way yours is. */
-export function foeKnowledge(tier = 0, { cfg = {} } = {}) {
+export function foeKnowledge(tier = 0, { cfg = /** @type {Record<string, number>} */ ({}) } = {}) {
   const t = Math.max(0, num(tier, 0));
   return {
     tier: t,
@@ -227,7 +227,7 @@ export function chooseTarget(allies = [], { policy = "threat", rng = Math.random
  *
  *  ⛔ TIER 0 IS THE OBSCURER'S RESULT AND IT RETURNS NOTHING. Not a guess, not a hint — the character who
  *  hid does not know, and the interception they might have made is the price of having hidden. */
-export function revealTarget(choice, tier = 0, { viewerId = null, cfg = {} } = {}) {
+export function revealTarget(choice, tier = 0, { viewerId = null, cfg = /** @type {Record<string, number>} */ ({}) } = {}) {
   const t = Math.max(0, num(tier, 0));
   const minNamed = num(cfg.namedAtTier, 2);
   const minReason = num(cfg.reasonAtTier, 3);

@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 512,
+  "xp": 514,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -72,16 +72,17 @@
   "alignment": {
     "falsehood_truth": 0.4237462610133239,
     "emotional_logical": -0.029130482844624397,
-    "concrete_abstract": -0.004538722536259756,
+    "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
     "dark_light": 0.00875,
-    "mechanical_spiritual": -0.010000000000000002
+    "mechanical_spiritual": -0.010000000000000002,
+    "space_time": 0.025
   },
   "attunement": 6,
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 148,
+  "energy": 145,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -173,46 +174,71 @@
         "player": "Walk the hubward road and use the hours to ask Quill what she remembers of seals and lawspeakers",
         "summary": "Vell and Quill walk the hubward road at night toward Harmonic Heights; Quill explains standing seals and what a lawspeaker would want from a Verist, and stops once on the word 'before'.",
         "narration": "The lane gives way to the hubward road a few minutes past the last registry wall, and the packed dirt underfoot goes from gutter-wet to dry gravel. It is deep night. There is no moon to speak of, only starlight on the road's pale surface and the small circle of the lantern Quill carries low against her coat. Your boots and hers make two different rhythms, hers quicker, a half-step ahead of yours.\n\nYou ask her what she knows of seals, and of lawspeakers. She takes a breath as if she has been waiting to be asked. \"Oh, a lawspeaker's seal is not one thing, that's the first mistake. There's the office seal, struck in clay or wax, which anyone can forge badly. And there's the standing seal, which is a spoken form fixed to the physical mark. The Heights keep the second kind, and the mark is only the receipt.\" She lifts a finger. \"Which is why a lawspeaker would want a Verist. Not to read the mark. To hear whether the word under it is still true.\" A pause, and her voice drops. \"I only know the books. I have never stood in front of one that was in dispute.\"\n\nYou let that sit and keep walking. She fills the road with the rest of it: how the terrace magistrates once let a seal outlive the truth it was struck on, and what the lawspeakers did about it afterward, and a footnote about a clerk in the old rolls who was jailed for reading one aloud too accurately. You catch yourself listening for the places where she stops. She stops only once, mid-sentence, on the word 'before', and moves on without remarking on it. You do not remark on it either. Ahead, the road begins its long climb toward the Heights, and somewhere past the next rise the ground will start to rise with it."
+      },
+      {
+        "player": "Stop on the rise. 'Quill, the road says nine months. Nobody walks to the Heights. How do people actually get there: the waygates? The road runs by the Axis Gate. Who would know how to pass it, or guide us through? I'll use Direct Path to find the real route, not the long one.'",
+        "summary": "On the hubward road at night, Vell tried Direct Path to find a faster way to Harmonic Heights and failed; Quill could only name the Verists' waygate in Plainyard and suggest the Keepers of the Told Ground would know who crosses the Axis Gate.",
+        "narration": "You stop on the rise. The road falls away ahead of you in the starlight, pale gravel running down into a dark that has no features. You say it aloud the way you would read a ledger line: nine months on foot, the Axis Gate on the way, and a question about the waygates. Then you reach for Direct Path and look for the real route, the one that actually exists.\n\nIt does not come. You stand there holding the thought and the road gives you nothing but a road. Ground that you cannot see into does not answer a craft that reads what is there, and you only have starlight and a lantern's circle. You feel the attempt run dry, and the cost of it is already spent.\n\nQuill has stopped beside you with the lantern low. \"Oh. The waygates. I don't, that's not my field, I know a seal better than I know a gate.\" She pulls a notebook from one of her pockets, thinks better of it, and puts it back. \"I do know the Verists' waygate stands in Plainyard, outside the city. Bare, no housing, a plain sign on it giving its own failure rate. I read about it once and thought it was the most honest object I had ever heard of. That is all I have. Whether it goes anywhere near the Heights, I would only be guessing, and you'd hear me guessing.\" She looks down the dark road. \"The Keepers of the Told Ground would know who crosses the Axis Gate. They keep true things, and who has passed a gate is a true thing.\""
       }
     ],
     "lastTurn": {
-      "narration": "The lane gives way to the hubward road a few minutes past the last registry wall, and the packed dirt underfoot goes from gutter-wet to dry gravel. It is deep night. There is no moon to speak of, only starlight on the road's pale surface and the small circle of the lantern Quill carries low against her coat. Your boots and hers make two different rhythms, hers quicker, a half-step ahead of yours.\n\nYou ask her what she knows of seals, and of lawspeakers. She takes a breath as if she has been waiting to be asked. \"Oh, a lawspeaker's seal is not one thing, that's the first mistake. There's the office seal, struck in clay or wax, which anyone can forge badly. And there's the standing seal, which is a spoken form fixed to the physical mark. The Heights keep the second kind, and the mark is only the receipt.\" She lifts a finger. \"Which is why a lawspeaker would want a Verist. Not to read the mark. To hear whether the word under it is still true.\" A pause, and her voice drops. \"I only know the books. I have never stood in front of one that was in dispute.\"\n\nYou let that sit and keep walking. She fills the road with the rest of it: how the terrace magistrates once let a seal outlive the truth it was struck on, and what the lawspeakers did about it afterward, and a footnote about a clerk in the old rolls who was jailed for reading one aloud too accurately. You catch yourself listening for the places where she stops. She stops only once, mid-sentence, on the word 'before', and moves on without remarking on it. You do not remark on it either. Ahead, the road begins its long climb toward the Heights, and somewhere past the next rise the ground will start to rise with it.",
-      "sceneSummary": "Vell and Quill walk the hubward road at night toward Harmonic Heights; Quill explains standing seals and what a lawspeaker would want from a Verist, and stops once on the word 'before'.",
+      "narration": "You stop on the rise. The road falls away ahead of you in the starlight, pale gravel running down into a dark that has no features. You say it aloud the way you would read a ledger line: nine months on foot, the Axis Gate on the way, and a question about the waygates. Then you reach for Direct Path and look for the real route, the one that actually exists.\n\nIt does not come. You stand there holding the thought and the road gives you nothing but a road. Ground that you cannot see into does not answer a craft that reads what is there, and you only have starlight and a lantern's circle. You feel the attempt run dry, and the cost of it is already spent.\n\nQuill has stopped beside you with the lantern low. \"Oh. The waygates. I don't, that's not my field, I know a seal better than I know a gate.\" She pulls a notebook from one of her pockets, thinks better of it, and puts it back. \"I do know the Verists' waygate stands in Plainyard, outside the city. Bare, no housing, a plain sign on it giving its own failure rate. I read about it once and thought it was the most honest object I had ever heard of. That is all I have. Whether it goes anywhere near the Heights, I would only be guessing, and you'd hear me guessing.\" She looks down the dark road. \"The Keepers of the Told Ground would know who crosses the Axis Gate. They keep true things, and who has passed a gate is a true thing.\"",
+      "sceneSummary": "On the hubward road at night, Vell tried Direct Path to find a faster way to Harmonic Heights and failed; Quill could only name the Verists' waygate in Plainyard and suggest the Keepers of the Told Ground would know who crosses the Axis Gate.",
       "choices": [
         {
-          "label": "Ask Quill what a Verist would actually do to a seal in dispute",
+          "label": "Turn back to Plainyard and read the failure-rate sign on the Verists' waygate",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go to the Keepers of the Told Ground and ask who has passed the Axis Gate",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "persuade"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Wait for first light, then try Direct Path again with the ground in view",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
             "falsehood_truth": 0.2
           },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask her about the stop on 'before', gently",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "careful"
+            "careful",
+            "study"
           ],
-          "abilityId": null,
+          "abilityId": "direct_path",
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
@@ -220,35 +246,14 @@
           "emergenceId": null
         },
         {
-          "label": "Stop at the next rise and write the walk into both notebooks",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "chaos_order": 0.2
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Walk on in silence and listen to the road ahead",
-          "attribute": "mental",
-          "subAttribute": "wits",
+          "label": "Keep walking the hubward road and ask Quill what else she remembers of standing seals",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "travel"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -258,25 +263,13 @@
           "emergenceId": null
         }
       ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": -1,
-        "energyWhy": "a night's walk on little sleep"
-      },
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "quest-the-lawspeakers-seal",
-          "note": "On the road to the Heights, Vell has learned from Quill that a standing seal is a spoken form fixed to a physical mark, and that a lawspeaker would want a Verist to hear whether the word beneath it still holds true."
-        }
-      ],
+      "characterDeltas": {},
       "scene": {
-        "setting": "Outdoors on the hubward road beyond the registry town, deep night, starlit and moonless, the road beginning a long climb toward Harmonic Heights; the only light is Quill's low lantern.",
+        "setting": "Outdoors on a rise on the hubward road beyond the registry town, deep night, starlit and moonless; the road runs down into dark ahead and the only light is Quill's low lantern.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "walking half a step ahead with the lantern, talking about standing seals and lawspeakers"
+            "state": "standing beside you with the lantern low, offering what little she knows of the waygates"
           }
         ],
         "objects": [
@@ -286,35 +279,32 @@
           "the two notebooks"
         ],
         "threads": [
-          "Quill stopped on the word 'before' and did not remark on it",
-          "what the lawspeaker's seal actually is and what it will ask of a Verist"
+          "how to actually reach Harmonic Heights without nine months of walking",
+          "the Verists' waygate in Plainyard and who passes the Axis Gate",
+          "what the lawspeaker's seal will ask of a Verist"
         ]
       },
       "codexUpdates": [
         {
-          "topic": "standing-seals",
-          "label": "Standing Seals",
-          "kind": "lore",
-          "fact": "Quill says a lawspeaker's standing seal is not a mere mark: it is a spoken form fixed to a physical mark, and the mark is only the receipt. A disputed one would call for a Verist to hear whether the word under it still holds true.",
+          "topic": "the-unblinking-stone",
+          "label": "The Unblinking Stone",
+          "kind": "place",
+          "entityId": "the_unblinking_stone",
+          "fact": "The Verists' waygate stands in Plainyard, outside the city: bare, with no housing and a plain sign giving its own failure rate.",
           "links": [
-            "quest-the-lawspeakers-seal",
-            "companion-quill",
-            "harmonic-heights"
+            "power-keepers-of-the-told-ground",
+            "companion-quill"
           ]
         }
       ],
-      "timeOps": {
-        "hoursPassed": 2,
-        "why": "an easy night's walk along the hubward road"
-      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the hubward road beyond the registry town, deep night, starlit and moonless, the road beginning a long climb toward Harmonic Heights; the only light is Quill's low lantern.",
+      "setting": "Outdoors on a rise on the hubward road beyond the registry town, deep night, starlit and moonless; the road runs down into dark ahead and the only light is Quill's low lantern.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "walking half a step ahead with the lantern, talking about standing seals and lawspeakers"
+          "state": "standing beside you with the lantern low, offering what little she knows of the waygates"
         }
       ],
       "objects": [
@@ -324,11 +314,12 @@
         "the two notebooks"
       ],
       "threads": [
-        "Quill stopped on the word 'before' and did not remark on it",
-        "what the lawspeaker's seal actually is and what it will ask of a Verist"
+        "how to actually reach Harmonic Heights without nine months of walking",
+        "the Verists' waygate in Plainyard and who passes the Axis Gate",
+        "what the lawspeaker's seal will ask of a Verist"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -338,7 +329,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 4,
+    "hour": 5,
     "realAnchor": null,
     "part": 0.5
   },
@@ -866,7 +857,8 @@
         "day": 3
       },
       "vectorsKnown": [
-        "falsehood_truth"
+        "falsehood_truth",
+        "chaos_order"
       ]
     }
   },
@@ -2080,7 +2072,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 58,
+    "turnsSinceOffer": 59,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2786,15 +2778,18 @@
         "label": "The Unblinking Stone",
         "kind": "place",
         "facts": [
-          "[d1] The Missing Page — Vell's notebook has a page cut out clean against the stitching, in her own style of cut. Her last line reads 'Tomorrow I must remember to' and breaks off."
+          "[d1] The Missing Page — Vell's notebook has a page cut out clean against the stitching, in her own style of cut. Her last line reads 'Tomorrow I must remember to' and breaks off.",
+          "[d3] The Verists' waygate stands in Plainyard, outside the city: bare, with no housing and a plain sign giving its own failure rate."
         ],
         "links": [
-          "the-missing-page"
+          "the-missing-page",
+          "power-keepers-of-the-told-ground",
+          "companion-quill"
         ],
         "aliases": [],
         "createdDay": 1,
         "entityId": "the-unblinking-stone",
-        "updatedDay": 1
+        "updatedDay": 3
       },
       "the-missing-page": {
         "id": "the-missing-page",
@@ -3599,16 +3594,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 33.61205391553827,
-    "patient": 3.6590864281039353,
-    "craft": 0.268064939787834,
-    "generous": 1.3423933410913191,
-    "cautious": 18.214200751351804,
-    "strategic": 10.937343002904539,
-    "social": 15.202274414878689,
-    "risky": 4.430899052189952,
-    "carousing": 0.34529783816841614,
-    "ruthless": 1.641686236451651
+    "cerebral": 33.77175256764981,
+    "patient": 3.5676092674013367,
+    "craft": 0.2613633162931382,
+    "generous": 1.308833507564036,
+    "cautious": 17.75884573256801,
+    "strategic": 11.663909427831925,
+    "social": 14.822217554506722,
+    "risky": 4.320126575885203,
+    "carousing": 0.3366653922142057,
+    "ruthless": 1.6006440805403597
   },
   "aptitudes": [
     "strategist",
@@ -3618,7 +3613,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 53,
+  "actionCount": 54,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3836,14 +3831,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106010472,
-  "rev": 133,
+  "updatedAt": 1797106050836,
+  "rev": 134,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 58
+    "the_stark_reach": 59
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4074,10 +4069,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T20:00:37.743Z",
+      "lastAt": "2026-12-12T20:07:30.736Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 58
+      "beats": 59
     }
   ],
   "filmsUnlocked": {
@@ -4371,14 +4366,14 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 50,
-    "choices": 49,
+    "sceneSummary": 51,
+    "choices": 50,
     "questUpdates": 48,
-    "scene": 49,
+    "scene": 50,
     "factUpdates": 36,
-    "codexUpdates": 43,
+    "codexUpdates": 44,
     "placeUpdates": 27,
-    "sceneEnded": 49,
+    "sceneEnded": 50,
     "generateRequest": 1,
     "characterDeltas": 40,
     "npcUpdates": 43,
@@ -4388,7 +4383,7 @@
     "gambitApt": 1,
     "moveTo": 2
   },
-  "_opTurns": 50,
+  "_opTurns": 51,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -4408,7 +4403,8 @@
       "held_truth": 3,
       "scholars_margin": 6,
       "unbearable_word": 1,
-      "standing_word": 6
+      "standing_word": 6,
+      "direct_path": 1
     },
     "coActivations": {
       "true_ground+verity": 0,
@@ -4431,7 +4427,8 @@
       "held_truth": 165,
       "scholars_margin": 165,
       "unbearable_word": 165,
-      "standing_word": 165
+      "standing_word": 165,
+      "direct_path": 165
     }
   },
   "teachers": {},
@@ -4653,14 +4650,14 @@
     "help": 2,
     "careful": 33,
     "scout": 8,
-    "investigate": 21,
+    "investigate": 22,
     "analyze": 10,
     "persuade": 23,
-    "plan": 8,
+    "plan": 9,
     "risky": 8,
     "discipline": 2,
     "gamble": 1,
-    "travel": 5,
+    "travel": 6,
     "prepare": 2,
     "rapport": 1,
     "give": 1,
@@ -4757,7 +4754,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 12,
+  "_sincePair": 13,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -4879,10 +4876,6 @@
     },
     "company": [],
     "crafts": {}
-  },
-  "_placeSlip": {
-    "id": "gen-harmonic-heights",
-    "name": "Harmonic Heights"
   },
   "_pendingIntent": null
 }

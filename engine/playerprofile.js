@@ -318,6 +318,49 @@ export function aptitudeMods(profile, rulesAptitudes = []) {
   return mods;
 }
 
+/** CCODE-755 (F68) — WHAT A PLAY-STYLE DOES, IN THE PLAYER'S WORDS. The chips printed the rules file's own keys: "planned action bonus −2", a
+ *  penalty called a bonus. ⛑ One sentence per key, and each says the same thing engine/resolve.js (and sense.js, reputation.js) tests before it
+ *  pays; a key nobody has written a sentence for falls back to its own name rather than disappearing. */
+const APTITUDE_SAYS = {
+  mentalBonus: "when you study, investigate or think something through",
+  socialBonus: "when you deal with people",
+  physicalBonus: "when you use your body",
+  plannedActionBonus: "when you act on a plan, prepare or scout first",
+  defenseBonus: "when you guard, block, brace or go carefully",
+  stealthBonus: "when you sneak, hide or scout",
+  deceiveBonus: "when you lie, bluff or trick",
+  intimidateBonus: "when you threaten or intimidate",
+  deEscalationBonus: "when you calm, comfort or negotiate",
+  sustainedActionBonus: "on slow, patient work: rituals, vigils, seeing it through",
+  craftBonus: "when you make, build or mend",
+  allyActionBonus: "when you help or protect someone",
+  flirtationBonus: "when you flirt or charm",
+  sincerityReadBonus: "when you speak from the heart",
+  trustedBonus: "when you ask, persuade or appeal",
+  alignedTraditionBonus: "when you act in your own tradition",
+  rapportBonus: "when you are winning someone over",
+  socialFinessePenalty: "when dealing with people takes a light touch",
+  disciplinePenalty: "when it takes restraint",
+  gravitasPenalty: "when you command or speak with authority",
+  composurePenalty: "under pressure, or when you take a risk",
+  burstPenalty: "on sudden, all-out moves",
+  improvisationPenalty: "when you try something you have never done",
+  crossPolePenalty: "when you reach for a craft opposed to your own",
+  worldlyCunningPenalty: "when you lie, threaten, steal or scheme",
+  chargedSituationPenalty: "when it comes to blows, threats or romance",
+  soloPenalty: "when you are not helping anyone",
+};
+export function aptitudeSays(mods = {}) {
+  const n = (v) => `${v > 0 ? "+" : "−"}${Math.abs(v)}`;
+  return Object.entries(mods).filter(([, v]) => Number(v)).map(([k, v]) => {
+    if (k === "senseTierBonus") return "You read your odds more clearly when you plan first";
+    if (k === "critSuccessBonus") return `Critical successes come more often (${n(v)})`;
+    if (k === "critFailPenalty") return `Critical failures come more often (${n(v)})`;
+    if (k === "reputationGainBonus") return v > 0 ? "Your good deeds are remembered a little longer" : "Your good deeds are remembered a little less";
+    return `${n(v)} ${APTITUDE_SAYS[k] || `(${k.replace(/([A-Z])/g, " $1").toLowerCase().trim()})`}`;
+  });
+}
+
 /** Short natural-language readout for the profile UI ("who are you becoming?"). SNG-113: marks a fading
  *  aptitude (about to be lost — legible, never silent) and a lineage-granted one.
  *

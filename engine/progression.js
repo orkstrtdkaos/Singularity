@@ -215,7 +215,7 @@ export function applyLevelUps(character, rules) {
     character.health = character.maxHealth; character.energy = character.maxEnergy;
     character.pendingSubPoints = (character.pendingSubPoints || 0) + (rules.leveling?.subPointPerLevel ?? 1);
     character.skillPoints = (character.skillPoints || 0) + (rules.leveling?.skillPointPerLevel ?? 1);
-    msgs.push(`Level ${character.level}: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.`);
+    msgs.push(`Level ${character.level}: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.`);
   }
   return msgs;
 }

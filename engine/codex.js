@@ -119,6 +119,48 @@ function retireOverCap(t) {
   t.facts = t.facts.slice(-cap);
 }
 
+/** PURE. CCODE-754 (F66) — AN ID IS NOT A NAME. A topic id is hyphenated and the content's is underscored, so `places["the-unblinking-stone"]`
+ *  found nothing beside `places["the_unblinking_stone"]` and the page was labelled with its own slug. One lookup, either spelling. */
+function entityName(entities, id) {
+  for (const pool of ["people", "places"]) {
+    const p = entities?.[pool];
+    if (!p) continue;
+    if (p[id]) return p[id];
+    const hit = Object.keys(p).find(k => slugify(k) === id);
+    if (hit && p[hit] !== hit) return p[hit];
+  }
+  return null;
+}
+const SMALL = new Set(["of", "the", "a", "an", "in", "at", "on", "and", "to", "for", "from", "by"]);
+const ID_SHAPED = /^[a-z0-9]+(?:[-_][a-z0-9]+)+$/;
+/** PURE. An id said as a name: "the-unblinking-stone" → "The Unblinking Stone". Anything already a name comes back as it was. */
+export function spokenLabel(raw) {
+  const s = String(raw || "").trim();
+  if (!ID_SHAPED.test(s)) return s;
+  return s.split(/[-_]+/).map((w, i) => (i && SMALL.has(w)) ? w : w[0].toUpperCase() + w.slice(1)).join(" ");
+}
+
+/** CCODE-754 (F65) — A NAME BELONGS TO ONE ENTRY. An update that arrives anchored to a person carries whatever subject the GM was writing
+ *  about, and that subject was kept as another name for the person: Dren Marr, "also called The Missing Page". ⚑ 22 of these across the
+ *  live saves. The entry whose LABEL it is keeps it and everyone else gives it up. ⚠️ While play is going on only a pair that could never be
+ *  one thing is touched (`compatibleKinds`); two entries that might be the same wait for the load-time merge, which reads these very names. */
+function returnBorrowedNames(codex, { all = false } = {}) {
+  const topics = Object.values(codex?.topics || {}), owner = new Map();
+  for (const t of topics) { const n = normName(t?.label); if (n && !owner.has(n)) owner.set(n, t); }
+  for (const t of topics) {
+    if (!Array.isArray(t?.aliases) || !t.aliases.length) continue;
+    const keep = t.aliases.filter(a => { const o = owner.get(normName(a)); return !o || o === t || !(all || !compatibleKinds(o, t)); });
+    if (keep.length !== t.aliases.length) t.aliases = keep;
+  }
+}
+
+/** PURE. CCODE-754 (F67) — a fact is stored as "[d2] text", the shape every reader expects; a person reads "Day 2". `day` is null where it would
+ *  say nothing: an unknown day, or the day 0 that marks what the whole world knows. */
+export function factParts(f) {
+  const m = /^\[d(\d+|\?)\]\s*/.exec(String(f ?? ""));
+  return m ? { day: Number(m[1]) > 0 ? Number(m[1]) : null, text: String(f).slice(m[0].length) } : { day: null, text: String(f ?? "") };
+}
+
 /** Record what the GM called this entity, so future phrasings resolve here too. */
 function recordAlias(t, raw) {
   if (!raw) return;
@@ -296,7 +338,7 @@ export function applyCodexUpdates(character, updates = [], ctx = {}) {
   const touched = [];
   const extra = [];                       // R49: facts re-filed under a place, applied once after the loop
   for (let u of [...(updates || []).slice(0, 4)]) {   // `let`: a refused beat folds its label into its fact
-    const raw = String(u.label || u.topic || "").slice(0, 60);
+    const raw = spokenLabel(u.label || u.topic).slice(0, 60);
     // SNG-019: resolve against existing nodes (entityId → known-entity anchor → alias)
     const res = resolveTopic(character, u, ctx);
     let t = res.topic;
@@ -345,7 +387,7 @@ export function applyCodexUpdates(character, updates = [], ctx = {}) {
       const id = res.entityId || slugify(u.topic || u.label || "");
       if (!id) continue;
       const canonical = res.entityId
-        ? (ctx.entities?.people?.[res.entityId] || ctx.entities?.places?.[res.entityId] || raw)
+        ? (entityName(ctx.entities, res.entityId) || raw)
         : raw;
       t = topics[id] = {
         id,
@@ -377,6 +419,7 @@ export function applyCodexUpdates(character, updates = [], ctx = {}) {
   }
   // ⚑ the re-filed facts land on their place — one pass, never a mystery, never recursive
   if (extra.length && !ctx._r49) applyCodexUpdates(character, extra, { ...ctx, _r49: true });
+  returnBorrowedNames(character.codex);
   return touched;
 }
 
@@ -674,6 +717,8 @@ export function mergeCodexTopics(character, { entities = null } = {}) {
     const parent = Object.values(topics).find(o => o && o !== t && o.label && normName(o.label).length >= 5 && n.startsWith(normName(o.label) + " "));
     if (parent) foldTopicInto(character, topics, t, parent);
   }
+  // CCODE-754: a page still labelled with its own id gets the name it should have been born with
+  for (const t of Object.values(topics)) if (t && ID_SHAPED.test(String(t.label || ""))) t.label = String(entityName(entities, t.entityId || t.id) || spokenLabel(t.label)).slice(0, 60);
   const merged = [];
   const kindRank = { person: 3, place: 3, faction: 2, event: 2, mystery: 1, lore: 0 };
   const compatible = compatibleKinds;
@@ -702,6 +747,7 @@ export function mergeCodexTopics(character, { entities = null } = {}) {
       }
     }
   }
+  returnBorrowedNames(character.codex, { all: true });   // whatever was one thing is merged by now
   return merged;
 }
 

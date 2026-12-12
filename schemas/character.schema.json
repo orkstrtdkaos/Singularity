@@ -52,6 +52,11 @@
       "enum": ["male", "female", "none"],
       "description": "The player character's own sex, chosen on the creation screen (`finishOnce` in app.js). `none` is a real answer; absent means it was left unset. Declared 2026-12-12 (CCODE-744) when Halvard Ness's save was the first to carry it."
     },
+    "pronouns": {
+      "type": "string",
+      "enum": ["she/her", "he/him", "they/them"],
+      "description": "How the player asked for their character to be spoken of (Character screen, Appearance). The narration and the portraits read it; romance reads `sex`, which is a separate answer. Absent means not said. CCODE-756, 2026-12-12."
+    },
     "startingLocation": {
       "type": "string",
       "description": "Where this character BEGAN, as a location id, written once at birth (`finishOnce` in app.js, CCODE-483). ⚠️ Not where they are: `currentLocationId` is that, and the two part the first time they travel. `powers.js` reads it for the region they came from. Saves born before CCODE-483 do not have it. Declared 2026-12-12 when the first character born since then synced."

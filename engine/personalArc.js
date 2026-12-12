@@ -174,7 +174,7 @@ export function sanitizePersonalArc(raw, character, ctx = {}) {
     outcomes: Object.keys(routes).length
       ? Object.keys(routes).map(k => ({ id: k, name: titleize(k), effects: sanitizeArcEffects(raw.outcomes?.[k] ?? raw.effects?.[k], candidates) }))
       : [{ id: "resolve", name: "Resolve it", effects: [] }],
-    structured: true, source: "personal", notes_for_gm: "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
+    structured: true, source: "personal", notes_for_gm: "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   };
 }
 
@@ -238,7 +238,7 @@ export function fallbackPersonalArc(character) {
     routes: { ...routes },
     outcomes: Object.keys({ ...routes }).map(k => ({ id: k, name: titleize(k), effects: [] })),
     structured: true, source: "personal_fallback",
-    notes_for_gm: "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
+    notes_for_gm: "A light personal thread seeded from the character's backstory (SNG-133 fallback) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   };
 }
 
@@ -270,6 +270,16 @@ export function arcDebtOf(character, { minWritten = 120 } = {}) {
   const takenUp = (character?.quests || []).some(q => q && arc && (q.id === arc.id || (arc.arcId && q.arcId === arc.arcId)));
   const fallback = isFallbackArc(arc);
   return { owed: !!arc && fallback && !takenUp && written >= (Number(minWritten) || 0), written, takenUp, fallback };
+}
+
+/** PURE. CCODE-753: should the engine hold off taking this arc up? Yes while a better one is still on its way, because an arc that has
+ *  been taken up is never replaced: a placeholder that is owed a real arc and has tries left, or one only a beat or two old, whose
+ *  enrichment is still in flight. */
+export const ARC_TRIES = 3;
+export function arcStillComing(character) {
+  const d = arcDebtOf(character);
+  if (!d.fallback) return false;
+  return (d.owed && (Number(character?._arcRetries) || 0) < ARC_TRIES) || (Number(character?.actionCount) || 0) < 3;
 }
 
 /** ⛔ SNG-587 O3 — A NAME THAT IS A PARAGRAPH IS NOT A NAME, on the saves written before the guard. `Isn'T` is the tell: a title-caser

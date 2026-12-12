@@ -11,12 +11,12 @@ import { synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finis
 import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine/reputation.js";
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
-import { newProfile, updateProfile, aptitudeMods, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
+import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
 import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
@@ -48,7 +48,7 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, artworkStyle, getArtMode, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, artworkStyle, getArtMode, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
@@ -80,7 +80,7 @@ import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ri
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { applyLadderGrants, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
-import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
+import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
 // ⛔ 2026-09-05 (Erik: "I want our test harnesses to simulate the real game"): THE ONE PATH a skill battle takes — the menu, the
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
@@ -110,7 +110,7 @@ import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
 import { familyMapOf, typesOfFamily } from "./engine/damagetypes.js";   // CCODE-409: the ward types a contingent may carry   // SNG-541: the roster, the pool, and EVERY band rather than one
 import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
 import { toolkitForGM } from "./engine/toolkit.js";
-import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
+import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
@@ -154,7 +154,7 @@ import { setArcFate } from "./engine/latentarcs.js"; // SNG-191 §7: the player 
 import { parseGambitSteps, assessGambit, adaptationPointsFor, executeGambit, rerollStep, gambitResolutionForGM } from "./engine/gambit.js";
 import { spectrumIdsOf, cleanAxes, driftAlignment } from "./engine/spectrum.js";   // CCODE-436: the twelve, and the one door into the fingerprint
 import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
-import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
+import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
 import { needsBackfill, runBackfill, summaryLines } from "./engine/backfill.js";
@@ -1248,8 +1248,8 @@ async function renderPlayerPick(msg = "") {
       </div>
     </main>`;
     for (const b of app.querySelectorAll("[data-player]")) b.onclick = () => selectPlayer(players.get(b.dataset.player));
-    document.getElementById("player-new").onclick = () => {
-      const name = prompt("New player name:");
+    document.getElementById("player-new").onclick = async () => {
+      const name = await askText("Who is playing?", { hint: "A new player on this device.", ok: "Add player" });
       if (name === null || !name.trim()) return;
       // SNG-045 Part B: entering an EXISTING name attaches to that person, never mints a duplicate.
       const existing = findProfileByName(name.trim()) || [...players.values()].find(p => String(p.displayName).trim().toLowerCase() === name.trim().toLowerCase());
@@ -1410,7 +1410,21 @@ function titleHero() {
     </div>`;
 }
 
-function chrome(inner, { hero = false } = {}) {
+/** CCODE-754 (F64) — A SCREEN OPENS AT ITS TOP. Every screen replaces the last one's markup in the same page, so the Codex opened wherever
+ *  the story had been scrolled to: 1,004 px down, past its own title and search box. The scroll moves only when the screen on show is a
+ *  DIFFERENT one; a redraw of the same screen (typing in a search, opening a fold) leaves it alone, and the story is found again where it
+ *  was left unless a turn has passed. ⚠️ Which screen it is comes from its first heading, with the counts taken out. */
+let _screenKey = "", _playScroll = null;
+function screenKeyOf(inner, part = "") {
+  const s = String(inner);
+  if (/^\s*<div class="layout"/.test(s)) return "play";
+  const h = /<h2[^>]*>([\s\S]*?)<\/h2>/.exec(s);
+  return `${h ? h[1].replace(/<[^>]*>/g, "").replace(/[\d\s]+/g, " ").trim() : ""}|${part}`;
+}
+
+function chrome(inner, { hero = false, part = "" } = {}) {
+  const screenWas = _screenKey; _screenKey = screenKeyOf(inner, part);
+  if (screenWas === "play" && _screenKey !== "play") _playScroll = { y: window.scrollY, turns: sceneTurns.length };
   const plates = _bannerPlates; _bannerPlates = null;   // CCODE-355: this screen's pictures, taken once
   app.innerHTML = `
     <div class="topbar${hero ? " topbar-hero" : " topbar-band"}">
@@ -1454,6 +1468,7 @@ function chrome(inner, { hero = false } = {}) {
   // screen down with it.
   try { linkifyKnown(app); } catch { /* names stay plain text */ }
   tieLabels(app);
+  if (_screenKey !== screenWas) window.scrollTo(0, _screenKey === "play" && _playScroll?.turns === sceneTurns.length ? _playScroll.y : 0);
 }
 
 /** ⛔ CCODE-751 (Aevi's F61): 37 labels named nothing, so a screen reader read Settings as eleven unnamed boxes. Every screen comes through `chrome`, so
@@ -2366,7 +2381,57 @@ async function regenLightboxItem(it, attempt, describe = null) {
 /** SNG-401 §3 "on accept": THIS is the only place a picture is replaced, and only because the player
  *  said so. Every kind lands through its own `keep` — the record for the ones that have one, the gallery
  *  for the ones that don't. */
-function keepLightboxItem(it) {
+// CCODE-756 (Aevi's F12/P8) — THE GAME ASKS IN ITS OWN VOICE. Fourteen questions came as the browser's grey box, with the page's address on top,
+// one line to type in and "OK / Cancel" for "camp / disperse". ⛑ A <dialog> in the top layer: it sits over the lightbox and every popup, holds the
+// keyboard, and Escape is "never mind". Keys stop here, or the arrows typed into a name would turn the lightbox's pages behind it.
+function gameBox(inner, { onClose }) {
+  const d = document.createElement("dialog");
+  d.className = "game-box";
+  d.innerHTML = `<form method="dialog">${inner}</form>`;
+  d.addEventListener("keydown", e => e.stopPropagation());
+  d.addEventListener("click", e => e.stopPropagation());
+  d.addEventListener("close", () => { const v = d.returnValue; d.remove(); onClose(v, d); });
+  document.body.appendChild(d);
+  d.showModal();
+  return d;
+}
+const boxWords = (t) => String(t ?? "").split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+/** Ask for words. Resolves to what was typed, or null for "never mind". With `choice` it resolves to { text, choice }. */
+function askText(title, { hint = "", value = "", ok = "Save", lines = 1, choice = null } = {}) {
+  return new Promise(done => {
+    const d = gameBox(`<h3 id="gb-title">${esc(title)}</h3>
+      ${lines > 1 ? `<textarea id="gb-text" rows="${lines}" aria-labelledby="gb-title">${esc(value)}</textarea>` : `<input id="gb-text" autocomplete="off" aria-labelledby="gb-title" value="${esc(value)}">`}
+      ${choice ? `<label class="gb-choice">${esc(choice.label)} <select id="gb-choice">${choice.options.map(([v, t]) => `<option value="${esc(v)}"${v === choice.value ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
+      ${hint ? `<p class="hint">${esc(hint)}</p>` : ""}
+      <div class="gb-actions"><button class="btn secondary" type="button" data-gb-no>Never mind</button><button class="btn" value="yes">${esc(ok)}</button></div>`,
+    { onClose: (v, box) => {
+      const text = box.querySelector("#gb-text").value;
+      done(v !== "yes" ? null : choice ? { text, choice: box.querySelector("#gb-choice").value } : text);
+    } });
+    d.querySelector("[data-gb-no]").onclick = () => d.close("");
+    const t = d.querySelector("#gb-text"); t.focus(); t.select();
+  });
+}
+/** Ask yes or no. `false` is the second button; `null` is Escape, for the questions where "no" is an answer of its own. */
+function askYes(words, { yes = "Yes", no = "No" } = {}) {
+  return new Promise(done => {
+    const d = gameBox(`${boxWords(words)}<div class="gb-actions"><button class="btn secondary" value="no">${esc(no)}</button><button class="btn" value="yes">${esc(yes)}</button></div>`,
+      { onClose: (v) => done(v === "yes" ? true : v === "no" ? false : null) });
+    d.querySelector('[value="yes"]').focus();
+  });
+}
+/** ⛑ Named for what it replaces, so the eighty-odd places that tell the player something all speak through the game at once. */
+function alert(words) {
+  gameBox(`${boxWords(words)}<div class="gb-actions"><button class="btn" value="yes" autofocus>All right</button></div>`, { onClose: () => {} });
+}
+
+/** The one line a keep may carry, asked before it: null is "never mind", "" is "keep it, no words". Un-keeping asks nothing. */
+async function askWhyKept(it) {
+  if (!likenessKey(it?.regen) || !regenSubject(it.regen) || keepsFor(it.regen).some(k => k.url === shownUrl(it.url))) return "";
+  return askText(`Keep this look for ${it.regen.label || "them"}`, { ok: "Keep it",
+    hint: "What do you like about it? Optional: “white hair, sharp jaw”. Your words guide every later picture of them." });
+}
+function keepLightboxItem(it, said = "") {
   if (it?.url) it = { ...it, url: shownUrl(it.url) };   // CCODE-193: vote on the picture they can see
   const sub = regenSubject(it.regen);
   if (!sub || !it.url) return false;
@@ -2389,9 +2454,7 @@ function keepLightboxItem(it) {
     const alreadyKept = keepsFor(it.regen).some(k => k.url === it.url);
     let note = "";
     if (!alreadyKept) {
-      const said = prompt(`Keeping this look for ${it.regen.label || "them"}.\n\nWhat do you like about it? (optional — "white hair, sharp jaw". These words steer every future picture of them and count double. The picture's own description is kept either way.)`, "");
-      if (said === null) return true;                 // cancelled: nothing changed yet, so there is nothing to undo
-      note = String(said).trim();
+      note = String(said || "").trim();
     }
     kept = toggleKeep(character.likeness, lk, { url: it.url, note: note || null,
       prompt: [note, it.prompt || it.regen.prompt || ""].filter(Boolean).join(", "), seedKey: it.seedKey, at: absoluteWorldDay() });
@@ -2638,7 +2701,7 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
     const rebuildBtn = el.querySelector("[data-lbrebuild]");
     if (rebuildBtn) rebuildBtn.onclick = async (ev) => {
       ev.stopPropagation();
-      const said = prompt(`Describe ${it.regen.label || "this"} as it should look.\n\n(This draws a new picture from your words. Nothing is replaced — it appears beside the one you have, and you choose.)`, "");
+      const said = await askText(`Describe ${it.regen.label || "this"} as it should look`, { lines: 3, ok: "Draw it", hint: "Nothing is replaced. The new picture appears beside the one you have, and you choose." });
       if (said === null || !said.trim()) return;
       rebuildBtn.disabled = true; rebuildBtn.textContent = "…drawing";
       try {
@@ -2654,7 +2717,7 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
       }
     };
     const discardBtn = el.querySelector("[data-lbdiscard]");
-    if (discardBtn) discardBtn.onclick = (ev) => {
+    if (discardBtn) discardBtn.onclick = async (ev) => {
       ev.stopPropagation();
       // an UNKEPT draw was never written anywhere — drop it from the run and step back to what it came from
       if (isDraw172 && !keepsFor(it.regen).some(k => k.url === it.url)) {
@@ -2663,9 +2726,9 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
         if (!list.length) { close(); return; }
         render(); return;
       }
-      if (!confirm(`Delete this picture?
+      if (!await askYes(`Delete this picture?
 
-It leaves your gallery, and stops guiding what ${it.regen?.label || "they"} look like. The others stay.`)) return;
+It leaves your gallery, and stops guiding what ${it.regen?.label || "they"} look like. The others stay.`, { yes: "Delete it", no: "Keep it" })) return;
       // ⚠️ WITHDRAW THE VOTE TOO. Deleting the picture while its words went on steering every future render
       // would be the worst kind of half-delete: gone from sight, still shaping what you see.
       const lk = likenessKey(it.regen);
@@ -2712,10 +2775,12 @@ It leaves your gallery, and stops guiding what ${it.regen?.label || "they"} look
       else { canonBtn.disabled = false; canonBtn.textContent = "☑ Canon look"; alert(r?.why || "That could not be made canon."); }
     };
     const keepBtn = el.querySelector("[data-lbkeep]");
-    if (keepBtn) keepBtn.onclick = (ev) => {
+    if (keepBtn) keepBtn.onclick = async (ev) => {
       ev.stopPropagation();
+      const said = await askWhyKept(it);
+      if (said === null) return;
       keepBtn.disabled = true;
-      const ok = keepLightboxItem(it);
+      const ok = keepLightboxItem(it, said);
       if (ok) { it.isDraw = false; render(); }
       else { keepBtn.textContent = "✕ couldn't keep"; keepBtn.title = "This picture has no subject to attach a look to."; }
     };
@@ -3317,7 +3382,7 @@ function fieldPanel(ext) {
       title="${esc(KIND_LABEL[k] || k)} — strong enough to work across ${pct(k)}% of ${ext ? "this region" : "the world"}">${fieldCtl.kinds.has(k) ? "✓ " : ""}${esc(KIND_LABEL[k] || k)} <span class="hint">${pct(k)}%</span></button>`;
   const mark = (key, label, title) => `<button class="opt field-mark${fieldCtl[key] ? " selected" : ""}" data-fieldmark="${key}" title="${esc(title)}">${fieldCtl[key] ? "✓ " : ""}${label}</button>`;
   return `<div class="field-ctl" data-field-panel="1" style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-    ${mark("on", "◈ Field", "The evaluated power field, washed over the ground. Turning a SOURCE KIND off re-renders it; these marker buttons only hide markers.")}
+    ${mark("on", "◈ Field", "The powers at work in the ground, shown as colour. The other buttons only hide and show markers.")}
     ${/* ✅ AEVI (2026-10-07): the Mix/Strongest button is GONE. It flipped the panel's mode flag, and nothing on any tier read it —
           `texture()`, the only consumer of a mode, has no caller in play — so it was a control that did nothing (found at
           CCODE-647 while re-pointing §386). The engine keeps both modes for the day a lens reads them; §334 drives them. */""}
@@ -5140,7 +5205,7 @@ function migrate(c) {
   // content has still written a backstory. Bounded to three attempts across all loads, so a bad key cannot spend forever.
   {
     const debt = arcDebtOf(c);
-    if (debt.owed && getApiKey() && (Number(c._arcRetries) || 0) < 3) {
+    if (debt.owed && getApiKey() && (Number(c._arcRetries) || 0) < ARC_TRIES) {
       c._arcRetries = (Number(c._arcRetries) || 0) + 1;
       saveCharacter(c);
       console.log(`[personal arc] retrying the model arc for ${c.name} — ${debt.written} characters written, attempt ${c._arcRetries}`);
@@ -10637,7 +10702,15 @@ function forgetLastCharacter() {
   setTurnModuleState({ sceneTurns: [], sceneBeats: 0, sceneState: null, sceneSubPlace: null, gambitHintCooldown: 0, pendingBraidMoments: [], pendingEncounterOffer: null,
     pendingGambitProposal: null, pendingPressure: null, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
     turnsSinceEncounter: 99, sharedScene: null, seenBeats: 0, _applyPhase: null });
-  _lastRoll = null; lastPlayerAction = null; gambitDraft = null;
+  _lastRoll = null; lastPlayerAction = null; gambitDraft = null; _playScroll = null; _codexListY = 0;
+}
+
+/** CCODE-753 — the character's own story starts by itself (engine/quests.js `takeUpPersonalArc`). It used to wait behind "Take it on"
+ *  in a log nobody had a reason to open. Returns the line that tells the player, once, or "". */
+function takeUpOwnStory() {
+  const r = takeUpPersonalArc(character, { wait: arcStillComing(character), worldDay: absoluteWorldDay(), nowISO: new Date().toISOString() });
+  if (!r) return "";
+  return `✦ Your own story has begun: ${r.title}. It has its place in your quest log, and how it ends is yours to choose.${r.folded.length ? ` What you were following as ${r.folded.join(" and ")} is part of it.` : ""}`;
 }
 
 async function enterPlay() {
@@ -10683,6 +10756,10 @@ async function enterPlay() {
     backfillAside = backfillAside ? character._creationAside + "\n\n" + backfillAside : character._creationAside;
     delete character._creationAside;
     saveCharacter(character);
+  }
+  {
+    const own = takeUpOwnStory();
+    if (own) { backfillAside = backfillAside ? backfillAside + "\n\n" + own : own; saveCharacter(character); }
   }
   if (character.activeScene?.turns?.length) {
     sceneTurns = character.activeScene.turns;
@@ -11155,6 +11232,10 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   }
   // SNG-035: MOMENT ART — the GM flagged this beat worth a picture. Build it through the floors,
   // attach to the turn for render, drop it in the gallery. Clamped ~1/scene; art-off = no-op.
+  // CCODE-755 (F34): a critical success always earns its picture; the GM's own words for it are used when it wrote some
+  if (!result.turn.imagePrompt && resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
+    result.turn.imagePrompt = critPicturePrompt(character, { place: hereNow(), summary: result.turn.sceneSummary, did: resolution.action?.label }) || undefined;
+  }
   if (result.turn.imagePrompt && imagesEnabled() && sceneArtCount < 1) {
     try {
       const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt).slice(0, 300) };
@@ -11294,7 +11375,7 @@ function showCompanionPanel(companionId) {
       <span class="comp-stage-mark">${reached ? "●" : isNext ? "◐" : "○"}</span>
       <span class="comp-stage-name">${esc(st.name || `Stage ${st.stage}`)}</span>
       <span class="hint">${reached ? (i === 0 ? "from the first" : `reached at bond ${at}`) : `at bond ${at}`}</span>
-      ${reached && st.narrationHints ? `<div class="hint comp-stage-note">${esc(st.narrationHints)}</div>` : ""}
+      ${reached && st.narrationHints ? `<div class="hint comp-stage-note">${esc(stageTextForPlayer(st))}</div>` : ""}
     </div>`;
   }).join("");
 
@@ -11975,7 +12056,7 @@ function applyTurn(turn, resolution, playerWords = null) {
         if (st) {
           turn.narration += `
 
-*✦ ${c.name} has changed — **${st.name}**.${st.narrationHints ? ` ${st.narrationHints}` : ""}*`;
+*✦ ${c.name} has changed — **${st.name}**.${st.narrationHints ? ` ${stageTextForPlayer(st)}` : ""}*`;
           try { applyCodexUpdates(character, [companionCodexUpdate(c, { stage: stageNum })], { day: readClock(character.clock).day }); } catch { /* codex is a mirror — never break the turn */ }
         }
       }
@@ -12803,7 +12884,7 @@ function applyTurn(turn, resolution, playerWords = null) {
       if (r.ok) advanced.push(r); else refusedStages.push(r);
     }
     for (const r of advanced) {
-      turn.narration = (turn.narration || "") + `\n\n*✦ ${r.title} — ${r.change || "a step forward"}.${r.awaitingResolution ? " Every stage is done; how it ends is yours to choose." : ""}*`;
+      turn.narration = (turn.narration || "") + `\n\n*✦ ${r.title}${r.of > 1 ? ` (${r.done} of ${r.of})` : ""} — ${String(r.change || r.evidence || "a step forward").replace(/[.\s]+$/, "")}.${r.awaitingResolution ? " Every stage is done; how it ends is yours to choose." : ""}*`;
     }
     // SNG-239: a stage just completed carries an EARNED reveal. The aside above records it, but the GM's own
     // PROSE is what the player reads as the story — so hand the reveal to the NEXT beat as a HARD "state this
@@ -12817,6 +12898,9 @@ function applyTurn(turn, resolution, playerWords = null) {
     }
     if (advanced.length) autoVerifyLeg("sng162-stage", `a structured quest advanced FROM PLAY (${advanced[0].title})`);
   }
+  // CCODE-753: an arc written in the background while play went on is taken up here, so the next beat is told with it
+  const ownStory = takeUpOwnStory();
+  if (ownStory) turn.narration = (turn.narration || "") + `\n\n*${ownStory}*`;
   // SNG-032 narrative-driven time: when the fiction moves time (a night's sleep, a
   // journey montage, a long vigil — or a quick exchange), the GM declares it via
   // timeOps.hoursPassed and the engine advances the clock to match, INSTEAD of the fixed
@@ -13576,7 +13660,7 @@ async function onChoice(choice) {
     if (tpl) {
       let minted = null;
       if (tpl.tier === "combo") {
-        const nn = prompt(`Name your new technique (or leave as "${tpl.name}"):`, tpl.name);
+        const nn = await askText("Name your new technique", { value: tpl.name });
         minted = acceptCombo(character, tpl, (nn || tpl.name).slice(0, 60), readClock(character.clock).day);
       } else {
         minted = acceptBranch(character, tpl);
@@ -19643,7 +19727,7 @@ function placeCardHTML(selectedId) {
         ? `<p class="map-details-desc">${esc(l.descriptionSeed)}</p>${/* SNG-076: authored descriptionSeed renders IN FULL */""}
            ${(() => { const vs = vectorSummary(character, l.id, l, CONTENT.spectrums, CONTENT.rules); return vs ? `<div class="place-vectors">${esc(vs)}</div>` : ""; })()}
            ${pm?.visits ? `<div class="hint">${pm.visits} visit${pm.visits > 1 ? "s" : ""}${pm.lastVisit != null ? ` · last on day ${pm.lastVisit}` : ""}</div>` : ""}
-           ${pm?.notes?.length ? `<div class="map-details-notes">${pm.notes.slice(-3).map(n => `<div class="codex-fact">${esc(n)}</div>`).join("")}</div>` : ""}
+           ${pm?.notes?.length ? `<div class="map-details-notes">${pm.notes.slice(-3).map(n => `<div class="codex-fact">${datedHtml(n)}</div>`).join("")}</div>` : ""}
            ${Object.keys(pm?.subPlaces || {}).length ? `<div class="sub-places"><span class="hint">Places within: </span>${Object.entries(pm.subPlaces).map(([slug, sp]) => `<button class="codex-link ${sp.visited ? "" : "dead"}" data-subgo="${esc(slug)}" data-subloc="${esc(l.id)}" title="${esc(sp.note || (sp.visited ? "you have been here" : "heard of only"))}">${esc(sp.name)}</button>`).join(" ")}</div>` : ""}`
         : known ? `<p class="map-details-desc">You've heard travelers mention it, nothing more. Someone would have to go and see.</p>`
         : `<p class="map-details-desc">No one has told you of this place. The roads reach it; what it is, you will learn by going.</p>`}
@@ -20895,16 +20979,19 @@ function aptitudeChips() {
   return `<div class="aptitude-chips">${held.map(a => {
     const name = a.id.replace(/_/g, " ");
     const isFading = fading.has(a.id), isLineage = lineage.has(a.id);
-    const modLine = Object.entries(a.mods || {}).map(([k, v]) => `${k.replace(/([A-Z])/g, " $1").toLowerCase().trim()} ${v > 0 ? "+" : ""}${v}`).join(", ");
+    // CCODE-755 (F68): what it does in the player's words, and whether the deeper one replaces the first (it does not: they add up)
+    const modLine = aptitudeSays(a.mods).map(t => `• ${t}`).join("\n");
+    const first = /\((?:Deeper|Deeper\/rougher) ([a-z_]+)/i.exec(a.description || "")?.[1] || null, spoken = (id) => id.replace(/_/g, " ").replace(/\b[a-z]/g, ch => ch.toUpperCase());
+    const about = `${String(a.description || "").replace(/\s*\(Deeper[^)]*\)/i, "")}${first && character.aptitudes?.includes(first) ? ` It grows out of ${spoken(first)}, and both count.` : ""}`;
     // SNG-340 §4 — ⚠️ SAY WHY IT IS STICKING. Aevi, applying the zero-terms lesson: "Shadow — from your
     // childhood" reads differently from "Shadow — earned, twice", and durability nobody can see is durability
     // nobody can plan around. A player who does not know a background aptitude is PERMANENT will play as
     // though it can be lost; one who does not know an earned one is two re-earnings from permanent has no
     // reason to go back to it.
     const standing = aptitudeStandingLine(character, a.id, CONTENT.rules);
-    const detail = `${name}${standing ? " · " + standing : ""}${isLineage ? " · lineage" : ""}${isFading ? " · fading" : ""}\n${a.description || ""}${modLine ? `\n\n${modLine}` : ""}`;
+    const detail = `${spoken(a.id)}${standing ? " · " + standing : isLineage ? " · yours from the start" : ""}${isFading ? " · fading: you have not been playing this way lately" : ""}\n${about}${modLine ? `\n\n${modLine}` : ""}`;
     return `<button class="aptitude-chip axis-${esc(a.axis || "earned")}${isFading ? " fading" : ""}${isLineage ? " lineage" : ""}" data-aptchip="${esc(detail)}" title="tap for detail">${esc(name)}${isFading ? " ⌁" : ""}</button>`;
-  }).join("")}</div>`;
+  }).join("")}</div><div class="hint apt-key">Tap one to see what it does. ${held.length > 1 ? "They all count at once. " : ""}${held.some(a => lineage.has(a.id)) ? "The ringed ones came with who you were; the rest you earned by how you play. " : ""}${held.some(a => fading.has(a.id)) ? "⌁ is slipping away." : ""}</div>`;
 }
 
 // SNG-215 §C: the FUNCTION FAMILIES a tradition grants — derived by unioning its abilities' families (there is
@@ -21136,11 +21223,11 @@ function wireHoldingOffers() {
   };
   // ⛔ SPEC_holding_release_transfer — the player's own exits. Release asks once; a claim was a decision and so is
   // leaving. Transfer names who takes it up; the steward stays (assignments never named the holder).
-  for (const btn of app.querySelectorAll("[data-hold-release]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-hold-release]")) btn.onclick = async () => {
     const id = btn.dataset.holdRelease;
     const h = (character.holdings || []).find(x => x.id === id);
     if (!h) return;
-    if (!confirm(`Give up ${h.name || id}? The place stays in the world without you${h.obligation ? ", and what it owes is still owed" : ""}.`)) return;
+    if (!await askYes(`Give up ${h.name || id}? The place stays in the world without you${h.obligation ? ", and what it owes is still owed" : ""}.`)) return;
     releaseHolding(character, id, { reason: "given up", day: absoluteWorldDay(), worldCount: worldCount() });
     saveCharacter(character); again();
   };
@@ -21189,7 +21276,7 @@ function wireHoldingOffers() {
     if (!r.ok) { alert(r.why); return; }
     saveCharacter(character); again();
   };
-  for (const btn of app.querySelectorAll("[data-hold-unfeature]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-hold-unfeature]")) btn.onclick = async () => {
     const h = (character.holdings || []).find(x => x.id === btn.dataset.holdUnfeature);
     const f = h?.features?.[Number(btn.dataset.index)];
     // ⛔ CCODE-496 — AND SAY WHICH IT IS. A feature still being built is not "torn down", it is a job
@@ -21197,7 +21284,7 @@ function wireHoldingOffers() {
     // paid toward it is spent. Erik met the version of this that did nothing at all and said nothing at all.
     if (!f) return;
     const what = f.name || f.kind;
-    if (!confirm(f.building
+    if (!await askYes(f.building
       ? `${what} is still being built. Stop the work?\n\nWhat the store has already put in is spent.`
       : `Tear down ${what}?`)) return;
     const r = removeFeature(character, btn.dataset.holdUnfeature, Number(btn.dataset.index), { worldCount: worldCount() });
@@ -21206,10 +21293,10 @@ function wireHoldingOffers() {
     if (r && r.ok === false) { alert(r.why); return; }
     saveCharacter(character); again();
   };
-  for (const btn of app.querySelectorAll("[data-hold-rename]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-hold-rename]")) btn.onclick = async () => {
     const h = (character.holdings || []).find(x => x.id === btn.dataset.holdRename);
     if (!h) return;
-    const next = prompt("Call it:", h.name || "");
+    const next = await askText("What do you call it?", { value: h.name || "" });
     if (next == null) return;
     renameHolding(character, h.id, next, { worldCount: worldCount() });
     saveCharacter(character); again();
@@ -21469,14 +21556,14 @@ function wireHoldingOffers() {
   // job list — "Keeper · runs the place — a hold climbs only under one" — with the same `askable()` people in it and the
   // same `appointKeeper` behind it, through `jobPut`. ⚠️ Its own handler is gone with its button (§106: a handler bound
   // to a control nothing renders is a feature that left the screen).
-  for (const btn of app.querySelectorAll("[data-hold-transfer]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-hold-transfer]")) btn.onclick = async () => {
     const id = btn.dataset.holdTransfer;
     const sel = app.querySelector(`[data-hold-to="${id}"]`);
     const to = sel?.value || null;
     if (!to) return;
     const nm = character?.npcRegistry?.[to]?.name || CONTENT.npcs?.[to]?.name || to;
     const h = (character.holdings || []).find(x => x.id === id);
-    if (!confirm(`Hand OWNERSHIP of ${h?.name || id} to ${nm}? It stops being yours${h?.obligation ? ", and what it owes goes with it" : ""}. To keep it and have ${nm} run it, use "Make them keeper" instead.`)) return;
+    if (!await askYes(`Hand OWNERSHIP of ${h?.name || id} to ${nm}? It stops being yours${h?.obligation ? ", and what it owes goes with it" : ""}. To keep it and have ${nm} run it, use "Make them keeper" instead.`)) return;
     transferHolding(character, id, { toEntity: to, toName: nm, day: absoluteWorldDay(), worldCount: worldCount() });
     saveCharacter(character); again();
   };
@@ -23053,7 +23140,7 @@ function renderCharacterScreen() {
       <div class="cs-lean">${esc(profileInsight(character, CONTENT.rules.playerAptitudes || [], CONTENT.rules))}</div>
       ${aptitudeChips()}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Active quests ${infoDot("quest.routes")}</h3>
-      ${myQuests().filter(q => q.status === "active").map(q => `<div class="codex-fact"><strong>${esc(q.title)}</strong> — ${esc(q.progress?.slice(-1)[0] || q.summary)}</div>`).join("") || "<div class='insight'>none</div>"}</div>
+      ${myQuests().filter(q => q.status === "active").map(q => `<div class="codex-fact"><strong>${esc(q.title)}</strong> — ${esc((q.structured ? q.stages?.[q.stageIndex || 0]?.objective : null) || q.progress?.slice(-1)[0] || q.summary || q.stakes)}</div>`).join("") || "<div class='insight'>none</div>"}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Companions ${infoDot("companion.bond")}</h3>
       ${activeCompanions(character, CONTENT.companions).map(c => { const b = bondOf(character, c.id, CONTENT.rules, c.stages); const mx = CONTENT.rules?.companions?.tiers?.maxBond ?? 10;
         // ⚠️ THE CODEX IS WHERE ERIK LOOKED, so it is the second tap target rather than an afterthought —
@@ -23099,10 +23186,10 @@ function renderCharacterScreen() {
     // moment of learning it. `learnAbility` now settles the aspiration itself — transfer, then clear — and says what moved.
     if (r.ok) { saveCharacter(character); if (r.settled?.moved) alert(`${r.settled.moved} practice${r.settled.moved === 1 ? "" : "s"} carried over — ${r.settled.uses} use${r.settled.uses === 1 ? "" : "s"} toward the next rank${r.settled.rankReady ? ", which is enough to rank it" : r.settled.need ? ` (${r.settled.need} needed)` : ""}.`); renderCharacterScreen(); } else alert(r.why);
   };
-  for (const btn of app.querySelectorAll("[data-claimcombo]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-claimcombo]")) btn.onclick = async () => {
     const tpl = validEmergenceId(character, CONTENT.emergence, rules, btn.dataset.claimcombo);
     if (!tpl) return renderCharacterScreen();
-    const nn = prompt(`Name your new technique (or leave as "${tpl.name}"):`, tpl.name);
+    const nn = await askText("Name your new technique", { value: tpl.name });
     acceptCombo(character, tpl, (nn || tpl.name).slice(0, 60), readClock(character.clock).day);
     saveCharacter(character); renderCharacterScreen();
   };
@@ -23128,11 +23215,15 @@ function renderCharacterScreen() {
   wireCharacterTabs();
   // SNG-053 form editor: describe the character's physical form so the portrait renders it
   const formB = document.getElementById("cs-form");
-  if (formB) formB.onclick = () => {
-    const cur = character.form || "";
-    const next = prompt("Describe this character's physical form / species — the portrait leads with this.\n(e.g. \"a towering treefolk of bark and heartwood, moss-bearded, eyes like knots of amber\")", cur);
-    if (next === null) return;
-    character.form = next.trim() || undefined;
+  if (formB) formB.onclick = async () => {
+    // CCODE-756 (P21): how they are spoken of sits with how they look. `sex` is a separate answer (romance reads it) and is not touched here.
+    const said = await askText("How you look", { lines: 3, value: character.form || "", ok: "Save",
+      hint: "Your form or people, in your own words: “a towering treefolk of bark and heartwood, moss-bearded, eyes like knots of amber”. Every portrait starts from this.",
+      choice: { label: "Spoken of as", value: character.pronouns || "", options: [["", "not said"], ...Object.values(COMPANION_GENDERS).map(p => [p, p])] } });
+    if (said === null) return;
+    if (said.text.trim() === (character.form || "") && said.choice === (character.pronouns || "")) return;
+    character.form = said.text.trim() || undefined;
+    if (said.choice) character.pronouns = said.choice; else delete character.pronouns;
     // a new form means a new portrait — re-mint so the picture matches
     if (imagesEnabled()) ensureCharacterPortrait(character, { force: true, milestone: "reforged" });
     saveCharacter(character);
@@ -23153,14 +23244,14 @@ function renderCharacterScreen() {
 /** SNG-110: re-mint the portrait with optional per-generation intent — a one-off scene description
  *  (used for this image only, never persisted over the base appearance) and/or a committed partner
  *  in frame (opt-in, never automatic). The floors still run after every addition. */
-function regeneratePortraitFlow() {
-  const override = prompt("New portrait — describe this specific scene or look, or leave blank to re-mint from the character as they are.\n(This is used for THIS image only — it doesn't change your saved appearance.)", "");
+async function regeneratePortraitFlow() {
+  const override = await askText("New portrait", { lines: 3, ok: "Draw it", hint: "Describe a scene or a look for this one picture, or leave it blank to be drawn as you are." });
   if (override === null) return; // cancelled
   const promptOpts = {};
   const one = override.trim();
   if (one) promptOpts.appearanceOverride = one;
   const partners = partnerAdjacentNpcs(character, CONTENT.rules);
-  if (partners.length && confirm(`Include ${partners[0].name} (your ${partners[0].label}) in this portrait?`)) {
+  if (partners.length && await askYes(`Include ${partners[0].name} (your ${partners[0].label}) in this portrait?`)) {
     const n = character.npcRegistry?.[partners[0].id];
     promptOpts.withCompanion = { name: partners[0].name, appearance: n?.appearance || n?.description || "" };
   }
@@ -23253,9 +23344,9 @@ function renderGallery() {
     const base = String(img.getAttribute("src") || "").split(/[?&]_r=/)[0];
     img.src = base + (base.includes("?") ? "&" : "?") + "_r=" + Date.now();
   };
-  for (const b of app.querySelectorAll("[data-galdel]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-galdel]")) b.onclick = async () => {
     const url = b.dataset.galdel;
-    if (!confirm("Remove this image?")) return;
+    if (!await askYes("Remove this image?", { yes: "Remove it", no: "Keep it" })) return;
     const { wasPortrait } = deleteGalleryImage(character, url);
     if (wasPortrait) { character.portraitPinned = false; if (imagesEnabled()) ensureCharacterPortrait(character, { force: true, milestone: "reforged" }); } // the pinned face is gone → unpin + never leave the character imageless
     saveCharacter(character);
@@ -23287,7 +23378,7 @@ async function postTurnToFeed(turn) {
   });
   if (!post) { renderPlay(turn, { aside: "Nothing to post from this beat." }); return; }
   const preview = smartClamp(post.narration, 160);
-  if (!confirm(`Post this moment to the family feed?\n\n"${preview}"\n\nThey'll see it lensed to their rating. It never changes anyone's game.`)) return;
+  if (!await askYes(`Post this moment to the family feed?\n\n"${preview}"\n\nThey'll see it lensed to their rating. It never changes anyone's game.`)) return;
   const btn = document.getElementById("post-to-feed"); if (btn) { btn.disabled = true; btn.textContent = "Posting…"; }
   try {
     await pushMergedFile(FEED_PATH, (remote) => appendFeedPost(remote, post), `feed: ${character.name || character.id} shared a moment`);
@@ -23595,8 +23686,8 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
   const gv = document.getElementById("quest-back")?.parentElement?.querySelector("[data-questgiver]") || app.querySelector("[data-questgiver]");
   if (gv) gv.onclick = () => renderCodexScreen("", gv.dataset.questgiver);
   const rBtn = document.getElementById("quest-resolve");
-  if (rBtn) rBtn.onclick = () => {
-    if (!confirm(`Mark "${q.title}" complete? Use this when the story finished it but the tracker missed it.`)) return;
+  if (rBtn) rBtn.onclick = async () => {
+    if (!await askYes(`Mark "${q.title}" complete? Use this when the story finished it but the tracker missed it.`)) return;
     applyQuestUpdates(character, [{ op: "complete", questId: q.id, xpReward: 25, note: "(resolved by player — tracker repair)" }]);
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${q.title} marked complete (+25 xp).` });
@@ -23757,11 +23848,11 @@ function questResolveCtx() {
   };
 }
 
-function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
+async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
   const q = myQuests().find(x => x.id === questId);
   const o = q && (q.outcomes || []).find(x => x.id === outcomeId);
   if (!q || !o) return;
-  if (!confirm(`Resolve "${q.title}" as “${o.name}”? This is permanent and changes the world.`)) return;
+  if (!await askYes(`Resolve "${q.title}" as “${o.name}”? This is permanent and changes the world.`, { yes: "Resolve it", no: "Not yet" })) return;
   const day = readClock(character.clock).day;
   const r = resolveStructuredQuest(character, q.id, outcomeId, questResolveCtx());
   if (r.ok) {
@@ -23849,9 +23940,9 @@ function renderStructuredQuestDetail(q) {
     const r = completeQuestStage(character, q.id, b.dataset.stagedone, { defs: CONTENT?.quests || null });
     if (r.ok) { saveCharacter(character); renderStructuredQuestDetail(myQuests().find(x => x.id === q.id)); }
   };
-  for (const b of app.querySelectorAll("[data-choose]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-choose]")) b.onclick = async () => {
     const opt = (stageChoice(q, b.dataset.choose)?.options || []).find(o => o.id === b.dataset.opt);
-    if (!confirm(`Give him ${opt?.name || b.dataset.opt}?${opt?.cost ? `\n\n${opt.cost}` : ""}\n\nThis is a decision, and it stays made.`)) return;
+    if (!await askYes(`Give him ${opt?.name || b.dataset.opt}?${opt?.cost ? `\n\n${opt.cost}` : ""}\n\nThis is a decision, and it stays made.`)) return;
     const day = readClock(character.clock).day;
     const r = chooseAtStage(character, q.id, b.dataset.choose, b.dataset.opt, {
       defs: CONTENT?.quests || null, worldDay: absoluteWorldDay(), nowISO: new Date().toISOString(), content: CONTENT,
@@ -24513,11 +24604,11 @@ function showBandMusterPicker(unitId) {
 /** ⛔ CCODE-404 — AND RAISING THE UNIT ITSELF. `canRaiseBand` has been answering since it was written and `raiseBand` had exactly one
  *  caller: a GM op. So a player who qualified — Silas has for five holdings — had no way to ask, and the tab's own empty state said
  *  "a band is raised in play", which is a sentence describing a mechanism the player cannot reach. */
-function raiseABand() {
+async function raiseABand() {
   // ✅ CCODE-510 · ERIK: naming is always open. What waits is whether they ANSWER (`bandReady`), which the
   // card says in his own terms — "just like a legion that can't be wielded yet".
   const gate = bandReady(character, { cfg: meleeCfg(), renownBand: character.renownBand || null });
-  const name = (prompt("What are they called?", "") || "").trim();
+  const name = (await askText("What are they called?") || "").trim();
   if (!name) return;
   const id = `band-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 32) || Date.now().toString(36)}`;
   const seat = (character.holdings || []).find(h => h && h.condition !== "failing") || null;
@@ -24596,7 +24687,8 @@ async function callUnitTogether(unitId) {
   const where = character.currentLocationId || null;
   const whereName = where ? (CONTENT.locations?.[where]?.name || character.generated?.location?.[where]?.name || where) : "where you stand";
   // ⚠️ ASKED IN THE SAME BREATH AS THE PRICE, because the posture is the other half of what being called means.
-  const camped = confirm(`Call ${u.name} together at ${whereName}?\n\n${cost.heads} heads × ${cost.perHead} = ${cur}.\n${cost.trained ? `${trainedSaid(cost)}\n` : ""}${cost.authored ? "" : `(${cost.why})\n`}\nOK = make camp · Cancel = disperse to forage the region`);
+  const camped = await askYes(`Call ${u.name} together at ${whereName}?\n\n${cost.heads} heads × ${cost.perHead} = ${cur}.\n${cost.trained ? `${trainedSaid(cost)}\n` : ""}${cost.authored ? "" : `(${cost.why})\n`}`.trimEnd(), { yes: "Make camp", no: "Disperse to forage" });
+  if (camped === null) return;   // CCODE-756: "Cancel" used to mean "disperse", so a call could not be thought better of
   const posture = camped ? "camped" : "dispersed";
   let paidSaid = null;
   if (cost.total > 0) {
@@ -25702,7 +25794,7 @@ function renderBandsTab() {
     if (!r.ok) { alert(r.why); return; }
     saveCharacter(character); renderBandsTab();
   };
-  for (const b of app.querySelectorAll("[data-cg-join]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-cg-join]")) b.onclick = async () => {
     const band = (character.bands || []).find(x => x && x.id === b.dataset.cgJoin);
     if (!band) return;
     const i = Number(b.dataset.cgIndex);
@@ -25713,7 +25805,7 @@ function renderBandsTab() {
     // goes DOWNWARD (the weaker quality, only the verbs they all share). The player reads that before it happens, not
     // after, because afterwards there is nothing on the row to tell them it used to be otherwise.
     const cost = combineCost(band.contingents?.[i], band.contingents?.[j]);
-    if (!cost.alike && !confirm(`Fold them together?\n\n• ${cost.loses.join("\n• ")}\n\nThis cannot be undone by splitting them again.`)) return;
+    if (!cost.alike && !await askYes(`Fold them together?\n\n• ${cost.loses.join("\n• ")}\n\nThis cannot be undone by splitting them again.`)) return;
     const r = combineContingents(band, i, j);
     if (!r.ok) { alert(r.why); return; }
     saveCharacter(character); renderBandsTab();
@@ -25988,11 +26080,12 @@ async function postSessionSynopsis(sessionId, text, caption, span) {
 // the fallback arc simply stands. Non-blocking; the arc is bound to the character (SNG-132 runs it).
 async function enrichPersonalArc(char) {
   if (!char || !getApiKey()) return; // no key → the light fallback arc stands
+  if (ownStoryQuest(char)) return;   // CCODE-753: already being lived — a new arc would strand it
   try {
     const { system, user } = buildPersonalArcPrompt(char, { ratingLine: ratingLineForGM(), locations: CONTENT.locations });
     const raw = await callClaudeJSON([{ role: "user", content: user }], { task: "generate", system });
     const arc = sanitizePersonalArc(raw, char, { locations: CONTENT.locations });
-    if (arc && arc.premise) {
+    if (arc && arc.premise && !ownStoryQuest(char)) {   // asked again: the answer took a while, and play went on
       char.personalArc = arc; // the legend NPC rides embedded (arc.legendNpc); the GM registers it on first meeting
       saveCharacter(char);
     }
@@ -26271,7 +26364,7 @@ function personSheetHtml(rec) {
   })();
   return `${doing14}<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Their sheet <span class="hint" style="text-transform:none">— as much of it as you have seen</span></h3>
     ${s.witnessed.length ? `<div class="hint" style="margin:0 0 4px">What you have watched them do</div>
-      ${s.witnessed.map(w => `<div class="codex-fact">${esc(w)}</div>`).join("")}` : ""}
+      ${s.witnessed.map(w => `<div class="codex-fact">${datedHtml(w)}</div>`).join("")}` : ""}
     ${s.is ? `<div class="hint" style="margin:8px 0 4px">What they are</div>
       ${row("", s.is.role)}${row("", s.is.description)}
       ${s.standing?.bondType ? row("Bond", `${s.standing.bondType}${s.standing.bondStage ? " · " + s.standing.bondStage : ""}`) : ""}
@@ -26309,7 +26402,10 @@ function mintedLocationGen(provenance = {}) {
   };
 }
 
+let _codexListY = 0;   // where the list was, so "All topics" goes back to the row you opened
 function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
+  const fromList = document.querySelector(".codex-list"), fromEntry = document.getElementById("codex-close-topic");
+  if (fromList && openTopicId) _codexListY = window.scrollY;
   bannerFrom("people");   // CCODE-355: the people you know
   const results = searchCodex(character, query);
   const open = openTopicId ? character.codex?.topics?.[openTopicId] : null;
@@ -26358,7 +26454,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
         ${(() => { // ⛔ SPEC_codex §3a — THE SUMMARY IS THE READING; THE FACTS ARE THE APPARATUS. Erik: "the known
           // facts should collapse to a details section that isn't really meant to be read by a player."
           const r = topicReading(open);
-          const facts = r.evidence.length ? r.evidence.map(f => `<div class="codex-fact">${esc(f)}</div>`).join("") : "<div class='insight'>known of, little learned yet</div>";
+          const facts = r.evidence.length ? r.evidence.map(f => `<div class="codex-fact">${datedHtml(f)}</div>`).join("") : "<div class='insight'>known of, little learned yet</div>";
           if (!r.summary) return facts;
           return `<p class="codex-summary">${esc(r.summary)}</p>
           <details class="codex-details"><summary class="hint">Details — ${r.evidence.length} fact${r.evidence.length === 1 ? "" : "s"} on record${r.archived ? `, ${r.archived} older in the archive` : ""}</summary>${facts}</details>`;
@@ -26429,7 +26525,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
                        merely know OF them. */""}
                   <span class="hint">${t.reference && t.facts.length <= 1 ? "by reputation" : `${t.facts.length} fact${t.facts.length === 1 ? "" : "s"}`}</span>
                 </button>
-                ${t.facts.slice(-3).map(f => `<div class="codex-fact nested">${esc(f)}</div>`).join("")}
+                ${t.facts.slice(-3).map(f => `<div class="codex-fact nested">${datedHtml(f)}</div>`).join("")}
                 ${t.links.length ? `<div class="codex-links nested">${t.links.slice(0, 5).map(l => {
                   const lt = character.codex.topics[l];
                   return lt ? `<button class="codex-link" data-topic="${esc(l)}">${esc(lt.label)}</button>` : "";
@@ -26440,7 +26536,8 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
           : "<div class='insight'>Nothing cataloged yet — knowledge accumulates as you learn things that matter.</div>")}
       </div>`}
     <button class="btn secondary" id="codex-back" style="margin-top:12px">Back to the valley</button>
-  </div>`);
+  </div>`, { part: open ? open.id : "" });
+  if (fromEntry && !open) window.scrollTo(0, _codexListY);
   const search = document.getElementById("codex-search");
   search.oninput = () => renderCodexScreen(search.value, null);
   if (search.value) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
@@ -26461,7 +26558,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
   if (mm) mm.onclick = () => renderCodexScreen(query, openTopicId, true);
   const mc = document.getElementById("codex-merge-cancel");
   if (mc) mc.onclick = () => renderCodexScreen(query, openTopicId, false);
-  for (const b of app.querySelectorAll("[data-mergetarget]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-mergetarget]")) b.onclick = async () => {
     const target = character.codex.topics[b.dataset.mergetarget];
     if (!target || !open) return;
     // ⛔ CCODE-167: THIS DIALOG SAID "This can't be undone." IT WAS NEVER TRUE. `mergeInto` has recorded an
@@ -26470,7 +26567,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
     // AUTO-merge digest, so a hand-made merge left no way back. Erik merged Cevaine-the-person into
     // Cevaine-the-lore and believed he had lost it. The capability was there the whole time; two lines of
     // interface hid it and one line of copy denied it.
-    if (!confirm(`Fold "${open.label}" into "${target.label}"? Its facts and links move there, and "${open.label}" becomes one of its names.
+    if (!await askYes(`Fold "${open.label}" into "${target.label}"? Its facts and links move there, and "${open.label}" becomes one of its names.
 
 You can undo this — the Codex keeps a receipt.`)) return;
     const foldedLabel = open.label;
@@ -26490,14 +26587,14 @@ You can undo this — the Codex keeps a receipt.`)) return;
     saveCharacter(character);
     renderCodexScreen(query, null);
   };
-  for (const b of app.querySelectorAll("[data-sugmerge]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-sugmerge]")) b.onclick = async () => {
     const s = suggestions[parseInt(b.dataset.sugmerge)];
     if (!s) return;
     const A = character.codex.topics[s.aId], B = character.codex.topics[s.bId];
     if (!A || !B) return;
     // primary: anchored entity first, then the fuller node
     const [into, from] = (B.entityId && !A.entityId) || (!A.entityId === !B.entityId && B.facts.length > A.facts.length) ? [B, A] : [A, B];
-    if (!confirm(`Merge "${from.label}" into "${into.label}"?`)) return;
+    if (!await askYes(`Merge "${from.label}" into "${into.label}"?`)) return;
     mergeInto(character, from.id, into.id);
     mergeCodexTopics(character);
     saveCharacter(character);
@@ -26904,19 +27001,19 @@ function itemCard(it, { open = false, toggleAttr = "data-item-toggle", showPin =
  *  exactly one thing regardless of where it was tapped. `afterChange(name?)` re-renders the calling surface. */
 function bindItemCardHandlers(afterChange) {
   for (const b of app.querySelectorAll("[data-item-use]")) b.onclick = () => useItem(b.dataset.itemUse);
-  for (const b of app.querySelectorAll("[data-item-drop]")) b.onclick = () => { const n = b.dataset.itemDrop; if (confirm("Drop " + n + "?")) { removeItem(character, n, 999); saveCharacter(character); afterChange(); } };
-  for (const b of app.querySelectorAll("[data-item-name]")) b.onclick = () => { const nn = prompt("Name this item:"); if (nn !== null && nameItem(character, b.dataset.itemName, nn)) { saveCharacter(character); afterChange(b.dataset.itemName); } };
+  for (const b of app.querySelectorAll("[data-item-drop]")) b.onclick = async () => { const n = b.dataset.itemDrop; if (await askYes("Drop " + n + "?", { yes: "Drop it", no: "Keep it" })) { removeItem(character, n, 999); saveCharacter(character); afterChange(); } };
+  for (const b of app.querySelectorAll("[data-item-name]")) b.onclick = async () => { const nn = await askText("Name this item", { value: findItem(character, b.dataset.itemName)?.customName || "" }); if (nn !== null && nameItem(character, b.dataset.itemName, nn)) { saveCharacter(character); afterChange(b.dataset.itemName); } };
   // SNG-251 §2a: PLAYER-INITIATED EVOLUTION. The whole ticket exists because Erik did the work in-fiction
   // and the GM never fired the op — so this path does not depend on the GM remembering anything. It is a
   // normal turn (the GM narrates and resolves it), but one the player can always start, and it arrives
   // carrying the CITE, so the "earned, not hand-waved" guard is answered by the player in their own words
   // rather than inferred. The daily budget is checked BEFORE the turn is spent, not after.
-  for (const b of app.querySelectorAll("[data-item-evolve]")) b.onclick = () => {
+  for (const b of app.querySelectorAll("[data-item-evolve]")) b.onclick = async () => {
     if (busy) return;
     const it = findItem(character, b.dataset.itemEvolve); if (!it) return;
     const budget = evolutionBudget(it, (() => { try { return absoluteWorldDay(); } catch { return null; } })(), character);
     if (!budget.canEvolve) { renderPlay(character.activeScene?.lastTurn || null, { aside: budget.why }); return; }
-    const cite = prompt(`What has ${displayName(it)} been through that changed it?\n\nName the work the story actually did — a rune bound, a craft completed, a death taken. The GM records what that earns; "it feels stronger" earns nothing.`);
+    const cite = await askText(`What has ${displayName(it)} been through that changed it?`, { lines: 3, hint: "Name the work the story actually did: a rune bound, a craft completed, a death taken. “It feels stronger” earns nothing." });
     if (cite == null || !String(cite).trim()) return;
     onFreeform(`I take up ${displayName(it)} and take stock of what it has become. ${String(cite).trim()} — reflect that in the item: its description, its name if it has earned one, and be explicit about what it now grants mechanically.`);
   };
@@ -29013,19 +29110,21 @@ function renderPlay(turn, opts = {}) {
     // that it "shows an empty middle and a flooded third" — a heading over nothing is how a player learns
     // the heading means nothing. And a digest with only one populated section renders as it always did, with
     // no headings at all, because three labels over four lines is furniture.
-    const body = newsBodyHtml(opts.newsFlash);   // ⛔ CCODE-439: one rendering, the flash's and the log's
+    // CCODE-756 (U9): the band at the top already says the game was updated; the line still goes in the log
+    const told = whatsNewBannerHtml() ? opts.newsFlash.filter(n => n?.kind !== "update") : opts.newsFlash;
+    const body = told.length ? newsBodyHtml(told) : "";   // ⛔ CCODE-439: one rendering, the flash's and the log's
     // ⛔ BUG_news_rebroadcast §2 (Erik: "it cuts off instead of becoming a scrollable"). The panel had no height of its own,
     // so a long digest simply ran past whatever contained it and the rest was unreachable. ⚠️ The TITLE stays put and the
     // BODY scrolls, because a heading that scrolls away takes the only label the list has with it. ⚑ Fixing the flood (§1)
     // does not make this unnecessary: a genuine week away should produce more news than fits on a screen.
-    main += `<div class="news-flash"><div class="news-title">While you were away…</div><div class="news-body">${body}</div></div>`;
+    if (body) main += `<div class="news-flash"><div class="news-title">While you were away…</div><div class="news-body">${body}</div></div>`;
   }
   if (opts.playerBeat) {
     // SNG-181: render what the player TYPED, in full — not the compact action label. `label` is a
     // short UI/prompt string by design; the log is the one place their own sentence must survive
     // whole. Falls back to the label for choice-button beats, which have no typed words.
     const said = opts.playerBeat.playerWords || opts.playerBeat.resolution?.action?.playerWords || opts.playerBeat.label;
-    main += `<div class="beat player-action">▸ ${esc(said)}</div>`;
+    if (!opts.gmAside) main += `<div class="beat player-action">▸ ${esc(said)}</div>`;   // CCODE-756 (F13): a question to the GM is asked after the beat on screen
     if (opts.playerBeat.resolution?.gambitRolls) main += gambitRollsHtml(opts.playerBeat.resolution);
     else if (opts.playerBeat.resolution) {
       const r = opts.playerBeat.resolution;
@@ -29078,7 +29177,7 @@ function renderPlay(turn, opts = {}) {
     main += `<div class="thinking" id="thinking-now"><span class="think-dot" aria-hidden="true"></span>${esc(said)}</div>`;
   }
   if (opts.aside) main += `<div class="beat"><em>${opts.aside.split("\n").map(esc).join("<br>")}</em></div>`;
-  if (opts.gmAside) main += `<div class="gm-aside">${opts.gmAside.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+  if (opts.gmAside) main += `${opts.playerBeat ? `<div class="beat player-action">▸ ${esc(opts.playerBeat.playerWords || opts.playerBeat.label)}</div>` : ""}<div class="gm-aside">${opts.gmAside.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
   // SNG-122: the safety net — a travel intent that didn't move the player gets a one-tap "arrive" so
   // narrative travel and map travel converge on one path and the player is never stranded.
   // SNG-145: a pending INTENT GATE renders as an inline choice card — the act is in escrow and
@@ -29380,9 +29479,9 @@ function renderPlay(turn, opts = {}) {
     const result = await runGM({ resolution: null, playerInput: `(${c.name} has just joined the character as a traveling companion. Introduce them into the current scene naturally — their arrival, how they read the situation — then continue the scene.)` });
     if (result) renderPlay(result.turn, { degraded: result.degraded });
   };
-  for (const btn of app.querySelectorAll("[data-part]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-part]")) btn.onclick = async () => {
     const c = CONTENT.companions[btn.dataset.part];
-    if (!confirm(`Part ways with ${compName(c)}?`)) return;
+    if (!await askYes(`Part ways with ${compName(c)}?`)) return;
     character.companions = character.companions.filter(id => id !== c.id);
     if (character.companionBonds) delete character.companionBonds[c.id]; // SNG-126: clean part-ways — no orphan bond/name state
     if (character.companionNames) delete character.companionNames[c.id];
@@ -29392,9 +29491,9 @@ function renderPlay(turn, opts = {}) {
   };
   // SNG-126: recruit a strong-bonded present NPC into your company (roles from their authored record),
   // and part ways with a recruited ally. partner is bond-derived (SNG-108), never set here.
-  for (const btn of app.querySelectorAll("[data-recruit]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-recruit]")) btn.onclick = async () => {
     const id = btn.dataset.recruit; const cat = CONTENT.npcs[id] || {}; const nm = character.npcRegistry?.[id]?.name || cat.name || "They";
-    if (!confirm(`Ask ${nm} to travel with you?`)) return;
+    if (!await askYes(`Ask ${nm} to travel with you?`)) return;
     // ⛑ CCODE-555 — THE LADDER DECIDES THE NAMED PLACES, NOT WHO MAY COME (Erik, CCODE-511). The refusal this
     // branch used to print was the cap turning away someone who would have come; `placed` says which tier they
     // landed in instead, and a real refusal still speaks rather than being swallowed.
@@ -29406,9 +29505,9 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${nm} joins your company${joined.placed === "line" ? `, in the line — you can bring ${joined.places} forward, and closeness is what earns a named place` : ""}${cat.teaches ? ` — they can teach you the ${traditionLabel(cat.teaches)} craft` : ""}${cat.liaisonFor ? `, and speak for you among their people` : ""}.` });
   };
-  for (const btn of app.querySelectorAll("[data-partally]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-partally]")) btn.onclick = async () => {
     const id = btn.dataset.partally; const nm = character.npcRegistry?.[id]?.name || "They";
-    if (!confirm(`Part ways with ${nm}?`)) return;
+    if (!await askYes(`Part ways with ${nm}?`)) return;
     partCompany(character, id, { day: absoluteWorldDay(), why: "you parted ways" }); // §173 (Erik 2026-09-12): the day is what every roster reads — this passed none
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${nm} parts from your company — the road may cross again.` });
@@ -29429,9 +29528,9 @@ function renderPlay(turn, opts = {}) {
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, {});
   };
-  for (const btn of app.querySelectorAll("[data-rename]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-rename]")) btn.onclick = async () => {
     const id = btn.dataset.rename; const c = CONTENT.companions[id]; if (!c) return;
-    const next = prompt(`What do you call ${c.name}?`, compName(c));
+    const next = await askText(`What do you call ${c.name}?`, { value: compName(c) });
     if (next === null) return;
     character.companionNames = character.companionNames || {};
     if (next.trim() && next.trim() !== c.name) character.companionNames[id] = next.trim(); else delete character.companionNames[id];
@@ -29444,13 +29543,13 @@ function renderPlay(turn, opts = {}) {
   };
   // SNG-114: the play sidebar's item use/name/drop go through the ONE shared binding (parity with the popup).
   bindItemCardHandlers(() => renderPlay(character.activeScene?.lastTurn || null, {}));
-  for (const b of app.querySelectorAll("[data-setname]")) b.onclick = (e) => {
+  for (const b of app.querySelectorAll("[data-setname]")) b.onclick = async (e) => {
     e.stopPropagation();
     // CCODE-05: pre-fill with the current name so this also EXTENDS a partial one
     // ("Pell" → "Pell Ran Marsh"), not just names an unknown. The old empty prompt read as
     // "name this stranger" and gave no hint it could correct someone already named.
     const cur = character.npcRegistry?.[b.dataset.setname]?.name || "";
-    const nn = prompt(`Their full name?\n\n(You can extend it — "Pell" → "Pell Ran Marsh". The old name is kept as an alias so the GM still recognises it.)`, cur);
+    const nn = await askText("Their full name?", { value: cur, hint: "You can extend it: “Pell” → “Pell Ran Marsh”. The old name still works." });
     if (nn && setNpcName(character, b.dataset.setname, nn, readClock(character.clock).day)) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {}); }
   };
   // SNG-400 §3.2: click the death, see the battle. Mints once, then opens it in the lightbox with the
@@ -29624,8 +29723,8 @@ function renderPlay(turn, opts = {}) {
     findBtn.textContent = "Looking…";
     const scenes = await listScenesAt(character.currentLocationId, { communityId: CONTENT.locations?.[character.currentLocationId]?.communityId || null, settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null });   // CCODE-359
     const open = scenes.find(sc => !sc.party.some(m => m.characterId === character.id));
-    if (open && confirm(`Join ${open.party.map(m => m.name).join(", ")} in their scene?`)) joinPartyScene(open.sceneId);
-    else if (confirm("No party found here. Start a shared scene others can join?")) startPartyScene();
+    if (open && await askYes(`Join ${open.party.map(m => m.name).join(", ")} in their scene?`)) joinPartyScene(open.sceneId);
+    else if (await askYes("No party found here. Start a shared scene others can join?")) startPartyScene();
     else renderPlay(character.activeScene?.lastTurn || null, {});
   };
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
@@ -29635,8 +29734,8 @@ function renderPlay(turn, opts = {}) {
     if (partyFind) { partyFind.click(); return; }
     const scenes = await listScenesAt(character.currentLocationId, { communityId: CONTENT.locations?.[character.currentLocationId]?.communityId || null, settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null });
     const open = scenes.find(sc => !sc.party.some(m => m.characterId === character.id));
-    if (open && confirm(`Join ${open.party.map(m => m.name).join(", ")} in their scene?`)) joinPartyScene(open.sceneId);
-    else if (confirm("No shared scene is open here yet. Start one they can join?")) startPartyScene();
+    if (open && await askYes(`Join ${open.party.map(m => m.name).join(", ")} in their scene?`)) joinPartyScene(open.sceneId);
+    else if (await askYes("No shared scene is open here yet. Start one they can join?")) startPartyScene();
   };
   const leaveBtn = document.getElementById("party-leave");
   if (leaveBtn) leaveBtn.onclick = () => leavePartyScene();
@@ -29673,6 +29772,8 @@ function renderPlay(turn, opts = {}) {
 
 // ---------- utils ----------
 
+/** A dated fact as a person reads it: "Day 2" and the words. The "[d2]" stays in the save, where the engine reads it. */
+function datedHtml(f) { const p = factParts(f); return `${p.day ? `<span class="fact-day">Day ${p.day}</span> ` : ""}${esc(playerText(p.text))}`; }
 function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 // SNG-247 (Erik: "the 'your roll...' clickable doesn't do anything"). `esc` does not escape the APOSTROPHE, and
 // these payloads go into SINGLE-quoted attributes — so a craft named "Hunter's Strike" closed the attribute early,
@@ -29712,9 +29813,9 @@ function renderForkModal(abilityId, onPick) {
     `<div class="fork-warn">Permanent — the path you don't take locks forever for this ability.</div>` +
     `<button class="fork-cancel" id="fork-cancel">Not yet</button></div>`;
   document.body.appendChild(el);
-  for (const btn of el.querySelectorAll("[data-forkpick]")) btn.onclick = () => {
+  for (const btn of el.querySelectorAll("[data-forkpick]")) btn.onclick = async () => {
     const key = btn.dataset.forkpick;
-    if (!confirm(`Lock in "${f.paths[key].name}"? The other path is gone for good.`)) return;
+    if (!await askYes(`Lock in "${f.paths[key].name}"? The other path is gone for good.`, { yes: "Lock it in", no: "Not yet" })) return;
     el.remove();
     onPick(key);
   };

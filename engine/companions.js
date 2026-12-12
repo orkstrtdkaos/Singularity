@@ -5,7 +5,7 @@
 
 import { isPartnerAdjacent, relationshipLabel } from "./npcs.js";
 import { swapPronouns } from "./pronouns.js";
-import { smartClamp } from "./namematch.js"; // SNG-200B §2c: a companion's witnessed-deed memory is model prose
+import { smartClamp, playerText } from "./namematch.js"; // SNG-200B §2c: a companion's witnessed-deed memory is model prose
 
 /** SNG-108: romantic partners at the party-adjacent stage travel with you in all but the mechanics.
  *  They are NOT recruited companions (no catalog def / assistTags) — they're a companion by
@@ -76,12 +76,26 @@ export function bondOf(character, companionId, rules, stages = null) {
   return { bond: b, stage: b >= stage2At ? 2 : 1, stageCount: 2 };
 }
 
+/** PURE. CCODE-755 (U22) — A STAGE'S WORDS AS THE PLAYER READS THEM. `narrationHints` is written for the narrator and shown to the player, so
+ *  Marrow's reward read "⛔ IT TALKS NOW — … ⚠️ IT WILL NOT DISCUSS THE FACT THAT IT IS TALKING." The glyphs go, a note addressed to the GM
+ *  goes whole, and a shouted run is said at an ordinary volume (one capitalised word alone is emphasis, and stays). A stage may carry its
+ *  own `playerText`, which wins. The narrator still gets the original. */
+export function stageTextForPlayer(st) {
+  if (st?.playerText) return playerText(st.playerText);
+  const kept = String(st?.narrationHints || "").split(/(?=[⛔⚠⚑⛑]\uFE0F?)/u).map(playerText).filter(s => s && !/^GM\b/.test(s)).join(" ");
+  return kept.replace(/(^|[.!?]["”]?\s+)?\b([A-Z]{2,}|I)(?:(?:,? |['’])(?:[A-Z]+)\b)+/g, (run, start, _w, at) => {
+    if (!/[A-Z]{2,}/.test(run)) return run;
+    const low = run.toLowerCase().replace(/\bi\b/g, "I");
+    return start != null || at === 0 ? low.replace(/[a-z]/, c => c.toUpperCase()) : low;
+  });
+}
+
 /** SNG-200 §4: the codex payload for a companion — a person node that accumulates who they are and the
  *  stage the relationship has reached. ⛔ NEVER carries `hooks` (GM-eyes-only, §5) — only player-facing
  *  stage prose. entityId is companion-namespaced so it never collides with a same-named NPC. Pure. */
 export function companionCodexUpdate(c, bondInfo = null) {
   const stageDef = bondInfo && Array.isArray(c?.stages) ? c.stages.find(st => st.stage === bondInfo.stage) : null;
-  const fact = stageDef ? `${stageDef.name} — ${stageDef.narrationHints || ""}`.trim().replace(/ —\s*$/, "") : (c?.role || "travels with you");
+  const fact = stageDef ? `${stageDef.name} — ${stageTextForPlayer(stageDef)}`.trim().replace(/ —\s*$/, "") : (c?.role || "travels with you");
   return { entityId: `companion-${c?.id || c?.canonicalName || c?.name || "unknown"}`, label: c?.name || "A companion", kind: "person", fact };
 }
 

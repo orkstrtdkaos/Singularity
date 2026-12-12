@@ -658,6 +658,17 @@ export function formOf(subject = {}) {
   return "a person";
 }
 
+/** PURE. CCODE-755 (F34) — THE PICTURE A CRITICAL SUCCESS EARNS, when the GM did not describe one. Erik expects a crit to make a scene picture,
+ *  and a picture was drawn only if the telling happened to carry an `imagePrompt`; Vell's first crit carried none. ⛑ Built from what the turn
+ *  already holds: how they look, what the beat's one line says happened, and where. Empty when there is nothing to draw. */
+export function critPicturePrompt(character = {}, { place = null, summary = "", did = "" } = {}) {
+  const what = String(summary || did || "").replace(/[*_✦]/g, "").replace(/\s+/g, " ").trim();
+  if (!what) return "";
+  const look = smartClamp([bodyWord(character), character.appearance || formOf(character)].filter(Boolean).join(", "), 100);
+  const where = place?.name ? `, at ${place.name}` : "";
+  return smartClamp(`${look}. The moment: ${smartClamp(what, 150)}${where}`, 300);
+}
+
 /** SNG-110: name a piece of gear in a portrait WITH ITS PROVENANCE — a player-named item reads as
  *  theirs, a grown/evolved item names its earned stage — so "the spear you forged and named" shows up
  *  as YOURS, not a generic "spear". The attention-makes-real thesis at the portrait layer. */
@@ -670,6 +681,9 @@ export function itemProvenancePhrase(item = {}) {
   return base;
 }
 
+/** The player character's body in a word for a picture: how they asked to be spoken of, else the sex set at creation, else nothing said. */
+export const bodyWord = (c = {}) => ({ "she/her": "female", "he/him": "male", "they/them": "androgynous" })[c.pronouns] || (c.sex === "female" || c.sex === "male" ? c.sex : "");
+
 /** The descriptive core of a character portrait: player-authored FORM/APPEARANCE leads (or a per-image
  *  override), then origin/culture + provenance-named gear + arc, and an OPT-IN companion in frame.
  *  opts: { appearanceOverride (one-off, not persisted), withCompanion: { name, appearance } }. */
@@ -677,6 +691,7 @@ export function characterPromptSeed(character = {}, opts = {}) {
   const lead = String(opts.appearanceOverride || character.appearance || formOf(character)).slice(0, 220);
   const bits = [`${lead}, full-body character portrait`];
   if (character.name) bits.push(`named ${character.name}`);
+  const body = bodyWord(character); if (body) bits.push(body);   // CCODE-756 (P21): nobody had said, so every portrait guessed
   if (character.origin) bits.push(`of the ${String(character.origin).replace(/[-_]/g, " ")}`);
   if (character.background) bits.push(String(character.background).replace(/[-_]/g, " "));
   const gear = (character.inventory || []).map(itemProvenancePhrase).filter(Boolean).slice(0, 3);

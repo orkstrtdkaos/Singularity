@@ -83,6 +83,14 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
         if (u.note && existing.status === "active") existing.progress = [...(existing.progress || []), clampNote(u.note)].slice(-8);
         continue;
       }
+      // CCODE-753: a new quest about the character's own matter is their own story moving, not a second one beside it
+      const own = ownStoryQuest(character);
+      if (own && own.status === "active" && sameStoryAs(character.personalArc, u, character).same) {
+        recordQuestAlias(own, u.title);
+        if (u.note || u.summary) own.progress = [...(own.progress || []), clampNote(u.note || u.summary)].slice(-12);
+        notes.push(`Quest updated: ${own.title}`);
+        continue;
+      }
       if (character.quests.filter(q => q.status === "active").length >= 5) continue; // focus, not a checklist
       const id = u.questId ? slugify(u.questId) : slugify(u.title || "quest");
       character.quests.push({
@@ -96,6 +104,7 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
         status: "active",
         progress: u.note ? [clampNote(u.note)] : [],
         aliases: [],
+        startedBeat: Number(character.actionCount) || 0,
         startedAt: new Date().toISOString()
       });
       notes.push(`New quest: ${u.title}`);
@@ -144,6 +153,102 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
     }
   }
   return notes;
+}
+
+/* ═════ CCODE-753 (P33) · THE CHARACTER'S OWN STORY HAS TO BE THE ONE BEING TOLD ═════
+ * Erik, 2026-12-12: "Where's the plot? … How long will this swirl?"
+ * ⚑ MEASURED over every save that day: thirteen characters carry a personal arc with three stages and real endings, and five
+ * had ever taken it up. For the others the GM invented a flat quest about the same matter — no stages, no ending — and ran that:
+ * Vell's "The Missing Page" beside her untaken "The Cut Page", thirty-five turns inside stage one. Nothing was broken. The arc
+ * was behind a "Take it on" button in a log nobody had a reason to open.
+ * ⛑ So the arc is taken up by the engine (`takeUpPersonalArc`), an invented quest about the same matter IS it, and a stage has a
+ * pace. All three read the same two facts below. */
+
+/** Words too common to say two quests are one story. */
+const STORY_STOP = new Set(("the and but for from with without was were been have has had did does not her his their its she they you your who what which that this these those where when why how one two three all any own out into over under than then them him hers still before after about very only just more most there here will would can could may must never ever now again someone something anyone find found took take taken make made way time day left side first last back down off").split(" "));
+const storyWords = (t) => new Set((String(t || "").toLowerCase().match(/[a-z]{3,}/g) || []).filter(w => !STORY_STOP.has(w)).map(w => w.slice(0, 6)));
+
+/** PURE. Is this quest the same matter as the character's own arc? A share of the quest's words found in the arc, with names left
+ *  out: "Mara's Errand" and an arc that mentions Mara Wells are two stories about one neighbour. Over the live saves the two real
+ *  pairs score 0.32 and 0.67 and everything else 0.18 or less, so the line sits between. */
+export function sameStoryAs(arc, quest, character = null) {
+  if (!arc || !quest) return { same: false, score: 0 };
+  const names = storyWords([character?.name, quest.giver, arc.boundToCharacter, ...Object.values(character?.npcRegistry || {}).map(n => n?.name)].filter(Boolean).join(" "));
+  const strip = (set) => new Set([...set].filter(w => !names.has(w)));
+  const a = strip(storyWords([arc.name, arc.title, arc.premise, arc.stakes, ...(arc.stages || []).map(s => s?.objective)].join(" ")));
+  const title = strip(storyWords(quest.title)), all = strip(storyWords(`${quest.title || ""} ${quest.summary || ""}`));
+  if (!all.size) return { same: false, score: 0 };
+  const score = [...all].filter(w => a.has(w)).length / all.size;
+  return { same: all.size >= 3 && score >= 0.25 && [...title].some(w => a.has(w)), score };
+}
+
+/** PURE. The record of the character's own arc in their quest log, or null. */
+export function ownStoryQuest(character) {
+  const arc = character?.personalArc;
+  if (!arc) return null;
+  return (character.quests || []).find(q => q && ((arc.arcId && q.arcId === arc.arcId) || (arc.id && q.id === slugify(arc.id)))) || null;
+}
+
+/** An invented quest that is the same matter becomes part of the arc: its notes and its name go onto the arc, and the whole of it is
+ *  kept under `folded` so nothing the player lived is lost. Mutates. Returns the titles folded in. */
+function foldIntoOwnStory(character, own) {
+  const arc = character.personalArc;
+  const twins = (character.quests || []).filter(q => q && q !== own && !q.structured && q.status === "active" && q.kind !== "journey" && sameStoryAs(arc, q, character).same);
+  for (const q of twins) {
+    own.progress = [...(own.progress || []), ...(q.progress || [])].slice(-12);
+    recordQuestAlias(own, q.title);
+    for (const al of q.aliases || []) recordQuestAlias(own, al);
+    own.folded = [...(own.folded || []), { id: q.id, title: q.title, summary: q.summary || "", progress: q.progress || [], startedAt: q.startedAt || null }];
+    character.quests.splice(character.quests.indexOf(q), 1);
+  }
+  return twins.map(q => q.title);
+}
+
+/** Put the character's own arc in their log, active, if it is not there yet. Mutates; safe to call every beat.
+ *  `wait` holds it back while a better arc is still owed (an arc that has been taken up is never replaced).
+ *  Returns null when there was nothing to do, else { title, folded }. */
+export function takeUpPersonalArc(character, { wait = false, worldDay = null, nowISO = null } = {}) {
+  const arc = character?.personalArc;
+  if (!arc) return null;
+  const beat = Number(character.actionCount) || 0;
+  const have = ownStoryQuest(character);
+  if (have) {
+    // taken up before the pace was kept: the count starts now, or a long-lived save opens already overdue
+    if (have.status === "active" && have.stageStartedAt == null) have.stageStartedAt = beat;
+    return null;
+  }
+  if (wait) return null;
+  const r = startStructuredQuest(character, arc, { worldDay, nowISO });
+  if (!r.ok) return null;
+  const folded = foldIntoOwnStory(character, r.quest);
+  if (beat > 3) r.quest.takenUpAt = beat;      // mid-story: the first beats after this may report stages already lived
+  return { title: r.quest.title, folded };
+}
+
+/** How many beats a stage of the character's own story is meant to run. P33: "a beat budget per stage (say 6–10 beats)". */
+export const STAGE_BEATS = 8;
+
+/** PURE. What the GM is told about pace, for the character's own arc only. Never a gate: nothing here stops a stage closing early. */
+function ownStoryPace(character, q, stage) {
+  const who = character?.name || "the character";
+  const beat = Number(character?.actionCount) || 0;
+  const n = (q.stages || []).length, si = q.stageIndex || 0;
+  const on = Math.max(0, beat - (Number(q.stageStartedAt) || 0));
+  const next = (q.stages || [])[si + 1];
+  let out = `\n  ⟡ THIS IS ${who.toUpperCase()}'S OWN STORY, and it is the plot of the free play. Anything you invent about the same matter belongs to THIS quest; never open a second one for it. Stage ${si + 1} of ${n}, ${on} beat(s) in; a stage runs about ${STAGE_BEATS}.`;
+  if (q.takenUpAt != null && beat - q.takenUpAt <= 2) {
+    out += `\n  TAKEN UP MID-STORY: what has already been told may have met this stage and later ones. If it has, report those stages THIS BEAT, in order, one stageOp each, with what happened as the evidence. Do not make ${who} live them twice.`;
+    const told = (q.folded || []).flatMap(f => f.progress || []).slice(-6);
+    if (told.length) out += `\n  ALREADY TOLD: ${told.join(" / ")}`;
+  }
+  if (next?.objective) out += `\n  WITHIN REACH once this stage closes: ${next.objective}`;
+  if (on >= STAGE_BEATS) {
+    const mover = q.legendNpc?.name || (stage?.anchors || []).find(a => a.kind === "npc")?.name || "someone this stage is about";
+    out += `\n  ⏰ THIS STAGE HAS RUN ITS LENGTH. The world moves first this beat: ${mover} acts, by hand, word or messenger, in a way ${who} cannot miss, and it brings this stage's answer with it. At least one choice you offer must CLOSE the stage if it works. No new clue that only repeats what is already known. If ${who} is plainly busy with something else, it arrives as news or a visitor, and they may still turn it away.`;
+  } else if (on >= STAGE_BEATS / 2) {
+    out += `\n  At least one choice you offer this beat must be a step that would CLOSE this stage, not another look at what is already known.`;
+  }
+  return out;
 }
 
 /** SNG-BATCH-7 Phase 3 reconcile: collapse duplicate quests a pre-resolver save minted
@@ -338,6 +443,14 @@ function questPair(character, questId, ctx = {}) {
   if (!record) return { record: null, view: null };
   return { record, view: ctx.defs ? hydrateQuest(record, ctx.defs) : record };
 }
+/** PURE. An invented quest has no stages, so nothing ever told the GM it had gone on too long. Twelve beats, or a full list of notes on
+ *  a save from before beats were counted. */
+const FLAT_BEATS = 12;
+function questOverlong(character, q) {
+  if (q.structured || q.kind === "journey") return false;
+  return q.startedBeat != null ? (Number(character?.actionCount) || 0) - q.startedBeat >= FLAT_BEATS : (q.progress || []).length >= 8;
+}
+
 /** Active-quest block for the GM prompt. */
 export function questsForGM(character, defs = null) {
   // the same rule as `structuredQuestsForGM`: progress from the record, words from the def.
@@ -345,7 +458,8 @@ export function questsForGM(character, defs = null) {
   const active = (character.quests || []).filter(q => q.status === "active");
   if (!active.length) return null;
   return active.map(q =>
-    `- [${q.id}] ${q.title}: ${q.summary}${q.giver ? ` (from ${q.giver})` : ""}${q.progress?.length ? ` | latest: ${q.progress[q.progress.length - 1]}` : ""}`
+    // a structured quest has no `summary`, and the GM was reading the word "undefined" in its place
+    `- [${q.id}] ${q.title}: ${q.summary || q.stakes || q.premise || "(see its stages)"}${q.giver ? ` (from ${q.giver})` : ""}${q.progress?.length ? ` | latest: ${q.progress[q.progress.length - 1]}` : ""}${questOverlong(character, q) ? " | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other" : ""}`
   ).join("\n");
 }
 
@@ -446,7 +560,8 @@ export function structuredQuestRecord(def) {
       // SNG-238 §5b: the decision-button HINT (o.summary) is a consumer-read field — never leave it blank. A
       // marquee outcome carries `text` (the ending prose), not `summary`; fall back to it (clamped) so the
       // Resolve button reads and the content-shape audit passes. Same never-blank pattern as the name fallback.
-      const summaryText = o.summary || o.text || (Array.isArray(narr) ? narr[0] : narr) || "";
+      // CCODE-753: a personal arc's ending is named after the route it walks and says nothing else ("Burn"), so the route's own words are its hint.
+      const summaryText = o.summary || o.text || (Array.isArray(narr) ? narr[0] : narr) || (typeof def.routes?.[o.id] === "string" ? def.routes[o.id] : "") || "";
       return {
         id: o.id, name: o.name || titleizeId(o.id), summary: smartClamp(normalizeProse(summaryText), 200), // CCODE-21: name fallback → the Resolve button is never blank; SNG-238: summary fallback → its hint is never blank
         narration: Array.isArray(narr) ? narr.map(normalizeProse) : normalizeProse(narr),   // prose for the chronicle (legacy: consequences)
@@ -467,6 +582,9 @@ export function startStructuredQuest(character, def, ctx = {}) {
   if (!isRealQuest(def)) return { ok: false, why: "not a structured quest" };
   const rec = structuredQuestRecord(def);
   rec.status = "active"; rec.startedAt = ctx.nowISO || null; rec.startedWorldDay = ctx.worldDay ?? null;
+  // ⛔ CCODE-753: stage one's clock starts HERE. It was stamped only when a stage CLOSED, so a quest taken up on beat 40 counted forty
+  // beats on its first stage — the same "debt it never incurred" the note in `completeQuestStage` guards the later stages against.
+  rec.stageStartedAt = Number(character.actionCount) || 0;
   character.quests.push(rec);
   return { ok: true, quest: rec };
 }
@@ -601,7 +719,7 @@ export function advanceStructuredQuest(character, op = {}, ctx = {}) {
   // explicit choice — "how I want to resolve it until it's time".
   const done = (q.completedStages || []).length >= stages.length || (q.stageIndex || 0) >= stages.length;
   if (done && !q.awaitingResolution) q.awaitingResolution = true;
-  return { ok: true, questId: q.id, title: q.title, change: r.change, stage: r.stage, nextStage: r.nextStage, awaitingResolution: !!q.awaitingResolution };
+  return { ok: true, questId: q.id, title: q.title, change: r.change, evidence, done: (q.completedStages || []).length, of: stages.length, stage: r.stage, nextStage: r.nextStage, awaitingResolution: !!q.awaitingResolution };
 }
 
 export function completeQuestStage(character, questId, stageId, ctx = {}) {
@@ -1420,7 +1538,7 @@ export function structuredQuestsForGM(character, opts = {}) {
       if (text) line += `\n  GM-EYES-ONLY — ${what} (NEVER state this plainly; it is what the character is here to work out. Deliver OBSERVATIONS and withhold the INTERPRETATION): ${String(text).replace(/^\s*GM[- ]EYES[- ]ONLY\s*:?\s*/i, "")}`;
     }
     if (stage?.id && !q.awaitingResolution) {
-      line += `\n  CURRENT STAGE ID: "${stage.id}" — if the character's actions THIS BEAT satisfy that condition, emit stageOps for it.`;
+      line += `\n  CURRENT STAGE ID: "${stage.id}" — if the character's actions THIS BEAT ${stage.condition ? "satisfy that condition" : "do what it asks"}, emit stageOps for it.`;
       // SNG-239: hand the GM the EARNED REVEAL this stage unlocks — the plain truth to STATE (not a secret to
       // withhold). When the stage is satisfied, name this in the prose, concretely, first-read clear; a vivid
       // image may accompany it but never replace it. This is the concrete payoff the quest exists to deliver.
@@ -1467,8 +1585,9 @@ export function structuredQuestsForGM(character, opts = {}) {
       const leg = q.legendNpc || npcs[q.legend] || null; // SNG-133: a generated arc carries its legend inline
       const legName = leg?.name || q.legend || "a distant force";
       const si = (q.stageIndex || 0) + 1, n = q.stages.length;
-      line += `\n  LEGEND — ${legName}: a distant, turning-toward-this-character presence (${leg?.role || "a legendary force"}). This arc FOLLOWS ${character.name || "them"}; make ${legName} felt as a slow gravity, escalating ONLY as stages complete (now stage ${si}/${n}) — never dump the whole arc. The ending is HERS to decide; never foreclose it.`;
+      line += `\n  LEGEND — ${legName}: a distant, turning-toward-this-character presence (${leg?.role || "a legendary force"}). This arc FOLLOWS ${character.name || "them"}; make ${legName} felt as a steady pull, escalating as stages complete (now stage ${si}/${n}) — never dump the whole arc. The ending is the player's to decide; never foreclose it.`;
     }
+    if (!q.awaitingResolution && character?.personalArc && ownStoryQuest(character)?.id === q.id) line += ownStoryPace(character, q, stage);
     return line;
   }).join("\n");
 }

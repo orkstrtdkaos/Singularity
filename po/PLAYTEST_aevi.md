@@ -10,6 +10,8 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
+**Session 7 — in progress, started 2026-12-12 12:51 CST (18:51 UTC).** Scheduled run; live play saved Vell and Halvard at 12:42-12:43, so review and regression only.
+
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
 ## Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 on main · regression and review from the repo and a local copy (1264, 768, 390 px)

@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 1,
-  "xp": 76,
+  "xp": 81,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -42,19 +42,19 @@
     }
   ],
   "alignment": {
-    "destruction_creation": -0.21750000000000003,
+    "destruction_creation": -0.264125,
     "concrete_abstract": 0.12840625,
     "death_life": -0.015,
     "chaos_order": 0.0718,
     "emotional_logical": -0.020000000000000004,
-    "falsehood_truth": 0.03,
+    "falsehood_truth": 0.0385,
     "violence_peace": -0.010000000000000002
   },
   "attunement": 1,
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 100,
-  "energy": 65,
+  "energy": 60,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -109,7 +109,209 @@
   ],
   "currentLocationId": "the_scour",
   "startingLocation": "the_scour",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "the_scour",
+    "turns": [
+      {
+        "player": "Read the mast and the crowd around it with Fault-Sense: where is this under stress, and where will it give?",
+        "summary": "Halvard read the stresses in the old stay and the waiting crowd on the lower terrace: the load pools at the flawed seal on the service hatch, and a verdict-style ending would break it dangerously.",
+        "narration": "The relay mast stands over the terrace steps, grey wood banded with old bronze, and with Fault-Sense open you stop looking at it and start reading how it carries itself. The stress doesn't sit where a builder would put it. The strain runs down the north stays and pools at the service hatch at the base, still barred and waxed with your crew's mark. It gathers at your seal, the one with the hairline flaw. Everything the mast has leaned on for fifteen years leans on that wax.\n\nThe crowd is under stress too, and it is easier to read. Perhaps thirty people have gathered on the steps, and the nearest keep a hand close to the post without quite touching it. A woman with a sleeping child on her shoulder keeps shifting her feet to stay beside the rope. Two men at the back argue in low voices about the Orrins' house. Ilse stands at the foot of the steps, rigid as ever, counting heads and not looking at you. The stay will give where the people most want it not to. When you speak, the weight will move toward the hatch and the crowd's grief will push the other way. Marrow has settled on the terrace wall where it can see both the mast and the faces, and for once it is not looking at you.\n\nYou also see how this goes wrong. Spoken as a verdict, the ending will find the flawed arm of the seal and break there, fast and badly, with people standing close enough to be hurt. Spoken as a handing-over to the hatch, to the people who rang this mast, it might unload slowly and cleanly. How the terrace holds the mast matters as much as the wax does.\n\nIlse lifts her chin toward you. The shadow has cleared the well."
+      }
+    ],
+    "lastTurn": {
+      "narration": "The relay mast stands over the terrace steps, grey wood banded with old bronze, and with Fault-Sense open you stop looking at it and start reading how it carries itself. The stress doesn't sit where a builder would put it. The strain runs down the north stays and pools at the service hatch at the base, still barred and waxed with your crew's mark. It gathers at your seal, the one with the hairline flaw. Everything the mast has leaned on for fifteen years leans on that wax.\n\nThe crowd is under stress too, and it is easier to read. Perhaps thirty people have gathered on the steps, and the nearest keep a hand close to the post without quite touching it. A woman with a sleeping child on her shoulder keeps shifting her feet to stay beside the rope. Two men at the back argue in low voices about the Orrins' house. Ilse stands at the foot of the steps, rigid as ever, counting heads and not looking at you. The stay will give where the people most want it not to. When you speak, the weight will move toward the hatch and the crowd's grief will push the other way. Marrow has settled on the terrace wall where it can see both the mast and the faces, and for once it is not looking at you.\n\nYou also see how this goes wrong. Spoken as a verdict, the ending will find the flawed arm of the seal and break there, fast and badly, with people standing close enough to be hurt. Spoken as a handing-over to the hatch, to the people who rang this mast, it might unload slowly and cleanly. How the terrace holds the mast matters as much as the wax does.\n\nIlse lifts her chin toward you. The shadow has cleared the well.",
+      "sceneSummary": "Halvard read the stresses in the old stay and the waiting crowd on the lower terrace: the load pools at the flawed seal on the service hatch, and a verdict-style ending would break it dangerously.",
+      "choices": [
+        {
+          "label": "Speak the ending as a handing-over, addressing the hatch and the people who rang this mast",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "destruction_creation": -0.2,
+            "chaos_order": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "persuade",
+            "lead"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Work Found Fault on the flawed seal first, to take the strain off it before you speak",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {
+            "destruction_creation": -0.4
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "craft",
+            "scout"
+          ],
+          "abilityId": "found_fault",
+          "energyCost": 5,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask the woman with the child and the men by the rope what the mast has done for them, and let them say it before you end anything",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "comfort",
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Take Ilse aside and tell her about the flaw in the seal before the speaking begins",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "energy": -3
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-stay-on-the-mast",
+          "note": "Read the stresses at the mast: the load pools at the service hatch and the flawed seal, and a verdict-style ending risks a sudden break near the crowd."
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors on the lower Heights terrace at midday, at the foot of the steps beneath the relay mast. Early-rains light, pale and even. About thirty people stand on the steps, and the service hatch at the mast's base is still barred and waxed with Halvard's crew's mark.",
+        "npcsPresent": [
+          {
+            "name": "Ilse Corvane Hathe",
+            "state": "standing rigid at the foot of the steps, having gathered the witnesses, waiting for Halvard to begin"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on the terrace wall, watching the mast and the crowd"
+          }
+        ],
+        "objects": [
+          "relay mast with bronze bands",
+          "barred, waxed service hatch bearing Halvard's seal",
+          "terrace steps",
+          "bell rope beside the post",
+          "the well, now out of shadow"
+        ],
+        "threads": [
+          "The stay's ending is due to be spoken now, with witnesses present",
+          "The seal's hairline flaw lies where the load is pooling",
+          "The Orrins and the house beside them did not wake this morning"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "note": "Waited at the foot of the steps with witnesses gathered and signalled that the shadow had cleared the well.",
+          "learned": [
+            "She counts the witnesses herself and keeps her eyes off Halvard until it is time."
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "note": "Watched the mast and the faces from the terrace wall rather than Halvard."
+        }
+      ],
+      "factUpdates": [],
+      "placeUpdates": [
+        {
+          "note": "The load on the lower terrace relay mast pools at the service hatch and the flawed seal; a verdict-style ending risks a sudden break there.",
+          "flag": {
+            "mast_load_at_hatch": "true"
+          }
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-old-stay",
+          "label": "The Old Stay",
+          "kind": "event",
+          "entityId": "the-old-stay",
+          "fact": "The stay's strain gathers at the barred service hatch and the flawed seal. Spoken as a verdict, the ending would break there; spoken as a handing-over to the people who rang the mast, it might unload slowly.",
+          "links": [
+            "the-stay-on-the-mast",
+            "marrow",
+            "cantor-ilse-hathe"
+          ]
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a moment of reading the mast and the crowd before the speaking"
+      },
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Outdoors on the lower Heights terrace at midday, at the foot of the steps beneath the relay mast. Early-rains light, pale and even. About thirty people stand on the steps, and the service hatch at the mast's base is still barred and waxed with Halvard's crew's mark.",
+      "npcsPresent": [
+        {
+          "name": "Ilse Corvane Hathe",
+          "state": "standing rigid at the foot of the steps, having gathered the witnesses, waiting for Halvard to begin"
+        },
+        {
+          "name": "Marrow",
+          "state": "perched on the terrace wall, watching the mast and the crowd"
+        }
+      ],
+      "objects": [
+        "relay mast with bronze bands",
+        "barred, waxed service hatch bearing Halvard's seal",
+        "terrace steps",
+        "bell rope beside the post",
+        "the well, now out of shadow"
+      ],
+      "threads": [
+        "The stay's ending is due to be spoken now, with witnesses present",
+        "The seal's hairline flaw lies where the load is pooling",
+        "The Orrins and the house beside them did not wake this morning"
+      ]
+    },
+    "beats": 1,
+    "subPlace": null
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
@@ -130,7 +332,9 @@
       "locationId": null,
       "locationEntityId": null,
       "status": "active",
-      "progress": [],
+      "progress": [
+        "Read the stresses at the mast: the load pools at the service hatch and the flawed seal, and a verdict-style ending risks a sudden break near the crowd."
+      ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
     }
@@ -153,7 +357,8 @@
         "[d1] Watched the amendment's seam and Anwen's hands without interrupting.",
         "[d1] Watched the son's admission and the amended copy without interrupting.",
         "[d1] Croaked at the amended copy; watched Anwen's hands throughout.",
-        "[d1] Looked at the relay mast for a long time from the terrace wall and kept silent."
+        "[d1] Looked at the relay mast for a long time from the terrace wall and kept silent.",
+        "[d1] Watched the mast and the faces from the terrace wall rather than Halvard."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -173,7 +378,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 7
+      "met": 8
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -187,11 +392,13 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Accepted that the stay will be spoken after midday and will gather witnesses on the steps. Told Halvard the mast sounded by itself before dawn."
+        "[d1] Accepted that the stay will be spoken after midday and will gather witnesses on the steps. Told Halvard the mast sounded by itself before dawn.",
+        "[d1] Waited at the foot of the steps with witnesses gathered and signalled that the shadow had cleared the well."
       ],
       "knownFacts": [
         "She will have witnesses on the steps when the shadow clears the well.",
-        "She reports the Orrins and the house beside them did not wake this morning."
+        "She reports the Orrins and the house beside them did not wake this morning.",
+        "She counts the witnesses herself and keeps her eyes off Halvard until it is time."
       ],
       "skillsObserved": [],
       "status": "active",
@@ -208,7 +415,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
@@ -216,10 +423,12 @@
       "visits": 1,
       "notes": [
         "[d1] The disputed yard boundary in Middlewater has a settled line due at first light.",
-        "[d1] The lower terrace relay mast sounded twice before dawn with nobody at the rope. Two households near it did not wake that morning."
+        "[d1] The lower terrace relay mast sounded twice before dawn with nobody at the rope. Two households near it did not wake that morning.",
+        "[d1] The load on the lower terrace relay mast pools at the service hatch and the flawed seal; a verdict-style ending risks a sudden break there."
       ],
       "flags": {
-        "boundary_settled_pending": true
+        "boundary_settled_pending": true,
+        "mast_load_at_hatch": "true"
       },
       "vectorsKnown": [
         "destruction_creation"
@@ -1277,7 +1486,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 0,
+    "turnsSinceOffer": 1,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -1999,7 +2208,8 @@
         "kind": "event",
         "facts": [
           "[d1] The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
-          "[d1] The stay covers the lower Heights terrace's relay mast, which the terrace still uses for hours and flood warnings and has come to love. It sounded twice before dawn with nobody at the rope, and two nearby households did not wake."
+          "[d1] The stay covers the lower Heights terrace's relay mast, which the terrace still uses for hours and flood warnings and has come to love. It sounded twice before dawn with nobody at the rope, and two nearby households did not wake.",
+          "[d1] The stay's strain gathers at the barred service hatch and the flawed seal. Spoken as a verdict, the ending would break there; spoken as a handing-over to the people who rang the mast, it might unload slowly."
         ],
         "links": [
           "marrow",
@@ -2008,7 +2218,8 @@
         ],
         "aliases": [],
         "createdDay": 1,
-        "updatedDay": 1
+        "updatedDay": 1,
+        "entityId": "the-old-stay"
       },
       "valley-middlewater": {
         "id": "valley-middlewater",
@@ -2527,11 +2738,11 @@
     }
   },
   "tendencies": {
-    "cerebral": 20.3491288996582,
-    "social": 20.033850395507805,
-    "cautious": 0.8810956933593749,
-    "strategic": 1.854312890625,
-    "ruthless": 0.975
+    "cerebral": 20.840400677166745,
+    "social": 19.53300413562011,
+    "cautious": 1.8590683010253906,
+    "strategic": 2.807955068359375,
+    "ruthless": 0.9506249999999999
   },
   "aptitudes": [
     "silver_tongue",
@@ -2539,7 +2750,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 6,
+  "actionCount": 7,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2749,8 +2960,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797097047446,
-  "rev": 14,
+  "updatedAt": 1797097175190,
+  "rev": 15,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -2780,7 +2991,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 7
+    "the_unmade": 8
   },
   "localLayouts": {
     "the_scour": {
@@ -2860,10 +3071,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T17:37:27.313Z",
+      "lastAt": "2026-12-12T17:39:35.187Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 7
+      "beats": 8
     }
   ],
   "filmsUnlocked": {
@@ -2900,38 +3111,34 @@
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
-  "_pendingArrival": {
-    "ref": "Harmonic Heights",
-    "name": "Harmonic Heights — Lower Terrace",
-    "destId": "harmonic_heights_terrace"
-  },
+  "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 6,
-    "choices": 6,
-    "characterDeltas": 6,
-    "scene": 6,
-    "npcUpdates": 6,
-    "timeOps": 6,
-    "sceneEnded": 5,
+    "sceneSummary": 7,
+    "choices": 7,
+    "characterDeltas": 7,
+    "scene": 7,
+    "npcUpdates": 7,
+    "timeOps": 7,
+    "sceneEnded": 6,
     "deeds": 1,
     "ledgerEvents": 1,
     "standingOps": 1,
     "intentsHeard": 1,
     "factUpdates": 2,
-    "placeUpdates": 2,
-    "codexUpdates": 2,
-    "questUpdates": 1,
+    "placeUpdates": 3,
+    "codexUpdates": 3,
+    "questUpdates": 2,
     "moveTo": 1,
     "offer": 1
   },
-  "_opTurns": 6,
+  "_opTurns": 7,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
     "uses": {
       "found_fault": 3,
       "given_way": 2,
-      "fault_sense": 3,
+      "fault_sense": 4,
       "ended_burden": 3
     },
     "coActivations": {},
@@ -2944,14 +3151,14 @@
   },
   "precursorAxes": [],
   "skillUses": {
-    "study": 2,
+    "study": 3,
     "investigate": 4,
     "analyze": 4,
-    "careful": 1,
+    "careful": 2,
     "discipline": 3,
     "plan": 1,
     "negotiate": 1,
-    "scout": 1,
+    "scout": 2,
     "persuade": 2,
     "threaten": 1,
     "travel": 1
@@ -2960,7 +3167,7 @@
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "marrow": 0.75
+    "marrow": 1
   },
   "bondLogFrom": 1,
   "teachers": {},
@@ -2982,6 +3189,14 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 4
+    },
+    {
+      "companionId": "marrow",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 6
     }
   ],
   "companionMemory": {

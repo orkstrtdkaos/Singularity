@@ -136,6 +136,12 @@ Turns 5 and 6 (10:12 to 10:16):
 
 - **F37 (P3).** **"Aided by Waterskin"** on asking a clerk to see his ruler. Same family as F8, F19, P20: what counts as
   an aid doesn't look at what the action is.
+- **Model swap for playtesting (Erik, 12-12: "no one else is [playing], so swap models as needed").** At 11:12 CST the
+  models page (feedback.orkstrtdkaos.com/models → Singularity) had **Game master's telling** on Sonnet 5.5; I set it to
+  the page's own recommendation, **Haiku 5.5** ("Use this"). Everything else unchanged (Rich telling, Tell it again,
+  Chronicle entry, Biographies and World turn stay on Fable; Codex judgement pinned to Fable). **To restore:** Game
+  master's telling → Sonnet. Turns from here on in session 4 are Haiku tellings unless marked; Fable about one stretch in
+  four. The page's estimate: Haiku about $2.35 a month for this task against Sonnet's $45.89.
 
 ---
 

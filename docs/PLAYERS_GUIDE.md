@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-12 · v2.28.7 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-12 · v2.29.0 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.

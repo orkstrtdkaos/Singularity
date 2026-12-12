@@ -16,6 +16,125 @@
   "next": [],
   "releases": [
     {
+      "version": "2.29.0",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Choose your companion's gender",
+          "summary": "When you make a character, or later in Repair. Their picture, their card and the story all follow it.",
+          "detail": "The picture on the card and the one in the codex are now the same picture, and \"Draw again\" works on it."
+        },
+        {
+          "kind": "feature",
+          "title": "Two crafts in one choice",
+          "summary": "Now and then the story offers you a choice that uses two of your crafts together. The button shows both, and what they cost."
+        },
+        {
+          "kind": "feature",
+          "title": "The story speaks to a screen reader",
+          "summary": "Each new part of the story is announced as it arrives, and every box on every screen now has a name a screen reader can say."
+        },
+        {
+          "kind": "fix",
+          "title": "The craft you pick is the one you use",
+          "summary": "When a choice names a craft, the roll, the energy and the telling now all go by that craft.",
+          "detail": "The story wasn't being told which craft you chose, so it sometimes told the moment as if you'd used none. Under each roll you can now see what the energy went on."
+        },
+        {
+          "kind": "change",
+          "title": "How hard you push depends on what's at stake",
+          "summary": "If you don't set it yourself, the GM now chooses between conserve, standard and surge by how much the moment matters. The button says which before you tap it.",
+          "detail": "It used to hold back whenever the odds looked good, which was almost always."
+        },
+        {
+          "kind": "fix",
+          "title": "On a phone, the story comes first",
+          "summary": "Your sheet used to sit above the story and slide down over your choices. Now the story is at the top, with your health, your energy and a button to your sheet."
+        },
+        {
+          "kind": "fix",
+          "title": "A new character starts in their own place",
+          "summary": "If you'd just been playing someone else, a new character's first scene could carry the name of the room the last one was standing in."
+        },
+        {
+          "kind": "change",
+          "title": "The map explains itself",
+          "summary": "The notes around the map now say what the colours and the numbers mean. An empty purse takes one line, and the button that sends your words says \"Do it\"."
+        },
+        {
+          "kind": "fix",
+          "title": "Word you send to the world arrives",
+          "summary": "If it can't go out right away, the game keeps it, says so, and sends it when it can."
+        },
+        {
+          "kind": "fix",
+          "title": "Plain words when a save is waiting",
+          "summary": "If your play isn't going up, the game tells you what happened and what to do."
+        },
+        {
+          "kind": "fix",
+          "title": "The odds you see are the odds you roll",
+          "summary": "Your training now counts in the number on the button, not only in the dice. A plan's steps count your training and the place you're in as well."
+        },
+        {
+          "kind": "fix",
+          "title": "See how your plan went",
+          "summary": "After you run a plan, every step shows its roll, and whether you got past it on a second try or with your fallback."
+        },
+        {
+          "kind": "fix",
+          "title": "Raising an attribute gives what it says",
+          "summary": "New characters start with the health and energy their first ranks are worth. Before, it all came at once with the first raise."
+        },
+        {
+          "kind": "fix",
+          "title": "The story keeps track of who did what",
+          "summary": "A mark, a moved object or a hidden thing is now remembered with who did it, to what, and where. The people in a room stay the same people."
+        },
+        {
+          "kind": "fix",
+          "title": "Next door isn't a journey",
+          "summary": "Going to a house two doors down no longer stops to ask about days on the road."
+        },
+        {
+          "kind": "fix",
+          "title": "Who's here is who's here",
+          "summary": "Someone you've only heard about isn't listed as someone you've met, and your companion is no longer listed twice."
+        },
+        {
+          "kind": "change",
+          "title": "A tool helps the work it's for",
+          "summary": "A travel pack still helps on the road. It no longer helps you read a page or question a clerk."
+        },
+        {
+          "kind": "fix",
+          "title": "Nothing moves under your finger",
+          "summary": "The suggestions on Level Up and the names on \"Who's playing?\" stay where they are while the rest loads."
+        },
+        {
+          "kind": "change",
+          "title": "Tap to find out more",
+          "summary": "On a phone, anything that used to explain itself only under a mouse now opens when you tap it. Raising an attribute tells you what you'd get and asks first."
+        },
+        {
+          "kind": "change",
+          "title": "Level Up points at different gaps",
+          "summary": "The suggestions now answer each thing your crafts are missing, and say which part of the craft does it."
+        },
+        {
+          "kind": "change",
+          "title": "Ask GM knows how the dice work",
+          "summary": "Ask how your last roll was built, or what a new use of a craft costs, and it can tell you. You can also tap \"why?\" beside any roll."
+        },
+        {
+          "kind": "fix",
+          "title": "The Library reads cleanly",
+          "summary": "No more stray asterisks, and the Player's Guide now opens on the game and explains the small marks on the play screen."
+        }
+      ]
+    },
+    {
       "version": "2.28.7",
       "date": "2026-12-12",
       "entries": [

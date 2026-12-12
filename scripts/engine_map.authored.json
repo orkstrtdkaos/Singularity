@@ -545,5 +545,30 @@
     "purpose": "CCODE-737 (Aevi Q1, 2026-10-16): one shared record per hold debt — the culprit's reckoning (owed, asking, sent, found, refused) and its end (paid, forgiven), published on the trades channel so the hold's owner can see who owes for it and where the keeper's search stands.",
     "playerVisibleSurface": "The 'Owed for it' list on a hold's Attack & Defense tab: who did it (or 'someone seen' / 'nobody seen'), what they did, what it costs, and the search. A paid or forgiven debt leaves the list and goes to the hold's Records.",
     "whatMakesItFire": "The culprit's world tick (holdDebtPass) whenever the reckoning moves; a debt op that settles or forgives it; the owner's trades sync (settleOrders, closeDamages)."
+  },
+  "outbox.js": {
+    "purpose": "Words for the shared world that have not gone out yet: kept on the save, sent in order, and dropped only when the world has written them.",
+    "playerVisibleSurface": "\"Word of it is kept here, not yet sent\" under a consequence that could not go out, and the reason.",
+    "whatMakesItFire": "Anything the player lets travel, and every tick after a send that failed."
+  },
+  "synctalk.js": {
+    "purpose": "Turns a sync failure's machine reason into one sentence a player can act on, so no two screens word it differently.",
+    "playerVisibleSurface": "The line under a character who is not going up, on the roster, in play and in Settings.",
+    "whatMakesItFire": "A failed save, profile or world write."
+  },
+  "twocraft.js": {
+    "purpose": "Decides when a turn is due a choice that uses two of the character's crafts together, and what the GM is asked for.",
+    "playerVisibleSurface": "Now and then a choice that names two crafts.",
+    "whatMakesItFire": "Every few turns, for a character who holds two crafts that can meet."
+  },
+  "pronouns.js": {
+    "purpose": "Swaps the pronouns in authored prose about a companion to the gender the player chose, verbs included.",
+    "playerVisibleSurface": "The companion's card, their bond-stage text and their page.",
+    "whatMakesItFire": "A companion whose gender was chosen at creation or in Repair."
+  },
+  "rulestalk.js": {
+    "purpose": "The rules of the dice in plain numbers, read from the rules files, with the last roll part by part, for answering questions about them.",
+    "playerVisibleSurface": "Ask GM's answers about how a roll works.",
+    "whatMakesItFire": "Any question put to Ask GM."
   }
 }

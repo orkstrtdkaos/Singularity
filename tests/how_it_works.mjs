@@ -14433,11 +14433,11 @@ console.log("\n── §190 · the push rides on the save, a failure says so, an
   check("§190: ⛔ a FAILURE MUST NOT ERASE THE LAST SUCCESS — the stamp carries `lastOkAt` forward so \"not going up\" can always say since when",
     /const okAt = info\.ok \? info\.at : \(prev\.lastOkAt \?\? \(prev\.ok \? prev\.at : null\)\);/.test(A190)
     && /const okAt = info \? \(info\.ok \? info\.at : info\.lastOkAt\) : null;/.test(A190)
-    && /last good copy \$\{esc\(agoWords\(info\.lastOkAt\)\)\}/.test(A190));
+    && /Last sent up \$\{esc\(agoWords\(info\.lastOkAt\)\)\}/.test(A190));
   check("§190: …and the reason reaches the PLAYER with a retry, not the console — the guard's own line was said once per session and only after a turn",
     /el\.className = "error-card"; el\.id = "sync-note"/.test(A190)
-    && /btn\.textContent = "Try again now"/.test(A190)
-    && /Another device holds a fresher copy, so this one was not sent/.test(A190));
+    && /btn\.textContent = reload \? "Reload now" : "Try again now"/.test(A190)
+    && /Another device has a newer copy, so this one wasn't sent/.test(rd("engine/synctalk.js")) && /\$\{syncReasonWords\(reason, runningBuild\(\)\)\.say\}/.test(A190));   // CCODE-745: one place words a sync reason
   // ⚠️ AND NO UNREACHABLE MESSAGE: both gates refuse when sync is off, so a `sync-off` line on that path could never fire.
   check("§190: ⛔ no `sync-off` branch on the push path — both gates refuse when sync is off, and an unreachable message is the defect this project keeps finding",
     !/reason === "sync-off"/.test(A190) && /if \(!_syncTarget \|\| !syncEnabled\(\)\) return;/.test(A190)
@@ -15214,7 +15214,7 @@ console.log("\n── §198 · the profile's failure is the profile's, and the s
     // discarded that verdict the moment the profile threw — replacing the one refusal a player most needs to see.
     const appSrc198 = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
     check("§198: a profile-only failure reads as 'your save went up', never as 'your save is not going up'",
-      /profile-only:/.test(appSrc198) && /Your save went up\. It is the player profile/.test(appSrc198));
+      /profile-only:/.test(appSrc198) && /Your save went up\. Only the list of your characters didn't/.test(appSrc198));
     const syncSrc198 = readFileSync(new URL('../engine/sync.js', import.meta.url), 'utf8');
     check("§198: the profile push sits OUTSIDE the character's try, so it cannot overwrite the save's verdict",
       /if \(r\?\.ok\) return \{ ok: true, reason: "pushed", profileFailed/.test(syncSrc198));
@@ -21126,7 +21126,7 @@ console.log("\n── §264 · a skill says what it rolls, and a choice rolls it
   const GB264 = rd("engine/gambit.js").replace(/\r\n/g, "\n");
   check("§264: ⛔ the roll, the auto-intensity read and the \"how hard\" line all read the one choiceRoll — no path keeps the GM's sub for a craft",
     /const rolled = choiceRoll\(choice\);\n  const action = \{\n    label: choice\.label, attribute: rolled\.attribute,\n    subAttribute: rolled\.subAttribute,/.test(A264)
-    && /const pAction = \{ label: choice\.label, \.\.\.choiceRoll\(choice\),/.test(A264)
+    && !/const pAction = /.test(A264)   // CCODE-746: the read that picked a spend from the odds is gone; the GM picks it from the stakes
     // ⛔ CCODE-415: the "how hard" line now also takes the novelty and crit terms the roll pays — the rule held here is only that its
     // attribute and sub come from choiceRoll, so the pattern stops at choiceRoll(c) rather than pinning the whole line.
     && /Object\.assign\(action, choiceRoll\(c\)[,)]/.test(A264)
@@ -22216,7 +22216,7 @@ console.log("\n── §277 · a tab running an old build does not write to the 
   // `staleBuild`, which is what tells sync's listeners — a quiet check finding a new build must not reload anybody.
   check("§277: ⛔ …AND THE RELOAD IS ALWAYS THE PLAYER'S (CCODE-399) — the banner says what waiting costs, on the play screen and on the roster; 'Reload now' takes it, 'Not yet' keeps playing, and NOTHING forces it, because almost no write is a player's action",
     /id="build-reload">Reload now<\/button>/.test(A277) && /id="build-later">Not yet<\/button>/.test(A277)
-    && /nothing it writes will go up<\/strong> until it reloads/.test(A277)
+    && /your play stays on this device<\/strong> until you reload/.test(A277)
     && /buildGo\.onclick = \(\) => \{ const v = _buildOffer; _buildOffer = null; reloadForNewBuild\(\{ deployed: v \}\); \};/.test(A277)
     && /main \+= newBuildBannerHtml\(\);/.test(A277)
     && /deployedBuild\(\)\.then\(v => \{ if \(v && isNewerBuild\(v, runningBuild\(\)\)\) offerNewBuild/.test(A277)
@@ -24181,7 +24181,7 @@ console.log("\n── §300 · jobs — sent, timed, and decided by the dice the
   check("§300: …the app posts an offered job through `postJob`, settles due teams right after the beat's clock moves and on every tick, and marks results told only AFTER the GM's call returns",
     /if \(turn\.jobOps\?\.length\)[\s\S]{0,900}postJob\(character,/.test(A300)
     && /advanceClock\(character\.clock, hours\);\n  settleJobsNow\(\);/.test(A300)
-    && /async function maybeTick\(\) \{\n  const currentDay = readClock\(character\.clock\)\.day;\n  settleJobsNow\(\);/.test(A300)
+    && /async function maybeTick\(\) \{\n  tellTheWorld\(\);[^\n]*\n  const currentDay = readClock\(character\.clock\)\.day;\n  settleJobsNow\(\);/.test(A300)
     && A300.indexOf("markJobsTold(character, jobsTold420)") > A300.indexOf("if (!result.ok) { renderPlay(null, { error: result.error }); return null; }"));
   check("§300: …and the Jobs tab is a tab, whose send refuses before it charges and runs the clock when you go yourself",
     /id="tab-jobs"/.test(A300) && /go\("tab-jobs", \(\) => renderJobsTab\(\)\)/.test(A300)
@@ -25263,7 +25263,7 @@ console.log("\n── §317 · the version rule, the notes every update carries,
     // shell they all pass through, above `inner` — which is what this asks now.
     /<div class="wn-shell" id="wn-shell">\$\{whatsNewBannerHtml\(\)\}<\/div>/.test(A317)
     && /chrome\(inner, \{ hero = false \} = \{\}\) \{/.test(A317)
-    && A317.indexOf('id="wn-shell"') < A317.indexOf("${inner}`;")
+    && A317.indexOf('id="wn-shell"') < A317.indexOf("<main>${inner}</main>`;")
     && /\$\{hero \? titleHero\(\) : ""\}/.test(A317)
     && /function shownEntries\(r\) \{ return \(Array\.isArray\(r\?\.entries\) \? r\.entries : \[\]\)\.filter\(e => e && e\.kind !== "internal" && e\.title\); \}/.test(A317)
     && /<details class="wn-entry"><summary>/.test(A317) && /\["feature", "fix", "change"\]\.map\(k =>/.test(A317));
@@ -35338,7 +35338,7 @@ console.log("\n── §408 · the learn list left the sidebar ──");
 
   /* ---- 2 · ⛔ THE TWO SENTENCES IT ALONE CARRIED ---- */
   check("§408: ⛔ THE CAPACITY LINE MOVED UP — it was in his screenshot and the one-liner did not say it",
-    /\$\{used\} of \$\{capN\} skills/.test(A408)
+    /return ` · \$\{craftsHeld\(\)\}/.test(A408) && /of \$\{breadthCap\(character, CONTENT\.skillCapacity\)\} learned crafts/.test(A408)
     && /at capacity; points bank until your next level \$\{infoDot\("lock\.capacity"\)\}/.test(A408));
   check("§408: ⛔ …and so did the signal that something is practiced and FREE right now",
     /is practiced — free on the wheel/.test(A408)
@@ -38872,7 +38872,7 @@ console.log("\n── §442 · what the screen says, to whoever is reading it �
   check("§442: the small grey text can be read on the lightest panel (F2)", (lum(ink) + 0.05) / (lum(on) + 0.05) >= 4.5, `${ink} on ${on}`);
 
   const rules = JSON.parse(rd("content/packs/core/rules/resolution.json")), told = RT.rulesForAsk({ rules, intensity: JSON.parse(rd("content/packs/core/rules/intensity_scaling.json")), help: { "roll.novel": { short: "You are **reaching**." } }, roll: { roll: 32, chance: 33, degree: "success", intensity: "standard", energyTaken: 7, action: { label: "read the house" }, breakdown: { components: [{ label: "agility 3", value: 30 }, { label: "novel use (surcharge)", value: -15 }] } } });
-  check("§442: ⛔ ASK GM KNOWS THE RULES THE ENGINE APPLIES (U14) — the surcharge it said did not exist, and the roll it was asked about", told.includes(`−${rules.novel.difficultySurcharge}`) && /novel use \(surcharge\) -15/.test(told) && /rolled 32 against 33 \(success\)/.test(told) && /- You are reaching\./.test(told), told.slice(0, 200));
+  check("§442: ⛔ ASK GM KNOWS THE RULES THE ENGINE APPLIES (U14) — the surcharge it said did not exist, and the roll it was asked about", told.includes(`−${rules.novel.difficultySurcharge}`) && /novel use \(surcharge\) -15/.test(told) && /rolled 32 against 33 \(success\)/.test(told) && /- roll novel: You are reaching\./.test(told), told.slice(0, 200));
   const row = RG.GM_CONTEXT.find(r => r.key === "diceRulesDetail");
   check("§442: …and only Ask GM is sent them; a turn is not", row?.views.join() === "ask" && /HOW THE DICE WORK HERE/.test(rd("engine/gm.js")) && !/undefined|NaN/.test(told));
 
@@ -38883,6 +38883,30 @@ console.log("\n── §442 · what the screen says, to whoever is reading it �
   check("§442: ⛔ NO PAGE IN THE LIBRARY SHOWS AN ASTERISK (P28) — read through the reader, not counted in the file", odd.length === 0, odd.slice(0, 4).join(" | "));
   check("§442: …because an item keeps its own second line, a numbered list is one, and bold may hold an italic", Lb.libMdToHtml("- **one\n  two** x\n- three").replace(/\s+/g, " ") === "<ul class='lore-list'><li><strong>one two</strong> x</li><li>three</li></ul>" && /^<ol class='lore-list' start="1"><li>a<\/li><li>b<\/li><\/ol>$/.test(Lb.libMdToHtml("1. a\n2. b")) && Lb.libMdToHtml("**a *b* c**") === `<p class="lore-p"><strong>a <em>b</em> c</strong></p>`, Lb.libMdToHtml("**a *b* c**"));
   check("§442: crafts a people can learn are not called 'by right', which reads as free (U15)", !/`[^`]*by-right basic`/.test(rd("engine/functions.js")));
+}
+
+// ══════════ §443 · CCODE-752 — a phone reads the story first, and a new character is not standing in the last one's room ══════════
+console.log("\n── §443 · a narrow screen, and the second character of the evening ──");
+{
+  const src = rd("app.js"), css = rd("style.css");
+  const pin = css.indexOf("position: sticky; top: 12px; }"), free = css.search(/@media \(max-width: 800px\) \{\n  \.layout \{[^}]*\}\n  \.layout > \.sheet, \.layout > \.play \{ grid-area: auto; \}\n  \.sheet \{ position: static; \}/);
+  check("§443: ⛔ on a narrow screen the sheet is let go AFTER the rule that pins it — the other way round, the pin wins and the sheet covers the choices (P15)", pin > 0 && free > pin, `pin ${pin}, free ${free}`);
+  check("§443: the story comes before the sheet in the page (P18), and a wide screen still has the sheet on its left", /chrome\(`<div class="layout">\$\{narrowBar\}\$\{main\}\$\{sheet\}<\/div>`\)/.test(src) && /\.layout > \.sheet \{ grid-area: 1 \/ 1; \}/.test(css) && /\.layout > \.play \{ grid-area: 1 \/ 2; \}/.test(css));
+  check("§443: the line over the story is for narrow screens only, and has the way to the sheet", /\.narrow-bar, \.narrow-only \{ display: none; \}/.test(css) && /data-jump="sheet"/.test(src) && /data-jump="play"/.test(src));
+  const held = (src.match(/function turnModuleState\(\) \{\n  return \{([^}]+)\}/) || [])[1].split(",").map(s => s.trim()).filter(Boolean).sort();
+  const let_go = (src.match(/function forgetLastCharacter\(\)[\s\S]*?setTurnModuleState\(\{([\s\S]*?)\}\);/) || [])[1];
+  const cleared = [...(let_go || "").matchAll(/(\w+):/g)].map(m => m[1]).sort();
+  check(`§443: ⛔ opening a different character clears everything a turn keeps in memory (${cleared.length} of ${held.length}), and the last roll`, held.length > 10 && JSON.stringify(held) === JSON.stringify(cleared) && /_lastRoll = null; lastPlayerAction = null; gambitDraft = null;/.test(src), held.filter(h => !cleared.includes(h)).join(", "));
+  check("§443: …before anything else in enterPlay, and only when it IS a different one", /async function enterPlay\(\) \{\n  forgetLastCharacter\(\);/.test(src) && /if \(_playedLast === character\.id\) return;/.test(src));
+  check("§443: ⛔ wherever the place changes, the room is left behind with it (F48)", [...src.matchAll(/character\.currentLocationId = locId;\n  character\.activeScene = null;\n  sceneTurns = \[\];\n  sceneState = null;([^\n]*)/g)].every(m => /sceneSubPlace = null/.test(m[1])) && (src.match(/sceneState = null; sceneSubPlace = null;/g) || []).length >= 5);
+  check("§443: a point on the great circle can be reached and picked from the keyboard, and − and + say what they change", /data-dom="\$\{esc\(nd\.t\)\}" role="button" tabindex="0"/.test(src) && (src.match(/aria-label="Less \$\{k\}, now \$\{v\}"/g) || []).length === 2 && (src.match(/aria-label="More \$\{k\}, now \$\{v\}"/g) || []).length === 2);
+  check("§443: one button on the row is called Act (U18), an empty purse folds its kinds away but still names them (U19), and the map speaks to a player (U20)", /\$\{askMode \? "Ask" : "Do it"\}<\/button>/.test(src) && /<details class="purse-kinds">/.test(src) && !/above the membership line<|reads above the membership line"|THIS REGION's share|knee at/.test(src));
+  const { resolveAction } = await import("../engine/resolve.js");
+  const rules = JSON.parse(rd("content/packs/core/rules/resolution.json"));
+  const ch = { attributes: { mental: 3 }, subAttributes: { insight: 5 }, abilities: [], alignment: {} }, act = { attribute: "mental", subAttribute: "insight", tags: [], axes: {} };
+  const plain = resolveAction({ character: ch, action: act, location: {}, rules, equipmentBonus: 13 }, () => 0.4), told = resolveAction({ character: ch, action: act, location: {}, rules, equipmentBonus: 13, helps: [{ label: "what this place favours", value: 8 }] }, () => 0.4);
+  const row = (r, l) => (r.breakdown?.components || []).find(x => x.label === l)?.value;
+  check("§443: the roll's breakdown names the place, the companion and the spend; only gear is called equipment, and the total has not moved", plain.chance === told.chance && row(told, "equipment") === 5 && row(told, "what this place favours") === 8 && row(plain, "equipment") === 13, JSON.stringify({ a: plain.chance, b: told.chance, e: row(told, "equipment") }));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -212,7 +212,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.28.7";
+const APP_VERSION = "2.29.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1232,7 +1232,7 @@ async function renderPlayerPick(msg = "") {
       .sort((a, b) => (seats.indexOf(a.playerKey) >>> 0) - (seats.indexOf(b.playerKey) >>> 0)
         || (b.playerKey === last) - (a.playerKey === last) || String(a.displayName).localeCompare(String(b.displayName)));
     for (const p of list) if (!seats.includes(p.playerKey)) seats.push(p.playerKey);
-    app.innerHTML = `<div class="screen pick-screen">${titleHero()}<div class="wn-shell" id="wn-shell">${whatsNewBannerHtml()}</div>
+    app.innerHTML = `<main class="screen pick-screen">${titleHero()}<div class="wn-shell" id="wn-shell">${whatsNewBannerHtml()}</div>
       <div class="pick-card">
         <h2>Who's playing?</h2>
         ${msg ? `<p class="hint">${esc(msg)}</p>` : ""}
@@ -1246,7 +1246,7 @@ async function renderPlayerPick(msg = "") {
         ${lookingRemote ? `<p class="hint pick-looking">Looking for the rest of the family in the shared world…</p>` : ""}
         <div class="pick-actions"><button class="btn secondary" id="player-new">+ New player</button></div>
       </div>
-    </div>`;
+    </main>`;
     for (const b of app.querySelectorAll("[data-player]")) b.onclick = () => selectPlayer(players.get(b.dataset.player));
     document.getElementById("player-new").onclick = () => {
       const name = prompt("New player name:");
@@ -1464,7 +1464,7 @@ function tieLabels(root) {
     const label = f.querySelector("label:not([for])"), controls = [...f.querySelectorAll("input:not([type=hidden]), select, textarea")].filter(c => !c.closest("label"));
     if (!label || label.querySelector("input, select, textarea")) continue;
     label.id = label.id || `lab-${++_fieldN}`;
-    if (controls.length) { const c = controls[0]; c.id = c.id || `${label.id}-for`; label.htmlFor = c.id; }
+    if (controls.length) { const c = controls[0]; c.id = c.id || `${label.id}-for`; label.htmlFor = c.id; for (const more of controls.slice(1)) if (!more.labels?.length && !more.getAttribute("aria-label")) more.setAttribute("aria-labelledby", label.id); }
     else if (f.querySelector("button")) { f.setAttribute("role", "group"); f.setAttribute("aria-labelledby", label.id); }
   }
   for (const c of root.querySelectorAll("input[placeholder]:not([type=hidden]), textarea[placeholder]")) if (!c.labels?.length && !c.getAttribute("aria-label")) c.setAttribute("aria-label", c.placeholder);
@@ -3314,7 +3314,7 @@ function fieldPanel(ext) {
     return _fieldCov.get(key);
   };
   const kindBtn = (k) => `<button class="opt field-kind${fieldCtl.kinds.has(k) ? " selected" : ""}" data-fieldkind="${esc(k)}"
-      title="${esc(KIND_LABEL[k] || k)} — ${pct(k)}% of ${ext ? "this region" : "the world"} reads above the membership line">${fieldCtl.kinds.has(k) ? "✓ " : ""}${esc(KIND_LABEL[k] || k)} <span class="hint">${pct(k)}%</span></button>`;
+      title="${esc(KIND_LABEL[k] || k)} — strong enough to work across ${pct(k)}% of ${ext ? "this region" : "the world"}">${fieldCtl.kinds.has(k) ? "✓ " : ""}${esc(KIND_LABEL[k] || k)} <span class="hint">${pct(k)}%</span></button>`;
   const mark = (key, label, title) => `<button class="opt field-mark${fieldCtl[key] ? " selected" : ""}" data-fieldmark="${key}" title="${esc(title)}">${fieldCtl[key] ? "✓ " : ""}${label}</button>`;
   return `<div class="field-ctl" data-field-panel="1" style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
     ${mark("on", "◈ Field", "The evaluated power field, washed over the ground. Turning a SOURCE KIND off re-renders it; these marker buttons only hide markers.")}
@@ -3327,7 +3327,7 @@ function fieldPanel(ext) {
     ${mark("wells", "◆ wells", "The authored crystal wells — places the lattice pools")}
     ${mark("sinks", "◇ sinks", "The authored veil nexuses — places the lattice drains")}
     ${mark("gates", "◈ gates", "The waygates")}
-    <span class="hint" style="margin-left:auto">${ext ? "percentages are THIS REGION's share above the membership line" : "share of the world above the membership line"}</span>
+    <span class="hint" style="margin-left:auto">${ext ? "how much of this region is strong enough to work each one" : "how much of the world is strong enough to work each one"}</span>
   </div>`;
 }
 
@@ -5265,7 +5265,7 @@ function domainCircleSVG(idx, { primary = null, secondary = null, tertiary = nul
     <circle cx="${cx}" cy="${cy}" r="${R}" class="gc-ring"/>
     ${primary && antiP && at(primary) && at(antiP) ? `<line x1="${at(primary).x}" y1="${at(primary).y}" x2="${at(antiP).x}" y2="${at(antiP).y}" class="gc-axis"/>` : ""}
     ${nodes.map(nd => { const role = roleOf(nd.t); const st = (idx.stations || []).find(s => s.traditionId === nd.t);
-      return `<g class="gc-node gc-${role}" ${selectable(nd.t) ? `data-dom="${esc(nd.t)}"` : ""}>
+      return `<g class="gc-node gc-${role}" ${selectable(nd.t) ? `data-dom="${esc(nd.t)}" role="button" tabindex="0"` : ""}>
         <title>${esc(traditionLabel(nd.t))}${st?.pole ? " — " + esc(st.pole) : ""}${closed.has(nd.t) ? " (CLOSED — the far pole of an axis you chose)" : ""}</title>
         <circle cx="${nd.x}" cy="${nd.y}" r="10"/>
         <text x="${nd.x}" y="${nd.y - 14}" text-anchor="${nd.x > cx + R * 0.8 ? "start" : nd.x < cx - R * 0.8 ? "end" : "middle"}" class="gc-label">${esc(st?.pole || nd.t)}</text></g>`; }).join("")}
@@ -9811,7 +9811,7 @@ function renderCreate() {
       <div class="field"><label>Attributes — points left: <strong>${left}</strong> (each 1–4)</label>
         ${Object.entries(state.attrs).map(([k, v]) => `
           <div class="point-row">
-            <button data-dec="${k}">−</button><span class="pips">${"●".repeat(v)}${"○".repeat(4 - v)}</span><button data-inc="${k}">+</button>
+            <button data-dec="${k}" aria-label="Less ${k}, now ${v}">−</button><span class="pips" aria-hidden="true">${"●".repeat(v)}${"○".repeat(4 - v)}</span><button data-inc="${k}" aria-label="More ${k}, now ${v}">+</button>
             <span style="text-transform:capitalize">${k}</span>
           </div>`).join("")}</div>
       <button class="btn" id="c-done" ${valid ? "" : "disabled"}>Next: your domains on the great circle</button>
@@ -9864,7 +9864,7 @@ function renderCreate() {
         <div class="field"><label>Points left: <strong>${left()}</strong> (each 1–4)</label>
           ${Object.entries(state.attrs).map(([k, v]) => `
             <div class="point-row">
-              <button data-ainc="${k}">−</button><span class="pips">${"●".repeat(v)}${"○".repeat(4 - v)}</span><button data-adec="${k}">+</button>
+              <button data-ainc="${k}" aria-label="Less ${k}, now ${v}">−</button><span class="pips" aria-hidden="true">${"●".repeat(v)}${"○".repeat(4 - v)}</span><button data-adec="${k}" aria-label="More ${k}, now ${v}">+</button>
               <span style="text-transform:capitalize">${k}</span>
             </div>`).join("")}</div>
         ${flat() ? `<p class="hint">⚠️ Even across the board is a choice, not a default — and it leaves you leaning nowhere in particular. You can confirm it if that is who you are.</p>` : ""}
@@ -10019,6 +10019,7 @@ function renderCreate() {
         <button class="btn" id="dom-done" ${phase === "done" ? "" : "disabled"}>${state.domainReturn === "prologue" ? "Confirm — this is who I am" : "Next: what have you learned"}</button>
       </div>
     </div>`);
+    for (const b of app.querySelectorAll("[data-dom]")) b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.onclick(); } };   // the circle is the only way past this page; a mouse was the only way to use it
     for (const b of app.querySelectorAll("[data-dom]")) b.onclick = () => {
       const t = b.dataset.dom;
       if (phase === "primary") d.primary = t;
@@ -10625,7 +10626,22 @@ function renderCreate() {
 
 // ---------- play ----------
 
+let _playedLast = null;   // the character the notes in memory belong to
+/** ⛔ CCODE-752 — A SECOND CHARACTER INHERITED THE FIRST ONE'S ROOM. The room, the last roll and whatever the last turn had set aside for the
+ *  next (an encounter, a weave, a plan, a party) are kept in memory, not on the save, and nothing cleared them when somebody else was opened:
+ *  a new character's first scene in Millbrook was headed "The registry counter", where the last one had been standing, and it was saved that way. */
+function forgetLastCharacter() {
+  if (_playedLast === character.id) return;
+  _playedLast = character.id;
+  if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
+  setTurnModuleState({ sceneTurns: [], sceneBeats: 0, sceneState: null, sceneSubPlace: null, gambitHintCooldown: 0, pendingBraidMoments: [], pendingEncounterOffer: null,
+    pendingGambitProposal: null, pendingPressure: null, pendingStageReveal: null, pendingWeave: null, pressureStreak: 0, quietTurns: 0, sceneEncounterFired: false,
+    turnsSinceEncounter: 99, sharedScene: null, seenBeats: 0, _applyPhase: null });
+  _lastRoll = null; lastPlayerAction = null; gambitDraft = null;
+}
+
 async function enterPlay() {
+  forgetLastCharacter();
   sceneTurns = [];
   sceneState = null;
   flushFeedbackQueue(); // SNG-066: send any feedback captured while sync was off
@@ -13758,7 +13774,8 @@ async function onChoice(choice) {
   const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.intentTags, CONTENT.rules, character, aimWords(choice));
   const aff = affinityFor(action, location);
   const iMod = usesAbility ? effectMod(intensity, CONTENT.intensity) : 0;
-  const resolution = resolveAction({ character, action, location, rules: CONTENT.rules, aptitudeMods: mods, skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod, substratePenalty: substrate?.chancePenalty || 0 });
+  const resolution = resolveAction({ character, action, location, rules: CONTENT.rules, aptitudeMods: mods, skillBonus: trained.bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + iMod,
+    helps: [{ label: "your companion", value: comp.bonus }, { label: "what this place favours", value: aff.bonus }, { label: `spent as ${intensity}`, value: iMod }], substratePenalty: substrate?.chancePenalty || 0 });
   // SNG-169 §2c: keep the ITEM helpers separately. `equipHelpers` mixes items and companions, and
   // the roll receipt makes item names tappable — a companion name looked up as an item would
   // silently do nothing. Both lists are kept: equipHelpers stays for the bond-growth check above.
@@ -14781,7 +14798,7 @@ function reachOnRoad(locId, roadHours, { halt = false } = {}) {
   character.currentLocationId = locId;
   character.activeScene = null;
   sceneTurns = [];
-  sceneState = null;
+  sceneState = null; sceneSubPlace = null;   // CCODE-752 (F48): the road leaves the room behind too
   advanceClock(character.clock, hours);
   notePlaceVisit(character, locId, readClock(character.clock).day, CONTENT.locations[locId]?.name);
   notePerception(character, locId, CONTENT.locations[locId], { visited: true, usedAbilityIds: [] }, CONTENT.rules);
@@ -15018,7 +15035,7 @@ async function travelTo(locId, { cost } = {}) {
   character.currentLocationId = locId;
   character.activeScene = null;
   sceneTurns = [];
-  sceneState = null;
+  sceneState = null; sceneSubPlace = null;
   // SNG-243 §4: a gate-NETWORK hop carries its own cost (a fraction of the overland time + an energy toll — the
   // gate's whole point is that a season becomes an afternoon, but it's never free). Ordinary travel: ADVANCE.travel.
   advanceClock(character.clock, cost?.hours != null ? cost.hours : ADVANCE.travel);
@@ -18989,7 +19006,7 @@ function localSourcesPanel(locationId) {
         <span class="fsrc-val">${c.value.toFixed(2)}${c.in ? " ✓" : ""}</span></div>`).join("");
     ambient = `<div class="fsrc-group">
       <div class="fsrc-head">◈ The ambient field here</div>
-      <p class="hint" style="margin:0 0 6px">Evaluated at this place's own position — lattice ${p.density.toFixed(2)} · ordered nanite ${p.ordered.toFixed(2)} · wild ${p.wild.toFixed(2)}. A ✓ is above the membership line (${MEMBERSHIP}), which is where a craft of that register finds ground.</p>
+      <p class="hint" style="margin:0 0 6px">Evaluated at this place's own position — lattice ${p.density.toFixed(2)} · ordered nanite ${p.ordered.toFixed(2)} · wild ${p.wild.toFixed(2)}. A ✓ means strong enough to work with: ${MEMBERSHIP} or more.</p>
       ${rows || `<p class="hint" style="margin:0">Every register is switched off above — turn one on to read it.</p>`}
       ${a ? `<p class="hint" style="margin:6px 0 0">Nearest anchor: <strong>${esc(a.name)}</strong>, a ${esc(a.kind)} ${a.degrees}° off${a.state ? "" : ""} — draw ${a.strength >= 0 ? "+" : ""}${Number(a.strength).toFixed(2)}.</p>`
              : `<p class="hint" style="margin:6px 0 0">No authored well or sink within reach — this ground is whatever the region makes it.</p>`}
@@ -19749,7 +19766,7 @@ function renderMap(selectedId = null) {
     ${/* ⛑ the name under the pointer stays as the quiet fallback; the chip is what carries the verbs. */""}
     <div id="region-map-readout" class="hint" style="min-height:14px;margin:2px 0 6px"></div>
     ${fieldPanel(regionExtent(focusRegion, CONTENT.locations, { authored: (_regionMaps && _regionMaps[focusRegion]) || null }))}
-    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is — generated once at the scale where the world still has features, and kept. ◈ The field over it is EVALUATED at every point, not washed between the places — a source turned off re-renders it. Connections draws the threads between the places, which the ground does not say.</p>
+    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A number beside a name is how much that spot feeds the power around it (+) or drains it (−). Connections draws the threads between places, which the ground does not show.</p>
     <div style="margin-bottom:8px"><button class="opt ${mapShowKG ? "selected" : ""}" id="map-kg-toggle" title="People you've met (solid) and threads you've only heard of (dimmed diamonds) — where they live">${mapShowKG ? "✓ " : ""}Show what you know</button>
       <button class="opt ${mapShowLinks ? "selected" : ""}" id="map-links-toggle" title="The threads between places — which places CONNECT, which the ground does not say" style="margin-left:6px">${mapShowLinks ? "✓ " : ""}Connections</button>
       <button class="opt" id="rm-me" title="Centre the map on where you stand" style="margin-left:6px">◎ me</button>
@@ -22847,7 +22864,7 @@ function renderCharacterScreen() {
           const band = purseBand(w.totalInCrystal, CONTENT.rules?.economy);
           return band ? ` · <span class="purse-band" title="${esc(band.of)}">${esc(band.name)}</span>` : "";
         })()}</div>
-        <div class="purse-table">${curDefs.map(curRow).join("")}</div>
+        ${/* CCODE-752 (Aevi's U19): every kind is still named (Erik, 2026-09-12); an empty purse folds them away */""}${w.lines.some(l => l.count) ? `<div class="purse-table">${curDefs.map(curRow).join("")}</div>` : `<details class="purse-kinds"><summary class="hint">The ${curDefs.length} kinds of money</summary><div class="purse-table">${curDefs.map(curRow).join("")}</div></details>`}
         <div class="hint" data-money-here>${esc(moneyLine(hereRegionId(), CONTENT.rules?.economy || null))}${canChangeMoneyHere() ? ` <button class="link-btn" data-change-money>Change money here</button>` : ""}</div>
         ${/* ✅ ERIK 2026-10-01: *"the old holdings status is covered by the Holdings tab header info. the one on the
               traits page can be removed."* ⛑ SWEPT FIRST: the board carried the net, the in, the out and the carts
@@ -22924,7 +22941,7 @@ function renderCharacterScreen() {
           <button class="opt" id="cs-goto-chronicle" style="margin-top:4px">📜 The whole chronicle${ch.length ? ` — ${ch.length} entries` : ""}</button>
         </div>`;
       })()}</div>` : ""}
-    <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Attributes ${infoDot("growth.attributes")} <span class="hint" style="text-transform:none">(knee at ${soft}: full value to there, +5/point beyond, cap ${cap})</span></h3>
+    <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Attributes ${infoDot("growth.attributes")} <span class="hint" style="text-transform:none">(full value up to ${soft}, +5 a point after that, up to ${cap})</span></h3>
       ${SUBS.map(sub => { const v = character.subAttributes?.[sub] ?? 0; return `
         <div class="cs-attr"><span class="cs-attr-name" title="${esc(SUB_DESC[sub])}">${sub}</span>
           <div class="cs-bar"><div class="cs-fill" style="width:${Math.min(100, v / cap * 100)}%"></div><div class="cs-knee" style="left:${soft / cap * 100}%"></div></div>
@@ -26549,7 +26566,7 @@ function renderGambitBuilder(status = "") {
   const totalEnergy = stepEnergy ? stepEnergy.reduce((a, b) => a + b, 0) : null;
   const overBudget = totalEnergy != null && totalEnergy > (character.energy ?? 0);
   chrome(`<div class="screen">
-    <h2>Plan a Gambit ${infoDot("gambit.what")} ${infoDot("gambit.fewer_is_harder")}</h2>
+    <h2>Plan a Gambit ${infoDot("gambit.what")}</h2>
     <p class="hint" style="margin-bottom:12px">Declare a sequence of moves. Assess it to read your odds (as far as your experience allows), then run it. A failed step forces a decision: fallback, adapt, press on, or abandon. Adaptation points available: <strong>${adaptationPointsFor(profile, CONTENT.rules)}</strong>.</p>
     <div class="field"><label>Goal</label><input id="g-goal" value="${esc(g.goal)}" placeholder="e.g. get the falsified purity logs out of the array office" style="width:100%; box-sizing:border-box"></div>
     ${g.steps.map((s, i) => `
@@ -26566,7 +26583,7 @@ function renderGambitBuilder(status = "") {
     ${totalEnergy != null ? `<div class="gambit-total ${overBudget ? "over" : ""}">Total plan cost: <strong>${totalEnergy} energy</strong> of ${character.energy ?? 0} available${overBudget ? " — ⚠ this plan costs more energy than you have; expect to fall short partway" : ""}</div>` : ""}
     ${g.gmAdvice ? `<div class="gambit-advice">✦ GM: ${esc(g.gmAdviceExpanded ? (g.gmAdviceFull || g.gmAdvice) : g.gmAdvice)}${(g.gmAdviceFull && g.gmAdviceFull.length > g.gmAdvice.length) ? ` <button class="link-btn" id="g-advice-more">${g.gmAdviceExpanded ? "less" : "more"}</button>` : ""}</div>` : ""}
     <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-      ${g.steps.length < max ? `<button class="btn secondary" id="g-add">+ step</button>` : ""}
+      ${g.steps.length < max ? `<button class="btn secondary" id="g-add">+ step</button>` : ""}${infoDot("gambit.fewer_is_harder")}
       ${hasPlanDiscussion() ? `<button class="btn secondary" id="g-fill" title="Pull the goal and steps from what you just worked out with the GM">✦ Fill from our conversation</button>` : ""}
       <button class="btn secondary" id="g-assess">Assess plan</button>
       <button class="btn secondary" id="g-advise">✦ GM, look at this</button>
@@ -28448,7 +28465,11 @@ function renderPlay(turn, opts = {}) {
   const mods = aptitudeMods(character, rules.playerAptitudes);
   const rep = location.communityId ? standingWith(character, location.communityId, rules) : null;
 
-  const sheet = `<div class="sheet">
+  // ⛔ CCODE-752 (Aevi's P15 and P18): on a phone the whole sheet stood above the story, four and a half screens of it, and then slid down over
+  // the choices. Narrow screens read the story first, with what you most need from the sheet in one line over it; wide ones are as they were.
+  const narrowBar = `<div class="narrow-bar"><span>Health ${character.health} / ${character.maxHealth}</span><span>Energy ${character.energy} / ${character.maxEnergy}</span><button type="button" class="opt" data-jump="sheet">Your sheet ↓</button></div>`;
+  const sheet = `<div class="sheet" tabindex="-1">
+    <button type="button" class="opt narrow-only" data-jump="play">↑ Back to the story</button>
     ${/* ⛔ ERIK 2026-09-12: "the character portrait should show up at the top of the sidebar as well." It existed only on the
           character screen and in the gallery, so the face you play as was two clicks away from every scene. Same `data-lightbox`
           and `data-regen-kind` hooks the big one carries, so tapping it opens and re-minting works from here too. */""}
@@ -28459,9 +28480,10 @@ function renderPlay(turn, opts = {}) {
         <div class="meta">${esc(character.origin)} · ${esc(character.background)} · level ${character.level} (${character.xp} xp)</div>
       </div>
     </div>
-    <div style="display:flex; gap:6px; margin:6px 0">
+    <div style="display:flex; flex-wrap:wrap; gap:6px; margin:6px 0">
       <button class="opt" id="open-character" style="flex:1">Character</button>
       <button class="opt" id="open-inventory" style="flex:1">Inventory</button>
+      <button class="opt" data-open-map style="flex:1">Map</button>
       ${syncEnabled() ? `<button class="opt" id="open-feed" style="flex:1" title="The family feed — moments other players chose to share">📮 Feed</button>` : ""}
     </div>
     <div class="vital-row">Health <span class="vital-num" data-vital="health" tabindex="0" role="button" aria-label="Health ${character.health} of ${character.maxHealth}. Tap for detail.">${character.health} / ${character.maxHealth}</span></div>
@@ -28702,7 +28724,7 @@ function renderPlay(turn, opts = {}) {
   // to the frame strip AND the contest panel from one place. Same encounterKind() the engine uses to pick the exit
   // rule — one source of truth for "what kind of thing is this", so the colour can never contradict the mechanics.
   const encKindNow = (() => { const e = activeEnc(); return e ? encounterKind(e.def) : null; })();
-  let main = `<div class="play${activeEnc()?.state?.mode === "skill_battle" ? " play-in-fight" : ""}${encKindNow ? ` enc-kind-${encKindNow}` : ""}">
+  let main = `<div tabindex="-1" class="play${activeEnc()?.state?.mode === "skill_battle" ? " play-in-fight" : ""}${encKindNow ? ` enc-kind-${encKindNow}` : ""}">
     ${banner ? `<img class="scene-banner" data-lightbox="scene" src="${esc(banner)}" alt="${esc(location.name)}" onerror="this.style.display='none'">` : ""}
     ${(() => {
       // ⛔ CCODE-359 — ANOTHER TRAVELER IS HERE. Quiet, one line, and a door: the meeting is the players' to make.
@@ -29272,7 +29294,7 @@ function renderPlay(turn, opts = {}) {
         <button id="mode-ask" class="mode-chip ${askMode ? "active" : ""}" title="Ask the GM out-of-character — context, rules, what your character would know. Never advances the story.">Ask GM</button>
       </div>
       <input id="freeform-input" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
-      <button id="freeform-go" ${busy ? "disabled" : ""}>${askMode ? "Ask" : "Act"}</button>
+      <button id="freeform-go" ${busy ? "disabled" : ""}>${askMode ? "Ask" : "Do it"}</button>
       ${activeEnc() && activeEnc().state?.mode !== "skill_battle" ? `<button id="moves-open" class="mode-toggle ${movesOpen ? "apt" : ""}" title="Encounter moves — grouped by family (ward / sense / strike …) + the ways out. Rules enforced." ${busy ? "disabled" : ""}>⚙ Moves</button>` : ""}
       ${/* ⛔ CCODE-493 (ERIK, 2026-09-25): "you can remove the 'Rich' button from this bar. the Retell with more
             detail button is a better implementation of the feature." ⛑ THE FEATURE IS NOT REMOVED — only this
@@ -29289,7 +29311,11 @@ function renderPlay(turn, opts = {}) {
   }
   main += `</div>`;
 
-  chrome(`<div class="layout">${sheet}${main}</div>`);
+  chrome(`<div class="layout">${narrowBar}${main}${sheet}</div>`);
+  for (const b of app.querySelectorAll("[data-jump]")) b.onclick = () => {   // the page and a screen reader's place in it, together
+    const to = app.querySelector(`.layout > .${b.dataset.jump}`); if (!to) return;
+    to.focus({ preventScroll: true }); window.scrollTo(0, to.getBoundingClientRect().top + window.scrollY - 8);
+  };
   // ⛔ SNG-588 — AND IT HAS TO BE WHERE THE EYE IS. Erik was scrolled to where the battle moves had been when
   // the panel vanished; the waiting line rendered far below him and he read the silence as a crash.
   // ⚠️ ONLY THE WAITING STATE SCROLLS, and only when it is present — that is the one moment in the game where
@@ -29469,7 +29495,7 @@ function renderPlay(turn, opts = {}) {
   const speakBtn = document.getElementById("do-speak"); if (speakBtn) speakBtn.onclick = () => toggleSpeakTurn(turn); // SNG-155: speaks the DISPLAYED beat
   const restBtn = document.getElementById("do-rest"); if (restBtn) restBtn.onclick = () => rest("sleep");
   const breatherBtn = document.getElementById("do-breather"); if (breatherBtn) breatherBtn.onclick = () => rest("breather");
-  const mapBtn = document.getElementById("open-map"); if (mapBtn) mapBtn.onclick = () => { reseedRegionMap(); renderMap(); };   // ✅ ruling 2: an open reseeds the wrong regions' drawing
+  for (const mapBtn of app.querySelectorAll("#open-map, [data-open-map]")) mapBtn.onclick = () => { reseedRegionMap(); renderMap(); };   // ✅ ruling 2: an open reseeds the wrong regions' drawing
   const arriveBtn = document.getElementById("do-arrive"); if (arriveBtn) arriveBtn.onclick = () => arriveAtPending(); // SNG-122
   const journeyGo = document.getElementById("journey-go"); if (journeyGo) journeyGo.onclick = () => setOutOnJourney();   // CCODE-387
   const journeyStay = document.getElementById("journey-cancel"); if (journeyStay) journeyStay.onclick = () => cancelJourney();

@@ -64,10 +64,11 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 #sticky-back .sticky-back-btn { font-size: 13px; padding: 5px 12px; }
 .layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; align-items: start; }
 .layout > * { min-width: 0; }   /* 2026-09-06 measured at 375px: a grid item's minimum width is its widest content, and the 600px scene banner made the stacked play page 618 wide; with this the 1fr column can shrink and the banner's percentage width resolves against the real column */
-@media (max-width: 800px) {
-  .layout { grid-template-columns: 1fr; }
-  .sheet { position: static; }
-}
+/* CCODE-752: the story comes first in the page, for a phone and for a screen reader; a wide screen puts the sheet back on its left */
+.layout > .sheet { grid-area: 1 / 1; }
+.layout > .play { grid-area: 1 / 2; }
+.layout > .sheet:focus, .layout > .play:focus { outline: none; }
+.narrow-bar, .narrow-only { display: none; }
 
 .topbar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
 .topbar h1 { font-size: 20px; letter-spacing: 2px; color: var(--accent); font-weight: normal; }
@@ -244,6 +245,16 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 
 /* ---------- sidebar / sheet ---------- */
 .sheet { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: var(--font-ui); font-size: 13px; position: sticky; top: 12px; }
+/* ⛔ THIS BLOCK STAYS BELOW THE RULE ABOVE. It sat at the top of the file from 2026-07-02, where `.sheet` came later and won, so the sheet
+   stayed pinned on a phone and slid over the choices (Aevi's P15). */
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .layout > .sheet, .layout > .play { grid-area: auto; }
+  .sheet { position: static; }
+  .narrow-bar { display: flex; align-items: center; gap: 14px; font-family: var(--font-ui); font-size: 13px; color: var(--ink-dim); }
+  .narrow-bar .opt { width: auto; margin: 0 0 0 auto; }
+  .narrow-only { display: block; width: auto; margin-bottom: 10px; }
+}
 .sheet h2 { font-family: var(--font); font-size: 17px; color: var(--accent); font-weight: normal; margin-bottom: 2px; }
 .sheet .meta { color: var(--ink-dim); margin-bottom: 10px; }
 .sheet section { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
@@ -661,7 +672,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .feed-text { flex: 1 1 auto; min-width: 0; font-size: 14.5px; line-height: 1.62; }
 .feed-text p { margin: 0 0 8px; }
 @media (max-width: 680px) { .feed-row { flex-direction: column; } .feed-img { width: 100%; max-width: 100%; max-height: 420px; } }
-.rep-band { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; border: 1px solid var(--border); }
+.rep-band { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; border: 1px solid var(--border); background: none; color: var(--ink-dim); }   /* CCODE-751 (F2): a neutral one had no colour of its own and took the button's black */
 .rep-band.trusted, .rep-band.revered, .rep-band.known { border-color: var(--ok); color: var(--ok); }
 .rep-band.wary, .rep-band.distrusted, .rep-band.hated { border-color: var(--danger); color: var(--danger); }
 .insight { font-style: italic; color: var(--ink-dim); }

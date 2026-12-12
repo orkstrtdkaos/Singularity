@@ -317,7 +317,7 @@
 | `marrow` | Marrow | companion | `companions/marrow.json` | — | — | — | — | n/a | — | 202 | — |
 | `quill` | Quill | companion | `companions/quill.json` | — | — | — | — | n/a | — | 274 | — |
 | `sprig` | Sprig | companion | `companions/sprig.json` | — | — | — | — | n/a | — | 270 | — |
-| `tal` | Tal | companion | `companions/tal.json` | — | — | — | — | n/a | — | 240 | — |
+| `tal` | Tal | companion | `companions/tal.json` | — | — | — | — | n/a | — | 243 | — |
 <!-- END roster-generated -->
 
 ## §1 — FIVE PLACES, AND THEY ARE NOT INTERCHANGEABLE

@@ -5172,7 +5172,7 @@ await (async () => {
   // the scene leads the ribbon) instead of being emitted inline. The property this protects is unchanged and
   // is what still matters: the speak control sits INSIDE the beat, with the prose it reads.
   check("155: the speak control renders INSIDE the beat, with the prose it reads",
-    /const beatHtml = \(turn && turn\.narration\)[\s\S]{0,200}<div class="beat">\$\{beatSpeakCtl\}/.test(appSrc155) && /class="beat-speak"/.test(appSrc155));
+    /const beatHtml = \(turn && turn\.narration\)[\s\S]{0,200}<div class="beat" id="beat-now">\$\{beatSpeakCtl\}/.test(appSrc155) && /class="beat-speak"/.test(appSrc155));
   check("155: it is no longer in the Map & Rest sidebar", !/id="do-speak"[\s\S]{0,200}Map &amp; Rest/.test(appSrc155) &&
     (appSrc155.match(/id="do-speak"/g) || []).length === 1);
   check("155: it speaks the DISPLAYED beat, not always the last one",
@@ -5345,7 +5345,7 @@ await (async () => {
 
   check("160: a partner is filtered out of who's-here so they aren't listed twice",
     /const partnerIds = new Set\(partners\.map\(p => p\.id\)\.filter\(Boolean\)\)/.test(appSrc160) &&
-    /const hereRest = hereP\.filter\(p => !partnerIds\.has\(p\.id\)\)/.test(appSrc160));
+    /const hereRest = hereP\.filter\(p => !partnerIds\.has\(p\.id\) && !isMyCompanion\(p\)\)/.test(appSrc160));
   check("160: every listed person carries rename + merge controls", /data-setname="\$\{esc\(p\.id\)\}"/.test(appSrc160) && /data-mergenpc="\$\{esc\(p\.id\)\}"/.test(appSrc160));
   check("160: the rename prompt pre-fills the current name so it EXTENDS rather than replaces", /const cur = character\.npcRegistry\?\.\[b\.dataset\.setname\]\?\.name/.test(appSrc160));
 
@@ -7577,8 +7577,8 @@ await (async () => {
     check("386: …and each kind keeps its own colour — the lattice and the veil are two lines in two hues, the wild register a scatter, the ordered one a hex lattice — never one hue for 'power'",
       (() => { const m = body386("drawFieldLens(").match(/const LINE = \{ precursor: "([^"]+)", veil: "([^"]+)" \}/); return !!m && m[1] !== m[2]; })()
       && /kinds\.has\("wild"\) && lens\.grids\.wild/.test(body386("drawFieldLens(")) && /kinds\.has\("nanite"\) && lens\.grids\.nanite/.test(body386("drawFieldLens(")));
-    check("386: the caption says what is asserted — the field is evaluated at every point, and a source turned off re-renders it",
-      /The field over it is EVALUATED at every point, not washed between the places — a source turned off re-renders it/.test(map386)
+    check("386: the caption says what the colours and the numbers mean, in a player's words (CCODE-752, Aevi's U20)",
+      /how strongly each kind of power runs/.test(map386) && /feeds the power around it \(\+\) or drains it \(−\)/.test(map386) && !/EVALUATED|re-renders/.test(map386.match(/⛰ The ground as it is\.[^<]*/)?.[0] || "EVALUATED")
       && !/interpolation, not a claim about reach/.test(map386));
   }
 
@@ -11345,7 +11345,7 @@ await (async () => {
   await generateBio({ name: "A", origin: "valley", background: "b", attributes: {} }, async (m, o) => { emptyCap.content = m[0].content; return {}; });
   check("220: a blank bio still authors fresh (no typed fields → the 'left blank' path)", /left the story blank/.test(emptyCap.content));
   const appSrc220 = readFileSync(join(root, "app.js"), "utf8");
-  check("220 §2a: the weave call passes the player's read() as `bio` (the fear-fix)", /generateBio\(\{ name: state\.name, origin: state\.origin, background: state\.background, attributes: state\.attrs, bio: read\(\) \}\)/.test(appSrc220));
+  check("220 §2a: the weave call passes the player's read() as `bio` (the fear-fix)", /generateBio\(\{ name: state\.name, origin: state\.origin, background: state\.background, attributes: state\.attrs, bio: read\(\), startsAt: /.test(appSrc220));
   check("220 §2c: an undo — the pre-weave text is stashed + a 'Revert to what I wrote' restores it", /const before = read\(\)/.test(appSrc220) && /bio-revert/.test(appSrc220) && /renderBioStep\(revertTo\)/.test(appSrc220));
   check("220 §2c/§2d: the button is relabelled + a plain description states it keeps your words", /✦ Weave in the valley/.test(appSrc220) && /keeps your words/.test(appSrc220));
 }
@@ -18228,9 +18228,10 @@ await (async () => {
   // the tenth surface, found by counting rather than by Erik hitting it
   check("CCODE-169: the COMPANION portrait — found by census, not by report", /class="comp-portrait"[^>]*data-regen-kind="figure"/.test(appSrc169));
   // the companion's panel re-mints on every open, so a kept look has to outrank the mint there too
-  const compBlock = appSrc169.slice(appSrc169.indexOf("const artSeed = `companion-"), appSrc169.indexOf("const artSeed = `companion-") + 700);
+  const at169 = appSrc169.indexOf("const artSeed = companionArtSeed(");   // CCODE-747: the seed carries the gender the player chose, so it has one maker
+  const compBlock = appSrc169.slice(at169, at169 + 700);
   check("CCODE-169: a companion's kept look survives the re-mint, like every other person's",
-    /mine: character\?\.figureImages\?\.\[artSeed\]/.test(compBlock) && /const url = chosen \|\| ensureImage/.test(compBlock));
+    at169 > 0 && /mine: character\?\.figureImages\?\.\[artSeed\]/.test(compBlock) && /chosen \|\| ensureImage/.test(compBlock));
 }
 
 // ---- CCODE-168: an item in a kind nobody listed is counted and never shown ----
@@ -20698,7 +20699,7 @@ await (async () => {
     check("CCODE-239: app.js imports projects.js — the module can fire in play",
       /import \{[^}]*tickAllProjects[^}]*\} from "\.\/engine\/projects\.js"/.test(appSrc239));
     check("CCODE-239: …and `maybeTick` — the one choke point the clock passes through — calls it",
-      /async function maybeTick\(\)[\s\S]{0,900}?tickAllProjects\(character/.test(appSrc239));
+      /async function maybeTick\(\)[\s\S]{0,1000}?tickAllProjects\(character/.test(appSrc239));
     // ⚠️ BY THE DELTA, NOT BY THE CALL. maybeTick fires on re-entry as well as on a clock jump, so ticking
     // one day per call would pay a project for opening the app.
     check("CCODE-239: it pays the DAY DELTA, not one day per call — reopening the app must not advance work",
@@ -24374,7 +24375,7 @@ await (async () => {
     && /const roaded = new Set\(net\.roads\.flatMap\(\(r\) => \[r\.a, r\.b\]\)\);/.test(paintR) && /if \(!roaded\.has\(ida\) \|\| !roaded\.has\(idb\)\) continue;/.test(paintR) && !/to nowhere/.test(paintR.replace(/\/\/[^\n]*/g, ""))
     && /ell\(0\.52\); ell\(0\.30\); ctx\.clip\("evenodd"\); ctx\.setLineDash\(\[5, 4\]\); strokeRoads\(\);/.test(paintR) && /ctx\.quadraticCurveTo\(mid\.x, mid\.y, B\.x, B\.y\)/.test(paintR)
     && /if \(isSpreading\(m\.id, CONTENT\)\) \{/.test(paintR) && /function reseedRegionMap\(\) \{ _regionOpenSeed = Date\.now\(\) % 100000; \}/.test(srcR)
-    && /reseedRegionMap\(\);\s*\/\/[^\n]*change of region/.test(paintR) && /if \(mapBtn\) mapBtn\.onclick = \(\) => \{ reseedRegionMap\(\); renderMap\(\); \};/.test(srcR)
+    && /reseedRegionMap\(\);\s*\/\/[^\n]*change of region/.test(paintR) && /querySelectorAll\("#open-map, \[data-open-map\]"\)\) mapBtn\.onclick = \(\) => \{ reseedRegionMap\(\); renderMap\(\); \};/.test(srcR)
     && /const look = regionLook\(focusRegion, CONTENT\); if \(look\?\.hint\) says\.push\(look\.hint\);/.test(mapR) && /says\.push\(spreadingSay\(/.test(mapR) && !/Math\.random\(\)/.test(paintR));
   check("678/rulings: ⛔ the roads draw for EVERY region — the routed roads, the exits and their labels are no longer nested under the authored-map guard that only 8 of 39 regions pass; only the named ground still reads the authored map",
     !/if \(authoredMap\) \{/.test(paintR) && /for \(const g of authoredMap\?\.namedGround \|\| \[\]\) \{/.test(paintR)

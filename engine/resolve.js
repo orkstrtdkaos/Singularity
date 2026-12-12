@@ -177,7 +177,11 @@ export function successChance(ctx) {
   }
 
   // Equipment: the right tool in your pack helps (computed by inventory.equipmentBonus)
-  addAlways("equipment", equipmentBonus);
+  // ⛔ CCODE-751: the place, a companion and the spend all rode in on this one number, so a Plain Seeing the ground had favoured read "equipment +8"
+  // beside "nothing aided this roll". `helps` names the parts; what is left over is the gear. The sum is the same.
+  const helps = (Array.isArray(ctx.helps) ? ctx.helps : []).filter(h => h?.value);
+  addAlways("equipment", equipmentBonus - helps.reduce((n, h) => n + h.value, 0));
+  for (const h of helps) add(h.label, h.value);
 
   // Novel/combined ability use is harder — unless it's a technique the character already DISCOVERED.
   if (action.discoveryBonus) add("discovered technique", action.discoveryBonus);

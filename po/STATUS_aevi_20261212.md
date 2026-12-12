@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08 hourly run, Session 11)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08 and 17:48 hourly runs, Sessions 11 and 12)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -39,13 +39,20 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
 | 2.30.1 | Ordinary words don't raise the road card by mistake | ⬜ Not checked |
-| 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ⬜ Not checked. Vell and Halvard are far apart |
-| 2.30.2 | The meet-up buttons and "near" wording, live | ◐ Session 11, main's code in a local copy (not live): "meet Halvard: start or join a shared scene", 24 px; Company lists Halvard "here", Silas 61 d, Splarf 170 d, one row each. "Yes" not pressed |
+| 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ✅ Live session 17:40 (v2.31.0): Vell and Halvard on the Lower Terrace; the GM sent Vell to Halvard and kept him as the lawspeaker (F82 holds). New: the GM voiced the other player (F107) |
+| 2.30.2 | The meet-up buttons and "near" wording, live | ✅ Live session 17:40: both play screens named the other; start, then join, in four clicks; banner "Shared scene: Vell Saumblau, Halvard Ness". Side panel lags the banner by a poll (U34) |
 | main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
 | main 16:38 | PR #7, the Company panel | ✅ Session 11, looked at at 1264 px (390 in section e of the log): one row each, Vell not on her own list. The → buttons are 23×17 (F3) |
 | main 16:38 | PR #5, the opening globe's traveller lights | ⬜ Needs a new character (the lights come after the opening film) |
 | 2.29.0 | P29 / P30: the story said to a screen reader; landmarks | ✅ in code (CCODE-751): `#said` live region holds the newest telling; one `main`, one `nav`. No real screen reader yet |
 | 2.29.1 | F34, a moment picture on a crit | ❌ No picture on Vell's crit (turn 58). Not re-checked since |
+| 2.31.0 | Said: somebody's word is filed as "(claim) X says: …" | ❌ Live 17:40 (F108): Corvin's "never opened" was never filed. Session 12 read Vell's 17:47 save: 0 claims in 46 facts; Corvin's Codex page shows only "lawspeaker holding a disputed standing seal" |
+| 2.31.0 | Seeing through: a truth craft turns a claim into "(lie, seen through)" | ◐ The telling sees through (Fault-Sense 8 vs 64, Verity 59 vs 67); the record doesn't, because there was no claim to expose. The admission went in as a shown fact and under the Codex's "Standing Seals", not Corvin's page (F108) |
+| 2.31.0 | Holding: Falsecraft / Made Truth makes a lie pass until it breaks | ⬜ Not checked. Neither Vell nor Halvard has a lie craft |
+| 2.31.0 | Codex: "What they've told you", "Lies you're holding up", "Heard, from nobody…" | ◐ Session 12, sandbox at 1264/390: with nothing filed, no section shows (right). Not yet seen with data from a real GM |
+| 2.31.0 | Shared: a people-scale lie heard as a claim in another player's game | ⬜ Not checked. Needs Falsecraft rank 3 or Necessary Fiction |
+| 2.31.1 | A changed truth is kept with both days (`change`) | ⬜ Not seen. No fact in Vell's save carries an end day yet |
+| 2.31.0 | CCode's note: a Codex entry with no heading | Seen, Session 12: the "two notebooks" lore entry (`label: ""`) is left out of every list and search; nothing is lost (The Missing Page holds the same fact) |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
 ---

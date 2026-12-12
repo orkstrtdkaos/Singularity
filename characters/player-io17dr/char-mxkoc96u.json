@@ -51,7 +51,7 @@
     "death_life": -0.0745437453125,
     "chaos_order": 0.128109525,
     "emotional_logical": -0.03755000000000001,
-    "falsehood_truth": 0.07374625,
+    "falsehood_truth": 0.0900589375,
     "violence_peace": -0.019500000000000003,
     "dark_light": -0.015,
     "mechanical_spiritual": 0.0535
@@ -183,59 +183,48 @@
         "player": "Go to the Orrins' door as you are, with the kerchief tied over your arm",
         "summary": "Bound up in Ilse's kerchief, Halvard walks down the terrace lane to the Orrins' shut door and hears the household stirring inside.",
         "narration": "Ilse's knot holds, and the kerchief is already going dark at the center. You walk. Pell's hand stays on the stay-line behind you, still listening, while Ilse and Marrow keep pace. The terrace steps are warm under your boots after the cold of the iron, and at the bottom the lane runs narrow and shaded between two house-walls.\n\nThe Orrin' door is the one at the end, shut, with a pair of boots set neatly on the step. Nobody is standing outside it now. A neighbor's shutter eases open as you pass and closes again. Halfway down the lane you can hear something from inside the house: a chair scraping once on a floorboard, and a long, low cough, the sound of someone clearing a throat that has not been used in hours.\n\nYou reach the door. Your forearm is hot and tight under the cloth, and Ilse breathes beside you. Marrow lands on the lintel above the boots and turns its calm eye on the wood, and then on you."
+      },
+      {
+        "player": "Knock, and say plainly who you are and what you did",
+        "summary": "Halvard knocked at the Orrins' door and named himself and the ended stay; Tobiah opened it, and Edda and the boy are visibly waking.",
+        "narration": "You knock twice, flat-handed, and say it through the wood in the voice you use at hearings. \"Halvard Ness. The stay on the mast was mine, and I've ended it. I've come to see how the house is.\" Your torn arm is wet under Ilse's kerchief and you don't mention it.\n\nThe chair scrapes again. A bolt draws back, slowly, by someone whose hands are not yet their own. The door opens a hand's width on Tobiah Orrin, unshaven and gray around the mouth, one palm still on the frame. Behind him the front room is dim and smells of sleep and cold tea. A woman sits upright in the chair by the window with her eyes open, looking at the ceiling as if she had just been put down there. Her mouth moves around a word that does not come. On the floor beside her a boy has rolled onto his side, and his foot twitches against the boards.\n\nTobiah looks at your face, at the dark kerchief, at Ilse behind you, and does not speak. Above the lintel Marrow shifts its grip on the wood and says, in that cold-hinge voice, one word: \"Warm.\""
       }
     ],
     "lastTurn": {
-      "narration": "Ilse's knot holds, and the kerchief is already going dark at the center. You walk. Pell's hand stays on the stay-line behind you, still listening, while Ilse and Marrow keep pace. The terrace steps are warm under your boots after the cold of the iron, and at the bottom the lane runs narrow and shaded between two house-walls.\n\nThe Orrin' door is the one at the end, shut, with a pair of boots set neatly on the step. Nobody is standing outside it now. A neighbor's shutter eases open as you pass and closes again. Halfway down the lane you can hear something from inside the house: a chair scraping once on a floorboard, and a long, low cough, the sound of someone clearing a throat that has not been used in hours.\n\nYou reach the door. Your forearm is hot and tight under the cloth, and Ilse breathes beside you. Marrow lands on the lintel above the boots and turns its calm eye on the wood, and then on you.",
-      "sceneSummary": "Bound up in Ilse's kerchief, Halvard walks down the terrace lane to the Orrins' shut door and hears the household stirring inside.",
+      "narration": "You knock twice, flat-handed, and say it through the wood in the voice you use at hearings. \"Halvard Ness. The stay on the mast was mine, and I've ended it. I've come to see how the house is.\" Your torn arm is wet under Ilse's kerchief and you don't mention it.\n\nThe chair scrapes again. A bolt draws back, slowly, by someone whose hands are not yet their own. The door opens a hand's width on Tobiah Orrin, unshaven and gray around the mouth, one palm still on the frame. Behind him the front room is dim and smells of sleep and cold tea. A woman sits upright in the chair by the window with her eyes open, looking at the ceiling as if she had just been put down there. Her mouth moves around a word that does not come. On the floor beside her a boy has rolled onto his side, and his foot twitches against the boards.\n\nTobiah looks at your face, at the dark kerchief, at Ilse behind you, and does not speak. Above the lintel Marrow shifts its grip on the wood and says, in that cold-hinge voice, one word: \"Warm.\"",
+      "sceneSummary": "Halvard knocked at the Orrins' door and named himself and the ended stay; Tobiah opened it, and Edda and the boy are visibly waking.",
       "choices": [
         {
-          "label": "Knock, and say plainly who you are and what you did",
+          "label": "Step in and kneel by Edda first, ask her name and let her answer slowly",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.4
+            "death_life": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "persuade"
+            "comfort",
+            "careful"
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Open the door yourself and go in toward the cough",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "risky"
-          ],
-          "abilityId": "given_way",
-          "energyCost": 4,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Ask Marrow what it sees through the wood before you go in",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Tobiah plainly what he saw and heard overnight, and tell him what you owe the house",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "death_life": 0.2
+            "falsehood_truth": 0.4
           },
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "persuade",
+            "negotiate"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -244,15 +233,36 @@
           "emergenceId": null
         },
         {
-          "label": "Tell Ilse to knock first, and wait behind her with your arm out of sight",
+          "label": "Use Palework as the one who handles this, and ask that the room be given to you to read the household's state",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "lead",
+            "careful"
+          ],
+          "abilityId": "palework",
+          "energyCost": 3,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Step back and let Ilse and Marrow be seen first, give the family room before you ask anything",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
+          "axes": {
+            "violence_peace": 0.3
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "help"
+            "help",
+            "calm"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -262,83 +272,135 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-stay-on-the-mast",
-          "note": "Halvard, bound up in Ilse's kerchief, reached the Orrins' door at the end of the lane and can hear the household stirring."
+          "note": "Halvard knocked at the Orrins' door, owned the stay and its ending aloud, and Tobiah opened to him; Edda and the boy are waking."
         }
       ],
+      "stageOps": [],
       "scene": {
-        "setting": "Outdoors in the narrow lane below the terrace steps, midday, at the Orrins' shut door. The lane is shaded between two house-walls; the door is wood, with a pair of boots on the step.",
+        "setting": "Outdoors in the shaded lane below the terrace steps, midday, on the step at the Orrins' door, which Tobiah has just opened a hand's width onto a dim front room.",
         "npcsPresent": [
           {
+            "name": "Tobiah Orrin",
+            "state": "In the doorway, one palm on the frame, silent, looking at Halvard's face and arm"
+          },
+          {
             "name": "Ilse Corvane Hathe",
-            "state": "Beside Halvard at the door, her kerchief tied over his forearm"
+            "state": "Behind Halvard in the lane, kerchief tied on his arm, watching the house"
           },
           {
             "name": "Marrow",
-            "state": "On the lintel above the boots, watching the door and then Halvard"
+            "state": "On the lintel above the door, grip shifting, watching the room"
+          },
+          {
+            "name": "Edda Orrin",
+            "state": "Upright in the chair by the front-room window, eyes open on the ceiling, mouth moving around a word that will not come"
           }
         ],
         "objects": [
-          "the Orrins' shut door",
+          "the Orrins' door, open a hand's width",
           "a pair of boots on the step",
-          "Ilse's kerchief knotted over Halvard's torn forearm",
-          "a neighbor's shutter, closed again"
+          "Ilse's kerchief knotted dark over Halvard's forearm",
+          "the boy on the floor beside Edda's chair, one foot twitching",
+          "a cold teacup in the dim front room"
         ],
         "threads": [
-          "Whether the Orrins are waking, and who answers the knock",
-          "The mast still leans and the terrace has not decided what to do with it",
-          "The terrace's hands are still unasked"
+          "Whether Edda can speak and what she remembers of the night",
+          "The boy is stirring but has not woken",
+          "What Tobiah makes of Halvard now that the stay is ended",
+          "The mast still leans and the terrace has not decided what to do with it"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
+          "npcId": "tobiah-orrin",
+          "note": "Opened the door a hand's width to Halvard's knock and looked at his face and arm without speaking.",
+          "learned": [
+            "Tobiah Orrin opened his door to the man whose stay held his household"
+          ],
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
           "npcId": "cantor-ilse-hathe",
-          "note": "Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm.",
+          "note": "Stood behind Halvard in the lane while he knocked and named himself.",
           "relationshipDelta": 0
         },
         {
           "op": "update",
           "npcId": "marrow",
-          "note": "Flew ahead to the lintel above the Orrins' door and watched the wood."
+          "note": "Said a single word, 'Warm,' from the lintel as the door opened.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "meet",
+          "npcId": "edda-orrin",
+          "name": "Edda Orrin",
+          "role": "Tobiah's wife; the household member who bore the largest share of the held weight",
+          "age": 38,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A woman sitting upright in a chair by the front-room window, eyes open on the ceiling, mouth working around a word that has not come yet.",
+          "note": "Seen waking in the chair as Tobiah opened the door.",
+          "learned": [
+            "Edda Orrin is awake but cannot yet speak"
+          ]
         }
       ],
+      "factUpdates": [],
+      "placeUpdates": [],
+      "codexUpdates": [],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short walk down the terrace steps and the lane"
+        "hoursPassed": 0.1,
+        "why": "a knock and a door opening"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors in the narrow lane below the terrace steps, midday, at the Orrins' shut door. The lane is shaded between two house-walls; the door is wood, with a pair of boots on the step.",
+      "setting": "Outdoors in the shaded lane below the terrace steps, midday, on the step at the Orrins' door, which Tobiah has just opened a hand's width onto a dim front room.",
       "npcsPresent": [
         {
+          "name": "Tobiah Orrin",
+          "state": "In the doorway, one palm on the frame, silent, looking at Halvard's face and arm"
+        },
+        {
           "name": "Ilse Corvane Hathe",
-          "state": "Beside Halvard at the door, her kerchief tied over her forearm"
+          "state": "Behind Halvard in the lane, kerchief tied on her arm, watching the house"
         },
         {
           "name": "Marrow",
-          "state": "On the lintel above the boots, watching the door and then Halvard"
+          "state": "On the lintel above the door, grip shifting, watching the room"
+        },
+        {
+          "name": "Edda Orrin",
+          "state": "Upright in the chair by the front-room window, eyes open on the ceiling, mouth moving around a word that will not come"
         }
       ],
       "objects": [
-        "the Orrins' shut door",
+        "the Orrins' door, open a hand's width",
         "a pair of boots on the step",
-        "Ilse's kerchief knotted over Halvard's torn forearm",
-        "a neighbor's shutter, closed again"
+        "Ilse's kerchief knotted dark over Halvard's forearm",
+        "the boy on the floor beside Edda's chair, one foot twitching",
+        "a cold teacup in the dim front room"
       ],
       "threads": [
-        "Whether the Orrins are waking, and who answers the knock",
-        "The mast still leans and the terrace has not decided what to do with it",
-        "The terrace's hands are still unasked"
+        "Whether Edda can speak and what she remembers of the night",
+        "The boy is stirring but has not woken",
+        "What Tobiah makes of Halvard now that the stay is ended",
+        "The mast still leans and the terrace has not decided what to do with it"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": {
       "slug": "pell-anders-house",
       "name": "Pell Anders' House",
@@ -366,14 +428,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon.",
         "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided.",
         "Ilse brought Halvard to Pell Anders, the old rigger with failing eyes who set the mast's original stay-lines, at his house against the terrace wall.",
         "Fault-Sense on the stay-lines found only the household's held weight, not the rigging's fault. Pell Anders says to put a hand on a line and offers what his hands remember of load.",
         "Pell showed Halvard where to read the stay-line by hand. The hum runs thickest on the line toward the Orrins' door, but its direction can only be settled at the service hatch.",
         "Halvard spoke the end of the stay at the service hatch and let the held weight down slowly; the hum went out of the Orrins' line and word came up that the household is stirring. The mast still leans.",
         "Stay ended at the hatch; Halvard slipped on the descent, cut his forearm, and lost time before he could reach the Orrins' door.",
-        "Halvard, bound up in Ilse's kerchief, reached the Orrins' door at the end of the lane and can hear the household stirring."
+        "Halvard, bound up in Ilse's kerchief, reached the Orrins' door at the end of the lane and can hear the household stirring.",
+        "Halvard knocked at the Orrins' door, owned the stay and its ending aloud, and Tobiah opened to him; Edda and the boy are waking."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -391,7 +453,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Shifted a wing-tip at the warm spot over the child's pallet, confirming Halvard's read.",
         "[d1] Stayed on the second pallet's frame, watching Halvard and the room.",
         "[d1] Stayed on the second pallet's frame while Halvard read Edda.",
         "[d1] Turned its head toward the wall the line runs through and held that angle.",
@@ -400,7 +461,8 @@
         "[d1] Moved to the coping above the service hatch and watched it, not Halvard.",
         "[d1] Moved its eye from the hatch to Halvard once the iron went quiet.",
         "[d1] Dropped from the coping to the wall-top beside Halvard and looked at his arm, saying nothing.",
-        "[d1] Flew ahead to the lintel above the Orrins' door and watched the wood."
+        "[d1] Flew ahead to the lintel above the Orrins' door and watched the wood.",
+        "[d1] Said a single word, 'Warm,' from the lintel as the door opened."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -425,7 +487,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 22
+      "met": 23
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -439,7 +501,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d1] Stayed silent on the lane while Halvard traced the line through Edda.",
         "[d1] Took Halvard's plain account of the anchor and stepped to the sill without speaking.",
         "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer.",
         "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
@@ -448,7 +509,8 @@
         "[d1] Followed the two of them up to the mast and watched.",
         "[d1] Held the guy-rope while Halvard climbed and spoke the stay's end at the hatch; heard word from the Orrins' street.",
         "[d1] Caught Halvard's sleeve at the bottom of the ladder and bound his torn forearm with her own kerchief.",
-        "[d1] Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm."
+        "[d1] Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm.",
+        "[d1] Stood behind Halvard in the lane while he knocked and named himself."
       ],
       "knownFacts": [
         "The ending did not unload slowly; the seal broke at the flaw",
@@ -475,7 +537,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 19
+      "met": 20
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -488,9 +550,12 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Nodded silently to Halvard's ruling, loosening his grip on the doorframe."
+        "[d1] Nodded silently to Halvard's ruling, loosening his grip on the doorframe.",
+        "[d1] Opened the door a hand's width to Halvard's knock and looked at his face and arm without speaking."
       ],
-      "knownFacts": [],
+      "knownFacts": [
+        "Tobiah Orrin opened his door to the man whose stay held his household"
+      ],
       "skillsObserved": [],
       "status": "active",
       "sex": "male",
@@ -502,10 +567,10 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "the_scour",
+        "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 1
+      "met": 2
     },
     "pell-anders": {
       "id": "pell-anders",
@@ -555,6 +620,38 @@
         "day": 1
       },
       "met": 6
+    },
+    "edda-orrin": {
+      "id": "edda-orrin",
+      "name": "Edda Orrin",
+      "role": "Tobiah's wife; the household member who bore the largest share of the held weight",
+      "description": "A woman sitting upright in a chair by the front-room window, eyes open on the ceiling, mouth working around a word that has not come yet.",
+      "firstMet": {
+        "locationId": "harmonic_heights_terrace",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Seen waking in the chair as Tobiah opened the door."
+      ],
+      "knownFacts": [
+        "Edda Orrin is awake but cannot yet speak"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 38,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "harmonic_heights_terrace",
+        "day": 1
+      },
+      "met": 1
     }
   },
   "placeMemory": {
@@ -1726,7 +1823,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 18,
+    "turnsSinceOffer": 19,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -2537,6 +2634,19 @@
         "createdDay": 1,
         "entityId": "pell-anders",
         "updatedDay": 1
+      },
+      "edda-orrin": {
+        "id": "edda-orrin",
+        "label": "Edda Orrin",
+        "kind": "person",
+        "facts": [
+          "[d1] Tobiah's wife; the household member who bore the largest share of the held weight"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "edda-orrin",
+        "updatedDay": 1
       }
     }
   },
@@ -3062,15 +3172,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 20.82414447043689,
-    "social": 17.365958580142117,
-    "cautious": 10.253549583255563,
-    "strategic": 5.890824770133797,
-    "ruthless": 1.4772095115065187,
-    "generous": 7.054423146951676,
-    "risky": 1.6175451684248252,
-    "leadership": 0.6840206855639235,
-    "physical": 0.9506249999999999
+    "cerebral": 20.30354085867597,
+    "social": 17.931809615638564,
+    "cautious": 10.997210843674173,
+    "strategic": 5.743554150880452,
+    "ruthless": 1.4402792737188557,
+    "generous": 6.878062568277883,
+    "risky": 1.5771065392142045,
+    "leadership": 0.6669201684248254,
+    "physical": 0.9268593749999999
   },
   "aptitudes": [
     "silver_tongue",
@@ -3078,7 +3188,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 24,
+  "actionCount": 25,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3303,8 +3413,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797102926538,
-  "rev": 46,
+  "updatedAt": 1797103026051,
+  "rev": 47,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3335,7 +3445,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 5
+    "the_echo_vale": 6
   },
   "localLayouts": {
     "the_scour": {
@@ -3415,17 +3525,18 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T19:15:26.534Z",
+      "lastAt": "2026-12-12T19:17:06.043Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 25
+      "beats": 26
     }
   ],
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_breaking_building": 165,
     "film_life_death": 165,
-    "film_foothills": 165
+    "film_foothills": 165,
+    "film_light_dark": 165
   },
   "establishedFacts": [
     {
@@ -3517,13 +3628,13 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 23,
-    "choices": 23,
-    "characterDeltas": 19,
-    "scene": 23,
-    "npcUpdates": 23,
-    "timeOps": 22,
-    "sceneEnded": 22,
+    "sceneSummary": 24,
+    "choices": 24,
+    "characterDeltas": 20,
+    "scene": 24,
+    "npcUpdates": 24,
+    "timeOps": 23,
+    "sceneEnded": 23,
     "deeds": 4,
     "ledgerEvents": 3,
     "standingOps": 2,
@@ -3531,13 +3642,13 @@
     "factUpdates": 11,
     "placeUpdates": 13,
     "codexUpdates": 16,
-    "questUpdates": 18,
+    "questUpdates": 19,
     "moveTo": 2,
     "offer": 1,
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 23,
+  "_opTurns": 24,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3569,12 +3680,12 @@
     "study": 9,
     "investigate": 6,
     "analyze": 5,
-    "careful": 13,
+    "careful": 14,
     "discipline": 5,
     "plan": 4,
     "negotiate": 1,
     "scout": 4,
-    "persuade": 7,
+    "persuade": 8,
     "threaten": 2,
     "travel": 5,
     "rapport": 1,

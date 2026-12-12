@@ -26369,6 +26369,20 @@ await (async () => {
     !/map-field-lat|map-field-nan|\bmapField\b/.test(srcR) && /fieldPanel\(regionExtent\(focusRegion/.test(mapR) && /wireFieldPanel\(\(\) => renderMap\(\)\)/.test(mapR));
 }
 
+// Aevi, playtest F7 (Session 6): docs/EXESA.md was balanced on 2026-10-06 (ef506612b) and a squash the next day
+// put back the old file, so 36 Library paragraphs showed literal ** again for two months. Guard every Library .md.
+check("F7: every Library markdown page pairs its ** within each paragraph, and the reader draws --- as a rule", await (async () => {
+  const { LIBRARY_INDEX, libMdToHtml } = await import("../engine/library.js");
+  const mds = LIBRARY_INDEX.flatMap(c => c.entries).filter(e => e.kind === "md" && e.path && existsSync(join(root, e.path)));
+  // ⬜ power_systems.md has 10 such paragraphs since the SNG-538 pass (2026-09-12); playtest backlog P28 repairs it by hand.
+  // Until then it may not get WORSE: its ceiling is 10, and every other page's is 0.
+  const ceiling = { "content/packs/valley/lore/power_systems.md": 10 };
+  const odd = mds.flatMap(e => { const ps = readFileSync(join(root, e.path), "utf8").split(/\n\s*\n/).filter(p => ((p.match(/\*\*/g) || []).length % 2) === 1);
+    return ps.length > (ceiling[e.path] || 0) ? ps.map(p => `${e.path}: ${p.slice(0, 50)}`) : []; });
+  if (odd.length) console.log("   unpaired **:", odd.slice(0, 5));
+  return mds.length > 0 && odd.length === 0 && /<hr class="lore-hr">/.test(libMdToHtml("a\n\n---\n\nb")) && !/<p[^>]*>---<\/p>/.test(libMdToHtml("a\n\n---\n\nb"));
+})());
+
 check("smoke: no checks are stranded after process.exit (dead tests report green forever)", (() => {
   const src = readFileSync(join(root, "tests/smoke.mjs"), "utf8");
   const after = src.slice(src.indexOf("process.exit(failures") + 1);

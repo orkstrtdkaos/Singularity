@@ -927,3 +927,19 @@ Plan: no hand-edits to the saves. Vell is 53 xp from level 7, and the new points
 - **Whole Truth: I was wrong, Vell doesn't qualify.** It's a tier-V capstone, so `meetsStandingBar` needs both standing 10 with the Verists and a willing Verist teacher. Her `teachers` is `{}`. Beyond that, the R12 unlock curve (`unlockLevelFor`) puts it at level 48. "Open to her at level 6" was a misreading of the authored `levelReq: 5`.
 - **F85: two level bars disagree.** For a character with domains, `learnAbility`'s gate uses the authored `levelReq` (Whole Truth 5, Force the Move 2, Numenwork 3). The R12 curve says 48, 9 and 31. The wheel and the lists show the `levelReq` ("lv 5"). Vell learned Force the Move (tier II, curve level 9) at level 6 through the domain path. One of the two rules is stale, so Erik should say which one is meant.
 - **Repair does fix crafts.** Character → 🔧 Repair → "Strip an ability you never chose". I'd already used it this morning for her secondary domain. Per `corrections.js` it frees breadth and refunds no points ("your skill points are untouched"). Strip now and Vell sits at 0 points with two empty slots until level 7.
+
+## The craft swap, done (2026-12-12, 15:23, Erik approved)
+
+| Step | What | Result |
+|---|---|---|
+| 1 | 🔧 Repair: stripped Force the Move and Known Price, with the reason recorded | Both gone, two `remove` lines in `corrections` with the reason. Breadth 5 of 7. |
+| 2 | ⚙ Author (dev mode, on for this step only): set skill points 0 → 5 | `authorEdits`: skillPoints 0 → 5. Dev mode off again afterwards. |
+| 3 | Level Up, plain list, The Verists: **Honest Price** (1 pt), **Numenwork** (2 pts) | Both learned through the normal gate. 2 points banked, 7 of 7 learned. |
+
+Halvard: Klee kept Clean Taking. His call: it's the Unmakers' trade, and the craft that pays.
+
+- **F86: Repair pre-ticked a fix I didn't ask for.** "SCHOLARS_MARGIN SITS AT RANK 2 BUT HAS ONLY 6/8 PRACTICE FOR IT (→ RANK 1)" comes up already ticked, so one Apply would have lowered a rank she has been using. I unticked it. Either the rank is right and the practice count is wrong, or the reverse; it needs a look before anyone applies it.
+- **F87: the plain list shows Learn buttons the gate would refuse.** Whole Truth and Unsurvivable Fact show "Learn (3 pts)" when Vell has no Verist teacher (capstone bar), and Whole Truth still shows it after she was down to 2 points. I didn't press them. The list seems to skip affordability and standing unless "Only what I can afford" is ticked. It should say why a craft is locked, the way the wheel does.
+- **F88: tier V costs 3 here, against `tierPrice`'s linear default of 5.** The ladder may be data (`skill_capacity.tierPrice`), so just noting it beside F85.
+- **U31: Author mode's "Set skill points" takes no reason.** The audit line reads `note: "author edit"`. The reason is only in the Repair log.
+- **U32: the suggester serves the same suggestions after a strip,** offering back the two crafts I'd just removed with the same "no craft for negotiation" argument, with Honest Price sitting right there. Same root as F84.

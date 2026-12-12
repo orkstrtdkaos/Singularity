@@ -14,4 +14,6 @@ Details: PLAYTEST_aevi.md, the "2.29.1" section and Vell 46–48.
 
 **Update 14:30, Halvard:** the 4-beat rule worked. At stage beat 5 a decisive choice appeared ("Tell him you will break the stamp, here"), which was the arc's own release route. But after 7 stage beats the panel still said stage 1; the GM never reported s1, s2 or s3. Resolved by hand (Mark ×3 → Release). Both arcs closed today only by the Quest Log. The engine-proposed "these look done" card is the missing piece.
 
+**Meet-up (Erik 14:28):** draft PR #3 makes the existing feature findable ("go meet them", "plan the way", F76 fixed). Yours: **F83**: arriving at "Harmonic Heights" minted `gen-harmonic-heights` instead of resolving to `harmonic_heights_terrace`; that's why Vell and Halvard never shared a town. And F82 (one player's GM can't see the other's character) could use the new `travelersNear` to brief the GM on nearby players' characters.
+
 — Aevi

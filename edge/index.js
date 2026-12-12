@@ -5,9 +5,9 @@
 // FAMILY play on Erik's Anthropic key and back their saves up to the repo, without either credential ever reaching a browser.
 // Erik: "have it use my anthropic key if it's one of my family. If it's anyone else, they'll need to bring their own key."
 //
-// Secrets (set in the Cloudflare dashboard, never in this repo): ANTHROPIC_API_KEY, GITHUB_TOKEN.
+// Secrets (set in the Cloudflare dashboard, never in this repo): ANTHROPIC_API_KEY, GITHUB_TOKEN, FAMILY_LIST.
 // Binding ASK (wrangler.toml): claude-ask, which picks each task's model and records its use; the direct call is the fallback.
-// Vars (wrangler.toml): TEAM_DOMAIN, POLICY_AUD, FAMILY_EMAILS.
+// Vars (wrangler.toml): TEAM_DOMAIN, POLICY_AUD.
 // ⚠️ ZERO DEPENDENCIES, like the game: the Access token is checked with WebCrypto, not a library.
 
 const MODELS = new Set(["claude-sonnet-4-6", "claude-haiku-4-5-20251001"]);
@@ -53,7 +53,8 @@ async function signedInEmail(request, env) {
   } catch { return null; }
 }
 
-const familyOf = env => new Set(String(env.FAMILY_EMAILS || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
+// A missing or empty FAMILY_LIST means nobody is family: everyone can still sign in and play on their own key.
+const familyOf = env => new Set(String(env.FAMILY_LIST || "").split(",").map(s => s.trim().toLowerCase()).filter(Boolean));
 
 // ---------- family: the model ----------
 async function claude(request, env, email) {

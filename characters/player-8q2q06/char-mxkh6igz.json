@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 2,
-  "xp": 160,
+  "xp": 173,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -60,7 +60,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.30111482201084816,
+    "falsehood_truth": 0.30105908091030575,
     "emotional_logical": -0.042619725156249996,
     "concrete_abstract": -0.05404562499999999,
     "chaos_order": 0.03,
@@ -70,7 +70,7 @@
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 129,
-  "energy": 78,
+  "energy": 76,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -152,58 +152,25 @@
         "player": "I step back to the counter and say one true thing to Marr, quietly, so only he and the clerk hear it, and I don't soften it: \"You finished a column in my margin once, in my own slant, and you traced it first. You already knew where I stop.\" Unbearable Word. Then I wait, and I watch what he does with his hands.",
         "summary": "Vell told Dren Marr plainly that he had finished a column in her margin and traced her slant first; he admitted to one column, his hands betrayed him toward the ruler, and the second clerk watched.",
         "narration": "You step back to the counter and say it low, so only Marr and the clerk at the far desk can hear: \"You finished a column in my margin once, in my own slant, and you traced it first. You already knew where I stop.\" The words land flat on the counter between you. Marr does not look up at once. His fingers, which had been resting on the ledger, press down hard enough that the paper creases under the heel of his hand.\n\nHe is quiet for a long breath. Then he gives a short exhale through his nose, the closest thing to a laugh the hall has heard all morning, and his hand slides off the ledger and goes to the counter's edge, where the pencil stub sits beside the ruler. He does not pick either up. His knuckles whiten and then loosen. He says, almost to himself, \"I finished one column. One.\" His eyes stay on the ruler's brass edge and do not lift to your face.\n\nAt the far desk the second clerk has put his pen down entirely and is staring at Marr's hands. Quill has gone still beside you, the stub forgotten in her fingers. The shutters let in a bar of grey light that falls across the ledger and the open leaf, and the single straight drag on the facing page is plain in it."
+      },
+      {
+        "player": "Press him gently on the one column: when did he finish it, and why that page?",
+        "summary": "Vell pressed Dren Marr on the finished column; he admitted he copied her slant on the last unfinished page to see if he could end what she could not.",
+        "narration": "Dren Marr stays still for a moment, then answers without looking at Vell. He finished the column on a slow night, he says, with her leaf open on the counter and her slant in front of him, because the margin was empty and her hand was so easy to copy. He picked that page because it was the last one she had left unfinished, and he wanted to see whether he could end what she could not. The second clerk's pen stays down, and Marr's fingers stop pressing the ledger. The ruler is still beside the stub. Marr shifts his weight, and the stove ticks behind the counter as the room waits for him to say more. What has changed is that he has now given a reason, and the reason is about the sentence she never finished. Marr: \"I thought it would help. It didn't.\" Vell's notebook stays open at the facing leaf, the straight drag still across it. Quill has stopped chewing the stub and is looking from Marr's hands to Vell's face."
       }
     ],
     "lastTurn": {
-      "narration": "You step back to the counter and say it low, so only Marr and the clerk at the far desk can hear: \"You finished a column in my margin once, in my own slant, and you traced it first. You already knew where I stop.\" The words land flat on the counter between you. Marr does not look up at once. His fingers, which had been resting on the ledger, press down hard enough that the paper creases under the heel of his hand.\n\nHe is quiet for a long breath. Then he gives a short exhale through his nose, the closest thing to a laugh the hall has heard all morning, and his hand slides off the ledger and goes to the counter's edge, where the pencil stub sits beside the ruler. He does not pick either up. His knuckles whiten and then loosen. He says, almost to himself, \"I finished one column. One.\" His eyes stay on the ruler's brass edge and do not lift to your face.\n\nAt the far desk the second clerk has put his pen down entirely and is staring at Marr's hands. Quill has gone still beside you, the stub forgotten in her fingers. The shutters let in a bar of grey light that falls across the ledger and the open leaf, and the single straight drag on the facing page is plain in it.",
-      "sceneSummary": "Vell told Dren Marr plainly that he had finished a column in her margin and traced her slant first; he admitted to one column, his hands betrayed him toward the ruler, and the second clerk watched.",
+      "narration": "Dren Marr stays still for a moment, then answers without looking at Vell. He finished the column on a slow night, he says, with her leaf open on the counter and her slant in front of him, because the margin was empty and her hand was so easy to copy. He picked that page because it was the last one she had left unfinished, and he wanted to see whether he could end what she could not. The second clerk's pen stays down, and Marr's fingers stop pressing the ledger. The ruler is still beside the stub. Marr shifts his weight, and the stove ticks behind the counter as the room waits for him to say more. What has changed is that he has now given a reason, and the reason is about the sentence she never finished. Marr: \"I thought it would help. It didn't.\" Vell's notebook stays open at the facing leaf, the straight drag still across it. Quill has stopped chewing the stub and is looking from Marr's hands to Vell's face.",
+      "sceneSummary": "Vell pressed Dren Marr on the finished column; he admitted he copied her slant on the last unfinished page to see if he could end what she could not.",
       "choices": [
         {
-          "label": "Press him gently on the one column: when did he finish it, and why that page?",
+          "label": "Ask him whether he ever read the lines above the cut leaf before he finished the column",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {
             "falsehood_truth": 0.3
           },
           "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": "weight_of_truth",
-          "energyCost": 4,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask him directly who told him to lay the stroke, and watch whether he names anyone",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "deceive",
-            "risky"
-          ],
-          "abilityId": "unbearable_word",
-          "energyCost": 6,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Pick up the ruler yourself and ask Marr to show you how he holds it",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
@@ -211,24 +178,45 @@
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Turn to the second clerk and ask what he saw Marr's hands do",
+          "label": "Put the question to Quill directly: did she tell him which page to finish?",
           "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "help"
+            "confront",
+            "risky"
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Marr who taught him to close a leaf with a ruler's edge",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "established_fact",
+          "energyCost": null,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
@@ -236,58 +224,28 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": -4,
+        "energy": 0,
         "inventoryAdd": [],
         "inventoryRemove": [],
-        "xp": 6
+        "xp": 8
       },
-      "ledgerEvents": [
-        {
-          "what": "Vell confronted Dren Marr in the registry hall with his finished margin column and the traced slant, in front of the second clerk.",
-          "tags": [
-            "confrontation",
-            "registry",
-            "verity"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {
-            "falsehood_truth": 0.2
-          },
-          "impactsLocal": false
-        }
-      ],
+      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Marr admitted to finishing one column in Vell's margin; his hands went to the ruler. The second clerk witnessed it."
+          "note": "Marr admitted he finished the column on her last unfinished page to see if he could end what she could not; he still does not say who laid the voiding stroke."
         }
       ],
       "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
-      "stageOps": [],
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "dren-marr",
-          "note": "Admitted under direct confrontation to finishing one column in Vell's margin; his hands went to the ruler and stub; he would not look at her face.",
+          "note": "Admitted finishing the column on the last unfinished page in Vell's slant; says it was meant to help and did not.",
           "learned": [
-            "Admitted finishing one column in Vell's margin in her slant.",
-            "Hands moved toward the ruler and stub when confronted."
-          ],
-          "skillsObserved": [
-            "guarded speech under pressure"
-          ],
-          "relationshipDelta": -1
-        },
-        {
-          "op": "update",
-          "npcId": "lyle-haskett",
-          "note": "Watched Marr's hands closely during the confrontation and stopped writing entirely.",
-          "learned": [
-            "Stared at Marr's hands during the confrontation."
+            "Finished Vell's unfinished page to see whether he could end what she could not",
+            "Has read her slant closely enough to copy it"
           ],
           "relationshipDelta": 0
         }
@@ -295,20 +253,19 @@
       "factUpdates": [
         {
           "op": "add",
-          "text": "Dren Marr admitted, under direct confrontation, that he finished one column in Vell's margin in her slant.",
+          "text": "Dren Marr admitted he finished the column on Vell's last unfinished page in her slant, and that it was done deliberately to end what she could not.",
           "subjectId": "dren-marr"
         }
       ],
-      "placeUpdates": [],
       "codexUpdates": [
         {
-          "topic": "the-missing-page",
-          "label": "The Missing Page",
-          "kind": "mystery",
+          "topic": "dren-marr",
+          "label": "Dren Marr",
+          "kind": "person",
           "entityId": "dren-marr",
-          "fact": "Dren Marr admitted to finishing one column in Vell's margin in her slant and traced it first; he would not say who laid the voiding stroke.",
+          "fact": "Admitted he finished the column on Vell's last unfinished page to see whether he could end what she could not; says it did not help.",
           "links": [
-            "dren-marr",
+            "the-missing-page",
             "the-unblinking-stone"
           ]
         }
@@ -318,15 +275,15 @@
         "npcsPresent": [
           {
             "name": "Dren Marr",
-            "state": "Standing behind the counter, hands near the ruler and stub, not looking at Vell's face."
+            "state": "Standing behind the counter, hands flat on the ledger, not looking at Vell's face."
           },
           {
             "name": "Quill",
-            "state": "Half a step behind Vell, pencil stub forgotten in her fingers."
+            "state": "Half a step behind Vell, pencil stub in her fingers."
           },
           {
             "name": "second clerk",
-            "state": "At the far desk, pen set down, watching Marr's hands."
+            "state": "At the far desk, pen set down, watching Marr."
           }
         ],
         "objects": [
@@ -337,10 +294,13 @@
           "the stove"
         ],
         "threads": [
-          "Who laid the voiding stroke and why",
-          "Whether the ruler's absence matches the night Quill came in",
-          "Marr's admission of one finished column"
+          "Who laid the voiding stroke on the facing leaf and why",
+          "Whether the ruler's absence matches the night Quill came in"
         ]
+      },
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short exchange at the counter"
       },
       "sceneEnded": false
     },
@@ -349,15 +309,15 @@
       "npcsPresent": [
         {
           "name": "Dren Marr",
-          "state": "Standing behind the counter, hands near the ruler and stub, not looking at Vell's face."
+          "state": "Standing behind the counter, hands flat on the ledger, not looking at Vell's face."
         },
         {
           "name": "Quill",
-          "state": "Half a step behind Vell, pencil stub forgotten in her fingers."
+          "state": "Half a step behind Vell, pencil stub in her fingers."
         },
         {
           "name": "second clerk",
-          "state": "At the far desk, pen set down, watching Marr's hands."
+          "state": "At the far desk, pen set down, watching Marr."
         }
       ],
       "objects": [
@@ -368,12 +328,11 @@
         "the stove"
       ],
       "threads": [
-        "Who laid the voiding stroke and why",
-        "Whether the ruler's absence matches the night Quill came in",
-        "Marr's admission of one finished column"
+        "Who laid the voiding stroke on the facing leaf and why",
+        "Whether the ruler's absence matches the night Quill came in"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "the-registry-counter",
       "name": "The registry counter",
@@ -401,14 +360,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "A night passed barred and watched with no new cut. The cutter did not come while Vell and Quill were in the room; the next leaf is still intact.",
         "Vell separated her own rubbing from the smear on the facing leaf and found a second, broader drag beneath it that was not hers, laid down fresh before she touched the page.",
         "Quill admits one visit to the room the night before she found the first upward cut, and swears she never touched the page; her eyes went to the straight drag when Vell said 'before'.",
         "The straight drag is a registry copyist's voiding stroke, a ruler's-edge pass with a lead stub that closes a finished leaf. Quill saw one the night she came in; whoever laid it was sealing the cut, not hiding it.",
         "Vell asked Dren Marr to show his ruler and stub at the registry; they were ordinary tools and told her nothing, and asking in the open has put Marr on guard.",
         "Marr named the voiding stroke as a registry closing mark and hesitated, neither denying nor admitting the drag on the facing leaf.",
         "The second clerk says Marr's ruler was out for an hour two days ago; the stub never leaves the counter.",
-        "Marr admitted to finishing one column in Vell's margin; his hands went to the ruler. The second clerk witnessed it."
+        "Marr admitted to finishing one column in Vell's margin; his hands went to the ruler. The second clerk witnessed it.",
+        "Marr admitted he finished the column on her last unfinished page to see if he could end what she could not; he still does not say who laid the voiding stroke."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -496,17 +455,18 @@
         "[d2] Showed Vell his ruler and pencil stub without objection when she asked in front of the room; turned careful and offered a registry form instead of asking which leaf she meant.",
         "[d2] Named the voiding stroke as a closing mark under pressure, hesitated over 'finished', and refused to explain the stroke on Vell's leaf.",
         "[d2] Listened without appearing to, his hand shifted toward his stub on the counter when the clerk spoke of the ruler.",
-        "[d2] Admitted under direct confrontation to finishing one column in Vell's margin; his hands went to the ruler and stub; he would not look at her face."
+        "[d2] Admitted under direct confrontation to finishing one column in Vell's margin; his hands went to the ruler and stub; he would not look at her face.",
+        "[d2] Admitted finishing the column on the last unfinished page in Vell's slant; says it was meant to help and did not."
       ],
       "knownFacts": [
-        "Knows where Vell stops mid-reckoning",
-        "Once finished a column in Vell's margin in a slant like hers",
         "Watched Vell's notebook closely when she mentioned a closed leaf",
         "Recognises a voiding stroke as a registry closing mark taught to every copyist",
         "Hesitated over the word 'finished' when describing the stroke",
         "Hand moved toward the stub when the ruler was mentioned",
         "Admitted finishing one column in Vell's margin in her slant.",
-        "Hands moved toward the ruler and stub when confronted."
+        "Hands moved toward the ruler and stub when confronted.",
+        "Finished Vell's unfinished page to see whether he could end what she could not",
+        "Has read her slant closely enough to copy it"
       ],
       "skillsObserved": [
         "registry copying",
@@ -525,7 +485,7 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 5,
+      "met": 6,
       "statusNote": "Guarded and on alert; refused to explain the stroke on Vell's leaf."
     },
     "second-clerk": {
@@ -1780,7 +1740,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 26,
+    "turnsSinceOffer": 27,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2590,7 +2550,8 @@
           "[d2] Marr put his ruler and pencil stub on the counter without protest when Vell asked, but offered her a registry form without asking which leaf she meant; the tools are ordinary registry stock and prove nothing alone.",
           "[d2] Named the straight drag as a registry voiding stroke taught to every copyist, hesitated over 'finished', and refused to say who laid it on Vell's leaf.",
           "[d2] The second clerk says Marr's ruler was out of its drawer for an hour two days ago, and his stub stays on the counter.",
-          "[d2] Dren Marr admitted to finishing one column in Vell's margin in her slant and traced it first; he would not say who laid the voiding stroke."
+          "[d2] Dren Marr admitted to finishing one column in Vell's margin in her slant and traced it first; he would not say who laid the voiding stroke.",
+          "[d2] Admitted he finished the column on Vell's last unfinished page to see whether he could end what she could not; says it did not help."
         ],
         "links": [
           "the-missing-page",
@@ -3180,22 +3141,22 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.66973940143502,
-    "patient": 7.820494172513048,
-    "craft": 0.572929976008282,
-    "generous": 1.547929976008282,
-    "cautious": 9.74335437918638,
-    "strategic": 5.098920739268926,
-    "social": 7.168533205463208,
-    "risky": 3.3488784063905745,
-    "carousing": 0.7379983458266509
+    "cerebral": 26.002995916399144,
+    "patient": 7.624981818200222,
+    "craft": 0.558606726608075,
+    "generous": 1.509231726608075,
+    "cautious": 10.49977051970672,
+    "strategic": 4.971447720787203,
+    "social": 7.989319875326628,
+    "risky": 3.2651564462308102,
+    "carousing": 0.7195483871809846
   },
   "aptitudes": [
     "scholar",
     "sage",
     "long_game"
   ],
-  "actionCount": 23,
+  "actionCount": 24,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3410,14 +3371,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797096694025,
-  "rev": 74,
+  "updatedAt": 1797096914026,
+  "rev": 75,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 26
+    "the_stark_reach": 27
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3561,10 +3522,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T17:31:34.018Z",
+      "lastAt": "2026-12-12T17:35:14.018Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 26
+      "beats": 27
     }
   ],
   "filmsUnlocked": {
@@ -3667,29 +3628,35 @@
       "text": "Dren Marr admitted, under direct confrontation, that he finished one column in Vell's margin in her slant.",
       "day": 2,
       "subjectId": "dren-marr"
+    },
+    {
+      "id": "dren-marr",
+      "text": "Dren Marr admitted he finished the column on Vell's last unfinished page in her slant, and that it was done deliberately to end what she could not.",
+      "day": 2,
+      "subjectId": "dren-marr"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 21,
-    "choices": 21,
-    "questUpdates": 20,
-    "scene": 20,
-    "factUpdates": 14,
-    "codexUpdates": 19,
+    "sceneSummary": 22,
+    "choices": 22,
+    "questUpdates": 21,
+    "scene": 21,
+    "factUpdates": 15,
+    "codexUpdates": 20,
     "placeUpdates": 13,
-    "sceneEnded": 20,
+    "sceneEnded": 21,
     "generateRequest": 1,
-    "characterDeltas": 17,
-    "npcUpdates": 19,
-    "timeOps": 16,
+    "characterDeltas": 18,
+    "npcUpdates": 20,
+    "timeOps": 17,
     "_engineClosedScene": 1,
     "ledgerEvents": 2,
     "gambitApt": 1
   },
-  "_opTurns": 21,
+  "_opTurns": 22,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3704,7 +3671,7 @@
       "the_plain_seeing": 4,
       "verity": 5,
       "established_fact": 1,
-      "weight_of_truth": 3,
+      "weight_of_truth": 4,
       "true_ground": 1,
       "held_truth": 3,
       "scholars_margin": 1,
@@ -3835,11 +3802,11 @@
     "craft": 1,
     "study": 11,
     "help": 2,
-    "careful": 13,
+    "careful": 14,
     "scout": 5,
     "investigate": 9,
     "analyze": 6,
-    "persuade": 9,
+    "persuade": 10,
     "plan": 1,
     "risky": 4,
     "discipline": 1,

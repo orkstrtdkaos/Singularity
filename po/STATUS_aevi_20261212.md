@@ -56,6 +56,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **Withdrawn, my error (Erik, 15:52: "Are you confusing the tier of the skill vs the level required to learn it?").** F92 and F95 were not findings. A craft's `tier` is what it is (power, dice, price); its `levelReq` is when it can be learned (CCODE-340). The learn gate reads `levelReq` for every character with domains, which is right. The "level 48 / level 9" numbers came from `unlockLevelFor`, the R12 tier-band curve, which still runs only on the legacy path for characters without domains (`effectiveLevelReq`). Tier V costs 3 by Erik's R1 ladder (1/2/2/3/3, 2026-08-31).
 - **The hourly test run checks the work in progress and keeps a list.** Its instructions are updated (see section 4).
 
+- **16:06: the family isn't playing until Erik says so.** Releases can go live without waiting on the family site.
+- **16:06: when every test and check passes, pushing to main is the last step, without waiting for Erik.** ⚠️ Auto mode blocked my first try (merging PR #6 by pushing a merge commit past its draft status, flagged as "undermining oversight"), so until that's settled, finished PRs wait for Erik's merge or an approval.
+- **16:08: a UI change gets looked at on screen before it's called done.** The hourly run's instructions now require it (headless Chrome on a sandboxed local copy, 1264 and 390 px).
+
 ### A. Waiting on Erik (decisions)
 
 - **The prices of the 107 crafts 2.30.0 unlocked.**
@@ -67,6 +71,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 ### B. Ready for CCode (no decision needed)
 
 **Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
+
+**F104: fold `gen-object-object`** (an "[Object Object]" place from August, in 4 of Erik's saves, canon and the ledger); details in the playtest log.
+
+**Open PRs:**
+- #6, CI pipe fix: green, mergeable.
+- #5, globe: its red is #6's bug.
+- #7, Company panel redo: looked at, 1264 and 390 px; its ledger red is #6's bug.
+- #4, the hourly run's fixes.
 
 **Low, a cleanup note:** `unlockLevelFor` and `rules.leveling.tierUnlockBands` (R12) now govern only characters with no domains. Either retire them or say in the code that they are legacy-only, so nobody else reads them as the learn level, as I did.
 

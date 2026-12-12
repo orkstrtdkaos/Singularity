@@ -73,6 +73,17 @@ Turns 5 and 6 (10:12 to 10:16):
   of, not to who's here.
 - **F27 (P3).** Turn 10 wasn't tuned, yet the roll line says **"conserve (2 energy)"**, and energy fell 6. The tune
   setting from turn 6 seems to carry over silently, and the stated cost doesn't match what was taken.
+| 11 | Offered choice, tuned raw + Conserve: is the guide-line the same grey as the smear? | none | 48 vs 78, success | 14 → **5** | 80 → 85 | Same soft lead, "one stub". The smear's streaks run one way, "as if a palm were dragged across" the cut page's impression to spoil it. | ~30 s |
+| — | Energy detail (tap) | — | — | — | — | Lists what rest restores; nothing on what a turn cost. | instant |
+| — | Sleep (+40, 8 h) | — | — | 5 → 45 | — | Closed the scene and opened Day 2 at dawn with a good overnight beat: bar set, Quill asleep on the stool *with a pencil loose in her fingers*, no new cut. No dialog. | ~25 s |
+
+- **F27, again.** Turn 11 was set to **Conserve, raw** on the Commit button and still took **9 energy** (turn 6, the same
+  setting, took 5).
+- **F28 (P2), continuity.** The first scene said the grey on Vell's palm was *"Quill's graphite... from your failed pass
+  over the facing leaf"*: Vell made the smear herself, with Quill's pencil, in session 3's rubbing. Turn 11 reads the
+  same smear as a deliberate palm-drag by the cutter. The GM has lost who made it. Fix: carry "who did what to which
+  object" in the scene's established facts.
+- **F26, wider.** The three suspects also appear under **Company → Allies**, with a ＋ to recruit them.
 
 ---
 

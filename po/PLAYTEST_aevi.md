@@ -63,6 +63,16 @@ Turns 5 and 6 (10:12 to 10:16):
 
 - **F25 (P2).** Turn 8 was tuned to **Verity**, and the telling says *"The Plain Seeing runs under her words."* The
   craft the player chose isn't the one the narration used. Check what the tune panel sends to the GM prompt.
+| 9 | Offered choice, no roll: ask Quill who read the notebooks closely | none | — | 20 → 20 | — | Three names: Hollin Varrow (tallyman), the widow Aske, Dren Marr (registry clerk, once finished a column in her margin "in a slant very like yours"). | ~30 s |
+| 10 | Offered choice, not tuned: Plain Seeing on Marr's column | Plain Seeing | **1 vs 77, plain success**, "conserve (2 energy)" | 20 → 14 | 75 → 80 | His downstrokes don't tire; her sevens' hook is made in two touches; a half-erased pencil guide-line in the gutter. Next choice asks if it's the same grey as Quill's smear. | ~30 s |
+
+- **F18, again.** A natural **1 read as a plain success**, while turn 6's 7 was a crit success. Crit thresholds look
+  inconsistent between rolls; trace turns 1, 5, 6 and 10 together.
+- **F26 (P2).** **"Who's here" lists Hollin, Aske and Marr in Vell's room** the moment Quill names them, each with "Ask
+  them to travel with you". They're only mentioned, not present. Fix: a name in dialogue goes to the people Vell knows
+  of, not to who's here.
+- **F27 (P3).** Turn 10 wasn't tuned, yet the roll line says **"conserve (2 energy)"**, and energy fell 6. The tune
+  setting from turn 6 seems to carry over silently, and the stated cost doesn't match what was taken.
 
 ---
 

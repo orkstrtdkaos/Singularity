@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 529,
+  "xp": 537,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -70,7 +70,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.43168100056452474,
+    "falsehood_truth": 0.4200969505362985,
     "emotional_logical": -0.029130482844624397,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
@@ -82,7 +82,7 @@
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 130,
+  "energy": 127,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -168,11 +168,164 @@
   ],
   "currentLocationId": "the_unblinking_stone",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "the_unblinking_stone",
+    "turns": [
+      {
+        "player": "Take the Direct Path and read the real route to the Heights, not the posted one",
+        "summary": "Vell read the true route past the posted road, found a dry drainage cut that shortens the way, and came to the crest above Harmonic Heights.",
+        "narration": "You stop reading the sign and start reading the ground. The board at the gate gives the Heights road as the Plainyard keeper's chalk has always drawn it, the long way round by the switchbacks. Direct Path shows you something else: a drainage cut running straight across the shoulder of the slope, dry now, with a line of old setting-stones along its lip. It is the route that actually exists, and it is steeper and rougher than the posted one. It is also about a third shorter.\n\nQuill falls in beside you, already talking. \"That's not on any board. Oh, that's a culvert line, someone cut that to shed the melt.\" She trails off when you step onto it. The footing holds all the way up, because you chose each stone against what is really under it. At the crest a lone waymark post stands with its lettering scoured off. The Heights terraces show pale beyond it, close enough to count the stilts of Greywater.\n\nThe cut ends in a scatter of loose scree you could not have seen from the yard. You are through it before it can shift, with half a morning's walk saved. The lower terrace lies ahead, and somewhere on it a lawspeaker waits with a seal."
+      }
+    ],
+    "lastTurn": {
+      "narration": "You stop reading the sign and start reading the ground. The board at the gate gives the Heights road as the Plainyard keeper's chalk has always drawn it, the long way round by the switchbacks. Direct Path shows you something else: a drainage cut running straight across the shoulder of the slope, dry now, with a line of old setting-stones along its lip. It is the route that actually exists, and it is steeper and rougher than the posted one. It is also about a third shorter.\n\nQuill falls in beside you, already talking. \"That's not on any board. Oh, that's a culvert line, someone cut that to shed the melt.\" She trails off when you step onto it. The footing holds all the way up, because you chose each stone against what is really under it. At the crest a lone waymark post stands with its lettering scoured off. The Heights terraces show pale beyond it, close enough to count the stilts of Greywater.\n\nThe cut ends in a scatter of loose scree you could not have seen from the yard. You are through it before it can shift, with half a morning's walk saved. The lower terrace lies ahead, and somewhere on it a lawspeaker waits with a seal.",
+      "sceneSummary": "Vell read the true route past the posted road, found a dry drainage cut that shortens the way, and came to the crest above Harmonic Heights.",
+      "choices": [
+        {
+          "label": "Go down to the lower terrace and ask openly for the lawspeaker",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Read the terrace from up here first and see who is watching the approach",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "study",
+            "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Walk down together and let Quill talk through what a standing seal would need",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "help"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "journey-gen-harmonic-heights-165",
+          "note": "Vell read the real route and cut across the drainage line; the Heights terraces are in sight and the walk is shorter than posted."
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors on a dry drainage cut on the slope above Harmonic Heights, early-rains morning, mud underfoot and the first green on the verges. The lower terrace and the stilts of Greywater are visible below.",
+        "npcsPresent": [
+          {
+            "name": "Quill",
+            "state": "walking beside Vell, talking half to herself about the culvert line"
+          }
+        ],
+        "objects": [
+          "a scoured waymark post at the crest",
+          "the dry drainage cut with its setting-stones",
+          "scree where the cut ends"
+        ],
+        "threads": [
+          "the lawspeaker's seal on the lower terrace is waiting to be read",
+          "the two notebooks and the unaccounted sleeps"
+        ]
+      },
+      "timeOps": {
+        "hoursPassed": 2,
+        "why": "the shortened walk up the drainage cut to the crest above the Heights"
+      },
+      "moveTo": {
+        "location": "gen-harmonic-heights",
+        "why": "the drainage cut brought Vell up to the Heights, and the lower terrace lies just below"
+      },
+      "codexUpdates": [
+        {
+          "topic": "harmonic-heights",
+          "label": "Harmonic Heights",
+          "kind": "place",
+          "fact": "A dry drainage cut on the slope above the Heights shortens the approach by about a third; it is not on the Plainyard keeper's board, which shows the longer switchback road.",
+          "links": [
+            "the-unblinking-stone",
+            "quest-the-lawspeakers-seal"
+          ]
+        }
+      ],
+      "sceneEnded": false,
+      "imagePrompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Vell read the true route past the posted road, found a dry drainage cut that shortens the way, and came to the crest above Harmonic Heights, at The Unblinking Stone",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Vell%20read%20the%20true%20route%20past%20the%20posted%20road%2C%20found%20a%20dry%20drainage%20cut%20that%20shortens%20the%20way%2C%20and%20came%20to%20the%20crest%20above%20Harmonic%20Heights%2C%20at%20The%20Unblinking%20Stone%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=40927&nologo=true"
+    },
+    "sceneState": {
+      "setting": "Outdoors on a dry drainage cut on the slope above Harmonic Heights, early-rains morning, mud underfoot and the first green on the verges. The lower terrace and the stilts of Greywater are visible below.",
+      "npcsPresent": [
+        {
+          "name": "Quill",
+          "state": "walking beside Vell, talking half to herself about the culvert line"
+        }
+      ],
+      "objects": [
+        "a scoured waymark post at the crest",
+        "the dry drainage cut with its setting-stones",
+        "scree where the cut ends"
+      ],
+      "threads": [
+        "the lawspeaker's seal on the lower terrace is waiting to be read",
+        "the two notebooks and the unaccounted sleeps"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "vell-s-copyist-s-room",
+      "name": "Vell's copyist's room",
+      "day": 3
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 11,
+    "hour": 13,
     "realAnchor": null,
     "part": 0.25
   },
@@ -400,7 +553,8 @@
       "progress": [
         "Reached The Unblinking Stone — day 1 of the road.",
         "Stopped at The Unblinking Stone — the road held something.",
-        "Vell wrote her truthful line, passed the keeper's nod, and stepped through the Plainyard waygate; the road to Harmonic Heights is open again."
+        "Vell wrote her truthful line, passed the keeper's nod, and stepped through the Plainyard waygate; the road to Harmonic Heights is open again.",
+        "Vell read the real route and cut across the drainage line; the Heights terraces are in sight and the walk is shorter than posted."
       ],
       "giver": null,
       "startedAt": "2026-12-12T20:09:53.332Z",
@@ -1988,7 +2142,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 63,
+    "turnsSinceOffer": 64,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2958,6 +3112,24 @@
         "createdDay": 3,
         "entityId": "the-unblinking-stone-gate-yard",
         "updatedDay": 3
+      },
+      "harmonic-heights-terrace": {
+        "id": "harmonic-heights-terrace",
+        "label": "Harmonic Heights — Lower Terrace",
+        "kind": "place",
+        "facts": [
+          "[d3] A dry drainage cut on the slope above the Heights shortens the approach by about a third; it is not on the Plainyard keeper's board, which shows the longer switchback road."
+        ],
+        "links": [
+          "the-unblinking-stone",
+          "quest-the-lawspeakers-seal"
+        ],
+        "aliases": [
+          "Harmonic Heights"
+        ],
+        "createdDay": 3,
+        "entityId": "harmonic-heights-terrace",
+        "updatedDay": 3
       }
     },
     "deferredMysteries": []
@@ -3545,16 +3717,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 32.301665477506546,
-    "patient": 3.3066720958278104,
-    "craft": 0.24224703998738534,
-    "generous": 1.2131046067998603,
-    "cautious": 18.4105776564094,
-    "strategic": 10.810803802336904,
-    "social": 14.713111298684128,
-    "risky": 4.004149818045849,
-    "carousing": 0.3120414750117885,
-    "ruthless": 1.4835719720870872
+    "cerebral": 31.494123840568882,
+    "patient": 3.224005293432115,
+    "craft": 0.2361908639877007,
+    "generous": 1.1827769916298638,
+    "cautious": 18.950313214999166,
+    "strategic": 11.540533707278481,
+    "social": 14.345283516217025,
+    "risky": 3.9040460725947024,
+    "carousing": 0.3042404381364938,
+    "ruthless": 1.44648267278491
   },
   "aptitudes": [
     "strategist",
@@ -3564,7 +3736,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 57,
+  "actionCount": 58,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3620,6 +3792,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 97,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Vell read the true route past the posted road, found a dry drainage cut that shortens the way, a",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Vell%20read%20the%20true%20route%20past%20the%20posted%20road%2C%20found%20a%20dry%20drainage%20cut%20that%20shortens%20the%20way%2C%20and%20came%20to%20the%20crest%20above%20Harmonic%20Heights%2C%20at%20The%20Unblinking%20Stone%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=40927&nologo=true",
+      "caption": "Vell read the true route past the posted road, found a dry drainage cut that shortens the ",
+      "worldDay": 165,
+      "at": "2026-12-12T20:17:20.372Z"
+    },
     {
       "kind": "location",
       "prompt": "The Unblinking Stone",
@@ -3798,14 +3978,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106594238,
-  "rev": 143,
+  "updatedAt": 1797106640372,
+  "rev": 145,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 63
+    "the_stark_reach": 64
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4099,10 +4279,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T20:16:34.102Z",
+      "lastAt": "2026-12-12T20:17:20.303Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 63
+      "beats": 64
     }
   ],
   "filmsUnlocked": {
@@ -4396,24 +4576,24 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 55,
-    "choices": 54,
-    "questUpdates": 51,
-    "scene": 54,
+    "sceneSummary": 56,
+    "choices": 55,
+    "questUpdates": 52,
+    "scene": 55,
     "factUpdates": 36,
-    "codexUpdates": 46,
+    "codexUpdates": 47,
     "placeUpdates": 27,
-    "sceneEnded": 53,
+    "sceneEnded": 54,
     "generateRequest": 1,
-    "characterDeltas": 43,
+    "characterDeltas": 44,
     "npcUpdates": 47,
-    "timeOps": 47,
+    "timeOps": 48,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
-    "moveTo": 4
+    "moveTo": 5
   },
-  "_opTurns": 55,
+  "_opTurns": 56,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -4434,7 +4614,7 @@
       "scholars_margin": 6,
       "unbearable_word": 1,
       "standing_word": 6,
-      "direct_path": 1
+      "direct_path": 2
     },
     "coActivations": {
       "true_ground+verity": 0,
@@ -4686,8 +4866,8 @@
     "craft": 1,
     "study": 27,
     "help": 2,
-    "careful": 35,
-    "scout": 8,
+    "careful": 36,
+    "scout": 9,
     "investigate": 22,
     "analyze": 10,
     "persuade": 24,
@@ -4695,7 +4875,7 @@
     "risky": 8,
     "discipline": 2,
     "gamble": 1,
-    "travel": 9,
+    "travel": 10,
     "prepare": 2,
     "rapport": 1,
     "give": 1,
@@ -4792,7 +4972,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 17,
+  "_sincePair": 18,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -4812,7 +4992,7 @@
   "_opLedger": {
     "moveTo": {
       "applied": 1,
-      "rejected": 2,
+      "rejected": 3,
       "lastWhy": "journey-planned"
     }
   },
@@ -4924,7 +5104,7 @@
     "the_unblinking_stone": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Unblinking%20Stone%3A%20Buildings%20of%20unadorned%20grey%20stone%20%E2%80%94%20no%20carving%2C%20no%20paint%2C%20no%20hangings%2C%20no%20furnishings%20beyond%20the%20plain%20necessary.%20Square%20openings%2C%20flat%20lintels%2C%20straight%20streets.%20Hard%20daylight%2C%20nothing%20softened.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=16019&nologo=true"
   },
   "_placeSlip": {
-    "id": "gen-harmonic-heights",
-    "name": "Harmonic Heights"
+    "id": "harmonic_heights_terrace",
+    "name": "Harmonic Heights — Lower Terrace"
   }
 }

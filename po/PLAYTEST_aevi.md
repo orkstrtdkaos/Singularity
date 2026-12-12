@@ -35,6 +35,11 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 
 | 11 | Typed: ask Marrow if the crack let the stay outlast its ending; pocket the seal; note to the cantor; set the room for the hearing | none | **7 vs 49, plain success** | 93 → 90 | Marrow looks at the crack, not at him, and croaks once. The note goes by the cooper's boy. The table is laid for the farmers. | ~25 s |
 
+| 12 | Typed: hear both families once each, then Found Fault on the papers and the story ("a fence does not walk a yard in one night") | Found Fault | 28 vs 22, partial | 90 → 83 | The fault is in the paper: the amendment is in another hand, copied lighter from a smaller sheet. Anwen Pryce's son: his grandfather wrote it, and was never in the room when the yard was measured. | ~25 s |
+
+- **F45 (P3).** Klee's turn 12 telling slips from "you" to **"Halvard holds the boundary papers…"** for one sentence,
+  then back to "you". Haiku telling; a person check in the GM prompt or a post-pass would catch it.
+
 - **F38 (P3).** **"of the the"** in eight origin labels on Quick start: "The Rootkin — of the the quickwood", "The
   Ashwardens — of the the palelands", Stillhold, Cogitants, Churnfolk, Lattice-Cities, Unmakers ("of the the unmade")
   and more. The label template adds "the" to region names that already start with it.
@@ -184,6 +189,12 @@ Turns 5 and 6 (10:12 to 10:16):
 | 16 | Typed (v2.28.5): take Marr's form; lay the notebook open; Weight of Truth ("This is a voiding stroke... laid before I touched it"); Verity on his answer | Weight of Truth + Verity | 16 vs 58, success | 105 → 93 | 120 → 139 | Marr neither denies nor admits; a half-beat hesitation before "finished"; his stub rolls a finger toward his side. "He closed no page of yours." **Quill changes: The Fellow Traveler** (bond stage 2). | ~25 s |
 | 17 | Offered choice (v2.28.6): quietly ask the second clerk about Marr's stub and ruler | none | 19 vs 61, success | 93 → 88 | — | The stub never leaves the counter; **the ruler was out of its drawer for an hour before the bell two days ago**, and the clerk won't say who asked for it. | ~25 s |
 
+| 18 | Offered choice (no roll): ask Quill quietly whether the ruler's hour matches her night | none | — | 88 | — | Quill: "I was watching the notebook, and then I was watching you not watch me." Marr hasn't looked at the ruler, "which is its own kind of looking." | ~25 s |
+
+- **F46 (P2), continuity (Haiku).** In turn 18 Quill says *"I came in around the second bell. **The stub was on the
+  counter then.**"* "The night she came in" is her one night visit to **Vell's room**; the stub lives on **Marr's counter**
+  at the registry, where she wasn't. The telling has merged the two places. The scene facts hold both; the GM should be
+  told which place each fact belongs to (same root as F28).
 - **F43 (P3).** Quill's bond-stage card reads *"The guardedness gone — she share the real question now, think out loud in
   your presence, trust you..."*: the stage text was written for "they" and the pronoun swap left the verbs unconjugated.
 - **F44 (P2, corrected).** Erik: the stale-build banner **was on the play screen too**; I missed it. So the warning works. What remains: saves were held for 38 minutes (10:44 → 11:22) until reload, and the Characters row shows build wording (P16). **A deploy stopped Vell's saves going up for 38 minutes.** v2.28.6 went live while the tab ran

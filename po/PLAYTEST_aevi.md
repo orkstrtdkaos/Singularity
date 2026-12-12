@@ -10,9 +10,9 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Session 6 — in progress, started 2026-12-12 11:48 CST (17:48 UTC).** Scheduled run, review and regression only: Vell and Halvard were saved by live play at 11:42, so no turns and no save changes this run.
+**Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
-## Session 6 (in progress), regression from the repo and a local copy · v2.28.7 on main
+## Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 on main · regression and review from the repo and a local copy (1264, 768, 390 px)
 
 No turns: Vell and Halvard were saved by live play at 11:42, so this run took no turns, changed no saves and didn't open Erik's Chrome. I checked from code on origin, and from a copy of the site served inside my own workspace, where nothing can reach the family's saves (no key; the live site sits behind Cloudflare Access).
 
@@ -541,5 +541,6 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 
 ## Not yet touched (so I know what I haven't seen)
 
-Play the opening (the second door) · Quick start (the third) · the wheel in play · Codex · Play-style · Plan · a fight · a skill battle ·
-travel · a hold · a party · read-aloud · keyboard and screen reader.
+Play the opening (the second door) · the wheel in play · Codex · Play-style · Plan · a fight · a skill battle ·
+travel · a hold · a party · read-aloud · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
+and measured in Session 6) · the play screen at 390 px since 2.28.5.

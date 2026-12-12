@@ -16,6 +16,28 @@
   "next": [],
   "releases": [
     {
+      "version": "2.28.7",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The codex tidies itself",
+          "summary": "When you open the codex, entries that turn out to be the same thing written twice are now brought together, up to three each time you play, with a note saying which and a button to put each one back.",
+          "detail": "It was meant to do this since the summer. The question was asked and the answer was never read."
+        },
+        {
+          "kind": "fix",
+          "title": "Un-merge keeps what you've learned since",
+          "summary": "Putting an entry back no longer loses facts you picked up after the merge, and the game remembers: those two won't be merged again unless you do it yourself."
+        },
+        {
+          "kind": "fix",
+          "title": "No more asking whether two powers are the same",
+          "summary": "The codex used to suggest that the world's own councils, courts and crowns might be one thing because their names share a word. It knows they aren't now."
+        }
+      ]
+    },
+    {
       "version": "2.28.6",
       "date": "2026-12-12",
       "entries": [

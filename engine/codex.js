@@ -394,19 +394,34 @@ function recordUndo(character, p, s, relinked) {
   const cx = character?.codex;
   if (!cx) return;
   const log = cx.mergeUndo || (cx.mergeUndo = []);
+  // ⛑ The archive can run to 48 facts, so it is copied only when the merge could not be read back out of it: something in it
+  // is also in what is arriving, or the two together go over the cap and the oldest fall off the end.
+  const bare = f => String(f).slice(String(f).indexOf("]") + 2);
+  const arriving = new Set([...(p.facts || []), ...(s.facts || []), ...(s.archive || [])].map(bare));
+  const keepArchive = (p.archive || []).length && ((p.archive || []).some(f => arriving.has(bare(f))) || p.archive.length + arriving.size > CAPS.archivePerTopic);
   log.push({
     at: new Date().toISOString(),
     source: JSON.parse(JSON.stringify(s)),
     targetId: p.id,
-    targetBefore: { facts: [...(p.facts || [])], links: [...(p.links || [])], aliases: [...(p.aliases || [])], entityId: p.entityId ?? null },
-    relinked
+    targetBefore: { facts: [...(p.facts || [])], links: [...(p.links || [])], aliases: [...(p.aliases || [])], entityId: p.entityId ?? null,
+      summary: p.summary ?? null, summarisedAt: p.summarisedAt ?? null, createdDay: p.createdDay, updatedDay: p.updatedDay,
+      ...(keepArchive ? { archive: [...p.archive] } : {}) },
+    relinked,
+    // a topic that linked to BOTH keeps only one link after the merge; without this, undo gave back the wrong one alone
+    relinkedBoth: relinked.filter(id => (cx.topics[id]?.links || []).includes(p.id))
   });
   if (log.length > UNDO_CAP) cx.mergeUndo = log.slice(-UNDO_CAP);
 }
 
 /** SNG-153. Undo the most recent merge (or a specific one by index). Restores the absorbed topic
- *  verbatim, rewinds the target's absorbed fields, and puts the rewritten links back. Returns
- *  { restored, into } or null when there is nothing to undo. */
+ *  verbatim, takes what it brought back out of the target, and puts the rewritten links back. Returns
+ *  { restored, into } or null when there is nothing to undo.
+ *
+ *  ⛔ CCODE-743 — IT TAKES OUT WHAT THE MERGE BROUGHT, AND NOTHING ELSE. It used to set the target back to how it stood
+ *  before the merge, so everything learned since went with it: measured on the live saves, six characters held a receipt
+ *  whose undo would have wiped between one and eight facts. Undone in the same breath it is still content-exact.
+ *  ⛔ AND IT IS AN ANSWER. Putting an entry back says the two are not the same, so it is written down where "Not the same"
+ *  writes it. Otherwise the next automatic pass reads the same pair, gets the same "same", and merges them again. */
 export function undoLastMerge(character, index = -1) {
   ensureCodex(character);
   const log = character.codex.mergeUndo || [];
@@ -415,18 +430,63 @@ export function undoLastMerge(character, index = -1) {
   const rec = log[i];
   if (!rec) return null;
   const topics = character.codex.topics;
-  const p = topics[rec.targetId];
-  topics[rec.source.id] = JSON.parse(JSON.stringify(rec.source));
-  if (p) {
-    p.facts = [...rec.targetBefore.facts];
-    p.links = [...rec.targetBefore.links];
-    p.aliases = [...rec.targetBefore.aliases];
-    if (rec.targetBefore.entityId == null) delete p.entityId; else p.entityId = rec.targetBefore.entityId;
+  const p = topics[rec.targetId], before = rec.targetBefore, src = rec.source;
+  const bare = f => String(f).slice(String(f).indexOf("]") + 2);
+  const relearned = topics[src.id];   // the same entry can have been learned afresh since; what it holds stays
+  const restored = topics[src.id] = JSON.parse(JSON.stringify(src));
+  if (relearned) {
+    const known = new Set([...(src.facts || []), ...(src.archive || [])].map(bare));
+    restored.facts = [...(restored.facts || []), ...(relearned.facts || []).filter(f => !known.has(bare(f)))];
+    retireOverCap(restored);
   }
+  const had = new Set((before.facts || []).map(bare));
+  const brought = new Set([...(src.facts || []), ...(src.archive || [])].map(bare).filter(f => !had.has(f)));
+  const names = new Set([src.label, ...(src.aliases || [])].map(normName));
+  const links = new Set((src.links || []).filter(l => !(before.links || []).includes(l)));
+  if (p) {
+    const since = (p.facts || []).filter(f => !had.has(bare(f)) && !brought.has(bare(f)));
+    p.facts = [...before.facts, ...since];
+    if (p.archive) {
+      const old = before.archive || [], kept = new Set(old.map(bare));
+      p.archive = [...old, ...p.archive.filter(f => !kept.has(bare(f)) && !brought.has(bare(f)) && !had.has(bare(f)))].slice(-CAPS.archivePerTopic);
+      if (!p.archive.length) delete p.archive;
+    }
+    p.links = [...before.links, ...(p.links || []).filter(l => !before.links.includes(l) && !links.has(l) && l !== src.id)].slice(-CAPS.linksPerTopic);
+    const kept = new Set(before.aliases.map(normName));
+    p.aliases = [...before.aliases, ...(p.aliases || []).filter(a => !kept.has(normName(a)) && !names.has(normName(a)))].slice(-CAPS.aliasesPerTopic);
+    if (before.entityId != null) p.entityId = before.entityId;
+    else if (p.entityId === src.entityId) delete p.entityId;   // an anchor the merge brought goes back; one found since stays
+    retireOverCap(p);   // after the anchor, which sets the cap
+    if ("summary" in before) {   // receipts written before this kept neither the days nor the reading
+      const dayOf = f => Number((/^\[d(\d+)\]/.exec(f) || [])[1] || 0);
+      const updated = since.length ? Math.max(before.updatedDay ?? 0, ...since.map(dayOf)) : before.updatedDay;
+      for (const [k, v] of [["createdDay", before.createdDay], ["updatedDay", updated]]) { if (v === undefined) delete p[k]; else p[k] = v; }
+    }
+    // a reading written since the merge speaks for both of them: the old one comes back, and is due again if there is more to read
+    if ("summary" in before) {
+      const same = (p.summary ?? null) === before.summary && !since.length;
+      if (before.summary == null) delete p.summary; else p.summary = before.summary;
+      if (same && before.summarisedAt != null) p.summarisedAt = before.summarisedAt;
+      else if (before.summary == null) delete p.summarisedAt;
+      else p.summarisedAt = 0;
+    } else if (p.summary) p.summarisedAt = 0;
+  }
+  const both = new Set(rec.relinkedBoth || []);
   for (const id of rec.relinked || []) {
     const t = topics[id];
-    if (t) t.links = (t.links || []).map(l => (l === rec.targetId ? rec.source.id : l));
+    if (t) t.links = (t.links || []).flatMap(l => (l !== rec.targetId ? [l] : both.has(id) ? [l, src.id] : [src.id]));
   }
+  // ⛑ A LATER RECEIPT REMEMBERS THE TARGET AS IT STOOD WITH THIS MERGE IN IT, so undoing that one next would bring these facts
+  // back a second time. Silas and Loki both hold two receipts on one entry.
+  for (let k = i + 1; k < log.length; k++) {
+    for (const o of [log[k].targetId === rec.targetId ? log[k].targetBefore : null, log[k].source?.id === rec.targetId ? log[k].source : null]) {
+      if (!o) continue;
+      o.facts = (o.facts || []).filter(f => !brought.has(bare(f)));
+      o.links = (o.links || []).filter(l => !links.has(l));
+      o.aliases = (o.aliases || []).filter(a => !names.has(normName(a)) || (before.aliases || []).some(x => normName(x) === normName(a)));
+    }
+  }
+  markNotSame(character, src.id, rec.targetId);
   character.codex.mergeUndo = log.filter((_, k) => k !== i);
   return { restored: rec.source.label, into: p?.label || rec.targetId };
 }
@@ -482,6 +542,9 @@ export function compatibleKinds(a, b) {
 export function structuralNo(codex, a, b) {
   if (!a || !b || a.id === b.id) return "same topic";
   if (a.entityId && b.entityId && a.entityId !== b.entityId) return `different anchored entities (${a.entityId} ≠ ${b.entityId})`;
+  // ⛔ CCODE-743: the world's own powers are authored one entry each, so two of them are never one. They share words like
+  // "Court" and "Crown", and 42 of the 87 pairs waiting across the live saves were these — all 23 of Vell's.
+  if (a.reference && b.reference) return "both are the world's own entries";
   if (isNotSame(codex, a.id, b.id)) return "you already said these are not the same";
   if (!compatibleKinds(a, b)) return `different kinds (${a.kind} ≠ ${b.kind})`;
   return null;
@@ -706,20 +769,28 @@ Reply with ONLY a JSON array, one entry per pair, in order:
 [{"n":1,"verdict":"same|different|unsure","why":"under 12 words"}]`;
 }
 
-/** SNG-153. Apply adjudicated verdicts. Returns { merged:[{into,absorbed}], rejected:n, unsure:[pairs] }.
- *  Every merge here is structurally re-gated first — a model verdict never bypasses gate 1. */
-export function applyMergeVerdicts(character, pairs, verdicts) {
+/** ✅ ERIK 2026-12-12 ("yes i want you to fix the codex"): THREE AT A TIME, because three is how many un-merge buttons the
+ *  codex shows. The first pass on a full codex can find twenty; merged in one go, most of them would have no way back. */
+export const AUTO_MERGES_PER_PASS = 3;
+
+/** SNG-153. Apply adjudicated verdicts. Returns { merged:[{into,absorbed}], rejected:n, unsure:[pairs], held:n }.
+ *  Every merge here is structurally re-gated first — a model verdict never bypasses gate 1.
+ *  ⛑ `held` counts pairs judged the same and left for another pass: over the cap, or touching an entry this pass has
+ *  already merged. One merge per entry per pass keeps the three un-merges independent of each other. */
+export function applyMergeVerdicts(character, pairs, verdicts, { cap = AUTO_MERGES_PER_PASS } = {}) {
   ensureCodex(character);
   const topics = character.codex.topics;
-  const merged = [], unsure = [];
-  let rejected = 0;
+  const merged = [], unsure = [], touched = new Set();
+  let rejected = 0, held = 0;
   for (let i = 0; i < pairs.length; i++) {
     const pair = pairs[i];
     const v = (verdicts || []).find(x => Number(x?.n) === i + 1)?.verdict;
     const a = topics[pair.aId], b = topics[pair.bId];
-    if (!a || !b) continue;
+    if (!a || !b) { if (v === "same" && touched.size) held++; continue; }
     if (structuralNo(character.codex, a, b)) { rejected++; continue; } // re-gate: the model never overrides structure
+    if (v === "same" && (merged.length >= cap || touched.has(a.id) || touched.has(b.id))) { held++; continue; }
     if (v === "same") {
+      touched.add(a.id); touched.add(b.id);
       const kindRank = { person: 3, place: 3, faction: 2, event: 2, mystery: 1, lore: 0 };
       const priOf = x => (x.entityId ? 1000 : 0) + (kindRank[x.kind] ?? 0) * 100 + Math.min(99, (x.facts || []).length);
       const [p, s] = priOf(a) >= priOf(b) ? [a, b] : [b, a];
@@ -731,7 +802,7 @@ export function applyMergeVerdicts(character, pairs, verdicts) {
       unsure.push(pair);
     }
   }
-  return { merged, rejected, unsure };
+  return { merged, rejected, unsure, held };
 }
 
 /** SNG-153. The player gets a RECEIPT, not a queue — generalising the reconcile note that already

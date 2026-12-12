@@ -35,7 +35,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-4-6"
 };
 
-const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "gm-retell": 4000, "codex-adjudicate": 900, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "gm-retell": 4000, "codex-adjudicate": 1600, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small
@@ -153,10 +153,18 @@ export async function callClaude(messages, opts = {}) {
 /** Call expecting a JSON object back. Strips code fences; throws on unparseable.
  *  Callers must wrap in try/catch with a graceful fallback (project law: a hiccup
  *  never blocks play). */
-export function parseLooseJSON(raw) {
+export function parseLooseJSON(raw, { list = false } = {}) {
   const cleaned = String(raw).trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
   const start = cleaned.indexOf("{");
   const end = cleaned.lastIndexOf("}");
+  // ⛔ `list`: A PROMPT THAT ASKS FOR AN ARRAY HAS TO SAY SO HERE (CCODE-743). Reading from the first { to the last } cuts
+  // the brackets off: one entry comes back as a bare object and two or more are not JSON at all. Opt-in, because everywhere
+  // else an array around the object is the model's slip and the object inside it is what was asked for.
+  if (list) {
+    const a = cleaned.indexOf("["), z = cleaned.lastIndexOf("]");
+    // a list with no closing bracket was cut off: it throws here, or its first entry would pass for the whole answer
+    if (a !== -1 && (start === -1 || a < start)) return JSON.parse(cleaned.slice(a, z > a ? z + 1 : undefined));
+  }
   if (start === -1 || end === -1) throw new Error("NO_JSON_FOUND");
   return JSON.parse(cleaned.slice(start, end + 1));
 }
@@ -178,7 +186,8 @@ export async function callClaudeJSON(messages, opts = {}) {
   let meta = null;
   const hear = m => { meta = m; if (typeof opts.onMeta === "function") opts.onMeta(m); };   // a caller that listens still hears every call
   const raw = await callClaude(messages, { ...opts, onMeta: hear });
-  try { return parseLooseJSON(raw); }
+  const read = text => parseLooseJSON(text, { list: !!opts.list });
+  try { return read(raw); }
   catch (err) {
     // ⛔ CUT OFF IS NOT MALFORMED. A reply that stopped at its allowance has no closing brace to find, so it failed
     // here as "NO_JSON_FOUND" and every caller threw the whole answer away ("The weave slipped", twice in a row,
@@ -190,7 +199,7 @@ export async function callClaudeJSON(messages, opts = {}) {
     console.warn(`[callClaudeJSON] task=${opts.task || "_default"} was cut off — asking once more with ${room} tokens`);
     meta = null;
     const raw2 = await callClaude(messages, { ...opts, maxTokens: room, onMeta: hear });
-    try { return parseLooseJSON(raw2); }
+    try { return read(raw2); }
     catch (err2) { throw (meta?.stop_reason === "max_tokens" ? new Error("REPLY_CUT_OFF") : err2); }
   }
 }

@@ -19,7 +19,7 @@ import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affi
 import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
-import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, parseLooseJSON, setCallObserver, MODELS } from "./engine/claude.js";
+import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
 import { armDevCapture, recordCall, annotateLatest, devCaptures, clearCaptures, recordCombatRound, combatRounds } from "./engine/devcapture.js"; // SNG-186 §2f: see the machine
 import { unearnedDepth, generate, ensureGenerated, commitPlace, bornDeps, mintWorld, pickExamples as pickExamplesFor, generatedRecords, recordAttention, livingWorldForGM, isSurfaceable, findGenerated, nominationsFor, effectiveWeight, NOMINATE_AT, buildBraidPrompt, validateBraidAuthored } from "./engine/generate.js";
 import { checkBorn, describeBorn, contractedTypes } from "./engine/borncontract.js";
@@ -209,7 +209,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.28.6";
+const APP_VERSION = "2.28.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -26002,31 +26002,33 @@ async function maybeSummariseTopics() {
   } finally { _summarising = false; }
 }
 
-let _adjudicatedKey = null, _adjudicating = false;
+// ⛔ ONE PASS PER CHARACTER PER SESSION (CCODE-743). It was once per SHAPE, which was harmless while no answer could be read:
+// a merge changes the shape, and the redraw after it would have asked again and merged again until nothing was left.
+const _adjudicatedFor = new Set(); let _adjudicating = false;
 async function maybeAdjudicateMerges(query = "") {
-  if (_adjudicating || !getApiKey()) return;
-  const pairs = suggestMerges(character, { max: 24 });
+  const who = character;
+  if (_adjudicating || !who || _adjudicatedFor.has(who.id) || !getApiKey()) return;
+  const pairs = suggestMerges(who, { max: 24 });
   if (!pairs.length) return;
-  const key = pairs.map(p => `${p.aId}::${p.bId}`).sort().join("|");
-  if (key === _adjudicatedKey) return;                 // same shape already judged this session
-  _adjudicatedKey = key; _adjudicating = true;
+  _adjudicatedFor.add(who.id); _adjudicating = true;
   try {
-    // ⛔ THIS ANSWER HAS NEVER BEEN READ (found CCODE-742, left as it was). The prompt asks for a JSON ARRAY and `parseLooseJSON`
-    // reads from the first { to the last }, so one pair comes back as an object with no list in it and two or more throw.
-    // Reading it would START merging entries in live saves (up to 23 pairs in one go on the fullest; undo keeps 10), so it is
-    // a decision and not a repair. Until then a second ask for it would only be paid for twice.
-    const raw = await callClaude([{ role: "user", content: buildMergeAdjudicationPrompt(character, pairs) }],
-      { task: "codex-adjudicate", maxTokens: 900 });
-    const verdicts = parseLooseJSON(raw);
+    // ⛔ THIS ANSWER WENT UNREAD FROM SNG-153 TO CCODE-743: the prompt asks for a JSON ARRAY, and the parser kept only what lay
+    // between the first { and the last }. `list` is what reads it.
+    const verdicts = await callClaudeJSON([{ role: "user", content: buildMergeAdjudicationPrompt(who, pairs) }],
+      { task: "codex-adjudicate", list: true });
+    if (character !== who) return;   // somebody else is being played now; these verdicts are not about them
     const list = Array.isArray(verdicts) ? verdicts : (verdicts?.verdicts || []);
     if (!list.length) return;
     const r = applyMergeVerdicts(character, pairs, list);
     if (r.merged.length || r.rejected) {
-      saveCharacter(character);
       const digest = mergeDigest(r.merged);
       if (digest) character._codexDigest = `${digest}${r.rejected ? ` ${r.rejected} looked alike but aren't the same thing — I won't ask again.` : ""}`;
       else if (r.rejected) character._codexDigest = `${r.rejected} codex entries looked alike but aren't the same thing — I won't ask again.`;
-      renderCodexScreen(query);
+      saveCharacter(character);   // after the receipt is written, so it is still there if they come back to it tomorrow
+      // ⛑ Only the list they are still looking at is redrawn. The answer takes seconds, and by then they may be reading an
+      // entry, typing a search, or back in the story; the receipt waits at the top of the codex for next time.
+      const box = document.getElementById("codex-search");
+      if (box && !document.getElementById("codex-close-topic") && document.activeElement !== box && box.value === query) renderCodexScreen(query);
     }
   } catch (err) {
     console.warn("[codex] adjudication skipped (the player queue still works):", err?.message);
@@ -26287,7 +26289,7 @@ You can undo this — the Codex keeps a receipt.`)) return;
   for (const b of app.querySelectorAll("[data-codexundo]")) b.onclick = () => {
     const r = undoLastMerge(character, Number(b.dataset.codexundo));
     if (!r) return;
-    character._codexDigest = `Put back — "${r.restored}" is its own entry again, out of "${r.into}".`;
+    character._codexDigest = `Put back — "${r.restored}" is its own entry again, out of "${r.into}". They won't be merged again unless you do it.`;
     saveCharacter(character);
     renderCodexScreen(query, null);
   };

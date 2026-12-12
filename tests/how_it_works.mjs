@@ -38587,6 +38587,68 @@ console.log("\n── §434 · empty and cut-off replies, the describe door's ne
     /callClaudeJSON\(\[\{ role: "user", content: buildNemesisPrompt/.test(app) && /callClaudeJSON\(\[\{ role: "user", content: buildSummaryPrompt/.test(app));
 }
 
+/* ═════ §435 — THE CODEX MERGES WHAT IT WAS TOLD TO, THREE AT A TIME, AND AN UNDO IS AN ANSWER (CCODE-743) ═════ */
+// Erik, 2026-12-12: "yes i want you to fix the codex." SNG-153 asked for a JSON array and the reader kept what lay between the first { and
+// the last }, so no answer was ever read. Reading it makes merging real, so the undo is held to: exact at once, and nothing learned since is lost.
+console.log("\n── §435 · the codex merges, three at a time, and the undo keeps what was learned since ──");
+{
+  const C435 = await import("../engine/claude.js"), X = await import("../engine/codex.js"), app = rd("app.js");
+  const list = '[{"n":1,"verdict":"same","why":"x"},{"n":2,"verdict":"different","why":"y"}]';
+  const L = (t) => { try { return C435.parseLooseJSON(t, { list: true }); } catch (e) { return e.message; } };
+  check("§435: ⛔ A LIST IS READ AS A LIST — two entries, one entry, in a code fence, with words round it",
+    L(list).length === 2 && L('[{"n":1,"verdict":"same"}]')[0]?.n === 1 && L("```json\n" + list + "\n```").length === 2 && L("Here they are:\n" + list + "\nDone.").length === 2);
+  check("§435: …an object holding the list still reads, and everywhere else an array round the object still gives the object",
+    L('{"verdicts":' + list + "}").verdicts?.length === 2 && C435.parseLooseJSON('[{"narration":"hi"}]').narration === "hi");
+
+  // the real door, over a scripted transport
+  const realFetch = globalThis.fetch, realLS = globalThis.localStorage, realWarn = console.warn, realLog = console.log, sent = [];
+  const replies = [{ stop: "max_tokens", text: list.slice(0, 60) }, { stop: "end_turn", text: list }];
+  globalThis.localStorage = { getItem: k => (/\.a\w+Key$/.test(k) ? "test" : null), setItem() {}, removeItem() {} };
+  globalThis.fetch = async (u, o) => { sent.push(JSON.parse(o.body).max_tokens); const r = replies[Math.min(sent.length, replies.length) - 1]; return { ok: true, headers: new Headers(), json: async () => ({ model: "m", stop_reason: r.stop, usage: {}, content: [{ type: "text", text: r.text }] }) }; };
+  console.warn = console.log = () => {};
+  let got; try { got = await C435.callClaudeJSON([{ role: "user", content: "x" }], { task: "codex-adjudicate", list: true }); } catch (e) { got = e.message; }
+  finally { console.warn = realWarn; console.log = realLog; globalThis.fetch = realFetch; if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS; }
+  check("§435: …and through the one door, a list that was cut off is asked for once more with twice the room", got?.length === 2 && sent.join() === "1600,3200", JSON.stringify({ got, sent }));
+
+  const T = (id, label, more = {}) => ({ id, label, kind: "mystery", facts: [`[d1] about ${id}`], links: [], aliases: [], createdDay: 1, updatedDay: 1, ...more });
+  const who = (...ts) => ({ codex: { topics: Object.fromEntries(ts.map(t => [t.id, t])) } });
+  const ids = "abcdefghij".split(""), many = who(...ids.map(i => T(i, `Entry ${i}`)));
+  const five = [0, 2, 4, 6, 8].map(k => ({ aId: ids[k], bId: ids[k + 1] })), same = (ps) => ps.map((_, i) => ({ n: i + 1, verdict: "same" }));
+  const r1 = X.applyMergeVerdicts(many, five, same(five));
+  check("§435: ⛔ THREE AT A TIME, because three is how many un-merge buttons the codex shows — the rest are held, not refused",
+    X.AUTO_MERGES_PER_PASS === 3 && r1.merged.length === 3 && r1.held === 2 && r1.rejected === 0 && Object.keys(many.codex.topics).length === 7 && many.codex.mergeUndo.length === 3 && /mergeUndo \|\| \[\]\)\.slice\(-3\)/.test(app), JSON.stringify(r1));
+  const chain = who(T("a", "A"), T("b", "B"), T("c", "C")), r2 = X.applyMergeVerdicts(chain, [{ aId: "a", bId: "b" }, { aId: "b", bId: "c" }, { aId: "a", bId: "c" }], same([1, 2, 3]));
+  check("§435: …one merge per entry per pass, so the three can be undone in any order", r2.merged.length === 1 && r2.held === 2, JSON.stringify(r2));
+  const powers = who(T("power-gralloch", "The Gralloch Crown", { kind: "faction", reference: true }), T("power-drowned", "The Drowned Crown", { kind: "faction", reference: true }), T("crown-talk", "Talk of a Drowned Crown", { kind: "faction" }));
+  const pw = [{ aId: "power-gralloch", bId: "power-drowned" }], r3 = X.applyMergeVerdicts(powers, pw, same(pw));
+  check("§435: ⛔ TWO POWERS OF THE WORLD ARE NEVER ONE — not offered, not asked about, and a 'same' for them is refused (all 23 of Vell's were these)",
+    r3.merged.length === 0 && r3.rejected === 1 && X.suggestMerges(powers).every(s => s.aId === "crown-talk" || s.bId === "crown-talk") && X.suggestMerges(powers).length === 2, JSON.stringify(X.suggestMerges(powers)));
+
+  // the undo
+  const pair = () => who(T("keep", "The Seep Beneath the Wall", { facts: ["[d1] wet stone", "[d2] a smell of tin"], entityId: "seep", summary: "A seep.", summarisedAt: 2 }),
+    T("gone", "The Seep as Delivery", { facts: ["[d3] it was placed"], aliases: ["the catchment"], links: ["basin"], createdDay: 0, updatedDay: 9 }), T("basin", "The Basin", { links: ["gone", "keep"] }), T("other", "Another Seep", { facts: ["[d4] far off"] }));
+  const flat = (c) => JSON.stringify(Object.keys(c.codex.topics).sort().map(k => { const t = c.codex.topics[k]; return Object.keys(t).sort().map(q => [q, q === "links" ? [...t[q]].sort() : t[q]]); }));
+  const u1 = pair(); X.ensureCodex(u1); const was = flat(u1); X.mergeInto(u1, "gone", "keep"); X.undoLastMerge(u1);
+  check("§435: undone at once it is exact — facts, names, days, the reading, and a link that pointed at both", flat(u1) === was, flat(u1) + "\n" + was);
+  const u2 = pair(); X.mergeInto(u2, "gone", "keep"); u2.codex.topics.keep.facts.push("[d12] the mason knew"); u2.codex.topics.keep.links.push("other"); X.undoLastMerge(u2);
+  const k2 = u2.codex.topics.keep;
+  check("§435: ⛔ WHAT WAS LEARNED SINCE IS KEPT — the undo takes out what the merge brought and nothing else",
+    k2.facts.join("|") === "[d1] wet stone|[d2] a smell of tin|[d12] the mason knew" && k2.links.includes("other") && !k2.links.includes("basin") && !k2.aliases.length && k2.updatedDay === 12 && k2.summary === "A seep." && k2.summarisedAt === 0, JSON.stringify(k2));
+  const again = [{ aId: "gone", bId: "keep" }], r4 = X.applyMergeVerdicts(u2, again, same(again)); X.mergeCodexTopics(u2);
+  check("§435: ⛔ AND AN UNDO IS AN ANSWER — the pair is not offered again, not merged by a later 'same', nor by the tidy", !X.suggestMerges(u2, { max: 99 }).some(s => [s.aId, s.bId].sort().join() === "gone,keep") && r4.merged.length === 0 && !!u2.codex.topics.gone);
+  const u3 = pair(); X.mergeInto(u3, "gone", "keep"); X.mergeInto(u3, "other", "keep"); X.undoLastMerge(u3, 0); X.undoLastMerge(u3);
+  check("§435: …two merges into one entry, the older undone first: neither's facts come back into it", u3.codex.topics.keep.facts.length === 2 && u3.codex.topics.gone.facts.length === 1 && u3.codex.topics.other.facts.length === 1, JSON.stringify(u3.codex.topics.keep));
+  const u4 = pair(); X.mergeInto(u4, "gone", "keep"); const rec = u4.codex.mergeUndo[0]; for (const k of ["summary", "summarisedAt", "createdDay", "updatedDay", "archive"]) delete rec.targetBefore[k]; delete rec.relinkedBoth; u4.codex.topics.keep.facts.push("[d12] the mason knew");
+  check("§435: …and a receipt already sitting in a save, written before this, still undoes without losing anything", X.undoLastMerge(u4)?.restored === "The Seep as Delivery" && u4.codex.topics.keep.facts.length === 3);
+
+  const fn = app.slice(app.indexOf("async function maybeAdjudicateMerges("), app.indexOf("async function maybeAdjudicateMerges(") + 3600);
+  check("§435: ⛔ ONE PASS A SESSION FOR EACH CHARACTER — asked once, so the redraw after a merge cannot start another three",
+    /_adjudicatedFor\.has\(who\.id\)/.test(fn) && fn.indexOf("_adjudicatedFor.add(who.id)") > 0 && fn.indexOf("_adjudicatedFor.add(who.id)") < fn.indexOf("await callClaudeJSON("));
+  check("§435: …it asks for a list, drops an answer that is about somebody else, and saves after the receipt is written",
+    /task: "codex-adjudicate", list: true/.test(fn) && /if \(character !== who\) return;/.test(fn) && fn.lastIndexOf("_codexDigest =") < fn.indexOf("saveCharacter(character);"));
+  check("§435: …and redraws only the list they are still on — not an open entry, a half-typed search, or the story", /getElementById\("codex-close-topic"\)/.test(fn) && /document\.activeElement !== box/.test(fn));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

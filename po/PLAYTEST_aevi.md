@@ -12,6 +12,28 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 ---
 
+## Session 2 — 2026-12-12, 08:50 to 08:55 CST · v2.28.5 · Erik's Chrome, a narrow window (528 px), family key
+
+The live check after the fixes, and Vell's first real turn.
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Front door | Reloaded | "Updated to v2.28.5 — 4 fixed since you last played", What's new, Dismiss | 5 s | The banner works. The first reload still served 2.28.4 for about a minute after the push. |
+| 2 | Who's playing | Chose Aevi | "Last played here: Vell Saumblau · Vell Saumblau" | instant | Both Vells show. The second is the orphan from the double Begin. |
+| 3 | Roster | Looked | The real Vell's row reads: "not going up: GH_STALE_BUILD_characters/player-8q2q06/char-mxkh6igz.json: this tab runs 2.28.3 and 2.28.4 is deployed — it must reload before it writes" | — | **Build wording on a player's screen**, and stale: the tab had already reloaded. A player needs "Reload to keep saving", or nothing. |
+| 4 | Play | Pressed Play on Vell | The scene, resumed, with four choices | 6 s | Good. One choice was the move I was about to type: ask Quill for a soft pencil and lift the impression. Marked "This feels reckless." |
+| 5 | Play, narrow window | Looked for the action box | **The choices are drawn on top of the left column** (over Company, Companions, Items), and the clock stamp floats over the Items row | — | **Layout break at about 530 px wide.** The two columns should stack. Typing into the action box did nothing because it was off-screen and never took focus. |
+| 6 | Play | Took the pencil choice | "d100: 91 vs 35 — failure · aided by Quill". Vell greys the whole leaf in one pass and loses the impression | **about 30 s** | The roll line is clear and honest. The failure is written from who she is ("your hand is too heavy", after Quill's "you press hard when you write"). I have destroyed my own best evidence on turn one, and I think that's a better story than the one I planned. |
+
+**Checked live in this session:** the telling came back whole on the first ask, one call, no second try. The console read
+`model=claude-sonnet-5-5 (asked claude-sonnet-4-6) stop=end_turn out=1874`. That is the helper and the honest log both
+working.
+
+**Still not checked live:** the weave (biographies on Fable 5.2), a brand-new character's opening and its timing, and
+the Begin guard. Those need a second character made on purpose.
+
+---
+
 ## Session 1 — 2026-12-12, 07:48 to 07:55 CST · v2.28.3 · Erik's Chrome, desktop, family key
 
 From the front door to the first scene: about seven minutes, of which about two and a half were waiting on the model.
@@ -113,6 +135,9 @@ another device (`app.js`, the roster's auto-discovery). So it isn't a stray redr
 | P11 | 12-12 | **A stray empty file named `0` at the repo root.** | Harmless; I'd like his word before deleting anything. |
 | P12 | 12-12 | **The models page can move a task to a model the game wasn't written for, with no warning.** | It should say when a choice changes how much room or thinking a task gets, offer "test this task now", and let Erik set how hard each task thinks (today the helper decides: low, for Singularity). |
 | P13 | 12-12 | **Three calls and the ask channel don't get the cut-off second try** (nemesis choice, codex summary, codex judgement, asking the GM). | They call the model directly; moving them is CCode's ground. |
+| P15 | 12-12 | **The play screen breaks in a narrow window** (about 530 px): choices overlap the left column. | A layout pass; belongs with the interface review (P10) and a look on a real phone. |
+| P16 | 12-12 | **Sync messages show build wording to players** ("GH_STALE_BUILD_…", file paths, version numbers). | Every sync state needs a player's sentence; the sync module is CCode's. |
+| P17 | 12-12 | **Lifting a pencil rubbing was "reckless" at 35%** for an archivist who has done it "a hundred times" (the narration's own words). | How a background's daily work should move a roll is a rules question. |
 | P14 | 12-12 | **`docs/SKILLS.md` and `docs/APPARATUS.md` are stale** (the second says v2.22.15), and were before today. | A regeneration pass, CCode's tooling. |
 
 ## Not yet touched (so I know what I haven't seen)

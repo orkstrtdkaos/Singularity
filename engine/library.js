@@ -152,7 +152,8 @@ export function libMdToHtml(md) {
   const ln = s => libInline(esc(playerText(s)));   // SNG-538 §4.1: the same door every craft surface has had since SNG-165
   for (const raw of lines) {
     const line = raw.trimEnd();
-    if (/^#{3,}\s/.test(line)) { closeList(); closeTable(); closePara(); html += `<h4 class="lore-h">${ln(line.replace(/^#+\s/, ""))}</h4>`; }
+    if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line)) { closeList(); closeTable(); closePara(); html += `<hr class="lore-hr">`; }   // Aevi, playtest F7: a "---" between sections showed as a paragraph of dashes
+    else if (/^#{3,}\s/.test(line)) { closeList(); closeTable(); closePara(); html += `<h4 class="lore-h">${ln(line.replace(/^#+\s/, ""))}</h4>`; }
     else if (/^##\s/.test(line)) { closeList(); closeTable(); closePara(); html += `<h3 class="lore-h">${ln(line.replace(/^#+\s/, ""))}</h3>`; }
     else if (/^#\s/.test(line)) { closeList(); closeTable(); closePara(); html += `<h2 class="lore-h">${ln(line.replace(/^#+\s/, ""))}</h2>`; }
     else if (/^\s*\|.*\|\s*$/.test(line)) {

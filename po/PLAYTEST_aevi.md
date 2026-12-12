@@ -33,6 +33,8 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 | 9 | Begin in The Scour | — | **~50 s** to the first scene. The telling opens in his rooms in **Middlewater**; the header says **The Scour** (F41). | ~50 s |
 | 10 | Typed: relight the stove, read the Heights letter aloud, Found Fault on his own old seal | Found Fault | **24 vs 58, "crit success"**, aided by Traveler's Pack. A hairline seam in his own seal, right where the ending was meant to hold. Marrow croaks once. Haiku telling: tight and good. | ~25 s |
 
+| 11 | Typed: ask Marrow if the crack let the stay outlast its ending; pocket the seal; note to the cantor; set the room for the hearing | none | **7 vs 49, plain success** | 93 → 90 | Marrow looks at the crack, not at him, and croaks once. The note goes by the cooper's boy. The table is laid for the farmers. | ~25 s |
+
 - **F38 (P3).** **"of the the"** in eight origin labels on Quick start: "The Rootkin — of the the quickwood", "The
   Ashwardens — of the the palelands", Stillhold, Cogitants, Churnfolk, Lattice-Cities, Unmakers ("of the the unmade")
   and more. The label template adds "the" to region names that already start with it.
@@ -173,6 +175,22 @@ Turns 5 and 6 (10:12 to 10:16):
 
 - **F37 (P3).** **"Aided by Waterskin"** on asking a clerk to see his ruler. Same family as F8, F19, P20: what counts as
   an aid doesn't look at what the action is.
+| 16 | Typed (v2.28.5): take Marr's form; lay the notebook open; Weight of Truth ("This is a voiding stroke... laid before I touched it"); Verity on his answer | Weight of Truth + Verity | 16 vs 58, success | 105 → 93 | 120 → 139 | Marr neither denies nor admits; a half-beat hesitation before "finished"; his stub rolls a finger toward his side. "He closed no page of yours." **Quill changes: The Fellow Traveler** (bond stage 2). | ~25 s |
+| 17 | Offered choice (v2.28.6): quietly ask the second clerk about Marr's stub and ruler | none | 19 vs 61, success | 93 → 88 | — | The stub never leaves the counter; **the ruler was out of its drawer for an hour before the bell two days ago**, and the clerk won't say who asked for it. | ~25 s |
+
+- **F43 (P3).** Quill's bond-stage card reads *"The guardedness gone — she share the real question now, think out loud in
+  your presence, trust you..."*: the stage text was written for "they" and the pronoun swap left the verbs unconjugated.
+- **F44 (P1).** **A deploy silently stopped Vell's saves going up for 38 minutes.** v2.28.6 went live while the tab ran
+  2.28.5; from then on every save was refused (`GH_STALE_BUILD_…`), and nothing on the **play** screen said so. I only saw
+  it on the Characters screen ("⟳ A newer build is out… nothing it writes will go up until it reloads") and on Vell's
+  row, in build wording (P16). Origin shows Vell's saves at 10:44 and then 11:22. Nothing was lost (the tab kept a local
+  copy and sent it after reload), but a family member who plays on without visiting Characters would lose a session if
+  the tab closed. Fix: the stale-build banner belongs on the play screen, above the choices; P16's player wording.
+- **Two tabs, two players (Erik's idea) works:** Klee in one tab, Vell in the other, both saving to origin within a
+  minute of each other after the reload.
+- **v2.28.6 regression check (What's new, "5 fixed"):** **P1 fixed** ("Describe yourself gives reasons that match": the
+  second people now neighbours the first) and **P4 fixed** ("A new player starts on their own page"); also an empty GM
+  reply now offers Try again, and an unsaveable character says so. CCode is working the queue.
 - **Model swap for playtesting (Erik, 12-12: "no one else is [playing], so swap models as needed").** At 11:12 CST the
   models page (feedback.orkstrtdkaos.com/models → Singularity) had **Game master's telling** on Sonnet 5.5; I set it to
   the page's own recommendation, **Haiku 5.5** ("Use this"). Everything else unchanged (Rich telling, Tell it again,

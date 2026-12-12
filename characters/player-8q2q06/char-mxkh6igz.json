@@ -7,8 +7,8 @@
   "nativeTradition": "verist",
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
-  "level": 2,
-  "xp": 188,
+  "level": 3,
+  "xp": 201,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -60,17 +60,17 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3386955294954734,
-    "emotional_logical": -0.050488738898437496,
+    "falsehood_truth": 0.35676075302069965,
+    "emotional_logical": -0.06296430195351563,
     "concrete_abstract": -0.05404562499999999,
     "chaos_order": 0.03,
     "dark_light": 0.025
   },
-  "attunement": 2,
-  "maxHealth": 30,
-  "health": 30,
-  "maxEnergy": 129,
-  "energy": 45,
+  "attunement": 3,
+  "maxHealth": 35,
+  "health": 35,
+  "maxEnergy": 134,
+  "energy": 134,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -172,42 +172,44 @@
         "player": "Tell Marr, with the Weight of Truth, that he is repeating words he was handed, and ask him who handed them to him",
         "summary": "Vell used the Weight of Truth to tell Marr he was repeating words handed to him; Marr admitted he cannot name who gave them and that the quotation arrived in him as certain memory.",
         "narration": "You don't raise your voice. You lay it down the way you would lay down a ledger entry, flat and dated, and you let the weight of every sentence you have never bent sit behind it. \"Marr. The morning is yours, and it's true. The words aren't. You're repeating something you were handed, and you've repeated it so often it feels like memory. Who handed it to you?\"\n\nThe hall goes quiet in the way a room does when one person has stopped pretending. Lyle Haskett doesn't pick his pen back up. Marr's hands, which have been flat on the counter since you started, slide an inch toward the ruler and stop short of it. He looks at the ruler, then at the blue notebook, and then he looks at you, and the answer doesn't come as an argument. \"I don't have a face for it,\" he says. \"I've gone looking since you asked. I don't. It was a voice at the counter, and there was a leaf under my hand, and I knew what you'd said. I knew it the way I know my own name.\" His mouth works. \"You've never lied to me in six years. I'd have known. So I thought you really had said it.\"\n\nQuill makes a small sound behind you. Marr doesn't see it, or does and lets it pass. He tells you the rest in a flatter voice, a man handing over what he has. The sentence arrived whole, with your cadence in it and your habit of saying before noon. It came with the same certainty as the knowledge that the stove needs feeding at first light. He never weighed it. He only noticed it was missing a source when you asked him for one."
+      },
+      {
+        "player": "Sit Marr down and ask him to walk me through the moment the sentence arrived: where he stood, what his hands were doing, what he could smell. As he talks, I keep a Scholar's Margin, writing each detail down in my copybook as he says it, and I hold Verity over the account, marking which details feel remembered and which feel placed.",
+        "summary": "Vell sat Marr down and had him walk through the moment the quoted sentence arrived, logging it in her Scholar's Margin; every sensory detail of the morning held true, but the sentence itself arrived whole, with no surrounding sensation and a gap where his hand left the ruler.",
+        "narration": "Marr takes the stool behind the counter without being told twice. You pull the second stool to the other side, open your copybook flat on the wood, and say you want the moment itself: where he stood, what his hands were doing, what the room smelled like. Quill settles on the counter's far end with her pencil stub and does not interrupt. Verity sits over the account like a hand held an inch above a table, feeling for the places where the wood is warm.\n\nThe edges come out solid. He stood at the near end of the counter with the shutters still closed, the stove not yet lit, and the cold of the stone coming up through his boots. His left hand was on the ruler, the right on the day's first form. He smelled lamp-oil and damp ink and something sweet he cannot name, like a pressed flower going over. You write each as he says it, and Verity lays no objection on any of it. Then he reaches the sentence, and his voice changes. Everything around it comes in pieces, a thing noticed, then another. The sentence itself arrives whole: your cadence, your small pause before the last clause, and the lamp-oil, the cold and the sweetness all drop away behind it. Verity marks that seam hard. The room is remembered. The words are placed.\n\nYou ask him what he was doing the instant before. He frowns at the question. His hand was on the ruler, he says, and then it was not, and he cannot say when it moved. Lyle Haskett has not touched his pen since the first question. In the margin of your copybook you set the day's entries side by side: a morning with a true floor, and one sentence floating on it with nothing under it. Quill reads over your wrist and says, very quietly, that it looks like a thing laid on a table and not a thing that grew there.\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*"
       }
     ],
     "lastTurn": {
-      "narration": "You don't raise your voice. You lay it down the way you would lay down a ledger entry, flat and dated, and you let the weight of every sentence you have never bent sit behind it. \"Marr. The morning is yours, and it's true. The words aren't. You're repeating something you were handed, and you've repeated it so often it feels like memory. Who handed it to you?\"\n\nThe hall goes quiet in the way a room does when one person has stopped pretending. Lyle Haskett doesn't pick his pen back up. Marr's hands, which have been flat on the counter since you started, slide an inch toward the ruler and stop short of it. He looks at the ruler, then at the blue notebook, and then he looks at you, and the answer doesn't come as an argument. \"I don't have a face for it,\" he says. \"I've gone looking since you asked. I don't. It was a voice at the counter, and there was a leaf under my hand, and I knew what you'd said. I knew it the way I know my own name.\" His mouth works. \"You've never lied to me in six years. I'd have known. So I thought you really had said it.\"\n\nQuill makes a small sound behind you. Marr doesn't see it, or does and lets it pass. He tells you the rest in a flatter voice, a man handing over what he has. The sentence arrived whole, with your cadence in it and your habit of saying before noon. It came with the same certainty as the knowledge that the stove needs feeding at first light. He never weighed it. He only noticed it was missing a source when you asked him for one.",
-      "sceneSummary": "Vell used the Weight of Truth to tell Marr he was repeating words handed to him; Marr admitted he cannot name who gave them and that the quotation arrived in him as certain memory.",
+      "narration": "Marr takes the stool behind the counter without being told twice. You pull the second stool to the other side, open your copybook flat on the wood, and say you want the moment itself: where he stood, what his hands were doing, what the room smelled like. Quill settles on the counter's far end with her pencil stub and does not interrupt. Verity sits over the account like a hand held an inch above a table, feeling for the places where the wood is warm.\n\nThe edges come out solid. He stood at the near end of the counter with the shutters still closed, the stove not yet lit, and the cold of the stone coming up through his boots. His left hand was on the ruler, the right on the day's first form. He smelled lamp-oil and damp ink and something sweet he cannot name, like a pressed flower going over. You write each as he says it, and Verity lays no objection on any of it. Then he reaches the sentence, and his voice changes. Everything around it comes in pieces, a thing noticed, then another. The sentence itself arrives whole: your cadence, your small pause before the last clause, and the lamp-oil, the cold and the sweetness all drop away behind it. Verity marks that seam hard. The room is remembered. The words are placed.\n\nYou ask him what he was doing the instant before. He frowns at the question. His hand was on the ruler, he says, and then it was not, and he cannot say when it moved. Lyle Haskett has not touched his pen since the first question. In the margin of your copybook you set the day's entries side by side: a morning with a true floor, and one sentence floating on it with nothing under it. Quill reads over your wrist and says, very quietly, that it looks like a thing laid on a table and not a thing that grew there.\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*",
+      "sceneSummary": "Vell sat Marr down and had him walk through the moment the quoted sentence arrived, logging it in her Scholar's Margin; every sensory detail of the morning held true, but the sentence itself arrived whole, with no surrounding sensation and a gap where his hand left the ruler.",
       "choices": [
         {
-          "label": "Ask Marr what, exactly, he can recall about the moment the sentence arrived: where he stood, what he was doing with his hands",
+          "label": "Ask Marr to describe the sweet smell again, and whether he has smelled it anywhere since",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful",
-            "persuade"
+            "careful"
           ],
-          "abilityId": "verity",
+          "abilityId": null,
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Turn to Lyle Haskett and ask whether anyone else came to the counter before opening that morning, besides Vell",
+          "label": "Ask Lyle Haskett what the registry smelled of two mornings ago, and whether he noticed anyone at the counter before opening",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "persuade"
+            "persuade",
+            "scout"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -216,39 +218,36 @@
           "emergenceId": null
         },
         {
-          "label": "Say plainly to Marr that you believe him, and ask him to tell you if the voice comes back",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Use Plain Seeing on the blue notebook's facing leaf and the registry counter together, looking for what was added or staged",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "violence_peace": 0.3
+            "falsehood_truth": 0.4
           },
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "calm",
-            "negotiate"
+            "study",
+            "scout"
           ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": true,
+          "abilityId": "the_plain_seeing",
+          "energyCost": 4,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Look at Quill and ask what she thinks it means that a sentence can be put into a man whole",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "emotional_logical": 0.2
-          },
-          "difficulty": "easy",
+          "label": "Tell Marr he is free to go back to his desk, and ask Quill to walk the street with you to think",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
             "help",
-            "study"
+            "careful"
           ],
-          "abilityId": "scholars_margin",
+          "abilityId": null,
           "energyCost": null,
           "trivial": true,
           "encounterId": null,
@@ -264,138 +263,144 @@
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Marr cannot name who handed him the words he attributed to Vell; the quotation arrived in him as certain memory, with her cadence and no source."
+          "note": "Marr's account of the morning is true in every sensory detail except the quoted sentence, which arrived whole with no surrounding sensation and a gap where his hand left the ruler; the sentence was placed in him, not remembered."
         }
       ],
       "scene": {
-        "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell stands at the long counter with the blue notebook open between her and Marr, Quill half a step behind her.",
+        "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell sits on a stool at the long counter, the blue notebook and her open copybook between her and Marr, Quill perched at the counter's far end.",
         "npcsPresent": [
           {
             "name": "Dren Marr",
-            "state": "Behind the counter, hands flat, having admitted he has no source for the words he repeated; looking at Vell and waiting to see what she does with that."
+            "state": "Seated on the stool behind the counter, hands flat, tired and unguarded after telling the morning through; has no answer for the gap where his hand left the ruler."
           },
           {
             "name": "Quill",
-            "state": "Half a step behind Vell, pencil stub still in her fingers, quiet after her small sound."
+            "state": "On the far end of the counter with her pencil stub, reading Vell's margin entries over her wrist."
           },
           {
             "name": "Lyle Haskett",
-            "state": "At the far desk, pen down, head up, listening."
+            "state": "At the far desk, pen down, still listening."
           }
         ],
         "objects": [
           "Marr's brass-edged ruler",
           "Marr's soft-lead pencil stub",
           "the blue notebook open at the facing leaf",
+          "Vell's copybook with the margin entries",
           "the registry form",
           "the stove"
         ],
         "threads": [
-          "Something put a whole sentence, in Vell's cadence, into Marr as certain memory; who or what did that",
-          "Marr has no face or name for the voice that handed him the words",
-          "Whether anyone else came to the counter before opening the morning the ruler left its drawer",
+          "The sentence was placed in Marr whole, with no sensation around it; who or what could do that",
+          "The gap where Marr's hand left the ruler, and what happened in it",
+          "Marr smelled something sweet like a pressed flower going over that morning; he cannot name it",
+          "Whether Haskett or anyone else saw someone at the counter before opening",
           "Why the thief wanted the leaf finished and voided, and Marr used as the one who says Vell left it"
-        ],
-        "threadsNote": "carry forward"
+        ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "dren-marr",
-          "note": "Under the Weight of Truth, admitted he cannot name who gave him the words he attributed to Vell; says the sentence arrived whole, in her cadence, as certain memory, and that he believed it because she has never lied to him.",
+          "note": "Walked Vell through the morning the sentence arrived; every sensory detail held true, but the sentence itself had no surrounding sensation and he cannot say when his hand left the ruler.",
           "learned": [
-            "Has no face or name for whoever handed him the quoted words",
-            "Believed the words because Vell has never lied to him in six years"
+            "He smelled a sweet, flower-going-over scent that morning he cannot name",
+            "His hand was on the ruler and then it was not, and he cannot say when it moved"
           ],
-          "relationshipDelta": 1
-        },
-        {
-          "op": "update",
-          "npcId": "second-clerk",
-          "note": "Kept listening, pen down, as Marr admitted he has no source for the words."
+          "relationshipDelta": 0
         },
         {
           "op": "update",
           "npcId": "companion-quill",
-          "note": "Made a small sound at Marr's admission that a sentence arrived in him whole and certain."
+          "note": "Read Vell's margin entries over her wrist and said the sentence looks like a thing laid on a table, not a thing that grew there.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "second-clerk",
+          "note": "Kept listening, pen down, as Marr walked through the morning.",
+          "relationshipDelta": 0
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Dren Marr cannot name who handed him the words he attributed to Vell; the sentence arrived in him whole, in Vell's cadence, as certain memory with no source he can find. He believed it because Vell has never lied to him in six years.",
+          "text": "Marr's account of the morning the ruler left its drawer is true in every sensory detail (cold stone, no stove yet, lamp-oil and damp ink, an unnamed sweet smell like a pressed flower going over) except the quoted sentence, which arrived whole in Vell's cadence with no surrounding sensation; he cannot say when his hand left the ruler.",
           "subjectId": "dren-marr"
         }
       ],
-      "codexUpdates": [
+      "placeUpdates": [
         {
-          "topic": "the-missing-page",
-          "label": "The Missing Page",
-          "kind": "lore",
-          "entityId": "the-missing-page",
-          "fact": "Under Vell's Weight of Truth, Marr admitted he has no source for the quoted words: the sentence arrived whole, in Vell's cadence, as certain memory, and he believed it because she has never lied to him. Someone put a sentence into a man rather than telling it to him.",
-          "links": [
-            "dren-marr",
-            "verity",
-            "the-unblinking-stone"
-          ]
-        },
+          "note": "Vell sat Marr down and logged his account of the sentence's arrival in her Scholar's Margin; the sentence was placed in him, with a gap where his hand left the ruler and an unnamed sweet smell that morning.",
+          "flag": {
+            "marr_sentence_placed_not_remembered": "true",
+            "sweet_smell_unnamed": "true"
+          }
+        }
+      ],
+      "codexUpdates": [
         {
           "topic": "dren-marr",
           "label": "Dren Marr",
           "kind": "person",
           "entityId": "dren-marr",
-          "fact": "Cannot name who handed him the words he repeated; they arrived whole, in Vell's cadence, as certain memory. Believed them because Vell has never lied to him.",
+          "fact": "Under a seated, margin-logged account, Marr's morning held true in every sensory detail except the quoted sentence, which arrived whole in Vell's cadence with no surrounding sensation; there is a gap where his hand left the ruler, and an unnamed sweet smell like a pressed flower going over.",
           "links": [
-            "the-missing-page"
+            "the-missing-page",
+            "verity",
+            "scholars-margin"
+          ]
+        },
+        {
+          "topic": "the-missing-page",
+          "label": "The Missing Page",
+          "kind": "lore",
+          "fact": "Whoever laid the false quotation in Marr did it without leaving sensation around it, and during a gap in his hand's hold of the ruler; a sweet, flower-going-over smell was present that morning.",
+          "links": [
+            "dren-marr",
+            "verity"
           ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "At the registry counter, Marr admitted under the Weight of Truth that he cannot name who handed him the false quotation of Vell; it arrived in him as certain memory.",
-          "flag": {
-            "marr_source_of_quotation": "unnamed_arrived_as_memory"
-          }
-        }
-      ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short, quiet exchange at the counter"
+        "hoursPassed": 0.5,
+        "why": "a seated, careful walk-through of one morning, with notes"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell stands at the long counter with the blue notebook open between him and Marr, Quill half a step behind his.",
+      "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell sits on a stool at the long counter, the blue notebook and his open copybook between him and Marr, Quill perched at the counter's far end.",
       "npcsPresent": [
         {
           "name": "Dren Marr",
-          "state": "Behind the counter, hands flat, having admitted he has no source for the words he repeated; looking at Vell and waiting "
+          "state": "Seated on the stool behind the counter, hands flat, tired and unguarded after telling the morning through; has no answer"
         },
         {
           "name": "Quill",
-          "state": "Half a step behind Vell, pencil stub still in her fingers, quiet after her small sound."
+          "state": "On the far end of the counter with her pencil stub, reading Vell's margin entries over her wrist."
         },
         {
           "name": "Lyle Haskett",
-          "state": "At the far desk, pen down, head up, listening."
+          "state": "At the far desk, pen down, still listening."
         }
       ],
       "objects": [
         "Marr's brass-edged ruler",
         "Marr's soft-lead pencil stub",
         "the blue notebook open at the facing leaf",
+        "Vell's copybook with the margin entries",
         "the registry form",
         "the stove"
       ],
       "threads": [
-        "Something put a whole sentence, in Vell's cadence, into Marr as certain memory; who or what did that",
-        "Marr has no face or name for the voice that handed him the words",
-        "Whether anyone else came to the counter before opening the morning the ruler left its drawer",
+        "The sentence was placed in Marr whole, with no sensation around it; who or what could do that",
+        "The gap where Marr's hand left the ruler, and what happened in it",
+        "Marr smelled something sweet like a pressed flower going over that morning; he cannot name it",
+        "Whether Haskett or anyone else saw someone at the counter before opening",
         "Why the thief wanted the leaf finished and voided, and Marr used as the one who says Vell left it"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-registry-counter",
       "name": "The registry counter",
@@ -423,14 +428,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Vell asked Dren Marr to show his ruler and stub at the registry; they were ordinary tools and told her nothing, and asking in the open has put Marr on guard.",
         "Marr named the voiding stroke as a registry closing mark and hesitated, neither denying nor admitting the drag on the facing leaf.",
         "The second clerk says Marr's ruler was out for an hour two days ago; the stub never leaves the counter.",
         "Marr admitted to finishing one column in Vell's margin; his hands went to the ruler. The second clerk witnessed it.",
         "Marr admitted he finished the column on her last unfinished page to see if he could end what she could not; he still does not say who laid the voiding stroke.",
         "Quill truthfully denied telling Marr which page to finish; she admitted only asking him what a voiding stroke means. Marr claims Vell herself left the unfinished leaf on his counter before opening and never came back for it. That claim is not yet tested.",
         "Under Verity Marr gave a true morning but a hollow quotation of Vell's words, and admitted he never saw her leave: the claim that she left the leaf herself is shown to be words he was handed, not something he witnessed.",
-        "Marr cannot name who handed him the words he attributed to Vell; the quotation arrived in him as certain memory, with her cadence and no source."
+        "Marr cannot name who handed him the words he attributed to Vell; the quotation arrived in him as certain memory, with her cadence and no source.",
+        "Marr's account of the morning is true in every sensory detail except the quoted sentence, which arrived whole with no surrounding sensation and a gap where his hand left the ruler; the sentence was placed in him, not remembered."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -522,17 +527,18 @@
         "[d2] Admitted finishing the column on the last unfinished page in Vell's slant; says it was meant to help and did not.",
         "[d2] Said nobody told him which page; claimed Vell left the leaf on his counter herself before opening and never came back for it. Looked her in the face saying it.",
         "[d2] Pressed under Verity, gave the morning truly but quoted Vell's words falsely, and admitted he never saw her leave.",
-        "[d2] Under the Weight of Truth, admitted he cannot name who gave him the words he attributed to Vell; says the sentence arrived whole, in her cadence, as certain memory, and that he believed it because she has never lied to him."
+        "[d2] Under the Weight of Truth, admitted he cannot name who gave him the words he attributed to Vell; says the sentence arrived whole, in her cadence, as certain memory, and that he believed it because she has never lied to him.",
+        "[d2] Walked Vell through the morning the sentence arrived; every sensory detail held true, but the sentence itself had no surrounding sensation and he cannot say when his hand left the ruler."
       ],
       "knownFacts": [
-        "Finished Vell's unfinished page to see whether he could end what she could not",
-        "Has read her slant closely enough to copy it",
         "Claims Vell brought the unfinished leaf to the registry herself and said she would return for it",
         "Quill asked him eight days ago what a straight pencil line across a leaf means; he told her it closes a finished page",
         "Gave the morning of the ruler's absence as the morning Vell left the leaf",
         "Never saw Vell leave: looked down at the ruler and found the leaf there with the door open",
         "Has no face or name for whoever handed him the quoted words",
-        "Believed the words because Vell has never lied to him in six years"
+        "Believed the words because Vell has never lied to him in six years",
+        "He smelled a sweet, flower-going-over scent that morning he cannot name",
+        "His hand was on the ruler and then it was not, and he cannot say when it moved"
       ],
       "skillsObserved": [
         "registry copying",
@@ -551,7 +557,7 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 9,
+      "met": 10,
       "statusNote": "Has stopped guarding his hands; has made a claim about Vell's own forgotten visit and is waiting to see what she does with it."
     },
     "second-clerk": {
@@ -569,7 +575,8 @@
         "[d2] Answered Vell's quiet question about the ruler and stub, and said the ruler was out an hour two days ago.",
         "[d2] Looked up and listened openly when Vell questioned Quill at full voice.",
         "[d2] Listened openly, pen down, to Marr's second telling.",
-        "[d2] Kept listening, pen down, as Marr admitted he has no source for the words."
+        "[d2] Kept listening, pen down, as Marr admitted he has no source for the words.",
+        "[d2] Kept listening, pen down, as Marr walked through the morning."
       ],
       "knownFacts": [
         "Marr's stub stays on the counter",
@@ -592,14 +599,13 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 4
+      "met": 5
     }
   },
   "placeMemory": {
     "the_unblinking_stone": {
       "visits": 1,
       "notes": [
-        "[d1] Vell read the last words of the three cut leaves aloud at the table and found they run 'remember', 'before', 'yet', matching the 'y' stump in this morning's gutter.",
         "[d1] Vell's fresh leaf of today's notebook now bears 'remember before yet' and two struck-out beginnings; she could not finish the sentence.",
         "[d1] Quill's account: the cutter's three leaves all stop mid-thought, and the cutter seems to take the question rather than the answer.",
         "[d2] Vell's own rubbing over the facing leaf has been identified and separated from the older straight drag beneath it.",
@@ -610,7 +616,8 @@
         "[d2] The second clerk confirmed Marr's ruler left its drawer for an hour two days ago, before opening.",
         "[d2] At the registry counter, Quill denied aloud and truthfully that she told Marr which page to finish; Marr claimed Vell left the leaf there herself before opening.",
         "[d2] At the registry counter Marr's second telling gave the morning of the ruler's absence but put false words in Vell's mouth, and he admitted he never saw her leave.",
-        "[d2] At the registry counter, Marr admitted under the Weight of Truth that he cannot name who handed him the false quotation of Vell; it arrived in him as certain memory."
+        "[d2] At the registry counter, Marr admitted under the Weight of Truth that he cannot name who handed him the false quotation of Vell; it arrived in him as certain memory.",
+        "[d2] Vell sat Marr down and logged his account of the sentence's arrival in her Scholar's Margin; the sentence was placed in him, with a gap where his hand left the ruler and an unnamed sweet smell that morning."
       ],
       "flags": {
         "page_cut_upward": "true",
@@ -1854,7 +1861,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 30,
+    "turnsSinceOffer": 31,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -1890,8 +1897,8 @@
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 0,
-  "skillPoints": 0,
+  "pendingSubPoints": 1,
+  "skillPoints": 2,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -2582,7 +2589,8 @@
           "[d2] The straight drag on the facing leaf is confirmed as a registry voiding stroke, the closing mark every copyist is taught; Marr named it but would not say who laid it.",
           "[d2] Quill is cleared of directing Marr to the page. Marr says the unfinished leaf reached his counter because Vell brought it herself before opening and did not come back, on a morning she has no record of.",
           "[d2] Marr's claim that Vell left the leaf herself held true as to the morning but false as to the words he attributed to her; he never saw her leave. Someone supplied him the story.",
-          "[d2] Under Vell's Weight of Truth, Marr admitted he has no source for the quoted words: the sentence arrived whole, in Vell's cadence, as certain memory, and he believed it because she has never lied to him. Someone put a sentence into a man rather than telling it to him."
+          "[d2] Under Vell's Weight of Truth, Marr admitted he has no source for the quoted words: the sentence arrived whole, in Vell's cadence, as certain memory, and he believed it because she has never lied to him. Someone put a sentence into a man rather than telling it to him.",
+          "[d2] Whoever laid the false quotation in Marr did it without leaving sensation around it, and during a gap in his hand's hold of the ruler; a sweet, flower-going-over smell was present that morning."
         ],
         "links": [
           "the-unblinking-stone",
@@ -2668,11 +2676,14 @@
           "[d2] Dren Marr admitted to finishing one column in Vell's margin in her slant and traced it first; he would not say who laid the voiding stroke.",
           "[d2] Admitted he finished the column on Vell's last unfinished page to see whether he could end what she could not; says it did not help.",
           "[d2] Under Verity his account of the morning was true but his quotation of Vell was a recited line; he admitted he never saw her leave, and looked down at the ruler before the leaf was there.",
-          "[d2] Cannot name who handed him the words he repeated; they arrived whole, in Vell's cadence, as certain memory. Believed them because Vell has never lied to him."
+          "[d2] Cannot name who handed him the words he repeated; they arrived whole, in Vell's cadence, as certain memory. Believed them because Vell has never lied to him.",
+          "[d2] Under a seated, margin-logged account, Marr's morning held true in every sensory detail except the quoted sentence, which arrived whole in Vell's cadence with no surrounding sensation; there is a gap where his hand left the ruler, and an unnamed sweet smell like a pressed flower going over."
         ],
         "links": [
           "the-missing-page",
-          "the-unblinking-stone"
+          "the-unblinking-stone",
+          "verity",
+          "scholars-margin"
         ],
         "aliases": [
           "The Missing Page"
@@ -3285,15 +3296,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.977370543201264,
-    "patient": 7.0672858824034215,
-    "craft": 0.5177498814947562,
-    "generous": 1.398845574854131,
-    "cautious": 11.706810741538796,
-    "strategic": 4.607832927334002,
-    "social": 9.355601026320317,
-    "risky": 3.9769658630307094,
-    "carousing": 0.6669201684248254
+    "cerebral": 29.302936279621232,
+    "patient": 6.890603735343336,
+    "craft": 0.5048061344573873,
+    "generous": 1.3638744354827779,
+    "cautious": 12.414140473000325,
+    "strategic": 5.492637104150652,
+    "social": 9.121711000662309,
+    "risky": 3.8775417164549415,
+    "carousing": 0.6502471642142047
   },
   "aptitudes": [
     "scholar",
@@ -3301,7 +3312,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 27,
+  "actionCount": 28,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3517,8 +3528,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797098243017,
-  "rev": 81,
+  "updatedAt": 1797098310654,
+  "rev": 82,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3672,10 +3683,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T17:40:45.012Z",
+      "lastAt": "2026-12-12T17:58:30.646Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 30
+      "beats": 31
     }
   ],
   "filmsUnlocked": {
@@ -3808,35 +3819,41 @@
       "text": "Dren Marr cannot name who handed him the words he attributed to Vell; the sentence arrived in him whole, in Vell's cadence, as certain memory with no source he can find. He believed it because Vell has never lied to him in six years.",
       "day": 2,
       "subjectId": "dren-marr"
+    },
+    {
+      "id": "dren-marr",
+      "text": "Marr's account of the morning the ruler left its drawer is true in every sensory detail (cold stone, no stove yet, lamp-oil and damp ink, an unnamed sweet smell like a pressed flower going over) except the quoted sentence, which arrived whole in Vell's cadence with no surrounding sensation; he…",
+      "day": 2,
+      "subjectId": "dren-marr"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 24,
-    "choices": 24,
-    "questUpdates": 23,
-    "scene": 23,
-    "factUpdates": 17,
-    "codexUpdates": 22,
-    "placeUpdates": 15,
-    "sceneEnded": 23,
+    "sceneSummary": 25,
+    "choices": 25,
+    "questUpdates": 24,
+    "scene": 24,
+    "factUpdates": 18,
+    "codexUpdates": 23,
+    "placeUpdates": 16,
+    "sceneEnded": 24,
     "generateRequest": 1,
-    "characterDeltas": 19,
-    "npcUpdates": 22,
-    "timeOps": 19,
+    "characterDeltas": 20,
+    "npcUpdates": 23,
+    "timeOps": 20,
     "_engineClosedScene": 1,
     "ledgerEvents": 2,
     "gambitApt": 1
   },
-  "_opTurns": 24,
+  "_opTurns": 25,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 3.5
+    "quill": 3.75
   },
   "bondLogFrom": 0,
   "practice": {
@@ -3987,16 +4004,24 @@
       "day": 2,
       "worldDay": 165,
       "actionCount": 25
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 2,
+      "worldDay": 165,
+      "actionCount": 27
     }
   ],
   "skillUses": {
     "craft": 1,
-    "study": 12,
+    "study": 13,
     "help": 2,
-    "careful": 16,
-    "scout": 5,
-    "investigate": 10,
-    "analyze": 7,
+    "careful": 17,
+    "scout": 6,
+    "investigate": 11,
+    "analyze": 8,
     "persuade": 12,
     "plan": 1,
     "risky": 5,

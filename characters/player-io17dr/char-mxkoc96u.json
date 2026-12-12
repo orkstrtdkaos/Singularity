@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 1,
-  "xp": 14,
+  "xp": 27,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -42,14 +42,16 @@
     }
   ],
   "alignment": {
-    "destruction_creation": -0.0675,
-    "concrete_abstract": 0.0625
+    "destruction_creation": -0.11750000000000001,
+    "concrete_abstract": 0.06937499999999999,
+    "death_life": -0.015,
+    "chaos_order": 0.020000000000000004
   },
   "attunement": 1,
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 100,
-  "energy": 93,
+  "energy": 90,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -98,16 +100,38 @@
         "player": "I relight the stove first. Then I sit down and read the Heights letter out loud to the bird, all of it, including the part I don't like, and I look hard at my own old seal on the stay it names: Found Fault, where is the weak place in what I made back then?",
         "summary": "Halvard relights the stove, reads the Heights letter aloud to Marrow, and finds the hairline flaw in his old stay-seal.",
         "narration": "You kneel at the cold stove, strike flint into the kindling you'd left stacked in the box, and coax a flame until the iron ticks with heat. The room warms slowly. Then you pull the chair out from the long table, sit, and unfold the Heights letter. You read it aloud, every line, including the cantor's phrase about 'the mercy you once called finished' that you would rather skip. Marrow's head tilts. It does not interrupt.\n\nThe old seal lies beside the notice on the table: the press-stamped disc you pulled from the back room this morning. You turn it under the window light and run your thumb across the edge until you find it. A hairline seam where the wax was poured too fast, a crack that runs nearly through the stamp's left arm. It was never a clean seal. The stay you sealed was already fragile the day you closed it, and the flaw sits exactly where the ending was meant to hold.\n\nMarrow shifts on the chair back and looks at the seal, then at you, and croaks once, low. It says nothing else."
+      },
+      {
+        "player": "I ask Marrow straight out: \"Did the crack let it outlast its ending?\" I watch the bird, not the seal. Whatever it does, I pocket the seal, write two lines to the cantor saying I'll come after midday and no sooner, and set the room for the farmers' hearing. The quarrel that's actually due gets heard first.",
+        "summary": "Halvard asked Marrow about the cracked seal, pocketed it, sent word to the cantor that he will come after midday, and cleared the room for the farmers' hearing.",
+        "narration": "The bird does not answer at first. Marrow shifts on the back of the empty chair, turns its head until one dark eye sits level with the seal, and holds still long enough that the cooper's planing downstairs seems to fill the gap. Then it gives a single low croak. Its gaze goes to the crack along the stamp's left arm, not to you, and stays there.\n\nYou take the seal, wipe the wax dust off on your sleeve, and slip it into the inside pocket of your coat, where it sits cold against your ribs. You write two lines to the cantor on the back of the hearing notice: that you will come up to the Heights after midday and no sooner, and that the stay will be spoken then, not before. You fold it, seal it with a plain thumbprint of wax, and set it by the door for the cooper's boy to carry.\n\nThen you clear the long table. You move the six chairs back against the walls, lay out the farmers' boundary papers in the order they were filed, and set the cup of still water at the far end where the complainants will sit. The fence quarrel between the two families, whose boundary has moved a yard in a single night, goes first. Marrow watches you work and does not say whether the crack let the stay outlast its ending. It has not said that it did not."
       }
     ],
     "lastTurn": {
-      "narration": "You kneel at the cold stove, strike flint into the kindling you'd left stacked in the box, and coax a flame until the iron ticks with heat. The room warms slowly. Then you pull the chair out from the long table, sit, and unfold the Heights letter. You read it aloud, every line, including the cantor's phrase about 'the mercy you once called finished' that you would rather skip. Marrow's head tilts. It does not interrupt.\n\nThe old seal lies beside the notice on the table: the press-stamped disc you pulled from the back room this morning. You turn it under the window light and run your thumb across the edge until you find it. A hairline seam where the wax was poured too fast, a crack that runs nearly through the stamp's left arm. It was never a clean seal. The stay you sealed was already fragile the day you closed it, and the flaw sits exactly where the ending was meant to hold.\n\nMarrow shifts on the chair back and looks at the seal, then at you, and croaks once, low. It says nothing else.",
-      "sceneSummary": "Halvard relights the stove, reads the Heights letter aloud to Marrow, and finds the hairline flaw in his old stay-seal.",
+      "narration": "The bird does not answer at first. Marrow shifts on the back of the empty chair, turns its head until one dark eye sits level with the seal, and holds still long enough that the cooper's planing downstairs seems to fill the gap. Then it gives a single low croak. Its gaze goes to the crack along the stamp's left arm, not to you, and stays there.\n\nYou take the seal, wipe the wax dust off on your sleeve, and slip it into the inside pocket of your coat, where it sits cold against your ribs. You write two lines to the cantor on the back of the hearing notice: that you will come up to the Heights after midday and no sooner, and that the stay will be spoken then, not before. You fold it, seal it with a plain thumbprint of wax, and set it by the door for the cooper's boy to carry.\n\nThen you clear the long table. You move the six chairs back against the walls, lay out the farmers' boundary papers in the order they were filed, and set the cup of still water at the far end where the complainants will sit. The fence quarrel between the two families, whose boundary has moved a yard in a single night, goes first. Marrow watches you work and does not say whether the crack let the stay outlast its ending. It has not said that it did not.",
+      "sceneSummary": "Halvard asked Marrow about the cracked seal, pocketed it, sent word to the cantor that he will come after midday, and cleared the room for the farmers' hearing.",
       "choices": [
         {
-          "label": "Ask Marrow whether the flaw in the seal is what let the stay outlast its ending",
+          "label": "Call the two farm families in now and hear their fence quarrel before anything else.",
           "attribute": "social",
-          "subAttribute": "rapport",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "mediate",
+            "plan"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask the cooper's boy to fetch the old stay's filing from the Middlewater record-box before you ride up to the Heights.",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -122,37 +146,19 @@
           "emergenceId": null
         },
         {
-          "label": "Press along the seam with Found Fault to see how deep the flaw runs in the seal's grain",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
+          "label": "Sit down across from Marrow and press it again, plainly: what, exactly, is still holding?",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
-          "abilityId": "found_fault",
-          "energyCost": 5,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Write a reply to the cantor accepting the hearing, and hold it until midday",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan"
-          ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
@@ -160,95 +166,93 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": -2,
+        "energy": 0,
         "inventoryAdd": [],
         "inventoryRemove": [],
-        "xp": 6
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "standingOps": [],
+      "delegateOps": [],
+      "jobOps": [],
+      "arcOps": [],
+      "stageOps": [],
+      "scene": {
+        "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold grey light through a rain-streaked window, stove lit and warming, long table cleared with papers laid out.",
+        "npcsPresent": [
+          {
+            "name": "Marrow",
+            "state": "perched on the back of an empty chair, watching the seal and the table"
+          }
+        ],
+        "objects": [
+          "folded hearing notice with the reply written on its back",
+          "sealed letter to the cantor, by the door",
+          "old press-stamped seal, now in Halvard's coat pocket",
+          "cup of still water at the far end of the table",
+          "farmers' boundary papers laid out",
+          "six chairs against the walls",
+          "lit stove"
+        ],
+        "threads": [
+          "the Heights letter asking him to speak the old stay's ending, due after midday",
+          "the boundary quarrel between two farm families, due this morning",
+          "whether the cracked seal let the stay outlast its ending"
+        ]
+      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "marrow",
-          "note": "Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp.",
-          "learned": [
-            "The old stay's seal has a hairline flaw running through the stamp's left arm."
-          ],
-          "skillsObserved": [],
-          "relationshipDelta": 1
+          "note": "Croaked once at the seal's crack and kept its eye on the stamp; did not confirm or deny whether the stay outlasted its ending."
         }
       ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "The seal on Halvard's old stay has a hairline flaw through the stamp's left arm, poured too fast."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-old-stay",
-          "label": "The Old Stay",
-          "kind": "event",
-          "entityId": null,
-          "fact": "The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
-          "links": [
-            "marrow"
-          ]
-        }
-      ],
-      "scene": {
-        "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold grey light through a rain-streaked window, stove now lit and warming.",
-        "npcsPresent": [
-          {
-            "name": "Marrow",
-            "state": "perched on the back of an empty chair, watching the seal and the letter"
-          }
-        ],
-        "objects": [
-          "folded hearing notice",
-          "sealed Heights letter with a cantor's mark",
-          "old press-stamped seal",
-          "cup of still water",
-          "long table",
-          "six mismatched chairs",
-          "lit stove"
-        ],
-        "threads": [
-          "the Heights letter asking him to speak the old stay's ending",
-          "the midday boundary hearing between two farm families"
-        ]
-      },
+      "intentsHeard": [],
+      "factUpdates": [],
+      "placeUpdates": [],
+      "codexUpdates": [],
+      "holdingOps": [],
+      "debtOps": [],
+      "exchangeOps": [],
+      "partyOps": [],
+      "generateRequest": [],
+      "encounterOps": [],
+      "projectOps": [],
+      "bandOps": [],
+      "strikeOps": [],
+      "deathOps": [],
       "timeOps": {
         "hoursPassed": 0.5,
-        "why": "stove, reading, and inspecting the seal"
+        "why": "a short stretch writing the note and clearing the room"
       },
-      "sceneEnded": false
+      "stateOps": [],
+      "itemUpdates": []
     },
     "sceneState": {
-      "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold grey light through a rain-streaked window, stove now lit and warming.",
+      "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold grey light through a rain-streaked window, stove lit and warming, long table cleared with papers laid out.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched on the back of an empty chair, watching the seal and the letter"
+          "state": "perched on the back of an empty chair, watching the seal and the table"
         }
       ],
       "objects": [
-        "folded hearing notice",
-        "sealed Heights letter with a cantor's mark",
-        "old press-stamped seal",
-        "cup of still water",
-        "long table",
-        "six mismatched chairs",
+        "folded hearing notice with the reply written on its back",
+        "sealed letter to the cantor, by the door",
+        "old press-stamped seal, now in Halvard's coat pocket",
+        "cup of still water at the far end of the table",
+        "farmers' boundary papers laid out",
+        "six chairs against the walls",
         "lit stove"
       ],
       "threads": [
-        "the Heights letter asking him to speak the old stay's ending",
-        "the midday boundary hearing between two farm families"
+        "the Heights letter asking him to speak the old stay's ending, due after midday",
+        "the boundary quarrel between two farm families, due this morning",
+        "whether the cracked seal let the stay outlast its ending"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
@@ -275,7 +279,8 @@
       "relationship": 1,
       "history": [
         "[d1] Sits at the edge of the room watching the Heights letter.",
-        "[d1] Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp."
+        "[d1] Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp.",
+        "[d1] Croaked once at the seal's crack and kept its eye on the stamp; did not confirm or deny whether the stay outlasted its ending."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm."
@@ -294,7 +299,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 2
+      "met": 3
     }
   },
   "placeMemory": {
@@ -359,10 +364,31 @@
         "text": "Across the valley, What Wakes Beneath moved forward to Awake: The engine of the imagined world has turned over. Whether it was met, sealed, or unleashed is now the shape of the world to come.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "yours"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.28.5",
+    "updatesToldTo": "2.28.6",
     "quarteredAtCount": 3977,
     "seatsTaken": {
       "Chaos / Order": {
@@ -373,8 +399,17 @@
         "actor": "char-mrum8y4d"
       }
     },
-    "seatPress": {},
-    "seatsSaid": [],
+    "seatPress": {
+      "Life / Death": {
+        "by": "morvane_the_harvest",
+        "target": "neth_the_stayed",
+        "since": 165,
+        "why": "Neth, Who Has Buried More Than She Has Known is still in the way"
+      }
+    },
+    "seatsSaid": [
+      "Life / Death|morvane_the_harvest|presses"
+    ],
     "debts": {},
     "lastGenCount": 3977,
     "questOutcomes": {
@@ -401,7 +436,7 @@
       }
     },
     "newsSpread": {},
-    "lastSharedReadAt": "2026-12-12T17:14:12.924Z",
+    "lastSharedReadAt": "2026-12-12T17:20:57.683Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1266,14 +1301,46 @@
         "tier": "event",
         "section": "world",
         "loggedAt": "2026-12-12T17:14:18.681Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "yours",
+        "loggedAt": "2026-12-12T17:21:02.949Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:21:02.949Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:21:02.949Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.28.6",
+        "worldDay": 165,
+        "text": "The game was updated to v2.28.6 — 5 fixed.",
+        "loggedAt": "2026-12-12T17:21:02.949Z"
       }
     ],
     "worldMovedOnSeen": {
       "water_crisis": {
-        "beats": 2
+        "beats": 3
       }
     },
-    "turnsSinceOffer": 2
+    "turnsSinceOffer": 3
   },
   "domains": {
     "primary": "unmaker",
@@ -2031,7 +2098,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2041,7 +2108,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_harmonic_heights": {
@@ -2051,7 +2118,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_millbrook_council": {
@@ -2069,7 +2136,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_grovehome_moot": {
@@ -2090,11 +2157,15 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "crusade",
-      "lastVerbDay": 1
+      "lastVerbDay": 1,
+      "lost": {
+        "0": 30
+      },
+      "shrankDay": 1
     },
     "power_pressureholt_schedule": {
       "known": {
@@ -2148,7 +2219,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_seraphic_orders": {
@@ -2158,7 +2229,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_deepwood_moot": {
@@ -2168,9 +2239,13 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 8
+      },
+      "shrankDay": 1
     },
     "power_keepers_of_the_slow_hour": {
       "known": {
@@ -2179,7 +2254,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_wayhouse_compact": {
@@ -2189,7 +2264,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_bedrock_assize": {
@@ -2207,7 +2282,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_court_of_the_turned_coat": {
@@ -2217,7 +2292,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_stillhold_calm": {
@@ -2235,7 +2310,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_table_of_kept_terms": {
@@ -2349,7 +2424,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_drowned_crown": {
@@ -2396,20 +2471,24 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 14
+      },
+      "shrankDay": 1
     },
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_vacated_custody": {
@@ -2430,19 +2509,19 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_hand_of_the_open_figure": {
@@ -2452,13 +2531,13 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_council_of_mavens": {
@@ -2468,21 +2547,22 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 15.674999999999999,
-    "social": 19.5,
-    "cautious": 1
+    "cerebral": 17.283125,
+    "social": 19.0125,
+    "cautious": 0.975,
+    "strategic": 1
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "orator"
   ],
-  "actionCount": 1,
+  "actionCount": 2,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2531,7 +2611,7 @@
       "text": "Your birth and training are known: unmaker +4, ashwarden +2, verist +1, wright -1."
     }
   ],
-  "nativeGrantsVersion": 1,
+  "nativeGrantsVersion": 2,
   "reconcileVersion": 97,
   "purse": {
     "crystal": 0,
@@ -2684,8 +2764,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797095713585,
-  "rev": 6,
+  "updatedAt": 1797096086409,
+  "rev": 10,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -2715,7 +2795,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 2
+    "the_unmade": 3
   },
   "localLayouts": {
     "the_scour": {
@@ -2795,10 +2875,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T17:15:13.582Z",
+      "lastAt": "2026-12-12T17:21:26.404Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 2
+      "beats": 3
     }
   ],
   "filmsUnlocked": {
@@ -2824,28 +2904,40 @@
     "scene": 2,
     "npcUpdates": 2,
     "timeOps": 2,
-    "sceneEnded": 2,
-    "factUpdates": 1,
-    "codexUpdates": 1
+    "sceneEnded": 1
   },
   "_opTurns": 2,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "found_fault": 1
+      "found_fault": 2,
+      "given_way": 2,
+      "fault_sense": 3,
+      "ended_burden": 2
     },
     "coActivations": {},
     "aspirations": [],
     "lastUsed": {
-      "found_fault": 165
+      "found_fault": 165,
+      "fault_sense": 165
     }
   },
   "precursorAxes": [],
   "skillUses": {
     "study": 1,
-    "investigate": 1,
-    "analyze": 1,
-    "careful": 1
-  }
+    "investigate": 2,
+    "analyze": 2,
+    "careful": 1,
+    "discipline": 1,
+    "plan": 1
+  },
+  "itemReclaimVersion": 1,
+  "nameRepairVersion": 1,
+  "customAbilities": {},
+  "companionBonds": {},
+  "bondLogFrom": 1,
+  "teachers": {},
+  "forkChoices": {},
+  "backfillVersion": 1
 }

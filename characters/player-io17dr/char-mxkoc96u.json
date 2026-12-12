@@ -7,7 +7,7 @@
   "nativeTradition": "unmaker",
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
-  "level": 3,
+  "level": 4,
   "xp": 332,
   "attributes": {
     "physical": 3,
@@ -56,11 +56,11 @@
     "dark_light": -0.015,
     "mechanical_spiritual": 0.075825
   },
-  "attunement": 3,
-  "maxHealth": 48,
-  "health": 44,
-  "maxEnergy": 126,
-  "energy": 82,
+  "attunement": 4,
+  "maxHealth": 53,
+  "health": 53,
+  "maxEnergy": 131,
+  "energy": 131,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -217,13 +217,217 @@
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_scour",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "harmonic_heights_terrace",
+    "turns": [
+      {
+        "player": null,
+        "summary": "Evening on the Lower Terrace: the mast still leans, the terrace is split over bracing it tonight or felling it by daylight, and Ilse and Pell wait on Halvard's word.",
+        "narration": "Evening has come down on the Lower Terrace, and the chime-trees have shifted to their night chord, lower and slower than the day's. At the top of the steps the relay mast still leans its few degrees, and nobody is under it. A row of Heights apprentices stands well back with their arms folded, tilting their heads as if the mast might sound again if they listened hard enough. The cut across your forearm has stiffened under Ilse's kerchief, and your hands are tired in the way they get after a day of speaking.\n\nDown the street the Orrins' shutters are closed on the mast side, as Tobiah said they would be, but the front door stands open a hand's width and lamplight lies across the step. Ilse waits at the foot of the terrace steps with her hands folded and her voice kept low. Beside her stands Pell Anders, one palm flat against a rope coil on a peg. Neither has gone home. Marrow sits on the sill of the next house along, looking at the mast, and when you glance up it looks at you.\n\n\"The terrace has been arguing since you left the reading room,\" Ilse says, and nothing in her face tells you which side is winning. \"Half want the mast braced tonight, before the wind rises off the valley. The other half want it brought down tomorrow in daylight, with witnesses. Pell says tonight is possible. He says it will not be quiet.\" Pell lifts his chin at the sound of his name but does not turn his head. \"Brace it and it stands, and the Orrins can sleep under it,\" he says. \"Bring it down and it falls somewhere. I set those lines. I would rather have a say in where.\"\n\n*You feel it settle into you — a new steadiness. (Level 4: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*"
+      }
+    ],
+    "lastTurn": {
+      "narration": "Evening has come down on the Lower Terrace, and the chime-trees have shifted to their night chord, lower and slower than the day's. At the top of the steps the relay mast still leans its few degrees, and nobody is under it. A row of Heights apprentices stands well back with their arms folded, tilting their heads as if the mast might sound again if they listened hard enough. The cut across your forearm has stiffened under Ilse's kerchief, and your hands are tired in the way they get after a day of speaking.\n\nDown the street the Orrins' shutters are closed on the mast side, as Tobiah said they would be, but the front door stands open a hand's width and lamplight lies across the step. Ilse waits at the foot of the terrace steps with her hands folded and her voice kept low. Beside her stands Pell Anders, one palm flat against a rope coil on a peg. Neither has gone home. Marrow sits on the sill of the next house along, looking at the mast, and when you glance up it looks at you.\n\n\"The terrace has been arguing since you left the reading room,\" Ilse says, and nothing in her face tells you which side is winning. \"Half want the mast braced tonight, before the wind rises off the valley. The other half want it brought down tomorrow in daylight, with witnesses. Pell says tonight is possible. He says it will not be quiet.\" Pell lifts his chin at the sound of his name but does not turn his head. \"Brace it and it stands, and the Orrins can sleep under it,\" he says. \"Bring it down and it falls somewhere. I set those lines. I would rather have a say in where.\"\n\n*You feel it settle into you — a new steadiness. (Level 4: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+      "sceneSummary": "Evening on the Lower Terrace: the mast still leans, the terrace is split over bracing it tonight or felling it by daylight, and Ilse and Pell wait on Halvard's word.",
+      "choices": [
+        {
+          "label": "Ask Pell to walk you up the mast and show you which lines will bear a brace tonight",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "destruction_creation": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "craft",
+            "repair",
+            "careful"
+          ],
+          "abilityId": "fault_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Call the terrace to the steps and speak the matter to them plainly, one hearing, one answer",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "chaos_order": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "lead",
+            "negotiate",
+            "persuade"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Cross to the Orrins' step and ask Tobiah what the household wants done with the mast",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "comfort",
+            "help",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Sit down on the bottom step, let your hands rest, and ask Marrow what it sees in the mast",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "scene": {
+        "setting": "Foot of the Lower Terrace steps in the Harmonic Heights, outdoors at evening under the night chord of the chime-trees. The leaning relay mast stands at the top of the steps; the Orrins' house is two doors down with its mast-side shutters closed and the front door open a hand's width.",
+        "npcsPresent": [
+          {
+            "name": "Ilse Corvane Hathe",
+            "state": "standing at the foot of the steps with her hands folded, waiting on Halvard's word"
+          },
+          {
+            "name": "Pell Anders",
+            "state": "standing beside her, one palm flat on a rope coil, listening to the mast"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on the sill of the next house, watching the mast"
+          },
+          {
+            "name": "Heights apprentices",
+            "state": "standing well back with their arms folded, listening for the mast"
+          }
+        ],
+        "objects": [
+          "the leaning relay mast",
+          "coils of rope on labelled pegs",
+          "the Orrins' open door with lamplight on the step",
+          "the kerchief binding Halvard's forearm"
+        ],
+        "threads": [
+          "brace the mast tonight or fell it by daylight",
+          "the Orrin household is still waking",
+          "Halvard's own stay and its flaw are now in the ledger, and the terrace has not yet judged him"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "here": true,
+          "note": "Waited at the terrace steps through the evening and reported the terrace's split to Halvard."
+        },
+        {
+          "op": "update",
+          "npcId": "pell-anders",
+          "here": true,
+          "note": "Said he would rather brace the mast tonight than have it fall where it likes."
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Watched the mast from a neighbouring sill and then looked at Halvard."
+        }
+      ],
+      "codexUpdates": [],
+      "factUpdates": [],
+      "placeUpdates": [],
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "the walk back through the evening from the reading room to the terrace steps"
+      },
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Foot of the Lower Terrace steps in the Harmonic Heights, outdoors at evening under the night chord of the chime-trees. The leaning relay mast stands at the top of the steps; the Orrins' house is two doors down with its mast-side shutters closed and the front door open a hand's width.",
+      "npcsPresent": [
+        {
+          "name": "Ilse Corvane Hathe",
+          "state": "standing at the foot of the steps with her hands folded, waiting on Halvard's word"
+        },
+        {
+          "name": "Pell Anders",
+          "state": "standing beside his, one palm flat on a rope coil, listening to the mast"
+        },
+        {
+          "name": "Marrow",
+          "state": "perched on the sill of the next house, watching the mast"
+        },
+        {
+          "name": "Heights apprentices",
+          "state": "standing well back with their arms folded, listening for the mast"
+        }
+      ],
+      "objects": [
+        "the leaning relay mast",
+        "coils of rope on labelled pegs",
+        "the Orrins' open door with lamplight on the step",
+        "the kerchief binding Halvard's forearm"
+      ],
+      "threads": [
+        "brace the mast tonight or fell it by daylight",
+        "the Orrin household is still waking",
+        "Halvard's own stay and its flaw are now in the ledger, and the terrace has not yet judged him"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "lower-reading-room",
+      "name": "Lower Reading Room",
+      "day": 1
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 19,
+    "hour": 20,
     "realAnchor": null,
-    "part": 0.75
+    "part": 0.25
   },
   "companions": [
     "marrow"
@@ -723,7 +927,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Moved its eye from the hatch to Halvard once the iron went quiet.",
         "[d1] Dropped from the coping to the wall-top beside Halvard and looked at his arm, saying nothing.",
         "[d1] Flew ahead to the lintel above the Orrins' door and watched the wood.",
         "[d1] Said a single word, 'Warm,' from the lintel as the door opened.",
@@ -732,7 +935,8 @@
         "[d1] Left the rope coil and walked toward the ladder to watch the hands arrive.",
         "[d1] Kept pace on the path down and settled on the reading room's window sill, silent.",
         "[d1] Shifted along the sill to give Orsolo room at the window.",
-        "[d1] Watched the page from the sill."
+        "[d1] Watched the page from the sill.",
+        "[d1] Watched the mast from a neighbouring sill and then looked at Halvard."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -757,7 +961,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 29
+      "met": 30
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -771,7 +975,6 @@
       },
       "relationship": 7,
       "history": [
-        "[d1] Followed Halvard in and kept to the door, watching the room.",
         "[d1] Told Halvard the terrace is waiting for his word on the mast.",
         "[d1] Stepped up beside Halvard and told the terrace it would answer when it was ready, steadying the crowd without settling it.",
         "[d1] Called the terrace to bring timber and rope for bracing the mast, at Halvard's asking.",
@@ -780,7 +983,8 @@
         "[d1] Stood by the door through Orsolo's reading.",
         "[d1] Stood silent by the door through Orsolo's reading.",
         "[d1] Witnessed the stamp broken from her place by the door.",
-        "[d1] Signed the ledger entry as witness and raised the matter of the Orrins waking to a name they did not ask to owe."
+        "[d1] Signed the ledger entry as witness and raised the matter of the Orrins waking to a name they did not ask to owe.",
+        "[d1] Waited at the terrace steps through the evening and reported the terrace's split to Halvard."
       ],
       "knownFacts": [
         "She knows the Orrins by name and led the way without waiting for the crowd's answer",
@@ -807,7 +1011,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 30,
+      "met": 31,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20spare%2C%20grey-haired%20cantor%20with%20a%20carrying%20voice%20she%20keeps%20low%2C%20standing%20very%20straight%20at%20the%20foot%20of%20the%20terrace%20steps.%2C%20character%20portrait%2C%20named%20Ilse%20Corvane%20Hathe%2C%20woman%2C%20Heights%20cantor%20who%20wrote%20asking%20Halvard%20to%20speak%20the%20old%20stay's%20ending%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81358&nologo=true",
       "_portraitTier": "devoted"
     },
@@ -867,7 +1071,8 @@
         "[d1] Called the lines from below while Halvard climbed; felt the hum thin out of the stay-line as the weight came off.",
         "[d1] Steadied the ladder's foot by ear and called Halvard's boot to the bracket; stayed with his palm on the stay-line.",
         "[d1] Kept his palm on the stay-line after the weight came off.",
-        "[d1] Named by Tobiah as the one who knows the old stays well enough to say what shoring the mast would take."
+        "[d1] Named by Tobiah as the one who knows the old stays well enough to say what shoring the mast would take.",
+        "[d1] Said he would rather brace the mast tonight than have it fall where it likes."
       ],
       "knownFacts": [
         "Heard the service hatch drop from his house",
@@ -898,7 +1103,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 8
+      "met": 9
     },
     "edda-orrin": {
       "id": "edda-orrin",
@@ -1163,7 +1368,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.29.1",
+    "updatesToldTo": "2.30.0",
     "quarteredAtCount": 3977,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1186,7 +1391,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3979,
+    "lastGenCount": 3980,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1215,7 +1420,7 @@
         "verist.flensing"
       ]
     },
-    "lastSharedReadAt": "2026-12-12T19:52:04.542Z",
+    "lastSharedReadAt": "2026-12-12T20:31:17.207Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2168,6 +2373,14 @@
         "worldDay": 165,
         "text": "The game was updated to v2.29.1 — 4 new, 4 fixed, 3 changed.",
         "loggedAt": "2026-12-12T19:52:11.778Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.30.0",
+        "worldDay": 165,
+        "text": "The game was updated to v2.30.0 — 3 new, 5 fixed, 3 changed.",
+        "loggedAt": "2026-12-12T20:31:23.281Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -2175,7 +2388,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 31,
+    "turnsSinceOffer": 32,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -2213,8 +2426,8 @@
     "craft": 2,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 3,
+  "pendingSubPoints": 2,
+  "skillPoints": 5,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -2897,14 +3110,6 @@
         "label": "The Old Stay",
         "kind": "event",
         "facts": [
-          "[d1] The weight holding the Orrin household is anchored through them to the mast's old sound-line toward the broken service hatch. Edda bears slightly more of the load than the others, and the line passes through her rather than ending in her.",
-          "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
-          "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
-          "[d1] Halvard ruled that the mast must be dealt with today, with himself at the hatch; the terrace will give hands but mast-work expertise rests with old Pell Anders.",
-          "[d1] Fault-Sense on the mast's stay-lines finds only the household's held weight and not the rigging's fault; the strain runs through the household, not the lines. Pell Anders says the lines carry the mast, and that to learn what is in them you must put a hand on one.",
-          "[d1] Pell taught Halvard to read a stay-line by hand: a hand's width above the bolt, where the wire turns. The hum is thickest on the line toward the Orrins' door and thins toward the mast head.",
-          "[d1] The held weight was let down through the service-hatch fitting where every stay-line ends; the line toward the Orrins' door went quiet. An ended stay comes off slowly when it is spoken over the thing that holds it, at a pace a breath can take.",
-          "[d1] With the stay ended, Edda Orrin woke enough to speak her name and the boy's twitching stopped; the household is waking.",
           "[d1] The Orrin household's answer on the broken stay's mast is to shore it first and decide its fate after, with Pell Anders judged able to say what shoring needs.",
           "[d1] After Halvard's account and Tobiah's request, the terrace was called to brace the leaning mast before nightfall, with Pell Anders reading the stays.",
           "[d1] The chantry ledger holds the stay's written entry, and the Verist Orsolo can read what the seal actually held.",
@@ -2928,7 +3133,7 @@
         "createdDay": 1,
         "updatedDay": 1,
         "entityId": "the-old-stay",
-        "summary": "Halvard sealed the stay during the unmaking, and its seal carries a hairline flaw placed where the ending was meant to hold. The stay covers the lower Heights terrace's relay mast, which the terrace relies on for warnings and has come to love; it sounded twice before dawn with nobody at the rope, and two nearby households did not wake. The ending was spoken as a handing-over, but the flawed seal broke all at once at the hatch, which fell open and left the mast listing; the cleared crowd was unharmed, though the mast now stands on its post and bronze alone with no certainty it will hold.",
+        "summary": "Halvard sealed the stay during the unmaking, and it carried a hairline flaw placed where the ending was meant to hold. The stay covered the lower Heights terrace's relay mast, which sounded twice before dawn with nobody at the rope; the flawed seal broke all at once, the hatch fell open, the mast listed, and the cleared crowd was unharmed. The Orrin household was held by a seamless weight that ran through the mast's sound-line, with Edda bearing the most; the stay was ended through the service-hatch fitting, Edda woke and spoke her name, and the household is now waking. The ledger records the stamp's ending as a breaking, with the flaw in its left arm named as the fault, and the mast now…",
         "summarisedAt": 8,
         "summaryDay": 1,
         "archive": [
@@ -2941,7 +3146,15 @@
           "[d1] Marrow read both Orrin sleepers as slow but not ending: whatever holds them keeps rather than takes, and it is not done with them yet.",
           "[d1] The weight holding the Orrin sleepers is seamless and was placed with care. It runs from the mast's old sound-line into each sleeper's breastbone, warmest at the child.",
           "[d1] The mast sounded twice before dawn with nobody at the rope, per Tobiah Orrin and Ilse, who both say the rope's knot is undisturbed.",
-          "[d1] Edda Orrin is held by the same seamless weight as the others, slightly cooler over her than over the boy. Fault-Sense cannot follow where it leads past her breastbone."
+          "[d1] Edda Orrin is held by the same seamless weight as the others, slightly cooler over her than over the boy. Fault-Sense cannot follow where it leads past her breastbone.",
+          "[d1] The weight holding the Orrin household is anchored through them to the mast's old sound-line toward the broken service hatch. Edda bears slightly more of the load than the others, and the line passes through her rather than ending in her.",
+          "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
+          "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
+          "[d1] Halvard ruled that the mast must be dealt with today, with himself at the hatch; the terrace will give hands but mast-work expertise rests with old Pell Anders.",
+          "[d1] Fault-Sense on the mast's stay-lines finds only the household's held weight and not the rigging's fault; the strain runs through the household, not the lines. Pell Anders says the lines carry the mast, and that to learn what is in them you must put a hand on one.",
+          "[d1] Pell taught Halvard to read a stay-line by hand: a hand's width above the bolt, where the wire turns. The hum is thickest on the line toward the Orrins' door and thins toward the mast head.",
+          "[d1] The held weight was let down through the service-hatch fitting where every stay-line ends; the line toward the Orrins' door went quiet. An ended stay comes off slowly when it is spoken over the thing that holds it, at a pace a breath can take.",
+          "[d1] With the stay ended, Edda Orrin woke enough to speak her name and the boy's twitching stopped; the household is waking."
         ]
       },
       "valley-middlewater": {
@@ -3059,7 +3272,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -3069,7 +3282,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -3081,7 +3294,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -3101,7 +3314,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -3124,9 +3337,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -3186,7 +3399,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -3198,7 +3411,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -3210,9 +3423,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -3225,7 +3438,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -3237,7 +3450,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3257,7 +3470,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -3269,7 +3482,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -3289,7 +3502,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -3405,7 +3618,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -3454,9 +3667,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -3465,7 +3678,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -3473,7 +3686,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3496,7 +3709,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -3504,7 +3717,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3512,7 +3725,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -3524,7 +3737,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -3532,7 +3745,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -3544,7 +3757,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     }
   },
@@ -3819,8 +4032,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106801584,
-  "rev": 76,
+  "updatedAt": 1797107498109,
+  "rev": 80,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3851,7 +4064,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 18
+    "the_echo_vale": 19
   },
   "localLayouts": {
     "the_scour": {
@@ -3931,10 +4144,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T20:18:54.942Z",
+      "lastAt": "2026-12-12T20:31:38.098Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 38
+      "beats": 39
     }
   ],
   "filmsUnlocked": {
@@ -4083,13 +4296,13 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 35,
-    "choices": 34,
-    "characterDeltas": 26,
-    "scene": 35,
-    "npcUpdates": 34,
-    "timeOps": 30,
-    "sceneEnded": 34,
+    "sceneSummary": 36,
+    "choices": 35,
+    "characterDeltas": 27,
+    "scene": 36,
+    "npcUpdates": 35,
+    "timeOps": 31,
+    "sceneEnded": 35,
     "deeds": 6,
     "ledgerEvents": 3,
     "standingOps": 2,
@@ -4103,7 +4316,7 @@
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 35,
+  "_opTurns": 36,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -4338,7 +4551,7 @@
     "quest-what-the-water-remembers": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
     "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true"
   },
-  "_sincePair": 15,
+  "_sincePair": 16,
   "_axesDropped": [
     {
       "at": "2026-12-12T20:08:39.780Z",
@@ -4347,10 +4560,6 @@
       "why": "not a spectrum id"
     }
   ],
-  "_placeSlip": {
-    "id": "the_thinning",
-    "name": "The Thinning"
-  },
   "worldEvents": [],
   "locationState": {}
 }

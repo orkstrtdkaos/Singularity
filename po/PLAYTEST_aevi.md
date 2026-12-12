@@ -129,6 +129,11 @@ Turns 5 and 6 (10:12 to 10:16):
 - **F33, partly fixed:** Quill's record is female (gender and sex); two lines of her persona said "it". Fixed in draft
   **PR #1** (`aevi/playtest-20261212`, copy only, smoke and content CI pass). Her portrait still reads male: the
   companion portrait prompt seems not to carry the record's gender. That part is CCode's.
+| — | 🗺 **Map** (first use) | — | — | — | — | Beautiful: contour ground, roads, field overlay toggles, region name. Tapping The Unblinking Stone shows its card, who Vell knows here, and **place memory** lines dated d2 from this morning's play. "Places within" lists only her room; the registry didn't exist yet. | ~3 s |
+| 15 | Offered choice: take the notebook to the registry, see Marr's ruler and stub | none | 59 vs 35, failure, "**aided by Waterskin**" | 113 → 105 | 118 → 120 | **The world grew a place:** "The registry hall". Marr lays the tools out squared to the counter; they're common to every drawer. He offers "the proper form" for a closed leaf, and doesn't ask which leaf. | ~30 s |
+
+- **F37 (P3).** **"Aided by Waterskin"** on asking a clerk to see his ruler. Same family as F8, F19, P20: what counts as
+  an aid doesn't look at what the action is.
 
 ---
 

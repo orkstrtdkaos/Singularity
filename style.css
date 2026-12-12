@@ -1226,6 +1226,8 @@ img[data-lightbox] { cursor: zoom-in; }
 .roster-player { font-size: 12px; color: #a08b6f; }
 .roster-player strong { color: #d4a24a; }
 .link-btn { background: none; border: none; color: #5aa8a0; cursor: pointer; font-size: 12px; text-decoration: underline; padding: 0 2px; }
+/* AEVI S10 (F103): the meet-up's doors were 15 px tall link text; WCAG 2.5.8 asks 24. */
+.traveler-here .link-btn, .link-btn[data-meet-loc] { min-height: 24px; padding: 4px 4px; }
 /* ⛔ CCODE-355 — WHO'S PLAYING, every load: one row per player, the characters they have here, the last one first. */
 /* ✅ AEVI item 1 — THE LANDING IS ONE EDGE NOW. ⛔ MEASURED on Erik's own landing screen: the hero banner ran to 760
    and the player card inside it stopped at 540 — a 220px step on a single screen, which is his "the landing banner vs

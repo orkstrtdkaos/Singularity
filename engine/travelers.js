@@ -119,6 +119,33 @@ export function travelersHere(index, { selfId = null, where = null, now = Date.n
     .sort((a, b) => (+new Date(b.updatedAt) || 0) - (+new Date(a.updatedAt) || 0));
 }
 
+/** ⛔ AEVI 2026-12-12 (P34, Erik: "There already is a meet up feature. You can see who's in the area… modify it so it's more user
+ *  friendly"). `travelersHere` answers "who is in THIS town"; a player who wants to meet a friend's character needs "where are they,
+ *  and how far". This lists the OTHER players' fresh characters with their place and the walk from here, nearest first.
+ *
+ *  ⚑ MEASURED 12-12: Vell's own player had a second, older card ("char-mxkh5ytu", the same name and player), so the play screen told
+ *  Vell that Vell was in town (F76). A character is not another traveler to herself — so a card with this player's key AND this
+ *  character's name is skipped too, not only this id.
+ *  ⚠️ PURE. `walkingDays` is a straight walk over `worldPos`, not a route: the journey planner (which knows roads and gates the
+ *  character has heard of) gives the real figure when the player asks for the way. A place with no position gives `days: null`. */
+export function travelersNear(index, { selfId = null, selfPlayerKey = null, selfName = null, fromLocationId = null, locations = {},
+  now = Date.now(), withinMs = PRESENCE_FRESH_MS, maxDays = Infinity } = {}) {
+  const t = Number(now) || Date.now();
+  const from = locations?.[fromLocationId] || null;
+  const me = normName(selfName || "");
+  return Object.values(index?.travelers || {})
+    .filter(c => c?.id && c.id !== selfId && c.where?.locationId
+      && !(selfPlayerKey && c.playerKey === selfPlayerKey && me && normName(c.name) === me)
+      && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
+    .map(c => {
+      const to = locations?.[c.where.locationId] || null;
+      const days = (from && to) ? walkingDays(from, to) : null;
+      return { ...c, days: Number.isFinite(days) ? days : null };
+    })
+    .filter(c => c.days == null ? maxDays === Infinity : c.days <= maxDays)
+    .sort((a, b) => (a.days ?? Infinity) - (b.days ?? Infinity));
+}
+
 /** "2 hours ago", in the words a person would use. */
 export function agoWords(ms) {
   const m = Math.max(0, Math.round((Number(ms) || 0) / 60000));

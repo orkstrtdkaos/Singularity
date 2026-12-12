@@ -39098,6 +39098,30 @@ console.log("\n── §448 · the stages already lived, and a name the story ne
   check("§448: ⛔ A NAME THE TELLING NEVER SAID IS SAID (F75), and one it did say is not said twice", N.namesLearnedUnsaid(before, reg, "\"Now the name… Who you are.\"").map(x => x.now).join() === "Sennet Pennock" && !N.namesLearnedUnsaid(before, reg, "\"Sennet,\" she says.").length && !N.namesLearnedUnsaid(before, reg, "It was Pennock's hand.").length && /namesLearnedUnsaid\(namesBefore, character\.npcRegistry, turn\.narration\)/.test(app));
 }
 
+// ⛔ AEVI 2026-12-12 (P34, Erik: "There already is a meet up feature… modify it so it's more user friendly"; F76).
+console.log("\n── §AEVI-P34 · where the other players' characters are, and the way to them ──");
+{
+  const TN = await import("../engine/travelers.js");
+  const now = Date.now(), iso = new Date(now - 3600e3).toISOString();
+  const locs = { a: { id: "a", worldPos: { colatitude: 18, longitude: 107, depth: 0 } }, b: { id: "b", worldPos: { colatitude: 18.1, longitude: 107.1, depth: 0 } },
+    c: { id: "c", worldPos: { colatitude: 60, longitude: 20, depth: 0 } } };
+  const idx = { travelers: {
+    me: { id: "me", name: "Vell", playerKey: "p1", where: { locationId: "a" }, updatedAt: iso },
+    oldme: { id: "oldme", name: "Vell", playerKey: "p1", where: { locationId: "a" }, updatedAt: iso },
+    hal: { id: "hal", name: "Halvard", playerKey: "p2", where: { locationId: "b", placeName: "B" }, updatedAt: iso },
+    far: { id: "far", name: "Far", playerKey: "p3", where: { locationId: "c" }, updatedAt: iso },
+    stale: { id: "stale", name: "Stale", playerKey: "p4", where: { locationId: "b" }, updatedAt: new Date(now - 9 * 864e5).toISOString() } } };
+  const opts = { selfId: "me", selfPlayerKey: "p1", selfName: "Vell", fromLocationId: "a", locations: locs, now };
+  const all = TN.travelersNear(idx, opts);
+  check("§AEVI-P34: other players' characters, nearest first, with the walk from here", all.map(c => c.name).join(",") === "Halvard,Far" && all[0].days < 1 && all[1].days > 50, all.map(c => `${c.name}:${c.days}`).join(" "));
+  check("§AEVI-P34: ⛔ an older card of this same character (same player, same name) is not another traveler (F76)", !all.some(c => c.id === "oldme"));
+  check("§AEVI-P34: a card not seen for days is not listed", !all.some(c => c.id === "stale"));
+  check("§AEVI-P34: 'nearby' keeps to a few days' walk", TN.travelersNear(idx, { ...opts, maxDays: 3 }).map(c => c.name).join(",") === "Halvard");
+  const appSrc = rd("app.js");
+  check("§AEVI-P34: the play screen offers 'go meet them' and the party panel 'plan the way', both through the journey planner",
+    /data-meet-loc=/.test(appSrc) && /go meet them/.test(appSrc) && /plan the way/.test(appSrc) && /if \(!planJourneyTo\(loc\)\) await travelTo\(loc\);/.test(appSrc));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

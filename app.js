@@ -135,7 +135,7 @@ import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the pe
 import { planJourney, seaWayWords, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
-import { travelersHere, travelerHereLine, whereOf, ledgerPeopleFor } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
+import { travelersHere, travelersNear, travelerHereLine, whereOf, ledgerPeopleFor } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
@@ -28815,7 +28815,14 @@ function renderPlay(turn, opts = {}) {
         .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]));
       if (!partyOn && !comps.length && !roster.length && !recruitable.length) return ""; // truly solo → the section disappears
       const count = (sharedScene?.party?.length || 0) + comps.length + roster.length;
-      const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>`}</div>` : "";
+      const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
+        // ⛔ AEVI 12-12 (P34): where the other players' characters are, so meeting one is a choice and not a guess.
+        let all = [];
+        try { all = travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name,
+          fromLocationId: character.currentLocationId, locations: CONTENT.locations || {} }); } catch { all = []; }
+        if (!all.length) return "";
+        return `<div class="sys-label" style="margin-top:6px">Other players' characters</div>${all.slice(0, 5).map(c => `<div class="known-npc"><span class="npc-name">${esc(c.name)}</span> <span class="hint">${esc(c.where.placeName || c.where.settlementName || "somewhere")}${c.days != null ? ` · about ${esc(daysWords(c.days))} as the crow flies` : ""}</span> <button class="link-btn" type="button" data-meet-loc="${esc(c.where.locationId)}" title="Plan the way there by the roads and gates you know">plan the way</button></div>`).join("")}`;
+      })()}`}</div>` : "";
       // SNG-135: ONE tight flex row per member — name · inline badge · compact action. Roster/roles/recruit
       // gating (SNG-126) unchanged; the companion description moves to the row title (hover) instead of a
       // printed line. data-rename/part/partally/recruit hooks are identical — layout only.
@@ -28924,8 +28931,17 @@ function renderPlay(turn, opts = {}) {
       if (sharedScene) return "";
       let here359 = [];
       try { here359 = travelersHere(sharedTravelers.index, { selfId: character.id, where: whereOf(character, CONTENT.locations || {}) }); } catch { here359 = []; }
-      if (!here359.length) return "";
-      return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">look for a shared scene</button></div>`;
+      // ⛔ AEVI 12-12 (F76): a card with this player's key and this character's name is an older copy of HER, not a traveler.
+      here359 = here359.filter(c => !(c.playerKey && c.playerKey === (character.playerKey || getPlayerKey()) && String(c.name || "").trim() === String(character.name || "").trim()));
+      if (!here359.length) {
+        // ⛔ AEVI 12-12 (P34): nobody in this town — but a friend's character a short walk away is worth one line and a way to go.
+        let near = [];
+        try { near = travelersNear(sharedTravelers.index, { selfId: character.id, selfPlayerKey: character.playerKey || getPlayerKey(), selfName: character.name,
+          fromLocationId: character.currentLocationId, locations: CONTENT.locations || {}, maxDays: 3 }).filter(c => c.days != null); } catch { near = []; }
+        if (!near.length) return "";
+        return `<div class="traveler-here">${near.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(c.name)} is at ${esc(c.where.placeName || c.where.settlementName || "a place nearby")}, about ${esc(daysWords(c.days))} away</span> <button class="link-btn" type="button" data-meet-loc="${esc(c.where.locationId)}">go meet them</button>`).join("<br>")}</div>`;
+      }
+      return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">meet them: start or join a shared scene</button></div>`;
     })()}
     ${(() => {
       // ⛔ CCODE-383 — A HOLD NEARBY IS KNOWN (Erik: "PCs should hear about what it is and who's running it"). One quiet line.
@@ -29825,6 +29841,12 @@ function renderPlay(turn, opts = {}) {
     else if (await askYes("No party found here. Start a shared scene others can join?")) startPartyScene();
     else renderPlay(character.activeScene?.lastTurn || null, {});
   };
+  // ⛔ AEVI 12-12 (P34): "go meet them" / "plan the way" — the journey planner by the roads and gates this character knows, or a short walk.
+  document.querySelectorAll("[data-meet-loc]").forEach(b => b.onclick = async () => {
+    const loc = b.getAttribute("data-meet-loc");
+    if (!loc || !CONTENT.locations?.[loc] || busy) return;
+    if (!planJourneyTo(loc)) await travelTo(loc);
+  });
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
   // ⚠️ NOT `click() ?? fallback`: `click()` returns undefined, so the fallback would ALSO run and search twice.
   if (meetBtn) meetBtn.onclick = async () => {

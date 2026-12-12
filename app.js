@@ -15083,7 +15083,7 @@ async function walkRoad(plan) {
 async function arriveByRoad(plan) {
   const u = plan.underway;
   const out = roadOutcome(plan, character, { rules: CONTENT.rules, abilities: fullCatalog() });
-  completeJourneyOn(character, plan, `Set out from ${u.fromName}; arrived at ${plan.destName} after ${out.days} days on the road.`);
+  completeJourneyOn(character, plan, `Set out from ${u.fromName}; arrived at ${plan.destName} after ${out.days} day${Number(out.days) === 1 ? "" : "s"} on the road.`);
   const names = Object.fromEntries((out.path || []).map(id => [id, CONTENT.locations[id]?.name || null]));
   const prompt = journeyArrivalPrompt(plan, out, { names });
   saveCharacter(character);
@@ -20617,7 +20617,10 @@ function renderSkillWheel(selectedId = null, status = "") {
       // what is reachable — `reachable` is `canLearnAbility`, the one gate SNG-218 §1 made authoritative.
       const reach3 = new Map();
       for (const nd of (m.nodes || [])) {
-        const tr = nd.tradition || nd.t;
+        // ⛑ AEVI F84 (Session 9): the wheel's nodes carry their people as `cls` (abilityGroupKey), not `tradition`,
+        // so every people read "0 crafts, none you can take" beside a full wheel. Braids are counted under neither.
+        if (nd.braid) continue;
+        const tr = nd.tradition || nd.t || nd.cls;
         if (!tr) continue;
         const cur = reach3.get(tr) || { all: 0, can: 0, owned: 0 };
         cur.all++; if (nd.reachable) cur.can++; if (nd.owned) cur.owned++;
@@ -23827,7 +23830,7 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
     <h2 style="margin-top:4px">${esc(q.title)}</h2>
     <p class="map-details-desc">${esc(q.summary)}</p>
     ${q.kind === "journey" && q.status === "active" && character.journey?.id === q.id ? `<div style="margin:8px 0"><button class="btn" id="quest-journey-go">${character.journey.underway ? "Take up the road to" : "Set out for"} ${esc(character.journey.destName)}</button> <button class="btn secondary" id="quest-journey-stay">${character.journey.underway ? "End the journey here" : "Stay"}</button></div>` : ""}
-    <div class="hint">${q.giver ? `From ${esc(q.giver)} · ` : ""}started ${q.startedAt ? "day " + esc(String(q.startedAtDay ?? "").trim() || new Date(q.startedAt).toLocaleDateString()) : "a while back"}</div>
+    <div class="hint">${q.giver ? `From ${esc(q.giver)} · ` : ""}started ${String(q.startedAtDay ?? "").trim() ? "Day " + esc(String(q.startedAtDay).trim()) : q.startedAt ? "on " + esc(new Date(q.startedAt).toLocaleDateString()) : "a while back"}</div>
     ${q.giverEntityId && character.codex?.topics?.[q.giverEntityId] ? `<button class="codex-link" data-questgiver="${esc(q.giverEntityId)}" style="margin-top:6px">◈ ${esc(character.codex.topics[q.giverEntityId].label)} in Codex</button>` : ""}
     ${q.progress?.length ? `<div style="margin-top:12px"><h3 class="codex-title" style="font-size:15px">The story so far</h3>${q.progress.map(p => `<div class="codex-fact">${esc(p)}</div>`).join("")}</div>` : ""}
     <div style="margin-top:14px">
@@ -24101,7 +24104,16 @@ function renderStructuredQuestDetail(q) {
         ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(o.summary)}</div></button>`; }).join("")}`
     : !resolved ? `<div class="hint" style="margin-top:16px">This isn't finished yet. Play it — the stages close as you actually do them, and the endings appear when you reach the decision.</div>`
     : `<h3 class="codex-title" style="font-size:15px;margin-top:16px">What you did</h3>
-      ${((q.outcomes.find(o => o.id === q.outcomeId)?.narration) || (q.outcomes.find(o => o.id === q.outcomeId)?.consequences) || []).map(c => `<div class="codex-fact">${esc(c)}</div>`).join("")}`}
+      ${(() => {
+        // ⛑ AEVI F86 (Session 9): an ending recorded by hand carries `narration: []`, and an empty array is truthy, so
+        // the `||` never reached anything else and "What you did" stood over nothing. First non-empty list wins; then
+        // the ending's own summary and the open facts it wrote into the Codex.
+        const oc = q.outcomes.find(o => o.id === q.outcomeId) || {};
+        const list = (x) => (Array.isArray(x) ? x : []).filter(v => typeof v === "string" && v.trim());
+        const lines = list(oc.narration).length ? list(oc.narration) : list(oc.consequences).length ? list(oc.consequences)
+          : list([oc.summary, ...(Array.isArray(oc.effects) ? oc.effects : []).filter(e => e && e.type === "codex_fact" && !e.secret).map(e => e.text)]);
+        return lines.map(c => `<div class="codex-fact">${esc(c)}</div>`).join("");
+      })()}`}
     <button class="btn secondary" id="sq-back" style="margin-top:16px">Back</button>
   </div>`);
   document.getElementById("sq-back").onclick = () => renderQuestLog();
@@ -24153,7 +24165,7 @@ function renderQuestLog() {
       <div class="quest" style="margin:3px 0">
         <span class="quest-title">${esc(def.name)}</span> <span class="cost">${esc(String(def.axis || "").replace(/_/g, "↔"))}</span>
         <div class="quest-note"><strong>Stakes:</strong> ${mdProse(def.stakes || "")}</div>${/* SNG-076: authored stakes render IN FULL — the prose IS the game; SNG-217: bold + line breaks, not raw ** and \n */""}
-        ${at.days > 2 ? `<div class="quest-note">It begins at ${esc(at.name)}, about ${daysWords(at.days)} on foot from here.</div>` : ""}
+        ${at.days > 2 ? `<div class="quest-note">It begins at ${esc(at.name)}, about ${daysWords(at.days)} from here as the crow flies; the road may be longer.</div>` : ""}
         <button class="btn" data-startquest="${esc(def.id)}" style="margin-top:6px">Take it on</button>
       </div>`).join("")}</div>` : "";
   const availSection = offerGroup("Available here", offers.filter(o => o.at.days <= 2)) + offerGroup("Heard of here, and far off", offers.filter(o => o.at.days > 2));
@@ -26902,7 +26914,13 @@ function renderGambitBuilder(status = "") {
       g.actions = actions;
       g.assessed = assessGambit(actions, gambitCtx());
     } catch (err) {
-      renderGambitBuilder("Couldn't read the plan (" + String(err?.message || err).slice(0, 60) + ") — try again.");
+      // ⛑ AEVI F88 (Session 9): "Failed to fetch" is the browser talking, not the game. A lost connection gets a
+      // player's sentence; any other reason keeps its words, and the raw error still goes to the console.
+      console.warn("[gambit] plan reader failed:", err);
+      const why88 = String(err?.message || err);
+      renderGambitBuilder(/failed to fetch|networkerror|load failed|network request failed/i.test(why88)
+        ? "Couldn't reach the GM to read the plan. Check your connection, then try again."
+        : "Couldn't read the plan (" + why88.slice(0, 60) + ") — try again.");
       return;
     }
     renderGambitBuilder();
@@ -29023,7 +29041,7 @@ function renderPlay(turn, opts = {}) {
         if (!near.length) return "";
         return `<div class="traveler-here">${near.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(c.name)} is at ${esc(c.where.placeName || c.where.settlementName || "a place nearby")}, ${esc(nearWords(c.days))}</span> <button class="link-btn" type="button" data-meet-loc="${esc(c.where.locationId)}" data-meet-said="${esc(c.where.placeName || "")}" data-meet-who="${esc(c.name)}">go meet them</button>`).join("<br>")}</div>`;
       }
-      return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">meet them: start or join a shared scene</button></div>`;
+      return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">meet ${here359.length === 1 ? esc(String(here359[0].name || "them").split(" ")[0]) : "them"}: start or join a shared scene</button></div>`;
     })()}
     ${(() => {
       // ⛔ CCODE-383 — A HOLD NEARBY IS KNOWN (Erik: "PCs should hear about what it is and who's running it"). One quiet line.

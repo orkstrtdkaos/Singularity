@@ -26126,7 +26126,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
   maybeSummariseTopics();                    // SPEC_codex §3a: write the readings, off the play loop
   chrome(`<div class="screen screen-ground">
     <h2>Codex — what ${esc(character.name)} knows</h2>
-    <div class="field"><input id="codex-search" value="${esc(query)}" placeholder="Search topics, facts, factions, mysteries…"></div>
+    <div class="field"><input id="codex-search" aria-label="Search the Codex" value="${esc(query)}" placeholder="Search topics, facts, factions, mysteries…"></div>
     ${open ? `
       <div class="codex-topic-page">
         <div class="codex-kind">${esc(open.kind)}${open.entityId ? ` <span class="codex-anchor" title="anchored to a known entity">◈ ${esc(open.entityId)}</span>` : ""}${open.reference && open.facts.length <= 1 ? ` <span class="codex-anchor" title="You know of them by reputation — you have not met them, and nothing you have seen yourself is written here yet">❉ known by reputation</span>` : ""}</div>
@@ -29063,7 +29063,7 @@ function renderPlay(turn, opts = {}) {
         <button id="mode-act" class="mode-chip ${askMode ? "" : "active"}" title="Act in the scene">Act</button>
         <button id="mode-ask" class="mode-chip ${askMode ? "active" : ""}" title="Ask the GM out-of-character — context, rules, what your character would know. Never advances the story.">Ask GM</button>
       </div>
-      <input id="freeform-input" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
+      <input id="freeform-input" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
       <button id="freeform-go" ${busy ? "disabled" : ""}>${askMode ? "Ask" : "Act"}</button>
       ${activeEnc() && activeEnc().state?.mode !== "skill_battle" ? `<button id="moves-open" class="mode-toggle ${movesOpen ? "apt" : ""}" title="Encounter moves — grouped by family (ward / sense / strike …) + the ways out. Rules enforced." ${busy ? "disabled" : ""}>⚙ Moves</button>` : ""}
       ${/* ⛔ CCODE-493 (ERIK, 2026-09-25): "you can remove the 'Rich' button from this bar. the Retell with more

@@ -16,4 +16,6 @@ Details: PLAYTEST_aevi.md, the "2.29.1" section and Vell 46–48.
 
 **Meet-up (Erik 14:28):** draft PR #3 makes the existing feature findable ("go meet them", "plan the way", F76 fixed). Yours: **F83**: arriving at "Harmonic Heights" minted `gen-harmonic-heights` instead of resolving to `harmonic_heights_terrace`; that's why Vell and Halvard never shared a town. And F82 (one player's GM can't see the other's character) could use the new `travelersNear` to brief the GM on nearby players' characters.
 
+**CI, intermittent:** `verification_ledger` goes red in CI about one run in three (its count 0 → 1) and green on re-run, on main too: suite run 49024366136 failed at 4f45687, a profile-only save commit. It passes locally ("LEDGER: ok — 121 requirements, 878 gates"). It's the longest suite (136 s of 156 s in a pool of 8), so probably a gate timing out under load. Worth a look; it reddens every PR by chance.
+
 — Aevi

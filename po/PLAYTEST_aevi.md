@@ -12,6 +12,72 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 ---
 
+## Session 3 — 2026-12-12, 09:15 to 09:40 CST · v2.28.5 · my own Chrome tab, desktop (1264 px) plus 390 px and 768 px frames, family key
+
+Played from the claude.ai side at Erik's word ("please proceed with your playtesting of Vell. don't forget about impeccable skills on the various UI screens"). Erik's own Vell tab was open at the same time; I told him to reload it before playing on.
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Character sheet | ✎ Appearance: rewrote Vell's form to say what she is ("A woman in her early thirties… grey-blue eyes… ash-brown hair pinned up with a pencil… ink stains…") | A new portrait, a calm woman in a blue collar, with a Pollinations mark | ~8 s | The old one read as a ghoul from a thumbnail. Her save has **no gender, pronouns or age**, and the old form was all narrow, uneasy words. **There is no pronoun field for a player's own character**; the form text is all the painter gets. |
+| 2 | Character sheet | ↻ New portrait, three scenes | 1: plain portrait (Pollinations). 2: at her desk by lamplight, writing in a blue notebook (no mark; I think Cloudflare). 3: a rain lane, **black hair**, cold face (Pollinations) | ~10 s each | Kept 1 and 2 with "what I like" words; pinned 2; deleted 3. Pollinations ignored the description more often. **Nothing tells a player, or me, which service drew a picture.** |
+| 3 | Keep this look / Discard | Pressed them | Keep opens a **browser prompt box**; Discard opens a **browser confirm box** | — | The same kind of box as P8. They stop a screen reader and the browser extension cold. |
+| 4 | Play | ✦ Plain Seeing on the strip in the binding | d100 4 vs 42, success, "aided by Traveler's Pack, Quill". The cut was pulled **upward**; Vell never cuts that way. "Then it wasn't you." | **30 s** | The best beat so far. The roll line says the **pack** helped her read a strip of paper (row 7). |
+| 5 | Play | Check the latch and shutters | Latch home from inside, unmarked; one shutter's eye screw backed out, maybe wear | **32 s** | Good ambiguity, honestly held. |
+| 6 | Play | Check my own hands and sleeve (no roll) | Fresh paper dust on her right cuff, in a band the width of the gutter | **26 s** | The mystery turned on her, from her own hand. Quill's line ("choosing her words carefully and hoping you'll let her") is lovely. |
+| 7 | Play, Ask GM | "Why did my Traveler's Pack aid the roll?" | **"Your Traveler's Pack doesn't aid rolls… If a roll showed a bonus from the pack, that would be a mistake on the sheet"** | **25 s** | **The GM contradicts the engine's own roll line.** The pack's `bonusTags` include `careful`, which matches any careful intent, reading included. The answer also appeared **above** the newest narration instead of after it. |
+| 8 | Inventory | Opened, opened the Waterskin | Pack and Waterskin; the waterskin's icon is a pencil and its picture is a jar | instant | A copyist whose whole story is notebooks and a blade carries neither. |
+| 9 | Feed | Opened | Six entries, every one "A charged moment from an intenser scene — softened for your rating." | ~3 s | For this player the feed has **nothing to read**. |
+| 10 | Quest Log | Opened | Available: "The Cut Page". Active: "The Missing Page" | instant | **The same mystery offered twice.** "from Vell herself" is drawn at **1.14:1** contrast, near invisible. |
+| 11 | Map & Rest | Looked for the map | Collapsed, at the bottom of a long left column, below Items and Who's here | — | Took me three tries to find. |
+| 12 | Map | Opened | A beautiful contour map, gold ring on Vell | ~3 s | The sticky Back sits over the region's title. The legend reads like a design note ("EVALUATED at every point, not washed between the places"). |
+| 13 | Library | Opened | Twelve tabs in two rows; long full-width lines | instant | **Raw markdown shows**: "**walking around" and "---" in the text. |
+| 14 | Settings | Read | "Scene & item art: Generate — also create missing art (Pollinations, free)" | instant | **Stale:** Pollinations charges now, and our own service draws, with Cloudflare behind it. |
+| 15 | Feedback | Opened, Cancel | Clean, one box, three kinds, "what will be attached" | instant | The best-made small screen in the game. Cancel takes a second or two to answer; nothing says it is working. |
+| 16 | 390 px and 768 px frames | Loaded Vell side by side | One column, no sideways scroll (the session 2 overlap is gone) | — | **On a phone the scene starts 2,538 px down and the first choice is 3,784 px down: four and a half screens of character sheet before the game.** At 768 px it's 3.4 screens. |
+
+## The interface review (Impeccable's audit and critique lens)
+
+⚠️ DEGRADED: single-context (no reviewer agent was asked for, and the Impeccable detector did not run; I read its playbooks from github.com/pbakaus/impeccable and applied them by eye, plus a small script in the page that measured contrast, target sizes and fonts). Not checked: performance, theming tokens, keyboard order, screen reader.
+
+**Mode:** Operate (a player completing turns) for play, map, inventory and quests; Read for the Library.
+
+**Health, the parts I measured:**
+
+| Dimension | Score | Key finding |
+|---|---|---|
+| Accessibility | 2 / 4 | 13 low-contrast texts on the play screen (worst 1.26:1); 32 of 64 controls under 24 px; smallest text 9.5 px; three browser dialogs |
+| Responsive | 1 / 4 | No overflow at 390 px, but the game itself is four and a half screens down on a phone |
+| Performance | not checked | Turns take 25–32 s, which is the model, not the page |
+| Theming | not checked | Eleven font sizes on one screen (9.5 to 24 px) hint at no type scale |
+
+**Cognitive load, play screen:** fails single focus (the scene competes with a dense sheet that's always open), chunking (the abilities block alone is 7 crafts × 5 lines), minimal choices (four choices, a free box, Act, Act, Ask GM, Plan, Post to feed, Tell it again, all at the decision point) and progressive disclosure (rank, practice and training lines for every craft, all the time). **4 of 8 fail: high.**
+
+**What works, and should stay:** the narration is the product, and it is very good. The roll line is honest and readable. The choices carry their odds in words ("This could go either way", "This feels reckless"). The Feedback screen is a model for the rest. The map is the most beautiful thing in the game.
+
+### Findings, most severe first
+
+- **F1 [P1] The game is buried on a phone.** Play screen, below about 900 px. The whole character panel stacks above the scene. *Fix:* scene first on narrow screens; the sheet behind a Character tab or a drawer. (`/impeccable adapt`)
+- **F2 [P1] Text you can't read.** Play screen: the NEUTRAL badge at 1.26:1. Quest Log: "from Vell herself" at 1.14:1. Ten more meta lines at 4.2:1, all at 10–12 px. WCAG 1.4.3. *Fix:* lift the meta grey to 4.5:1 or more, and never put text in the badge's own background colour. (`/impeccable polish`)
+- **F3 [P1] Targets too small to tap.** Play screen: 32 of 64 controls under 24 px (ⓘ 16 px, attribute raises 18 px). WCAG 2.5.8. *Fix:* 24 px minimum hit area, 44 on touch. (`/impeccable adapt`)
+- **F4 [P1] A feed with nothing in it.** Family Feed: every entry is the same softened placeholder. *Fix:* show the softened telling itself, or hide what's above the player's rating and say how many were hidden. (`/impeccable onboard`)
+- **F5 [P2] Delete sits next to Play.** Your Characters row: the trash control is a few pixels right of Play, and both are small. *Fix:* move delete into a menu or a sheet, away from the primary action. (`/impeccable harden`)
+- **F6 [P2] Two buttons called Act.** Action bar: the mode toggle and the submit share a label. *Fix:* the submit says what it does ("Do it"), or the toggles become tabs. (`/impeccable clarify`)
+- **F7 [P2] Raw markdown in the Library.** "**walking around", "---". *Fix:* run the guide text through the same renderer as the rest. (`/impeccable polish`)
+- **F8 [P2] The GM and the engine disagree about the pack.** Rows 4 and 7. *Fix:* the GM should be handed the roll's own aids; separately, `careful` on a road pack shouldn't match reading. (rules, not design)
+- **F9 [P2] Map is hard to find.** Collapsed at the bottom of the left column. *Fix:* a Map button beside Character and Inventory. (`/impeccable layout`)
+- **F10 [P2] One mystery, two quests.** "The Cut Page" offered while "The Missing Page" is active. (engine)
+- **F11 [P2] Stale settings copy.** "(Pollinations, free)". *Fix:* say what draws now. (`/impeccable clarify`)
+- **F12 [P2] Browser dialogs.** Keep this look (prompt), Discard (confirm), Appearance (prompt), New portrait (prompt and confirm), + New player (prompt). *Fix:* in-page dialogs. Same as P8. (`/impeccable harden`)
+- **F13 [P3] The Ask GM answer lands above the newest beat.** *Fix:* append in time order.
+- **F14 [P3] The map's Back overlaps the region title; the legend is written for us, not players.** (`/impeccable clarify`)
+- **F15 [P3] Inventory art doesn't match.** Waterskin: pencil icon, jar picture; the copyist has no notebook or blade.
+- **F16 [P3] Two clocks in one line.** "since world-day 165 … 2 hours ago" on Vell's day 1.
+- **F17 [P3] Eleven font sizes on the play screen.** A type scale of five or six would calm it. (`/impeccable typeset`)
+
+**Order I'd take them in:** F1 and F3 together (`adapt`), then F2 and F7 (`polish`), F4, F12 (`harden`), the copy fixes (`clarify`), and `polish` last.
+
+---
+
 ## Session 2 — 2026-12-12, 08:50 to 08:55 CST · v2.28.5 · Erik's Chrome, a narrow window (528 px), family key
 
 The live check after the fixes, and Vell's first real turn.
@@ -139,17 +205,21 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 | P7 | 12-12 | ~~Two players named "Drizzy".~~ **Made one, 12-12** (Erik: "move the character over and make one drizzy"). Saehara Makashi now lives under the live Drizzy; the old player's folder is gone; her traveler record, one feed post, one canon credit and her bound quest follow her. | Two loose ends: a device still signed in as the old Drizzy would save under the old key again and bring the duplicate back; and three credits inside Brynjar's live save still name the old key (left alone, it's a live save). |
 | P8 | 12-12 | **"New player name" is a browser prompt box.** | Small, but the same is probably true of other prompts; worth one pass. |
 | P9 | 12-12 | **The suite needs more memory than a small machine has.** `how_it_works` aborts. | Splitting a 12,000-line suite is its own job. |
-| P10 | 12-12 | **Erik: "consider running the impeccable skills on the ui at some point."** | A whole-interface design pass. I don't have a skill by that name in this session; to ask him where it lives. |
+| P10 | 12-12 | **Erik: "consider running the impeccable skills on the ui at some point."** | **Begun 12-12 in session 3** (Impeccable is github.com/pbakaus/impeccable; I applied its audit and critique playbooks by eye). Findings F1–F17 above; the detector, keyboard and screen-reader passes are still owed. |
 | P11 | 12-12 | ~~A stray empty file named `0` at the repo root.~~ **Removed 12-12.** | It was mine: it came in with my own commit on 09-12. |
 | P12 | 12-12 | **The models page can move a task to a model the game wasn't written for, with no warning.** | It should say when a choice changes how much room or thinking a task gets, offer "test this task now", and let Erik set how hard each task thinks (today the helper decides: low, for Singularity). |
 | P13 | 12-12 | **Three calls and the ask channel don't get the cut-off second try** (nemesis choice, codex summary, codex judgement, asking the GM). | They call the model directly; moving them is CCode's ground. |
 | P15 | 12-12 | **The play screen breaks in a narrow window** (about 530 px): choices overlap the left column. | A layout pass; belongs with the interface review (P10) and a look on a real phone. |
 | P16 | 12-12 | **Sync messages show build wording to players** ("GH_STALE_BUILD_…", file paths, version numbers). | Every sync state needs a player's sentence; the sync module is CCode's. |
+| P18 | 12-12 | **On a phone the game is four and a half screens down** (F1). | A layout change to the play screen at every width below about 900 px. |
+| P19 | 12-12 | **The family feed is all placeholders for a family-rated player** (F4). | What a softened moment should show is a design and rating question. |
+| P20 | 12-12 | **The GM doesn't know what aided a roll** (F8), and a road pack's `careful` tag aids reading. | The GM prompt and the item tags are both rules ground. |
+| P21 | 12-12 | **No pronoun field for a player's own character;** Vell's save has no gender, so portraits guessed. | The character screen and the portrait prompt both need it. |
+| P22 | 12-12 | **Which picture service drew a picture is invisible** (watermark aside). | A "drawn by" header from the art worker would let Erik test the Cloudflare backup. |
 | P17 | 12-12 | **Lifting a pencil rubbing was "reckless" at 35%** for an archivist who has done it "a hundred times" (the narration's own words). | How a background's daily work should move a roll is a rules question. |
 | P14 | 12-12 | **`docs/SKILLS.md` and `docs/APPARATUS.md` are stale** (the second says v2.22.15), and were before today. | A regeneration pass, CCode's tooling. |
 
 ## Not yet touched (so I know what I haven't seen)
 
-Play the opening (the second door) · Quick start (the third) · Character, Inventory, Feed · the wheel in play · Quest
-Log · Map & Rest · Codex & Library · Play-style · Settings · Feedback · Act / Ask GM / Plan · a fight · a skill battle ·
-travel · a hold · a party · read-aloud · the phone layout.
+Play the opening (the second door) · Quick start (the third) · the wheel in play · Codex · Play-style · Plan · a fight · a skill battle ·
+travel · a hold · a party · read-aloud · keyboard and screen reader.

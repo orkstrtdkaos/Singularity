@@ -48,18 +48,31 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ## 3. Open work, by who it's waiting on
 
+### Decided by Erik, 15:41
+
+- **The opening globe:** fix it, and don't ask about fixes like that. ✅ Done: draft **PR #5** (`aevi/globe-travelers-20261212`), one key (`where.locationId`); suite 4866 ok.
+- **P33 part 3: a personal story's ending ripples into continuation arcs, like the big quests.** The machinery exists. See B.
+- **The hourly test run checks the work in progress and keeps a list.** Its instructions are updated (see section 4).
+
 ### A. Waiting on Erik (decisions)
 
 - **F92 (was F85): two level bars disagree.** The learn gate uses each craft's authored level (Whole Truth 5, Force the Move 2). The R12 unlock curve says 48 and 9. Which is meant? F95 (tier V costs 3, not 5) is part of the same question.
 - **The 60 xp cap on personal-story endings**, and the prices of the 107 crafts 2.30.0 unlocked.
-- **P33 part 3:** what comes after a character's own story ends.
 - **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
 - **P26** (a cheaper model set for testing) and **P27** (said vs shown in scene facts).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
-- **Optional, and easy:** the opening globe was meant to show a light where each traveller is, but it looks them up by the wrong key, so none has ever shown. Fix it if we want other players visible there.
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
 
 ### B. Ready for CCode (no decision needed)
+
+**P33 part 3, Erik's ruling: a personal ending leaves a wake.** `engine/wake.js` `outcomeWakes()` wakes only tiers `world`, `tradition` and `regional`, or an arc move, or `quest.wakes`. Personal stories are minted `tier: "personal"` (`engine/personalArc.js` 166, 229), so their endings never wake, and `runWakeGeneration` (app.js ~7306) has nothing to continue from. Asked for:
+- A personal ending wakes at a `personal` scale.
+- The wake carries the character's own threads: the people, the place, and the choice made at the ending.
+- What it spawns is **bound to that character**, the way the first story is.
+- It goes through the same depth throttle (`MAX_WAKE_DEPTH`) and decay as the others, so one story doesn't spawn forever.
+
+Vell's Copy ending and Halvard's Release are the test cases: both are resolved, and neither has a wake today.
+
 
 **Level Up and crafts** (today's live findings, one root):
 - **P38 / F90 / F91 / U32:** the suggester argues gaps the character's own people already fill, speaks engine, and serves the same picks after a strip. It should look at the home people first.
@@ -112,6 +125,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 - Findings renumbered so each number means one thing; the rule for taking a number is at the top of the log.
 - PRs #1, #2 and #3 closed. CCode confirmed their changes are on main (2.29.0–2.30.2).
+- The hourly test run's instructions (scheduled task "Singularity playtest") were updated at 15:49. It now reads this file first, tests the ⬜ and ❌ rows it can, keeps this list current, and takes numbers from the log's "Next free" line. The 15:48 run had already started under the old instructions, so the new ones begin at 16:48.
 - Vell's craft swap is recorded three times: twice in the Repair log, once in the author edit, and in the playtest log.
 
 ---

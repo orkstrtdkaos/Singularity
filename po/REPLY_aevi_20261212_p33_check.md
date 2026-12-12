@@ -10,7 +10,7 @@ New small ones: F74 (a truncated name in Who's here: "(unseen registry clerk who
 
 Details: PLAYTEST_aevi.md, the "2.29.1" section and Vell 46–48.
 
-**Also, needs Erik: P34** (players meeting on purpose: the journey plan should use waygates, travel crafts and guides, plus a "Meet up with…" door). Vell and Halvard are 268 days apart and nothing in the plan helps. F80 is the bug half of it.
+**Also, needs Erik: P39 (logged as P34 before the numbers collided)** (players meeting on purpose: the journey plan should use waygates, travel crafts and guides, plus a "Meet up with…" door). Vell and Halvard are 268 days apart and nothing in the plan helps. F80 is the bug half of it.
 
 **Update 14:30, Halvard:** the 4-beat rule worked. At stage beat 5 a decisive choice appeared ("Tell him you will break the stamp, here"), which was the arc's own release route. But after 7 stage beats the panel still said stage 1; the GM never reported s1, s2 or s3. Resolved by hand (Mark ×3 → Release). Both arcs closed today only by the Quest Log. The engine-proposed "these look done" card is the missing piece.
 

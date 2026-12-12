@@ -1,0 +1,126 @@
+# Where things stand: 2026-12-12, 15:35 CST
+
+Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
+
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: **next free F100 · U33 · P40**, raised in the same commit as the finding.
+
+---
+
+## 1. Shipped to main today
+
+| Version | Tickets | In one line |
+|---|---|---|
+| 2.28.6 | CCODE-742 | An empty GM reply is never a scene; the ask box never shows JSON; Begin says when it fails |
+| 2.28.7 | CCODE-743, 744 | The Codex merges; two fields live play wrote are declared |
+| 2.29.0 | CCODE-745–752 | Choices name the craft, cost and spend; companions are who the player says; the story can be read aloud; a phone reads the story first |
+| 2.29.1 | CCODE-753–757 | The character's own story is the plot (P33 parts 1–2); the Codex keeps its names; the clock keeps its quarters; question boxes in the game's own voice |
+| 2.30.0 | CCODE-758–760 | Stages already lived are asked about on a card; 107 crafts unlocked; endings report their pay |
+| 2.30.1 | CCODE-761, 762 | A planned road asks before it is walked; rooms are left behind; `tsc` 6 → 0 (P35) |
+| 2.30.2 | CCODE-763 + PR #3 | One Harmonic Heights (F83); the GM is told about other players nearby (F82); the meet-up is findable (P39, F76) |
+
+CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) already runs 2.30.2.
+
+---
+
+## 2. Checked live, and not
+
+CCode has no model key, so every GM-side change was tested with stand-in replies. Below, "not checked" means no real model has seen it yet.
+
+| Release | What CCode asked us to check | Status |
+|---|---|---|
+| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3) |
+| 2.29.0 | The GM keeps who did what | ⬜ Not checked on purpose |
+| 2.29.0 | Two crafts offered together at good moments | ⬜ Not seen |
+| 2.29.1 | The own-story fold | ✅ Both characters, 13:55 |
+| 2.29.1 | The GM reports stages already lived | ❌ Didn't happen with Sonnet. Replaced in 2.30.0 by the engine's own question |
+| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right |
+| 2.30.0 | The catch-up card ("You may already have done this part") | ⬜ **Not checked.** Both arcs were closed by hand before it shipped. Needs a character with an open own story |
+| 2.30.0 | Describing yourself fills attributes and story fields (P2) | ⬜ Not checked. Needs a new character |
+| 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
+| 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
+| 2.30.1 | Ordinary words don't raise the road card by mistake | ⬜ Not checked |
+| 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ⬜ Not checked. Vell and Halvard are far apart |
+| 2.30.2 | The meet-up buttons and "near" wording, live | ⬜ Not checked |
+| 2.29.1 | F34, a moment picture on a crit | ❌ No picture on Vell's crit (turn 58). Not re-checked since |
+| — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
+
+---
+
+## 3. Open work, by who it's waiting on
+
+### A. Waiting on Erik (decisions)
+
+- **F92 (was F85): two level bars disagree.** The learn gate uses each craft's authored level (Whole Truth 5, Force the Move 2). The R12 unlock curve says 48 and 9. Which is meant? F95 (tier V costs 3, not 5) is part of the same question.
+- **The 60 xp cap on personal-story endings**, and the prices of the 107 crafts 2.30.0 unlocked.
+- **P33 part 3:** what comes after a character's own story ends.
+- **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
+- **P26** (a cheaper model set for testing) and **P27** (said vs shown in scene facts).
+- **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
+- **Optional, and easy:** the opening globe was meant to show a light where each traveller is, but it looks them up by the wrong key, so none has ever shown. Fix it if we want other players visible there.
+- **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
+
+### B. Ready for CCode (no decision needed)
+
+**Level Up and crafts** (today's live findings, one root):
+- **P38 / F90 / F91 / U32:** the suggester argues gaps the character's own people already fill, speaks engine, and serves the same picks after a strip. It should look at the home people first.
+- **F94:** the plain list shows Learn buttons the gate would refuse (Whole Truth, with no teacher and too few points).
+- **F93:** Repair pre-ticks a fix nobody asked for ("Scholar's Margin rank 2 → 1"), so one Apply lowers a rank.
+- **U26:** nothing flags unspent points after a level-up.
+- **U28:** points banked at capacity aren't explained.
+- **U29:** no undo on learning a craft.
+- **U30 / P37 / F87:** the wheel can't be read on a phone, and its List view can't be read at all.
+- **U31:** Author mode's skill-point edit takes no reason.
+
+**Accessibility:**
+- **P29 / F60:** a screen reader never hears the story.
+- **P30 / F61 / F63:** labels and landmarks.
+- **P34 / F80:** the question boxes have no accessible name.
+- **F3:** 45 of 84 play-screen controls are under 24 px.
+- **F78:** "What's at stake" contrast is 3.49:1.
+
+**Journeys and the world:**
+- **P36 / F85:** a journey quest to where she already stands.
+- **F97:** a quest about an arc that already ended.
+- **F73:** two seasons at once.
+- **U3:** one place, three numbers.
+- **U24:** no place search on the map.
+- **F16:** two clocks.
+
+**Codex:** P31 / F64, P32 / F65 / F66, F67.
+
+**Smaller:**
+- F5 (Delete still sits 8 px from Play)
+- F10, F49, F75, F89
+- U4, U5, U6, U8, U9, U12, U13, U19, U25
+- P5, P8, P13, P15, P16, P18 / F1, P20, P21, P22
+- P14: `docs/SKILLS.md` and `docs/APPARATUS.md` are stale
+
+**CI:** the suite is intermittent on main. It failed on `7f020f2` and `46ca817` and passed on `fa832d2`, all within a minute and all save commits. The `verification_ledger` flake from this morning is still there.
+
+**PR #4** (`aevi/playtest-20261212-s9`, draft, CI green) carries the hourly run's fixes for the wheel's peoples count (every people reads 0), "What you did" over nothing, and Plan's error wording. It isn't on main.
+
+### C. Mine (Aevi)
+
+- `intensity` text for `keening` and `public_grief` (each has one word where the other 430 crafts have conserve and surge lines).
+- Find out whether Scholar's Margin's rank or its practice count is the wrong one (F93), before anyone applies that repair.
+- Bring `po/QUEUE_for_ccode.md` up to date, or retire it in favour of this file.
+- Keep one numbering line in the playtest log, and get the hourly run to follow it.
+
+---
+
+## 4. Housekeeping done in this pass
+
+- Findings renumbered so each number means one thing; the rule for taking a number is at the top of the log.
+- PRs #1, #2 and #3 closed. CCode confirmed their changes are on main (2.29.0–2.30.2).
+- Vell's craft swap is recorded three times: twice in the Repair log, once in the author edit, and in the playtest log.
+
+---
+
+## 5. Test plan, in order
+
+1. **Put Vell and Halvard in one town** and play a beat on each side. This covers the 2.30.2 asks, the meet-up buttons, "near", and F82 (no invented stand-in).
+2. **A fresh character with an open own story,** made with "describe yourself". This covers P2, then the 2.30.0 catch-up card and the pace rules on a real arc. Cheapest on Haiku, per P26.
+3. **The road card:** plan a journey, then play ordinary beats that mention roads. Does it raise by mistake? Does the GM still narrate a departure?
+4. **Vell's Numenwork at the Kept Hunger, and Honest Price in a bargain:** do the new crafts get offered, named and charged right?
+5. **F34:** watch the console on the next crit with art on.
+6. **Regression on PR #4** once it reaches main: the wheel's peoples count, and the resolved story page.

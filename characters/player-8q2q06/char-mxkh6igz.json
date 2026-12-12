@@ -11,8 +11,8 @@
   "xp": 101,
   "attributes": {
     "physical": 2,
-    "mental": 4,
-    "social": 3,
+    "mental": 5,
+    "social": 4,
     "practical": 3
   },
   "skills": {
@@ -69,8 +69,8 @@
   "attunement": 2,
   "maxHealth": 30,
   "health": 30,
-  "maxEnergy": 105,
-  "energy": 105,
+  "maxEnergy": 129,
+  "energy": 129,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1636,14 +1636,14 @@
   "subAttributes": {
     "strength": 2,
     "agility": 2,
-    "reason": 4,
-    "insight": 4,
+    "reason": 5,
+    "insight": 5,
     "presence": 3,
-    "rapport": 3,
+    "rapport": 4,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 3,
+  "pendingSubPoints": 0,
   "skillPoints": 0,
   "discoveries": [],
   "codex": {
@@ -3175,8 +3175,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797093196874,
-  "rev": 59,
+  "updatedAt": 1797093360952,
+  "rev": 62,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3620,5 +3620,12 @@
       }
     ],
     "note": "No aspirations declared, so the shape this level is: go deeper into the cerebral truth-reading identity (Scholar's Margin, Cold-Read) or begin closing the gap in social leverage (Weighed Word, Standing Word) — the kit is all perception and fact, almost nothing that acts on people yet."
-  }
+  },
+  "ladderPaid": {
+    "reason": 5,
+    "rapport": 4,
+    "craft": 3
+  },
+  "companyCapacity": 6,
+  "equipmentBonusCap": 2
 }

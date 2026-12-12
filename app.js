@@ -20537,7 +20537,10 @@ function renderSkillWheel(selectedId = null, status = "") {
       // what is reachable — `reachable` is `canLearnAbility`, the one gate SNG-218 §1 made authoritative.
       const reach3 = new Map();
       for (const nd of (m.nodes || [])) {
-        const tr = nd.tradition || nd.t;
+        // ⛑ AEVI F84 (Session 9): the wheel's nodes carry their people as `cls` (abilityGroupKey), not `tradition`,
+        // so every people read "0 crafts, none you can take" beside a full wheel. Braids are counted under neither.
+        if (nd.braid) continue;
+        const tr = nd.tradition || nd.t || nd.cls;
         if (!tr) continue;
         const cur = reach3.get(tr) || { all: 0, can: 0, owned: 0 };
         cur.all++; if (nd.reachable) cur.can++; if (nd.owned) cur.owned++;

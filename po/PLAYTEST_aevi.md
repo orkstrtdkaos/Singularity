@@ -22,6 +22,26 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
+## Session 10 — 2026-12-12, from 15:49 CST · v2.30.2 on main · review and regression from a local copy (1264, 768 and 390 px)
+
+No turns. Live play saved Vell at 15:46, three minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. As in Sessions 7–9 I loaded **a copy of Vell's save from origin (as of 15:46) into a local copy of 2.30.2** in my own workspace, `?dev=0`. This time the copy could also **read** shared files (the travelers list, parties) from my clone of origin, so the 2.30.2 "who's near" lines show; every write and every other request was refused (none was attempted). Nothing I pressed reached a save, a model or the family.
+
+### a. Vell's story (read, not played)
+
+| Where | What I saw | Read |
+|---|---|---|
+| Play screen, as saved at 15:46 | The same beat as Session 9: Day 5, dawn, the Kept Hunger let her go, Corvin Aldertide waits on the lawspeaker's bench. The choices are the same four; Plain Seeing now reads "roughly **90** in a hundred" (S9: ~100). **New at the top: "✦ Halvard Ness is in Harmonic Heights — Lower Terrace — last seen about the place, 45 minutes ago · meet them: start or join a shared scene."** The header reads "Harmonic Heights — Lower Terrace" (2.30.2 folded her minted copy into the real terrace, F83). Roster → play screen: **0.43 s**. | **For the first time the two characters stand in one place.** And the story hasn't caught up: the man on the bench, "a lawspeaker asking for a Verist to read his seal", is still the stand-in Corvin, while the real lawspeaker is a few yards off in the same scene (**F101**). Who's here lists Hessa and Corvin, not Halvard. |
+
+### b. First looks: the party and meet-up (2.30.2), and the Quest Log's "This is done / Let it go" (from "Not yet touched")
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Play → Company → Party | Read it | "PARTY · Find or start a party here", then **"OTHER PLAYERS' CHARACTERS: Halvard Ness · Harmonic Heights — Lower Terrace · here"** and "Silas Weir · Millbrook · about 61 days away, as the crow flies · **plan the way**". | — | The right list in the right place. "as the crow flies" is honest (the road is longer), though the Quest Log says the same Millbrook is "about 61 days **on foot**" (F102). |
+| 2 | Party → "Find or start a party here" | Pressed it | The game's own box: "No party found here. Start a shared scene others can join? No / Yes". I answered No. | 0.75 s | Clear, and the box now has a name (`aria-labelledby`), see F80 below. |
+| 3 | Top line → "meet them: start or join a shared scene" | Pressed it | **The same box**, word for word. Escape closes it. | 0.87 s | Two buttons, two names, one action (F103). When the friend is *here*, "meet them" could say whom: "Halvard is here. Start a shared scene he can join?" |
+| 4 | 📜 Quest Log | Opened it | "HEARD OF HERE, AND FAR OFF (2)": What the Water Remembers ("It begins at Millbrook, about 61 days on foot from here") and The Choir That Means Nothing (47 days), each with "Take it on". Then ACTIVE (1) The Lawspeaker's Seal; RESOLVED (1) The Cut Page · Copy; COMPLETED (2), **two "Journey to Harmonic Heights"**. | 0.87 s | F72 is fixed: far-off quests say how far. The second completed journey still reads as an unwalked plan (F85, below). |
+| 5 | Quest Log → The Lawspeaker's Seal | Opened it | Premise, "From a rumor from the Heights · **started day 12/12/2026**", five "story so far" lines, "Ask the GM for guidance", **"This is done", "Let it go"**, Back. | 0.7 s | U23 is fixed: a GM-made quest can now be closed. I didn't press either (the live session decides). "started day 12/12/2026" mixes a calendar date with the game's "Day 5" (F100). The premise is Halvard's errand, word for word (F101). |
+
 ## Session 9 — 2026-12-12, 14:49 to 15:04 CST · v2.30.0 on main · review and regression from a local copy (1264, 768 and 390 px)
 
 No turns. Live play saved Vell at 14:33 and Halvard at 14:47, two minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. As in Sessions 7 and 8, I loaded **a copy of Vell's save from origin (as of 14:33) into a local copy of 2.30.0** in my own workspace, with `?dev=0` and every request that isn't to the local copy blocked (the page asked only for the art service, and was refused). Nothing I pressed there reached a save, a model or the family.

@@ -76,6 +76,7 @@ import { schoolsDetailForGM } from "./substrate.js"; // SNG-193b §3.6: the GM k
 import { abilitiesForGM } from "./progression.js";
 import { codexForGM } from "./codex.js";
 import { factsForGM } from "./facts.js";
+import { claimsForGM, heldForGM } from "./claims.js";   // CCODE-764
 import { evolvedItemsForGM } from "./evolution.js";
 import { emergenceNoticeForGM } from "./practice.js";
 import { detectAnomalies, anomaliesForGM, repairPanelForGM } from "./corrections.js";
@@ -612,6 +613,15 @@ export const GM_CONTEXT = [
   { key: "pairDetail", builder: "twocraft.PAIR_PROMPT when one is due (app.js)", carries: ["offer a choice that uses two of their crafts together"],
     reachedBy: "a turn that is due one", spec: "CCODE-746", views: ["turn"],
     build: (env) => env.ephemera?.pairDetail ?? null },
+  { key: "heldDetail", builder: "claims.heldForGM", carries: ["what isn't so and people act on as true: who holds it, what breaks it", "what the character has told others that isn't so"],
+    reachedBy: "a falsehood craft won, or a lie told", spec: "CCODE-766", views: ["turn", "ask"],
+    build: (env) => heldForGM(env.character) },
+  { key: "lieMadeDetail", builder: "claims.makingFor → makingForGM (app.js)", carries: ["that a won falsehood craft may make something false hold, once", "that a won Harbor may hide a true thing"],
+    reachedBy: "a won roll of a falsehood craft, or of Harbor", spec: "CCODE-766", views: ["turn"],
+    build: (env) => env.ephemera?.lieMadeDetail ?? null },
+  { key: "claimReadDetail", builder: "claims.readingFor → readingForGM (app.js)", carries: ["what a won truth craft shows of a claim: so or not, and whether they believe it", "that a failed one shows nothing"],
+    reachedBy: "a roll of a craft that sees through people, on somebody who has claimed something", spec: "CCODE-764", views: ["turn"],
+    build: (env) => env.ephemera?.claimReadDetail ?? null },
   { key: "placeSlipDetail", builder: "intent.placeSlip on the last scene's setting (app.js)", carries: ["the scene and the header name two places"],
     reachedBy: "a scene set somewhere the header is not", spec: "CCODE-749", views: ["turn"],
     build: (env) => env.ephemera?.placeSlipDetail ?? null },
@@ -623,6 +633,12 @@ export const GM_CONTEXT = [
   { key: "factsDetail", builder: "facts.factsForGM", carries: ["pinned findable facts"],
     reachedBy: "always", spec: "§13", views: ["turn", "ask"],   // CCODE-751: a player asks who made the mark, and the record knows
     build: (env) => factsForGM(env.character) },
+  { key: "claimsDetail", builder: "claims.claimsForGM", carries: ["what people have said, as their word", "whether each is so, for the GM alone"],
+    reachedBy: "a factUpdates claim", spec: "CCODE-764", views: ["turn"],
+    build: (env) => claimsForGM(env.character) },
+  { key: "claimsAskDetail", builder: "claims.claimsForGM({ secrets: false })", carries: ["what people have said, and never whether it is so"],
+    reachedBy: "a factUpdates claim, when the player asks the GM", spec: "CCODE-764", views: ["ask"],   // ⛔ the player is the one listening
+    build: (env) => claimsForGM(env.character, { secrets: false }) },
   { key: "diceRulesDetail", builder: "rulestalk.rulesForAsk", carries: ["how a roll is built, in numbers", "the last roll, part by part"],
     reachedBy: "Ask GM", spec: "CCODE-751", views: ["ask"],
     build: (env) => rulesForAsk({ rules: env.CONTENT.rules, intensity: env.CONTENT.intensity, help: env.CONTENT.helpText, roll: env.lastRoll }) },

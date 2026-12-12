@@ -70,6 +70,7 @@ import { payAt, saidPaid } from "./money.js";   // ⛔ CCODE-450: those at stand
 import { buildFunctionIndex } from "./functions.js";     // the verb → family index the dice read a person's crafts through
 import { seedArc, fomentArc, surfaceableArcs, markSurfaced, seasonalPressure } from "./latentarcs.js"; // SNG-191 §7: the world's own agenda
 import { ensureCanonStore, promotionCandidates, promoteInto, canonForViewer, applyCanonLook } from "./canon.js";   // CCODE-422: where a look lands
+import { heldToSend, foldHeld, takeHeld } from "./held_world.js";   // CCODE-769: what a craft made a whole people believe
 
 const NEWS_CAP = 20;
 // ⛔ CCODE-439 — WHAT WAITS TO BE SHOWN is its own, larger cap: it shared the GM's twenty, so a week away dropped the oldest lines before
@@ -1834,7 +1835,38 @@ export async function syncSharedCanon({ character, profile, content, region = "v
   const view = store ? canonForViewer(ensureCanonStore(store, region), profile) : [];
   // ⛔ CCODE-422: and the world's looks for authored subjects, which are not entities and so are not in the view
   const looks = store ? (ensureCanonStore(store, region).looks || {}) : {};
-  return { synced: true, promoted, view, looks };
+  return { synced: true, promoted, view, looks, store };
+}
+
+/** CCODE-769 (po/SPEC_aevi_said_and_shown.md, session 5) — A LIE A CRAFT HOLDS FOR A WHOLE PEOPLE IS HELD IN EVERYBODY'S GAME, and whoever
+ *  sees through it breaks it for everybody (engine/held_world.js). Through the same merge as everything else in the canon file, and written
+ *  only when this game has something new to say. `store`: the canon as `syncSharedCanon` has just read it. The only
+ *  news it makes is about this character's own lies. Never throws. */
+export async function syncHeld({ character, viewer = {}, rating = null, store = null, region = "valley", now = Date.now() } = {}) {
+  let shared = false;
+  try { shared = syncEnabled(); } catch { shared = false; }
+  if (!shared || !character?.worldState) return { synced: false };
+  const ws = character.worldState, worldDay = absoluteWorldDay(now), day = readClock(character.clock).day, out = heldToSend(character, { worldDay, rating });
+  try {
+    if (out.rows.length || out.ends.length) {
+      await pushMergedFile(CANON_PATH(region), (remote) => { store = ensureCanonStore(remote || {}, region); return foldHeld(store, out, { worldDay }) ? store : null; }, `canon: what people believe, from ${character.name || character.id}`);
+      for (const { f } of out.rows) f.sent = [f.status, f.lasts, f.breaksIf].join("|");
+      for (const { f } of out.ends) f.sent = "world";
+    }
+  } catch (err) {
+    console.warn("[held] shared sync skipped:", err?.message);   // not marked sent, so it goes next time
+    return { synced: false };
+  }
+  if (!store) return { synced: false };   // nothing to say and nothing freshly read: what was read last stands
+  const { news, elsewhere } = takeHeld(character, store, { worldDay, day, viewer });
+  ws.heldAbroad = elsewhere;
+  if (news.length) {
+    ws.news = ws.news || []; ws.unseenNews = ws.unseenNews || [];
+    const stamped = news.map(n => stampNews(n, { day: ws.lastTickDay, worldDay, section: "yours" }));
+    ws.news = [...ws.news, ...stamped].slice(-NEWS_CAP);
+    ws.unseenNews = [...ws.unseenNews, ...stamped].slice(-UNSEEN_CAP);
+  }
+  return { synced: true, sent: out.rows.length + out.ends.length, news, elsewhere };
 }
 
 // ---------- SNG-BATCH-9 Phase 2: living advancement (offscreen) ----------

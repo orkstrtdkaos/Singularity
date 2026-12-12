@@ -14,6 +14,7 @@ import { SUBS, syncParentAttributes } from "./progression.js";
 import { isMinorSubject } from "./art.js";
 import { smartClamp, namesMatch } from "./namematch.js"; // SNG-152 (missed in the first sweep — see below)
 import { BOND_TYPES, ROMANTIC_STAGES, applyNpcUpdates, findExistingNpc, normalizeSex, mergePeople} from "./npcs.js"; // SNG-207/213: register + correct reuse the registry helpers
+import { shownFacts } from "./claims.js";
 import { addItem } from "./inventory.js"; // SNG-207 §2: grant-story-conferred-item
 
 const CORRECTABLE_FIELDS = new Set(["background", "origin", "nativeTradition", "form"]);
@@ -50,11 +51,12 @@ function log(character, entry, ctx) {
  *  chronicle beats + this turn's GM narration (ctx.traceText) — never the player's own request. This is what
  *  makes "the story gave it to me" CHECKABLE, not just assertable: a grant/register with no trace anywhere in
  *  the fiction is a wish, and refused. Case-insensitive substring / subjectId match; needs ≥3 chars. Pure. */
-function hasFictionTrace(character, needle, ctx = {}) {
+function hasFictionTrace(character, needle, ctx = {}, { toldIsEnough = false } = {}) {
   const n = String(needle || "").toLowerCase().trim();
   if (n.length < 3) return false;
   const hit = s => String(s || "").toLowerCase().includes(n);
-  if ((character.establishedFacts || []).some(f => hit(f.text) || String(f.subjectId || "").toLowerCase() === n)) return true;
+  // ⛔ CCODE-764: "the peddler says the spear is yours" is not the story giving a spear. A PERSON somebody has spoken of has been named, though.
+  if ((toldIsEnough ? character.establishedFacts || [] : shownFacts(character)).some(f => hit(f.text) || String(f.subjectId || "").toLowerCase() === n)) return true;
   if ((character.chronicle || []).some(c => hit(typeof c === "string" ? c : (c?.text || c?.summary || c?.outcome || "")))) return true;
   if (hit(ctx.traceText)) return true;
   return false;
@@ -153,7 +155,7 @@ export function applyStateOps(character, ops = [], ctx = {}) {
         if (!npcId || !name) { refused.push({ op, reason: "need a name to register an established person" }); break; }
         const existing = character.npcRegistry?.[npcId];
         if (existing && !existing._filledFromGenerate) { refused.push({ op, reason: `"${name}" is already known — nothing to register` }); break; }
-        if (!hasFictionTrace(character, name, ctx)) { refused.push({ op, reason: `no trace of "${name}" in the story — register is for someone the fiction established, not a new person to invent` }); break; }
+        if (!hasFictionTrace(character, name, ctx, { toldIsEnough: true })) { refused.push({ op, reason: `no trace of "${name}" in the story — register is for someone the fiction established, not a new person to invent` }); break; }
         applyNpcUpdates(character, [{ op: "meet", npcId, name, role: op.role, description: op.description, gender: op.gender, pronouns: op.pronouns }],
           { locationId: character.currentLocationId || null, day: ctx.worldDay ?? null });
         log(character, { kind: "registerNpc", id: npcId, name, why }, ctx);

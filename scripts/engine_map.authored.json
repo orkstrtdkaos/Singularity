@@ -252,9 +252,19 @@
     "whatMakesItFire": "A stage's unlockBond and unlockCoUse both met through play — the engine advances the stage, the GM narrates the change."
   },
   "facts.js": {
-    "purpose": "A durable, non-scrolling ledger of load-bearing facts (a rescue, a death, a promise) — unlike the windowed chronicle, the whole active ledger is fed every turn as truth the GM must never contradict.",
-    "playerVisibleSurface": "The ESTABLISHED FACTS block — persistent, authoritative truths regardless of how many scenes have passed.",
-    "whatMakesItFire": "A GM factUpdates op adds or resolves a fact; every turn the active ledger is carried into the prompt."
+    "purpose": "A durable, non-scrolling ledger of load-bearing facts (a rescue, a death, a promise) — unlike the windowed chronicle, the whole active ledger is fed every turn as truth the GM must never contradict. Each fact is so from its day until something in the story changes it, and one that has ended is kept with its days.",
+    "playerVisibleSurface": "The ESTABLISHED FACTS block — persistent, authoritative truths regardless of how many scenes have passed, and what is no longer so.",
+    "whatMakesItFire": "A GM factUpdates op adds, changes or resolves a fact; every turn the active ledger is carried into the prompt."
+  },
+  "claims.js": {
+    "purpose": "Keeps what somebody SAYS apart from what is so: claims with a truth only the GM sees, the crafts that see through them, the crafts that make a lie hold and how far it reaches, and how truth and fiction change with time and action.",
+    "playerVisibleSurface": "The Codex's 'What they've told you' and 'What you've told them' on a person, 'Lies you're holding up' and 'Heard, from nobody you know by name' in the list; a truth craft that gives a plain answer.",
+    "whatMakesItFire": "A GM factUpdates op claims, confirms, refutes, changes, exposes, holds, collapses or hides; a truth craft or a falsehood craft rolled on a beat."
+  },
+  "held_world.js": {
+    "purpose": "Carries a lie that a craft holds for a whole people into the shared world, with the one thing that breaks it, and brings back who broke it.",
+    "playerVisibleSurface": "In another player's game, a claim the people of that place make; for the one who made it, news that it came apart or came true.",
+    "whatMakesItFire": "The world tick's shared-canon sync, and arriving where such a lie is believed."
   },
   "narration_voice.js": {
     "purpose": "The narration's voice for table play — the place's earned register (concrete↔poetic) and the read-aloud constraint, plus a picker that prefers the good installed voices over the default worst one.",

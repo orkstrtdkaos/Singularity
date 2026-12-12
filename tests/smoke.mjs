@@ -1319,7 +1319,8 @@ check("fresh character: no phantom xp or levels", fsum.xpGained === 0 && fresh.l
     return c.establishedFacts.filter(f => f.text === "Her mother is alive").length === 1;
   })());
   applyFactUpdates(fc, [{ op: "resolve", subjectId: "teva" }], {});
-  check("resolve retires a fact", !fc.establishedFacts.some(x => x.subjectId === "teva"));
+  // CCODE-768 (Erik, 2026-12-12: "truth and fictions can change through time and action"): retired, and kept with the day it ended
+  check("resolve retires a fact", !fc.establishedFacts.some(x => x.subjectId === "teva" && !x.ended) && fc.establishedFacts.some(x => x.subjectId === "teva" && x.ended));
 
   const nc = { name: "Kael", npcRegistry: {} };
   applyNpcUpdates(nc, [{ op: "meet", npcId: "teva", name: "Teva", role: "apprentice" }], { locationId: "disputed_zone_fringe", day: 1 });

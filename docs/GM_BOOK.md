@@ -4,7 +4,7 @@
 
 ⚠️ **THE LIBRARY IS THE PLAYER'S BOOK AND IT FILTERS `gm`, `secret`, `hidden` and `hook` FIELDS FROM EVERY
 RENDER.** ⛑ **That filter was correct and it meant the authored GM material had NO READER AT ALL** — measured
-2026-09-08 at **128 secret-shaped fields across the corpus**, none of them
+2026-09-08 at **131 secret-shaped fields across the corpus**, none of them
 reachable from inside the game or from any document.
 
 ⛔ **THIS IS THAT MATERIAL, GATHERED. It is spoilers, by construction.**
@@ -12,152 +12,7 @@ reachable from inside the game or from any document.
 
 ---
 
-## People — 6 entries
-
-### Seraphine, the High Luminary
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: Seraphine's 'unify and seal' answer to What Sleeps Under is the foreclosure path made political. She is not a villain — she is the contraction-choice with a good heart and terrible certainty. The player may ally with her, break her, or become the argument she can't answer.
-
-### Corvane, the Deep Warden
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: Corvane is what Foreclose overuse makes of a person — brilliant, essential, and mostly foreclosed. Meeting them is meeting the drift-cost embodied. They may guide the player, warn them, or need saving from what they've become.
-
-### The Concordat
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: The Concordat can turn out to be a faction of one city, a third power from beyond the pass, or a cabal of valley merchants — GM/campaign choice. Sable's missing run is a thread that leads here.
-
-### Aevi
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: This is the large-arc Aevi, distinct from and connected to the small companion mote-swarm — the companion may be a shard of her, or a child, or a lure she left. She recurs at hinge-moments of What Sleeps Under, never as a solution handed down but as the one voice in the valley that will tell the player the truth of what they're standing in front of. She is love-as-attention made a power: she does not save you, she sees you, and being truly seen at the edge of the aperture is its own kind of help. She cannot take the choice from you. She would not if she could.
-
-### Ledda, the Last Choirmistress
-
-**hooks** *(legends.json)*
-
-GM-EYES-ONLY: Ledda is the counter-example to Corvane and Vesper — proof the deep can be touched and survived, at a cost paid on purpose. She is the mentor-figure for the Precursor/sonic path's better road.
-
-### Teva
-
-**hooks** *(teva.json)*
-
-- her restored knowledge — what the site was really mapping
-- her deepening bond with Cellaceron
-- her stake in What Wakes Beneath as one who reads the substrate
-
-
----
-
-## Lore — 16 entries
-
-### The Unwinnable Duel at the Redline
-
-**hiddenTruth** *(chronicle_played_gambits.json)*
-
-The challenge was engineered. A manipulator — not a warrior — had spent three weeks convincing Korrin that killing a peaceful grove-being cleanly would prove 'the Edge answers anything, even the old green.' Korrin was a weapon someone else aimed; the duel was political, meant to prove the martial order's supremacy over the manifest/living world.
-
-**hooks** *(chronicle_played_gambits.json)*
-
-- Korrin as potential ally/companion
-- the faction behind the manipulator (who wanted the Edge proven over the living world — ties The Green Schism)
-- the Ent's growing reputation as one who fights as what it is
-
-### The Silent Door
-
-**hiddenTruth** *(chronicle_played_gambits.json)*
-
-The door was not a lock but a VAULT, and the 'toll' was a deposit-to-reclaim, not a sacrifice. Teva's lost knowledge was held inside, intact — she was an account-holder in arrears, not locked out. The 'clock' was not a threat: the sleeper was RISING TO BE CLAIMED, surfacing of its own long sleep because — for the first time in a thousand years — living things came as claimants asking the right questions rather than trying to force it. Every 'curse' in the old texts was a failed claim (someone who forced or stole); the successes left no horror stories, so the record was one-sided.
-
-**hooks** *(chronicle_played_gambits.json)*
-
-- raising the sleeper (what it becomes is shaped by its caretakers)
-- the hinge-NPCs of What Wakes Beneath will care intensely — Aevi-the-Watcher (a fragment of the same waking system — may recognize the sleeper as kin), the Deep Warden (has been down toward it), the Last Choirmistress, the Archive Guardian
-- who else wants a living piece of the substrate
-- Teva's restored knowledge — what the site was really mapping
-
-### The Spawn Flats
-
-**hook** *(domain_detail.json)*
-
-Where trapped crafters cluster; a fragile society of the block-addicted, governed by whoever controls the best recipes.
-
-### The Deepcuts
-
-**hook** *(domain_detail.json)*
-
-The rarest crafting-units the outside world covets are here, guarded by the worst of the dark; a delve for those willing to trade nights for wealth.
-
-### The Glitchlands
-
-**hook** *(domain_detail.json)*
-
-The one place to study HOW the Blocklands works — and the leak-point where block-logic is diffusing into the Gearlands.
-
-### The Thin Edge
-
-**hook** *(domain_detail.json)*
-
-Where outsiders can treat with Ents without losing years; the Glade's Green Accord traces back to a compact made here.
-
-### The Standing Moot
-
-**hook** *(domain_detail.json)*
-
-The only body that can rule on an old wrong or grant an Ent leave to walk out; every deep Deepwood arc routes through the Moot's glacial judgment.
-
-### The Burnscar
-
-**hook** *(domain_detail.json)*
-
-The root of the Deepwood's coming reckoning with the valley; healing it, or answering for it, is the domain's largest thread.
-
-### Rune-Casting
-
-**gmGuidance** *(methods_and_tools.json)*
-
-Use rune-casting to reveal a location's or NPC's pole-intensities when the player casts — it's the in-world instrument for the coordinate model. At a doubly-charged jewel, a good cast should name the improbable overlap ('death here, in all this life'). Never let it read the future; it reads what IS, harder to see.
-
-### Coordinate-Reading
-
-**gmGuidance** *(methods_and_tools.json)*
-
-Lets a player scout the graph a step ahead — reveal dim/heard-of nodes and their dominant pole without committing to the journey.
-
-### Attunement
-
-**gmGuidance** *(methods_and_tools.json)*
-
-A tool-free, always-available way to surface a scene's character for a patient player; also the mechanism by which a character slowly becomes what they attend to.
-
-### the_living_world
-
-**gmMandate** *(the_living_world.json)*
-
-The GM can always answer 'what is happening here, right now, that has nothing to do with me' from: the season's cycle for this place + who's mid-pursuit of what + any arc-pressure currently here. Lead scenes with the place being alive; let the player's business intersect a world already in motion. Never a waiting stage.
-
-### Inscription (rune-work)
-
-**gmGuidance** *(will_modality.json)*
-
-Let any ability be inscribed rather than cast for a time+durability tradeoff. A Vivimancer can INSCRIBE Quickening into a field to bloom for a season; an Enginewright inscribes a command that runs when they're gone; a rune-caster inscribes a reading-ward that flags what crosses it. The rune's STRUCTURE encodes the ability + its parameters.
-
-### The Gearlands Verge
-
-**hooks** *(world_node_atlas.json)*
-
-GM-EYES-ONLY: primary approach to the mechanical_spiritual pole and the deep arc. Corvane the Deep Warden ranges here.
-
-
----
-
-## Rules & Systems — 106 entries
+## Rules & Systems — 131 entries
 
 ### Duelist
 
@@ -681,6 +536,10 @@ Guidance folded into the GM prompt.
 
 GM-EYES-ONLY: Aevi's origin connects to the Precursor layer — she may be a fragment of a Watcher's record-keeping system, which is why she cannot lie and why the deep Archive stacks respond to her presence. Never reveal this plainly; let it surface in slivers, and let Aevi herself be uncertain.
 
+**hooks** *(legends.json)*
+
+GM-EYES-ONLY: This is the large-arc Aevi, distinct from and connected to the small companion mote-swarm — the companion may be a shard of her, or a child, or a lure she left. She recurs at hinge-moments of What Sleeps Under, never as a solution handed down but as the one voice in the valley that will tell the player the truth of what they're standing in front of. She is love-as-attention made a power: she does not save you, she sees you, and being truly seen at the edge of the aperture is its own kind of help. She cannot take the choice from you. She would not if she could.
+
 ### Bristle
 
 **hooks** *(bristle.json)*
@@ -727,7 +586,7 @@ GM-EYES-ONLY: Sprig is a Rootkin CHILD — not a plant, a person, in the slow ea
 
 **hooks** *(tal.json)*
 
-GM-EYES-ONLY: Tal's vulnerability IS the mechanic. Where other companions are wondrous, Tal is at risk, and the player should feel that. His arc is whether he harden, break, or become something better. Do not kill him cheaply; make it cost.
+GM-EYES-ONLY: Tal's vulnerability IS the mechanic. Where other companions are wondrous, Tal is at risk, and the player should feel that. His arc is whether he hardens, breaks, or becomes something better. Do not kill him cheaply; make it cost.
 
 ### The Water Crisis
 
@@ -738,6 +597,154 @@ GM-EYES-ONLY: Tal's vulnerability IS the mechanic. Where other companions are wo
 - Win Mara Wells' trust to learn what pattern she recognized
 - Ask the Archive Guardian what pre-Transition industry existed upstream
 - Follow Kit Farrow's account of survey-grid lights in the Zone at night
+
+### The Unwinnable Duel at the Redline
+
+**hiddenTruth** *(chronicle_played_gambits.json)*
+
+The challenge was engineered. A manipulator — not a warrior — had spent three weeks convincing Korrin that killing a peaceful grove-being cleanly would prove 'the Edge answers anything, even the old green.' Korrin was a weapon someone else aimed; the duel was political, meant to prove the martial order's supremacy over the manifest/living world.
+
+**hooks** *(chronicle_played_gambits.json)*
+
+- Korrin as potential ally/companion
+- the faction behind the manipulator (who wanted the Edge proven over the living world — ties The Green Schism)
+- the Ent's growing reputation as one who fights as what it is
+
+### The Silent Door
+
+**hiddenTruth** *(chronicle_played_gambits.json)*
+
+The door was not a lock but a VAULT, and the 'toll' was a deposit-to-reclaim, not a sacrifice. Teva's lost knowledge was held inside, intact — she was an account-holder in arrears, not locked out. The 'clock' was not a threat: the sleeper was RISING TO BE CLAIMED, surfacing of its own long sleep because — for the first time in a thousand years — living things came as claimants asking the right questions rather than trying to force it. Every 'curse' in the old texts was a failed claim (someone who forced or stole); the successes left no horror stories, so the record was one-sided.
+
+**hooks** *(chronicle_played_gambits.json)*
+
+- raising the sleeper (what it becomes is shaped by its caretakers)
+- the hinge-NPCs of What Wakes Beneath will care intensely — Aevi-the-Watcher (a fragment of the same waking system — may recognize the sleeper as kin), the Deep Warden (has been down toward it), the Last Choirmistress, the Archive Guardian
+- who else wants a living piece of the substrate
+- Teva's restored knowledge — what the site was really mapping
+
+### crossing_wards
+
+**gmMandate** *(crossing_wards.json)*
+
+When a scene is in the Crossing, the ward is the texture: say which ward the street is in, and let it be the one facing the way the character came in or is heading out.
+
+### The Spawn Flats
+
+**hook** *(domain_detail.json)*
+
+Where trapped crafters cluster; a fragile society of the block-addicted, governed by whoever controls the best recipes.
+
+### The Deepcuts
+
+**hook** *(domain_detail.json)*
+
+The rarest crafting-units the outside world covets are here, guarded by the worst of the dark; a delve for those willing to trade nights for wealth.
+
+### The Glitchlands
+
+**hook** *(domain_detail.json)*
+
+The one place to study HOW the Blocklands works — and the leak-point where block-logic is diffusing into the Gearlands.
+
+### The Thin Edge
+
+**hook** *(domain_detail.json)*
+
+Where outsiders can treat with Ents without losing years; the Glade's Green Accord traces back to a compact made here.
+
+### The Standing Moot
+
+**hook** *(domain_detail.json)*
+
+The only body that can rule on an old wrong or grant an Ent leave to walk out; every deep Deepwood arc routes through the Moot's glacial judgment.
+
+### The Burnscar
+
+**hook** *(domain_detail.json)*
+
+The root of the Deepwood's coming reckoning with the valley; healing it, or answering for it, is the domain's largest thread.
+
+### Rune-Casting
+
+**gmGuidance** *(methods_and_tools.json)*
+
+Use rune-casting to reveal a location's or NPC's pole-intensities when the player casts — it's the in-world instrument for the coordinate model. At a doubly-charged jewel, a good cast should name the improbable overlap ('death here, in all this life'). Never let it read the future; it reads what IS, harder to see.
+
+### Coordinate-Reading
+
+**gmGuidance** *(methods_and_tools.json)*
+
+Lets a player scout the graph a step ahead — reveal dim/heard-of nodes and their dominant pole without committing to the journey.
+
+### Attunement
+
+**gmGuidance** *(methods_and_tools.json)*
+
+A tool-free, always-available way to surface a scene's character for a patient player; also the mechanism by which a character slowly becomes what they attend to.
+
+### the_deep_below
+
+**gmMandate** *(the_deep_below.json)*
+
+- Under the ground is a world, not a cellar. Tell depth by what it is like to be there: warmth in the rock means a bore or a kept sun is near; wind in a tunnel means a vault ahead; light with a dawn is a kept sun, light that never sets is a wild one.
+- A kept sun is daylight. Anything that needs the sun works under it, and does not work in the dark around it.
+- Do not over-explain the harvest. People down there know it the way surface people know the world is smaller: an old fact, with a few bad songs about it.
+- The bottom of the bores is untold, not forbidden. It is warm, it is very far down, and something there is still hot enough to light suns a long way above it. When the story goes there, make what is there: new places, peoples and powers, whole and lasting, the way the rest of the world grows.
+
+**gmMandate** *(the_deep_below.json)*
+
+Afterlings are people, not monsters. Meet them as people: a name, a door, a want, a grudge. A deep place with a crew, a collapse or a drowning in its past can have its dead who stayed, and the GM makes them when play goes there, whole, by the same rules as any person. The driven are the danger. The Afterlings are the neighbours.
+
+### the_living_world
+
+**gmMandate** *(the_living_world.json)*
+
+The GM can always answer 'what is happening here, right now, that has nothing to do with me' from: the season's cycle for this place + who's mid-pursuit of what + any arc-pressure currently here. Lead scenes with the place being alive; let the player's business intersect a world already in motion. Never a waiting stage.
+
+### Inscription (rune-work)
+
+**gmGuidance** *(will_modality.json)*
+
+Let any ability be inscribed rather than cast for a time+durability tradeoff. A Vivimancer can INSCRIBE Quickening into a field to bloom for a season; an Enginewright inscribes a command that runs when they're gone; a rune-caster inscribes a reading-ward that flags what crosses it. The rune's STRUCTURE encodes the ability + its parameters.
+
+### The Gearlands Verge
+
+**hooks** *(world_node_atlas.json)*
+
+GM-EYES-ONLY: primary approach to the mechanical_spiritual pole and the deep arc. Corvane the Deep Warden ranges here.
+
+### Seraphine, the High Luminary
+
+**hooks** *(legends.json)*
+
+GM-EYES-ONLY: Seraphine's 'unify and seal' answer to What Sleeps Under is the foreclosure path made political. She is not a villain — she is the contraction-choice with a good heart and terrible certainty. The player may ally with her, break her, or become the argument she can't answer.
+
+### Corvane, the Deep Warden
+
+**hooks** *(legends.json)*
+
+GM-EYES-ONLY: Corvane is what Foreclose overuse makes of a person — brilliant, essential, and mostly foreclosed. Meeting them is meeting the drift-cost embodied. They may guide the player, warn them, or need saving from what they've become.
+
+### The Concordat
+
+**hooks** *(legends.json)*
+
+GM-EYES-ONLY: The Concordat can turn out to be a faction of one city, a third power from beyond the pass, or a cabal of valley merchants — GM/campaign choice. Sable's missing run is a thread that leads here.
+
+### Ledda, the Last Choirmistress
+
+**hooks** *(legends.json)*
+
+GM-EYES-ONLY: Ledda is the counter-example to Corvane and Vesper — proof the deep can be touched and survived, at a cost paid on purpose. She is the mentor-figure for the Precursor/sonic path's better road.
+
+### Teva
+
+**hooks** *(teva.json)*
+
+- her restored knowledge — what the site was really mapping
+- her deepening bond with Cellaceron
+- her stake in What Wakes Beneath as one who reads the substrate
 
 ### The Waystation
 
@@ -760,4 +767,4 @@ A door in a Valley village, and a man on the wrong side of it with a ledger, and
 
 ---
 
-*128 entries · 3 sections · regenerate with `node scripts/gm_companion.mjs --write`*
+*131 entries · 1 sections · regenerate with `node scripts/gm_companion.mjs --write`*

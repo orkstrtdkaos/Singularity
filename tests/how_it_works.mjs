@@ -10152,7 +10152,7 @@ console.log("\n── §94 · repair requests are welcome here AND this channel 
 
   // ── ⛔ AND IT GOES THROUGH THE REAL APPLIER, NOT A SECOND COPY
   check("§94: ⛔ the ops run through `applyTurn` — every guard, refusal and history write a beat gets, a repair gets",
-    /applyTurn\(\{ \.\.\.result\.ops, narration: "" \}, null, null\)/.test(app94)
+    /applyTurn\(\{ \.\.\.result\.ops, narration: "" \}, null, null, \{ ask: true \}\)/.test(app94)   // CCODE-764: told it is a question, so nothing anybody claimed is settled by it
     && /saveCharacter\(character\);/.test(app94));
   // ✅ 2026-09-12 (§171): the note is built by repairNote — three true outcomes, not one string — so this holds the PROPERTY: the
   // ask channel hands the ops' keys and the before/after fingerprints to repairNote and APPENDS what comes back.
@@ -13046,7 +13046,7 @@ console.log("\n── §137 · if someone says their armour is missing, give it 
     /IF SOMEONE SAYS THEIR SHIELD, ARMOUR OR WEAPON IS MISSING FROM THEIR SHEET, GIVE IT TO THEM/.test(gm)
     && /characterDeltas\.inventoryAdd puts a thing in their hands/.test(gm));
   check("§137: …and the ops still go through applyTurn — the same applier a beat uses, never a second copy",
-    /applyTurn\(\{ \.\.\.result\.ops, narration: "" \}, null, null\);/.test(app));
+    /applyTurn\(\{ \.\.\.result\.ops, narration: "" \}, null, null, \{ ask: true \}\);/.test(app));
   // ⛔ AND THE FIGHT RECORDS ITS OWN FAILURES, because three freezes produced no evidence but a photograph.
   check("§137: ⛔ THE FIGHT WRITES DOWN HOW IT FAILED, onto the save, so the next freeze can be READ instead of inferred",
     /function sbNoteFailure\(step, err, extra = \{\}\)/.test(app) && /character\._fightLog = \[\.\.\.\(character\._fightLog \|\| \[\]\), row\]\.slice\(-5\);/.test(app));
@@ -24344,7 +24344,7 @@ console.log("\n── §302 · a canon look for everything the world already has
   check("§302: ⛔ the push decides through `applyCanonLook` inside the merge, and the refusal names what joining takes",
     /applyCanonLook\(ensureCanonStore\(remote \|\| \{\}, region\), \{ entityId: id, kind, authored \}/.test(W302) && /joins it when the world promotes it/.test(W302));
   check("§302: ⛔ a page reads the shared world once a session whatever day the save last did, and a tick that did not read keeps what the page holds",
-    /const dueForRead = readNow \|\| /.test(W302) && /return \{ synced: true, promoted, view, looks \};/.test(W302)
+    /const dueForRead = readNow \|\| /.test(W302) && /return \{ synced: true, promoted, view, looks, store \};/.test(W302)   // CCODE-769: and hands on the store it has just read
     && /syncSharedCanon\(\{ character, profile, content: CONTENT, readNow: !sharedCanonRead \}\)/.test(A302)
     && /if \(canon\.synced\) \{\n      sharedCanonView = canon\.view \|\| \[\];\n      sharedCanonLooks = canon\.looks \|\| \{\};/.test(A302));
   check("§302: …a person, a figure and a place push as authored when they are, and the page adopts the look at once",
@@ -38848,11 +38848,12 @@ console.log("\n── §440 · levelling, beginning, and the odds on the button 
 console.log("\n── §441 · who did what, to which thing, where ──");
 {
   const X = await import("../engine/facts.js"), gm = rd("engine/gm.js"), c = {}, add = (text, more = {}, ctx = {}) => X.applyFactUpdates(c, [{ op: "add", text, ...more }], { day: 2, ...ctx });
+  const now = () => c.establishedFacts.filter(f => !f.ended);   // CCODE-768 (Erik: "truth and fictions can change through time"): what is settled is kept, with the day it ended
   add("Dren Marr finished the column on Vell's last page.", { subjectId: "dren-marr" }); add("Dren Marr cannot name who gave him the words.", { subjectId: "dren-marr" }); add("Dren Marr holds Vell's fresh leaf in his waistcoat.", { subjectId: "dren-marr" });
   X.applyFactUpdates(c, [{ op: "resolve", subjectId: "dren-marr", text: "Marr holds Vell's fresh leaf in his waistcoat" }], {});
-  check("§441: ⛔ SETTLING ONE FACT ABOUT A PERSON LEAVES THE REST (F28) — every fact about Marr carried Marr's id, and 'resolve' took them all", c.establishedFacts.length === 2 && !c.establishedFacts.some(f => /waistcoat/.test(f.text)), JSON.stringify(c.establishedFacts.map(f => f.text)));
+  check("§441: ⛔ SETTLING ONE FACT ABOUT A PERSON LEAVES THE REST (F28) — every fact about Marr carried Marr's id, and 'resolve' took them all", now().length === 2 && !now().some(f => /waistcoat/.test(f.text)), JSON.stringify(now().map(f => f.text)));
   const said = X.applyFactUpdates(c, [{ op: "resolve", subjectId: "dren-marr" }], {});
-  check("§441: …and one that does not say which settles nothing, and says so", c.establishedFacts.length === 2 && /did not say which/.test(said.join()));
+  check("§441: …and one that does not say which settles nothing, and says so", now().length === 2 && /did not say which/.test(said.join()));
   add("The grey smear on the facing leaf came from a rubbing.", { by: "Vell", to: "the facing leaf", at: "Vell's room" }); add("The lead stub has a flat side.", { to: "the lead stub" }, { placeName: "Registry hall, The Unblinking Stone" });
   const view = X.factsForGM(c);
   check("§441: ⛔ WHO MADE THE SMEAR, ON WHICH LEAF, IN WHICH ROOM (F28, F46) — and the engine fills in the place when the GM does not", /\[done by Vell, to the facing leaf, at Vell's room\] \(day 2\)/.test(view) && /lead stub has a flat side\. \[to the lead stub, at Registry hall, The Unblinking Stone\]/.test(view) && /placeName: \[sceneSubPlace\?\.name, location\?\.name\]/.test(rd("app.js")), view);
@@ -39237,6 +39238,329 @@ console.log("\n── §451 · a name written as an id, the copy folded in, and 
   check("§451: the card says the trade, and a card without one is due again", T.travelerCard({ id: "h", name: "H", background: "lawspeaker" }, { now }).background === "lawspeaker" && T.cardChanged({ ...hal, background: undefined }, hal, { now }));
   const app = rd("app.js");
   check("§451: a walk that ends the scene is asked about first, never mid-fight, and a place this world has no record of has no button", /if \(activeEnc\(\)\) \{[^}]*Finish here first/.test(app) && /if \(await askYes\(`Walk to \$\{to\.name\}\?/.test(app) && /CONTENT\.locations\?\.\[c\.where\.locationId\] && c\.where\.locationId !== character\.currentLocationId \?/.test(app));
+}
+
+/* ═════ §452 — SAID, AND SHOWN (CCODE-764) ═════ */
+// po/SPEC_aevi_said_and_shown.md, session 1. Klee's P27: "every fact has to say where it came from."
+console.log("\n── §452 · what somebody says is not what is so ──");
+{
+  const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), G = await import("../engine/gm.js"), RG = await import("../engine/gm_registry.js"), gm = rd("engine/gm.js");
+  const people = { "dren-marr": { id: "dren-marr", name: "Dren Marr", aliases: [] }, "second-clerk": { id: "second-clerk", name: "Lyle Haskett", aliases: ["the second clerk"] }, stranger: { id: "stranger", name: "The grey courier", nameUnknown: true } };
+  const mk = (facts = []) => ({ id: "char-v", name: "Vell Saumblau", npcRegistry: JSON.parse(JSON.stringify(people)), establishedFacts: facts });
+  const send = (c, u, ctx = {}) => X.applyFactUpdates(c, [].concat(u), { day: 2, placeName: "Registry hall", ...ctx });
+  const MARR = "Dren Marr claims Vell herself left the unfinished leaf on his counter before opening, saying she would be back for it, and never returned.";
+
+  // the line from Vell's turn 21, sent the way it was sent then: as a fact
+  const v = mk([{ id: "f1", text: "The room's door was barred from inside.", day: 1, subjectId: null }]); send(v, { op: "add", text: MARR, subjectId: "dren-marr" });
+  const leaf = v.establishedFacts[1];
+  check("§452: ⛔ MARR'S LINE IS MARR'S WORD (P27) — it came in as a fact, the way it did in play, and is filed as his claim", leaf.basis === "said" && leaf.saidBy === "dren-marr" && leaf.status === "open" && leaf.id === "claim-1" && /^Vell herself left/.test(leaf.text), JSON.stringify(leaf));
+  check("§452: ⛔ …and is not among what is true, next turn or any turn", !/leaf on his counter/.test(X.factsForGM(v)) && /barred from inside/.test(X.factsForGM(v)) && /\[claim-1\] Dren Marr says: Vell herself left/.test(K.claimsForGM(v)), K.claimsForGM(v));
+  check("§452: nobody said whether it was so, so the GM is asked to decide, once", /NOT DECIDED.*send "claim" again with id "claim-1"/.test(K.claimsForGM(v)));
+  send(v, { op: "claim", id: "claim-1", truth: "false", speakerBelieves: true });
+  check("§452: …it decides, and the same line carries the answer", leaf.truth === "false" && leaf.speakerBelieves === true && v.establishedFacts.length === 2 && /GM only: FALSE\. Dren Marr believes it: an honest mistake, not a lie\./.test(K.claimsForGM(v)), K.claimsForGM(v));
+  send(v, { op: "claim", id: "claim-1", truth: "true" });
+  check("§452: ⛔ ONCE DECIDED IT NEVER MOVES — neither by saying so, nor by 'showing' the opposite; and the GM hears why", leaf.truth === "false" && /you decided when it was said that this is false\. That stands/.test(K.claimsForGM(v))
+    && (send(v, { op: "confirm", id: "claim-1" }), leaf.basis === "said" && leaf.status === "open") && /can't be confirmed/.test(K.claimsForGM(v)) && (send(v, []), !/⚠️/.test(K.claimsForGM(v))), K.claimsForGM(v));
+  send(v, { op: "add", text: "Vell herself left the unfinished leaf on his counter before opening and never returned." });
+  check("§452: ⛔ A CLAIM TOLD AGAIN AS A FACT IS REFUSED — the slip that made F28 and F46", v.establishedFacts.length === 2 && /is only what Dren Marr says \(claim-1\)/.test(K.claimsForGM(v)), JSON.stringify(v._factNotes));
+  send(v, { op: "add", text: "Vell never left the unfinished leaf on the counter before opening." });
+  check("§452: …but what a beat shows AGAINST it is a fact like any other", v.establishedFacts.length === 3 && /Vell never left/.test(X.factsForGM(v)));
+  send(v, { op: "refute", id: "claim-1", how: "the words were placed in his memory" }, { day: 3 });
+  check("§452: ⛔ A CLAIM THAT FALLS APART IS KEPT: who was wrong is the point", leaf.status === "refuted" && leaf.basis === "said" && /\[claim-1\] Dren Marr said: .*IT WASN'T SO \(day 3\): the words were placed in his memory/.test(K.claimsForGM(v)) && (send(v, { op: "resolve", text: leaf.text }), v.establishedFacts.includes(leaf)), K.claimsForGM(v));
+
+  // the same line where the leaf IS found
+  const w = mk(); send(w, { op: "claim", text: MARR, saidBy: "dren-marr", truth: true, speakerBelieves: true }); send(w, { op: "confirm", id: "claim-1", how: "the leaf was under the pay-book" }, { day: 4 });
+  check("§452: ⛔ A BEAT THAT SHOWS THE LEAF MAKES IT SO, and the record still says who said it first", K.basisOf(w.establishedFacts[0]) === "shown" && K.claimsForGM(w) === null && /Vell herself left.*\[Dren Marr said so, and it was shown on day 4: the leaf was under the pay-book\]/.test(X.factsForGM(w)), X.factsForGM(w));
+  const r = mk(); send(r, [{ op: "claim", text: "The bridge at Carrow has fallen.", saidBy: "rumour", truth: "open" }, { op: "claim", text: "Nobody came through the gate last night.", saidBy: "Haskett", truth: false, speakerBelieves: false }, { op: "claim", text: "The door was open when the bell rang.", saidBy: "stranger", truth: true, speakerBelieves: false }]);
+  const told = K.claimsForGM(r);
+  check("§452: a rumour, a lie, and a truth meant as a lie each read as what they are; half a name finds the one person who has it", /rumour says: .*\n  GM only: nobody here can know/.test(told) && /Lyle Haskett says: .*\n  GM only: FALSE, and Lyle Haskett knows it\. Keep it the same lie/.test(told) && /The grey courier says: .*\n  GM only: true, though The grey courier means it as a lie/.test(told), told);
+  r.npcRegistry.stranger.name = "Orrin Vale";
+  check("§452: …and a stranger who has given a name since is called by it", /Orrin Vale says: The door was open/.test(K.claimsForGM(r)));
+  send(r, { op: "claim", text: "Nobody came through the gate last night but a boy.", saidBy: "Haskett", truth: false });
+  check("§452: a witness who changes the story has made a second claim, with its own number", r.establishedFacts.filter(f => f.saidBy === "second-clerk").length === 2 && new Set(r.establishedFacts.map(f => f.id)).size === 4);
+
+  // who else reads the ledger
+  const asked = K.claimsForGM(r, { secrets: false });
+  check("§452: ⛔ ASK GM IS NOT TOLD WHICH ARE LIES — the player is the one listening", !/GM only|FALSE|lie\b|true/.test(asked) && /Lyle Haskett says/.test(asked) && RG.registryKeys("ask").includes("claimsAskDetail") && !RG.registryKeys("ask").includes("claimsDetail") && RG.registryKeys("turn").includes("claimsDetail"), asked);
+  const before = JSON.stringify(r.establishedFacts); X.applyFactUpdates(r, [{ op: "confirm", id: "claim-3" }, { op: "refute", id: "claim-2" }], { ask: true });
+  check("§452: …and a question settles nothing", JSON.stringify(r.establishedFacts) === before && /applyTurn\(\{ \.\.\.result\.ops, narration: "" \}, null, null, \{ ask: true \}\)/.test(rd("app.js")));
+  const old = mk([{ id: "dren-marr", text: MARR, day: 2, subjectId: "dren-marr" }, { id: "x", text: "Quill holds the lamp.", day: 2 }]);
+  X.applyFactUpdates(old, [{ op: "claim", text: MARR, saidBy: "dren-marr" }], { ask: true });
+  check("§452: a player can have an old line put right as somebody's word, and it is changed, not doubled", old.establishedFacts.length === 2 && old.establishedFacts[0].basis === "said" && old.establishedFacts[0].id === "claim-1" && /"establishedFacts"/.test(rd("engine/repair_note.js")));
+  check("§452: ⛔ EVERY LINE WRITTEN BEFORE THIS READS AS SHOWN — no save changes", (() => { const s = JSON.parse(rd("tests/fixtures/saves/player-s9z9u1__char-mrhs8286.json")), n = s.establishedFacts.length; return n > 20 && K.shownFacts(s).length === n && K.claimsForGM(s) === null; })());
+  const gift = mk(); send(gift, { op: "claim", text: "The old spear called Memory belongs to Vell now.", saidBy: "second-clerk" });
+  const C = await import("../engine/corrections.js"), g = C.applyStateOps(gift, [{ op: "grantStoryItem", name: "spear called Memory", why: "he said so" }], {});
+  check("§452: ⛔ 'THE CLERK SAYS THE SPEAR IS YOURS' GIVES NOBODY A SPEAR, and the parser is handed only what is true", !(gift.inventory || []).length && g.refused.length === 1 && G.parserCanon(gift).facts.length === 0, JSON.stringify(g));
+
+  // what is not a claim
+  const not = ["Dren Marr claims the old mill for the registry.", "Dren Marr maintained the ledgers for eleven years.", "Dren Marr admitted he finished the column in her slant.", "Dren Marr said nothing when the bell rang at noon.", "Vell said the words of the old oath before the stone.", "Somebody says the mill is haunted by its miller."];
+  check("§452: a deed, a confession, the character's own words and a nobody are none of them filed as claims", not.every(t => K.toldAs(t, v) === null), not.filter(t => K.toldAs(t, v)).join(" | "));
+  const turn = d => G.buildTurnContext({ character: { id: "t", name: "T", origin: "valley", background: "smith", level: 1, attributes: { physical: 3, mental: 3, social: 3, practical: 3 }, health: 10, maxHealth: 10, energy: 5, maxEnergy: 5, abilities: [], alignment: {}, inventory: [], deeds: [] }, location: { id: "m", name: "M", descriptionSeed: "a town", spectrum: {} }, region: {}, rules: {}, lore: "", timeLabel: "Day 1", recentTurns: [], ...d });
+  check("§452: the GM reads them under their own head, after what is true", /## ESTABLISHED FACTS — WHAT IS TRUE[^\n]*\n- a\n[\s\S]*## WHAT PEOPLE CLAIM \(said, and NOT shown[^\n]*\n- b/.test(turn({ factsDetail: "- a", claimsDetail: "- b" })) && !/WHAT PEOPLE CLAIM/.test(turn({ factsDetail: "- a" }).split("## ESTABLISHED FACTS")[1] || ""));
+  check("§452: …with the rule: say whose word it is, decide now, never change it, and never let it slip", /CLM\. WHAT SOMEBODY SAYS IS NOT A FACT/.test(gm) && /ONCE DECIDED IT NEVER CHANGES/.test(gm) && /"op": "add\|change\|resolve\|claim\|confirm\|refute\|/.test(gm));
+}
+
+/* ═════ §453 — SEEING THROUGH (CCODE-765) ═════ */
+// The spec's session 2 and §4: "when one succeeds in a scene with an open claim in it, the engine hands the narrator that claim's truth".
+console.log("\n── §453 · a truth craft, turned on what somebody said ──");
+{
+  const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), gm = rd("engine/gm.js"), app = rd("app.js");
+  const cat = {}; for (const f of readdirSync(join(root, "content/packs/core/abilities"))) { const d = JSON.parse(rd(`content/packs/core/abilities/${f}`)), L = Array.isArray(d) ? d : d.abilities || Object.values(d).find(Array.isArray) || []; for (const a of L) if (a?.id) cat[a.id] = a; }
+  const at = (id, rank) => K.craftReads(id, rank).join("+");
+  check("§453: ⛑ EACH CRAFT TELLS WHAT ITS OWN SHEET PROMISES, from the rank that promises it — and every one named is a real craft", at("verity", 1) === "claim" && at("the_plain_seeing", 1) === "thing" && at("the_plain_seeing", 2) === "claim+thing" && at("weighed_word", 1) === "person" && at("prism_sight", 1) === "thing" && at("prism_sight", 2) === "thing+hint" && at("standing_word", 1) === "stand"
+    && [...rd("engine/claims.js").match(/const READS = \{[\s\S]*?\n\};/)[0].matchAll(/(\w+): \{ \d/g)].map(m => m[1]).every(i => /^braid_/.test(i) || cat[i]));
+  check("§453: ⛔ A CRAFT THAT SEES SOMETHING ELSE TELLS NOTHING OF A LIE — 58 crafts 'reveal', and Mind Meld's sheet says 'not what they are hiding'", ["mind_meld", "known_in_the_dark", "pack_sense", "wayfinding", "tremor_sense", "made_truth", "ask_the_dead"].every(i => !K.craftReads(i).length) && at("braid_verity_stone_read", 1) === "claim");
+  const LIE = "Vell left the unfinished leaf on his counter before opening";
+  const mk = (claims) => { const c = { id: "char-v", name: "Vell Saumblau", abilities: [{ abilityId: "verity", level: 2 }, { abilityId: "read_the_room", level: 1 }, { abilityId: "the_plain_seeing", level: 2 }, { abilityId: "prism_sight", level: 2 }], npcRegistry: { "dren-marr": { id: "dren-marr", name: "Dren Marr" }, "second-clerk": { id: "second-clerk", name: "Lyle Haskett" }, courier: { id: "courier", name: "The grey courier", nameUnknown: true } }, establishedFacts: [] };
+    X.applyFactUpdates(c, claims.map(u => ({ op: "claim", ...u })), { day: 2 }); return c; };
+  const roll = (id, label, degree = "success", more = {}) => ({ degree, crafts: id ? [{ id, name: cat[id].name }] : [], action: { label, abilityId: id, attribute: "social", ...more } });
+  const beat = (c, resolution, ops = [], names = ["Dren Marr", "Lyle Haskett"]) => { const reading = K.readingFor(c, { resolution, catalog: cat, sceneNames: names }); return { reading, told: K.readingForGM(c, reading), notes: X.applyFactUpdates(c, ops, { day: 2, reading }) }; };
+  const ASK = "Verity on Marr: say it again, which morning, and what exactly did I say";
+
+  const a = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), r1 = beat(a, roll("verity", ASK), [{ op: "expose", id: "claim-1", how: "his hand moved to the drawer" }]), f = a.establishedFacts[0];
+  check("§453: ⛔ VERITY ON A LIAR SHOWS THE LIE — the narrator is told it is one, told to show it plainly, in this craft's own words", /Verity LANDED on Dren Marr/.test(r1.told) && /A LIE\. It isn't so, and Dren Marr knows it/.test(r1.told) && r1.told.includes(cat.verity.tree[1].grants.slice(0, 60)) && /in words that can't be missed/.test(r1.told), r1.told);
+  check("§453: ⛔ …the record shows it was seen through, and next turn he knows", f.status === "exposed" && f.readBy.craft === "Verity" && /\[claim-1\] Dren Marr said: .*SEEN THROUGH by Verity on day 2: a lie, and Dren Marr knows it was seen\. \(his hand moved to the drawer\)/.test(K.claimsForGM(a)), K.claimsForGM(a));
+  X.applyFactUpdates(a, [{ op: "add", text: LIE + "." }], { day: 3 });
+  check("§453: ⛔ A LIE SEEN THROUGH DOESN'T COME BACK AS A FACT the next time the telling repeats it (found in the running page, not in these tests)", K.shownFacts(a).length === 0 && /has been shown NOT to be so/.test(K.claimsForGM(a)), JSON.stringify(a.establishedFacts));
+  check("§453: …and what the player saw, Ask GM may speak of", /SEEN THROUGH by Verity/.test(K.claimsForGM(a, { secrets: false })));
+  const b = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: true }]), r2 = beat(b, roll("verity", ASK));
+  check("§453: ⛔ A MISTAKE READS AS A MISTAKE, NOT A LIE", /IT ISN'T SO, AND DREN MARR BELIEVES IT: a mistake, not a lie/.test(r2.told) && /it isn't so, and Dren Marr had believed it/.test(K.claimsForGM(b)), r2.told + "\n" + K.claimsForGM(b));
+  check("§453: ⛔ THE RECORD DOES NOT DEPEND ON THE TELLING REMEMBERING TO SAY SO — the roll was won, so the one claim it meant is settled", b.establishedFacts[0].status === "exposed");
+  const t = mk([{ text: LIE, saidBy: "dren-marr", truth: true, speakerBelieves: true }]); beat(t, roll("verity", ASK));
+  check("§453: a claim found true is shown to be so", K.basisOf(t.establishedFacts[0]) === "shown" && /Dren Marr said so, and it was shown on day 2: Verity found it true/.test(X.factsForGM(t)), X.factsForGM(t));
+
+  const p = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: true }]), r3 = beat(p, roll("read_the_room", "Read the Room while Marr talks")), q = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), r4 = beat(q, roll("read_the_room", "Read the Room while Marr talks"));
+  check("§453: ⛔ A CRAFT THAT READS THE PERSON TELLS OF THE PERSON — an honest man's error stays open, with 'they believe it' beside it", /BELIEVES IT\. Whether it's so, this craft can't say/.test(r3.told) && !/ISN'T SO/.test(r3.told) && p.establishedFacts[0].status === "open" && /Read the Room found that they believe it\)/.test(K.claimsForGM(p)), r3.told + "\n" + K.claimsForGM(p));
+  check("§453: …and a liar is caught lying without the player being told what is so instead", /DOESN'T BELIEVE THEIR OWN WORDS/.test(r4.told) && q.establishedFacts[0].status === "exposed" && /What is so instead hasn't been shown/.test(K.claimsForGM(q, { secrets: false })) && !/it is false/.test(K.claimsForGM(q, { secrets: false })) && /GM only: it is false/.test(K.claimsForGM(q)), K.claimsForGM(q));
+
+  const lost = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), r5 = beat(lost, roll("verity", ASK, "failure"), [{ op: "expose", id: "claim-1" }]), part = beat(lost, roll("verity", ASK, "partial"));
+  check("§453: ⛔ A FAILED READING SHOWS NOTHING, and no op can say otherwise", /did not land.*no hint, in either direction/.test(r5.told) && lost.establishedFacts[0].status === "open" && /can't be exposed: no craft/.test(r5.notes.join()) && /ONE honest detail/.test(part.told) && !/LIE|ISN'T/.test(part.told + r5.told), r5.told + "\n" + part.told);
+  const none = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), r6 = beat(none, roll(null, "I tell Marr I know he is lying"), [{ op: "expose", id: "claim-1" }]);
+  check("§453: ⛔ …nor may the GM see through somebody on its own say-so, with no craft rolled", r6.reading === null && none.establishedFacts[0].status === "open" && /⚠️ claim-1 can't be exposed/.test(K.claimsForGM(none)));
+  const lock = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]);
+  check("§453: ⛔ PRISM SIGHT ON A LOCK TELLS NOBODY THAT THE CLERK IS LYING; on the leaf and the counter, it does", beat(lock, roll("prism_sight", "Look over the lock for heat and scratches", "success", { attribute: "mental" })).reading === null && lock.establishedFacts[0].status === "open" && K.readingFor(lock, { resolution: roll("prism_sight", "Study the leaf and the counter it lay on", "success", { attribute: "mental" }), catalog: cat, sceneNames: ["Dren Marr"] })?.ids.join() === "claim-1");
+
+  const away = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), r11 = beat(away, roll("the_plain_seeing", "Plain Seeing on the leaf, the counter, and the morning before opening", "success", { attribute: "mental" }), [], ["Lyle Haskett"]);
+  check("§453: ⛔ HE ISN'T IN THE ROOM — what Marr said can be found false by the counter it was said of, and nobody learns whether he knew", r11.reading.reach["claim-1"] === "thing" && /IT ISN'T SO.*says nothing of whether Dren Marr knew/.test(r11.told) && away.establishedFacts[0].status === "refuted" && beat(mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), roll("read_the_room", "Read the Room for what Marr is hiding"), [], ["Lyle Haskett"]).reading.ids.length === 0, r11.told);
+  const face = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), r12 = beat(face, roll("prism_sight", "Watch Marr's face for the flush of a lie"), [{ op: "expose", id: "claim-1" }]);
+  check("§453: ⛔ 'A HINT, NOT PROOF' — Prism Sight on a face shows a flicker, settles nothing, and can't be made to", r12.reading.reach["claim-1"] === "hint" && /could be a lie.*isn't proof/.test(r12.told) && face.establishedFacts[0].status === "open" && /a hint, not proof/.test(r12.notes.join()), r12.told);
+
+  const now = mk([]), r7 = beat(now, roll("verity", "Verity: ask Haskett who opened the stove"), [{ op: "claim", text: "Nobody has opened that stove since yesterday.", saidBy: "second-clerk", truth: false, speakerBelieves: false }, { op: "expose", text: "Nobody has opened that stove since yesterday.", how: "the hinge is oiled" }]);
+  check("§453: ⛔ WHAT THEY ANSWER WHILE THE CRAFT IS RUNNING IS READ AS THEY SAY IT — the way Verity is mostly used", /LANDED on Lyle Haskett/.test(r7.told) && /Anything they claim DURING this beat is read as they say it/.test(r7.told) && now.establishedFacts[0].status === "exposed", JSON.stringify(now.establishedFacts));
+  const two = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }, { text: "The ruler was out of its drawer for an hour", saidBy: "dren-marr", truth: true, speakerBelieves: true }]), r8 = beat(two, roll("verity", "Verity on Marr"));
+  check("§453: two open claims and no word of which: the narrator is shown both, and the engine guesses at neither", r8.reading.ids.length === 2 && !r8.reading.sure && two.establishedFacts.every(x => x.status === "open"));
+  const r9 = beat(two, roll("verity", "Verity on Marr: was the ruler out of its drawer?"));
+  check("§453: …asked about one, that is the one settled", r9.reading.sure && two.establishedFacts[1].status === "confirmed" && two.establishedFacts[0].status === "open");
+  const undecided = mk([{ text: LIE, saidBy: "dren-marr" }]), r10 = beat(undecided, roll("verity", ASK));
+  check("§453: a claim nobody decided is decided now, or the reading waits for it", /you haven't decided\. Decide now/.test(r10.told) && undecided.establishedFacts[0].status === "open" && (beat(undecided, roll("verity", ASK), [{ op: "expose", id: "claim-1", truth: false, speakerBelieves: false }]), undecided.establishedFacts[0].status === "exposed"));
+
+  const st = mk([{ text: LIE, saidBy: "dren-marr", truth: true, speakerBelieves: true }]), sf = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), SAY = "Standing Word before the whole registry: Vell left the unfinished leaf on this counter";
+  const s1 = beat(st, roll("standing_word", SAY)), s2 = beat(sf, roll("standing_word", SAY)), s3 = beat(mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]), roll("standing_word", "Standing Word: I will come back to this room at first light"));
+  check("§453: ⛔ SAID WITH STANDING WORD, A TRUE CLAIM STANDS AND A FALSE ONE FAILS IN FRONT OF EVERYONE — the craft's own sheet; a promise of her own touches neither", st.establishedFacts[0].status === "confirmed" && /IT IS SO, and nobody who heard it can deny it now/.test(s1.told) && sf.establishedFacts[0].status === "refuted" && /IT ISN'T SO\. Said as true, it fails in front of everyone/.test(s2.told) && s3.reading === null, s1.told + "\n" + s2.told);
+  const fc = mk([{ text: LIE, saidBy: "dren-marr", truth: false, speakerBelieves: false }]);
+  check("§453: Falsecraft reads a lie when they set out to spot one, not when they set out to tell one", beat(fc, roll("falsecraft", "Falsecraft: look for the seam in Marr's story")).reading?.reach["claim-1"] === "person" && fc.establishedFacts[0].status === "exposed" && K.readingFor(fc, { resolution: roll("falsecraft", "Falsecraft: convince Marr the registry sent me"), catalog: cat, sceneNames: ["Dren Marr"] }) === null);
+  check("§453: the beat is wired: read before the narrator is called, told in the turn, and applied to the same beat only", /claimReading = readingFor\(character, \{ resolution, catalog: fullCatalog\(\)/.test(app) && /claimReadDetail: readingForGM\(character, claimReading\)/.test(app) && /reading: ask \|\| !resolution \? null : claimReading/.test(app) && /## A CRAFT MET WHAT SOMEBODY SAID/.test(gm) && /"expose" is for a craft that sees through people/.test(gm));
+}
+
+/* ═════ §454 — A LIE THAT HOLDS (CCODE-766) ═════ */
+// The spec's session 3: "a craft makes a lie hold only when the engine has rolled that craft for that act."
+console.log("\n── §454 · what isn't so, and works as if it were ──");
+{
+  const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), RG = await import("../engine/gm_registry.js"), gm = rd("engine/gm.js"), app = rd("app.js");
+  const cat = {}; for (const f of readdirSync(join(root, "content/packs/core/abilities"))) { const d = JSON.parse(rd(`content/packs/core/abilities/${f}`)), L = Array.isArray(d) ? d : d.abilities || Object.values(d).find(Array.isArray) || []; for (const a of L) if (a?.id) cat[a.id] = a; }
+  const mk = () => ({ id: "char-l", name: "Loki", abilities: ["falsecraft", "made_truth", "useful_lie", "harbor", "wrong_reality", "maintained_veil"].map(abilityId => ({ abilityId, level: 1 })), npcRegistry: { hessa: { id: "hessa", name: "Hessa Dunmarrow" }, warden: { id: "warden", name: "The gate warden" } }, establishedFacts: [{ id: "f", text: "The tower on the hill burned down last winter.", day: 1, subjectId: null }] });
+  const cfg = JSON.parse(rd("content/packs/core/rules/craft_mechanics.json")), rank = (c, id, level) => { c.abilities.find(a => a.abilityId === id).level = level; return c; };
+  const roll = (id, label, degree = "success", intensity = "standard") => ({ degree, intensity, crafts: id ? [{ id, name: cat[id].name }] : [], action: { label, abilityId: id, attribute: "social" } });
+  const beat = (c, resolution, ops = [], day = 4) => { const making = K.makingFor(c, { resolution, catalog: cat, cfg }), told = K.makingForGM(making); return { making, told, notes: X.applyFactUpdates(c, ops, { day, placeName: "The gate", making }) }; };
+  const TOWER = "The tower on the hill never burned; the garrison is still in it.", HOLD = { op: "hold", text: TOWER, heldBy: "Hessa, the gate warden", breaksIf: "somebody walks up the hill and looks" };
+  const heldOf = c => c.establishedFacts.find(f => f.basis === "held");
+
+  const a = mk(), r1 = beat(a, roll("made_truth", "Made Truth: the garrison never left"), [HOLD]), h = heldOf(a);
+  check("§454: ⛔ MADE TRUTH MAKES IT HOLD — who holds it, what made it, what breaks it, and the GM was told to have somebody act on it", /Made Truth LANDED \(Craft a false reality/.test(r1.told) && /have somebody ACT on it/.test(r1.told) && h?.id === "held-1" && h.truth === "false" && h.heldBy.join() === "Hessa Dunmarrow,The gate warden" && /\[held-1\] The tower on the hill never burned.*NOT SO\. Made Truth makes it hold for Hessa Dunmarrow, The gate warden, who act on it as true, through day 6\. It breaks if somebody walks up the hill and looks\./.test(K.heldForGM(a)), r1.told + "\n" + K.heldForGM(a));
+  X.applyFactUpdates(a, [], { day: 5, placeName: "The inn" }); X.applyFactUpdates(a, [], { day: 6, placeName: "The road" });
+  check("§454: ⛔ …in the next scene and the one after ('some days', at the craft's first rank), and it is never among what is true", /held-1/.test(K.heldForGM(a)) && !/never burned/.test(X.factsForGM(a)) && /burned down last winter/.test(X.factsForGM(a)) && K.shownFacts(a).length === 1 && !K.claimsForGM(a));
+  X.applyFactUpdates(a, [{ op: "add", text: TOWER }], { day: 6 });
+  check("§454: ⛔ …nor can a later telling file it as a fact, however many believe it", K.shownFacts(a).length === 1 && /is a lie of the character's \(held-1\)/.test(K.claimsForGM(a)), JSON.stringify(a._factNotes));
+  X.applyFactUpdates(a, [{ op: "resolve", text: TOWER }], { day: 6 });
+  check("§454: …or let it quietly lapse", heldOf(a).status === "open" && /send "collapse" with its id/.test(K.claimsForGM(a)));
+  X.applyFactUpdates(a, [{ op: "collapse", id: "held-1", how: "Hessa climbed the hill." }], { day: 6 });
+  check("§454: ⛔ WHAT BREAKS IT BREAKS IT, and those who believed it know", heldOf(a).status === "refuted" && /CAME APART on day 6: Hessa climbed the hill\. Whoever believed it knows they were deceived\./.test(K.heldForGM(a)), K.heldForGM(a));
+
+  const b = mk(), r2 = beat(b, null, [HOLD]), b2 = mk(); beat(b2, roll("made_truth", "Made Truth: the garrison never left", "failure"), [HOLD]);
+  check("§454: ⛔ 'I LIE REALLY WELL', TYPED, HOLDS NOTHING — nor does a craft that failed: it is only what the character said", r2.told === null && [b, b2].every(c => !heldOf(c) && c.establishedFacts[1].basis === "said" && c.establishedFacts[1].saidBy === "you" && /Loki told Hessa Dunmarrow, The gate warden: .*no craft carried it/.test(K.heldForGM(c)) && /no craft that makes a lie hold was rolled and won/.test(K.claimsForGM(c))), K.heldForGM(b));
+  const two = mk(); beat(two, roll("made_truth", "Made Truth"), [HOLD, { op: "hold", text: "The king has pardoned every deserter in the valley.", heldBy: "Hessa" }]);
+  check("§454: one roll makes one lie hold", two.establishedFacts.filter(f => f.basis === "held").length === 1 && two.establishedFacts.filter(f => f.saidBy === "you").length === 1);
+  const c = mk(); beat(c, roll("falsecraft", "Falsecraft: convince the gate warden the garrison is still there"), [{ op: "claim", text: TOWER, saidBy: "you", truth: false, heldBy: "the gate warden", breaksIf: "the relief rider comes" }]);
+  check("§454: ⛔ FALSECRAFT HOLDS FOR THE ONE IT WAS TOLD TO, for a day at its first rank, whichever op it came in on", heldOf(c)?.reach === 1 && heldOf(c).until === 5 && /Falsecraft makes it hold for The gate warden, who acts on it as true, through day 5\. It breaks if the relief rider comes\./.test(K.heldForGM(c)) && !K.claimsForGM(c), K.heldForGM(c));
+  // ✅ Erik, 16:48: "the skills reach should be read or inferred from the power of the skill and its rank up descriptions"
+  const env = (id, r, intensity = "standard") => { const e = K.lieEnvelope(cat[id], { rank: r, intensity, cfg }); return `${K.REACHES[e.reach]}, ${K.LASTS[e.lasts]}`; };
+  check("§454: ⛔ HOW FAR AND HOW LONG IS THE CRAFT'S OWN SHEET, at this rank, pushed this hard — and a rank earned reaches further", env("falsecraft", 1) === "those who were there, a day" && env("falsecraft", 1, "conserve") === "one person, this scene" && env("falsecraft", 2) === "those who were there, until it's broken" && env("falsecraft", 3) === "a people, until it's broken" && env("wrong_reality", 1) === "one person, this scene"
+    && env("made_truth", 1) === "a place, some days" && env("made_truth", 1, "conserve") === "those who were there, this scene" && env("made_truth", 3) === "a place, until it's broken" && env("useful_lie", 1) === "a people, until it's broken", ["falsecraft", "made_truth"].flatMap(i => [1, 2, 3].map(r => `${i} r${r}: ${env(i, r)}`)).join(" | "));
+  const BIG = { op: "hold", text: "The whole valley has always paid its tithe to the gate.", heldBy: "the people of the valley", reach: "a people", lasts: "until it's broken", breaksIf: "anybody reads the tithe rolls" };
+  const low = mk(), high = rank(mk(), "falsecraft", 3); beat(low, roll("falsecraft", "Falsecraft: tell the market we have always paid"), [BIG]); beat(high, roll("falsecraft", "Falsecraft: tell the market we have always paid"), [BIG]);
+  check("§454: ⛔ A LIE ASKED TO REACH PAST ITS CRAFT IS CUT DOWN TO IT, and the GM is told so; at rank 3 the same lie takes a people", heldOf(low).reach === 2 && heldOf(low).lasts === 2 && /it reaches those who were there, not a people; it lasts a day, not until it's broken\. That is as far as Falsecraft carries at rank 1/.test(K.claimsForGM(low)) && heldOf(high).reach === 4 && heldOf(high).lasts === 4 && !K.claimsForGM(high) && /it reaches a people: anybody there acts on it\), who act on it as true, until it's broken/.test(K.heldForGM(high)), `${K.claimsForGM(low)}\n${K.heldForGM(high)}`);
+  const brief = mk(); beat(brief, roll("made_truth", "Made Truth, held back", "success", "conserve"), [HOLD]); const held1 = heldOf(brief).status; X.applyFactUpdates(brief, [], { day: 4, placeName: "The inn" });
+  check("§454: ⛔ 'DISSOLVES WHEN UNATTENDED' — held back, it lasts the scene; gone from it, nothing carries it, and nobody has caught anybody yet", held1 === "open" && heldOf(brief).status === "faded" && /Made Truth no longer carries it \(since day 4\)\. Hessa Dunmarrow, The gate warden may believe it still, until a question/.test(K.heldForGM(brief)), K.heldForGM(brief));
+  const kept = mk(); beat(kept, roll("falsecraft", "Falsecraft: the warden"), [{ ...HOLD, heldBy: "the gate warden" }]); beat(kept, roll("maintained_veil", "Maintained Veil over the garrison story"), [{ op: "hold", id: "held-1" }]); X.applyFactUpdates(kept, [], { day: 9 });
+  const bare = mk(); beat(bare, roll("maintained_veil", "Maintained Veil"), [HOLD]);
+  check("§454: Maintained Veil keeps one going past its day, and by itself makes nothing ('without a working to hold, it does nothing')", heldOf(kept).status === "open" && heldOf(kept).until === 10 && /Maintained Veil keeps it going/.test(K.heldForGM(kept)) && bare.establishedFacts.length === 1 && /makes nothing itself/.test(K.claimsForGM(bare)), K.heldForGM(kept));
+  check("§454: …and looking for the seam in somebody else's lie makes none", K.makingFor(c, { resolution: roll("falsecraft", "Falsecraft: spot the seam in Hessa's story"), catalog: cat }) === null && K.makingFor(c, { resolution: roll("falsecraft", "Falsecraft: persuade her the truth is uglier"), catalog: cat, cfg })?.kind === "held");
+  const n = mk(); beat(n, roll("useful_lie", "Necessary Fiction: we have always had a treaty"), [{ op: "hold", text: "The two towns have always had a treaty.", heldBy: "both councils", breaksIf: "anybody opens the treaty chest" }]);
+  check("§454: Necessary Fiction holds the same way, with what would break it kept beside it", heldOf(n)?.madeBy === "Necessary Fiction" && heldOf(n).breaksIf === "anybody opens the treaty chest");
+
+  const late = mk(); beat(late, roll("made_truth", "Made Truth: the garrison never left")); const asked = K.claimsForGM(late); X.applyFactUpdates(late, [HOLD], { day: 4 });
+  const stale = mk(); beat(stale, roll("made_truth", "Made Truth")); X.applyFactUpdates(stale, [], { day: 4 }); X.applyFactUpdates(stale, [HOLD], { day: 5 });
+  check("§454: ⛔ THE ROLL WAS WON AND THE TELLING FORGOT TO FILE IT — it is asked once more, and the turn after that it has lapsed", /Made Truth was won, and no "hold" came/.test(asked) && heldOf(late)?.madeBy === "Made Truth" && !late._lieOwed && !heldOf(stale), asked);
+  const so = mk(); beat(so, roll("made_truth", "Made Truth"), [{ op: "hold", text: "The tower on the hill burned down last winter." }]);
+  check("§454: what is already so can't be made a lie of", !heldOf(so) && /is recorded as true/.test(K.claimsForGM(so)));
+
+  const d = mk(); beat(d, roll("harbor", "Harbor: where the boy is"), [{ op: "hide", text: "The boy is asleep in the loft above the ferry house." }]);
+  check("§454: ⛔ HARBOR HIDES A TRUE THING: still a fact, marked so that a knowing search comes away empty", K.shownFacts(d).length === 2 && /The boy is asleep.*\[HIDDEN with Harbor: only the character, and whoever they have told, can know this/.test(X.factsForGM(d)), X.factsForGM(d));
+  X.applyFactUpdates(d, [{ op: "collapse", text: "The boy is asleep in the loft above the ferry house.", how: "the ferryman's dog" }], { day: 9 });
+  check("§454: …until it comes out, and a hiding with no craft behind it is refused", !/HIDDEN/.test(X.factsForGM(d)) && /it was hidden, and came out on day 9: the ferryman's dog/.test(X.factsForGM(d)) && (X.applyFactUpdates(d, [{ op: "hide", text: "The tower on the hill burned down last winter." }], { day: 9 }), !d.establishedFacts.some(f => f.hidden)), X.factsForGM(d));
+
+  const asks = mk(); beat(asks, roll("made_truth", "Made Truth"), [HOLD]); const was = JSON.stringify(asks.establishedFacts); X.applyFactUpdates(asks, [{ op: "collapse", id: "held-1" }, { op: "hold", text: "Another lie entirely, about the river ford." }], { ask: true });
+  check("§454: a question asked of the GM neither makes one nor breaks one; and both views are told what is held", JSON.stringify(asks.establishedFacts) === was && RG.registryKeys("ask").includes("heldDetail") && RG.registryKeys("turn").includes("heldDetail"));
+  check("§454: an honest word from the character is no claim", (X.applyFactUpdates(asks, [{ op: "claim", text: "I came by the north road with two others.", saidBy: "you", truth: true }], { day: 5 }), asks.establishedFacts.length === 2));
+  check("§454: the turn is wired: read from the roll, told that beat, applied to that beat; and the rule says only a won craft does it", /lieMaking = makingFor\(character, \{ resolution, catalog: fullCatalog\(\)/.test(app) && /lieMadeDetail: makingForGM\(lieMaking\)/.test(app) && /making: ask \|\| !resolution \? null : lieMaking/.test(app) && /HLD\. WHAT IS HELD TRUE/.test(gm) && /ONLY A CRAFT THE ENGINE ROLLED AND WON MAKES A LIE HOLD/.test(gm) && /## WHAT IS HELD TRUE \(NOT SO/.test(gm));
+}
+
+/* ═════ §455 — THEIR WORD, IN THE CODEX (CCODE-767) ═════ */
+// The spec's session 4: "Vell's codex on Marr shows his claims apart from what she saw, and nothing reveals `truth` early."
+console.log("\n── §455 · what they've told you ──");
+{
+  const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), app = rd("app.js");
+  const c = { id: "char-v", name: "Vell Saumblau", abilities: [], npcRegistry: { "dren-marr": { id: "dren-marr", name: "Dren Marr" } }, establishedFacts: [{ id: "a", text: "The ruler was in its drawer.", day: 1 }] };
+  const say = (text, truth, speakerBelieves) => ({ op: "claim", text, saidBy: "dren-marr", truth, speakerBelieves });
+  X.applyFactUpdates(c, [say("Vell left the leaf on his counter.", false, false), say("The stove was cold by midnight.", false, true), say("Haskett keeps the second key.", true, true), say("The courier came at dawn.", "open", true)], { day: 2, placeName: "Registry hall" });
+  const open = K.wordOf(c, "dren-marr");
+  check("§455: ⛔ A LIE, A MISTAKE, A TRUTH AND A RUMOUR ALL READ THE SAME until play shows which: '(claim) Marr says', and nothing of the GM's", open.said.length === 4 && open.said.every(w => w.label === "claim" && w.who === "Dren Marr says" && w.state === "open" && w.note === null) && !/truth|believes|false|true/i.test(JSON.stringify(open)), JSON.stringify(open));
+  const reading = { craft: "Verity", won: true, live: "claim", sure: false, ids: ["claim-1", "claim-2"], reach: { "claim-1": "claim", "claim-2": "claim" } };
+  X.applyFactUpdates(c, [{ op: "expose", id: "claim-1", how: "his hand moved to the drawer" }, { op: "expose", id: "claim-2" }, { op: "confirm", id: "claim-3", how: "it was on his belt" }, { op: "refute", id: "claim-4", how: "the road was shut" }], { day: 3, reading });
+  const w = Object.fromEntries(K.wordOf(c, "dren-marr").said.map(x => [x.id, `${x.label} | ${x.note}`]));
+  check("§455: ⛔ …and then each says in plain words what came of it, the lie apart from the mistake", w["claim-1"] === "lie, seen through | Verity · seen on day 3 · his hand moved to the drawer" && w["claim-2"] === "claim, wasn't so | they believed it · Verity · seen on day 3" && w["claim-3"] === "claim, and it was so | shown on day 3 · it was on his belt" && w["claim-4"] === "claim, wasn't so | shown on day 3 · the road was shut", JSON.stringify(w));
+  X.applyFactUpdates(c, [say("Nobody has been in the back room.", true, false)], { day: 4 });
+  X.applyFactUpdates(c, [{ op: "expose", id: "claim-5" }], { day: 4, reading: { craft: "Read the Room", won: true, live: "person", sure: true, ids: ["claim-5"], reach: { "claim-5": "person" } } });
+  check("§455: ⛔ A CRAFT THAT ONLY READ THE PERSON SAYS ONLY THAT — what is so instead is still the player's to find, though here he was right by accident", K.wordOf(c, "dren-marr").said[0].label === "lie, seen through" && /what is so instead, you don't know/.test(K.wordOf(c, "dren-marr").said[0].note) && !/true|right/.test(JSON.stringify(K.wordOf(c, "dren-marr").said[0])));
+  X.applyFactUpdates(c, [{ op: "hold", text: "The registry sent her to count the leaves.", heldBy: "Dren Marr", breaksIf: "he asks the registry" }], { day: 5, making: { craft: "Falsecraft", kind: "held", won: true, reach: 2, lasts: 4, days: null, rank: 2, intensity: "standard" } });
+  X.applyFactUpdates(c, [{ op: "claim", text: "She has never been in the back room.", saidBy: "you", truth: false, heldBy: "Marr" }], { day: 5 });
+  const t = K.wordOf(c, "dren-marr").told;
+  check("§455: what she told HIM is there too, with what carried it and what would break it", t.length === 2 && t[1].label === "held true" && t[1].note === "Falsecraft · until it's broken · breaks if he asks the registry" && t[0].label === "your word, not so" && t.every(x => x.who === "You told them") && K.heldWords(c).length === 1 && K.heldWords(c)[0].who === "Dren Marr believes", JSON.stringify(t));
+  X.applyFactUpdates(c, [{ op: "claim", text: "The mast was cut on purpose.", saidBy: "talk on the terrace", truth: "open" }], { day: 5 });
+  check("§455: talk with no name to it has a place of its own, and is not laid at anybody's door", K.loneWords(c).length === 1 && K.loneWords(c)[0].who === "Talk on the terrace says" && K.wordOf(c, "dren-marr").said.length === 5);
+  check("§455: both doors show it — the Codex page and the popup — escaped, above the sheet; a person who has said nothing has no empty heading", (app.match(/wordHtml\(/g) || []).length === 3 && /wordHtml\(rec\) \+ personSheetHtml\(rec\)/.test(app) && /esc\(playerText\(w\.text\)\)/.test(app) && K.wordOf(c, "nobody").said.length === 0 && /rows\.length \? `/.test(app));
+}
+
+/* ═════ §456 — TRUE FROM THIS DAY, UNTIL THAT ONE (CCODE-768) ═════ */
+// Erik, 2026-12-12: "true claims need to be timestamped as well... truth and fictions can change through time and action."
+console.log("\n── §456 · what was so, and isn't now; what wasn't, and is ──");
+{
+  const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), gm = rd("engine/gm.js");
+  const mk = (facts = []) => ({ id: "char-v", name: "Vell", npcRegistry: { "dren-marr": { id: "dren-marr", name: "Dren Marr" } }, establishedFacts: facts });
+  const at = (c, day, ...ops) => X.applyFactUpdates(c, ops, { day, placeName: "The ford" });
+  const said = (text, truth, speakerBelieves = true) => ({ op: "claim", text, saidBy: "dren-marr", truth, speakerBelieves });
+
+  const a = mk(); at(a, 3, { op: "add", text: "The bridge at the ford is standing." }); at(a, 9, { op: "change", text: "The bridge at the ford is standing.", now: "The bridge at the ford is down.", how: "the flood took it" });
+  check("§456: ⛔ A TRUTH HAS ITS DAYS — changed, the new one is so from today and says what it replaced; the old one is kept, and is no longer told as so", a.establishedFacts.length === 2 && K.shownFacts(a).length === 1 && a.establishedFacts[0].day === 3 && a.establishedFacts[0].ended.day === 9
+    && X.factsForGM(a).split("\n").length === 1 && /^- The bridge at the ford is down\..*\(since day 9: the flood took it\. Before that, from day 3: The bridge at the ford is standing\)/.test(X.factsForGM(a)), X.factsForGM(a));
+  at(a, 20, { op: "change", text: "The bridge at the ford is down.", now: "The bridge at the ford is standing.", how: "the masons rebuilt it" });
+  check("§456: …and it can go back, as a new line with its own day", K.shownFacts(a).length === 1 && K.shownFacts(a)[0].day === 20 && a.establishedFacts.length === 3 && /since day 20: the masons rebuilt it/.test(X.factsForGM(a)), X.factsForGM(a));
+
+  const b = mk(); at(b, 2, { op: "add", text: "Vell owes the ferryman a favour." }); at(b, 6, { op: "resolve", text: "Vell owes the ferryman a favour.", how: "she rowed for him" });
+  check("§456: ⛔ 'resolve' NO LONGER FORGETS — what simply ended is told as ended, with both days", b.establishedFacts.length === 1 && !K.shownFacts(b).length && /NO LONGER SO[^\n]*\n- Vell owes the ferryman a favour\. \(so from day 2 to day 6: she rowed for him\)/.test(X.factsForGM(b)), X.factsForGM(b));
+  const ask = mk([{ id: "f1", text: "Vell owes the ferryman a favour.", day: 2, subjectId: null }]); X.applyFactUpdates(ask, [{ op: "change", text: "Vell owes the ferryman a favour.", how: "no" }], { day: 6, ask: true }); const kept = ask.establishedFacts.length === 1 && !ask.establishedFacts[0].ended; X.applyFactUpdates(ask, [{ op: "resolve", text: "Vell owes the ferryman a favour." }], { day: 6, ask: true });
+  check("§456: asked out of character, nothing happens to the world; and a player who says a line was never so still has it struck", kept && !ask.establishedFacts.length);
+  const no = mk(); at(no, 3, { op: "add", text: "The bridge at the ford is standing." }); at(no, 4, { op: "change", text: "The bridge at the ford is standing.", now: "The bridge at the ford is down." });
+  check("§456: ⛔ NOTHING CHANGES BY BEING CONVENIENT — with no word of what was done, it stands, and the GM is told why", K.shownFacts(no)[0].text === "The bridge at the ford is standing." && /"change" needs "how"/.test(K.claimsForGM(no)), K.claimsForGM(no));
+
+  // a true claim, said on day 3, and the world moved on day 9
+  const c = mk(); at(c, 3, said("The old mill road is open all the way to Harrow.", "true")); at(c, 9, { op: "change", id: "claim-1", now: "The old mill road is cut at the ridge.", how: "the slide came down" });
+  const m = c.establishedFacts[0], read = { craft: "Verity", won: true, live: "claim", ids: ["claim-1"], reach: { "claim-1": "claim" }, people: ["Dren Marr"], sure: true, degree: "success", grants: "hear whether a thing is so", cannot: "" };
+  check("§456: ⛔ A TRUE CLAIM WAS TRUE ON THE DAY IT WAS SAID — what is so since is a fact of its own, and he has not become a liar", m.truth === "true" && m.status === "open" && K.shownFacts(c).map(f => f.text).join() === "The old mill road is cut at the ridge."
+    && /true\. No beat has shown it yet\. That is as of day 3, when it was said\. On day 9 it changed \(the slide came down\): since then what is so is "The old mill road is cut at the ridge"\./.test(K.claimsForGM(c)) && /IT IS SO\. The craft finds it true\. That is as of day 3/.test(K.readingForGM(c, read)), `${K.claimsForGM(c)}\n${K.readingForGM(c, read)}`);
+  check("§456: …and the Codex says both days", (w => w.label === "claim" && w.day === 3 && w.note === "no longer so since day 9: the slide came down")(K.wordOf(c, "dren-marr").said[0]), JSON.stringify(K.wordOf(c, "dren-marr").said[0]));
+  X.applyFactUpdates(c, [{ op: "confirm", id: "claim-1", how: "the toll book shows carts through" }], { day: 11 });
+  check("§456: …shown afterwards to have been true, it is dated, and still isn't told as so today", m.status === "confirmed" && m.ended.day === 9 && K.shownFacts(c).length === 1 && /shown on day 11 · the toll book shows carts through · no longer so since day 9: the slide came down/.test(K.wordOf(c, "dren-marr").said[0].note), K.wordOf(c, "dren-marr").said[0].note);
+  const t = mk(); at(t, 3, said("The old mill road is open all the way to Harrow.", "true")); at(t, 5, { op: "confirm", id: "claim-1", how: "she walked it" }); const before = X.factsForGM(t); at(t, 9, { op: "change", text: "The old mill road is open all the way to Harrow.", how: "the slide came down" });
+  check("§456: ⛔ A CLAIM SHOWN TRUE CARRIES BOTH DAYS (said, and shown), and can end like any other truth", /\[Dren Marr said so, and it was shown on day 5: she walked it\] \(day 3\)/.test(before) && !K.shownFacts(t).length && /so from day 3 to day 9: the slide came down/.test(X.factsForGM(t)) && /shown on day 5 · she walked it · no longer so since day 9/.test(K.wordOf(t, "dren-marr").said[0].note), `${before}\n${X.factsForGM(t)}`);
+
+  // a lie that the world caught up with
+  const d = mk(); at(d, 3, said("The Harrow garrison has sent riders to the ford.", "false", false)); at(d, 8, { op: "confirm", id: "claim-1" }); const firm = d.establishedFacts[0].status === "open" && /If something done since has MADE it so, send "change"/.test(K.claimsForGM(d));
+  at(d, 8, { op: "change", id: "claim-1", how: "word reached Harrow, and the captain sent twelve" });
+  check("§456: ⛔ A LIE CAN COME TRUE, AND IT WAS STILL A LIE — a fact from day 8, and false as of day 3", firm && d.establishedFacts[0].truth === "false" && K.shownFacts(d)[0]?.day === 8 && /FALSE, and Dren Marr knows it\. It was a lie when it was told\. That is as of day 3.*On day 8 it changed \(word reached Harrow, and the captain sent twelve\): since then it IS so/.test(K.claimsForGM(d)) && /Before that it was only said \(claim-1\)/.test(X.factsForGM(d)), `${K.claimsForGM(d)}\n${X.factsForGM(d)}`);
+  at(d, 10, { op: "change", id: "claim-1", how: "they went home" }); const twice = /has changed already, on day 8/.test(K.claimsForGM(d)); at(d, 10, { op: "change", text: "The Harrow garrison has sent riders to the ford.", now: "The riders from Harrow have gone home.", how: "the captain called them back" });
+  check("§456: …and what is so since then goes on changing in its own line, not in what was said", twice && K.shownFacts(d).map(f => f.text).join() === "The riders from Harrow have gone home.", `${K.claimsForGM(d)}\n${X.factsForGM(d)}`);
+
+  const e = mk(), craft = { craft: "Falsecraft", kind: "held", won: true, reach: 2, lasts: 4, days: null, rank: 2, intensity: "standard" };
+  X.applyFactUpdates(e, [{ op: "hold", text: "Twelve riders are camped behind the ridge.", heldBy: "Dren Marr", breaksIf: "he climbs the ridge" }], { day: 4, making: craft }); X.applyFactUpdates(e, [{ op: "change", id: "held-1", now: "Twelve hired riders are camped behind the ridge.", how: "Vell paid Sarn's company to ride up" }], { day: 6 });
+  check("§456: ⛔ THE CHARACTER CAN MAKE THEIR OWN LIE TRUE — nothing holds it up any more, and the day it was told it wasn't so", K.shownFacts(e).map(f => f.text).join() === "Twelve hired riders are camped behind the ridge." && e.establishedFacts[0].status === "true_now" && e.establishedFacts[0].truth === "false" && /IT WASN'T SO when they were told, and since day 6 it IS \(Vell paid Sarn's company to ride up\)/.test(K.heldForGM(e)) && !K.heldWords(e).length
+    && (w => w.label === "not so then, and so now" && w.note === "so since day 6: Vell paid Sarn's company to ride up")(K.wordOf(e, "dren-marr").told[0]), `${K.heldForGM(e)}\n${JSON.stringify(K.wordOf(e, "dren-marr").told)}`);
+  check("§456: …and the GM is told: a thing changes only by something happening, and a lie is about the day it was told", /TRUTH CAN CHANGE, AND ONLY BY SOMETHING HAPPENING/.test(gm) && /a lie told on day 3 was a lie on day 3, whatever is so by day 9/.test(gm) && !/WHAT IS TRUE, permanently/.test(gm));
+}
+{ const X = await import("../engine/facts.js"), K = await import("../engine/claims.js");
+  // a pinned fact has no id, so an op that named nothing real used to find it
+  const kin = { id: "char-v", name: "Vell", npcRegistry: {}, establishedFacts: [] }; X.pinFact(kin, "Vell's mother is Ysolde.", { day: 1 }); X.applyFactUpdates(kin, [{ op: "claim", text: "The mill road is open to Harrow.", saidBy: "a carter", truth: true }], { day: 2 }); X.applyFactUpdates(kin, [{ op: "confirm", id: "claim-1" }], { day: 3 });
+  X.applyFactUpdates(kin, [{ op: "change", id: "claim-9", how: "the slide" }, { op: "resolve", id: "f77" }, { op: "resolve" }], { day: 4 }); const safe = K.shownFacts(kin).length === 2;
+  X.applyFactUpdates(kin, [{ op: "change", id: "claim-1", how: "the slide came down" }], { day: 5 });
+  check("§456: ⛔ AN OP THAT NAMES NOTHING ENDS NOTHING, a mother least of all; and a claim since shown true still answers to its id", safe && K.shownFacts(kin).map(f => f.text).join() === "Vell's mother is Ysolde.", JSON.stringify(kin.establishedFacts));
+}
+
+/* ═════ §457 — WHAT A WHOLE PEOPLE BELIEVES (CCODE-769) ═════ */
+// The spec's session 5: "A claim never reaches world/canon; a rank-3 Falsecraft or a Necessary Fiction does, with its break condition; another player's Verist can break it."
+console.log("\n── §457 · a lie a people believes is believed in everybody's game ──");
+{
+  const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), H = await import("../engine/held_world.js"), W = await import("../engine/worldtick.js"), { fakeRemote } = await import("./lib/fake_remote.mjs"), app = rd("app.js");
+  const CANON = "world/canon/valley.json", cat = {}; for (const f of readdirSync(join(root, "content/packs/core/abilities"))) { const d = JSON.parse(rd(`content/packs/core/abilities/${f}`)), L = Array.isArray(d) ? d : d.abilities || Object.values(d).find(Array.isArray) || []; for (const a of L) if (a?.id) cat[a.id] = a; }
+  const cfg = JSON.parse(rd("content/packs/core/rules/craft_mechanics.json")), PLACE = { regionId: "harrow", regionName: "Harrow", placeName: "The market", worldDay: 160 };
+  const mk = (id, name, abilities) => ({ id, name, abilities: abilities.map(([abilityId, level]) => ({ abilityId, level })), npcRegistry: { "dren-marr": { id: "dren-marr", name: "Dren Marr" } }, establishedFacts: [], worldState: W.initWorldState(1), clock: { day: 4, hour: 9 } });
+  const roll = (id, label, degree = "success") => ({ degree, intensity: "standard", crafts: [{ id, name: cat[id].name }], action: { label, abilityId: id, attribute: "social" } });
+  const make = (c, id, op) => X.applyFactUpdates(c, [op], { day: 4, ...PLACE, making: K.makingFor(c, { resolution: roll(id, "tell the market"), catalog: cat, cfg }) });
+  const TITHE = { op: "hold", text: "The whole valley has always paid its tithe to the Harrow gate.", heldBy: "the people of Harrow", reach: "a people", lasts: "until it's broken", breaksIf: "somebody reads out the old tithe rolls" };
+
+  const remote = fakeRemote(), restore = remote.install();
+  try {
+    const loki = mk("char-l", "Loki", [["falsecraft", 3], ["useful_lie", 1]]), vell = mk("char-v", "Vell", [["verity", 1]]), small = mk("char-s", "Sif", [["falsecraft", 2]]);
+    make(small, "falsecraft", TITHE); X.applyFactUpdates(small, [{ op: "claim", text: "The registrar sold the seal to a Harrow broker.", saidBy: "dren-marr", truth: false, speakerBelieves: false }], { day: 4, ...PLACE });
+    await W.syncHeld({ character: small });
+    check("§457: ⛔ A CLAIM NEVER REACHES THE CANON, and nor does a lie whose craft holds only the people who were there", small.establishedFacts[0].reach === 2 && !remote.files.has(CANON) && H.heldToSend(small, {}).rows.length === 0);
+
+    make(loki, "falsecraft", TITHE); X.applyFactUpdates(loki, [{ op: "claim", text: "The registrar sold the seal to a Harrow broker.", saidBy: "dren-marr", truth: false, speakerBelieves: false }], { day: 4, ...PLACE });
+    const s1 = await W.syncHeld({ character: loki, rating: "PG-13" }), st = remote.read(CANON), row = st?.held?.["char-l:held-1"], before = remote.files.get(CANON)?.sha;
+    check("§457: ⛔ FALSECRAFT AT RANK 3 DOES, with the one thing that breaks it, where, and since when", s1.synced && row?.status === "held" && row.breaksIf === "somebody reads out the old tithe rolls" && row.regionId === "harrow" && row.fromWorldDay === 160 && row.reach === 4 && !/registrar/.test(JSON.stringify(st)), JSON.stringify(st?.held));
+    await W.syncHeld({ character: loki, rating: "PG-13" });
+    check("§457: …once, and not again while nothing about it has changed", remote.files.get(CANON).sha === before && !H.heldToSend(loki, {}).rows.length);
+    make(loki, "useful_lie", { op: "hold", text: "The Harrow gate was built by the valley's own founders.", heldBy: "the people of Harrow", reach: "the world", breaksIf: "the mason's mark is found" }); await W.syncHeld({ character: loki, rating: "PG-13" });
+    check("§457: ⛔ …and so does a Necessary Fiction, cut to the people it can carry to", remote.read(CANON).held["char-l:held-2"]?.reach === 4 && /it reaches a people, not the world/.test(K.claimsForGM(loki)), K.claimsForGM(loki));
+
+    await W.syncHeld({ character: vell, store: remote.read(CANON) });
+    const away = H.hearHeld(vell, { regionId: "the_scour", day: 9 }).length, heard = H.hearHeld(vell, { regionId: "harrow", day: 9, placeName: "The Harrow gate" }), again = H.hearHeld(vell, { regionId: "harrow", day: 9 }).length, c = vell.establishedFacts.find(f => /tithe/.test(f.text));
+    check("§457: ⛔ IN ANOTHER PLAYER'S GAME IT IS WHAT THOSE PEOPLE SAY — where it is believed, once, and filed as a claim like any other", away === 0 && heard.length === 2 && again === 0 && c.basis === "said" && c.truth === "false" && !K.shownFacts(vell).length && (w => w.label === "claim" && w.who === "The people of Harrow say" && w.note === null)(K.loneWords(vell).find(w => /tithe/.test(w.text))), JSON.stringify(K.loneWords(vell)));
+    const gmSees = K.claimsForGM(vell), askSees = K.claimsForGM(vell, { secrets: false });
+    check("§457: …the GM knows it is a lie that holds and what breaks it, never to say so; Ask GM, where the player listens, is told nothing", /the people of Harrow say: The whole valley.*\n {2}GM only: NOT SO, and everybody here acts on it as true: somebody's craft \(Falsecraft\) holds it up.*It breaks if somebody reads out the old tithe rolls, or a truth craft/.test(gmSees) && !/NOT SO|Falsecraft|Loki/.test(askSees) && !/Loki/.test(gmSees), `${gmSees}\n--\n${askSees}`);
+    check("§457: …and what came from the world does not go back to it as hers", !H.heldToSend(vell, {}).rows.length && !H.heldToSend(vell, {}).ends.length);
+
+    const res = roll("verity", "Verity: has the whole valley always paid a tithe to the Harrow gate?"), reading = K.readingFor(vell, { resolution: res, catalog: cat, sceneNames: [], words: "" }), told = K.readingForGM(vell, reading);
+    X.applyFactUpdates(vell, [{ op: "refute", id: c.id, how: "she read the old rolls out on the gate steps" }], { day: 9, reading });
+    check("§457: ⛔ ANOTHER PLAYER'S VERIST SEES IT WAS MADE, and not by whom", /IT ISN'T SO, AND IT WAS MADE: somebody's craft holds it up, and the people of Harrow believe it honestly/.test(told) && !/Loki/.test(told) && c.status === "refuted", `${told}\n${JSON.stringify(c)}`);
+    await W.syncHeld({ character: vell }); const broke = remote.read(CANON).held["char-l:held-1"];
+    check("§457: ⛔ …AND BREAKS IT FOR EVERYONE, with who and how", broke.status === "broken" && broke.endedBy.name === "Vell" && /read the old rolls out/.test(broke.how), JSON.stringify(broke));
+    const s2 = await W.syncHeld({ character: loki, rating: "PG-13", store: remote.read(CANON) }), mine = loki.establishedFacts.find(f => f.id === "held-1");
+    check("§457: ⛔ …and the one who made it hears: it came apart, whose doing it was, and it stays that way", mine.status === "refuted" && /^Vell showed it: she read the old rolls out on the gate steps$/.test(mine.how) && /What you made the people of Harrow believe has come apart/.test(loki.worldState.news.map(n => n.text).join()) && /CAME APART on day 4: Vell showed it/.test(K.heldForGM(loki)) && (await W.syncHeld({ character: loki })).synced === false && remote.read(CANON).held["char-l:held-1"].endedBy.name === "Vell" && s2.news.length === 1, `${JSON.stringify(mine)}\n${JSON.stringify(loki.worldState.news)}`);
+    const late = mk("char-t", "Tyr", [["verity", 1]]); await W.syncHeld({ character: late, store: remote.read(CANON) });
+    check("§457: …and whoever comes after meets only what is still believed", H.hearHeld(late, { regionId: "harrow", day: 2 }).map(f => f.text).join() === "The Harrow gate was built by the valley's own founders.");
+
+    // time and action, across players (Erik: "truth and fictions can change through time and action")
+    const gate = late.establishedFacts[0]; X.applyFactUpdates(late, [{ op: "change", id: gate.id, how: "the valley took the old gate down and built its own" }], { day: 3 }); await W.syncHeld({ character: late }); await W.syncHeld({ character: loki, store: remote.read(CANON) });
+    check("§457: ⛔ ONE PLAYER CAN MAKE ANOTHER'S LIE TRUE — true from that day, in both games", remote.read(CANON).held["char-l:held-2"].status === "true" && loki.establishedFacts.find(f => f.id === "held-2").status === "true_now" && /since day 4 it IS \(Tyr: the valley took the old gate down/.test(K.heldForGM(loki)) && K.shownFacts(late).length === 1, K.heldForGM(loki));
+    const tale = { held: {} }; H.foldHeld(tale, { rows: [{ row: { id: "a:held-1", text: "x", status: "held", untilWorldDay: 150, by: { characterId: "a" } } }] }, { worldDay: 160 });
+    H.foldHeld(tale, { rows: [{ row: { id: "a:held-1", text: "x", status: "held", by: { characterId: "a" } } }] }, { worldDay: 161 });
+    const grim = { held: { "b:held-1": { id: "b:held-1", status: "held", text: "The reeve was flayed and his entrails hung from the gate.", rating: "R", reach: 5, by: { characterId: "b" } } } };
+    check("§457: …one that ran out its days has ended, and stays ended; and words past a player's rating never reach them", tale.held["a:held-1"].status === "faded" && H.takeHeld(late, grim, { viewer: { level: 1, minor: true } }).elsewhere.length === 0 && H.takeHeld(late, grim, { viewer: { level: 3 } }).elsewhere.length === 1);
+  } finally { restore(); }
+
+  const g = mk("char-g", "Vell", []); g.establishedFacts = [{ id: "claim-1", text: "The registrar sold the seal to a Harrow broker.", basis: "said", saidBy: "dren-marr", saidByName: "Dren Marr", status: "open", day: 2 }, { id: "f2", text: "The relief rider is hidden in the cellar under the mill.", day: 3, hidden: { craft: "Harbor", day: 3 } }, { id: "f3", text: "The bridge at the ford has been rebuilt in stone.", day: 3 }];
+  check("§457: ⛔ THE PUBLIC LEDGER IS WHAT HAPPENED — not what Marr claims, however it is worded, and not what a craft is hiding; a deed goes as it always did", ["Dren Marr claims the registrar sold the seal to a broker.", "The registrar sold the seal to a Harrow broker.", "The relief rider is hidden in the cellar under the mill."].every(w => H.notForTheWorld(g, w)) && ["The bridge at the ford has been rebuilt in stone.", "Vell confronted Dren Marr in the registry hall with his finished margin column."].every(w => !H.notForTheWorld(g, w))
+    && /rows = rows\.filter\(r => !notForTheWorld\(character, r\?\.what\)\)/.test(app) && /await syncHeld\(\{ character,/.test(app) && /hearHeld\(character, \{ regionId: hereNow\(\)/.test(app));
 }
 
 /* ══════════ REPORT ══════════ */

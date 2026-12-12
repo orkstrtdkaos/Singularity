@@ -127,7 +127,7 @@ import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
-import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook} from "./engine/worldtick.js";
+import { initWorldState, newsLogOf, runWorldTick, runGenerationTurn, syncSharedWorld, advanceGeneratedOffscreen, worldTickABCompare, syncSharedCanon, syncHeld, syncSharedFates, syncHolds, syncMap, syncTrades, syncTravelers, syncInvitations, sendInvitation, answerInvitation, resolvePlayerStrike, strikeSceneSetup, buildRegionView, effectiveLocation, takeUnseenNews, newsForGM, worldArcsPublic, arcPeopleView, worldPeopleFooter, arcStageNow, worldRoster, NEWS_SECTIONS, pushCanonLook} from "./engine/worldtick.js";
 import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
@@ -159,6 +159,8 @@ import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
 import { needsBackfill, runBackfill, summaryLines } from "./engine/backfill.js";
 import { ensureFacts, applyFactUpdates, factsForGM } from "./engine/facts.js";
+import { readingFor, readingForGM, makingFor, makingForGM, wordOf, loneWords, heldWords } from "./engine/claims.js";   // CCODE-764
+import { hearHeld, notForTheWorld } from "./engine/held_world.js";   // CCODE-769
 import { notePerception, perceivedVectors, vectorSummary } from "./engine/vectors.js";
 import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: domain → tradition → tier → function family, each part collapsible
 import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
@@ -212,7 +214,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.30.2";
+const APP_VERSION = "2.31.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -580,7 +582,7 @@ function showWhoIs(known) {
            registry one, and it returns no `id` at all — so a `kind === "npc"` guard showed the sheet to exactly
            the people who did NOT have a codex page and hid it from everyone who did. ⚠️ Reading the registry is
            the whole test: `personSheetHtml` returns nothing for someone I have no record of, and `codexId` is
-           the topic id, which IS the registry key wherever the two join. */""}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
+           the topic id, which IS the registry key wherever the two join. */""}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
     </div>
     <div class="help-foot" style="flex:0 0 auto">
       ${known.codexId ? `<button class="btn secondary" id="whois-codex">📖 Read the codex page</button>` : ""}
@@ -841,6 +843,8 @@ let pendingArcCostNote = null;   // SNG-273: why this craft just cost what it di
 // `.slice(-6)` (the GM prompt, the gambit extractor), so 40 is generous headroom, not a trim of
 // anything anyone reads. The chronicle keeps each scene's summary independently on scene end.
 const SCENE_TURN_CAP = 40;
+let claimReading = null; // CCODE-764: what this beat's roll shows of what people have said (engine/claims.js readingFor)
+let lieMaking = null;    // CCODE-766: …and whether it was a craft that makes a lie hold (makingFor)
 let sceneState = null;   // authoritative scene anchor: setting, npcsPresent, objects, threads
 // ⛔ SNG-555 — WHICH ROOM, NOT JUST WHICH PLACE. `currentLocationId` names the PARENT on purpose: the moveTo contract
 // says a named spot inside a location (a forge, a wayhouse, a workshop) is recorded as a sub-place and is NOT a
@@ -1151,6 +1155,7 @@ async function flushSync() {
  *  whenever play is entered. Never throws, never blocks a turn. */
 async function tellTheWorld(rows = []) {
   if (_fireTestDry || !character?.id || !syncEnabled()) return { sent: 0, waiting: 0, reason: "sync-off" };
+  rows = rows.filter(r => !notForTheWorld(character, r?.what));   // CCODE-769: what somebody only CLAIMS is not the world's record, nor what a craft is hiding
   if (rows.length) keepWord(character.id, rows);
   return sendWord(character.id);
 }
@@ -7326,6 +7331,8 @@ async function maybeTick() {
   // through THIS viewer's rating-lens. No-op without sync. Never throws.
   try {
     const canon = await syncSharedCanon({ character, profile, content: CONTENT, readNow: !sharedCanonRead });
+    // CCODE-769: what a craft made a whole people believe, here or in another player's game, and who has broken it since
+    await syncHeld({ character, viewer: { level: ratingLevel(profile), minor: isMinorProfile(profile) }, rating: ratingCeiling(profile), store: canon.store || null });
     // ⛔ CCODE-422: a tick that did not READ the world returns an empty view — and this line used to adopt it, wiping every canon look
     // the page held until the next day's read. Only a real read replaces what the page knows.
     if (canon.synced) {
@@ -11113,9 +11120,12 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   // ~40-key literal that used to live here is now engine/gm_registry.js, one row per
   // contributor, enumerable. Site-A one-shot ephemera were consumed above and ride in
   // env.ephemera so a registry row can never double-fire them.
+  hearHeld(character, { regionId: hereNow()?.regionId || null, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), placeName: hereNow()?.name || null });   // CCODE-769: what people here have been made to believe
+  claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
+  lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -11939,7 +11949,7 @@ function applyStep(label, fn) {
     return undefined;
   }
 }
-function applyTurn(turn, resolution, playerWords = null) {
+function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   _applyPhase = "start";
   character._applyFailures = null; // SNG-231 §2: fresh per-turn; applyStep appends isolated op-group failures here
   // CCODE-07: NEVER let a stranded currentLocationId throw. A place promoted from a sub-place, or a
@@ -12193,7 +12203,7 @@ function applyTurn(turn, resolution, playerWords = null) {
       turn.generateRequest = [...have, ...dm.splice(0).map(d => ({ type: "arc", hint: d.hint, fromMystery: true,
         why: `R49 — a mystery must arrive with its story, not as a hook: ${d.label}` }))];
     } }
-  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], memCtx));
+  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
   // ⛔ SNG-358 — THE ENGINE WAS BUILT AND UNREACHABLE. `testOnlyExports` caught it: holdings.js exported a
@@ -15359,7 +15369,7 @@ async function onAsk(text) {
       // could not see a changed RECORD (Logana's charge corrected: same number of NPCs), so an applied repair read "NOTHING MOVED".
       // The ruler is the state itself, plus the isolated failures applyStep records — `repairNote` says which of three true things.
       const before = repairFingerprint(character);
-      applyTurn({ ...result.ops, narration: "" }, null, null);
+      applyTurn({ ...result.ops, narration: "" }, null, null, { ask: true });   // CCODE-764: nothing in the story happens here, so no claim is settled here
       saveCharacter(character);
       const after = repairFingerprint(character);
       // ⛔ SNG-580 (Erik, in play) — AND IT NAMED AN OP THAT WAS AN EMPTY ARRAY. He asked the GM for an item,
@@ -26517,6 +26527,18 @@ async function maybeAdjudicateMerges(query = "") {
   } finally { _adjudicating = false; }
 }
 
+/** CCODE-767 (po/SPEC_aevi_said_and_shown.md, session 4): what somebody SAID, apart from what the character saw: the words, whose they are,
+ *  and what has come of them since. ✅ ERIK 2026-12-12 16:48: plain labels, "(claim)", "(claim, wasn't so)", "(lie, seen through)", "(held true)". `wordOf` hands over nothing that is the GM's to know. */
+function wordRow(w) {
+  const where = [w.day != null && `day ${w.day}`, w.at].filter(Boolean).join(", ");
+  return `<div class="codex-fact codex-said ${w.state}"><span class="said-tag">(${esc(w.label)})</span> ${esc(w.who)}: ${esc(playerText(w.text))}${where ? ` <span class="hint">(${esc(where)})</span>` : ""}${w.note ? `<div class="hint said-note">${esc(playerText(w.note))}</div>` : ""}</div>`;
+}
+function wordHtml(rec) {
+  if (!rec?.id) return "";
+  const w = wordOf(character, rec.id), OPEN = 6, part = (title, rows) => rows.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">${title}</h3>${rows.slice(0, OPEN).map(wordRow).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(wordRow).join("")}</details>` : ""}</div>` : "";
+  return part(`What they've told you <span class="hint" style="text-transform:none">— their word, until something shows it</span>`, w.said) + part("What you've told them", w.told);
+}
+
 /** ⛔ SNG-570/571 — ONE RENDERER, EVERY SURFACE A PERSON APPEARS ON.
  *
  *  ⚑ MEASURED AFTER SHIPPING IT TO THE CODEX ALONE, WHICH IS WHY THIS FUNCTION EXISTS: Silas knows 41 people and
@@ -26670,7 +26692,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
           // stays because a topic the player RENAMED is exactly the case the id cannot answer.
           const rec = character.npcRegistry?.[open.id]
             || Object.values(character.npcRegistry || {}).find(n => n && namesMatch(n.name, open.label));
-          return personSheetHtml(rec);
+          return wordHtml(rec) + personSheetHtml(rec);
         })()}
         ${open.links.length ? `<div class="codex-links">linked: ${open.links.map(l => {
           const t = character.codex.topics[l];
@@ -26726,6 +26748,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
         })() : (q
           ? `<div class='insight'>No entries match “${esc(query)}” — you may not know of it yet.</div>`  /* SNG-199 §6: an empty RESULT is not an empty CODEX */
           : "<div class='insight'>Nothing cataloged yet — knowledge accumulates as you learn things that matter.</div>")}
+        ${[["Lies you're holding up", heldWords], ["Heard, from nobody you know by name", loneWords]].map(([title, of]) => { const rows = of(character).filter(w => !q || `${w.who} ${w.text}`.toLowerCase().includes(q)); return rows.length ? `<div class="codex-group"><div class="codex-group-title">${title}</div>${rows.slice(0, 12).map(wordRow).join("")}</div>` : ""; }).join("")}
       </div>`}
     <button class="btn secondary" id="codex-back" style="margin-top:12px">Back to the valley</button>
   </div>`, { part: open ? open.id : "" });

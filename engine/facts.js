@@ -5,8 +5,9 @@
 // Engine-owned: the GM emits typed factUpdates ops; the engine clamps and stores.
 
 import { smartClamp } from "./namematch.js"; // SNG-152
+import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing } from "./claims.js"; // CCODE-764
 
-const CAP = 40;
+const CAP = 40, PAST_TOLD = 8;
 
 export function ensureFacts(character) {
   if (!character.establishedFacts) character.establishedFacts = [];
@@ -17,9 +18,11 @@ const words = s => new Set(String(s || "").toLowerCase().match(/[\p{L}\p{N}]{4,}
 /** ⛔ CCODE-750 (Aevi's F28) — WHICH ONE ENDED. Every fact about a person carries that person's id, and "resolve" retired by id: one settled point
  *  about Marr would have taken all nine facts about him, pinned ones too. The text says which; with no text, only a subject with a single fact. */
 function factEnded(facts, u) {
+  const named = /^(?:claim|held)-\d+$/i.test(u.id || "") && facts.find(f => String(f.id).toLowerCase() === String(u.id).toLowerCase());   // somebody's word, since shown true
+  if (named) return named;
   const mine = u.subjectId ? facts.filter(f => f.subjectId === u.subjectId || f.id === u.subjectId) : [];
   const text = String(u.text || "").trim().toLowerCase();
-  if (!text) return mine.length === 1 ? mine[0] : facts.find(f => f.id === u.subjectId && f.subjectId !== u.subjectId) || null;
+  if (!text) return mine.length === 1 ? mine[0] : (u.subjectId && facts.find(f => f.id === u.subjectId && f.subjectId !== u.subjectId)) || null;   // ⛔ with nothing named, nothing: a pinned tie ("Pell's father") has no id to miss
   const pool = mine.length ? mine : facts;
   const exact = pool.find(f => f.text.toLowerCase().includes(text.slice(0, 60)));
   if (exact) return exact;
@@ -28,15 +31,37 @@ function factEnded(facts, u) {
   return want.size && top / want.size >= 0.6 ? best : null;
 }
 
-/** Apply GM factUpdates ops. op "add" pins a fact; op "resolve" retires one
- *  (matched by id or fuzzy text). Clamped and deduped. Returns notes. */
+/** Apply GM factUpdates ops. op "add" pins a fact, from today; op "change" says what was so and no longer is, or wasn't and now is, and "resolve"
+ *  that it simply ended (both matched by id or fuzzy text, and both leave the old line standing with its days); "claim", "confirm", "refute" and "expose" are what somebody SAID, and "hold", "collapse" and "hide" are lies made to stick (claims.js, CCODE-764 to 766).
+ *  `ctx.ask`: the op came from Ask GM, where nothing in the story happens. `ctx.reading`: the craft rolled this beat, if it sees through people; `ctx.making`: if it makes a lie hold. Clamped and deduped. Returns notes. */
 export function applyFactUpdates(character, updates = [], ctx = {}) {
   ensureFacts(character);
-  const notes = [];
-  for (const u of (updates || []).slice(0, 5)) {
-    if (u.op === "resolve") {
-      const gone = factEnded(character.establishedFacts, u);
-      if (gone) { character.establishedFacts = character.establishedFacts.filter(f => f !== gone); notes.push("fact resolved"); }
+  const notes = [], refused = [], made = [], making = ctx.making?.won ? ctx.making : (!ctx.ask && character._lieOwed) || null, before = (character.establishedFacts || []).filter(f => ctx.reading?.ids.includes(f.id)).map(f => [f, f.status, f.read]);
+  const took = r => { if (r?.refused) { refused.push(r.refused); notes.push(`refused: ${r.refused}`); } else if (r) notes.push(r.note); if (r?.told) refused.push(r.told); if (r?.claim?.status === "open") made.push(r.claim.id); return r; };
+  if (!ctx.ask) notes.push(...fadeHeld(character, ctx));
+  for (const u of (updates || []).slice(0, 8)) {
+    if (!u || typeof u !== "object") continue;
+    const op = String(u.op || "add").toLowerCase(), settles = op === "confirm" || op === "refute" || op === "expose" || op === "collapse" || op === "hold" || op === "hide" || op === "change";
+    if (settles && ctx.ask) { notes.push("what somebody claimed is settled in play, not here"); continue; }
+    if (op === "change") { if (!took(changeThing(character, u, ctx, factEnded(shownFacts(character), u)))) notes.push("nothing changed: it did not say which thing"); continue; }
+    if (op === "hold") { took(holdLie(character, u, { ...ctx, making })); continue; }
+    if (op === "hide") { if (!took(hideFact(character, u, { ...ctx, making }))) notes.push("nothing hidden: no fact like that"); continue; }
+    if (op === "collapse") { if (!took(collapseHeld(character, u, ctx))) notes.push("nothing came apart: no held thing like that"); continue; }
+    if (op === "expose") { if (!took(exposeClaim(character, u, { ...ctx, made }))) notes.push("nothing exposed: no claim like that"); continue; }
+    if (op === "refute") { if (!took(refuteClaim(character, u, ctx))) notes.push("nothing refuted: no claim like that"); continue; }
+    if (op === "confirm" && (took(confirmClaim(character, u, ctx)) || !u.text)) continue;   // nobody had claimed it: then it is simply shown, and added below
+    // ⛔ A CLAIM IS FILED AS ONE, whichever op it came in on: the GM has written "Dren Marr claims…" under "add" since the first day of play
+    if (op === "claim" || (op !== "resolve" && !settles && (u.basis === "said" || u.saidBy || toldAs(u.text, character)))) { took(makeClaim(character, u, { ...ctx, making })); continue; }
+    if (op === "resolve") {
+      // a claim does not end: it is confirmed, or it is refuted, and either way it stays. ⛑ Ask GM may still strike one nobody made.
+      const said = claimNamed(character, u), fact = factEnded(shownFacts(character), u);
+      const gone = said && (u.id === said.id || !fact || (sameThing(said.text, u.text) && !sameThing(fact.text, u.text))) ? (ctx.ask ? said : null) : fact;
+      const lie = !said && !fact && claimNamed(character, u, (character.establishedFacts || []).filter(f => basisOf(f) === "held"));
+      if (lie) { took({ refused: `${lie.id} is held true, and isn't so. It doesn't resolve: send "collapse" with its id when it comes apart.` }); continue; }
+      if (!gone && said) { took({ refused: `${said.id} is something ${said.saidByName || "somebody"} said. A claim is never resolved: confirm it or refute it when a beat shows which.` }); continue; }
+      // ⛔ IT WAS SO. In play a thing ends and the line stays, with the day it ended; out of character (Ask GM) the player is saying it never was
+      if (gone && ctx.ask) { character.establishedFacts = character.establishedFacts.filter(f => f !== gone); notes.push("fact resolved"); }
+      else if (gone) { gone.ended = { day: ctx.day ?? null, ...(u.how ? { how: smartClamp(String(u.how).trim(), 200) } : {}) }; notes.push("fact resolved"); }
       else notes.push("nothing resolved: it did not say which fact ended");
       continue;
     }
@@ -44,7 +69,11 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     const text = smartClamp(String(u.text || "").trim(), 300); // SNG-152: authoritative truth fed every turn — never severed mid-word
     if (!text) continue;
     const norm = text.toLowerCase();
-    if (character.establishedFacts.some(f => f.text.toLowerCase() === norm)) continue;
+    if (character.establishedFacts.some(f => basisOf(f) === "shown" && !f.ended && f.text.toLowerCase() === norm)) continue;   // so again, after it had ended, is a new line with its own day
+    const word = claimRepeated(character, text);
+    if (word && (basisOf(word) === "held" || word.saidBy === "you")) { took({ refused: `"${smartClamp(text, 90)}" is a lie of the character's (${word.id}), and it isn't recorded as true however many believe it. If something the character DID has made it so, send "change" with that id and "how".` }); continue; }
+    if (word && word.status !== "open") { took({ refused: `"${smartClamp(text, 90)}" is what ${word.saidByName || "somebody"} said (${word.id}), and ${word.status === "refuted" || word.truth === "false" ? "it has been shown NOT to be so. If something done since has made it so, send \"change\" with that id and \"how\"" : "they didn't believe it. If a beat has shown it is so all the same, send \"confirm\" with that id"}. It isn't recorded as true.` }); continue; }
+    if (word) { took({ refused: `"${smartClamp(text, 90)}" is only what ${word.saidByName || "somebody"} says (${word.id}). It isn't recorded as true. If a beat showed it, send "confirm" with that id; if a beat showed otherwise, "refute".` }); continue; }
     character.establishedFacts.push({
       id: u.subjectId ? String(u.subjectId).slice(0, 40) : "f" + (character.establishedFacts.length + 1),
       text,
@@ -56,6 +85,15 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     });
     notes.push(`established: ${text}`);
   }
+  // the craft was won and the telling was told what it showed: the record does not depend on the GM remembering to say so
+  if (ctx.reading && !before.some(([f, status, read]) => f.status !== status || f.read !== read) && !made.some(id => character.establishedFacts.find(f => f.id === id)?.readBy)) took(settleReading(character, ctx.reading, ctx));
+  // ⛑ a craft won to make a lie stand, and no "hold" came back: the roll is good for one more turn, and the GM is told
+  if (!ctx.ask) {
+    if (ctx.making?.won && ctx.making.kind === "held" && !ctx.making.used) { character._lieOwed = { ...ctx.making, grants: undefined, cannot: undefined }; refused.push(`${ctx.making.craft} was won, and no "hold" came. If it made something false work as true, send "hold" now, with "heldBy" and "breaksIf".`); }
+    else delete character._lieOwed;
+  }
+  // the GM hears on its next turn why something did not take; a question asked out of character changes none of that
+  if (!ctx.ask) { if (refused.length) character._factNotes = refused.slice(0, 3); else delete character._factNotes; }
   // SNG-334 — ⛔ THE STORE IS UNBOUNDED NOW. Erik: "it seems good that we want the ability to reach any TRUE
   // thing, but what gets sent each turn needs a reasonable cap."
   //
@@ -82,16 +120,19 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
  *  a GM comes to believe the ledger is short. Naming the remainder keeps "what is true" and "what I was told
  *  this turn" as separate claims. */
 export function factsForGM(character, budget = CAP) {
-  const facts = character.establishedFacts || [];
-  if (!facts.length) return null;
+  const facts = shownFacts(character);   // CCODE-764: a claim, and a lie made to hold, have their own blocks (claims.js)
+  // what was so, and ended with nothing said to have taken its place (the ones something did replace are told on the line that replaced them)
+  const past = (character.establishedFacts || []).filter(f => basisOf(f) === "shown" && f.ended && !f.ended.now).slice(-PAST_TOLD).map(f => `- ${f.text} (so from day ${f.day ?? "?"} to day ${f.ended.day ?? "?"}${f.ended.how ? `: ${f.ended.how}` : ""})`);
+  if (!facts.length && !past.length) return null;
   const pinned = facts.filter(f => f?.pinned);
   const rest = facts.filter(f => !f?.pinned);
   const room = Math.max(0, budget - pinned.length);
   const shown = [...pinned, ...rest.slice(-room)];
   const hidden = facts.length - shown.length;
-  const line = f => { const how = [f.by && `done by ${f.by}`, f.to && `to ${f.to}`, f.at && `at ${f.at}`].filter(Boolean).join(", "); return `- ${f.text}${how ? ` [${how}]` : ""}${f.day != null ? ` (day ${f.day})` : ""}`; };
+  const line = f => { const how = (f.saidBy ? [`${f.saidByName || "somebody"} said so, and it was shown${f.settledDay != null ? ` on day ${f.settledDay}` : ""}${f.how ? `: ${f.how}` : ""}`] : [f.by && `done by ${f.by}`, f.to && `to ${f.to}`, f.at && `at ${f.at}`]).filter(Boolean).join(", "), open = f.cameOut && `it was hidden, and came out${f.cameOut.day != null ? ` on day ${f.cameOut.day}` : ""}${f.cameOut.how ? `: ${f.cameOut.how}` : ""}`; return `- ${f.text}${how ? ` [${how}]` : ""}${f.was && f.day != null ? ` (since day ${f.day}${f.how ? `: ${f.how.replace(/[.\s]+$/, "")}` : ""}${f.was.text ? `. Before that${f.was.day != null ? `, from day ${f.was.day}` : ""}: ${f.was.text.replace(/[.\s]+$/, "")}` : `. Before that it was only said (${f.was.lie})`})` : f.day != null ? ` (day ${f.day})` : ""}${f.hidden ? ` [HIDDEN with ${f.hidden.craft}: only the character, and whoever they have told, can know this. A search comes away empty, even one by somebody who knows it is there. If a truth craft beats it or somebody tells, send "collapse" with these words]` : open ? ` [${open}]` : ""}`; };
   return shown.map(line).join("\n") + (hidden > 0
-    ? `\n- (…and ${hidden} more you established earlier — still true; ask if it matters)` : "");
+    ? `\n- (…and ${hidden} more you established earlier — still true; ask if it matters)` : "")
+    + (past.length ? `${shown.length ? "\n" : ""}NO LONGER SO (it was, on those days: people remember it, and somebody who hasn't heard may still act on it)\n${past.join("\n")}` : "");
 }
 
 /** ⛔ A FACT THAT NAMES A RELATIONSHIP IS PINNED. Erik: "ones that tie to people should be saved as facts —

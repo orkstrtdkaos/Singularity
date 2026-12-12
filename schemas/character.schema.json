@@ -57,6 +57,39 @@
       "enum": ["she/her", "he/him", "they/them"],
       "description": "How the player asked for their character to be spoken of (Character screen, Appearance). The narration and the portraits read it; romance reads `sex`, which is a separate answer. Absent means not said. CCODE-756, 2026-12-12."
     },
+    "establishedFacts": {
+      "type": "array",
+      "description": "The ledger (engine/facts.js, engine/claims.js): what the story has shown, what people have said, and what a craft makes pass for true. Never trimmed. A line with no `basis` is `shown`, which is every line written before 2026-12-12. Declared with CCODE-764 to 769.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": ["string", "null"], "description": "`claim-N` and `held-N` are how the GM names a claim or a held lie on a later op." },
+          "text": { "type": "string" },
+          "day": { "type": ["number", "null"], "description": "The character's day it has been so since, or was said, or was made to hold." },
+          "basis": { "type": "string", "enum": ["shown", "said", "held"] },
+          "subjectId": { "type": ["string", "null"] },
+          "by": { "type": "string" }, "to": { "type": "string" }, "at": { "type": "string" },
+          "pinned": { "type": "boolean" },
+          "status": { "type": "string", "enum": ["open", "confirmed", "refuted", "exposed", "faded", "true_now"], "description": "For a claim or a held lie: what has come of it. `faded`: the craft stopped carrying it. `true_now`: the character made it so." },
+          "saidBy": { "type": ["string", "null"], "description": "Who claimed it: a registry id, `you` for the character, or a slug for somebody with no record." },
+          "saidByName": { "type": "string" },
+          "truth": { "type": "string", "enum": ["true", "false", "open"], "description": "⛔ GM-private. Whether it was so ON THE DAY IT WAS SAID; decided then and never moved." },
+          "speakerBelieves": { "type": "boolean", "description": "⛔ GM-private. False is a lie; true with `truth: false` is an honest mistake." },
+          "settledDay": { "type": ["number", "null"] }, "how": { "type": "string", "description": "What showed it, or what changed it." },
+          "ended": { "type": "object", "description": "It was so, until this: `{day, how, now}`. `now` is true when another fact took its place.", "properties": { "day": { "type": ["number", "null"] }, "how": { "type": "string" }, "now": { "type": "boolean" } } },
+          "was": { "type": "object", "description": "What this fact took the place of: `{text, day}`, or `{lie}` for a claim or held lie that became so." },
+          "changed": { "type": "object", "description": "On a claim or held lie: the world moved after it was said. `so` is whether it is so since `day`.", "properties": { "day": { "type": ["number", "null"] }, "so": { "type": "boolean" }, "how": { "type": "string" }, "now": { "type": "string" } } },
+          "readBy": { "type": "object", "description": "The truth craft that answered it, and whether it read only the person." }, "read": { "type": "string" },
+          "madeBy": { "type": "string", "description": "The craft that makes a held lie hold." }, "keptBy": { "type": "string" },
+          "heldBy": { "type": "array", "items": { "type": "string" } }, "breaksIf": { "type": "string" },
+          "reach": { "type": "number", "description": "1 one person · 2 those who were there · 3 a place · 4 a people · 5 the world. Never past the craft's own scope at that rank and intensity." },
+          "lasts": { "type": "number", "description": "1 this scene · 2 a day · 3 some days · 4 until it's broken." }, "until": { "type": "number" },
+          "hidden": { "type": "object" }, "cameOut": { "type": "object" },
+          "worldDay": { "type": "number" }, "regionId": { "type": "string" }, "regionName": { "type": ["string", "null"] },
+          "shared": { "type": "string", "description": "A lie another player's craft holds, by its id in `world/canon`'s `held`." }, "craft": { "type": "string" }, "unheld": { "type": "boolean" }, "sent": { "type": "string" }
+        }
+      }
+    },
     "startingLocation": {
       "type": "string",
       "description": "Where this character BEGAN, as a location id, written once at birth (`finishOnce` in app.js, CCODE-483). ⚠️ Not where they are: `currentLocationId` is that, and the two part the first time they travel. `powers.js` reads it for the region they came from. Saves born before CCODE-483 do not have it. Declared 2026-12-12 when the first character born since then synced."

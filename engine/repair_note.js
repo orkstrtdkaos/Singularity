@@ -12,7 +12,7 @@
 //   nothing differed — applied without error and the state is byte-identical: it was already so
 
 /** The collections applyTurn's op families write. Add a field here when a family gains one; §171 holds the list against app.js. */
-export const REPAIR_FIELDS = ["npcRegistry", "holdings", "quests", "facts", "codex", "bands", "party", "companions", "worldState",
+export const REPAIR_FIELDS = ["npcRegistry", "holdings", "quests", "facts", "establishedFacts", "codex", "bands", "party", "companions", "worldState",
   "projects", "inventory", "crystal", "generated", "relationships", "status", "conditions", "activeEncounter", "debts"];
 
 /** A stable serialization of the repairable state. Pure. */

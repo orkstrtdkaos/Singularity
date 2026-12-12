@@ -8,6 +8,7 @@
 // GM phrasing variants ("a waterskin" / "the waterskin") collapse onto one stack instead
 // of forking. Catalog re-link happens on any resolvable name, not just at normalize.
 
+import { shownFacts } from "./claims.js";
 import { namesMatch, resolveByName, smartClamp, normName } from "./namematch.js"; // SNG-152 · SNG-660 §2: a gear line is addressed by its TEXT, and text needs normalising
 import { grantSummary, madeAtLevelOf } from "./earnedpower.js"; // SNG-251 §2c: the item's mechanical sheet, one line · SNG-659 §2b: ONE reader of `madeAtLevel`
 
@@ -136,7 +137,7 @@ export function reclaimEstablishedItems(character, catalog = {}) {
   const record = [
     ...(character.chronicle || []).map(c => typeof c === "string" ? c : (c?.text || c?.summary || "")),
     ...reg.flatMap(n => [...(n.history || []), ...(n.knownFacts || []), n.statusNote || ""]),
-    ...(character.establishedFacts || []).map(f => f?.text || ""),
+    ...shownFacts(character).map(f => f?.text || ""),   // CCODE-764: somebody SAYING it was given is no trace of it
     ...Object.values(character.codex?.topics || {}).flatMap(t => [t?.label, ...(t?.facts || []).map(f => f?.text || f)]),
     ...Object.values(character.placeMemory || {}).flatMap(p => (p?.changes || []).map(c => c?.text || c))
   ].join(" \n ").toLowerCase();

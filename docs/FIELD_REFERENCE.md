@@ -652,7 +652,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `name` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `affiliation.js`, `arceffects.js`, `armory.js` |
 | `functions` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `harmRung` | 1575 | `root`×432 `tree`×1143 | ✅ READ | `braids.js`, `gm_registry.js`, `intent.js` |
-| `grants` | 1216 | `tree`×1216 | ✅ READ | `braids.js`, `capabilities.js`, `earnedpower.js` |
+| `grants` | 1216 | `tree`×1216 | ✅ READ | `braids.js`, `capabilities.js`, `claims.js` |
 | `cannot` | 1216 | `tree`×1216 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
 | `gains` | 1186 | `tree`×1186 | ✅ READ | `encounters.js`, `gm.js`, `roundreceipt.js` |
 | `gainAxes` | 1127 | `tree`×1127 | ✅ READ | `capabilities.js` |
@@ -670,7 +670,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `notFor` | 432 | `root`×432 | ✅ READ | `braids.js`, `entityDetail.js`, `generate.js` |
 | `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
 | `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
-| `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `craftmechanics.js` |
+| `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `claims.js` |
 | `plainly` | 432 | `root`×432 | ✅ READ | `generate.js`, `gm.js`, `narration_voice.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
@@ -680,12 +680,12 @@ contribute to authored dice without recreating the double-scaling bug.
 | `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `company.js` |
 | `shape` | 405 | `root`×405 | ✅ READ | `battleprompt.js`, `capabilities.js`, `combatants.js` |
 | `nativeOrCombination` | 397 | `root`×397 | ✅ READ | `braids.js`, `functions.js`, `practice.js` |
-| `duration` | 330 | `mechanic`×330 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `npcsheet.js` |
+| `duration` | 330 | `mechanic`×330 | ✅ READ | `capabilities.js`, `claims.js`, `craftmechanics.js` |
 | `magnitude` | 319 | `mechanic`×319 | ✅ READ | `capabilities.js`, `conditions.js`, `craftmechanics.js` |
 | `rankDeltas` | 283 | `root`×283 | ✅ READ | `craftmechanics.js` |
 | `note` | 240 | `mechanic`×240 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
 | `effectTags` | 190 | `root`×190 | ✅ READ | `battleprompt.js`, `braids.js`, `martial.js` |
-| `scope` | 155 | `mechanic`×155 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `recovery_snapshots.js` |
+| `scope` | 155 | `mechanic`×155 | ✅ READ | `capabilities.js`, `claims.js`, `craftmechanics.js` |
 | `targets` | 149 | `mechanic`×149 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `melee.js` |
 | `gated` | 113 | `root`×113 | ✅ READ | `borncontract.js`, `generate.js`, `gm_registry.js` |
 | `damageType` | 110 | `mechanic`×110 | ✅ READ | `craftmechanics.js`, `damagetypes.js`, `gm.js` |

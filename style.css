@@ -554,6 +554,12 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .codex-title { font-family: var(--font); color: var(--accent); font-weight: normal; margin: 4px 0 10px; }
 .codex-fact { font-size: 13px; border-left: 2px solid var(--border); padding: 4px 10px; margin-bottom: 6px; color: var(--ink); }
 .fact-day { color: var(--ink-dim); font-size: .88em; margin-right: 2px; }   /* CCODE-754: the date stands back from the fact */
+/* CCODE-767: somebody's word, apart from what was seen. The label carries the meaning; the colour only helps. */
+.codex-said { border-left-style: dashed; }
+.codex-said.so { border-left-style: solid; border-left-color: var(--accent2); }
+.codex-said.lie, .codex-said.broken { border-left-color: var(--accent); }
+.codex-said .said-tag { color: var(--ink-dim); font-style: italic; margin-right: 2px; }
+.codex-said .said-note { margin-top: 2px; }
 .codex-links { margin-top: 10px; font-size: 12px; color: var(--ink-dim); }
 .codex-link { background: var(--panel2); border: 1px solid var(--accent2); color: var(--accent2); border-radius: 10px; padding: 1px 8px; font-size: 11px; margin: 2px; }
 .codex-link.dead { border-color: var(--border); color: var(--ink-dim); }

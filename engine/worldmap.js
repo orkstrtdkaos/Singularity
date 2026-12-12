@@ -8,6 +8,8 @@
 // diagram drew from is retired too — nothing mints one, nothing reads one; a place is where its `worldPos` says.
 // The field leaves the authored records, and the schema, with her commit.
 
+import { basisOf, speakerName, says } from "./claims.js";   // CCODE-764
+
 /** Stable integer hash of a string (deterministic — same id always lands the same place). */
 function hashN(s) { let h = 0; for (const ch of String(s || "")) h = ((h << 5) - h + ch.charCodeAt(0)) | 0; return Math.abs(h); }
 
@@ -150,7 +152,7 @@ export function knownOverlay(character, positions, content = {}) {
   // 3. NEWS / FACTS / away-digest that NAME a known place → a dimmed rumour sitting where it lives
   const locByName = Object.values(locations).map(l => ({ id: l.id, n: (l.name || "").toLowerCase() })).filter(x => x.n.length > 3);
   const scan = text => { const lc = String(text || "").toLowerCase(); const hit = locByName.find(x => lc.includes(x.n)); return hit?.id || null; };
-  const items = [...(character.worldState?.news || []).map(x => x?.text || x), ...(character.establishedFacts || []).map(f => f?.text)].filter(Boolean);
+  const items = [...(character.worldState?.news || []).map(x => x?.text || x), ...(character.establishedFacts || []).filter(f => (basisOf(f) === "shown" && !f.ended) || (basisOf(f) === "said" && f.saidBy !== "you" && f.status !== "refuted")).map(f => (basisOf(f) === "said" ? `${speakerName(character, f)} ${says(speakerName(character, f))}: ${f.text}` : f?.text))].filter(Boolean);
   for (const text of items.slice(-14)) {
     const locId = scan(text);
     if (!locId || !positions[locId] || (countAt[locId] || 0) >= 4) continue;

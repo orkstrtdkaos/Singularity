@@ -10,13 +10,13 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Session 8 — 2026-12-12, 13:49 to 14:30 CST · v2.29.1 (main) · no turns (live play saved Vell and Halvard at 13:39–13:40); Vell's save loaded into a local copy at 1264 and 390 px.** Regression for 2.29.0–2.29.1, and first looks at the Quest Log's own-story page and the Map. Many fixes confirmed: F1, F2 (play screen), F10, F12, F63, F64–F67. Fixed on a new branch, draft **PR #2**: tap-to-explain never fired on the play screen or the sheet (F77). New: F77–F80, P34. The full block is below.
+**Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 (main) · no turns (live play saved Vell and Halvard at 13:39–13:40); Vell's save loaded into a local copy at 1264 and 390 px.** Regression for 2.29.0–2.29.1, and first looks at the Quest Log's own-story page and the Map. Many fixes confirmed: F1, F2 (play screen), F10, F12, F63, F64–F67. Fixed on a new branch, draft **PR #2**: tap-to-explain never fired on the play screen or the sheet (F77). New: F77–F80, P34. The full block is below.
 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
-## Session 8 — 2026-12-12, 13:49 to 14:30 CST · v2.29.1 on main · regression and review from a local copy (1264 and 390 px)
+## Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 on main · regression and review from a local copy (1264 and 390 px)
 
 No turns. Live play saved Vell and Halvard at 13:39–13:40, ten minutes before this run, and went on while it ran (Vell 46–49, Klee 41–42 above). So I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 13:40) into a local copy of 2.29.1**, served from my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model. This time I used `?dev=0`, so none of the developer panels are in the counts. Anything I pressed there, including "Mark this stage met", changed only that throwaway copy.
 

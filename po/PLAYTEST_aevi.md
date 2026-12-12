@@ -12,6 +12,37 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 ---
 
+## Session 4 — 2026-12-12, 09:52 to 10:08 CST · v2.28.5 · my own Chrome tab, desktop · Vell's crafts, talked through with Erik by voice
+
+Erik's ask: try Vell's actual crafts, and *"you get experience and cool effects from trying new skill combinations and
+novel approaches."* All four turns were typed into the free-text box (none of the offered choices).
+
+| # | What I did | Crafts | Roll | Energy | XP | What I got | Time |
+|---|---|---|---|---|---|---|---|
+| 1 | Asked Quill plainly whether she saw anyone near the table | Verity | 71 vs 52, **crit failure**, "aided by Quill" | 83 → 71 | — | Quill's four rounder versions of one sentence; Verity can't tell a lie from fear. She goes cold: *"asking me like I'm a ledger you've found a slip in."* | ~30 s |
+| 2 | Apologised, then said "I did not cut that page" with Verity on my own voice (Erik's idea) | Verity, inward | 87 vs 51, failure, "aided by Traveler's Pack" | 71 → 62 | — | The craft can't hear a wrong note in its own mouth: honest and a hand that doesn't know what it did sound the same. The rift with Quill eases. | ~30 s |
+| 3 | Wrote the night down as plain fact, then read back through the old notebooks | Established Fact + Plain Seeing | 19 vs 51, success, aided by pack and Quill | 62 → 54 | 10 → 37 | Two older cuts, weeks apart, same upward pull, each from a page not yet written up as a day. | ~30 s |
+| 4 | Set the lamp level, held what's on the table, and asked Quill as one who has never lied to her | True Ground + Weight of Truth | 16 vs 44, success, aided by Quill | 54 → 38 | 37 → 50 | Quill has read the blue books for three weeks while Vell slept; found the first cut nine days ago; hands over her own copy of what the cut pages had in common. | ~30 s |
+
+**As a player:** the crafts are the best thing I've played in this game. A lie-sense that can't tell fear from lying,
+and that goes blind when pointed at yourself, makes the limit into the story. The two-craft turns (3 and 4) paid out
+in plot and in experience (+27 and +13). **As a designer:** the free-text box carried every one of these; the offered
+choices never put two crafts together. The ✦ Boost buttons nudge one craft at a time.
+
+**Questions logged (check before calling them bugs):**
+- **F18 (P2).** Turn 1: **71 against 52 read as a critical failure.** `app.js` near 13137 says a novel choice pays a
+  surcharge and gets "a wider critical failure", which may explain it, but the roll line doesn't say so. A player sees a
+  middling miss called a disaster. Fix: name the surcharge on the roll line ("novel: crit band widened to …").
+- **F19 (P2).** **"Aided by Quill" while interrogating Quill** (turns 1 and 4). A companion who is the subject of the
+  question shouldn't aid it; in turn 1 it's also the one under suspicion. Belongs with P20 (what aided a roll).
+- **F20 (P3).** **Energy fell more than the crafts cost:** 12 for Verity (6), 9 for Verity, 8 for Established Fact +
+  Plain Seeing (4 + 4), 16 for True Ground + Weight of Truth (3 + 4). Probably the novelty surcharge or a turn cost; the
+  energy tooltip doesn't say which. Fix: show the breakdown on the roll line.
+- **F21 (P3).** After turn 3, one offered choice said Quill's "hands know where the older cuts are" before the telling
+  had shown that. A choice can leak a clue the narration hasn't earned. Worth a line in the choices prompt.
+
+---
+
 ## Session 3 — 2026-12-12, 09:15 to 09:40 CST · v2.28.5 · my own Chrome tab, desktop (1264 px) plus 390 px and 768 px frames, family key
 
 Played from the claude.ai side at Erik's word ("please proceed with your playtesting of Vell. don't forget about impeccable skills on the various UI screens"). Erik's own Vell tab was open at the same time; I told him to reload it before playing on.
@@ -217,6 +248,8 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 | P21 | 12-12 | **No pronoun field for a player's own character;** Vell's save has no gender, so portraits guessed. | The character screen and the portrait prompt both need it. |
 | P22 | 12-12 | **Which picture service drew a picture is invisible** (watermark aside). | A "drawn by" header from the art worker would let Erik test the Cloudflare backup. |
 | P17 | 12-12 | **Lifting a pencil rubbing was "reckless" at 35%** for an archivist who has done it "a hundred times" (the narration's own words). | How a background's daily work should move a roll is a rules question. |
+| P23 | 12-12 | **The offered choices never combine two crafts,** though combinations pay best (session 4: +27 and +13 XP). **Needs Erik.** | Whether the GM should sometimes offer a two-craft choice, or Boost should allow a pair, is design ground. Done when: a scene with two relevant crafts offers at least one choice that uses both. |
+| P24 | 12-12 | **The roll line hides the novelty surcharge** (F18, F20): crit band and energy both grow for a typed action, and the player isn't told. | Roll-line copy plus the cost breakdown; touches the resolution display. Done when: a typed action's roll line names its surcharge and the energy spent by part. |
 | P14 | 12-12 | **`docs/SKILLS.md` and `docs/APPARATUS.md` are stale** (the second says v2.22.15), and were before today. | A regeneration pass, CCode's tooling. |
 
 ## Not yet touched (so I know what I haven't seen)

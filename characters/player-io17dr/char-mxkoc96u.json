@@ -11,9 +11,9 @@
   "xp": 114,
   "attributes": {
     "physical": 3,
-    "mental": 3,
+    "mental": 4,
     "social": 4,
-    "practical": 2
+    "practical": 3
   },
   "skills": {
     "negotiate": 1,
@@ -39,6 +39,10 @@
       "abilityId": "ended_burden",
       "level": 1,
       "native": true
+    },
+    {
+      "abilityId": "palework",
+      "level": 1
     }
   ],
   "alignment": {
@@ -52,10 +56,10 @@
     "dark_light": -0.015
   },
   "attunement": 2,
-  "maxHealth": 35,
-  "health": 35,
-  "maxEnergy": 105,
-  "energy": 105,
+  "maxHealth": 43,
+  "health": 43,
+  "maxEnergy": 121,
+  "energy": 121,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -1647,15 +1651,15 @@
   "subAttributes": {
     "strength": 3,
     "agility": 3,
-    "reason": 3,
-    "insight": 3,
+    "reason": 4,
+    "insight": 4,
     "presence": 4,
     "rapport": 4,
     "craft": 2,
-    "wits": 2
+    "wits": 3
   },
-  "pendingSubPoints": 3,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -3138,8 +3142,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797097816038,
-  "rev": 21,
+  "updatedAt": 1797098176102,
+  "rev": 26,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3445,5 +3449,37 @@
     }
   },
   "_intentAsked": null,
-  "_pendingLedger": []
+  "_pendingLedger": [],
+  "_suggestCache": {
+    "level": 2,
+    "picks": [
+      {
+        "abilityId": "dread",
+        "why": "They already read fault-lines and end burdens — Dread Mantle takes that accumulated weight of endings and stops hiding it, turning their deep necromantic presence into active social force for a character who is already highly social and orating their way through scenes. Ash-plain school means this trains exactly the same way they already train ashwarden, so it's the most natural deepening possible.",
+        "fit": "synergy"
+      },
+      {
+        "abilityId": "true_account",
+        "why": "A cerebral-social character with sage and scholar aptitudes is constantly appraising situations — but they have no craft that reads the actual worth and actual cost of things. True Account closes the gap between their sharp perception (Fault-Sense) and actionable valuation, and costs only 1pt leaving room for a second pick.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "deathsense",
+        "why": "They lean hardest on Fault-Sense and Ended Burden — both are about finding and finishing endings — but they cannot yet feel death approaching before it arrives. Deathsense is ash-plain school (same method they already use), costs only 1pt, and makes their sense of endings proactive rather than reactive: they stop arriving after the fracture and start arriving before it.",
+        "fit": "synergy"
+      },
+      {
+        "abilityId": "weight_of_truth",
+        "why": "Silver-tongue, orator, sage — this character already commands rooms through words, and Weight of Truth is the craft that lets genuine authority land as harm or compliance rather than merely persuasion. It fills the gap between their social dominance and any coercive edge, without touching physical combat they never reach for.",
+        "fit": "gap"
+      }
+    ],
+    "note": "2 skill points means choosing between depth (dread at 2pt, full commitment) or breadth (two 1pt picks that extend their sensing and reading further) — both are honest to who this character is."
+  },
+  "ladderPaid": {
+    "strength": 3,
+    "reason": 4,
+    "rapport": 4
+  },
+  "companyCapacity": 6
 }

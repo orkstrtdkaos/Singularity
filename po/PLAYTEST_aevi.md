@@ -10,6 +10,8 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
+**Session 5 — in progress, started 2026-12-12 10:49 CST (16:49 UTC).** Scheduled run, review only: Session 4's live play saved Vell at 10:45, so no turns and no save changes this run.
+
 ---
 
 ## Session 4 — 2026-12-12, 09:52 to 10:08 CST · v2.28.5 · my own Chrome tab, desktop · Vell's crafts, talked through with Erik by voice

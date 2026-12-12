@@ -39504,6 +39504,20 @@ console.log("\n── §456 · what was so, and isn't now; what wasn't, and is �
   X.applyFactUpdates(kin, [{ op: "change", id: "claim-1", how: "the slide came down" }], { day: 5 });
   check("§456: ⛔ AN OP THAT NAMES NOTHING ENDS NOTHING, a mother least of all; and a claim since shown true still answers to its id", safe && K.shownFacts(kin).map(f => f.text).join() === "Vell's mother is Ysolde.", JSON.stringify(kin.establishedFacts));
 }
+{ const X = await import("../engine/facts.js"), K = await import("../engine/claims.js");
+  // found on real saves, 2026-12-12: the new truth was dropped when the old one had never been written down
+  const road = { id: "char-v", name: "Vell", npcRegistry: {}, establishedFacts: [] }, so = c => K.shownFacts(c).map(f => f.text).join("|");
+  X.applyFactUpdates(road, [{ op: "change", text: "The bridge at Sallow Ford stands.", now: "The bridge at Sallow Ford is gone.", how: "the flood took it" }], { day: 6 });
+  const f = road.establishedFacts[0];
+  check("§456: ⛔ WHAT IS SO FROM TODAY IS KEPT, even when nobody had written down what was so before", so(road) === "The bridge at Sallow Ford is gone." && f.day === 6 && f.how === "the flood took it" && !f.was, JSON.stringify(road.establishedFacts));
+  X.applyFactUpdates(road, [{ op: "change", text: "The mill at Harrow turns.", how: "it burned" }], { day: 7 });
+  check("§456: …and a change that names nothing, and says nothing new, changes nothing and the GM is told why", so(road) === "The bridge at Sallow Ford is gone." && /which/.test((road._factNotes || []).join()), JSON.stringify(road._factNotes));
+  // two lines that open with the same sixty letters (Loki's save and Aelyn's both have a pair)
+  const a = "The High Luminary, Seraphine, knows about the sealed chamber beneath Millbrook. She has seen its door.", b = "The High Luminary, Seraphine, knows about the sealed chamber beneath Millbrook and has sent two wardens to watch it.";
+  const twin = { id: "char-l", name: "Loki", npcRegistry: {}, establishedFacts: [{ id: "f1", text: a, day: 1 }, { id: "f2", text: b, day: 2 }] };
+  X.applyFactUpdates(twin, [{ op: "change", text: b, now: "Seraphine's wardens have left Millbrook.", how: "she called them home" }], { day: 9 });
+  check("§456: …and of two truths that begin alike, the one that was named is the one that ends", !twin.establishedFacts[0].ended && twin.establishedFacts[1].ended?.day === 9, JSON.stringify(twin.establishedFacts));
+}
 
 /* ═════ §457 — WHAT A WHOLE PEOPLE BELIEVES (CCODE-769) ═════ */
 // The spec's session 5: "A claim never reaches world/canon; a rank-3 Falsecraft or a Necessary Fiction does, with its break condition; another player's Verist can break it."

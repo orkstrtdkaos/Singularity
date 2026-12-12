@@ -24,8 +24,8 @@ function factEnded(facts, u) {
   const text = String(u.text || "").trim().toLowerCase();
   if (!text) return mine.length === 1 ? mine[0] : (u.subjectId && facts.find(f => f.id === u.subjectId && f.subjectId !== u.subjectId)) || null;   // ⛔ with nothing named, nothing: a pinned tie ("Pell's father") has no id to miss
   const pool = mine.length ? mine : facts;
-  const exact = pool.find(f => f.text.toLowerCase().includes(text.slice(0, 60)));
-  if (exact) return exact;
+  const alike = pool.filter(f => f.text.toLowerCase().includes(text.slice(0, 60))), exact = alike.find(f => f.text.toLowerCase() === text) || (alike.length === 1 ? alike[0] : null);
+  if (exact) return exact;   // two that open with the same words are told apart by the rest, below
   const want = words(text); let best = null, top = 0;
   for (const f of pool) { const has = words(f.text), n = [...want].filter(w => has.has(w)).length; if (n > top) { best = f; top = n; } }
   return want.size && top / want.size >= 0.6 ? best : null;
@@ -43,7 +43,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     if (!u || typeof u !== "object") continue;
     const op = String(u.op || "add").toLowerCase(), settles = op === "confirm" || op === "refute" || op === "expose" || op === "collapse" || op === "hold" || op === "hide" || op === "change";
     if (settles && ctx.ask) { notes.push("what somebody claimed is settled in play, not here"); continue; }
-    if (op === "change") { if (!took(changeThing(character, u, ctx, factEnded(shownFacts(character), u)))) notes.push("nothing changed: it did not say which thing"); continue; }
+    if (op === "change") { took(changeThing(character, u, ctx, factEnded(shownFacts(character), u))); continue; }
     if (op === "hold") { took(holdLie(character, u, { ...ctx, making })); continue; }
     if (op === "hide") { if (!took(hideFact(character, u, { ...ctx, making }))) notes.push("nothing hidden: no fact like that"); continue; }
     if (op === "collapse") { if (!took(collapseHeld(character, u, ctx))) notes.push("nothing came apart: no held thing like that"); continue; }

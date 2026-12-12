@@ -149,13 +149,14 @@ export function refuteClaim(character, u, ctx = {}) {
 export function changeThing(character, u, ctx = {}, fact = null) {
   const word = claimNamed(character, u, (character.establishedFacts || []).filter(f => basisOf(f) !== "shown")), byId = u.id && word?.id === String(u.id).trim().toLowerCase();
   const f = word && (byId || !fact || (sameThing(word.text, u.text) && !sameThing(fact.text, u.text))) ? word : fact;
-  if (!f) return null;
   const day = onDay(ctx), how = u.how ? smartClamp(String(u.how).trim(), 200) : null, now = u.now ? smartClamp(String(u.now).trim(), 300) : null;
+  if (!f && !(how && now)) return { refused: `"change" did not say which thing${u.text ? `: nothing on record reads "${smartClamp(String(u.text), 80)}"` : ""}. Give the old fact's own words, or "now" and "how" for what is so from today.` };
   if (!how) return { refused: `"${smartClamp(f.text, 80)}" hasn't changed: "change" needs "how", what somebody did or what time did. Being believed, or no longer convenient, changes nothing.` };
   const begin = (text, was) => {   // what is so from today
     if (shownFacts(character).some(x => plain(x.text) === plain(text))) return;
-    character.establishedFacts.push({ id: `f${character.establishedFacts.length + 1}`, text, day, subjectId: f.subjectId || null, how, ...(was ? { was } : {}), ...(f.pinned ? { pinned: true } : {}), ...(u.at || ctx.placeName ? { at: smartClamp(String(u.at || ctx.placeName).trim(), 80) } : {}) });
+    character.establishedFacts.push({ id: `f${character.establishedFacts.length + 1}`, text, day, subjectId: f?.subjectId || (u.subjectId ? String(u.subjectId).slice(0, 40) : null), how, ...(was ? { was } : {}), ...(f?.pinned ? { pinned: true } : {}), ...(u.at || ctx.placeName ? { at: smartClamp(String(u.at || ctx.placeName).trim(), 80) } : {}) });
   };
+  if (!f) { begin(now); return { note: `so from today: ${now}` }; }   // nobody had written down what was so before: the new truth is still the truth
   if (basisOf(f) === "shown") {
     f.ended = { day, how, ...(now ? { now: true } : {}) };
     if (now) begin(now, { text: f.text, day: f.day ?? null });

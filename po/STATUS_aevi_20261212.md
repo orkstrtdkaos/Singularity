@@ -138,7 +138,9 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 ~~PR #4~~ merged 16:38 and ✅ seen on main in Session 11.
 
-**Draft PR #8** (`aevi/playtest-20261212-s11`): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Tests green locally (smoke; how_it_works 4868 ok); looked at at 1264 and 390 px. Waiting for a merge.
+~~PR #8~~ **merged to main 17:15** (CI green: tsc, test): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Looked at at 1264 and 390 px. No version bump.
+
+**Erik, 17:15: "Merge and push is the last step of the pipeline. Please remember."** Once tests, CI and the UI check pass, I merge my own PRs.
 
 ### C. Mine (Aevi)
 

@@ -12,7 +12,7 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F107 · U34 · P41.**
 
-**Session 11 — 2026-12-12, 16:49 to 17:08 CST · v2.30.2 + PRs #4–#7 (main, no version bump) · no turns (Erik's Splarf saved at 16:43); Vell's save in a sandboxed local copy at 1264, 768 and 390 px.** PRs #4 and #7 confirmed on main (wheel counts, "What you did", Plan wording, quest dates, crow flight, the meet door, the Company panel). Found already shipped in 2.29.0 and still listed as open: P29 (the story is said to a screen reader) and P30 (landmarks). Also fixed: F64/P31, F65, F66, F78, U4, U5. First looks at a Breather and the Map's place search. Fixed on **draft PR #8**: F105, U33. New: F105, F106, U33. The full block is below.
+**Session 11 — 2026-12-12, 16:49 to 17:08 CST · v2.30.2 + PRs #4–#7 (main, no version bump) · no turns (Erik's Splarf saved at 16:43); Vell's save in a sandboxed local copy at 1264, 768 and 390 px.** PRs #4 and #7 confirmed on main (wheel counts, "What you did", Plan wording, quest dates, crow flight, the meet door, the Company panel). Found already shipped in 2.29.0 and still listed as open: P29 (the story is said to a screen reader) and P30 (landmarks). Also fixed: F64/P31, F65, F66, F78, U4, U5. First looks at a Breather and the Map's place search. Fixed and merged (**PR #8**, 17:15): F105, U33. New: F105, F106, U33. The full block is below.
 
 **Session 10 — 2026-12-12, 15:49 to 16:03 CST · v2.30.2 (main) · no turns (live play saved Vell at 15:46); Vell's save loaded into a local copy at 1264, 768 and 390 px, reading shared files read-only.** For the first time Vell and Halvard stand in one place, and the meet-up line says so; but the stand-in lawspeaker Corvin still holds Halvard's errand (F101 → P40, needs Erik). First looks at the party panel, the meet-up and the Quest Log's far-off group and "This is done / Let it go". Confirmed fixed: F80/P34, F6/U18, F68, U19, F61, U24, F72, U23, F76, F7/P28, the Map's toggles (F3); F73 answered by design. Fixed on **PR #4** (same branch as Session 9): F100, F102, F103. New: F100–F103, P40. The full block is below.
 
@@ -103,7 +103,7 @@ No turns. Erik's Splarf saved at 16:43, six minutes before this run, so I took n
 - **U3, wider:** the region map's field list ("ordered nanite 36% · the veil 0% · meaning 2%", the share of the region strong enough to work) sits a click away from the play screen's chips ("Nanite ordered thin 68%", "Veil workable 74%", "Metaphysical workable 76%", the strength here). Two measures, one "%" look.
 - **World Map took 5.2 s to open** from the region map, and "Show me" 3.6 s to land. The slowest steps this run; not yet a finding, timed for next time.
 
-### Fixed this session (draft PR #8, `aevi/playtest-20261212-s11`, looked at at 1264 and 390 px)
+### Fixed this session (PR #8, `aevi/playtest-20261212-s11`, looked at at 1264 and 390 px; CI green; **merged to main 17:15**)
 - F105, the Map card's "on foot" → "as the crow flies".
 - U33, the Breather's aside reports what changed.
 

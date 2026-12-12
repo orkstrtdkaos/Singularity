@@ -39182,6 +39182,14 @@ console.log("\n── §AEVI-P34 · where the other players' characters are, and
     /data-meet-loc=/.test(appSrc) && /go meet them/.test(appSrc) && /plan the way/.test(appSrc) && /if \(planJourneyTo\(loc, \{ said: [^}]*\}\)\) return;/.test(appSrc) && /await travelTo\(loc\);/.test(appSrc));
 }
 
+console.log("\n── §AEVI-GLOBE · the opening globe lights each other traveller where their card says they are ──");
+{
+  const appSrc = rd("app.js");
+  const fn = appSrc.slice(appSrc.indexOf("function openingOthers()"), appSrc.indexOf("function openingGlobeView("));
+  check("§AEVI-GLOBE: ⛔ a traveller card's `where` is an object, so the globe reads where.locationId (it looked up \"[object Object]\" and lit no one)",
+    /locs\[tr\?\.where\?\.locationId \|\| tr\?\.locationId\]/.test(fn) && !/locs\[tr\?\.where \|\|/.test(fn));
+}
+
 /* ═════ §451 — ONE HARMONIC HEIGHTS, AND THE OTHER PLAYERS NEAR IT (CCODE-763; with Aevi's §AEVI-P34) ═════ */
 // Vell and Halvard were each looking for the other on one terrace. She stood at a made-up copy of it, and her GM made up a lawspeaker in his place.
 console.log("\n── §451 · a name written as an id, the copy folded in, and who is a short walk away (CCODE-763) ──");

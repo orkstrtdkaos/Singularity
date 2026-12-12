@@ -7880,7 +7880,9 @@ function openingOthers() {
   const trav = sharedTravelers?.index?.travelers || null;
   if (trav) {
     for (const tr of Object.values(trav)) {
-      const w = locs[tr?.where || tr?.locationId]?.worldPos;
+      // ⛔ AEVI 2026-12-12: a card's `where` is an OBJECT ({locationId, placeName, …}, engine/travelers.js), so `locs[tr.where]`
+      // looked up "[object Object]" and no traveller has ever lit the opening globe (CCode, 2.30.1 notes). Read its locationId.
+      const w = locs[tr?.where?.locationId || tr?.locationId]?.worldPos;
       const colat = Number(w?.colatitude), lon = Number(w?.longitude);
       if (!Number.isFinite(colat) || !Number.isFinite(lon)) continue;
       out.push({ lat: colat - 90, lon: ((lon + 540) % 360) - 180, own: true });

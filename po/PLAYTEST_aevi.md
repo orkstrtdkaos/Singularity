@@ -47,6 +47,7 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 | 17 | Typed (Sonnet): clear the front of the crowd first; then speak the ending as a handing-over to the hatch and the people who rang the mast; Ended Burden | Ended Burden | 61 vs 41, **failure** | 60 → 52 | 0 → 99 XP | The seal cracks along its flaw; a bronze band slips; the hatch panel drops **exactly onto the stone he'd cleared**, so nobody is under it. The mast stands, listing, humming. "Thirty people deciding whether you have broken the thing they love or only opened it." A failure that rewards the precaution the player took. | ~30 s |
 
 - **F27, narrowed.** Klee has **never opened the tune panel**, and his roll lines say "conserve (2 energy)" too. So
+- **F27, Erik's ruling (11:45).** By design the GM picks how a craft is spent when the player leaves it untuned; in practice it **defaults to conserve**. So the bug is the bias, not the label: across Vell 1–23 and Klee 1–17, every untuned turn read "conserve", including big committal ones (Halvard ending the stay; Vell's Weight of Truth to Marr). Ask for CCode: have the GM pick the spend from the stakes of the action (a decisive act at a turning point should go "push" or "full"), and show the pick on the roll line so it can be checked.
   it's not a carry-over from Vell's tab: the line names Conserve on untuned turns for both characters. Either the
   default intensity is Conserve and the panel shows Standard, or the label is wrong. Check what an untuned choice sends.
 

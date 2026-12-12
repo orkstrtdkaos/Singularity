@@ -42,8 +42,8 @@
     }
   ],
   "alignment": {
-    "destruction_creation": -0.264125,
-    "concrete_abstract": 0.12840625,
+    "destruction_creation": -0.364125,
+    "concrete_abstract": 0.17840625,
     "death_life": -0.015,
     "chaos_order": 0.0718,
     "emotional_logical": -0.020000000000000004,
@@ -54,7 +54,7 @@
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 100,
-  "energy": 60,
+  "energy": 56,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -2991,7 +2991,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 8
+    "the_unmade": 9
   },
   "localLayouts": {
     "the_scour": {
@@ -3137,16 +3137,19 @@
     "schemaVersion": 1,
     "uses": {
       "found_fault": 3,
-      "given_way": 2,
+      "given_way": 3,
       "fault_sense": 4,
-      "ended_burden": 3
+      "ended_burden": 4
     },
-    "coActivations": {},
+    "coActivations": {
+      "ended_burden+given_way": 1
+    },
     "aspirations": [],
     "lastUsed": {
       "found_fault": 165,
       "fault_sense": 165,
-      "ended_burden": 165
+      "ended_burden": 165,
+      "given_way": 165
     }
   },
   "precursorAxes": [],

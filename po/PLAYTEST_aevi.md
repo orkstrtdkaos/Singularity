@@ -921,3 +921,9 @@ I hadn't. Both characters' picks came from "Suggested for you", and I never open
 - **U30: the wheel's "List view" can't be read.** It's a skill graph with 400+ nodes in micro-type. The readable list ("Or browse as a plain list") is only reachable from Level Up, sits collapsed under 26 people headers, and has no search or filter by function. To actually compare the crafts I had to read the content files.
 
 Plan: no hand-edits to the saves. Vell is 53 xp from level 7, and the new points will go to Honest Price and Numenwork if capacity widens.
+
+## Corrections from Erik (2026-12-12, 15:18)
+
+- **Whole Truth: I was wrong, Vell doesn't qualify.** It's a tier-V capstone, so `meetsStandingBar` needs both standing 10 with the Verists and a willing Verist teacher. Her `teachers` is `{}`. Beyond that, the R12 unlock curve (`unlockLevelFor`) puts it at level 48. "Open to her at level 6" was a misreading of the authored `levelReq: 5`.
+- **F85: two level bars disagree.** For a character with domains, `learnAbility`'s gate uses the authored `levelReq` (Whole Truth 5, Force the Move 2, Numenwork 3). The R12 curve says 48, 9 and 31. The wheel and the lists show the `levelReq` ("lv 5"). Vell learned Force the Move (tier II, curve level 9) at level 6 through the domain path. One of the two rules is stale, so Erik should say which one is meant.
+- **Repair does fix crafts.** Character → 🔧 Repair → "Strip an ability you never chose". I'd already used it this morning for her secondary domain. Per `corrections.js` it frees breadth and refunds no points ("your skill points are untouched"). Strip now and Vell sits at 0 points with two empty slots until level 7.

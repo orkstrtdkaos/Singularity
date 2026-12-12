@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F105 · U33 · P41.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F106 · U34 · P41.**
 
 **Session 11 — in progress, started 2026-12-12 16:49 CST.** (Hourly run; review and regression from a local copy, because another player saved at 16:43.)
 
@@ -44,6 +44,22 @@ No turns. Erik's Splarf saved at 16:43, six minutes before this run, so I took n
 | **P29 / F60 (a screen reader never hears the story)** | ✅ **in code since 2.29.0 (CCODE-751)**, still listed as open on THE LIST: `#said` (`role="status"`, `aria-live="polite"`) sits outside `#app` and holds the newest telling (1,161 characters on Vell's screen). No real screen reader run. | DOM, play screen; `app.js` `sayAloud`. |
 | **P30 / F63 (landmarks)** | ✅ One `<main>`, one `<nav>`; 0 unlabeled controls on the play screen, Quest Log, wheel and Plan. | Script. |
 | Every row needing a model (catch-up card, P2, an ending's receipt, the road card, F34) or two players | ⬜ Left: no model in the sandbox, and another player was saving. "Two players in one town" stays with the live session. | — |
+
+### b. Vell's story (read, not played)
+
+| Where | What I saw | Read |
+|---|---|---|
+| Play screen, as saved at 15:25 | The same beat as Sessions 9 and 10: Day 5, dawn, the Kept Hunger let her go, Corvin Aldertide on the lawspeaker's bench. Halvard's line now says "last seen about the place, **2 hours ago**" and its door names him. Roster → play screen: **0.12 s**. | Nothing has moved in her story for two hours of clock time, and the stand-in question (F101 → P40) still waits on Erik. Halvard is "here" and the scene still doesn't know it. |
+
+### c. First looks: rest (a Breather) and the Map in use (from "Not yet touched"), sandbox only
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Map & Rest → Breather | Pressed it, in the sandbox | Energy 137 → **149 / 149**, and the aside "You take an hour off your feet. (+12 energy, **+1 health**)". Health was already 50 / 50. The clock still reads "Day 5, dawn". The Breather also tried to write `world/regions/valley.json` and `world/seats/valley.json` (both swallowed here). | 1.6 s | Quick and clear. The +1 health didn't happen (**U33**). A screen reader hears nothing: `sayAloud` takes only tellings, so the aside isn't announced (noted under P29). |
+| 2 | 🗺 Open Map | Opened it | The region map, "The Echo Vale · 7 places… Gold ring: you are here." Its field list reads "Precursor lattice 60% · ordered nanite **36%** · the veil **0%** · meaning **2%**", while the play screen's chips say "Nanite ordered thin **68%**", "Veil workable **74%**", "Metaphysical workable **76%**". | 2.6 s | Two different measures (share of the region strong enough to work vs. strength here) in the same "%" dress, side by side in one session: U3, wider. |
+| 3 | Map → 🌍 World | Pressed it | World Map, "56 regions · 28 waygates", FIND A PLACE at the bottom. | **5.2 s** | The slowest screen I opened this run. |
+| 4 | FIND A PLACE → "Millbrook" → Show me | Typed and pressed | The globe flies there, "Millbrook is in the middle of the map.", and its card opens: "known of, not yet been · safe", **"Plan the journey (about 86 days)"**, and right under it **"about 61 days (about 947 miles) on foot — a waygate is the difference between a journey and a life."** | 3.6 s | The search works and the card is good. But one trip has two lengths on one card, and the 61 is the straight line called "on foot" (**F105**, the Map's twin of F102). |
+| 5 | FIND A PLACE → "Nowhere-at-all" | Typed and pressed | "You have not heard of a place by that name." | <1 s | Right, and in the game's voice. The field has a suggestion list of the places she knows. |
 
 ## Session 10 — 2026-12-12, 15:49 to 16:03 CST · v2.30.2 on main · review and regression from a local copy (1264, 768 and 390 px)
 

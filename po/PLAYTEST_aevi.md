@@ -39,6 +39,15 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 
 | 13 | Offered choice: ask Anwen's son who measured the yard, and when | none | 38 vs 50, success, aided by Marrow | 83 → 78 | His grandfather, with a knotted cord, the spring before the line was cut; the boy holding the far end was him. The copy's lighter ink sits exactly where the fence bends. **"Halvard leans in" again (F45, twice now).** | ~25 s |
 
+| 14 | Typed (Haiku): Ended Burden on both families; propose walking the line at first light, the amendment struck, ended under his seal | Ended Burden | 36 vs 29, partial | 78 → 70 | Each family's grip comes off "not the grievance". Anwen: "You'll stand at the line yourself, Lawspeaker." **"✦ The Unmakers: +1 — ended a feud cleanly under lawspeaker's seal."** | ~25 s |
+| 15 | Offered choice (**Fable**): go up to the Heights and tell the cantor | none | 21 vs 73, success, "aided by Waterskin" | 70 → 65 | Two hours up the terrace road; Cantor Ilse Hathe; the **relay mast** his crew left standing under his stay, ribbons and children's shoes on the struts; it sounded twice before dawn with nobody at the rope, and the Orrins "won't get up". Marrow "says nothing at all". | **~45 s** |
+
+- **F48 (P2).** **Narrated travel doesn't move the character.** Turn 15 walks two hours up to the Heights terraces; the
+  place header still reads **The Scour** (where he never was; F41). A telling that moves the character should move the
+  place, or offer the map.
+- **F49 (P3).** Klee's Quests read **"no undertakings yet"** through a letter, a stay to be spoken and a hearing.
+  Vell got "The Missing Page" in her first scene. Worth checking what makes a quest start on a Quick-start character.
+
 - **F45 (P3).** Klee's turn 12 telling slips from "you" to **"Halvard holds the boundary papers…"** for one sentence,
   then back to "you". Haiku telling; a person check in the GM prompt or a post-pass would catch it.
 
@@ -195,6 +204,16 @@ Turns 5 and 6 (10:12 to 10:16):
 
 | 19 | Typed: Unbearable Word on Marr: "You finished a column in my margin once, in my own slant, and you traced it first. You already knew where I stop." | Unbearable Word (first use) | 1 vs 48, success | 88 → 78 | 139 → 160 | His hand creases the ledger; a short exhale; "I finished one column. One." His eyes stay on the ruler's brass edge. The other clerk puts his pen down. Strong first use of the craft. | ~25 s |
 
+| 20 | Offered choice (Haiku): press Marr gently on the one column | Weight of Truth (as offered) | 78 vs 83, success, "conserve (2 energy)" untuned | 78 → 76 | 160 → 173 | He finished it "because her hand was so easy to copy", the last page she'd left unfinished; "I thought it would help. It didn't." **The telling is weak: see F47.** | ~25 s |
+| 21 | Typed (**Fable**): ask Quill at full voice whether she told him which page; Verity on her, openly | Verity | 69 vs 82, success, "conserve (4 energy)" untuned | 76 → 72 | Quill: "I never told him there were pages." True, and full of fear. She did ask Marr eight days ago what one straight line means, and let Vell think she'd worked it out: "a small vanity, not a plot." Then Marr: **"The leaf was on my counter because you left it there. You came in before opening… You weren't [back]."** Vell has no entry that puts her in the hall before today. | **~45 s** |
+
+- **F47 (P2), Haiku telling quality.** Turn 20 shows three failures the Fable turns don't: third person ("without
+  looking at Vell"), **script-style dialogue** (`Marr: "I thought it would help."`), and a **meta sentence** that
+  narrates the design ("What has changed is that he has now given a reason…"). With F45 (person slips) and F46
+  (places merged), Haiku is fine for short beats but drifts on a long scene. Fable turn 21 was the strongest beat of
+  the session.
+- **Fable stretch (one in four), 11:38 CST:** Game master's telling set to **Fable** on the models page for turns 15
+  and 21. Tellings ~45 s against Haiku's ~25 s.
 - **F46 (P2), continuity (Haiku).** In turn 18 Quill says *"I came in around the second bell. **The stub was on the
   counter then.**"* "The night she came in" is her one night visit to **Vell's room**; the stub lives on **Marr's counter**
   at the registry, where she wasn't. The telling has merged the two places. The scene facts hold both; the GM should be

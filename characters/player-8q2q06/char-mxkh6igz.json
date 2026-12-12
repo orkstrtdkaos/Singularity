@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 557,
+  "xp": 577,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -80,19 +80,20 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.43610721681775594,
+    "falsehood_truth": 0.4543018559768681,
     "emotional_logical": -0.04875074772890984,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
-    "dark_light": 0.00875,
+    "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
-    "space_time": 0.025
+    "space_time": 0.025,
+    "violence_peace": -0.025
   },
   "attunement": 6,
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 127,
+  "energy": 121,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -154,6 +155,20 @@
       ],
       "weight": 2,
       "spread": []
+    },
+    {
+      "at": "2026-12-12T23:57:53.582Z",
+      "locationId": "harmonic_heights_terrace",
+      "communityId": "harmonic_heights_terrace",
+      "description": "Spoke a true word that stilled the Kept Hunger at the drainage cut, ending its reach for the terrace",
+      "tags": [
+        "valor",
+        "truth"
+      ],
+      "weight": 2,
+      "spread": [],
+      "day": 5,
+      "worldDay": 165
     }
   ],
   "relationships": {},
@@ -203,250 +218,260 @@
         "player": "With Halvard a step behind me, I walk to Corvin and put Verity to him. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"",
         "summary": "Vell put Verity to Corvin Aldertide and broke his claim that the seal bundle was never opened; he admitted it was opened once, in his presence, and offered to name who did it.",
         "narration": "You walk back across the wet stone with Halvard a step behind you, and the hands on the wall slow again on the rope. Corvin does not rise. His fingers stay spread on the cloth, and the knot at its corner sits dark and neat under them. You stop an arm's length off and put Verity on him the way you would hold a lamp to a page. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"\n\nHe opens his mouth and the first word comes out clean: \"Never.\" Then the craft takes it apart in front of both of you. You hear the seam in it as plainly as a dropped plate. His hand shifts to cover the knot, a half-second too late, and he says very low, \"It was opened. Once. Before the rains were done.\" He does not look at Halvard. He looks at the bundle. \"I did not open it. I was there when it was, and I have said 'never' so many times on this bench that it stopped feeling like a lie.\"\n\nHalvard says nothing, but you feel him go still at your shoulder. Down the wall the rope-hands have stopped hauling altogether. Corvin's eyes come up to yours, and there is no anger in them, only the look of a man who has been waiting a long time for someone to make him say it. \"Ask me who,\" he says. \"I'll tell you that too, if you ask it plainly.\""
+      },
+      {
+        "summary": "Halvard Ness: Halvard asked Corvin plainly, before the terrace, who last tied his bundle's knot; Corvin said only that a Heights hand, a cantor's by its neatness, tied it, and Ilse noted the chantry ties that way."
+      },
+      {
+        "player": "\"Halvard, with me.\" I go down to the drainage cut where the Kept Hunger still stands and put Unbearable Word to it, the one true thing it can't bear, to stop it before it comes up onto the terrace again.",
+        "summary": "Vell took Halvard down to the drainage cut and spoke Unbearable Word to the Kept Hunger, stilling it and loosening its rotted seal.",
+        "narration": "You walk the length of the terrace wall with Halvard a step behind, past the hauling hands, who have stopped their rope again to watch you go, and down the slope to where the drainage cut opens in the stone. The Kept Hunger stands at its mouth with its back to you. It is grey and tall, lopsided, and the rotted seal on its chest hangs from one strap. White frost rims the stones around its feet and stops a stride short of yours. Halvard halts at your shoulder and does not speak.\n\nYou stand where it would have to turn to see you and say the one thing you know to be so: \"You were built to keep a thing, and the keeping failed, and nobody came to tell you it was over. You aren't holding anything now. You are only holding.\" You are certain of every word, and that is why it lands. The vessel does not flinch. It stops moving altogether, the way a hand stops when it forgets what it was reaching for. The frost ring shivers once and goes still. Something inside the grey shell makes a low sound like a latch giving, and the strap holding the seal lets go and drops it to the wet stone.\n\nIt does not turn on you or come up the slope. It stands there, emptied of its errand, and you feel the cost in your own chest, where the word came out of you and will not go back in. Quill's hand finds your sleeve. Up on the wall the rope-hands have gone quiet. Halvard is looking at the fallen seal, then at you, with the face of someone deciding what he just saw."
       }
     ],
     "lastTurn": {
-      "narration": "You walk back across the wet stone with Halvard a step behind you, and the hands on the wall slow again on the rope. Corvin does not rise. His fingers stay spread on the cloth, and the knot at its corner sits dark and neat under them. You stop an arm's length off and put Verity on him the way you would hold a lamp to a page. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"\n\nHe opens his mouth and the first word comes out clean: \"Never.\" Then the craft takes it apart in front of both of you. You hear the seam in it as plainly as a dropped plate. His hand shifts to cover the knot, a half-second too late, and he says very low, \"It was opened. Once. Before the rains were done.\" He does not look at Halvard. He looks at the bundle. \"I did not open it. I was there when it was, and I have said 'never' so many times on this bench that it stopped feeling like a lie.\"\n\nHalvard says nothing, but you feel him go still at your shoulder. Down the wall the rope-hands have stopped hauling altogether. Corvin's eyes come up to yours, and there is no anger in them, only the look of a man who has been waiting a long time for someone to make him say it. \"Ask me who,\" he says. \"I'll tell you that too, if you ask it plainly.\"",
-      "sceneSummary": "Vell put Verity to Corvin Aldertide and broke his claim that the seal bundle was never opened; he admitted it was opened once, in his presence, and offered to name who did it.",
+      "narration": "You walk the length of the terrace wall with Halvard a step behind, past the hauling hands, who have stopped their rope again to watch you go, and down the slope to where the drainage cut opens in the stone. The Kept Hunger stands at its mouth with its back to you. It is grey and tall, lopsided, and the rotted seal on its chest hangs from one strap. White frost rims the stones around its feet and stops a stride short of yours. Halvard halts at your shoulder and does not speak.\n\nYou stand where it would have to turn to see you and say the one thing you know to be so: \"You were built to keep a thing, and the keeping failed, and nobody came to tell you it was over. You aren't holding anything now. You are only holding.\" You are certain of every word, and that is why it lands. The vessel does not flinch. It stops moving altogether, the way a hand stops when it forgets what it was reaching for. The frost ring shivers once and goes still. Something inside the grey shell makes a low sound like a latch giving, and the strap holding the seal lets go and drops it to the wet stone.\n\nIt does not turn on you or come up the slope. It stands there, emptied of its errand, and you feel the cost in your own chest, where the word came out of you and will not go back in. Quill's hand finds your sleeve. Up on the wall the rope-hands have gone quiet. Halvard is looking at the fallen seal, then at you, with the face of someone deciding what he just saw.",
+      "sceneSummary": "Vell took Halvard down to the drainage cut and spoke Unbearable Word to the Kept Hunger, stilling it and loosening its rotted seal.",
       "choices": [
         {
-          "label": "Ask him plainly who opened the bundle",
-          "attribute": "social",
+          "label": "Ask Quill what the vessel was built to hold, now that it has stopped.",
+          "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
             "study",
             "careful"
           ],
-          "abilityId": "verity",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": false
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Ask what is under the cloth, and whether it was changed",
+          "label": "Kneel and read the fallen seal with Plain Seeing before anyone touches it.",
           "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
+          "subAttribute": "insight",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "scout"
+            "scout",
+            "careful"
           ],
           "abilityId": "the_plain_seeing",
           "spend": "standard",
           "energyCost": null,
-          "trivial": false
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Let Halvard question him, and watch how Corvin answers an Unmaker",
+          "label": "Go back up to Corvin and ask him plainly who opened the bundle, now that the terrace is quiet.",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {
-            "violence_peace": 0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "help",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false
-        },
-        {
-          "label": "Tell him the seal will be read in the open here and now, and ask if he will unwrap it",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3,
-            "chaos_order": 0.2
-          },
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "lead",
-            "persuade"
+            "persuade",
+            "plan"
           ],
-          "abilityId": "established_fact",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": false
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Step toward the vessel and say something kinder to it, to see whether anything of what it kept is left to answer.",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "comfort",
+            "calm",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
-      "deeds": [],
+      "deeds": [
+        {
+          "description": "Spoke a true word that stilled the Kept Hunger at the drainage cut, ending its reach for the terrace",
+          "tags": [
+            "valor",
+            "truth"
+          ],
+          "weight": 2,
+          "communityId": "harmonic_heights_terrace"
+        }
+      ],
       "characterDeltas": {
-        "energy": 0,
-        "energyWhy": ""
+        "xp": 15
       },
       "ledgerEvents": [
         {
-          "what": "Vell Saumblau broke Corvin Aldertide's claim that the seal bundle was never opened, before Halvard Ness.",
+          "what": "Vell stilled the Kept Hunger at the drainage cut with a spoken truth; its rotted seal fell loose and it stopped reaching for the living",
           "tags": [
-            "truth",
-            "unmasking"
+            "the-kept-hunger",
+            "truth"
           ],
           "visibility": "witnessed",
-          "spectrumDeltas": {
-            "falsehood_truth": 0.1
+          "spectrumDeltas": {},
+          "impactsLocal": true
+        }
+      ],
+      "questUpdates": [],
+      "scene": {
+        "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and thinning frost. The terrace wall and the Warden Council's hall are above and behind.",
+        "npcsPresent": [
+          {
+            "name": "Halvard Ness",
+            "state": "standing at Vell's shoulder, watching the fallen seal and then Vell"
           },
-          "impactsLocal": false
-        }
-      ],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "quest-the-lawspeakers-seal",
-          "title": "The Lawspeaker's Seal",
-          "note": "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who."
-        }
-      ],
+          {
+            "name": "Quill",
+            "state": "holding Vell's sleeve, quiet"
+          },
+          {
+            "name": "the Kept Hunger",
+            "state": "motionless at the cut's mouth, back turned, its errand gone out of it"
+          },
+          {
+            "name": "Corvin Aldertide",
+            "state": "on his bench by the hall wall, up the slope, out of earshot"
+          },
+          {
+            "name": "Hessa Dunmarrow",
+            "state": "on the terrace wall with the rope-hands, stopped and watching"
+          }
+        ],
+        "objects": [
+          "the fallen rotted seal on the wet stone",
+          "the frost ring, no longer spreading",
+          "the drainage cut",
+          "the terrace wall above"
+        ],
+        "threads": [
+          "What the Kept Hunger was built to hold, and what it is now that it has stopped",
+          "Corvin will name who opened the bundle if asked plainly",
+          "The fallen seal has not been read",
+          "Halvard has not yet said what he thinks of what he saw"
+        ]
+      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "the-lawspeaker-of-the-lower-terrace",
-          "here": true,
-          "note": "Vell put Verity to him; his 'never' collapsed and he admitted the bundle was opened once, in his presence. He offers to name who if asked plainly.",
-          "learned": [
-            "The bundle was opened once before the rains were done; he was present but says he did not open it",
-            "He has said 'never' so often it stopped feeling like a lie"
-          ],
-          "relationshipDelta": 1
+          "here": false,
+          "note": "Left on his bench by the hall wall while Vell went down to the drainage cut."
         },
         {
           "op": "update",
           "npcId": "rope-hauling-woman",
-          "here": true,
-          "note": "Stopped hauling rope to watch Vell confront Corvin."
+          "here": false,
+          "note": "Stopped hauling rope on the terrace wall to watch Vell go down to the cut."
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-kept-hunger",
+          "label": "The Kept Hunger",
+          "kind": "lore",
+          "fact": "A spoken true word, one it could not bear, stilled the vessel and loosened its rotted seal. It stopped reaching for the living and stood where it was.",
+          "links": [
+            "harmonic-heights-terrace",
+            "unbearable-word"
+          ]
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Corvin Aldertide, under Verity, admitted the cloth-wrapped seal bundle was opened once before the rains were done, in his presence; he says he did not open it himself. His earlier claim that it was never opened was false.",
-          "subjectId": "the-lawspeaker-of-the-lower-terrace",
+          "text": "Vell stilled the Kept Hunger at the mouth of the drainage cut with Unbearable Word; its rotted seal fell loose and the frost ring stopped spreading.",
           "by": "Vell Saumblau",
-          "to": "the cloth-wrapped bundle",
-          "at": "the lawspeaker's bench by the Warden Council's hall wall"
+          "to": "the Kept Hunger",
+          "at": "the mouth of the drainage cut below the lower terrace"
         }
       ],
-      "codexUpdates": [
+      "placeUpdates": [
         {
-          "topic": "standing-seals",
-          "label": "Standing Seals",
-          "kind": "lore",
-          "fact": "Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks.",
-          "links": [
-            "quest-the-lawspeakers-seal",
-            "harmonic-heights-terrace"
-          ]
+          "note": "At dawn the Kept Hunger was stilled at the mouth of the drainage cut; its rotted seal lies fallen on the wet stone and the frost there has stopped spreading.",
+          "subPlace": {
+            "name": "The Drainage Cut",
+            "parent": "harmonic_heights_terrace",
+            "note": "A dry drainage cut below the lower terrace where the Kept Hunger came up and was stilled.",
+            "visited": true
+          }
         }
       ],
-      "scene": {
-        "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell stands an arm's length from Corvin Aldertide's bench by the Warden Council's hall wall, Halvard Ness a step behind her. The sky is grey and brightening, the cold thinning.",
-        "npcsPresent": [
-          {
-            "name": "Corvin Aldertide",
-            "state": "seated on his bench, hand over the knot on the cloth-wrapped bundle, having just admitted it was opened once; offering to say who"
-          },
-          {
-            "name": "Halvard Ness",
-            "state": "standing a step behind Vell, silent and watchful"
-          },
-          {
-            "name": "Quill",
-            "state": "close at Vell's side, quiet"
-          },
-          {
-            "name": "Hessa Dunmarrow",
-            "state": "stopped hauling rope along the terrace wall, watching"
-          },
-          {
-            "name": "the Kept Hunger",
-            "state": "far back at the mouth of the drainage cut, still turned away"
-          }
-        ],
-        "objects": [
-          "the cloth-wrapped bundle with its freshly tied knot",
-          "the cut page",
-          "the seal's impression",
-          "the leaning mast",
-          "the Warden Council's hall wall",
-          "the lawspeaker's bench"
-        ],
-        "threads": [
-          "Corvin will name who opened the bundle if asked plainly",
-          "What is under the cloth, and whether it was changed",
-          "Halvard has not yet spoken on Corvin's answer",
-          "The Kept Hunger still stands at the cut",
-          "Quill knows something about what the vessel was built to hold"
-        ]
-      },
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short, tense exchange at the bench"
+        "why": "a short walk down the slope and the working"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell stands an arm's length from Corvin Aldertide's bench by the Warden Council's hall wall, Halvard Ness a step behind his. The sky is grey and brightening, the cold thinning.",
+      "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and thinning frost. The terrace wall and the Warden Council's hall are above and behind.",
       "npcsPresent": [
         {
-          "name": "Corvin Aldertide",
-          "state": "seated on his bench, hand over the knot on the cloth-wrapped bundle, having just admitted it was opened once; offering t"
-        },
-        {
           "name": "Halvard Ness",
-          "state": "standing a step behind Vell, silent and watchful"
+          "state": "standing at Vell's shoulder, watching the fallen seal and then Vell"
         },
         {
           "name": "Quill",
-          "state": "close at Vell's side, quiet"
-        },
-        {
-          "name": "Hessa Dunmarrow",
-          "state": "stopped hauling rope along the terrace wall, watching"
+          "state": "holding Vell's sleeve, quiet"
         },
         {
           "name": "the Kept Hunger",
-          "state": "far back at the mouth of the drainage cut, still turned away"
+          "state": "motionless at the cut's mouth, back turned, its errand gone out of it"
+        },
+        {
+          "name": "Corvin Aldertide",
+          "state": "on his bench by the hall wall, up the slope, out of earshot"
+        },
+        {
+          "name": "Hessa Dunmarrow",
+          "state": "on the terrace wall with the rope-hands, stopped and watching"
         }
       ],
       "objects": [
-        "the cloth-wrapped bundle with its freshly tied knot",
-        "the cut page",
-        "the seal's impression",
-        "the leaning mast",
-        "the Warden Council's hall wall",
-        "the lawspeaker's bench"
+        "the fallen rotted seal on the wet stone",
+        "the frost ring, no longer spreading",
+        "the drainage cut",
+        "the terrace wall above"
       ],
       "threads": [
+        "What the Kept Hunger was built to hold, and what it is now that it has stopped",
         "Corvin will name who opened the bundle if asked plainly",
-        "What is under the cloth, and whether it was changed",
-        "Halvard has not yet spoken on Corvin's answer",
-        "The Kept Hunger still stands at the cut",
-        "Quill knows something about what the vessel was built to hold"
+        "The fallen seal has not been read",
+        "Halvard has not yet said what he thinks of what he saw"
       ]
     },
-    "beats": 4,
-    "subPlace": null
+    "beats": 5,
+    "subPlace": {
+      "slug": "the-drainage-cut",
+      "name": "The Drainage Cut",
+      "day": 5
+    }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 5,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 6,
+    "realAnchor": null
   },
   "companions": [
     "quill"
@@ -976,7 +1001,8 @@
         "[d3] Told Vell where the lawspeaker waits and that he will not go inside.",
         "[d5] out on the terrace wall at dawn hauling rope with other hands, near the cut",
         "[d5] hauling rope along the wall, slower while Vell passes and Halvard reads",
-        "[d5] Stopped hauling rope to watch Vell confront Corvin."
+        "[d5] Stopped hauling rope to watch Vell confront Corvin.",
+        "[d5] Stopped hauling rope on the terrace wall to watch Vell go down to the cut."
       ],
       "knownFacts": [],
       "skillsObserved": [],
@@ -1011,7 +1037,8 @@
         "[d3] Gave his name when asked plainly; would not say whose the seal is until it is read in the open.",
         "[d5] saw Vell come out of the dark at a retreating walk and watched her as the first honest face in a long wait",
         "[d5] watching Vell and Halvard openly from his bench",
-        "[d5] Vell put Verity to him; his 'never' collapsed and he admitted the bundle was opened once, in his presence. He offers to name who if asked plainly."
+        "[d5] Vell put Verity to him; his 'never' collapsed and he admitted the bundle was opened once, in his presence. He offers to name who if asked plainly.",
+        "[d5] Left on his bench by the hall wall while Vell went down to the drainage cut."
       ],
       "knownFacts": [
         "Will not carry the seal inside the hall; has waited on the bench since the rains began.",
@@ -1135,7 +1162,8 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d5] On the night Vell arrived, the Kept Hunger came out of the dry drainage cut onto the lower terrace; the ground there frosted white around it."
+        "[d5] On the night Vell arrived, the Kept Hunger came out of the dry drainage cut onto the lower terrace; the ground there frosted white around it.",
+        "[d5] At dawn the Kept Hunger was stilled at the mouth of the drainage cut; its rotted seal lies fallen on the wet stone and the frost there has stopped spreading."
       ],
       "flags": {},
       "subPlaces": {
@@ -1146,6 +1174,14 @@
           "lastSeen": 3,
           "visited": false,
           "note": "A long low hall on the lower terrace where the public meets the council."
+        },
+        "the-drainage-cut": {
+          "name": "The Drainage Cut",
+          "parentId": "harmonic_heights_terrace",
+          "day": 5,
+          "lastSeen": 5,
+          "visited": true,
+          "note": "A dry drainage cut below the lower terrace where the Kept Hunger came up and was stilled."
         }
       },
       "lastVisit": 5,
@@ -1155,7 +1191,12 @@
         "mechanical_spiritual",
         "emotional_logical",
         "violence_peace"
-      ]
+      ],
+      "lastEntered": {
+        "slug": "the-drainage-cut",
+        "name": "The Drainage Cut",
+        "day": 5
+      }
     }
   },
   "worldState": {
@@ -2460,7 +2501,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 70,
+    "turnsSinceOffer": 71,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3490,10 +3531,12 @@
         "kind": "lore",
         "facts": [
           "[d5] Long ago the Ashwardens built a vessel to contain something that fed on stillness and held the living in place. They sealed it in the high stone of Harmonic Hei",
-          "[d5] [d5] The Kept Hunger broke off from Vell and Quill without a chase and turned back toward the drainage cut, as though it had lost its errand; its frost ring on the stone did not spread."
+          "[d5] [d5] The Kept Hunger broke off from Vell and Quill without a chase and turned back toward the drainage cut, as though it had lost its errand; its frost ring on the stone did not spread.",
+          "[d5] A spoken true word, one it could not bear, stilled the vessel and loosened its rotted seal. It stopped reaching for the living and stood where it was."
         ],
         "links": [
-          "harmonic-heights-terrace"
+          "harmonic-heights-terrace",
+          "unbearable-word"
         ],
         "aliases": [],
         "createdDay": 5,
@@ -4100,16 +4143,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.386483340566212,
-    "patient": 2.913494542985502,
-    "craft": 0.21344282366194153,
-    "generous": 1.068861244645775,
-    "cautious": 17.12516857594566,
-    "strategic": 10.4290405626172,
-    "social": 15.865518376187746,
-    "risky": 3.528039160245922,
-    "carousing": 0.27493839978239387,
-    "ruthless": 2.3071688753946074
+    "cerebral": 30.601821257052055,
+    "patient": 2.840657179410864,
+    "craft": 0.208106753070393,
+    "generous": 1.0421397135296306,
+    "cautious": 16.69703936154702,
+    "strategic": 10.16831454855177,
+    "social": 15.468880416783051,
+    "risky": 4.439838181239773,
+    "carousing": 0.268064939787834,
+    "ruthless": 3.249489653509742,
+    "physical": 1
   },
   "aptitudes": [
     "strategist",
@@ -4119,7 +4163,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 62,
+  "actionCount": 63,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -4379,15 +4423,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797119625398,
-  "rev": 184,
+  "updatedAt": 1797119873595,
+  "rev": 186,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 2
+    "the_echo_vale": 3
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -4737,10 +4781,10 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-12T23:43:21.551Z",
-      "lastAt": "2026-12-12T23:46:50.693Z",
+      "lastAt": "2026-12-12T23:57:53.582Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 2
+      "beats": 3
     }
   ],
   "filmsUnlocked": {
@@ -5045,37 +5089,47 @@
       "by": "Vell Saumblau",
       "to": "the cloth-wrapped bundle",
       "at": "the lawspeaker's bench by the Warden Council's hall wall"
+    },
+    {
+      "id": "f47",
+      "text": "Vell stilled the Kept Hunger at the mouth of the drainage cut with Unbearable Word; its rotted seal fell loose and the frost ring stopped spreading.",
+      "day": 5,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the Kept Hunger",
+      "at": "the mouth of the drainage cut below the lower terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 61,
-    "choices": 60,
+    "sceneSummary": 62,
+    "choices": 61,
     "questUpdates": 55,
-    "scene": 60,
-    "factUpdates": 37,
-    "codexUpdates": 51,
-    "placeUpdates": 29,
-    "sceneEnded": 59,
+    "scene": 61,
+    "factUpdates": 38,
+    "codexUpdates": 52,
+    "placeUpdates": 30,
+    "sceneEnded": 60,
     "generateRequest": 2,
-    "characterDeltas": 48,
-    "npcUpdates": 51,
-    "timeOps": 52,
+    "characterDeltas": 49,
+    "npcUpdates": 52,
+    "timeOps": 53,
     "_engineClosedScene": 2,
-    "ledgerEvents": 2,
+    "ledgerEvents": 3,
     "gambitApt": 1,
     "moveTo": 7,
-    "newEncounter": 1
+    "newEncounter": 1,
+    "deeds": 1
   },
-  "_opTurns": 61,
+  "_opTurns": 62,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 6.75
+    "quill": 7.25
   },
   "bondLogFrom": 0,
   "practice": {
@@ -5088,7 +5142,7 @@
       "true_ground": 1,
       "held_truth": 3,
       "scholars_margin": 6,
-      "unbearable_word": 1,
+      "unbearable_word": 2,
       "standing_word": 6,
       "direct_path": 2
     },
@@ -5336,6 +5390,14 @@
       "day": 3,
       "worldDay": 165,
       "actionCount": 56
+    },
+    {
+      "companionId": "quill",
+      "kind": "deed",
+      "delta": 0.5,
+      "day": 5,
+      "worldDay": 165,
+      "actionCount": 62
     }
   ],
   "skillUses": {
@@ -5348,7 +5410,7 @@
     "analyze": 10,
     "persuade": 26,
     "plan": 9,
-    "risky": 8,
+    "risky": 9,
     "discipline": 2,
     "gamble": 1,
     "travel": 12,
@@ -5356,9 +5418,10 @@
     "rapport": 1,
     "give": 1,
     "comfort": 1,
-    "threaten": 3,
+    "threaten": 4,
     "finesse": 1,
-    "negotiate": 2
+    "negotiate": 2,
+    "attack": 1
   },
   "purse": {
     "crystal": 0,
@@ -5464,7 +5527,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 24,
+  "_sincePair": 25,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -5566,5 +5629,46 @@
       "worldDay": 165
     }
   ],
-  "sharedSceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z"
+  "sharedSceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
+  "companionMemory": {
+    "quill": [
+      {
+        "text": "Spoke a true word that stilled the Kept Hunger at the drainage cut, ending its reach for the terrace",
+        "weight": 2,
+        "day": 5
+      }
+    ]
+  },
+  "_pendingLedger": [
+    {
+      "schemaVersion": 1,
+      "at": "2026-12-12T23:57:53.595Z",
+      "worldDay": 165,
+      "who": "char-mxkh6igz",
+      "playerKey": "player-8q2q06",
+      "where": "harmonic_heights_terrace",
+      "what": "Vell stilled the Kept Hunger at the drainage cut with a spoken truth; its rotted seal fell loose and it stopped reaching for the living",
+      "tags": [
+        "the-kept-hunger",
+        "truth"
+      ],
+      "spectrumDeltas": {},
+      "visibility": "witnessed",
+      "impactsLocal": true,
+      "people": [
+        {
+          "id": "rope-hauling-woman",
+          "name": "Hessa Dunmarrow",
+          "role": "terrace hand",
+          "why": "present"
+        },
+        {
+          "id": "the-lawspeaker-of-the-lower-terrace",
+          "name": "Corvin Aldertide",
+          "role": "lawspeaker holding a disputed standing seal",
+          "why": "present"
+        }
+      ]
+    }
+  ]
 }

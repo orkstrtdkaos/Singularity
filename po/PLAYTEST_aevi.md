@@ -44,6 +44,8 @@ door, the first test of it. His read, in his words, goes in the [K] lines.
 
 | 16 | Offered choice (**Sonnet**): read the mast and the crowd with Fault-Sense | Fault-Sense | 4 vs 79, success, "aided by Traveler's Pack, Marrow · **conserve (2 energy)**" | 65 → 60 | The strain runs down the north stays and pools at the barred hatch, at **his own flawed seal**: "everything the mast has leaned on for fifteen years leans on that wax." The crowd keeps a hand near the post. A quest has appeared: **The Stay on the Mast** (F49 resolved on its own once he went up). | ~30 s |
 
+| 17 | Typed (Sonnet): clear the front of the crowd first; then speak the ending as a handing-over to the hatch and the people who rang the mast; Ended Burden | Ended Burden | 61 vs 41, **failure** | 60 → 52 | 0 → 99 XP | The seal cracks along its flaw; a bronze band slips; the hatch panel drops **exactly onto the stone he'd cleared**, so nobody is under it. The mast stands, listing, humming. "Thirty people deciding whether you have broken the thing they love or only opened it." A failure that rewards the precaution the player took. | ~30 s |
+
 - **F27, narrowed.** Klee has **never opened the tune panel**, and his roll lines say "conserve (2 energy)" too. So
   it's not a carry-over from Vell's tab: the line names Conserve on untuned turns for both characters. Either the
   default intensity is Conserve and the panel shows Standard, or the label is wrong. Check what an untuned choice sends.
@@ -214,6 +216,8 @@ Turns 5 and 6 (10:12 to 10:16):
 | 21 | Typed (**Fable**): ask Quill at full voice whether she told him which page; Verity on her, openly | Verity | 69 vs 82, success, "conserve (4 energy)" untuned | 76 → 72 | Quill: "I never told him there were pages." True, and full of fear. She did ask Marr eight days ago what one straight line means, and let Vell think she'd worked it out: "a small vanity, not a plot." Then Marr: **"The leaf was on my counter because you left it there. You came in before opening… You weren't [back]."** Vell has no entry that puts her in the hall before today. | **~45 s** |
 
 | 22 | Offered choice (**Sonnet**): Verity on Marr, "say it again: which morning, and what exactly did I say" | Verity | 21 vs 88, success | 72 → 62 | 173 → 183 | Two days ago, before the shutters were propped, the morning the ruler left its drawer. **Verity splits it:** the morning, the leaf and the ruler are true as far as he knows; the words he puts in her mouth are "a line someone else fixed for him." "I didn't see you go out… when I looked up the leaf was there and the door was open." The telling keeps **said and shown apart** on its own (cf. P27). | ~30 s |
+
+| 23 | Offered choice (Sonnet): Weight of Truth, "you're repeating something you were handed; who handed it to you?" | Weight of Truth | 16 vs 76, success | 62 → 54 | 183 → 188 | Marr: "I don't have a face for it… It was a voice at the counter… I knew what you'd said… You've never lied to me in six years." The sentence arrived whole, in her cadence, with no source. | ~30 s |
 
 - **F47 (P2), Haiku telling quality.** Turn 20 shows three failures the Fable turns don't: third person ("without
   looking at Vell"), **script-style dialogue** (`Marr: "I thought it would help."`), and a **meta sentence** that

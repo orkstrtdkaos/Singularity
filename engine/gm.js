@@ -940,6 +940,8 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
       // empty or cut-off first reply is asked for AGAIN, fresh, with more room; only a malformed one is shown its own words.
       const cutOff = meta?.stop_reason === "max_tokens";
       const retryOpts = cutOff ? { ...gmOpts, maxTokens: Math.min((meta.max_tokens || 8000) * 2, 16000) } : gmOpts;
+      // ⛑ At the ceiling already, a second ask is the same ask: go straight to salvage and the prose fallback.
+      if (cutOff && retryOpts.maxTokens <= (meta.max_tokens || 0)) throw new Error("NO_MORE_ROOM");
       const retryRaw = await callClaude(!String(raw).trim() || cutOff ? [
         { role: "user", content: userContent + "\n\n(Reply with the single JSON object only, complete — begin with { and end with }.)" }
       ] : [

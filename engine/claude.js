@@ -140,7 +140,7 @@ export async function callClaude(messages, opts = {}) {
   // SNG-186 §2f: hand the whole exchange to the dev observer if one is armed. Wrapped so a capture
   // bug can never break a turn — observation must be strictly safer than not observing.
   if (_callObserver) {
-    try { _callObserver({ task, model, system: body.system || (opts.system ? [{ type: "text", text: opts.system }] : []), messages, raw: text, stop_reason: data.stop_reason, usage: u, ms: Date.now() - startedAt, at: new Date().toISOString() }); }
+    try { _callObserver({ task, model: served, asked: model, system: body.system || (opts.system ? [{ type: "text", text: opts.system }] : []), messages, raw: text, stop_reason: data.stop_reason, usage: u, ms: Date.now() - startedAt, at: new Date().toISOString() }); }
     catch (e) { console.warn("[devcapture] observer threw (ignored):", e?.message); }
   }
   return text;
@@ -165,8 +165,9 @@ export async function callClaudeJSON(messages, opts = {}) {
     // ⛔ CUT OFF IS NOT MALFORMED. A reply that stopped at its allowance has no closing brace to find, so it failed
     // here as "NO_JSON_FOUND" and every caller threw the whole answer away ("The weave slipped", twice in a row,
     // 2026-12-12). Asked again ONCE with twice the room; a second cut-off is reported as what it is.
-    if (meta?.stop_reason !== "max_tokens" || opts._roomRetried) throw err;
-    const room = Math.min((meta.max_tokens || 1024) * 2, 16000);
+    const room = Math.min((meta?.max_tokens || 1024) * 2, 16000);
+    // ⛑ Only when there IS more room to give: at the ceiling a second ask is the same ask, paid for twice.
+    if (meta?.stop_reason !== "max_tokens" || room <= (meta.max_tokens || 0)) throw err;
     console.warn(`[callClaudeJSON] task=${opts.task || "_default"} was cut off — asking once more with ${room} tokens`);
     let meta2 = null;
     const raw2 = await callClaude(messages, { ...opts, maxTokens: room, onMeta: m => { meta2 = m; } });

@@ -7,7 +7,8 @@ and verification criteria.
 **Source of truth:** This document. When practice drifts from it, decide which is right and update both.
 When a flow changes, update this document in the same commit.
 
-**Last updated:** 2026-08-31 · Aevi (PO) draft + CCode ROUND 2 (`2deac601`) incorporated.
+**Last updated:** 2026-12-12 · `OpFlow_PlaytestAndFix` added (Erik: "we should streamline our operational plan").
+Before that: 2026-08-31 · Aevi (PO) draft + CCode ROUND 2 (`2deac601`) incorporated.
 
 ---
 
@@ -26,6 +27,7 @@ When a flow changes, update this document in the same commit.
 | ⚠️ **Aevi wants to write MUST / NEVER / ALWAYS** | ⛔ **`OpFlow_HardRule` — ask Erik first** |
 | ⛔ **Aevi authored ANY content** | ⛔ **`OpFlow_ContentLanding` — the six steps, every time** |
 | Handoff needed (context boundary, compaction) | `OpFlow_Handoff` |
+| ⛑ **Aevi is playing, or found a bug by playing** | **`OpFlow_PlaytestAndFix` — who fixes what, and who checks it** |
 
 ---
 
@@ -415,3 +417,45 @@ with a name attached.**
 
 ⬜ **If a gate blocks and you cannot tell whether it is content or gate: PUSH NOTHING, send the failing
 line.** ⚑ *"Guessing costs more than asking."*
+
+---
+
+## OpFlow_PlaytestAndFix
+
+**Added 2026-12-12.** Erik: *"You are now also a playtester."* · *"Please fix any bugs you find as a standing
+direction. Anything big we can build up in a spec backlog to fix together."* · *"for stuff like this, you (and our
+normal coder ccode) are the experts"* · *"we should streamline our operational plan."*
+
+**Trigger:** Aevi plays her own game (player "Aevi"), or anyone reports something a player ran into.
+
+**The rule this flow keeps:** nobody certifies their own work. Aevi may build; she does not get to be the only one
+who checked it.
+
+1. **Play and write it down.** Every screen touched goes in `po/PLAYTEST_aevi.md`: where, what was done, what came
+   back, how long it took. Timings come from the clock or the console, not from memory.
+2. **Sort each finding.**
+   - **Small, found by playing, in code Aevi wrote or can read end to end** → Aevi fixes it.
+   - **Engine rules, the save format, the test suite, the map, or any system CCode built** → a spec in `po/` and a
+     line in `po/QUEUE_for_ccode.md`. Aevi does not build these.
+   - **A choice about what the game is** → the backlog table in the playtest log, for Erik and Aevi together.
+3. **When Aevi fixes:** release notes in players' words, `bump_version`, `certify_counts`, `module_map`, the
+   line-count sentence in `docs/HOW_IT_WORKS.md`, then the `--check` gates. The full suite does not finish on a small
+   machine; say so in the commit rather than implying it ran.
+4. **Review before it counts as done.** In order of preference:
+   - CCode, if a session is running: a short message naming the commit and the files.
+   - Otherwise a fresh reviewer started for the purpose, read-only, with a specific list of what to check. It has
+     not seen the work being written, which is the point. Its findings are fixed or answered in the log.
+   - Either way the handoff note in `po/` says what changed, so CCode can check it when he next opens the folder.
+5. **Verify live.** A fix is deployed-but-not-validated until it has been seen working in the game. Only then is the
+   row in the playtest log marked fixed.
+6. **Erik sees:** rulings, anything that changes what the game is, and anything blocked. Not the rest.
+
+**Talking to CCode directly (measured 2026-12-12):** sessions on Erik's computer can list and message each other.
+A cloud chat (where Aevi usually runs) could not see a CCode session on his desktop, with Remote Control on. So
+between Aevi-in-the-cloud and CCode the channel is still this folder. If Aevi is running on his computer, she can
+message him.
+
+**Permission boundary:** an action refused in one session is never handed to the other to do. It goes back to Erik.
+
+**Verification:** the playtest log has a row per screen; each fix names its commit; each fix has a review recorded
+and a live check recorded, or says plainly which of the two is still owed.

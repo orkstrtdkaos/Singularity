@@ -209,7 +209,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.28.4";
+const APP_VERSION = "2.28.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4842,10 +4842,10 @@ async function renderDiscoverCharacters(entry) {
   const ids = files.filter(f => f.endsWith(".json")).map(f => f.replace(/\.json$/, ""));
   if (!ids.length) {
     // ⛑ A player with no characters is usually a NEW player, and this screen gave them a sentence and two "back"
-    // buttons. When it is their own page, the next step is offered here.
-    const mine = profile && entry.playerKey === profile.playerKey;
-    body.innerHTML = `<div class='insight'>No characters saved for this player yet.</div>${mine ? `<div style="margin-top:10px"><button class="btn" id="dc-new">New Character</button></div>` : ""}`;
-    if (mine) document.getElementById("dc-new").onclick = () => renderCreate();
+    // buttons. The next step is offered here.
+    // (This screen has already switched to that player — `choosePlayer` + `loadIdentity` above — so the button is theirs.)
+    body.innerHTML = `<div class='insight'>No characters saved for this player yet.</div><div style="margin-top:10px"><button class="btn" id="dc-new">New Character</button></div>`;
+    document.getElementById("dc-new").onclick = () => renderCreate();
     return;
   }
   const chars = [];
@@ -9997,8 +9997,10 @@ function renderCreate() {
       try {
         // SNG-220 §2a: the player's typed words go IN as the seed; §2b: the weave ENRICHES them, never replaces.
         const draft = await generateBio({ name: state.name, origin: state.origin, background: state.background, attributes: state.attrs, bio: read() });
+        if (finished) return;   // ⛑ Begin was pressed while the weave was still out: the form is gone, and a late draft must not redraw it over the first scene
         renderBioStep({ ...read(), ...Object.fromEntries(Object.entries(draft).filter(([, v]) => v)) }, before);
       } catch (err) {
+        if (finished) return;
         status.textContent = "The weave slipped (" + err.message.slice(0, 60) + ") — write it by hand or try again.";
       }
     };
@@ -10015,6 +10017,11 @@ function renderCreate() {
   function finish(bio = null) {
     if (finished) return;
     finished = true;
+    // ⛑ AND A BIRTH THAT THROWS MAY BE TRIED AGAIN. Without this the guard above turns any error in here into a Begin
+    // button that does nothing, with no way forward but leaving the screen.
+    try { finishOnce(bio); } catch (err) { finished = false; throw err; }
+  }
+  function finishOnce(bio = null) {
     const rules = CONTENT.rules;
     character = {
       schemaVersion: 1,

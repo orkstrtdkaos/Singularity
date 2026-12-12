@@ -60,6 +60,29 @@ The console said `model=claude-sonnet-4-6` throughout, because that line printed
 - It asks each model for the least thinking it allows, gives a changed model more room, and tries once more if the
   answer is still cut off.
 
+### Reviewed (12-12, a fresh read-only reviewer in CCode's role) and corrected in v2.28.5
+
+It found six things I had wrong and four it suspected. Fixed:
+
+- The helper's extra room for a model that can't stop thinking only applied once the Worker was warm. It now knows
+  those models before the first call.
+- A failed second try counted the first call's use twice. Counted once now.
+- The release note said the second try covers "every place the game asks for a structured answer". It doesn't (three
+  calls and the ask channel go another way). The sentence is gone.
+- "Only on your own page" for the New Character button was always true; the screen has already switched to that
+  player. The dead condition is removed.
+- A weave still out when Begin is pressed could redraw the form over the first scene. It is dropped now.
+- If making the character throws, Begin works again instead of going dead.
+- A second ask is skipped when there is no more room to give (it was the same ask, paid twice).
+- The other apps keep each model's own effort; only Singularity asks a thinking model for low effort.
+
+Left as it is, and why: retries can still stack (the helper once, then the game once, then the prose fallback) when a
+reply stays cut off. Each layer is needed for someone: the helper for family play, the game for a player on their own
+key. Worst case is bounded and now logged.
+
+Answered: row 3. The roster sends a player with no characters to the shared-world page on purpose, to find saves from
+another device (`app.js`, the roster's auto-discovery). So it isn't a stray redraw; the page just had no way forward.
+
 ### Not yet checked
 
 - Neither fix has run against the live models. The helper was tested against a stand-in that follows the documented rules.
@@ -80,7 +103,7 @@ The console said `model=claude-sonnet-4-6` throughout, because that line printed
 | P1 | 12-12 | **The describe door and the record disagree.** The reasoning picked Abstract for Vell's second people; the build got Light. | Needs the describe prompt and the id mapping read together, and a rule for what happens when a pick isn't a legal neighbour. |
 | P2 | 12-12 | **Describing yourself should carry forward.** Attributes, and the six story fields, start blank after a five-sentence description. | The describe call would need to return them, and each later screen would need to accept a draft. |
 | P3 | 12-12 | **The wait for the first scene.** About 90 s from Begin, 30 s for the circle, 25 s for a weave. Part was the model fault above; I'll re-time after the fix. | If it is still long: a streamed first scene, or the opening written while the closing film plays. |
-| P4 | 12-12 | **A new player lands on a "shared world" page** with no characters instead of the roster. | I couldn't find the redraw by reading; it needs to be caught live. |
+| P4 | 12-12 | ~~A new player lands on a "shared world" page.~~ **Answered 12-12:** by design (it looks for saves from another device); the page now offers New Character. | Open question for Erik: should a brand-new player skip that page entirely? |
 | P5 | 12-12 | **"While you were away…" on a newborn character.** | Whether a new character should hear the world's news at all, and in what words, is a design choice. |
 | P6 | 12-12 | **Chances of 18–32% on every starting craft.** | A balance question; I need to play before I have a view. |
 | P7 | 12-12 | **Two players named "Drizzy".** | Needs Erik to say which is real before anything is merged. |
@@ -88,7 +111,9 @@ The console said `model=claude-sonnet-4-6` throughout, because that line printed
 | P9 | 12-12 | **The suite needs more memory than a small machine has.** `how_it_works` aborts. | Splitting a 12,000-line suite is its own job. |
 | P10 | 12-12 | **Erik: "consider running the impeccable skills on the ui at some point."** | A whole-interface design pass. I don't have a skill by that name in this session; to ask him where it lives. |
 | P11 | 12-12 | **A stray empty file named `0` at the repo root.** | Harmless; I'd like his word before deleting anything. |
-| P12 | 12-12 | **The models page can move a task to a model the game wasn't written for, with no warning.** | It should say when a choice changes how much room or thinking a task gets, and offer "test this task now". |
+| P12 | 12-12 | **The models page can move a task to a model the game wasn't written for, with no warning.** | It should say when a choice changes how much room or thinking a task gets, offer "test this task now", and let Erik set how hard each task thinks (today the helper decides: low, for Singularity). |
+| P13 | 12-12 | **Three calls and the ask channel don't get the cut-off second try** (nemesis choice, codex summary, codex judgement, asking the GM). | They call the model directly; moving them is CCode's ground. |
+| P14 | 12-12 | **`docs/SKILLS.md` and `docs/APPARATUS.md` are stale** (the second says v2.22.15), and were before today. | A regeneration pass, CCode's tooling. |
 
 ## Not yet touched (so I know what I haven't seen)
 

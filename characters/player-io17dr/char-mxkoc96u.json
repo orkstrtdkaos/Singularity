@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 2,
-  "xp": 166,
+  "xp": 169,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -60,7 +60,7 @@
   "maxHealth": 43,
   "health": 43,
   "maxEnergy": 121,
-  "energy": 58,
+  "energy": 50,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -146,7 +146,219 @@
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_scour",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "harmonic_heights_terrace",
+    "turns": [
+      {
+        "player": "Ask Pell to take you to a stay-line and show you where to put your hand on it",
+        "summary": "Pell led Halvard to the foot of the mast and showed him where to lay a hand on a stay-line. The hum was thickest on the line toward the Orrins' door, but whether the weight runs up or down can only be settled at the service hatch.",
+        "narration": "Pell doesn't answer in words. He takes his hat off the peg, finds the doorframe with his shoulder, and leads you out the back and up the retaining-wall path, one hand trailing the stones. Ilse falls in behind you. Marrow drops from the sill to the wall-top and walks the coping ahead of you, unhurried.\n\nAt the foot of the mast the stay-lines run down in iron-grey strands to ring-bolts set in the terrace rock. Pell stops a pace short of the nearest, reaches out without searching, and lays your palm flat on the cable. 'Not the bolt. A hand's width above it, where the wire turns. Press and wait.' The cable is cold and faintly gritty, and under your palm it hums, a long low note you feel more in the wrist than hear. Pell tilts his head and says that is not the mast's note. The mast's note is higher and rides on top of this one.\n\nYou can't make it say more. You get a direction, not a fault: the hum is thicker on the line that runs toward the Orrin' door, and it thins as the cable climbs toward the listing head. Pell grunts, unsurprised, and says he can't tell from the bolt whether that is the weight going up or coming down. The hatch is where the lines meet, he says, and a rigger who wants the truth puts his hand there, not here. Marrow has stopped on the coping above the hatch and is watching it, not you."
+      }
+    ],
+    "lastTurn": {
+      "narration": "Pell doesn't answer in words. He takes his hat off the peg, finds the doorframe with his shoulder, and leads you out the back and up the retaining-wall path, one hand trailing the stones. Ilse falls in behind you. Marrow drops from the sill to the wall-top and walks the coping ahead of you, unhurried.\n\nAt the foot of the mast the stay-lines run down in iron-grey strands to ring-bolts set in the terrace rock. Pell stops a pace short of the nearest, reaches out without searching, and lays your palm flat on the cable. 'Not the bolt. A hand's width above it, where the wire turns. Press and wait.' The cable is cold and faintly gritty, and under your palm it hums, a long low note you feel more in the wrist than hear. Pell tilts his head and says that is not the mast's note. The mast's note is higher and rides on top of this one.\n\nYou can't make it say more. You get a direction, not a fault: the hum is thicker on the line that runs toward the Orrin' door, and it thins as the cable climbs toward the listing head. Pell grunts, unsurprised, and says he can't tell from the bolt whether that is the weight going up or coming down. The hatch is where the lines meet, he says, and a rigger who wants the truth puts his hand there, not here. Marrow has stopped on the coping above the hatch and is watching it, not you.",
+      "sceneSummary": "Pell led Halvard to the foot of the mast and showed him where to lay a hand on a stay-line. The hum was thickest on the line toward the Orrins' door, but whether the weight runs up or down can only be settled at the service hatch.",
+      "choices": [
+        {
+          "label": "Climb to the service hatch with Pell's directions and put your hand to the barred fitting",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "destruction_creation": -0.3
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "study"
+          ],
+          "abilityId": "given_way",
+          "energyCost": 4,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Pell what he would do if the eyes were his again, and what he fears the hatch will show",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "comfort"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Send Ilse to ask the terrace for two steady hands and a long line before anyone goes near the hatch",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "chaos_order": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "lead",
+            "plan"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Lay your hand on the line again and use Fault-Sense to follow the hum up toward the head",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": "fault_sense",
+          "energyCost": 3,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "energy": -3
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-stay-on-the-mast",
+          "note": "Pell showed Halvard where to read the stay-line by hand. The hum runs thickest on the line toward the Orrins' door, but its direction can only be settled at the service hatch."
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors at the foot of the relay mast at the top of the lower terrace steps, midday. The mast lists a few degrees overhead. Stay-lines run down to ring-bolts in the terrace rock, and the service hatch stands open above.",
+        "npcsPresent": [
+          {
+            "name": "Pell Anders",
+            "state": "Standing a pace from the nearest stay-line, head tilted, listening to the hum through his hands and feet"
+          },
+          {
+            "name": "Ilse Corvane Hathe",
+            "state": "Standing a little behind, watching the mast head"
+          },
+          {
+            "name": "Marrow",
+            "state": "Perched on the coping above the hatch, watching it"
+          }
+        ],
+        "objects": [
+          "stay-line with a faint low hum",
+          "ring-bolts in the terrace rock",
+          "relay mast, listing",
+          "barred service hatch, fallen open"
+        ],
+        "threads": [
+          "The weight's direction, up or down, can only be settled at the service hatch",
+          "Edda Orrin can bear the larger share only for days",
+          "The terrace's hands are still unasked"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "pell-anders",
+          "note": "Led Halvard to the mast and showed him where to put a hand on the stay-line. Read the hum by ear and said the hatch is where the lines meet.",
+          "learned": [
+            "Can find the right spot on a stay-line by touch alone, a hand's width above the bolt where the wire turns",
+            "Hears the mast's note riding above the line's lower hum"
+          ],
+          "skillsObserved": [
+            "reads stay-line load by feel"
+          ],
+          "relationshipDelta": 1
+        },
+        {
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "note": "Followed the two of them up to the mast and watched.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "note": "Moved to the coping above the service hatch and watched it, not Halvard.",
+          "relationshipDelta": 0
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The stay-line running toward the Orrins' door hums thickest at its foot and thins climbing toward the mast head; whether the weight runs up or down can only be read at the service hatch.",
+          "subjectId": "the-stay-on-the-mast"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-old-stay",
+          "label": "The Old Stay",
+          "kind": "event",
+          "fact": "Pell taught Halvard to read a stay-line by hand: a hand's width above the bolt, where the wire turns. The hum is thickest on the line toward the Orrins' door and thins toward the mast head.",
+          "links": [
+            "pell-anders",
+            "the-stay-on-the-mast"
+          ]
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "a short walk up the retaining wall and a careful reading at the foot of the mast"
+      },
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Outdoors at the foot of the relay mast at the top of the lower terrace steps, midday. The mast lists a few degrees overhead. Stay-lines run down to ring-bolts in the terrace rock, and the service hatch stands open above.",
+      "npcsPresent": [
+        {
+          "name": "Pell Anders",
+          "state": "Standing a pace from the nearest stay-line, head tilted, listening to the hum through his hands and feet"
+        },
+        {
+          "name": "Ilse Corvane Hathe",
+          "state": "Standing a little behind, watching the mast head"
+        },
+        {
+          "name": "Marrow",
+          "state": "Perched on the coping above the hatch, watching it"
+        }
+      ],
+      "objects": [
+        "stay-line with a faint low hum",
+        "ring-bolts in the terrace rock",
+        "relay mast, listing",
+        "barred service hatch, fallen open"
+      ],
+      "threads": [
+        "The weight's direction, up or down, can only be settled at the service hatch",
+        "Edda Orrin can bear the larger share only for days",
+        "The terrace's hands are still unasked"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "pell-anders-house",
+      "name": "Pell Anders' House",
+      "day": 1
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
@@ -168,14 +380,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Tobiah Orrin says the mast sounded twice in the night with nobody at the rope, and Ilse confirms the rope is undisturbed with dust on the knot.",
         "Halvard read Edda Orrin: the same seamless weight holds her, slightly cooler than over the boy, and the reading will not follow past her.",
         "Halvard traced the held weight through Edda Orrin and found it anchors the whole household to the broken mast, with Edda bearing slightly more of the load.",
         "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most.",
         "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon.",
         "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided.",
         "Ilse brought Halvard to Pell Anders, the old rigger with failing eyes who set the mast's original stay-lines, at his house against the terrace wall.",
-        "Fault-Sense on the stay-lines found only the household's held weight, not the rigging's fault. Pell Anders says to put a hand on a line and offers what his hands remember of load."
+        "Fault-Sense on the stay-lines found only the household's held weight, not the rigging's fault. Pell Anders says to put a hand on a line and offers what his hands remember of load.",
+        "Pell showed Halvard where to read the stay-line by hand. The hum runs thickest on the line toward the Orrins' door, but its direction can only be settled at the service hatch."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -193,7 +405,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Raised its wings at the sudden break and settled them again, unbothered.",
         "[d1] Circled the listing mast once and settled again on the wall, unbothered.",
         "[d1] Followed low over the paving and settled on the lane wall near the Orrins' door, watching the dim room.",
         "[d1] Walked the Orrins' floor, stopped at each sleeper's head and judged them slow, not ending; held Halvard's eye from the second pallet.",
@@ -202,7 +413,8 @@
         "[d1] Stayed on the second pallet's frame while Halvard read Edda.",
         "[d1] Turned its head toward the wall the line runs through and held that angle.",
         "[d1] Held its angle toward the wall the line runs through while Halvard spoke.",
-        "[d1] Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother."
+        "[d1] Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother.",
+        "[d1] Moved to the coping above the service hatch and watched it, not Halvard."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -223,10 +435,10 @@
       },
       "domainsSource": "role",
       "lastSeen": {
-        "locationId": "the_scour",
+        "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 18
+      "met": 19
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -240,7 +452,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] Eased when Marrow judged the sleepers not ending; stayed on the lane behind Halvard.",
         "[d1] Stayed on the lane while Halvard crossed the sill, watching him read the room.",
         "[d1] Confirmed by look and silence that the rope is undisturbed.",
         "[d1] Stayed on the lane and did not ask what Halvard found.",
@@ -249,7 +460,8 @@
         "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer.",
         "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
         "[d1] Led Halvard to Pell Anders by the retaining-wall path, away from the terrace crowd, and kept the door closed behind them.",
-        "[d1] Stood very still by the door while Halvard's reading failed."
+        "[d1] Stood very still by the door while Halvard's reading failed.",
+        "[d1] Followed the two of them up to the mast and watched."
       ],
       "knownFacts": [
         "She counts the witnesses herself and keeps her eyes off Halvard until it is time.",
@@ -276,7 +488,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 15
+      "met": 16
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -317,23 +529,27 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d1] Named by Ilse as the one who rigged the original stay-lines; not yet seen.",
         "[d1] Met Halvard at his door; heard the hatch drop from his house the day before; asked Halvard to say plainly what is wanted.",
-        "[d1] Halvard offered to read the lines while Pell talked him through them; the reading failed and Pell heard the hesitation."
+        "[d1] Halvard offered to read the lines while Pell talked him through them; the reading failed and Pell heard the hesitation.",
+        "[d1] Led Halvard to the mast and showed him where to put a hand on the stay-line. Read the hum by ear and said the hatch is where the lines meet."
       ],
       "knownFacts": [
         "Lives in the last house of the short row against the terrace wall, directly behind the relay mast",
         "Heard the service hatch drop from his house",
         "Labels his rope coils by knot, not by word",
         "Knows the lines carry the mast, not what is hurting the household",
-        "Can still tell what a stay should feel like under load, but cannot climb or see a fray"
+        "Can still tell what a stay should feel like under load, but cannot climb or see a fray",
+        "Can find the right spot on a stay-line by touch alone, a hand's width above the bolt where the wire turns",
+        "Hears the mast's note riding above the line's lower hum"
       ],
       "skillsObserved": [
         "rope and stay-line rigging",
         "tracks people and sound by ear",
-        "names rope coils and stays by touch"
+        "names rope coils and stays by touch",
+        "reads stay-line load by feel"
       ],
       "status": "active",
       "sex": "male",
@@ -348,7 +564,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 3
+      "met": 4
     }
   },
   "placeMemory": {
@@ -1520,7 +1736,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 14,
+    "turnsSinceOffer": 15,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -2251,7 +2467,8 @@
           "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
           "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
           "[d1] Halvard ruled that the mast must be dealt with today, with himself at the hatch; the terrace will give hands but mast-work expertise rests with old Pell Anders.",
-          "[d1] Fault-Sense on the mast's stay-lines finds only the household's held weight and not the rigging's fault; the strain runs through the household, not the lines. Pell Anders says the lines carry the mast, and that to learn what is in them you must put a hand on one."
+          "[d1] Fault-Sense on the mast's stay-lines finds only the household's held weight and not the rigging's fault; the strain runs through the household, not the lines. Pell Anders says the lines carry the mast, and that to learn what is in them you must put a hand on one.",
+          "[d1] Pell taught Halvard to read a stay-line by hand: a hand's width above the bolt, where the wire turns. The hum is thickest on the line toward the Orrins' door and thins toward the mast head."
         ],
         "links": [
           "marrow",
@@ -2853,14 +3070,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.017872876083047,
-    "social": 19.21676583287139,
-    "cautious": 8.135209384261039,
-    "strategic": 6.518649670141802,
-    "ruthless": 1.6346456855639233,
-    "generous": 2.4649529666830885,
-    "risky": 0.7379983458266509,
-    "leadership": 0.7569213803350267
+    "cerebral": 22.46742605418097,
+    "social": 18.736346687049604,
+    "cautious": 8.931829149654511,
+    "strategic": 6.355683428388257,
+    "ruthless": 1.5937795434248252,
+    "generous": 2.4033291425160113,
+    "risky": 0.7195483871809846,
+    "leadership": 0.7379983458266509
   },
   "aptitudes": [
     "silver_tongue",
@@ -2868,7 +3085,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 20,
+  "actionCount": 21,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3085,8 +3302,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797101953211,
-  "rev": 42,
+  "updatedAt": 1797102030538,
+  "rev": 43,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3117,7 +3334,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 1
+    "the_echo_vale": 2
   },
   "localLayouts": {
     "the_scour": {
@@ -3197,10 +3414,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T18:59:13.204Z",
+      "lastAt": "2026-12-12T19:00:30.534Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 21
+      "beats": 22
     }
   ],
   "filmsUnlocked": {
@@ -3281,33 +3498,39 @@
       "text": "Pell Anders, an old rigger with failing eyes, set the relay mast's original stay-lines and is the one terrace person Ilse names who knows mast-work. (day 1)",
       "day": 1,
       "subjectId": "pell-anders"
+    },
+    {
+      "id": "the-stay-on-the-mast",
+      "text": "The stay-line running toward the Orrins' door hums thickest at its foot and thins climbing toward the mast head; whether the weight runs up or down can only be read at the service hatch.",
+      "day": 1,
+      "subjectId": "the-stay-on-the-mast"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 19,
-    "choices": 19,
-    "characterDeltas": 16,
-    "scene": 19,
-    "npcUpdates": 19,
-    "timeOps": 18,
-    "sceneEnded": 18,
+    "sceneSummary": 20,
+    "choices": 20,
+    "characterDeltas": 17,
+    "scene": 20,
+    "npcUpdates": 20,
+    "timeOps": 19,
+    "sceneEnded": 19,
     "deeds": 3,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
-    "factUpdates": 9,
+    "factUpdates": 10,
     "placeUpdates": 13,
-    "codexUpdates": 14,
-    "questUpdates": 14,
+    "codexUpdates": 15,
+    "questUpdates": 15,
     "moveTo": 2,
     "offer": 1,
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 19,
+  "_opTurns": 20,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3336,10 +3559,10 @@
     "destruction_creation"
   ],
   "skillUses": {
-    "study": 8,
+    "study": 9,
     "investigate": 6,
     "analyze": 5,
-    "careful": 10,
+    "careful": 11,
     "discipline": 4,
     "plan": 4,
     "negotiate": 1,

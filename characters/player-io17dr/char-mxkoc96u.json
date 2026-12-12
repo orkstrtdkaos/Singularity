@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 3,
-  "xp": 257,
+  "xp": 272,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -46,7 +46,7 @@
     }
   ],
   "alignment": {
-    "destruction_creation": -0.8876228125000003,
+    "destruction_creation": -0.8582416718750002,
     "concrete_abstract": 0.24905550566406248,
     "death_life": -0.055816558046875006,
     "chaos_order": 0.13670404875,
@@ -60,7 +60,7 @@
   "maxHealth": 48,
   "health": 44,
   "maxEnergy": 126,
-  "energy": 87,
+  "energy": 82,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -167,6 +167,21 @@
       "_bonusApplied": 0.15,
       "day": 1,
       "worldDay": 165
+    },
+    {
+      "at": "2026-12-12T20:18:12.491Z",
+      "locationId": "harmonic_heights_terrace",
+      "communityId": "harmonic.lower-terrace",
+      "description": "Broke his own flawed seal-stamp in front of a Verist and a cantor, and had the ending recorded",
+      "tags": [
+        "accountability",
+        "unmaking"
+      ],
+      "weight": 2,
+      "spread": [],
+      "_bonusApplied": 0.15,
+      "day": 1,
+      "worldDay": 165
     }
   ],
   "relationships": {},
@@ -219,147 +234,142 @@
         "player": "Sit across from Orsolo and ask him straight what that gap means for the seal",
         "summary": "Halvard asked Orsolo to say plainly what the seal's gap meant; Orsolo read it as a flaw in the stamp, not the writ, so the household was never bound but the weight reached them through it, and asked whether the stamp would be pressed again.",
         "narration": "You pull out the bench across from Orsolo and sit. The wood complains, and for a moment the only other sound is the mast's hum coming faint through the stone. \"Tell me what the gap means,\" you say. \"The seal, and the household. Plainly.\"\n\nOrsolo does not answer at once. He turns the ledger a quarter-turn so the lamp-slip of window light falls across your entry, and lays one dry fingertip beside the line he has been reading. \"Two things are written here,\" he says. \"The mast, and the hatch. A seal binds what its words name. These words name no household.\" He lifts the finger. \"So the seal never held the Orrins. It held the mast. But your flaw was in the arm of the stamp, and a flaw in the stamp is not a flaw in the words. The words were narrow. The press was not. What the press let through, it let through unwritten, and an unwritten weight goes where it finds a way, which is down the sound-line and into the nearest warm sleepers.\"\n\nBy the door, Ilse draws a breath and lets it out without speaking. On the sill, Marrow tips its head at the page.\n\n\"Which means this,\" Orsolo goes on, and now he looks at you, not the ledger. \"You cannot answer for what you wrote, because what you wrote was clean. You answer for the stamp, and the stamp is yours. I will not call that blameless and I will not call it a crime. It is a fault in a tool you chose to press with. If you want the plain word, that is it.\" He sits back. \"The weight is down now, so the question is no longer what the seal held. It is whether you will let the stamp be used again.\""
+      },
+      {
+        "player": "Tell him you will break the stamp, here, in front of him and Ilse",
+        "summary": "Halvard broke the flawed stamp's left arm in front of Orsolo and Ilse; Orsolo agreed to record it and asked how the ending should be written.",
+        "narration": "You lift the stamp off the table by its handle and turn the left arm toward the window. The thin place is plain in the evening light, a pale seam where the pour ran short. You say it aloud: the stamp is flawed, you chose to press with it, and it will not be pressed again. Then you set the arm across the table's scarred edge and bring the heel of your hand down on the handle.\n\nIt does not shatter. The bronze gives at the seam with a flat crack, and the left arm drops onto the table, rocking on its edge before it stills. Ilse's breath goes out at the door. Marrow shifts on the sill and says nothing. Orsolo watches the piece stop moving, then looks at your hand, which is shaking a little under the kerchief, and he does not look away from it.\n\n\"That ends the stamp,\" he says. \"It does not end what the stamp already did.\" He draws the ledger back toward himself and lays his stylus beside the entry. \"The mast is still your stay's mast, and the Orrins still woke because of what you spoke on it. Broken, the stamp cannot do the same harm again, and I will write that today, with the day and your name beside it, so the next reader finds the flaw named and the press ended.\" He pauses. \"Do you want it written as a breaking, or as a retirement?\""
       }
     ],
     "lastTurn": {
-      "narration": "You pull out the bench across from Orsolo and sit. The wood complains, and for a moment the only other sound is the mast's hum coming faint through the stone. \"Tell me what the gap means,\" you say. \"The seal, and the household. Plainly.\"\n\nOrsolo does not answer at once. He turns the ledger a quarter-turn so the lamp-slip of window light falls across your entry, and lays one dry fingertip beside the line he has been reading. \"Two things are written here,\" he says. \"The mast, and the hatch. A seal binds what its words name. These words name no household.\" He lifts the finger. \"So the seal never held the Orrins. It held the mast. But your flaw was in the arm of the stamp, and a flaw in the stamp is not a flaw in the words. The words were narrow. The press was not. What the press let through, it let through unwritten, and an unwritten weight goes where it finds a way, which is down the sound-line and into the nearest warm sleepers.\"\n\nBy the door, Ilse draws a breath and lets it out without speaking. On the sill, Marrow tips its head at the page.\n\n\"Which means this,\" Orsolo goes on, and now he looks at you, not the ledger. \"You cannot answer for what you wrote, because what you wrote was clean. You answer for the stamp, and the stamp is yours. I will not call that blameless and I will not call it a crime. It is a fault in a tool you chose to press with. If you want the plain word, that is it.\" He sits back. \"The weight is down now, so the question is no longer what the seal held. It is whether you will let the stamp be used again.\"",
-      "sceneSummary": "Halvard asked Orsolo to say plainly what the seal's gap meant; Orsolo read it as a flaw in the stamp, not the writ, so the household was never bound but the weight reached them through it, and asked whether the stamp would be pressed again.",
+      "narration": "You lift the stamp off the table by its handle and turn the left arm toward the window. The thin place is plain in the evening light, a pale seam where the pour ran short. You say it aloud: the stamp is flawed, you chose to press with it, and it will not be pressed again. Then you set the arm across the table's scarred edge and bring the heel of your hand down on the handle.\n\nIt does not shatter. The bronze gives at the seam with a flat crack, and the left arm drops onto the table, rocking on its edge before it stills. Ilse's breath goes out at the door. Marrow shifts on the sill and says nothing. Orsolo watches the piece stop moving, then looks at your hand, which is shaking a little under the kerchief, and he does not look away from it.\n\n\"That ends the stamp,\" he says. \"It does not end what the stamp already did.\" He draws the ledger back toward himself and lays his stylus beside the entry. \"The mast is still your stay's mast, and the Orrins still woke because of what you spoke on it. Broken, the stamp cannot do the same harm again, and I will write that today, with the day and your name beside it, so the next reader finds the flaw named and the press ended.\" He pauses. \"Do you want it written as a breaking, or as a retirement?\"",
+      "sceneSummary": "Halvard broke the flawed stamp's left arm in front of Orsolo and Ilse; Orsolo agreed to record it and asked how the ending should be written.",
       "choices": [
         {
-          "label": "Ask what he would have you do with the stamp",
+          "label": "Tell him to write it as a breaking, with the flaw named",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask whether the seal itself can be unwritten, or only the stamp",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "chaos_order": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Gather the broken arm and take it down to the Orrins",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "comfort"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Orsolo what else in the ledger carries your seal",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
           "abilityId": null,
-          "spend": "conserve",
-          "trivial": true
-        },
-        {
-          "label": "Tell him you will break the stamp, here, in front of him and Ilse",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "destruction_creation": -0.3
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "devote",
-            "risky"
-          ],
-          "abilityId": null,
           "spend": "standard",
-          "trivial": false
-        },
-        {
-          "label": "Ask Ilse if the terrace has a record of any other seal pressed with this stamp",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "easy",
-          "intentTags": [
-            "scout",
-            "plan"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true
-        },
-        {
-          "label": "Go back down to the Orrins' step and tell them what the reading found",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "intentTags": [
-            "comfort",
-            "travel"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
-      "deeds": [],
-      "characterDeltas": {},
+      "deeds": [
+        {
+          "description": "Broke his own flawed seal-stamp in front of a Verist and a cantor, and had the ending recorded",
+          "tags": [
+            "accountability",
+            "unmaking"
+          ],
+          "weight": 2,
+          "communityId": "harmonic.lower-terrace"
+        }
+      ],
+      "characterDeltas": {
+        "xp": 10
+      },
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-stay-at-ness-siding",
-          "note": "Orsolo read the ledger plainly: the seal's words never named the household, and the stamp's flaw let the weight through unwritten; he asked whether Halvard will press that stamp again."
+          "note": "Halvard broke the flawed stamp's left arm before Orsolo and Ilse; Orsolo will record the ending in the ledger."
         }
       ],
-      "stageOps": [],
-      "scene": {
-        "setting": "Indoors in the lower reading room at the foot of the Heights, a narrow stone room with one high window and a long scarred table, evening light thinning through the window, the mast's hum faint through the stone.",
-        "npcsPresent": [
-          {
-            "name": "Orsolo Venn Harrow",
-            "state": "seated at the far end of the table across from you, ledger angled to the window, having given his reading and waiting on your answer"
-          },
-          {
-            "name": "Ilse Corvane Hathe",
-            "state": "standing by the door, silent, listening"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on the sill of the high window, watching the page"
-          }
-        ],
-        "objects": [
-          "the chantry ledger open to your stay's entry",
-          "a slip with the page number in Ilse's hand",
-          "the long scarred table",
-          "your torn forearm bound in Ilse's kerchief",
-          "Orsolo's bone stylus",
-          "your seal-press, the stamp with the flawed left arm"
-        ],
-        "threads": [
-          "Orsolo has asked whether you will press the stamp again",
-          "the leaning mast is being braced by the terrace outside",
-          "the Orrin household is waking and has not yet been told what the reading found",
-          "what to do with your seal now that the fault is named"
-        ]
-      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "orsolo-verist",
           "here": true,
-          "note": "Gave his reading across the table: the words were clean, the stamp was flawed, and Halvard answers for the tool he chose; asked whether he will press it again.",
+          "note": "Watched Halvard break the stamp; agreed to write the ending into the ledger and asked whether it should read as a breaking or a retirement.",
           "learned": [
-            "Reads the stamp's flaw as separate from the writ's narrowness"
+            "The stamp's left arm is broken and the press cannot be used again."
           ],
-          "skillsObserved": [
-            "reading seals and ledgers without softening"
-          ]
+          "relationshipDelta": 1
         },
         {
           "op": "update",
           "npcId": "cantor-ilse-hathe",
           "here": true,
-          "note": "Stood silent by the door through Orsolo's reading."
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Watched the page from the sill."
+          "note": "Witnessed the stamp broken from her place by the door.",
+          "relationshipDelta": 1
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Orsolo ruled that the writ was clean and the fault lay in the stamp's left arm: the household was never bound, but the weight reached them through the flawed press, and Halvard answers for the stamp he chose to press with.",
-          "by": "Orsolo Venn Harrow",
+          "text": "Halvard broke the left arm of his flawed seal-stamp in front of Orsolo and Ilse; the press cannot be used again, and Orsolo will record the ending in the chantry ledger.",
+          "by": "Halvard Ness",
+          "to": "the flawed seal-stamp",
           "at": "lower reading room"
         }
       ],
@@ -368,14 +378,46 @@
           "topic": "the-old-stay",
           "label": "The Old Stay",
           "kind": "event",
-          "entityId": "the-old-stay",
-          "fact": "Orsolo's reading: the seal's words named only the mast and hatch and were clean; the fault lay in the stamp's flawed left arm, which let the weight through unwritten to the Orrin household. Halvard answers for the stamp, not the writ.",
+          "fact": "Halvard broke the flawed stamp's left arm before witnesses; the ledger will record the press as ended.",
           "links": [
             "orsolo-verist",
-            "halvard-ness"
+            "cantor-ilse-hathe"
           ]
         }
       ],
+      "scene": {
+        "setting": "Indoors in the lower reading room at the foot of the Heights, a narrow stone room with one high window and a long scarred table, evening light thinning through the window, the mast's hum faint through the stone.",
+        "npcsPresent": [
+          {
+            "name": "Orsolo Venn Harrow",
+            "state": "seated across the table, stylus beside the ledger entry, waiting for an answer about how to write the ending"
+          },
+          {
+            "name": "Ilse Corvane Hathe",
+            "state": "standing by the door, silent"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on the high window's sill, watching the table"
+          }
+        ],
+        "objects": [
+          "the chantry ledger open to the stay's entry",
+          "the long scarred table",
+          "your torn forearm bound in Ilse's kerchief",
+          "Orsolo's bone stylus",
+          "your seal-press, the stamp's left arm broken off and lying on the table"
+        ],
+        "threads": [
+          "Orsolo has asked whether the ending is to be written as a breaking or a retirement",
+          "the leaning mast is being braced outside",
+          "the Orrin household is waking and has not yet been told what the reading found"
+        ]
+      },
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short, heavy moment in the reading room"
+      },
       "sceneEnded": false
     },
     "sceneState": {
@@ -383,33 +425,31 @@
       "npcsPresent": [
         {
           "name": "Orsolo Venn Harrow",
-          "state": "seated at the far end of the table across from you, ledger angled to the window, having given his reading and waiting on"
+          "state": "seated across the table, stylus beside the ledger entry, waiting for an answer about how to write the ending"
         },
         {
           "name": "Ilse Corvane Hathe",
-          "state": "standing by the door, silent, listening"
+          "state": "standing by the door, silent"
         },
         {
           "name": "Marrow",
-          "state": "perched on the sill of the high window, watching the page"
+          "state": "perched on the high window's sill, watching the table"
         }
       ],
       "objects": [
-        "the chantry ledger open to your stay's entry",
-        "a slip with the page number in Ilse's hand",
+        "the chantry ledger open to the stay's entry",
         "the long scarred table",
         "your torn forearm bound in Ilse's kerchief",
         "Orsolo's bone stylus",
-        "your seal-press, the stamp with the flawed left arm"
+        "your seal-press, the stamp's left arm broken off and lying on the table"
       ],
       "threads": [
-        "Orsolo has asked whether you will press the stamp again",
-        "the leaning mast is being braced by the terrace outside",
-        "the Orrin household is waking and has not yet been told what the reading found",
-        "what to do with your seal now that the fault is named"
+        "Orsolo has asked whether the ending is to be written as a breaking or a retirement",
+        "the leaning mast is being braced outside",
+        "the Orrin household is waking and has not yet been told what the reading found"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "lower-reading-room",
       "name": "Lower Reading Room",
@@ -421,7 +461,7 @@
     "day": 1,
     "hour": 19,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -864,14 +904,14 @@
       "stageIndex": 0,
       "completedStages": [],
       "progress": [
-        "Halvard knocked at the Orrins' door, owned the stay and its ending aloud, and Tobiah opened to him; Edda and the boy are waking.",
         "Edda Orrin woke enough to give her name; the boy is stirring beside her.",
         "The stay is ended and the household is waking; the terrace now waits on what is done about the mast.",
         "Tobiah Orrin, speaking for his household with Edda's nod, asks that the mast be shored first and its fate decided after.",
         "The terrace has turned toward bracing the mast under Ilse's call, as Tobiah asked.",
         "Halvard asked Ilse for the chantry's written record of his seal and a Verist reader to say what it held; the record and a reader named Orsolo exist.",
         "Orsolo read the ledger entry: the seal named the mast and hatch only, and the flaw in the stamp's left arm let the Orrin household's weight through unwritten.",
-        "Orsolo read the ledger plainly: the seal's words never named the household, and the stamp's flaw let the weight through unwritten; he asked whether Halvard will press that stamp again."
+        "Orsolo read the ledger plainly: the seal's words never named the household, and the stamp's flaw let the weight through unwritten; he asked whether Halvard will press that stamp again.",
+        "Halvard broke the flawed stamp's left arm before Orsolo and Ilse; Orsolo will record the ending in the ledger."
       ],
       "aliases": [
         "The Stay on the Mast"
@@ -958,9 +998,8 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "relationship": 6,
+      "relationship": 7,
       "history": [
-        "[d1] Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm.",
         "[d1] Stood behind Halvard in the lane while he knocked and named himself.",
         "[d1] Followed Halvard in and kept to the door, watching the room.",
         "[d1] Told Halvard the terrace is waiting for his word on the mast.",
@@ -969,7 +1008,8 @@
         "[d1] Confirmed the chantry ledger holds the stay's entry, named the Verist Orsolo, and said she would send a runner ahead.",
         "[d1] Walked Halvard to the chantry, had the ledger lifted down, and came with him to the reading room.",
         "[d1] Stood by the door through Orsolo's reading.",
-        "[d1] Stood silent by the door through Orsolo's reading."
+        "[d1] Stood silent by the door through Orsolo's reading.",
+        "[d1] Witnessed the stamp broken from her place by the door."
       ],
       "knownFacts": [
         "She knows the Orrins by name and led the way without waiting for the crowd's answer",
@@ -996,7 +1036,9 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 28
+      "met": 29,
+      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20spare%2C%20grey-haired%20cantor%20with%20a%20carrying%20voice%20she%20keeps%20low%2C%20standing%20very%20straight%20at%20the%20foot%20of%20the%20terrace%20steps.%2C%20character%20portrait%2C%20named%20Ilse%20Corvane%20Hathe%2C%20woman%2C%20Heights%20cantor%20who%20wrote%20asking%20Halvard%20to%20speak%20the%20old%20stay's%20ending%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81358&nologo=true",
+      "_portraitTier": "devoted"
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -1132,17 +1174,19 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d1] Heard of through Ilse; not yet met.",
         "[d1] Received the ledger from Halvard and began to read the stay's entry without comment.",
         "[d1] Halvard named the seal's flaw before Orsolo found it; Orsolo took that as fact rather than excuse, read the entry, and found the household was never named.",
-        "[d1] Gave his reading across the table: the words were clean, the stamp was flawed, and Halvard answers for the tool he chose; asked whether he will press it again."
+        "[d1] Gave his reading across the table: the words were clean, the stamp was flawed, and Halvard answers for the tool he chose; asked whether he will press it again.",
+        "[d1] Watched Halvard break the stamp; agreed to write the ending into the ledger and asked whether it should read as a breaking or a retirement."
       ],
       "knownFacts": [
         "Reads a flaw offered up front as a fact, not an excuse",
         "The ledger entry names only the mast and the hatch, not the Orrin household",
-        "Reads the stamp's flaw as separate from the writ's narrowness"
+        "Reads the stamp's flaw as separate from the writ's narrowness",
+        "The stamp's left arm is broken and the press cannot be used again."
       ],
       "skillsObserved": [
         "reading seals and ledgers without softening"
@@ -1161,7 +1205,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 3
+      "met": 4
     }
   },
   "placeMemory": {
@@ -2359,7 +2403,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 29,
+    "turnsSinceOffer": 30,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -3094,7 +3138,8 @@
           "[d1] The chantry ledger holds the stay's written entry, and the Verist Orsolo can read what the seal actually held.",
           "[d1] Palework read at the chantry ledger found the seal's wax thinnest under the stamp's left arm, held shut like a hand around something that was always going to slip; Halvard has carried the entry to Orsolo for an unsparing reading.",
           "[d1] The ledger entry names only the mast and hatch; the Orrin household was never written into the seal, and the weight reached them through the flaw in the stamp's left arm.",
-          "[d1] Orsolo's reading: the seal's words named only the mast and hatch and were clean; the fault lay in the stamp's flawed left arm, which let the weight through unwritten to the Orrin household. Halvard answers for the stamp, not the writ."
+          "[d1] Orsolo's reading: the seal's words named only the mast and hatch and were clean; the fault lay in the stamp's flawed left arm, which let the weight through unwritten to the Orrin household. Halvard answers for the stamp, not the writ.",
+          "[d1] Halvard broke the flawed stamp's left arm before witnesses; the ledger will record the press as ended."
         ],
         "links": [
           "marrow",
@@ -3731,15 +3776,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.262751387968155,
-    "social": 19.055868554449436,
-    "cautious": 13.625204357599829,
-    "strategic": 4.690483856748391,
-    "ruthless": 1.176206666659876,
-    "generous": 6.567607202086022,
-    "risky": 1.2879468998168278,
-    "leadership": 3.2110856407182635,
-    "physical": 0.7569213803350267
+    "cerebral": 21.70618260326895,
+    "social": 18.579471840588198,
+    "cautious": 13.284574248659833,
+    "strategic": 4.573221760329681,
+    "ruthless": 1.146801499993379,
+    "generous": 6.403417022033872,
+    "risky": 2.255748227321407,
+    "leadership": 3.130808499700307,
+    "physical": 0.7379983458266509,
+    "devotion": 1
   },
   "aptitudes": [
     "silver_tongue",
@@ -3748,7 +3794,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 33,
+  "actionCount": 34,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3825,6 +3871,16 @@
     }
   },
   "gallery": [
+    {
+      "kind": "portrait",
+      "prompt": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps., character portrait, named Ilse Corvane Hathe, woman, Heights cantor who wrote",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20spare%2C%20grey-haired%20cantor%20with%20a%20carrying%20voice%20she%20keeps%20low%2C%20standing%20very%20straight%20at%20the%20foot%20of%20the%20terrace%20steps.%2C%20character%20portrait%2C%20named%20Ilse%20Corvane%20Hathe%2C%20woman%2C%20Heights%20cantor%20who%20wrote%20asking%20Halvard%20to%20speak%20the%20old%20stay's%20ending%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81358&nologo=true",
+      "caption": "Ilse Corvane Hathe — devoted",
+      "worldDay": 165,
+      "at": "2026-12-12T20:18:12.495Z",
+      "subjectKind": "npc",
+      "subjectId": "cantor-ilse-hathe"
+    },
     {
       "kind": "quest",
       "prompt": "A tracker following a poisoned river upstream to a half-buried pre-Transition structure emerging from a hillside, wrongness in the water, survey-grid lights faint in the dusk.",
@@ -3990,8 +4046,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106643802,
-  "rev": 70,
+  "updatedAt": 1797106692500,
+  "rev": 71,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4022,7 +4078,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 16
+    "the_echo_vale": 17
   },
   "localLayouts": {
     "the_scour": {
@@ -4102,10 +4158,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T20:17:23.672Z",
+      "lastAt": "2026-12-12T20:18:12.491Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 36
+      "beats": 37
     }
   ],
   "filmsUnlocked": {
@@ -4230,33 +4286,42 @@
       "subjectId": null,
       "by": "Orsolo Venn Harrow",
       "at": "lower reading room"
+    },
+    {
+      "id": "f19",
+      "text": "Halvard broke the left arm of his flawed seal-stamp in front of Orsolo and Ilse; the press cannot be used again, and Orsolo will record the ending in the chantry ledger.",
+      "day": 1,
+      "subjectId": null,
+      "by": "Halvard Ness",
+      "to": "the flawed seal-stamp",
+      "at": "lower reading room"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 33,
-    "choices": 32,
-    "characterDeltas": 25,
-    "scene": 33,
-    "npcUpdates": 32,
-    "timeOps": 28,
-    "sceneEnded": 32,
-    "deeds": 5,
+    "sceneSummary": 34,
+    "choices": 33,
+    "characterDeltas": 26,
+    "scene": 34,
+    "npcUpdates": 33,
+    "timeOps": 29,
+    "sceneEnded": 33,
+    "deeds": 6,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
-    "factUpdates": 14,
+    "factUpdates": 15,
     "placeUpdates": 14,
-    "codexUpdates": 22,
-    "questUpdates": 25,
+    "codexUpdates": 23,
+    "questUpdates": 26,
     "moveTo": 3,
     "offer": 1,
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 33,
+  "_opTurns": 34,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -4298,20 +4363,21 @@
     "travel": 5,
     "rapport": 1,
     "help": 7,
-    "risky": 2,
+    "risky": 3,
     "calm": 1,
     "lead": 3,
     "climb": 1,
     "rescue": 1,
     "heal": 1,
     "comfort": 1,
-    "rally": 1
+    "rally": 1,
+    "devote": 1
   },
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "marrow": 3.5
+    "marrow": 4
   },
   "bondLogFrom": 1,
   "teachers": {},
@@ -4389,6 +4455,14 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 28
+    },
+    {
+      "companionId": "marrow",
+      "kind": "deed",
+      "delta": 0.5,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 33
     }
   ],
   "companionMemory": {
@@ -4416,6 +4490,11 @@
       {
         "text": "After owning his flawed seal, Halvard got the divided terrace moving toward bracing the mast instead of blaming him",
         "weight": 1,
+        "day": 1
+      },
+      {
+        "text": "Broke his own flawed seal-stamp in front of a Verist and a cantor, and had the ending recorded",
+        "weight": 2,
         "day": 1
       }
     ]
@@ -4477,7 +4556,7 @@
     "quest-what-the-water-remembers": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
     "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true"
   },
-  "_sincePair": 13,
+  "_sincePair": 14,
   "_axesDropped": [
     {
       "at": "2026-12-12T20:08:39.780Z",

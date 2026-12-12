@@ -4250,14 +4250,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797107475810,
-  "rev": 159,
+  "updatedAt": 1797107522840,
+  "rev": 160,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 67
+    "the_stark_reach": 68
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -5444,77 +5444,7 @@
       }
     }
   },
-  "activeEncounter": {
-    "defId": "re-beast_the_kept_hunger",
-    "state": {
-      "schemaVersion": 1,
-      "encounterId": "re-beast_the_kept_hunger",
-      "type": "duel",
-      "status": "active",
-      "round": 1,
-      "log": [],
-      "opponentHealth": 4,
-      "opponentYieldAt": 1,
-      "opponentMaxHealth": 4,
-      "tactic": null,
-      "mode": "skill_battle",
-      "opponentSheet": {
-        "name": "the kept hunger",
-        "attributes": {
-          "practical": 2,
-          "physical": 2,
-          "mental": 2,
-          "social": 2
-        },
-        "energy": 59,
-        "maxEnergy": 59,
-        "tacticTags": [
-          "press-in",
-          "circle",
-          "feint"
-        ],
-        "skills": [
-          {
-            "function": "strike",
-            "name": "a hard strike",
-            "tier": 1,
-            "attribute": "practical"
-          },
-          {
-            "function": "shield",
-            "name": "a raised guard",
-            "tier": 1,
-            "attribute": "practical"
-          }
-        ],
-        "health": 4,
-        "soak": 0,
-        "soakLayers": [],
-        "level": 8,
-        "synthesized": true
-      },
-      "momentum": 0,
-      "opponentEnergy": 59,
-      "turn": {
-        "phase": "sense",
-        "sel": {
-          "sense": [],
-          "action": [],
-          "bonus": []
-        },
-        "text": {
-          "sense": "",
-          "action": "",
-          "bonus": ""
-        },
-        "setupBonus": 0,
-        "bonusEarned": false,
-        "foeBonusEarned": false,
-        "senseDone": false,
-        "senseLine": ""
-      }
-    }
-  },
+  "activeEncounter": null,
   "legendGovernor": {
     "lastDeployDay": 165,
     "lastBeat": "witness_power"

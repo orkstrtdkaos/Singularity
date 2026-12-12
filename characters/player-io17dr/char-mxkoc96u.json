@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 3,
-  "xp": 209,
+  "xp": 211,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -32,7 +32,7 @@
     },
     {
       "abilityId": "fault_sense",
-      "level": 1,
+      "level": 2,
       "native": true
     },
     {
@@ -51,7 +51,7 @@
     "death_life": -0.055816558046875006,
     "chaos_order": 0.128109525,
     "emotional_logical": -0.03755000000000001,
-    "falsehood_truth": 0.0900589375,
+    "falsehood_truth": 0.100555990625,
     "violence_peace": -0.019500000000000003,
     "dark_light": -0.015,
     "mechanical_spiritual": 0.0535
@@ -60,7 +60,7 @@
   "maxHealth": 48,
   "health": 44,
   "maxEnergy": 126,
-  "energy": 110,
+  "energy": 107,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -169,76 +169,87 @@
         "player": null,
         "summary": "With the stay ended and the Orrin household waking, the terrace waits on Halvard to say what happens to the leaning mast.",
         "narration": "The stay-line has gone quiet under your palm. Below the mast, the terrace has stopped holding its breath; people stand in clumps along the steps, talking low and looking up at the lean of the lattice, a few degrees off true against the cloud. Your forearm throbs where Ilse's kerchief is knotted over the tear, and the cloth has gone dark and stiff.\n\nTwo doors down, Tobiah Orrin has come out onto his step and is standing with one hand on the frame, looking at you and then at the mast. Behind him the front room is lit by the window, and you can see Edda in her chair with the boy against her knee, both of them upright. Pell Anders has not moved from the foot of the ladder; he has his palm flat on the stay-line still, as if it might start again. Ilse is beside him, very straight, her carrying voice kept low. \"The terrace is waiting to hear what you say about the mast,\" she tells you. \"They won't ask. They'll just wait.\"\n\nMarrow drops from the lattice to the top of a coil of rope by Pell's boot and settles there, eye on you, saying nothing. The mast still stands on its post and bronze alone, and every person on these steps knows it."
+      },
+      {
+        "player": "Stand on the steps and tell the terrace plainly what you know of the mast and put the choice to them",
+        "summary": "Halvard told the terrace plainly what had happened to the mast and put its fate to them; the crowd split into argument and some blame, and no decision was reached.",
+        "narration": "You go down two steps so the nearest faces are level with yours, and you say it plainly: the stay was yours, the seal had a flaw, the mast leans because of it, and the hatch is open to the weather. You tell them the Orrins are waking and the weight is off the house. You tell them the mast can be shored, kept or taken down, and that the choice belongs to the people who rely on it.\n\nIt lands wrong. The word 'yours' carries further than the rest, and a man at the edge of the crowd says it back to the person beside him as if it settled something. A woman near the bottom step says her mother's warning-bell hangs on that mast. A third says the stay held for fifteen years and the flaw is the whole of your trouble. Three or four people start talking at once, none of them to you. The ones who wanted a plain account have gone quiet, and the ones who wanted someone to blame have found him.\n\nIlse steps up beside you and says the terrace will answer when it is ready. Her voice carries over the noise, but the crowd is no closer to one answer than before. Pell's palm stays flat on the stay-line. Marrow shifts on the rope coil by his boot and says nothing. On the Orrins' step, Tobiah Orrin has not moved, and he is the only one in the lane who is not arguing."
       }
     ],
     "lastTurn": {
-      "narration": "The stay-line has gone quiet under your palm. Below the mast, the terrace has stopped holding its breath; people stand in clumps along the steps, talking low and looking up at the lean of the lattice, a few degrees off true against the cloud. Your forearm throbs where Ilse's kerchief is knotted over the tear, and the cloth has gone dark and stiff.\n\nTwo doors down, Tobiah Orrin has come out onto his step and is standing with one hand on the frame, looking at you and then at the mast. Behind him the front room is lit by the window, and you can see Edda in her chair with the boy against her knee, both of them upright. Pell Anders has not moved from the foot of the ladder; he has his palm flat on the stay-line still, as if it might start again. Ilse is beside him, very straight, her carrying voice kept low. \"The terrace is waiting to hear what you say about the mast,\" she tells you. \"They won't ask. They'll just wait.\"\n\nMarrow drops from the lattice to the top of a coil of rope by Pell's boot and settles there, eye on you, saying nothing. The mast still stands on its post and bronze alone, and every person on these steps knows it.",
-      "sceneSummary": "With the stay ended and the Orrin household waking, the terrace waits on Halvard to say what happens to the leaning mast.",
+      "narration": "You go down two steps so the nearest faces are level with yours, and you say it plainly: the stay was yours, the seal had a flaw, the mast leans because of it, and the hatch is open to the weather. You tell them the Orrins are waking and the weight is off the house. You tell them the mast can be shored, kept or taken down, and that the choice belongs to the people who rely on it.\n\nIt lands wrong. The word 'yours' carries further than the rest, and a man at the edge of the crowd says it back to the person beside him as if it settled something. A woman near the bottom step says her mother's warning-bell hangs on that mast. A third says the stay held for fifteen years and the flaw is the whole of your trouble. Three or four people start talking at once, none of them to you. The ones who wanted a plain account have gone quiet, and the ones who wanted someone to blame have found him.\n\nIlse steps up beside you and says the terrace will answer when it is ready. Her voice carries over the noise, but the crowd is no closer to one answer than before. Pell's palm stays flat on the stay-line. Marrow shifts on the rope coil by his boot and says nothing. On the Orrins' step, Tobiah Orrin has not moved, and he is the only one in the lane who is not arguing.\n\n*▲ Practiced — **Fault-Sense** is fluent now (rank 2), earned through use.*",
+      "sceneSummary": "Halvard told the terrace plainly what had happened to the mast and put its fate to them; the crowd split into argument and some blame, and no decision was reached.",
       "choices": [
         {
-          "label": "Ask Pell to read the mast's stand by hand and tell you whether it can be shored today",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "destruction_creation": 0.3
-          },
+          "label": "Cross to Tobiah Orrin's step and ask him what the household wants done with the mast",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "study",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
-          "trivial": false
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Stand on the steps and tell the terrace plainly what you know of the mast and put the choice to them",
+          "label": "Take the blame again, short and flat, and name what you will do about the mast yourself",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
+          "axes": {},
           "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
             "lead",
-            "negotiate"
+            "persuade"
           ],
           "abilityId": "palework",
           "spend": "standard",
-          "trivial": false
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Walk to Tobiah's step and ask how his household is, before anything else",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "very easy",
+          "label": "Ask Pell Anders quietly whether the mast can be shored overnight, then give the terrace a plain answer",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "help"
+            "study",
+            "plan"
           ],
           "abilityId": null,
-          "trivial": true
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Read the mast's frame for where it will give next, before anyone climbs it again",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "normal",
+          "label": "Step back, let the terrace argue it out, and go see to your arm",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "study",
             "careful"
           ],
-          "abilityId": "fault_sense",
+          "abilityId": null,
           "spend": "conserve",
-          "trivial": false
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
@@ -248,19 +259,12 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-stay-on-the-mast",
-          "note": "The stay is ended and the household is waking; the terrace now waits on what is done about the mast."
-        }
-      ],
       "scene": {
-        "setting": "Outdoors on the lower Heights terrace steps at mid-afternoon, at the foot of the relay mast, with the Orrins' door two doors down and the mast listing a few degrees overhead.",
+        "setting": "Outdoors on the lower Heights terrace steps in mid-afternoon, a couple of steps down from the foot of the relay mast, with the Orrins' door two doors down and the mast listing a few degrees overhead.",
         "npcsPresent": [
           {
             "name": "Ilse Corvane Hathe",
-            "state": "standing at Pell's side, waiting on what you will say"
+            "state": "standing at your side, speaking over the noise and asking the terrace to answer when it is ready"
           },
           {
             "name": "Pell Anders",
@@ -268,7 +272,7 @@
           },
           {
             "name": "Tobiah Orrin",
-            "state": "on his front step, hand on the doorframe, watching you and the mast"
+            "state": "on his front step, hand on the doorframe, silent while the crowd argues"
           },
           {
             "name": "Edda Orrin",
@@ -280,11 +284,11 @@
           },
           {
             "name": "Marrow",
-            "state": "on a coil of rope by Pell's boot, watching you"
+            "state": "on a coil of rope by Pell's boot, watching"
           },
           {
             "name": "the gathered terrace folk",
-            "state": "in clumps along the steps, talking low and looking up at the mast"
+            "state": "split into arguing knots along the steps; some blame you, some defend the mast, a few have gone quiet"
           }
         ],
         "objects": [
@@ -294,8 +298,9 @@
           "the open service hatch"
         ],
         "threads": [
-          "The terrace is waiting to hear what happens to the mast",
-          "Whether the mast can be shored, kept, or brought down is undecided",
+          "The terrace has not decided what to do with the mast",
+          "Part of the crowd is blaming you for the flawed seal",
+          "Tobiah Orrin has said nothing yet about what his household wants",
           "Edda and the boy have woken but the household's full state is unchecked"
         ]
       },
@@ -304,41 +309,27 @@
           "op": "update",
           "npcId": "cantor-ilse-hathe",
           "here": true,
-          "note": "Told Halvard the terrace is waiting for his word on the mast."
-        },
-        {
-          "op": "update",
-          "npcId": "pell-anders",
-          "here": true,
-          "note": "Kept his palm on the stay-line after the weight came off."
+          "note": "Stepped up beside Halvard and told the terrace it would answer when it was ready, steadying the crowd without settling it."
         },
         {
           "op": "update",
           "npcId": "tobiah-orrin",
           "here": true,
-          "note": "Came out onto his step and watched Halvard and the mast."
-        },
-        {
-          "op": "update",
-          "npcId": "edda-orrin",
-          "here": true,
-          "note": "Awake in her chair with the boy against her knee."
-        },
-        {
-          "op": "update",
-          "npcId": "marrow",
-          "here": true,
-          "note": "Settled on a rope coil by Pell's boot, saying nothing."
+          "note": "Stayed silent on his step while the crowd argued, watching Halvard and the mast."
         }
       ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a quarter hour of speaking and arguing on the steps"
+      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower Heights terrace steps at mid-afternoon, at the foot of the relay mast, with the Orrins' door two doors down and the mast listing a few degrees overhead.",
+      "setting": "Outdoors on the lower Heights terrace steps in mid-afternoon, a couple of steps down from the foot of the relay mast, with the Orrins' door two doors down and the mast listing a few degrees overhead.",
       "npcsPresent": [
         {
           "name": "Ilse Corvane Hathe",
-          "state": "standing at Pell's side, waiting on what you will say"
+          "state": "standing at your side, speaking over the noise and asking the terrace to answer when it is ready"
         },
         {
           "name": "Pell Anders",
@@ -346,7 +337,7 @@
         },
         {
           "name": "Tobiah Orrin",
-          "state": "on his front step, hand on the doorframe, watching you and the mast"
+          "state": "on his front step, hand on the doorframe, silent while the crowd argues"
         },
         {
           "name": "Edda Orrin",
@@ -358,11 +349,11 @@
         },
         {
           "name": "Marrow",
-          "state": "on a coil of rope by Pell's boot, watching you"
+          "state": "on a coil of rope by Pell's boot, watching"
         },
         {
           "name": "the gathered terrace folk",
-          "state": "in clumps along the steps, talking low and looking up at the mast"
+          "state": "split into arguing knots along the steps; some blame you, some defend the mast, a few have gone quiet"
         }
       ],
       "objects": [
@@ -372,12 +363,13 @@
         "the open service hatch"
       ],
       "threads": [
-        "The terrace is waiting to hear what happens to the mast",
-        "Whether the mast can be shored, kept, or brought down is undecided",
+        "The terrace has not decided what to do with the mast",
+        "Part of the crowd is blaming you for the flawed seal",
+        "Tobiah Orrin has said nothing yet about what his household wants",
         "Edda and the boy have woken but the household's full state is unchecked"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "pell-anders-house",
       "name": "Pell Anders' House",
@@ -772,7 +764,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
         "[d1] Led Halvard to Pell Anders by the retaining-wall path, away from the terrace crowd, and kept the door closed behind them.",
         "[d1] Stood very still by the door while Halvard's reading failed.",
         "[d1] Followed the two of them up to the mast and watched.",
@@ -781,7 +772,8 @@
         "[d1] Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm.",
         "[d1] Stood behind Halvard in the lane while he knocked and named himself.",
         "[d1] Followed Halvard in and kept to the door, watching the room.",
-        "[d1] Told Halvard the terrace is waiting for his word on the mast."
+        "[d1] Told Halvard the terrace is waiting for his word on the mast.",
+        "[d1] Stepped up beside Halvard and told the terrace it would answer when it was ready, steadying the crowd without settling it."
       ],
       "knownFacts": [
         "The ending did not unload slowly; the seal broke at the flaw",
@@ -808,7 +800,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 22
+      "met": 23
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -824,7 +816,8 @@
         "[d1] Nodded silently to Halvard's ruling, loosening his grip on the doorframe.",
         "[d1] Opened the door a hand's width to Halvard's knock and looked at his face and arm without speaking.",
         "[d1] Stayed in the doorway while Halvard went to his wife first; his grip on the frame eased.",
-        "[d1] Came out onto his step and watched Halvard and the mast."
+        "[d1] Came out onto his step and watched Halvard and the mast.",
+        "[d1] Stayed silent on his step while the crowd argued, watching Halvard and the mast."
       ],
       "knownFacts": [
         "Tobiah Orrin opened his door to the man whose stay held his household"
@@ -843,7 +836,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 4
+      "met": 5
     },
     "pell-anders": {
       "id": "pell-anders",
@@ -2108,7 +2101,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 22,
+    "turnsSinceOffer": 23,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -3459,15 +3452,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.79595233720907,
-    "social": 18.483514375247598,
-    "cautious": 11.722280572582319,
-    "strategic": 5.59996529710844,
-    "ruthless": 1.4042722918758843,
-    "generous": 6.706111004070936,
-    "risky": 1.5376788757338493,
-    "leadership": 0.6502471642142047,
-    "physical": 0.9036878906249999
+    "cerebral": 19.30105352877884,
+    "social": 20.02142651586641,
+    "cautious": 11.429223558267761,
+    "strategic": 5.459966164680729,
+    "ruthless": 1.3691654845789871,
+    "generous": 6.538458228969163,
+    "risky": 1.4992369038405031,
+    "leadership": 1.6339909851088494,
+    "physical": 0.8810956933593749
   },
   "aptitudes": [
     "silver_tongue",
@@ -3476,7 +3469,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 26,
+  "actionCount": 27,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3718,8 +3711,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797103578829,
-  "rev": 58,
+  "updatedAt": 1797103616148,
+  "rev": 59,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3750,7 +3743,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 9
+    "the_echo_vale": 10
   },
   "localLayouts": {
     "the_scour": {
@@ -3830,10 +3823,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T19:26:18.725Z",
+      "lastAt": "2026-12-12T19:26:56.144Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 29
+      "beats": 30
     }
   ],
   "filmsUnlocked": {
@@ -3933,13 +3926,13 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 27,
-    "choices": 26,
-    "characterDeltas": 21,
-    "scene": 27,
-    "npcUpdates": 26,
-    "timeOps": 24,
-    "sceneEnded": 26,
+    "sceneSummary": 28,
+    "choices": 27,
+    "characterDeltas": 22,
+    "scene": 28,
+    "npcUpdates": 27,
+    "timeOps": 25,
+    "sceneEnded": 27,
     "deeds": 4,
     "ledgerEvents": 3,
     "standingOps": 2,
@@ -3953,7 +3946,7 @@
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 27,
+  "_opTurns": 28,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3962,7 +3955,7 @@
       "given_way": 4,
       "fault_sense": 9,
       "ended_burden": 5,
-      "palework": 2
+      "palework": 3
     },
     "coActivations": {
       "ended_burden+given_way": 1,
@@ -3988,16 +3981,16 @@
     "careful": 15,
     "discipline": 5,
     "plan": 4,
-    "negotiate": 1,
+    "negotiate": 2,
     "scout": 4,
-    "persuade": 8,
+    "persuade": 9,
     "threaten": 2,
     "travel": 5,
     "rapport": 1,
     "help": 6,
     "risky": 2,
     "calm": 1,
-    "lead": 1,
+    "lead": 2,
     "climb": 1,
     "rescue": 1,
     "heal": 1,
@@ -4160,5 +4153,5 @@
     "quest-what-the-water-remembers": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
     "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true"
   },
-  "_sincePair": 6
+  "_sincePair": 7
 }

@@ -714,7 +714,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3977,
+    "lastGenCount": 3978,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -743,7 +743,7 @@
         "verist.flensing"
       ]
     },
-    "lastSharedReadAt": "2026-12-12T17:50:08.633Z",
+    "lastSharedReadAt": "2026-12-12T18:33:07.999Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1591,7 +1591,23 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "pressureQueue": [],
+    "pressureQueue": [
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_glimmerling_swarm",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A glimmerlings has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_glimmerling_swarm",
+          "name": "glimmerlings"
+        },
+        "addedDay": 1,
+        "locationId": "the_scour"
+      }
+    ],
     "newsLog": [
       {
         "day": 1,
@@ -2392,10 +2408,6 @@
         "label": "The Old Stay",
         "kind": "event",
         "facts": [
-          "[d1] The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
-          "[d1] The stay covers the lower Heights terrace's relay mast, which the terrace still uses for hours and flood warnings and has come to love. It sounded twice before dawn with nobody at the rope, and two nearby households did not wake.",
-          "[d1] The stay's strain gathers at the barred service hatch and the flawed seal. Spoken as a verdict, the ending would break there; spoken as a handing-over to the people who rang the mast, it might unload slowly.",
-          "[d1] The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed.",
           "[d1] The crowd on the terrace has been told the seal failed at its own flaw, and that the mast now stands on its post and bronze alone, with no certainty it will hold.",
           "[d1] The sleepers in the house beside the mast are held low and even along the mast's old sound-line. The weight is resting, not straining, and part of what Halvard let go has settled there.",
           "[d1] Marrow read both Orrin sleepers as slow but not ending: whatever holds them keeps rather than takes, and it is not done with them yet.",
@@ -2414,7 +2426,16 @@
         "aliases": [],
         "createdDay": 1,
         "updatedDay": 1,
-        "entityId": "the-old-stay"
+        "entityId": "the-old-stay",
+        "summary": "The Old Stay, sealed by Halvard during the unmaking, has a hairline flaw in its seal and covers the lower Heights terrace's relay mast, which the terrace relies on for warnings and has come to love. The stay's strain gathered at the barred service hatch and the flawed seal; when the ending was spoken as a handing-over, the seal broke all at once rather than unloading slowly, the hatch fell open, and the mast listed, though the cleared crowd was unharmed. The terrace has been told the mast now stands on its post and bronze alone, with no certainty it will hold, and the mast sounded twice before dawn with nobody at the rope, per Tobiah Orrin and Ilse, whose accounts agree the knot is…",
+        "summarisedAt": 8,
+        "summaryDay": 1,
+        "archive": [
+          "[d1] The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
+          "[d1] The stay covers the lower Heights terrace's relay mast, which the terrace still uses for hours and flood warnings and has come to love. It sounded twice before dawn with nobody at the rope, and two nearby households did not wake.",
+          "[d1] The stay's strain gathers at the barred service hatch and the flawed seal. Spoken as a verdict, the ending would break there; spoken as a handing-over to the people who rang the mast, it might unload slowly.",
+          "[d1] The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed."
+        ]
       },
       "valley-middlewater": {
         "id": "valley-middlewater",
@@ -2479,7 +2500,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2489,8 +2510,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
     },
@@ -2501,8 +2522,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
     },
@@ -2521,8 +2542,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
     },
@@ -2544,9 +2565,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2606,8 +2627,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
     },
@@ -2618,8 +2639,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
     },
@@ -2630,9 +2651,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
@@ -2645,8 +2666,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
     },
@@ -2657,8 +2678,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
     },
@@ -2677,8 +2698,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
     },
@@ -2689,8 +2710,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
     },
@@ -2709,8 +2730,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
     },
@@ -2825,8 +2846,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
     },
@@ -2874,9 +2895,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -2885,16 +2906,16 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
     },
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
     },
@@ -2916,24 +2937,24 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
     },
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
     },
@@ -2944,16 +2965,16 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
     },
@@ -2964,7 +2985,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     }
   },
@@ -3201,8 +3222,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797099636101,
-  "rev": 35,
+  "updatedAt": 1797100392986,
+  "rev": 38,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3384,26 +3405,26 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 16,
-    "choices": 16,
+    "sceneSummary": 15,
+    "choices": 15,
     "characterDeltas": 13,
-    "scene": 16,
-    "npcUpdates": 16,
-    "timeOps": 15,
-    "sceneEnded": 15,
+    "scene": 15,
+    "npcUpdates": 15,
+    "timeOps": 14,
+    "sceneEnded": 14,
     "deeds": 3,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
     "factUpdates": 7,
-    "placeUpdates": 11,
-    "codexUpdates": 12,
-    "questUpdates": 11,
+    "placeUpdates": 10,
+    "codexUpdates": 11,
+    "questUpdates": 10,
     "moveTo": 1,
     "offer": 1,
     "scene_ended": 1
   },
-  "_opTurns": 16,
+  "_opTurns": 15,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,

@@ -140,6 +140,14 @@ export function lastEnteredSubPlace(character, locationId) {
   return le && le.slug ? le : null;
 }
 
+/** ⛔ CCODE-761 — THE ROOM ENTERED *THIS BEAT*, or null. `lastEntered` is memory: it goes on naming a room long after the character has walked out, and
+ *  the turn read it as news, so every beat at that town put Vell back in her copyist's room. `before` is the `lastEntered` object as it stood before the
+ *  beat's place updates; each entry writes a fresh object, so walking back into the same room is still an entry. PURE. */
+export function enteredThisBeat(character, locationId, before) {
+  const le = lastEnteredSubPlace(character, locationId);
+  return le && le !== before ? le : null;
+}
+
 export function placeMemoryForGM(character, locationId, { standingIn = null } = {}) {
   const p = character.placeMemory?.[locationId];
   if (!p || (!p.notes.length && !Object.keys(p.flags).length && !Object.keys(p.subPlaces || {}).length && p.visits <= 1)) return null;

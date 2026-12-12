@@ -448,7 +448,7 @@ export const GM_CONTEXT = [
     build: (env) => questsForGM(env.character, env.CONTENT.quests) },
   { key: "structuredQuestsDetail", builder: "quests.structuredQuestsForGM", carries: ["active structured quests", "stages", "personalArc once taken"],
     reachedBy: "quest log 'Take it on'", spec: "§14", views: ["turn", "ask", "quest"],
-    build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests }) },
+    build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId) }) },
   // SNG-203 tier-2: the character's live tradition arc (finding→proving→ultimate), gated on teacher standing.
   { key: "traditionArcDetail", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
     reachedBy: "always (a practiced tradition with an authored arc)", spec: "SNG-203 §4", views: ["turn", "ask", "quest"],

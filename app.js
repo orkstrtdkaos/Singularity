@@ -16,7 +16,7 @@ import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, 
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
@@ -114,7 +114,7 @@ import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDe
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
-import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, isNearStep, placeSlip, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
+import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, isNearStep, placeSlip, takesTheRoad, leftTheRoom, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
@@ -123,7 +123,7 @@ import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany,
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
 import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
-import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace } from "./engine/places.js";
+import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace, enteredThisBeat } from "./engine/places.js";
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
 import { worldTabHtml } from "./engine/worldtab.js";   // SNG-276: the tab's markup, testable
@@ -132,10 +132,10 @@ import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
-import { planJourney, seaWayWords, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
+import { planJourney, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
-import { travelersHere, travelerHereLine, whereOf, ledgerPeopleFor } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
+import { travelersHere, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
 import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, bandPhrase } from "./engine/invitations.js";
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
@@ -212,7 +212,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.30.0";
+const APP_VERSION = "2.30.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -2395,18 +2395,22 @@ function gameBox(inner, { onClose }) {
   d.addEventListener("keydown", e => e.stopPropagation());
   d.addEventListener("click", e => e.stopPropagation());
   d.addEventListener("close", () => { const v = d.returnValue; d.remove(); onClose(v, d); });
+  // CCODE-762 (Aevi's P34): the box is named by its own question, so a screen reader says what is being asked and not only "dialog"
+  const name762 = d.querySelector("#gb-title, #gb-words"), hint762 = d.querySelector("#gb-hint");
+  if (name762) d.setAttribute("aria-labelledby", name762.id);
+  if (hint762) d.setAttribute("aria-describedby", hint762.id);
   document.body.appendChild(d);
   d.showModal();
   return d;
 }
-const boxWords = (t) => String(t ?? "").split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("");
+const boxWords = (t) => `<div id="gb-words">${String(t ?? "").split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;
 /** Ask for words. Resolves to what was typed, or null for "never mind". With `choice` it resolves to { text, choice }. */
 function askText(title, { hint = "", value = "", ok = "Save", lines = 1, choice = null } = {}) {
   return new Promise(done => {
     const d = gameBox(`<h3 id="gb-title">${esc(title)}</h3>
       ${lines > 1 ? `<textarea id="gb-text" rows="${lines}" aria-labelledby="gb-title">${esc(value)}</textarea>` : `<input id="gb-text" autocomplete="off" aria-labelledby="gb-title" value="${esc(value)}">`}
       ${choice ? `<label class="gb-choice">${esc(choice.label)} <select id="gb-choice">${choice.options.map(([v, t]) => `<option value="${esc(v)}"${v === choice.value ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>` : ""}
-      ${hint ? `<p class="hint">${esc(hint)}</p>` : ""}
+      ${hint ? `<p class="hint" id="gb-hint">${esc(hint)}</p>` : ""}
       <div class="gb-actions"><button class="btn secondary" type="button" data-gb-no>Never mind</button><button class="btn" value="yes">${esc(ok)}</button></div>`,
     { onClose: (v, box) => {
       const text = box.querySelector("#gb-text").value;
@@ -12146,11 +12150,17 @@ function applyTurn(turn, resolution, playerWords = null) {
   })), memCtx));
   // SNG-154: pass the resolver + catalog so a GM-named parent can be validated against real places
   // (containment on write, instead of inferring it from wherever we last thought we were standing).
+  const enteredBefore = lastEnteredSubPlace(character, location.id);   // CCODE-761: so an entry this beat is told from a room remembered
   applyStep("placeUpdates", () => applyPlaceUpdates(character, location.id, turn.placeUpdates || [], { ...memCtx, resolveLocationId, locations: CONTENT.locations }));
   // ⛑ SNG-555: a sub-place recorded as VISITED at the place we are standing is a move INTO it. `applyPlaceUpdates`
   // is the only code that knows which of the many rooms here was just entered, so the scene takes its answer from
   // there rather than re-deriving it — and it is read AFTER the step, so a refused or capped write cannot move us.
-  { const entered = lastEnteredSubPlace(character, location.id); if (entered && entered.slug !== sceneSubPlace?.slug) sceneSubPlace = entered; }
+  // ⛔ CCODE-761: …of THIS beat. Read as news, the memory put Vell back in her copyist's room on every beat in that town, with the telling out on the
+  // road. ⛑ A new scene that opens in the room it closed in says so in its setting, and that is the one time the memory answers.
+  { const entered = enteredThisBeat(character, location.id, enteredBefore)
+      || (!sceneSubPlace && enteredBefore && String(turn.scene?.setting || "").toLowerCase().includes(enteredBefore.name.toLowerCase()) ? enteredBefore : null);
+    if (entered) sceneSubPlace = entered;
+    else if (sceneSubPlace && leftTheRoom(turn.scene?.setting, sceneSubPlace.name) && !leftTheRoom(sceneState?.setting, sceneSubPlace.name)) sceneSubPlace = null; }
   /* ⛔ SNG-681 F3 — A MEETING OR AN ARRIVAL OPENS A FILM, and this is the one beat that knows both happened.
    * ✅ Erik: *"a film appears when the character first meets that people."* ✅ Aevi: *"Meeting means a scene
    * with them, as the roster records it"* — which is `npcRegistry`, written by the `npcUpdates` step three
@@ -12297,7 +12307,7 @@ function applyTurn(turn, resolution, playerWords = null) {
           const r = sailHolding(character, h, to, { locations: CONTENT.locations, npcs: character.npcRegistry, cfg: CONTENT.rules?.economy?.carriage,
             routeDays: walkingDays(here, CONTENT.locations[to]), worldDay: absoluteWorldDay(), aboard: character.currentLocationId === h.locationId });
           said(r.ok ? (r.carried ? `${h.name} made ${to} with you aboard.` : `${h.name} put out for ${to}.`) : `${h.name} stays where she is — ${r.why}`);
-          if (r.ok && r.carried) character.currentLocationId = to; } }
+          if (r.ok && r.carried) { character.currentLocationId = to; sceneSubPlace = null; } } }
       // ⛔ R49 — THE LOAD LEAVES THE HOLD. `sellStore` has always refused away from the hold: "you sell where
       // it stands, and nothing moves it yet." This is the thing that moves it, and the prices it reaches are
       // already authored — 8 raw material is 32 in the valley and 115 in the Gearlands.
@@ -13179,6 +13189,7 @@ function applyTurn(turn, resolution, playerWords = null) {
     }
     if (destId && destId !== character.currentLocationId) {
       character.currentLocationId = destId;
+      sceneSubPlace = null;   // CCODE-761 (F48): Plainyard was headed "Vell's copyist's room", which is a room in another place
       // ⛔ SNG-551: THE HALF-INSTRUMENTED OP. CCODE-158 added moveTo to the Machine panel's outcome set so a
       // refused relocation would be visible — and instrumented ONLY the refusal, twelve lines up. THIS is
       // where a move actually lands, and it wrote nothing. So the panel read `moveTo 20 ✓0` on Silas: the GM
@@ -13190,6 +13201,14 @@ function applyTurn(turn, resolution, playerWords = null) {
       notePlaceVisit(character, destId, readClock(character.clock).day, CONTENT.locations[destId]?.name);
       try { notePerception(character, destId, CONTENT.locations[destId], { visited: true, usedAbilityIds: [] }, CONTENT.rules); } catch { /* perception is a convenience */ }
       try { ensureLocationImage(destId); } catch { /* art never blocks a move */ }
+    }
+    // CCODE-761: a move that named a room already on the record is a step into that room, and the header says so
+    if (subParent && character.currentLocationId === subParent.parentId) {
+      const room761 = character.placeMemory?.[subParent.parentId]?.subPlaces?.[subParent.slug]?.name;
+      if (room761) {
+        applyPlaceUpdates(character, subParent.parentId, [{ subPlace: { name: room761, visited: true } }], { day: readClock(character.clock).day, resolveLocationId, locations: CONTENT.locations });
+        sceneSubPlace = lastEnteredSubPlace(character, subParent.parentId) || sceneSubPlace;
+      }
     }
   }
   // SNG-122: NEVER STRAND THE PLAYER. If this turn was a travel intent but the beat produced no arrival
@@ -13725,7 +13744,8 @@ async function onChoice(choice) {
     // strongest contributor per side (never the sum), and the receipt carries the sentence.
     // ⛔ CCODE-415: both from `choiceCritTerms`, the one answer the preview asks too.
     ...choiceCritTerms(choice),
-    travelTo: choice.travelTo || null, exactWords: choice.exactWords || null // SNG-122: travel destination + literal words for travel-intent detection
+    travelTo: choice.travelTo || null, exactWords: choice.exactWords || null, // SNG-122: travel destination + literal words for travel-intent detection
+    departureDeclined: !!choice.departureDeclined   // ⛔ CCODE-761: CCODE-464's "stay" was written on the choice and read off the action, so the same question came straight back
   };
   // accepting ripe emergence (GM-offered choice carrying an engine-verified emergenceId)
   if (choice.emergenceId) {
@@ -13855,19 +13875,30 @@ async function onChoice(choice) {
     // can actually do at the rank they hold, not on the ability's lifetime ceiling.
     const ownedLevels = Object.fromEntries((character.abilities || []).map(a => [a.abilityId, a.level]));
     const harmGate = harmGateFor(abilityIds, fullCatalog(), askedKey, character._intentAsked, ownedLevels);
-    const depGate = harmGate ? null : departureGateFor(travelIntentOf(action), character, CONTENT.locations);
     // ⛔ CCODE-387: a departure that is a JOURNEY is offered as one — plan it (logged, and nobody moves), or set out now
-    const ti387 = depGate ? travelIntentOf(action) : null;
-    const plan387 = ti387?.destId ? journeyPlanFor(ti387.destId) : null;
+    // ⛔ CCODE-761: …ANY place a day's walk off. A neighbour in the same region raised no gate, so Vell typed that she set out for the Heights and no card
+    // came: the engine planned the journey behind the telling, and the telling left without it.
+    const ti387 = harmGate ? null : travelIntentOf(action);
+    const plan387 = ti387?.destId && ti387.destId !== character.currentLocationId ? journeyPlanFor(ti387.destId, saidPlace(ti387, action)) : null;
+    const depGate = harmGate ? null : departureGateFor(ti387, character, CONTENT.locations) || (plan387 ? { kind: "departure" } : null);
     if (depGate && plan387) {
       depGate.act = `${plan387.destName} is about ${daysWords(chosenWay(plan387).days)} away: ${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
-      depGate.cost = "A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready.";
+      depGate.cost = ["A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready.", roadsYouKnowLine(plan387, CONTENT.rules)].filter(Boolean).join(" ");
+      depGate.said = plan387.said || null;
       depGate.options = [{ id: "plan", label: `Plan the journey to ${plan387.destName}` }, { id: "go", label: "Set out now" }, { id: "stay", label: "Stay here" }];
       depGate.default = "plan";
       depGate.journeyDestId = ti387.destId;
       depGate.guessed = !!ti387.guessed;   // ⛔ CCODE-464: a guessed destination declines differently from a named one
     }
-    const gate = harmGate || depGate;
+    // ⛔ CCODE-761 (Aevi's Vell 49–50): …and words that take the road while a journey waits on its card ARE that journey's setting out. They are asked as
+    // it, so the telling never walks a road the engine has not. ⛑ "Not yet" lets the act go on where they stand: the words may only have meant the lane.
+    const road761 = harmGate || depGate ? null : takesThePlannedRoad(action);
+    const roadGate = road761 ? { kind: "departure", guessed: true, journeyDestId: road761.destId, default: "go",
+      act: road761.underway ? `The road to ${road761.destName} is waiting where you stopped: ${roadLine(road761, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}), rules: CONTENT.rules })}`
+        : `You have a journey planned to ${road761.destName}: ${journeyLine(road761, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`,
+      cost: "Setting out spends the days on the road, and the scene here ends.",
+      options: [{ id: "go", label: road761.underway ? `Take up the road to ${road761.destName}` : `Set out for ${road761.destName}` }, { id: "stay", label: "Not yet, stay here" }] } : null;
+    const gate = harmGate || depGate || roadGate;
     if (gate) {
       character._pendingIntent = { ...gate, resume: { choice } };
       saveCharacter(character); // reload-safe: the card reappears; nothing has committed
@@ -14566,6 +14597,22 @@ function travelIntentOf(action) {
   return { ref: cand, name: CONTENT.locations[destId].name, destId, guessed: true };
 }
 
+/** CCODE-762: the place as the player themself wrote it, or null — never a name the parser supplied. */
+function saidPlace(ti, action) {
+  const ref = String(ti?.ref || "").trim();
+  return ref && normName(action?.exactWords || "").includes(normName(ref)) ? ref : null;
+}
+
+/** ⛔ CCODE-761 — THE PLANNED JOURNEY THESE WORDS WOULD BEGIN (or take up again), or null. Asked only when nothing named a destination, only with a
+ *  journey waiting, and never of talk, of a message sent, or of an answer already given. */
+function takesThePlannedRoad(action) {
+  const j = character?.journey;
+  if (!j?.destId || j.destId === character.currentLocationId || j.underway?.pending || j.underway?.inGambit || activeEnc()) return null;
+  if (!action || action.departureDeclined || isSpeechAct(action.label) || travelIntentOf(action)) return null;
+  const said = [action.label, action.exactWords].filter(Boolean);
+  return !isRemoteContact(said.join(" ")) && said.some(takesTheRoad) ? j : null;
+}
+
 /** SNG-122: the per-turn directive that FORCES the GM to emit moveTo for a travel intent, and enumerates
  *  the real/known places reachable from here so its moveTo target resolves (Q2). */
 function buildTravelDirective(ti) {
@@ -14608,9 +14655,9 @@ async function answerIntent(optionId) {
     // mark the ask so this encounter/scene never gates twice (spec §2: rare or it's noise)
     if (g.askedKey) character._intentAsked = { ...(character._intentAsked || {}), [g.askedKey]: true };
     // ⛔ CCODE-387: the journey's answers — plan it, or plan it and walk it now
-    if (g.kind === "departure" && g.journeyDestId && optionId === "plan") { saveCharacter(character); planJourneyTo(g.journeyDestId); return; }
+    if (g.kind === "departure" && g.journeyDestId && optionId === "plan") { saveCharacter(character); planJourneyTo(g.journeyDestId, { said: g.said }); return; }
     if (g.kind === "departure" && g.journeyDestId && optionId === "go") {
-      const plan = (character.journey?.destId === g.journeyDestId && character.journey) || journeyPlanFor(g.journeyDestId);
+      const plan = (character.journey?.destId === g.journeyDestId && character.journey) || journeyPlanFor(g.journeyDestId, g.said);
       if (plan) { logJourney(plan); saveCharacter(character); await setOutOnJourney(); return; }
     }
     if (g.kind === "departure" && optionId !== "go") {
@@ -14671,15 +14718,15 @@ async function endSceneNow() {
   renderPlay(null, { thinking: "Drawing the scene to a close…" });
   const result = await runGM({ resolution: null, playerInput:
     `(The player is CLOSING this scene. Write one short closing beat that lets the current moment finish naturally — nobody teleports, nothing unresolved is forced shut — then set "sceneEnded": true and write "sceneSummary" as a summing-up of the WHOLE scene (${beats} beats), because that summary becomes the chronicle entry. Offer no choices.)` });
-  if (result?.turn?.sceneEnded) { renderPlay(result.turn, { aside: `Scene closed — ${beats} beats written into your chronicle.` }); return; }
+  if (result?.turn?.sceneEnded) { renderPlay(result.turn, { aside: `Scene closed — ${beats} beat${beats === 1 ? "" : "s"} written into your chronicle.` }); return; }
   // The GM didn't set the flag (or the call failed) — close it engine-side anyway.
-  const summary = result?.turn?.sceneSummary || sceneTurns[sceneTurns.length - 1]?.summary || `A scene at ${hereNow()?.name || "this place"}, ${beats} beats long.`;
+  const summary = result?.turn?.sceneSummary || sceneTurns[sceneTurns.length - 1]?.summary || `A scene at ${hereNow()?.name || "this place"}, ${beats} beat${beats === 1 ? "" : "s"} long.`;
   character.chronicle = character.chronicle || [];
   character.chronicle.push(summary);
   sceneTurns = []; sceneState = null; sceneSubPlace = null; character._intentAsked = null;
   character.activeScene = null;
   saveCharacter(character);
-  renderPlay(result?.turn || null, { aside: `Scene closed — ${beats} beats written into your chronicle.` });
+  renderPlay(result?.turn || null, { aside: `Scene closed — ${beats} beat${beats === 1 ? "" : "s"} written into your chronicle.` });
 }
 
 // ---------- SNG-155: read the narration aloud (Web Speech, tier 1) ----------
@@ -14887,12 +14934,13 @@ function mintWaygate({ id, gateId, name, description, connectsTo, connects, at, 
 // your people, organize the trip, then begin the journey." The plan and the road's costs are `engine/journeyplan.js`; these are the doors.
 
 /** The plan for a trip from where the character stands — null when the trip is a step rather than a journey. */
-function journeyPlanFor(destId) {
+function journeyPlanFor(destId, said = null) {
   try {
     const reg = character?.npcRegistry || {};
     const nameOf = (id) => reg[id]?.name || CONTENT.npcs?.[id]?.name || null;
     return planJourney({ character, destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
-      worldDay: absoluteWorldDay(), companyNames: activeCompany(character).map(m => nameOf(m?.npcId)).filter(Boolean) });
+      worldDay: absoluteWorldDay(), companyNames: [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => nameOf(m?.npcId)).filter(Boolean)],   // CCODE-762: Vell's card said "alone" with Quill beside her
+      said: said || (character.journey?.destId === destId ? character.journey.said : null) || null });   // CCODE-762: the word the player used for it
   } catch (err) { console.warn("[journey] plan skipped:", err?.message); return null; }
 }
 
@@ -14908,8 +14956,8 @@ function refreshJourneyQuest() {
 }
 
 /** Agree to a journey: logged, shown, and nobody moves. False when the trip is a step. */
-function planJourneyTo(destId, { aside = null } = {}) {
-  const plan = journeyPlanFor(destId);
+function planJourneyTo(destId, { aside = null, said = null } = {}) {
+  const plan = journeyPlanFor(destId, said);
   if (!plan) return false;
   const onRoad = !!(character.journey?.underway && character.journey.destId === destId);   // CCODE-390: the road from here; what was walked stays walked
   logJourney(plan);
@@ -18048,7 +18096,11 @@ function renderMapWorld() {
            map all use this one card."* ⛑ Same id as the region map's, because only one map tier is rendered
            at a time — so `openPlaceCard` finds whichever is on screen without the host having to say which. */""}
       <div id="place-card" class="place-card" hidden></div>
-      <div class="hint" id="globe-read">Drag to spin · scroll to zoom · click a place for its card.</div>
+      ${/* CCODE-762 (Aevi's U24): the globe is a drawing, so a name could not be looked up on it. Only places this character has heard of are in the list. */""}
+      <form class="globe-find" id="globe-find-form" role="search"><label for="globe-find">Find a place</label>
+        <input id="globe-find" list="globe-places" autocomplete="off" placeholder="a place you have heard of"><button class="opt" type="submit">Show me</button>
+        <datalist id="globe-places">${findablePlaces().map(l => `<option value="${esc(l.name)}"></option>`).join("")}</datalist></form>
+      <div class="hint" id="globe-read" role="status">Drag to spin · scroll to zoom · click a place for its card.</div>
     </div>
     ${arcPanel}
     <button class="btn secondary" id="map-back" style="margin-top:12px">Back</button>
@@ -18084,6 +18136,11 @@ async function loadTerrain() {
 }
 
 /** ✅ I (CCODE-727): what the globe calls a pin — its name once the character has heard of it, the card's own words until then. */
+/** CCODE-762: the places a search on the globe can find — heard of, and somewhere on it. */
+function findablePlaces() {
+  return Object.entries(CONTENT.locations || {}).filter(([id, l]) => l?.name && Number.isFinite(Number(l.worldPos?.colatitude)) && Number.isFinite(Number(l.worldPos?.longitude)) && isPlaceKnown(character, id, CONTENT.locations))
+    .map(([id, l]) => ({ id, name: l.name, pos: l.worldPos })).sort((a, b) => a.name.localeCompare(b.name));
+}
 function globeNameOf(p) { return isPlaceKnown(character, p?.id, CONTENT.locations) ? (p?.name || p?.id) : "Somewhere you have not heard of"; }
 function wireWorldGlobe() {
   const cv = document.getElementById("world-globe");
@@ -19110,6 +19167,21 @@ function wireWorldGlobe() {
     layer = b.dataset.globelayer;
     for (const o of app.querySelectorAll("[data-globelayer]")) o.classList.toggle("selected", o === b);
     paint(false);
+  };
+  const find762 = document.getElementById("globe-find-form");
+  if (find762) find762.onsubmit = (e) => {
+    e.preventDefault();
+    const want = normName(document.getElementById("globe-find").value), all = findablePlaces();
+    if (!want) return;
+    const hit = all.find(l => normName(l.name) === want) || all.find(l => normName(l.name).startsWith(want)) || all.find(l => normName(l.name).includes(want));
+    if (!hit) { if (readout) readout.textContent = "You have not heard of a place by that name."; return; }
+    const rid = regionOf(hit.id);
+    closePlaceCard(); _framed = rid;
+    flyTo(hit.pos.colatitude - 90, hit.pos.longitude, REGION_FRAME_DEG);
+    if (readout) readout.textContent = `${hit.name} is in the middle of the map.`;
+    // the flight ends with the place in the middle, so that is where its card opens
+    setTimeout(() => { if (!cv.isConnected) return; const r = cv.getBoundingClientRect();
+      openPlaceCard({ canvas: cv, id: hit.id, glyph: { x: r.width / 2, y: r.height / 2 }, extra: rid ? { label: "◱ Show on region map", onClick: () => { closePlaceCard(); enterRegion(rid, hit.id); } } : null }); }, 600);
   };
   const sel = document.getElementById("globe-source");
   if (sel) sel.onchange = () => { source = sel.value; if (layer === "source") paint(false); };   // ⛑ H: the bands' own button
@@ -21401,7 +21473,7 @@ function wireHoldingOffers() {
     const r = sailHolding(character, h, to, { locations: CONTENT.locations, npcs: character.npcRegistry, cfg: CONTENT.rules?.economy?.carriage,
       routeDays: walkingDays(here, CONTENT.locations[to]), worldDay: absoluteWorldDay(), aboard: character.currentLocationId === h.locationId });
     if (!r.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `${h.name} stays where she is — ${r.why}` }); return; }
-    if (r.carried) { character.currentLocationId = to; advanceClock(character.clock, Math.max(ADVANCE.travel, Math.round(r.days * 24))); }
+    if (r.carried) { character.currentLocationId = to; sceneSubPlace = null; advanceClock(character.clock, Math.max(ADVANCE.travel, Math.round(r.days * 24))); }
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: r.carried
       ? `${h.name} makes ${CONTENT.locations?.[to]?.name || to} in ${r.days < 1 ? "under a day" : Math.round(r.days) + " days"}, and you are aboard.`
@@ -23200,7 +23272,7 @@ function renderCharacterScreen() {
           <button class="grow-btn" data-aspdrop="${esc(a.abilityId)}" title="Drop aspiration" style="background:var(--panel2); color:var(--ink-dim)">×</button>
         </div>`; }).join("") || "<div class='insight'>none declared</div>"}
       ${(character.practice?.aspirations || []).length < (rules.practice?.maxAspirations ?? 2) ? `
-        <select id="asp-pick" style="margin-top:6px; max-width:280px">
+        <select id="asp-pick" aria-label="Something to work toward" style="margin-top:6px; max-width:280px">
           <option value="">Aspire toward…</option>
           ${Object.values(fullCatalog()).filter(ab => !character.abilities.some(a => a.abilityId === ab.id) && learnLevelReq(ab) !== null && domainVerdict(ab).allowed && !(character.practice?.aspirations || []).some(a => a.abilityId === ab.id)).map(ab => `<option value="${esc(ab.id)}">${esc(ab.name)} (${esc(traditionLabel(abilityGroupKey(ab, null)))}, lv ${learnLevelReq(ab)})</option>`).join("")}
         </select>` : ""}
@@ -23992,6 +24064,8 @@ function renderStructuredQuestDetail(q) {
     <h2 style="margin-top:4px">${esc(q.title)}</h2>
     <p class="map-details-desc">${mdProse(q.premise)}</p>
     <div class="quest-stakes"><span class="quest-stakes-label">What's at stake</span> ${mdProse(q.stakes)}</div>
+    ${(() => { const ran = questArcRanOn(q, CONTENT.greaterArcs, (id) => arcStageNow(CONTENT, character, id));   // CCODE-762
+      return ran ? `<div class="quest-ran-on hint" style="margin-top:6px;text-transform:none">The world has moved on since this was written. <strong>${esc(ran.arc)}</strong> has reached its last stage${ran.stage ? `, “${esc(ran.stage)}”` : ""}. This quest comes from earlier in it.</div>` : ""; })()}
     ${/* ⛔ CCODE-459b: THE CLOCK, SHOWN ONLY WHEN IT IS RUNNING. The law's third guard is that a failure must
           have been seeable coming. ⚠️ And death.js's rule in the other direction — a days-left line printed
           beside a thing that has no deadline is a message claiming a mechanism that is not running — so a quest
@@ -24002,7 +24076,8 @@ function renderStructuredQuestDetail(q) {
     ${resolved ? `<div class="quest-outcome-banner"><strong>Outcome:</strong> ${esc(q.outcomeName || "resolved")}</div>` : ""}
     <h3 class="codex-title" style="font-size:15px;margin-top:16px">Stages</h3>
     ${q.stages.map(stageRow).join("")}
-    ${routes.length ? `<h3 class="codex-title" style="font-size:15px;margin-top:16px">How you might go through it <span class="hint" style="text-transform:none">(your domains open the lit routes)</span></h3>
+    ${/* CCODE-762 (Aevi's Session 8): at the decision the ways through are behind you, and the endings below say the same things again as buttons */""}
+    ${routes.length && !atDecision ? `<h3 class="codex-title" style="font-size:15px;margin-top:16px">How you might go through it <span class="hint" style="text-transform:none">(your domains open the lit routes)</span></h3>
     ${routes.map(r => `<div class="quest-route ${r.open ? "open" : ""}"><span class="quest-route-trad">${esc(traditionLabel(r.trad))}${r.open ? " ✦" : ""}</span> ${esc(typeof r.text === "string" ? r.text : "")}</div>`).join("")}` : ""}
     ${/* SNG-162 §2: the outcome menu appears ONLY at the decision point. Showing every ending
           throughout is what invited clicking through a quest to see how it could go — and made
@@ -24213,7 +24288,7 @@ function showInvitePicker(unitId) {
   const already = new Set([...unit.travelers.map(t => t.characterId),
     ...sentInvitations(sharedInvites, character).filter(i => i.bandId === unitId && i.answer !== "declined").map(i => i.toCharacterId)]);
   const travelers = Object.values(sharedTravelers.index?.travelers || {})
-    .filter(t => t?.id && t.id !== character.id && !already.has(t.id))
+    .filter(t => t?.id && !isSelfCard(t, character) && !already.has(t.id))
     .sort((a, b) => String(a.name).localeCompare(String(b.name)));
   const pop = document.createElement("div");
   pop.id = "help-pop"; pop.className = "help-overlay";
@@ -28897,7 +28972,7 @@ function renderPlay(turn, opts = {}) {
       <button class="opt" id="do-rest" style="margin-top:4px; display:block; width:100%">Sleep (+${recoveryEnergy("sleep", character, rules)} energy, ${rules.recovery?.sleep?.hours ?? 8}h)</button>
       ${/* CCODE-03: the player can always close a scene themselves — the GM should do it, but a
             scene that won't end is the player's to end. Writes the chronicle entry either way. */""}
-      <button class="opt" id="do-endscene" style="margin-top:8px; display:block; width:100%" title="Draw this scene to a close and write it into your chronicle. A new scene opens on your next action.">⏹ End this scene${sceneTurns.length ? ` (${sceneTurns.length} beats)` : ""}</button>
+      <button class="opt" id="do-endscene" style="margin-top:8px; display:block; width:100%" title="Draw this scene to a close and write it into your chronicle. A new scene opens on your next action.">⏹ End this scene${sceneTurns.length ? ` (${sceneTurns.length} beat${sceneTurns.length === 1 ? "" : "s"})` : ""}</button>
       ${/* SNG-155: read the narration aloud at the table. Narration only — choices, costs and
             receipts are never spoken. Hidden entirely when the device has no voices (tier 0). */""}
     </div></details>
@@ -28923,7 +28998,7 @@ function renderPlay(turn, opts = {}) {
       // ⛔ CCODE-359 — ANOTHER TRAVELER IS HERE. Quiet, one line, and a door: the meeting is the players' to make.
       if (sharedScene) return "";
       let here359 = [];
-      try { here359 = travelersHere(sharedTravelers.index, { selfId: character.id, where: whereOf(character, CONTENT.locations || {}) }); } catch { here359 = []; }
+      try { here359 = travelersHere(sharedTravelers.index, { selfId: character.id, self: character, where: whereOf(character, CONTENT.locations || {}) }); } catch { here359 = []; }
       if (!here359.length) return "";
       return `<div class="traveler-here">${here359.slice(0, 2).map(c => `<span class="th-who">✦ ${esc(travelerHereLine(c, { days: false }))}</span>`).join("")}<button class="link-btn" id="traveler-meet" type="button">look for a shared scene</button></div>`;
     })()}
@@ -29322,6 +29397,7 @@ function renderPlay(turn, opts = {}) {
     main += `<div class="journey-card">
       <div class="jc-head">🧭 <strong>Journey to ${esc(j.destName)}</strong> <span class="hint">— planned; you have not left ${esc(j.fromName)}</span></div>
       <div class="jc-line">${esc(journeyLine(j, { carried: carried387 }))}</div>
+      ${roadsYouKnowLine(j, CONTENT.rules) ? `<div class="jc-line hint">${esc(roadsYouKnowLine(j, CONTENT.rules))}</div>` : ""}
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
       ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}">${esc(o.choice ? `${o.choice} — ${o.days} days` : `${o.days} days ${o.label}`)}</button>`).join("")}</div>` : ""}
       <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> <button class="btn secondary" id="journey-cancel">Stay</button></div>

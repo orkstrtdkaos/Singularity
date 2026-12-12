@@ -245,6 +245,23 @@ export function isNearStep(ref, words = "") {
   return A_BUILDING.test(r) || /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
 }
 
+/** ⛔ CCODE-761 (Aevi's Vell 49–50) — WORDS THAT TAKE THE ROAD WITHOUT NAMING WHERE IT GOES. Vell's journey to the Heights was planned and waiting on its
+ *  card when the narrator also offered "Walk the hubward road and use the hours to ask Quill…". She took it; the telling walked her out of town, and the
+ *  engine, which had heard no destination, left her in her room. ⛑ Only ever asked while a journey is planned or stopped on the road, so the words can
+ *  mean one thing. "Read the road", "watch the road" and "the road home" are not it: the verb has to carry the feet. PURE. */
+const TAKES_THE_ROAD = /(?:^|[.,;:!?]\s*|\b(?:and|then|to|we|i|let's|us)\s+)(?:(?:set(?:ting)?\s+(?:out|off|forth))|(?:(?:walk|take|follow|start|head|continue|climb|ride|travel)(?:\s+(?:on|off|out|down|up|along|onto|by))?\s+(?:the|this|that|our)\s+(?:[\w'’-]+\s+){0,3}?(?:road|path|trail|track|way|pass|highway)\b(?!\s+(?:back|home|in|into)\b))|(?:(?:walk|press|keep|travel|ride|journey|move)\s+(?:on|onward|onwards|walking|moving|going)\b)|(?:leave\s+(?:the\s+)?(?:town|village|city|settlement)\b)|(?:(?:begin|start|take\s+up)\s+(?:the|our|my)\s+(?:journey|walk|climb|road)\b))/i;
+export function takesTheRoad(words = "") {
+  return TAKES_THE_ROAD.test(String(words || "").trim());
+}
+
+/** ⛔ CCODE-761 — THE ROOM IS LEFT WHEN THE SCENE GOES OUTDOORS. The header said "Vell's copyist's room" over "Outdoors on the hubward road" and again over
+ *  "Outdoors in Plainyard". True when the setting opens out of doors and does not name the room. A yard or a garden names itself, and stays. PURE. */
+export function leftTheRoom(setting, room) {
+  const s = String(setting || "").trim().toLowerCase(), r = String(room || "").toLowerCase().replace(/^the\s+/, "").trim();
+  if (!s || !r || wholeWordIn(s, r)) return false;
+  return /^(?:outdoors|outside|out of doors|in the open|on the (?:[\w'’-]+\s+){0,3}(?:road|path|trail|track))\b/.test(s);
+}
+
 /** ⛔ CCODE-749 (Aevi's F41, F48) — THE TELLING WENT SOMEWHERE AND THE HEADER DID NOT. A scene whose setting names a recorded place other than the one
  *  on the header: the narrator is asked to settle it next beat. Null when the setting also names where they are, or anywhere that holds it. */
 export function placeSlip(setting, hereId, locations = {}) {

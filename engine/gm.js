@@ -411,11 +411,13 @@ ${travelersHereDetail}`);
   if (journeyDetail) world.push(`## A JOURNEY IS PLANNED — agreed, and not yet begun. The character is still here, readying it.
 - Let it be readied as the fiction allows: rations to buy, people to gather, affairs to settle, word to leave.
 - ⛔ Never move them and never narrate the departure or the road: setting out is the player's, from the journey card, and the engine walks the road when they do.
+- ⛔ Never offer a choice that sets out, walks the road, or leaves town: the card beside your choices is that door. Offer what there is to do here first.
 ${journeyDetail}`);
   // ⛔ CCODE-390: a journey on the road and stopped — the character stands where it stopped, and the road waits for the player
   if (journeyUnderwayDetail) world.push(`## A JOURNEY IS ON THE ROAD — stopped part-way, and waiting. The character stands where the road stopped.
 - Play what is here: the road stopped for a reason, and this scene is that reason.
 - ⛔ Never move them on and never walk the rest of the road for them: taking it up again is the player's, from the journey card, and the engine walks it.
+- ⛔ Never offer a choice that goes on down the road: the card beside your choices is that door.
 ${journeyUnderwayDetail}`);
   if (powersHereDetail) world.push(`## POWERS THAT HOLD THIS GROUND — somebody claims this place, and the character can see it.
 - These are forces, not people: a toll gang, a barony, a crown, a council. They can be dealt with, paid, allied with, defied or broken.

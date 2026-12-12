@@ -16,6 +16,53 @@
   "next": [],
   "releases": [
     {
+      "version": "2.30.1",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The road waits for your word",
+          "summary": "A choice like \"walk the hubward road\" could tell you that you had left while the game kept you in town. When a journey is planned, the game now asks whether you are setting out before the story moves.",
+          "detail": "Saying you'd rather stay is now heard the first time. It used to ask you again."
+        },
+        {
+          "kind": "fix",
+          "title": "The room you left stays behind",
+          "summary": "The place name at the top could keep showing a room in the last town while you were on the road or in the next one. It now follows you out of the door."
+        },
+        {
+          "kind": "fix",
+          "title": "You no longer meet yourself",
+          "summary": "If an older copy of your character was saved, the play screen could say that you were in town with you. It no longer does."
+        },
+        {
+          "kind": "feature",
+          "title": "Find a place on the World Map",
+          "summary": "Type the name of a place you have heard of and the map turns to it and opens its card."
+        },
+        {
+          "kind": "change",
+          "title": "Journeys say whose roads they use",
+          "summary": "A journey is planned by the roads and gates your character knows. Long ones now say so, and suggest asking around for a shorter way. If you name a place nobody has told you about, the plan keeps the name you used."
+        },
+        {
+          "kind": "fix",
+          "title": "Companions count as company on the road",
+          "summary": "The journey card said \"alone\" even with a companion beside you."
+        },
+        {
+          "kind": "change",
+          "title": "Quests notice when the world has moved on",
+          "summary": "If the larger events behind a quest have already run their course, the quest page now says so."
+        },
+        {
+          "kind": "fix",
+          "title": "Easier to read, tap and hear",
+          "summary": "Screen readers now read out the question in every pop-up box, some small buttons are easier to tap, and the endings of a quest are no longer listed twice."
+        }
+      ]
+    },
+    {
       "version": "2.30.0",
       "date": "2026-12-12",
       "entries": [

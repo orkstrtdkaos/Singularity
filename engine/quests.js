@@ -1584,6 +1584,17 @@ export function routesForCharacter(quest, character) {
 /** GM block for structured quests: stakes + current stage + the routes the character's domains open.
  *  SNG-132: for a BOUND legendary arc, also surface its `legend` NPC as a distant, turning-toward-this-
  *  character presence — escalating ONLY as stages complete (pass `opts.npcs` to name the legend). */
+/** ⛔ CCODE-762 (Aevi's Klee) — THE ARC RAN ON WITHOUT THE QUEST. "What the Water Remembers" calls itself the first tremor of What Wakes Beneath, and the World
+ *  Map already had that arc at its last stage, Awake. The quest's own words are authored and stay; this says where the arc stands now. Null unless the
+ *  quest is open and its arc has reached its last stage. `stageOf` is injected, as it is for arc effects. PURE. */
+export function questArcRanOn(q, arcs = [], stageOf = null) {
+  if (!q?.arcId || q.status !== "active" || typeof stageOf !== "function") return null;
+  const arc = (arcs || []).find(a => a?.id === q.arcId), total = (arc?.stages || []).length;
+  if (total < 2) return null;
+  const at = Number(stageOf(q.arcId));
+  return at >= total ? { arc: arc.name, stage: arc.stages[total - 1]?.name || null, at, of: total } : null;
+}
+
 export function structuredQuestsForGM(character, opts = {}) {
   // ⛔ READ THROUGH THE DEF. The record is progress; the words are content. Without this the GM was handed
   // three live quests whose every stage was `{}` and narrated around the hole.
@@ -1595,6 +1606,8 @@ export function structuredQuestsForGM(character, opts = {}) {
     const stage = q.stages[q.stageIndex] || q.stages[q.stages.length - 1];
     const open = routesForCharacter(q, character).filter(r => r.open).map(r => r.trad);
     let line = `- [${q.id}] ${q.title} (axis: ${q.axis || "?"}) — STAKES: ${q.stakes}\n  Now: ${stage?.objective || "resolve"}${stage?.condition ? ` (${stage.condition})` : ""}${open.length ? `\n  This character's domains open: ${open.join(", ")}` : ""}`;
+    const ran = questArcRanOn(q, opts.arcs, opts.stageOf);
+    if (ran) line += `\n  ⚠ THE WORLD HAS MOVED PAST THIS QUEST'S OPENING: ${ran.arc} now stands at its last stage${ran.stage ? `, "${ran.stage}"` : ""}. Play this as where it began, or as what is left to settle in its wake. Never say it is only starting.`;
     // SNG-343 — ⚠️ AND IF THIS STAGE'S TEXT WAS SEVERED, SAY SO. A store-time cap cut six of Splarf's
     // quest strings mid-word and the rest was never written down. It cannot be recovered — but a GM that
     // knows the sentence is incomplete can finish the thought in play, which is the only route back to a

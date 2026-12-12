@@ -31,6 +31,7 @@ import { mountsAt } from "./holdings.js";   // ⛔ CCODE-432: set out from where
 
 export const JOURNEY_DEFAULTS = Object.freeze({
   minDays: 1,                          // under a day's walk is a step, not a journey
+  askAroundDays: 7,                    // CCODE-762: from here the plan says whose roads it is measuring by
   // ⛔ CCODE-518 — how much longer than the GROUND a routed road may be before the graph is not to be believed.
   // A real detour is often two or three times the crow's flight; 249 times is a map from somebody else's world.
   routeSanityFactor: 4,
@@ -199,13 +200,25 @@ function wayOf(o, i, locations, march = 0, content = null) {
  *  ruling has the name come from hearing of a place or arriving at it, and choosing a road is neither."* So a plan to a
  *  place the character has not heard of names it *"a place you have not heard of"* — with the world's own bearing when
  *  there is one — in the plan, the quest line and the aside, until the name comes the way it comes for any place. PURE. */
-export function journeyDestName(character, destId, locations = {}, fromId = null) {
+/** ⛑ CCODE-762 (Aevi's U25): …and where the player NAMED it, their own word is kept, in quotation marks: a name they have, for a place nobody has told
+ *  them of. `said` is what they typed. It is never the record's name handed over, because it was theirs first. */
+export function journeyDestName(character, destId, locations = {}, fromId = null, said = null) {
   const dest = locations[destId];
   if (!dest) return String(destId);
   if (isPlaceKnown(character, destId, locations)) return dest.name || String(destId);
   const from = locations[fromId || character?.currentLocationId] || null;
   const b = from ? bearingBetween(from, dest) : null;
+  const word = String(said || "").trim().replace(/^["“”']+|["“”'.]+$/g, "");
+  if (word) return `“${word}”${b?.phrase ? `, ${b.phrase} from here` : ""}`;
   return b?.phrase ? `a place you have not heard of, ${b.phrase} from here` : "a place you have not heard of";
+}
+
+/** ⛔ CCODE-762 (Erik, 2026-12-12, by way of Aevi's F81): THE PLAN ROUTES BY WHAT THE CHARACTER KNOWS, AND SAYS SO. Vell was told 268 days, asked a gate-keeper,
+ *  and was told 1.1. That is the design; the first number read as a wall because nothing said whose roads they were. Said of every long road alike, so it
+ *  never gives away whether a shorter one is there. Null under `askAroundDays`. PURE. */
+export function roadsYouKnowLine(plan, rules = {}) {
+  const w = chosenWay(plan);
+  return w && Number(w.days) >= (Number(journeyRules(rules).askAroundDays) || 7) ? "That is by the roads and gates you know. Ask around before you set out: somebody may know a shorter way." : null;
 }
 
 /** ✅ AEVI's words for the two ways (world words, hers — po/REPLY_aevi_ccode_rulings_roads_and_films.md); content may carry its
@@ -213,7 +226,7 @@ export function journeyDestName(character, destId, locations = {}, fromId = null
 export const SEA_WAY_WORDS = Object.freeze({ road: "By road, the long way round", water: "By water, if a boat will take you", taken: "You find a boat going your way." });
 export function seaWayWords(rules = {}) { return { ...SEA_WAY_WORDS, ...(rules?.journey?.byWater || {}) }; }
 
-export function planJourney({ character, destId, content = null, locations = {}, rules = {}, catalog = {}, worldDay = null, route = null, companyNames = [], abilities = {} } = {}) {
+export function planJourney({ character, destId, content = null, locations = {}, rules = {}, catalog = {}, worldDay = null, route = null, companyNames = [], abilities = {}, said = null } = {}) {
   const fromId = character?.currentLocationId;
   if (!fromId || !destId || fromId === destId || !locations[fromId] || !locations[destId]) return null;
   const r = route || routeBetween(fromId, destId, locations, { traveller: character, rules, character, content });
@@ -257,7 +270,7 @@ export function planJourney({ character, destId, content = null, locations = {},
   }
   const chosen = options[0];
   return {
-    id: `journey-${destId}-${worldDay ?? "x"}`, destId, destName: journeyDestName(character, destId, locations, fromId), fromId, fromName: locations[fromId]?.name || fromId,
+    id: `journey-${destId}-${worldDay ?? "x"}`, destId, destName: journeyDestName(character, destId, locations, fromId, said), ...(said ? { said } : {}), fromId, fromName: locations[fromId]?.name || fromId,
     createdWorldDay: worldDay, options, chosenKey: chosen.key, soleWay: !!r.soleOption,
     rations: { needed: rationsFor(chosen.days, rules), carried: provisionsCarried(character, rules, catalog) },
     company: (companyNames || []).filter(Boolean),
@@ -347,7 +360,7 @@ export function refreshJourneyOn(character, { carried = null, locations = null }
   const q = plan && (character.quests || []).find(x => x && x.id === plan.id);
   // ✅ AEVI: *"If the character hears of it on the way, the plan's line takes the name from then on, the same as the map does."*
   if (plan && locations && locations[plan.destId]) {
-    const nm = journeyDestName(character, plan.destId, locations, plan.fromId);
+    const nm = journeyDestName(character, plan.destId, locations, plan.fromId, plan.said);
     if (nm !== plan.destName) { plan.destName = nm; if (q) q.title = `Journey to ${nm}`; }
   }
   if (q) q.summary = journeyQuest(plan, { carried }).summary;

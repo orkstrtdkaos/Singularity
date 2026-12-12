@@ -110,12 +110,21 @@ export const PRESENCE_FRESH_MS = 3 * 24 * 60 * 60 * 1000;
 export const PRESENCE_REFRESH_MS = 6 * 60 * 60 * 1000;
 
 /** The OTHER travelers in the same community as `where`, seen recently — most recent first. */
-export function travelersHere(index, { selfId = null, where = null, now = Date.now(), withinMs = PRESENCE_FRESH_MS } = {}) {
+/** ⛔ CCODE-761 (Aevi's Vell) — AN OLDER COPY OF THE SAME CHARACTER IS THE SAME PERSON. Vell has two cards under two ids, so she was told that Vell was in
+ *  town and offered a shared scene with her. Same id, or the same player AND the same name; a player's other characters are other people. PURE. */
+export function isSelfCard(card, self, selfId = null) {
+  if (!card) return false;
+  if (card.id === (selfId ?? self?.id ?? null)) return true;
+  const nm = (x) => String(x?.name || "").trim().toLowerCase();
+  return !!self?.playerKey && !!nm(self) && card.playerKey === self.playerKey && nm(card) === nm(self);
+}
+
+export function travelersHere(index, { selfId = null, self = null, where = null, now = Date.now(), withinMs = PRESENCE_FRESH_MS } = {}) {
   const key = meetKey(where);
   if (!key) return [];
   const t = Number(now) || Date.now();
   return Object.values(index?.travelers || {})
-    .filter(c => c?.id && c.id !== selfId && c.where && meetKey(c.where) === key && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
+    .filter(c => c?.id && !isSelfCard(c, self, selfId) && c.where && meetKey(c.where) === key && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
     .sort((a, b) => (+new Date(b.updatedAt) || 0) - (+new Date(a.updatedAt) || 0));
 }
 
@@ -139,7 +148,7 @@ export function travelerHereLine(c, { now = Date.now(), days = true } = {}) {   
 
 /** ⛔ CCODE-359 — ANOTHER TRAVELER IS HERE. Null when nobody is. */
 export function travelersHereForGM(index, { character = null, where = null, now = Date.now(), origins = [] } = {}) {
-  const here = travelersHere(index, { selfId: character?.id || null, where, now });
+  const here = travelersHere(index, { selfId: character?.id || null, self: character, where, now });
   if (!here.length) return null;
   return here.slice(0, 3).map(c => {
     const origin = (origins || []).find(o => o?.id === c.origin)?.name;
@@ -244,10 +253,10 @@ export function ledgerPeopleFor({ what = "", registry = {}, presentNames = [] } 
  *  So a given name counts only when it is UNIQUE among the travelers and belongs to NOBODY this character already
  *  knows — "Silas" means the traveler, unless there is a Silas in her own registry, in which case she means him.
  *  And a traveler whose full name is shared by someone she knows is that person, not a player. */
-export function namedTravelers(text, index, { selfId = null, registry = null } = {}) {
+export function namedTravelers(text, index, { selfId = null, self = null, registry = null } = {}) {
   const words = normName(text);
   if (words.length < 4) return [];
-  const cards = Object.values(index?.travelers || {}).filter(c => c?.id && c.name && c.id !== selfId);
+  const cards = Object.values(index?.travelers || {}).filter(c => c?.id && c.name && !isSelfCard(c, self, selfId));
   const known = Object.values(registry || {}).map(n => n?.name).filter(Boolean);
   const knownFull = new Set(known.map(normName));
   const knownGiven = new Set(known.map(givenName).filter(Boolean));
@@ -351,7 +360,7 @@ export function peopleInTheirStory(traveler, deeds, { sceneNames = [], registry 
  *  that reads as complete is how a GM decides a quiet stretch was empty. */
 export function travelersForGM(text, { index = null, ledger = [], canon = [], character = null, sceneNames = [],
   locations = {}, origins = [], bands = null, collapse = null, withhold = null, limit = 2, maxDeeds = 12 } = {}) {
-  const named = namedTravelers(text, index, { selfId: character?.id || null, registry: character?.npcRegistry || null }).slice(0, limit);
+  const named = namedTravelers(text, index, { selfId: character?.id || null, self: character, registry: character?.npcRegistry || null }).slice(0, limit);
   if (!named.length) return "";
   const out = [];
   const myBand = character ? tierRank(tierForArc(character.level, bands), bands) : null;

@@ -754,10 +754,24 @@
         "text": "The Gralloch Crown is stronger than it was — 23 more under it.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 165,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 165,
+        "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.28.6",
+    "updatesToldTo": "2.28.7",
     "pressureQueue": [
       {
         "source": "threat-attack",
@@ -915,6 +929,30 @@
         "worldDay": 165,
         "text": "The game was updated to v2.28.6 — 5 fixed.",
         "loggedAt": "2026-12-12T17:22:10.878Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 165,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:57:23.017Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 165,
+        "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:57:23.017Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.28.7",
+        "worldDay": 165,
+        "text": "The game was updated to v2.28.7 — 3 fixed.",
+        "loggedAt": "2026-12-12T17:57:23.017Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -963,8 +1001,12 @@
         ]
       }
     },
-    "newsSpread": {},
-    "lastSharedReadAt": "2026-12-12T17:22:03.365Z",
+    "newsSpread": {
+      "char-mxkoc96u::2026-12-12T17:35:11.310Z": [
+        "unmaker.clearing"
+      ]
+    },
+    "lastSharedReadAt": "2026-12-12T17:57:16.725Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2533,10 +2575,6 @@
         "label": "The Missing Page",
         "kind": "lore",
         "facts": [
-          "[d1] Vell wrote 'remember before yet' at the head of a fresh leaf to see whether her own hand would finish the sentence, and could not; nothing she tried was a word she could be sure she had meant. The cutter chose leaves that stop where something was about to be said.",
-          "[d1] Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than any answer, and that she would cut the leaf Vell could not read herself back into.",
-          "[d1] Three people read Vell's notebooks closely enough to know where she stops: Hollin the tallyman, the widow Aske, and Dren Marr of the registry. Marr once finished a column in Vell's own slant, and Quill suspects he learned her cut from the inside.",
-          "[d1] Marr's finished margin is a careful traced copy of Vell's slant: his strokes don't thin with tiredness as hers do, his sevens are hooked in two touches instead of one lifted stroke, and a half-erased pencil guide-line runs in the gutter beside the column.",
           "[d1] The grey smear on the facing leaf of the cut notebook matches the half-erased pencil guide-line in Marr's finished margin in grade and sheen (soft lead). The smear's streaks all run one way, so a palm was dragged over the pressed impression while the graphite was fresh. That ties one pencil stub…",
           "[d2] The smear on the facing leaf has two layers: Vell's own arc-shaped rubbing lies over a single straight drag across the full width of the leaf, laid down fresh before she touched it. The drag is not hers and not Quill's copying; it belongs to whoever crossed the leaf after the cut.",
           "[d2] Quill admits to one night-visit to Vell's room before she found the first upward cut, and swears she never touched the leaf. Her glance at the straight drag when Vell said 'before' suggests she knows more about it than she has said.",
@@ -2557,7 +2595,7 @@
         "createdDay": 1,
         "entityId": "the-missing-page",
         "updatedDay": 2,
-        "summary": "Vell's notebook has had a leaf cut from it at the gutter, in a flat one-pull manner she would use herself, though the cut was pulled upward, which she never does, and the copyist-like imitation is imperfect. Three earlier leaves were cut the same way weeks apart, each stopping mid-thought on the words 'remember', 'before', and 'yet', and the cutter appears to have chosen leaves that stop where something was about to be said. Three people read her notebooks closely enough to know this: Hollin, the widow Aske, and Dren Marr of the registry, whose traced copy of her slant and pencil guide-line match the smear on the facing leaf in grade and sheen. Quill is the chief suspect and has admitted a…",
+        "summary": "Vell's notebook has had a single leaf cut from its gutter in her own flat, one-pull manner, and the facing page holds a pressed impression that is now hard to read after a graphite rubbing smeared it. Three earlier leaves were cut upward in the same hand, each stopping where a word was about to be said, and their last words read 'remember', 'before', 'yet', with the tail of a 'y' on the newest strip matching them. Three people knew Vell's notebooks well enough to imitate her cut, and the soft-lead smear matches the pencil guide-line in Marr's traced margin, though this does not yet prove who cut the page. The straight drag across the facing leaf is a registry voiding stroke, a closing mark…",
         "summarisedAt": 8,
         "summaryDay": 2,
         "archive": [
@@ -2571,7 +2609,11 @@
           "[d1] Plain Seeing across Vell's older notebooks turned up two earlier leaves cut upward in the same hand, weeks apart, showing the missing page is a repeated act and not a single theft.",
           "[d1] Quill admitted she has read Vell's older notebooks for three weeks and found the first upward cut nine days ago; she copied the last lines of the three cut leaves, each of which stops where something was about to be said.",
           "[d1] The last words of the three cut leaves cannot be matched to Vell's hand from the gutter strips alone; the strips are too narrow and Quill's pencil copy cannot settle the curve of a letter.",
-          "[d1] The last words of the three cut leaves, read in order, are 'remember', 'before', 'yet'. This morning's strip still holds the tail of a 'y' matching the last of them. The cutter chose leaves that stop where something was about to be said."
+          "[d1] The last words of the three cut leaves, read in order, are 'remember', 'before', 'yet'. This morning's strip still holds the tail of a 'y' matching the last of them. The cutter chose leaves that stop where something was about to be said.",
+          "[d1] Vell wrote 'remember before yet' at the head of a fresh leaf to see whether her own hand would finish the sentence, and could not; nothing she tried was a word she could be sure she had meant. The cutter chose leaves that stop where something was about to be said.",
+          "[d1] Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than any answer, and that she would cut the leaf Vell could not read herself back into.",
+          "[d1] Three people read Vell's notebooks closely enough to know where she stops: Hollin the tallyman, the widow Aske, and Dren Marr of the registry. Marr once finished a column in Vell's own slant, and Quill suspects he learned her cut from the inside.",
+          "[d1] Marr's finished margin is a careful traced copy of Vell's slant: his strokes don't thin with tiredness as hers do, his sevens are hooked in two touches instead of one lifted stroke, and a half-erased pencil guide-line runs in the gutter beside the column."
         ]
       },
       "verity": {
@@ -2619,9 +2661,6 @@
         "label": "Dren Marr",
         "kind": "person",
         "facts": [
-          "[d1] registry clerk",
-          "[d1] The column Marr finished in Vell's margin is traced, not natural: whoever wrote it learned her slant by following a guide-line, though whether that was Marr or another hand is unproven.",
-          "[d1] The pencil guide-line beside his finished margin is the same soft lead as the smear that spoiled the impression of Vell's cut page. Whoever ruled the line and whoever blurred the leaf used one stub, though that does not yet prove Marr held it.",
           "[d2] A registry clerk's tools, a ruler and a lead stub, are exactly what a voiding stroke needs; the straight drag on Vell's leaf fits his trade, though it does not yet fit him alone.",
           "[d2] Marr put his ruler and pencil stub on the counter without protest when Vell asked, but offered her a registry form without asking which leaf she meant; the tools are ordinary registry stock and prove nothing alone.",
           "[d2] Named the straight drag as a registry voiding stroke taught to every copyist, hesitated over 'finished', and refused to say who laid it on Vell's leaf.",
@@ -2640,7 +2679,15 @@
         ],
         "createdDay": 1,
         "entityId": "dren-marr",
-        "updatedDay": 2
+        "updatedDay": 2,
+        "summary": "Dren Marr is a registry clerk whose tools, a ruler and a lead stub, match both the pencil guide-line in his traced margin and the voiding stroke on Vell's leaf, though these ties do not yet prove he alone is responsible. He traced and finished one column in Vell's slant and admits he did so to see whether he could finish what she could not, but he refuses to say who laid the voiding stroke. His ruler was out of its drawer for an hour two days ago, and his account of Vell bringing the leaf is true as to the morning but false as to her words, since he never saw her leave and the quoted sentence arrived in her cadence without any source he can name. He is believed to have been given the story…",
+        "summarisedAt": 8,
+        "summaryDay": 2,
+        "archive": [
+          "[d1] registry clerk",
+          "[d1] The column Marr finished in Vell's margin is traced, not natural: whoever wrote it learned her slant by following a guide-line, though whether that was Marr or another hand is unproven.",
+          "[d1] The pencil guide-line beside his finished margin is the same soft lead as the smear that spoiled the impression of Vell's cut page. Whoever ruled the line and whoever blurred the leaf used one stub, though that does not yet prove Marr held it."
+        ]
       },
       "companion-quill": {
         "id": "companion-quill",
@@ -2745,8 +2792,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 4,
+      "grewDay": 2
     },
     "power_glass_assembly": {
       "known": {
@@ -2761,7 +2810,8 @@
       "grewDay": 1,
       "lossFrom": null,
       "lossHow": null,
-      "losses": 0
+      "losses": 0,
+      "heldDay": 2
     },
     "power_grovehome_moot": {
       "known": {
@@ -2843,7 +2893,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -2947,7 +2997,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -2959,8 +3009,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 5,
+      "grewDay": 2
     },
     "power_anvilhall": {
       "known": {
@@ -2969,7 +3021,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -3035,8 +3087,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 22,
+      "grewDay": 2
     },
     "power_coral_court": {
       "known": {
@@ -3069,7 +3123,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -3133,9 +3187,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0
+      "lossFrom": "power_glass_assembly",
+      "lossHow": "feud",
+      "losses": 1
     },
     "power_flesh_temple": {
       "lastVerb": "protect",
@@ -3148,8 +3202,10 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 6,
+      "grewDay": 2
     },
     "power_the_ceaseless": {
       "lastVerb": "expand",
@@ -3161,13 +3217,15 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 22,
+      "grewDay": 2
     },
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3186,8 +3244,10 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 2
     },
     "power_harborward": {
       "lastVerb": "patrol",
@@ -3200,8 +3260,10 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 2
     },
     "power_the_bloodless_hold": {
       "lastVerb": "levy",
@@ -3455,8 +3517,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797097245016,
-  "rev": 78,
+  "updatedAt": 1797098243017,
+  "rev": 81,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3752,23 +3814,23 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 25,
-    "choices": 25,
-    "questUpdates": 24,
-    "scene": 24,
-    "factUpdates": 18,
-    "codexUpdates": 23,
-    "placeUpdates": 16,
-    "sceneEnded": 24,
+    "sceneSummary": 24,
+    "choices": 24,
+    "questUpdates": 23,
+    "scene": 23,
+    "factUpdates": 17,
+    "codexUpdates": 22,
+    "placeUpdates": 15,
+    "sceneEnded": 23,
     "generateRequest": 1,
-    "characterDeltas": 20,
-    "npcUpdates": 23,
-    "timeOps": 20,
+    "characterDeltas": 19,
+    "npcUpdates": 22,
+    "timeOps": 19,
     "_engineClosedScene": 1,
     "ledgerEvents": 2,
     "gambitApt": 1
   },
-  "_opTurns": 25,
+  "_opTurns": 24,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,

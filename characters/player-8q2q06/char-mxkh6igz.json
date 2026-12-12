@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 3,
-  "xp": 216,
+  "xp": 238,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -75,7 +75,7 @@
   "maxHealth": 35,
   "health": 35,
   "maxEnergy": 134,
-  "energy": 112,
+  "energy": 103,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -105,6 +105,23 @@
       ],
       "consumable": true,
       "pinned": true
+    },
+    {
+      "id": null,
+      "name": "Scented Leaf Addressed to Vell",
+      "kind": "quest",
+      "qty": 1,
+      "description": "A single clean sheet in a tall, square, hurried hand, folded in thirds and dosed with the sweet flower-going-over smell. It was slid down the side of the registry's spent-leaf basket and is addressed to Vell by name.",
+      "consumable": false,
+      "_contract": {
+        "verdict": "reject",
+        "missing": [
+          "id"
+        ],
+        "vague": [
+          "effect-resolvable"
+        ]
+      }
     }
   ],
   "deeds": [],
@@ -123,75 +140,28 @@
         "player": "Lay out what Marr, Haskett and the leaf have shown, and ask Quill what a sweet smell and a placed memory could share",
         "summary": "Vell set out the smell, the gap in Marr's hand and the placed sentence before Quill and the registry clerks; Quill could not name what they share, but Haskett added that the sweet smell was strongest by the cold stove where spent leaves are kept.",
         "narration": "You lay it out the way you'd lay out a column that won't foot: Marr's ruler gone from its drawer for an hour, the quoted sentence that came to him whole with nothing around it, the sweet smell that Haskett has now sworn to as well. Then you turn to Quill and ask what a flower going over and a memory put into a man's head could have in common.\n\nQuill opens her mouth, and it is the wrong kind of quiet that follows. Her hand goes to a pocket and comes out with nothing in it. \"Oh — it's, there's the old, the register-hall scent-ledgers, I think there was a… no.\" She laughs once, badly. \"I keep reaching for the shelf and the shelf is the wrong shelf. Give me a day with the Heights index and I could tell you.\" You have the sense she is being honest about not knowing and dishonest about how much she wishes she did. She does not look at you for the next breath.\n\nBehind her, Haskett has stopped pretending to copy. He sets his pen across the inkwell and says, to the room in general, \"If it's any use, the smell was strongest by the cold stove, not the door.\" Marr stands very still at the counter with your folded leaf under his waistcoat, and says nothing at all. The stove is where the registry keeps its spent leaves before they are carried out. That is as far as the room gives you this morning."
+      },
+      {
+        "player": "GAMBIT — Find what was left among the spent leaves by the cold stove, and who left it",
+        "summary": "At the cold stove Vell found a single scented leaf, addressed to her, slid down the basket's side; Haskett confirmed through Verity that someone opened the stove-door silently two mornings ago.",
+        "narration": "You cross to the cold stove with Haskett a pace behind you and crouch at the basket. The Cleared Look settles over the pile and the heap sorts itself the way a ledger sorts under a ruler: damp spoilage, ordinary ink-ruin, and one leaf that doesn't belong. It is a clean sheet in a tall, square, hurried hand, folded in thirds and slid down the basket's side, not dropped. Under it lies a faint stain the colour of tea. The sweet smell is strongest here, a pressed flower going over, and it comes off that one leaf and nothing else in the basket.\n\nYou straighten and ask Haskett, low and level, who has been near the stove or the basket, and you let Verity listen to the answer rather than the man. He says the basket is emptied Fridays and nobody goes near it but the boy with the broom. Then he adds that someone did stand here two mornings ago, before the shutters were propped, and he never saw a face. He heard the stove-door's hinge, which is dry and always sticks. It did not stick. Every word of it rings true, and the last part lands as a plain fact with nothing wrapped around it.\n\nQuill has stopped fidgeting. Marr, at the counter, has the look of a man who knows what is in the basket and has just decided not to know it. His hand has gone flat over the waistcoat where your true sentence sits folded. The leaf in your fingers carries the sweet smell up to your face, and your name is written at its head.\n\n*✦ Scented Leaf Addressed to Vell — added to your pack.*"
       }
     ],
     "lastTurn": {
-      "narration": "You lay it out the way you'd lay out a column that won't foot: Marr's ruler gone from its drawer for an hour, the quoted sentence that came to him whole with nothing around it, the sweet smell that Haskett has now sworn to as well. Then you turn to Quill and ask what a flower going over and a memory put into a man's head could have in common.\n\nQuill opens her mouth, and it is the wrong kind of quiet that follows. Her hand goes to a pocket and comes out with nothing in it. \"Oh — it's, there's the old, the register-hall scent-ledgers, I think there was a… no.\" She laughs once, badly. \"I keep reaching for the shelf and the shelf is the wrong shelf. Give me a day with the Heights index and I could tell you.\" You have the sense she is being honest about not knowing and dishonest about how much she wishes she did. She does not look at you for the next breath.\n\nBehind her, Haskett has stopped pretending to copy. He sets his pen across the inkwell and says, to the room in general, \"If it's any use, the smell was strongest by the cold stove, not the door.\" Marr stands very still at the counter with your folded leaf under his waistcoat, and says nothing at all. The stove is where the registry keeps its spent leaves before they are carried out. That is as far as the room gives you this morning.",
-      "sceneSummary": "Vell set out the smell, the gap in Marr's hand and the placed sentence before Quill and the registry clerks; Quill could not name what they share, but Haskett added that the sweet smell was strongest by the cold stove where spent leaves are kept.",
+      "narration": "You cross to the cold stove with Haskett a pace behind you and crouch at the basket. The Cleared Look settles over the pile and the heap sorts itself the way a ledger sorts under a ruler: damp spoilage, ordinary ink-ruin, and one leaf that doesn't belong. It is a clean sheet in a tall, square, hurried hand, folded in thirds and slid down the basket's side, not dropped. Under it lies a faint stain the colour of tea. The sweet smell is strongest here, a pressed flower going over, and it comes off that one leaf and nothing else in the basket.\n\nYou straighten and ask Haskett, low and level, who has been near the stove or the basket, and you let Verity listen to the answer rather than the man. He says the basket is emptied Fridays and nobody goes near it but the boy with the broom. Then he adds that someone did stand here two mornings ago, before the shutters were propped, and he never saw a face. He heard the stove-door's hinge, which is dry and always sticks. It did not stick. Every word of it rings true, and the last part lands as a plain fact with nothing wrapped around it.\n\nQuill has stopped fidgeting. Marr, at the counter, has the look of a man who knows what is in the basket and has just decided not to know it. His hand has gone flat over the waistcoat where your true sentence sits folded. The leaf in your fingers carries the sweet smell up to your face, and your name is written at its head.\n\n*✦ Scented Leaf Addressed to Vell — added to your pack.*",
+      "sceneSummary": "At the cold stove Vell found a single scented leaf, addressed to her, slid down the basket's side; Haskett confirmed through Verity that someone opened the stove-door silently two mornings ago.",
       "choices": [
         {
-          "label": "Go to the cold stove and read what has been left among the spent leaves",
+          "label": "Read the leaf aloud where Marr and Haskett can hear it",
           "attribute": "mental",
-          "subAttribute": "insight",
+          "subAttribute": "reason",
           "axes": {
-            "concrete_abstract": -0.2
+            "falsehood_truth": 0.4
           },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "energyCost": 4,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Haskett quietly who has been near the stove or the spent-leaf basket this week",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Tell Marr plainly you do not think he is the cutter, and ask what he will do now that he holds the true sentence",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
-            "comfort"
-          ],
-          "abilityId": "weight_of_truth",
-          "energyCost": 4,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Step out of the registry with Quill and let the morning settle before you decide",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
+            "study",
             "careful"
           ],
           "abilityId": null,
@@ -199,80 +169,146 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null
+        },
+        {
+          "label": "Ask Marr plainly whether he has read this leaf",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.5
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "threaten"
+          ],
+          "abilityId": "weight_of_truth",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Read it alone first, then decide what the others may know",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "study"
+          ],
+          "abilityId": "the_plain_seeing",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Quill to hold the leaf while you examine the stove-door hinge",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "help"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "energy": -3
+        "inventoryAdd": [
+          {
+            "name": "Scented Leaf Addressed to Vell",
+            "kind": "quest",
+            "description": "A single clean sheet in a tall, square, hurried hand, folded in thirds and dosed with the sweet flower-going-over smell. It was slid down the side of the registry's spent-leaf basket and is addressed to Vell by name.",
+            "consumable": false
+          }
+        ]
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Quill could not name what a placed memory and the sweet smell share; Haskett says the smell was strongest by the cold stove, where spent leaves are kept."
+          "note": "At the registry's cold stove Vell found a scented leaf addressed to her in a tall, square, hurried hand. Haskett, heard under Verity, says the stove-door opened silently two mornings ago, though its hinge always sticks."
         }
       ],
+      "stageOps": [],
       "scene": {
-        "setting": "Inside the registry hall at the long counter, morning, early rains; cold stone, a damp-ink and lamp-oil smell, shutters propped, the stove unlit at the side of the room.",
+        "setting": "Inside the registry hall, crouched at the cold stove beside the basket of spent leaves, morning, early rains; cold stone, damp ink and lamp oil, with the sweet flower smell strongest here, shutters propped.",
         "npcsPresent": [
           {
             "name": "Dren Marr",
-            "state": "standing still at the counter, Vell's folded leaf under his waistcoat, saying nothing"
+            "state": "standing at the counter with his hand flat over the waistcoat that holds Vell's true leaf, saying nothing"
           },
           {
             "name": "Lyle Haskett",
-            "state": "pen laid across the inkwell, speaking up from the far desk"
+            "state": "beside Vell at the stove, pen laid across his inkwell at the far desk behind him"
           },
           {
             "name": "Quill",
-            "state": "beside Vell, rattled at having no answer, avoiding her eye"
+            "state": "close by, still, not fidgeting, eyes on the leaf"
           }
         ],
         "objects": [
+          "the scented leaf in Vell's hand",
+          "the spent-leaf basket",
+          "the cold stove with its stove-door",
           "Marr's ruler and lead stub on the counter",
-          "the cold stove with its basket of spent leaves",
-          "Vell's blue notebook with the cut page",
-          "the folded square of Quill's copied lines"
+          "Vell's blue notebook with the cut page"
         ],
         "threads": [
-          "the sweet smell strongest by the cold stove",
-          "who placed the false sentence in Marr",
-          "what Marr will do with the true leaf he holds",
-          "Quill's hidden vanity about the voiding stroke"
+          "who wrote the leaf and why it is addressed to Vell",
+          "what the leaf says",
+          "why the stove-door's hinge did not stick two mornings ago",
+          "whether Marr has read it"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "second-clerk",
-          "note": "Offered that the sweet smell was strongest by the cold stove, not the door.",
+          "note": "Told Vell, heard true under Verity, that the basket is emptied Fridays by the broom boy, and that two mornings ago someone stood at the stove before opening, the dry hinge silent for once; he saw no face.",
           "learned": [
-            "Remembers the smell as strongest near the cold stove"
+            "The stove-door hinge is dry and always sticks; two mornings ago it made no sound",
+            "He heard someone at the stove before the shutters were propped but saw no face"
           ],
           "relationshipDelta": 1
         },
         {
           "op": "update",
           "npcId": "dren-marr",
-          "note": "Stood silent while Vell laid out the placed memory and the smell."
+          "note": "Watched Vell find the scented leaf in the basket and went flat-handed over his waistcoat, offering nothing."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Haskett says the sweet smell in the registry two mornings ago was strongest by the cold stove, where spent leaves are kept, not by the door.",
-          "subjectId": "second-clerk"
+          "text": "Vell found a clean scented leaf, folded in thirds and addressed to her in a tall, square, hurried hand, slid down the side of the registry's spent-leaf basket by the cold stove; the sweet smell comes from it alone."
+        },
+        {
+          "op": "add",
+          "text": "Lyle Haskett, heard true under Verity, says the registry stove-door's hinge always sticks, yet two mornings ago someone opened it silently before the shutters were propped; he saw no face."
         }
       ],
       "placeUpdates": [
         {
-          "note": "The registry's cold stove, where spent leaves are kept, was the centre of the sweet smell two mornings ago.",
-          "subPlace": {
-            "name": "The cold stove",
-            "parent": "the registry hall",
-            "note": "Spent-leaf basket beside it; the sweet smell was strongest here",
-            "visited": false
+          "note": "A scented leaf addressed to Vell was found slid down the side of the spent-leaf basket by the registry's cold stove; Vell took it.",
+          "flag": {
+            "scented_leaf_found": "true",
+            "stove_door_silent_two_mornings_ago": "true"
           }
         }
       ],
@@ -281,50 +317,51 @@
           "topic": "the-missing-page",
           "label": "The Missing Page",
           "kind": "lore",
-          "fact": "Quill could not say what a sweet smell and a placed memory share; Haskett puts the smell strongest by the registry's cold stove, among the spent leaves.",
+          "fact": "A scented leaf addressed to Vell in a tall, square, hurried hand was found slid down the side of the registry's spent-leaf basket at the cold stove; the sweet smell comes from it alone. Haskett says the stove-door, whose hinge always sticks, opened silently before opening two mornings ago.",
           "links": [
             "dren-marr",
             "second-clerk",
-            "companion-quill"
+            "the-unblinking-stone"
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short exchange at the counter"
+        "hoursPassed": 0.5,
+        "why": "a careful search of the basket and a quiet word with Haskett"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Inside the registry hall at the long counter, morning, early rains; cold stone, a damp-ink and lamp-oil smell, shutters propped, the stove unlit at the side of the room.",
+      "setting": "Inside the registry hall, crouched at the cold stove beside the basket of spent leaves, morning, early rains; cold stone, damp ink and lamp oil, with the sweet flower smell strongest here, shutters propped.",
       "npcsPresent": [
         {
           "name": "Dren Marr",
-          "state": "standing still at the counter, Vell's folded leaf under his waistcoat, saying nothing"
+          "state": "standing at the counter with his hand flat over the waistcoat that holds Vell's true leaf, saying nothing"
         },
         {
           "name": "Lyle Haskett",
-          "state": "pen laid across the inkwell, speaking up from the far desk"
+          "state": "beside Vell at the stove, pen laid across his inkwell at the far desk behind him"
         },
         {
           "name": "Quill",
-          "state": "beside Vell, rattled at having no answer, avoiding her eye"
+          "state": "close by, still, not fidgeting, eyes on the leaf"
         }
       ],
       "objects": [
+        "the scented leaf in Vell's hand",
+        "the spent-leaf basket",
+        "the cold stove with its stove-door",
         "Marr's ruler and lead stub on the counter",
-        "the cold stove with its basket of spent leaves",
-        "Vell's blue notebook with the cut page",
-        "the folded square of Quill's copied lines"
+        "Vell's blue notebook with the cut page"
       ],
       "threads": [
-        "the sweet smell strongest by the cold stove",
-        "who placed the false sentence in Marr",
-        "what Marr will do with the true leaf he holds",
-        "Quill's hidden vanity about the voiding stroke"
+        "who wrote the leaf and why it is addressed to Vell",
+        "what the leaf says",
+        "why the stove-door's hinge did not stick two mornings ago",
+        "whether Marr has read it"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-registry-counter",
       "name": "The registry counter",
@@ -352,14 +389,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Marr admitted to finishing one column in Vell's margin; his hands went to the ruler. The second clerk witnessed it.",
         "Marr admitted he finished the column on her last unfinished page to see if he could end what she could not; he still does not say who laid the voiding stroke.",
         "Quill truthfully denied telling Marr which page to finish; she admitted only asking him what a voiding stroke means. Marr claims Vell herself left the unfinished leaf on his counter before opening and never came back for it. That claim is not yet tested.",
         "Under Verity Marr gave a true morning but a hollow quotation of Vell's words, and admitted he never saw her leave: the claim that she left the leaf herself is shown to be words he was handed, not something he witnessed.",
         "Marr cannot name who handed him the words he attributed to Vell; the quotation arrived in him as certain memory, with her cadence and no source.",
         "Marr's account of the morning is true in every sensory detail except the quoted sentence, which arrived whole with no surrounding sensation and a gap where his hand left the ruler; the sentence was placed in him, not remembered.",
         "Marr's false quotation has been corrected under a Standing Word and Haskett independently confirms a sweet flower-going-over smell in the registry two mornings ago; the placing of the sentence is real and was done around that hour.",
-        "Quill could not name what a placed memory and the sweet smell share; Haskett says the smell was strongest by the cold stove, where spent leaves are kept."
+        "Quill could not name what a placed memory and the sweet smell share; Haskett says the smell was strongest by the cold stove, where spent leaves are kept.",
+        "At the registry's cold stove Vell found a scented leaf addressed to her in a tall, square, hurried hand. Haskett, heard under Verity, says the stove-door opened silently two mornings ago, though its hinge always sticks."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -443,7 +480,6 @@
       },
       "relationship": -2,
       "history": [
-        "[d2] Named the voiding stroke as a closing mark under pressure, hesitated over 'finished', and refused to explain the stroke on Vell's leaf.",
         "[d2] Listened without appearing to, his hand shifted toward his stub on the counter when the clerk spoke of the ruler.",
         "[d2] Admitted under direct confrontation to finishing one column in Vell's margin; his hands went to the ruler and stub; he would not look at her face.",
         "[d2] Admitted finishing the column on the last unfinished page in Vell's slant; says it was meant to help and did not.",
@@ -452,7 +488,8 @@
         "[d2] Under the Weight of Truth, admitted he cannot name who gave him the words he attributed to Vell; says the sentence arrived whole, in her cadence, as certain memory, and that he believed it because she has never lied to him.",
         "[d2] Walked Vell through the morning the sentence arrived; every sensory detail held true, but the sentence itself had no surrounding sensation and he cannot say when his hand left the ruler.",
         "[d2] Took Vell's written leaf under a Standing Word and folded it into his waistcoat; accepted that the quoted sentence was not what was said.",
-        "[d2] Stood silent while Vell laid out the placed memory and the smell."
+        "[d2] Stood silent while Vell laid out the placed memory and the smell.",
+        "[d2] Watched Vell find the scented leaf in the basket and went flat-handed over his waistcoat, offering nothing."
       ],
       "knownFacts": [
         "Quill asked him eight days ago what a straight pencil line across a leaf means; he told her it closes a finished page",
@@ -481,7 +518,7 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 12,
+      "met": 13,
       "statusNote": "Has stopped guarding his hands; has made a claim about Vell's own forgotten visit and is waiting to see what she does with it."
     },
     "second-clerk": {
@@ -494,7 +531,7 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "relationship": 3,
+      "relationship": 4,
       "history": [
         "[d2] Answered Vell's quiet question about the ruler and stub, and said the ruler was out an hour two days ago.",
         "[d2] Looked up and listened openly when Vell questioned Quill at full voice.",
@@ -502,13 +539,16 @@
         "[d2] Kept listening, pen down, as Marr admitted he has no source for the words.",
         "[d2] Kept listening, pen down, as Marr walked through the morning.",
         "[d2] Confirmed a faint sweet, flower-going-over smell in the registry two mornings ago; took it for damp at the time.",
-        "[d2] Offered that the sweet smell was strongest by the cold stove, not the door."
+        "[d2] Offered that the sweet smell was strongest by the cold stove, not the door.",
+        "[d2] Told Vell, heard true under Verity, that the basket is emptied Fridays by the broom boy, and that two mornings ago someone stood at the stove before opening, the dry hinge silent for once; he saw no face."
       ],
       "knownFacts": [
         "Marr's stub stays on the counter",
         "Marr's ruler left its drawer for an hour two days ago, before opening",
         "Smelled something sweet and floral, faint, past its best, in the registry two mornings ago before the shutters were propped",
-        "Remembers the smell as strongest near the cold stove"
+        "Remembers the smell as strongest near the cold stove",
+        "The stove-door hinge is dry and always sticks; two mornings ago it made no sound",
+        "He heard someone at the stove before the shutters were propped but saw no face"
       ],
       "skillsObserved": [
         "precise recall of registry routine"
@@ -527,14 +567,13 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 7
+      "met": 8
     }
   },
   "placeMemory": {
     "the_unblinking_stone": {
       "visits": 1,
       "notes": [
-        "[d2] Vell's own rubbing over the facing leaf has been identified and separated from the older straight drag beneath it.",
         "[d2] Quill has admitted one night-visit to Vell's copyist's room, the night before she found the first upward cut.",
         "[d2] Vell identified the straight drag on the facing leaf as a registry copyist's voiding stroke, laid by someone who carries a ruler and a lead stub.",
         "[d2] Vell visited the registry hall and examined Dren Marr's ruler and pencil stub openly at his counter; both were ordinary stock tools and proved nothing.",
@@ -545,7 +584,8 @@
         "[d2] At the registry counter, Marr admitted under the Weight of Truth that he cannot name who handed him the false quotation of Vell; it arrived in him as certain memory.",
         "[d2] Vell sat Marr down and logged his account of the sentence's arrival in her Scholar's Margin; the sentence was placed in him, with a gap where his hand left the ruler and an unnamed sweet smell that morning.",
         "[d2] Vell's true sentence, torn from the blue notebook, is now held by Marr under a Standing Word; Haskett confirmed the sweet smell of two mornings ago.",
-        "[d2] The registry's cold stove, where spent leaves are kept, was the centre of the sweet smell two mornings ago."
+        "[d2] The registry's cold stove, where spent leaves are kept, was the centre of the sweet smell two mornings ago.",
+        "[d2] A scented leaf addressed to Vell was found slid down the side of the spent-leaf basket by the registry's cold stove; Vell took it."
       ],
       "flags": {
         "page_cut_upward": "true",
@@ -1798,7 +1838,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 33,
+    "turnsSinceOffer": 34,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2529,7 +2569,8 @@
           "[d2] Under Vell's Weight of Truth, Marr admitted he has no source for the quoted words: the sentence arrived whole, in Vell's cadence, as certain memory, and he believed it because she has never lied to him. Someone put a sentence into a man rather than telling it to him.",
           "[d2] Whoever laid the false quotation in Marr did it without leaving sensation around it, and during a gap in his hand's hold of the ruler; a sweet, flower-going-over smell was present that morning.",
           "[d2] A sweet, flower-going-over smell was present in the registry on the morning Marr's ruler left its drawer; Marr smelled it and Haskett independently confirmed it, taking it for damp. It was gone before the shutters were propped.",
-          "[d2] Quill could not say what a sweet smell and a placed memory share; Haskett puts the smell strongest by the registry's cold stove, among the spent leaves."
+          "[d2] Quill could not say what a sweet smell and a placed memory share; Haskett puts the smell strongest by the registry's cold stove, among the spent leaves.",
+          "[d2] A scented leaf addressed to Vell in a tall, square, hurried hand was found slid down the side of the registry's spent-leaf basket at the cold stove; the sweet smell comes from it alone. Haskett says the stove-door, whose hinge always sticks, opened silently before opening two mornings ago."
         ],
         "links": [
           "the-unblinking-stone",
@@ -3238,15 +3279,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.80610380081493,
-    "patient": 6.5503801759107585,
-    "craft": 0.4798813315685538,
-    "generous": 1.2965331352308156,
-    "cautious": 12.801192287145934,
-    "strategic": 6.221438147133213,
-    "social": 9.646326520004607,
-    "risky": 3.6860880942049783,
-    "carousing": 0.6181412104811282
+    "cerebral": 32.03595120579456,
+    "patient": 6.386620671512989,
+    "craft": 0.4678842982793399,
+    "generous": 1.2641198068500452,
+    "cautious": 13.481162479967285,
+    "strategic": 8.065902193454882,
+    "social": 10.405168357004491,
+    "risky": 3.5939358918498536,
+    "carousing": 0.6026876802191
   },
   "aptitudes": [
     "scholar",
@@ -3254,7 +3295,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 30,
+  "actionCount": 31,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3470,14 +3511,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797098856482,
-  "rev": 87,
+  "updatedAt": 1797098972362,
+  "rev": 89,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 33
+    "the_stark_reach": 34
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3630,10 +3671,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T18:07:36.477Z",
+      "lastAt": "2026-12-12T18:09:32.356Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 33
+      "beats": 34
     }
   ],
   "filmsUnlocked": {
@@ -3790,29 +3831,41 @@
       "text": "Haskett says the sweet smell in the registry two mornings ago was strongest by the cold stove, where spent leaves are kept, not by the door.",
       "day": 2,
       "subjectId": "second-clerk"
+    },
+    {
+      "id": "f26",
+      "text": "Vell found a clean scented leaf, folded in thirds and addressed to her in a tall, square, hurried hand, slid down the side of the registry's spent-leaf basket by the cold stove; the sweet smell comes from it alone.",
+      "day": 2,
+      "subjectId": null
+    },
+    {
+      "id": "f27",
+      "text": "Lyle Haskett, heard true under Verity, says the registry stove-door's hinge always sticks, yet two mornings ago someone opened it silently before the shutters were propped; he saw no face.",
+      "day": 2,
+      "subjectId": null
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 27,
-    "choices": 27,
-    "questUpdates": 26,
-    "scene": 26,
-    "factUpdates": 20,
-    "codexUpdates": 25,
-    "placeUpdates": 18,
-    "sceneEnded": 26,
+    "sceneSummary": 28,
+    "choices": 28,
+    "questUpdates": 27,
+    "scene": 27,
+    "factUpdates": 21,
+    "codexUpdates": 26,
+    "placeUpdates": 19,
+    "sceneEnded": 27,
     "generateRequest": 1,
-    "characterDeltas": 22,
-    "npcUpdates": 25,
-    "timeOps": 22,
+    "characterDeltas": 23,
+    "npcUpdates": 26,
+    "timeOps": 23,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1
   },
-  "_opTurns": 27,
+  "_opTurns": 28,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3824,8 +3877,8 @@
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "the_plain_seeing": 4,
-      "verity": 9,
+      "the_plain_seeing": 5,
+      "verity": 10,
       "established_fact": 1,
       "weight_of_truth": 5,
       "true_ground": 1,
@@ -4000,18 +4053,19 @@
   ],
   "skillUses": {
     "craft": 1,
-    "study": 15,
+    "study": 16,
     "help": 2,
-    "careful": 18,
+    "careful": 19,
     "scout": 6,
-    "investigate": 12,
+    "investigate": 13,
     "analyze": 8,
-    "persuade": 13,
-    "plan": 2,
+    "persuade": 14,
+    "plan": 3,
     "risky": 5,
     "discipline": 1,
     "gamble": 1,
-    "travel": 1
+    "travel": 1,
+    "prepare": 1
   },
   "purse": {
     "crystal": 0,

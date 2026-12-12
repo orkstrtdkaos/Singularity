@@ -42,6 +42,28 @@ No turns. Live play saved Vell at 15:46, three minutes before this run, so I too
 | 4 | 📜 Quest Log | Opened it | "HEARD OF HERE, AND FAR OFF (2)": What the Water Remembers ("It begins at Millbrook, about 61 days on foot from here") and The Choir That Means Nothing (47 days), each with "Take it on". Then ACTIVE (1) The Lawspeaker's Seal; RESOLVED (1) The Cut Page · Copy; COMPLETED (2), **two "Journey to Harmonic Heights"**. | 0.87 s | F72 is fixed: far-off quests say how far. The second completed journey still reads as an unwalked plan (F85, below). |
 | 5 | Quest Log → The Lawspeaker's Seal | Opened it | Premise, "From a rumor from the Heights · **started day 12/12/2026**", five "story so far" lines, "Ask the GM for guidance", **"This is done", "Let it go"**, Back. | 0.7 s | U23 is fixed: a GM-made quest can now be closed. I didn't press either (the live session decides). "started day 12/12/2026" mixes a calendar date with the game's "Day 5" (F100). The premise is Halvard's errand, word for word (F101). |
 
+### c. Regression (2.30.2; open findings a player can see, chosen from those not re-checked in Sessions 7–9)
+
+| Finding | Now (2.30.2) | How I know |
+|---|---|---|
+| F80 / P34 question boxes without a name | **Fixed.** "+ New player" opens a box labelled "Who is playing?" (`aria-labelledby="gb-title"`); the party box is labelled by its question (`gb-words`). P34 can close. | Script, roster and play screen. |
+| F6 / U18 two buttons called Act | **Fixed (2.29.0):** the row reads "Act / Ask GM / Do it / ⚙ Plan". | Play screen text. |
+| F68 Play-style speaks engine | **Fixed.** Plain lines: "+5 when you act on a plan, prepare or scout first", "−2 when you act on a plan…" (Stalwart), and Sage says "It grows out of Scholar, and both count." The key line under the chips explains the rings. | The six chips' texts. |
+| U19 a six-line empty purse | **Fixed:** "Purse · empty · NOTHING ON YOU", with "The 5 kinds of money" folded below. | Character sheet. |
+| F61 the sheet's unlabeled select | **Fixed:** 0 unlabeled controls on the sheet. | Script. |
+| U24 no place search on the World Map | **Fixed (2.30.1):** "FIND A PLACE" with a labelled field ("a place you have heard of") and "Show me". | World Map. |
+| F3 on the Map | **Fixed on the Map:** the field and layer toggles now pass; only the version chip (38×21) is under 24 px. The sheet still has 19 (ⓘ 16×16, the place and people chips 22–23 px tall). | Script. |
+| F72 "Available here" 86 days away | **Fixed:** "HEARD OF HERE, AND FAR OFF (2)", each with "It begins at Millbrook, about 61 days on foot from here." | Quest Log. |
+| U23 an improvised quest can't be closed | **Fixed:** The Lawspeaker's Seal (GM-made) has "This is done", "Let it go" and "Ask the GM for guidance". Not pressed. | Quest page. |
+| F76 a traveler told about herself | **Fixed (2.30.1):** the top line names Halvard, not Vell. | Play screen. |
+| F73 two seasons at once | **Answered by design:** the clock's tooltip now says "The season is this part of the world's: far north or south of here, the year has others." Vell's header reads "(mid-spring)" at the Heights. The standing telling still says "only early-rains cold", written before she moved. | Header tooltip. |
+| U22 the bond card shows authoring notes | **Fixed in code:** the stage card renders `stageTextForPlayer(st)` (`app.js` 11447, 12128). Not seen on screen: no stage turned this run. | Code. |
+| F7 / P28 asterisks in the Library | **Fixed:** `power_systems.md` and `EXESA.md` have 0 paragraphs with unpaired `**`; the smoke ceiling is 0 everywhere (CCODE-751). P28 can close. | File count and `tests/smoke.mjs` 26378. |
+| U12 the Player's Guide opens on build notes | **Better:** it opens "What it is like to play…", no STATUS block. Still shows two repo pointers a player can't follow: "Every craft… is listed in SKILLS.md" (line 14; SKILLS.md is itself stale, P14) and "Field names, JSON shapes, engine internals — FIELD_REFERENCE.md" (line 690). **U13:** "why?" is covered now (line 231); Boost (✦) still isn't. | Library, `docs/PLAYERS_GUIDE.md`. |
+| U3 one place, three numbers | **Still open:** the chip says "Precursor thin 62%", its explainer "stands at 46% here", and the Map "Precursor lattice 60%". | Play screen, Map. |
+| F85 / P36 a journey to where she stands | **Half fixed by the 2.30.2 fold:** nothing is active now, but Completed lists **two** "Journey to Harmonic Heights", and the second still reads as an unwalked plan: "about 1 day on foot · 1 ration… you carry 0 (1 short)… · alone. Ready yourself… and set out when you are ready." The first says "after **1 days** on the road" (F100). P36 stays open for the duplicate id. | Quest Log. |
+| F82 the invented stand-in | **The code is in (2.30.2: the GM is told who is near), but Vell's story still has Corvin** on the bench, holding the seal and the errand that are Halvard's, with Halvard listed "here" in the same place. → **F101**. | Play screen, party panel, quest page. |
+
 ## Session 9 — 2026-12-12, 14:49 to 15:04 CST · v2.30.0 on main · review and regression from a local copy (1264, 768 and 390 px)
 
 No turns. Live play saved Vell at 14:33 and Halvard at 14:47, two minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. As in Sessions 7 and 8, I loaded **a copy of Vell's save from origin (as of 14:33) into a local copy of 2.30.0** in my own workspace, with `?dev=0` and every request that isn't to the local copy blocked (the page asked only for the art service, and was refused). Nothing I pressed there reached a save, a model or the family.

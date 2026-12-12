@@ -64,7 +64,7 @@ they refuse the "don't think" setting the helper sends, and the helper's fallbac
 fully on. Thinking counts against the space the game allows for an answer, so:
 
 - the biography ran out of room both times (1,024 tokens, most of it thinking);
-- the first opening ran out at 8,000 tokens with no answer in it at all, and the game's own retry is what landed.
+- the first opening ran out at 8,000 tokens with no answer in it at all. **What made the opening land after that is unknown.** I wrote here that the game's own retry did it; CCode pointed out that the retry at the time quoted the empty reply back, which is an error, and that Vell's save holds a complete structured opening the prose fallback doesn't produce. Two creations were running at once, so the console lines may be interleaved in a way I misread.
 
 The console said `model=claude-sonnet-4-6` throughout, because that line printed what the game asked for, not who answered.
 
@@ -102,8 +102,16 @@ Left as it is, and why: retries can still stack (the helper once, then the game 
 reply stays cut off. Each layer is needed for someone: the helper for family play, the game for a player on their own
 key. Worst case is bounded and now logged.
 
-Answered: row 3. The roster sends a player with no characters to the shared-world page on purpose, to find saves from
-another device (`app.js`, the roster's auto-discovery). So it isn't a stray redraw; the page just had no way forward.
+**Row 3, corrected twice.** I first called it a stray redraw, then "by design". CCode checked: the automatic lookup is
+for a known player on a new device, and "+ New player" has a fresh key that can't have saves, so the page always comes
+back empty. It is a bug. In his pass.
+
+### Reviewed by CCode (12-12, `po/CCODE_20261212_review_of_742442b.md`), re-checked at 2.28.5
+
+He ran the full suite (31 of 33 green; the two reds are the ones that were red before me) and confirmed the main fixes
+work. Still wrong, and going into one pass of his: an empty telling handed over as a good one; my "no more room" check,
+which can never fire because the game can't see what the helper really asked for; the new-player page; a failed Begin
+that says nothing and lists a character that wasn't saved. He also found the cause of P1.
 
 ### Not yet checked
 
@@ -122,17 +130,17 @@ another device (`app.js`, the roster's auto-discovery). So it isn't a stray redr
 
 | # | Found | What | Why it's bigger |
 |---|---|---|---|
-| P1 | 12-12 | **The describe door and the record disagree.** The reasoning picked Abstract for Vell's second people; the build got Light. | Needs the describe prompt and the id mapping read together, and a rule for what happens when a pick isn't a legal neighbour. |
+| P1 | 12-12 | **The describe door and the record disagree.** The reasoning picked Abstract for Vell's second people; the build got Light. | **Cause found by CCode:** the prompt never says the second people must neighbour the first (it says it of the third, which is free); an illegal pick is swapped for the first legal neighbour; the card shows the new name over the old reasons. Of 528 pairs the prompt allows, the engine accepts 48. **Ruled (Aevi):** fix the prompt, and if the pick is still illegal ask once more with the legal list. I write the prompt lines; CCode builds it. |
 | P2 | 12-12 | **Describing yourself should carry forward.** Attributes, and the six story fields, start blank after a five-sentence description. | The describe call would need to return them, and each later screen would need to accept a draft. |
 | P3 | 12-12 | **The wait for the first scene.** About 90 s from Begin, 30 s for the circle, 25 s for a weave. Part was the model fault above; I'll re-time after the fix. | If it is still long: a streamed first scene, or the opening written while the closing film plays. |
 | P4 | 12-12 | ~~A new player lands on a "shared world" page.~~ **Answered 12-12:** by design (it looks for saves from another device); the page now offers New Character. | Open question for Erik: should a brand-new player skip that page entirely? |
 | P5 | 12-12 | **"While you were away…" on a newborn character.** | Whether a new character should hear the world's news at all, and in what words, is a design choice. |
 | P6 | 12-12 | **Chances of 18–32% on every starting craft.** | A balance question; I need to play before I have a view. |
-| P7 | 12-12 | **Two players named "Drizzy".** | Needs Erik to say which is real before anything is merged. |
+| P7 | 12-12 | **Two players named "Drizzy".** | CCode: `player-0jwfjo` is the live one (last save 10-20). `player-7bxzzd` stopped 09-09 but holds the only copy of Saehara Makashi. Move her before anything is removed. Erik's call. |
 | P8 | 12-12 | **"New player name" is a browser prompt box.** | Small, but the same is probably true of other prompts; worth one pass. |
 | P9 | 12-12 | **The suite needs more memory than a small machine has.** `how_it_works` aborts. | Splitting a 12,000-line suite is its own job. |
 | P10 | 12-12 | **Erik: "consider running the impeccable skills on the ui at some point."** | A whole-interface design pass. I don't have a skill by that name in this session; to ask him where it lives. |
-| P11 | 12-12 | **A stray empty file named `0` at the repo root.** | Harmless; I'd like his word before deleting anything. |
+| P11 | 12-12 | ~~A stray empty file named `0` at the repo root.~~ **Removed 12-12.** | It was mine: it came in with my own commit on 09-12. |
 | P12 | 12-12 | **The models page can move a task to a model the game wasn't written for, with no warning.** | It should say when a choice changes how much room or thinking a task gets, offer "test this task now", and let Erik set how hard each task thinks (today the helper decides: low, for Singularity). |
 | P13 | 12-12 | **Three calls and the ask channel don't get the cut-off second try** (nemesis choice, codex summary, codex judgement, asking the GM). | They call the model directly; moving them is CCode's ground. |
 | P15 | 12-12 | **The play screen breaks in a narrow window** (about 530 px): choices overlap the left column. | A layout pass; belongs with the interface review (P10) and a look on a real phone. |

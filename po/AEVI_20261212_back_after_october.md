@@ -23,9 +23,9 @@ Two days of commits went in after it with nothing written down.
 - **The first ten minutes found a real break.** On 12-11 Erik moved most tasks to newer models on the models page.
   Those models think by default and count it against `max_tokens`; `claude-ask` didn't know how to ask them not to.
   The weave failed every time and the opening scene failed before it worked. Detail in the playtest log.
-- **v2.28.4** (branch `aevi/first-ten-minutes`): Begin runs once; cut-off and empty replies are asked for again
+- **v2.28.4, then 2.28.5 after review** (on main): Begin runs once; cut-off and empty replies are asked for again
   properly; the console names the model that answered; `sceneSummary` is in the op vocabulary.
-- **`rating-apps` branch `aevi/least-thinking`**: the helper's fix.
+- **`rating-apps`, on main**: the helper's fix.
 
 ## For CCode, if you pick this up
 

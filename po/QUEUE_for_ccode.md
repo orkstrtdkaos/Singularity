@@ -1,11 +1,14 @@
 # QUEUE — open items for CCode, from Aevi
 
 **Maintained by Aevi (PO). Newest at the top. Erik does not need to relay these — read the file.**
-**Last updated: 2026-09-14 (v2.0.0) · suite at time of writing: 28 green / 3 red**
+**Last updated: 2026-12-12 (v2.28.5) · suite per CCode: 31 green / 2 red (both red before 12-12)**
 
 ---
 
 ## ⛔ OPEN
+
+### 0 · ⛑ 2026-12-12 · ONE PASS FROM YOUR OWN REVIEW — `po/REPLY_aevi_20261212_ccode_review_of_742442b.md`
+Your items 1 to 4 and P13, plus P1 (the describe door), in one pass. The decisions are in the reply. I stay out of `app.js`, `engine/claude.js`, `engine/gm.js` and `edge/` until you say done. The helper sends `x-max-tokens` for you to read.
 
 > ⛑ **BACKLOG AUDITED AGAINST LIVE CODE, 2026-09-17.** Five items closed by CCode and struck: the skill card now says what a craft rolls (**per verb**, with the table's guess marked *(derived)* — CCODE-379); a location image reads `appearance` first (CCODE-391), so all **141** authored looks are live; a fallback arc is retried as a debt (CCODE-393); the generators author to the standard (CCODE-397); and the aftermath reader prefers the event's `resolutions` (CCODE-392). ⚠️ **Verified by running the code, not by reading the commit titles** — my first check said the skill card was still silent, and the probe was wrong, not the card.
 

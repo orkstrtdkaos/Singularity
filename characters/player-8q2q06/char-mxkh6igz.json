@@ -61,7 +61,7 @@
   ],
   "alignment": {
     "falsehood_truth": 0.27485770737984017,
-    "emotional_logical": -0.06356756250000001,
+    "emotional_logical": -0.055389184375,
     "concrete_abstract": -0.05404562499999999,
     "chaos_order": 0.03,
     "dark_light": 0.025
@@ -142,83 +142,64 @@
         "player": "Quietly ask the second clerk whether Marr's stub ever leaves the counter",
         "summary": "Vell quietly asked the second clerk whether Marr's pencil stub and ruler ever leave the counter; the clerk confirmed the ruler was out for an hour two days ago and that the stub stays on the counter.",
         "narration": "You keep your voice low and turn toward the far desk, where the second clerk has stopped writing and is still watching the counter. You ask whether Marr's pencil stub ever leaves the counter, and whether anyone else in the hall handles his ruler. The clerk hesitates, glances at Marr, then at the blue notebook lying open between you, and answers in a quiet undertone: the stub stays on the counter except on the days Marr carries the ledger to the back room, and the ruler goes with him only when he copies county returns. Two days ago, the clerk says, the stub was on the counter when the hall opened and on the counter when it closed, but the ruler was out of its drawer for an hour before the bell. The clerk does not say who asked for it.\n\nMarr has not moved, but his hand has shifted from the ledger to the edge of the counter, close to the stub. He is listening without appearing to. Quill, behind you, has gone very still, her pencil stub pressed against her lip as she watches the clerk rather than Marr."
+      },
+      {
+        "player": "Ask Quill, quietly, whether the ruler being out for an hour matches the night she came in",
+        "summary": "Quill admits she did not check the ruler the night she came in, and cannot say whether its absence matches that night.",
+        "narration": "Quill keeps her eyes on the counter when you lower your voice and ask whether the ruler being out for an hour matches the night she came in. She takes the pencil stub out of her teeth and turns it over in her fingers. \"The ruler,\" she says. \"I don't know. I wasn't watching the drawer. I was watching the notebook, and then I was watching you not watch me.\" She pauses, and the flat grey light from the shutters shows the ink on her thumb. \"I came in around the second bell. The stub was on the counter then. I didn't look at the ruler. I should have.\"\n\nAcross the counter, Marr's hand stays flat on his ledger. He has not moved toward the stub, and he has not looked at the ruler either, which is its own kind of looking. The second clerk at the far desk has picked his pen up again but is no longer writing."
       }
     ],
     "lastTurn": {
-      "narration": "You keep your voice low and turn toward the far desk, where the second clerk has stopped writing and is still watching the counter. You ask whether Marr's pencil stub ever leaves the counter, and whether anyone else in the hall handles his ruler. The clerk hesitates, glances at Marr, then at the blue notebook lying open between you, and answers in a quiet undertone: the stub stays on the counter except on the days Marr carries the ledger to the back room, and the ruler goes with him only when he copies county returns. Two days ago, the clerk says, the stub was on the counter when the hall opened and on the counter when it closed, but the ruler was out of its drawer for an hour before the bell. The clerk does not say who asked for it.\n\nMarr has not moved, but his hand has shifted from the ledger to the edge of the counter, close to the stub. He is listening without appearing to. Quill, behind you, has gone very still, her pencil stub pressed against her lip as she watches the clerk rather than Marr.",
-      "sceneSummary": "Vell quietly asked the second clerk whether Marr's pencil stub and ruler ever leave the counter; the clerk confirmed the ruler was out for an hour two days ago and that the stub stays on the counter.",
+      "narration": "Quill keeps her eyes on the counter when you lower your voice and ask whether the ruler being out for an hour matches the night she came in. She takes the pencil stub out of her teeth and turns it over in her fingers. \"The ruler,\" she says. \"I don't know. I wasn't watching the drawer. I was watching the notebook, and then I was watching you not watch me.\" She pauses, and the flat grey light from the shutters shows the ink on her thumb. \"I came in around the second bell. The stub was on the counter then. I didn't look at the ruler. I should have.\"\n\nAcross the counter, Marr's hand stays flat on his ledger. He has not moved toward the stub, and he has not looked at the ruler either, which is its own kind of looking. The second clerk at the far desk has picked his pen up again but is no longer writing.",
+      "sceneSummary": "Quill admits she did not check the ruler the night she came in, and cannot say whether its absence matches that night.",
       "choices": [
         {
-          "label": "Thank the clerk and ask which hour the ruler was out, and who was at the counter then",
+          "label": "Press Quill on the exact hour she came in and what she passed on the way",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask the second clerk directly when the ruler was last seen in the drawer",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
             "careful"
           ],
-          "abilityId": "unbearable_word",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill, quietly, whether the ruler being out for an hour matches the night she came in",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": 0.1
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "help"
-          ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Lay the notebook's facing leaf flat on the counter and ask Marr to read the hour on his own register",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "confront",
-            "risky"
-          ],
-          "abilityId": "weight_of_truth",
-          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Leave the registry quietly and wait outside for the second clerk to finish his shift",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Take the registry form and leave the hall, saying nothing more to Marr",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "sneak",
             "careful"
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
@@ -229,169 +210,87 @@
         "energy": 0,
         "inventoryAdd": [],
         "inventoryRemove": [],
-        "xp": 5
+        "xp": 0
       },
-      "ledgerEvents": [
-        {
-          "what": "Vell learned from the second clerk that Marr's ruler was out of its drawer for an hour two days ago, before the registry opened.",
-          "tags": [
-            "investigation",
-            "registry"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": false
-        }
-      ],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-missing-page",
-          "title": "The Missing Page",
-          "summary": "A page has been cut from Vell's own notebook, in her own style of cut. Find out who took it, and what it said.",
-          "giver": "Vell Saumblau",
-          "note": "The second clerk says Marr's ruler was out for an hour two days ago; the stub never leaves the counter.",
-          "xpReward": 0
-        }
-      ],
+      "ledgerEvents": [],
+      "questUpdates": [],
       "standingOps": [],
-      "delegateOps": [],
-      "jobOps": [],
-      "arcOps": [],
-      "stageOps": [],
       "npcUpdates": [
         {
-          "op": "meet",
-          "npcId": "second-clerk",
-          "name": "Lyle Haskett",
-          "title": "second clerk of the registry",
-          "role": "second clerk, registry hall",
-          "age": 40,
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "description": "A narrow-shouldered registry copyist at the far desk, ink on his cuffs, who has stopped writing to listen.",
-          "note": "Answered Vell's quiet question about the ruler and stub, and said the ruler was out an hour two days ago.",
-          "learned": [
-            "Marr's stub stays on the counter",
-            "Marr's ruler left its drawer for an hour two days ago, before opening"
-          ],
-          "skillsObserved": [
-            "precise recall of registry routine"
-          ],
-          "relationshipDelta": 1,
-          "status": "active",
-          "statusNote": "Still at the far desk, watching the counter, uneasy about having spoken."
-        },
-        {
           "op": "update",
-          "npcId": "dren-marr",
-          "note": "Listened without appearing to, his hand shifted toward his stub on the counter when the clerk spoke of the ruler.",
+          "npcId": "companion-quill",
+          "note": "Quill admits she did not check the ruler the night she came in and was watching the notebook instead.",
           "learned": [
-            "Hand moved toward the stub when the ruler was mentioned"
+            "Came into the registry the night before the first upward cut around the second bell.",
+            "Did not look at the ruler the night she came in."
           ],
-          "relationshipDelta": -1
+          "relationshipDelta": 0
         }
       ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Dren Marr's ruler was out of its drawer for an hour two days ago, before the registry opened; his stub has stayed on the counter.",
-          "subjectId": "dren-marr"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "The second clerk confirmed Marr's ruler left its drawer for an hour two days ago, before opening.",
-          "flag": {
-            "ruler_out_two_days_ago": "true"
+      "factUpdates": [],
+      "placeUpdates": [],
+      "codexUpdates": [],
+      "scene": {
+        "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell stands at the long counter with the blue notebook open between her and Marr.",
+        "npcsPresent": [
+          {
+            "name": "Dren Marr",
+            "state": "standing behind the counter, hand flat on the ledger, not looking at the ruler"
           },
-          "subPlace": {
-            "name": "The registry counter",
-            "parent": "the_unblinking_stone",
-            "note": "Second clerk spoke quietly here about the ruler and stub",
-            "visited": true
+          {
+            "name": "Quill",
+            "state": "half a step behind Vell, pencil stub back in her teeth, admitting she did not check the drawer"
+          },
+          {
+            "name": "second clerk",
+            "state": "at the far desk, pen lifted, no longer writing"
           }
-        }
-      ],
-      "discovery": null,
-      "codexUpdates": [
-        {
-          "topic": "dren-marr",
-          "label": "Dren Marr",
-          "kind": "person",
-          "entityId": "dren-marr",
-          "fact": "The second clerk says Marr's ruler was out of its drawer for an hour two days ago, and his stub stays on the counter.",
-          "links": [
-            "the-missing-page",
-            "the-unblinking-stone"
-          ]
-        }
-      ],
-      "holdingOps": [],
-      "mapOps": [],
-      "holdTrades": [],
-      "debtOps": [],
-      "exchangeOps": [],
-      "partyOps": [],
-      "generateRequest": [],
-      "encounterOps": [],
-      "projectOps": [],
-      "bandOps": [],
-      "strikeOps": [],
-      "deathOps": [],
-      "newEncounter": null,
-      "unlockPrecursor": null,
-      "unlockSubstrate": null,
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quiet exchange at the counter"
+        ],
+        "objects": [
+          "Marr's brass-edged ruler",
+          "Marr's soft-lead pencil stub on the counter",
+          "the blue notebook open at the facing leaf",
+          "the registry form Marr gave Vell",
+          "the stove"
+        ],
+        "threads": [
+          "Whether the ruler's absence matches the night Quill came in",
+          "The second clerk's attention",
+          "Quill's silence about the straight drag"
+        ]
       },
-      "moveTo": null,
-      "stateOps": [],
-      "itemUpdates": [],
-      "deriveItem": null,
-      "imagePrompt": null,
-      "newAbility": null,
-      "gambitOps": null,
-      "gambitApt": false,
-      "markDefiningMoment": null,
-      "markTeacher": null,
-      "offerPromotion": null,
-      "offerAcquisition": null,
-      "offerIntent": null,
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell stands at the long counter with the blue notebook open on the wood, the facing leaf turned toward Marr. Marr stands behind the counter with his ledger.",
+      "setting": "The registry hall two streets from Vell's room, early morning, grey light through propped shutters, a stove burning. Vell stands at the long counter with the blue notebook open between him and Marr.",
       "npcsPresent": [
         {
           "name": "Dren Marr",
-          "state": "standing behind the counter, hand flat on the ledger, guarded, refusing to explain the stroke"
+          "state": "standing behind the counter, hand flat on the ledger, not looking at the ruler"
         },
         {
           "name": "Quill",
-          "state": "half a step behind Vell, silent, pencil stub back in her teeth"
+          "state": "half a step behind Vell, pencil stub back in her teeth, admitting she did not check the drawer"
         },
         {
           "name": "second clerk",
-          "state": "at the far desk, has stopped writing and is watching"
+          "state": "at the far desk, pen lifted, no longer writing"
         }
       ],
       "objects": [
-        "Marr's brass-edged ruler on the counter",
-        "Marr's soft-lead pencil stub, rolled a finger's width toward his side",
-        "the blue notebook open on the counter at the facing leaf",
+        "Marr's brass-edged ruler",
+        "Marr's soft-lead pencil stub on the counter",
+        "the blue notebook open at the facing leaf",
         "the registry form Marr gave Vell",
         "the stove"
       ],
       "threads": [
-        "Whether Marr closed the leaf or merely knows who did",
+        "Whether the ruler's absence matches the night Quill came in",
         "The second clerk's attention",
-        "Quill's silence and what she knows about the straight drag"
+        "Quill's silence about the straight drag"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "the-registry-counter",
       "name": "The registry counter",
@@ -401,7 +300,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 6,
+    "hour": 7,
     "realAnchor": null
   },
   "companions": [
@@ -1795,7 +1694,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 24,
+    "turnsSinceOffer": 25,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3192,22 +3091,22 @@
     }
   },
   "tendencies": {
-    "cerebral": 27.00301317705196,
-    "patient": 8.226686834990716,
-    "craft": 0.6026876802191,
-    "generous": 0.6026876802191,
-    "cautious": 10.24941946528482,
-    "strategic": 3.28617566261031,
-    "social": 6.4889238190277005,
-    "risky": 2.470878008037422,
-    "carousing": 0.7763296208564376
+    "cerebral": 26.327937847625662,
+    "patient": 8.021019664115947,
+    "craft": 0.5876204882136226,
+    "generous": 1.5876204882136227,
+    "cautious": 9.993183978652699,
+    "strategic": 4.204021271045052,
+    "social": 6.326700723552008,
+    "risky": 2.4091060578364867,
+    "carousing": 0.7569213803350267
   },
   "aptitudes": [
     "scholar",
     "sage",
     "long_game"
   ],
-  "actionCount": 21,
+  "actionCount": 22,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3422,14 +3321,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797096157407,
-  "rev": 72,
+  "updatedAt": 1797096446256,
+  "rev": 73,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 24
+    "the_stark_reach": 25
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3573,10 +3472,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T17:22:37.396Z",
+      "lastAt": "2026-12-12T17:27:26.250Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 24
+      "beats": 25
     }
   ],
   "filmsUnlocked": {
@@ -3679,23 +3578,23 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 19,
-    "choices": 19,
+    "sceneSummary": 20,
+    "choices": 20,
     "questUpdates": 19,
-    "scene": 18,
+    "scene": 19,
     "factUpdates": 13,
     "codexUpdates": 18,
     "placeUpdates": 13,
-    "sceneEnded": 18,
+    "sceneEnded": 19,
     "generateRequest": 1,
-    "characterDeltas": 15,
-    "npcUpdates": 17,
+    "characterDeltas": 16,
+    "npcUpdates": 18,
     "timeOps": 16,
     "_engineClosedScene": 1,
     "ledgerEvents": 1,
     "gambitApt": 1
   },
-  "_opTurns": 19,
+  "_opTurns": 20,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3838,9 +3737,9 @@
   "skillUses": {
     "craft": 1,
     "study": 11,
-    "help": 1,
+    "help": 2,
     "careful": 13,
-    "scout": 3,
+    "scout": 4,
     "investigate": 8,
     "analyze": 6,
     "persuade": 8,

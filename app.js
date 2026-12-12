@@ -24021,7 +24021,16 @@ function renderStructuredQuestDetail(q) {
         ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(o.summary)}</div></button>`; }).join("")}`
     : !resolved ? `<div class="hint" style="margin-top:16px">This isn't finished yet. Play it — the stages close as you actually do them, and the endings appear when you reach the decision.</div>`
     : `<h3 class="codex-title" style="font-size:15px;margin-top:16px">What you did</h3>
-      ${((q.outcomes.find(o => o.id === q.outcomeId)?.narration) || (q.outcomes.find(o => o.id === q.outcomeId)?.consequences) || []).map(c => `<div class="codex-fact">${esc(c)}</div>`).join("")}`}
+      ${(() => {
+        // ⛑ AEVI F86 (Session 9): an ending recorded by hand carries `narration: []`, and an empty array is truthy, so
+        // the `||` never reached anything else and "What you did" stood over nothing. First non-empty list wins; then
+        // the ending's own summary and the open facts it wrote into the Codex.
+        const oc = q.outcomes.find(o => o.id === q.outcomeId) || {};
+        const list = (x) => (Array.isArray(x) ? x : []).filter(v => typeof v === "string" && v.trim());
+        const lines = list(oc.narration).length ? list(oc.narration) : list(oc.consequences).length ? list(oc.consequences)
+          : list([oc.summary, ...(Array.isArray(oc.effects) ? oc.effects : []).filter(e => e && e.type === "codex_fact" && !e.secret).map(e => e.text)]);
+        return lines.map(c => `<div class="codex-fact">${esc(c)}</div>`).join("");
+      })()}`}
     <button class="btn secondary" id="sq-back" style="margin-top:16px">Back</button>
   </div>`);
   document.getElementById("sq-back").onclick = () => renderQuestLog();

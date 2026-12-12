@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 4,
-  "xp": 342,
+  "xp": 345,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -76,7 +76,7 @@
   "maxHealth": 40,
   "health": 40,
   "maxEnergy": 139,
-  "energy": 129,
+  "energy": 127,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -148,41 +148,30 @@
         "player": "Quill watches the lane from the door. I go straight to the counter and take the pay-book down before anyone else can, and read it with Plain Seeing: is my letter still where I put it, has it been opened, and has anything been written in the book since yesterday?",
         "summary": "Vell reached the registry before dawn and read the pay-book with Plain Seeing: her challenge was unopened, but the book had been moved and a fresh line in the unseen clerk's hand redirected her to where the leaf was cut.",
         "narration": "The registry door gives to the key you kept from yesterday, and the hall inside is colder than the lane, the stove dead, the air holding the old lamp-oil and damp-paper smell. Quill takes the doorway without being asked, her back half-turned to you, her eyes on the wet cobbles. You cross to the counter in the dark by memory and lift the pay-book from the shelf beneath it, and the weight is wrong for a heartbeat: it sits a finger's width off the angle you left it at.\n\nYou open Plain Seeing and let the book lie flat under your hands. The folded leaf is where you put it, tucked at the paid day twelve days back, the Standing Word fixing your challenge still holding its edge. The fold is as you made it, the sealing crease unbroken, no scent on it, no lifted corner. Nobody has opened it. But the book has been moved: a clean thumb-smear in the dust of the shelf's lip, and on the page after yours, a new line, ink still faintly tacky at the stroke ends. It is in the tall square hand of the ticks, one line, no initial: \"Not at the counter. Where the leaf was cut.\""
+      },
+      {
+        "player": "Take the pay-book and your challenge leaf and head for your own room, where the first cut was made",
+        "summary": "Vell took the pay-book and her sealed challenge from the registry and returned to her own room with Quill, finding the door barred but the shutter changed and a faint sweet scent on the air.",
+        "narration": "You close the pay-book on the new line, slide your sealed challenge out from the paid day, and fold it small into your sleeve beside the notebook. The pay-book goes under your arm. You do not shelve it back at its angle; there is no one left to fool with that. Quill hears you move and turns from the door, and you tell her only where you are going. She does not ask why. She falls in at your shoulder, one hand already on the latch.\n\nThe lane is darker now than when you came, the rain gone to a fine drip off the eaves. You keep to the wall. Halfway to your door you notice what the book has cost you: it is heavier than a ledger should be, the weight pulling at your elbow, and twice you have to shift it. Quill glances at it and then at the road behind, and says nothing, which for Quill is a kind of alarm.\n\nYour door stands as you left it, the bar still in its brackets from outside, which means no one has used it. But the shutter you looked at yesterday, the one with the backed-out eye-screw, is closed a hair differently than you remember, a thread of cold coming through where there was none. You get the bar free and the door open, and you stop on the threshold with the pay-book against your ribs. Inside it is dark and still, and the air has the faintest sweetness in it, a flower going over, thin as a breath. You cannot yet say whether it is in the room or only in the book you carry."
       }
     ],
     "lastTurn": {
-      "narration": "The registry door gives to the key you kept from yesterday, and the hall inside is colder than the lane, the stove dead, the air holding the old lamp-oil and damp-paper smell. Quill takes the doorway without being asked, her back half-turned to you, her eyes on the wet cobbles. You cross to the counter in the dark by memory and lift the pay-book from the shelf beneath it, and the weight is wrong for a heartbeat: it sits a finger's width off the angle you left it at.\n\nYou open Plain Seeing and let the book lie flat under your hands. The folded leaf is where you put it, tucked at the paid day twelve days back, the Standing Word fixing your challenge still holding its edge. The fold is as you made it, the sealing crease unbroken, no scent on it, no lifted corner. Nobody has opened it. But the book has been moved: a clean thumb-smear in the dust of the shelf's lip, and on the page after yours, a new line, ink still faintly tacky at the stroke ends. It is in the tall square hand of the ticks, one line, no initial: \"Not at the counter. Where the leaf was cut.\"",
-      "sceneSummary": "Vell reached the registry before dawn and read the pay-book with Plain Seeing: her challenge was unopened, but the book had been moved and a fresh line in the unseen clerk's hand redirected her to where the leaf was cut.",
+      "narration": "You close the pay-book on the new line, slide your sealed challenge out from the paid day, and fold it small into your sleeve beside the notebook. The pay-book goes under your arm. You do not shelve it back at its angle; there is no one left to fool with that. Quill hears you move and turns from the door, and you tell her only where you are going. She does not ask why. She falls in at your shoulder, one hand already on the latch.\n\nThe lane is darker now than when you came, the rain gone to a fine drip off the eaves. You keep to the wall. Halfway to your door you notice what the book has cost you: it is heavier than a ledger should be, the weight pulling at your elbow, and twice you have to shift it. Quill glances at it and then at the road behind, and says nothing, which for Quill is a kind of alarm.\n\nYour door stands as you left it, the bar still in its brackets from outside, which means no one has used it. But the shutter you looked at yesterday, the one with the backed-out eye-screw, is closed a hair differently than you remember, a thread of cold coming through where there was none. You get the bar free and the door open, and you stop on the threshold with the pay-book against your ribs. Inside it is dark and still, and the air has the faintest sweetness in it, a flower going over, thin as a breath. You cannot yet say whether it is in the room or only in the book you carry.",
+      "sceneSummary": "Vell took the pay-book and her sealed challenge from the registry and returned to her own room with Quill, finding the door barred but the shutter changed and a faint sweet scent on the air.",
       "choices": [
         {
-          "label": "Show Quill the new line and ask what place the writer means by 'where the leaf was cut'",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Hold Plain Seeing on the new line and the shelf lip: how long ago was it written, and did the writer leave by the door?",
+          "label": "Step in and set the pay-book on the table, then use Plain Seeing to read the room for what has changed since yesterday",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
+            "careful",
+            "scout"
           ],
           "abilityId": "the_plain_seeing",
           "energyCost": null,
@@ -191,15 +180,15 @@
           "emergenceId": null
         },
         {
-          "label": "Take the pay-book and your challenge leaf and head for your own room, where the first cut was made",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Ask Quill to go in first and say what she sees, while you stay in the doorway with the book",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
-            "risky"
+            "help",
+            "careful"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -208,19 +197,36 @@
           "emergenceId": null
         },
         {
-          "label": "Stay at the counter as you said you would, and set a Standing Word on the new line before it can be changed",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "chaos_order": 0.3
-          },
+          "label": "Check the shutter first: is the eye-screw further out, and is there anything on the sill",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "defend"
+            "scout",
+            "study"
           ],
-          "abilityId": "standing_word",
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Hold the pay-book to the light you do not have and smell it against the room to learn whether the sweetness came with you",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -229,94 +235,104 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "energy": -3
+        "energy": -2
       },
-      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Vell's sealed challenge is intact in the pay-book, but the unseen clerk has already been to the book and written a new line redirecting her to where the leaf was cut."
+          "note": "Vell took the redirected pay-book and her sealed challenge and returned to her own room, where the first cut was made; the door is barred but the shutter and the air have changed."
         }
       ],
       "scene": {
-        "setting": "Inside the registry hall at the long counter, deep night in early rains. The stove is cold, the shutters closed, the only light what comes grey through the open door where Quill stands watch.",
+        "setting": "The doorway of Vell's copyist's room near the registry, deep night in early rains, the lane wet and dark behind her, the room dark and still ahead with a faint sweet scent on the air.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "in the doorway, back half-turned, watching the wet lane"
+            "state": "at Vell's shoulder, one hand on the door latch, watching the lane and then the room"
           }
         ],
         "objects": [
-          "the registry pay-book, open on the counter",
-          "the folded sealed challenge leaf, unopened, tucked at the paid day",
-          "a fresh line in the tall square hand on the next page",
-          "the registry's cold stove",
+          "the registry pay-book, carried under Vell's arm, open to the page with the fresh line",
+          "the sealed challenge leaf, folded small in Vell's sleeve",
+          "the bar in its brackets on the outside of the door",
+          "the shutter with the backed-out eye-screw, closed slightly differently than before",
+          "the blue notebook, gutter checked",
           "the Scented Leaf Addressed to Vell"
         ],
         "threads": [
-          "Who wrote the new line, and when?",
-          "'Where the leaf was cut' — Vell's room, or somewhere else?",
-          "The challenge for first light at the counter now looks answered by a different place."
+          "The sweetness in the room: did it come with the pay-book, or was it already here?",
+          "The shutter is closed a hair differently: has someone been in, or is it only the cold?",
+          "'Where the leaf was cut': Vell's room, or somewhere else the cut was first made?"
         ]
       },
-      "npcUpdates": [],
-      "factUpdates": [
+      "npcUpdates": [
         {
-          "op": "add",
-          "text": "The registry pay-book had been moved off its shelf angle by someone before Vell returned, and a fresh line in the tall square hand of the ticks now stands on the page after her challenge: 'Not at the counter. Where the leaf was cut.' Her sealed challenge leaf is unopened.",
-          "subjectId": "the-missing-page"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Pay-book found moved, a fresh redirecting line in the unseen clerk's hand on the page after Vell's challenge; her sealed leaf untouched.",
-          "flag": {
-            "pay_book_moved": "true",
-            "unseen_clerk_new_line": "not-at-the-counter-where-the-leaf-was-cut"
-          }
+          "op": "update",
+          "npcId": "companion-quill",
+          "note": "Fell in at Vell's shoulder without asking why, and went quiet at the weight of the pay-book and the change in the shutter.",
+          "learned": [
+            "Vell has taken the pay-book and the challenge leaf back to her own room"
+          ]
         }
       ],
       "codexUpdates": [
         {
           "topic": "the-missing-page",
           "label": "The Missing Page",
-          "kind": "mystery",
-          "fact": "The unseen clerk read the pay-book before Vell returned and left a line redirecting her from the counter to 'where the leaf was cut', without opening her sealed challenge.",
+          "kind": "lore",
+          "fact": "Vell took the redirected pay-book and her sealed challenge back to her own room and found the door still barred but the shutter closed differently and a faint sweet scent on the air, unsure whether it is in the room or on the book she carries.",
           "links": [
             "the-unblinking-stone",
-            "verity"
+            "the-unblinking-stone-vells-room",
+            "companion-quill"
           ]
         }
       ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Vell returned to her own room with the registry pay-book and her sealed challenge leaf; the bar was intact on the outside, but the shutter with the backed-out eye-screw was closed slightly differently and a thin sweet scent hung in the air. (day 3)"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "Vell left the registry hall carrying the pay-book and her unopened challenge leaf, which now travels with her to her own room.",
+          "flag": {
+            "pay_book_removed_from_registry": "true",
+            "challenge_leaf_retrieved": "true"
+          }
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quiet crossing of the hall and a careful reading"
+        "hoursPassed": 0.5,
+        "why": "the walk back through the sleeping lanes"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Inside the registry hall at the long counter, deep night in early rains. The stove is cold, the shutters closed, the only light what comes grey through the open door where Quill stands watch.",
+      "setting": "The doorway of Vell's copyist's room near the registry, deep night in early rains, the lane wet and dark behind her, the room dark and still ahead with a faint sweet scent on the air.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "in the doorway, back half-turned, watching the wet lane"
+          "state": "at Vell's shoulder, one hand on the door latch, watching the lane and then the room"
         }
       ],
       "objects": [
-        "the registry pay-book, open on the counter",
-        "the folded sealed challenge leaf, unopened, tucked at the paid day",
-        "a fresh line in the tall square hand on the next page",
-        "the registry's cold stove",
+        "the registry pay-book, carried under Vell's arm, open to the page with the fresh",
+        "the sealed challenge leaf, folded small in Vell's sleeve",
+        "the bar in its brackets on the outside of the door",
+        "the shutter with the backed-out eye-screw, closed slightly differently than befo",
+        "the blue notebook, gutter checked",
         "the Scented Leaf Addressed to Vell"
       ],
       "threads": [
-        "Who wrote the new line, and when?",
-        "'Where the leaf was cut' — Vell's room, or somewhere else?",
-        "The challenge for first light at the counter now looks answered by a different place."
+        "The sweetness in the room: did it come with the pay-book, or was it already here?",
+        "The shutter is closed a hair differently: has someone been in, or is it only the cold?",
+        "'Where the leaf was cut': Vell's room, or somewhere else the cut was first made?"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "the-registry-far-desk",
       "name": "The registry far desk",
@@ -344,14 +360,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Vell paged back to this morning's first entry: her pen slowed and lifted at the line's end, and a short upright tick in the margin matches the stems of the hand on the scented leaf. The break was marked in advance.",
         "Plain Seeing across all five breaks (three cut leaves, Marr's margin, this morning's page) found the same upright tick at every one, set before the cut; the copy is fixed under a Standing Word.",
         "Reconciling the registry pay-book against her notebook found a paid copying day twelve days ago that Vell has no record of, initialed in the tall square hand of the ticks, with a pre-set tick in the pay-book's margin. Haskett says the hand is not on the registry's roll.",
         "Vell fixed a sealed challenge to the unseen clerk under a Standing Word and slipped it into the registry pay-book at the paid day twelve days back, naming first light tomorrow at the counter.",
         "Vell has left the registry with the five breaks fixed and her challenge waiting in the pay-book; the unseen clerk is summoned to the counter at first light tomorrow.",
         "Vell slept a full night undisturbed with her notebook barred in; nothing was cut. The hour of the challenge at the registry counter is at hand.",
         "Vell has gone to the registry counter in the deep of night to be in place before the hour of her challenge.",
-        "Vell's sealed challenge is intact in the pay-book, but the unseen clerk has already been to the book and written a new line redirecting her to where the leaf was cut."
+        "Vell's sealed challenge is intact in the pay-book, but the unseen clerk has already been to the book and written a new line redirecting her to where the leaf was cut.",
+        "Vell took the redirected pay-book and her sealed challenge and returned to her own room, where the first cut was made; the door is barred but the shutter and the air have changed."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -533,7 +549,6 @@
     "the_unblinking_stone": {
       "visits": 1,
       "notes": [
-        "[d2] At the registry counter, Quill denied aloud and truthfully that she told Marr which page to finish; Marr claimed Vell left the leaf there herself before opening.",
         "[d2] At the registry counter Marr's second telling gave the morning of the ruler's absence but put false words in Vell's mouth, and he admitted he never saw her leave.",
         "[d2] At the registry counter, Marr admitted under the Weight of Truth that he cannot name who handed him the false quotation of Vell; it arrived in him as certain memory.",
         "[d2] Vell sat Marr down and logged his account of the sentence's arrival in her Scholar's Margin; the sentence was placed in him, with a gap where his hand left the ruler and an unnamed sweet smell that morning.",
@@ -544,7 +559,8 @@
         "[d2] Vell fixed a faithful copy of the five pre-set ticks under a Standing Word at the registry's far desk.",
         "[d2] The registry pay-book holds a paid copying day in Vell's name, twelve days back, initialed in the tall square hand of the ticks.",
         "[d2] Vell's sealed challenge to the unseen clerk lies folded in the registry pay-book at the paid day twelve days back; the book is shelved under the counter at its original angle.",
-        "[d3] Pay-book found moved, a fresh redirecting line in the unseen clerk's hand on the page after Vell's challenge; her sealed leaf untouched."
+        "[d3] Pay-book found moved, a fresh redirecting line in the unseen clerk's hand on the page after Vell's challenge; her sealed leaf untouched.",
+        "[d3] Vell left the registry hall carrying the pay-book and her unopened challenge leaf, which now travels with her to her own room."
       ],
       "flags": {
         "page_cut_upward": "true",
@@ -1805,7 +1821,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 48,
+    "turnsSinceOffer": 49,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2546,7 +2562,8 @@
           "[d2] Every break, in the three cut leaves, Marr's margin and this morning's page, carries the same upright tick in the scented leaf's hand, set before the cut. The marker knew each break was coming; the copy is fixed under a Standing Word.",
           "[d2] Reconciled against Vell's notebook, the registry pay-book shows a full paid copying day twelve days ago that her own notebook does not record. It is initialed in the tall square hand of the ticks, with a pre-set tick in the margin; Haskett says no clerk on the roll writes that hand.",
           "[d2] Vell answered the unseen clerk's hand by writing to it where it reads her records: a Standing-Word-fixed challenge placed in the pay-book at the paid day, naming first light tomorrow at the registry counter, alone.",
-          "[d3] The unseen clerk read the pay-book before Vell returned and left a line redirecting her from the counter to 'where the leaf was cut', without opening her sealed challenge."
+          "[d3] The unseen clerk read the pay-book before Vell returned and left a line redirecting her from the counter to 'where the leaf was cut', without opening her sealed challenge.",
+          "[d3] Vell took the redirected pay-book and her sealed challenge back to her own room and found the door still barred but the shutter closed differently and a faint sweet scent on the air, unsure whether it is in the room or on the book she carries."
         ],
         "links": [
           "the-unblinking-stone",
@@ -2555,7 +2572,8 @@
           "verity",
           "companion-quill",
           "second-clerk",
-          "standing-word"
+          "standing-word",
+          "the-unblinking-stone-vells-room"
         ],
         "aliases": [],
         "createdDay": 1,
@@ -3262,16 +3280,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 35.21565827052493,
-    "patient": 4.71331549099888,
-    "craft": 0.34529783816841614,
-    "generous": 1.7291538349527444,
-    "cautious": 17.692589100944733,
-    "strategic": 10.616628668019647,
-    "social": 12.762350147268792,
-    "risky": 3.602943743192221,
-    "carousing": 0.4447825110517975,
-    "ruthless": 0.9506249999999999
+    "cerebral": 34.33526681376181,
+    "patient": 4.595482603723908,
+    "craft": 0.3366653922142057,
+    "generous": 1.6859249890789259,
+    "cautious": 17.250274373421114,
+    "strategic": 10.351212951319155,
+    "social": 12.443291393587073,
+    "risky": 4.512870149612415,
+    "carousing": 0.43366294827550256,
+    "ruthless": 0.9268593749999999
   },
   "aptitudes": [
     "silver_tongue",
@@ -3280,7 +3298,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 43,
+  "actionCount": 44,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3497,8 +3515,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797103056895,
-  "rev": 105,
+  "updatedAt": 1797103119132,
+  "rev": 106,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3661,10 +3679,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T19:17:36.892Z",
+      "lastAt": "2026-12-12T19:18:39.129Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 48
+      "beats": 49
     }
   ],
   "filmsUnlocked": {
@@ -3887,30 +3905,36 @@
       "text": "The registry pay-book had been moved off its shelf angle by someone before Vell returned, and a fresh line in the tall square hand of the ticks now stands on the page after her challenge: 'Not at the counter. Where the leaf was cut.' Her sealed challenge leaf is unopened.",
       "day": 3,
       "subjectId": "the-missing-page"
+    },
+    {
+      "id": "f37",
+      "text": "Vell returned to her own room with the registry pay-book and her sealed challenge leaf; the bar was intact on the outside, but the shutter with the backed-out eye-screw was closed slightly differently and a thin sweet scent hung in the air. (day 3)",
+      "day": 3,
+      "subjectId": null
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 42,
-    "choices": 41,
-    "questUpdates": 40,
-    "scene": 41,
-    "factUpdates": 30,
-    "codexUpdates": 36,
-    "placeUpdates": 24,
-    "sceneEnded": 41,
+    "sceneSummary": 43,
+    "choices": 42,
+    "questUpdates": 41,
+    "scene": 42,
+    "factUpdates": 31,
+    "codexUpdates": 37,
+    "placeUpdates": 25,
+    "sceneEnded": 42,
     "generateRequest": 1,
-    "characterDeltas": 32,
-    "npcUpdates": 36,
-    "timeOps": 36,
+    "characterDeltas": 33,
+    "npcUpdates": 37,
+    "timeOps": 37,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
     "moveTo": 1
   },
-  "_opTurns": 42,
+  "_opTurns": 43,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -4155,10 +4179,10 @@
     "analyze": 10,
     "persuade": 18,
     "plan": 6,
-    "risky": 6,
+    "risky": 7,
     "discipline": 1,
     "gamble": 1,
-    "travel": 2,
+    "travel": 3,
     "prepare": 2,
     "rapport": 1,
     "give": 1,

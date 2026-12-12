@@ -10,11 +10,11 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Session 7 — 2026-12-12, 12:51 to 13:32 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
+**Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
-## Session 7 — 2026-12-12, 12:51 to 13:32 CST · v2.28.7 on main · regression and review from a local copy (1264, 768 and 390 px)
+## Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 on main · regression and review from a local copy (1264, 768 and 390 px)
 
 No turns. Live play saved Vell and Halvard at 12:42–12:43, eight minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome, where that play happens. Instead I loaded **a copy of Vell's save from origin into a local copy of the site** in my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model; the page tried both and was refused. That opened her real play screen at 2.28.7 for the first time in three runs. Caveat: the local copy runs in developer mode, so it shows Legs, Machine, Author and a test-encounters panel a player doesn't see. I've left those out of the counts below where it matters. No app code has changed on main since Session 6, so the regression table is about what is still open, not about fixes.
 

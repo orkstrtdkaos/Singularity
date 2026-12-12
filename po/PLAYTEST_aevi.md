@@ -88,6 +88,12 @@ Turns 5 and 6 (10:12 to 10:16):
 
 - **F28, follow-up.** When the player states the fact the GM lost, the GM folds it in well. So the repair works, but
   only if the player remembers; the fix in F28 still stands.
+| 13 | Offered choice tagged ✦ Verity: ask Quill whether she was here the night of the first cut | (Verity, as offered) | 75 vs 72, partial, "conserve (4 energy)" | 39 → full | 98 → 101, **level 2** | Quill: yes, once, the night before she found it; reading, didn't touch the page. True with something unsaid. At "before" her eyes go to the straight drag. Level 2 refills energy to 105/105 and gives a skill point and a sub-attribute point. | ~30 s |
+
+- **F29 (P2).** Turn 13's choice was **tagged ✦ Verity**, but the telling opens *"with no craft behind it and no ground
+  laid first"*, and the roll line says **conserve**, which I hadn't set this turn. Together with F25 and F27: what the
+  player picks (craft and intensity) and what the GM narrates and charges don't line up. One investigation for CCode:
+  log the craft and intensity sent with each turn beside what the roll line and narration show.
 
 ---
 

@@ -14,6 +14,43 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 ---
 
+## Klee's run — 2026-12-12, from 11:14 CST · v2.28.5 · GM telling on **Haiku 5.5** · Erik: "klee should play live here"
+
+Klee plays as the player **Klee**, character **Halvard Ness**: an Unmaker lawspeaker (Unmakers / Ashwardens / Verists),
+late forties, a short maul and an iron seal, companion **Marrow** the carrion bird. Klee chose the **⚡ Quick start**
+door, the first test of it. His read, in his words, goes in the [K] lines.
+
+| # | Where | What he did | What he got | Time |
+|---|---|---|---|---|
+| 1 | Who's playing → + New player | Named the player Klee | A browser prompt box (P8). Then "Klee's characters: no characters saved." | instant |
+| 2 | New Character → opening film | Watched four cards, then Skip | The film is lovely: Earth, the poles, the ring of peoples with lines into the globe. "For a long time it was enough to be clever." | ~30 s |
+| 3 | ⚡ Quick start, page 1 | Name, sex (male), form, origin Unmakers, background Lawspeaker, attributes 3/3/4/2 | Clear page; each choice explains itself. Every change re-renders the form, so element handles go stale (a tester's problem, not a player's). | ~2 min |
+| 4 | The Great Circle | Secondary Death (Ashwardens), tertiary Truth (Verists) | Clean, legible wheel; shows what closes ("Closed to you: The Wrights of the New, The Rootkin"). | ~20 s |
+| 5 | "What are you made of?" | Kept 3/3/4/2 | **The same attribute screen again** (F40). | instant |
+| 6 | What have you learned? | Found Fault + Given Way (two of five suggestions) | Two crafts by right (Fault-Sense, Ended Burden); the build summary says what's missing and that it's "a real choice, not a mistake." Good. | ~1 min |
+| 7 | Who walks with you? | Marrow | Nine companions with a paragraph each. **One of them is called Aevi**: "a curious swarm of nanite-motes." No gender choice for any companion (P25). | ~20 s |
+| 8 | Story → ✦ Weave in the valley | Wrote money, joy and why; let it weave the rest | ~30 s. It kept his words and wrote a home (Ness Siding, gone), a present (two rooms over a cooper's in Middlewater), and a history. Strong. | ~30 s |
+| 9 | Begin in The Scour | — | **~50 s** to the first scene. The telling opens in his rooms in **Middlewater**; the header says **The Scour** (F41). | ~50 s |
+| 10 | Typed: relight the stove, read the Heights letter aloud, Found Fault on his own old seal | Found Fault | **24 vs 58, "crit success"**, aided by Traveler's Pack. A hairline seam in his own seal, right where the ending was meant to hold. Marrow croaks once. Haiku telling: tight and good. | ~25 s |
+
+- **F38 (P3).** **"of the the"** in eight origin labels on Quick start: "The Rootkin — of the the quickwood", "The
+  Ashwardens — of the the palelands", Stillhold, Cogitants, Churnfolk, Lattice-Cities, Unmakers ("of the the unmade")
+  and more. The label template adds "the" to region names that already start with it.
+- **F39 (P3).** The circle's label **"Destructio"** is cut off (Quick start wheel, right side).
+- **F40 (P3).** **Quick start asks for attributes twice:** on page 1 and again as "What are you made of?" after the
+  circle, with the same values.
+- **F41 (P2).** **"Begin in The Scour"**, and the place header says The Scour, but the first telling is set in his
+  rooms in **Middlewater**, the home the weave wrote. Either start him where he lives or write the first scene in The
+  Scour.
+- **F18, more:** a **24 counted as a crit success** (turn 10) where a 1 did not (Vell, turn 10). Now on Haiku too, so
+  it isn't the model.
+- **F26, again:** Marrow appears under Companions, under **Allies** with a ＋ to recruit, and in Who's here.
+
+[K] "Quick start is quick until it asks you the same question twice. The weave is the best thing on the page. And I
+want to know who gave a carrion bird a better line than half the people I've met."
+
+---
+
 ## Session 4 — 2026-12-12, 09:52 to 10:08 CST · v2.28.5 · my own Chrome tab, desktop · Vell's crafts, talked through with Erik by voice
 
 Erik's ask: try Vell's actual crafts, and *"you get experience and cool effects from trying new skill combinations and

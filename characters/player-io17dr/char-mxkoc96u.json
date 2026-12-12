@@ -10,7 +10,7 @@
   "level": 4,
   "xp": 332,
   "attributes": {
-    "physical": 3,
+    "physical": 4,
     "mental": 4,
     "social": 4,
     "practical": 3
@@ -42,6 +42,14 @@
     },
     {
       "abilityId": "palework",
+      "level": 1
+    },
+    {
+      "abilityId": "ended_threat",
+      "level": 1
+    },
+    {
+      "abilityId": "clean_taking",
       "level": 1
     }
   ],
@@ -2426,16 +2434,16 @@
   },
   "subAttributes": {
     "strength": 3,
-    "agility": 3,
+    "agility": 4,
     "reason": 4,
     "insight": 4,
     "presence": 4,
     "rapport": 4,
     "craft": 2,
-    "wits": 3
+    "wits": 4
   },
-  "pendingSubPoints": 2,
-  "skillPoints": 5,
+  "pendingSubPoints": 0,
+  "skillPoints": 2,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -4040,8 +4048,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797109619745,
-  "rev": 82,
+  "updatedAt": 1797109709457,
+  "rev": 88,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4517,30 +4525,30 @@
   "_intentAsked": null,
   "_pendingLedger": [],
   "_suggestCache": {
-    "level": 2,
+    "level": 4,
     "picks": [
       {
-        "abilityId": "dread",
-        "why": "They already read fault-lines and end burdens — Dread Mantle takes that accumulated weight of endings and stops hiding it, turning their deep necromantic presence into active social force for a character who is already highly social and orating their way through scenes. Ash-plain school means this trains exactly the same way they already train ashwarden, so it's the most natural deepening possible.",
+        "abilityId": "mind_read_folk",
+        "why": "You read situations obsessively — Fault-Sense is your most-used craft by a mile — and Cold-Read is that same cerebral instinct applied to people: their intent, their tells, their hidden angle. You already speak well (silver_tongue, orator); now you'd know what they're not saying before you open your mouth.",
         "fit": "synergy"
       },
       {
-        "abilityId": "true_account",
-        "why": "A cerebral-social character with sage and scholar aptitudes is constantly appraising situations — but they have no craft that reads the actual worth and actual cost of things. True Account closes the gap between their sharp perception (Fault-Sense) and actionable valuation, and costs only 1pt leaving room for a second pick.",
+        "abilityId": "quiet_the_room",
+        "why": "Your kit handles endings and burdens but nothing about stopping a situation from cascading before it reaches that point — Quiet the Room is the gap: a social, non-physical intervention that ends panic, rage or rout, which is exactly the kind of upstream control a cerebral, cautious character reaches for.",
         "fit": "gap"
       },
       {
-        "abilityId": "deathsense",
-        "why": "They lean hardest on Fault-Sense and Ended Burden — both are about finding and finishing endings — but they cannot yet feel death approaching before it arrives. Deathsense is ash-plain school (same method they already use), costs only 1pt, and makes their sense of endings proactive rather than reactive: they stop arriving after the fracture and start arriving before it.",
+        "abilityId": "known_price",
+        "why": "You operate cerebrally and socially, and your aptitudes already name you silver-tongued and an orator — but your kit has no negotiating tool. Known Price tells you what the other side will actually accept and lets you pay in what it costs them least, turning every exchange into ground you've already mapped.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "soul_stare",
+        "why": "Ended Threat sits in your kit completely unused — you have offense but never reach for it. Soul Stare turns your gaze into a soft weapon that also shields your own reads, costing only 2 points; it gives your social dominance a sharp edge without committing you to physical violence you've shown no interest in.",
         "fit": "synergy"
-      },
-      {
-        "abilityId": "weight_of_truth",
-        "why": "Silver-tongue, orator, sage — this character already commands rooms through words, and Weight of Truth is the craft that lets genuine authority land as harm or compliance rather than merely persuasion. It fills the gap between their social dominance and any coercive edge, without touching physical combat they never reach for.",
-        "fit": "gap"
       }
     ],
-    "note": "2 skill points means choosing between depth (dread at 2pt, full commitment) or breadth (two 1pt picks that extend their sensing and reading further) — both are honest to who this character is."
+    "note": "No aspirations declared, so the shape this level is yours to name: Cold-Read and Quiet the Room together would make you near-unmatched at reading and de-escalating any room before it turns; Known Price adds a third pillar of negotiating supremacy; Soul Stare is the lightest pick if you just want one new tool that fits your cerebral, social grain."
   },
   "ladderPaid": {
     "strength": 3,

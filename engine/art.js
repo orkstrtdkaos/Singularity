@@ -662,7 +662,7 @@ export function formOf(subject = {}) {
  *  and a picture was drawn only if the telling happened to carry an `imagePrompt`; Vell's first crit carried none. ⛑ Built from what the turn
  *  already holds: how they look, what the beat's one line says happened, and where. Empty when there is nothing to draw. */
 export function critPicturePrompt(character = {}, { place = null, summary = "", did = "" } = {}) {
-  const what = String(summary || did || "").replace(/[*_✦]/g, "").replace(/\s+/g, " ").trim();
+  const what = String(summary || did || "").replace(/[*_✦]/g, "").replace(/\s+/g, " ").trim().replace(/[.!…]+$/, "");
   if (!what) return "";
   const look = smartClamp([bodyWord(character), character.appearance || formOf(character)].filter(Boolean).join(", "), 100);
   const where = place?.name ? `, at ${place.name}` : "";

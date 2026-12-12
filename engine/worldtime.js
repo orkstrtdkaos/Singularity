@@ -201,9 +201,23 @@ export function readClock(clock, settings = getTimeSettings(), place = null) {
 export function advanceClock(clock, hours, settings = getTimeSettings()) {
   const cur = readClock(clock, settings);
   if (settings.mode === "real") { clock.day = cur.day; clock.hour = cur.hour; return cur; }
-  const next = fromTotalHours(cur.day * 24 + cur.hour + hours);
+  // CCODE-757 (F71) — ⛔ LESS THAN AN HOUR IS STILL TIME. The hour is kept whole, so every beat the telling called a quarter or a half of an
+  // hour added nothing at all: Vell's second day was 23 beats long and moved from six to nine in the morning, and the night's sleep at the end of
+  // it woke at one o'clock, "deep night", while the telling had the shutters coming down. ⛑ What is left over is carried to the next beat.
+  const total = cur.day * 24 + cur.hour + (Number(clock.part) || 0) + hours;
+  const next = fromTotalHours(total);
   clock.day = next.day; clock.hour = next.hour;
+  const part = Math.round((total - Math.floor(total)) * 100) / 100;
+  if (part > 0 && part < 1) clock.part = part; else delete clock.part;
   return next;
+}
+
+/** PURE. How long a night's sleep takes from this hour. A night ends in the light: one that would end in the dark goes on to dawn, because the
+ *  telling wakes them in the morning and the clock has to be in the same place. */
+export const FIRST_LIGHT = 6;
+export function nightHours(clock, hours = ADVANCE.rest) {
+  const wake = ((Number(clock?.hour) || 0) + hours) % 24;
+  return wake < FIRST_LIGHT ? hours + FIRST_LIGHT - wake : wake >= 21 ? hours + 24 - wake + FIRST_LIGHT : hours;
 }
 
 function fromTotalHours(total, place = null) {

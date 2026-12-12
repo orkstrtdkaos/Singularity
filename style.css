@@ -1103,13 +1103,14 @@ img[data-lightbox] { cursor: zoom-in; }
 .roster-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .roster-del-icon { background: none; border: none; color: var(--ink-dim); opacity: .5; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px; line-height: 1; }
 /* CCODE-756: the game's own question box, in place of the browser's */
-.game-box { border: 1px solid var(--accent); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 18px 20px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+.game-box { margin: auto; border: 1px solid var(--accent); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 18px 20px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
 .game-box::backdrop { background: rgba(8,9,12,.66); }
 .game-box h3 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
 .game-box p { margin: 0 0 10px; line-height: 1.5; }
 .game-box input, .game-box textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; }
 .game-box .gb-choice { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
-.game-box .hint { margin: 8px 0 0; }
+.game-box .hint { margin: 8px 0 0; font-size: 13px; color: var(--ink-dim); }
+#codex-search { width: 100%; max-width: 460px; }
 .gb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 .gb-actions .btn { min-height: 40px; }
 .roster-del-icon:hover { opacity: 1; color: var(--danger); background: rgba(192,91,77,0.12); }

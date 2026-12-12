@@ -42,7 +42,7 @@ import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH } from "./engin
 import { composeImagePrompt } from "./engine/imageprompt.js";   // CCODE-190: code selects the parts, a model composes the line
 import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
 import { grantCeiling, evolutionBudget, recordEvolution, foldGrants, canDerive, madeAtLevelOf } from "./engine/earnedpower.js"; // SNG-251 §2c · SNG-659 §2b: the level an item was made at/§4: the earned-power economy (ceiling = f(level, craft rank); ~1 evolution/day)
-import { newClock, readClock, advanceClock, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
+import { newClock, readClock, advanceClock, nightHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
 import { smartClamp, playerText, normName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
 import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/library.js";
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
@@ -2409,7 +2409,8 @@ function askText(title, { hint = "", value = "", ok = "Save", lines = 1, choice 
       done(v !== "yes" ? null : choice ? { text, choice: box.querySelector("#gb-choice").value } : text);
     } });
     d.querySelector("[data-gb-no]").onclick = () => d.close("");
-    const t = d.querySelector("#gb-text"); t.focus(); t.select();
+    const t = d.querySelector("#gb-text"); t.focus();
+    if (lines > 1) t.setSelectionRange(t.value.length, t.value.length); else t.select();   // a long text all selected is one stray key from gone
   });
 }
 /** Ask yes or no. `false` is the second button; `null` is Escape, for the questions where "no" is an answer of its own. */
@@ -13104,7 +13105,7 @@ function applyTurn(turn, resolution, playerWords = null) {
         if (character.journey?.destId !== destId) logJourney(plan387);
         character._correctionAside = [character._correctionAside, character.journey?.underway
           ? `You are still at ${CONTENT.locations[character.currentLocationId]?.name || "where the road stopped"} — the rest of the road to ${plan387.destName} is taken up from the journey card.`
-          : `The road to ${plan387.destName} is about ${chosenWay(plan387).days} days — the journey is in your quest log. Ready yourself, then set out.`]
+          : `The road to ${plan387.destName} is about ${daysWords(chosenWay(plan387).days)} — the journey is in your quest log. Ready yourself, then set out.`]
           .filter(Boolean).join(" ");
         destId = null;
       }
@@ -13787,7 +13788,7 @@ async function onChoice(choice) {
     const ti387 = depGate ? travelIntentOf(action) : null;
     const plan387 = ti387?.destId ? journeyPlanFor(ti387.destId) : null;
     if (depGate && plan387) {
-      depGate.act = `${plan387.destName} is about ${chosenWay(plan387).days} days away: ${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
+      depGate.act = `${plan387.destName} is about ${daysWords(chosenWay(plan387).days)} away: ${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
       depGate.cost = "A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready.";
       depGate.options = [{ id: "plan", label: `Plan the journey to ${plan387.destName}` }, { id: "go", label: "Set out now" }, { id: "stay", label: "Stay here" }];
       depGate.default = "plan";
@@ -14501,7 +14502,7 @@ function buildTravelDirective(ti) {
   if (road390) return `THE PLAYER MEANS TO GO ON — the journey to ${road390.destName} is already on the road (${roadLine(road390, { rules: CONTENT.rules })}). It is taken up again from the journey card: narrate only the resolve to go on — do NOT narrate the road or the arrival, and do NOT emit moveTo.`;
   // ⛔ CCODE-387: a journey is logged by the engine and walked from the journey card — the GM narrates the decision, never the road
   const plan387 = ti.destId && ti.destId !== character.currentLocationId ? journeyPlanFor(ti.destId) : null;
-  if (plan387) return `THE PLAYER MEANS TO JOURNEY to ${plan387.destName} — about ${chosenWay(plan387).days} days (${journeyLine(plan387)}). A journey is READIED before it is walked: the engine logs it and the player sets out from the journey card. Narrate the decision and whatever readying this beat holds — do NOT narrate the departure, the road or the arrival, and do NOT emit moveTo.`;
+  if (plan387) return `THE PLAYER MEANS TO JOURNEY to ${plan387.destName} — about ${daysWords(chosenWay(plan387).days)} (${journeyLine(plan387)}). A journey is READIED before it is walked: the engine logs it and the player sets out from the journey card. Narrate the decision and whatever readying this beat holds — do NOT narrate the departure, the road or the arrival, and do NOT emit moveTo.`;
   const here = CONTENT.locations[character.currentLocationId];
   const adj = (here?.connections || []).map(id => CONTENT.locations[id]).filter(Boolean)
     .filter(l => isPlaceKnown(character, l.id, CONTENT.locations)).map(l => `${l.name} (${l.id})`);
@@ -14842,8 +14843,8 @@ function planJourneyTo(destId, { aside = null } = {}) {
   logJourney(plan);
   saveCharacter(character);
   renderPlay(character.activeScene?.lastTurn || null, { aside: aside || (onRoad
-    ? `From here the rest of the road to ${plan.destName} is about ${chosenWay(plan).days} days — take it up from the journey card.`
-    : `The journey to ${plan.destName} is in your quest log — about ${chosenWay(plan).days} days. Ready yourself, then set out.`) });
+    ? `From here the rest of the road to ${plan.destName} is about ${daysWords(chosenWay(plan).days)} — take it up from the journey card.`
+    : `The journey to ${plan.destName} is in your quest log — about ${daysWords(chosenWay(plan).days)}. Ready yourself, then set out.`) });
   return true;
 }
 
@@ -14911,7 +14912,7 @@ async function setOutOnJourney() {
       saveCharacter(character); await travelTo(plan.destId); return;
     }
     logJourney(again); saveCharacter(character);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `You are not where the road stood — from here, ${again.destName} is about ${chosenWay(again).days} days. Look it over, then ${again.underway ? "take up the road" : "set out"}.` });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You are not where the road stood — from here, ${again.destName} is about ${daysWords(chosenWay(again).days)}. Look it over, then ${again.underway ? "take up the road" : "set out"}.` });
     return;
   }
   ensureLegsOn(plan, { locations: CONTENT.locations, character, rules: CONTENT.rules, abilities: fullCatalog(), content: CONTENT });
@@ -15182,7 +15183,8 @@ async function rest(kind = "sleep") {
   // ✅ R35: a full night's rest lifts the seal a kill left (the_cut_thread's authored bound).
   if (character.craftSealedUntilRest) delete character.craftSealedUntilRest;
   sceneState = null; // hours pass — the old scene has dissolved
-  advanceClock(character.clock, r.hours);
+  const slept = nightHours(character.clock, r.hours);   // CCODE-757 (F71): a night ends in the light
+  advanceClock(character.clock, slept);
   // ⛔ A NIGHT CLEARS WHAT A NIGHT CAN, AND THE PLAYER IS TOLD WHAT IT COULD NOT. `persisted` is the whole
   // point of the return shape: waking up still broken with no reason given is a mystery, not a rule.
   const rested = clearOnRest(character, { kind: "sleep" });
@@ -15194,7 +15196,7 @@ async function rest(kind = "sleep") {
     ? ` Still carried, and a night did not touch it: ${rested.persisted.map(c => c.name || c.id).join(", ")} — let it show in how they move and speak.`
     : "";
   const infirmaryNote = infirmary ? ` They slept in the infirmary at ${infirmary.hold.name || "the hold"}, and are the better for it (+${infirmaryHealth} health beyond a night's).` : "";
-  startScene(`(The character takes a real night's rest here — camp, inn, or quiet corner.${infirmaryNote} Narrate the rest briefly, then present what's happening when they get up. ${r.hours} hours have passed; do not grant additional energy — the engine already restored them.${persistNote})`, news);
+  startScene(`(The character takes a real night's rest here — camp, inn, or quiet corner.${infirmaryNote} Narrate the rest briefly, then present what's happening when they get up. ${slept} hours have passed, and it is ${readClock(character.clock).phase} now; do not grant additional energy — the engine already restored them.${persistNote})`, news);
 }
 
 async function onAsk(text) {
@@ -19749,7 +19751,7 @@ function placeCardHTML(selectedId) {
              * done-when is *"'Plan the journey' and 'Look inside' work from the card."*
              * ⚠️ A BLOCK COMMENT NOW, on its own lines. The `//` form is what made a one-line join lethal. */
             const jp = routePlan || journeyPlanFor(l.id);   // the plan already laid for the gate above, not a second run of it
-            return jp ? `Plan the journey (about ${chosenWay(jp).days} days)` : `Travel here (+${ADVANCE.travel}h)`;
+            return jp ? `Plan the journey (about ${daysWords(chosenWay(jp).days)})` : `Travel here (+${ADVANCE.travel}h)`;
           })()}</button>${(() => {
             // SNG-180: how far this actually is, in the world's own geometry. Erik's year-to-walk
             // scale makes the number mean something — a neighbouring Reach is weeks and your
@@ -23217,7 +23219,7 @@ function renderCharacterScreen() {
   const formB = document.getElementById("cs-form");
   if (formB) formB.onclick = async () => {
     // CCODE-756 (P21): how they are spoken of sits with how they look. `sex` is a separate answer (romance reads it) and is not touched here.
-    const said = await askText("How you look", { lines: 3, value: character.form || "", ok: "Save",
+    const said = await askText("How you look", { lines: 7, value: character.form || "", ok: "Save",
       hint: "Your form or people, in your own words: “a towering treefolk of bark and heartwood, moss-bearded, eyes like knots of amber”. Every portrait starts from this.",
       choice: { label: "Spoken of as", value: character.pronouns || "", options: [["", "not said"], ...Object.values(COMPANION_GENDERS).map(p => [p, p])] } });
     if (said === null) return;
@@ -23677,7 +23679,7 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
       ${loading ? `<div class="thinking">The GM considers your situation…</div>` : `<button class="btn secondary" id="quest-guidance">Ask the GM for guidance</button>`}
       <div class="hint" style="margin-top:6px">Spoiler-safe: possible next steps, who might help, how hard it looks — never the hidden truth.</div>
     </div>
-    ${q.status === "active" ? `<button class="btn secondary" id="quest-resolve" style="margin-top:14px; margin-right:8px" title="Repair: if the story completed this but the tracker missed it">Mark complete (repair)</button>` : ""}
+    ${q.status === "active" ? `<button class="btn secondary" id="quest-resolve" style="margin-top:14px; margin-right:8px" title="When the story has finished this and the log has not noticed">This is done</button><button class="btn secondary" id="quest-letgo" style="margin-top:14px; margin-right:8px" title="Stop following it. What happened stays in your log.">Let it go</button>` : ""}
     <button class="btn secondary" id="quest-back" style="margin-top:14px">Back</button>
   </div>`);
   document.getElementById("quest-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
@@ -23687,10 +23689,18 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
   if (gv) gv.onclick = () => renderCodexScreen("", gv.dataset.questgiver);
   const rBtn = document.getElementById("quest-resolve");
   if (rBtn) rBtn.onclick = async () => {
-    if (!await askYes(`Mark "${q.title}" complete? Use this when the story finished it but the tracker missed it.`)) return;
-    applyQuestUpdates(character, [{ op: "complete", questId: q.id, xpReward: 25, note: "(resolved by player — tracker repair)" }]);
+    if (!await askYes(`Mark "${q.title}" done? Use this when the story has finished it and the log has not noticed.`, { yes: "It is done", no: "Not yet" })) return;
+    applyQuestUpdates(character, [{ op: "complete", questId: q.id, xpReward: 25, note: "You called this done." }]);
     saveCharacter(character);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `${q.title} marked complete (+25 xp).` });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `${q.title} is done (+25 xp).` });
+  };
+  // CCODE-757 (U23): a quest the story wandered away from could only be finished, never put down
+  const lBtn = document.getElementById("quest-letgo");
+  if (lBtn) lBtn.onclick = async () => {
+    if (!await askYes(`Let go of "${q.title}"?\n\nNothing is lost: what happened stays in your log.`, { yes: "Let it go", no: "Keep it" })) return;
+    applyQuestUpdates(character, [{ op: "fail", questId: q.id, note: "You let this go." }]);
+    saveCharacter(character);
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You let go of ${q.title}.` });
   };
   const gBtn = document.getElementById("quest-guidance");
   if (gBtn) gBtn.onclick = async () => {
@@ -23959,6 +23969,9 @@ function renderStructuredQuestDetail(q) {
   for (const b of app.querySelectorAll("[data-outcome]")) b.onclick = () => resolveQuestOutcome(q.id, b.dataset.outcome);
 }
 
+/** "86 days", not "86.4 days"; a short way keeps its half day. */
+function daysWords(n) { const d = Number(n) >= 10 ? Math.round(n) : Math.round(n * 10) / 10; return `${d} day${d === 1 ? "" : "s"}`; }
+
 /** SNG-BATCH-7 Phase 3 + SNG-065: the full quest log — available (startable, structured) /
  *  active / resolved / completed / failed, with stakes + current stage. */
 function renderQuestLog() {
@@ -23971,17 +23984,24 @@ function renderQuestLog() {
       <div class="quest-note">${esc(stageLabel(x))}</div></button>`;
   const section = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(row).join("")}</div>` : "";
   // SNG-065/SNG-112: authored quests startable HERE — giver present, at/adjacent to the quest's place, or thread already touched (not bare region).
-  const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState));
-  const availSection = avail.length ? `<div class="codex-group"><div class="codex-group-title">Available here (${avail.length})</div>${avail.map(def => `
+  const offerCtx = questOfferContext(character, sceneState);
+  const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], offerCtx);
+  // CCODE-757 (F72): "available here" listed a quest that begins 86 days' walk away. Said by how far off it starts.
+  const startsAt = (def) => { const at = CONTENT.locations?.[def.locationId || offerCtx.npcHomes[slugify(def.giver || "")]], here = CONTENT.locations?.[character.currentLocationId];
+    const days = at && here && at.id !== here.id ? walkingDays(here, at) : 0; return { name: at?.name || "", days: Number(days) || 0 }; };
+  const offers = avail.map(def => ({ def, at: startsAt(def) }));
+  const offerGroup = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(({ def, at }) => `
       <div class="quest" style="margin:3px 0">
         <span class="quest-title">${esc(def.name)}</span> <span class="cost">${esc(String(def.axis || "").replace(/_/g, "↔"))}</span>
         <div class="quest-note"><strong>Stakes:</strong> ${mdProse(def.stakes || "")}</div>${/* SNG-076: authored stakes render IN FULL — the prose IS the game; SNG-217: bold + line breaks, not raw ** and \n */""}
+        ${at.days > 2 ? `<div class="quest-note">It begins at ${esc(at.name)}, about ${daysWords(at.days)} on foot from here.</div>` : ""}
         <button class="btn" data-startquest="${esc(def.id)}" style="margin-top:6px">Take it on</button>
       </div>`).join("")}</div>` : "";
+  const availSection = offerGroup("Available here", offers.filter(o => o.at.days <= 2)) + offerGroup("Heard of here, and far off", offers.filter(o => o.at.days > 2));
   chrome(`<div class="screen screen-ground">
     <h2>Quest Log</h2>
     ${availSection}
-    ${q.length ? section("Active", group("active")) + section("Resolved", group("resolved")) + section("Completed", group("completed")) + section("Failed", group("failed"))
+    ${q.length ? section("Active", group("active")) + section("Resolved", group("resolved")) + section("Completed", group("completed")) + section("Failed, or let go", group("failed"))
       : (availSection ? "" : "<div class='insight'>No undertakings yet — the valley will provide.</div>")}
     <button class="btn secondary" id="ql-back" style="margin-top:12px">Back to the valley</button>
   </div>`);
@@ -26422,7 +26442,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
     <div class="field"><input id="codex-search" aria-label="Search the Codex" value="${esc(query)}" placeholder="Search topics, facts, factions, mysteries…"></div>
     ${open ? `
       <div class="codex-topic-page">
-        <div class="codex-kind">${esc(open.kind)}${open.entityId ? ` <span class="codex-anchor" title="anchored to a known entity">◈ ${esc(open.entityId)}</span>` : ""}${open.reference && open.facts.length <= 1 ? ` <span class="codex-anchor" title="You know of them by reputation — you have not met them, and nothing you have seen yourself is written here yet">❉ known by reputation</span>` : ""}</div>
+        <div class="codex-kind">${esc(open.kind)}${open.entityId ? ` <span class="codex-anchor" title="The world's own record of them is behind this entry">◈${isDevMode() ? ` ${esc(open.entityId)}` : ""}</span>` : ""}${open.reference && open.facts.length <= 1 ? ` <span class="codex-anchor" title="You know of them by reputation — you have not met them, and nothing you have seen yourself is written here yet">❉ known by reputation</span>` : ""}</div>
         <h3 class="codex-title">${esc(open.label)}</h3>
         ${codexTopImage(open)}
         ${(open.aliases || []).length ? `<div class="codex-aliases">also called: ${open.aliases.map(esc).join(" · ")}</div>` : ""}
@@ -28854,7 +28874,7 @@ function renderPlay(turn, opts = {}) {
         ${rep ? `<button type="button" class="rep-band loc-standing ${esc(rep.band)}" data-standing="${esc(location.communityId || "")}" title="Your standing here — tap for what it means for you">${esc(rep.band)}</button>` : ""}
         ${isHome(character) ? `<span class="loc-home" title="Your home — your own place">⌂ home</span>` : `<button type="button" class="loc-home-btn" data-make-home="${esc(location.id)}" title="${homeOf(character, CONTENT.locations) ? `Make this place home instead of ${esc(homeOf(character, CONTENT.locations).name)}` : "Make this place your home"}" aria-label="Make this place your home">⌂</button>`}
         ${sub && !saysParent ? `<span class="loc-parent" title="A named spot inside ${esc(location.name)}. You are in it; a sub-place is not a destination.">in ${esc(location.name)}</span>` : ""}
-        <span class="time-tag" title="Your own days on the road, and the time of day. The season is the world's — the same for everyone.">${esc(time.label)} <span class="world-day-tag" title="The Kept Count — the shared world tally; it only ever climbs and is not a date">· ⧗ ${worldCount()}</span></span>
+        <span class="time-tag" title="Your own days on the road, and the time of day. The season is this part of the world's: far north or south of here, the year has others.">${esc(time.label)} <span class="world-day-tag" title="The Kept Count — the shared world tally; it only ever climbs and is not a date">· ⧗ ${worldCount()}</span></span>
       </div>`;
     })()}${(() => {
       // ⛔ SNG-381 — THE GROUND YOU ARE STANDING ON. Erik: "the current ground's power sources should

@@ -3,7 +3,7 @@
 **GENERATED 2026-09-02 from the live corpus.** ⛔ **This file is DERIVED. Do not hand-edit —
 regenerate it.** ⚠️ Where this disagrees with any working paper in `po/`, **this is right.**
 
-**429 crafts · 14 domains · 24 poles · 47 folk-accessible · 3 pending R33**
+**432 crafts · 14 domains · 24 poles · 47 folk-accessible · 3 pending R33**
 
 ⛔ **R33 (SNG-443) — LINEAGE AND ACCESS ARE TWO SEPARATE AXES.** Source:
 `content/packs/core/rules/foothills.json` → `_twoAxes`.
@@ -48,12 +48,12 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 | 3 | **Angelic** | Demonic | Ascent | **24** | 8 | 5 | 4 | 4 | 3 |
 | 4 | **Breaking** | Building | The Edge, Ruinwork | **39** | 12 | 12 | 7 | 5 | 3 |
 | 5 | **Chaos** | Order | Wildcraft | **14** | 6 | 3 | 2 | 2 | 1 |
-| 6 | **Span** | Spirit | Spanwork, Hourcraft | **30** | 12 | 9 | 3 | 3 | 3 |
+| 6 | **Span** | Spirit | Spanwork, Hourcraft | **31** | 12 | 9 | 3 | 3 | 4 |
 | 7 | **Body** | Mind | Soma, Thingcraft | **34** | 19 | 6 | 5 | 2 | 2 |
 | 8 | **Dark** | Light | Umbracraft, Falsecraft | **42** | 13 | 15 | 7 | 4 | 3 |
-| 9 | **Death** | Life | Palework, Pathos | **44** | 13 | 14 | 10 | 3 | 4 |
+| 9 | **Death** | Life | Palework, Pathos | **45** | 13 | 14 | 10 | 3 | 5 |
 | 10 | **Demonic** | Angelic | Descent | **23** | 9 | 6 | 2 | 3 | 3 |
-| 11 | **Building** | Breaking | Makecraft, Stillcraft | **33** | 15 | 11 | 3 | 3 | 1 |
+| 11 | **Building** | Breaking | Makecraft, Stillcraft | **34** | 15 | 11 | 4 | 3 | 1 |
 | 12 | **Order** | Chaos | Enginecraft, Latticework | **38** | 11 | 11 | 7 | 6 | 3 |
 | 13 | **Spirit** | Span | Numenwork | **13** | 6 | 4 | 1 | 1 | 1 |
 
@@ -507,7 +507,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 
 ---
 
-## Span — ring 6, opposite **Spirit** · 30 crafts
+## Span — ring 6, opposite **Spirit** · 31 crafts
 
 ### Spanwork (`horizon`) — 16 crafts
 
@@ -552,7 +552,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 |---|---|---|---|---|---|
 | `edge_of_the_map` | **Edge of the Map** | 13 | physical | make,travel | Edge of the Map |
 
-### Hourcraft (`hourkeeper`) — 14 crafts
+### Hourcraft (`hourkeeper`) — 15 crafts
 
 **Tier 1**
 
@@ -584,7 +584,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 
 | id | name | energy | attr | functions | ranks |
 |---|---|---|---|---|---|
-| `held_hour` | **Held Hour** | 12 | mental | bind,sustain | Held Hour · Kept Hours |
+| `timeout` | **Timeout** | 12 | practical | bind,sustain,ward | Glitch · The Long Second · Behind the Beat |
 
 **Tier 5**
 
@@ -592,6 +592,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 |---|---|---|---|---|---|
 | `borrowed_hour` | **Borrowed Hour** | 15 | mental | travel,transform | Borrowed Hour · Wide Draw · Taken Year |
 | `the_kept_hour` | **Long Foreseeing** | 14 | mental | foresee | Long Foreseeing |
+| `widdershins` | **Widdershins** | 15 | mental | restore,transform,heal | Widdershins · The Unmade Wound · The Hour Turned Back |
 
 ---
 
@@ -782,9 +783,9 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 
 ---
 
-## Death — ring 9, opposite **Life** · 44 crafts
+## Death — ring 9, opposite **Life** · 45 crafts
 
-### Palework (`ashwarden`) — 24 crafts
+### Palework (`ashwarden`) — 25 crafts
 
 **Tier 1**
 
@@ -834,6 +835,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 | id | name | energy | attr | functions | ranks |
 |---|---|---|---|---|---|
 | `the_cut_thread` | **Cut Thread** | 14 | mental | strike | Cut Thread  ⚑ harm:lethal |
+| `the_unfinished` | **The Unfinished** | 16 | social | summon,restore,bind | The Unfinished · The Argument Continued · What Would Not Be Told |
 
 ### Pathos (`threnodist`) — 20 crafts
 
@@ -938,7 +940,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 
 ---
 
-## Building — ring 11, opposite **Breaking** · 33 crafts
+## Building — ring 11, opposite **Breaking** · 34 crafts
 
 ### Makecraft (`wright`) — 20 crafts
 
@@ -987,7 +989,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 |---|---|---|---|---|---|
 | `masterwork` | **Masterwork** | 13 | practical | empower,make | Masterwork |
 
-### Stillcraft (`stillhold`) — 13 crafts
+### Stillcraft (`stillhold`) — 14 crafts
 
 **Tier 1**
 
@@ -1014,6 +1016,7 @@ or `bargainers` in `tradition`, which **confused access with ancestry** — the 
 | id | name | energy | attr | functions | ranks |
 |---|---|---|---|---|---|
 | `broker_truce` | **Broker Truce** | 6 | social | bind,restore,sustain | Broker Truce · Kept Truce · Binding Peace |
+| `stasis` | **Stasis** | 8 | social | bind,shield,sustain | Stasis · Kept Still · The Still Point |
 
 **Tier 4**
 

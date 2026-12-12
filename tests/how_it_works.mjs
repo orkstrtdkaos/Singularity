@@ -7141,7 +7141,7 @@ console.log("\n── §73 · appoint a keeper · take a handed-over hold back �
   const app73 = rd("app.js");
   check("§73: ⛔ the tab's selector appoints FIRST (*Make them keeper*), the transfer CONFIRMS and names ownership, and former holdings are listed with *Take it back*",
     /data-hold-keeper=/.test(app73) && /Make them keeper/.test(app73) && /appointKeeper\(character, id, to/.test(app73)
-    && /confirm\(`Hand OWNERSHIP of \$\{h\?\.name \|\| id\} to \$\{nm\}\?/.test(app73) && /No longer yours/.test(app73) && /data-hold-reclaim=/.test(app73) && /reclaimHolding\(character, btn\.dataset\.holdReclaim/.test(app73)
+    && /await askYes\(`Hand OWNERSHIP of \$\{h\?\.name \|\| id\} to \$\{nm\}\?/.test(app73) && /No longer yours/.test(app73) && /data-hold-reclaim=/.test(app73) && /reclaimHolding\(character, btn\.dataset\.holdReclaim/.test(app73)
     && app73.indexOf('data-hold-keeper="${esc(h.id)}"') < app73.indexOf('data-hold-transfer="${esc(h.id)}"'));
   // the finding
   const writers = [...rd("engine/worldtick.js").matchAll(/advanceHolding\(h, ([^,]+),/g)].map(m => m[1]);
@@ -20630,7 +20630,7 @@ console.log("\n── §255 · near news stands out, and a community is not a to
   const src255 = rd("engine/worldtick.js").replace(/\r\n/g, "\n");
   check("§255: ⛔ the play screen puts near news first in each section with a chip saying how near, and the murmurs that knew their place keep it",
     // CCODE-439: the renderer is shared with the log, which keeps its own order — the flash still puts the near first
-    /const items = \(list\) => \(keepOrder \? list : nearFirst\(list, nearOpts367\)\)/.test(A255) && /const body = newsBodyHtml\(opts\.newsFlash\);/.test(A255) && /news-near-chip/.test(A255)
+    /const items = \(list\) => \(keepOrder \? list : nearFirst\(list, nearOpts367\)\)/.test(A255) && /const body = told\.length \? newsBodyHtml\(told\) : "";/.test(A255) && /news-near-chip/.test(A255)
     && /tier: "murmur", locationId: b\.locationId \|\| null \}\)/.test(src255) && /tier: "murmur", locationId: n\.locationId \|\| null \}\)/.test(src255));
 }
 
@@ -22133,7 +22133,7 @@ console.log("\n── §276 · a placeholder arc is a debt, a lived one is not, 
     `${prem276.length} chars · ${prem276.slice(-60)}`);
   const A276 = rd("app.js").replace(/\r\n/g, "\n");
   check("§276: ⛔ THE RETRY IS WIRED AT THE LOAD, bounded, and `contentGenerator` does not gate it — a player who has not opted into generated content has still written a backstory",
-    /const debt = arcDebtOf\(c\);/.test(A276) && /if \(debt\.owed && getApiKey\(\) && \(Number\(c\._arcRetries\) \|\| 0\) < 3\)/.test(A276)
+    /const debt = arcDebtOf\(c\);/.test(A276) && /if \(debt\.owed && getApiKey\(\) && \(Number\(c\._arcRetries\) \|\| 0\) < ARC_TRIES\)/.test(A276) && /export const ARC_TRIES = 3;/.test(rd("engine/personalArc.js"))
     && /enrichPersonalArc\(c\);/.test(A276) && !/contentGenerator[\s\S]{0,200}arcDebtOf/.test(A276)
     && /if \(!char \|\| !getApiKey\(\)\) return;/.test(A276));
 }
@@ -25262,7 +25262,7 @@ console.log("\n── §317 · the version rule, the notes every update carries,
     // three are no longer siblings in a row. ⛑ THE CLAIM IS UNCHANGED: the band is drawn on every screen, from the one
     // shell they all pass through, above `inner` — which is what this asks now.
     /<div class="wn-shell" id="wn-shell">\$\{whatsNewBannerHtml\(\)\}<\/div>/.test(A317)
-    && /chrome\(inner, \{ hero = false \} = \{\}\) \{/.test(A317)
+    && /chrome\(inner, \{ hero = false, part = "" \} = \{\}\) \{/.test(A317)
     && A317.indexOf('id="wn-shell"') < A317.indexOf("<main>${inner}</main>`;")
     && /\$\{hero \? titleHero\(\) : ""\}/.test(A317)
     && /function shownEntries\(r\) \{ return \(Array\.isArray\(r\?\.entries\) \? r\.entries : \[\]\)\.filter\(e => e && e\.kind !== "internal" && e\.title\); \}/.test(A317)
@@ -25301,7 +25301,7 @@ console.log("\n── §318 · the news, kept — every line taken to be shown g
   check("§318: ⛑ a 📰 News tab on the character: newest first by world-day, filtered by whose it is, rendered by the SAME function the flash uses, with a fight still opening",
     /id="tab-news">📰 News<\/button>/.test(A318) && /go\("tab-news", \(\) => renderNewsTab\(\)\);/.test(A318)
     && /const log = newsLogOf\(character\);/.test(A318) && /newsBodyHtml\(g\.items, \{ sectioned: false, keepOrder: true \}\)/.test(A318)
-    && /const body = newsBodyHtml\(opts\.newsFlash\);/.test(A318) && (A318.match(/wireBattleNews\(app\);/g) || []).length === 2
+    && /const body = told\.length \? newsBodyHtml\(told\) : "";/.test(A318) && (A318.match(/wireBattleNews\(app\);/g) || []).length === 2
     && /data-news-filter=/.test(A318) && /id="news-more"/.test(A318));
   check("§318: …and an update is news too — once per build per character, its notes one tap from the line; a character made on this build is current",
     /queueUpdateNotice\(character\);[^\n]*\n\s*const freshNews = takeUnseenNews\(character\);/.test(A318)
@@ -35253,7 +35253,7 @@ console.log("\n── §407 · a levy splits, and nobody is named ──");
       return /data-cg-into="/.test(A)
         && /\.filter\(\(\{ x, i \}\) => i !== r\.contingentIndex && x && !x\.npcId && Number\(x\.n\) > 0\)/.test(A)
         && /const cost = combineCost\(band\.contingents\?\.\[i\], band\.contingents\?\.\[j\]\);/.test(A)
-        && /if \(!cost\.alike && !confirm\(/.test(A);
+        && /if \(!cost\.alike && !await askYes\(/.test(A);
     })());
 
   /* ---- 5 · ⛑ A PIECE CAN BE PUT TO WORK WITHOUT EVER BEING NAMED ---- */
@@ -38907,6 +38907,78 @@ console.log("\n── §443 · a narrow screen, and the second character of the 
   const plain = resolveAction({ character: ch, action: act, location: {}, rules, equipmentBonus: 13 }, () => 0.4), told = resolveAction({ character: ch, action: act, location: {}, rules, equipmentBonus: 13, helps: [{ label: "what this place favours", value: 8 }] }, () => 0.4);
   const row = (r, l) => (r.breakdown?.components || []).find(x => x.label === l)?.value;
   check("§443: the roll's breakdown names the place, the companion and the spend; only gear is called equipment, and the total has not moved", plain.chance === told.chance && row(told, "equipment") === 5 && row(told, "what this place favours") === 8 && row(plain, "equipment") === 13, JSON.stringify({ a: plain.chance, b: told.chance, e: row(told, "equipment") }));
+}
+
+// ══════════ §444 · CCODE-753..756 — the character's own story is the plot, the Codex keeps its names, and the game asks in its own voice ══════════
+console.log("\n── §444 · the plot, the names, and the game's own voice ──");
+{
+  const app = rd("app.js"), Q = await import("../engine/quests.js"), PA = await import("../engine/personalArc.js"), CX = await import("../engine/codex.js");
+  const PP = await import("../engine/playerprofile.js"), CO = await import("../engine/companions.js"), ART = await import("../engine/art.js");
+  const arc = () => ({ id: "the-cut-page", arcId: "arc-cut", name: "The Cut Page", premise: "A page was cut from the ledger of the tide archive.", stakes: "The harbour's debt stands on it.",
+    stages: [{ id: "s1", objective: "Find who cut the page from the ledger", evidence: "a name" }, { id: "s2", objective: "Read what the page said" }, { id: "s3", objective: "Decide who hears it" }],
+    outcomes: [{ id: "a", name: "Speak it", summary: "The harbour hears it." }, { id: "b", name: "Burn it", summary: "Nobody does." }] });
+  const who = () => ({ name: "Test Person", actionCount: 10, level: 1, npcRegistry: {}, personalArc: arc(), quests: [
+    { id: "the-missing-page", title: "The Missing Page", summary: "A page is missing from the archive ledger.", status: "active", progress: ["The cut is clean."] },
+    { id: "the-lame-mule", title: "The Lame Mule", summary: "A carter wants help on the north road.", status: "active", progress: [] }] });
+  const c = who(), took = Q.takeUpPersonalArc(c, {}), own = Q.ownStoryQuest(c);
+  check("§444: ⛔ A CHARACTER'S OWN STORY IS TAKEN UP WITHOUT BEING OFFERED (P33) — 8 of 13 never had theirs", !!took && own?.status === "active" && own.stageStartedAt === 10 && Q.takeUpPersonalArc(c, {}) === null);
+  check("§444: …the quest the GM had invented about the same matter folds into it, and keeps what it knew", JSON.stringify(took?.folded) === '["The Missing Page"]' && own.folded?.length === 1 && own.progress.includes("The cut is clean.") && !c.quests.some(q => q.title === "The Missing Page"), JSON.stringify(took));
+  check("§444: …and a quest about something else is left alone", c.quests.some(q => q.title === "The Lame Mule" && q.status === "active"));
+  const w = who(); check("§444: …and a better story still being written is waited for", Q.takeUpPersonalArc(w, { wait: true }) === null && w.quests.length === 2);
+  const said = (beats) => { c.actionCount = 10 + beats; return Q.structuredQuestsForGM(c, {}); };
+  check("§444: the GM is told this is the plot, and what comes next", /OWN STORY/.test(said(0)) && /WITHIN REACH once this stage closes: Read what the page said/.test(said(0)) && /ALREADY TOLD: The cut is clean/.test(said(0)));
+  check("§444: ⛔ …after half the length a choice must close the stage, and after all of it the world moves first", !/CLOSE this stage/.test(said(3)) && /CLOSE this stage/.test(said(Q.STAGE_BEATS / 2)) && !/world moves first/.test(said(Q.STAGE_BEATS - 1)) && /world moves first/.test(said(Q.STAGE_BEATS)));
+  c.actionCount = 12; const before = c.quests.length;
+  Q.applyQuestUpdates(c, [{ op: "start", title: "The Page From the Ledger", summary: "Someone cut a page from the archive ledger." }]);
+  check("§444: a second quest for the same matter is progress on the first", c.quests.length === before && own.progress.length >= 2, c.quests.map(q => q.title).join(" | "));
+  check("§444: no quest reaches the GM as 'undefined'", !/undefined/.test(Q.questsForGM(c) + said(1)));
+  check("§444: a story already begun is not swapped for a newer one", /ownStoryQuest\(/.test((app.match(/async function enrichPersonalArc[\s\S]*?\n\}/) || [""])[0]));
+
+  // the Codex
+  const day = CX.factParts("[d2] The cut is clean."), none = CX.factParts("[d0] Old."), bare = CX.factParts("No stamp.");
+  check("§444: a fact says its day in words (F67), and nothing when there is none", day.day === 2 && day.text === "The cut is clean." && none.day === null && none.text === "Old." && bare.text === "No stamp." && /Day \$\{p\.day\}/.test(app));
+  check("§444: an id never stands as a name (F66)", CX.spokenLabel("the-unblinking-stone") === "The Unblinking Stone" && CX.spokenLabel("Dren Marr") === "Dren Marr");
+  const book = { codex: { topics: { "dren-marr": { id: "dren-marr", kind: "person", label: "Dren Marr", aliases: ["The Missing Page"], facts: ["[d1] Copyist."], links: [] }, "the-missing-page": { id: "the-missing-page", kind: "event", label: "The Missing Page", aliases: [], facts: ["[d1] Cut."], links: [] } } }, quests: [] };
+  CX.mergeCodexTopics(book);
+  check("§444: ⛔ A NAME BELONGS TO ONE ENTRY (F65): Dren Marr is not 'also called The Missing Page', and both keep their facts", !(book.codex.topics["dren-marr"]?.aliases || []).includes("The Missing Page") && !!book.codex.topics["dren-marr"] && !!book.codex.topics["the-missing-page"]);
+  check("§444: a screen opens at its top (F64), and a redraw of the same one does not move", /if \(screenWas === "play" && _screenKey !== "play"\) _playScroll = /.test(app) && /screenWas !== _screenKey|_screenKey !== screenWas/.test(app));
+
+  // in the player's words
+  const apt = JSON.parse(rd("content/packs/core/rules/resolution.json")).playerAptitudes, lines = apt.flatMap(a => PP.aptitudeSays(a.mods));
+  check(`§444: ⛔ WHAT A PLAY-STYLE DOES IS SAID IN A SENTENCE (F68) — every one of ${apt.length}, with no key left over`, lines.length >= apt.length && !lines.some(l => /\(|undefined|bonus|penalty/i.test(l.replace(/\([+−]\d+\)/, ""))), lines.filter(l => /\(/.test(l)).join(" | "));
+  const cards = JSON.parse(rd("content/packs/valley/companions/marrow.json")).stages.map(CO.stageTextForPlayer);
+  check("§444: ⛔ A NOTE TO THE GM IS NOT READ TO THE PLAYER (U22) — and the reward is not shouted", cards.every(t => t.length > 20 && !/[⛔⚠⚑⛑]|\bGM\b/.test(t)) && !/[A-Z]{2,} [A-Z]{2,}/.test(cards.join(" ")) && /It talks now/.test(cards.join(" ")), cards.join(" / "));
+  check("§444: …on the card, the notice and the Codex alike", (app.match(/stageTextForPlayer\(st\)/g) || []).length === 2 && /stageTextForPlayer\(stageDef\)/.test(rd("engine/companions.js")) && !/\$\{esc\(st\.narrationHints\)\}/.test(app));
+  const pic = ART.critPicturePrompt({ form: "a tall archivist", pronouns: "she/her" }, { place: { name: "The Crossing" }, summary: "She lifts the rubbing whole from the wet page." });
+  check("§444: ⛔ A CRITICAL SUCCESS EARNS ITS PICTURE (F34), described by the engine when the GM did not", /^female, a tall archivist\. The moment: She lifts/.test(pic) && /The Crossing/.test(pic) && pic.length <= 300 && ART.critPicturePrompt({}, {}) === "" && /!result\.turn\.imagePrompt && resolution\?\.degree === "crit_success" && imagesEnabled\(\) && sceneArtCount < 1/.test(app), pic);
+  check("§444: the character is spoken of as the player asked (P21), in the portrait and to the GM, and romance still reads its own answer", ART.bodyWord({ pronouns: "he/him", sex: "female" }) === "male" && ART.bodyWord({ sex: "female" }) === "female" && ART.bodyWord({}) === "" && /, female/.test(ART.characterPromptSeed({ name: "Vell", pronouns: "she/her" })) && /c\.pronouns \? ` \(\$\{c\.pronouns\} — always\)`/.test(rd("engine/gm.js")));
+
+  // the game's own voice
+  const code = app.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "").replace(/\s\/\/ .*$/gm, "");
+  check("§444: ⛔ THE BROWSER ASKS NOTHING (F12, P8): no prompt, no confirm, and every alert is the game's own box", !/(?<![\w.])(?:prompt|confirm)\(/.test(code) && !/window\.(?:prompt|confirm|alert)/.test(code) && /\nfunction alert\(words\)/.test(code) && /d\.showModal\(\)/.test(code), (code.match(/.{40}(?<![\w.])(?:prompt|confirm)\(.{30}/g) || []).join(" | "));
+  check("§444: …Escape is 'never mind', and it is not the same as 'no'", /done\(v === "yes" \? true : v === "no" \? false : null\)/.test(app) && /if \(camped === null\) return;/.test(app));
+  check("§444: …and every question is waited for", (code.match(/(?<!function )ask(?:Yes|Text)\(/g) || []).length === (code.match(/await ask(?:Yes|Text)\(/g) || []).length + (code.match(/return askText\(/g) || []).length);
+  check("§444: a question to the GM sits with its answer (F13), after the beat on screen", /if \(!opts\.gmAside\) main \+= `<div class="beat player-action">/.test(app));
+  check("§444: an update is announced once (U9): the band says it, so the news does not", /whatsNewBannerHtml\(\) \? opts\.newsFlash\.filter\(n => n\?\.kind !== "update"\)/.test(app));
+}
+
+console.log("\n── §445 · the clock keeps the quarter-hours, and a quest can be put down (CCODE-757) ──");
+{
+  const WT = await import("../engine/worldtime.js"), app = rd("app.js");
+  const story = { mode: "story", ratio: 1 }, go = (c, h, n = 1) => { for (let i = 0; i < n; i++) WT.advanceClock(c, h, story); return c; };
+  const a = go(WT.newClock(2, 6), 0.25, 24), b = go(WT.newClock(1, 8), 1, 3), z = go(WT.newClock(1, 23), 0.5, 3);
+  check("§445: ⛔ LESS THAN AN HOUR IS STILL TIME (F71): 24 quarter-hours are six hours, and they were none", a.day === 2 && a.hour === 12 && !("part" in a), JSON.stringify(a));
+  check("§445: …whole hours are as they were, and the leftover crosses midnight", b.hour === 11 && !("part" in b) && z.day === 2 && z.hour === 0 && z.part === 0.5, JSON.stringify([b, z]));
+  const nights = Array.from({ length: 24 }, (_, h) => ({ h, n: WT.nightHours({ hour: h }, 8) }));
+  check("§445: ⛔ A NIGHT ENDS IN THE LIGHT: from no hour of the day does Sleep wake them in the dark, and it is never shorter than it was", nights.every(({ h, n }) => { const w = (h + n) % 24; return n >= 8 && w >= WT.FIRST_LIGHT && w < 21; }) && WT.nightHours({ hour: 22 }, 8) === 8 && WT.nightHours({ hour: 17 }, 8) === 13, JSON.stringify(nights.filter(({ h, n }) => (h + n) % 24 < 6)));
+  check("§445: …and the telling is given the hours that passed and the time it is now", /const slept = nightHours\(character\.clock, r\.hours\);/.test(app) && /\$\{slept\} hours have passed, and it is \$\{readClock\(character\.clock\)\.phase\} now;/.test(app));
+  check("§445: the header does not say every place has one season (F73)", !/the same for everyone/.test(app.match(/class="time-tag" title="[^"]*"/)?.[0] || "the same for everyone"));
+  check("§445: a quest that starts far off is not 'available here' (F72), and a road is in whole days", /offerGroup\("Available here", offers\.filter\(o => o\.at\.days <= 2\)\)/.test(app) && /offers\.filter\(o => o\.at\.days > 2\)/.test(app) && !/chosenWay\(\w+\)\.days\} days/.test(app));
+  const dw = new Function(`${app.match(/function daysWords\(n\) \{[^\n]*\}/)[0]} return daysWords;`)();
+  check("§445: …said plainly", dw(86.4) === "86 days" && dw(1) === "1 day" && dw(2.5) === "2.5 days");
+  const Q = await import("../engine/quests.js"), c = { quests: [{ id: "x", title: "The Stay", status: "active", progress: [] }] };
+  Q.applyQuestUpdates(c, [{ op: "fail", questId: "x", note: "You let this go." }]);
+  check("§445: a quest the GM made can be called done or let go (U23), and what happened stays", c.quests[0].status === "failed" && c.quests[0].progress.includes("You let this go.") && /id="quest-letgo"/.test(app) && /This is done<\/button>/.test(app), JSON.stringify(c.quests[0]));
 }
 
 /* ══════════ REPORT ══════════ */

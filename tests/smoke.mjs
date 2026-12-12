@@ -18331,7 +18331,7 @@ await (async () => {
   // failed on two innocent hits: the character-DELETE confirm, where "this can't be undone" is true and
   // must stay, and my own comment quoting the old copy. A checker satisfied — or broken — by the note
   // explaining a bug is import_integrity's documented blind spot, arriving yet again.
-  const mergeConfirm167 = (src167.match(/if \(!confirm\(`Fold [^`]*`\)\) return;/) || [""])[0];
+  const mergeConfirm167 = (src167.match(/if \(!await askYes\(`Fold [^`]*`\)\) return;/) || [""])[0];
   check("CCODE-167: the MERGE dialog no longer claims the merge is permanent",
     !!mergeConfirm167 && !/can't be undone/.test(mergeConfirm167) && /You can undo this/.test(mergeConfirm167), mergeConfirm167.slice(0, 120));
   check("CCODE-167: …while the character-DELETE dialog still says so, because there it is TRUE",

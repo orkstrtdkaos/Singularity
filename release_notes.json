@@ -13,7 +13,69 @@
     "change": "a rule or a number that moved",
     "internal": "work a player never meets — recorded, never shown"
   },
-  "next": [],
+  "next": [
+    {
+      "kind": "feature",
+      "title": "Your own story leads",
+      "summary": "Each character has a story of their own, with stages and endings. It now starts by itself and becomes the main thread of play, at a steady pace.",
+      "detail": "Before, it waited behind a button in the quest log, and many characters never met it. If the GM had already made up a quest about the same thing, the two are now one, and everything you did is kept."
+    },
+    {
+      "kind": "feature",
+      "title": "A critical success gets a picture",
+      "summary": "When you roll a critical success, the moment is drawn, whether or not the GM thought to ask for it. One picture per scene, as before."
+    },
+    {
+      "kind": "feature",
+      "title": "Say how your character is spoken of",
+      "summary": "Open Appearance on your character and choose she, he or they. The story and your portraits both follow it."
+    },
+    {
+      "kind": "feature",
+      "title": "Put a quest down",
+      "summary": "A quest the GM made up can now be marked done, or let go if the story has moved on."
+    },
+    {
+      "kind": "fix",
+      "title": "Short moments count",
+      "summary": "A beat that took less than an hour used to add nothing to the clock, so a full day could pass and still read as morning. Now every quarter of an hour counts, and a night's sleep always ends in daylight."
+    },
+    {
+      "kind": "fix",
+      "title": "The Codex opens at the top",
+      "summary": "It used to open wherever you had scrolled in the story. Going back returns you to where you were."
+    },
+    {
+      "kind": "fix",
+      "title": "Names in the Codex belong to the right person",
+      "summary": "Some people were listed as \"also called\" the name of a quest or a place. Those names have gone back where they belong, and no facts were lost."
+    },
+    {
+      "kind": "fix",
+      "title": "Your companion's card is written for you",
+      "summary": "One companion's card showed notes meant for the GM. It now shows only what you should read."
+    },
+    {
+      "kind": "change",
+      "title": "Play-style in plain words",
+      "summary": "Tap a play-style and it says what it does, such as \"+5 when you deal with people\"."
+    },
+    {
+      "kind": "change",
+      "title": "The game asks its own questions",
+      "summary": "Naming things, confirming choices and describing pictures now happen in the game's own box, and no longer in a grey browser pop-up."
+    },
+    {
+      "kind": "change",
+      "title": "Far-off quests say so",
+      "summary": "The quest log now keeps quests that begin a long walk away in a group of their own, with the distance."
+    },
+    {
+      "kind": "internal",
+      "title": "Docs and checks",
+      "summary": "Regenerated SKILLS and APPARATUS; tests 444 and 445."
+    }
+  ],
   "releases": [
     {
       "version": "2.29.0",

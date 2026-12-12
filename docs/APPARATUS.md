@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-10-08 · v2.22.15 · 116 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-12 · v2.29.0 · 116 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -133,24 +133,25 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/smoke` | ✅ GATE | 3570 | — |
-| `tests/how_it_works` | ✅ GATE | 3473 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 4652 | CCODE-285 |
+| `tests/smoke` | ✅ GATE | 3912 | — |
+| `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |
-| `tests/content_ci` | ✅ GATE | 197 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/craft_crit` | ✅ GATE | 43 | miss // it and YOU HAVE ONLY MADE CHAOS |
 | `tests/wiring_audit` | ✅ GATE | 41 | BATCH-11 §23 |
-| `tests/world_roads_measure` | ✅ GATE | 4 | SNG-682 (CCODE-660): the world map's roads measured against the ground — straight arcs, detours, wet arcs, the cap — ratcheted in `world_roads_baseline.json` |
 | `tests/group_capability` | ✅ GATE | 26 | CCODE-307 |
 | `tests/damage_sensitivity` | ✅ GATE | 22 | — |
 | `tests/interpose_wiring` | ✅ GATE | 19 | CCODE-311 |
-| `tests/growth_sim` | ✅ GATE | 15 | behave sensibly when // run for a whole playthrough rather than one beat |
+| `tests/growth_sim` | ✅ GATE | 18 | behave sensibly when // run for a whole playthrough rather than one beat |
+| `tests/contest_sim` | ✅ GATE | 16 | THE CONTEST AUDITOR: distributional truth about the round engine |
 | `tests/changeset_check` | ✅ GATE | 14 | CCODE-204 · SNG-505 Layer 2: a change set is CHECKED, not trusted |
-| `tests/contest_sim` | ✅ GATE | 13 | THE CONTEST AUDITOR: distributional truth about the round engine |
-| `tests/save_fixtures` | ✅ GATE | 11 | CCODE-288 |
+| `tests/save_fixtures` | ✅ GATE | 13 | CCODE-288 |
 | `tests/taunt_wiring` | ✅ GATE | 11 | CCODE-306 |
+| `tests/world_roads_measure` | ✅ GATE | 10 | a number that fell is a baseline to rewrite (`--write`), // never a number to leave stale |
 | `tests/roll_sensitivity` | ✅ GATE | 9 | SNG-258 §SENSITIVITY |
 | `tests/tradition_matrix` | ✅ GATE | 9 | WHICH KITS PERFORM, AND WHERE? A tradition × level × threat matrix |
 | `tests/breadth_currency_sweep` | ✅ GATE | 8 | SNG-260 §C+§D / SNG-261 §A |
+| `tests/schema_census` | ✅ GATE | 8 | — |
 | `tests/import_integrity` | ✅ GATE | 7 | SNG-353b |
 | `tests/endgame_scaling` | ✅ GATE | 5 | — |
 | `tests/dev_world` | ✅ GATE | 4 | CCODE-94: a DEV WORLD |
@@ -227,9 +228,12 @@ worthless.
 | `scripts/extract_generated_places` | 🔧 TOOL | — | SNG-396 §3 |
 | `scripts/field_atlas` | 🔧 TOOL | — | CCODE-287 |
 | `scripts/folded_casualties_report` | 🔧 TOOL | — | CCODE-298 |
+| `scripts/freeze_save_fixtures` | 🔧 TOOL | — | ⛔ CCODE-527 |
 | `scripts/gm_companion` | 🔧 TOOL | — | SNG: THE GM'S BOOK |
 | `scripts/group_fidelity` | 🔧 TOOL | — | CCODE-307 |
 | `scripts/op_emission_audit` | 🔧 TOOL | — | because narration succeeds without them, so nothing complains |
+| `scripts/power_dryrun` | 🔧 TOOL | — | THE DRY RUN AEVI ASKED FOR |
+| `scripts/powergen` | 🔧 TOOL | — | WHO WOULD COME TO HOLD GROUND NOBODY HOLDS |
 | `scripts/rank_curve` | 🔧 TOOL | — | CCODE-284 / SPEC_rank_scaling_derive_with_override §4 |
 | `scripts/rankdelta_report` | 🔧 TOOL | — | CCODE-289 |
 | `scripts/reachability_audit` | 🔧 TOOL | — | SNG-165 |

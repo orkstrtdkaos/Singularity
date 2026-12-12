@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 3,
-  "xp": 243,
+  "xp": 248,
   "attributes": {
     "physical": 2,
     "mental": 5,
@@ -75,7 +75,7 @@
   "maxHealth": 35,
   "health": 35,
   "maxEnergy": 134,
-  "energy": 97,
+  "energy": 92,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -150,22 +150,46 @@
         "player": "Read it alone first, then decide what the others may know",
         "summary": "Vell read the scented leaf alone at the cold stove: an unsigned warning not to finish the sentence, and that Marr and an unnamed 'she' carry something without knowing it.",
         "narration": "You stay crouched at the stove, turn your shoulder to the room, and open the leaf alone. The paper is thick and cold from the basket, and the sweetness comes up off it so strongly you taste it at the back of the throat. The tall, square hand is hurried, the strokes lean forward, and the Cleared Look takes it apart as it would a column: nothing here is staged. The ink is true ink, the fold is a plain fold in thirds, and the only thing laid over any of it is the scent, dosed on after the writing was dry.\n\nThe leaf is short. It says: \"Vell. You will want to read this where no one can hear you read it. The page was not stolen from you. Do not finish the sentence. Ask who benefits from your finishing it.\" Below that is a single line, smaller, pressed hard enough to ridge the paper: \"Marr does not know what he carries. Neither does she.\" There is no signature. The word \"she\" is underscored twice.\n\nHaskett has stayed where you left him, pen-hand idle, watching the back of your head. Behind you Marr's palm still rests flat over his waistcoat and he has not moved. Quill has not moved either, which for Quill is its own kind of statement. You fold the leaf along its creases, tuck it into the blue notebook against the cut page, and stand. What you tell them, and in what order, is now yours to decide."
+      },
+      {
+        "player": "Tell Haskett only that it is a warning, and ask him to keep Marr at the counter while you speak to Quill apart",
+        "summary": "Vell told Haskett only that the leaf was a warning and had him keep Marr at the counter; she drew Quill apart to the far end of the long desk.",
+        "narration": "You rise from the stove with the leaf already folded into the blue notebook and keep your face level. To Haskett you say only that it is a warning, and that you need Marr held where he stands while you speak to Quill apart. You give him nothing about the hand, the scent, or the line about the sentence.\n\nHaskett takes it the way he takes a copying order. He nods once, caps his own pen, and walks to the counter, where he sets himself beside Marr and starts a low, dull talk about the Friday basket and the broom boy. It is ordinary registry grumbling, the kind of talk a man like Marr can't walk out of without it showing. Marr's hand stays flat over his waistcoat. His eyes follow you as far as the stove and then, because Haskett asks him a question about the ledger count, they don't.\n\nQuill has already moved. She's at the dry end of the long desk, as far from the counter as the hall allows, her coat pockets drawn in tight. Up close, the stillness you saw is worse: she holds herself the way a person does when she's been caught reaching for a shelf that isn't there. \"Is it bad?\" she says, barely above the damp. \"You went white at the stove. Not white. The other thing, careful. Is it about me?\"\n\nBehind you there is only Haskett's voice, even and unhurried, keeping Marr where he is."
       }
     ],
     "lastTurn": {
-      "narration": "You stay crouched at the stove, turn your shoulder to the room, and open the leaf alone. The paper is thick and cold from the basket, and the sweetness comes up off it so strongly you taste it at the back of the throat. The tall, square hand is hurried, the strokes lean forward, and the Cleared Look takes it apart as it would a column: nothing here is staged. The ink is true ink, the fold is a plain fold in thirds, and the only thing laid over any of it is the scent, dosed on after the writing was dry.\n\nThe leaf is short. It says: \"Vell. You will want to read this where no one can hear you read it. The page was not stolen from you. Do not finish the sentence. Ask who benefits from your finishing it.\" Below that is a single line, smaller, pressed hard enough to ridge the paper: \"Marr does not know what he carries. Neither does she.\" There is no signature. The word \"she\" is underscored twice.\n\nHaskett has stayed where you left him, pen-hand idle, watching the back of your head. Behind you Marr's palm still rests flat over his waistcoat and he has not moved. Quill has not moved either, which for Quill is its own kind of statement. You fold the leaf along its creases, tuck it into the blue notebook against the cut page, and stand. What you tell them, and in what order, is now yours to decide.",
-      "sceneSummary": "Vell read the scented leaf alone at the cold stove: an unsigned warning not to finish the sentence, and that Marr and an unnamed 'she' carry something without knowing it.",
+      "narration": "You rise from the stove with the leaf already folded into the blue notebook and keep your face level. To Haskett you say only that it is a warning, and that you need Marr held where he stands while you speak to Quill apart. You give him nothing about the hand, the scent, or the line about the sentence.\n\nHaskett takes it the way he takes a copying order. He nods once, caps his own pen, and walks to the counter, where he sets himself beside Marr and starts a low, dull talk about the Friday basket and the broom boy. It is ordinary registry grumbling, the kind of talk a man like Marr can't walk out of without it showing. Marr's hand stays flat over his waistcoat. His eyes follow you as far as the stove and then, because Haskett asks him a question about the ledger count, they don't.\n\nQuill has already moved. She's at the dry end of the long desk, as far from the counter as the hall allows, her coat pockets drawn in tight. Up close, the stillness you saw is worse: she holds herself the way a person does when she's been caught reaching for a shelf that isn't there. \"Is it bad?\" she says, barely above the damp. \"You went white at the stove. Not white. The other thing, careful. Is it about me?\"\n\nBehind you there is only Haskett's voice, even and unhurried, keeping Marr where he is.",
+      "sceneSummary": "Vell told Haskett only that the leaf was a warning and had him keep Marr at the counter; she drew Quill apart to the far end of the long desk.",
       "choices": [
         {
-          "label": "Tell Haskett only that it is a warning, and ask him to keep Marr at the counter while you speak to Quill apart",
+          "label": "Show Quill the leaf under Verity and watch what she does with it",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.5
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "verity",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Tell her only that it names Marr and an unnamed 'she', and ask who 'she' could be",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "persuade"
+            "persuade",
+            "careful"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -174,55 +198,36 @@
           "emergenceId": null
         },
         {
-          "label": "Read the leaf aloud to the room and watch who reacts to 'she'",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "risky"
-          ],
-          "abilityId": "the_plain_seeing",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Marr plainly what he thinks he carries, and why a scented warning would name him",
+          "label": "Keep the leaf shut and ask her plainly what she wasn't able to say about the sweet smell",
           "attribute": "social",
           "subAttribute": "presence",
           "axes": {
             "falsehood_truth": 0.3
           },
-          "difficulty": "normal",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "study"
+            "risky"
           ],
-          "abilityId": "weight_of_truth",
+          "abilityId": null,
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Say nothing yet, walk out with Quill, and study the leaf's hand against the registry's own copyists before anyone knows you have it",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Say nothing yet; study Quill's hands and pockets for what she is reaching for",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "plan"
+            "scout",
+            "careful"
           ],
-          "abilityId": null,
+          "abilityId": "the_plain_seeing",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -230,115 +235,87 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "energy": -4
-      },
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-missing-page",
-          "note": "The scented leaf, read alone, warns Vell not to finish the sentence and says Marr and an unnamed 'she' carry something unknowingly; it is unsigned."
-        }
-      ],
+      "characterDeltas": {},
       "scene": {
-        "setting": "Inside the registry hall, crouched at the cold stove beside the basket of spent leaves, morning, early rains; cold stone, damp ink and lamp oil, the sweet flower smell strongest here, shutters propped.",
+        "setting": "Inside the registry hall, morning, early rains; Vell has moved from the cold stove to the dry far end of the long desk, away from the counter. Cold stone, damp ink and lamp oil, the sweet smell faint now, shutters propped.",
         "npcsPresent": [
           {
-            "name": "Dren Marr",
-            "state": "standing at the counter, hand flat over the waistcoat that holds Vell's true leaf, silent"
+            "name": "Quill",
+            "state": "standing close to Vell at the far end of the long desk, pockets drawn in, asking whether the leaf is about her"
           },
           {
             "name": "Lyle Haskett",
-            "state": "a pace behind Vell at the stove, watching, pen laid across the inkwell at the far desk"
+            "state": "at the counter beside Marr, pen capped, keeping him talking about the Friday basket"
           },
           {
-            "name": "Quill",
-            "state": "close by, perfectly still, eyes on Vell"
+            "name": "Dren Marr",
+            "state": "at the counter, hand flat over his waistcoat, held there by Haskett's talk"
           }
         ],
         "objects": [
-          "the scented leaf, now folded into the blue notebook",
-          "the spent-leaf basket",
-          "the cold stove with its stove-door",
+          "the scented leaf folded into the blue notebook",
+          "the cold stove and spent-leaf basket across the hall",
           "Marr's ruler and lead stub on the counter",
-          "Vell's blue notebook with the cut page"
+          "the long desk"
         ],
         "threads": [
           "who wrote the leaf, and who 'she' is",
           "what Marr carries without knowing",
-          "whether to share the leaf, and with whom",
-          "why the leaf says not to finish the sentence"
+          "whether and how to show Quill the leaf",
+          "Quill's question: is it about her"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "lyle-haskett",
-          "note": "Held back at the stove, watching Vell read, and was not shown the leaf."
+          "npcId": "second-clerk",
+          "note": "Took Vell's word that the leaf was only a warning and moved to the counter to keep Marr talking about the Friday basket.",
+          "learned": [
+            "Vell has told him only that the leaf is a warning"
+          ]
         },
         {
           "op": "update",
           "npcId": "dren-marr",
-          "note": "Stayed at the counter, hand over his waistcoat, while Vell read the leaf alone."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-missing-page",
-          "label": "The Missing Page",
-          "kind": "lore",
-          "fact": "The scented leaf, read alone, is unsigned and in a tall, square, hurried hand. It tells Vell the page was not stolen from her, warns her not to finish the sentence, asks who benefits from her finishing it, and says Marr carries something unknowingly and so does an unnamed 'she'. The scent was dosed on after the ink dried.",
-          "links": [
-            "dren-marr",
-            "companion-quill",
-            "the-unblinking-stone"
-          ]
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "The scented leaf says the page was not stolen from Vell, warns her not to finish the sentence, and says Marr and an unnamed 'she' carry something unknowingly. It is unsigned, and the scent was added after the ink dried.",
-          "subjectId": "the-missing-page"
+          "note": "Held at the counter by Haskett's talk while Vell spoke to Quill apart; hand still over his waistcoat."
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet reading at the stove"
+        "why": "a quick word to Haskett and a few steps across the hall"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Inside the registry hall, crouched at the cold stove beside the basket of spent leaves, morning, early rains; cold stone, damp ink and lamp oil, the sweet flower smell strongest here, shutters propped.",
+      "setting": "Inside the registry hall, morning, early rains; Vell has moved from the cold stove to the dry far end of the long desk, away from the counter. Cold stone, damp ink and lamp oil, the sweet smell faint now, shutters propped.",
       "npcsPresent": [
         {
-          "name": "Dren Marr",
-          "state": "standing at the counter, hand flat over the waistcoat that holds Vell's true leaf, silent"
+          "name": "Quill",
+          "state": "standing close to Vell at the far end of the long desk, pockets drawn in, asking whether the leaf is about her"
         },
         {
           "name": "Lyle Haskett",
-          "state": "a pace behind Vell at the stove, watching, pen laid across the inkwell at the far desk"
+          "state": "at the counter beside Marr, pen capped, keeping him talking about the Friday basket"
         },
         {
-          "name": "Quill",
-          "state": "close by, perfectly still, eyes on Vell"
+          "name": "Dren Marr",
+          "state": "at the counter, hand flat over his waistcoat, held there by Haskett's talk"
         }
       ],
       "objects": [
-        "the scented leaf, now folded into the blue notebook",
-        "the spent-leaf basket",
-        "the cold stove with its stove-door",
+        "the scented leaf folded into the blue notebook",
+        "the cold stove and spent-leaf basket across the hall",
         "Marr's ruler and lead stub on the counter",
-        "Vell's blue notebook with the cut page"
+        "the long desk"
       ],
       "threads": [
         "who wrote the leaf, and who 'she' is",
         "what Marr carries without knowing",
-        "whether to share the leaf, and with whom",
-        "why the leaf says not to finish the sentence"
+        "whether and how to show Quill the leaf",
+        "Quill's question: is it about her"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-registry-counter",
       "name": "The registry counter",
@@ -457,7 +434,6 @@
       },
       "relationship": -2,
       "history": [
-        "[d2] Admitted under direct confrontation to finishing one column in Vell's margin; his hands went to the ruler and stub; he would not look at her face.",
         "[d2] Admitted finishing the column on the last unfinished page in Vell's slant; says it was meant to help and did not.",
         "[d2] Said nobody told him which page; claimed Vell left the leaf on his counter herself before opening and never came back for it. Looked her in the face saying it.",
         "[d2] Pressed under Verity, gave the morning truly but quoted Vell's words falsely, and admitted he never saw her leave.",
@@ -466,7 +442,8 @@
         "[d2] Took Vell's written leaf under a Standing Word and folded it into his waistcoat; accepted that the quoted sentence was not what was said.",
         "[d2] Stood silent while Vell laid out the placed memory and the smell.",
         "[d2] Watched Vell find the scented leaf in the basket and went flat-handed over his waistcoat, offering nothing.",
-        "[d2] Stayed at the counter, hand over his waistcoat, while Vell read the leaf alone."
+        "[d2] Stayed at the counter, hand over his waistcoat, while Vell read the leaf alone.",
+        "[d2] Held at the counter by Haskett's talk while Vell spoke to Quill apart; hand still over his waistcoat."
       ],
       "knownFacts": [
         "Quill asked him eight days ago what a straight pencil line across a leaf means; he told her it closes a finished page",
@@ -495,7 +472,7 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 14,
+      "met": 15,
       "statusNote": "Has stopped guarding his hands; has made a claim about Vell's own forgotten visit and is waiting to see what she does with it."
     },
     "second-clerk": {
@@ -517,7 +494,8 @@
         "[d2] Kept listening, pen down, as Marr walked through the morning.",
         "[d2] Confirmed a faint sweet, flower-going-over smell in the registry two mornings ago; took it for damp at the time.",
         "[d2] Offered that the sweet smell was strongest by the cold stove, not the door.",
-        "[d2] Told Vell, heard true under Verity, that the basket is emptied Fridays by the broom boy, and that two mornings ago someone stood at the stove before opening, the dry hinge silent for once; he saw no face."
+        "[d2] Told Vell, heard true under Verity, that the basket is emptied Fridays by the broom boy, and that two mornings ago someone stood at the stove before opening, the dry hinge silent for once; he saw no face.",
+        "[d2] Took Vell's word that the leaf was only a warning and moved to the counter to keep Marr talking about the Friday basket."
       ],
       "knownFacts": [
         "Marr's stub stays on the counter",
@@ -525,7 +503,8 @@
         "Smelled something sweet and floral, faint, past its best, in the registry two mornings ago before the shutters were propped",
         "Remembers the smell as strongest near the cold stove",
         "The stove-door hinge is dry and always sticks; two mornings ago it made no sound",
-        "He heard someone at the stove before the shutters were propped but saw no face"
+        "He heard someone at the stove before the shutters were propped but saw no face",
+        "Vell has told him only that the leaf is a warning"
       ],
       "skillsObserved": [
         "precise recall of registry routine"
@@ -544,7 +523,7 @@
         "locationId": "the_unblinking_stone",
         "day": 2
       },
-      "met": 8
+      "met": 9
     }
   },
   "placeMemory": {
@@ -1815,7 +1794,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 35,
+    "turnsSinceOffer": 36,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3257,15 +3236,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 32.2350524256497,
-    "patient": 6.2269551547251645,
-    "craft": 0.4561871908223564,
-    "generous": 1.2325168116787941,
-    "cautious": 14.144133417968103,
-    "strategic": 7.86425463861851,
-    "social": 10.145039148079379,
-    "risky": 3.504087494553607,
-    "carousing": 0.5876204882136226
+    "cerebral": 31.429176115008456,
+    "patient": 6.071281275857035,
+    "craft": 0.4447825110517975,
+    "generous": 1.2017038913868243,
+    "cautious": 14.7905300825189,
+    "strategic": 7.667648272653047,
+    "social": 10.891413169377394,
+    "risky": 3.4164853071897667,
+    "carousing": 0.572929976008282
   },
   "aptitudes": [
     "scholar",
@@ -3273,7 +3252,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 32,
+  "actionCount": 33,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3489,14 +3468,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797099041144,
-  "rev": 90,
+  "updatedAt": 1797099566875,
+  "rev": 91,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 35
+    "the_stark_reach": 36
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3649,10 +3628,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T18:10:41.140Z",
+      "lastAt": "2026-12-12T18:19:26.871Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 35
+      "beats": 36
     }
   ],
   "filmsUnlocked": {
@@ -3833,23 +3812,23 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 29,
-    "choices": 29,
+    "sceneSummary": 30,
+    "choices": 30,
     "questUpdates": 28,
-    "scene": 28,
+    "scene": 29,
     "factUpdates": 22,
     "codexUpdates": 27,
     "placeUpdates": 19,
-    "sceneEnded": 28,
+    "sceneEnded": 29,
     "generateRequest": 1,
     "characterDeltas": 24,
-    "npcUpdates": 27,
-    "timeOps": 24,
+    "npcUpdates": 28,
+    "timeOps": 25,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1
   },
-  "_opTurns": 29,
+  "_opTurns": 30,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -4047,11 +4026,11 @@
     "craft": 1,
     "study": 17,
     "help": 2,
-    "careful": 20,
+    "careful": 21,
     "scout": 6,
     "investigate": 13,
     "analyze": 8,
-    "persuade": 14,
+    "persuade": 15,
     "plan": 3,
     "risky": 5,
     "discipline": 1,

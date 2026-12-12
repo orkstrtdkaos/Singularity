@@ -57,6 +57,12 @@ Turns 5 and 6 (10:12 to 10:16):
 |---|---|---|---|---|---|---|---|
 | 5 | Held Truth to anchor, then read Quill's three copied lines against the gutter strips | Held Truth + Plain Seeing | 95 vs 55, failure, aided by Quill | 38 → 28 | 50 → 60 | The strips are too narrow to say whose hand; the craft won't give the answer she wants. Even the failure paid 10 XP. | ~30 s |
 | 6 | Offered choice, tuned to raw and Conserve: read only the last word of each line | none | 7 vs 59, **crit success** | 28 → 23 | 60 → 68 | The last words, in cut order: *remember · before · yet*. This morning's page ended on "yet" too. Someone took the stopping places. | ~30 s |
+| 7 | Offered "reckless" choice, tuned to Held Truth: write *remember before yet* and let the hand finish | Held Truth | 49 vs 25, failure | 23 → 17 | 68 → 70 | Nothing comes; she writes "you" and "the" and strikes both. Ends: *"That is not a thief's habit. It is a reader's."* | ~30 s |
+| — | Breather (+10 energy, 1 h) | — | — | 17 → 27 | — | Clock morning → midday. Kept the waterskin. Instant. | 1 s |
+| 8 | Offered choice, tuned to Verity: ask Quill why those three leaves | Verity | 91 vs 91, success, aided by pack | 27 → 20 | 70 → 75 | Quill: the cutter takes "the part of you that was about to know... not the answer, the question." Her answer reads as an honest guess. | ~30 s |
+
+- **F25 (P2).** Turn 8 was tuned to **Verity**, and the telling says *"The Plain Seeing runs under her words."* The
+  craft the player chose isn't the one the narration used. Check what the tune panel sends to the GM prompt.
 
 ---
 

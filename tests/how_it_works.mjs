@@ -20957,8 +20957,9 @@ console.log("\n── §262 · the season is the world's, and no ticket number r
     T262.seasonOfWorldDay(1) === cal.seasons[0] && T262.seasonOfWorldDay(cal.daysPerSeason + 1) === cal.seasons[1]
     && T262.worldSeason(Date.now() + cal.daysPerSeason * 86400000 / (T262.getWorldEpoch().rate || 1)) !== T262.worldSeason());
   const A262 = rd("app.js").replace(/\r\n/g, "\n");
-  check("§262: ⛔ the clock's popup says the season is the world's, in words a player reads",
-    /title="Your own days on the road, and the time of day\. The season is the world's — the same for everyone\."/.test(A262));
+  // CCODE-757 (F73): "the same for everyone" was read beside two travellers in two seasons. The season is the world's for a BAND (`worldSeason`)
+  check("§262: ⛔ the clock's popup says the season belongs to the world and to this part of it, in words a player reads",
+    /title="Your own days on the road, and the time of day\. The season is this part of the world's: far north or south of here, the year has others\."/.test(A262));
 
   /* ---- 2 · ⛔ THE SWEEP ---- */
   // ⚑ MEASURED with `stringsOf`: 53 string literals in app.js and the engine (outside the GM registry's own metadata and the GM prompt)

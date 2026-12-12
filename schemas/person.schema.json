@@ -91,8 +91,11 @@
       "description": "66% — where the domains came from: authored, derived, or generated."
     },
     "sex": {
-      "type": "string",
-      "description": "31% — male · female · none. Set on first writing and never later; `none` is a real answer."
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "31% — male · female · none. Set on first writing and never later; `none` is a real answer. Null is NOT KNOWN YET, as it is for `gender`, `pronouns` and `age`: the first-writing door (npcs.js) writes it when a person is met unseen. Declared 2026-12-12 (CCODE-757) when a live save carried it."
     },
     "aliases": {
       "type": "array",

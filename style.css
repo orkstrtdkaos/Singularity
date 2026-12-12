@@ -571,6 +571,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .known-npc { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .npc-name { color: var(--ink); font-size: 13px; }
 .quest { margin-bottom: 8px; }
+.quest-click .cost { color: var(--ink-dim); }   /* a button's own ink is black */
 .quest-click { display: block; width: 100%; text-align: left; background: none; border: none; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
 .quest-click:hover { background: var(--panel2); }
 .trivial-tag { color: var(--ink-dim); font-style: italic; }

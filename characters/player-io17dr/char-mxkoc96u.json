@@ -7,8 +7,8 @@
   "nativeTradition": "unmaker",
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
-  "level": 1,
-  "xp": 99,
+  "level": 2,
+  "xp": 114,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -47,15 +47,15 @@
     "death_life": -0.03925,
     "chaos_order": 0.0718,
     "emotional_logical": -0.020000000000000004,
-    "falsehood_truth": 0.0385,
+    "falsehood_truth": 0.056575,
     "violence_peace": -0.010000000000000002,
     "dark_light": -0.015
   },
-  "attunement": 1,
-  "maxHealth": 30,
-  "health": 30,
-  "maxEnergy": 100,
-  "energy": 52,
+  "attunement": 2,
+  "maxHealth": 35,
+  "health": 35,
+  "maxEnergy": 105,
+  "energy": 105,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -117,6 +117,21 @@
       "_bonusApplied": 0.15,
       "day": 1,
       "worldDay": 165
+    },
+    {
+      "at": "2026-12-12T17:45:53.849Z",
+      "locationId": "the_scour",
+      "communityId": "valley.heights",
+      "description": "Spoke the failure of his own flawed seal aloud to the whole terrace, took the blame, and left the mast's fate in their hands",
+      "tags": [
+        "honesty",
+        "accountability"
+      ],
+      "weight": 2,
+      "spread": [],
+      "_bonusApplied": 0.15,
+      "day": 1,
+      "worldDay": 165
     }
   ],
   "relationships": {},
@@ -137,45 +152,48 @@
         "player": "Before I say anything I walk to the woman with the sleeping child and ask her, quietly, to stand back two steps with me, and I wait until the front of the crowd moves back with her. Then I face the hatch, not Ilse, and speak the ending as a handing-over: \"This stay was mine. I sealed it badly and young. I'm handing it to the people who rang this mast. You hold it now, or you let it go.\" Ended Burden: I take my grip off the seal and let the weight find its own way down.",
         "summary": "Halvard cleared the crowd back from the mast and spoke the stay's ending as a handing-over, but the flawed seal gave all at once. The hatch fell open, the mast tilted and sounded, and no one was hurt.",
         "narration": "The woman with the sleeping child doesn't argue when you ask. She looks at your face, then at the mast, then shifts her weight and takes the two steps with you, and the people behind her follow without being told. The front of the crowd opens onto bare stone, a clear half-circle between the steps and the post. You turn from them and face the hatch.\n\n\"This stay was mine. I sealed it badly and young. I'm handing it to the people who rang this mast. You hold it now, or you let it go.\"\n\nYou take your grip off the seal and let the weight find its own way down. It doesn't. The load pooled at the hatch comes loose all at once, and the wax mark cracks along the hairline flaw in the stamp's left arm. A bronze band slips a hand's width down the post, and the whole mast gives one flat, ugly note, like a plank dropped on stone. The ending is out of your hands and it is not unloading slowly. Dust sifts from the bands, and the north stay jerks taut, then slack.\n\nNobody is under it. The cleared stone is exactly where the hatch panel drops, bouncing once and sliding to rest against the foot of the steps. Someone on the steps cries out, and the sleeping child wakes and starts to wail. Ilse Corvane Hathe has not moved from the bottom stair, but her hand has gone to her mouth. On the terrace wall Marrow lifts both wings halfway and settles them again, unbothered.\n\nThe mast still stands, listing a few degrees, humming faintly in the wood. The hatch gapes dark where it was barred, and the quiet that follows is the quiet of thirty people deciding whether you have broken the thing they love or only opened it."
+      },
+      {
+        "player": "Turn to the crowd and tell them plainly what just happened and why the seal failed where it did",
+        "summary": "Halvard told the gathered crowd plainly that his own flawed seal caused the stay to break, took the blame, and left the mast's fate to the terrace. Ilse raised the unanswered question of the two households that did not wake.",
+        "narration": "You turn from the open hatch and face the steps. The crying child is loud in the quiet, and thirty faces are waiting to see whether you will pretend.\n\n\"The stay broke,\" you say, pitching it to reach the back. \"I meant it to let go slowly, and it didn't. The seal I put on that hatch fifteen years ago was poured too fast. It had a flaw through the left arm of the stamp, and everything the mast leaned on was leaning on that flaw. When I took my hand off, the strain went where the wax was weakest, and the wax gave. That is my work failing. It is not the mast's fault, and it is not yours.\"\n\nNobody shouts. The woman with the child shifts the girl to her other shoulder and keeps her eyes on the hatch lying against the bottom step. An older man near the front lets out a long breath. Ilse's hand comes down from her mouth, and she gives you one short nod, the kind a cantor gives when a verse has been sung true. Marrow lifts off the terrace wall, circles the listing mast once, and drops back onto the stone without a sound.\n\nSomeone asks whether the mast will fall. You tell them you don't know. It stands now on its own post and its own bronze, with no stay beneath it, and it may hold fifteen years or fifteen days. Then you say the thing the crowd came to hear: it should be looked at by someone who builds, and the lower terrace should decide together what it wants done with the thing it loves. Ilse steps forward and says the Orrins' house and the one beside it did not wake this morning, and asks you whether the ending reaches them.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*\n\n*✦ The Unmakers: +1 — Named the failure of his own seal in front of witnesses and let the ending stand.*"
       }
     ],
     "lastTurn": {
-      "narration": "The woman with the sleeping child doesn't argue when you ask. She looks at your face, then at the mast, then shifts her weight and takes the two steps with you, and the people behind her follow without being told. The front of the crowd opens onto bare stone, a clear half-circle between the steps and the post. You turn from them and face the hatch.\n\n\"This stay was mine. I sealed it badly and young. I'm handing it to the people who rang this mast. You hold it now, or you let it go.\"\n\nYou take your grip off the seal and let the weight find its own way down. It doesn't. The load pooled at the hatch comes loose all at once, and the wax mark cracks along the hairline flaw in the stamp's left arm. A bronze band slips a hand's width down the post, and the whole mast gives one flat, ugly note, like a plank dropped on stone. The ending is out of your hands and it is not unloading slowly. Dust sifts from the bands, and the north stay jerks taut, then slack.\n\nNobody is under it. The cleared stone is exactly where the hatch panel drops, bouncing once and sliding to rest against the foot of the steps. Someone on the steps cries out, and the sleeping child wakes and starts to wail. Ilse Corvane Hathe has not moved from the bottom stair, but her hand has gone to her mouth. On the terrace wall Marrow lifts both wings halfway and settles them again, unbothered.\n\nThe mast still stands, listing a few degrees, humming faintly in the wood. The hatch gapes dark where it was barred, and the quiet that follows is the quiet of thirty people deciding whether you have broken the thing they love or only opened it.",
-      "sceneSummary": "Halvard cleared the crowd back from the mast and spoke the stay's ending as a handing-over, but the flawed seal gave all at once. The hatch fell open, the mast tilted and sounded, and no one was hurt.",
+      "narration": "You turn from the open hatch and face the steps. The crying child is loud in the quiet, and thirty faces are waiting to see whether you will pretend.\n\n\"The stay broke,\" you say, pitching it to reach the back. \"I meant it to let go slowly, and it didn't. The seal I put on that hatch fifteen years ago was poured too fast. It had a flaw through the left arm of the stamp, and everything the mast leaned on was leaning on that flaw. When I took my hand off, the strain went where the wax was weakest, and the wax gave. That is my work failing. It is not the mast's fault, and it is not yours.\"\n\nNobody shouts. The woman with the child shifts the girl to her other shoulder and keeps her eyes on the hatch lying against the bottom step. An older man near the front lets out a long breath. Ilse's hand comes down from her mouth, and she gives you one short nod, the kind a cantor gives when a verse has been sung true. Marrow lifts off the terrace wall, circles the listing mast once, and drops back onto the stone without a sound.\n\nSomeone asks whether the mast will fall. You tell them you don't know. It stands now on its own post and its own bronze, with no stay beneath it, and it may hold fifteen years or fifteen days. Then you say the thing the crowd came to hear: it should be looked at by someone who builds, and the lower terrace should decide together what it wants done with the thing it loves. Ilse steps forward and says the Orrins' house and the one beside it did not wake this morning, and asks you whether the ending reaches them.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*\n\n*✦ The Unmakers: +1 — Named the failure of his own seal in front of witnesses and let the ending stand.*",
+      "sceneSummary": "Halvard told the gathered crowd plainly that his own flawed seal caused the stay to break, took the blame, and left the mast's fate to the terrace. Ilse raised the unanswered question of the two households that did not wake.",
       "choices": [
         {
-          "label": "Turn to the crowd and tell them plainly what just happened and why the seal failed where it did",
+          "label": "Ask Ilse to take you to the Orrins' door, and go now",
           "attribute": "social",
-          "subAttribute": "presence",
+          "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.4
+            "death_life": 0.2
           },
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "calm",
-            "lead"
+            "help",
+            "careful"
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Go to the open hatch and read the damage with Fault-Sense before anyone touches the mast",
+          "label": "Crouch at the fallen hatch and read the broken seal for what it still holds",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "concrete_abstract": -0.2
+            "falsehood_truth": 0.2
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful",
-            "scout"
+            "careful"
           ],
           "abilityId": "fault_sense",
           "energyCost": 3,
@@ -184,18 +202,18 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Ilse who among the witnesses rang this mast, and put the stay in their hands",
+          "label": "Tell the crowd the ending reaches no one, and that the sleepers have another cause",
           "attribute": "social",
-          "subAttribute": "rapport",
+          "subAttribute": "presence",
           "axes": {
-            "destruction_creation": 0.3
+            "falsehood_truth": -0.3
           },
-          "difficulty": "easy",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "negotiate",
-            "help",
-            "lead"
+            "lie",
+            "deceive",
+            "risky"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -204,18 +222,17 @@
           "emergenceId": null
         },
         {
-          "label": "Check on the child and her mother first, and let the terrace settle",
+          "label": "Ask the old man at the front who rang the mast, and who should hold it now",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "violence_peace": 0.4
+            "chaos_order": 0.2
           },
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "calm",
-            "help"
+            "negotiate",
+            "lead"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -226,31 +243,33 @@
       ],
       "deeds": [
         {
-          "description": "Spoke the ending of the old stay aloud to thirty witnesses; the flawed seal failed and the mast's service hatch dropped open, though he had cleared the crowd from the fall.",
+          "description": "Spoke the failure of his own flawed seal aloud to the whole terrace, took the blame, and left the mast's fate in their hands",
           "tags": [
-            "accountability",
-            "ending"
+            "honesty",
+            "accountability"
           ],
-          "weight": 1,
-          "communityId": "valley.lower_terrace"
+          "weight": 2,
+          "communityId": "valley.heights"
         }
       ],
       "characterDeltas": {
         "health": 0,
-        "energy": -4,
-        "xp": 8
+        "energy": -2,
+        "xp": 10
       },
       "ledgerEvents": [
         {
-          "what": "The old stay on the lower Heights relay mast failed at its flawed seal; the service hatch fell open and the mast listed and sounded in front of thirty witnesses.",
+          "what": "Halvard publicly acknowledged that the flawed seal on the relay mast stay caused its sudden break, and returned the mast's fate to the terrace.",
           "tags": [
-            "mast",
+            "accountability",
             "stay",
-            "seal"
+            "relay-mast"
           ],
           "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": true
+          "spectrumDeltas": {
+            "falsehood_truth": 0.1
+          },
+          "impactsLocal": false
         }
       ],
       "questUpdates": [
@@ -258,71 +277,68 @@
           "op": "progress",
           "questId": "the-stay-on-the-mast",
           "title": "The Stay on the Mast",
-          "summary": "",
+          "summary": "Speak the ending of the stay your own crew granted on the lower terrace's relay mast.",
           "giver": "Cantor Ilse Hathe",
-          "note": "Spoke the ending after clearing the crowd. The seal broke at its flaw, the hatch fell open and the mast listed but still stands. The stay is released, though not by the slow handover Halvard intended.",
-          "xpReward": 0
+          "note": "Told the crowd plainly that the flawed seal caused the break and that the mast's future is theirs to decide. Ilse asks whether the ending reaches the Orrins' sleeping household."
+        }
+      ],
+      "standingOps": [
+        {
+          "people": "unmaker",
+          "delta": 1,
+          "why": "Named the failure of his own seal in front of witnesses and let the ending stand"
         }
       ],
       "scene": {
-        "setting": "Outdoors on the lower Heights terrace at midday, at the foot of the steps beneath the relay mast. Early-rains light, pale and even. The mast lists a few degrees and hums faintly, its service hatch fallen open and lying near the bottom step.",
+        "setting": "Outdoors on the lower Heights terrace at midday, at the foot of the steps beneath the relay mast. Early-rains light, pale and even. The mast lists a few degrees; its service hatch lies fallen near the bottom step.",
         "npcsPresent": [
           {
             "name": "Ilse Corvane Hathe",
-            "state": "standing rigid at the foot of the steps, hand at her mouth, watching the mast"
+            "state": "stepping forward from the foot of the steps, asking whether the ending reaches the Orrins' household"
           },
           {
             "name": "Marrow",
-            "state": "perched on the terrace wall, wings settling, watching the mast and the crowd"
+            "state": "settled on the terrace wall again, watching the mast and the crowd"
           }
         ],
         "objects": [
-          "relay mast with bronze bands, listing, one band slipped down the post",
-          "open service hatch, its wax seal cracked along the flaw",
+          "relay mast with bronze bands, listing, one band slipped",
+          "open service hatch, wax seal cracked along the flaw",
           "fallen hatch panel against the foot of the steps",
           "terrace steps with about thirty witnesses",
           "bell rope beside the post",
           "the well"
         ],
         "threads": [
-          "The stay is broken but the mast still stands; no one knows if it will hold",
-          "The crowd is deciding whether Halvard broke the mast or only opened it",
-          "The child is crying",
-          "The Orrins and the house beside them did not wake this morning"
+          "The Orrins and the house beside them did not wake this morning, and Ilse is asking whether the ending reaches them",
+          "No one knows whether the mast will stand on its own",
+          "The terrace has to decide who holds the mast now",
+          "The woman's child is still crying"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "cantor-ilse-hathe",
-          "note": "Watched the seal fail and the hatch fall; stayed at the foot of the steps with her hand at her mouth.",
+          "name": "Ilse Corvane Hathe",
+          "note": "Nodded to Halvard after he took the blame, then asked him directly whether the ending reaches the Orrins' sleeping household.",
           "learned": [
-            "The ending did not unload slowly; the seal broke at the flaw"
+            "She asks about the sleepers in front of the crowd, so the terrace hears the answer too."
           ],
-          "relationshipDelta": 0,
-          "statusNote": "At the foot of the lower terrace steps, shaken, watching the listing mast"
+          "relationshipDelta": 1
         },
         {
           "op": "update",
           "npcId": "marrow",
-          "note": "Raised its wings at the sudden break and settled them again, unbothered.",
+          "name": "Marrow",
+          "note": "Circled the listing mast once and settled again on the wall, unbothered.",
           "relationshipDelta": 0
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The old stay on the lower terrace relay mast has been spoken ended. Its seal broke at the hairline flaw and the service hatch fell open; the mast lists a few degrees but still stands. (day 1)",
-          "subjectId": "the-old-stay"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "The service hatch at the base of the relay mast has dropped open and lies at the foot of the steps. The mast lists slightly and its bronze band has slipped.",
-          "flag": {
-            "mast_stay_broken": true,
-            "mast_hatch_open": true
-          }
+          "text": "Halvard told the lower terrace crowd that his own flawed seal caused the stay to break, and left the mast's fate to the terrace to decide. (day 1)"
         }
       ],
       "codexUpdates": [
@@ -330,48 +346,47 @@
           "topic": "the-old-stay",
           "label": "The Old Stay",
           "kind": "event",
-          "fact": "The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed.",
+          "fact": "The crowd on the terrace has been told the seal failed at its own flaw, and that the mast now stands on its post and bronze alone, with no certainty it will hold.",
           "links": [
-            "marrow",
-            "cantor-ilse-hathe",
-            "the-stay-on-the-mast"
+            "the-stay-on-the-mast",
+            "cantor-ilse-hathe"
           ]
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "the speaking and the break"
+        "why": "a short plain address to the crowd"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower Heights terrace at midday, at the foot of the steps beneath the relay mast. Early-rains light, pale and even. The mast lists a few degrees and hums faintly, its service hatch fallen open and lying near the bottom step.",
+      "setting": "Outdoors on the lower Heights terrace at midday, at the foot of the steps beneath the relay mast. Early-rains light, pale and even. The mast lists a few degrees; its service hatch lies fallen near the bottom step.",
       "npcsPresent": [
         {
           "name": "Ilse Corvane Hathe",
-          "state": "standing rigid at the foot of the steps, hand at her mouth, watching the mast"
+          "state": "stepping forward from the foot of the steps, asking whether the ending reaches the Orrins' household"
         },
         {
           "name": "Marrow",
-          "state": "perched on the terrace wall, wings settling, watching the mast and the crowd"
+          "state": "settled on the terrace wall again, watching the mast and the crowd"
         }
       ],
       "objects": [
-        "relay mast with bronze bands, listing, one band slipped down the post",
-        "open service hatch, its wax seal cracked along the flaw",
+        "relay mast with bronze bands, listing, one band slipped",
+        "open service hatch, wax seal cracked along the flaw",
         "fallen hatch panel against the foot of the steps",
         "terrace steps with about thirty witnesses",
         "bell rope beside the post",
         "the well"
       ],
       "threads": [
-        "The stay is broken but the mast still stands; no one knows if it will hold",
-        "The crowd is deciding whether Halvard broke the mast or only opened it",
-        "The child is crying",
-        "The Orrins and the house beside them did not wake this morning"
+        "The Orrins and the house beside them did not wake this morning, and Ilse is asking whether the ending reaches them",
+        "No one knows whether the mast will stand on its own",
+        "The terrace has to decide who holds the mast now",
+        "The woman's child is still crying"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
@@ -396,7 +411,8 @@
       "status": "active",
       "progress": [
         "Read the stresses at the mast: the load pools at the service hatch and the flawed seal, and a verdict-style ending risks a sudden break near the crowd.",
-        "Spoke the ending after clearing the crowd. The seal broke at its flaw, the hatch fell open and the mast listed but still stands. The stay is released, though not by the slow handover Halvard intended."
+        "Spoke the ending after clearing the crowd. The seal broke at its flaw, the hatch fell open and the mast listed but still stands. The stay is released, though not by the slow handover Halvard intended.",
+        "Told the crowd plainly that the flawed seal caused the break and that the mast's future is theirs to decide. Ilse asks whether the ending reaches the Orrins' sleeping household."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -422,7 +438,8 @@
         "[d1] Croaked at the amended copy; watched Anwen's hands throughout.",
         "[d1] Looked at the relay mast for a long time from the terrace wall and kept silent.",
         "[d1] Watched the mast and the faces from the terrace wall rather than Halvard.",
-        "[d1] Raised its wings at the sudden break and settled them again, unbothered."
+        "[d1] Raised its wings at the sudden break and settled them again, unbothered.",
+        "[d1] Circled the listing mast once and settled again on the wall, unbothered."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -442,7 +459,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 9
+      "met": 10
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -454,17 +471,19 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d1] Accepted that the stay will be spoken after midday and will gather witnesses on the steps. Told Halvard the mast sounded by itself before dawn.",
         "[d1] Waited at the foot of the steps with witnesses gathered and signalled that the shadow had cleared the well.",
-        "[d1] Watched the seal fail and the hatch fall; stayed at the foot of the steps with her hand at her mouth."
+        "[d1] Watched the seal fail and the hatch fall; stayed at the foot of the steps with her hand at her mouth.",
+        "[d1] Nodded to Halvard after he took the blame, then asked him directly whether the ending reaches the Orrins' sleeping household."
       ],
       "knownFacts": [
         "She will have witnesses on the steps when the shadow clears the well.",
         "She reports the Orrins and the house beside them did not wake this morning.",
         "She counts the witnesses herself and keeps her eyes off Halvard until it is time.",
-        "The ending did not unload slowly; the seal broke at the flaw"
+        "The ending did not unload slowly; the seal broke at the flaw",
+        "She asks about the sleepers in front of the crowd, so the terrace hears the answer too."
       ],
       "skillsObserved": [],
       "status": "active",
@@ -481,7 +500,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 3
+      "met": 4
     }
   },
   "placeMemory": {
@@ -600,10 +619,24 @@
         "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Radiant Council is stronger than it was — 32 more under it.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Harmonic Council is stronger than it was — 28 more under it.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.28.6",
+    "updatesToldTo": "2.28.7",
     "quarteredAtCount": 3977,
     "seatsTaken": {
       "Chaos / Order": {
@@ -650,8 +683,12 @@
         ]
       }
     },
-    "newsSpread": {},
-    "lastSharedReadAt": "2026-12-12T17:20:57.683Z",
+    "newsSpread": {
+      "char-mxkh6igz::2026-12-12T17:22:37.408Z": [
+        "verist.flensing"
+      ]
+    },
+    "lastSharedReadAt": "2026-12-12T17:50:08.633Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1548,6 +1585,30 @@
         "worldDay": 165,
         "text": "The game was updated to v2.28.6 — 5 fixed.",
         "loggedAt": "2026-12-12T17:21:02.949Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Radiant Council is stronger than it was — 32 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:50:16.038Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 165,
+        "text": "The Harmonic Council is stronger than it was — 28 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-12T17:50:16.038Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.28.7",
+        "worldDay": 165,
+        "text": "The game was updated to v2.28.7 — 3 fixed.",
+        "loggedAt": "2026-12-12T17:50:16.038Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -1555,7 +1616,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 2,
+    "turnsSinceOffer": 3,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -1593,8 +1654,8 @@
     "craft": 2,
     "wits": 2
   },
-  "pendingSubPoints": 2,
-  "skillPoints": 0,
+  "pendingSubPoints": 3,
+  "skillPoints": 2,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -2279,7 +2340,8 @@
           "[d1] The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
           "[d1] The stay covers the lower Heights terrace's relay mast, which the terrace still uses for hours and flood warnings and has come to love. It sounded twice before dawn with nobody at the rope, and two nearby households did not wake.",
           "[d1] The stay's strain gathers at the barred service hatch and the flawed seal. Spoken as a verdict, the ending would break there; spoken as a handing-over to the people who rang the mast, it might unload slowly.",
-          "[d1] The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed."
+          "[d1] The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed.",
+          "[d1] The crowd on the terrace has been told the seal failed at its own flaw, and that the mast now stands on its post and bronze alone, with no certainty it will hold."
         ],
         "links": [
           "marrow",
@@ -2354,7 +2416,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2364,8 +2426,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 32,
+      "grewDay": 1
     },
     "power_harmonic_heights": {
       "known": {
@@ -2374,8 +2438,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 1
     },
     "power_millbrook_council": {
       "known": {
@@ -2392,8 +2458,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 1
     },
     "power_grovehome_moot": {
       "known": {
@@ -2413,9 +2481,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2475,8 +2543,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 1
     },
     "power_seraphic_orders": {
       "known": {
@@ -2485,8 +2555,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 44,
+      "grewDay": 1
     },
     "power_deepwood_moot": {
       "known": {
@@ -2495,9 +2567,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -2510,8 +2582,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 24,
+      "grewDay": 1
     },
     "power_wayhouse_compact": {
       "known": {
@@ -2520,8 +2594,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 18,
+      "grewDay": 1
     },
     "power_bedrock_assize": {
       "known": {
@@ -2538,8 +2614,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 1
     },
     "power_court_of_the_turned_coat": {
       "known": {
@@ -2548,8 +2626,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 26,
+      "grewDay": 1
     },
     "power_stillhold_calm": {
       "known": {
@@ -2566,8 +2646,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 7,
+      "grewDay": 1
     },
     "power_table_of_kept_terms": {
       "known": {
@@ -2680,8 +2762,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 58,
+      "grewDay": 1
     },
     "power_drowned_crown": {
       "known": {
@@ -2727,9 +2811,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -2738,14 +2822,18 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 14,
+      "grewDay": 1
     },
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 18,
+      "grewDay": 1
     },
     "power_vacated_custody": {
       "lastVerb": "levy",
@@ -2765,20 +2853,26 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 1
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 1
     },
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 14,
+      "grewDay": 1
     },
     "power_hand_of_the_open_figure": {
       "lastVerb": "patrol",
@@ -2787,14 +2881,18 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 1
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 10,
+      "grewDay": 1
     },
     "power_council_of_mavens": {
       "lastVerb": "protect",
@@ -2803,18 +2901,19 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 20.319390660237577,
-    "social": 20.044679032229606,
-    "cautious": 1.8125915934997558,
-    "strategic": 2.7377561916503903,
-    "ruthless": 0.9268593749999999,
-    "generous": 1,
-    "risky": 1
+    "cerebral": 19.81140589373164,
+    "social": 20.543562056423866,
+    "cautious": 1.767276803662262,
+    "strategic": 2.6693122868591304,
+    "ruthless": 0.9036878906249999,
+    "generous": 0.975,
+    "risky": 0.975,
+    "leadership": 1
   },
   "aptitudes": [
     "silver_tongue",
@@ -2822,7 +2921,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 8,
+  "actionCount": 9,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2838,7 +2937,7 @@
     "sage": 1
   },
   "peopleDisposition": {
-    "unmaker": 5,
+    "unmaker": 6,
     "ashwarden": 2,
     "verist": 1,
     "wright": -1
@@ -2877,6 +2976,13 @@
       "people": "unmaker",
       "delta": 1,
       "text": "ended a feud cleanly under lawspeaker's seal"
+    },
+    {
+      "at": 165,
+      "kind": "act",
+      "people": "unmaker",
+      "delta": 1,
+      "text": "Named the failure of his own seal in front of witnesses and let the ending stand"
     }
   ],
   "nativeGrantsVersion": 2,
@@ -3032,8 +3138,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797097249860,
-  "rev": 17,
+  "updatedAt": 1797097816038,
+  "rev": 21,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3063,7 +3169,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 9
+    "the_unmade": 10
   },
   "localLayouts": {
     "the_scour": {
@@ -3143,10 +3249,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T17:40:49.855Z",
+      "lastAt": "2026-12-12T17:45:53.848Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 9
+      "beats": 10
     }
   ],
   "filmsUnlocked": {
@@ -3185,31 +3291,37 @@
       "text": "The old stay on the lower terrace relay mast has been spoken ended. Its seal broke at the hairline flaw and the service hatch fell open; the mast lists a few degrees but still stands. (day 1)",
       "day": 1,
       "subjectId": "the-old-stay"
+    },
+    {
+      "id": "f6",
+      "text": "Halvard told the lower terrace crowd that his own flawed seal caused the stay to break, and left the mast's fate to the terrace to decide. (day 1)",
+      "day": 1,
+      "subjectId": null
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 8,
-    "choices": 8,
-    "characterDeltas": 8,
-    "scene": 8,
-    "npcUpdates": 8,
-    "timeOps": 8,
-    "sceneEnded": 7,
-    "deeds": 2,
-    "ledgerEvents": 2,
-    "standingOps": 1,
+    "sceneSummary": 9,
+    "choices": 9,
+    "characterDeltas": 9,
+    "scene": 9,
+    "npcUpdates": 9,
+    "timeOps": 9,
+    "sceneEnded": 8,
+    "deeds": 3,
+    "ledgerEvents": 3,
+    "standingOps": 2,
     "intentsHeard": 1,
-    "factUpdates": 3,
+    "factUpdates": 4,
     "placeUpdates": 4,
-    "codexUpdates": 4,
-    "questUpdates": 3,
+    "codexUpdates": 5,
+    "questUpdates": 4,
     "moveTo": 1,
     "offer": 1
   },
-  "_opTurns": 8,
+  "_opTurns": 9,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3240,18 +3352,20 @@
     "plan": 1,
     "negotiate": 1,
     "scout": 2,
-    "persuade": 2,
+    "persuade": 3,
     "threaten": 1,
     "travel": 1,
     "rapport": 1,
     "help": 1,
-    "risky": 1
+    "risky": 1,
+    "calm": 1,
+    "lead": 1
   },
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "marrow": 1.5
+    "marrow": 2
   },
   "bondLogFrom": 1,
   "teachers": {},
@@ -3289,6 +3403,14 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 7
+    },
+    {
+      "companionId": "marrow",
+      "kind": "deed",
+      "delta": 0.5,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 8
     }
   ],
   "companionMemory": {
@@ -3301,6 +3423,11 @@
       {
         "text": "Spoke the ending of the old stay aloud to thirty witnesses; the flawed seal failed and the mast's service hatch dropped open, though he had cleared the crowd from the fall.",
         "weight": 1,
+        "day": 1
+      },
+      {
+        "text": "Spoke the failure of his own flawed seal aloud to the whole terrace, took the blame, and left the mast's fate in their hands",
+        "weight": 2,
         "day": 1
       }
     ]
@@ -3318,37 +3445,5 @@
     }
   },
   "_intentAsked": null,
-  "_pendingLedger": [
-    {
-      "schemaVersion": 1,
-      "at": "2026-12-12T17:40:49.860Z",
-      "worldDay": 165,
-      "who": "char-mxkoc96u",
-      "playerKey": "player-io17dr",
-      "where": "the_scour",
-      "what": "The old stay on the lower Heights relay mast failed at its flawed seal; the service hatch fell open and the mast listed and sounded in front of thirty witnesses.",
-      "tags": [
-        "mast",
-        "stay",
-        "seal"
-      ],
-      "spectrumDeltas": {},
-      "visibility": "witnessed",
-      "impactsLocal": true,
-      "people": [
-        {
-          "id": "marrow",
-          "name": "Marrow",
-          "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yo",
-          "why": "present"
-        },
-        {
-          "id": "cantor-ilse-hathe",
-          "name": "Ilse Corvane Hathe",
-          "role": "Heights cantor who wrote asking Halvard to speak the old stay's ending",
-          "why": "present"
-        }
-      ]
-    }
-  ]
+  "_pendingLedger": []
 }

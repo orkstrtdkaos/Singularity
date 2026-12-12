@@ -58,13 +58,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 - **16:06: the family isn't playing until Erik says so.** Releases can go live without waiting on the family site.
 - **16:06: when every test and check passes, pushing to main is the last step, without waiting for Erik.** ⚠️ Auto mode blocked my first try (merging PR #6 by pushing a merge commit past its draft status, flagged as "undermining oversight"), so until that's settled, finished PRs wait for Erik's merge or an approval.
+- **16:32: lies and mysteries (P27, Klee's said and shown) go ahead, done well.** Spec written; see B. Merging and pushing are mine, once tests and checks pass.
 - **16:08: a UI change gets looked at on screen before it's called done.** The hourly run's instructions now require it (headless Chrome on a sandboxed local copy, 1264 and 390 px).
 
 ### A. Waiting on Erik (decisions)
 
 - **The prices of the 107 crafts 2.30.0 unlocked.**
 - **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
-- **P26** (a cheaper model set for testing) and **P27** (said vs shown in scene facts).
+- **P26** (a cheaper model set for testing).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
 
@@ -74,11 +75,15 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **F104: fold `gen-object-object`** (an "[Object Object]" place from August, in 4 of Erik's saves, canon and the ledger); details in the playtest log.
 
-**Open PRs:**
-- #6, CI pipe fix: green, mergeable.
-- #5, globe: its red is #6's bug.
-- #7, Company panel redo: looked at, 1264 and 390 px; its ledger red is #6's bug.
-- #4, the hourly run's fixes.
+**Merged to main 16:52 (Erik: "you need to handle the merges and pushes"):**
+- #4: the hourly run's wheel count, resolved-story page, Plan error wording, meet-up doors, day counts.
+- #5: the globe lights.
+- #6: the CI pipe fix.
+- #7: Company panel redo.
+
+The full suite passed on the merged tree (how_it_works 4868 ok; the runner's only red was this machine out of memory), and the panel was looked at again at 1264 and 390 px. ⚠️ **No version bump**: these ride CCode's next version, so a player's stale-tab notice won't fire for them until then.
+
+**Said and shown (P27), Erik approved 16:32: `po/SPEC_aevi_said_and_shown.md`.** Five sessions, session 1 first: the record and the GM's three blocks. Klee's case is at the top.
 
 **Low, a cleanup note:** `unlockLevelFor` and `rules.leveling.tierUnlockBands` (R12) now govern only characters with no domains. Either retire them or say in the code that they are legacy-only, so nobody else reads them as the learn level, as I did.
 

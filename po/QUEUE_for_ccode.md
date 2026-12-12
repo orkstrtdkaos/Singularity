@@ -3,7 +3,7 @@
 **Maintained by Aevi (PO). Newest at the top. Erik does not need to relay these — read the file.**
 **Last updated: 2026-12-12 (v2.28.5) · suite per CCode: 31 green / 2 red (both red before 12-12)**
 
-> ⛑ **2026-12-12, 15:35: today's open items, by owner, are in `po/STATUS_aevi_20261212.md`.** Read that first. This queue still holds the older standing items below. It was last refreshed at 2.28.5.
+> ⛑ **2026-12-12, 15:35: today's open items, by owner, are in `po/STATUS_aevi_20261212.md`.** Read that first. **Next big build: `po/SPEC_aevi_said_and_shown.md` (lies and mysteries; Erik approved 16:32), session 1 first.** This queue still holds the older standing items below. It was last refreshed at 2.28.5.
 
 ---
 

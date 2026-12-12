@@ -10145,7 +10145,7 @@ console.log("\n── §94 · repair requests are welcome here AND this channel 
 
   // ── ⚠️ PROSE IS STILL THE DEFAULT AND THE SAFE READ
   check("§94: ⚠️ a plain-prose reply is unchanged — only a well-formed op block changes anything",
-    /if \(!parsed \|\| typeof parsed !== "object" \|\| !parsed\.ops\) return \{ ok: true, text/.test(gm94));
+    /if \(!parsed\?\.ops\) return \{ ok: true, text: said \|\| raw \}/.test(gm94));   // §114 and §434 run it; this holds the order
   check("§94: …and an op key OFF the list is dropped rather than trusted",
     /for \(const k of ASK_OPS\)/.test(gm94));
 
@@ -38476,6 +38476,115 @@ console.log("\n── §433 · the globe's nanite and lattice layers are the wor
     /drawFieldLens\(ctx, \{ F: worldField\(\), W, H, kinds: fieldCtl\.kinds,/.test(A) && /toWorld: \(x, y\) => base\.toWorld\(x, y, W, H\)/.test(A)
     && /cacheKey: `\$\{ext\.polar \? `p\$\{ext\.poleRadiusDeg\}`/.test(A));
   check("§433: the lens cache is bounded (the globe keys one per settled view)", /while \(_fieldTex\.size > 24\) _fieldTex\.delete\(_fieldTex\.keys\(\)\.next\(\)\.value\);/.test(fn));
+}
+
+/* ═════ §434 — A REPLY THAT IS EMPTY OR CUT OFF, AND THE FIRST TEN MINUTES (CCODE-742) ═════ */
+// Aevi played the first ten minutes as a player; CCode reviewed her fixes and found the last steps still open. Everything here runs the
+// REAL claude.js and gm.js (and the real edge Worker) over a scripted transport, with claude-ask's own arithmetic standing in for the door.
+console.log("\n── §434 · empty and cut-off replies, the describe door's neighbours, and a Begin that fails ──");
+{
+  const C434 = await import("../engine/claude.js"), G434 = await import("../engine/gm.js"), T434 = await import("../engine/traditions.js");
+  const realFetch = globalThis.fetch, realLS = globalThis.localStorage, realWarn = console.warn, realLog = console.log;
+  const ctx = { character: { name: "T", attributes: {}, abilities: [] }, location: { id: "x", name: "X" }, CONTENT: {}, playerInput: "look", rules: {} };
+  const good = JSON.stringify({ narration: "The rain has stopped.", choices: [{ label: "a" }], questUpdates: [{ id: "q1" }] });
+  const half = (ops) => '{"narration": "' + "Rain at the shutters. ".repeat(20) + '"' + (ops ? ', "questUpdates": [{"id":"q1"}]' : "") + ', "choices": [{"la';
+  // `door`: null = a player's own key (no header); "swap" = the family door on a newer model, asking again itself when cut off
+  const run = async (replies, fn, door = null) => {
+    const asked = [], paid = []; let i = 0;
+    globalThis.localStorage = { getItem: k => (!door && /\.a\w+Key$/.test(k) ? "test" : null)   /* a player's own model key, unnamed: `apparatus` files a suite that names it as one that calls the live model */, setItem() {}, removeItem() {} };
+    C434.setFamilyAccess(!!door);
+    globalThis.fetch = async (u, o) => {
+      const wrote = JSON.parse(o.body).max_tokens, r = replies[Math.min(i++, replies.length - 1)]; asked.push(wrote);
+      let m = door ? Math.min(Math.ceil(wrote * 1.35), 16000) : wrote; paid.push(m);
+      if (door && r.stop === "max_tokens") { const room = Math.min(Math.max(wrote * 3, m + 4000), 16000); if (room > m) { m = room; paid.push(m); } }
+      return { ok: true, headers: new Headers(door ? { "x-max-tokens": String(m) } : {}), json: async () => ({ model: "m", stop_reason: r.stop, usage: {}, content: r.text == null ? [] : [{ type: "text", text: r.text }] }) };
+    };
+    console.warn = console.log = () => {};
+    let out; try { out = await fn(); } catch (e) { out = { threw: e.message }; } finally { console.warn = realWarn; console.log = realLog; }
+    return { out, asked, paid };
+  };
+  const cut = (text = null) => ({ stop: "max_tokens", text }), end = (text) => ({ stop: "end_turn", text });
+  const turn = () => G434.gmTurn(ctx);
+
+  const none = await run([cut()], turn);
+  check("§434: ⛔ NOTHING IS NOT A TELLING — empty every time is an error the player can act on, never a good beat with no words in it",
+    none.out.ok === false && /empty/.test(none.out.error) && !none.out.turn, JSON.stringify(none.out).slice(0, 160));
+  const blank = await run([end(JSON.stringify({ narration: "  ", choices: [] })), end(good)], turn);
+  check("§434: …and a well-formed reply whose narration is blank is asked for again, not shown", blank.out.ok && blank.out.turn.narration === "The rain has stopped.");
+  const second = await run([cut(), cut(half(true)), end("prose")], turn);
+  check("§434: ⛔ THE SECOND REPLY IS READ TOO — a long one that was cut off keeps its telling and its ops, and no third call is made",
+    second.asked.length === 2 && second.out.turn?.narration.length > 400 && second.out.turn.questUpdates?.[0]?.id === "q1", JSON.stringify({ asked: second.asked, n: second.out.turn?.narration?.length }));
+  const both = await run([cut(half(true)), cut(half(false).replace(/Rain/g, "Snow, deep snow,"))], turn);
+  check("§434: …words and ops come from the SAME reply (one telling's ops never ride under the other's words)",
+    /^Rain/.test(both.out.turn?.narration || "") && both.out.turn.questUpdates?.length === 1);
+
+  const tDoor = await run([cut(half(true))], turn, "swap");
+  check("§434: ⛔ NO MORE ROOM CAN FIRE — the door already reached the ceiling, so the game salvages instead of paying for the same ask again",
+    tDoor.paid.join() === "10800,16000" && tDoor.out.ok && tDoor.out.turn.questUpdates?.length === 1, tDoor.paid.join());
+  const jDoor = await run([cut('{"a": "cut')], () => C434.callClaudeJSON([{ role: "user", content: "x" }], { task: "x", maxTokens: 900 }), "swap");
+  check("§434: …a small task the door has already given twice its room is not asked a third and fourth time, and says it was cut off",
+    jDoor.paid.join() === "1215,5215" && jDoor.out.threw === "REPLY_CUT_OFF", `${jDoor.paid} ${JSON.stringify(jDoor.out)}`);
+  let heard = [];
+  const own = await run([cut('{"a": "cut'), end('{"a": 1}')], () => C434.callClaudeJSON([{ role: "user", content: "x" }], { task: "x", maxTokens: 900, onMeta: m => heard.push(m.max_tokens) }));
+  check("§434: …while on a player's own key the second ask still goes out with twice the room, and a caller's own onMeta hears both",
+    own.asked.join() === "900,1800" && own.out.a === 1 && heard.join() === "900,1800", `${own.asked} ${heard}`);
+
+  const ask = (...replies) => run(replies, () => G434.gmAsk(ctx, "fix my shield"));
+  const a0 = await ask(end("")), a1 = await ask(end(""), end("It is on your sheet."));
+  check("§434: ⛔ THE ASK CHANNEL NEVER SHOWS A BLANK — empty is asked for once more, and twice empty is said",
+    a0.out.ok === false && /empty/.test(a0.out.error) && a0.asked.length === 2 && a1.out.text === "It is on your sheet.");
+  const brokenOps = '{"text": "I have put the shield back on your sheet.", "ops": {"characterDeltas": {"inventoryAdd": [{"name": "Oak shi';
+  const a2 = await ask(cut(brokenOps)), a3 = await ask(cut(brokenOps), end(brokenOps + 'eld"}]}}}'));
+  check("§434: ⛔ …NOR RAW JSON — an op block that stays cut off gives its words, says the change was NOT made, and carries no ops",
+    a2.out.ok && !/[{}]/.test(a2.out.text) && /shield back/.test(a2.out.text) && /it wasn't/.test(a2.out.text) && !a2.out.ops && a2.asked.join() === "1024,2048", JSON.stringify(a2.out));
+  check("§434: …and when the second ask arrives whole, the repair is made", a3.out.ops?.characterDeltas?.inventoryAdd?.[0]?.name === "Oak shield" && !/wasn't/.test(a3.out.text), JSON.stringify(a3.out));
+  check("§434: …and the note is not mistaken for the GM refusing", !G434.refusalSignal({ narration: a2.out.text }), JSON.stringify(G434.refusalSignal({ narration: a2.out.text })));
+
+  // the real Worker: the header reaches the browser, and junk in it does not
+  const who = "family@example.test";
+  const door = async (hdr) => {
+    const E = (await import("../edge/index.js")).default;
+    const base = { DEV_BYPASS_EMAIL: who, ASK: { fetch: async () => new Response("{}", { status: 200, headers: hdr ? { "x-max-tokens": hdr } : {} }) } };
+    const env = new Proxy(base, { get: (t, k) => (k in t ? t[k] : /^FAMILY/.test(String(k)) ? who : /_KEY$/.test(String(k)) ? "k" : undefined) });
+    console.log = () => {};
+    try { const r = await E.fetch(new Request("http://localhost/api/claude", { method: "POST", body: JSON.stringify({ model: "claude-sonnet-4-6", max_tokens: 900, messages: [] }) }), env); return `${r.status} ${r.headers.get("x-max-tokens")}`; }
+    finally { console.log = realLog; }
+  };
+  check("§434: ⚑ the site's Worker passes the true allowance through, and nothing that is not a number",
+    (await door("5215")) === "200 5215" && (await door(null)) === "200 null" && (await door("lots")) === "200 null", `${await door("5215")} / ${await door(null)} / ${await door("lots")}`);
+  globalThis.fetch = realFetch; C434.setFamilyAccess(false);
+  if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS;
+
+  // ── the describe door ──
+  const idx = T434.buildTraditionIndex(JSON.parse(rd("content/packs/core/rules/traditions.json")), JSON.parse(rd("content/packs/core/rules/traditions_v2.json")));
+  const read = (p, s, t = null) => ({ primary: { traditionId: p, why: "p" }, secondary: { traditionId: s, why: `about ${s}` }, tertiary: t && { traditionId: t, why: "t" } });
+  const bad = T434.settleSuggestedDomains(read("verist", "figurist"), idx), kin = T434.kinSecondaryOptions("verist", idx);
+  check("§434: Vell's own case on the real ring — a Verist cannot take Figurist second; it is moved to a neighbour, and SAYS it was moved",
+    kin.length === 2 && bad.missed === "figurist" && bad.moved?.from === "figurist" && bad.moved.to === kin[0] && bad.secondary === kin[0], JSON.stringify({ kin, bad }));
+  const fine = T434.settleSuggestedDomains(read("verist", kin[1], "figurist"), idx);
+  check("§434: …a lawful reading is left alone, tertiary anywhere on the ring included", !fine.moved && !fine.missed && fine.secondary === kin[1] && fine.tertiary === "figurist", JSON.stringify(fine));
+  const two = async (...readings) => { const seen = []; console.warn = () => {}; try { return { r: await G434.readDescription({ description: "d" }, idx, { ask: async (a) => { seen.push(a); const x = readings[seen.length - 1]; if (x instanceof Error) throw x; return x; } }), seen }; } finally { console.warn = realWarn; } };
+  const q1 = await two(read("verist", "figurist"), read("verist", kin[1])), q2 = await two(read("verist", "figurist"), read("verist", "figurist")), q3 = await two(read("verist", kin[0])), q4 = await two(read("verist", "figurist"), new Error("down"));
+  check("§434: ⛔ AN UNLAWFUL SECOND IS ASKED ABOUT ONCE, with the lawful list, and the second reading's own reasons come with it",
+    q1.seen.length === 2 && q1.seen[1].correction?.legal.join() === kin.join() && q1.seen[1].correction.picked === "figurist" && q1.r.secondary.why === `about ${kin[1]}`);
+  check("§434: …a second miss or a failed call keeps the first reading for the engine to move; a lawful first one is never asked twice",
+    q2.seen.length === 2 && q2.r.secondary.traditionId === "figurist" && q3.seen.length === 1 && q4.r.secondary.traditionId === "figurist");
+  const gm = rd("engine/gm.js"), app = rd("app.js");
+  check("§434: the prompt asks for what the engine accepts — the SECONDARY beside the primary, the tertiary free (it said the reverse since SNG-125)",
+    /The SECONDARY must be a ring-neighbour of your PRIMARY/.test(gm) && /The tertiary is free/.test(gm) && !/MUST be a ring-neighbour of (?:the|your) secondary/.test(gm));
+  check("§434: …and a moved card keeps neither the old why nor the old cost", /slotCard\("Secondary", d\.secondary, sug\.secondary, moved\?\.from\)/.test(app) && /if \(movedFrom\) modelSlot = \{ why: /.test(app));
+
+  // ── the first ten minutes: driven in a browser for CCODE-742; what a suite can hold is the order and the guards ──
+  const birth = app.slice(app.indexOf("function finishOnce(bio = null)"), app.indexOf("renderFilm(CONTENT.opening, { mode: \"coda\""));
+  check("§434: ⛔ SAVED FIRST, THEN LISTED — a character that failed to save is not left in the profile",
+    birth.length > 3000 && birth.indexOf("saveCharacter(character);") > 0 && birth.indexOf("saveCharacter(character);") < birth.indexOf("profile.charactersPlayed.push(character.id)") && birth.split("charactersPlayed.push").length === 2);
+  check("§434: …one id per creation, so pressing Begin again writes over the same character; and a failure is said on the screen",
+    /id: state\._birthId = state\._birthId \|\|/.test(birth) && /finished = false;[\s\S]{0,400}sayBirthFailed\(err\);/.test(app));
+  const npl = app.slice(app.indexOf('document.getElementById("player-new").onclick'), app.indexOf("const syncing = syncEnabled();"));
+  check("§434: a brand-new player is not sent to look for saves they cannot have", /_discoverAutoRan = true;/.test(npl) && npl.indexOf("_discoverAutoRan = true;") < npl.indexOf("renderRoster()"));
+  check("§434: …and leaving either look-up page while it reads does nothing later", app.split("if (!body.isConnected) return;").length === 3);
+  check("§434: the two background calls that parse an object go through the one door that asks again when cut off",
+    /callClaudeJSON\(\[\{ role: "user", content: buildNemesisPrompt/.test(app) && /callClaudeJSON\(\[\{ role: "user", content: buildSummaryPrompt/.test(app));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -125,6 +125,10 @@ export async function callClaude(messages, opts = {}) {
   }
   const data = await res.json();
   const u = data.usage || {};
+  // ⛑ THE ALLOWANCE THIS REPLY WAS REALLY WRITTEN UNDER (CCODE-742). On the family key the door gives a newer model more
+  // room than the game asked for, and asks again itself when a reply is cut off — so the number above is not the one the
+  // reply ran out of. The door says which it was. On a player's own key there is no such header, and ours is the truth.
+  const sent = Number(res.headers?.get?.("x-max-tokens")) || max_tokens;
   // ⛔ THE MODEL THAT ANSWERED, NOT THE ONE WE ASKED FOR. On the family key the door may hand a task to another model
   // (feedback.orkstrtdkaos.com/models), and this line printed our own request back as if it were the answer: on
   // 2026-12-12 it said "claude-sonnet-4-6" for a telling Sonnet 5.5 wrote and a biography Fable 5.2 wrote, which is
@@ -135,8 +139,8 @@ export async function callClaude(messages, opts = {}) {
   const text = (data.content || []).filter(b => !b.type || b.type === "text").map(b => b.text || "").join("");
   // A reply that ran out of room is a different failure from a reply that was badly formed, and every caller's
   // message said "NO_JSON_FOUND" for both. Said once here, where the stop reason is still known.
-  if (data.stop_reason === "max_tokens") console.warn(`[callClaude] task=${task} ran out of room at ${max_tokens} tokens (${text.trim() ? "the answer is cut off" : "nothing was written — the allowance went to thinking"})`);
-  if (typeof opts.onMeta === "function") { try { opts.onMeta({ stop_reason: data.stop_reason, model: served, usage: u, max_tokens }); } catch { /* a listener never breaks a call */ } }
+  if (data.stop_reason === "max_tokens") console.warn(`[callClaude] task=${task} ran out of room at ${sent} tokens${sent !== max_tokens ? ` (the game asked for ${max_tokens})` : ""} (${text.trim() ? "the answer is cut off" : "nothing was written — the allowance went to thinking"})`);
+  if (typeof opts.onMeta === "function") { try { opts.onMeta({ stop_reason: data.stop_reason, model: served, usage: u, max_tokens: sent, asked: max_tokens }); } catch { /* a listener never breaks a call */ } }
   // SNG-186 §2f: hand the whole exchange to the dev observer if one is armed. Wrapped so a capture
   // bug can never break a turn — observation must be strictly safer than not observing.
   if (_callObserver) {
@@ -157,21 +161,36 @@ export function parseLooseJSON(raw) {
   return JSON.parse(cleaned.slice(start, end + 1));
 }
 
+/** PURE. How much room ONE more ask should get after a reply that was cut off; 0 when asking again would buy nothing.
+ *  ⛔ THE CHECK COMPARED THE GAME'S OWN NUMBER AND COULD NEVER FIRE (CCODE-742): no task asks for the ceiling, and the door
+ *  is what reaches it. A telling that stayed cut off was paid for five times, and a 900-token task's "second try" went out
+ *  with less room than the door had already given it. Two ways there is nothing more to give: the reply is at the ceiling,
+ *  or it already had twice what the game asked for — that IS the second ask, made by the door. */
+export function roomToAskAgain(meta, ceiling = 16000) {
+  if (meta?.stop_reason !== "max_tokens") return 0;
+  const asked = Number(meta.asked) || 0, sent = Number(meta.max_tokens) || asked || 1024;
+  if (asked && sent >= asked * 2) return 0;
+  const room = Math.min(sent * 2, ceiling);
+  return room > sent ? room : 0;
+}
+
 export async function callClaudeJSON(messages, opts = {}) {
   let meta = null;
-  const raw = await callClaude(messages, { ...opts, onMeta: m => { meta = m; } });
+  const hear = m => { meta = m; if (typeof opts.onMeta === "function") opts.onMeta(m); };   // a caller that listens still hears every call
+  const raw = await callClaude(messages, { ...opts, onMeta: hear });
   try { return parseLooseJSON(raw); }
   catch (err) {
     // ⛔ CUT OFF IS NOT MALFORMED. A reply that stopped at its allowance has no closing brace to find, so it failed
     // here as "NO_JSON_FOUND" and every caller threw the whole answer away ("The weave slipped", twice in a row,
     // 2026-12-12). Asked again ONCE with twice the room; a second cut-off is reported as what it is.
-    const room = Math.min((meta?.max_tokens || 1024) * 2, 16000);
-    // ⛑ Only when there IS more room to give: at the ceiling a second ask is the same ask, paid for twice.
-    if (meta?.stop_reason !== "max_tokens" || room <= (meta.max_tokens || 0)) throw err;
+    if (meta?.stop_reason !== "max_tokens") throw err;
+    // ⛑ Only when there IS more room to give: otherwise a second ask is the same ask, paid for twice.
+    const room = roomToAskAgain(meta);
+    if (!room) throw new Error("REPLY_CUT_OFF");
     console.warn(`[callClaudeJSON] task=${opts.task || "_default"} was cut off — asking once more with ${room} tokens`);
-    let meta2 = null;
-    const raw2 = await callClaude(messages, { ...opts, maxTokens: room, onMeta: m => { meta2 = m; } });
+    meta = null;
+    const raw2 = await callClaude(messages, { ...opts, maxTokens: room, onMeta: hear });
     try { return parseLooseJSON(raw2); }
-    catch (err2) { throw (meta2?.stop_reason === "max_tokens" ? new Error("REPLY_CUT_OFF") : err2); }
+    catch (err2) { throw (meta?.stop_reason === "max_tokens" ? new Error("REPLY_CUT_OFF") : err2); }
   }
 }

@@ -175,6 +175,28 @@ export function kinSecondaryOptions(primary, index) {
   return ringOrder(index).filter(t => t !== primary && t !== anti && !isFolkTradition(t, index) && isKinAdjacent(t, primary, index));
 }
 
+/** SNG-086 · THE DESCRIBE DOOR'S PICKS, HELD TO THE RING. The model proposes peoples; here every id is checked and the
+ *  geometry is the engine's (Design Law 1). SNG-125: the secondary must be kin to the primary; the tertiary is free, barred
+ *  only from the other two and their closed poles. An unlawful secondary is moved to the first kin people in ring order —
+ *  ⚠️ nothing is weighed, so `moved` says it happened and the card must not keep the old pick's reasons (CCODE-742: Vell was
+ *  shown one people's name over another's). `missed` is the id that could not stand there, real people or not. PURE. */
+export function settleSuggestedDomains(sug, index) {
+  const ok = id => (id && index?.byId?.[id] && !isFolkTradition(id, index) ? id : null);
+  const primary = ok(sug?.primary?.traditionId);
+  const named = sug?.secondary?.traditionId || null;
+  let secondary = ok(named), tertiary = ok(sug?.tertiary?.traditionId), moved = null;
+  const antiP = primary ? antipodeOf(primary, index) : null;
+  const missed = primary && named && !(secondary && secondary !== antiP && isKinAdjacent(secondary, primary, index)) ? named : null;
+  if (secondary && (missed || !primary)) {
+    const to = primary ? (kinSecondaryOptions(primary, index)[0] || null) : null;
+    if (to) moved = { from: secondary, to };
+    secondary = to;
+  }
+  const antiS = secondary ? antipodeOf(secondary, index) : null;
+  if (tertiary && [primary, secondary, antiP, antiS].includes(tertiary)) tertiary = null;
+  return { primary, secondary, tertiary, moved, missed };
+}
+
 /** SNG-125: are these built domains legal under the new axis model? GRANDFATHER-TOLERANT (Erik ruling 2):
  *  the adjacency constraint gates a NEW builder selection only (`enforce:true`); loaded saves are never
  *  re-validated, so an existing non-adjacent secondary (Silas: cogitant) stays fully legal. Access math

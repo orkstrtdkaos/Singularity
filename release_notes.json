@@ -16,6 +16,39 @@
   "next": [],
   "releases": [
     {
+      "version": "2.28.6",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "An empty answer is never shown as a scene",
+          "summary": "If the game master's reply comes back with nothing in it, the game says so and offers Try again, instead of showing a blank beat.",
+          "detail": "A reply that is cut off part way now keeps whichever attempt got further, along with what it changed."
+        },
+        {
+          "kind": "fix",
+          "title": "Asking the GM to fix something",
+          "summary": "A broken answer is asked for once more. If it still arrives broken, you get the words and a plain note that nothing was changed, never a block of code."
+        },
+        {
+          "kind": "fix",
+          "title": "“Describe yourself” gives reasons that match",
+          "summary": "The second people it suggests is now one that can stand beside your first, and the reasons on each card are about the people on that card.",
+          "detail": "The reading used to pick peoples the circle doesn't allow second. The game swapped them without saying so and kept the old reasons. It now asks again with the list of peoples that fit, and says so plainly if it still has to move one."
+        },
+        {
+          "kind": "fix",
+          "title": "A new player starts on their own page",
+          "summary": "Adding a new player no longer opens an empty list from the shared world first."
+        },
+        {
+          "kind": "fix",
+          "title": "If a character can't be saved, the game says so",
+          "summary": "When the browser is out of room, Begin now tells you and keeps what you wrote. Pressing it again makes one character, not two."
+        }
+      ]
+    },
+    {
       "version": "2.28.5",
       "date": "2026-12-12",
       "entries": [

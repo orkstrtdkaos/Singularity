@@ -12,7 +12,7 @@ import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
 import { newProfile, updateProfile, aptitudeMods, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
-import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, suggestBuild, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -73,7 +73,7 @@ import { localLayoutFor, localFrame, localModel, paintLocalMap, enlargementFor, 
 import { bakeEarthRGB, earthCityLights, EARTH_BAKE } from "./engine/earth.js";   // ⛔ SNG-680: the first world the film shows IS Earth   // SNG-409 §4: a pole must never read as a town   // SNG-390: the globe, read-only
 import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels } from "./engine/worldmap.js";
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
-import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, isKinAdjacent, kinSecondaryOptions, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
+import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
@@ -209,7 +209,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.28.5";
+const APP_VERSION = "2.28.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1239,6 +1239,9 @@ async function renderPlayerPick(msg = "") {
       profile = newProfile(key, name.trim());
       saveProfile(profile);
       loadIdentity();
+      // ⛑ The automatic look for saves made elsewhere is for a KNOWN player on a new device. This key is a second old, so there
+      // is nothing to find, and a new player's first page was an empty list in the shared world (CCODE-742).
+      _discoverAutoRan = true;
       if (!getApiKey()) renderSettings("Welcome. Add your Anthropic API key to begin.");
       else renderRoster();
     };
@@ -2795,7 +2798,7 @@ function saveLegStatus(map) { try { localStorage.setItem("singularity.previewLeg
 // SNG-051 auto-verify: a leg's pass-condition is detected as it HAPPENS in real play (dev boxes
 // only), marks it pass, and — when sync is on — REPORTS it to Aevi via a synced status file so
 // the verified leg drops out of the active checklist. Never touches normal players (devEnabled).
-// ⛔ SNG-559 — THE ONE OP VOCABULARY. `SALVAGEABLE_OPS` is what the contract advertises; these four are dispatched and
+// ⛔ SNG-559 — THE ONE OP VOCABULARY. `SALVAGEABLE_OPS` is what the contract advertises; these five are dispatched and
 // deliberately NOT salvageable (a truncated reply must not half-apply them), so the vocabulary is the union and it is
 // written HERE ONCE. ⚠️ A second copy of this list is how "unknown op" becomes a false alarm that everyone learns to ignore.
 // ⛑ 2026-12-12: `sceneSummary` is IN the reply format (gm.js, "one line for the chronicle") and was not in this set, so
@@ -4810,6 +4813,7 @@ async function renderDiscover(note = "") {
     if (p?.retired && p?.redirectTo) continue;
     profiles.push({ playerKey: pk, displayName: p?.displayName || pk, profile: p });
   }
+  if (!body.isConnected) return;   // they left while it was reading; below this line it can change who is playing
   // auto-resolve: if exactly one player, or one whose name matches this device's current profile, skip the pick
   const mine = profile?.displayName ? profiles.filter(p => String(p.displayName).trim().toLowerCase() === String(profile.displayName).trim().toLowerCase()) : [];
   if (profiles.length === 1) { renderDiscoverCharacters(profiles[0]); return; }
@@ -4839,6 +4843,7 @@ async function renderDiscoverCharacters(entry) {
   let files;
   try { files = await ghList(`characters/${entry.playerKey}/`); }
   catch (e) { body.innerHTML = `<div class="insight">Couldn't read this player's characters (${esc(String(e.message || e).slice(0, 80))}).</div>`; return; }
+  if (!body.isConnected) return;   // they left while it was reading: the page these buttons belong to is gone
   const ids = files.filter(f => f.endsWith(".json")).map(f => f.replace(/\.json$/, ""));
   if (!ids.length) {
     // ⛑ A player with no characters is usually a NEW player, and this screen gave them a sentence and two "back"
@@ -10019,13 +10024,35 @@ function renderCreate() {
     finished = true;
     // ⛑ AND A BIRTH THAT THROWS MAY BE TRIED AGAIN. Without this the guard above turns any error in here into a Begin
     // button that does nothing, with no way forward but leaving the screen.
-    try { finishOnce(bio); } catch (err) { finished = false; throw err; }
+    const before = character;
+    try { finishOnce(bio); }
+    catch (err) {
+      finished = false;
+      // an unsaved character is not the one being played: left in place, the next background save would write it into the world
+      if (character?.id === state._birthId && !loadCharacter(state._birthId)) character = before;
+      sayBirthFailed(err);
+      throw err;
+    }
+  }
+  /** ⛔ A BEGIN THAT FAILED SAID NOTHING (CCODE-742): with the browser's storage full, the screen did not change at all.
+   *  Both roads into `finish` (the story form, and the end of the played opening) get the sentence; only the form has a
+   *  place for it, so the other one is given one. */
+  function sayBirthFailed(err) {
+    let el = document.getElementById("bio-status") || document.getElementById("birth-status");
+    if (!el) { el = document.createElement("div"); el.id = "birth-status"; el.className = "hint"; el.style.marginTop = "10px"; (app.querySelector(".screen") || app).append(el); }
+    el.setAttribute("role", "alert");
+    const full = /quota/i.test(`${err?.name} ${err?.message}`) || err?.code === 22;
+    el.textContent = full
+      ? "This browser has no room left to save a new character, so nothing has started. Open the game in another tab and remove a character you no longer need from this device, then press the button again. What you wrote here is kept."
+      : `Something went wrong before the first scene (${String(err?.message || err).slice(0, 80)}). What you wrote here is kept: press the button again.`;
   }
   function finishOnce(bio = null) {
     const rules = CONTENT.rules;
     character = {
       schemaVersion: 1,
-      id: "char-" + Date.now().toString(36),
+      // ⛑ ONE ID PER CREATION, NOT PER PRESS. If the character saves and something after it fails, pressing again writes over
+      // the same one instead of leaving a twin.
+      id: state._birthId = state._birthId || "char-" + Date.now().toString(36),
       playerKey: profile.playerKey,
       name: state.name.trim(),
       origin: state.origin,
@@ -10127,7 +10154,6 @@ function renderCreate() {
       if (f443 > 0) earnAt(character, f443, CONTENT.locations?.[character.currentLocationId]?.regionId || null, CONTENT.rules?.economy || null, { origin: "gift" });
     } catch { /* a purse is never why a character cannot be made */ }
     character.pendingSubPoints = 2; // shape your edge from day one — specialize two subs
-    if (!profile.charactersPlayed.includes(character.id)) profile.charactersPlayed.push(character.id);
     // SNG-068A: carry the prologue ability-reconcile note into the first scene so nothing is silent
     if (state._prologueReconcileNote) character._creationAside = state._prologueReconcileNote;
     ensureGallery(character);
@@ -10137,7 +10163,10 @@ function renderCreate() {
     // creation isn't blocked; SNG-132's runtime surfaces + paces it (bound to this character).
     character.personalArc = fallbackPersonalArc(character);
     character._creationAside = [character._creationAside, `✦ Your story has become a thread here: *${character.personalArc.name}*.`].filter(Boolean).join(" ");
-    saveCharacter(character); saveProfile(profile);
+    // ⛔ SAVED FIRST, THEN LISTED. The other order put a character that failed to save in the profile for good.
+    saveCharacter(character);
+    if (!profile.charactersPlayed.includes(character.id)) profile.charactersPlayed.push(character.id);
+    saveProfile(profile);
     enrichPersonalArc(character); // best-effort, non-blocking (no-op without an API key)
     /* ═════ O3 · THE CODA: AFTER CREATION, BEFORE THE FIRST SCENE ═════
      * ✅ AEVI: *"Same globe, now the world as it is … `coda_4` 'Begin here.' Then the first scene."*
@@ -10189,25 +10218,8 @@ function renderCreate() {
 
   // ---------- SNG-086: THE THIRD DOOR — "describe yourself" → a placement on the great circle ----------
 
-  /** The model proposes poles + prose; here the ENGINE validates every id against the ring and
-   *  enforces the geometry. SNG-125: secondary must be KIN-ADJACENT to the primary (a concentrated core);
-   *  tertiary is FREE — barred only from the primary/secondary and the two closed poles, no longer bound
-   *  to the secondary's neighbours (Erik rulings 1 + 4). Design Law 1 — the model never owns ring geometry. */
-  function sanitizeSuggestedDomains(sug, idx) {
-    const ok = id => id && idx.byId?.[id] && !isFolkTradition(id, idx);
-    let primary = ok(sug?.primary?.traditionId) ? sug.primary.traditionId : null;
-    let secondary = ok(sug?.secondary?.traditionId) ? sug.secondary.traditionId : null;
-    let tertiary = ok(sug?.tertiary?.traditionId) ? sug.tertiary.traditionId : null;
-    const antiP = primary ? antipodeOf(primary, idx) : null;
-    // SNG-125: an illegal (non-kin) secondary is snapped to the heaviest legal kin option, never dropped to
-    // nothing when the model was close — keeps the third-door build complete and legal.
-    if (secondary && (secondary === primary || secondary === antiP || !isKinAdjacent(secondary, primary, idx))) {
-      secondary = primary ? (kinSecondaryOptions(primary, idx)[0] || null) : null;
-    }
-    const antiS = secondary ? antipodeOf(secondary, idx) : null;
-    if (tertiary && (tertiary === primary || tertiary === secondary || tertiary === antiP || tertiary === antiS)) tertiary = null;
-    return { primary, secondary, tertiary };
-  }
+  // The model proposes peoples and prose; `settleSuggestedDomains` (engine/traditions.js) holds every id to the ring and says
+  // when a pick had to move. It lived here as a local until CCODE-742, where no gate could call it.
 
   function renderDescribeDoor(err = "") {
     const idx = CONTENT.traditionIndex;
@@ -10243,7 +10255,8 @@ function renderCreate() {
       const bgs = (CONTENT.backgrounds?.length ? CONTENT.backgrounds : backgroundsFallback()).map(b => `${b.id} · ${b.name}`).join("\n");
       const comps = Object.values(CONTENT.companions || {}).filter(c => c.startingOption).map(c => `${c.id} · ${c.name} · ${(c.role || "").slice(0, 60)}`).join("\n") || "(none)";
       try {
-        const sug = await suggestBuild({ description: state._describeText, ring, folk, backgrounds: bgs, companions: comps });
+        const sug = await readDescription({ description: state._describeText, ring, folk, backgrounds: bgs, companions: comps }, idx);
+        if (!btn.isConnected) return;   // they left while it was reading: a late answer must not pull them back
         state._suggestion = sug;
         renderDescribeReveal();
       } catch (e) {
@@ -10256,7 +10269,7 @@ function renderCreate() {
   function renderDescribeReveal() {
     const idx = CONTENT.traditionIndex;
     const sug = state._suggestion || {};
-    const d = sanitizeSuggestedDomains(sug, idx);
+    const { moved, missed, ...d } = settleSuggestedDomains(sug, idx);
     state.domains = d;
     // carry the model's non-domain suggestions onto the build (validated where they gate anything)
     const bgs = CONTENT.backgrounds?.length ? CONTENT.backgrounds : backgroundsFallback();
@@ -10272,9 +10285,12 @@ function renderCreate() {
     const circle = domainCircleSVG(idx, { primary: d.primary, secondary: d.secondary, tertiary: d.tertiary, closed,
       selectable: () => false, centerTop: "where you land", centerSub: d.primary ? traditionLabel(d.primary) : "" });
     // one slot card: people · why · what it CLOSES (engine-computed antipode) · the model's cost prose
-    const slotCard = (label, slot, modelSlot) => {
+    // ⛔ THE REASONS ON THE CARD ARE ABOUT THE PEOPLE ON THE CARD (Aevi, 2026-12-12). A pick the ring moved keeps neither its
+    // "why" nor its "cost": those were written about somebody else. It says it was moved instead.
+    const slotCard = (label, slot, modelSlot, movedFrom = null) => {
       if (!slot) return "";
       const anti = antipodeOf(slot, idx);
+      if (movedFrom) modelSlot = { why: `Moved here. The reading chose ${traditionLabel(movedFrom).replace(/^The /, "the ")}, but your second people has to stand beside your first on the circle, and they don't. You can change it with \u201cAdjust on the circle\u201d.` };
       return `<div class="cs-block" style="margin:6px 0">
         <div><span class="dom-slot-label">${label}</span> — <strong>${esc(traditionLabel(slot))}</strong></div>
         ${modelSlot?.why ? `<div class="hint" style="margin-top:4px">${esc(modelSlot.why)}</div>` : ""}
@@ -10289,7 +10305,7 @@ function renderCreate() {
       <p class="hint" style="margin-bottom:8px">This is a suggestion, not a sentence — read the reasons and the costs, then keep it or adjust anything.</p>
       ${circle}
       ${d.primary ? slotCard("Primary", d.primary, sug.primary) : `<div class="cs-block"><div class="hint">The reading couldn't place a primary from that — try more detail, or pick on the circle.</div></div>`}
-      ${slotCard("Secondary", d.secondary, sug.secondary)}
+      ${slotCard("Secondary", d.secondary, sug.secondary, moved?.from)}
       ${slotCard("Tertiary", d.tertiary, sug.tertiary)}
       ${antiP ? `<div class="hint" style="margin:8px 0"><strong>⚠️ ${esc(traditionLabel(antiP))} is the far pole of your axis</strong> — the hardest ground you can walk. You may learn it and use it, but it costs more the further you have leaned away from it — and it opens as you carry it.</div>` : ""}
       <div class="cs-block" style="margin:6px 0">
@@ -25955,9 +25971,8 @@ async function maybeChooseNemesis() {
     name: CONTENT.npcs?.[s.id]?.name || s.id, ceiling: 0 }));
   _nemesisBusy = true;
   try {
-    const raw = await callClaude([{ role: "user", content: buildNemesisPrompt(character, shortlist, { content: CONTENT }) }],
-      { task: "nemesis-choose", maxTokens: 700 });
-    const verdict = parseLooseJSON(raw);
+    const verdict = await callClaudeJSON([{ role: "user", content: buildNemesisPrompt(character, shortlist, { content: CONTENT }) }],
+      { task: "nemesis-choose", maxTokens: 700 });   // CCODE-742: a cut-off answer is asked for once more, as everywhere else
     const day = readClock(character.clock).day;
     const bound = applyNemesisChoice(character, verdict, { content: CONTENT, shortlist, day });
     if (bound?.refused) { console.warn(`[nemesis] refused: ${bound.refused}`); return; }   // prose-cap-ok: a console diagnostic
@@ -25978,9 +25993,8 @@ async function maybeSummariseTopics() {
   if (key === _summarisedKey) return;                  // this exact shape already summarised this session
   _summarisedKey = key; _summarising = true;
   try {
-    const raw = await callClaude([{ role: "user", content: buildSummaryPrompt(character, ids) }],
+    const parsed = await callClaudeJSON([{ role: "user", content: buildSummaryPrompt(character, ids) }],
       { task: "codex-summarise", maxTokens: 1600 });
-    const parsed = parseLooseJSON(raw);
     const written = applySummaries(character, ids, parsed, { day: readClock(character.clock).day });
     if (written.length) { saveCharacter(character); if (document.getElementById("codex-body")) renderCodexScreen(); }
   } catch (err) {
@@ -25997,6 +26011,10 @@ async function maybeAdjudicateMerges(query = "") {
   if (key === _adjudicatedKey) return;                 // same shape already judged this session
   _adjudicatedKey = key; _adjudicating = true;
   try {
+    // ⛔ THIS ANSWER HAS NEVER BEEN READ (found CCODE-742, left as it was). The prompt asks for a JSON ARRAY and `parseLooseJSON`
+    // reads from the first { to the last }, so one pair comes back as an object with no list in it and two or more throw.
+    // Reading it would START merging entries in live saves (up to 23 pairs in one go on the fullest; undo keeps 10), so it is
+    // a decision and not a repair. Until then a second ask for it would only be paid for twice.
     const raw = await callClaude([{ role: "user", content: buildMergeAdjudicationPrompt(character, pairs) }],
       { task: "codex-adjudicate", maxTokens: 900 });
     const verdicts = parseLooseJSON(raw);

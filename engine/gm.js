@@ -2,7 +2,8 @@
 // Code owns the rules and the dice; the model owns the words. The GM receives
 // resolution RESULTS (already rolled) and narrates them — it never decides outcomes.
 
-import { callClaude, callClaudeJSON, parseLooseJSON } from "./claude.js";
+import { callClaude, callClaudeJSON, parseLooseJSON, roomToAskAgain } from "./claude.js";
+import { settleSuggestedDomains, kinSecondaryOptions } from "./traditions.js";   // CCODE-742: the describe door's picks, held to the ring
 import { normalizeDifficulty } from "./resolve.js";   // SNG-346: one normalizer, four doors
 import { reputationSummary } from "./reputation.js";
 import { recoveryEnergy } from "./progression.js";
@@ -680,8 +681,8 @@ function characterSheetSummary(c) {
 /** Run one GM turn. Returns the parsed turn object, or a safe fallback shape. */
 /** Pull the narration string out of broken/truncated JSON so the player sees
  *  prose, never a raw JSON dump. */
-export function salvageNarration(raw) {
-  const m = String(raw || "").match(/"narration"\s*:\s*"((?:[^"\\]|\\.)*)/);
+export function salvageNarration(raw, key = "narration") {   // `key`: the ask channel's words are under "text"
+  const m = String(raw || "").match(new RegExp(`"${key}"\\s*:\\s*"((?:[^"\\\\]|\\\\.)*)`));
   if (!m || !m[1]) return null;
   try { return JSON.parse('"' + m[1].replace(/\\$/, "") + '"'); }
   catch { return m[1].replace(/\\n/g, "\n").replace(/\\"/g, '"'); }
@@ -928,21 +929,23 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
   try {
     raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
     const turn = parseLooseJSON(raw);
-    if (!turn.narration || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
+    if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
     return { ok: true, turn };
   } catch (err) {
     console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);
     // SNG-009 Fix 1 — never silently drop ops:
     // (a) ONE automatic retry with a terse valid-JSON nudge
+    let retryRaw = "";
     try {
       // ⛔ AN EMPTY REPLY CANNOT BE QUOTED BACK. When the allowance went to thinking there is no text at all, and an
       // empty assistant turn is a 400 — so the retry that was meant to save the beat failed before it was sent. An
       // empty or cut-off first reply is asked for AGAIN, fresh, with more room; only a malformed one is shown its own words.
       const cutOff = meta?.stop_reason === "max_tokens";
-      const retryOpts = cutOff ? { ...gmOpts, maxTokens: Math.min((meta.max_tokens || 8000) * 2, 16000) } : gmOpts;
-      // ⛑ At the ceiling already, a second ask is the same ask: go straight to salvage and the prose fallback.
-      if (cutOff && retryOpts.maxTokens <= (meta.max_tokens || 0)) throw new Error("NO_MORE_ROOM");
-      const retryRaw = await callClaude(!String(raw).trim() || cutOff ? [
+      const room = roomToAskAgain(meta);
+      // ⛑ No more room to give, so a second ask is the same ask: go straight to salvage and the prose fallback.
+      if (cutOff && !room) throw new Error("NO_MORE_ROOM");
+      const retryOpts = cutOff ? { ...gmOpts, maxTokens: room } : gmOpts;
+      retryRaw = await callClaude(!String(raw).trim() || cutOff ? [
         { role: "user", content: userContent + "\n\n(Reply with the single JSON object only, complete — begin with { and end with }.)" }
       ] : [
         { role: "user", content: userContent },
@@ -950,17 +953,21 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
         { role: "user", content: "Your reply was invalid or truncated JSON. Emit the SAME turn again as a single complete valid JSON object only — no fences, no prose outside it." }
       ], retryOpts);
       const retryTurn = parseLooseJSON(retryRaw);
-      if (retryTurn.narration && Array.isArray(retryTurn.choices)) {
+      if (String(retryTurn.narration || "").trim() && Array.isArray(retryTurn.choices)) {
         return { ok: true, turn: retryTurn, retried: true };
       }
     } catch (err2) {
       console.warn("[gmTurn] retry also failed:", err2.message);
     }
-    // (b) salvage narration AND recognizable ops from the broken reply
-    const salvagedText = salvageNarration(raw);
-    const salvagedOps = salvageOps(raw);
+    // (b) salvage narration AND recognizable ops from whichever broken reply got further. ⛔ BOTH FROM THE SAME ONE: two asks
+    // are two tellings, and one's ops under the other's words would record something the player never read. Ops come after
+    // the narration in the format, so the reply with more of them is the one that finished its telling (CCODE-742: only the
+    // first was ever read, and a long second one was thrown away).
+    const [{ text: salvagedText, ops: salvagedOps }] = [raw, retryRaw]
+      .map(r => ({ text: salvageNarration(r) || "", ops: salvageOps(r) }))
+      .sort((a, b) => (b.text.length > 80) - (a.text.length > 80) || Object.keys(b.ops).length - Object.keys(a.ops).length || b.text.length - a.text.length);
     const gotOps = Object.keys(salvagedOps).length > 0;
-    if (salvagedText && salvagedText.length > 80) {
+    if (salvagedText.length > 80) {
       const turn = { ...fallbackTurn(salvagedText), ...salvagedOps };
       turn._opNote = gotOps
         ? `Recovered ${Object.keys(salvagedOps).join(", ")} from the broken reply; anything else was lost.`
@@ -969,6 +976,8 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
     }
     try {
       const prose = await callClaude([{ role: "user", content }], { task: "gm-narrate", system: PROSE_SYSTEM });
+      // ⛔ NOTHING IS NOT A TELLING. An empty last resort went to the player as a good beat with no words in it (CCODE-742).
+      if (!String(prose || "").trim()) return { ok: false, error: "the reply came back empty." };
       const turn = fallbackTurn(prose);
       turn._opNote = "This beat's state updates were lost — the GM will restate them next turn.";
       return { ok: true, degraded: true, opsLost: true, turn };
@@ -1156,15 +1165,42 @@ REPLY FORMAT. Plain prose by default. If — and only if — you are emitting op
 {"text": "what you say to the player, including WHAT YOU CHANGED, in plain words", "ops": { "holdingOps": [...], ... }}
 Any op key not on the list above is ignored, so do not reach for one.`;
   const content = buildTurnContext({ ...ctx, resolution: null, playerInput: null }) + `\n\n## PLAYER ASKS (out of character)\n${question}`;
+  // ⛔ A BROKEN REPLY IS ASKED FOR ONCE MORE, AND NEVER SHOWN RAW (CCODE-742). An empty answer was shown as a blank one, and
+  // an op block cut off half way was shown to the player as the JSON it was: {"text": "I have put the shield back…", "ops": {…
+  const ask = async (extra = {}) => {
+    let meta = null;
+    const raw = String(await call([{ role: "user", content }], { task: "gm-meta", system: sys, maxTokens: 1024, ...extra, onMeta: m => { meta = m; } }) ?? "");
+    let parsed = null;
+    try { parsed = parseLooseJSON(raw); } catch { parsed = null; }
+    if (!parsed || typeof parsed !== "object") parsed = null;
+    const block = /^\s*(?:```(?:json)?\s*)?\{\s*"|\{\s*"(?:text|ops)"\s*:/i.test(raw);   // meant as the op block, whole or not
+    const cutOff = meta?.stop_reason === "max_tokens";
+    return { raw, parsed, block, cutOff, meta, broken: !raw.trim() || (block ? !parsed : cutOff) };
+  };
   try {
-    const raw = await call([{ role: "user", content }], { task: "gm-meta", system: sys, maxTokens: 1024 });
+    let got = await ask();
+    const room = roomToAskAgain(got.meta);
+    if (got.broken && (!got.cutOff || room)) {
+      console.warn(`[gmAsk] the reply was ${!got.raw.trim() ? "empty" : got.cutOff ? "cut off" : "malformed"} — asking once more`);
+      const again = await ask(room ? { maxTokens: room } : {}).catch(() => null);   // the first reply still stands if this one fails
+      if (again && (!again.broken || again.raw.length > got.raw.length)) got = again;
+    }
+    const { raw, parsed, block } = got;
+    if (!raw.trim()) return { ok: false, error: "the reply came back empty." };
+    const said = typeof parsed?.text === "string" ? parsed.text.trim() : "";
+    if (block && !parsed) {
+      const words = String(salvageNarration(raw, "text") || "").trim();
+      // ⛔ AND IT MUST NOT BE BELIEVED: the words say the change was made, and the half that makes it never arrived.
+      return words ? { ok: true, text: words + "\n\n— This answer arrived broken, so if it says something was changed, it wasn't. Ask again." }
+        : { ok: false, error: "the reply arrived broken, and nothing was changed." };
+    }
+    if (!block && got.cutOff) return { ok: true, text: raw.trim() + "\n\n— The answer was cut short." };
+    if (block && !said && !parsed.ops) return { ok: false, error: "the reply arrived broken, and nothing was changed." };
     // ⚠️ PROSE IS STILL THE DEFAULT AND THE SAFE READ. A reply that is not JSON, or is JSON without `ops`, is
     // an answer — exactly as this channel has always behaved. Only a well-formed op block changes anything.
     // ⛔ AND NO_JSON_FOUND IS NOT AN ERROR HERE — it is the prose answer this channel promised. The parse used
     // to sit in the outer try, so every plain answer became "The GM stumbled" (Erik's phone, 2026-09-06).
-    let parsed = null;
-    try { parsed = parseLooseJSON(raw); } catch { parsed = null; }
-    if (!parsed || typeof parsed !== "object" || !parsed.ops) return { ok: true, text: String(parsed?.text || raw) };
+    if (!parsed?.ops) return { ok: true, text: said || raw };
     const ops = {};
     for (const k of ASK_OPS) {
       const v = parsed.ops[k];
@@ -1178,7 +1214,7 @@ Any op key not on the list above is ignored, so do not reach for one.`;
       if (kept) ops.characterDeltas = kept; else delete ops.characterDeltas;
       if (dropped.length) dropNote = `\n\n— *${dropped.join(", ")} cannot be changed from here: what a character earns is earned in play. Everything else was applied.*`;
     }
-    return { ok: true, text: String(parsed.text || raw) + dropNote, ...(Object.keys(ops).length ? { ops } : {}) };
+    return { ok: true, text: (said || "The GM sent a change and no words with it.") + dropNote, ...(Object.keys(ops).length ? { ops } : {}) };
   } catch (err) {
     return { ok: false, error: err.message };
   }
@@ -1189,8 +1225,8 @@ Any op key not on the list above is ignored, so do not reach for one.`;
  *  every id against the ring and computes antipodes/neighbours itself (Design Law 1 — the model never
  *  owns ring geometry). `ring`/`folk`/`backgrounds`/`companions` are compact catalogs built from
  *  loaded content so the model can only choose real ids. Returns raw JSON (caller sanitizes). */
-export async function suggestBuild({ description, ring, folk, backgrounds, companions }) {
-  const sys = `You are a character-creation guide for SINGULARITY, a world whose magic is a RING of 24 peoples — "the great circle." Each people is a craft-tradition at a pole; directly across the ring sits its ANTITHESIS, which is CLOSED forever to anyone who takes that pole (only rare cross-pole braids cross it). A character has three domains: PRIMARY (who they are — all they can master), SECONDARY (reaches tier III), TERTIARY (reaches tier II, and MUST be a ring-neighbour of the secondary).
+export async function suggestBuild({ description, ring, folk, backgrounds, companions, correction = null }) {
+  const sys = `You are a character-creation guide for SINGULARITY, a world whose magic is a RING of 24 peoples — "the great circle." Each people is a craft-tradition at a pole; directly across the ring sits its ANTITHESIS, which is CLOSED forever to anyone who takes that pole (only rare cross-pole braids cross it). A character has three domains: PRIMARY (who they are — all they can master), SECONDARY (reaches tier III), TERTIARY (reaches tier II).
 A player has described who they want to be. Map their words onto the ring. For EACH domain give the PEOPLE and WHY — and NAME THE COST: what taking it CLOSES, honestly, and why that cost fits (or doesn't fit) them. ⛔ A suggestion without its cost is a sales pitch, not advice. Suggest, never impose.
 Be honest about what does NOT need a domain: some things are FOLK crafts (open to all, free — e.g. a hunter, a healer of the ordinary kind) and some are not domains at all (a temperament like "romantic" is HOW you play, not a pole). Do not sell a slot the player does not need.
 ORIGIN is which people they were BORN to — it MAY differ from the primary (a valleyfolk can learn death-craft). Pick the origin that best fits their words; default to a valley origin if they read as ordinary-born.
@@ -1204,9 +1240,27 @@ Reply with ONLY JSON:
  "companion":{"id":"id","why":"one sentence"} or null,
  "folk":[{"name":"folk craft name","why":"free — a folk craft, open to all"}],
  "notDomains":[{"label":"the trait they named","why":"why it needs no domain"}]}
-Use ONLY ids from the lists below. The tertiary MUST be a ring-neighbour of your secondary (the ring lists each people's neighbours). Never suggest a people that is the antipode of one you already chose.`;
-  const content = `THE RING — id · people · pole (axis) · craft · antipode · neighbours:\n${ring}\n\nFOLK CRAFTS (free, open to all — never a domain):\n${folk}\n\nBACKGROUNDS — id · name:\n${backgrounds}\n\nSTARTING COMPANIONS — id · name · role:\n${companions}\n\nPLAYER'S DESCRIPTION:\n"${description}"`;
+Use ONLY ids from the lists below. The SECONDARY must be a ring-neighbour of your PRIMARY (the ring lists each people's neighbours). The tertiary is free: it may be any people on the ring except the antipode of your primary or secondary. If the person's words point at a people that is not a neighbour of the primary, choose the neighbour that carries the most of what they described, and say in its "why" what was set aside. Never suggest a people that is the antipode of one you already chose.`;
+  const content = `THE RING — id · people · pole (axis) · craft · antipode · neighbours:\n${ring}\n\nFOLK CRAFTS (free, open to all — never a domain):\n${folk}\n\nBACKGROUNDS — id · name:\n${backgrounds}\n\nSTARTING COMPANIONS — id · name · role:\n${companions}\n\nPLAYER'S DESCRIPTION:\n"${description}"`
+    + (correction ? `\n\nYOUR LAST READING PUT THE SECONDARY WHERE IT CANNOT GO: you chose "${correction.picked}" beside the primary "${correction.primary}", and they are not neighbours. The only peoples that can stand second to ${correction.primary} are: ${correction.legal.join(", ")}. Give the whole reading again in the same JSON. Keep ${correction.primary} as the primary, choose the secondary from that list, and write its "why" and "cost" about the people you choose now.` : "");
   return callClaudeJSON([{ role: "user", content }], { task: "describe-build", system: sys, maxTokens: 1500 });
+}
+
+/** CCODE-742 (Aevi's ruling, 2026-12-12: "the reasons on the card must be about the people on the card") — A READING THAT
+ *  STANDS ON THE RING. When the second people is not a neighbour of the first, the model is asked ONCE more with the legal
+ *  list; if that misses too, or fails, the first reading stands and the engine moves the pick (`settleSuggestedDomains`
+ *  says it was moved, so the card can). `ask` is injectable: a gate feeds THIS function two readings. */
+export async function readDescription(args, index, { ask = suggestBuild } = {}) {
+  const first = await ask(args);
+  const at = settleSuggestedDomains(first, index);
+  if (!at.missed) return first;
+  console.warn(`[describe] ${at.missed} cannot stand second to ${at.primary} — asking once more with the legal list`);
+  try {
+    const again = await ask({ ...args, correction: { primary: at.primary, picked: at.missed, legal: kinSecondaryOptions(at.primary, index) } });
+    const now = settleSuggestedDomains(again, index);
+    if (now.primary && now.secondary && !now.missed) return again;
+  } catch (err) { console.warn("[describe] the second reading failed, so the first stands:", err?.message); }
+  return first;
 }
 
 /** SNG-218 §2 — the LLM "next crafts" suggestion (Aevi-authored prompt; CCode-augmented inputs). Mirrors

@@ -76,7 +76,9 @@ async function claude(request, env, email) {
       if (r.status !== 503) {
         const t = await r.text();
         if (r.ok) { try { const u = JSON.parse(t).usage || {}; console.log(`[family-key] ${email} ${r.headers.get("x-model") || body.model} in=${u.input_tokens} out=${u.output_tokens} cacheRead=${u.cache_read_input_tokens || 0}`); } catch { /* log only */ } }
-        return new Response(t, { status: r.status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+        // The allowance the reply was really written under, so the game's "is there more room?" uses the true number (CCODE-742).
+        const room = r.headers.get("x-max-tokens") || "";
+        return new Response(t, { status: r.status, headers: { "content-type": "application/json", "cache-control": "no-store", ...(/^\d+$/.test(room) ? { "x-max-tokens": room } : {}) } });
       }
     } catch (e) { console.log(`[family-key] claude-ask unreachable, going direct: ${e?.message}`); }
   }

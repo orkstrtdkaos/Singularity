@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 1,
-  "xp": 2,
+  "xp": 7,
   "attributes": {
     "physical": 2,
     "mental": 4,
@@ -60,7 +60,7 @@
   "maxHealth": 25,
   "health": 25,
   "maxEnergy": 100,
-  "energy": 95,
+  "energy": 89,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -114,17 +114,24 @@
         "player": "Ask Quill for a soft pencil and lift the pressed impression off the facing page",
         "summary": "Vell tried to lift the pressed impression from the facing leaf with Quill's soft pencil, but the graphite was too soft and heavy-handed and smeared the page, leaving the impression harder to read.",
         "narration": "Quill digs through three pockets before she comes up with a stub of soft graphite wrapped in a twist of paper, and she hands it over with a quick, apologetic 'oh, careful, it's brittle.' You tilt the notebook toward the grey window, lay the pencil nearly flat, and drag it lightly across the facing leaf the way you've lifted a smudged ledger stamp a hundred times.\n\nThe graphite catches on the dents, and then it catches everything. The pencil is too soft and your hand is too heavy, and the whole leaf greys over in one pass. The faint ridges you could see a moment ago sink into a flat smear. You turn the page against the light and find nothing. No letters, no strokes, only a dull grey sheet that will not give the impression back. Whatever the cut page held is still pressed into that paper, but you have made it harder to read.\n\nQuill winces as if the leaf were her own. 'No, that's — that was the right idea, it's only that graphite that soft wants a lighter wrist, or a sideways light, and I should have said.' She wraps the pencil stub back into its paper and says nothing more. Rain keeps drumming on the sill, and the strip of paper still standing in the binding is the only part of the page you can still be sure of."
+      },
+      {
+        "player": "Read the standing strip of paper in the binding and the cut's edge for whatever the page left behind",
+        "summary": "Vell read the standing strip and the cut's edge and found the page was cut upward, against her own habit, so someone copied her hand but not her way of starting.",
+        "narration": "You tilt the notebook toward the window and leave the graphite alone. The strip standing in the binding is no wider than a barley stalk, and you read it the way you read a ledger spine, from the stitching outward. Along its edge, a hair's width from the cut, sit the stumps of three ruled lines, each one a little short of where the line would end. At the foot of the strip, in your blue ink, is the tail of a single stroke. It is the descender of a letter, and the way it hooks left tells you it was a 'y', and that it was written fast.\n\nThe cut itself tells you more. You run the notebook's edge against the light and look for the place where the blade started. In your own cutting there is always a faint dent at the head of the stroke, where you set the point down before pulling. Here the dent is at the foot. This cut was pulled upward, from the bottom of the page to the top, and you have never cut that way in your life. Whoever it was copied your flat blade and your single pull, but did not know which way you start.\n\nYou say it aloud, flatly, because that is how you say true things: the hand is close and the direction is wrong. Quill goes still on her stool, the pencil stub halfway back into its paper. 'Oh,' she says, very quietly. 'Oh, that's — then it wasn't you.' She doesn't smile. She looks like someone who has just been handed a larger problem than the one she came in with."
       }
     ],
     "lastTurn": {
-      "narration": "Quill digs through three pockets before she comes up with a stub of soft graphite wrapped in a twist of paper, and she hands it over with a quick, apologetic 'oh, careful, it's brittle.' You tilt the notebook toward the grey window, lay the pencil nearly flat, and drag it lightly across the facing leaf the way you've lifted a smudged ledger stamp a hundred times.\n\nThe graphite catches on the dents, and then it catches everything. The pencil is too soft and your hand is too heavy, and the whole leaf greys over in one pass. The faint ridges you could see a moment ago sink into a flat smear. You turn the page against the light and find nothing. No letters, no strokes, only a dull grey sheet that will not give the impression back. Whatever the cut page held is still pressed into that paper, but you have made it harder to read.\n\nQuill winces as if the leaf were her own. 'No, that's — that was the right idea, it's only that graphite that soft wants a lighter wrist, or a sideways light, and I should have said.' She wraps the pencil stub back into its paper and says nothing more. Rain keeps drumming on the sill, and the strip of paper still standing in the binding is the only part of the page you can still be sure of.",
-      "sceneSummary": "Vell tried to lift the pressed impression from the facing leaf with Quill's soft pencil, but the graphite was too soft and heavy-handed and smeared the page, leaving the impression harder to read.",
+      "narration": "You tilt the notebook toward the window and leave the graphite alone. The strip standing in the binding is no wider than a barley stalk, and you read it the way you read a ledger spine, from the stitching outward. Along its edge, a hair's width from the cut, sit the stumps of three ruled lines, each one a little short of where the line would end. At the foot of the strip, in your blue ink, is the tail of a single stroke. It is the descender of a letter, and the way it hooks left tells you it was a 'y', and that it was written fast.\n\nThe cut itself tells you more. You run the notebook's edge against the light and look for the place where the blade started. In your own cutting there is always a faint dent at the head of the stroke, where you set the point down before pulling. Here the dent is at the foot. This cut was pulled upward, from the bottom of the page to the top, and you have never cut that way in your life. Whoever it was copied your flat blade and your single pull, but did not know which way you start.\n\nYou say it aloud, flatly, because that is how you say true things: the hand is close and the direction is wrong. Quill goes still on her stool, the pencil stub halfway back into its paper. 'Oh,' she says, very quietly. 'Oh, that's — then it wasn't you.' She doesn't smile. She looks like someone who has just been handed a larger problem than the one she came in with.",
+      "sceneSummary": "Vell read the standing strip and the cut's edge and found the page was cut upward, against her own habit, so someone copied her hand but not her way of starting.",
       "choices": [
         {
-          "label": "Read the standing strip of paper in the binding and the cut's edge for whatever the page left behind",
+          "label": "Examine the three short ruled-line stumps and the tail of the 'y' on the strip, to work out what the missing line began with",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "concrete_abstract": -0.3
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
@@ -132,13 +139,30 @@
             "careful"
           ],
           "abilityId": "the_plain_seeing",
+          "energyCost": 4,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Check the latch on the door and the shutters for signs they were worked from inside or out",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Ask Quill what a scholar of the Heights would do to recover a ruined impression",
+          "label": "Ask Quill what she saw in the room when she arrived, and whether she touched the notebook",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
@@ -146,7 +170,7 @@
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "study"
+            "careful"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -155,33 +179,17 @@
           "emergenceId": null
         },
         {
-          "label": "Go through the blue notebooks on the shelves for any entry that mentions what you meant to write",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "plan"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Step down into the lane and ask the neighbors whether anyone saw or heard anything in the night",
+          "label": "Go down to the lane and ask who in the building keeps a blade and a steady hand",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {},
+          "axes": {
+            "emotional_logical": 0.2
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "persuade",
-            "travel"
+            "travel",
+            "scout"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -191,52 +199,56 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "energy": -2
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain."
+          "note": "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'."
         }
       ],
       "scene": {
-        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf now smeared grey.",
+        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf smeared grey with graphite.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "perched on the spare stool by the door, wrapping the pencil stub back in its paper, apologetic and watching the page"
+            "state": "perched on the spare stool by the door, pencil stub half-wrapped, gone quiet at the news that the cut was not Vell's own"
           }
         ],
         "objects": [
           "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
-          "the thin strip of paper standing in the binding",
+          "the thin strip of paper standing in the binding, carrying three short ruled lines and the tail of a 'y'",
           "shelves of blue-inked daily notebooks",
           "Traveler's Pack",
           "Waterskin",
           "the cistern pump and the notice about the water, down in the lane"
         ],
         "threads": [
-          "What was written on the missing page, and who cut it",
-          "Whether the cut was Vell's own hand or a copy of it",
-          "Whether the smeared impression can still be read some other way"
+          "Who cut the page, and why they copied her hand but pulled the blade upward",
+          "What the cut page's last line said, ending in a 'y'",
+          "How someone got into a room latched from the inside",
+          "Whether Quill's quiet means she suspects something"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "quill",
-          "note": "Lent Vell a soft pencil to lift the impression; it smeared the page, and she took the blame for not warning about the graphite.",
-          "relationshipDelta": 0
+          "note": "Realized with Vell that the cut was pulled against Vell's habit, so it was not Vell's own doing; went quiet and serious.",
+          "learned": [
+            "Quill follows Vell's reading of the cut and drew the conclusion that the page was taken by someone else"
+          ],
+          "relationshipDelta": 1
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short, careful attempt at the page"
-      },
-      "placeUpdates": [
+      "factUpdates": [
         {
-          "note": "The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page."
+          "op": "add",
+          "text": "The page in Vell's notebook was cut upward from foot to head, against Vell's own habit of starting at the head, so it was cut by someone imitating her hand, not by Vell. The standing strip still holds the stumps of three ruled lines and the tail of a 'y'.",
+          "subjectId": "the-missing-page"
         }
       ],
       "codexUpdates": [
@@ -244,37 +256,50 @@
           "topic": "the-missing-page",
           "label": "The Missing Page",
           "kind": "lore",
-          "fact": "Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read.",
+          "fact": "The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'.",
           "links": [
             "the-unblinking-stone"
           ]
         }
       ],
+      "placeUpdates": [
+        {
+          "note": "Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself.",
+          "flag": {
+            "page_cut_upward": "true"
+          }
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short, careful examination of the strip and the cut"
+      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf now smeared grey.",
+      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf smeared grey with graphite.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "perched on the spare stool by the door, wrapping the pencil stub back in its paper, apologetic and watching the page"
+          "state": "perched on the spare stool by the door, pencil stub half-wrapped, gone quiet at the news that the cut was not Vell's own"
         }
       ],
       "objects": [
         "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
-        "the thin strip of paper standing in the binding",
+        "the thin strip of paper standing in the binding, carrying three short ruled line",
         "shelves of blue-inked daily notebooks",
         "Traveler's Pack",
         "Waterskin",
         "the cistern pump and the notice about the water, down in the lane"
       ],
       "threads": [
-        "What was written on the missing page, and who cut it",
-        "Whether the cut was Vell's own hand or a copy of it",
-        "Whether the smeared impression can still be read some other way"
+        "Who cut the page, and why they copied her hand but pulled the blade upward",
+        "What the cut page's last line said, ending in a 'y'",
+        "How someone got into a room latched from the inside",
+        "Whether Quill's quiet means she suspects something"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -304,7 +329,8 @@
       "progress": [
         "Found the cut leaf this morning; the door was latched from the inside.",
         "Found the cut at the gutter and a faint pressed impression on the facing leaf.",
-        "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain."
+        "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain.",
+        "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -317,9 +343,12 @@
       "notes": [
         "[d1] Vell's copyist's room, with its shelves of blue notebooks, is where she woke to the missing page.",
         "[d1] Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out.",
-        "[d1] The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page."
+        "[d1] The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page.",
+        "[d1] Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself."
       ],
-      "flags": {},
+      "flags": {
+        "page_cut_upward": "true"
+      },
       "subPlaces": {
         "vell-s-copyist-s-room": {
           "name": "Vell's copyist's room",
@@ -334,7 +363,10 @@
         "slug": "vell-s-copyist-s-room",
         "name": "Vell's copyist's room",
         "day": 1
-      }
+      },
+      "vectorsKnown": [
+        "falsehood_truth"
+      ]
     }
   },
   "worldState": {
@@ -588,7 +620,7 @@
       }
     },
     "newsSpread": {},
-    "lastSharedReadAt": "2026-12-12T15:22:02.514Z",
+    "lastSharedReadAt": "2026-12-12T15:29:20.938Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1436,10 +1468,10 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 3,
+    "turnsSinceOffer": 4,
     "worldMovedOnSeen": {
       "water_crisis": {
-        "beats": 2
+        "beats": 3
       }
     }
   },
@@ -2159,7 +2191,8 @@
         "facts": [
           "[d1] Vell kept her notebook the way she kept everything, in a small square hand that filled every margin and never wasted a line. Someone has taken a single page fro",
           "[d1] A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it.",
-          "[d1] Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read."
+          "[d1] Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read.",
+          "[d1] The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'."
         ],
         "links": [
           "the-unblinking-stone"
@@ -2204,7 +2237,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2214,7 +2247,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -2226,7 +2259,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -2246,7 +2279,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -2269,9 +2302,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2318,7 +2351,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -2330,7 +2363,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -2342,9 +2375,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
@@ -2357,7 +2390,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -2369,7 +2402,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2389,7 +2422,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -2401,7 +2434,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -2413,7 +2446,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -2433,7 +2466,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -2549,7 +2582,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -2598,9 +2631,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -2609,7 +2642,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -2617,7 +2650,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2640,7 +2673,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -2648,7 +2681,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -2665,7 +2698,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -2677,7 +2710,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -2689,21 +2722,22 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 13.674999999999999,
-    "patient": 13.65,
-    "craft": 1,
-    "generous": 1
+    "cerebral": 14.333124999999999,
+    "patient": 13.30875,
+    "craft": 0.975,
+    "generous": 0.975,
+    "cautious": 1
   },
   "aptitudes": [
     "scholar",
     "long_game"
   ],
-  "actionCount": 1,
+  "actionCount": 2,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2758,14 +2792,6 @@
     {
       "kind": "portrait",
       "prompt": "Vell Saumblau",
-      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/standing%20in%20a%20rain-dark%20cobbled%20lane%20at%20dusk%20outside%20a%20stone%20registry%20house%2C%20a%20dark%20blue%20wool%20coat%20with%20the%20collar%20up%2C%20a%20blue%20notebook%20held%20against%20her%20chest%2C%20looking%20straight%20at%20the%20viewer%20with%20steady%20grey-blue%20eyes%20and%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81402&nologo=true",
-      "caption": "Vell Saumblau — a portrait you asked for",
-      "worldDay": 165,
-      "at": "2026-12-12T15:22:39.733Z"
-    },
-    {
-      "kind": "portrait",
-      "prompt": "Vell Saumblau",
       "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/seated%20at%20her%20copyist's%20desk%20by%20lamplight%2C%20writing%20in%20a%20blue-inked%20notebook%2C%20ink-stained%20fingers%2C%20a%20pencil%20pushed%20through%20her%20loosely%20pinned%20ash-brown%20hair%2C%20shelves%20of%20blue%20notebooks%20behind%20her%2C%20rain%20on%20the%20window%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81275&nologo=true",
       "caption": "Vell Saumblau — a portrait you asked for",
       "worldDay": 165,
@@ -2788,7 +2814,7 @@
       "at": "2026-12-12T13:53:28.070Z"
     }
   ],
-  "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/standing%20in%20a%20rain-dark%20cobbled%20lane%20at%20dusk%20outside%20a%20stone%20registry%20house%2C%20a%20dark%20blue%20wool%20coat%20with%20the%20collar%20up%2C%20a%20blue%20notebook%20held%20against%20her%20chest%2C%20looking%20straight%20at%20the%20viewer%20with%20steady%20grey-blue%20eyes%20and%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81402&nologo=true",
+  "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/seated%20at%20her%20copyist's%20desk%20by%20lamplight%2C%20writing%20in%20a%20blue-inked%20notebook%2C%20ink-stained%20fingers%2C%20a%20pencil%20pushed%20through%20her%20loosely%20pinned%20ash-brown%20hair%2C%20shelves%20of%20blue%20notebooks%20behind%20her%2C%20rain%20on%20the%20window%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81275&nologo=true",
   "personalArc": {
     "id": "the-cut-page",
     "name": "The Cut Page",
@@ -2925,14 +2951,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797088959733,
-  "rev": 24,
+  "updatedAt": 1797089391947,
+  "rev": 29,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 3
+    "the_stark_reach": 4
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3070,10 +3096,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T14:54:02.709Z",
+      "lastAt": "2026-12-12T15:29:51.941Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 3
+      "beats": 4
     }
   ],
   "filmsUnlocked": {
@@ -3086,38 +3112,52 @@
       "text": "A page was cut cleanly from Vell's notebook between yesterday's last entry and today's blank leaf; the cut matches Vell's own way of cutting, and the door was latched from the inside.",
       "day": 1,
       "subjectId": null
+    },
+    {
+      "id": "the-missing-page",
+      "text": "The page in Vell's notebook was cut upward from foot to head, against Vell's own habit of starting at the head, so it was cut by someone imitating her hand, not by Vell. The standing strip still holds the stumps of three ruled lines and the tail of a 'y'.",
+      "day": 1,
+      "subjectId": "the-missing-page"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 1,
-    "choices": 1,
-    "questUpdates": 1,
-    "scene": 1,
-    "factUpdates": 1,
-    "codexUpdates": 1,
-    "placeUpdates": 1,
-    "sceneEnded": 1,
-    "generateRequest": 1
+    "sceneSummary": 2,
+    "choices": 2,
+    "questUpdates": 2,
+    "scene": 2,
+    "factUpdates": 2,
+    "codexUpdates": 2,
+    "placeUpdates": 2,
+    "sceneEnded": 2,
+    "generateRequest": 1,
+    "characterDeltas": 1,
+    "npcUpdates": 1,
+    "timeOps": 1
   },
-  "_opTurns": 1,
+  "_opTurns": 2,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 0.25
+    "quill": 0.5
   },
   "bondLogFrom": 0,
   "practice": {
     "schemaVersion": 1,
-    "uses": {},
+    "uses": {
+      "the_plain_seeing": 1
+    },
     "coActivations": {
       "true_ground+verity": 0
     },
-    "aspirations": []
+    "aspirations": [],
+    "lastUsed": {
+      "the_plain_seeing": 165
+    }
   },
   "teachers": {},
   "forkChoices": {},
@@ -3130,12 +3170,21 @@
       "day": 1,
       "worldDay": 165,
       "actionCount": 0
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 1,
+      "worldDay": 165,
+      "actionCount": 1
     }
   ],
   "skillUses": {
     "craft": 1,
-    "study": 1,
-    "help": 1
+    "study": 2,
+    "help": 1,
+    "careful": 1
   },
   "purse": {
     "crystal": 0,
@@ -3166,5 +3215,6 @@
   },
   "sceneImages": {
     "solo:cap:vell saumblau": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%20cheekbones%20and%20a%20gentle%2C%20wry%20mouth.%20Clear%20grey-blue%20eyes%20with%20a%20steady%2C%20attentive%20gaze.%20Ash-brown%20hair%20pinned%20up%20loosely%20with%20a%20pe%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=11049&nologo=true"
-  }
+  },
+  "portraitPinned": true
 }

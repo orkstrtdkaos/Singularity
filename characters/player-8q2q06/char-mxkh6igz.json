@@ -70,7 +70,7 @@
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 129,
-  "energy": 54,
+  "energy": 45,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -3524,7 +3524,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 30
+    "the_stark_reach": 31
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3843,12 +3843,12 @@
     "schemaVersion": 1,
     "uses": {
       "the_plain_seeing": 4,
-      "verity": 7,
+      "verity": 8,
       "established_fact": 1,
       "weight_of_truth": 5,
       "true_ground": 1,
       "held_truth": 3,
-      "scholars_margin": 1,
+      "scholars_margin": 2,
       "unbearable_word": 1
     },
     "coActivations": {
@@ -3857,7 +3857,8 @@
       "true_ground+weight_of_truth": 1,
       "held_truth+the_plain_seeing": 1,
       "scholars_margin+weight_of_truth": 1,
-      "verity+weight_of_truth": 1
+      "verity+weight_of_truth": 1,
+      "scholars_margin+verity": 1
     },
     "aspirations": [],
     "lastUsed": {

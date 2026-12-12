@@ -84,6 +84,10 @@ Turns 5 and 6 (10:12 to 10:16):
   same smear as a deliberate palm-drag by the cutter. The GM has lost who made it. Fix: carry "who did what to which
   object" in the scene's established facts.
 - **F26, wider.** The three suspects also appear under **Company → Allies**, with a ＋ to recruit them.
+| 12 | Typed: Held Truth on "I made a rubbing yesterday", then Plain Seeing on palm and smear | Held Truth + Plain Seeing | 41 vs 51, success | 45 → 39 | 85 → 98 | **The GM took the correction and reconciled it:** her own fan-shaped rubbing lies on top; under it, one older straight drag across the whole leaf, too long for her palm. Now there are two smears, and only one is hers. | ~30 s |
+
+- **F28, follow-up.** When the player states the fact the GM lost, the GM folds it in well. So the repair works, but
+  only if the player remembers; the fix in F28 still stands.
 
 ---
 

@@ -48,6 +48,8 @@ export function travelerCard(character, { playerKey = null, now = Date.now(), wh
     level: Number(character.level) || 1,
   };
   if (character.origin) card.origin = String(character.origin);
+  // CCODE-763 (Aevi's F82): and their trade, so that another player's GM can tell them from somebody it makes up.
+  if (character.background) card.background = String(character.background);
   // ⛔ PRONOUNS ONLY WHEN SOMEONE SAID THEM. A player's character carries no pronoun field today, and the
   // SNG-594 rule stands: a person's pronouns are not the engine's to derive.
   if (character.pronouns) card.pronouns = String(character.pronouns);
@@ -107,6 +109,8 @@ export function meetKey(where) {
  *  closed the game three days ago is not in Millbrook in any sense a meeting can use. */
 export const PRESENCE_FRESH_MS = 3 * 24 * 60 * 60 * 1000;
 /** A card is re-published this often while its player keeps playing in one place, so "last seen" stays true. */
+/** How far "nearby" reaches when nobody is in this town: the play screen's line and the GM's. */
+export const NEARBY_WALK_DAYS = 3;
 export const PRESENCE_REFRESH_MS = 6 * 60 * 60 * 1000;
 
 /** The OTHER travelers in the same community as `where`, seen recently — most recent first. */
@@ -128,6 +132,31 @@ export function travelersHere(index, { selfId = null, self = null, where = null,
     .sort((a, b) => (+new Date(b.updatedAt) || 0) - (+new Date(a.updatedAt) || 0));
 }
 
+/** ⛔ AEVI 2026-12-12 (P34, Erik: "There already is a meet up feature. You can see who's in the area… modify it so it's more user
+ *  friendly"). `travelersHere` answers "who is in THIS town"; a player who wants to meet a friend's character needs "where are they,
+ *  and how far". This lists the OTHER players' fresh characters with their place and the walk from here, nearest first.
+ *
+ *  ⚑ MEASURED 12-12: Vell's own player had a second, older card ("char-mxkh5ytu", the same name and player), so the play screen told
+ *  Vell that Vell was in town (F76). A character is not another traveler to herself — so a card with this player's key AND this
+ *  character's name is skipped too, not only this id.
+ *  ⚠️ PURE. `walkingDays` is a straight walk over `worldPos`, not a route: the journey planner (which knows roads and gates the
+ *  character has heard of) gives the real figure when the player asks for the way. A place with no position gives `days: null`. */
+export function travelersNear(index, { selfId = null, selfPlayerKey = null, selfName = null, fromLocationId = null, locations = {},
+  now = Date.now(), withinMs = PRESENCE_FRESH_MS, maxDays = Infinity } = {}) {
+  const t = Number(now) || Date.now();
+  const from = locations?.[fromLocationId] || null;
+  return Object.values(index?.travelers || {})
+    .filter(c => c?.id && c.where?.locationId && !isSelfCard(c, { playerKey: selfPlayerKey, name: selfName }, selfId)
+      && (t - (+new Date(c.updatedAt) || 0)) <= withinMs)
+    .map(c => {
+      const to = locations?.[c.where.locationId] || null;
+      const days = (from && to) ? walkingDays(from, to) : null;
+      return { ...c, days: Number.isFinite(days) ? days : null };
+    })
+    .filter(c => c.days == null ? maxDays === Infinity : c.days <= maxDays)
+    .sort((a, b) => (a.days ?? Infinity) - (b.days ?? Infinity));
+}
+
 /** "2 hours ago", in the words a person would use. */
 export function agoWords(ms) {
   const m = Math.max(0, Math.round((Number(ms) || 0) / 60000));
@@ -147,20 +176,26 @@ export function travelerHereLine(c, { now = Date.now(), days = true } = {}) {   
 }
 
 /** ⛔ CCODE-359 — ANOTHER TRAVELER IS HERE. Null when nobody is. */
-export function travelersHereForGM(index, { character = null, where = null, now = Date.now(), origins = [] } = {}) {
+export function travelersHereForGM(index, { character = null, where = null, now = Date.now(), origins = [], locations = null } = {}) {
   const here = travelersHere(index, { selfId: character?.id || null, self: character, where, now });
-  if (!here.length) return null;
-  return here.slice(0, 3).map(c => {
-    const origin = (origins || []).find(o => o?.id === c.origin)?.name;
-    return `- ${travelerHereLine(c, { now })}. Another traveler — a player's character, level ${c.level}${origin ? `, of ${origin}` : ""}.`;
-  }).join("\n");
+  const who = (c) => {
+    const origin = (origins || []).find(o => o?.id === c.origin)?.name, trade = String(c.background || "").replace(/[-_]+/g, " ");
+    return `Another traveler — a player's character, level ${c.level}${trade ? `, ${/^[aeiou]/i.test(trade) ? "an" : "a"} ${trade}` : ""}${origin ? `, of ${origin}` : ""}.`;
+  };
+  // ⛔ CCODE-763 (Aevi's F82) — AND WHO IS A SHORT WALK AWAY. Vell went looking for "a lawspeaker asking for a Verist to read his seal", a true account of Halvard on
+  // the same terrace; her GM knew of no such character and made one up, so two players each met a stranger in place of the other.
+  const near = locations && character?.currentLocationId ? travelersNear(index, { selfId: character.id, selfPlayerKey: character.playerKey, selfName: character.name,
+    fromLocationId: character.currentLocationId, locations, now, maxDays: NEARBY_WALK_DAYS }).filter(c => c.days != null && !here.some(h => h.id === c.id)) : [];
+  if (!here.length && !near.length) return null;
+  return [...here.slice(0, 3).map(c => `- ${travelerHereLine(c, { now })}. ${who(c)}`),
+    ...near.slice(0, 2).map(c => `- NOT HERE, BUT NEAR: ${c.name} was last seen at ${c.where.placeName || c.where.settlementName || "a place nearby"}, ${c.days < 0.5 ? "a short walk" : `about ${Math.round(c.days * 10) / 10} days' walk`} away. ${who(c)}`)].join("\n");
 }
 
 /** ⚠️ A TICK THAT CHANGES NOTHING WRITES NOTHING. `updatedAt` is when the card was stamped, not a change. */
 export function cardChanged(prev, next, { now = Date.now(), refreshMs = PRESENCE_REFRESH_MS } = {}) {
   if (!next) return false;
   if (!prev) return true;
-  if (["name", "playerKey", "level", "origin", "pronouns"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;
+  if (["name", "playerKey", "level", "origin", "background", "pronouns"].some(k => (prev[k] ?? null) !== (next[k] ?? null))) return true;
   // ⛔ CCODE-359: a move is a change; so is a presence that has gone stale while its player is still here, playing.
   if ((prev.where?.locationId ?? null) !== (next.where?.locationId ?? null) || meetKey(prev.where) !== meetKey(next.where)) return true;
   return !!next.where && ((Number(now) || Date.now()) - (+new Date(prev.updatedAt) || 0)) > refreshMs;

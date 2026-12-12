@@ -401,10 +401,11 @@ ${invitationsDetail}`);
   if (bandsJoinedDetail) world.push(`## BANDS THIS CHARACTER CHOSE TO JOIN — led by another traveler. A member, not a subordinate: the leader cannot command this character, and this character does not speak for the leader.
 ${bandsJoinedDetail}`);
   // ⛔ CCODE-359: another player's character is in this same town. People may speak of them; nobody may speak FOR them.
-  if (travelersHereDetail) world.push(`## ANOTHER TRAVELER IS HERE — a player's character is in this same place, seen recently (real time).
+  if (travelersHereDetail) world.push(`## ${/^- (?!NOT HERE)/m.test(travelersHereDetail) ? "ANOTHER TRAVELER IS HERE — a player's character is in this same place" : "ANOTHER TRAVELER IS NEAR — a player's character is a short walk from here"}, seen recently (real time).
 - People here may mention them the way townsfolk mention a newcomer, and if this character goes looking, say honestly where they were last seen.
 - ⛔ NEVER voice them, move them, describe what they are doing right now, or decide anything for them — they belong to someone else's game, and what they do next is that player's.
 - If the two should meet in person, the players can open a shared scene together; do not stage the meeting yourself.
+- ⛔ NO DOUBLES. Never make up a person with this traveler's name, or with their trade AND their errand. If this character is looking for someone like that, people here say it is this traveler, and where they were last seen.
 ${travelersHereDetail}`);
   // ⛔ CCODE-383: another traveler's hold nearby — known here, open to a visit, and never the GM's to take.
   // ⛔ CCODE-387: a journey agreed and not yet walked — the character is still here, readying it

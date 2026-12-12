@@ -756,10 +756,10 @@ export const GM_CONTEXT = [
     build: (env) => bandsJoinedForGM(env.character) },
   // ⛔ CCODE-359 (Erik: "Silas is about to come back to Millbrook to check on everything - it would be great to have Adelheid and he
   // meet") — another player's character is in this same town, seen recently.
-  { key: "travelersHereDetail", builder: "travelers.travelersHereForGM (CCODE-359)", carries: ["another player's character in this same community, seen in the last three days"],
-    reachedBy: "always (empty unless another traveler's card places them in this community recently)", spec: "CCODE-359", views: ["turn", "ask"],
+  { key: "travelersHereDetail", builder: "travelers.travelersHereForGM (CCODE-359)", carries: ["another player's character in this same community, seen in the last three days", "and one within three days' walk (CCODE-763)"],
+    reachedBy: "always (empty unless another traveler's card places them in this community, or a short walk from it, recently)", spec: "CCODE-359", views: ["turn", "ask"],
     build: (env) => travelersHereForGM(env.app?.travelersIndex?.() || null, { character: env.character,
-      where: whereOf(env.character, env.CONTENT?.locations || {}), origins: env.CONTENT?.origins || [] }) },
+      where: whereOf(env.character, env.CONTENT?.locations || {}), origins: env.CONTENT?.origins || [], locations: env.CONTENT?.locations || {} }) },
   // ⛔ CCODE-383 (Erik: "if there is a hold nearby PCs should hear about what it is and who's running it. they can and should interact
   // with it") — another traveler's holding within two walking days: what it is, who runs it, whether it thrives, what it has.
   // ⛔ CCODE-387 (Erik: "agree to go on a journey and it logs it as a task... that gives you time to stock up, collect your people,

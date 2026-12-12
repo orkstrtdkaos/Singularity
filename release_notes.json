@@ -16,6 +16,28 @@
   "next": [],
   "releases": [
     {
+      "version": "2.30.2",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Find the other players",
+          "summary": "The play screen now says when another player's character is a few days' walk away or less, with a way to go to them. The party panel lists where the others are and can plan the way.",
+          "detail": "Walking there asks first, because it ends the scene you are in."
+        },
+        {
+          "kind": "fix",
+          "title": "Harmonic Heights is one place again",
+          "summary": "The game could make a second copy of a place when the storyteller wrote its name differently. Vell had arrived at a copy of Harmonic Heights while Halvard stood in the real one. She is now where her story says she is, and what she did there is kept."
+        },
+        {
+          "kind": "change",
+          "title": "The storyteller knows who is nearby",
+          "summary": "It is told which players' characters are close, and what they do, so it can point you to them and won't invent a stranger with the same trade and the same errand."
+        }
+      ]
+    },
+    {
       "version": "2.30.1",
       "date": "2026-12-12",
       "entries": [

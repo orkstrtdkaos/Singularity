@@ -3445,4 +3445,7 @@ for (const pack of PACKS) {
 }
 
 console.log(failures === 0 ? "\nContent CI: all checks passed." : `\nContent CI: ${failures} FAILURE(S)`);
-process.exit(failures === 0 ? 0 : 1);
+// ⛔ AEVI 2026-12-12: exit only once the last line is FLUSHED. The ledger reads this suite through a pipe, and a bare
+// process.exit() right after console.log dropped the tail on most runs (measured: 4 of 6 cut short, all exit 0), so
+// the ledger saw no closing line and failed main and PRs at random. The empty write's callback runs after every earlier write.
+process.stdout.write("", () => process.exit(failures === 0 ? 0 : 1));

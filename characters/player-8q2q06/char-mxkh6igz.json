@@ -3171,8 +3171,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797093123688,
-  "rev": 57,
+  "updatedAt": 1797093176645,
+  "rev": 58,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3590,5 +3590,31 @@
   },
   "portraitPinned": true,
   "conditions": [],
-  "_intentAsked": null
+  "_intentAsked": null,
+  "_suggestCache": {
+    "level": 2,
+    "picks": [
+      {
+        "abilityId": "scholars_margin",
+        "why": "This character's whole kit is truth-reading and fact-establishment — Scholar's Margin extends that into lore and history questions, the exact territory a cerebral scholar/sage with 25 cerebral score and long-game aptitude actually operates in; it deepens the signature without redundancy.",
+        "fit": "strength"
+      },
+      {
+        "abilityId": "mind_read_folk",
+        "why": "Plain Seeing and Verity are their two most-used crafts — both about reading what's real — but those work on facts and statements; Cold-Read fills the gap of reading *people* (intent, micro-signals), giving the cautious, patient player a tool to assess a room before committing, which suits their social-but-cerebral fingerprint perfectly.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "standing_word",
+        "why": "They already anchor truth (Established Fact, Weight of Truth, Held Truth) but those crafts go nearly unused — Standing Word is the lighter, 1-point version of that function that actually *locks* a statement before witnesses, more naturally actionable for how they play and a direct extension of their truth-craft suite without the cost barrier.",
+        "fit": "synergy"
+      },
+      {
+        "abilityId": "weighed_word",
+        "why": "Unbearable Word is owned but never used — this character has social capacity they aren't reaching for; Weighed Word (INFLUENCE/KNOW) is the craft that makes testimony credible and accepted, marrying their scholar/sage aptitude to influence in the one mode that fits a cerebral, non-confrontational player: being believed, not being loud.",
+        "fit": "gap"
+      }
+    ],
+    "note": "No aspirations declared, so the shape this level is: go deeper into the cerebral truth-reading identity (Scholar's Margin, Cold-Read) or begin closing the gap in social leverage (Weighed Word, Standing Word) — the kit is all perception and fact, almost nothing that acts on people yet."
+  }
 }

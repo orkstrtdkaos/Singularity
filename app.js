@@ -1496,7 +1496,9 @@ function sayAloud(text) {
 
 /** ⛔ CCODE-751 (Aevi's U2): A PHONE CANNOT HOVER, and half the family plays on one. Anything that only explains itself in a tooltip says the same
  *  words when it is tapped. A thing that already does something on a tap keeps doing that. */
-const DOES_SOMETHING = "button, a, input, select, textarea, label, summary, img, svg, [role=button], [tabindex], [data-entity], [data-breakdown], .entity-hover, [draggable=true]";
+// ⛔ Aevi (playtest S8): `[tabindex]` alone matched the play screen's and the sheet's own `tabindex="-1"` wrappers (`.play`, `.sheet`, there so focus can be
+// put on them), so every chip inside them counted as "inside something that does something" and no tap ever explained itself. -1 is not a control.
+const DOES_SOMETHING = "button, a, input, select, textarea, label, summary, img, svg, [role=button], [tabindex]:not([tabindex='-1']), [data-entity], [data-breakdown], .entity-hover, [draggable=true]";
 document.addEventListener("click", ev => {
   const el = ev.target?.closest?.("[title]");
   if (!el || !app.contains(el) || ev.defaultPrevented || String(window.getSelection?.() || "")) return;

@@ -1625,7 +1625,7 @@
   },
   "domains": {
     "primary": "verist",
-    "secondary": "blazeborn",
+    "secondary": "figurist",
     "tertiary": "cogitant"
   },
   "schools": {
@@ -3186,8 +3186,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797093471913,
-  "rev": 63,
+  "updatedAt": 1797093681051,
+  "rev": 64,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3655,5 +3655,16 @@
     "craft": 3
   },
   "companyCapacity": 6,
-  "equipmentBonusCap": 2
+  "equipmentBonusCap": 2,
+  "corrections": [
+    {
+      "kind": "domain",
+      "field": "secondary",
+      "from": "blazeborn",
+      "to": "figurist",
+      "why": "Creation bug (playtest P1): the describe-yourself reasoning chose the Figurists (Abstract) as Vell's second people; the build swapped it to the Blazeborn.",
+      "worldDay": 165,
+      "at": "2026-12-12T16:41:21.050Z"
+    }
+  ]
 }

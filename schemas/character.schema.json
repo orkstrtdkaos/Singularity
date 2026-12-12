@@ -47,6 +47,11 @@
       "description": "SNG-679 Part R · R3 (CCODE-737, `mending.js closeDamages`): the damages owed to this character's holds that are finished with, order id → how it ended, so a paid or forgiven reckoning is written into the hold's history once. Written empty on the first pass. Declared 2026-12-12 when live saves carried it.",
       "additionalProperties": { "type": "string", "enum": ["paid", "forgiven"] }
     },
+    "sex": {
+      "type": "string",
+      "enum": ["male", "female", "none"],
+      "description": "The player character's own sex, chosen on the creation screen (`finishOnce` in app.js). `none` is a real answer; absent means it was left unset. Declared 2026-12-12 (CCODE-744) when Halvard Ness's save was the first to carry it."
+    },
     "startingLocation": {
       "type": "string",
       "description": "Where this character BEGAN, as a location id, written once at birth (`finishOnce` in app.js, CCODE-483). ⚠️ Not where they are: `currentLocationId` is that, and the two part the first time they travel. `powers.js` reads it for the region they came from. Saves born before CCODE-483 do not have it. Declared 2026-12-12 when the first character born since then synced."

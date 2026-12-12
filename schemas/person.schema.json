@@ -107,8 +107,11 @@
       "description": "13% — the fiction has given the character their real name."
     },
     "age": {
-      "type": "number",
-      "description": "11% — years. The gate for every adult-only interaction; nothing infers it from prose."
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "11% — years. The gate for every adult-only interaction; nothing infers it from prose. Null is what `npcs.js` writes for a person met before anybody has said their age, as `gender` and `pronouns` do: it means not recorded, never zero."
     },
     "peopleSource": {
       "type": "string",

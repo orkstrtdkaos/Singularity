@@ -7,8 +7,8 @@
   "nativeTradition": "verist",
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
-  "level": 1,
-  "xp": 98,
+  "level": 2,
+  "xp": 101,
   "attributes": {
     "physical": 2,
     "mental": 4,
@@ -56,17 +56,17 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.21409267517695316,
+    "falsehood_truth": 0.22338804141810548,
     "emotional_logical": -0.038025,
     "concrete_abstract": -0.05404562499999999,
     "chaos_order": 0.03,
     "dark_light": 0.025
   },
-  "attunement": 1,
-  "maxHealth": 25,
-  "health": 25,
-  "maxEnergy": 100,
-  "energy": 39,
+  "attunement": 2,
+  "maxHealth": 30,
+  "health": 30,
+  "maxEnergy": 105,
+  "energy": 105,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -113,24 +113,67 @@
         "player": "Before I judge anyone, I take hold of Held Truth and set down what I did myself: yesterday morning I made a rubbing pass over the facing leaf with Quill's pencil, and that grey came off on my own palm. So I hold my left hand flat beside the smear in the morning light and use Plain Seeing on both: which streaks are my own failed rubbing, and is there anything under or over them, a second hand, an older drag, that isn't mine?",
         "summary": "Vell owned her own rubbing smudge with Held Truth, then used Plain Seeing to separate it from the older grey smear and found a second, broader drag beneath it that was not hers.",
         "narration": "Dawn comes grey through the shutters, flat and even, the kind of light that flatters nothing. You open the notebook to the facing leaf and hold your left hand flat beside the smear. Held Truth takes first, and what it holds is plain: yesterday you rubbed this leaf with Quill's pencil and your palm came away grey. You set that down before you judge anyone, and the craft lets you stand on it.\n\nThen Plain Seeing, one slow pass over the smear and one over your palm. Your own work comes apart from the rest without argument. Near the gutter lies a short, fan-shaped scrub of fine hatching, the print of a hand that did not know what it was uncovering. It matches the heel of your palm, the grain of your skin and the lean of your wrist, and it lies on top. That part is yours, and you can see now that it blurred the impression it was meant to bring up.\n\nBeneath it is something older. A single broad drag of grey runs the whole width of the leaf in one stroke, the streaks all pulled one way, edges already softened under your scrub. It was laid down before you touched anything. Your palm is too short for it, and your rubbing runs in arcs, never straight. The drag lies under the hatching, so it was fresh and soft when the cutter's hand crossed the leaf. It was not made by yours.\n\nQuill leans in from the table, a pencil stub forgotten between her teeth, and says nothing for once. She watches your hand shake very slightly, and her eyes go to the straight drag and then back to you."
+      },
+      {
+        "player": "Ask Quill plainly whether she was in this room the night of the first upward cut, and watch how she answers",
+        "summary": "Vell asked Quill outright whether she was in the room the night of the first upward cut; Quill admitted one visit and an untouched page, but something stayed back, and her eyes went to the straight drag.",
+        "narration": "You ask it plainly, with no craft behind it and no ground laid first: \"Quill, were you in this room the night of the first upward cut?\" She takes the pencil stub out of her teeth before she answers, and that is the first tell, because she has not done it all morning. \"Yes,\" she says. \"Once. The night before I found it.\" She doesn't look away, and she doesn't pad it. The footnotes she usually hangs on a sentence are gone.\n\nThe rest comes out in pieces, and you watch which pieces she hands you first. She was here to read, as she always was, and the notebook lay open at the leaf that was later cut. She says she did not touch the page, only the lines above it, and that she left before you stirred. Her thumb works at the edge of the folded paper the whole time, creasing a crease already there. It is a true account with something unsaid at the back of it, and you can't tell whether she is guarding herself or guarding something she owes someone else.\n\nThe flat grey light shows you one more thing. When you say the word \"before,\" the first of the three last words on her paper, her eyes drop to the smear on the facing leaf and come back up. She doesn't flinch, but she checked. The straight drag beneath your own rubbing is still the only mark in the room that belongs to neither of you, and her glance went straight to it.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*"
       }
     ],
     "lastTurn": {
-      "narration": "Dawn comes grey through the shutters, flat and even, the kind of light that flatters nothing. You open the notebook to the facing leaf and hold your left hand flat beside the smear. Held Truth takes first, and what it holds is plain: yesterday you rubbed this leaf with Quill's pencil and your palm came away grey. You set that down before you judge anyone, and the craft lets you stand on it.\n\nThen Plain Seeing, one slow pass over the smear and one over your palm. Your own work comes apart from the rest without argument. Near the gutter lies a short, fan-shaped scrub of fine hatching, the print of a hand that did not know what it was uncovering. It matches the heel of your palm, the grain of your skin and the lean of your wrist, and it lies on top. That part is yours, and you can see now that it blurred the impression it was meant to bring up.\n\nBeneath it is something older. A single broad drag of grey runs the whole width of the leaf in one stroke, the streaks all pulled one way, edges already softened under your scrub. It was laid down before you touched anything. Your palm is too short for it, and your rubbing runs in arcs, never straight. The drag lies under the hatching, so it was fresh and soft when the cutter's hand crossed the leaf. It was not made by yours.\n\nQuill leans in from the table, a pencil stub forgotten between her teeth, and says nothing for once. She watches your hand shake very slightly, and her eyes go to the straight drag and then back to you.",
-      "sceneSummary": "Vell owned her own rubbing smudge with Held Truth, then used Plain Seeing to separate it from the older grey smear and found a second, broader drag beneath it that was not hers.",
+      "narration": "You ask it plainly, with no craft behind it and no ground laid first: \"Quill, were you in this room the night of the first upward cut?\" She takes the pencil stub out of her teeth before she answers, and that is the first tell, because she has not done it all morning. \"Yes,\" she says. \"Once. The night before I found it.\" She doesn't look away, and she doesn't pad it. The footnotes she usually hangs on a sentence are gone.\n\nThe rest comes out in pieces, and you watch which pieces she hands you first. She was here to read, as she always was, and the notebook lay open at the leaf that was later cut. She says she did not touch the page, only the lines above it, and that she left before you stirred. Her thumb works at the edge of the folded paper the whole time, creasing a crease already there. It is a true account with something unsaid at the back of it, and you can't tell whether she is guarding herself or guarding something she owes someone else.\n\nThe flat grey light shows you one more thing. When you say the word \"before,\" the first of the three last words on her paper, her eyes drop to the smear on the facing leaf and come back up. She doesn't flinch, but she checked. The straight drag beneath your own rubbing is still the only mark in the room that belongs to neither of you, and her glance went straight to it.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, and growth to choose — a sub-attribute point and a skill point.)*",
+      "sceneSummary": "Vell asked Quill outright whether she was in the room the night of the first upward cut; Quill admitted one visit and an untouched page, but something stayed back, and her eyes went to the straight drag.",
       "choices": [
         {
-          "label": "Measure the straight drag against Dren Marr's reach and the angle he would sit at a registry desk",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Say what you saw: she looked at the drag when you said 'before'. Ask her what she knows about it",
+          "attribute": "social",
+          "subAttribute": "insight",
           "axes": {
             "falsehood_truth": 0.3
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": "weight_of_truth",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Lay Quill's folded paper beside the smear and test whether her copied lines agree with what the leaf still holds",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
             "study",
             "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Let it rest. Tell Quill you believe the one visit, and ask her to help you track down Marr's pencil today",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "help",
+            "plan"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -139,55 +182,15 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Quill plainly whether she was in this room the night of the first upward cut, and watch how she answers",
-          "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": "verity",
-          "energyCost": 6,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Take the notebook and the pencil stub to Dren Marr's registry desk and put the match to him in plain words",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.5
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "threaten",
-            "travel"
-          ],
-          "abilityId": "weight_of_truth",
-          "energyCost": 4,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Write the dawn's finding in blue, the whole of it, including the part that is only your own mistake, and sit with it before acting",
+          "label": "Go out to the registry and find Dren Marr while the morning is still early",
           "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
+          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "plan"
+            "travel",
+            "scout"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -198,22 +201,22 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "energy": -3
+        "energy": -2
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Vell separated her own rubbing from the smear on the facing leaf and found a second, broader drag beneath it that was not hers, laid down fresh before she touched the page."
+          "note": "Quill admits one visit to the room the night before she found the first upward cut, and swears she never touched the page; her eyes went to the straight drag when Vell said 'before'."
         }
       ],
       "scene": {
-        "setting": "Vell's copyist's room at dawn, the shutters open a hand's width on flat grey light, the barred door behind her, the notebook open on the table at the smeared facing leaf.",
+        "setting": "Vell's copyist's room at dawn, shutters open a hand's width on flat grey light, the barred door behind her, the notebook open on the table at the smeared facing leaf.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "leaning in at the table, pencil stub between her teeth, watching Vell's hand and the straight drag"
+            "state": "seated at the table, pencil stub in hand, thumbing the crease of the folded paper after answering Vell's question"
           }
         ],
         "objects": [
@@ -224,29 +227,38 @@
           "the loose-eyed shutter"
         ],
         "threads": [
+          "Quill admits one visit the night before the first cut and says she never touched the page, but something is held back",
+          "Quill's eyes went to the straight drag when Vell said 'before'",
           "who laid the straight drag over the pressed impression before Vell's rubbing",
           "Marr's pencil and the match to the smear",
-          "the sentence after 'yet' that Vell could not finish",
-          "Quill kept her suspicion of Marr back for nine days"
+          "the sentence after 'yet' that Vell could not finish"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "quill",
-          "note": "Watched Vell separate her own smudge from the older drag and said nothing, which is unusual for her."
+          "note": "Asked outright whether she was in the room the night of the first cut, Quill admitted one visit and swore she left the page untouched. She dropped her usual footnotes, and her eyes went to the straight drag at the word 'before'.",
+          "learned": [
+            "Was in Vell's room once, the night before she found the first upward cut",
+            "Glanced at the straight drag when Vell said 'before'"
+          ],
+          "relationshipDelta": 0
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The grey smear on the facing leaf holds two layers: Vell's own arc-shaped rubbing on top, and beneath it a single straight drag across the whole leaf, laid down fresh before she touched it and not made by her palm.",
-          "subjectId": "the-missing-page"
+          "text": "Quill admits she was in Vell's room once, the night before she found the first upward cut, and says she read the lines above the cut leaf and left without touching it; she did not mention the straight drag, though her eyes went to it when Vell said 'before'.",
+          "subjectId": "quill"
         }
       ],
       "placeUpdates": [
         {
-          "note": "Vell's own rubbing over the facing leaf has been identified and separated from the older straight drag beneath it."
+          "note": "Quill has admitted one night-visit to Vell's copyist's room, the night before she found the first upward cut.",
+          "flag": {
+            "quill_night_visit_admitted": "true"
+          }
         }
       ],
       "codexUpdates": [
@@ -254,26 +266,25 @@
           "topic": "the-missing-page",
           "label": "The Missing Page",
           "kind": "lore",
-          "fact": "The smear on the facing leaf has two layers: Vell's own arc-shaped rubbing lies over a single straight drag across the full width of the leaf, laid down fresh before she touched it. The drag is not hers and not Quill's copying; it belongs to whoever crossed the leaf after the cut.",
+          "fact": "Quill admits to one night-visit to Vell's room before she found the first upward cut, and swears she never touched the leaf. Her glance at the straight drag when Vell said 'before' suggests she knows more about it than she has said.",
           "links": [
-            "dren-marr",
             "quill",
-            "verity"
+            "the-unblinking-stone"
           ]
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a slow careful examination at first light"
+        "why": "a short, tense exchange at the table"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Vell's copyist's room at dawn, the shutters open a hand's width on flat grey light, the barred door behind her, the notebook open on the table at the smeared facing leaf.",
+      "setting": "Vell's copyist's room at dawn, shutters open a hand's width on flat grey light, the barred door behind her, the notebook open on the table at the smeared facing leaf.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "leaning in at the table, pencil stub between her teeth, watching Vell's hand and the straight drag"
+          "state": "seated at the table, pencil stub in hand, thumbing the crease of the folded paper after answering Vell's question"
         }
       ],
       "objects": [
@@ -284,13 +295,14 @@
         "the loose-eyed shutter"
       ],
       "threads": [
+        "Quill admits one visit the night before the first cut and says she never touched the page, but something is held back",
+        "Quill's eyes went to the straight drag when Vell said 'before'",
         "who laid the straight drag over the pressed impression before Vell's rubbing",
         "Marr's pencil and the match to the smear",
-        "the sentence after 'yet' that Vell could not finish",
-        "Quill kept his suspicion of Marr back for nine days"
+        "the sentence after 'yet' that Vell could not finish"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -318,14 +330,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The last words of the three copied leaves, read in order, run 'remember', 'before', 'yet', and this morning's stump in the gutter shows the tail of a 'y' matching the last. The cuts were taken where something was about to be said.",
         "Vell tried to finish 'remember before yet' in her own hand and could not; whatever followed 'yet' on the missing leaf is not hers to supply today. The cutter appears to have chosen leaves that stop where something was about to be said.",
         "Quill reasons the cutter chose the three leaves that stop mid-thought, taking the question rather than the answer; Vell's own hand still cannot finish the sentence after 'yet'.",
         "Quill named three suspects who knew where Vell stops: Hollin the tallyman, the widow Aske, and Dren Marr the registry clerk. Marr once finished a column in Vell's own slant.",
         "Marr's finished margin is a traced copy of Vell's slant: no tiredness-thinning, a two-touch seven-hook, and a half-erased pencil guide-line in the gutter. Whoever finished it learned her hand by tracing, whether Marr himself or someone using his work.",
         "The pencil guide-line in Marr's finished margin and the grey smear on the facing leaf of the cut notebook are the same soft lead; Quill confirms it. The smear was dragged deliberately to spoil the pressed impression of the cut page. One soft-lead stub tied to both acts, but not yet to a hand.",
         "A night passed barred and watched with no new cut. The cutter did not come while Vell and Quill were in the room; the next leaf is still intact.",
-        "Vell separated her own rubbing from the smear on the facing leaf and found a second, broader drag beneath it that was not hers, laid down fresh before she touched the page."
+        "Vell separated her own rubbing from the smear on the facing leaf and found a second, broader drag beneath it that was not hers, laid down fresh before she touched the page.",
+        "Quill admits one visit to the room the night before she found the first upward cut, and swears she never touched the page; her eyes went to the straight drag when Vell said 'before'."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -436,7 +448,6 @@
     "the_unblinking_stone": {
       "visits": 1,
       "notes": [
-        "[d1] Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out.",
         "[d1] The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page.",
         "[d1] Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself.",
         "[d1] Vell's copyist's room: door bar and keeper show no marks; the left shutter's eye-screw is loose, whether by wear or by hand unknown.",
@@ -447,14 +458,16 @@
         "[d1] Vell read the last words of the three cut leaves aloud at the table and found they run 'remember', 'before', 'yet', matching the 'y' stump in this morning's gutter.",
         "[d1] Vell's fresh leaf of today's notebook now bears 'remember before yet' and two struck-out beginnings; she could not finish the sentence.",
         "[d1] Quill's account: the cutter's three leaves all stop mid-thought, and the cutter seems to take the question rather than the answer.",
-        "[d2] Vell's own rubbing over the facing leaf has been identified and separated from the older straight drag beneath it."
+        "[d2] Vell's own rubbing over the facing leaf has been identified and separated from the older straight drag beneath it.",
+        "[d2] Quill has admitted one night-visit to Vell's copyist's room, the night before she found the first upward cut."
       ],
       "flags": {
         "page_cut_upward": "true",
         "older_cuts_found": "2",
         "quill_copy_given": "true",
         "last_words_read": "remember-before-yet",
-        "sentence_after_yet": "unwritten"
+        "sentence_after_yet": "unwritten",
+        "quill_night_visit_admitted": "true"
       },
       "subPlaces": {
         "vell-s-copyist-s-room": {
@@ -1590,7 +1603,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 19,
+    "turnsSinceOffer": 20,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -1626,8 +1639,8 @@
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 2,
-  "skillPoints": 0,
+  "pendingSubPoints": 3,
+  "skillPoints": 2,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -2326,7 +2339,8 @@
           "[d1] Three people read Vell's notebooks closely enough to know where she stops: Hollin the tallyman, the widow Aske, and Dren Marr of the registry. Marr once finished a column in Vell's own slant, and Quill suspects he learned her cut from the inside.",
           "[d1] Marr's finished margin is a careful traced copy of Vell's slant: his strokes don't thin with tiredness as hers do, his sevens are hooked in two touches instead of one lifted stroke, and a half-erased pencil guide-line runs in the gutter beside the column.",
           "[d1] The grey smear on the facing leaf of the cut notebook matches the half-erased pencil guide-line in Marr's finished margin in grade and sheen (soft lead). The smear's streaks all run one way, so a palm was dragged over the pressed impression while the graphite was fresh. That ties one pencil stub…",
-          "[d2] The smear on the facing leaf has two layers: Vell's own arc-shaped rubbing lies over a single straight drag across the full width of the leaf, laid down fresh before she touched it. The drag is not hers and not Quill's copying; it belongs to whoever crossed the leaf after the cut."
+          "[d2] The smear on the facing leaf has two layers: Vell's own arc-shaped rubbing lies over a single straight drag across the full width of the leaf, laid down fresh before she touched it. The drag is not hers and not Quill's copying; it belongs to whoever crossed the leaf after the cut.",
+          "[d2] Quill admits to one night-visit to Vell's room before she found the first upward cut, and swears she never touched the leaf. Her glance at the straight drag when Vell said 'before' suggests she knows more about it than she has said."
         ],
         "links": [
           "the-unblinking-stone",
@@ -2927,22 +2941,22 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.330050869502553,
-    "patient": 9.336882357947554,
-    "craft": 0.6840206855639235,
-    "generous": 0.6840206855639235,
-    "cautious": 8.42005273158663,
-    "strategic": 1.5157838957516898,
-    "social": 4.180450070478726,
-    "risky": 1.6977474970216366,
-    "carousing": 0.8810956933593749
+    "cerebral": 25.671799597764988,
+    "patient": 9.103460298998865,
+    "craft": 0.6669201684248254,
+    "generous": 0.6669201684248254,
+    "cautious": 9.209551413296964,
+    "strategic": 1.4778892983578975,
+    "social": 5.075938818716758,
+    "risky": 1.6553038095960957,
+    "carousing": 0.8590683010253904
   },
   "aptitudes": [
     "scholar",
     "sage",
     "long_game"
   ],
-  "actionCount": 16,
+  "actionCount": 17,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3157,14 +3171,14 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797092924533,
-  "rev": 56,
+  "updatedAt": 1797093123688,
+  "rev": 57,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 19
+    "the_stark_reach": 20
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3308,10 +3322,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T16:28:44.530Z",
+      "lastAt": "2026-12-12T16:32:03.686Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 19
+      "beats": 20
     }
   ],
   "filmsUnlocked": {
@@ -3384,27 +3398,33 @@
       "text": "The grey smear on the facing leaf holds two layers: Vell's own arc-shaped rubbing on top, and beneath it a single straight drag across the whole leaf, laid down fresh before she touched it and not made by her palm.",
       "day": 2,
       "subjectId": "the-missing-page"
+    },
+    {
+      "id": "quill",
+      "text": "Quill admits she was in Vell's room once, the night before she found the first upward cut, and says she read the lines above the cut leaf and left without touching it; she did not mention the straight drag, though her eyes went to it when Vell said 'before'.",
+      "day": 2,
+      "subjectId": "quill"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 16,
-    "choices": 16,
-    "questUpdates": 16,
-    "scene": 16,
-    "factUpdates": 10,
-    "codexUpdates": 15,
-    "placeUpdates": 10,
-    "sceneEnded": 15,
+    "sceneSummary": 17,
+    "choices": 17,
+    "questUpdates": 17,
+    "scene": 17,
+    "factUpdates": 11,
+    "codexUpdates": 16,
+    "placeUpdates": 11,
+    "sceneEnded": 16,
     "generateRequest": 1,
-    "characterDeltas": 12,
-    "npcUpdates": 14,
-    "timeOps": 13,
+    "characterDeltas": 13,
+    "npcUpdates": 15,
+    "timeOps": 14,
     "_engineClosedScene": 1
   },
-  "_opTurns": 16,
+  "_opTurns": 17,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3417,7 +3437,7 @@
     "schemaVersion": 1,
     "uses": {
       "the_plain_seeing": 4,
-      "verity": 3,
+      "verity": 4,
       "established_fact": 1,
       "weight_of_truth": 1,
       "true_ground": 1,
@@ -3528,11 +3548,11 @@
     "craft": 1,
     "study": 10,
     "help": 1,
-    "careful": 10,
+    "careful": 11,
     "scout": 1,
     "investigate": 6,
     "analyze": 5,
-    "persuade": 5,
+    "persuade": 6,
     "plan": 1,
     "risky": 2,
     "discipline": 1,

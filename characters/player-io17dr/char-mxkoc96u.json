@@ -1376,7 +1376,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.30.2",
+    "updatesToldTo": "2.31.0",
     "quarteredAtCount": 3977,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1399,7 +1399,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3981,
+    "lastGenCount": 3983,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1428,7 +1428,7 @@
         "verist.flensing"
       ]
     },
-    "lastSharedReadAt": "2026-12-12T21:06:54.198Z",
+    "lastSharedReadAt": "2026-12-12T23:41:29.722Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2397,6 +2397,14 @@
         "worldDay": 165,
         "text": "The game was updated to v2.30.2 — 2 new, 6 fixed, 3 changed.",
         "loggedAt": "2026-12-12T21:06:59.745Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.31.0",
+        "worldDay": 165,
+        "text": "The game was updated to v2.31.0 — 5 new, 3 fixed.",
+        "loggedAt": "2026-12-12T23:41:34.623Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -2410,7 +2418,8 @@
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
         "from": "The cracked seal on Halvard's own stay, and the wider unease of people sleeping too long"
       }
-    ]
+    ],
+    "heldAbroad": []
   },
   "domains": {
     "primary": "unmaker",
@@ -3288,7 +3297,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -3298,7 +3307,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -3310,7 +3319,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -3330,7 +3339,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -3353,9 +3362,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -3415,7 +3424,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -3427,7 +3436,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -3439,9 +3448,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -3454,7 +3463,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -3466,7 +3475,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3486,7 +3495,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -3498,7 +3507,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -3518,7 +3527,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -3634,7 +3643,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -3683,9 +3692,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -3694,7 +3703,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -3702,7 +3711,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3725,7 +3734,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -3733,7 +3742,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3741,7 +3750,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -3753,7 +3762,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -3761,7 +3770,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -3773,7 +3782,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
@@ -4048,8 +4057,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797109709457,
-  "rev": 88,
+  "updatedAt": 1797118942544,
+  "rev": 91,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4577,5 +4586,6 @@
     }
   ],
   "worldEvents": [],
-  "locationState": {}
+  "locationState": {},
+  "sharedSceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z"
 }

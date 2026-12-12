@@ -52,18 +52,23 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 - **The opening globe:** fix it, and don't ask about fixes like that. ✅ Done: draft **PR #5** (`aevi/globe-travelers-20261212`), one key (`where.locationId`); suite 4866 ok.
 - **P33 part 3: a personal story's ending ripples into continuation arcs, like the big quests.** The machinery exists. See B.
+- **15:53: a personal ending pays what it was written for** (40 to 120), not the 60 cap. See B.
+- **Withdrawn, my error (Erik, 15:52: "Are you confusing the tier of the skill vs the level required to learn it?").** F92 and F95 were not findings. A craft's `tier` is what it is (power, dice, price); its `levelReq` is when it can be learned (CCODE-340). The learn gate reads `levelReq` for every character with domains, which is right. The "level 48 / level 9" numbers came from `unlockLevelFor`, the R12 tier-band curve, which still runs only on the legacy path for characters without domains (`effectiveLevelReq`). Tier V costs 3 by Erik's R1 ladder (1/2/2/3/3, 2026-08-31).
 - **The hourly test run checks the work in progress and keeps a list.** Its instructions are updated (see section 4).
 
 ### A. Waiting on Erik (decisions)
 
-- **F92 (was F85): two level bars disagree.** The learn gate uses each craft's authored level (Whole Truth 5, Force the Move 2). The R12 unlock curve says 48 and 9. Which is meant? F95 (tier V costs 3, not 5) is part of the same question.
-- **The 60 xp cap on personal-story endings**, and the prices of the 107 crafts 2.30.0 unlocked.
+- **The prices of the 107 crafts 2.30.0 unlocked.**
 - **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
 - **P26** (a cheaper model set for testing) and **P27** (said vs shown in scene facts).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
 
 ### B. Ready for CCode (no decision needed)
+
+**Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
+
+**Low, a cleanup note:** `unlockLevelFor` and `rules.leveling.tierUnlockBands` (R12) now govern only characters with no domains. Either retire them or say in the code that they are legacy-only, so nobody else reads them as the learn level, as I did.
 
 **P33 part 3, Erik's ruling: a personal ending leaves a wake.** `engine/wake.js` `outcomeWakes()` wakes only tiers `world`, `tradition` and `regional`, or an arc move, or `quest.wakes`. Personal stories are minted `tier: "personal"` (`engine/personalArc.js` 166, 229), so their endings never wake, and `runWakeGeneration` (app.js ~7306) has nothing to continue from. Asked for:
 - A personal ending wakes at a `personal` scale.

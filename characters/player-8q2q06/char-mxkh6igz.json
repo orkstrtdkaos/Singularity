@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 1,
-  "xp": 7,
+  "xp": 10,
   "attributes": {
     "physical": 2,
     "mental": 4,
@@ -60,7 +60,7 @@
   "maxHealth": 25,
   "health": 25,
   "maxEnergy": 100,
-  "energy": 84,
+  "energy": 83,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -119,18 +119,40 @@
         "player": "Read the standing strip of paper in the binding and the cut's edge for whatever the page left behind",
         "summary": "Vell read the standing strip and the cut's edge and found the page was cut upward, against her own habit, so someone copied her hand but not her way of starting.",
         "narration": "You tilt the notebook toward the window and leave the graphite alone. The strip standing in the binding is no wider than a barley stalk, and you read it the way you read a ledger spine, from the stitching outward. Along its edge, a hair's width from the cut, sit the stumps of three ruled lines, each one a little short of where the line would end. At the foot of the strip, in your blue ink, is the tail of a single stroke. It is the descender of a letter, and the way it hooks left tells you it was a 'y', and that it was written fast.\n\nThe cut itself tells you more. You run the notebook's edge against the light and look for the place where the blade started. In your own cutting there is always a faint dent at the head of the stroke, where you set the point down before pulling. Here the dent is at the foot. This cut was pulled upward, from the bottom of the page to the top, and you have never cut that way in your life. Whoever it was copied your flat blade and your single pull, but did not know which way you start.\n\nYou say it aloud, flatly, because that is how you say true things: the hand is close and the direction is wrong. Quill goes still on her stool, the pencil stub halfway back into its paper. 'Oh,' she says, very quietly. 'Oh, that's — then it wasn't you.' She doesn't smile. She looks like someone who has just been handed a larger problem than the one she came in with."
+      },
+      {
+        "player": "Check the latch on the door and the shutters for signs they were worked from inside or out",
+        "summary": "Vell checked the door latch and shutters: the door was barred from inside with no marks, but a shutter eye-screw was backed out and the wet sill held no trace, leaving the window neither proven nor cleared.",
+        "narration": "You cross to the door first. The latch is an iron bar in a keeper, and it sits home with the pin dropped through, the way you left it. The wood around the keeper is old and unmarked. No fresh scoring, no bright metal where a blade or a wire might have lifted the bar from outside. Whoever cut the page did not come through this door, or came through it and dropped the pin behind them, which would mean a visitor with a key's patience and a copyist's taste. You can't tell which from the wood.\n\nThe shutters are harder. The left leaf swings freely when you thumb the catch, and the hook-and-eye that should hold it is hanging loose, the eye screw backed a turn out of its seat. You can't say if that's today's work or a year's slow vibration from the cistern pump down in the lane. The sill beneath is wet from the rain and holds no print, no scrape, no grey smear of graphite or smudge of blue. Whatever crossed it left nothing the water hasn't taken, so you can neither swear to the window nor clear it.\n\nQuill has watched all of this from her stool with the pencil stub forgotten against her lip. 'The eye screw's backed out, but it's the same turn and a half on both leaves, oh, so it might be wear, it's that sort of house.' She frowns at the grey glass. 'Or someone knew exactly how loose it already was.'"
       }
     ],
     "lastTurn": {
-      "narration": "You tilt the notebook toward the window and leave the graphite alone. The strip standing in the binding is no wider than a barley stalk, and you read it the way you read a ledger spine, from the stitching outward. Along its edge, a hair's width from the cut, sit the stumps of three ruled lines, each one a little short of where the line would end. At the foot of the strip, in your blue ink, is the tail of a single stroke. It is the descender of a letter, and the way it hooks left tells you it was a 'y', and that it was written fast.\n\nThe cut itself tells you more. You run the notebook's edge against the light and look for the place where the blade started. In your own cutting there is always a faint dent at the head of the stroke, where you set the point down before pulling. Here the dent is at the foot. This cut was pulled upward, from the bottom of the page to the top, and you have never cut that way in your life. Whoever it was copied your flat blade and your single pull, but did not know which way you start.\n\nYou say it aloud, flatly, because that is how you say true things: the hand is close and the direction is wrong. Quill goes still on her stool, the pencil stub halfway back into its paper. 'Oh,' she says, very quietly. 'Oh, that's — then it wasn't you.' She doesn't smile. She looks like someone who has just been handed a larger problem than the one she came in with.",
-      "sceneSummary": "Vell read the standing strip and the cut's edge and found the page was cut upward, against her own habit, so someone copied her hand but not her way of starting.",
+      "narration": "You cross to the door first. The latch is an iron bar in a keeper, and it sits home with the pin dropped through, the way you left it. The wood around the keeper is old and unmarked. No fresh scoring, no bright metal where a blade or a wire might have lifted the bar from outside. Whoever cut the page did not come through this door, or came through it and dropped the pin behind them, which would mean a visitor with a key's patience and a copyist's taste. You can't tell which from the wood.\n\nThe shutters are harder. The left leaf swings freely when you thumb the catch, and the hook-and-eye that should hold it is hanging loose, the eye screw backed a turn out of its seat. You can't say if that's today's work or a year's slow vibration from the cistern pump down in the lane. The sill beneath is wet from the rain and holds no print, no scrape, no grey smear of graphite or smudge of blue. Whatever crossed it left nothing the water hasn't taken, so you can neither swear to the window nor clear it.\n\nQuill has watched all of this from her stool with the pencil stub forgotten against her lip. 'The eye screw's backed out, but it's the same turn and a half on both leaves, oh, so it might be wear, it's that sort of house.' She frowns at the grey glass. 'Or someone knew exactly how loose it already was.'",
+      "sceneSummary": "Vell checked the door latch and shutters: the door was barred from inside with no marks, but a shutter eye-screw was backed out and the wet sill held no trace, leaving the window neither proven nor cleared.",
       "choices": [
         {
-          "label": "Examine the three short ruled-line stumps and the tail of the 'y' on the strip, to work out what the missing line began with",
+          "label": "Press Quill on what she heard or saw before you woke",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Take the Clear Look to the notebook's earlier pages, for any entry that smells of being written to be found",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "concrete_abstract": -0.3
+            "falsehood_truth": 0.4
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -145,15 +167,16 @@
           "emergenceId": null
         },
         {
-          "label": "Check the latch on the door and the shutters for signs they were worked from inside or out",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Go down to the lane and ask who was near the cistern pump last night",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "careful"
+            "persuade",
+            "travel"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -162,14 +185,14 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Quill what she saw in the room when she arrived, and whether she touched the notebook",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Check your own hands and sleeve for blue ink, graphite, or paper dust",
+          "attribute": "mental",
+          "subAttribute": "wits",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "study",
             "careful"
           ],
           "abilityId": null,
@@ -177,50 +200,34 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null
-        },
-        {
-          "label": "Go down to the lane and ask who in the building keeps a blade and a steady hand",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "emotional_logical": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "scout"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "energy": -2
+        "energy": -1
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-missing-page",
-          "note": "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'."
+          "note": "The door was barred from inside with no marks, but one shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill holds no trace, so the window is neither proven nor cleared as the way in."
         }
       ],
       "scene": {
-        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf smeared grey with graphite.",
+        "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters, one of them standing slightly loose on its catch, onto the table where the notebook lies open, its facing leaf smeared grey with graphite.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "perched on the spare stool by the door, pencil stub half-wrapped, gone quiet at the news that the cut was not Vell's own"
+            "state": "perched on the spare stool by the door, pencil stub against her lip, offering her read of the loose eye-screw"
           }
         ],
         "objects": [
           "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
           "the thin strip of paper standing in the binding, carrying three short ruled lines and the tail of a 'y'",
+          "the barred door with its unmarked keeper",
+          "the left shutter with its loose hook-and-eye",
+          "the wet unmarked sill",
           "shelves of blue-inked daily notebooks",
           "Traveler's Pack",
           "Waterskin",
@@ -229,26 +236,35 @@
         "threads": [
           "Who cut the page, and why they copied her hand but pulled the blade upward",
           "What the cut page's last line said, ending in a 'y'",
-          "How someone got into a room latched from the inside",
-          "Whether Quill's quiet means she suspects something"
+          "Whether the shutter was the way in, or whether it was only ever loose",
+          "Whether Quill's careful guesses are all she has"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "quill",
-          "note": "Realized with Vell that the cut was pulled against Vell's habit, so it was not Vell's own doing; went quiet and serious.",
+          "note": "Read the loose eye-screws on both shutter leaves as either wear or foreknowledge, and said so without picking one.",
           "learned": [
-            "Quill follows Vell's reading of the cut and drew the conclusion that the page was taken by someone else"
-          ],
-          "relationshipDelta": 1
+            "notices mechanical detail in a room and reasons aloud about wear versus design"
+          ]
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The page in Vell's notebook was cut upward from foot to head, against Vell's own habit of starting at the head, so it was cut by someone imitating her hand, not by Vell. The standing strip still holds the stumps of three ruled lines and the tail of a 'y'.",
-          "subjectId": "the-missing-page"
+          "text": "The room's door was barred from inside with the pin dropped and no marks on the keeper; one shutter's eye-screw is backed out a turn and a half on both leaves, and the wet sill held no print or trace, so the way in is unproven. (day 1)"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "Vell's copyist's room: door bar and keeper show no marks; the left shutter's eye-screw is loose, whether by wear or by hand unknown.",
+          "subPlace": {
+            "name": "Vell's copyist's room",
+            "parent": "the_unblinking_stone",
+            "note": "A rented room of shelves and blue-inked notebooks; the door is barred inside but a shutter catch is loose.",
+            "visited": true
+          }
         }
       ],
       "codexUpdates": [
@@ -256,37 +272,32 @@
           "topic": "the-missing-page",
           "label": "The Missing Page",
           "kind": "lore",
-          "fact": "The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'.",
+          "fact": "The door was barred from inside with no marks, but a shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill held no trace, so the window is neither proven nor cleared as the way in.",
           "links": [
             "the-unblinking-stone"
           ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself.",
-          "flag": {
-            "page_cut_upward": "true"
-          }
-        }
-      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short, careful examination of the strip and the cut"
+        "why": "a few minutes checking the latch and shutters"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters onto the table where the notebook lies open, its facing leaf smeared grey with graphite.",
+      "setting": "Vell's copyist's room in The Unblinking Stone, indoors on a grey early-rains morning. Weak light comes through rain-streaked shutters, one of them standing slightly loose on its catch, onto the table where the notebook lies open, its facing leaf smeared grey with graphite.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "perched on the spare stool by the door, pencil stub half-wrapped, gone quiet at the news that the cut was not Vell's own"
+          "state": "perched on the spare stool by the door, pencil stub against her lip, offering her read of the loose eye-screw"
         }
       ],
       "objects": [
         "the open notebook with a clean-cut gutter and a graphite-smeared facing leaf",
         "the thin strip of paper standing in the binding, carrying three short ruled line",
+        "the barred door with its unmarked keeper",
+        "the left shutter with its loose hook-and-eye",
+        "the wet unmarked sill",
         "shelves of blue-inked daily notebooks",
         "Traveler's Pack",
         "Waterskin",
@@ -295,11 +306,11 @@
       "threads": [
         "Who cut the page, and why they copied her hand but pulled the blade upward",
         "What the cut page's last line said, ending in a 'y'",
-        "How someone got into a room latched from the inside",
-        "Whether Quill's quiet means she suspects something"
+        "Whether the shutter was the way in, or whether it was only ever loose",
+        "Whether Quill's careful guesses are all she has"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": {
       "slug": "vell-s-copyist-s-room",
       "name": "Vell's copyist's room",
@@ -330,7 +341,8 @@
         "Found the cut leaf this morning; the door was latched from the inside.",
         "Found the cut at the gutter and a faint pressed impression on the facing leaf.",
         "Tried to lift the pressed impression with a soft pencil and smeared it; the impression is harder to read now, but the cut's edge and the standing strip remain.",
-        "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'."
+        "Read the strip and the cut's edge: the cut was pulled upward, against Vell's own habit of starting at the head, so the hand was copied but the method was not. A fragment of the cut page's last line survives on the strip, ending in the tail of a 'y'.",
+        "The door was barred from inside with no marks, but one shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill holds no trace, so the window is neither proven nor cleared as the way in."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T13:54:32.020Z"
@@ -344,7 +356,8 @@
         "[d1] Vell's copyist's room, with its shelves of blue notebooks, is where she woke to the missing page.",
         "[d1] Vell's copyist's room holds her daily notebooks; one page of the latest has been cut out.",
         "[d1] The facing leaf in Vell's notebook is smeared grey with graphite, spoiling the pressed impression of the cut page.",
-        "[d1] Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself."
+        "[d1] Vell has established that the cut page was taken by someone imitating her hand, not by Vell herself.",
+        "[d1] Vell's copyist's room: door bar and keeper show no marks; the left shutter's eye-screw is loose, whether by wear or by hand unknown."
       ],
       "flags": {
         "page_cut_upward": "true"
@@ -356,7 +369,7 @@
           "day": 1,
           "lastSeen": 1,
           "visited": true,
-          "note": "A rented room of shelves and blue-inked notebooks."
+          "note": "A rented room of shelves and blue-inked notebooks; the door is barred inside but a shutter catch is loose."
         }
       },
       "lastEntered": {
@@ -1468,7 +1481,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 4,
+    "turnsSinceOffer": 5,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -2192,7 +2205,8 @@
           "[d1] Vell kept her notebook the way she kept everything, in a small square hand that filled every margin and never wasted a line. Someone has taken a single page fro",
           "[d1] A leaf was cut from Vell's own notebook at the gutter, in the flat one-pull manner she would use herself. The facing page holds a faint pressed impression of what was written on it.",
           "[d1] Rubbing the facing leaf with soft graphite smeared the pressed impression instead of lifting it; the impression is now much harder to read.",
-          "[d1] The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'."
+          "[d1] The cut was pulled upward, foot to head, which Vell never does; the cutter copied her flat blade and single pull but not her start. The standing strip holds the stumps of three ruled lines and the tail of a hooked 'y'.",
+          "[d1] The door was barred from inside with no marks, but a shutter's eye-screw is backed out a turn and a half on both leaves and the wet sill held no trace, so the window is neither proven nor cleared as the way in."
         ],
         "links": [
           "the-unblinking-stone"
@@ -2727,17 +2741,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.333124999999999,
-    "patient": 13.30875,
-    "craft": 0.975,
-    "generous": 0.975,
-    "cautious": 1
+    "cerebral": 13.974796875,
+    "patient": 12.97603125,
+    "craft": 0.9506249999999999,
+    "generous": 0.9506249999999999,
+    "cautious": 1.975,
+    "strategic": 1
   },
   "aptitudes": [
     "scholar",
     "long_game"
   ],
-  "actionCount": 2,
+  "actionCount": 3,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2951,8 +2966,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797089391947,
-  "rev": 29,
+  "updatedAt": 1797089425917,
+  "rev": 30,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3096,10 +3111,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T15:29:51.941Z",
+      "lastAt": "2026-12-12T15:30:25.915Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 4
+      "beats": 5
     }
   ],
   "filmsUnlocked": {
@@ -3118,26 +3133,32 @@
       "text": "The page in Vell's notebook was cut upward from foot to head, against Vell's own habit of starting at the head, so it was cut by someone imitating her hand, not by Vell. The standing strip still holds the stumps of three ruled lines and the tail of a 'y'.",
       "day": 1,
       "subjectId": "the-missing-page"
+    },
+    {
+      "id": "f3",
+      "text": "The room's door was barred from inside with the pin dropped and no marks on the keeper; one shutter's eye-screw is backed out a turn and a half on both leaves, and the wet sill held no print or trace, so the way in is unproven. (day 1)",
+      "day": 1,
+      "subjectId": null
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 2,
-    "choices": 2,
-    "questUpdates": 2,
-    "scene": 2,
-    "factUpdates": 2,
-    "codexUpdates": 2,
-    "placeUpdates": 2,
-    "sceneEnded": 2,
+    "sceneSummary": 3,
+    "choices": 3,
+    "questUpdates": 3,
+    "scene": 3,
+    "factUpdates": 3,
+    "codexUpdates": 3,
+    "placeUpdates": 3,
+    "sceneEnded": 3,
     "generateRequest": 1,
-    "characterDeltas": 1,
-    "npcUpdates": 1,
-    "timeOps": 1
+    "characterDeltas": 2,
+    "npcUpdates": 2,
+    "timeOps": 2
   },
-  "_opTurns": 2,
+  "_opTurns": 3,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -3184,7 +3205,8 @@
     "craft": 1,
     "study": 2,
     "help": 1,
-    "careful": 1
+    "careful": 2,
+    "scout": 1
   },
   "purse": {
     "crystal": 0,

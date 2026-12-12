@@ -924,22 +924,29 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
   const richDirective = rich ? "\n\n(RICH TELLING — the player chose the beautiful version of THIS beat: tell it fuller, more vivid and sensory, with more emotional weight, a little longer than usual (up to ~6 paragraphs). Honor the SAME resolution outcome, scene state, and EVERY op and rule exactly — richer prose, never different events. Still return the same JSON shape.)" : "";
   const userContent = ((t.player && t.player.trim()) ? t.player : "(Continue the scene from the state above.)") + richDirective;
   const gmOpts = { task, systemBlocks, cacheKey: "singularity-runtime" };
-  let raw = "";
+  let raw = "", meta = null;
   try {
-    raw = await callClaude([{ role: "user", content: userContent }], gmOpts);
+    raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
     const turn = parseLooseJSON(raw);
     if (!turn.narration || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
     return { ok: true, turn };
   } catch (err) {
-    console.warn("[gmTurn] structured parse failed:", err.message);
+    console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);
     // SNG-009 Fix 1 — never silently drop ops:
     // (a) ONE automatic retry with a terse valid-JSON nudge
     try {
-      const retryRaw = await callClaude([
+      // ⛔ AN EMPTY REPLY CANNOT BE QUOTED BACK. When the allowance went to thinking there is no text at all, and an
+      // empty assistant turn is a 400 — so the retry that was meant to save the beat failed before it was sent. An
+      // empty or cut-off first reply is asked for AGAIN, fresh, with more room; only a malformed one is shown its own words.
+      const cutOff = meta?.stop_reason === "max_tokens";
+      const retryOpts = cutOff ? { ...gmOpts, maxTokens: Math.min((meta.max_tokens || 8000) * 2, 16000) } : gmOpts;
+      const retryRaw = await callClaude(!String(raw).trim() || cutOff ? [
+        { role: "user", content: userContent + "\n\n(Reply with the single JSON object only, complete — begin with { and end with }.)" }
+      ] : [
         { role: "user", content: userContent },
         { role: "assistant", content: String(raw).slice(0, 4000) },
         { role: "user", content: "Your reply was invalid or truncated JSON. Emit the SAME turn again as a single complete valid JSON object only — no fences, no prose outside it." }
-      ], gmOpts);
+      ], retryOpts);
       const retryTurn = parseLooseJSON(retryRaw);
       if (retryTurn.narration && Array.isArray(retryTurn.choices)) {
         return { ok: true, turn: retryTurn, retried: true };
@@ -1279,7 +1286,7 @@ Reply with ONLY JSON:
 {"hometown": "where they grew up (specific, in-world)", "residence": "where they live now and what it's like", "livelihood": "how they actually make money", "hobbies": "2-3 real hobbies", "motivation": "why they stepped out of ordinary life to become someone things happen to — concrete and personal, not grand", "story": "3-4 sentence life story tying it together"}`;
   const content = `Name: ${name}. Origin: ${origin} (harmonic = Heights sonic culture, radiant = Plateau light culture, valley = unaligned farming folk). Background: ${background}. Attributes (1-4): ${JSON.stringify(attributes)} — let the strongest shape the story.
 ${typed.length ? `WHAT THE PLAYER HAS ALREADY WRITTEN — preserve + enrich these, author the blanks to fit:\n${typed.map(([k, v]) => `- ${k}: ${smartClamp(String(v), 400)}`).join("\n")}` : "The player left the story blank — author it fresh, grounded in their origin + background."}`;
-  return callJSON([{ role: "user", content }], { task: "bio-gen", system: sys, maxTokens: 1024 });
+  return callJSON([{ role: "user", content }], { task: "bio-gen", system: sys }); // the allowance is BUDGETS["bio-gen"]: an ENRICHED bio runs past the 1024 this line pinned, and came back cut off
 }
 
 /** Parse a freeform player action into a resolvable action spec (cheap model). */

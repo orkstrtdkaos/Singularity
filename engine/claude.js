@@ -35,7 +35,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-4-6"
 };
 
-const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "gm-retell": 4000, "codex-adjudicate": 900, "gm-meta": 1024, "bio-gen": 1024, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "gm-retell": 4000, "codex-adjudicate": 900, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small
@@ -125,8 +125,18 @@ export async function callClaude(messages, opts = {}) {
   }
   const data = await res.json();
   const u = data.usage || {};
-  console.log(`[callClaude] task=${task} model=${model} stop=${data.stop_reason} out=${u.output_tokens} in=${u.input_tokens} cacheWrite=${u.cache_creation_input_tokens ?? 0} cacheRead=${u.cache_read_input_tokens ?? 0}`);
-  const text = data.content?.map(b => b.text || "").join("") || "";
+  // ⛔ THE MODEL THAT ANSWERED, NOT THE ONE WE ASKED FOR. On the family key the door may hand a task to another model
+  // (feedback.orkstrtdkaos.com/models), and this line printed our own request back as if it were the answer: on
+  // 2026-12-12 it said "claude-sonnet-4-6" for a telling Sonnet 5.5 wrote and a biography Fable 5.2 wrote, which is
+  // why two cut-off replies looked like a mystery. `served` is the reply's own word for who wrote it.
+  const served = data.model || model;
+  console.log(`[callClaude] task=${task} model=${served}${served !== model ? ` (asked ${model})` : ""} stop=${data.stop_reason} out=${u.output_tokens} in=${u.input_tokens} cacheWrite=${u.cache_creation_input_tokens ?? 0} cacheRead=${u.cache_read_input_tokens ?? 0}`);
+  // ⛑ READ BY TYPE. A model that thinks first answers with `thinking` blocks ahead of its `text`; only text is the reply.
+  const text = (data.content || []).filter(b => !b.type || b.type === "text").map(b => b.text || "").join("");
+  // A reply that ran out of room is a different failure from a reply that was badly formed, and every caller's
+  // message said "NO_JSON_FOUND" for both. Said once here, where the stop reason is still known.
+  if (data.stop_reason === "max_tokens") console.warn(`[callClaude] task=${task} ran out of room at ${max_tokens} tokens (${text.trim() ? "the answer is cut off" : "nothing was written — the allowance went to thinking"})`);
+  if (typeof opts.onMeta === "function") { try { opts.onMeta({ stop_reason: data.stop_reason, model: served, usage: u, max_tokens }); } catch { /* a listener never breaks a call */ } }
   // SNG-186 §2f: hand the whole exchange to the dev observer if one is armed. Wrapped so a capture
   // bug can never break a turn — observation must be strictly safer than not observing.
   if (_callObserver) {
@@ -148,6 +158,19 @@ export function parseLooseJSON(raw) {
 }
 
 export async function callClaudeJSON(messages, opts = {}) {
-  const raw = await callClaude(messages, opts);
-  return parseLooseJSON(raw);
+  let meta = null;
+  const raw = await callClaude(messages, { ...opts, onMeta: m => { meta = m; } });
+  try { return parseLooseJSON(raw); }
+  catch (err) {
+    // ⛔ CUT OFF IS NOT MALFORMED. A reply that stopped at its allowance has no closing brace to find, so it failed
+    // here as "NO_JSON_FOUND" and every caller threw the whole answer away ("The weave slipped", twice in a row,
+    // 2026-12-12). Asked again ONCE with twice the room; a second cut-off is reported as what it is.
+    if (meta?.stop_reason !== "max_tokens" || opts._roomRetried) throw err;
+    const room = Math.min((meta.max_tokens || 1024) * 2, 16000);
+    console.warn(`[callClaudeJSON] task=${opts.task || "_default"} was cut off — asking once more with ${room} tokens`);
+    let meta2 = null;
+    const raw2 = await callClaude(messages, { ...opts, maxTokens: room, onMeta: m => { meta2 = m; } });
+    try { return parseLooseJSON(raw2); }
+    catch (err2) { throw (meta2?.stop_reason === "max_tokens" ? new Error("REPLY_CUT_OFF") : err2); }
+  }
 }

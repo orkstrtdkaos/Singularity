@@ -16,6 +16,34 @@
   "next": [],
   "releases": [
     {
+      "version": "2.28.4",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A new character is made once",
+          "summary": "Pressing Begin twice no longer makes a second character or runs the opening scene twice, and the world's arrival now shows the moment the closing film lifts.",
+          "detail": "After the short film at the end of character creation, the story form came back for a few seconds with its Begin button still working. A second press made a second character with the same name and put two openings into one scene."
+        },
+        {
+          "kind": "fix",
+          "title": "“Weave in the valley” finishes",
+          "summary": "The weave has more room to write, and a draft that runs out of room is asked for once more instead of being thrown away.",
+          "detail": "A rich story could run past the space allowed and came back as “The weave slipped”. The same second try now covers every place the game asks for a structured answer."
+        },
+        {
+          "kind": "fix",
+          "title": "The first scene arrives the first time",
+          "summary": "When the game master's reply comes back empty or cut off, the game asks again cleanly with more room instead of failing a second time."
+        },
+        {
+          "kind": "fix",
+          "title": "A new player can start from their own page",
+          "summary": "A player with no characters yet now sees a New Character button there."
+        }
+      ]
+    },
+    {
       "version": "2.28.3",
       "date": "2026-12-11",
       "entries": [

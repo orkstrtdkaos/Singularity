@@ -94,6 +94,13 @@ Turns 5 and 6 (10:12 to 10:16):
   laid first"*, and the roll line says **conserve**, which I hadn't set this turn. Together with F25 and F27: what the
   player picks (craft and intensity) and what the GM narrates and charges don't line up. One investigation for CCode:
   log the craft and intensity sent with each turn beside what the roll line and narration show.
+| — | Level Up screen: learned **Scholar's Margin** (2 pts, Quill's Cogitant craft: she surfaces a real lore fragment once a scene) | — | — | — | 3 of 3 crafts | First the list said "reasoning about your next crafts…" with four quick picks; then it redrew with reasoned picks (Scholar's Margin, Cold-Read, Standing Word, Weighed Word), each with a why. Good reasons, well written. | ~15 s to reason |
+
+- **F30 (P2).** **The Level Up list redraws when its reasoning finishes,** and my first Learn click (on the quick list)
+  did nothing: the button moved under the pointer. A player can spend points on the wrong craft this way. Fix: show the
+  reasoned list only when it's ready, or keep the quick list and add the reasons in place.
+- **F31 (P3).** On the quick list, **Scholar's Margin said "fills your MOVE gap"** but carries no Move tag (Reveal,
+  Foresee, Open). The reasoned list's own text doesn't make that claim.
 
 ---
 

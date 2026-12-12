@@ -63,6 +63,10 @@
     {
       "abilityId": "standing_word",
       "level": 1
+    },
+    {
+      "abilityId": "direct_path",
+      "level": 1
     }
   ],
   "alignment": {
@@ -551,17 +555,17 @@
       "startedAt": "2026-12-12T19:59:45.851Z"
     },
     {
-      "id": "journey-gen-harmonic-heights-165",
+      "id": "journey-harmonic_heights_terrace-165",
       "kind": "journey",
       "structured": false,
       "status": "active",
-      "title": "Journey to Harmonic Heights",
-      "summary": "about 1 day on foot · 1 ration for the road — you carry 0 (1 short) · 1 night in the open · the worst of the road: Harmonic Heights (dangerous) · alone. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
+      "title": "Journey to a place you have not heard of, hubward and widdershins from here",
+      "summary": "about 268.1 days on foot, by way of Axis Gate · 135 rations for the road — you carry 0 (135 short) · 264 nights in the open, 4 under a roof · the worst of the road: The Sunken Choir (perilous) · alone. Ready yourself — rations, your people, what you leave behind — and set out when you are ready.",
       "progress": [],
       "giver": null,
-      "startedAt": "2026-12-12T19:59:45.868Z",
+      "startedAt": "2026-12-12T20:06:50.472Z",
       "startedAtDay": 3,
-      "journeyDestId": "gen-harmonic-heights"
+      "journeyDestId": "harmonic_heights_terrace"
     }
   ],
   "npcRegistry": {
@@ -2113,7 +2117,7 @@
     "wits": 3
   },
   "pendingSubPoints": 3,
-  "skillPoints": 7,
+  "skillPoints": 5,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -3832,8 +3836,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797105724762,
-  "rev": 127,
+  "updatedAt": 1797106010472,
+  "rev": 133,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -4699,30 +4703,30 @@
   "conditions": [],
   "_intentAsked": null,
   "_suggestCache": {
-    "level": 3,
+    "level": 6,
     "picks": [
       {
-        "abilityId": "pattern_sense",
-        "why": "This character's whole kit is about extracting truth from particulars — Verity, Weight of Truth, Plain Seeing — and Pattern-Sense is exactly that loop extended: it names the structure under the instances, which is how a cerebral, long-game scholar actually thinks. It deepens the signature without redundancy.",
+        "abilityId": "known_price",
+        "why": "You read situations with razor precision (Verity r2, Plain Seeing r2, cerebral fingerprint) but your influence toolkit is entirely truth-revealing — you have no craft for the negotiation layer, the moment of exchange. Known Price gives your scholar-sage the tool to turn what you've already read about someone into an actual settlement, closing the gap between 'I know what they want' and 'I got it.'",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "force_the_move",
+        "why": "Your kit is heavy on information and verification (six truth-family crafts) but thin on converting that advantage into decisive action — you can establish a fact but not break an opponent's position with it. Force the Move is the pressure valve: the one sentence that makes a well-read adversary commit before they're ready, which is exactly how a strategist/long_game character cashes in accumulated knowledge.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "quiet_the_room",
+        "why": "You have silver_tongue and stalwart aptitudes and a social streak, but nothing in your kit handles fear, panic, or emotional chaos — the moments when your truth-work and influence crafts become unreachable because the room has already ignited. Quiet the Room is a 1-point fix for the single situation where your entire cerebral kit goes offline.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "echo_memory",
+        "why": "Plain Seeing and Verity are your two most-used crafts by a wide margin — you are fundamentally a character who reconstructs what actually happened. Echo Memory extends that exact function into the past, letting you pull voices and footsteps out of a room you weren't in. It deepens your signature without adding a redundant truth-layer you already have.",
         "fit": "strength"
-      },
-      {
-        "abilityId": "the_true_figure",
-        "why": "They have multiple KNOW crafts but none that formally names the one decisive thing in a scene or record — True Figure fills precisely that slot, and for a cautious cerebral player who reads every situation before acting, having a craft that crystalises a single true conclusion is a natural reach.",
-        "fit": "synergy"
-      },
-      {
-        "abilityId": "mind_read_folk",
-        "why": "They have social score and the scholar/sage aptitudes but zero craft for reading people — Cold-Read closes the gap between their cerebral dominance and the social layer they're currently blind in, without asking them to become a social character, just a sharper observer of persons.",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "shielding_word",
-        "why": "A cautious character with no protective craft at all is a real structural hole: everything they own is knowing or asserting, and if harm comes for them or someone nearby they have no answer. Shielding Word is thematically native to a truth-speaker — a spoken certainty as a ward — and closes the only defensive gap in their kit.",
-        "fit": "gap"
       }
     ],
-    "note": "No aspirations declared means this level is about self-definition: the first two picks deepen who they already are, the second two answer the two things they cannot currently do at all — read persons, and protect."
+    "note": "Four of your owned crafts (Unbearable Word, True Ground, Established Fact, Direct Path) sit at zero use — before going wider, it's worth asking whether the gaps above are better filled by finally reaching for what you already carry."
   },
   "ladderPaid": {
     "reason": 5,
@@ -4776,9 +4780,9 @@
     }
   },
   "journey": {
-    "id": "journey-gen-harmonic-heights-165",
-    "destId": "gen-harmonic-heights",
-    "destName": "Harmonic Heights",
+    "id": "journey-harmonic_heights_terrace-165",
+    "destId": "harmonic_heights_terrace",
+    "destName": "a place you have not heard of, hubward and widdershins from here",
     "fromId": "the_unblinking_stone",
     "fromName": "The Unblinking Stone",
     "createdWorldDay": 165,
@@ -4786,34 +4790,83 @@
       {
         "key": "road-0",
         "kind": "road",
-        "label": "on foot",
-        "days": 1,
+        "label": "on foot, by way of Axis Gate",
+        "days": 268.1,
         "energy": 0,
         "path": [
           "the_unblinking_stone",
-          "gen-harmonic-heights"
+          "the_axis_gate",
+          "echo_river_crossing",
+          "millbrook",
+          "sunken_choir",
+          "harmonic_heights_terrace"
         ],
         "gate": null,
         "worst": {
-          "id": "gen-harmonic-heights",
-          "name": "Harmonic Heights",
-          "level": 2
+          "id": "sunken_choir",
+          "name": "The Sunken Choir",
+          "level": 3
         },
-        "nights": 1,
-        "roofs": 0,
-        "camps": 1,
+        "nights": 268,
+        "roofs": 4,
+        "camps": 264,
         "legs": [
           {
             "i": 0,
             "fromId": "the_unblinking_stone",
-            "toId": "gen-harmonic-heights",
+            "toId": "the_axis_gate",
             "fromName": "The Unblinking Stone",
-            "toName": "Harmonic Heights",
-            "days": 1.0001426262325634,
+            "toName": "Axis Gate",
+            "days": 126.98185481968004,
             "danger": 2,
-            "roof": false,
+            "roof": true,
             "gate": null,
             "straight": true
+          },
+          {
+            "i": 1,
+            "fromId": "the_axis_gate",
+            "toId": "echo_river_crossing",
+            "fromName": "Axis Gate",
+            "toName": "Echo River Crossing",
+            "days": 53.85927675240769,
+            "danger": 0,
+            "roof": true,
+            "gate": null
+          },
+          {
+            "i": 2,
+            "fromId": "echo_river_crossing",
+            "toId": "millbrook",
+            "fromName": "Echo River Crossing",
+            "toName": "Millbrook",
+            "days": 0.9079934776103253,
+            "danger": 0,
+            "roof": true,
+            "gate": null
+          },
+          {
+            "i": 3,
+            "fromId": "millbrook",
+            "toId": "sunken_choir",
+            "fromName": "Millbrook",
+            "toName": "The Sunken Choir",
+            "days": 33.465871561255774,
+            "danger": 3,
+            "roof": true,
+            "gate": null,
+            "straight": true
+          },
+          {
+            "i": 4,
+            "fromId": "sunken_choir",
+            "toId": "harmonic_heights_terrace",
+            "fromName": "The Sunken Choir",
+            "toName": "Harmonic Heights — Lower Terrace",
+            "days": 52.92372715688736,
+            "danger": 0,
+            "roof": true,
+            "gate": null
           }
         ]
       }
@@ -4821,7 +4874,7 @@
     "chosenKey": "road-0",
     "soleWay": true,
     "rations": {
-      "needed": 1,
+      "needed": 135,
       "carried": 0
     },
     "company": [],

@@ -178,169 +178,167 @@
         "player": "Climb down and go straight to the Orrins' door",
         "summary": "Halvard slipped on the way down the mast, tore his forearm, and lost time being bound up and steadied before he could set out for the Orrins' door.",
         "narration": "The descent is worse than the climb. The ladder-rungs are gritty under your palms, the mast leans into your shoulder, and your arms are shaking from holding the weight down at a breath's pace. Halfway down your boot finds the bracket Pell named and slips off the wet iron. You hang by your hands for a long second. Ilse hauls on the guy-rope and the mast shudders, and your forearm drags down a rung and opens along the inside. It bleeds freely onto the grit.\n\nPell has the ladder's foot in his hands before you reach it, steadying it by ear. 'Bracket,' he says, and he's right: your boot finds it on the second try. Ilse catches your sleeve when you're low enough, and you step off onto rock. You are breathing like a man who has run, and you are slower than you meant to be. Marrow comes down off the coping in three short hops and lands on the wall-top to look at your arm. It doesn't croak. It just looks.\n\nYou lose the best of a quarter hour to a torn sleeve, Ilse's kerchief knotted tight, and Pell's palm still flat on the quiet stay-line, saying it hasn't picked up again. The Orrin' door is at the end of the lane below the terrace steps. You can see it from here, shut, with nobody on the step. The lane is empty of anyone who would stop you. The word that the household was stirring has not become a person at the door yet, and whatever is happening in that front room is happening a little later than you'd meant to find it."
+      },
+      {
+        "player": "Go to the Orrins' door as you are, with the kerchief tied over your arm",
+        "summary": "Bound up in Ilse's kerchief, Halvard walks down the terrace lane to the Orrins' shut door and hears the household stirring inside.",
+        "narration": "Ilse's knot holds, and the kerchief is already going dark at the center. You walk. Pell's hand stays on the stay-line behind you, still listening, while Ilse and Marrow keep pace. The terrace steps are warm under your boots after the cold of the iron, and at the bottom the lane runs narrow and shaded between two house-walls.\n\nThe Orrin' door is the one at the end, shut, with a pair of boots set neatly on the step. Nobody is standing outside it now. A neighbor's shutter eases open as you pass and closes again. Halfway down the lane you can hear something from inside the house: a chair scraping once on a floorboard, and a long, low cough, the sound of someone clearing a throat that has not been used in hours.\n\nYou reach the door. Your forearm is hot and tight under the cloth, and Ilse breathes beside you. Marrow lands on the lintel above the boots and turns its calm eye on the wood, and then on you."
       }
     ],
     "lastTurn": {
-      "narration": "The descent is worse than the climb. The ladder-rungs are gritty under your palms, the mast leans into your shoulder, and your arms are shaking from holding the weight down at a breath's pace. Halfway down your boot finds the bracket Pell named and slips off the wet iron. You hang by your hands for a long second. Ilse hauls on the guy-rope and the mast shudders, and your forearm drags down a rung and opens along the inside. It bleeds freely onto the grit.\n\nPell has the ladder's foot in his hands before you reach it, steadying it by ear. 'Bracket,' he says, and he's right: your boot finds it on the second try. Ilse catches your sleeve when you're low enough, and you step off onto rock. You are breathing like a man who has run, and you are slower than you meant to be. Marrow comes down off the coping in three short hops and lands on the wall-top to look at your arm. It doesn't croak. It just looks.\n\nYou lose the best of a quarter hour to a torn sleeve, Ilse's kerchief knotted tight, and Pell's palm still flat on the quiet stay-line, saying it hasn't picked up again. The Orrin' door is at the end of the lane below the terrace steps. You can see it from here, shut, with nobody on the step. The lane is empty of anyone who would stop you. The word that the household was stirring has not become a person at the door yet, and whatever is happening in that front room is happening a little later than you'd meant to find it.",
-      "sceneSummary": "Halvard slipped on the way down the mast, tore his forearm, and lost time being bound up and steadied before he could set out for the Orrins' door.",
+      "narration": "Ilse's knot holds, and the kerchief is already going dark at the center. You walk. Pell's hand stays on the stay-line behind you, still listening, while Ilse and Marrow keep pace. The terrace steps are warm under your boots after the cold of the iron, and at the bottom the lane runs narrow and shaded between two house-walls.\n\nThe Orrin' door is the one at the end, shut, with a pair of boots set neatly on the step. Nobody is standing outside it now. A neighbor's shutter eases open as you pass and closes again. Halfway down the lane you can hear something from inside the house: a chair scraping once on a floorboard, and a long, low cough, the sound of someone clearing a throat that has not been used in hours.\n\nYou reach the door. Your forearm is hot and tight under the cloth, and Ilse breathes beside you. Marrow lands on the lintel above the boots and turns its calm eye on the wood, and then on you.",
+      "sceneSummary": "Bound up in Ilse's kerchief, Halvard walks down the terrace lane to the Orrins' shut door and hears the household stirring inside.",
       "choices": [
         {
-          "label": "Go to the Orrins' door as you are, with the kerchief tied over your arm",
+          "label": "Knock, and say plainly who you are and what you did",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {},
+          "axes": {
+            "falsehood_truth": 0.4
+          },
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "travel",
-            "help",
-            "careful"
+            "careful",
+            "persuade"
           ],
-          "trivial": true
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Ask Ilse to go ahead and knock while you get your breath, then follow her in",
+          "label": "Open the door yourself and go in toward the cough",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "risky"
+          ],
+          "abilityId": "given_way",
+          "energyCost": 4,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Marrow what it sees through the wood before you go in",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Tell Ilse to knock first, and wait behind her with your arm out of sight",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "help",
-            "careful"
+            "careful",
+            "help"
           ],
-          "trivial": true
-        },
-        {
-          "label": "Have Pell put his palm back on the line and tell you if the hum has returned, before you leave the mast",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "trivial": false
-        },
-        {
-          "label": "Stop and ask Marrow what it makes of the Orrins' street from where it sits",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "study"
-          ],
-          "trivial": true
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": -4,
-        "energy": -6,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-stay-on-the-mast",
-          "note": "Stay ended at the hatch; Halvard slipped on the descent, cut his forearm, and lost time before he could reach the Orrins' door."
+          "note": "Halvard, bound up in Ilse's kerchief, reached the Orrins' door at the end of the lane and can hear the household stirring."
         }
       ],
       "scene": {
-        "setting": "Outdoors at the foot of the listing relay mast on the lower terrace, midday. The stay-lines are silent and run down to ring-bolts in the terrace rock. The lane to the Orrins' door starts below the terrace steps.",
+        "setting": "Outdoors in the narrow lane below the terrace steps, midday, at the Orrins' shut door. The lane is shaded between two house-walls; the door is wood, with a pair of boots on the step.",
         "npcsPresent": [
           {
-            "name": "Pell Anders",
-            "state": "At the foot of the mast with his palm on the nearest stay-line, listening for the hum"
-          },
-          {
             "name": "Ilse Corvane Hathe",
-            "state": "Beside Halvard with the guy-rope slack in her hands, her kerchief tied around his forearm"
+            "state": "Beside Halvard at the door, her kerchief tied over his forearm"
           },
           {
             "name": "Marrow",
-            "state": "On the wall-top coping beside Halvard, watching his arm"
+            "state": "On the lintel above the boots, watching the door and then Halvard"
           }
         ],
         "objects": [
-          "stay-lines, silent",
-          "guy-rope, now slack",
+          "the Orrins' shut door",
+          "a pair of boots on the step",
           "Ilse's kerchief knotted over Halvard's torn forearm",
-          "open service hatch, hanging on one hinge, high above",
-          "the Orrins' door at the end of the lane, shut"
+          "a neighbor's shutter, closed again"
         ],
         "threads": [
-          "Whether the Orrins are waking, and who was at their door",
-          "The mast still leans and the terrace has not yet decided what to do with it",
+          "Whether the Orrins are waking, and who answers the knock",
+          "The mast still leans and the terrace has not decided what to do with it",
           "The terrace's hands are still unasked"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "pell-anders",
-          "note": "Steadied the ladder's foot by ear and called Halvard's boot to the bracket; stayed with his palm on the stay-line.",
-          "learned": [
-            "Judges the stay-line has not hummed again since the weight came off"
-          ]
-        },
-        {
-          "op": "update",
           "npcId": "cantor-ilse-hathe",
-          "note": "Caught Halvard's sleeve at the bottom of the ladder and bound his torn forearm with her own kerchief.",
-          "learned": [
-            "Has seen him hurt and unsteady after the unmaking"
-          ]
+          "note": "Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm.",
+          "relationshipDelta": 0
         },
         {
           "op": "update",
           "npcId": "marrow",
-          "note": "Dropped from the coping to the wall-top beside Halvard and looked at his arm, saying nothing.",
-          "learned": [
-            "Halvard's arm is cut but not badly"
-          ]
+          "note": "Flew ahead to the lintel above the Orrins' door and watched the wood."
         }
       ],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "the descent, the bandaging, and a short pause at the mast's foot"
+        "why": "a short walk down the terrace steps and the lane"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors at the foot of the listing relay mast on the lower terrace, midday. The stay-lines are silent and run down to ring-bolts in the terrace rock. The lane to the Orrins' door starts below the terrace steps.",
+      "setting": "Outdoors in the narrow lane below the terrace steps, midday, at the Orrins' shut door. The lane is shaded between two house-walls; the door is wood, with a pair of boots on the step.",
       "npcsPresent": [
         {
-          "name": "Pell Anders",
-          "state": "At the foot of the mast with his palm on the nearest stay-line, listening for the hum"
-        },
-        {
           "name": "Ilse Corvane Hathe",
-          "state": "Beside Halvard with the guy-rope slack in her hands, her kerchief tied around her forearm"
+          "state": "Beside Halvard at the door, her kerchief tied over her forearm"
         },
         {
           "name": "Marrow",
-          "state": "On the wall-top coping beside Halvard, watching his arm"
+          "state": "On the lintel above the boots, watching the door and then Halvard"
         }
       ],
       "objects": [
-        "stay-lines, silent",
-        "guy-rope, now slack",
+        "the Orrins' shut door",
+        "a pair of boots on the step",
         "Ilse's kerchief knotted over Halvard's torn forearm",
-        "open service hatch, hanging on one hinge, high above",
-        "the Orrins' door at the end of the lane, shut"
+        "a neighbor's shutter, closed again"
       ],
       "threads": [
-        "Whether the Orrins are waking, and who was at their door",
-        "The mast still leans and the terrace has not yet decided what to do with it",
+        "Whether the Orrins are waking, and who answers the knock",
+        "The mast still leans and the terrace has not decided what to do with it",
         "The terrace's hands are still unasked"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "pell-anders-house",
       "name": "Pell Anders' House",
@@ -368,14 +366,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most.",
         "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon.",
         "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided.",
         "Ilse brought Halvard to Pell Anders, the old rigger with failing eyes who set the mast's original stay-lines, at his house against the terrace wall.",
         "Fault-Sense on the stay-lines found only the household's held weight, not the rigging's fault. Pell Anders says to put a hand on a line and offers what his hands remember of load.",
         "Pell showed Halvard where to read the stay-line by hand. The hum runs thickest on the line toward the Orrins' door, but its direction can only be settled at the service hatch.",
         "Halvard spoke the end of the stay at the service hatch and let the held weight down slowly; the hum went out of the Orrins' line and word came up that the household is stirring. The mast still leans.",
-        "Stay ended at the hatch; Halvard slipped on the descent, cut his forearm, and lost time before he could reach the Orrins' door."
+        "Stay ended at the hatch; Halvard slipped on the descent, cut his forearm, and lost time before he could reach the Orrins' door.",
+        "Halvard, bound up in Ilse's kerchief, reached the Orrins' door at the end of the lane and can hear the household stirring."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -393,7 +391,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Walked the Orrins' floor, stopped at each sleeper's head and judged them slow, not ending; held Halvard's eye from the second pallet.",
         "[d1] Shifted a wing-tip at the warm spot over the child's pallet, confirming Halvard's read.",
         "[d1] Stayed on the second pallet's frame, watching Halvard and the room.",
         "[d1] Stayed on the second pallet's frame while Halvard read Edda.",
@@ -402,7 +399,8 @@
         "[d1] Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother.",
         "[d1] Moved to the coping above the service hatch and watched it, not Halvard.",
         "[d1] Moved its eye from the hatch to Halvard once the iron went quiet.",
-        "[d1] Dropped from the coping to the wall-top beside Halvard and looked at his arm, saying nothing."
+        "[d1] Dropped from the coping to the wall-top beside Halvard and looked at his arm, saying nothing.",
+        "[d1] Flew ahead to the lintel above the Orrins' door and watched the wood."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -427,7 +425,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 21
+      "met": 22
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -441,7 +439,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d1] Stayed on the lane and did not ask what Halvard found.",
         "[d1] Stayed silent on the lane while Halvard traced the line through Edda.",
         "[d1] Took Halvard's plain account of the anchor and stepped to the sill without speaking.",
         "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer.",
@@ -450,7 +447,8 @@
         "[d1] Stood very still by the door while Halvard's reading failed.",
         "[d1] Followed the two of them up to the mast and watched.",
         "[d1] Held the guy-rope while Halvard climbed and spoke the stay's end at the hatch; heard word from the Orrins' street.",
-        "[d1] Caught Halvard's sleeve at the bottom of the ladder and bound his torn forearm with her own kerchief."
+        "[d1] Caught Halvard's sleeve at the bottom of the ladder and bound his torn forearm with her own kerchief.",
+        "[d1] Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm."
       ],
       "knownFacts": [
         "The ending did not unload slowly; the seal broke at the flaw",
@@ -477,7 +475,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 18
+      "met": 19
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -1728,7 +1726,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 17,
+    "turnsSinceOffer": 18,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -3064,15 +3062,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.358096892755785,
-    "social": 17.81123956937653,
-    "cautious": 9.49082008539032,
-    "strategic": 6.041871559111587,
-    "ruthless": 1.5150866784682244,
-    "generous": 6.209664766104283,
-    "risky": 1.6590206855639233,
-    "leadership": 0.70155967750146,
-    "physical": 0.975
+    "cerebral": 20.82414447043689,
+    "social": 17.365958580142117,
+    "cautious": 10.253549583255563,
+    "strategic": 5.890824770133797,
+    "ruthless": 1.4772095115065187,
+    "generous": 7.054423146951676,
+    "risky": 1.6175451684248252,
+    "leadership": 0.6840206855639235,
+    "physical": 0.9506249999999999
   },
   "aptitudes": [
     "silver_tongue",
@@ -3080,7 +3078,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 23,
+  "actionCount": 24,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3305,8 +3303,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797102877758,
-  "rev": 45,
+  "updatedAt": 1797102926538,
+  "rev": 46,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3337,7 +3335,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 4
+    "the_echo_vale": 5
   },
   "localLayouts": {
     "the_scour": {
@@ -3417,10 +3415,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T19:14:37.749Z",
+      "lastAt": "2026-12-12T19:15:26.534Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 24
+      "beats": 25
     }
   ],
   "filmsUnlocked": {
@@ -3519,13 +3517,13 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 22,
-    "choices": 22,
+    "sceneSummary": 23,
+    "choices": 23,
     "characterDeltas": 19,
-    "scene": 22,
-    "npcUpdates": 22,
-    "timeOps": 21,
-    "sceneEnded": 21,
+    "scene": 23,
+    "npcUpdates": 23,
+    "timeOps": 22,
+    "sceneEnded": 22,
     "deeds": 4,
     "ledgerEvents": 3,
     "standingOps": 2,
@@ -3533,13 +3531,13 @@
     "factUpdates": 11,
     "placeUpdates": 13,
     "codexUpdates": 16,
-    "questUpdates": 17,
+    "questUpdates": 18,
     "moveTo": 2,
     "offer": 1,
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 22,
+  "_opTurns": 23,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3571,16 +3569,16 @@
     "study": 9,
     "investigate": 6,
     "analyze": 5,
-    "careful": 12,
+    "careful": 13,
     "discipline": 5,
     "plan": 4,
     "negotiate": 1,
     "scout": 4,
     "persuade": 7,
     "threaten": 2,
-    "travel": 4,
+    "travel": 5,
     "rapport": 1,
-    "help": 5,
+    "help": 6,
     "risky": 2,
     "calm": 1,
     "lead": 1,

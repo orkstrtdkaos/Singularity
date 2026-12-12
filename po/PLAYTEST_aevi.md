@@ -101,6 +101,10 @@ Turns 5 and 6 (10:12 to 10:16):
   reasoned list only when it's ready, or keep the quick list and add the reasons in place.
 - **F31 (P3).** On the quick list, **Scholar's Margin said "fills your MOVE gap"** but carries no Move tag (Reveal,
   Foresee, Open). The reasoned list's own text doesn't make that claim.
+| — | Placed **+3 attribute points**: Reason 4 → 5, Insight 4 → 5, Rapport 3 → 4 | — | — | 105 → **129** max | — | Each + applies at once, no dialog. Unbearable Word (Rapport) 22% → 32% here. Health 25 → 30 came with the level. | instant |
+
+- **F32 (P3).** Reason's button says **"+8 max energy"**; raising it took max energy from 105 to **129 (+24)**. Either
+  the tooltip or the formula is off (it looks like 8 × 3).
 
 ---
 

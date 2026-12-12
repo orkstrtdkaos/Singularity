@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 1,
-  "xp": 0,
+  "xp": 14,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -41,12 +41,15 @@
       "native": true
     }
   ],
-  "alignment": {},
+  "alignment": {
+    "destruction_creation": -0.0675,
+    "concrete_abstract": 0.0625
+  },
   "attunement": 1,
   "maxHealth": 30,
   "health": 30,
   "maxEnergy": 100,
-  "energy": 100,
+  "energy": 93,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -90,40 +93,27 @@
         "player": null,
         "summary": "Morning in Middlewater: Halvard wakes to a cold room, a Heights letter asking him to speak an old stay's ending, and a boundary hearing due at midday. Marrow watches.",
         "narration": "The cooper's shop below is already loud with planing, and the smell of cut oak comes up through the floorboards. Your front room is cold; the stove has gone out in the night and no one has relit it. On the long table sit a folded hearing notice, a sealed letter with a Heights cantor's mark on it, and a cup of water gone still. Outside the window the Middlewater square is filling with farm carts muddied to the axles, the early rains having turned the cart-ruts into shallow brown streams.\n\nThe letter is the thing you have been avoiding. It asks you to come up to the Heights and speak the ending of a stay you sealed yourself, in the unmaking, when you were young and sure. The notice beneath it is for an ordinary boundary quarrel between two farm families, due at midday. Both are yours. Only one of them has been sitting on your chest for a month.\n\nAcross the table, Marrow the carrion bird has settled on the back of the empty chair, watching the letter without blinking, as though it already knows how the matter ends and is in no hurry to tell you."
+      },
+      {
+        "player": "I relight the stove first. Then I sit down and read the Heights letter out loud to the bird, all of it, including the part I don't like, and I look hard at my own old seal on the stay it names: Found Fault, where is the weak place in what I made back then?",
+        "summary": "Halvard relights the stove, reads the Heights letter aloud to Marrow, and finds the hairline flaw in his old stay-seal.",
+        "narration": "You kneel at the cold stove, strike flint into the kindling you'd left stacked in the box, and coax a flame until the iron ticks with heat. The room warms slowly. Then you pull the chair out from the long table, sit, and unfold the Heights letter. You read it aloud, every line, including the cantor's phrase about 'the mercy you once called finished' that you would rather skip. Marrow's head tilts. It does not interrupt.\n\nThe old seal lies beside the notice on the table: the press-stamped disc you pulled from the back room this morning. You turn it under the window light and run your thumb across the edge until you find it. A hairline seam where the wax was poured too fast, a crack that runs nearly through the stamp's left arm. It was never a clean seal. The stay you sealed was already fragile the day you closed it, and the flaw sits exactly where the ending was meant to hold.\n\nMarrow shifts on the chair back and looks at the seal, then at you, and croaks once, low. It says nothing else."
       }
     ],
     "lastTurn": {
-      "narration": "The cooper's shop below is already loud with planing, and the smell of cut oak comes up through the floorboards. Your front room is cold; the stove has gone out in the night and no one has relit it. On the long table sit a folded hearing notice, a sealed letter with a Heights cantor's mark on it, and a cup of water gone still. Outside the window the Middlewater square is filling with farm carts muddied to the axles, the early rains having turned the cart-ruts into shallow brown streams.\n\nThe letter is the thing you have been avoiding. It asks you to come up to the Heights and speak the ending of a stay you sealed yourself, in the unmaking, when you were young and sure. The notice beneath it is for an ordinary boundary quarrel between two farm families, due at midday. Both are yours. Only one of them has been sitting on your chest for a month.\n\nAcross the table, Marrow the carrion bird has settled on the back of the empty chair, watching the letter without blinking, as though it already knows how the matter ends and is in no hurry to tell you.",
-      "sceneSummary": "Morning in Middlewater: Halvard wakes to a cold room, a Heights letter asking him to speak an old stay's ending, and a boundary hearing due at midday. Marrow watches.",
+      "narration": "You kneel at the cold stove, strike flint into the kindling you'd left stacked in the box, and coax a flame until the iron ticks with heat. The room warms slowly. Then you pull the chair out from the long table, sit, and unfold the Heights letter. You read it aloud, every line, including the cantor's phrase about 'the mercy you once called finished' that you would rather skip. Marrow's head tilts. It does not interrupt.\n\nThe old seal lies beside the notice on the table: the press-stamped disc you pulled from the back room this morning. You turn it under the window light and run your thumb across the edge until you find it. A hairline seam where the wax was poured too fast, a crack that runs nearly through the stamp's left arm. It was never a clean seal. The stay you sealed was already fragile the day you closed it, and the flaw sits exactly where the ending was meant to hold.\n\nMarrow shifts on the chair back and looks at the seal, then at you, and croaks once, low. It says nothing else.",
+      "sceneSummary": "Halvard relights the stove, reads the Heights letter aloud to Marrow, and finds the hairline flaw in his old stay-seal.",
       "choices": [
         {
-          "label": "Read the Heights letter properly and decide what it asks of you",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "emotional_logical": 0.3
-          },
+          "label": "Ask Marrow whether the flaw in the seal is what let the stay outlast its ending",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Relight the stove and set the front room for the midday hearing",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful"
+            "scout",
+            "study"
           ],
           "abilityId": null,
           "energyCost": null,
@@ -132,37 +122,37 @@
           "emergenceId": null
         },
         {
-          "label": "Go down and ask the cooper what he has heard about the Heights stay",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
+          "label": "Press along the seam with Found Fault to see how deep the flaw runs in the seal's grain",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "negotiate"
+            "study",
+            "careful"
           ],
-          "abilityId": null,
-          "energyCost": null,
+          "abilityId": "found_fault",
+          "energyCost": 5,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Ask Marrow what it sees coming for the letter",
+          "label": "Write a reply to the cantor accepting the hearing, and hold it until midday",
           "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {
-            "death_life": -0.2
-          },
-          "difficulty": "hard",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study"
+            "plan"
           ],
           "abilityId": null,
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
@@ -170,78 +160,95 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
+        "energy": -2,
         "inventoryAdd": [],
         "inventoryRemove": [],
-        "xp": 0
+        "xp": 6
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "standingOps": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "note": "Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp.",
+          "learned": [
+            "The old stay's seal has a hairline flaw running through the stamp's left arm."
+          ],
+          "skillsObserved": [],
+          "relationshipDelta": 1
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The seal on Halvard's old stay has a hairline flaw through the stamp's left arm, poured too fast."
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-old-stay",
+          "label": "The Old Stay",
+          "kind": "event",
+          "entityId": null,
+          "fact": "The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
+          "links": [
+            "marrow"
+          ]
+        }
+      ],
       "scene": {
-        "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold and grey light through a rain-streaked window, stove unlit.",
+        "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold grey light through a rain-streaked window, stove now lit and warming.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "perched on the back of an empty chair, watching the letter."
+            "state": "perched on the back of an empty chair, watching the seal and the letter"
           }
         ],
         "objects": [
           "folded hearing notice",
-          "sealed letter with a Heights cantor's mark",
+          "sealed Heights letter with a cantor's mark",
+          "old press-stamped seal",
           "cup of still water",
           "long table",
           "six mismatched chairs",
-          "cold stove",
-          "seal-press in the back room"
+          "lit stove"
         ],
         "threads": [
-          "the Heights letter asking him to speak an old stay's ending",
+          "the Heights letter asking him to speak the old stay's ending",
           "the midday boundary hearing between two farm families"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "meet",
-          "npcId": "marrow",
-          "name": "Marrow",
-          "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
-          "gender": "unknown",
-          "pronouns": "it",
-          "sex": "none",
-          "description": "A big grey-black corvid, ragged and unbothered, with an eye that is far too calm.",
-          "note": "Sits at the edge of the room watching the Heights letter."
-        }
-      ],
       "timeOps": {
         "hoursPassed": 0.5,
-        "why": "a quick morning read and first decisions"
+        "why": "stove, reading, and inspecting the seal"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold and grey light through a rain-streaked window, stove unlit.",
+      "setting": "Halvard's front room above the cooper's shop in Middlewater, early morning, cold grey light through a rain-streaked window, stove now lit and warming.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched on the back of an empty chair, watching the letter."
+          "state": "perched on the back of an empty chair, watching the seal and the letter"
         }
       ],
       "objects": [
         "folded hearing notice",
-        "sealed letter with a Heights cantor's mark",
+        "sealed Heights letter with a cantor's mark",
+        "old press-stamped seal",
         "cup of still water",
         "long table",
         "six mismatched chairs",
-        "cold stove",
-        "seal-press in the back room"
+        "lit stove"
       ],
       "threads": [
-        "the Heights letter asking him to speak an old stay's ending",
+        "the Heights letter asking him to speak the old stay's ending",
         "the midday boundary hearing between two farm families"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
@@ -265,11 +272,14 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
-        "[d1] Sits at the edge of the room watching the Heights letter."
+        "[d1] Sits at the edge of the room watching the Heights letter.",
+        "[d1] Watched the seal's flaw and the letter without interrupting; croaked once, low, at the crack in the stamp."
       ],
-      "knownFacts": [],
+      "knownFacts": [
+        "The old stay's seal has a hairline flaw running through the stamp's left arm."
+      ],
       "skillsObserved": [],
       "status": "active",
       "sex": "none",
@@ -284,14 +294,17 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
     "the_scour": {
       "visits": 1,
       "notes": [],
-      "flags": {}
+      "flags": {},
+      "vectorsKnown": [
+        "destruction_creation"
+      ]
     }
   },
   "worldState": {
@@ -1257,10 +1270,10 @@
     ],
     "worldMovedOnSeen": {
       "water_crisis": {
-        "beats": 1
+        "beats": 2
       }
     },
-    "turnsSinceOffer": 1
+    "turnsSinceOffer": 2
   },
   "domains": {
     "primary": "unmaker",
@@ -1969,6 +1982,20 @@
         "createdDay": 1,
         "entityId": "marrow",
         "updatedDay": 1
+      },
+      "the-old-stay": {
+        "id": "the-old-stay",
+        "label": "The Old Stay",
+        "kind": "event",
+        "facts": [
+          "[d1] The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold."
+        ],
+        "links": [
+          "marrow"
+        ],
+        "aliases": [],
+        "createdDay": 1,
+        "updatedDay": 1
       }
     }
   },
@@ -2446,15 +2473,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 13,
-    "social": 20
+    "cerebral": 15.674999999999999,
+    "social": 19.5,
+    "cautious": 1
   },
   "aptitudes": [
     "silver_tongue",
     "scholar",
     "orator"
   ],
-  "actionCount": 0,
+  "actionCount": 1,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2656,8 +2684,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797095665721,
-  "rev": 5,
+  "updatedAt": 1797095713585,
+  "rev": 6,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -2687,7 +2715,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 1
+    "the_unmade": 2
   },
   "localLayouts": {
     "the_scour": {
@@ -2767,10 +2795,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T17:14:25.712Z",
+      "lastAt": "2026-12-12T17:15:13.582Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 1
+      "beats": 2
     }
   ],
   "filmsUnlocked": {
@@ -2778,19 +2806,46 @@
     "film_breaking_building": 165,
     "film_life_death": 165
   },
-  "establishedFacts": [],
+  "establishedFacts": [
+    {
+      "id": "f1",
+      "text": "The seal on Halvard's old stay has a hairline flaw through the stamp's left arm, poured too fast.",
+      "day": 1,
+      "subjectId": null
+    }
+  ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 1,
-    "choices": 1,
-    "characterDeltas": 1,
-    "scene": 1,
-    "npcUpdates": 1,
-    "timeOps": 1,
-    "sceneEnded": 1
+    "sceneSummary": 2,
+    "choices": 2,
+    "characterDeltas": 2,
+    "scene": 2,
+    "npcUpdates": 2,
+    "timeOps": 2,
+    "sceneEnded": 2,
+    "factUpdates": 1,
+    "codexUpdates": 1
   },
-  "_opTurns": 1,
-  "_opCountingSince": "2026-12-12T17:14:25.722Z"
+  "_opTurns": 2,
+  "_opCountingSince": "2026-12-12T17:14:25.722Z",
+  "practice": {
+    "schemaVersion": 1,
+    "uses": {
+      "found_fault": 1
+    },
+    "coActivations": {},
+    "aspirations": [],
+    "lastUsed": {
+      "found_fault": 165
+    }
+  },
+  "precursorAxes": [],
+  "skillUses": {
+    "study": 1,
+    "investigate": 1,
+    "analyze": 1,
+    "careful": 1
+  }
 }

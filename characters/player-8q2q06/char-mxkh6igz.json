@@ -24,7 +24,7 @@
   "abilities": [
     {
       "abilityId": "the_plain_seeing",
-      "level": 1
+      "level": 2
     },
     {
       "abilityId": "unbearable_word",
@@ -76,7 +76,7 @@
   "maxHealth": 35,
   "health": 35,
   "maxEnergy": 134,
-  "energy": 69,
+  "energy": 65,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -3529,7 +3529,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_stark_reach": 41
+    "the_stark_reach": 42
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -3928,7 +3928,7 @@
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "the_plain_seeing": 7,
+      "the_plain_seeing": 8,
       "verity": 12,
       "established_fact": 1,
       "weight_of_truth": 5,
@@ -3936,7 +3936,7 @@
       "held_truth": 3,
       "scholars_margin": 4,
       "unbearable_word": 1,
-      "standing_word": 1
+      "standing_word": 2
     },
     "coActivations": {
       "true_ground+verity": 0,
@@ -3946,7 +3946,8 @@
       "scholars_margin+weight_of_truth": 1,
       "verity+weight_of_truth": 1,
       "scholars_margin+verity": 1,
-      "standing_word+verity": 1
+      "standing_word+verity": 1,
+      "standing_word+the_plain_seeing": 1
     },
     "aspirations": [],
     "lastUsed": {

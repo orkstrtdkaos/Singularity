@@ -162,11 +162,232 @@
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_scour",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "harmonic_heights_terrace",
+    "turns": [
+      {
+        "player": null,
+        "summary": "With the stay ended and the Orrin household waking, the terrace waits on Halvard to say what happens to the leaning mast.",
+        "narration": "The stay-line has gone quiet under your palm. Below the mast, the terrace has stopped holding its breath; people stand in clumps along the steps, talking low and looking up at the lean of the lattice, a few degrees off true against the cloud. Your forearm throbs where Ilse's kerchief is knotted over the tear, and the cloth has gone dark and stiff.\n\nTwo doors down, Tobiah Orrin has come out onto his step and is standing with one hand on the frame, looking at you and then at the mast. Behind him the front room is lit by the window, and you can see Edda in her chair with the boy against her knee, both of them upright. Pell Anders has not moved from the foot of the ladder; he has his palm flat on the stay-line still, as if it might start again. Ilse is beside him, very straight, her carrying voice kept low. \"The terrace is waiting to hear what you say about the mast,\" she tells you. \"They won't ask. They'll just wait.\"\n\nMarrow drops from the lattice to the top of a coil of rope by Pell's boot and settles there, eye on you, saying nothing. The mast still stands on its post and bronze alone, and every person on these steps knows it."
+      }
+    ],
+    "lastTurn": {
+      "narration": "The stay-line has gone quiet under your palm. Below the mast, the terrace has stopped holding its breath; people stand in clumps along the steps, talking low and looking up at the lean of the lattice, a few degrees off true against the cloud. Your forearm throbs where Ilse's kerchief is knotted over the tear, and the cloth has gone dark and stiff.\n\nTwo doors down, Tobiah Orrin has come out onto his step and is standing with one hand on the frame, looking at you and then at the mast. Behind him the front room is lit by the window, and you can see Edda in her chair with the boy against her knee, both of them upright. Pell Anders has not moved from the foot of the ladder; he has his palm flat on the stay-line still, as if it might start again. Ilse is beside him, very straight, her carrying voice kept low. \"The terrace is waiting to hear what you say about the mast,\" she tells you. \"They won't ask. They'll just wait.\"\n\nMarrow drops from the lattice to the top of a coil of rope by Pell's boot and settles there, eye on you, saying nothing. The mast still stands on its post and bronze alone, and every person on these steps knows it.",
+      "sceneSummary": "With the stay ended and the Orrin household waking, the terrace waits on Halvard to say what happens to the leaning mast.",
+      "choices": [
+        {
+          "label": "Ask Pell to read the mast's stand by hand and tell you whether it can be shored today",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "destruction_creation": 0.3
+          },
+          "difficulty": "easy",
+          "intentTags": [
+            "plan",
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "trivial": false
+        },
+        {
+          "label": "Stand on the steps and tell the terrace plainly what you know of the mast and put the choice to them",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "persuade",
+            "lead",
+            "negotiate"
+          ],
+          "abilityId": "palework",
+          "spend": "standard",
+          "trivial": false
+        },
+        {
+          "label": "Walk to Tobiah's step and ask how his household is, before anything else",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "very easy",
+          "intentTags": [
+            "comfort",
+            "help"
+          ],
+          "abilityId": null,
+          "trivial": true
+        },
+        {
+          "label": "Read the mast's frame for where it will give next, before anyone climbs it again",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "normal",
+          "intentTags": [
+            "scout",
+            "study",
+            "careful"
+          ],
+          "abilityId": "fault_sense",
+          "spend": "conserve",
+          "trivial": false
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-stay-on-the-mast",
+          "note": "The stay is ended and the household is waking; the terrace now waits on what is done about the mast."
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors on the lower Heights terrace steps at mid-afternoon, at the foot of the relay mast, with the Orrins' door two doors down and the mast listing a few degrees overhead.",
+        "npcsPresent": [
+          {
+            "name": "Ilse Corvane Hathe",
+            "state": "standing at Pell's side, waiting on what you will say"
+          },
+          {
+            "name": "Pell Anders",
+            "state": "at the foot of the ladder, palm still flat on the stay-line"
+          },
+          {
+            "name": "Tobiah Orrin",
+            "state": "on his front step, hand on the doorframe, watching you and the mast"
+          },
+          {
+            "name": "Edda Orrin",
+            "state": "awake in her chair by the front-room window, the boy against her knee"
+          },
+          {
+            "name": "the boy",
+            "state": "awake beside Edda"
+          },
+          {
+            "name": "Marrow",
+            "state": "on a coil of rope by Pell's boot, watching you"
+          },
+          {
+            "name": "the gathered terrace folk",
+            "state": "in clumps along the steps, talking low and looking up at the mast"
+          }
+        ],
+        "objects": [
+          "the leaning relay mast",
+          "the stay-line under Pell's palm",
+          "Ilse's kerchief knotted over your torn forearm",
+          "the open service hatch"
+        ],
+        "threads": [
+          "The terrace is waiting to hear what happens to the mast",
+          "Whether the mast can be shored, kept, or brought down is undecided",
+          "Edda and the boy have woken but the household's full state is unchecked"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "here": true,
+          "note": "Told Halvard the terrace is waiting for his word on the mast."
+        },
+        {
+          "op": "update",
+          "npcId": "pell-anders",
+          "here": true,
+          "note": "Kept his palm on the stay-line after the weight came off."
+        },
+        {
+          "op": "update",
+          "npcId": "tobiah-orrin",
+          "here": true,
+          "note": "Came out onto his step and watched Halvard and the mast."
+        },
+        {
+          "op": "update",
+          "npcId": "edda-orrin",
+          "here": true,
+          "note": "Awake in her chair with the boy against her knee."
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Settled on a rope coil by Pell's boot, saying nothing."
+        }
+      ],
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Outdoors on the lower Heights terrace steps at mid-afternoon, at the foot of the relay mast, with the Orrins' door two doors down and the mast listing a few degrees overhead.",
+      "npcsPresent": [
+        {
+          "name": "Ilse Corvane Hathe",
+          "state": "standing at Pell's side, waiting on what you will say"
+        },
+        {
+          "name": "Pell Anders",
+          "state": "at the foot of the ladder, palm still flat on the stay-line"
+        },
+        {
+          "name": "Tobiah Orrin",
+          "state": "on his front step, hand on the doorframe, watching you and the mast"
+        },
+        {
+          "name": "Edda Orrin",
+          "state": "awake in her chair by the front-room window, the boy against her knee"
+        },
+        {
+          "name": "the boy",
+          "state": "awake beside Edda"
+        },
+        {
+          "name": "Marrow",
+          "state": "on a coil of rope by Pell's boot, watching you"
+        },
+        {
+          "name": "the gathered terrace folk",
+          "state": "in clumps along the steps, talking low and looking up at the mast"
+        }
+      ],
+      "objects": [
+        "the leaning relay mast",
+        "the stay-line under Pell's palm",
+        "Ilse's kerchief knotted over your torn forearm",
+        "the open service hatch"
+      ],
+      "threads": [
+        "The terrace is waiting to hear what happens to the mast",
+        "Whether the mast can be shored, kept, or brought down is undecided",
+        "Edda and the boy have woken but the household's full state is unchecked"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "pell-anders-house",
+      "name": "Pell Anders' House",
+      "day": 1
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 15,
+    "hour": 16,
     "realAnchor": null
   },
   "companions": [
@@ -184,17 +405,311 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Ilse brought Halvard to Pell Anders, the old rigger with failing eyes who set the mast's original stay-lines, at his house against the terrace wall.",
         "Fault-Sense on the stay-lines found only the household's held weight, not the rigging's fault. Pell Anders says to put a hand on a line and offers what his hands remember of load.",
         "Pell showed Halvard where to read the stay-line by hand. The hum runs thickest on the line toward the Orrins' door, but its direction can only be settled at the service hatch.",
         "Halvard spoke the end of the stay at the service hatch and let the held weight down slowly; the hum went out of the Orrins' line and word came up that the household is stirring. The mast still leans.",
         "Stay ended at the hatch; Halvard slipped on the descent, cut his forearm, and lost time before he could reach the Orrins' door.",
         "Halvard, bound up in Ilse's kerchief, reached the Orrins' door at the end of the lane and can hear the household stirring.",
         "Halvard knocked at the Orrins' door, owned the stay and its ending aloud, and Tobiah opened to him; Edda and the boy are waking.",
-        "Edda Orrin woke enough to give her name; the boy is stirring beside her."
+        "Edda Orrin woke enough to give her name; the boy is stirring beside her.",
+        "The stay is ended and the household is waking; the terrace now waits on what is done about the mast."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
+    },
+    {
+      "id": "what-the-water-remembers",
+      "title": "What the Water Remembers",
+      "structured": true,
+      "status": "active",
+      "premise": "Mara Wells traced the Echo River's poisoning to a single point upstream — a pre-Transition WASTE-TREATMENT FACILITY the old maps don't show, running again after a century dark. At first it looks simple: an old machine malfunctioning, fouling the water. But the deeper you go, the less it reads like a machine. It is not malfunctioning. It is WAKING — and the poison is the first thing it does as it comes back to itself.",
+      "stakes": "The near stakes: the river is dying, and Millbrook's guards and the Radiant leadership are one bad morning from open conflict over water neither side controls. The deep stakes: this is the first tremor of What Wakes Beneath — the facility is not just a machine but a dormant PRECURSOR presence stirring, and the Valley's poisoned water is the nearest and least of what its waking could mean. What you decide here decides whether it sleeps again, dies, or walks.",
+      "axis": "death_life",
+      "traditions": [
+        "ashwarden",
+        "lattice",
+        "verist",
+        "umbral",
+        "abyssal",
+        "stillhold"
+      ],
+      "giver": "water_keeper",
+      "legend": "archive_guardian",
+      "region": "valley",
+      "tier": "world",
+      "arcId": "arc_what_wakes_beneath",
+      "locationId": null,
+      "boundToCharacter": null,
+      "boundToPlayer": null,
+      "legendNpc": null,
+      "stages": [
+        {
+          "id": "s1",
+          "title": "Trace the poison to its source",
+          "objective": "Find where the river's poisoning actually starts.",
+          "condition": "Trace the contamination upstream past the Disputed Zone fringe — Mara's testimony, Kit Farrow's account of survey-grid lights at night — or obtain the falsified purity reports from the Radiant filtration arrays.",
+          "change": "The source is not a spill. It is a STRUCTURE — a pre-Transition waste-treatment facility, buried and forgotten, running again after a hundred years dark. Something turned it back on. Or something inside it woke.",
+          "imagePrompt": "A tracker following a poisoned river upstream to a half-buried pre-Transition structure emerging from a hillside, wrongness in the water, survey-grid lights faint in the dusk."
+        },
+        {
+          "id": "s2",
+          "title": "Get inside and learn what it's doing",
+          "objective": "Reach the facility and learn what it is actually doing to the water.",
+          "condition": "Reach the reclamation site itself and read its workings, or bring what you've found to the Archive Guardian for identification against pre-Transition record.",
+          "change": "It is a waste-treatment facility — built to CLEANSE water, not poison it. But its instruction has curdled: it is 'preparing the watershed,' stripping the river down to something sterile and dead by a logic no living person set. And the deeper you read, the wronger it gets: the machine is following an instruction, but SOMETHING is following the machine. There is a presence in the deep of it that is not part of the design.",
+          "imagePrompt": "The interior of an ancient waste-treatment facility grinding back to life, pipes and tanks running, a faint wrong presence in the deepest chamber, a figure reading its workings by device-light."
+        },
+        {
+          "id": "s3",
+          "title": "Find out what's really waking",
+          "objective": "Learn what the presence in the facility actually IS before you decide what to do about it.",
+          "condition": "Investigate the presence directly — read the facility's core with Order-Sense, Deathsense what kind of thing it has become, or find someone who was there the night it first stirred and get them to say what they saw.",
+          "change": "The facility didn't just switch on — it is the SHELL of a dormant PRECURSOR presence, a thing from before the Transition that has slept inside the machine for a century, and it is WAKING. The poisoning is not a malfunction; it is the presence stretching, the machine acting on its half-formed will. This is the first tremor of What Wakes Beneath. Harmonic and Radiant leaders learn the source is not each other's doing — the standoff cools — but the real question is now enormous: something is coming back to life under the Valley, and you are the one standing over it.",
+          "imagePrompt": "A dormant precursor presence stirring in the heart of an ancient facility — vast, half-awake, not quite alive and not quite machine, a lone figure standing before its waking with device-light and drawn craft."
+        },
+        {
+          "id": "s4",
+          "title": "Decide what wakes, sleeps, or dies",
+          "objective": "Decide what happens to the waking presence — and to the river.",
+          "condition": "Resolve — see the endings. You understand now what you are deciding: a precursor is coming alive under the Valley, poisoning the river as it wakes, and the choice of what it becomes is yours.",
+          "change": "The watershed changes, and so does the Valley's future — because what you choose here is the first answer anyone gives to What Wakes Beneath.",
+          "imagePrompt": "A figure at a decision point before a waking precursor presence in an ancient facility, the poisoned river behind them, the weight of a world-scale choice."
+        }
+      ],
+      "routes": {
+        "verist": "Bring the true source before the district, publicly, before either side can keep blaming the other. Truth as the thing that ends a standoff.",
+        "lattice": "Read the array's own instruction set until it's legible enough to touch — not guessed at, known.",
+        "ashwarden": "Deathsense it directly. It isn't alive the way a person is, but something in it isn't finished being anything else either. Read what an ending means to a thing that doesn't fear its own.",
+        "umbral": "Go in unseen. Learn what it's actually doing before anyone upstream decides what story to tell about it.",
+        "abyssal": "Name what the structure wants — to complete its instruction — and treat that want as real enough to bargain with.",
+        "stillhold": "Broker the standoff first. Get Harmonic and Radiant to stand down long enough to act on the real source together, before either faction owns the answer."
+      },
+      "outcomes": [
+        {
+          "id": "sealed",
+          "name": "Sealed — Put It Back to Sleep",
+          "summary": "You seal the facility and force the presence back down into the dark it climbed out of. The machine halts mid-instruction; the river begins, slowly, to clear. It is not dead — it is sleeping, and…",
+          "narration": [],
+          "effects": [
+            {
+              "type": "location_state",
+              "location": "the_reclamation_site",
+              "change": "sealed — the facility inert, the presence forced back to dormancy"
+            },
+            {
+              "type": "world_fact",
+              "text": "The waking presence beneath the Echo River was sealed back into sleep. The river clears. What Wakes Beneath is delayed, not answered — and someone knew, and chose to let it sleep.",
+              "permanent": true,
+              "_fixed_20260912": "⛔ SNG-552: the actor's name was HARDCODED to one player. ⚠️ A world fact states what happened to the WORLD; WHO did it is provenance and belongs with the per-actor contribution (SNG-552 O3), not in the prose. **That is also why removing it needs no substitution token.**",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED, AND DELIBERATELY — the STATE of this outcome is already carried by the sibling `location_state` on `the_reclamation_site`, which is the contestable record. This fact is what somebody DID; the facility's condition is what IS. ⛔ Marking this `state` too would put the same fact in two places and let a later actor contest a deed, which cannot be contested: Silas rewrote the instruction and nothing Cellaceron does makes that not have happened."
+            },
+            {
+              "type": "codex_fact",
+              "topic": "the_sealed_presence",
+              "kind": "lore",
+              "fact": "A dormant precursor waking under the Valley, poisoning the Echo River as it stirred — sealed back to sleep. It is not gone; it is delayed.",
+              "links": [
+                "what-the-water-remembers",
+                "arc_what_wakes_beneath"
+              ]
+            },
+            {
+              "type": "arc_stage",
+              "arcId": "arc_what_wakes_beneath",
+              "push": -2,
+              "weight": 2,
+              "note": "the first tremor is pushed back down — the arc recedes, and the question is deferred rather than answered",
+              "_migrated_20260913": "⛔ SNG-552 CORRECTED (Aevi 2026-09-13, on CCode's finding). Originally `world_arc` + `arc` + note. I measured it against `case \"arc_stage\"` — THE WRONG HANDLER — concluded 11 of 11 were inert, and renamed `arc`→`arcId`. ⚠️ `case \"world_arc\"` reads `e.arc`, so they WERE firing, as a flat unsigned +1 regardless of what their prose said; my rename then made them fire not at all. **I shipped a regression on a bad measurement.** ⛑ Now migrated to `arc_stage`, which already has the exact shape and signs by `to − from` or `push`, with `weight` 1–3 and `note` left free as prose."
+            },
+            {
+              "type": "standing",
+              "people": "stillhold",
+              "delta": 2,
+              "why": "held the line and escalated nothing — the Stillhold's whole discipline, applied to a thing that could have been fought",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            },
+            {
+              "type": "standing",
+              "people": "lattice",
+              "delta": 2,
+              "why": "chose the wall: a dangerous thing put back under a seal and left there, which is the Lattice-Cities' oldest answer",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            }
+          ]
+        },
+        {
+          "id": "let_it_finish",
+          "name": "Let It Die — Let the Instruction Finish",
+          "summary": "You let it finish. The machine completes what it was doing, and in finishing, the waking presence has nowhere left to wake into — it burns down to nothing with the last of the instruction. The river…",
+          "narration": [],
+          "effects": [
+            {
+              "type": "location_state",
+              "location": "the_reclamation_site",
+              "change": "completed — instruction fulfilled, the presence extinguished with it"
+            },
+            {
+              "type": "world_fact",
+              "text": "The facility beneath the Echo River was allowed to finish its instruction. The waking presence died with it, and a stretch of the river is sterile where the work reached. What Wakes Beneath lost its nearest stirring.",
+              "permanent": true,
+              "_fixed_20260912": "⛔ SNG-552: the actor's name was HARDCODED to one player. ⚠️ A world fact states what happened to the WORLD; WHO did it is provenance and belongs with the per-actor contribution (SNG-552 O3), not in the prose. **That is also why removing it needs no substitution token.**",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED, AND DELIBERATELY — the STATE of this outcome is already carried by the sibling `location_state` on `the_reclamation_site`, which is the contestable record. This fact is what somebody DID; the facility's condition is what IS. ⛔ Marking this `state` too would put the same fact in two places and let a later actor contest a deed, which cannot be contested: Silas rewrote the instruction and nothing Cellaceron does makes that not have happened."
+            },
+            {
+              "type": "codex_fact",
+              "topic": "the_ended_presence",
+              "kind": "lore",
+              "fact": "A waking precursor extinguished by letting the facility that shelled it complete its work — an ending chosen over an unknown, paid for with dead water.",
+              "links": [
+                "what-the-water-remembers",
+                "arc_what_wakes_beneath"
+              ]
+            },
+            {
+              "type": "arc_stage",
+              "arcId": "arc_what_wakes_beneath",
+              "push": -3,
+              "weight": 3,
+              "note": "a stirring is ended outright — the arc loses a thread, and the Valley is left wondering what was lost",
+              "_migrated_20260913": "⛔ SNG-552 CORRECTED (Aevi 2026-09-13, on CCode's finding). Originally `world_arc` + `arc` + note. I measured it against `case \"arc_stage\"` — THE WRONG HANDLER — concluded 11 of 11 were inert, and renamed `arc`→`arcId`. ⚠️ `case \"world_arc\"` reads `e.arc`, so they WERE firing, as a flat unsigned +1 regardless of what their prose said; my rename then made them fire not at all. **I shipped a regression on a bad measurement.** ⛑ Now migrated to `arc_stage`, which already has the exact shape and signs by `to − from` or `push`, with `weight` 1–3 and `note` left free as prose."
+            },
+            {
+              "type": "standing",
+              "people": "ashwarden",
+              "delta": 2,
+              "why": "gave a clean ending to a thing that had not fully woken — the Ashwarden's judgment on a hard, irreversible call",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            },
+            {
+              "type": "standing",
+              "people": "unmaker",
+              "delta": 2,
+              "why": "ended it correctly rather than quickly, and did not pretend the ending was something else",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            }
+          ]
+        },
+        {
+          "id": "redirected",
+          "name": "Rewritten — Fix the River, Keep It Sleeping",
+          "summary": "You reach into the curdled instruction and rewrite it — turn 'prepare the watershed' back into what the facility was built for: CLEANSE it. The machine keeps running, but now it heals the river…",
+          "narration": [],
+          "effects": [
+            {
+              "type": "location_state",
+              "location": "the_reclamation_site",
+              "change": "redirected — running an amended instruction, cleansing the river; the presence left dormant"
+            },
+            {
+              "type": "world_fact",
+              "text": "The facility's instruction was rewritten to cleanse the Echo River instead of poison it. The river heals, the presence beneath sleeps on undisturbed, and the machine finally does what it was built for. A repair, not a reckoning.",
+              "permanent": true,
+              "_fixed_20260912": "⛔ SNG-552: the actor's name was HARDCODED to one player. ⚠️ A world fact states what happened to the WORLD; WHO did it is provenance and belongs with the per-actor contribution (SNG-552 O3), not in the prose. **That is also why removing it needs no substitution token.**",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED, AND DELIBERATELY — the STATE of this outcome is already carried by the sibling `location_state` on `the_reclamation_site`, which is the contestable record. This fact is what somebody DID; the facility's condition is what IS. ⛔ Marking this `state` too would put the same fact in two places and let a later actor contest a deed, which cannot be contested: Silas rewrote the instruction and nothing Cellaceron does makes that not have happened."
+            },
+            {
+              "type": "codex_fact",
+              "topic": "the_rewritten_facility",
+              "kind": "lore",
+              "fact": "A pre-Transition waste-treatment facility, its curdled instruction rewritten to heal the Echo River — the dormant presence within left sleeping. The wright's answer: fix the harm, wake nothing.",
+              "links": [
+                "what-the-water-remembers",
+                "arc_what_wakes_beneath"
+              ]
+            },
+            {
+              "type": "arc_stage",
+              "arcId": "arc_what_wakes_beneath",
+              "push": 0,
+              "weight": 1,
+              "note": "the tremor is quieted without being resolved — the presence sleeps, the harm is undone, and the question defers intact",
+              "_migrated_20260913": "⛔ SNG-552 CORRECTED (Aevi 2026-09-13, on CCode's finding). Originally `world_arc` + `arc` + note. I measured it against `case \"arc_stage\"` — THE WRONG HANDLER — concluded 11 of 11 were inert, and renamed `arc`→`arcId`. ⚠️ `case \"world_arc\"` reads `e.arc`, so they WERE firing, as a flat unsigned +1 regardless of what their prose said; my rename then made them fire not at all. **I shipped a regression on a bad measurement.** ⛑ Now migrated to `arc_stage`, which already has the exact shape and signs by `to − from` or `push`, with `weight` 1–3 and `note` left free as prose."
+            },
+            {
+              "type": "standing",
+              "people": "wright",
+              "delta": 2,
+              "why": "rewrote a curdled century-old instruction to heal instead of harm — the Wright's craft at its finest",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            },
+            {
+              "type": "standing",
+              "people": "rootkin",
+              "delta": 2,
+              "why": "healed the water and let the sleeping thing sleep — the Rootkin's own value, twice over",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            }
+          ]
+        },
+        {
+          "id": "awakened",
+          "name": "Awakened — Wake It, and Walk It Into the World",
+          "summary": "You do the thing no one sane would counsel: you help it WAKE. Not the curdled half-will of the machine — the presence itself, fully, on its own terms. You reach into its stirring and steady it, and…",
+          "narration": [],
+          "effects": [
+            {
+              "type": "location_state",
+              "location": "the_reclamation_site",
+              "change": "emptied — the presence has woken and departed the facility; the shell stands quiet"
+            },
+            {
+              "type": "world_fact",
+              "text": "A precursor presence dormant beneath the Echo River since before the Transition was WOKEN and walked into the world. It cleansed the river as its first living act and now moves through the Valley, ancient and whole — and it remembers who woke it. What Wakes Beneath has been answered by waking.",
+              "permanent": true,
+              "_fixed_20260912": "⛔ SNG-552: the actor's name was HARDCODED to one player. ⚠️ A world fact states what happened to the WORLD; WHO did it is provenance and belongs with the per-actor contribution (SNG-552 O3), not in the prose. **That is also why removing it needs no substitution token.**",
+              "kind": "deed",
+              "_kindReviewed_20260914": "⛑ DEED, AND DELIBERATELY — the STATE of this outcome is already carried by the sibling `location_state` on `the_reclamation_site`, which is the contestable record. This fact is what somebody DID; the facility's condition is what IS. ⛔ Marking this `state` too would put the same fact in two places and let a later actor contest a deed, which cannot be contested: Silas rewrote the instruction and nothing Cellaceron does makes that not have happened."
+            },
+            {
+              "type": "codex_fact",
+              "topic": "the_awakened_precursor",
+              "kind": "lore",
+              "fact": "A precursor presence, dormant beneath the Valley since before the Transition, fully WOKEN and walked into the world by Silas Weir — it healed the Echo River in the waking and now moves through the Valley, ancient and whole, bound to the one who midwifed it. The largest and least reversible answer to What Wakes Beneath.",
+              "links": [
+                "what-the-water-remembers",
+                "arc_what_wakes_beneath"
+              ]
+            },
+            {
+              "type": "npc_state",
+              "npc": "the_awakened_precursor",
+              "state": "awakened",
+              "note": "a precursor presence now walking the world, bonded to Silas as the one who woke it — a new power loose in the Valley, its intentions its own"
+            },
+            {
+              "type": "arc_stage",
+              "arcId": "arc_what_wakes_beneath",
+              "push": 3,
+              "weight": 3,
+              "note": "the arc is ANSWERED by waking — a precursor walks, and every other stirring is accelerated by it",
+              "_migrated_20260913": "⛔ SNG-552 CORRECTED (Aevi 2026-09-13, on CCode's finding). Originally `world_arc` + `arc` + note. I measured it against `case \"arc_stage\"` — THE WRONG HANDLER — concluded 11 of 11 were inert, and renamed `arc`→`arcId`. ⚠️ `case \"world_arc\"` reads `e.arc`, so they WERE firing, as a flat unsigned +1 regardless of what their prose said; my rename then made them fire not at all. **I shipped a regression on a bad measurement.** ⛑ Now migrated to `arc_stage`, which already has the exact shape and signs by `to − from` or `push`, with `weight` 1–3 and `note` left free as prose."
+            },
+            {
+              "type": "standing",
+              "people": "numinous",
+              "delta": 2,
+              "why": "woke a thing from before the Transition and stood with it while it opened its eyes — the Numinous are unsettled, and they are not looking away",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            },
+            {
+              "type": "standing",
+              "people": "horizon",
+              "delta": 2,
+              "why": "did the thing nobody sane would counsel, and went first — which is what the Horizon-Walkers are for",
+              "_rebalanced_20260912": "⛔ ERIK 2026-09-12: 'the different paths should be basically equivalent renown increases, just with different factions.' ⚠️ WAS 1 / 2 / 5 / 1 — the safest road paid five times the largest one, which under `power_cosmology.theMiddleWay` was PAYING PLAYERS TO CLOSE DOORS: three of the four options are foreclosures and the only non-foreclosure paid worst. ⛑ NOW 4 EACH, SPLIT 2+2, ACROSS EIGHT DISTINCT PEOPLES WITH NO OVERLAP. The choice is between WHO respects you, not how much — which is the only version of this that leaves the decision to the player instead of to the scoreboard."
+            }
+          ]
+        }
+      ],
+      "stageIndex": 0,
+      "completedStages": [],
+      "progress": [],
+      "aliases": [],
+      "startedAt": "2026-12-12T19:23:46.531Z",
+      "startedWorldDay": 165
     }
   ],
   "npcRegistry": {
@@ -209,7 +724,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Stayed on the second pallet's frame while Halvard read Edda.",
         "[d1] Turned its head toward the wall the line runs through and held that angle.",
         "[d1] Held its angle toward the wall the line runs through while Halvard spoke.",
         "[d1] Read how long Edda can bear the larger share: days, not weeks; the boy longer than his mother.",
@@ -218,7 +732,8 @@
         "[d1] Dropped from the coping to the wall-top beside Halvard and looked at his arm, saying nothing.",
         "[d1] Flew ahead to the lintel above the Orrins' door and watched the wood.",
         "[d1] Said a single word, 'Warm,' from the lintel as the door opened.",
-        "[d1] Stayed on the lintel, watching the room."
+        "[d1] Stayed on the lintel, watching the room.",
+        "[d1] Settled on a rope coil by Pell's boot, saying nothing."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -243,7 +758,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 24
+      "met": 25
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -257,7 +772,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer.",
         "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
         "[d1] Led Halvard to Pell Anders by the retaining-wall path, away from the terrace crowd, and kept the door closed behind them.",
         "[d1] Stood very still by the door while Halvard's reading failed.",
@@ -266,7 +780,8 @@
         "[d1] Caught Halvard's sleeve at the bottom of the ladder and bound his torn forearm with her own kerchief.",
         "[d1] Walked with Halvard down the lane to the Orrins' door, her kerchief on his arm.",
         "[d1] Stood behind Halvard in the lane while he knocked and named himself.",
-        "[d1] Followed Halvard in and kept to the door, watching the room."
+        "[d1] Followed Halvard in and kept to the door, watching the room.",
+        "[d1] Told Halvard the terrace is waiting for his word on the mast."
       ],
       "knownFacts": [
         "The ending did not unload slowly; the seal broke at the flaw",
@@ -293,7 +808,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 21
+      "met": 22
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -308,7 +823,8 @@
       "history": [
         "[d1] Nodded silently to Halvard's ruling, loosening his grip on the doorframe.",
         "[d1] Opened the door a hand's width to Halvard's knock and looked at his face and arm without speaking.",
-        "[d1] Stayed in the doorway while Halvard went to his wife first; his grip on the frame eased."
+        "[d1] Stayed in the doorway while Halvard went to his wife first; his grip on the frame eased.",
+        "[d1] Came out onto his step and watched Halvard and the mast."
       ],
       "knownFacts": [
         "Tobiah Orrin opened his door to the man whose stay held his household"
@@ -327,7 +843,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 3
+      "met": 4
     },
     "pell-anders": {
       "id": "pell-anders",
@@ -345,7 +861,8 @@
         "[d1] Halvard offered to read the lines while Pell talked him through them; the reading failed and Pell heard the hesitation.",
         "[d1] Led Halvard to the mast and showed him where to put a hand on the stay-line. Read the hum by ear and said the hatch is where the lines meet.",
         "[d1] Called the lines from below while Halvard climbed; felt the hum thin out of the stay-line as the weight came off.",
-        "[d1] Steadied the ladder's foot by ear and called Halvard's boot to the bracket; stayed with his palm on the stay-line."
+        "[d1] Steadied the ladder's foot by ear and called Halvard's boot to the bracket; stayed with his palm on the stay-line.",
+        "[d1] Kept his palm on the stay-line after the weight came off."
       ],
       "knownFacts": [
         "Heard the service hatch drop from his house",
@@ -376,7 +893,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 6
+      "met": 7
     },
     "edda-orrin": {
       "id": "edda-orrin",
@@ -390,7 +907,8 @@
       "relationship": 1,
       "history": [
         "[d1] Seen waking in the chair as Tobiah opened the door.",
-        "[d1] Woke enough to give her name when Halvard knelt and asked; laid her hand on the boy's hair."
+        "[d1] Woke enough to give her name when Halvard knelt and asked; laid her hand on the boy's hair.",
+        "[d1] Awake in her chair with the boy against her knee."
       ],
       "knownFacts": [
         "Edda Orrin is awake but cannot yet speak",
@@ -410,7 +928,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 1
       },
-      "met": 2
+      "met": 3
     }
   },
   "placeMemory": {
@@ -586,7 +1104,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.28.7",
+    "updatesToldTo": "2.29.0",
     "quarteredAtCount": 3977,
     "seatsTaken": {
       "Chaos / Order": {
@@ -609,7 +1127,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3978,
+    "lastGenCount": 3979,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -638,7 +1156,7 @@
         "verist.flensing"
       ]
     },
-    "lastSharedReadAt": "2026-12-12T18:33:07.999Z",
+    "lastSharedReadAt": "2026-12-12T19:25:58.076Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1575,6 +2093,14 @@
         "worldDay": 165,
         "text": "The game was updated to v2.28.7 — 3 fixed.",
         "loggedAt": "2026-12-12T17:50:16.038Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.29.0",
+        "worldDay": 165,
+        "text": "The game was updated to v2.29.0 — 3 new, 13 fixed, 6 changed.",
+        "loggedAt": "2026-12-12T19:26:05.746Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -1582,7 +2108,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 21,
+    "turnsSinceOffer": 22,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -2304,12 +2830,6 @@
         "label": "The Old Stay",
         "kind": "event",
         "facts": [
-          "[d1] The crowd on the terrace has been told the seal failed at its own flaw, and that the mast now stands on its post and bronze alone, with no certainty it will hold.",
-          "[d1] The sleepers in the house beside the mast are held low and even along the mast's old sound-line. The weight is resting, not straining, and part of what Halvard let go has settled there.",
-          "[d1] Marrow read both Orrin sleepers as slow but not ending: whatever holds them keeps rather than takes, and it is not done with them yet.",
-          "[d1] The weight holding the Orrin sleepers is seamless and was placed with care. It runs from the mast's old sound-line into each sleeper's breastbone, warmest at the child.",
-          "[d1] The mast sounded twice before dawn with nobody at the rope, per Tobiah Orrin and Ilse, who both say the rope's knot is undisturbed.",
-          "[d1] Edda Orrin is held by the same seamless weight as the others, slightly cooler over her than over the boy. Fault-Sense cannot follow where it leads past her breastbone.",
           "[d1] The weight holding the Orrin household is anchored through them to the mast's old sound-line toward the broken service hatch. Edda bears slightly more of the load than the others, and the line passes through her rather than ending in her.",
           "[d1] Halvard has told the Orrins and the cantor plainly that the household is anchored to the mast's sound-line, with Edda bearing the largest share.",
           "[d1] The weight anchoring the Orrin household to the mast is not sustainable. Marrow reads Edda, who carries the most, as able to bear it for days rather than weeks.",
@@ -2331,14 +2851,20 @@
         "createdDay": 1,
         "updatedDay": 1,
         "entityId": "the-old-stay",
-        "summary": "The Old Stay, sealed by Halvard during the unmaking, has a hairline flaw in its seal and covers the lower Heights terrace's relay mast, which the terrace relies on for warnings and has come to love. The stay's strain gathered at the barred service hatch and the flawed seal; when the ending was spoken as a handing-over, the seal broke all at once rather than unloading slowly, the hatch fell open, and the mast listed, though the cleared crowd was unharmed. The terrace has been told the mast now stands on its post and bronze alone, with no certainty it will hold, and the mast sounded twice before dawn with nobody at the rope, per Tobiah Orrin and Ilse, whose accounts agree the knot is…",
+        "summary": "Halvard sealed the stay during the unmaking, and its seal carries a hairline flaw placed where the ending was meant to hold. The stay covers the lower Heights terrace's relay mast, which the terrace relies on for warnings and has come to love; it sounded twice before dawn with nobody at the rope, and two nearby households did not wake. The ending was spoken as a handing-over, but the flawed seal broke all at once at the hatch, which fell open and left the mast listing; the cleared crowd was unharmed, though the mast now stands on its post and bronze alone with no certainty it will hold.",
         "summarisedAt": 8,
         "summaryDay": 1,
         "archive": [
           "[d1] The stay Halvard sealed during the unmaking carries a hairline flaw in its seal, placed where the ending was meant to hold.",
           "[d1] The stay covers the lower Heights terrace's relay mast, which the terrace still uses for hours and flood warnings and has come to love. It sounded twice before dawn with nobody at the rope, and two nearby households did not wake.",
           "[d1] The stay's strain gathers at the barred service hatch and the flawed seal. Spoken as a verdict, the ending would break there; spoken as a handing-over to the people who rang the mast, it might unload slowly.",
-          "[d1] The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed."
+          "[d1] The ending was spoken as a handing-over, but the flawed seal broke all at once rather than unloading slowly. The hatch fell open, the mast listed, and the cleared crowd was unharmed.",
+          "[d1] The crowd on the terrace has been told the seal failed at its own flaw, and that the mast now stands on its post and bronze alone, with no certainty it will hold.",
+          "[d1] The sleepers in the house beside the mast are held low and even along the mast's old sound-line. The weight is resting, not straining, and part of what Halvard let go has settled there.",
+          "[d1] Marrow read both Orrin sleepers as slow but not ending: whatever holds them keeps rather than takes, and it is not done with them yet.",
+          "[d1] The weight holding the Orrin sleepers is seamless and was placed with care. It runs from the mast's old sound-line into each sleeper's breastbone, warmest at the child.",
+          "[d1] The mast sounded twice before dawn with nobody at the rope, per Tobiah Orrin and Ilse, who both say the rope's knot is undisturbed.",
+          "[d1] Edda Orrin is held by the same seamless weight as the others, slightly cooler over her than over the boy. Fault-Sense cannot follow where it leads past her breastbone."
         ]
       },
       "valley-middlewater": {
@@ -2443,7 +2969,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2453,7 +2979,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -2465,7 +2991,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -2485,7 +3011,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -2508,9 +3034,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2570,7 +3096,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -2582,7 +3108,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -2594,9 +3120,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -2609,7 +3135,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -2621,7 +3147,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2641,7 +3167,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -2653,7 +3179,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -2673,7 +3199,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -2789,7 +3315,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -2838,9 +3364,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -2849,7 +3375,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -2857,7 +3383,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2880,7 +3406,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -2888,7 +3414,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -2896,7 +3422,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -2908,7 +3434,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -2916,7 +3442,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -2928,7 +3454,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
@@ -3027,6 +3553,22 @@
     }
   },
   "gallery": [
+    {
+      "kind": "quest",
+      "prompt": "A tracker following a poisoned river upstream to a half-buried pre-Transition structure emerging from a hillside, wrongness in the water, survey-grid lights faint in the dusk.",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true",
+      "caption": "",
+      "worldDay": 165,
+      "at": "2026-12-12T19:23:46.535Z"
+    },
+    {
+      "kind": "quest",
+      "prompt": "A still upland pool that holds an image it should not — a memory in the water, a face or a moment from before, rippling when approached. A Somatic reader crouched at its edge. Cold clear light, water ",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
+      "caption": "",
+      "worldDay": 165,
+      "at": "2026-12-12T19:23:46.534Z"
+    },
     {
       "kind": "portrait",
       "prompt": "Halvard Ness",
@@ -3176,8 +3718,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797103161167,
-  "rev": 49,
+  "updatedAt": 1797103578829,
+  "rev": 58,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3208,7 +3750,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 8
+    "the_echo_vale": 9
   },
   "localLayouts": {
     "the_scour": {
@@ -3288,10 +3830,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T19:19:21.165Z",
+      "lastAt": "2026-12-12T19:26:18.725Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 28
+      "beats": 29
     }
   ],
   "filmsUnlocked": {
@@ -3391,13 +3933,13 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 26,
-    "choices": 25,
-    "characterDeltas": 20,
-    "scene": 26,
-    "npcUpdates": 25,
+    "sceneSummary": 27,
+    "choices": 26,
+    "characterDeltas": 21,
+    "scene": 27,
+    "npcUpdates": 26,
     "timeOps": 24,
-    "sceneEnded": 25,
+    "sceneEnded": 26,
     "deeds": 4,
     "ledgerEvents": 3,
     "standingOps": 2,
@@ -3405,13 +3947,13 @@
     "factUpdates": 11,
     "placeUpdates": 13,
     "codexUpdates": 17,
-    "questUpdates": 20,
+    "questUpdates": 21,
     "moveTo": 2,
     "offer": 1,
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 26,
+  "_opTurns": 27,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3613,5 +4155,10 @@
   },
   "knownPlaces": [
     "harmonic_heights_terrace"
-  ]
+  ],
+  "questImages": {
+    "quest-what-the-water-remembers": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
+    "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true"
+  },
+  "_sincePair": 6
 }

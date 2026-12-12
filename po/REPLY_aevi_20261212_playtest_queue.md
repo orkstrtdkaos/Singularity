@@ -15,6 +15,7 @@ models as needed"); findings from then on are marked Haiku where it matters.
 
 ## Ranked
 
+0. **F50 (data loss):** `answerLedger` drops a world-ledger event before the write succeeds; on a stale build it is lost while the UI says it travelled. Requeue on failure; retry after reload. See PLAYTEST_aevi.md F50. Pairs with F44/P16 (stale-build handling).
 1. **F44 + P16. A deploy holds saves until reload, and the Characters row says it in build words.** The play-screen
    banner works (Erik saw it; I missed it). What's left is the player wording on the row (`GH_STALE_BUILD_…`, a file path)
    and whether a long-open tab should be nudged harder before it's closed.

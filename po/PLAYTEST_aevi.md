@@ -37,6 +37,25 @@ No turns. Live play saved Vell at 14:33 and Halvard at 14:47, two minutes before
 | 3 | The wheel by keyboard | Tabbed through the page (60 stops) | Filters, zoom, the 24 peoples, Back and List view all take focus. **No craft node does** (0 of 428 are focusable). | — | The List view is the keyboard path, so this passes WCAG as an equivalent, but nothing tells a keyboard player that. Small: a line "Using a keyboard? List view has every craft." |
 | 4 | Play → ⚙ Plan | Opened it, pressed Assess empty, then wrote a goal and two steps and pressed Assess | "Plan a Gambit": goal, steps with fallbacks, + step, ▲ ▼ remove, Fill from our conversation, Assess, GM look at this, Run it, Start over. Empty: "Give the plan a goal and at least one step." Filled: **"Couldn't read the plan (Failed to fetch) — try again."** (the copy has no model). **Run it stays disabled** until a plan is assessed. | 1.2 s to open | Clear and well gated. Two small things: the error passes the browser's own words ("Failed to fetch") to the player, and the disabled Run gives no reason. The goal's example ("get the falsified purity logs out…") is someone else's story; Vell's own quest would be a kinder example. Assessing and running are owed on a live run. |
 
+### c. Regression (2.30.0; open findings a player can see, mostly ones not re-checked in Sessions 6–8)
+
+| Finding | Now (2.30.0) | How I know |
+|---|---|---|
+| U2 tap a place chip | **Fixed (2.30.0).** Tapping "⛰ Precursor thin 62%" opens "Precursor lattice — thin here: a craft drawing on it runs at 62% of its strength… it stands at 46% here… Powers The Blazeborn, The Hourkeepers…" with "Got it". PR #2 can close. | Local copy, play screen. |
+| U3 one place, three numbers | **Still open.** Same spot: the chip says 62%, its explainer says 46%, and the Map says "Precursor lattice 56%". | Play screen and Map. |
+| U20 / U21 the map's words | **Fixed (2.30.0).** "Precursor lattice" on the toggles, and the legend now explains "+2 more" ("two more places stand too close together to name"). | Map text. |
+| F14 the map's Back over the title | **Fixed.** Back sits at y 8, the region title at y 163. | Measured. |
+| F71 the clock | **Fixed, as far as one save shows.** "Day 5, dawn (early-rains)" over a dawn telling. | Header. |
+| F5 Delete beside Play | **Better, still close.** The roster's 🗑 now has a name ("Delete Vell Saumblau from this device") but sits 8 px right of Play and is 27×23, a pixel under 24. | Measured, roster at 1264. |
+| F78 (S8) "What's at stake" | **Still open:** 3.49:1 at 11 px on the own-story page. | Contrast script. |
+| F79 (S8) routes shown twice | **Can't recur for Vell:** her story is resolved. The resolved page shows the outcome banner, the three stages ✓ and the routes once. | Local copy. |
+| F80 / P34 (S8) question boxes without a name | **Still open.** "+ New player" opens a `<dialog>` with no `aria-labelledby`, `aria-label` or role name. | Script. |
+| F3 small targets | **Still open:** 45 of 84 controls under 24 px on the play screen (✦ 18×18 attribute +, ⓘ 16×16, the two "While you were away" chips 22 px tall); the Map's 11 toggles are 22–23 px. | Script. |
+| F17 font sizes | **Still open:** 10 on the play screen (9.5–24 px); **12 on the wheel (8.5–22 px)**. | Script. |
+| F16 two clocks / F76 a traveler told about herself | **Not seen:** no travelers line shows at Vell's place now, because she stands in the minted "Harmonic Heights" (F83), where no one else is. | Play screen. |
+| New: **F85 (P2)** | **A journey to where she stands.** Vell's Quest Log shows "Journey to Harmonic Heights" twice: **Completed** ("arrived at Harmonic Heights after 1 days on the road") and **Active** again ("about 1 day on foot · 1 ration… 1 short… set out when you are ready"). Both have the id `journey-gen-harmonic-heights-165`, and the active one's `journeyDestId` is `gen-harmonic-heights`, which is her `currentLocationId`. → **P36**. | Save on origin and the Quest Log. |
+| New: **F86 (P3)** | **"What you did" stands over nothing** on a story resolved by hand. The Cut Page (Copy): the heading, then Back. The ending's `narration` is `[]`, which is truthy, so `app.js` never fell back. **Fixed on the branch, PR #4**: it now shows the ending's summary ("Copy the page into a new notebook and keep both…") and its open Codex fact. | Local copy, before and after. |
+
 ## Session 8 — 2026-12-12, 13:49 to 14:02 CST · v2.29.1 on main · regression and review from a local copy (1264 and 390 px)
 
 No turns. Live play saved Vell and Halvard at 13:39–13:40, ten minutes before this run, and went on while it ran (Vell 46–49, Klee 41–42 above). So I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 13:40) into a local copy of 2.29.1**, served from my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model. This time I used `?dev=0`, so none of the developer panels are in the counts. Anything I pressed there, including "Mark this stage met", changed only that throwaway copy.

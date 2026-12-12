@@ -15286,6 +15286,7 @@ async function rest(kind = "sleep") {
   const r = kind === "breather" ? (rec.breather || { energy: 10, health: 1, hours: 1 }) : (rec.sleep || { energy: 40, health: 3, hours: 8 });
   // SNG-105: energy restore scales with the pool (a night is always ~a third of maxEnergy); health/hours flat.
   const gainE = recoveryEnergy(kind, character, CONTENT.rules);
+  const e0 = character.energy, h0 = character.health;   // Aevi U33: the aside reports what was gained, not what was on offer
   character.energy = Math.min(character.maxEnergy, character.energy + gainE);
   // ⛔ CCODE-434 (SNG-627 `healing`): a night slept where you keep an infirmary heals more — `recovery.infirmaryHealth` more; ⚠️ UNAUTHORED, a
   // night's own health again stands in. A breather is not a night, so an hour in the infirmary is only an hour.
@@ -15297,7 +15298,7 @@ async function rest(kind = "sleep") {
     // ⚠️ A BREATHER IS NOT A NIGHT, and the module says so — only `momentary` conditions lift here.
     const restedB = clearOnRest(character, { kind: "breather" });
     saveCharacter(character);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `You take an hour off your feet. (+${gainE} energy, +${r.health} health)`
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You take an hour off your feet. (${[character.energy - e0 && `+${character.energy - e0} energy`, character.health - h0 && `+${character.health - h0} health`].filter(Boolean).join(", ") || "you were already rested"})`
       + conditionAside(restedB, "breather") });
     return;
   }
@@ -19913,7 +19914,7 @@ function placeCardHTML(selectedId) {
             // antipode is most of a year, which is what turns waygates into infrastructure.
             const days = walkingDays(CONTENT.locations[character.currentLocationId], l);
             const mi = milesFor(days, WORLD_SCALE);   // SNG-537 B6a: the first distance the player has ever been shown in a unit
-            return days == null ? "" : `<div class="hint" style="margin-top:4px">${days < 1 ? "less than a day" : `about ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}`}${mi ? ` (about ${mi} miles)` : ""} on foot — ${days > 40 ? "a waygate is the difference between a journey and a life" : "walkable, if you have the season for it"}.</div>`;
+            return days == null ? "" : `<div class="hint" style="margin-top:4px">${days < 1 ? "less than a day" : `about ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}`}${mi ? ` (about ${mi} miles)` : ""} as the crow flies — ${days > 40 ? "a waygate is the difference between a journey and a life" : "walkable, if you have the season for it"}.</div>`;   /* Aevi F105: walkingDays is the straight line, and "Plan the journey" above carries the road */
           })()}`
         + `<button class="opt" id="map-lookinside" data-inside="${esc(l.id)}" style="margin:8px 0 0 6px" title="What's within this place">⌂ Look inside</button>`
         : `<div class="hint" style="margin-top:6px">No road and no route reach ${esc(l.name || l.id)} from ${esc(CONTENT.locations[here]?.name || "here")}${(() => {

@@ -14,6 +14,26 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
+## Session 7 — 2026-12-12, from 12:51 CST · v2.28.7 on main · regression and review from a local copy (1264 and 390 px)
+
+No turns. Live play saved Vell and Halvard at 12:42–12:43, eight minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome, where that play happens. Instead I loaded **a copy of Vell's save from origin into a local copy of the site** in my own workspace, with every request that isn't to the local copy blocked. Nothing could reach the family's saves, the art service or a model; the page tried both and was refused. That opened her real play screen at 2.28.7 for the first time in three runs. Caveat: the local copy runs in developer mode, so it shows Legs, Machine, Author and a test-encounters panel a player doesn't see. I've left those out of the counts below where it matters. No app code has changed on main since Session 6, so the regression table is about what is still open, not about fixes.
+
+### Regression (open findings a player can see, not re-checked in the last three runs)
+
+| Finding | Now (2.28.7) | How I know |
+|---|---|---|
+| F1 / P18 the game is buried on a phone | **Still open.** At 390 px the scene starts **2,658 px** down and the choices **3,785 px** down (Session 3: 2,538 and 3,784). At 1264 px the scene is at 266 px. | Local copy, Vell's play screen, measured. |
+| F2 text you can't read | **Still open.** The place badge "neutral" is **1.26:1**; the ⓘ dots and the "neutral" company badge are 4.20:1 at 10–11 px. 24 texts under AA on the play screen (3 of them in the dev panel). | In-page contrast script, 1264 and 390. |
+| F3 small targets | **Still open.** 55 of 111 visible controls under 24 px (with dev tools on): the ✦ Boost buttons are **13×12**, the ⓘ dots 16×16, "Open the wheel" and "Level Up" 15 px tall. | Same script. |
+| F6 / U18 two buttons called Act | **Still open:** "Act×2" in the input row. | Duplicate-name count. |
+| F9 map hard to find | **Still open:** Open Map lives only in "Map & Rest", closed by default, below Items. | `app.js` ~28479. |
+| F5 delete next to Play | **Still open:** the roster row is `[Play][🗑]` side by side (`app.js` 4724). | Code. |
+| F17 too many font sizes | **Still open:** 10 sizes at 1264 (9.5–24 px), 9 at 390. | Script. |
+| F60 / F63 screen reader | **Still open on the play screen:** 0 `aria-live`, 0 `<main>`, 0 `<nav>`, 3 headings. | Script. |
+| F61 unlabeled fields | **The play screen's action box and the Codex search had no name** (placeholder only). **Fixed on the branch** (PR #1): both now carry an `aria-label`; the in-page check finds 0 unlabeled controls on either screen. The 37 `.field` labels stay P30. | Script before and after, 390 and 1264. |
+| U1 too many buttons | **Still true:** 94 buttons on Vell's play screen (dev tools add about 12). Repeated names: Quill ×7, ✦ ×9, ✎ ×5, ⇊ ×4, ＋ ×4, ⚙ ×3. | Script. |
+| F13, F16, F26, F27 | Not re-checked: they need a turn. | — |
+
 ## Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 on main · regression and review from the repo and a local copy (1264, 768, 390 px)
 
 No turns: Vell and Halvard were saved by live play at 11:42, so this run took no turns, changed no saves and didn't open Erik's Chrome. I checked from code on origin, and from a copy of the site served inside my own workspace, where nothing can reach the family's saves (no key; the live site sits behind Cloudflare Access).

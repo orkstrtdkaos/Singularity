@@ -117,6 +117,18 @@ Turns 5 and 6 (10:12 to 10:16):
   reveal, or a crit should ask for one. **Needs Erik** on how often.
 - **Seen and liked:** the roll line now explains itself in small print ("+8 aligned to falsehood/truth", "the lattice
   crowds your signal — your craft ran at 78%"). That's the kind of breakdown F20/F24 ask for on energy.
+| — | 🔧 **Repair character** (Character screen): secondary domain The Blazeborn → **The Figurists**, with the reason recorded | — | — | — | — | Instant; "✓ secondary domain corrected → figurist"; a repair log line with my reason. Clear screen, honest rules ("repair, not wish"). Erik pointed me at it. | instant |
+
+- **P1, repaired for Vell by hand.** The describe door's reasoning chose the Figurists (Abstract); creation swapped in
+  the Blazeborn. The Repair panel took Figurist as secondary without complaint.
+- **F35 (P2).** **The Repair panel can't fix a companion.** "Set a person's gender" lists only `npcRegistry` people
+  (Hollin, Aske, Marr), not Quill, whose portrait reads as a man.
+- **F36 (P2), needs Erik.** **Repair accepts a second people that creation refused.** Creation swaps a non-neighbour
+  second people for the first legal neighbour (P1's cause); Repair took Figurist straight away. Either the neighbour rule
+  is real and Repair should say so, or it isn't and creation shouldn't enforce it.
+- **F33, partly fixed:** Quill's record is female (gender and sex); two lines of her persona said "it". Fixed in draft
+  **PR #1** (`aevi/playtest-20261212`, copy only, smoke and content CI pass). Her portrait still reads male: the
+  companion portrait prompt seems not to carry the record's gender. That part is CCode's.
 
 ---
 

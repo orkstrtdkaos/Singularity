@@ -458,6 +458,21 @@
         },
         "addedDay": 1,
         "locationId": "the_unblinking_stone"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_warpling_hare",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a warpling has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_warpling_hare",
+          "name": "a warpling"
+        },
+        "addedDay": 1,
+        "locationId": "the_unblinking_stone"
       }
     ],
     "newsLog": [
@@ -573,7 +588,7 @@
       }
     },
     "newsSpread": {},
-    "lastSharedReadAt": "2026-12-12T15:18:27.879Z",
+    "lastSharedReadAt": "2026-12-12T15:22:02.514Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2189,7 +2204,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2199,7 +2214,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -2211,7 +2226,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -2231,7 +2246,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -2254,9 +2269,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2303,7 +2318,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -2315,7 +2330,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -2327,9 +2342,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -2342,7 +2357,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -2354,7 +2369,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2374,7 +2389,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -2386,7 +2401,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -2398,7 +2413,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -2418,7 +2433,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -2534,7 +2549,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -2583,9 +2598,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -2594,7 +2609,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -2602,7 +2617,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2625,7 +2640,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -2633,7 +2648,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -2650,7 +2665,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -2662,7 +2677,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -2674,7 +2689,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
@@ -2743,6 +2758,22 @@
     {
       "kind": "portrait",
       "prompt": "Vell Saumblau",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/standing%20in%20a%20rain-dark%20cobbled%20lane%20at%20dusk%20outside%20a%20stone%20registry%20house%2C%20a%20dark%20blue%20wool%20coat%20with%20the%20collar%20up%2C%20a%20blue%20notebook%20held%20against%20her%20chest%2C%20looking%20straight%20at%20the%20viewer%20with%20steady%20grey-blue%20eyes%20and%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81402&nologo=true",
+      "caption": "Vell Saumblau — a portrait you asked for",
+      "worldDay": 165,
+      "at": "2026-12-12T15:22:39.733Z"
+    },
+    {
+      "kind": "portrait",
+      "prompt": "Vell Saumblau",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/seated%20at%20her%20copyist's%20desk%20by%20lamplight%2C%20writing%20in%20a%20blue-inked%20notebook%2C%20ink-stained%20fingers%2C%20a%20pencil%20pushed%20through%20her%20loosely%20pinned%20ash-brown%20hair%2C%20shelves%20of%20blue%20notebooks%20behind%20her%2C%20rain%20on%20the%20window%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81275&nologo=true",
+      "caption": "Vell Saumblau — a portrait you asked for",
+      "worldDay": 165,
+      "at": "2026-12-12T15:22:14.237Z"
+    },
+    {
+      "kind": "portrait",
+      "prompt": "Vell Saumblau",
       "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%20cheekbones%20and%20a%20gentle%2C%20wry%20mouth.%20Clear%20grey-blue%20eyes%20with%20a%20steady%2C%20attentive%20gaze.%20Ash-brown%20hair%20pinned%20up%20loosely%20with%20a%20pe%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=11049&nologo=true",
       "caption": "Vell Saumblau — reforged",
       "worldDay": 165,
@@ -2757,7 +2788,7 @@
       "at": "2026-12-12T13:53:28.070Z"
     }
   ],
-  "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%20cheekbones%20and%20a%20gentle%2C%20wry%20mouth.%20Clear%20grey-blue%20eyes%20with%20a%20steady%2C%20attentive%20gaze.%20Ash-brown%20hair%20pinned%20up%20loosely%20with%20a%20pe%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=11049&nologo=true",
+  "portrait": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/standing%20in%20a%20rain-dark%20cobbled%20lane%20at%20dusk%20outside%20a%20stone%20registry%20house%2C%20a%20dark%20blue%20wool%20coat%20with%20the%20collar%20up%2C%20a%20blue%20notebook%20held%20against%20her%20chest%2C%20looking%20straight%20at%20the%20viewer%20with%20steady%20grey-blue%20eyes%20and%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81402&nologo=true",
   "personalArc": {
     "id": "the-cut-page",
     "name": "The Cut Page",
@@ -2894,8 +2925,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797088765058,
-  "rev": 18,
+  "updatedAt": 1797088959733,
+  "rev": 24,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -3122,8 +3153,18 @@
           "note": "calm grey-blue eyes with a steady gaze, ash-brown hair loosely pinned up, a gentle wry mouth, quietly alive",
           "seedKey": null,
           "at": 165
+        },
+        {
+          "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/seated%20at%20her%20copyist's%20desk%20by%20lamplight%2C%20writing%20in%20a%20blue-inked%20notebook%2C%20ink-stained%20fingers%2C%20a%20pencil%20pushed%20through%20her%20loosely%20pinned%20ash-brown%20hair%2C%20shelves%20of%20blue%20notebooks%20behind%20her%2C%20rain%20on%20the%20window%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=81275&nologo=true",
+          "prompt": "absorbed in her writing, ink and lamplight, blue notebooks, a pen in an ink-stained hand",
+          "note": "absorbed in her writing, ink and lamplight, blue notebooks, a pen in an ink-stained hand",
+          "seedKey": null,
+          "at": 165
         }
       ]
     }
+  },
+  "sceneImages": {
+    "solo:cap:vell saumblau": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%20cheekbones%20and%20a%20gentle%2C%20wry%20mouth.%20Clear%20grey-blue%20eyes%20with%20a%20steady%2C%20attentive%20gaze.%20Ash-brown%20hair%20pinned%20up%20loosely%20with%20a%20pe%2C%20full-body%20character%20portrait%2C%20named%20Vell%20Saumblau%2C%20of%20the%20verist%2C%20archivist%2C%20carrying%20Traveler's%20Pack%2C%20Waterskin%2C%20She%20woke%20with%20a%20page%20missing%20from%20her%20own%20notebook%2C%20cut%20out%20clean%2C%20in%20her%20own%20hand's%20style.%20She%20doesn't%20know%20what%20she%20wr%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=11049&nologo=true"
   }
 }

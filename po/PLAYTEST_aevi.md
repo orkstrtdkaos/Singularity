@@ -10,9 +10,9 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F106 · U34 · P41.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F107 · U34 · P41.**
 
-**Session 11 — in progress, started 2026-12-12 16:49 CST.** (Hourly run; review and regression from a local copy, because another player saved at 16:43.)
+**Session 11 — 2026-12-12, 16:49 to 17:08 CST · v2.30.2 + PRs #4–#7 (main, no version bump) · no turns (Erik's Splarf saved at 16:43); Vell's save in a sandboxed local copy at 1264, 768 and 390 px.** PRs #4 and #7 confirmed on main (wheel counts, "What you did", Plan wording, quest dates, crow flight, the meet door, the Company panel). Found already shipped in 2.29.0 and still listed as open: P29 (the story is said to a screen reader) and P30 (landmarks). Also fixed: F64/P31, F65, F66, F78, U4, U5. First looks at a Breather and the Map's place search. Fixed on **draft PR #8**: F105, U33. New: F105, F106, U33. The full block is below.
 
 **Session 10 — 2026-12-12, 15:49 to 16:03 CST · v2.30.2 (main) · no turns (live play saved Vell at 15:46); Vell's save loaded into a local copy at 1264, 768 and 390 px, reading shared files read-only.** For the first time Vell and Halvard stand in one place, and the meet-up line says so; but the stand-in lawspeaker Corvin still holds Halvard's errand (F101 → P40, needs Erik). First looks at the party panel, the meet-up and the Quest Log's far-off group and "This is done / Let it go". Confirmed fixed: F80/P34, F6/U18, F68, U19, F61, U24, F72, U23, F76, F7/P28, the Map's toggles (F3); F73 answered by design. Fixed on **PR #4** (same branch as Session 9): F100, F102, F103. New: F100–F103, P40. The full block is below.
 
@@ -24,7 +24,7 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
-## Session 11 — 2026-12-12, from 16:49 CST · v2.30.2 plus PRs #4–#7 (main at 4d70b17) · review and regression from a local copy (1264, 768 and 390 px)
+## Session 11 — 2026-12-12, 16:49 to 17:08 CST · v2.30.2 plus PRs #4–#7 (main at 4d70b17) · review and regression from a local copy (1264, 768 and 390 px)
 
 No turns. Erik's Splarf saved at 16:43, six minutes before this run, so I took no turns, changed no saves and stayed out of Erik's Chrome. I loaded **a copy of Vell's save from origin (as of 15:25) into a local copy of main** in headless Chrome, `?dev=0`. GitHub reads were answered from my clone of origin; every write was swallowed inside the sandbox and every other outside request refused (the page asked for `/api/me` and nothing else). Nothing I pressed reached a save, a model or the family. The page still says v2.30.2: PRs #4–#7 were merged at 16:38 without a version bump.
 
@@ -78,6 +78,37 @@ No turns. Erik's Splarf saved at 16:43, six minutes before this run, so I took n
 | F16 two clocks in one line | **Not seen:** no "world-day" on Vell's play screen today. Left open until a "since world-day" line shows up somewhere. | Play screen text. |
 | F104 "[Object Object]" in old saves | **Still open:** `gen-object-object` is in 4 of Erik's saves (`player-s9z9u1`), `world/canon`, `world/people` and the August ledger. | `grep` on origin. |
 | F85 / P36 two "Journey to Harmonic Heights" | **Still open:** Completed lists both; the second still shows its unwalked plan. | Quest Log. |
+
+### e. Interface review: the play screen, the Company panel (PR #7), the Quest Log, the World Map and its place card (Impeccable lens)
+
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent, and the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of main with Vell's save loaded and developer mode off, measuring contrast, targets, fonts, labels and sideways overflow at 1264, 768 and 390 px.) **Not checked:** a real screen reader, touch gestures (the sheet's drag handle), performance beyond click-to-screen times, theming tokens, the globe's canvas itself, anything after a live turn, and the meet-up's "Yes".
+
+**Mode:** Operate (play, Company, Map); Read (Quest Log, the place card).
+
+| Screen | Contrast below AA | Targets under 24 px | Unlabeled | Font sizes | Overflow at 390 / 768 |
+|---|---|---|---|---|---|
+| Play (Vell) | 0 | **50 of 101** at 1264; 51 of 103 at 768; 50 of 103 at 390 (S10: 50) | 0 | 10 (9.5–24); 9 at 390 | none / none |
+| Company panel (PR #7) | 0 | the → / ✎ / ✕ / ＋ actions are **21–23 × 17**; rows 23–24 px | 0 | — | none; rows 328 px wide at 390, nothing cut |
+| Quest Log | 0 | 6 of 18 (place and people chips 20 px tall) | 0 | 7 (12–22) | none / none |
+| World Map, Millbrook found | 0 | 12 of 33 (the arc chips 23 px, the version chip) | 0 | 9–10 | none / none |
+
+**Cognitive load, the Company panel (PR #7):** passes all 8 now. Three other players in three rows, distance as a badge, one action each; the long sentence lives in the hover text. At 390 px it reads as cleanly as at 1264. This was the screen Erik called "visually horrible" at 16:08, and it no longer is.
+
+**What works:** the Map's place search is fast to find, answers a miss in the game's voice, and lands the card on the place. The Codex opens at its top. Nothing on these four screens is below AA contrast.
+
+- **F105 [P3] The Map card gives one trip two lengths.** "Plan the journey (about 86 days)" over "about 61 days (about 947 miles) **on foot**" (`app.js` ~19916, `walkingDays`, a straight line). **Fixed on the branch, draft PR #8:** "as the crow flies", the Quest Log's words. (`/impeccable clarify`)
+- **F106 [P2] On a phone the place card is cut off by the map.** At 390 px the card opens as a bottom sheet (`place-card sheet`, 124 px tall) that ends at the canvas's bottom edge, and the layer chips sit right under it: only the name, the blurb and the top half of "Plan the journey" show. The distance line, "Look inside" and "Show on region map" are below the sheet's fold, reached only by scrolling inside it or dragging its handle, with no cue. *Fix:* on narrow screens let the sheet rise to fit its content (or open it below the canvas), so the main button and "Look inside" are on screen. Layout, so for CCode, not changed in PR #8. (`/impeccable adapt`)
+- **U33 [P3] A Breather claims health it didn't give.** "(+12 energy, +1 health)" at 50 / 50 health (`app.js` ~15300 reports the offer, not the change). **Fixed on the branch, draft PR #8:** it names only what changed, or "(you were already rested)". (`/impeccable clarify`)
+- **F3, wider:** the Company panel's new → / ✎ / ✕ / ＋ actions are 17 px tall, so the play screen holds at 50 small targets. One `min-height: 24px` on `.company-action` would take six off. Left for CCode with the rest of F3.
+- **U3, wider:** the region map's field list ("ordered nanite 36% · the veil 0% · meaning 2%", the share of the region strong enough to work) sits a click away from the play screen's chips ("Nanite ordered thin 68%", "Veil workable 74%", "Metaphysical workable 76%", the strength here). Two measures, one "%" look.
+- **World Map took 5.2 s to open** from the region map, and "Show me" 3.6 s to land. The slowest steps this run; not yet a finding, timed for next time.
+
+### Fixed this session (draft PR #8, `aevi/playtest-20261212-s11`, looked at at 1264 and 390 px)
+- F105, the Map card's "on foot" → "as the crow flies".
+- U33, the Breather's aside reports what changed.
+
+### Left behind by this session
+- No characters made, no saves changed. The Breathers were pressed only in the sandbox; nothing reached origin.
 
 ## Session 10 — 2026-12-12, 15:49 to 16:03 CST · v2.30.2 on main · review and regression from a local copy (1264, 768 and 390 px)
 
@@ -1026,7 +1057,7 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 
 ## Not yet touched (so I know what I haven't seen)
 
-Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9, no craft taken) · Plan **assessed and run** with a model (opened in Session 9) · Codex and Play-style after a turn (first look, read-only, in Session 7) · "This is done / Let it go" **pressed** (both seen on a GM-made quest in Session 10; the far-off group seen too) · the Map in use (read-only first look in Session 8) · rest (Breather unverified in Session 8) · a fight · a skill battle ·
+Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9, no craft taken) · Plan **assessed and run** with a model (opened in Session 9) · Codex and Play-style after a turn (first look, read-only, in Session 7) · "This is done / Let it go" **pressed** (both seen on a GM-made quest in Session 10; the far-off group seen too) · the Map in use **beyond the search** (FIND A PLACE and the place card tried in Session 11; "Plan the journey" and "Look inside" not pressed) · rest: **Sleep** (a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
 travel · a hold · a party **in play**: a shared scene started and joined (the party panel, "Other players' characters" and the meet-up box seen in Session 10; "Yes" not pressed) · read-aloud **with sound** (toggles in Session 9) · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
 and measured in Session 6) · the play screen at 390 px with a live turn (measured read-only at 2.28.7 in Session 7) · the 2.30.0 "You may already have done this part of it" card (needs a model) · the describe door carrying attributes, story and sex (P2, built in 2.30.0).
 

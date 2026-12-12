@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08 hourly run, Session 11)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: **next free F100 · U33 · P40**, raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F107 · U34 · P41 after Session 11), raised in the same commit as the finding.
 
 ---
 
@@ -111,32 +111,34 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - **U31:** Author mode's skill-point edit takes no reason.
 
 **Accessibility:**
-- **P29 / F60:** a screen reader never hears the story.
-- **P30 / F61 / F63:** labels and landmarks.
-- **P34 / F80:** the question boxes have no accessible name.
-- **F3:** 45 of 84 play-screen controls are under 24 px.
-- **F78:** "What's at stake" contrast is 3.49:1.
+- ~~P29 / F60, P30 / F61 / F63~~ ✅ in code since 2.29.0 (CCODE-751), seen in Session 11. Still owed: a real screen reader, and the rest/aside lines aren't announced (`sayAloud` takes only tellings).
+- ~~P34 / F80~~ ✅ (Session 10). ~~F78~~ ✅ (Session 11, 0 texts below AA on the page).
+- **F3:** 50 of 101 play-screen controls are under 24 px. The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off.
+- **F89:** Plan's disabled "Run it" has no `title` or `aria-describedby` (the line under the buttons helps sighted players).
 
 **Journeys and the world:**
 - **P36 / F85:** a journey quest to where she already stands.
 - **F97:** a quest about an arc that already ended.
 - **F73:** two seasons at once.
 - **U3:** one place, three numbers.
-- **U24:** no place search on the map.
+- ~~U24~~ ✅ (2.30.1).
+- **F106 (P2):** at 390 px the Map's place card is a bottom sheet cut off at the map's edge; "Look inside" and "Show on region map" are below its fold with no cue. Layout: let the sheet rise to its content on narrow screens.
 - **F16:** two clocks.
 
-**Codex:** P31 / F64, P32 / F65 / F66, F67.
+**Codex:** ~~P31 / F64, F65, F66~~ ✅ (Session 11). Left in P32: a fact stored as `"[d5] [d5] …"` renders "Day 5 [d5] …" (F67).
 
 **Smaller:**
-- F5 (Delete still sits 8 px from Play)
+- F5 (Delete still sits 8 px from Play; re-measured Session 11)
 - F10, F49, F75, F89
-- U4, U5, U6, U8, U9, U12, U13, U19, U25
+- ~~U4, U5, U19~~ ✅; U6, U8, U9, U12, U13, U25
 - P5, P8, P13, P15, P16, P18 / F1, P20, P21, P22
 - P14: `docs/SKILLS.md` and `docs/APPARATUS.md` are stale
 
 **CI:** the suite is intermittent on main. It failed on `7f020f2` and `46ca817` and passed on `fa832d2`, all within a minute and all save commits. The `verification_ledger` flake from this morning is still there.
 
-**PR #4** (`aevi/playtest-20261212-s9`, draft, CI green) carries the hourly run's fixes for the wheel's peoples count (every people reads 0), "What you did" over nothing, and Plan's error wording. It isn't on main.
+~~PR #4~~ merged 16:38 and ✅ seen on main in Session 11.
+
+**Draft PR #8** (`aevi/playtest-20261212-s11`): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Tests green locally (smoke; how_it_works 4868 ok); looked at at 1264 and 390 px. Waiting for a merge.
 
 ### C. Mine (Aevi)
 

@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 2,
-  "xp": 159,
+  "xp": 164,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -60,7 +60,7 @@
   "maxHealth": 43,
   "health": 43,
   "maxEnergy": 121,
-  "energy": 70,
+  "energy": 64,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -143,10 +143,10 @@
   "chronicle": [
     "Halvard heard the Dowell-Pryce boundary quarrel in his front room, struck the forged amendment and set its ending for first light. He then walked up to the Heights and told Cantor Ilse Hathe in person that he will speak the old stay's ending after midday. The stay turns out to cover the lower terrace's relay mast, which is well loved and sounded by itself in the night."
   ],
-  "currentLocationId": "the_scour",
+  "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_scour",
   "activeScene": {
-    "locationId": "the_scour",
+    "locationId": "harmonic_heights_terrace",
     "turns": [
       {
         "player": "Read the mast and the crowd around it with Fault-Sense: where is this under stress, and where will it give?",
@@ -207,207 +207,208 @@
         "player": "Stand up from Edda's chair and say it to Tobiah and Ilse as a ruling, with Palework behind it so it lands as a decision and not a panic: 'Days, not weeks. So the mast is dealt with today. I broke the stay; I'll stand at the hatch. I need the terrace's hands on the guy-lines and whoever on the Heights knows mast-work. Ilse, what will the terrace give?'",
         "summary": "Halvard ruled that the mast must be dealt with today and that he will stand at the hatch. Tobiah gave a silent yes and Ilse offered the terrace's hands, but mast-work expertise is thin and terrace goodwill uncertain.",
         "narration": "You rise from the chair and let Palework settle into your voice, the plain, unhurried register of someone who has stood at a great many bedsides. \"Days, not weeks. So the mast is dealt with today. I broke the stay; I'll stand at the hatch. I need the terrace's hands on the guy-lines and whoever on the Heights knows mast-work. Ilse, what will the terrace give?\"\n\nIt lands as a ruling. Tobiah's grip on the doorframe loosens, and for the first time since you came in he looks at you instead of out toward the mast. He nods once and says nothing, and the nod is a yes. Ilse takes longer. She steps over the sill at last, and her answer comes in parts, each one weighed before she lets it out. The terrace will give hands, she says, because they gave them to the broken ending this morning and they can be asked again. Mast-work is thinner. Old Pell Anders rigged the original stay-lines, and his eyes are failing. She would not send a rigger's apprentice up a listing mast. And she will not promise the terrace will stand under it. \"They heard you take the blame. They have not decided what that makes you to them.\"\n\nMarrow shifts on the chair arm and turns its head toward the wall the line runs through, then toward you, the timing a comment you have learned to read: do it soon. The boy's breathing and Edda's fall out of step again and, for one beat, almost match."
+      },
+      {
+        "player": "Ask Ilse to take you to Pell Anders now, before the terrace crowd regathers",
+        "summary": "Ilse led Halvard from the Orrins' house to Pell Anders, the old rigger who set the mast's original stay-lines, before the terrace crowd could regather.",
+        "narration": "Ilse doesn't ask what you want with him. She turns on her heel, says \"Now, then,\" and is already through the door. You follow her down the lane with Marrow flapping low overhead and Tobiah's eyes on your back until the bend takes him out of sight. The terrace steps are ahead of you, the crowd you dismissed thin and murmuring, a few faces turning as you pass. Ilse doesn't go up. She cuts left along the retaining wall, where the footing is packed gravel and nobody has any reason to be.\n\nPell Anders lives in the last house of a short row, built against the terrace wall with its back to the mast. Ilse knocks twice, a pause, then once, and the door opens before she can speak. He is old, narrow-shouldered, a coil of tarred cord looped over one forearm as if he never put it down. His eyes are the first thing you see: milky at the edges, tracking you by sound more than by sight. \"The broken-stay man,\" he says. \"I heard it go yesterday. Heard the hatch drop from here.\" He steps back to let you in. \"Ilse, tell the lad at the corner I'm not receiving.\"\n\nThe room smells of pitch and cold tea. Rope hangs from pegs along the wall, every coil labelled with a knot instead of a word. Pell lowers himself onto a stool with the care of a man who has fallen before, and turns his face toward you. \"Say it plain,\" he says. \"I'll tell you what I can still do and what I can't.\""
       }
     ],
     "lastTurn": {
-      "narration": "You rise from the chair and let Palework settle into your voice, the plain, unhurried register of someone who has stood at a great many bedsides. \"Days, not weeks. So the mast is dealt with today. I broke the stay; I'll stand at the hatch. I need the terrace's hands on the guy-lines and whoever on the Heights knows mast-work. Ilse, what will the terrace give?\"\n\nIt lands as a ruling. Tobiah's grip on the doorframe loosens, and for the first time since you came in he looks at you instead of out toward the mast. He nods once and says nothing, and the nod is a yes. Ilse takes longer. She steps over the sill at last, and her answer comes in parts, each one weighed before she lets it out. The terrace will give hands, she says, because they gave them to the broken ending this morning and they can be asked again. Mast-work is thinner. Old Pell Anders rigged the original stay-lines, and his eyes are failing. She would not send a rigger's apprentice up a listing mast. And she will not promise the terrace will stand under it. \"They heard you take the blame. They have not decided what that makes you to them.\"\n\nMarrow shifts on the chair arm and turns its head toward the wall the line runs through, then toward you, the timing a comment you have learned to read: do it soon. The boy's breathing and Edda's fall out of step again and, for one beat, almost match.",
-      "sceneSummary": "Halvard ruled that the mast must be dealt with today and that he will stand at the hatch. Tobiah gave a silent yes and Ilse offered the terrace's hands, but mast-work expertise is thin and terrace goodwill uncertain.",
+      "narration": "Ilse doesn't ask what you want with him. She turns on her heel, says \"Now, then,\" and is already through the door. You follow her down the lane with Marrow flapping low overhead and Tobiah's eyes on your back until the bend takes him out of sight. The terrace steps are ahead of you, the crowd you dismissed thin and murmuring, a few faces turning as you pass. Ilse doesn't go up. She cuts left along the retaining wall, where the footing is packed gravel and nobody has any reason to be.\n\nPell Anders lives in the last house of a short row, built against the terrace wall with its back to the mast. Ilse knocks twice, a pause, then once, and the door opens before she can speak. He is old, narrow-shouldered, a coil of tarred cord looped over one forearm as if he never put it down. His eyes are the first thing you see: milky at the edges, tracking you by sound more than by sight. \"The broken-stay man,\" he says. \"I heard it go yesterday. Heard the hatch drop from here.\" He steps back to let you in. \"Ilse, tell the lad at the corner I'm not receiving.\"\n\nThe room smells of pitch and cold tea. Rope hangs from pegs along the wall, every coil labelled with a knot instead of a word. Pell lowers himself onto a stool with the care of a man who has fallen before, and turns his face toward you. \"Say it plain,\" he says. \"I'll tell you what I can still do and what I can't.\"",
+      "sceneSummary": "Ilse led Halvard from the Orrins' house to Pell Anders, the old rigger who set the mast's original stay-lines, before the terrace crowd could regather.",
       "choices": [
         {
-          "label": "Ask Ilse to take you to Pell Anders now, before the terrace crowd regathers",
+          "label": "Tell Pell plainly what you need at the hatch, and ask what he remembers of the lines",
           "attribute": "social",
           "subAttribute": "rapport",
+          "axes": {},
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "plan",
-            "travel"
+            "careful"
           ],
-          "trivial": false
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Go straight to the mast's hatch and read the seal with Found Fault, alone, before anyone else arrives",
+          "label": "Offer to be his eyes: ask him to talk you through the stay-lines while you read them with Fault-Sense",
           "attribute": "mental",
           "subAttribute": "insight",
+          "axes": {
+            "destruction_creation": -0.2
+          },
           "difficulty": "normal",
-          "abilityId": "found_fault",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "study"
+          ],
+          "abilityId": "fault_sense",
+          "energyCost": 3,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask about the hatch itself: why the service lines were rigged to pool there",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Pell what the terrace thinks of you now, since he heard you speak it",
+          "attribute": "social",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
             "scout",
             "careful"
           ],
-          "trivial": false
-        },
-        {
-          "label": "Go out to the terrace steps and put the plan to the gathered crowd yourself, asking for hands on the guy-lines",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "difficulty": "hard",
-          "abilityId": "palework",
-          "intentTags": [
-            "lead",
-            "rally",
-            "command"
-          ],
-          "trivial": false
-        },
-        {
-          "label": "Ask Tobiah what he would do if it were his house and his mast, and let him say it",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "difficulty": "easy",
-          "intentTags": [
-            "comfort",
-            "negotiate"
-          ],
-          "trivial": true
+          "abilityId": null,
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "energy": -3
+        "energy": -1
       },
+      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-stay-on-the-mast",
-          "note": "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided."
+          "note": "Ilse brought Halvard to Pell Anders, the old rigger with failing eyes who set the mast's original stay-lines, at his house against the terrace wall."
         }
       ],
       "scene": {
-        "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard now stands upright beside Edda's chair; Ilse has stepped over the sill and stands just inside. Shutters closed, chimney cold, pale light from the doorway only.",
+        "setting": "Indoors in Pell Anders' small rigger's house, built against the terrace wall below the relay mast, midday of the early rains. Close, dim, smelling of pitch and cold tea; coils of rope hang from labelled pegs along the wall.",
         "npcsPresent": [
           {
-            "name": "Tobiah Orrin",
-            "state": "by the doorframe, grip loosened, having nodded his agreement to Halvard's ruling"
+            "name": "Pell Anders",
+            "state": "seated on a stool, tarred cord looped over his forearm, face turned toward Halvard, waiting to be told what is wanted"
           },
           {
             "name": "Ilse Corvane Hathe",
-            "state": "just inside the sill, having answered what the terrace will and will not give"
+            "state": "standing just inside the door, having brought Halvard here, keeping the door closed against the terrace"
           },
           {
             "name": "Marrow",
-            "state": "perched on the arm of Edda's chair, head turned toward the wall the line runs through"
+            "state": "perched on a rope peg near the ceiling, head cocked toward the wall the mast stands behind"
           }
         ],
         "objects": [
-          "two pallets with sleepers breathing slowly",
-          "chair against the wall where Edda sleeps",
-          "grey wooden door with a worn sill",
-          "closed shutters",
-          "cold chimney",
-          "the faint warm line of held weight running from the door through the sleepers toward the terrace"
+          "coils of rope on pegs, each tied with a distinguishing knot",
+          "tarred cord on Pell's forearm",
+          "a stool",
+          "a cold teapot on a shelf"
         ],
         "threads": [
-          "Pell Anders, the old rigger, may know the original stay-lines but his eyes are failing",
-          "the terrace has not decided what Halvard is to them after taking the blame",
-          "the plan to stand at the hatch today still needs hands, a rigger, and a way to do it without a sudden break",
+          "Pell Anders can still do some mast-work and cannot do other parts; he has asked to hear plainly what Halvard needs",
+          "the terrace crowd is thinning and may regather at the steps",
+          "the plan to stand at the hatch today still needs hands and a way to do it without a sudden break",
           "Edda has days, not weeks"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "cantor-ilse-hathe",
-          "note": "Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
+          "npcId": "pell-anders",
+          "description": "An old, narrow-shouldered rigger with milky, failing eyes who tracks by sound, a coil of tarred cord always on his forearm.",
+          "note": "Met Halvard at his door; heard the hatch drop from his house the day before; asked Halvard to say plainly what is wanted.",
           "learned": [
-            "Knows Pell Anders rigged the original stay-lines and that his eyes are failing",
-            "Will not send a rigger's apprentice up a listing mast"
+            "Lives in the last house of the short row against the terrace wall, directly behind the relay mast",
+            "Heard the service hatch drop from his house",
+            "Labels his rope coils by knot, not by word"
+          ],
+          "skillsObserved": [
+            "rope and stay-line rigging",
+            "tracks people and sound by ear"
           ],
           "relationshipDelta": 0
         },
         {
-          "op": "meet",
-          "npcId": "tobiah-orrin",
-          "name": "Tobiah Orrin",
-          "role": "Edda's husband; household head",
-          "gender": "man",
-          "pronouns": "he/him",
-          "sex": "male",
-          "age": 38,
-          "description": "A broad, worn man who stood gripping the doorframe while the reading was given.",
-          "note": "Nodded silently to Halvard's ruling, loosening his grip on the doorframe.",
-          "relationshipDelta": 1
-        },
-        {
-          "op": "meet",
-          "npcId": "pell-anders",
-          "name": "Pell Anders",
-          "role": "Old rigger who set the relay mast's original stay-lines",
-          "gender": "man",
-          "pronouns": "he/him",
-          "sex": "male",
-          "age": 71,
-          "description": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
-          "note": "Named by Ilse as the one who rigged the original stay-lines; not yet seen."
+          "op": "update",
+          "npcId": "cantor-ilse-hathe",
+          "note": "Led Halvard to Pell Anders by the retaining-wall path, away from the terrace crowd, and kept the door closed behind them.",
+          "relationshipDelta": 0
         }
       ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Halvard has ruled that the relay mast is to be dealt with today, and that he will stand at the hatch himself. Tobiah Orrin agreed silently; Ilse offered the terrace's hands. (day 1)"
-        },
-        {
-          "op": "add",
-          "text": "Pell Anders, an old rigger with failing eyes, set the relay mast's original stay-lines and is the one terrace person Ilse names who knows mast-work. (day 1)",
-          "subjectId": "pell-anders"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-old-stay",
-          "label": "The Old Stay",
-          "kind": "event",
-          "fact": "Halvard ruled that the mast must be dealt with today, with himself at the hatch; the terrace will give hands but mast-work expertise rests with old Pell Anders.",
-          "links": [
-            "pell-anders",
-            "the-stay-on-the-mast",
-            "cantor-ilse-hathe"
-          ]
-        }
-      ],
+      "factUpdates": [],
       "placeUpdates": [
         {
-          "note": "Halvard ruled in the Orrins' front room that the mast would be dealt with today and that he would stand at the hatch."
+          "note": "Pell Anders' house, the last in a short row against the terrace wall behind the relay mast, smells of pitch and cold tea and has rope hung from labelled pegs along its walls.",
+          "subPlace": {
+            "name": "Pell Anders' House",
+            "parent": "Harmonic Heights — Lower Terrace",
+            "note": "Rigger's house against the terrace wall, behind the relay mast; coils of rope on labelled pegs.",
+            "visited": true
+          }
         }
       ],
+      "codexUpdates": [],
+      "moveTo": {
+        "location": "Pell Anders' House",
+        "why": "Ilse led Halvard along the retaining wall to Pell's door and inside"
+      },
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a brief exchange in the front room"
+        "why": "a short walk along the retaining wall and a few words at the door"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Indoors in the Orrins' dim front room, midday of the early rains. Halvard now stands upright beside Edda's chair; Ilse has stepped over the sill and stands just inside. Shutters closed, chimney cold, pale light from the doorway only.",
+      "setting": "Indoors in Pell Anders' small rigger's house, built against the terrace wall below the relay mast, midday of the early rains. Close, dim, smelling of pitch and cold tea; coils of rope hang from labelled pegs along the wall.",
       "npcsPresent": [
         {
-          "name": "Tobiah Orrin",
-          "state": "by the doorframe, grip loosened, having nodded his agreement to Halvard's ruling"
+          "name": "Pell Anders",
+          "state": "seated on a stool, tarred cord looped over his forearm, face turned toward Halvard, waiting to be told what is wanted"
         },
         {
           "name": "Ilse Corvane Hathe",
-          "state": "just inside the sill, having answered what the terrace will and will not give"
+          "state": "standing just inside the door, having brought Halvard here, keeping the door closed against the terrace"
         },
         {
           "name": "Marrow",
-          "state": "perched on the arm of Edda's chair, head turned toward the wall the line runs through"
+          "state": "perched on a rope peg near the ceiling, head cocked toward the wall the mast stands behind"
         }
       ],
       "objects": [
-        "two pallets with sleepers breathing slowly",
-        "chair against the wall where Edda sleeps",
-        "grey wooden door with a worn sill",
-        "closed shutters",
-        "cold chimney",
-        "the faint warm line of held weight running from the door through the sleepers to"
+        "coils of rope on pegs, each tied with a distinguishing knot",
+        "tarred cord on Pell's forearm",
+        "a stool",
+        "a cold teapot on a shelf"
       ],
       "threads": [
-        "Pell Anders, the old rigger, may know the original stay-lines but his eyes are failing",
-        "the terrace has not decided what Halvard is to them after taking the blame",
-        "the plan to stand at the hatch today still needs hands, a rigger, and a way to do it without a sudden break",
+        "Pell Anders can still do some mast-work and cannot do other parts; he has asked to hear plainly what Halvard needs",
+        "the terrace crowd is thinning and may regather at the steps",
+        "the plan to stand at the hatch today still needs hands and a way to do it without a sudden break",
         "Edda has days, not weeks"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-orrins-house",
       "name": "The Orrins' House",
@@ -435,14 +436,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Marrow went in first and read both Orrin sleepers as slow, not ending. Whatever holds them is resting along the mast's sound-line and is not done yet.",
         "Read the Orrin sleepers close: the held weight is seamless, runs from the mast's old sound-line into each sleeper's breastbone, warmest at the child. Something placed it carefully and meant to keep them.",
         "Tobiah Orrin says the mast sounded twice in the night with nobody at the rope, and Ilse confirms the rope is undisturbed with dust on the knot.",
         "Halvard read Edda Orrin: the same seamless weight holds her, slightly cooler than over the boy, and the reading will not follow past her.",
         "Halvard traced the held weight through Edda Orrin and found it anchors the whole household to the broken mast, with Edda bearing slightly more of the load.",
         "Halvard told Tobiah and Ilse plainly that the Orrin household is anchored to the mast's old sound-line, with Edda bearing the most.",
         "Marrow judged Edda can bear the larger share for days, not weeks; the boy's lighter share buys him longer. The mast must be dealt with soon.",
-        "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided."
+        "Halvard declared the mast will be dealt with today, with himself at the hatch. Tobiah silently agrees; Ilse offers the terrace's hands but warns mast-work expertise is thin (old rigger Pell Anders, failing eyes) and terrace goodwill is undecided.",
+        "Ilse brought Halvard to Pell Anders, the old rigger with failing eyes who set the mast's original stay-lines, at his house against the terrace wall."
       ],
       "aliases": [],
       "startedAt": "2026-12-12T17:37:27.327Z"
@@ -507,7 +508,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] Nodded to Halvard after he took the blame, then asked him directly whether the ending reaches the Orrins' sleeping household.",
         "[d1] Led Halvard to the Orrins' door and stayed a pace behind him on the lane.",
         "[d1] Eased when Marrow judged the sleepers not ending; stayed on the lane behind Halvard.",
         "[d1] Stayed on the lane while Halvard crossed the sill, watching him read the room.",
@@ -516,7 +516,8 @@
         "[d1] Stayed silent on the lane while Halvard traced the line through Edda.",
         "[d1] Took Halvard's plain account of the anchor and stepped to the sill without speaking.",
         "[d1] Waited at the sill while Marrow read Edda's endurance, then turned her eyes to Halvard for his answer.",
-        "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them."
+        "[d1] Stepped over the sill and answered Halvard's ruling: the terrace will give hands, mast-work is thin, and the terrace has not decided what Halvard is to them.",
+        "[d1] Led Halvard to Pell Anders by the retaining-wall path, away from the terrace crowd, and kept the door closed behind them."
       ],
       "knownFacts": [
         "She counts the witnesses herself and keeps her eyes off Halvard until it is time.",
@@ -543,7 +544,7 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 13
+      "met": 14
     },
     "tobiah-orrin": {
       "id": "tobiah-orrin",
@@ -586,10 +587,18 @@
       },
       "relationship": 0,
       "history": [
-        "[d1] Named by Ilse as the one who rigged the original stay-lines; not yet seen."
+        "[d1] Named by Ilse as the one who rigged the original stay-lines; not yet seen.",
+        "[d1] Met Halvard at his door; heard the hatch drop from his house the day before; asked Halvard to say plainly what is wanted."
       ],
-      "knownFacts": [],
-      "skillsObserved": [],
+      "knownFacts": [
+        "Lives in the last house of the short row against the terrace wall, directly behind the relay mast",
+        "Heard the service hatch drop from his house",
+        "Labels his rope coils by knot, not by word"
+      ],
+      "skillsObserved": [
+        "rope and stay-line rigging",
+        "tracks people and sound by ear"
+      ],
       "status": "active",
       "sex": "male",
       "gender": "man",
@@ -603,14 +612,13 @@
         "locationId": "the_scour",
         "day": 1
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
     "the_scour": {
       "visits": 1,
       "notes": [
-        "[d1] The lower terrace relay mast sounded twice before dawn with nobody at the rope. Two households near it did not wake that morning.",
         "[d1] The load on the lower terrace relay mast pools at the service hatch and the flawed seal; a verdict-style ending risks a sudden break there.",
         "[d1] The service hatch at the base of the relay mast has dropped open and lies at the foot of the steps. The mast lists slightly and its bronze band has slipped.",
         "[d1] The Orrins' house on the lane below the terrace is held by a low, even resting weight along the relay mast's old sound-line.",
@@ -621,7 +629,8 @@
         "[d1] The held weight in the Orrins' house is anchored through the sleepers to the broken mast's service hatch; Edda bears slightly more of it.",
         "[d1] Halvard named the anchor aloud in the Orrins' front room: the household is bound to the mast's old sound-line, Edda most of all.",
         "[d1] Marrow read that Edda Orrin can bear the larger share of the held weight for days, not weeks; the boy will outlast her.",
-        "[d1] Halvard ruled in the Orrins' front room that the mast would be dealt with today and that he would stand at the hatch."
+        "[d1] Halvard ruled in the Orrins' front room that the mast would be dealt with today and that he would stand at the hatch.",
+        "[d1] Pell Anders' house, the last in a short row against the terrace wall behind the relay mast, smells of pitch and cold tea and has rope hung from labelled pegs along its walls."
       ],
       "flags": {
         "boundary_settled_pending": true,
@@ -637,7 +646,7 @@
         "destruction_creation"
       ],
       "_containmentNotes": [
-        "\"Lower Terrace Relay Mast\" was placed in harmonic_heights_terrace (the fiction named it), not the_scour"
+        "\"Pell Anders' House\" was placed in harmonic_heights_terrace (the fiction named it), not the_scour"
       ],
       "subPlaces": {
         "the-orrins-house": {
@@ -656,7 +665,7 @@
       }
     },
     "harmonic_heights_terrace": {
-      "visits": 1,
+      "visits": 2,
       "notes": [],
       "flags": {},
       "subPlaces": {
@@ -667,13 +676,26 @@
           "lastSeen": 1,
           "visited": true,
           "note": "A four-storey grey lattice mast at the top of the terrace steps, hung with ribbons and children's shoes, kept standing under Halvard's stay."
+        },
+        "pell-anders-house": {
+          "name": "Pell Anders' House",
+          "parentId": "harmonic_heights_terrace",
+          "day": 1,
+          "lastSeen": 1,
+          "visited": true,
+          "note": "Rigger's house against the terrace wall, behind the relay mast; coils of rope on labelled pegs."
         }
       },
       "lastEntered": {
-        "slug": "lower-terrace-relay-mast",
-        "name": "Lower Terrace Relay Mast",
+        "slug": "pell-anders-house",
+        "name": "Pell Anders' House",
         "day": 1
-      }
+      },
+      "lastVisit": 1,
+      "vectorsKnown": [
+        "mechanical_spiritual",
+        "chaos_order"
+      ]
     }
   },
   "worldState": {
@@ -1762,7 +1784,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 12,
+    "turnsSinceOffer": 13,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -3094,14 +3116,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.10953096760873,
-    "social": 19.189234275209877,
-    "cautious": 8.557748201721013,
-    "strategic": 4.779644623423329,
-    "ruthless": 1.7195483871809847,
-    "generous": 2.5929814245186993,
-    "risky": 0.7763296208564376,
-    "leadership": 0.7962355085707052
+    "cerebral": 21.55679269341851,
+    "social": 19.70950341832963,
+    "cautious": 8.343804496677988,
+    "strategic": 5.660153507837746,
+    "ruthless": 1.67655967750146,
+    "generous": 2.5281568889057318,
+    "risky": 0.7569213803350267,
+    "leadership": 0.7763296208564376
   },
   "aptitudes": [
     "silver_tongue",
@@ -3109,7 +3131,7 @@
     "orator",
     "sage"
   ],
-  "actionCount": 18,
+  "actionCount": 19,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3326,8 +3348,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797100879138,
-  "rev": 40,
+  "updatedAt": 1797100924225,
+  "rev": 41,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3357,7 +3379,7 @@
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
-    "the_unmade": 19
+    "the_unmade": 20
   },
   "localLayouts": {
     "the_scour": {
@@ -3437,10 +3459,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T17:14:25.712Z",
-      "lastAt": "2026-12-12T18:41:19.126Z",
+      "lastAt": "2026-12-12T18:42:04.221Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 19
+      "beats": 20
     }
   ],
   "filmsUnlocked": {
@@ -3527,26 +3549,26 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 17,
-    "choices": 17,
-    "characterDeltas": 14,
-    "scene": 17,
-    "npcUpdates": 17,
-    "timeOps": 16,
-    "sceneEnded": 16,
+    "sceneSummary": 18,
+    "choices": 18,
+    "characterDeltas": 15,
+    "scene": 18,
+    "npcUpdates": 18,
+    "timeOps": 17,
+    "sceneEnded": 17,
     "deeds": 3,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
     "factUpdates": 9,
-    "placeUpdates": 12,
+    "placeUpdates": 13,
     "codexUpdates": 13,
-    "questUpdates": 12,
-    "moveTo": 1,
+    "questUpdates": 13,
+    "moveTo": 2,
     "offer": 1,
     "scene_ended": 1
   },
-  "_opTurns": 17,
+  "_opTurns": 18,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -3580,12 +3602,12 @@
     "analyze": 5,
     "careful": 10,
     "discipline": 4,
-    "plan": 2,
+    "plan": 3,
     "negotiate": 1,
     "scout": 4,
-    "persuade": 6,
+    "persuade": 7,
     "threaten": 2,
-    "travel": 2,
+    "travel": 3,
     "rapport": 1,
     "help": 3,
     "risky": 1,
@@ -3686,7 +3708,7 @@
       "lastWhy": null
     },
     "moveTo": {
-      "applied": 0,
+      "applied": 1,
       "rejected": 1,
       "lastWhy": "refused-unearned"
     }
@@ -3728,5 +3750,8 @@
   "_pendingIntent": null,
   "_opUnknown": {
     "scene_ended": 1
-  }
+  },
+  "knownPlaces": [
+    "harmonic_heights_terrace"
+  ]
 }

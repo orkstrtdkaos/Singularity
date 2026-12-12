@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 3,
-  "xp": 272,
+  "xp": 332,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -182,6 +182,20 @@
       "_bonusApplied": 0.15,
       "day": 1,
       "worldDay": 165
+    },
+    {
+      "at": "2026-12-12T20:20:01.583Z",
+      "locationId": "harmonic_heights_terrace",
+      "communityId": "echo_vale.harmonic_heights",
+      "description": "The Stay at Ness Siding — Release",
+      "tags": [
+        "quest",
+        "resolution",
+        "release"
+      ],
+      "weight": 2,
+      "spread": [],
+      "_bonusApplied": 0.15
     }
   ],
   "relationships": {},
@@ -189,7 +203,17 @@
     "Halvard heard the Dowell-Pryce boundary quarrel in his front room, struck the forged amendment and set its ending for first light. He then walked up to the Heights and told Cantor Ilse Hathe in person that he will speak the old stay's ending after midday. The stay turns out to cover the lower terrace's relay mast, which is well loved and sounded by itself in the night.",
     "Halvard asked Pell Anders to talk him through the stay-lines while he read them with Fault-Sense; the reading failed, because the strain runs through the household rather than the rigging. Pell told him to put a hand on a line instead and offered what his hands still remember of load.",
     "Halvard climbed the relay mast to the service hatch and ended his own flawed stay by speaking it, letting the Orrin household's held weight down slowly. Torn and bound in Ilse's kerchief, he went to the Orrins' door, named himself and what he had done, and knelt by Edda, who woke enough to give her name and lay her hand on the boy, whose twitching stopped. The household is waking. The mast still leans, and the terrace has not yet decided what to do with it.",
-    "Halvard had the broken stamp entered in the chantry ledger as a breaking, with the flaw named. Orsolo wrote it, and Halvard and Ilse signed it."
+    "Halvard had the broken stamp entered in the chantry ledger as a breaking, with the flaw named. Orsolo wrote it, and Halvard and Ilse signed it.",
+    {
+      "kind": "quest_resolved",
+      "questId": "the-stay-at-ness-siding",
+      "title": "The Stay at Ness Siding",
+      "outcome": "Release",
+      "summary": "Break your own seal. Speak the ending in the road at the Scour as you once spoke the relay yard's ending, and let the Valley see a lawspeaker admit a grant was wrong. The unmakers will honor it, and…",
+      "narration": [],
+      "worldDay": 165,
+      "at": "2026-12-12T20:20:01.583Z"
+    }
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_scour",
@@ -504,7 +528,7 @@
       "id": "the-stay-at-ness-siding",
       "title": "The Stay at Ness Siding",
       "structured": true,
-      "status": "active",
+      "status": "resolved",
       "premise": "Halvard Ness sealed a stay during the unmaking, a single grant that let one thing keep going a little longer than it should have, and the seal on it is his own. Now someone in the Valley has asked him to end it. He has been thinking about it for a month. The request leads back to his first job, the relay yard at Ness Siding, and to the younger man who decided some things were worth sparing.",
       "stakes": "To stand in front of the people who trusted his word and say that he got it wrong, and then either break his own seal or let it stand. Either way the lawspeaker who closed feuds with a spoken word has to decide whether an ending he can't bear to speak is his to speak at all.",
       "axis": null,
@@ -639,8 +663,12 @@
           ]
         }
       ],
-      "stageIndex": 0,
-      "completedStages": [],
+      "stageIndex": 3,
+      "completedStages": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "progress": [
         "The stay is ended and the household is waking; the terrace now waits on what is done about the mast.",
         "Tobiah Orrin, speaking for his household with Edda's nod, asks that the mast be shored first and its fate decided after.",
@@ -656,7 +684,7 @@
       ],
       "startedAt": "2026-12-12T19:52:11.780Z",
       "startedWorldDay": 165,
-      "stageStartedAt": 28,
+      "stageStartedAt": 35,
       "folded": [
         {
           "id": "the-stay-on-the-mast",
@@ -675,7 +703,12 @@
           "startedAt": "2026-12-12T17:37:27.327Z"
         }
       ],
-      "takenUpAt": 28
+      "takenUpAt": 28,
+      "awaitingResolution": true,
+      "outcomeId": "release",
+      "outcomeName": "Release",
+      "resolvedAt": "2026-12-12T20:20:01.583Z",
+      "resolvedWorldDay": 165
     }
   ],
   "npcRegistry": {
@@ -3551,8 +3584,8 @@
     "stalwart": 1
   },
   "peopleDisposition": {
-    "unmaker": 6,
-    "ashwarden": 2,
+    "unmaker": 9,
+    "ashwarden": 0,
     "verist": 1,
     "wright": -1
   },
@@ -3786,8 +3819,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797106735047,
-  "rev": 72,
+  "updatedAt": 1797106801584,
+  "rev": 76,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4317,5 +4350,7 @@
   "_placeSlip": {
     "id": "the_thinning",
     "name": "The Thinning"
-  }
+  },
+  "worldEvents": [],
+  "locationState": {}
 }

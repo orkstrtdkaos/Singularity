@@ -105,6 +105,18 @@ Turns 5 and 6 (10:12 to 10:16):
 
 - **F32 (P3).** Reason's button says **"+8 max energy"**; raising it took max energy from 105 to **129 (+24)**. Either
   the tooltip or the formula is off (it looks like 8 × 3).
+| 14 | Typed: Weight of Truth ("you looked at the drag") + Scholar's Margin (ask for her lore, not a confession) | Weight of Truth + Scholar's Margin | 14 vs 63, success; "+8 aligned to falsehood/truth"; "the lattice crowds your signal, your craft ran at 78%" | 129 → 113 | 101 → 118 | Quill: it's a registry copyist's **voiding stroke**, one ruler's-edge pass with a lead stub that closes a finished leaf. She saw one the night she came in and left. "The people who carry both to work are in the registry." First use of the new craft paid well. | ~30 s |
+
+- **F33 (P2).** **Quill's card and portrait disagree on who she is.** The narration says "she" throughout; the card
+  says "her questions", then "it knows... it needs to KNOW", then "WHAT THEY KNOW"; the portrait reads as a young man.
+  Same root as P21 (no pronoun field), but for a companion. Fix: a companion's pronouns in its record, used by the card
+  and the portrait prompt.
+- **F34 (P3), question.** **No moment art in two scenes,** including a crit success (turn 6, *remember · before · yet*)
+  and the voiding-stroke reveal. Moment art fires only when the GM sets `imagePrompt` (app.js near 11000, at most one a
+  scene). Erik expects crits to tend to make pictures. Either the GM prompt should lean toward flagging a crit or a
+  reveal, or a crit should ask for one. **Needs Erik** on how often.
+- **Seen and liked:** the roll line now explains itself in small print ("+8 aligned to falsehood/truth", "the lattice
+  crowds your signal — your craft ran at 78%"). That's the kind of breakdown F20/F24 ask for on energy.
 
 ---
 

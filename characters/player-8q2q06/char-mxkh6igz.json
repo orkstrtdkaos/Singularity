@@ -523,8 +523,12 @@
           ]
         }
       ],
-      "stageIndex": 0,
-      "completedStages": [],
+      "stageIndex": 3,
+      "completedStages": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "progress": [
         "Vell took the redirected pay-book and her sealed challenge and returned to her own room, where the first cut was made; the door is barred but the shutter and the air have changed.",
         "Vell challenged the unseen clerk in the dark of her own room and the clerk answered, standing among her shelves.",
@@ -540,7 +544,7 @@
       ],
       "startedAt": "2026-12-12T19:51:50.176Z",
       "startedWorldDay": 165,
-      "stageStartedAt": 49,
+      "stageStartedAt": 51,
       "folded": [
         {
           "id": "the-missing-page",
@@ -559,7 +563,8 @@
           "startedAt": "2026-12-12T13:54:32.020Z"
         }
       ],
-      "takenUpAt": 49
+      "takenUpAt": 49,
+      "awaitingResolution": true
     }
   ],
   "npcRegistry": {
@@ -3799,8 +3804,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797105173746,
-  "rev": 119,
+  "updatedAt": 1797105226631,
+  "rev": 122,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],

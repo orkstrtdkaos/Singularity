@@ -176,76 +176,59 @@
         "player": null,
         "summary": "At night on the lower terrace of Harmonic Heights, a rotted-seal containment vessel, the Kept Hunger, comes out of the drainage cut and reaches for Vell and Quill.",
         "narration": "The lamp-lines along the terrace wall have burned down to a few orange beads, and past the last of them the drainage cut opens in the dark. You stand where the hard path ends and the slope starts. The cold coming up out of the cut is wrong for early rains: dry and still, with the smell of a sealed cellar opened after years. Quill has stopped talking. Her notebook is half out of her coat and she has forgotten it.\n\nThe thing steps out from the cut's mouth into the thin light, and it is not walking so much as being carried by its own weight. It is a tall vessel-shape of dull grey metal, split down one seam where the seal rotted through, and what shows in the split is darker than the night around it. It stops an arm's length from the terrace stones. The wet ground under it has gone white with frost in a ring. It turns toward you slowly, the way a person turns toward a name they half remember.\n\nIt reaches. The gesture is almost careful, an open grip held out to close around whatever is warm. You can feel it in your chest and wrists, a pull to be still, to be kept. Quill's breath shows pale in the air, and she has put herself half a step behind your shoulder. Behind you the Warden Council's hall is a dark shape along the wall, and the lawspeaker's bench is somewhere beyond it, with a man on it who has been waiting for you."
+      },
+      {
+        "player": null,
+        "summary": "Vell broke off from the Kept Hunger and walked Quill clear; it let them go, and they reached the Warden Council hall wall at dawn.",
+        "narration": "You step back, then back again, and the Kept Hunger does not follow. Its open grip hangs in the frosted air a moment longer, then lowers. It turns its split seam away from you and stands facing the drainage cut as if it has forgotten what it came up for. Quill takes your sleeve and you walk her backward along the terrace wall until the lamp-lines are overhead again and the cold on your face is only early-rains cold.\n\nBehind you the white ring on the wet stone has not spread. The thing makes no sound at all. When you look back from the corner of the Warden Council's hall it is still at the cut's mouth, a grey shape against the darker slope. Quill is shaking. She whispers that it let you go, and that it has no business letting anyone go.\n\nThe sky over the Heights has gone the colour of dishwater, and the first hands are out along the terrace with ropes and baskets. The lawspeaker's bench is just ahead, past the hall wall, with a figure in dull blue already sitting on it, both hands on a cloth-wrapped bundle. He has seen you come out of the dark at a retreating walk, and he is watching you the way a man watches the first honest face in a long wait."
       }
     ],
     "lastTurn": {
-      "narration": "The lamp-lines along the terrace wall have burned down to a few orange beads, and past the last of them the drainage cut opens in the dark. You stand where the hard path ends and the slope starts. The cold coming up out of the cut is wrong for early rains: dry and still, with the smell of a sealed cellar opened after years. Quill has stopped talking. Her notebook is half out of her coat and she has forgotten it.\n\nThe thing steps out from the cut's mouth into the thin light, and it is not walking so much as being carried by its own weight. It is a tall vessel-shape of dull grey metal, split down one seam where the seal rotted through, and what shows in the split is darker than the night around it. It stops an arm's length from the terrace stones. The wet ground under it has gone white with frost in a ring. It turns toward you slowly, the way a person turns toward a name they half remember.\n\nIt reaches. The gesture is almost careful, an open grip held out to close around whatever is warm. You can feel it in your chest and wrists, a pull to be still, to be kept. Quill's breath shows pale in the air, and she has put herself half a step behind your shoulder. Behind you the Warden Council's hall is a dark shape along the wall, and the lawspeaker's bench is somewhere beyond it, with a man on it who has been waiting for you.\n\n*✦ The world grows — **The Kept Hunger** begins to stir as a thread of its own.*",
-      "sceneSummary": "At night on the lower terrace of Harmonic Heights, a rotted-seal containment vessel, the Kept Hunger, comes out of the drainage cut and reaches for Vell and Quill.",
+      "narration": "You step back, then back again, and the Kept Hunger does not follow. Its open grip hangs in the frosted air a moment longer, then lowers. It turns its split seam away from you and stands facing the drainage cut as if it has forgotten what it came up for. Quill takes your sleeve and you walk her backward along the terrace wall until the lamp-lines are overhead again and the cold on your face is only early-rains cold.\n\nBehind you the white ring on the wet stone has not spread. The thing makes no sound at all. When you look back from the corner of the Warden Council's hall it is still at the cut's mouth, a grey shape against the darker slope. Quill is shaking. She whispers that it let you go, and that it has no business letting anyone go.\n\nThe sky over the Heights has gone the colour of dishwater, and the first hands are out along the terrace with ropes and baskets. The lawspeaker's bench is just ahead, past the hall wall, with a figure in dull blue already sitting on it, both hands on a cloth-wrapped bundle. He has seen you come out of the dark at a retreating walk, and he is watching you the way a man watches the first honest face in a long wait.",
+      "sceneSummary": "Vell broke off from the Kept Hunger and walked Quill clear; it let them go, and they reached the Warden Council hall wall at dawn.",
       "choices": [
         {
-          "label": "Press in and strike at the split seam before its grip closes",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {
-            "violence_peace": -0.4
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": 35,
-          "intentTags": [
-            "attack",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Speak the plain truth of what it is, aloud, and let it hear it (Unbearable Word)",
+          "label": "Go to Corvin Aldertide on his bench and tell him plainly what came out of the cut",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.5
+            "falsehood_truth": 0.3
           },
-          "difficulty": "hard",
-          "opposedDifficulty": 35,
-          "intentTags": [
-            "persuade",
-            "threaten",
-            "careful"
-          ],
-          "abilityId": "unbearable_word",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Fall back along the terrace wall and draw it away from the hall and Quill",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {
-            "chaos_order": 0.1
-          },
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "defend",
-            "guard",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Hold your footing against its cold and keep your head clear (Held Truth)",
+          "label": "Ask Quill what the Ashwarden vessel was built to hold, while the thing is still in sight",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Look back at the Kept Hunger with Plain Seeing and read why it let you go",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
@@ -254,12 +237,31 @@
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "endure",
-            "defend",
-            "careful"
+            "scout",
+            "study"
           ],
-          "abilityId": "held_truth",
+          "abilityId": "the_plain_seeing",
           "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Warn the terrace hands near the cut to keep clear of it",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": -0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "help",
+            "lead"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -268,131 +270,121 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "energy": 0
       },
-      "ledgerEvents": [],
-      "questUpdates": [],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short retreat along the terrace as the light came up"
+      },
       "scene": {
-        "setting": "Outdoors on the lower terrace of Harmonic Heights at deep night, early rains. The path runs along the Warden Council's hall wall with the dry drainage cut opening below it. Lamp-lines are burned low and the air is cold, dry and still. The wet stone under the Kept Hunger has frosted white.",
+        "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell and Quill stand along the Warden Council's hall wall, well back from the dry drainage cut. The lamp-lines are burned low and the sky is grey and brightening. The cold is thinning.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "half a step behind Vell's shoulder, notebook forgotten, breath pale, silent"
+            "state": "gripping Vell's sleeve, shaken and silent"
           },
           {
             "name": "the Kept Hunger",
-            "state": "an arm's length from the terrace stones, turning toward Vell with an open grip held out"
+            "state": "standing at the mouth of the drainage cut, grip lowered, turned away from them"
+          },
+          {
+            "name": "Corvin Aldertide",
+            "state": "seated on his bench ahead with both hands on the cloth-wrapped bundle, watching Vell"
+          },
+          {
+            "name": "Hessa Dunmarrow",
+            "state": "hauling rope along the terrace wall with a few other hands"
           }
         ],
         "objects": [
-          "the split seam in the Kept Hunger's grey vessel-shell",
-          "frost ring on the wet stone",
-          "low lamp-lines along the terrace wall",
           "the Warden Council's hall wall",
-          "the mouth of the drainage cut"
+          "low lamp-lines",
+          "the frost ring on the wet stone by the cut",
+          "the lawspeaker's bench and cloth-wrapped bundle"
         ],
         "threads": [
-          "the Kept Hunger is reaching to contain the living",
-          "the lawspeaker Corvin Aldertide is waiting on his bench with the disputed seal",
-          "Quill is exposed beside Vell"
+          "the Kept Hunger let Vell go and is still at the cut",
+          "the lawspeaker Corvin Aldertide is waiting for a Verist to read his seal",
+          "Quill knows something about what the vessel was built to hold"
         ]
       },
-      "npcUpdates": [],
-      "factUpdates": [
+      "npcUpdates": [
         {
-          "op": "add",
-          "text": "The Kept Hunger, a grey vessel with a rotted seal, came out of the dry drainage cut onto the lower terrace of Harmonic Heights at night and reached for Vell and Quill.",
-          "subjectId": "the-kept-hunger",
-          "at": "Harmonic Heights lower terrace"
-        }
-      ],
-      "placeUpdates": [
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "gripped Vell's sleeve and walked back with her, shaken, whispering that the Kept Hunger should not have let anyone go",
+          "relationshipDelta": 0
+        },
         {
-          "note": "On the night Vell arrived, the Kept Hunger came out of the dry drainage cut onto the lower terrace; the ground there frosted white around it."
+          "op": "update",
+          "npcId": "the-lawspeaker-of-the-lower-terrace",
+          "here": true,
+          "note": "saw Vell come out of the dark at a retreating walk and watched her as the first honest face in a long wait",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "out on the terrace wall at dawn hauling rope with other hands, near the cut",
+          "relationshipDelta": 0
         }
       ],
       "codexUpdates": [
         {
           "topic": "the-kept-hunger",
           "label": "The Kept Hunger",
-          "kind": "mystery",
-          "fact": "An Ashwarden-made containment vessel whose seal has rotted. What it was keeping is loose inside it, and it walks looking for more to keep, reaching to still and hold the living.",
+          "kind": "lore",
+          "fact": "[d5] The Kept Hunger broke off from Vell and Quill without a chase and turned back toward the drainage cut, as though it had lost its errand; its frost ring on the stone did not spread.",
           "links": [
-            "harmonic-heights-terrace",
-            "ashwarden"
+            "harmonic-heights-terrace"
           ]
         }
       ],
-      "newEncounter": {
-        "type": "duel",
-        "flavor": "fight",
-        "name": "The Kept Hunger",
-        "setup": "A rotted-seal containment vessel comes out of the drainage cut at night on the lower terrace and reaches to still whatever is warm.",
-        "lethal": false,
-        "strike": false,
-        "opponent": {
-          "name": "the kept hunger",
-          "health": 4,
-          "threat": 35,
-          "yieldAt": 1,
-          "fleeDifficulty": 15,
-          "pursuit": 0.5,
-          "tacticTags": [
-            "press-in",
-            "circle",
-            "feint"
-          ]
-        }
-      },
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "the first moments of the encounter"
-      },
-      "sceneEnded": false,
-      "generateRequest": [
-        {
-          "type": "arc",
-          "hint": "An Ashwarden-made containment vessel whose seal has rotted. What it was keeping is loose inside it, and it walks looking for more to keep, reaching to still and hold the living.",
-          "fromMystery": true,
-          "why": "R49 — a mystery must arrive with its story, not as a hook: The Kept Hunger"
-        }
-      ]
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower terrace of Harmonic Heights at deep night, early rains. The path runs along the Warden Council's hall wall with the dry drainage cut opening below it. Lamp-lines are burned low and the air is cold, dry and still. The wet stone under the Kept Hunger has frosted white.",
+      "setting": "Outdoors on the lower terrace of Harmonic Heights at dawn, early rains. Vell and Quill stand along the Warden Council's hall wall, well back from the dry drainage cut. The lamp-lines are burned low and the sky is grey and brightening. The cold is thinning.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "half a step behind Vell's shoulder, notebook forgotten, breath pale, silent"
+          "state": "gripping Vell's sleeve, shaken and silent"
         },
         {
           "name": "the Kept Hunger",
-          "state": "an arm's length from the terrace stones, turning toward Vell with an open grip held out"
+          "state": "standing at the mouth of the drainage cut, grip lowered, turned away from them"
+        },
+        {
+          "name": "Corvin Aldertide",
+          "state": "seated on his bench ahead with both hands on the cloth-wrapped bundle, watching Vell"
+        },
+        {
+          "name": "Hessa Dunmarrow",
+          "state": "hauling rope along the terrace wall with a few other hands"
         }
       ],
       "objects": [
-        "the split seam in the Kept Hunger's grey vessel-shell",
-        "frost ring on the wet stone",
-        "low lamp-lines along the terrace wall",
         "the Warden Council's hall wall",
-        "the mouth of the drainage cut"
+        "low lamp-lines",
+        "the frost ring on the wet stone by the cut",
+        "the lawspeaker's bench and cloth-wrapped bundle"
       ],
       "threads": [
-        "the Kept Hunger is reaching to contain the living",
-        "the lawspeaker Corvin Aldertide is waiting on his bench with the disputed seal",
-        "Quill is exposed beside Vell"
+        "the Kept Hunger let Vell go and is still at the cut",
+        "the lawspeaker Corvin Aldertide is waiting for a Verist to read his seal",
+        "Quill knows something about what the vessel was built to hold"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
     "hour": 5,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -917,7 +909,8 @@
       },
       "relationship": 0,
       "history": [
-        "[d3] Told Vell where the lawspeaker waits and that he will not go inside."
+        "[d3] Told Vell where the lawspeaker waits and that he will not go inside.",
+        "[d5] out on the terrace wall at dawn hauling rope with other hands, near the cut"
       ],
       "knownFacts": [],
       "skillsObserved": [],
@@ -931,10 +924,10 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "the_unblinking_stone",
-        "day": 3
+        "locationId": "gen-harmonic-heights",
+        "day": 5
       },
-      "met": 1
+      "met": 2
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -949,7 +942,8 @@
       "relationship": 1,
       "history": [
         "[d3] Has waited on the bench outside the Warden Council's hall since the rains started; will not go in until the one who comes arrives.",
-        "[d3] Gave his name when asked plainly; would not say whose the seal is until it is read in the open."
+        "[d3] Gave his name when asked plainly; would not say whose the seal is until it is read in the open.",
+        "[d5] saw Vell come out of the dark at a retreating walk and watched her as the first honest face in a long wait"
       ],
       "knownFacts": [
         "Will not carry the seal inside the hall; has waited on the bench since the rains began.",
@@ -966,10 +960,10 @@
       },
       "domainsSource": "derived",
       "lastSeen": {
-        "locationId": "the_unblinking_stone",
-        "day": 3
+        "locationId": "gen-harmonic-heights",
+        "day": 5
       },
-      "met": 2
+      "met": 3
     }
   },
   "placeMemory": {
@@ -2344,7 +2338,7 @@
     "fatesReadWorldDay": 165,
     "lastTickWorldDay": 165,
     "lastCanonWorldDay": 165,
-    "turnsSinceOffer": 67,
+    "turnsSinceOffer": 68,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -3371,9 +3365,12 @@
         "label": "The Kept Hunger",
         "kind": "lore",
         "facts": [
-          "[d5] Long ago the Ashwardens built a vessel to contain something that fed on stillness and held the living in place. They sealed it in the high stone of Harmonic Hei"
+          "[d5] Long ago the Ashwardens built a vessel to contain something that fed on stillness and held the living in place. They sealed it in the high stone of Harmonic Hei",
+          "[d5] [d5] The Kept Hunger broke off from Vell and Quill without a chase and turned back toward the drainage cut, as though it had lost its errand; its frost ring on the stone did not spread."
         ],
-        "links": [],
+        "links": [
+          "harmonic-heights-terrace"
+        ],
         "aliases": [],
         "createdDay": 5,
         "entityId": "the-kept-hunger",
@@ -4250,8 +4247,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797107522840,
-  "rev": 160,
+  "updatedAt": 1797107536256,
+  "rev": 161,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -4656,10 +4653,10 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-12T13:54:32.011Z",
-      "lastAt": "2026-12-12T20:30:31.841Z",
+      "lastAt": "2026-12-12T20:32:16.247Z",
       "startDay": 165,
       "endDay": 165,
-      "beats": 67
+      "beats": 68
     }
   ],
   "filmsUnlocked": {
@@ -4961,25 +4958,25 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 59,
-    "choices": 58,
+    "sceneSummary": 60,
+    "choices": 59,
     "questUpdates": 54,
-    "scene": 58,
+    "scene": 59,
     "factUpdates": 37,
-    "codexUpdates": 50,
+    "codexUpdates": 51,
     "placeUpdates": 29,
-    "sceneEnded": 57,
+    "sceneEnded": 58,
     "generateRequest": 2,
-    "characterDeltas": 46,
-    "npcUpdates": 49,
-    "timeOps": 50,
+    "characterDeltas": 47,
+    "npcUpdates": 50,
+    "timeOps": 51,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
     "moveTo": 7,
     "newEncounter": 1
   },
-  "_opTurns": 59,
+  "_opTurns": 60,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -5358,7 +5355,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 21,
+  "_sincePair": 22,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [

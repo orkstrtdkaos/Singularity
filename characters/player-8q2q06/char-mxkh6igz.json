@@ -11,7 +11,7 @@
   "xp": 625,
   "attributes": {
     "physical": 3,
-    "mental": 5,
+    "mental": 6,
     "social": 5,
     "practical": 4
   },
@@ -76,6 +76,10 @@
     },
     {
       "abilityId": "numenwork",
+      "level": 1
+    },
+    {
+      "abilityId": "thin_place_sense",
       "level": 1
     }
   ],
@@ -5455,14 +5459,14 @@
     "strength": 2,
     "agility": 3,
     "reason": 5,
-    "insight": 5,
+    "insight": 6,
     "presence": 4,
     "rapport": 5,
     "craft": 3,
     "wits": 4
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 4,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -7439,8 +7443,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797174094263,
-  "rev": 259,
+  "updatedAt": 1797174204373,
+  "rev": 262,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -8598,30 +8602,30 @@
   "conditions": [],
   "_intentAsked": null,
   "_suggestCache": {
-    "level": 6,
+    "level": 7,
     "picks": [
       {
         "abilityId": "known_price",
-        "why": "You read situations with razor precision (Verity r2, Plain Seeing r2, cerebral fingerprint) but your influence toolkit is entirely truth-revealing — you have no craft for the negotiation layer, the moment of exchange. Known Price gives your scholar-sage the tool to turn what you've already read about someone into an actual settlement, closing the gap between 'I know what they want' and 'I got it.'",
-        "fit": "gap"
-      },
-      {
-        "abilityId": "force_the_move",
-        "why": "Your kit is heavy on information and verification (six truth-family crafts) but thin on converting that advantage into decisive action — you can establish a fact but not break an opponent's position with it. Force the Move is the pressure valve: the one sentence that makes a well-read adversary commit before they're ready, which is exactly how a strategist/long_game character cashes in accumulated knowledge.",
-        "fit": "gap"
+        "why": "This character already leans on Verity, Standing Word, and Weight of Truth to hold social ground through truth — Known Price extends that into negotiation by finding what the other side will *actually* accept, which is exactly the move a cerebral, cautious silver-tongue makes before committing to any deal. It deepens their social signature without asking them to bluff.",
+        "fit": "strength"
       },
       {
         "abilityId": "quiet_the_room",
-        "why": "You have silver_tongue and stalwart aptitudes and a social streak, but nothing in your kit handles fear, panic, or emotional chaos — the moments when your truth-work and influence crafts become unreachable because the room has already ignited. Quiet the Room is a 1-point fix for the single situation where your entire cerebral kit goes offline.",
+        "why": "Cerebral and cautious: they read situations (Plain Seeing r2, Verity r2) but own nothing that stops a situation from going loud before they can use that reading — Quiet the Room ends fear, rage, or panic as a condition and costs only 1pt, filling the gap between 'I see what's happening' and 'I can do something about it right now'.",
         "fit": "gap"
       },
       {
+        "abilityId": "unbroken_thread",
+        "why": "Scholar's Margin r2 and a scholar/sage aptitude fingerprint say sustained intellectual work is core to who this character is — Unbroken Thread lets them keep that work (a translation, a watch, a wound being tended) going through fear and pain, which is exactly what a stalwart, long-game thinker needs when circumstances try to interrupt the plan. School-fit is syl_plain, a different method than their verist training, but the character already trains cogitant by unaided means, so a second lateral method is not unprecedented.",
+        "fit": "synergy"
+      },
+      {
         "abilityId": "echo_memory",
-        "why": "Plain Seeing and Verity are your two most-used crafts by a wide margin — you are fundamentally a character who reconstructs what actually happened. Echo Memory extends that exact function into the past, letting you pull voices and footsteps out of a room you weren't in. It deepens your signature without adding a redundant truth-layer you already have.",
-        "fit": "strength"
+        "why": "Plain Seeing and Verity are their two most-used crafts — both are about reading truth from what is present. Echo Memory pulls recent sounds (voices, footsteps, what was said) back out of a quiet place, which is the natural extension of their investigative, cerebral style into the temporal dimension: truth from what was, not just what is.",
+        "fit": "gap"
       }
     ],
-    "note": "Four of your owned crafts (Unbearable Word, True Ground, Established Fact, Direct Path) sit at zero use — before going wider, it's worth asking whether the gaps above are better filled by finally reaching for what you already carry."
+    "note": "No aspirations declared, so the shape this level is entirely character-driven: Known Price and Quiet the Room are the sharpest fits — one deepens their social-truth signature, one closes the gap between reading a situation and controlling it."
   },
   "ladderPaid": {
     "reason": 5,

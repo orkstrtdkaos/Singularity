@@ -20,7 +20,7 @@
     "witness": 2,
     "reveal": 1,
     "careful": 2,
-    "study": 1,
+    "study": 2,
     "persuade": 2,
     "investigate": 1
   },
@@ -92,7 +92,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.35309807601655485,
+    "falsehood_truth": 0.3454431722157271,
     "emotional_logical": -0.028408030826165137,
     "concrete_abstract": -0.033346197088974426,
     "chaos_order": 0.1693981521046416,
@@ -249,7 +249,6 @@
       {
         "player": "Turn to Corv and ask him to tie the hitch the way he ties it",
         "summary": "Vell asked Corv to tie the hitch his way; he tied it right-over-left, steady and tighter-dressed than the retied tuck on the sledge, which tucks the same way but is a different hand's work.",
-        "narration": "You turn to Corv and ask him to tie the hitch the way he ties it. He takes a breath through his nose and sets the coil down at his boot. Then he reaches past Hobb for the free rope-end, and his hands go to it without any hurry.\n\nTwo turns round the sledge rail, tail doubled back, and he tucks it right-over-left. His fingers are very steady. He lays the finished hitch across his open palm where you can see it, and looks at you rather than at the knot. \"Right-over-left. Always have,\" he says. \"You'll see it's not the same.\"\n\nYou look from his hitch to the tuck on the third sledge's tail. He's right that it isn't the same. His turns lie tighter, the tail dressed short and flat, and the one on the lashing sits loose, with the tail left long before the cut took it. Both tuck the same way, though, and that is the part nobody has said aloud yet. Behind him Hobb has gone still with his own rope-end hanging from his fist, and Wick is looking at Dray. Dray hasn't moved at all. Quill lowers her lens an inch and lets out a small breath, as if she means to speak and thinks better of it.",
         "degree": "success",
         "at": "2026-12-13T20:37:24.212Z",
         "day": 6
@@ -339,45 +338,55 @@
         "degree": "partial",
         "at": "2026-12-13T23:11:39.540Z",
         "day": 7
+      },
+      {
+        "player": "Ask Corv and Dray whether any coil from the upper store ever rode in the sledge line's stock",
+        "summary": "At the lower switchback bend, Vell asked Corv and Dray whether upper-store coil ever rode in the sledge line's stock; Corv said not without a cross-check and not by his hand today, and that the store and rack hemp are the same spinning, so the cuff-threads cannot be traced by fibre.",
+        "narration": "You turn from Aske to the two men holding the grade and ask it as plainly as you would ask a clerk about a stock-count: did any coil from the upper store ever ride in the sledge line's stock. Quill's pencil stays still. The lamp holds steady between you.\n\nCorv sets the sawn rope-end down on the damp grown-stone, squares it so the cut face points away from the print, and thinks it through before he opens his mouth. \"Upper store coil wouldn't ride in line stock without a cross-check,\" he says. \"I didn't pull from there today. The line stock came off the loading shed rack.\" He stops there, and you watch him stop: he does not add that he watched every coil's origin, because he did not. He watched the loads. He looks at Dray.\n\nDray has been watching Corv's face more than your question. He turns his head, gives his lead man one flat look, and says, \"Corv. You handled the store stock this season. You tell it.\" It hands the first word to the one man who can give it, and it commits Dray to nothing. Corv rubs his thumb along the coil-strap at his shoulder and says the rack stock and the upper-store stock are cut from the same spinning, same bleached hemp, same twist, and that anyone who has carried either would swear to the other by feel alone.",
+        "at": "2026-12-13T23:12:04.649Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You ask it plainly, the way you would ask a clerk about a figure that does not foot: if you never touched the line, how did its hemp get into your cuff. Quill keeps her lens over the threads and the sawn end, and her pencil stops moving. Dray's jaw is set. Corv holds the rope-end steady in the lamplight without a word.\n\nAske looks at the cuff first, then at the rope, then back at you. He is not hiding the look; he is working the answer out aloud. \"I carried a coil from the upper store this morning,\" he says. \"Same stock, I'd think. That is all I have.\" It is an answer that fits the threads and nothing else, and he seems to know how small it sounds. Then he adds, more slowly, \"I did not lay a hand on the sledge line. If I brushed past it, walking, I did not know I had.\"\n\nThat last turn is not what the Word fixed, and he does not pretend it is. Quill murmurs at your elbow that a coil from the upper store would shed exactly these threads, and so would the line itself; the fibre cannot tell you which. Hessa holds the cut lashing a little higher. Somebody at the sledges breathes out. The cuff has not cleared him or caught him, and his own account has just grown a margin it did not have a minute ago.",
-      "sceneSummary": "At the lower switchback bend, Vell asked Aske Verrel how the hemp got into his cuff; he offered a coil from the upper store and admitted he might have brushed the line without knowing, leaving the threads unexplained.",
+      "narration": "You turn from Aske to the two men holding the grade and ask it as plainly as you would ask a clerk about a stock-count: did any coil from the upper store ever ride in the sledge line's stock. Quill's pencil stays still. The lamp holds steady between you.\n\nCorv sets the sawn rope-end down on the damp grown-stone, squares it so the cut face points away from the print, and thinks it through before he opens his mouth. \"Upper store coil wouldn't ride in line stock without a cross-check,\" he says. \"I didn't pull from there today. The line stock came off the loading shed rack.\" He stops there, and you watch him stop: he does not add that he watched every coil's origin, because he did not. He watched the loads. He looks at Dray.\n\nDray has been watching Corv's face more than your question. He turns his head, gives his lead man one flat look, and says, \"Corv. You handled the store stock this season. You tell it.\" It hands the first word to the one man who can give it, and it commits Dray to nothing. Corv rubs his thumb along the coil-strap at his shoulder and says the rack stock and the upper-store stock are cut from the same spinning, same bleached hemp, same twist, and that anyone who has carried either would swear to the other by feel alone.",
+      "sceneSummary": "At the lower switchback bend, Vell asked Corv and Dray whether upper-store coil ever rode in the sledge line's stock; Corv said not without a cross-check and not by his hand today, and that the store and rack hemp are the same spinning, so the cuff-threads cannot be traced by fibre.",
       "choices": [
         {
-          "label": "Ask Corv and Dray whether any coil from the upper store ever rode in the sledge line's stock",
+          "label": "Ask Corv to walk the line stock back to the shed rack and the upper store, and name who set out each coil that morning",
           "attribute": "mental",
           "subAttribute": "reason",
           "axes": {
-            "falsehood_truth": 0.2
+            "falsehood_truth": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "scout",
+            "careful",
+            "plan"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Name the price of the whole truth to Aske: what holding back a brush against the line would cost him tonight",
+          "label": "Name the full price of what is at stake here aloud, so Aske, Dray, Corv and the Tucks each hear what the truth will cost them",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.4,
+            "chaos_order": 0.2
           },
-          "difficulty": "normal",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
+            "persuade",
             "negotiate",
-            "persuade"
+            "risky"
           ],
           "abilityId": "honest_price",
           "spend": "standard",
@@ -388,19 +397,20 @@
           "_n": 1
         },
         {
-          "label": "Set every account from this bend side by side tonight: the cut, the tuck, the print, the cuff and each man's word, and say plainly which parts hold",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Ask Aske where he walked from at grey-dark, and who in the upper store handed him the coil",
+          "attribute": "social",
+          "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "study"
+            "study",
+            "persuade",
+            "careful"
           ],
-          "abilityId": "standing_word",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -409,57 +419,58 @@
           "_n": 2
         },
         {
-          "label": "Ask Aske to walk the upper store route with you in the morning and show where he carried the coil",
+          "label": "Ask Hessa whether she has seen anyone carry hemp up or down from the upper store before first grey",
           "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "violence_peace": 0.2
-          },
+          "subAttribute": "rapport",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "careful"
+            "help"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "from": {
-            "id": "quill",
-            "name": "Quill"
+            "id": "rope-hauling-woman",
+            "name": "Hessa Dunmarrow"
           },
-          "says": "If there's a coil, there's a place it came from, and a place it went."
+          "says": "Hessa, you watched the wall before first grey. Did anyone carry hemp up or down from the upper store?"
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Aske Verrel says the cuff-threads came from a coil carried that morning from the upper store, and admits he may have brushed the line unknowing."
+          "note": "Corv says upper-store and shed-rack hemp are the same spinning; the cuff-threads cannot be traced to one source by fibre alone, and Corv did not pull from the upper store today."
         }
       ],
+      "stageOps": [],
       "scene": {
         "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, Aske standing in the light beside the narrow-toed print with his left cuff held out.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "at your shoulder, lens over the cuff-threads, pencil still"
+            "state": "at your shoulder, lens lowered from the cuff-threads, pencil still, listening"
           },
           {
             "name": "Dray Pell",
-            "state": "beside you at the lip, jaw tight, watching Aske"
+            "state": "beside you at the lip, jaw tight, having handed Corv the first word"
           },
           {
             "name": "Corv Quarrie",
-            "state": "kneeling, holding the sawn rope-end steady in the light"
+            "state": "standing over the sawn rope-end he has set down, thumb on his coil-strap, answering carefully"
           },
           {
             "name": "Hessa Dunmarrow",
@@ -467,7 +478,7 @@
           },
           {
             "name": "Hobb Tuck",
-            "state": "at the sledges, rope-end hanging"
+            "state": "at the sledges, rope-end hanging, silent"
           },
           {
             "name": "Wick Tuck",
@@ -475,12 +486,12 @@
           },
           {
             "name": "Aske Verrel",
-            "state": "standing in the lamplight, left cuff out, thinking his answer through aloud"
+            "state": "standing in the lamplight, left cuff out, waiting"
           }
         ],
         "objects": [
           "the narrow-toed print at the outer lip of the bend",
-          "the sawn rope-end",
+          "the sawn rope-end, set down square",
           "the third sledge's lashing, retied right-over-left and cut just past the tuck",
           "the halted line of roped sledges",
           "the grey felt scrap at the bend's inner side",
@@ -488,47 +499,44 @@
           "Vell's second book, in her coat"
         ],
         "threads": [
-          "whether a coil from the upper store explains the cuff-threads, or the line itself did",
-          "whether Aske brushed the line without knowing",
+          "whether any upper-store coil ever rode in the sledge line",
           "who retied the tuck and sawed the line",
+          "whether Aske brushed the line without knowing",
           "who Aske was watching the sledges for"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "the-singer",
+          "npcId": "corv-lead-man",
           "here": true,
-          "note": "Offered the upper-store coil as the source of the hemp and conceded he may have brushed the line unknowing."
+          "note": "Answered that upper-store coil does not ride in line stock without a cross-check and that he did not pull from it today; added that the store and rack hemp are the same spinning.",
+          "learned": [
+            "Line stock came off the loading shed rack this morning",
+            "Upper-store and rack hemp are the same spinning and twist"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "dray-pell",
+          "here": true,
+          "note": "Handed Corv the first word on the store stock instead of answering himself."
         }
       ],
       "factUpdates": [
         {
-          "op": "claim",
-          "text": "Aske Verrel carried a coil of the same hemp stock from the upper store that morning, and the cuff-threads came from it.",
-          "saidBy": "the-singer",
-          "truth": "open",
-          "speakerBelieves": "true"
-        },
-        {
           "op": "add",
-          "text": "Aske Verrel admitted he may have brushed the sledge line while walking without knowing he had, though he did not lay a hand on it; this is in tension with the Standing Word that fixed his account.",
-          "subjectId": "the-singer",
+          "text": "Corv Quarrie says the sledge line's stock came off the loading shed rack this morning and that he did not pull any upper-store coil, and that the upper-store and rack hemp are the same spinning, so the cuff-threads cannot be traced to either source by fibre alone.",
+          "by": "Corv Quarrie",
           "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
         }
       ],
-      "codexUpdates": [
-        {
-          "topic": "quest-the-lawspeakers-seal",
-          "label": "The Lawspeaker's Seal",
-          "kind": "lore",
-          "fact": "Aske Verrel says the cuff-threads came from a coil carried from the upper store that morning, and concedes he may have brushed the sledge line without knowing; the threads cannot be traced to one source or the other by fibre alone.",
-          "links": [
-            "the-singer",
-            "harmonic-heights-terrace"
-          ]
-        }
-      ],
+      "codexUpdates": [],
+      "placeUpdates": [],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a quick exchange at the bend"
+      },
       "sceneEnded": false
     },
     "sceneState": {
@@ -536,15 +544,15 @@
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "at your shoulder, lens over the cuff-threads, pencil still"
+          "state": "at your shoulder, lens lowered from the cuff-threads, pencil still, listening"
         },
         {
           "name": "Dray Pell",
-          "state": "beside you at the lip, jaw tight, watching Aske"
+          "state": "beside you at the lip, jaw tight, having handed Corv the first word"
         },
         {
           "name": "Corv Quarrie",
-          "state": "kneeling, holding the sawn rope-end steady in the light"
+          "state": "standing over the sawn rope-end he has set down, thumb on his coil-strap, answering carefully"
         },
         {
           "name": "Hessa Dunmarrow",
@@ -552,7 +560,7 @@
         },
         {
           "name": "Hobb Tuck",
-          "state": "at the sledges, rope-end hanging"
+          "state": "at the sledges, rope-end hanging, silent"
         },
         {
           "name": "Wick Tuck",
@@ -560,12 +568,12 @@
         },
         {
           "name": "Aske Verrel",
-          "state": "standing in the lamplight, left cuff out, thinking his answer through aloud"
+          "state": "standing in the lamplight, left cuff out, waiting"
         }
       ],
       "objects": [
         "the narrow-toed print at the outer lip of the bend",
-        "the sawn rope-end",
+        "the sawn rope-end, set down square",
         "the third sledge's lashing, retied right-over-left and cut just past the tuck",
         "the halted line of roped sledges",
         "the grey felt scrap at the bend's inner side",
@@ -573,13 +581,13 @@
         "Vell's second book, in her coat"
       ],
       "threads": [
-        "whether a coil from the upper store explains the cuff-threads, or the line itself did",
-        "whether Aske brushed the line without knowing",
+        "whether any upper-store coil ever rode in the sledge line",
         "who retied the tuck and sawed the line",
+        "whether Aske brushed the line without knowing",
         "who Aske was watching the sledges for"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -589,9 +597,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 2,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 3,
+    "realAnchor": null
   },
   "companions": [
     "quill"
@@ -799,14 +806,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The singer has stopped at the next bend below the print, standing still and singing; Vell has located the shape but not its face.",
         "The singer at the next turn broke off the note and began climbing the grade toward Vell, answering the named price of staying hidden.",
         "The singer climbed into the lamplight at the lower switchback bend and stopped at its edge, asking what coming up would cost.",
         "The singer stepped to the narrow-toed print and set his boot beside it: same narrow last, a squarer heel. He admits he stood at the bend at grey-dark and denies touching the rope.",
         "Aske Verrel's admission that he stood at the bend at grey-dark and did not touch the rope is fixed under a Standing Word before Dray Pell's crew.",
         "Plain Seeing on Aske Verrel's hands and sleeves found no grey felt and no blade-oil, only a few pale hemp threads caught in his left cuff; their source is unknown.",
         "Aske Verrel's cuff-threads match the sawn rope-end and the lashing in hemp stock, but were shed rather than cut, so they show contact with the line and not the blade.",
-        "Aske Verrel says the cuff-threads came from a coil carried that morning from the upper store, and admits he may have brushed the line unknowing."
+        "Aske Verrel says the cuff-threads came from a coil carried that morning from the upper store, and admits he may have brushed the line unknowing.",
+        "Corv says upper-store and shed-rack hemp are the same spinning; the cuff-threads cannot be traced to one source by fibre alone, and Corv did not pull from the upper store today."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1797,7 +1804,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d6] Listed who handled the third sledge's lashing; let slip that Corv was alone at the bend at grey-dark.",
         "[d6] Called the Tuck brothers down the line at Vell's asking, flat and without argument.",
         "[d6] Went quiet looking at the retied tuck; his jaw stopped working.",
         "[d6] Watched Corv tie and said nothing.",
@@ -1806,7 +1812,8 @@
         "[d6] Held the lip beside Vell, shoulders squared, one hand near the lamp, as the singer came into the light.",
         "[d7] Watched the singer's admission fixed, jaw set.",
         "[d7] Watched the singer's cuff closely, jaw tight.",
-        "[d7] Watched the cuff-threads laid against the sawn end and his own lashing, jaw tight."
+        "[d7] Watched the cuff-threads laid against the sawn end and his own lashing, jaw tight.",
+        "[d7] Handed Corv the first word on the store stock instead of answering himself."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1836,7 +1843,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 23,
+      "met": 24,
       "grown": {
         "wants": [
           {
@@ -1844,7 +1851,7 @@
             "text": "to bring every load down clean and keep my crew whole",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
@@ -1855,7 +1862,7 @@
             "text": "that someone under me did something I'll have to answer for and can't undo",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
@@ -1866,7 +1873,7 @@
             "text": "to carry blame for a man who cut rope behind my back",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
@@ -1877,15 +1884,15 @@
             "text": "that I've had a doubt about Corv since grey-dark and said nothing",
             "day": 166,
             "seen": 166,
-            "idle": 2,
+            "idle": 3,
             "times": 2,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to see the singer's face before anyone speaks again",
-        "hides": "that my doubt about Corv just sharpened another notch",
+        "wants": "to hear what Corv says before I commit to anything",
+        "hides": "that I already half-believe the coil story is true, and that scares me more than a lie would",
         "day": 166,
         "rel": 2,
         "note": ""
@@ -1928,7 +1935,6 @@
       },
       "relationship": 8,
       "history": [
-        "[d6] Heard Dray name him as alone at the bend and has not yet answered.",
         "[d6] Watched the retied tuck and said nothing.",
         "[d6] Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare.",
         "[d6] You know this person's name now: Corv Ivar Quarrie (was \"Corv Dray\")",
@@ -1937,16 +1943,18 @@
         "[d6] You know this person's name now: Corv Quarrie (was \"Corv Ivar Quarrie\")",
         "[d6] Dropped his coil and stood plain in the lamplight, hands open, as the singer came up.",
         "[d7] Eased as the singer's account was fixed; his own is not in question.",
-        "[d7] Held the sawn rope-end steady for the comparison."
+        "[d7] Held the sawn rope-end steady for the comparison.",
+        "[d7] Answered that upper-store coil does not ride in line stock without a cross-check and that he did not pull from it today; added that the store and rack hemp are the same spinning."
       ],
       "knownFacts": [
-        "Says he has cut rope on this grade a hundred times and never left an end lying",
         "Heard what Dray said at the bend and is not claiming he was not there",
         "Asked how Vell would test it, and was told felt against felt and cut against blade before any name",
         "Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower switchback at grey-dark; did not know him off this grade",
         "The thin man stood perfectly still while everything else on the grade moved, and watched the sledges rather than the road",
         "Ties right-over-left, tight, with the tail dressed short and flat",
-        "Dray said aloud that Corv does not leave a tail like the one on the sledge"
+        "Dray said aloud that Corv does not leave a tail like the one on the sledge",
+        "Line stock came off the loading shed rack this morning",
+        "Upper-store and rack hemp are the same spinning and twist"
       ],
       "skillsObserved": [
         "haul-hitch knotting"
@@ -1964,7 +1972,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 18,
+      "met": 19,
       "grown": {
         "wants": [
           {
@@ -1972,7 +1980,7 @@
             "text": "to know who Vell Saumblau is protecting or hunting before I hand anything over",
             "day": 166,
             "seen": 166,
-            "idle": 8,
+            "idle": 9,
             "times": 1,
             "why": "shown"
           },
@@ -1981,7 +1989,7 @@
             "text": "to give a name that lands safely, not to regret it before we reach the bottom",
             "day": 166,
             "seen": 166,
-            "idle": 7,
+            "idle": 8,
             "times": 1,
             "why": "shown"
           },
@@ -1990,7 +1998,7 @@
             "text": "to see my words land in that book before I say another syllable",
             "day": 166,
             "seen": 166,
-            "idle": 6,
+            "idle": 7,
             "times": 1,
             "why": "shown"
           },
@@ -1999,7 +2007,7 @@
             "text": "to know the name stays in that second book and nowhere else before I say more",
             "day": 166,
             "seen": 166,
-            "idle": 5,
+            "idle": 6,
             "times": 1,
             "why": "shown"
           },
@@ -2008,7 +2016,7 @@
             "text": "to know what she sees at that rope-end before we move the sledges another foot",
             "day": 166,
             "seen": 166,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "shown"
           },
@@ -2017,7 +2025,7 @@
             "text": "to be trusted with the hard work, not just the heavy loads",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
@@ -2028,7 +2036,7 @@
             "text": "naming someone and having it used wrong",
             "day": 166,
             "seen": 166,
-            "idle": 8,
+            "idle": 9,
             "times": 1,
             "why": "shown"
           },
@@ -2037,7 +2045,7 @@
             "text": "that the name reaches somewhere I didn't intend before the felt and the cut are tested",
             "day": 166,
             "seen": 166,
-            "idle": 7,
+            "idle": 8,
             "times": 1,
             "why": "shown"
           },
@@ -2046,7 +2054,7 @@
             "text": "she writes it down and it travels faster than the felt can be tested",
             "day": 166,
             "seen": 166,
-            "idle": 6,
+            "idle": 7,
             "times": 1,
             "why": "shown"
           },
@@ -2055,7 +2063,7 @@
             "text": "that more detail is more rope around someone's neck before the felt and cut are even tested",
             "day": 166,
             "seen": 166,
-            "idle": 5,
+            "idle": 6,
             "times": 1,
             "why": "shown"
           },
@@ -2064,7 +2072,7 @@
             "text": "that rope was cut after I last walked this grade, and my word was already given",
             "day": 166,
             "seen": 166,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "shown"
           },
@@ -2073,7 +2081,7 @@
             "text": "that one day a job I vouch for will go wrong and I won't see it coming",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
@@ -2084,7 +2092,7 @@
             "text": "to give a name without knowing what happens next with it",
             "day": 166,
             "seen": 166,
-            "idle": 8,
+            "idle": 9,
             "times": 1,
             "why": "shown"
           },
@@ -2093,7 +2101,7 @@
             "text": "to add anything more until the ink is on the page and I see it",
             "day": 166,
             "seen": 166,
-            "idle": 6,
+            "idle": 7,
             "times": 1,
             "why": "shown"
           },
@@ -2102,7 +2110,7 @@
             "text": "to give bearing and face without hearing her repeat the condition first",
             "day": 166,
             "seen": 166,
-            "idle": 5,
+            "idle": 6,
             "times": 1,
             "why": "shown"
           },
@@ -2111,7 +2119,7 @@
             "text": "to let loyalty to Dray run ahead of what is true",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
@@ -2122,15 +2130,15 @@
             "text": "that I am more uncertain of people than I let on — I read rope better than I read men",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to see the face that comes up out of that dark",
-        "hides": "that my hands are not quite steady",
+        "wants": "to give a true answer, not a helpful one",
+        "hides": "that I am not fully certain — I watched the loads, not every coil's origin",
         "day": 166,
         "rel": 8,
         "note": ""
@@ -4118,7 +4126,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 139,
+    "turnsSinceOffer": 140,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -8448,17 +8456,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.139556426036215,
-    "patient": 0.5479221345463143,
-    "craft": 0.7050549653407355,
-    "generous": 2.6455067021794196,
-    "cautious": 26.26634910560667,
-    "strategic": 9.804625359314429,
-    "social": 20.32917905341617,
-    "risky": 1.3518121996522356,
-    "carousing": 0.05170589223865479,
-    "ruthless": 1.485848371511221,
-    "physical": 0.4063285187460453
+    "cerebral": 21.611067515385308,
+    "patient": 0.5342240811826564,
+    "craft": 0.6874285912072171,
+    "generous": 2.5793690346249343,
+    "cautious": 26.6096903779665,
+    "strategic": 9.559509725331568,
+    "social": 19.820949577080764,
+    "risky": 1.3180168946609296,
+    "carousing": 0.050413244932688416,
+    "ruthless": 1.4487021622234404,
+    "physical": 0.39617030577739415
   },
   "aptitudes": [
     "silver_tongue",
@@ -8468,7 +8476,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 128,
+  "actionCount": 129,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8837,8 +8845,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797203499544,
-  "rev": 398,
+  "updatedAt": 1797203524653,
+  "rev": 400,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8855,7 +8863,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 71
+    "the_echo_vale": 72
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -9221,10 +9229,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T23:11:39.535Z",
+      "lastAt": "2026-12-13T23:12:04.646Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 62
+      "beats": 63
     }
   ],
   "filmsUnlocked": {
@@ -10105,24 +10113,35 @@
       "day": 7,
       "subjectId": "the-singer",
       "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "claim-11",
+      "text": "The sledge line's stock came off the loading shed rack this morning and that he did not pull any upper-store coil, and that the upper-store and rack hemp are the same spinning, so the cuff-threads cannot be traced to either source by fibre alone.",
+      "day": 7,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "corv-lead-man",
+      "saidByName": "Corv Quarrie",
+      "status": "open",
+      "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 117,
-    "choices": 116,
-    "questUpdates": 103,
-    "scene": 116,
-    "factUpdates": 79,
+    "sceneSummary": 118,
+    "choices": 117,
+    "questUpdates": 104,
+    "scene": 117,
+    "factUpdates": 80,
     "codexUpdates": 79,
     "placeUpdates": 42,
-    "sceneEnded": 105,
+    "sceneEnded": 106,
     "generateRequest": 2,
-    "characterDeltas": 92,
-    "npcUpdates": 103,
-    "timeOps": 92,
+    "characterDeltas": 93,
+    "npcUpdates": 104,
+    "timeOps": 93,
     "_engineClosedScene": 6,
     "ledgerEvents": 6,
     "gambitApt": 1,
@@ -10134,7 +10153,7 @@
     "exchangeOps": 2,
     "imagePrompt": 2
   },
-  "_opTurns": 117,
+  "_opTurns": 118,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -10577,9 +10596,9 @@
   ],
   "skillUses": {
     "craft": 3,
-    "study": 49,
+    "study": 50,
     "help": 7,
-    "careful": 80,
+    "careful": 81,
     "scout": 16,
     "investigate": 31,
     "analyze": 10,
@@ -10721,7 +10740,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 93,
+  "_sincePair": 94,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10860,503 +10879,503 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "location": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "region": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "mapHere": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "groundDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "sovereignMark": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "seats": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "lore": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "traditionMotiveDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "sheetsDetail": {
-      "reached": 67,
-      "produced": 63
+      "reached": 68,
+      "produced": 64
     },
     "rules": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "recentTurns": {
-      "reached": 67,
-      "produced": 63
+      "reached": 68,
+      "produced": 64
     },
     "timeLabel": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "npcRegistryDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "mintedUnmetDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "standingDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "recalledDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "caravansDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "presenceDetail": {
-      "reached": 67,
-      "produced": 5
+      "reached": 68,
+      "produced": 6
     },
     "worthHereDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "sceneState": {
-      "reached": 67,
-      "produced": 63
+      "reached": 68,
+      "produced": 64
     },
     "holdingsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "archDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "debtsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "questsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "structuredQuestsDetail": {
-      "reached": 67,
-      "produced": 43
+      "reached": 68,
+      "produced": 44
     },
     "traditionArcDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "companionsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "placeMemoryDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "agesMissingDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "newsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "worldArcsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "legendsPursuableDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "reachableDeadDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "resolution": {
-      "reached": 67,
-      "produced": 65
+      "reached": 68,
+      "produced": 66
     },
     "playerInput": {
-      "reached": 67,
+      "reached": 68,
       "produced": 2
     },
     "exactWords": {
-      "reached": 67,
+      "reached": 68,
       "produced": 12
     },
     "travelDirective": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 4
     },
     "encounterOfferDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 30
     },
     "pairDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "heldDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 11
     },
     "placeSlipDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "claimsDetail": {
-      "reached": 67,
-      "produced": 66
+      "reached": 68,
+      "produced": 67
     },
     "evolvedItemsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "perilNote": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "bookkeepingRestate": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "heldMeetDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "repairPanelDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "teacherDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "availableEncounters": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "partyDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "registerDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "legendDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "assignmentsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "schoolsDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "sharedCanonDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "wishesDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "journeyDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "benchDetail": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "housesHereDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 67,
-      "produced": 67
+      "reached": 68,
+      "produced": 68
     },
     "jobsDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 67,
-      "produced": 30
+      "reached": 68,
+      "produced": 31
     },
     "passageDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 30,
-      "produced": 12
+      "reached": 31,
+      "produced": 13
     },
     "namesTakenDetail": {
-      "reached": 24,
-      "produced": 24
+      "reached": 25,
+      "produced": 25
     },
     "lastSceneDetail": {
-      "reached": 20,
+      "reached": 21,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 17,
-      "produced": 17
+      "reached": 18,
+      "produced": 18
     },
     "askAlongDetail": {
-      "reached": 17,
+      "reached": 18,
       "produced": 0
     },
     "choiceWaysDetail": {
-      "reached": 11,
-      "produced": 11
+      "reached": 12,
+      "produced": 12
     },
     "mindHeldDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
@@ -11519,7 +11538,7 @@
   "storyBefore": [],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 54,
+    "read": 55,
     "found": 4,
     "last": [
       {
@@ -11562,43 +11581,12 @@
   "_exchangeReceipts": [],
   "_mindTrial": {
     "since": "2026-12-13T17:04:08.865Z",
-    "asked": 15,
+    "asked": 17,
     "failed": 0,
-    "ms": 82882,
-    "read": 33492,
-    "wrote": 2856,
+    "ms": 92974,
+    "read": 38326,
+    "wrote": 3220,
     "last": [
-      {
-        "at": "2026-12-13T18:10:19.766Z",
-        "who": "Corv Dray",
-        "ms": 5657,
-        "wants": "to know what she sees at that rope-end before we move the sledges another foot",
-        "instead": "",
-        "feels": "tight across the chest — that end should not be there",
-        "fears": "that rope was cut after I last walked this grade, and my word was already given",
-        "refuses": "to call the hold before I know why she stopped us",
-        "does": "stop the line with one fist raised, keeping the sledges back, eyes on where Vell is crouching",
-        "says": "\"Hold.\" Then, quietly to her: \"That end — is it burned or sawn?\"",
-        "hides": "that my stomach dropped the moment she stopped; a cut end changes everything I told her"
-      },
-      {
-        "at": "2026-12-13T20:35:21.860Z",
-        "who": "Dray Pell",
-        "ms": 6862,
-        "wants": "to know what the Tuck brothers will say before Vell does",
-        "feels": "cornered, jaw tight, something cold settling in my gut",
-        "fears": "one of my own crew put that cut there and I didn't see it",
-        "refuses": "to look like I'm hiding them",
-        "does": "turn and call back up the line without hesitation, voice flat and carrying",
-        "says": "Tuck. Both of you. Down here now.",
-        "hides": "that I'm not sure anymore what Corv was doing alone at that bend",
-        "first": {
-          "wants": "to bring every load down clean and keep my crew whole",
-          "fears": "that someone under me did something I'll have to answer for and can't undo",
-          "refuses": "to carry blame for a man who cut rope behind my back",
-          "hides": "that I've had a doubt about Corv since grey-dark and said nothing"
-        }
-      },
       {
         "at": "2026-12-13T20:37:09.020Z",
         "who": "Corv Dray",
@@ -11706,6 +11694,30 @@
           "refuses": "to sing a word I don't believe, or fix an account I know is bent",
           "hides": "that I am lonelier than I let on, and that the walking suits me because staying always costs more"
         }
+      },
+      {
+        "at": "2026-12-13T23:11:48.760Z",
+        "who": "Corv Quarrie",
+        "ms": 5044,
+        "wants": "to give a true answer, not a helpful one",
+        "feels": "careful — this is the kind of question that looks simple and isn't",
+        "fears": "that I say no and I'm wrong",
+        "refuses": "to guess at something I should know for certain",
+        "does": "sets the rope-end down, thinks back through the morning's stock, looks at Dray before answering",
+        "says": "Upper store coil wouldn't ride in line stock without a crosscheck. I didn't pull from there today. Dray?",
+        "hides": "that I am not fully certain — I watched the loads, not every coil's origin"
+      },
+      {
+        "at": "2026-12-13T23:11:48.760Z",
+        "who": "Dray Pell",
+        "ms": 5048,
+        "wants": "to hear what Corv says before I commit to anything",
+        "feels": "tight, watching Corv's face more than Vell's question",
+        "fears": "Corv says yes and I have to admit I suspected him at grey-dark and kept quiet",
+        "refuses": "to answer ahead of Corv, or to let my silence look like confirmation",
+        "does": "turn my head to Corv, give him the first word with one flat look",
+        "says": "\"Corv. You handled the store stock this season. You tell it.\"",
+        "hides": "that I already half-believe the coil story is true, and that scares me more than a lie would"
       }
     ],
     "pairs": [
@@ -12035,46 +12047,15 @@
   ],
   "_keeperTrial": {
     "since": "2026-12-13T19:48:24.440Z",
-    "asked": 17,
+    "asked": 18,
     "failed": 0,
-    "ms": 18533,
-    "read": 57973,
-    "wrote": 769,
-    "gave": 118,
+    "ms": 19602,
+    "read": 61481,
+    "wrote": 815,
+    "gave": 126,
     "untold": 9,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-13T21:27:22.627Z",
-        "ms": 1063,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Corv Quarrie: Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower…"
-          },
-          {
-            "text": "Vell told Dray Pell and Corv, before the crew, that whoever retied the third sledge's tuck copied Corv's direction…"
-          },
-          {
-            "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv…"
-          },
-          {
-            "text": "Dray Pell saw Corv's hitch laid beside the retied tuck and said aloud that the tuck is neither a Tuck's tie nor Corv's."
-          },
-          {
-            "text": "At the inside of the lower switchback's bend lie a clean-cut rope-end, sawn with a blade and still pale, and a scrap…"
-          },
-          {
-            "text": "A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood…"
-          },
-          {
-            "text": "Vell recorded Corv Dray's account of the thin man in her second book in front of him and promised it would go to no…"
-          },
-          {
-            "text": "At the outer lip of the lower switchback's bend, a single narrow-toed print lies undisturbed in the damp dust, with no…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T21:40:37.251Z",
         "ms": 1179,
@@ -12226,6 +12207,37 @@
             "text": "Vell told Dray Pell and Corv, before the crew, that whoever retied the third sledge's tuck copied Corv's direction…"
           }
         ]
+      },
+      {
+        "at": "2026-12-13T23:11:44.738Z",
+        "ms": 1069,
+        "of": 48,
+        "gave": [
+          {
+            "text": "About Quill: The cuff-threads share the rope's hemp stock but carry no blade edge"
+          },
+          {
+            "text": "The pale hemp threads in Aske Verrel's left cuff are the same rope stock as the sawn rope-end and the third sledge's…"
+          },
+          {
+            "text": "Quill: Confirmed the cuff-threads are the same stock as the sawn rope but shed rather than cut."
+          },
+          {
+            "text": "Aske Verrel said: \"Aske Verrel carried a coil of the same hemp stock from the upper store that morning, and the…"
+          },
+          {
+            "text": "Aske Verrel: Offered the upper-store coil as the source of the hemp and conceded he may have brushed the line unknowing."
+          },
+          {
+            "text": "About Corv Quarrie: Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower…"
+          },
+          {
+            "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv…"
+          },
+          {
+            "text": "Corv Dray ties his haul-hitch right-over-left, tight, with the tail dressed short and flat; the retied tuck on the…"
+          }
+        ]
       }
     ],
     "pairs": [
@@ -12254,13 +12266,13 @@
   },
   "_ideaAgo": 0,
   "_choiceFit": {
-    "turns": 11,
-    "choices": 36,
-    "fitting": 28,
-    "hardestFits": 9,
-    "hard": 4,
-    "withCompany": 11,
-    "theirs": 8,
+    "turns": 12,
+    "choices": 39,
+    "fitting": 30,
+    "hardestFits": 10,
+    "hard": 5,
+    "withCompany": 12,
+    "theirs": 9,
     "reach": 0
   },
   "_safeFor": 0,

@@ -12850,7 +12850,7 @@ console.log("\n── §133 · remembered, not charged ──");
     && PB.unheardOf(intents, []).length === 2 && PB.unheardOf(intents, ["Bo", "Cade"]).length === 0);
   const beat = PB.unheardBeat(intents[1]);
   check("§133: ⚑ …AND IT BECOMES A BEAT, attributed to whoever wanted it, in the shared log, moving NO number",
-    beat.by === "c" && beat.unheard === true && /Cade had wanted to watch the woman by the fire, and the party did not\./.test(beat.summary)
+    beat.by === "c" && beat.unheard === true && /Cade wanted something else: watch the woman by the fire\. The party went another way\./.test(beat.summary)
     && !("amount" in beat) && !("bond" in beat) && !("standing" in beat), beat.summary);
   const sc = P.mergeBeat(P.addMember(P.newSharedScene("millbrook", { id: "lead", name: "Ana" }, "t0"), { id: "c", name: "Cade" }), beat);
   check("§133: …and it merges like any other beat — the shared record, seen by everyone", sc.beats.length === 1 && sc.beats[0].unheard === true);
@@ -39213,9 +39213,9 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
   const PB = await import("../engine/partybond.js");
   const b = PB.unheardBeat({ by: "v", name: "Vell Saumblau", text: "Get the bundle into the lawspeaker's keeping before anyone else touches it." });
   check("§AEVI-PARTY: an intent typed as a sentence reads as one — no 'to Get', no '., and' (live, 12-12)",
-    b.summary === "Vell Saumblau had wanted to get the bundle into the lawspeaker's keeping before anyone else touches it, and the party did not.", b.summary);
-  check("§AEVI-PARTY: …and a name or 'I' at the start keeps its capital", /had wanted to Corvin's word/.test(PB.unheardBeat({ by: "x", name: "X", text: "Corvin's word checked." }).summary)
-    && /had wanted to I/.test(PB.unheardBeat({ by: "x", name: "X", text: "I go first." }).summary));
+    b.summary === "Vell Saumblau wanted something else: Get the bundle into the lawspeaker's keeping before anyone else touches it. The party went another way.", b.summary);
+  check("§AEVI-PARTY: ⛔ …and a want that is not a verb reads too — no 'had wanted to life and community' (Erik's Usnea, live 12-12)",
+    PB.unheardBeat({ by: "u", name: "Usnea Beard", text: "Life and community... perhaps a woman to ride my branches" }).summary === "Usnea Beard wanted something else: Life and community... perhaps a woman to ride my branches. The party went another way.");
   const a = rd("app.js"), L0 = a.indexOf("if (character.sharedSceneId && syncEnabled()) {"), load = a.slice(L0, a.indexOf("const news = await maybeTick();", L0));
   check("§AEVI-PARTY: ⛔ the load path brings back unseen beats from the save's mark and draws the panel at once (Halvard lost Vell's Verity turn to a reload)",
     /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));

@@ -235,62 +235,86 @@
       },
       {
         "summary": "You are with Vell Saumblau at The Drainage Cut, Harmonic Heights — Lower Terrace."
+      },
+      {
+        "player": "Greet Vell and ask what has been happening on the terrace since the stay came down.",
+        "summary": "At the head of the Lower Terrace steps at dawn, Halvard greets Vell Saumblau and hears the night's news; Marrow remarks that Corvin's bundle was retied, not left unopened.",
+        "narration": "You reach the head of the steps and Vell turns from the mast. \"You came back up,\" Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed on the mast side all night and has not come out. Two Heights wardens walked the stay-line at first light and left it alone. And a man in a good coat has been standing at the foot of the steps since before the chime, a cloth bundle held against his ribs, saying nothing to anyone.\n\nYou look down the steps and find him. Corvin shifts the bundle when he feels your eyes, and his thumb goes straight back to the same corner knot. Marrow shifts on its perch and fixes its eye on him. \"Not opened,\" it says, in its door-hinge voice, flat and low. \"Retied.\" It says nothing more, and when you glance at it, it is only a bird again.\n\nVell lets that sit a moment, then says the lawspeaker's seat is yours to take or leave and the bundle is the thing everyone is waiting on. The mast leans over both of you, quiet, and the terrace steps are filling with early traffic."
       }
     ],
     "lastTurn": {
-      "narration": "You come up the terrace steps in the grey before sunrise, stiff in the arm where Ilse's kerchief still holds the cut. The mast stands where you left it, leaning its few degrees, and the stay-line that ran to the Orrins' door hangs quiet. The terrace is awake in the low way of early morning: shutters opening a hand's width, a bucket set down on stone, a chime somewhere above giving the hour in a single flat tone.",
-      "sceneSummary": "Halvard arrives at the Lower Terrace at dawn and finds Vell Saumblau already there, with Marrow at his shoulder.",
+      "narration": "You reach the head of the steps and Vell turns from the mast. \"You came back up,\" Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed on the mast side all night and has not come out. Two Heights wardens walked the stay-line at first light and left it alone. And a man in a good coat has been standing at the foot of the steps since before the chime, a cloth bundle held against his ribs, saying nothing to anyone.\n\nYou look down the steps and find him. Corvin shifts the bundle when he feels your eyes, and his thumb goes straight back to the same corner knot. Marrow shifts on its perch and fixes its eye on him. \"Not opened,\" it says, in its door-hinge voice, flat and low. \"Retied.\" It says nothing more, and when you glance at it, it is only a bird again.\n\nVell lets that sit a moment, then says the lawspeaker's seat is yours to take or leave and the bundle is the thing everyone is waiting on. The mast leans over both of you, quiet, and the terrace steps are filling with early traffic.",
+      "sceneSummary": "At the head of the Lower Terrace steps at dawn, Halvard greets Vell Saumblau and hears the night's news; Marrow remarks that Corvin's bundle was retied, not left unopened.",
       "choices": [
         {
-          "label": "Greet Vell and ask what has been happening on the terrace since the stay came down.",
+          "label": "Ask Vell what the bundle is and who wants it kept sealed",
           "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go to the Orrins' door and see how the household woke through the night.",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Climb to the service hatch and read the mast's fitting with Fault-Sense before the terrace is fully up.",
-          "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go down the steps and read Corvin's bundle again with Fault-Sense",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "study"
+          ],
           "abilityId": "fault_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Walk down and ask Corvin plainly who tied the knot, and why he is still here",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "threaten"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go to Tobiah Orrin's door and see whether the household needs anything before the mast is shored",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "help",
+            "comfort"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
@@ -299,59 +323,86 @@
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "inventoryAdd": [],
-        "inventoryRemove": [],
         "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "The Lower Terrace of the Harmonic Heights at dawn, outdoors at the top of the terrace steps beside the leaning relay mast. Grey light, still air, the lattice mast quiet overhead.",
+        "setting": "The Lower Terrace of the Harmonic Heights at dawn, outdoors at the top of the terrace steps beside the leaning relay mast. Grey light, still air, the lattice mast quiet overhead. Early traffic is beginning on the steps below.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "perched near you, watching the mast and the terrace with its unhurried eye"
+            "state": "perched near you, watching Corvin"
+          },
+          {
+            "name": "Corvin",
+            "state": "standing at the foot of the steps, holding the cloth-wrapped bundle, thumb on the corner knot"
           }
         ],
         "objects": [
           "the leaning relay mast",
           "the quiet stay-line toward the Orrins' door",
           "the service hatch, open",
-          "the terrace steps"
+          "the terrace steps",
+          "Corvin's cloth-wrapped bundle"
         ],
         "threads": [
           "The mast still leans and the terrace has not decided what to do with it.",
-          "Vell Saumblau is here and has not yet spoken with you.",
-          "Corvin's bundle and the freshly tied knot are unresolved."
+          "Corvin's bundle and its freshly tied knot are unresolved; he has waited since before the chime.",
+          "Tobiah Orrin keeps his shutters closed on the mast side."
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Remarked that Corvin's bundle was retied, not left unopened, then went quiet.",
+          "learned": [
+            "Corvin's bundle was retied, not left unopened"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "corvin",
+          "here": true,
+          "note": "Has waited at the foot of the steps since before the chime, saying nothing to anyone, thumb on the corner knot."
+        }
+      ],
+      "intentsHeard": [],
+      "codexUpdates": [],
       "timeOps": {
-        "hoursPassed": 0.1,
-        "why": "a short walk up the steps"
-      }
+        "hoursPassed": 0.25,
+        "why": "a quick word at the head of the steps"
+      },
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "The Lower Terrace of the Harmonic Heights at dawn, outdoors at the top of the terrace steps beside the leaning relay mast. Grey light, still air, the lattice mast quiet overhead.",
+      "setting": "The Lower Terrace of the Harmonic Heights at dawn, outdoors at the top of the terrace steps beside the leaning relay mast. Grey light, still air, the lattice mast quiet overhead. Early traffic is beginning on the steps below.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched near you, watching the mast and the terrace with its unhurried eye"
+          "state": "perched near you, watching Corvin"
+        },
+        {
+          "name": "Corvin",
+          "state": "standing at the foot of the steps, holding the cloth-wrapped bundle, thumb on the corner knot"
         }
       ],
       "objects": [
         "the leaning relay mast",
         "the quiet stay-line toward the Orrins' door",
         "the service hatch, open",
-        "the terrace steps"
+        "the terrace steps",
+        "Corvin's cloth-wrapped bundle"
       ],
       "threads": [
         "The mast still leans and the terrace has not decided what to do with it.",
-        "Vell Saumblau is here and has not yet spoken with you.",
-        "Corvin's bundle and the freshly tied knot are unresolved."
+        "Corvin's bundle and its freshly tied knot are unresolved; he has waited since before the chime.",
+        "Tobiah Orrin keeps his shutters closed on the mast side."
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-drainage-cut",
       "name": "The Drainage Cut",
@@ -363,7 +414,7 @@
     "day": 2,
     "hour": 6,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "marrow"
@@ -863,7 +914,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Flew ahead to the lintel above the Orrins' door and watched the wood.",
         "[d1] Said a single word, 'Warm,' from the lintel as the door opened.",
         "[d1] Stayed on the lintel, watching the room.",
         "[d1] Settled on a rope coil by Pell's boot, saying nothing.",
@@ -872,7 +922,8 @@
         "[d1] Shifted along the sill to give Orsolo room at the window.",
         "[d1] Watched the page from the sill.",
         "[d1] Watched the mast from a neighbouring sill and then looked at Halvard.",
-        "[d1] Shifted its eye from Corvin to Halvard, as near to a remark as it gets."
+        "[d1] Shifted its eye from Corvin to Halvard, as near to a remark as it gets.",
+        "[d2] Remarked that Corvin's bundle was retied, not left unopened, then went quiet."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -881,7 +932,8 @@
         "The weight is warmer over the child than the man",
         "The held weight runs through Edda Orrin and out toward the terrace and the broken mast",
         "Edda can bear the larger share for days, not weeks; the boy's lighter share lasts longer than hers",
-        "Halvard's arm is cut but not badly"
+        "Halvard's arm is cut but not badly",
+        "Corvin's bundle was retied, not left unopened"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -895,9 +947,9 @@
       "domainsSource": "role",
       "lastSeen": {
         "locationId": "harmonic_heights_terrace",
-        "day": 1
+        "day": 2
       },
-      "met": 31
+      "met": 32
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -1133,7 +1185,8 @@
       "relationship": 0,
       "history": [
         "[d1] Halvard read his bundle with Fault-Sense and found the corner knot freshly tied, contradicting his claim it was never opened.",
-        "[d1] Asked plainly before the terrace who last tied his bundle's knot, Corvin deflected to an unnamed man, then admitted a Heights hand, a cantor's by its neatness, tied it."
+        "[d1] Asked plainly before the terrace who last tied his bundle's knot, Corvin deflected to an unnamed man, then admitted a Heights hand, a cantor's by its neatness, tied it.",
+        "[d2] Has waited at the foot of the steps since before the chime, saying nothing to anyone, thumb on the corner knot."
       ],
       "knownFacts": [
         "His thumb returns to the same corner knot of the bundle",
@@ -1152,9 +1205,9 @@
       "domainsSource": "derived",
       "lastSeen": {
         "locationId": "harmonic_heights_terrace",
-        "day": 1
+        "day": 2
       },
-      "met": 2
+      "met": 3
     }
   },
   "placeMemory": {
@@ -2668,7 +2721,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 35,
+    "turnsSinceOffer": 36,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -6347,16 +6400,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.04357884130173,
-    "social": 19.19555765799768,
-    "cautious": 13.263557185253946,
-    "strategic": 4.238733462515568,
-    "ruthless": 2.0629237215329255,
-    "generous": 5.935067098906676,
-    "risky": 2.0907613921324777,
-    "leadership": 2.901819209276914,
-    "physical": 0.6840206855639235,
-    "devotion": 0.9268593749999999
+    "cerebral": 22.46748937026919,
+    "social": 18.715668716547736,
+    "cautious": 12.931968255622596,
+    "strategic": 4.1327651259526785,
+    "ruthless": 2.0113506284946023,
+    "generous": 6.786690421434009,
+    "risky": 2.0384923573291656,
+    "leadership": 2.829273729044991,
+    "physical": 0.6669201684248254,
+    "devotion": 0.9036878906249999
   },
   "aptitudes": [
     "silver_tongue",
@@ -6365,7 +6418,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 37,
+  "actionCount": 38,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6617,8 +6670,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797124204436,
-  "rev": 109,
+  "updatedAt": 1797124222125,
+  "rev": 110,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -6737,10 +6790,10 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-12T23:45:58.599Z",
-      "lastAt": "2026-12-13T01:09:53.129Z",
+      "lastAt": "2026-12-13T01:10:22.120Z",
       "startDay": 165,
       "endDay": 166,
-      "beats": 3
+      "beats": 4
     }
   ],
   "filmsUnlocked": {
@@ -6920,13 +6973,13 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 36,
-    "choices": 35,
-    "characterDeltas": 27,
-    "scene": 36,
-    "npcUpdates": 34,
-    "timeOps": 31,
-    "sceneEnded": 34,
+    "sceneSummary": 37,
+    "choices": 36,
+    "characterDeltas": 28,
+    "scene": 37,
+    "npcUpdates": 35,
+    "timeOps": 32,
+    "sceneEnded": 35,
     "deeds": 6,
     "ledgerEvents": 3,
     "standingOps": 2,
@@ -6940,7 +6993,7 @@
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 36,
+  "_opTurns": 37,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
@@ -6981,7 +7034,7 @@
     "threaten": 3,
     "travel": 5,
     "rapport": 1,
-    "help": 7,
+    "help": 8,
     "risky": 3,
     "calm": 1,
     "lead": 3,
@@ -7175,7 +7228,7 @@
     "quest-what-the-water-remembers": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
     "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true"
   },
-  "_sincePair": 19,
+  "_sincePair": 20,
   "_axesDropped": [
     {
       "at": "2026-12-12T20:08:39.780Z",
@@ -7193,8 +7246,8 @@
   },
   "partyTime": {
     "sceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
-    "own": 54.5,
-    "spent": 0.25,
+    "own": 54.75,
+    "spent": 0.5,
     "others": 0,
     "rests": {},
     "room": "The Drainage Cut",

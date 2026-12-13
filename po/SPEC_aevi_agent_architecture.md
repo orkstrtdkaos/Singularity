@@ -334,7 +334,7 @@ The account's free allowance is 10,000 neurons a day, roughly **130 to 200 turn 
 
 **Who thinks is the plan's call, not a fixed number.** The Player GM's plan (§3) names the minds that run this round from §7b's rule (addressed, affected, or dirty). The one-mind trial's "the one spoken to" is the first case of that, not a cap.
 
-**One keeper of names.** Today a name can be coined by the GM's prose, by a mind (the trial's "Corv", next to Corvin Aldertide), by `generate`, or by a bio. The convention exists (SNG-639's pools of given/middle/family names per people, checked against the 662 name words already in the world; `namesToAvoid`, `usedGivenNames`, `namesMatch` in `namematch.js`) but nothing makes every new name go through it. Repeat offenders seen in play: the nine Marens, Marengo, Corv/Corvin.
+**One keeper of names.** Today a name can be coined by the GM's prose, by a mind (the trial's "Corv", next to Corvin Aldertide), by `generate`, or by a bio. The convention exists (SNG-639's pools of given/middle/family names per people, checked against the 662 name words already in the world; `namesToAvoid`, `usedGivenNames`, `namesMatch` in `namematch.js`) but nothing makes every new name go through it. Repeat offenders seen in play: the nine Marens, Marengo, Corv/Corvin, and **Dray Pell** minted in Vell's story while **Pell** Ran Marsh, Silas Weir's partner, already exists in the world (Erik, 11:36).
 
 The 👥 People librarian and 🧬 People forge become **the keeper of the name list**, with two jobs and no exceptions:
 
@@ -423,7 +423,8 @@ Same mind and the same §10 sheet. Three new places it runs, each through a coor
 ### 11b · People act on their wants (World stewards: the World tick and the People forge)
 
 - A person with a live **want** (§10) at the **significant** rung or above gets a **want step** on the world tick: does the want move today? Usually not. When it does, it becomes an **event** in the `changes` log (§7c), naming the people and places it touches, with a salience.
-- **Pell is the example.** He wants to know whether his crew is being set up and isn't sure Corv came back. A want step might send him up the grade looking for Corv. That's an event touching Corv, Pell and the switchback. If Vell is still there it **intrudes** (Pell comes back down with news); if she's gone it **lies** until she asks after him; if it moves a thread she's on, it **waits** for her next pause.
+- **Pell is the example Erik means:** **Pell Ran Marsh**, the blacksmith, Silas Weir's partner, whose wants Erik has been building on her sheet by hand. With want steps she *acts* on them: her shop, her people, what she wants from Silas and for herself move on the world's clock whether Silas is home or not, and come to him as events. If he's there it **intrudes** (she tells him, or does it in front of him); if he's away it **lies** until he comes back and finds it done; if it crosses a thread he's on, it **waits** for his next pause.
+- (A second, smaller case from Vell's play: Dray Pell, the haul boss, wants to know whether his crew is being set up. **Dray Pell is itself a naming collision** with Pell Ran Marsh, one more for §9.)
 - Wants move at the person's pace, not the player's: most steps do nothing, and the rate rises with salience and rung.
 - **Cost:** a want step is a small Haiku call, only for people whose wants are live and dirty, batched per tick.
 
@@ -432,7 +433,7 @@ Same mind and the same §10 sheet. Three new places it runs, each through a coor
 - A party's **leader can be a person** (`party.js` `setLeader` takes an id; today only player characters hold it). An NPC party exists when a significant person's want needs hands: a caravan master, a war-band captain, a pilgrim leading a choir-ward, Pell running a search for Corv.
 - **The leader's mind sets the party's course** each round from its wants: where they go, what they try. Its members are the GM's to play, the way an away player is (Addendum 4), each with their own mind if they're significant.
 - **A player can join** (the join box, or "Ask to walk with them"). Once in, the round waits **only on the player(s)**; the NPCs lock at once. The player chooses their own act, or **goes with** the leader (Addendum 3) for back-up, joint crafts or cover. The player can disagree, argue the leader round (a social roll against the leader's wants), or leave (Addendum 7: split up, stay a party).
-- **Quests can come from the leader.** A leader's want becomes a job on the player's board (`jobOps`) when it needs the player specifically: "Pell's search: help find Corv, wages on the board."
+- **Quests can come from the leader.** A leader's want becomes a job on the player's board (`jobOps`) when it needs the player specifically: "Dray's search: help find Corv, wages on the board."
 - **A party that is all game engine** is just an NPC-led party with the player as its only human. It's the same table code, the same Meanwhile, the same timer. That's the payoff of building the shared table on general rules.
 
 ### Phase

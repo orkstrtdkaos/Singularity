@@ -121,12 +121,215 @@
   "chronicle": [],
   "currentLocationId": "bedrock",
   "startingLocation": "bedrock",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "bedrock",
+    "turns": [
+      {
+        "player": null,
+        "summary": "You arrive by skiff at Bedrock's Weighgate quay in the early-rains flood, with Bristle at your side. A mason measures the high-water marks while the heron that follows you lands on the far pier.",
+        "narration": "You pole your skiff in under the Weighgate quay at Bedrock with the morning rain still dripping off the dressed stone. Every edge here is square, and beside the mooring ring a tolerance is carved into the block: a hand's breadth of draft, no more. The river is high and brown with the early melt. A grey heron stands on the lowest step, one leg drawn up, and it does not startle when your hull knocks the stone.\n\nAcross the water a mason in a leather apron kneels at the waterline with a brass rule and a plumb-line, reading the flood-marks cut into the pier. She does not look up when you tie off. She says to the pier, flatly, that the river has stood a finger above last year's mark for three days, and that a finger is not nothing. Behind you Bristle jumps to the quay and plants himself between your legs and the stranger, watching her hands rather than her face. Your brother's oar lies end for end along the thwart, as it always does, wet and dark where the rain has found it.\n\nThe heron lifts, crosses forty strides of open water in four slow beats, and settles again on the far pier, among the flood-marks the mason is measuring. It turns its head and looks back at you. The ferry-rope on this side is slack, and someone has hung a plank on the quay post that reads CROSSING: BY WEIGHT, BY LEAVE.",
+        "at": "2026-12-13T06:54:37.724Z"
+      }
+    ],
+    "lastTurn": {
+      "narration": "You pole your skiff in under the Weighgate quay at Bedrock with the morning rain still dripping off the dressed stone. Every edge here is square, and beside the mooring ring a tolerance is carved into the block: a hand's breadth of draft, no more. The river is high and brown with the early melt. A grey heron stands on the lowest step, one leg drawn up, and it does not startle when your hull knocks the stone.\n\nAcross the water a mason in a leather apron kneels at the waterline with a brass rule and a plumb-line, reading the flood-marks cut into the pier. She does not look up when you tie off. She says to the pier, flatly, that the river has stood a finger above last year's mark for three days, and that a finger is not nothing. Behind you Bristle jumps to the quay and plants himself between your legs and the stranger, watching her hands rather than her face. Your brother's oar lies end for end along the thwart, as it always does, wet and dark where the rain has found it.\n\nThe heron lifts, crosses forty strides of open water in four slow beats, and settles again on the far pier, among the flood-marks the mason is measuring. It turns its head and looks back at you. The ferry-rope on this side is slack, and someone has hung a plank on the quay post that reads CROSSING: BY WEIGHT, BY LEAVE.",
+      "sceneSummary": "You arrive by skiff at Bedrock's Weighgate quay in the early-rains flood, with Bristle at your side. A mason measures the high-water marks while the heron that follows you lands on the far pier.",
+      "choices": [
+        {
+          "label": "Pole across to the far pier and see what the heron is standing over",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "careful",
+            "study"
+          ],
+          "abilityId": "rivercraft",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask the mason what the water has been doing this season",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Let Bristle read the mason before you speak to her",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Read the river itself: the set of the current and the colour of the flood",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "study"
+          ],
+          "abilityId": "way_sense",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {},
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "stageOps": [],
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "ysolt-brandreth",
+          "here": true,
+          "name": "Ysolt Brandreth",
+          "role": "Mason flood-warden at Weighgate quay",
+          "age": 41,
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "description": "A broad, rain-slicked mason in a leather apron, measuring the flood-marks with a brass rule and never quite meeting your eye.",
+          "note": "She spoke to the pier rather than to you, a mason's way of not yet counting you as someone to talk to."
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "At the Weighgate quay a tolerance is cut into the stone beside the mooring ring, and a plank on the post reads CROSSING: BY WEIGHT, BY LEAVE. The river stands a finger above last year's flood-mark.",
+          "subPlace": {
+            "name": "Weighgate quay",
+            "parent": "bedrock",
+            "note": "A dressed-stone landing with the river's limits carved beside it, and a far pier marked with flood-lines.",
+            "visited": true
+          }
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors on the dressed-stone Weighgate quay at Bedrock, on the river's near bank; early-rains morning, light rain, brown high water. Your skiff is tied at the mooring ring and a far pier stands forty strides across the water.",
+        "npcsPresent": [
+          {
+            "name": "Ysolt Brandreth",
+            "state": "kneeling at the waterline across the water, reading the flood-marks on the pier with a brass rule and plumb-line"
+          },
+          {
+            "name": "Bristle",
+            "state": "standing guard on the quay between you and the mason, watching her hands"
+          },
+          {
+            "name": "the grey heron",
+            "state": "perched on the far pier among the flood-marks, looking back at you"
+          }
+        ],
+        "objects": [
+          "your skiff",
+          "your brother's oar, end for end along the thwart",
+          "the mooring ring with its carved tolerance",
+          "the CROSSING: BY WEIGHT, BY LEAVE plank on the post",
+          "the slack ferry-rope",
+          "the flood-marks cut into the pier"
+        ],
+        "threads": [
+          "Where is the heron leading you on the far pier?",
+          "The river stands a finger above last year's mark, and the mason says a finger is not nothing."
+        ]
+      },
+      "factUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "bedrock",
+          "label": "Bedrock",
+          "kind": "place",
+          "entityId": "bedrock",
+          "fact": "The Weighgate quay carries its tolerances cut into the stone, and a plank at the crossing reads BY WEIGHT, BY LEAVE. The masons measure the flood-marks on the piers each rains.",
+          "links": [
+            "the-oar-kept-end-for-end"
+          ]
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "arriving at the quay and taking in the morning"
+      },
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Outdoors on the dressed-stone Weighgate quay at Bedrock, on the river's near bank; early-rains morning, light rain, brown high water. Your skiff is tied at the mooring ring and a far pier stands forty strides across the water.",
+      "npcsPresent": [
+        {
+          "name": "Ysolt Brandreth",
+          "state": "kneeling at the waterline across the water, reading the flood-marks on the pier with a brass rule and plumb-line"
+        },
+        {
+          "name": "Bristle",
+          "state": "standing guard on the quay between you and the mason, watching her hands"
+        },
+        {
+          "name": "the grey heron",
+          "state": "perched on the far pier among the flood-marks, looking back at you"
+        }
+      ],
+      "objects": [
+        "your skiff",
+        "your brother's oar, end for end along the thwart",
+        "the mooring ring with its carved tolerance",
+        "the CROSSING: BY WEIGHT, BY LEAVE plank on the post",
+        "the slack ferry-rope",
+        "the flood-marks cut into the pier"
+      ],
+      "threads": [
+        "Where is the heron leading you on the far pier?",
+        "The river stands a finger above last year's mark, and the mason says a finger is not nothing."
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "weighgate-quay",
+      "name": "Weighgate quay",
+      "day": 1
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
     "hour": 8,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "bristle"
@@ -287,8 +490,62 @@
       "stageStartedAt": 0
     }
   ],
-  "npcRegistry": {},
-  "placeMemory": {},
+  "npcRegistry": {
+    "ysolt-brandreth": {
+      "id": "ysolt-brandreth",
+      "name": "Ysolt Brandreth",
+      "role": "Mason flood-warden at Weighgate quay",
+      "description": "A broad, rain-slicked mason in a leather apron, measuring the flood-marks with a brass rule and never quite meeting your eye.",
+      "firstMet": {
+        "locationId": "bedrock",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] She spoke to the pier rather than to you, a mason's way of not yet counting you as someone to talk to."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 41,
+      "domains": {
+        "primary": "mason"
+      },
+      "domainsSource": "role",
+      "lastSeen": {
+        "locationId": "bedrock",
+        "day": 1
+      },
+      "met": 1
+    }
+  },
+  "placeMemory": {
+    "bedrock": {
+      "visits": 1,
+      "notes": [
+        "[d1] At the Weighgate quay a tolerance is cut into the stone beside the mooring ring, and a plank on the post reads CROSSING: BY WEIGHT, BY LEAVE. The river stands a finger above last year's flood-mark."
+      ],
+      "flags": {},
+      "subPlaces": {
+        "weighgate-quay": {
+          "name": "Weighgate quay",
+          "parentId": "bedrock",
+          "day": 1,
+          "lastSeen": 1,
+          "visited": true,
+          "note": "A dressed-stone landing with the river's limits carved beside it, and a far pier marked with flood-lines."
+        }
+      },
+      "lastEntered": {
+        "slug": "weighgate-quay",
+        "name": "Weighgate quay",
+        "day": 1
+      }
+    }
+  },
   "worldState": {
     "schemaVersion": 1,
     "lastTickDay": 1,
@@ -1308,7 +1565,13 @@
         "section": "world",
         "loggedAt": "2026-12-13T06:54:20.795Z"
       }
-    ]
+    ],
+    "worldMovedOnSeen": {
+      "water_crisis": {
+        "beats": 1
+      }
+    },
+    "turnsSinceOffer": 1
   },
   "domains": {
     "primary": "horizon",
@@ -1994,6 +2257,34 @@
         "aliases": [],
         "createdDay": 0,
         "reference": true
+      },
+      "ysolt-brandreth": {
+        "id": "ysolt-brandreth",
+        "label": "Ysolt Brandreth",
+        "kind": "person",
+        "facts": [
+          "[d1] Mason flood-warden at Weighgate quay"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "ysolt-brandreth",
+        "updatedDay": 1
+      },
+      "bedrock": {
+        "id": "bedrock",
+        "label": "Bedrock",
+        "kind": "place",
+        "facts": [
+          "[d1] The Weighgate quay carries its tolerances cut into the stone, and a plank at the crossing reads BY WEIGHT, BY LEAVE. The masons measure the flood-marks on the piers each rains."
+        ],
+        "links": [
+          "the-oar-kept-end-for-end"
+        ],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "bedrock",
+        "updatedDay": 1
       }
     }
   },
@@ -2681,8 +2972,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797144860797,
-  "rev": 5,
+  "updatedAt": 1797144877724,
+  "rev": 6,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3255,5 +3546,38 @@
       "kind": "waygate",
       "placeId": "bedrock"
     }
-  }
+  },
+  "opLossPending": false,
+  "_applyFailures": null,
+  "sessions": [
+    {
+      "id": "sess-1",
+      "startedAt": "2026-12-13T06:54:37.711Z",
+      "lastAt": "2026-12-13T06:54:37.711Z",
+      "startDay": 166,
+      "endDay": 166,
+      "beats": 1
+    }
+  ],
+  "_sincePair": 6,
+  "filmsUnlocked": {
+    "film_arcs_and_powers": 166,
+    "film_mind_body": 166
+  },
+  "_debtReceipts": [],
+  "_bandNotes": null,
+  "_pendingArrival": null,
+  "storyBefore": [],
+  "_opEmitted": {
+    "sceneSummary": 1,
+    "choices": 1,
+    "npcUpdates": 1,
+    "placeUpdates": 1,
+    "scene": 1,
+    "codexUpdates": 1,
+    "timeOps": 1,
+    "sceneEnded": 1
+  },
+  "_opTurns": 1,
+  "_opCountingSince": "2026-12-13T06:54:37.725Z"
 }

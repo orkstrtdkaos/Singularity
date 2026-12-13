@@ -291,7 +291,27 @@ My first draft invented numbers. Most of this is **already built for one person*
 - their next lock clears it;
 - an away turn earns XP like any other.
 
-**My call, for Erik:** the 10-minute timeout. (XP while away: Erik ruled yes, 20:44.)
+~~**My call, for Erik:**~~ **Ruled, 12-13 08:12 (below, 4c):** the 10-minute timeout. (XP while away: Erik ruled yes, 20:44.)
+
+### 4c · Erik's ruling (2026-12-13, 08:12): the timer, and the lead passes
+
+> "I'm ok with the away timer and if the leader is away it will switch to an active player."
+
+**The timer (U43 closed).** A member is played by the GM once the round has waited **10 minutes** on them with every active member locked (`by: "timeout"`). Until then, the leader's straggler buttons show how long each member has been waiting ("Halvard: 4 min"), so a skip is never blind. The buttons stay available; the timer is the floor, not the only door.
+
+**The lead passes.** A leader who's away doesn't hold the table.
+- **Away** means: not locked this round, and no save or lock from them in the last 10 minutes (the same clock).
+- When the leader is away, the lead goes to an **active member**: the one who locked earliest this round, else whoever has been in the party longest. This uses `setLeader`, called by the table code, never by the GM (party.js §3 holds). The shared telling says so in one plain line: "Vell is leading while Halvard is away."
+- **Coming back doesn't take it back** (CCODE-771 holds). The lead stays with whoever has it until they hand it over or go away themselves.
+- **Nobody active:** nothing moves. The table waits for whoever comes back first, and the timer starts for the others from their first lock. An empty table at night is a table asleep, not a stall.
+
+**Tests:**
+- 10 minutes with all active members locked marks the absent one `awayPlayed` (`by: "timeout"`) and the round goes;
+- an away leader's lead passes to the earliest-locked active member, with one line in the telling;
+- the old leader returning doesn't get the lead back;
+- with nobody active, no timer fires and no lead moves;
+- the straggler buttons show minutes waiting.
+
 
 ---
 

@@ -377,7 +377,7 @@ The cost is spread across the players' own keys. Wall time is about one weave pl
 
 ### 4b · Live evidence for the timeout (2026-12-13, 08:08)
 
-The table sat on round 3 from 22:47 on 12-12 to past 07:00 on 12-13, waiting on two members who had gone to bed. Nine hourly playtest runs in a row found Vell unable to play, and correctly refused to lock her in alone. Overnight is the ordinary case for a family table, not an edge case: **some away-player timeout is needed**. Whether it's 10 minutes is still U43, Erik's call. The playtest now has a solo character, so it no longer stalls on this.
+The table sat on round 3 from 22:47 on 12-12 to past 07:00 on 12-13, waiting on two members who had gone to bed. Nine hourly playtest runs in a row found Vell unable to play, and correctly refused to lock her in alone. Overnight is the ordinary case for a family table, not an edge case: **some away-player timeout is needed**. **Corrected after CCode's review (08:35):** the timer was already live and wouldn't have helped here. Round 3 had no choice in it at all, so nobody was active, and that's 4c's "nobody active" case working as it should. The stall was a table asleep, not a missing timer. Whether it's 10 minutes is still U43, Erik's call. The playtest now has a solo character, so it no longer stalls on this.
 
 ---
 

@@ -291,6 +291,8 @@ Then a **first portrait**, drawn right there, with *draw again* and *keep*. *Kee
 
 > "If it's economical, I'd like to add an image for most turns... not the just talking ones if it slows things down, but visuals that show your specific situation would really amp up the engagement and value."
 
+> ⚠️ **Corrected by CCode's review (08:35), from the account's real usage:** a picture costs **172.8 neurons, not 48**. The model draws 1024×1024 whatever size is asked, and the step price is charged per tile. So the free allowance is about **57 a day**, and it has been used up since 12-12 13:00 CST, with new pictures refused. On the paid Workers plan it's about $0.0019 a picture (200 a day is under a dollar, plus the plan's fee). `flux-2-klein-4b` is about 110 neurons with one reference, but has never drawn for us. My numbers below are wrong; I'm leaving them so the error stays on the record.
+
 **It's economical.** Measured against Cloudflare's published Workers AI rates:
 
 | Piece | Cost per picture |

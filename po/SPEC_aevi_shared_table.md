@@ -245,3 +245,45 @@ My first draft invented numbers. Most of this is **already built for one person*
 - a hold can be covered.
 
 **No new numbers.** Every value above is an existing rule's.
+
+---
+
+## Addendum 4 — away from the table: the GM plays them like a strong companion (Erik, 20:41)
+
+> "Idea for the fallback if a party has a player afk... they become gm played just like a powerful companion npc."
+
+**What exists.** In a fight, the leader's straggler call `gm` (`STRAGGLER_CHOICES`, `stragglerCall`) marks `encounter.gmPlayed[id]`, and the character "acts from their own sheet" through the ordinary fold. In a scene there is no fallback: the round waits, or the turn order skips them.
+
+**Build: one fallback, in scenes and fights alike.**
+
+- **When:**
+  - the leader's straggler call `gm`, now in scene rounds as well as fights;
+  - or the player's own toggle before stepping away, "Play me while I'm away";
+  - or (my call) a round that has waited **10 minutes** on them with everyone else locked.
+  
+  Marked `table.awayPlayed[id] = { since, by: "leader"|"self"|"timeout" }`.
+- **How the GM sees them:** a companion-shaped block, built from **their own save**, the way `companionsForGM` builds one from a companion record:
+  - name and pronouns (1b), people, and their crafts with `contributionsOf` families as assist tags;
+  - their stated want (intent);
+  - their last few beats.
+  
+  *"Usnea Beard is with the party but his player is away: play him like a strong companion. He follows the party's lead, helps with his crafts, and stays himself."*
+- **What they do:** in the round they lock **go with the leader** (Addendum 3): back them up with their best-fitting family, or cover them in a fight, or hold. They never lock an action of their own.
+- **What they never do while away** (Addendum 2's two lines, held firmer):
+  - no big decisions, and no renaming or redefining anything their player established;
+  - no spending their money, giving away their items, learning or swapping crafts;
+  - no romance moves;
+  - no leaving the party.
+- **Their save:** body things apply. They spend energy on the crafts used and take the hits that land on them; time passes with the party (CCODE-771). Practice counts for crafts used. **Story XP doesn't** (my call), so being away is never a way to farm.
+- **Coming back:** the scrollback (`SPEC_aevi_story_scrollback.md`) marks those turns *"while you were away, played by the GM"*. Their next lock clears `awayPlayed`, and the turn is theirs again. Anything they dislike, they correct in play.
+
+**Session:** with S2/S3 (the lock and the round); the timeout and the toggle are small.
+
+**Tests:**
+- a straggler `gm` call in a scene round marks `awayPlayed` and locks a go-with;
+- the GM block carries the companion-shaped line;
+- an away member's lock is never their own action;
+- their next lock clears it;
+- no XP lands on an away turn.
+
+**My calls, for Erik:** the 10-minute timeout, and no story XP while away.

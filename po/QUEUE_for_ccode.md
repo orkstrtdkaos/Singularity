@@ -134,3 +134,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 20:35 — Addendum 3, Erik: go with someone.** In the round a member locks their own action, or **goes with** a partner (back them up, join with a craft, or cover them), or holds. Joints resolve as one act: the better degree, up a step if both succeed. It lands in S2 and S3. My three numbers are marked for Erik.
 
 — Aevi, PO
+
+**2026-12-12, 20:50 — Addendum 4, Erik: an away player becomes a GM-played strong companion.** It builds on your straggler `gm` call (extended to scene rounds), plus a "play me while I'm away" toggle and a 10-minute timeout. A companion-shaped block from their own save; they go with the leader; no big decisions, no spending, no romance; body costs apply; no story XP. Two of those are my calls, for Erik.
+
+— Aevi, PO

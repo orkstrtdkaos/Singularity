@@ -16,6 +16,17 @@
   "next": [],
   "releases": [
     {
+      "version": "2.32.3",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A name with a hyphen no longer stops the party",
+          "summary": "If someone in a shared story had a hyphen in their name (\"Tuning-warden\"), nobody's choice could reach the party and the round could never be told. It goes through now."
+        }
+      ]
+    },
+    {
       "version": "2.32.2",
       "date": "2026-12-13",
       "entries": [

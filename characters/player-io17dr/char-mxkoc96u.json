@@ -8,7 +8,7 @@
   "whyHere": "Something in the Valley should end and nobody there can bear to do it, and you can, and you have not decided whether you will.",
   "background": "lawspeaker",
   "level": 4,
-  "xp": 340,
+  "xp": 342,
   "attributes": {
     "physical": 4,
     "mental": 4,
@@ -57,9 +57,9 @@
     "destruction_creation": -0.8582416718750002,
     "concrete_abstract": 0.24905550566406248,
     "death_life": -0.055816558046875006,
-    "chaos_order": 0.13670404875,
+    "chaos_order": 0.1598688463125,
     "emotional_logical": -0.063138875,
-    "falsehood_truth": 0.187404602637201,
+    "falsehood_truth": 0.19803437250534095,
     "violence_peace": -0.019500000000000003,
     "dark_light": -0.015,
     "mechanical_spiritual": 0.075825
@@ -68,7 +68,7 @@
   "maxHealth": 53,
   "health": 53,
   "maxEnergy": 131,
-  "energy": 124,
+  "energy": 122,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -252,58 +252,25 @@
       },
       {
         "summary": "Usnea Beard: Usnea Beard had wanted to life and community... perhaps a woman to ride my branches, and the party did not."
+      },
+      {
+        "player": "Halvard leaves the talking to Vell. He walks down to Corvin's bench, lays his own cord and wax on the cloth beside the bundle, and says it flat: \"This goes into my keeping until it's opened under seal. Who opened it last. A name.\" He watches Corvin's thumb on the knot while he waits. Over his shoulder, to nobody in particular: \"The tree can keep its hands up a while longer.\"",
+        "summary": "At the terrace foot, Halvard demands Corvin's bundle into his keeping and a name for whoever last opened it; Corvin refuses and gives no name, and a woman slows on the steps to listen.",
+        "narration": "You step down to Corvin's bench and lay your cord and wax on the cloth beside the bundle. You say it flat, as you meant to: into your keeping until it is opened under seal, and a name for whoever opened it last. Over your shoulder you tell nobody in particular that the tree can keep its hands up a while longer. Corvin's thumb does not leave the corner knot. You watch it press, once, and go still.\n\nFault-Sense gives you nothing you can use. The bundle's strain is the plain strain of cloth and cord, and you cannot find a pull in it that points to a hand. Corvin sees you reading it and takes it for what it looks like. He draws the bundle in against his ribs with both arms and shakes his head. \"No. I said what I said. It was never opened, and it stays with me until the lawspeaker has it.\" His voice is steady and carries a little further than it needs to. A woman climbing the steps with a water-yoke slows to listen.\n\nHe gives you no name. You have a man who will not let go, a crowd beginning to gather, and a claim you cannot lift out of his arms with a spoken word."
       }
     ],
     "lastTurn": {
-      "narration": "You reach the head of the steps and Vell turns from the mast. \"You came back up,\" Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed on the mast side all night and has not come out. Two Heights wardens walked the stay-line at first light and left it alone. And a man in a good coat has been standing at the foot of the steps since before the chime, a cloth bundle held against his ribs, saying nothing to anyone.\n\nYou look down the steps and find him. Corvin shifts the bundle when he feels your eyes, and his thumb goes straight back to the same corner knot. Marrow shifts on its perch and fixes its eye on him. \"Not opened,\" it says, in its door-hinge voice, flat and low. \"Retied.\" It says nothing more, and when you glance at it, it is only a bird again.\n\nVell lets that sit a moment, then says the lawspeaker's seat is yours to take or leave and the bundle is the thing everyone is waiting on. The mast leans over both of you, quiet, and the terrace steps are filling with early traffic.",
-      "sceneSummary": "At the head of the Lower Terrace steps at dawn, Halvard greets Vell Saumblau and hears the night's news; Marrow remarks that Corvin's bundle was retied, not left unopened.",
+      "narration": "You step down to Corvin's bench and lay your cord and wax on the cloth beside the bundle. You say it flat, as you meant to: into your keeping until it is opened under seal, and a name for whoever opened it last. Over your shoulder you tell nobody in particular that the tree can keep its hands up a while longer. Corvin's thumb does not leave the corner knot. You watch it press, once, and go still.\n\nFault-Sense gives you nothing you can use. The bundle's strain is the plain strain of cloth and cord, and you cannot find a pull in it that points to a hand. Corvin sees you reading it and takes it for what it looks like. He draws the bundle in against his ribs with both arms and shakes his head. \"No. I said what I said. It was never opened, and it stays with me until the lawspeaker has it.\" His voice is steady and carries a little further than it needs to. A woman climbing the steps with a water-yoke slows to listen.\n\nHe gives you no name. You have a man who will not let go, a crowd beginning to gather, and a claim you cannot lift out of his arms with a spoken word.",
+      "sceneSummary": "At the terrace foot, Halvard demands Corvin's bundle into his keeping and a name for whoever last opened it; Corvin refuses and gives no name, and a woman slows on the steps to listen.",
       "choices": [
         {
-          "label": "Ask Vell what the bundle is and who wants it kept sealed",
-          "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "toPartner": {
-            "id": "char-mxkh6igz",
-            "name": "Vell"
-          }
-        },
-        {
-          "label": "Go down the steps and read Corvin's bundle again with Fault-Sense",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "study"
-          ],
-          "abilityId": "fault_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Walk down and ask Corvin plainly who tied the knot, and why he is still here",
+          "label": "Tell Corvin the knot is fresh, and let the woman on the steps hear you say it.",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "normal",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
@@ -317,15 +284,54 @@
           "emergenceId": null
         },
         {
-          "label": "Go to Tobiah Orrin's door and see whether the household needs anything before the mast is shored",
+          "label": "Offer to walk the bundle to Orsolo's reading room together, Corvin's hands never leaving it.",
           "attribute": "social",
           "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Step back and ask Marrow what it saw of who tied the knot.",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "help",
-            "comfort"
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Give Corvin the dawn and the quiet and say nothing more for now.",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": 0.4
+          },
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -336,89 +342,111 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "The Lower Terrace of the Harmonic Heights at dawn, outdoors at the top of the terrace steps beside the leaning relay mast. Grey light, still air, the lattice mast quiet overhead. Early traffic is beginning on the steps below.",
+        "setting": "The Lower Terrace of the Harmonic Heights at morning, outdoors at the foot of the terrace steps beside Corvin's bench. Grey light, still air, early traffic on the steps. The leaning relay mast stands above, quiet.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "perched near you, watching Corvin"
+            "state": "perched nearby, watching Corvin"
           },
           {
             "name": "Corvin",
-            "state": "standing at the foot of the steps, holding the cloth-wrapped bundle, thumb on the corner knot"
+            "state": "seated at his bench, holding the cloth-wrapped bundle against his ribs with both arms, thumb on the corner knot"
+          },
+          {
+            "name": "a woman with a water-yoke",
+            "state": "slowing on the steps, listening"
+          },
+          {
+            "name": "Vell Saumblau",
+            "state": "nearby, in the middle of the exchange with the bark-giant"
+          },
+          {
+            "name": "Usnea Beard",
+            "state": "nearby at the Drainage Cut"
           }
         ],
         "objects": [
+          "Halvard's cord and wax on the cloth beside the bundle",
+          "Corvin's cloth-wrapped bundle",
           "the leaning relay mast",
-          "the quiet stay-line toward the Orrins' door",
-          "the service hatch, open",
-          "the terrace steps",
-          "Corvin's cloth-wrapped bundle"
+          "the terrace steps"
         ],
         "threads": [
-          "The mast still leans and the terrace has not decided what to do with it.",
-          "Corvin's bundle and its freshly tied knot are unresolved; he has waited since before the chime.",
-          "Tobiah Orrin keeps his shutters closed on the mast side."
+          "Corvin has refused to yield the bundle or name who opened it last.",
+          "The knot on the bundle is freshly tied, against his word that it was never opened.",
+          "The mast still leans and the terrace has not decided what to do with it."
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "marrow",
+          "npcId": "corvin",
           "here": true,
-          "note": "Remarked that Corvin's bundle was retied, not left unopened, then went quiet.",
+          "note": "Refused to give up the bundle or name who opened it last, and held to his claim.",
           "learned": [
-            "Corvin's bundle was retied, not left unopened"
-          ]
+            "Will not give up the bundle to anyone but the lawspeaker, and will not name who last opened it."
+          ],
+          "relationshipDelta": 0
         },
         {
           "op": "update",
-          "npcId": "corvin",
+          "npcId": "marrow",
           "here": true,
-          "note": "Has waited at the foot of the steps since before the chime, saying nothing to anyone, thumb on the corner knot."
+          "note": "Watched from its perch while Halvard pressed Corvin and was refused."
         }
       ],
-      "intentsHeard": [],
-      "codexUpdates": [],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quick word at the head of the steps"
-      },
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Halvard demanded Corvin's bundle into his keeping and the name of whoever last opened it; Corvin refused both and kept it against his ribs.",
+          "by": "Halvard Ness",
+          "to": "Corvin's bundle",
+          "at": "foot of the Lower Terrace steps"
+        }
+      ],
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "The Lower Terrace of the Harmonic Heights at dawn, outdoors at the top of the terrace steps beside the leaning relay mast. Grey light, still air, the lattice mast quiet overhead. Early traffic is beginning on the steps below.",
+      "setting": "The Lower Terrace of the Harmonic Heights at morning, outdoors at the foot of the terrace steps beside Corvin's bench. Grey light, still air, early traffic on the steps. The leaning relay mast stands above, quiet.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched near you, watching Corvin"
+          "state": "perched nearby, watching Corvin"
         },
         {
           "name": "Corvin",
-          "state": "standing at the foot of the steps, holding the cloth-wrapped bundle, thumb on the corner knot"
+          "state": "seated at his bench, holding the cloth-wrapped bundle against his ribs with both arms, thumb on the corner knot"
+        },
+        {
+          "name": "a woman with a water-yoke",
+          "state": "slowing on the steps, listening"
+        },
+        {
+          "name": "Vell Saumblau",
+          "state": "nearby, in the middle of the exchange with the bark-giant"
+        },
+        {
+          "name": "Usnea Beard",
+          "state": "nearby at the Drainage Cut"
         }
       ],
       "objects": [
+        "Halvard's cord and wax on the cloth beside the bundle",
+        "Corvin's cloth-wrapped bundle",
         "the leaning relay mast",
-        "the quiet stay-line toward the Orrins' door",
-        "the service hatch, open",
-        "the terrace steps",
-        "Corvin's cloth-wrapped bundle"
+        "the terrace steps"
       ],
       "threads": [
-        "The mast still leans and the terrace has not decided what to do with it.",
-        "Corvin's bundle and its freshly tied knot are unresolved; he has waited since before the chime.",
-        "Tobiah Orrin keeps his shutters closed on the mast side."
+        "Corvin has refused to yield the bundle or name who opened it last.",
+        "The knot on the bundle is freshly tied, against his word that it was never opened.",
+        "The mast still leans and the terrace has not decided what to do with it."
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "the-drainage-cut",
       "name": "The Drainage Cut",
@@ -428,7 +456,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null
   },
   "companions": [
@@ -929,7 +957,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d1] Said a single word, 'Warm,' from the lintel as the door opened.",
         "[d1] Stayed on the lintel, watching the room.",
         "[d1] Settled on a rope coil by Pell's boot, saying nothing.",
         "[d1] Left the rope coil and walked toward the ladder to watch the hands arrive.",
@@ -938,7 +965,8 @@
         "[d1] Watched the page from the sill.",
         "[d1] Watched the mast from a neighbouring sill and then looked at Halvard.",
         "[d1] Shifted its eye from Corvin to Halvard, as near to a remark as it gets.",
-        "[d2] Remarked that Corvin's bundle was retied, not left unopened, then went quiet."
+        "[d2] Remarked that Corvin's bundle was retied, not left unopened, then went quiet.",
+        "[d2] Watched from its perch while Halvard pressed Corvin and was refused."
       ],
       "knownFacts": [
         "The old stay's seal has a hairline flaw running through the stamp's left arm.",
@@ -964,7 +992,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 2
       },
-      "met": 32
+      "met": 33
     },
     "cantor-ilse-hathe": {
       "id": "cantor-ilse-hathe",
@@ -1201,12 +1229,14 @@
       "history": [
         "[d1] Halvard read his bundle with Fault-Sense and found the corner knot freshly tied, contradicting his claim it was never opened.",
         "[d1] Asked plainly before the terrace who last tied his bundle's knot, Corvin deflected to an unnamed man, then admitted a Heights hand, a cantor's by its neatness, tied it.",
-        "[d2] Has waited at the foot of the steps since before the chime, saying nothing to anyone, thumb on the corner knot."
+        "[d2] Has waited at the foot of the steps since before the chime, saying nothing to anyone, thumb on the corner knot.",
+        "[d2] Refused to give up the bundle or name who opened it last, and held to his claim."
       ],
       "knownFacts": [
         "His thumb returns to the same corner knot of the bundle",
         "The knot is freshly tied by someone who knew how",
-        "Says a Heights hand, a cantor's by its neatness, tied the knot, but will not name the man he had the bundle from"
+        "Says a Heights hand, a cantor's by its neatness, tied the knot, but will not name the man he had the bundle from",
+        "Will not give up the bundle to anyone but the lawspeaker, and will not name who last opened it."
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1222,7 +1252,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 2
       },
-      "met": 3
+      "met": 4
     }
   },
   "placeMemory": {
@@ -2759,7 +2789,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 36,
+    "turnsSinceOffer": 37,
     "recentOffers": [
       {
         "thing": "The mast sounding by itself before dawn and two households that will not wake",
@@ -6462,16 +6492,16 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.46748937026919,
-    "social": 18.715668716547736,
-    "cautious": 12.931968255622596,
-    "strategic": 4.1327651259526785,
-    "ruthless": 2.0113506284946023,
-    "generous": 6.786690421434009,
-    "risky": 2.0384923573291656,
-    "leadership": 2.829273729044991,
-    "physical": 0.6669201684248254,
-    "devotion": 0.9036878906249999
+    "cerebral": 23.905802136012458,
+    "social": 18.24777699863404,
+    "cautious": 12.60866904923203,
+    "strategic": 4.029445997803862,
+    "ruthless": 2.9610668627822374,
+    "generous": 6.6170231608981585,
+    "risky": 1.9875300483959364,
+    "leadership": 2.7585418858188664,
+    "physical": 0.6502471642142047,
+    "devotion": 0.8810956933593749
   },
   "aptitudes": [
     "silver_tongue",
@@ -6480,7 +6510,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 38,
+  "actionCount": 39,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6732,8 +6762,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797127260428,
-  "rev": 118,
+  "updatedAt": 1797127427339,
+  "rev": 119,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -6774,7 +6804,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 23
+    "the_echo_vale": 24
   },
   "localLayouts": {
     "the_scour": {
@@ -6862,10 +6892,10 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-12T23:45:58.599Z",
-      "lastAt": "2026-12-13T01:10:22.120Z",
+      "lastAt": "2026-12-13T02:03:47.324Z",
       "startDay": 165,
       "endDay": 166,
-      "beats": 4
+      "beats": 5
     }
   ],
   "filmsUnlocked": {
@@ -7039,24 +7069,33 @@
       "truth": "open",
       "speakerBelieves": true,
       "at": "Lower Reading Room, Harmonic Heights — Lower Terrace"
+    },
+    {
+      "id": "f24",
+      "text": "Halvard demanded Corvin's bundle into his keeping and the name of whoever last opened it; Corvin refused both and kept it against his ribs.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Halvard Ness",
+      "to": "Corvin's bundle",
+      "at": "foot of the Lower Terrace steps"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 37,
-    "choices": 36,
+    "sceneSummary": 38,
+    "choices": 37,
     "characterDeltas": 28,
-    "scene": 37,
-    "npcUpdates": 35,
+    "scene": 38,
+    "npcUpdates": 36,
     "timeOps": 32,
-    "sceneEnded": 35,
+    "sceneEnded": 36,
     "deeds": 6,
     "ledgerEvents": 3,
     "standingOps": 2,
     "intentsHeard": 1,
-    "factUpdates": 16,
+    "factUpdates": 17,
     "placeUpdates": 14,
     "codexUpdates": 24,
     "questUpdates": 27,
@@ -7065,14 +7104,14 @@
     "scene_ended": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 37,
+  "_opTurns": 38,
   "_opCountingSince": "2026-12-12T17:14:25.722Z",
   "practice": {
     "schemaVersion": 1,
     "uses": {
       "found_fault": 3,
       "given_way": 4,
-      "fault_sense": 11,
+      "fault_sense": 12,
       "ended_burden": 5,
       "palework": 4
     },
@@ -7084,7 +7123,7 @@
     "aspirations": [],
     "lastUsed": {
       "found_fault": 165,
-      "fault_sense": 165,
+      "fault_sense": 166,
       "ended_burden": 165,
       "given_way": 165,
       "palework": 165
@@ -7094,8 +7133,8 @@
     "destruction_creation"
   ],
   "skillUses": {
-    "study": 13,
-    "investigate": 9,
+    "study": 14,
+    "investigate": 10,
     "analyze": 7,
     "careful": 20,
     "discipline": 5,
@@ -7103,7 +7142,7 @@
     "negotiate": 2,
     "scout": 4,
     "persuade": 13,
-    "threaten": 3,
+    "threaten": 4,
     "travel": 5,
     "rapport": 1,
     "help": 8,
@@ -7300,7 +7339,7 @@
     "quest-what-the-water-remembers": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20still%20upland%20pool%20that%20holds%20an%20image%20it%20should%20not%20%E2%80%94%20a%20memory%20in%20the%20water%2C%20a%20face%20or%20a%20moment%20from%20before%2C%20rippling%20when%20approached.%20A%20Somatic%20reader%20crouched%20at%20its%20edge.%20Cold%20clear%20light%2C%20water%20as%20memory%2C%20the%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60182&nologo=true",
     "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true"
   },
-  "_sincePair": 20,
+  "_sincePair": 21,
   "_axesDropped": [
     {
       "at": "2026-12-12T20:08:39.780Z",
@@ -7318,11 +7357,591 @@
   },
   "partyTime": {
     "sceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
-    "own": 58,
-    "spent": 0.5,
+    "own": 59,
+    "spent": 1.5,
     "others": 3.25,
     "rests": {},
     "room": "The Drainage Cut",
     "roomAs": "The Drainage Cut"
+  },
+  "_promptRows": {
+    "character": {
+      "reached": 1,
+      "produced": 1
+    },
+    "location": {
+      "reached": 1,
+      "produced": 1
+    },
+    "region": {
+      "reached": 1,
+      "produced": 1
+    },
+    "mapHere": {
+      "reached": 1,
+      "produced": 1
+    },
+    "groundDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sovereignMark": {
+      "reached": 1,
+      "produced": 0
+    },
+    "seats": {
+      "reached": 1,
+      "produced": 1
+    },
+    "lore": {
+      "reached": 1,
+      "produced": 1
+    },
+    "traditionMotiveDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sheetsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "rules": {
+      "reached": 1,
+      "produced": 1
+    },
+    "recentTurns": {
+      "reached": 1,
+      "produced": 1
+    },
+    "timeLabel": {
+      "reached": 1,
+      "produced": 1
+    },
+    "npcRegistryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "mintedUnmetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "npcSeedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "traditionVocab": {
+      "reached": 1,
+      "produced": 1
+    },
+    "standingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "recalledDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bearingsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "caravansDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "commandDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "presenceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worthHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "inventoryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sceneState": {
+      "reached": 1,
+      "produced": 1
+    },
+    "holdingsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "archDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "moneyDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "debtsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "carriedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "abilityLawDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "questsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "structuredQuestsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "traditionArcDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "npcErrandsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "codexDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "companionsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "placeMemoryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "agesMissingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "newsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "worldArcsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "legendsPursuableDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "wakesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "arcMoodDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "reachableDeadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "undeadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "threatToPlayer": {
+      "reached": 1,
+      "produced": 0
+    },
+    "guardiansDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "resolution": {
+      "reached": 1,
+      "produced": 1
+    },
+    "playerInput": {
+      "reached": 1,
+      "produced": 0
+    },
+    "exactWords": {
+      "reached": 1,
+      "produced": 1
+    },
+    "travelDirective": {
+      "reached": 1,
+      "produced": 0
+    },
+    "itemAdvance": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterWeaveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterOfferDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "fightFramingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "abilityGrantDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "stageRevealDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "itemEvolveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldPressureDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "offerDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "teacherOfferDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "substrateDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "pairDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "heldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "lieMadeDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "claimReadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "placeSlipDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "romanceGuidanceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "factsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "claimsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "evolvedItemsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "opLossNote": {
+      "reached": 1,
+      "produced": 0
+    },
+    "emergenceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "perilNote": {
+      "reached": 1,
+      "produced": 1
+    },
+    "encounterDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "masteryDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bookkeepingRestate": {
+      "reached": 1,
+      "produced": 0
+    },
+    "couldBeHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "heldMeetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "askedMeetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "anomalyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "repairPanelDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "teacherDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "toolkitDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "availableEncounters": {
+      "reached": 1,
+      "produced": 1
+    },
+    "partyDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "ratingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "registerDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "legendDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "livingWorldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "assignmentsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "latentArcsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "seasonalDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "schoolsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sharedCanonDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "wishesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldMovedOnDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "companionLivesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "homeDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "invitationsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bandsJoinedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelersHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "journeyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "journeyUnderwayDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "passageDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "powersHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "benchDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "housesHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "nemesisDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "holdsNearDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelersDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "worldCountLabel": {
+      "reached": 1,
+      "produced": 1
+    },
+    "jobsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "waygateDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "readAloudDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "scenePacingDetail": {
+      "reached": 1,
+      "produced": 0
+    }
+  },
+  "_fireTests": {
+    "at": "2026-12-13T02:03:47.460Z",
+    "build": "2.31.8",
+    "results": [
+      {
+        "op": "jobOps",
+        "verdict": "applied",
+        "moved": [
+          "jobs"
+        ],
+        "why": null
+      },
+      {
+        "op": "debtOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "projectOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deathOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "markTeacher",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deriveItem",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockSubstrate",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockPrecursor",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "arcOps",
+        "verdict": "not-applicable",
+        "moved": [],
+        "why": "needs at least one latent arc on the world state"
+      },
+      {
+        "op": "offerPromotion",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerAcquisition",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerIntent",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "holdingOps",
+        "verdict": "applied",
+        "moved": [
+          "holdings"
+        ],
+        "why": null
+      },
+      {
+        "op": "bandOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "adoptSchool",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "newAbility",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      }
+    ]
   }
 }

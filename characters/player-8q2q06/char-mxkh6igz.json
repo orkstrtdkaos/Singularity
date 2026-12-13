@@ -7,8 +7,8 @@
   "nativeTradition": "verist",
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
-  "level": 7,
-  "xp": 685,
+  "level": 8,
+  "xp": 703,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -84,7 +84,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4382460220293144,
+    "falsehood_truth": 0.43633372092784867,
     "emotional_logical": -0.07032267233407408,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13994678015624998,
@@ -94,11 +94,11 @@
     "violence_peace": -0.024959375,
     "death_life": -0.005000000000000001
   },
-  "attunement": 7,
-  "maxHealth": 55,
-  "health": 54,
-  "maxEnergy": 154,
-  "energy": 87,
+  "attunement": 8,
+  "maxHealth": 60,
+  "health": 60,
+  "maxEnergy": 159,
+  "energy": 159,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -213,295 +213,18 @@
     "Vell wrote the day into both books, left Sennet Pennock the room, and set out with Quill before dawn for Harmonic Heights, where a lawspeaker seeks a Verist to read his seal.",
     "Vell wrote one honest line about the thing at the gate in her second book, nodded to the Plainyard keeper, and went through the waygate with Quill toward Harmonic Heights.",
     "With Halvard Ness and Usnea Beard. Vell, Halvard, and Usnea walk Corvin down the steps out of the hall door's earshot; he names the opener of the bundle — Ilse Corvane Hathe, the Cantor of the Lower Terrace. Halvard pressed the fault in Corvin's account — the difference between settling a lawspeaker's matter and tying it closed again — and asked plainly whether what Corvin carries is what was in the bundle before Ilse opened it.",
-    "Vell crossed to Hessa on the wall; Hessa said a woman in a grey cantor's stole went into the Warden Council's hall unannounced, the door opened for her before she knocked."
+    "Vell crossed to Hessa on the wall; Hessa said a woman in a grey cantor's stole went into the Warden Council's hall unannounced, the door opened for her before she knocked.",
+    "Vell finished the first leaf of the bundle's true account at Ilse's table and Ilse wrote her name to it as witness; the account is now fixed and Ilse wants Corvin to have it before the hall does."
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": {
-    "locationId": "harmonic_heights_terrace",
-    "turns": [
-      {
-        "player": "Ask Hessa whether the woman in the grey stole is Ilse Corvane Hathe",
-        "summary": "Vell asked Hessa whether the grey-stoled woman was Ilse Corvane Hathe; Hessa would not swear to the name but said the hall door opened before the woman knocked, and the Cantor uses a side door, not the front.",
-        "at": "2026-12-13T15:01:34.263Z"
-      },
-      {
-        "player": "I stay at the wall a moment longer and ask Hessa, plainly and not unkindly, why she's telling me any of this: what she gets from it, who she hauls rope for, and what she'd want from me if I asked her for more. I let Verity run under the question and watch whether her answer holds.",
-        "summary": "Vell asked Hessa why she was volunteering what she saw; under Verity, Hessa's answer held true: she gains nothing, hauls for the terrace wardens, and speaks only because someone finally asked, wanting to stay out of whatever follows.",
-        "narration": "You hold the question level and let Verity run under it, the way you'd lay a straightedge along a column. Hessa lets the rope go slack against the wall and looks at you properly for the first time. There's no flinch in it, only a tired sort of amusement.\n\n\"Gain?\" she says. \"Nothing. I haul for the terrace wardens, they pay by the week, and they'd pay the same if I never said a word to you.\" Her thumb works at a frayed strand. \"I'm telling you because a woman walked up those steps like she wanted to be watched, and nobody's asked me one honest thing about it in three days. You asked. If you ask me for more, I'll tell you what I saw and no further, and I'll want to be left out of whatever it turns into.\" The answer holds. Every piece of it rings true to Verity, and nothing underneath shifts. She means it, and she is not hiding a master.\n\nThe weight of it settles, and with it something you hadn't asked for: Hessa still doesn't know the woman's name, and she's chosen not to guess one. The claim stands plainly now. The Cantor's side door is a fact, the front steps are a fact, and the door opening before the knock is a fact. The name is the one thing she will not hand you, and that is honesty rather than evasion. Beside you, Quill's pencil scratches one line and stops. Across the flags, Corvin's grip on the bundle hasn't loosened, and the crowd has gone quiet enough to hear the rope creak.",
-        "degree": "success",
-        "at": "2026-12-13T15:05:53.047Z"
-      },
-      {
-        "player": "Ask Hessa if she'd know the grey-stoled woman's face again, and where she might be found",
-        "summary": "Hessa said she would know the grey-stoled woman's face again but cannot say where she went; she offered to watch the hall steps and confirm a face, nothing more.",
-        "narration": "Hessa lets the rope lie slack and looks past you at the hall's front door, then back. \"Her face, yes. I was close enough to see a mole under the left eye and a scuffed heel on the right boot. I'd know it again.\" She works her thumb along the frayed strand. \"Where she's found is a different question. She went in the front and I never saw her come out. The Cantor's side door lets onto the kitchen yard, and a woman who wanted to leave unwatched would use it.\"\n\nShe tips her chin toward the steps. \"If you want her face, sit where I sit and watch who leaves before the lamps are lit. I can't leave the wall until the week's rope is paid out, but I'll look at whoever comes down those steps, and I'll tell you yes or no. Nothing more than that.\"\n\nQuill's pencil scratches once beside you. \"A mole and a heel,\" she murmurs. \"That's more than the bundle gave us.\" Across the flags the dozen terrace folk have gone quiet, and Corvin sits very still at his bench, both hands on the cloth.",
-        "degree": "success",
-        "at": "2026-12-13T15:08:15.049Z"
-      },
-      {
-        "player": "I use Honest Price to make Hessa a plain offer: fair coin for her afternoon. She sits where she sits and tells me yes or no on whoever comes down the steps or out the kitchen yard before the lamps are lit, and nothing more. I name the terms out loud so we both hold them: her name stays out of anything I write or say, and she can stop the moment it turns into more than watching.",
-        "summary": "Vell struck a plain bargain with Hessa Dunmarrow: fair coin for an afternoon's watch on the hall steps and kitchen yard, a yes or no on a face and nothing more, her name kept out of it.",
-        "narration": "You name it the way you'd read a total aloud: coin for her afternoon, fair coin, hers whether or not anyone comes down those steps. She watches the steps and the kitchen yard, and says yes or no to a face, nothing more. Her name stays out of anything you write or say, and she can set the watch down the moment it turns into more than watching. Quill's pencil scratches once behind you, taking the terms down.\n\nHessa lets the rope lie against the wall and takes her time. Then she nods, slowly, the nod of someone who has been offered a price with nothing hidden under it. \"Fair,\" she says. \"Most who ask me for things don't say what they're not asking for.\" She names the sum she'd call fair for an afternoon's sitting, and it is close to what you'd have said yourself. You agree, and the Honest Price holds on it: no softening, no corner left for either of you to find later.\n\nShe drags an upturned crate to where the wall gives her both the front steps and the mouth of the kitchen yard, and sits with the slack rope across her knees. \"Mole, left eye. Scuffed right heel,\" she says, mostly to herself, and then goes still the way a dock cat goes still. Across the flags the dozen terrace folk have drifted back to their own business. Corvin sits with both hands on his bundle. The hall's front door stays shut.",
-        "degree": "success",
-        "at": "2026-12-13T15:08:47.053Z"
-      },
-      {
-        "player": "Take Quill to the kitchen yard's edge and read the ground around the Cantor's side door",
-        "summary": "At the kitchen yard's edge, Vell read the ground by the Cantor's side door and found the scuffed-heel prints going in and none coming out; Quill admitted she is less sure the wax is a cantor's than she sounded.",
-        "narration": "You walk Quill down off the wall to where the terrace flags give out into the kitchen yard, and stop at its mouth. Plain Seeing comes up cool and level. The yard is wet slate, a rain-barrel, a stack of split kindling gone dark at the ends, and the Cantor's side door standing shut in the hall's long flank, its step worn into a shallow dish by many feet.\n\nThe ground gives you less than you wanted. Two lines of prints cross the slate between the door and the gate, and most of it is kitchen traffic, heels and clogs smeared together by the morning's wet. But one set sits apart: narrow, lighter in the toe, with the right heel scuffed outward, set down by someone walking quickly and not looking at their feet. It goes to the door. You can't find it coming away. Either it was walked over by later feet, or the woman never left by this door at all.\n\n\"That's the scuffed heel,\" Quill whispers, crouching with the notebook against her knee. \"Hessa's heel. Oh, but that only says she came this way, not that she's the Cantor, and not that she went out.\" She stops, and her pencil goes still. \"The wax I lifted. I called it a cantor's, and I said it as if I were sure. I think I'm only sure it's tied with rope-twine.\"",
-        "degree": "partial",
-        "at": "2026-12-13T15:09:54.054Z"
-      },
-      {
-        "player": "Ask Quill plainly what she knows of the wax and what she only supposed",
-        "summary": "Vell asked Quill plainly what she knew of the wax; Quill admitted she only knows it is rope-twine parcel-wax and let two cantors' parcels become a rule, so anyone could have laid it.",
-        "narration": "You keep your voice low, a colleague's question and not an interrogation. \"The wax. Tell me what you know and what you only supposed.\" Quill's pencil stops. She looks at the flake in its folded leaf, then at the Cantor's shut door, and some of the speed goes out of her.\n\n\"What I know,\" she says slowly, \"is that it's parcel-wax, that it's tied with rope-twine and not the fine cord a lawspeaker uses, and that there's one hair of the twine in the groove. That's all in the flake. You can see it.\" She turns the leaf a quarter-turn in the light. \"A cantor's, I said. I said it the way you say a thing when the silence after a good find is too loud. I've seen two cantors' parcels in my life, and they were tied with rope-twine, and I let two become a rule.\" She swallows. \"Anyone who ties a parcel hard and plain could have laid this. A porter. A warden. Someone who wanted it read as hers.\"\n\nYou let that sit. Plain Seeing is still running, and nothing in her account bends away from the flake. She is not hiding the overreach; she is handing it to you. Behind you, up the terrace, Hessa's rope creaks against the wall, and the yard stays quiet around the one set of prints that go in and do not come out.",
-        "at": "2026-12-13T15:10:21.117Z"
-      },
-      {
-        "player": "Knock at the Cantor's side door and ask plainly to speak with her",
-        "summary": "Vell knocked at the Cantor's side door and the grey-stoled woman opened it, expecting a Verist, and waited to hear her out.",
-        "narration": "The yard has dimmed to the grey of early evening, the rain-barrel gone black, the slate holding the last of the light in its wet. You cross to the Cantor's side door and knock twice, plain and unhurried, the way you'd knock on a neighbour's. Quill stays a step behind you with the folded leaf.\n\nNo bolt slides. The door opens inward a hand's width, and a woman looks out at you from the warm dark of the passage: a mole under the left eye, hood back, a grey stole over her shoulders. She looks at you, at Quill, at the wet yard behind you, and does not seem surprised. \"The Verist,\" she says. \"Corvin's been saying you'd come knocking.\" Behind her you can hear a kettle ticking as it cools, and nothing else.\n\nShe has not opened the door wider, and she has not shut it. She stands with one hand on its edge and waits for you to say what you came to say.",
-        "degree": "success",
-        "at": "2026-12-13T15:10:50.022Z"
-      },
-      {
-        "player": "Ask to come in and sit, and let Verity run under whatever she says",
-        "summary": "You ask it plainly, a visitor's question and not a demand: may you come in and sit? Verity comes up under the words…",
-        "narration": "You ask it plainly, a visitor's question and not a demand: may you come in and sit? Verity comes up under the words, quiet and level, and you listen to her answer the way you would read a column of figures.\n\nShe does not hesitate. \"Come in. Mind the step, it dips.\" The door swings wide on a narrow stone passage, the kettle ticking somewhere to the left, the air smelling of wet wool and old tea. Nothing in what she says gives against the true. She is glad of it, or tired enough to look glad: Corvin has been telling the terrace for days that a Verist would come, and she says she would sooner meet you at her own door than have you find her through someone else's mouth. That holds. It is the first sentence she has given you with nothing laid over it.\n\nQuill follows a half-step behind, folded leaf pressed flat against her coat, and she is not talking, which is its own report. The woman leads you into a small room off the passage: a table scrubbed pale, two stools and a bench, a lamp not yet lit, a kettle on a hook over banked coals. On the table sits a cloth-wrapped bundle, tied back with plain cord. She sets herself on the far stool with her back to the wall and her hands open on her knees, the way a person sits who means to be looked at. \"Ilse Corvane Hathe,\" she says, before you can ask. \"I'll save you the trouble of the second question. Yes, I opened it. Ask what you came to ask.\"",
-        "degree": "success",
-        "at": "2026-12-13T15:27:08.566Z"
-      },
-      {
-        "player": "Ask her what was in the bundle when she opened it, and what she tied back in its place",
-        "summary": "Under Verity, Ilse Corvane Hathe admitted she opened the bundle, found three seal-stones, one already cracked, and tied back two plus a river-pebble in the third's felt without telling anyone.",
-        "narration": "You put it to her as a colleague would, and Verity comes up under the words. \"When you opened the bundle, what was in it? And what did you tie back in its place?\" Ilse does not look at the kettle or at Quill. She looks at her own open hands. \"Seal-stones,\" she says. \"Three of them, wrapped separately in grey felt, with the lawspeaker's bearing-slip folded between the second and third. I counted them against the slip on this table. All three were there.\"\n\nShe stops, and the answer bends. \"I tied back two.\" Under Verity it holds true, and you hear where it costs her. The third stone she took out because the closing-ring on it was already cracked when she lifted the felt, and she would not tie a cracked thing back into a sealed parcel and call the parcel whole. She wrapped a plain river-pebble in its felt to keep the weight right, and she told no one, not Corvin, not the hall. \"Settling it properly,\" she says, and for the first time her carrying voice drops below its careful level. \"That was my word for it. It is not what I did.\"\n\nQuill's pencil has stopped. She takes a half-step, as if to speak, and keeps it to a breath: \"Cracked the way the Kept Hunger's was?\" Ilse's eyes close briefly. \"I did not look at it long enough to say.\" Verity gives no answer on that. She may mean she did not look, or that she would rather not have looked.",
-        "degree": "success",
-        "at": "2026-12-13T15:28:28.738Z"
-      },
-      {
-        "player": "Ask where the cracked third stone is now, and who else has seen it",
-        "summary": "Under Verity, Ilse revealed the cracked third stone is hidden in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
-        "narration": "You ask it plainly, the way you'd ask for a missing receipt: where is the third stone now, and who else has set eyes on it? Verity comes up under the words, and Quill goes still at the door, the folded leaf pressed flat to her coat.\n\nIlse does not reach for the kettle this time. She turns her palm over on her knee as if the answer were written there. \"It's in the bread crock on the shelf by the door, wrapped in a tea-cloth, under the heel of last week's loaf.\" Her mouth tightens. \"No one has seen it but me. I will not say that I have not looked at it. Twice. Once to be sure of the crack, once because I could not stop.\" It holds, every word. Then the answer keeps going, and you can hear her decide not to stop it. \"There is one more. The crack ran the wrong way for a plain flaw. It ran in a spiral, and the Kept Hunger's closing-ring cracked in a spiral too. I did not tell Corvin that. I did not tell anyone.\"\n\nQuill makes a small sound behind you and bites it off. Under Verity nothing in Ilse's account gives against the true, and you can see what it cost her to hand it over, because she sits very straight, as though waiting to be told how bad it is. The bread crock is four steps from where you stand.",
-        "degree": "crit_success",
-        "at": "2026-12-13T15:33:54.890Z"
-      },
-      {
-        "player": "I tell Ilse plainly that this needs a true record, made by someone who isn't her or Corvin, and that copying records is how I earn my bread. With Honest Price I name it as work: I'll set down the bundle's true account, the two stones, the pebble, and the cracked third as I find it, in a clean hand for the hall, and I ask who pays a copyist for that here and what the going rate is. I owe Hessa her afternoon's coin and I won't pretend I don't.",
-        "summary": "Vell named the true account of the bundle as copyist's work and asked its price; Ilse gave the hall's rate and offered to pay the first leaf herself, with Corvin likely to cover the rest.",
-        "narration": "You say it as a trade, because it is one. A true account of the bundle, set down by a hand that is neither hers nor Corvin's: the two stones, the river-pebble in its felt, the cracked third as it lies. In a clean copyist's hand, for the hall. Then the price, the way Honest Price wants it said: you will want paying for it, and you ask who pays a copyist for this on the Lower Terrace and what the going rate is. You add that you owe a woman on the terrace wall her afternoon's coin, and you do not intend to pretend otherwise.\n\nIlse does not flinch at the money, and that is what tells you the craft has landed. The room settles around the number being allowed to exist. \"The Warden Council pays for terrace records,\" she says, \"out of the hall's petty box, and the clerk there counts it by the leaf. Three small crystals a leaf, four if it wants the hall's own paper.\" Her mouth tightens, plain and unamused. \"An account like this would run to three leaves, and the hall would not pay it, because the hall would have to read it first. Corvin would, from his own purse, if I put it to him properly. I would pay the first leaf myself.\" Every part of it holds. She is not buying you off; she is pricing a thing she has decided she wants made.\n\nShe does not mention the stone in the crock again. She does look at it, once, at the shelf by the door and the loaf's heel, and then back at you. By the door Quill has lowered the folded leaf, and she says, low and without a footnote for once, \"Three leaves, and you will want to see the stone for the third.\" She is right, and neither of you has asked Ilse for it yet.",
-        "degree": "success",
-        "at": "2026-12-13T15:34:38.127Z"
-      },
-      {
-        "player": "Ask Ilse to let you see the cracked third stone, so the account is written from the thing itself",
-        "summary": "At Vell's request Ilse unwrapped the cracked third stone from her bread crock and laid it on the table so the account could be written from the thing itself; its crack spirals like the Kept Hunger's closing-ring.",
-        "narration": "You ask it plainly: before you set a word down, may you see the stone itself? An account written from a description is a copy of her telling, and you would rather copy the thing. Ilse does not answer at once. She looks at the shelf by the door, then at you, and her hands close once on her knees and open again.\n\nShe rises, crosses the narrow room in three steps, and lifts the lid of the bread crock. Under the heel of last week's loaf is a folded tea-cloth gone soft at the corners. She carries it to the scrubbed table and lays it down without unwrapping it. \"Not near the kettle,\" she says. \"And you do not pick it up.\" Then she turns back the cloth.\n\nThe third stone is dull grey, about the size of a plum, set in a ring of the same grey. The ring is cracked, and the crack does not run straight. It turns inward in a slow spiral, hairline at the outer edge and wide enough at the centre to take a fingernail. Quill has come away from the door without being asked and stands at your shoulder, her breath held, one hand pressed flat over her pocket of notebooks. You do not need her to say it. The line is the one you saw on the Kept Hunger's fallen seal.",
-        "degree": "success",
-        "at": "2026-12-13T15:35:12.181Z"
-      },
-      {
-        "player": "Tell Ilse you will begin the first leaf here at her table, and ask her to read each line back as you set it down",
-        "summary": "At Ilse's table Vell began the first leaf of the bundle's true account, setting down the three stones, the river-pebble and the spiral-cracked third while Ilse read each line back and confirmed it, leaving the Kept Hunger comparison in.",
-        "narration": "You say it plainly: you will begin the first leaf here, at her table, and you want her to read each line back as you set it down. A true account is only true if the one it's about has heard it. Ilse does not argue. She slides the stone's tea-cloth a hand's width to one side, careful not to let the grey touch the wood, and pulls the stool square to the table.\n\nQuill unfolds a clean sheet from her coat and smooths it flat under your hand. You uncap the blue ink, and the first line goes down slowly, in the copyist's hand you would use for the hall: three seal-stones, wrapped each in grey felt, the lawspeaker's bearing-slip between the second and the third. Ilse reads it back with her finger a little above the page, not touching. \"Yes,\" she says. The second line is the two stones tied back and the river-pebble in the third's felt. She reads it twice, and her voice does not shake, but it gets quieter on the word pebble. \"Yes. That is what I did.\" Verity hums under the table like a held note and finds nothing in it to correct.\n\nThe third line is the one you slow for. You write that the third stone is cracked in a spiral, hairline at the rim and a fingernail wide at the centre, and you set the stone's measure beside it from looking, not from her telling. Ilse reads it back and stops at the end. \"You have put that it is like the Kept Hunger's ring,\" she says. \"I said that. I did not say I would see it written.\" Her hand lies flat beside the cloth. \"Leave it. It is what is on the table.\" Outside, the grey light has gone to the colour of slate, and the kettle on its hook has stopped ticking. The first leaf is a third full.",
-        "at": "2026-12-13T15:35:47.700Z"
-      }
-    ],
-    "lastTurn": {
-      "narration": "You say it plainly: you will begin the first leaf here, at her table, and you want her to read each line back as you set it down. A true account is only true if the one it's about has heard it. Ilse does not argue. She slides the stone's tea-cloth a hand's width to one side, careful not to let the grey touch the wood, and pulls the stool square to the table.\n\nQuill unfolds a clean sheet from her coat and smooths it flat under your hand. You uncap the blue ink, and the first line goes down slowly, in the copyist's hand you would use for the hall: three seal-stones, wrapped each in grey felt, the lawspeaker's bearing-slip between the second and the third. Ilse reads it back with her finger a little above the page, not touching. \"Yes,\" she says. The second line is the two stones tied back and the river-pebble in the third's felt. She reads it twice, and her voice does not shake, but it gets quieter on the word pebble. \"Yes. That is what I did.\" Verity hums under the table like a held note and finds nothing in it to correct.\n\nThe third line is the one you slow for. You write that the third stone is cracked in a spiral, hairline at the rim and a fingernail wide at the centre, and you set the stone's measure beside it from looking, not from her telling. Ilse reads it back and stops at the end. \"You have put that it is like the Kept Hunger's ring,\" she says. \"I said that. I did not say I would see it written.\" Her hand lies flat beside the cloth. \"Leave it. It is what is on the table.\" Outside, the grey light has gone to the colour of slate, and the kettle on its hook has stopped ticking. The first leaf is a third full.",
-      "sceneSummary": "At Ilse's table Vell began the first leaf of the bundle's true account, setting down the three stones, the river-pebble and the spiral-cracked third while Ilse read each line back and confirmed it, leaving the Kept Hunger comparison in.",
-      "choices": [
-        {
-          "label": "Finish the first leaf and ask Ilse to set her name to it as witness",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.4
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "craft",
-            "careful"
-          ],
-          "abilityId": "standing_word",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Ilse who told her she might open the bundle, now that the first leaf is down",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "persuade"
-          ],
-          "abilityId": "verity",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill to check the spiral line against the stone before it is fixed",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": -0.2
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "help",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Rest your hand a moment and ask Ilse what she meant to do with the stone before you came",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "comfort"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "energy": -3,
-        "energyWhy": "an hour of careful copyist's work, each line weighed before it was set down"
-      },
-      "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "quest-the-lawspeakers-seal",
-          "note": "Vell has begun the true written account at Ilse's table, with Ilse reading each line back; the first leaf is a third full and the spiral comparison stands in it."
-        }
-      ],
-      "standingOps": [],
-      "scene": {
-        "setting": "Indoors in the Cantor's kitchen room, off a narrow stone passage behind the side door of the Warden Council's hall, night now. The lamp is unlit, only the grey of the small window left, the kettle gone quiet on its hook over banked coals.",
-        "npcsPresent": [
-          {
-            "name": "Ilse Corvane Hathe",
-            "state": "seated square to the table, reading Vell's lines back with her finger held above the page"
-          },
-          {
-            "name": "Quill",
-            "state": "at Vell's shoulder, holding the clean sheet flat, watching the stone and the page by turns"
-          }
-        ],
-        "objects": [
-          "scrubbed pale table",
-          "unwrapped tea-cloth with the cracked third seal-stone on it, set a hand's width aside",
-          "cloth-wrapped bundle tied back with plain cord",
-          "first leaf of the account, a third full in blue ink",
-          "open ink and pen",
-          "two stools and a bench",
-          "unlit lamp",
-          "kettle on a hook over banked coals",
-          "open bread crock on the shelf by the door",
-          "Flake of Cantor's Wax in its folded leaf"
-        ],
-        "threads": [
-          "who told Ilse she might open the bundle",
-          "why the front door opened for her before she knocked",
-          "Vell owes Hessa her afternoon's coin",
-          "who pays for the account: Ilse the first leaf, Corvin perhaps the rest",
-          "whether the stone's spiral crack means the bundle held something of the Kept Hunger's making"
-        ]
-      },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "ilse-corvane-hathe",
-          "here": true,
-          "note": "Read each line of the first leaf back as Vell set it down and confirmed all three; let the Kept Hunger comparison stand in the record.",
-          "relationshipDelta": 1
-        }
-      ],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
-      "timeOps": {
-        "hoursPassed": 1,
-        "why": "an hour of careful writing and reading back at the table"
-      },
-      "sceneEnded": false
-    },
-    "sceneState": {
-      "setting": "Indoors in the Cantor's kitchen room, off a narrow stone passage behind the side door of the Warden Council's hall, night now. The lamp is unlit, only the grey of the small window left, the kettle gone quiet on its hook over banked coals.",
-      "npcsPresent": [
-        {
-          "name": "Ilse Corvane Hathe",
-          "state": "seated square to the table, reading Vell's lines back with her finger held above the page"
-        },
-        {
-          "name": "Quill",
-          "state": "at Vell's shoulder, holding the clean sheet flat, watching the stone and the page by turns"
-        }
-      ],
-      "objects": [
-        "scrubbed pale table",
-        "unwrapped tea-cloth with the cracked third seal-stone on it, set a hand's width ",
-        "cloth-wrapped bundle tied back with plain cord",
-        "first leaf of the account, a third full in blue ink",
-        "open ink and pen",
-        "two stools and a bench",
-        "unlit lamp",
-        "kettle on a hook over banked coals",
-        "open bread crock on the shelf by the door",
-        "Flake of Cantor's Wax in its folded leaf"
-      ],
-      "threads": [
-        "who told Ilse she might open the bundle",
-        "why the front door opened for her before she knocked",
-        "Vell owes Hessa her afternoon's coin",
-        "who pays for the account: Ilse the first leaf, Corvin perhaps the rest",
-        "whether the stone's spiral crack means the bundle held something of the Kept Hunger's making"
-      ]
-    },
-    "beats": 13,
-    "subPlace": {
-      "slug": "the-cantor-s-kitchen-room",
-      "name": "The Cantor's Kitchen Room",
-      "day": 5
-    }
-  },
+  "activeScene": null,
   "clock": {
     "schemaVersion": 1,
     "day": 5,
     "hour": 22,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -709,14 +432,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Quill conceded the wax proves only rope-twine parcel-wax, not a cantor's tying; the identity of the grey-stoled woman and whose hand laid the wax stay open.",
         "Vell knocked at the Cantor's side door; a woman matching Hessa's description (mole under the left eye, grey stole) answered and expected her.",
         "Ilse Corvane Hathe confirmed herself as the grey-stoled woman at the Cantor's side door and admitted she opened the bundle; Vell now sits with her under Verity.",
         "Ilse confirmed the bundle held three seal-stones; one was already cracked, she removed it and tied back a river-pebble in its felt. The cracked stone's whereabouts and who sanctioned her opening are still unknown.",
         "Ilse says the cracked third stone is in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
         "Ilse accepts that a true account of the bundle must be written by a third hand and priced the work; the cracked third stone is still unseen by Vell.",
         "Vell has now seen the cracked third stone itself on Ilse's table; its crack spirals like the Kept Hunger's closing-ring, and the true account can be written from the thing.",
-        "Vell has begun the true written account at Ilse's table, with Ilse reading each line back; the first leaf is a third full and the spiral comparison stands in it."
+        "Vell has begun the true written account at Ilse's table, with Ilse reading each line back; the first leaf is a third full and the spiral comparison stands in it.",
+        "The first leaf of the true account is finished and witnessed by Ilse Corvane Hathe, fixed under a Standing Word; Ilse wants Corvin to have it before the hall does."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1134,7 +857,8 @@
         "[d5] Asked whether the third stone's crack matched the Kept Hunger's; Ilse could not say.",
         "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
         "[d5] Said low and without a footnote that three leaves would need the stone seen for the third.",
-        "[d5] Came to Vell's shoulder when the stone was unwrapped and went quiet at the spiral crack."
+        "[d5] Came to Vell's shoulder when the stone was unwrapped and went quiet at the spiral crack.",
+        "[d5] Held the sheet and said a fixed leaf cannot be quietly unsaid."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1154,7 +878,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 8
+      "met": 9
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1252,7 +976,7 @@
         "locationId": null,
         "day": 5
       },
-      "relationship": 4,
+      "relationship": 5,
       "history": [
         "[d5] Sex recorded as female, from the gender on the record.",
         "[d5] Opened the Cantor's side door to Vell's knock and said Corvin had been saying a Verist would come; has not yet said whether she is the woman Hessa saw.",
@@ -1261,17 +985,18 @@
         "[d5] Under Verity, told Vell the cracked third stone is in her bread crock, seen by no one else but her, and that its crack spirals like the Kept Hunger's closing-ring; admitted she did not tell Corvin or anyone.",
         "[d5] Priced the work of a true written account: the hall's petty box pays three small crystals a leaf, four on the hall's own paper, but would not pay this account; she will pay the first leaf herself and thinks Corvin would cover the rest.",
         "[d5] Took the cracked third stone from her bread crock and laid it unwrapped on the table for Vell to see; forbade her to pick it up.",
-        "[d5] Read each line of the first leaf back as Vell set it down and confirmed all three; let the Kept Hunger comparison stand in the record."
+        "[d5] Read each line of the first leaf back as Vell set it down and confirmed all three; let the Kept Hunger comparison stand in the record.",
+        "[d5] Wrote her own name to the first leaf as witness; wants Corvin to have the leaf before the hall does."
       ],
       "knownFacts": [
-        "She says she would sooner meet a Verist at her own door than be found through someone else's mouth",
         "Opened the bundle and counted three seal-stones against the bearing-slip",
         "Removed a cracked third stone and wrapped a river-pebble in its felt",
         "Told no one, not Corvin and not the hall",
         "Keeps the cracked third stone wrapped in a tea-cloth in her bread crock",
         "Has looked at the stone twice, once to confirm the crack and once without reason",
         "Noticed the crack spirals like the Kept Hunger's closing-ring and told no one",
-        "The Warden Council pays terrace records out of the hall's petty box by the leaf, but would not pay for this account because the hall would have to read it first"
+        "The Warden Council pays terrace records out of the hall's petty box by the leaf, but would not pay for this account because the hall would have to read it first",
+        "Will put her name to the true account of the bundle"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1283,7 +1008,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 8,
+      "met": 9,
       "domains": {
         "primary": "verist"
       },
@@ -3079,7 +2804,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 93,
+    "turnsSinceOffer": 94,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -5581,8 +5306,8 @@
     "craft": 3,
     "wits": 4
   },
-  "pendingSubPoints": 0,
-  "skillPoints": 1,
+  "pendingSubPoints": 1,
+  "skillPoints": 3,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -6483,7 +6208,6 @@
         "label": "Standing Seals",
         "kind": "lore",
         "facts": [
-          "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks.",
           "[d5] Corvin Aldertide has now said before a gathered crowd that the disputed bundle was opened once in his presence. The opener's name is the missing piece, and he fears the hall door more than the question.",
           "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
           "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted.",
@@ -6494,7 +6218,8 @@
           "[d5] The disputed bundle held three seal-stones with a bearing-slip; Ilse Corvane Hathe says the third already had a cracked closing-ring and she replaced it with a river-pebble in its felt before tying the bundle closed.",
           "[d5] The cracked third seal-stone from Corvin's disputed bundle is hidden in Ilse's bread crock and its crack spirals the way the Kept Hunger's closing-ring did; Ilse told no one.",
           "[d5] A true written account of the disputed bundle would run to about three leaves; the Warden Council pays terrace records by the leaf from its petty box but would not pay for this one, so Ilse offers to pay the first leaf herself and expects Corvin could cover the rest.",
-          "[d5] Vell has seen the cracked third seal-stone from Corvin's bundle itself: a grey stone in a grey ring, the crack spiralling inward from hairline at the edge to a fingernail's width at the centre, as the Kept Hunger's closing-ring cracked."
+          "[d5] Vell has seen the cracked third seal-stone from Corvin's bundle itself: a grey stone in a grey ring, the crack spiralling inward from hairline at the edge to a fingernail's width at the centre, as the Kept Hunger's closing-ring cracked.",
+          "[d5] The first leaf of the true account of the disputed bundle is finished and witnessed by Ilse Corvane Hathe under a Standing Word; she wants Corvin to have it before the hall does."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -6513,7 +6238,8 @@
         "summaryDay": 5,
         "archive": [
           "[d3] Quill says a lawspeaker's standing seal is not a mere mark: it is a spoken form fixed to a physical mark, and the mark is only the receipt. A disputed one would call for a Verist to hear whether the word under it still holds true.",
-          "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall."
+          "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall.",
+          "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks."
         ]
       },
       "plainyard-keeper": {
@@ -7289,17 +7015,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.407186015863807,
-    "patient": 1.6692283586129446,
-    "craft": 1.122287791839776,
-    "generous": 2.204853664392497,
-    "cautious": 20.366746163664086,
-    "strategic": 8.250242820828419,
-    "social": 24.596481502347867,
-    "risky": 4.118255344889194,
-    "carousing": 0.1575204507910824,
-    "ruthless": 1.90946669664051,
-    "physical": 1.2378676524278271
+    "cerebral": 25.74700636546721,
+    "patient": 1.627497649647621,
+    "craft": 2.0942305970437816,
+    "generous": 2.1497323227826843,
+    "cautious": 20.857577509572483,
+    "strategic": 8.043986750307708,
+    "social": 23.98156946478917,
+    "risky": 4.015298961266964,
+    "carousing": 0.15358243952130535,
+    "ruthless": 1.8617300292244972,
+    "physical": 1.2069209611171314
   },
   "aptitudes": [
     "strategist",
@@ -7310,7 +7036,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 84,
+  "actionCount": 85,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7587,8 +7313,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797176147700,
-  "rev": 282,
+  "updatedAt": 1797176180534,
+  "rev": 283,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -7961,10 +7687,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T15:35:47.696Z",
+      "lastAt": "2026-12-13T15:36:20.435Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 16
+      "beats": 17
     }
   ],
   "filmsUnlocked": {
@@ -8472,26 +8198,35 @@
       "by": "Ilse Corvane Hathe",
       "to": "the true account of the bundle",
       "at": "the Cantor's kitchen room"
+    },
+    {
+      "id": "f68",
+      "text": "Ilse Corvane Hathe wrote her own name, office and the day under the first leaf of the true account as witness, and it was fixed under a Standing Word; she wants Corvin Aldertide to have it before the Warden Council's hall does.",
+      "day": 5,
+      "subjectId": null,
+      "by": "Ilse Corvane Hathe",
+      "to": "the first leaf of the true account",
+      "at": "the Cantor's kitchen room"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 79,
-    "choices": 78,
-    "questUpdates": 72,
-    "scene": 78,
-    "factUpdates": 52,
-    "codexUpdates": 66,
+    "sceneSummary": 80,
+    "choices": 79,
+    "questUpdates": 73,
+    "scene": 79,
+    "factUpdates": 53,
+    "codexUpdates": 67,
     "placeUpdates": 37,
-    "sceneEnded": 74,
+    "sceneEnded": 75,
     "generateRequest": 2,
-    "characterDeltas": 64,
-    "npcUpdates": 69,
-    "timeOps": 63,
-    "_engineClosedScene": 3,
-    "ledgerEvents": 4,
+    "characterDeltas": 65,
+    "npcUpdates": 70,
+    "timeOps": 64,
+    "_engineClosedScene": 4,
+    "ledgerEvents": 5,
     "gambitApt": 1,
     "moveTo": 7,
     "newEncounter": 1,
@@ -8499,7 +8234,7 @@
     "_round": 2,
     "_leads": 2
   },
-  "_opTurns": 79,
+  "_opTurns": 80,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8819,10 +8554,10 @@
     }
   ],
   "skillUses": {
-    "craft": 2,
+    "craft": 3,
     "study": 33,
     "help": 3,
-    "careful": 50,
+    "careful": 51,
     "scout": 11,
     "investigate": 30,
     "analyze": 10,
@@ -8946,7 +8681,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 47,
+  "_sincePair": 48,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9694,10 +9429,94 @@
       ]
     }
   },
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Ask Hessa if she'd know the grey-stoled woman's face again, and where she might be found",
+      "summary": "Hessa said she would know the grey-stoled woman's face again but cannot say where she went; she offered to watch the hall steps and confirm a face, nothing more.",
+      "narration": "Hessa lets the rope lie slack and looks past you at the hall's front door, then back. \"Her face, yes. I was close enough to see a mole under the left eye and a scuffed heel on the right boot. I'd know it again.\" She works her thumb along the frayed strand. \"Where she's found is a different question. She went in the front and I never saw her come out. The Cantor's side door lets onto the kitchen yard, and a woman who wanted to leave unwatched would use it.\"\n\nShe tips her chin toward the steps. \"If you want her face, sit where I sit and watch who leaves before the lamps are lit. I can't leave the wall until the week's rope is paid out, but I'll look at whoever comes down those steps, and I'll tell you yes or no. Nothing more than that.\"\n\nQuill's pencil scratches once beside you. \"A mole and a heel,\" she murmurs. \"That's more than the bundle gave us.\" Across the flags the dozen terrace folk have gone quiet, and Corvin sits very still at his bench, both hands on the cloth.",
+      "degree": "success",
+      "at": "2026-12-13T15:08:15.049Z"
+    },
+    {
+      "player": "I use Honest Price to make Hessa a plain offer: fair coin for her afternoon. She sits where she sits and tells me yes or no on whoever comes down the steps or out the kitchen yard before the lamps are lit, and nothing more. I name the terms out loud so we both hold them: her name stays out of anything I write or say, and she can stop the moment it turns into more than watching.",
+      "summary": "Vell struck a plain bargain with Hessa Dunmarrow: fair coin for an afternoon's watch on the hall steps and kitchen yard, a yes or no on a face and nothing more, her name kept out of it.",
+      "narration": "You name it the way you'd read a total aloud: coin for her afternoon, fair coin, hers whether or not anyone comes down those steps. She watches the steps and the kitchen yard, and says yes or no to a face, nothing more. Her name stays out of anything you write or say, and she can set the watch down the moment it turns into more than watching. Quill's pencil scratches once behind you, taking the terms down.\n\nHessa lets the rope lie against the wall and takes her time. Then she nods, slowly, the nod of someone who has been offered a price with nothing hidden under it. \"Fair,\" she says. \"Most who ask me for things don't say what they're not asking for.\" She names the sum she'd call fair for an afternoon's sitting, and it is close to what you'd have said yourself. You agree, and the Honest Price holds on it: no softening, no corner left for either of you to find later.\n\nShe drags an upturned crate to where the wall gives her both the front steps and the mouth of the kitchen yard, and sits with the slack rope across her knees. \"Mole, left eye. Scuffed right heel,\" she says, mostly to herself, and then goes still the way a dock cat goes still. Across the flags the dozen terrace folk have drifted back to their own business. Corvin sits with both hands on his bundle. The hall's front door stays shut.",
+      "degree": "success",
+      "at": "2026-12-13T15:08:47.053Z"
+    },
+    {
+      "player": "Take Quill to the kitchen yard's edge and read the ground around the Cantor's side door",
+      "summary": "At the kitchen yard's edge, Vell read the ground by the Cantor's side door and found the scuffed-heel prints going in and none coming out; Quill admitted she is less sure the wax is a cantor's than she sounded.",
+      "narration": "You walk Quill down off the wall to where the terrace flags give out into the kitchen yard, and stop at its mouth. Plain Seeing comes up cool and level. The yard is wet slate, a rain-barrel, a stack of split kindling gone dark at the ends, and the Cantor's side door standing shut in the hall's long flank, its step worn into a shallow dish by many feet.\n\nThe ground gives you less than you wanted. Two lines of prints cross the slate between the door and the gate, and most of it is kitchen traffic, heels and clogs smeared together by the morning's wet. But one set sits apart: narrow, lighter in the toe, with the right heel scuffed outward, set down by someone walking quickly and not looking at their feet. It goes to the door. You can't find it coming away. Either it was walked over by later feet, or the woman never left by this door at all.\n\n\"That's the scuffed heel,\" Quill whispers, crouching with the notebook against her knee. \"Hessa's heel. Oh, but that only says she came this way, not that she's the Cantor, and not that she went out.\" She stops, and her pencil goes still. \"The wax I lifted. I called it a cantor's, and I said it as if I were sure. I think I'm only sure it's tied with rope-twine.\"",
+      "degree": "partial",
+      "at": "2026-12-13T15:09:54.054Z"
+    },
+    {
+      "player": "Ask Quill plainly what she knows of the wax and what she only supposed",
+      "summary": "Vell asked Quill plainly what she knew of the wax; Quill admitted she only knows it is rope-twine parcel-wax and let two cantors' parcels become a rule, so anyone could have laid it.",
+      "narration": "You keep your voice low, a colleague's question and not an interrogation. \"The wax. Tell me what you know and what you only supposed.\" Quill's pencil stops. She looks at the flake in its folded leaf, then at the Cantor's shut door, and some of the speed goes out of her.\n\n\"What I know,\" she says slowly, \"is that it's parcel-wax, that it's tied with rope-twine and not the fine cord a lawspeaker uses, and that there's one hair of the twine in the groove. That's all in the flake. You can see it.\" She turns the leaf a quarter-turn in the light. \"A cantor's, I said. I said it the way you say a thing when the silence after a good find is too loud. I've seen two cantors' parcels in my life, and they were tied with rope-twine, and I let two become a rule.\" She swallows. \"Anyone who ties a parcel hard and plain could have laid this. A porter. A warden. Someone who wanted it read as hers.\"\n\nYou let that sit. Plain Seeing is still running, and nothing in her account bends away from the flake. She is not hiding the overreach; she is handing it to you. Behind you, up the terrace, Hessa's rope creaks against the wall, and the yard stays quiet around the one set of prints that go in and do not come out.",
+      "at": "2026-12-13T15:10:21.117Z"
+    },
+    {
+      "player": "Knock at the Cantor's side door and ask plainly to speak with her",
+      "summary": "Vell knocked at the Cantor's side door and the grey-stoled woman opened it, expecting a Verist, and waited to hear her out.",
+      "narration": "The yard has dimmed to the grey of early evening, the rain-barrel gone black, the slate holding the last of the light in its wet. You cross to the Cantor's side door and knock twice, plain and unhurried, the way you'd knock on a neighbour's. Quill stays a step behind you with the folded leaf.\n\nNo bolt slides. The door opens inward a hand's width, and a woman looks out at you from the warm dark of the passage: a mole under the left eye, hood back, a grey stole over her shoulders. She looks at you, at Quill, at the wet yard behind you, and does not seem surprised. \"The Verist,\" she says. \"Corvin's been saying you'd come knocking.\" Behind her you can hear a kettle ticking as it cools, and nothing else.\n\nShe has not opened the door wider, and she has not shut it. She stands with one hand on its edge and waits for you to say what you came to say.",
+      "degree": "success",
+      "at": "2026-12-13T15:10:50.022Z"
+    },
+    {
+      "player": "Ask to come in and sit, and let Verity run under whatever she says",
+      "summary": "You ask it plainly, a visitor's question and not a demand: may you come in and sit? Verity comes up under the words…",
+      "narration": "You ask it plainly, a visitor's question and not a demand: may you come in and sit? Verity comes up under the words, quiet and level, and you listen to her answer the way you would read a column of figures.\n\nShe does not hesitate. \"Come in. Mind the step, it dips.\" The door swings wide on a narrow stone passage, the kettle ticking somewhere to the left, the air smelling of wet wool and old tea. Nothing in what she says gives against the true. She is glad of it, or tired enough to look glad: Corvin has been telling the terrace for days that a Verist would come, and she says she would sooner meet you at her own door than have you find her through someone else's mouth. That holds. It is the first sentence she has given you with nothing laid over it.\n\nQuill follows a half-step behind, folded leaf pressed flat against her coat, and she is not talking, which is its own report. The woman leads you into a small room off the passage: a table scrubbed pale, two stools and a bench, a lamp not yet lit, a kettle on a hook over banked coals. On the table sits a cloth-wrapped bundle, tied back with plain cord. She sets herself on the far stool with her back to the wall and her hands open on her knees, the way a person sits who means to be looked at. \"Ilse Corvane Hathe,\" she says, before you can ask. \"I'll save you the trouble of the second question. Yes, I opened it. Ask what you came to ask.\"",
+      "degree": "success",
+      "at": "2026-12-13T15:27:08.566Z"
+    },
+    {
+      "player": "Ask her what was in the bundle when she opened it, and what she tied back in its place",
+      "summary": "Under Verity, Ilse Corvane Hathe admitted she opened the bundle, found three seal-stones, one already cracked, and tied back two plus a river-pebble in the third's felt without telling anyone.",
+      "narration": "You put it to her as a colleague would, and Verity comes up under the words. \"When you opened the bundle, what was in it? And what did you tie back in its place?\" Ilse does not look at the kettle or at Quill. She looks at her own open hands. \"Seal-stones,\" she says. \"Three of them, wrapped separately in grey felt, with the lawspeaker's bearing-slip folded between the second and third. I counted them against the slip on this table. All three were there.\"\n\nShe stops, and the answer bends. \"I tied back two.\" Under Verity it holds true, and you hear where it costs her. The third stone she took out because the closing-ring on it was already cracked when she lifted the felt, and she would not tie a cracked thing back into a sealed parcel and call the parcel whole. She wrapped a plain river-pebble in its felt to keep the weight right, and she told no one, not Corvin, not the hall. \"Settling it properly,\" she says, and for the first time her carrying voice drops below its careful level. \"That was my word for it. It is not what I did.\"\n\nQuill's pencil has stopped. She takes a half-step, as if to speak, and keeps it to a breath: \"Cracked the way the Kept Hunger's was?\" Ilse's eyes close briefly. \"I did not look at it long enough to say.\" Verity gives no answer on that. She may mean she did not look, or that she would rather not have looked.",
+      "degree": "success",
+      "at": "2026-12-13T15:28:28.738Z"
+    },
+    {
+      "player": "Ask where the cracked third stone is now, and who else has seen it",
+      "summary": "Under Verity, Ilse revealed the cracked third stone is hidden in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
+      "narration": "You ask it plainly, the way you'd ask for a missing receipt: where is the third stone now, and who else has set eyes on it? Verity comes up under the words, and Quill goes still at the door, the folded leaf pressed flat to her coat.\n\nIlse does not reach for the kettle this time. She turns her palm over on her knee as if the answer were written there. \"It's in the bread crock on the shelf by the door, wrapped in a tea-cloth, under the heel of last week's loaf.\" Her mouth tightens. \"No one has seen it but me. I will not say that I have not looked at it. Twice. Once to be sure of the crack, once because I could not stop.\" It holds, every word. Then the answer keeps going, and you can hear her decide not to stop it. \"There is one more. The crack ran the wrong way for a plain flaw. It ran in a spiral, and the Kept Hunger's closing-ring cracked in a spiral too. I did not tell Corvin that. I did not tell anyone.\"\n\nQuill makes a small sound behind you and bites it off. Under Verity nothing in Ilse's account gives against the true, and you can see what it cost her to hand it over, because she sits very straight, as though waiting to be told how bad it is. The bread crock is four steps from where you stand.",
+      "degree": "crit_success",
+      "at": "2026-12-13T15:33:54.890Z"
+    },
+    {
+      "player": "I tell Ilse plainly that this needs a true record, made by someone who isn't her or Corvin, and that copying records is how I earn my bread. With Honest Price I name it as work: I'll set down the bundle's true account, the two stones, the pebble, and the cracked third as I find it, in a clean hand for the hall, and I ask who pays a copyist for that here and what the going rate is. I owe Hessa her afternoon's coin and I won't pretend I don't.",
+      "summary": "Vell named the true account of the bundle as copyist's work and asked its price; Ilse gave the hall's rate and offered to pay the first leaf herself, with Corvin likely to cover the rest.",
+      "narration": "You say it as a trade, because it is one. A true account of the bundle, set down by a hand that is neither hers nor Corvin's: the two stones, the river-pebble in its felt, the cracked third as it lies. In a clean copyist's hand, for the hall. Then the price, the way Honest Price wants it said: you will want paying for it, and you ask who pays a copyist for this on the Lower Terrace and what the going rate is. You add that you owe a woman on the terrace wall her afternoon's coin, and you do not intend to pretend otherwise.\n\nIlse does not flinch at the money, and that is what tells you the craft has landed. The room settles around the number being allowed to exist. \"The Warden Council pays for terrace records,\" she says, \"out of the hall's petty box, and the clerk there counts it by the leaf. Three small crystals a leaf, four if it wants the hall's own paper.\" Her mouth tightens, plain and unamused. \"An account like this would run to three leaves, and the hall would not pay it, because the hall would have to read it first. Corvin would, from his own purse, if I put it to him properly. I would pay the first leaf myself.\" Every part of it holds. She is not buying you off; she is pricing a thing she has decided she wants made.\n\nShe does not mention the stone in the crock again. She does look at it, once, at the shelf by the door and the loaf's heel, and then back at you. By the door Quill has lowered the folded leaf, and she says, low and without a footnote for once, \"Three leaves, and you will want to see the stone for the third.\" She is right, and neither of you has asked Ilse for it yet.",
+      "degree": "success",
+      "at": "2026-12-13T15:34:38.127Z"
+    },
+    {
+      "player": "Ask Ilse to let you see the cracked third stone, so the account is written from the thing itself",
+      "summary": "At Vell's request Ilse unwrapped the cracked third stone from her bread crock and laid it on the table so the account could be written from the thing itself; its crack spirals like the Kept Hunger's closing-ring.",
+      "narration": "You ask it plainly: before you set a word down, may you see the stone itself? An account written from a description is a copy of her telling, and you would rather copy the thing. Ilse does not answer at once. She looks at the shelf by the door, then at you, and her hands close once on her knees and open again.\n\nShe rises, crosses the narrow room in three steps, and lifts the lid of the bread crock. Under the heel of last week's loaf is a folded tea-cloth gone soft at the corners. She carries it to the scrubbed table and lays it down without unwrapping it. \"Not near the kettle,\" she says. \"And you do not pick it up.\" Then she turns back the cloth.\n\nThe third stone is dull grey, about the size of a plum, set in a ring of the same grey. The ring is cracked, and the crack does not run straight. It turns inward in a slow spiral, hairline at the outer edge and wide enough at the centre to take a fingernail. Quill has come away from the door without being asked and stands at your shoulder, her breath held, one hand pressed flat over her pocket of notebooks. You do not need her to say it. The line is the one you saw on the Kept Hunger's fallen seal.",
+      "degree": "success",
+      "at": "2026-12-13T15:35:12.181Z"
+    },
+    {
+      "player": "Tell Ilse you will begin the first leaf here at her table, and ask her to read each line back as you set it down",
+      "summary": "At Ilse's table Vell began the first leaf of the bundle's true account, setting down the three stones, the river-pebble and the spiral-cracked third while Ilse read each line back and confirmed it, leaving the Kept Hunger comparison in.",
+      "narration": "You say it plainly: you will begin the first leaf here, at her table, and you want her to read each line back as you set it down. A true account is only true if the one it's about has heard it. Ilse does not argue. She slides the stone's tea-cloth a hand's width to one side, careful not to let the grey touch the wood, and pulls the stool square to the table.\n\nQuill unfolds a clean sheet from her coat and smooths it flat under your hand. You uncap the blue ink, and the first line goes down slowly, in the copyist's hand you would use for the hall: three seal-stones, wrapped each in grey felt, the lawspeaker's bearing-slip between the second and the third. Ilse reads it back with her finger a little above the page, not touching. \"Yes,\" she says. The second line is the two stones tied back and the river-pebble in the third's felt. She reads it twice, and her voice does not shake, but it gets quieter on the word pebble. \"Yes. That is what I did.\" Verity hums under the table like a held note and finds nothing in it to correct.\n\nThe third line is the one you slow for. You write that the third stone is cracked in a spiral, hairline at the rim and a fingernail wide at the centre, and you set the stone's measure beside it from looking, not from her telling. Ilse reads it back and stops at the end. \"You have put that it is like the Kept Hunger's ring,\" she says. \"I said that. I did not say I would see it written.\" Her hand lies flat beside the cloth. \"Leave it. It is what is on the table.\" Outside, the grey light has gone to the colour of slate, and the kettle on its hook has stopped ticking. The first leaf is a third full.",
+      "at": "2026-12-13T15:35:47.700Z"
+    },
+    {
+      "player": "Finish the first leaf and ask Ilse to set her name to it as witness",
+      "summary": "Vell finished the first leaf of the bundle's true account at Ilse's table and Ilse wrote her name to it as witness; the account is now fixed and Ilse wants Corvin to have it before the hall does.",
+      "narration": "You finish the line you were on, the last of the first leaf, and blot it. Ilse reads it back with her finger held above the page, and then, before you can ask, she reaches across the unwrapped cloth for the pen. \"Where?\" she says.\n\nYou tell her to write it under the final line, her name and her office and the day, and to write it herself. A witness who only nods has witnessed nothing you can point to later. She writes slowly, in a cantor's upright hand, Ilse Corvane Hathe, Cantor of the Lower Terrace, and the Standing Word comes up under the pen like a floorboard settling. The ink dries and the leaf stays as written. Quill lets out her breath at your shoulder. \"That's fixed,\" she says, low. \"Nobody can quietly unsay that one.\"\n\nIlse sets the pen down square to the page and looks at her own name for a while. The unlit lamp, the cooling kettle and the stone on its cloth are all as they were, but she holds herself differently, as someone does who has stopped carrying a thing alone. \"Corvin should have the first leaf,\" she says. \"Not the hall. Corvin. He has been saying never for a season and I let him.\"\n\n*You feel it settle into you — a new steadiness. (Level 8: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+      "degree": "crit_success",
+      "at": "2026-12-13T15:36:20.534Z",
+      "over": "Harmonic Heights — Lower Terrace"
+    }
+  ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 8,
+    "read": 9,
     "found": 0,
     "last": []
   },

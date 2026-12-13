@@ -56,6 +56,22 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Seen in passing.**
 - **F136 (P3): a linked name splits from its "'s".** Vell's private part reads "Corvin" at the end of one line and "'s hands are tighter…" at the start of the next. Every name in a telling becomes a `.whois` button (`app.js` `linkNames` ~676); a button is an inline block, so the line may break between it and the "'s" glued to it. Seen at 1288 px. Fix: keep the button and the punctuation stuck to it in one `white-space: nowrap` span. (Impeccable: `typeset`.)
 
+**d. Regression (live 2.32.6 unless said).**
+- **F3** open, a little worse: 46 of 195 play-screen controls under 24 px at 1288 (the eight attribute "+" buttons, 18×18, are new to the count because Vell has a point to spend; the ✦ boosts 13×12, ⓘ 16×16, the ⌂ 22×19 and the location's "neutral" chip 73×19 are the rest). Same at 390 and 768.
+- **F17** open: 10 font sizes at 1288 (9.5, 10, 11, 12, 13, 14, 16, 17, 22, 24); smallest 9.5 px is the sheet's "✷ break" chip.
+- **F2 / F78** holding: no player-facing text below AA; the only four sub-AA texts are the DEV badge and the dev-only "Test encounters" box.
+- **U26** better: the sheet now badges "1 point to spend" and "4 skill pt" in the section heads.
+- **F89** open: Plan's disabled "Run it" (`#g-run`, app.js ~27808) still has no `title` or `aria-describedby`.
+- **F104** open: `gen-object-object` still in 4 of Erik's saves.
+- **P43 / F126** open, and now written down as intended: `ridersOf` says "a companion (the bird, the hound, the motes) keeps up and is not counted", and Quill, a person, is a companion. Still needs Erik's word on whether a person-companion rides.
+- Not re-checked this run: F5 (Delete beside Play; the character list was only seen loading), P38 (Level Up not opened).
+
+**e. Interface review (Impeccable `audit` and `critique` lens, by eye and by script).** ⚠️ Degraded run: guidance read from the Impeccable repo and applied by hand; its scripts weren't run; no real screen reader, no touch, no reduced-motion or zoom test. Screens: the play screen with the party block (live, 1288 px; 390 and 768 in an iframe), the "Go with somebody" and "Wants, the lead" sections opened, and the keyboard path through them.
+- Contrast ✅ (see d). Sideways overflow: none at 390, 768 or 1288. Unlabelled controls and inputs: none (the craft picker and the want box are named).
+- Touch targets: the new party controls are all 30–32 px tall ✅; the old offenders are F3's.
+- Critique: the party block reads in order (who, what they want, what's being waited on, then the ways to go with somebody), and the plain sentence under "Go with somebody" does the explaining a new player needs. Two things: "Pass the lead to Usnea" while Usnea is GM-played (U45), and at 390 px the four go-with controls stack as four ragged lines with the craft picker above its own Join button; fine to use, a little loose to read (`layout`, low).
+- New: **F136** (P3, `typeset`): fixed on PR #13. **U45** (P2, `clarify`): to CCode.
+
 ## Session 17 notes, written as I go (hourly run, 22:50 CST, v2.32.3 on main)
 
 Live play was on (Vell, Halvard and Usnea saved 22:47–22:49; the live session had just merged PR #12 as 2.32.3), so no turns and no saves: everything here is read from origin, read-only. No open PRs.

@@ -169,3 +169,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-13 11:30 · Erik ruled (11:20):** architecture spec §10, character sheets update themselves. A mind's want/fear/secret is written when the telling bears it out (or two minds agree); joined, never overwriting authored lines; superseded not deleted; fades; capped; secrets stay secret; every write logged and revertible in Author mode. No human approval step.
 
 - **2026-12-13 11:35 · PROPOSAL (Erik 11:28):** architecture spec §11, minds that act: opponents and nemeses think each round (11a); people with live wants act on the world tick, with Pell as the example (11b); NPC-led parties a player can join, including all-engine parties (11c). After §9 and §10.
+
+- **2026-12-13 14:10 · Results:** the Canon keeper on the real GM, your five checks, are in `po/PLAYTEST_aevi.md` under "2.33.6, the Canon keeper". Short version: the stale-fact catch works (Hessa's coin), Ask GM on day 1 is right, and the one with/without pair went to *without*, with a caveat: with the list the telling came out careful and thin. Also F188: Corv Dray is a record of his own now, beside Corvin.

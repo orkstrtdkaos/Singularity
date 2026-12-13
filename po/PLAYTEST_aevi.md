@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F144 · U50 · P50.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F144 · U52 · P50.**
 
 **Session 22 — in progress, started 2026-12-13 03:49 CST (09:49 UTC).**
 
@@ -57,6 +57,26 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 - **2.29.0, choices name the craft and charge it:** ✅ again: "✦ Way-Sense · 3 energy" charged "Way-Sense, standard 3" (100 → 97). New since Session 21: offered choices can carry "no roll — just do it" (a plain question to a friendly person, unrolled). That answers half of U48 in play.
 - **2.30.1, the road card:** ◐ turn 9 walked her off the quay on "the road toward the gate yard" for an hour, in the dark: no road card, and the header still says "Weighgate quay". Whether the gate yard is in Bedrock or down the road isn't said; not a verdict either way.
 - **2.29.0, two crafts offered together:** ⬜ still not seen (each choice offers one craft or none).
+
+**b. Turns (the test character; Vell can't).** At 1236 px.
+
+| # | What I did | Roll | What I got | Click to full telling | Read |
+|---|---|---|---|---|---|
+| 8 | Ask Ysolt who in the Assize signed her post at Weighgate, and when (offered, "no roll — just do it") | none; 0 energy | Posted in the autumn under a warden's seal cut by the Weighmaster's clerk; she never saw who pressed it. "It's only my account." | under 45 s (my timer blocked the page; see the note under c) | A plain question to a friendly person, answered plainly and free: what U48 asked for |
+| 9 | Propose you both walk the road toward the gate yard tonight and ask the clerk (✦ Way-Sense, 3) | 59 vs 36, failure; lattice 83% | Lost on the forking causeway in the dusk; Bristle stops at a milestone whose Weighgate mark has been "dressed off. Fresh." An hour gone | 17.1 s | A failure that still hands over a clue. The catch-up card came with it (a) |
+| 10 | **Plan** (see c): ask Ysolt the fork, then find the clerk | 20 vs 54 ✓; 54 vs 13 ✗, adapted, 8 vs 13 ✓ | The gate yard; the clerk's rule ("the hand that presses it is not the Assize's to name to a stranger"), then: the paper went out "under the Warden-Registrar's hand, on a day the Registrar was not in the yard" | ~15 s after Adapt | The best beat of her story: a name for the office and none for the person. The room moved to "Weighmaster's gate yard" (in Bedrock), Day 2 deep night |
+| 11 | Turn to see what Bristle is watching under the arch (✦ Way-Sense · conserve, 2) | 75 vs 37, crit failure | Her bearing swings; Ysolt steadies her; Bristle growls at something under the arch she can't see | ≤ 18 s | Charged "Way-Sense, conserve 2" ✅. A crit failure that keeps the hook alive |
+
+Her story still stands at stage 2 of 3 (the card's stage left open by my "Not yet"). Eleven beats, no closing choice, so the 2.29.1 pace row stays ◐.
+
+**c. Not yet touched: Plan, assessed and run with a model** (first time; Session 9 only opened it).
+- **Opening:** "✦ Pulled from your conversation": goal and two steps written from the scene. But step 1 was the road walk she had *just failed*; the fill reads the conversation's intent, not its last outcome. I rewrote step 1 and gave it a fallback.
+- **Assess plan** (local, instant): each step "— *no read* · 3 ENERGY" / "· 4 ENERGY"; "Total plan cost: 7 energy of 97 available". Nothing says what "no read" means (her sense tier is 0; same root as U48).
+- **✦ GM, look at this** (a model, a few seconds): one suggestion, and it didn't hold up ("put the clerk step before the fork-finding step"). The ask is good; this answer wasn't.
+- **Run it:** step 1 succeeded, step 2 failed at **13%** (a number the plan never showed), and "The plan hits a wall": Adapt (1 point left) / "Accept the failure and press on with the rest" / Abandon. I adapted; 8 vs 13, success. One telling for the whole plan, step by step, honest about the failed first try ("Your first words are wrong for the room…"). 7 energy, +10 xp, "completed rough".
+- **U50 (P2, for CCode; needs Erik on the price): the same act costs differently in a plan.** "Ask Ysolt which way the yard-road ran" was offered as a choice with "no roll — just do it" (0 energy); in Plan it was rolled at 54 and charged 3. And "no read" is unexplained (the ⓘ on the heading doesn't cover it). Proposed: a plan step that matches an unrolled kind of act (a plain question to a friendly person) is unrolled and free; "no read" gets a title ("You can't judge these odds yet: your senses are untrained"). Where: Plan's assess (`gambit` in `app.js`). Impeccable: `clarify`.
+- **U51 (P3): the wall screen shows only the step that failed.** Step 1's success isn't on it, and "press on with the rest" is offered on the last step, where there is no rest. Show the steps so far, and say "Accept the failure and finish" on the last one. Impeccable: `clarify`.
+- **How I timed it:** my first timer was a waiting loop inside the page, which froze the page's script runner for 45 s (the telling came during it). Since then: a page observer and short waits.
 
 ## Session 21 notes, written as I go (hourly run, 02:49 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 

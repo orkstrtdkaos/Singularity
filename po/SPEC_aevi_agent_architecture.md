@@ -227,3 +227,49 @@ Because the librarians track what the player is immersed in, a world event that 
 **Tests:** a turn with no dirty sources rebuilds zero packets; a world event touching an immersed person dirties exactly that packet; leaving drops depth one step and keeps the cache; Journey never runs a mind unless an encounter fires.
 
 **Phase:** this belongs in **phase A** (the plan and the librarians) and **phase B** (the lean GM). Depth and deltas are what make the lean prompt stay lean.
+
+## 8 · Makers: agents for everything the game shows besides the telling (Erik, 07:51)
+
+> "We should consider agents for all the in game stuff too... one for portrait and scene image generation for example."
+
+The telling has one voice, the Narrator. Everything else the player sees or hears gets made by **Makers**, an L7 layer that works **off the turn path**: they never block a turn, they never decide what happened, and they take their orders from the change log (§7c). Each one already has most of its code; what's new is that each has one owner, one packet, and a delta rule for when it wakes.
+
+### 8a · The makers
+
+| Maker | Makes | Its packet | Wakes on (the delta) | Already built |
+|---|---|---|---|---|
+| 🖼️ **Portraitist** | portraits of characters, NPCs, companions, foes | the **Look card**: form, appearance, worn gear, marks, tradition palette, kept likeness, canon look | a **look delta**: a new scar or wound that stays, gear put on, a transformation, aging, a power awakening, a player's "draw again". Not a mood or a turn. | `characterPromptSeed`, `npcPromptSeed`, `likenessClause`, `lookFor`, `canonLookRecord`, `ensureImage`, `regenerateImage`, `acceptImage` |
+| 🏞️ **Scene painter** | places, moments, battles | Place packet + the moment's subjects | **depth and salience**: Passing → the region's establishing image (cached); Present → the place's image; Immersed **and** a salient beat (a crit, a battle's end, a discovery, a party's big round) → a moment picture. Never every turn. | `sceneImage`, `critPicturePrompt`, `battleprompt.js` (the two-figure rule), `imageprompt.js` |
+| ⚒️ **Artificer** | item images and provenance lines | the item, its maker, its history | an item minted, named, or changed by use | `itemImage`, `itemProvenancePhrase` |
+| 🗺️ **Cartographer** | map state, labels, icons, roads walked | Place + the character's known set | a place learned, a road walked, a hold taken, a waygate opened | `worldmap.js`, `localmap.js`, `mapicons`, `maplabel`, `mapholds`, `mapstate` |
+| 📰 **Herald** | news, notices, the feed | World Motion | world events whose salience is "lie" (§7c) become news a player can find | `newsvoice`, `partyvoice`, `chronicle` |
+| 🗂️ **Curator** | the gallery: keeps, caps, categories, files | the gallery | an image minted or kept, the cap reached | `ensureGallery`, `addGalleryImage`, `capGallery`, `galleryCategory`, `toggleKeep` |
+| 🔊 **Voice** | read-aloud | the telling, the speaker's voice choice | a telling finished, if read-aloud is on | `narration_voice.js` (`voiceScore`, `rankVoices`) |
+
+Codex and chronicle stay with the Scribes (L3), since they record rather than show.
+
+### 8b · What doesn't move into an agent
+
+The image pipeline's laws stay **code**, outside every maker:
+- **The floors** (`sanitizeImagePrompt`, `isMinorSubject`, `ageGateGap`, the rating ceiling) run on every prompt. No maker can loosen them.
+- **Selection is the game's, composition is the model's** (CCODE-190). The deterministic builders choose what's in the picture; the Haiku composer only writes the line.
+- **Persist once** (Aevi's stability rule): same subject and same moment, same picture forever. The cache is the delta store; a maker redraws only on a look delta or a player's ask.
+- **Never blocks play.** Every failure path returns the picture the player already had, or none.
+- **The player keeps what they kept.** A look delta *offers* a redraw; it never replaces a kept portrait unasked (`acceptImage`, `toggleKeep`).
+
+### 8c · In a party
+
+- The Scene painter makes **one** moment picture for the shared screen, from the weave's salient beat, not one per player.
+- Each player's Portraitist stays theirs: your character's look is yours, and another player's portrait of you is never drawn over your kept one.
+- The Cartographer keeps each member's known set separate, and marks what the party learned together.
+
+### 8d · Phase
+
+Makers come **after phase B** (the lean GM). Most of the code exists, so the work is giving each one its wake rule from the `changes` log and moving its call off whatever turn path it currently sits on. Start with the **Portraitist's look delta**. It's the one players feel: a portrait that keeps up with the scar you earned is the game noticing you.
+
+**Tests:**
+- a turn with no look delta mints no portrait;
+- a lasting wound offers a redraw and leaves the kept portrait in place;
+- a Passing journey mints at most one establishing image per region;
+- a party round mints one shared picture;
+- every maker prompt still passes the floors.

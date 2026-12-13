@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-13T06:54:20.971Z",
+  "at": "2026-12-13T06:56:37.777Z",
   "build": "2.32.6",
   "field": {
     "where": "bedrock",
@@ -18,10 +18,10 @@
     "name": "Test — describe 2026-12-13",
     "playerKey": "player-8q2q06",
     "level": 1,
-    "rev": 5,
+    "rev": 6,
     "day": 1,
-    "turns": 0,
-    "countingSince": null,
+    "turns": 1,
+    "countingSince": "2026-12-13T06:54:37.725Z",
     "countsCoverWholeLife": false
   },
   "contract": {
@@ -31,14 +31,22 @@
     "handoverRefusedN": 0
   },
   "ops": {
-    "emitted": {},
+    "emitted": {
+      "sceneSummary": 1,
+      "choices": 1,
+      "npcUpdates": 1,
+      "placeUpdates": 1,
+      "scene": 1,
+      "codexUpdates": 1,
+      "timeOps": 1,
+      "sceneEnded": 1
+    },
     "outcomes": {},
     "never": [
       "adoptSchool",
       "arcOps",
       "bandOps",
       "characterDeltas",
-      "codexUpdates",
       "deathOps",
       "debtOps",
       "deeds",
@@ -65,28 +73,22 @@
       "moveTo",
       "newAbility",
       "newEncounter",
-      "npcUpdates",
       "offer",
       "offerAcquisition",
       "offerIntent",
       "offerPromotion",
       "partyOps",
       "passageOps",
-      "placeUpdates",
       "projectOps",
       "questUpdates",
-      "scene",
-      "sceneEnded",
-      "sceneSummary",
       "stageOps",
       "standingOps",
       "stateOps",
       "strikeOps",
-      "timeOps",
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 51,
+    "neverCount": 44,
     "knownCount": 51,
     "unknown": {},
     "inProse": {},
@@ -94,21 +96,21 @@
   },
   "coverage": {
     "npcRegistry": {
-      "n": 0,
+      "n": 1,
       "fields": {
-        "age": 0,
-        "sex": 0,
-        "gender": 0,
-        "pronouns": 0,
-        "role": 0,
-        "description": 0,
+        "age": 1,
+        "sex": 1,
+        "gender": 1,
+        "pronouns": 1,
+        "role": 1,
+        "description": 1,
         "bondType": 0,
-        "relationship": 0,
-        "status": 0,
+        "relationship": 1,
+        "status": 1,
         "knownFacts": 0,
         "skillsObserved": 0,
         "deeds": 0,
-        "domains": 0,
+        "domains": 1,
         "inventory": 0
       }
     },
@@ -122,7 +124,112 @@
       }
     }
   },
-  "fireTests": null,
+  "fireTests": {
+    "at": "2026-12-13T06:54:45.809Z",
+    "build": "2.32.6",
+    "results": [
+      {
+        "op": "jobOps",
+        "verdict": "applied",
+        "moved": [
+          "jobs"
+        ],
+        "why": null
+      },
+      {
+        "op": "debtOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "projectOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deathOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "markTeacher",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deriveItem",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockSubstrate",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockPrecursor",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "arcOps",
+        "verdict": "not-applicable",
+        "moved": [],
+        "why": "needs at least one latent arc on the world state"
+      },
+      {
+        "op": "offerPromotion",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerAcquisition",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerIntent",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "holdingOps",
+        "verdict": "applied",
+        "moved": [
+          "holdings"
+        ],
+        "why": null
+      },
+      {
+        "op": "bandOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "adoptSchool",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "newAbility",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      }
+    ]
+  },
   "promptRows": {
     "character": {
       "reached": 1,

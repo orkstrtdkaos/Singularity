@@ -24133,7 +24133,7 @@ function renderCharacterScreen() {
         return `<div class="cs-lately">
           <div class="craft-tier-label">Lately</div>
           ${recent.map(t => `<p class="map-details-desc" style="margin:4px 0">${esc(smartClamp(playerText(t), 320))}</p>`).join("")}
-          <button class="opt" id="cs-goto-chronicle" style="margin-top:4px">📜 The whole chronicle${ch.length ? ` — ${ch.length} entries` : ""}</button>
+          <button class="opt" id="cs-goto-chronicle" style="margin-top:4px">📜 The whole chronicle${ch.length ? ` — ${ch.length} entr${ch.length === 1 ? "y" : "ies"}` : ""}</button>
         </div>`;
       })()}</div>` : ""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Attributes ${infoDot("growth.attributes")} <span class="hint" style="text-transform:none">(full value up to ${soft}, +5 a point after that, up to ${cap})</span></h3>

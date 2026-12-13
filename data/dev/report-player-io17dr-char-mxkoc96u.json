@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-13T04:45:04.701Z",
+  "at": "2026-12-13T04:49:02.966Z",
   "build": "2.32.3",
   "field": null,
   "character": {
@@ -9,9 +9,9 @@
     "name": "Halvard Ness",
     "playerKey": "player-io17dr",
     "level": 4,
-    "rev": 128,
+    "rev": 131,
     "day": 2,
-    "turns": 39,
+    "turns": 40,
     "countingSince": "2026-12-12T17:14:25.722Z",
     "countsCoverWholeLife": false
   },
@@ -30,18 +30,18 @@
   },
   "ops": {
     "emitted": {
-      "sceneSummary": 39,
-      "choices": 38,
-      "characterDeltas": 29,
-      "scene": 39,
-      "npcUpdates": 37,
+      "sceneSummary": 40,
+      "choices": 39,
+      "characterDeltas": 30,
+      "scene": 40,
+      "npcUpdates": 38,
       "timeOps": 32,
       "sceneEnded": 36,
       "deeds": 6,
       "ledgerEvents": 3,
       "standingOps": 2,
       "intentsHeard": 1,
-      "factUpdates": 18,
+      "factUpdates": 19,
       "placeUpdates": 14,
       "codexUpdates": 24,
       "questUpdates": 27,
@@ -49,8 +49,8 @@
       "offer": 1,
       "scene_ended": 1,
       "_engineClosedScene": 1,
-      "onlyYou": 1,
-      "_round": 1
+      "onlyYou": 2,
+      "_round": 2
     },
     "outcomes": {
       "offer": {
@@ -107,28 +107,28 @@
     "knownCount": 51,
     "unknown": {
       "scene_ended": 1,
-      "onlyYou": 1
+      "onlyYou": 2
     },
     "inProse": {},
     "emptyClaims": 0
   },
   "coverage": {
     "npcRegistry": {
-      "n": 8,
+      "n": 9,
       "fields": {
         "age": 7,
         "sex": 7,
         "gender": 7,
         "pronouns": 7,
-        "role": 8,
+        "role": 9,
         "description": 7,
         "bondType": 0,
-        "relationship": 8,
-        "status": 8,
+        "relationship": 9,
+        "status": 9,
         "knownFacts": 7,
         "skillsObserved": 2,
         "deeds": 0,
-        "domains": 8,
+        "domains": 9,
         "inventory": 0
       }
     },

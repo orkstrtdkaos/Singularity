@@ -5231,7 +5231,7 @@ function migrate(c) {
     if (ng.length) c._reconcileNotes = [...(c._reconcileNotes || []), `By right of your people, basics you always had are yours: ${ng.join(", ")}.`];
     // ⛔ AND CAPACITY GIVEN BACK SILENTLY IS INDISTINGUISHABLE FROM A BUG (Erik 2026-09-07: "it said he was at
     // capacity and couldn't add more"). If the repair freed a slot, the player is told which craft was miscounted.
-    // Aevi's F163: by its NAME. The ids went out raw ("pattern_sense was counted against your capacity…").
+    // Aevi's F165: by its NAME. The ids went out raw ("pattern_sense was counted against your capacity…").
     if (ng.restamped?.length) c._reconcileNotes = [...(c._reconcileNotes || []), `${ng.restamped.map(id => CONTENT.abilities?.[id]?.name || id).join(", ")} ${ng.restamped.length === 1 ? "was" : "were"} counted against your capacity by mistake \u2014 ${ng.restamped.length === 1 ? "it is" : "they are"} yours by right, and cost you nothing. You have room to learn again.`]; }
   // SNG-131: seed the substrate-keepers' innate ACCESS (precursor for seraphic/abyssal, living-current for
   // rootkin) + the center's braid discount — idempotent on load, so existing keeper saves get it too.
@@ -5406,7 +5406,7 @@ function domainCircleSVG(idx, { primary = null, secondary = null, tertiary = nul
   const roleOf = t => t === primary ? "primary" : t === secondary ? "secondary" : t === tertiary ? "tertiary" : closed.has(t) ? "closed" : selectable(t) ? "pickable" : "dim";
   const antiP = primary ? antipodeOf(primary, idx) : null;
   const at = t => nodes.find(z => z.t === t);
-  // Aevi's F160: the circle had no name. A circle nobody can pick from is one picture, named by what it shows;
+  // Aevi's F162: the circle had no name. A circle nobody can pick from is one picture, named by what it shows;
   // one with pickable nodes is a group of buttons, named so a screen reader knows where it is.
   const picks = [["primary", primary], ["secondary", secondary], ["tertiary", tertiary]].filter(([, t]) => t).map(([k, t]) => `${k} ${traditionLabel(t)}`);
   const anyPick = nodes.some(nd => selectable(nd.t));
@@ -11451,7 +11451,7 @@ function renderCreate() {
   }
 
   /** Prologue step 4: the companion arrives IN the scene — choose + name who stays.
-   *  Aevi's F161: the picked card was shown by colour only (as the Library's rows were, F149); it says so now (aria-pressed). */
+   *  Aevi's F163: the picked card was shown by colour only (as the Library's rows were, F149); it says so now (aria-pressed). */
   function renderPrologueCompanion() {
     const o = opening();
     const beat = o.companionBeat || {};

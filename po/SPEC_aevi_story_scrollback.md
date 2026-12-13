@@ -40,3 +40,18 @@ On a new turn the page keeps its place; it does not jump to the top. Ending the 
   *Verify (live, two tabs):* a partner's beat appears in time order within one poll; a reload shows the same column; the "new above" marker scrolls to the first unread beat.
 
 **Rollback:** S1 is additive. S2 and S3 sit behind `CONTENT.rules.play.scrollback` (default on once S2 passes its UI check).
+
+
+## Addendum 1 — Erik, 2026-12-13 09:00: the story is the reading screen, not a block above it
+
+> "The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy."
+
+What's live: "↑ The story so far" unfolds the earlier beats **above** the current scene, so the place header, this beat and the choices slide down the page, and a reader opening it loses the game.
+
+**Proposed shape** (for Erik to check before CCode builds; "likely" means it's his to confirm):
+- **One reading column.** The current beat and its choices stay where they are, at the top of the reading screen, always in the same place.
+- **The story runs below it, newest first, oldest at the bottom.** Each earlier beat is a compact entry: the act line and the first sentence, with the full telling a tap away. Party and Meanwhile entries (Addendum 7) sit in the same column, marked by who.
+- **Nothing pushes the game.** Scrolling down reads back; the choices never move. A "back to now" marker appears once you've scrolled past the current beat.
+- **Tidy:** days and scenes as quiet dividers; no more than one line per beat folded; a long session collapses older days into a "Day 4 — 9 beats" row.
+
+**Tests:** opening the story never moves the choices' position; the oldest beat is last; a fresh beat lands at the top and the previous one joins the column below; at 390 px the choices are still the first thing after the scene header.

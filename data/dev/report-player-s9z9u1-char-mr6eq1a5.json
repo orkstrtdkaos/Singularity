@@ -1,15 +1,24 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-13T15:00:18.549Z",
-  "build": "2.32.6",
-  "field": null,
+  "at": "2026-12-13T23:31:40.847Z",
+  "build": "2.33.11",
+  "field": {
+    "where": "harmonic_heights_terrace",
+    "lat": -72,
+    "lon": 107,
+    "density": 0.46,
+    "ordered": 0.5,
+    "wild": 0,
+    "anchor": null,
+    "inside": []
+  },
   "character": {
     "id": "char-mr6eq1a5",
     "name": "Usnea Beard",
     "playerKey": "player-s9z9u1",
     "level": 6,
-    "rev": 136,
+    "rev": 142,
     "day": 13,
     "turns": 7,
     "countingSince": "2026-12-13T01:30:01.310Z",
@@ -21,6 +30,11 @@
     "handoverRefused": [],
     "handoverRefusedN": 0
   },
+  "names": null,
+  "minds": null,
+  "keeper": null,
+  "choices": null,
+  "sheets": [],
   "ops": {
     "emitted": {
       "sceneSummary": 7,
@@ -62,6 +76,7 @@
       "exchangeOps",
       "gambitOps",
       "generateRequest",
+      "goesTo",
       "holdTrades",
       "holdingOps",
       "imageMedium",
@@ -72,6 +87,7 @@
       "mapOps",
       "markDefiningMoment",
       "markTeacher",
+      "mindOps",
       "moveTo",
       "newAbility",
       "newEncounter",
@@ -89,8 +105,8 @@
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 39,
-    "knownCount": 51,
+    "neverCount": 41,
+    "knownCount": 53,
     "unknown": {
       "timeAdvanceHours": 1,
       "onlyYou": 2

@@ -106,7 +106,7 @@
   "maxHealth": 65,
   "health": 65,
   "maxEnergy": 164,
-  "energy": 128,
+  "energy": 125,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -2514,7 +2514,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.33.8",
+    "updatesToldTo": "2.33.9",
     "pressureQueue": [],
     "newsLog": [
       {
@@ -2981,6 +2981,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.8 — 5 fixed, 1 changed.",
         "loggedAt": "2026-12-13T20:35:08.454Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.9",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.9 — 1 new, 3 fixed, 1 changed.",
+        "loggedAt": "2026-12-13T21:15:58.119Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -3013,7 +3021,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4004,
+    "lastGenCount": 4005,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -3045,7 +3053,7 @@
         "threnodist.deep"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T20:35:03.023Z",
+    "lastSharedReadAt": "2026-12-13T21:15:51.836Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -7668,7 +7676,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -7904,7 +7912,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -8018,7 +8026,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -8067,9 +8075,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 6,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -8082,7 +8090,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
@@ -8120,7 +8128,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -8128,7 +8136,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -8170,7 +8178,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -8178,7 +8186,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -8550,8 +8558,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797194686768,
-  "rev": 370,
+  "updatedAt": 1797196558119,
+  "rev": 372,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8568,7 +8576,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 60
+    "the_echo_vale": 61
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -9737,7 +9745,7 @@
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "the_plain_seeing": 21,
+      "the_plain_seeing": 22,
       "verity": 25,
       "established_fact": 1,
       "weight_of_truth": 5,
@@ -10395,496 +10403,500 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "location": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "region": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "mapHere": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "groundDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "sovereignMark": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "seats": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "lore": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "traditionMotiveDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "sheetsDetail": {
-      "reached": 56,
-      "produced": 52
+      "reached": 57,
+      "produced": 53
     },
     "rules": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "recentTurns": {
-      "reached": 56,
-      "produced": 52
+      "reached": 57,
+      "produced": 53
     },
     "timeLabel": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "npcRegistryDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "mintedUnmetDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "standingDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "recalledDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "caravansDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "presenceDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "sceneState": {
-      "reached": 56,
-      "produced": 52
+      "reached": 57,
+      "produced": 53
     },
     "holdingsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "archDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "debtsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "questsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "structuredQuestsDetail": {
-      "reached": 56,
-      "produced": 32
+      "reached": 57,
+      "produced": 33
     },
     "traditionArcDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "companionsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "placeMemoryDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "agesMissingDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "newsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "worldArcsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "legendsPursuableDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "reachableDeadDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "resolution": {
-      "reached": 56,
-      "produced": 54
+      "reached": 57,
+      "produced": 55
     },
     "playerInput": {
-      "reached": 56,
+      "reached": 57,
       "produced": 2
     },
     "exactWords": {
-      "reached": 56,
+      "reached": 57,
       "produced": 12
     },
     "travelDirective": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 4
     },
     "encounterOfferDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 56,
-      "produced": 23
+      "reached": 57,
+      "produced": 24
     },
     "pairDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "heldDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 56,
-      "produced": 6
+      "reached": 57,
+      "produced": 7
     },
     "placeSlipDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "claimsDetail": {
-      "reached": 56,
-      "produced": 55
+      "reached": 57,
+      "produced": 56
     },
     "evolvedItemsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "perilNote": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "bookkeepingRestate": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "heldMeetDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "repairPanelDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "teacherDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "availableEncounters": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "partyDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "registerDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "legendDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "assignmentsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "schoolsDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "sharedCanonDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "wishesDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "journeyDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "benchDetail": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "housesHereDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 56,
-      "produced": 56
+      "reached": 57,
+      "produced": 57
     },
     "jobsDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 56,
+      "reached": 57,
       "produced": 26
     },
     "passageDetail": {
-      "reached": 55,
+      "reached": 56,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 19,
-      "produced": 8
+      "reached": 20,
+      "produced": 9
     },
     "namesTakenDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "lastSceneDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "askAlongDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
+    },
+    "choiceWaysDetail": {
+      "reached": 1,
+      "produced": 1
     }
   },
   "_fireTests": {
@@ -11180,11 +11192,11 @@
   "_exchangeReceipts": [],
   "_mindTrial": {
     "since": "2026-12-13T17:04:08.865Z",
-    "asked": 8,
+    "asked": 10,
     "failed": 0,
-    "ms": 47434,
-    "read": 16919,
-    "wrote": 1602,
+    "ms": 56975,
+    "read": 21730,
+    "wrote": 1936,
     "last": [
       {
         "at": "2026-12-13T17:04:08.865Z",
@@ -11296,6 +11308,30 @@
           "refuses": "to let loyalty to Dray run ahead of what is true",
           "hides": "that I am more uncertain of people than I let on — I read rope better than I read men"
         }
+      },
+      {
+        "at": "2026-12-13T21:16:41.098Z",
+        "who": "Corv Ivar Quarrie",
+        "ms": 4461,
+        "wants": "to hear what Dray says when he sees it laid out plain",
+        "feels": "still, the way I go still when a load is balanced and I don't know yet if it'll hold",
+        "fears": "that Dray will find a way around what his eyes are showing him",
+        "refuses": "",
+        "does": "hold my palm level and don't move it; let Vell do the showing; watch Dray's face",
+        "says": "",
+        "hides": "that my chest is tight"
+      },
+      {
+        "at": "2026-12-13T21:16:41.098Z",
+        "who": "Dray Pell",
+        "ms": 5080,
+        "wants": "to see clearly whether the cut tuck matches Corv's hand or the Tuck brothers'",
+        "feels": "cold, like a man watching a thing he already half-knew become true",
+        "fears": "that Corv did it and I stayed quiet and that silence is on me now",
+        "refuses": "to look away or make it smaller than it is",
+        "does": "steps in close, looks from one hitch to the other without touching either, jaw tight",
+        "says": "\"Right-over-left is the Tuck way. What's on that sledge isn't.\"",
+        "hides": "that I doubted Corv at grey-dark and said nothing to anyone"
       }
     ],
     "pairs": [
@@ -11581,44 +11617,15 @@
   ],
   "_keeperTrial": {
     "since": "2026-12-13T19:48:24.440Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
-    "ms": 6934,
-    "read": 19793,
-    "wrote": 278,
-    "gave": 39,
-    "untold": 6,
+    "ms": 8084,
+    "read": 23036,
+    "wrote": 324,
+    "gave": 47,
+    "untold": 7,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-13T19:48:24.440Z",
-        "ms": 1073,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Dray Pell said: \"His crew neither cuts rope nor carries felt on a haul.\" That was seen through: The third sledge's own…"
-          },
-          {
-            "text": "The sawn rope-end lies a hand's width from the narrow-toed print at the bend's mouth, and the third sledge's new hemp…"
-          },
-          {
-            "text": "Dray Pell: Halted the line at Vell's word and said flatly that his crew does not cut rope and nobody carries felt on a…",
-            "untold": true
-          },
-          {
-            "text": "A thin man in a grey coat, hood down, stood at the outer edge of the lower switchback's bend at grey-dark, watching…"
-          },
-          {
-            "text": "The rope-end at the lower switchback was sawn through by one drawn pass of a blade, with a few threads dragged out of…"
-          },
-          {
-            "text": "Vell and Hessa Dunmarrow struck a bargain: fair coin for an afternoon's watch on the hall's front steps and the…"
-          },
-          {
-            "text": "Vell told Hessa Dunmarrow aloud at her crate that her afternoon's coin is owed and will be brought in the morning…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T19:50:20.401Z",
         "ms": 923,
@@ -11758,6 +11765,38 @@
           },
           {
             "text": "Corv Dray: Heard Dray name him as alone at the bend and has not yet answered."
+          }
+        ]
+      },
+      {
+        "at": "2026-12-13T21:16:37.101Z",
+        "ms": 1150,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Corv Dray ties his haul-hitch right-over-left, tight, with the tail dressed short and flat; the retied tuck on the…"
+          },
+          {
+            "text": "The third sledge's lashing was retied in a right-over-left tuck, not Hobb Tuck's habitual left-over-right, and cut…"
+          },
+          {
+            "text": "Corv Ivar Quarrie: Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for…"
+          },
+          {
+            "text": "The sawn rope-end by the print and the fresh cut on the third sledge's lashing were made by the same blade in one…"
+          },
+          {
+            "text": "Dray Pell named who handled the third sledge's lashing before the haul: himself, Corv, and the two Tuck brothers who…"
+          },
+          {
+            "text": "Corv Ivar Quarrie: Heard Dray name him as alone at the bend and has not yet answered.",
+            "untold": true
+          },
+          {
+            "text": "Dray Pell: Went quiet looking at the retied tuck; his jaw stopped working."
+          },
+          {
+            "text": "Dray Pell: Watched Corv tie and said nothing."
           }
         ]
       }

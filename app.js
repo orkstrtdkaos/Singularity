@@ -17877,11 +17877,12 @@ function wireRegionGroundMap(selectedId) {
       ? `${houses.length} ${houses.length === 1 ? "power keeps a house" : "powers keep houses"} here: `
         + esc(houses.slice(0, 3).map((p) => p.name).join(", ")) + (houses.length > 3 ? ` +${houses.length - 3}` : "")
       : "";
-    chip.innerHTML = `<div class="rmc-what"><strong>${esc(l.name || hit.id)}</strong> <span class="hint">${kind}</span></div>`
+    const heard = isPlaceKnown(character, hit.id, CONTENT.locations);   // F110: a cluster's chip keeps an unheard-of name, like the place card
+    chip.innerHTML = `<div class="rmc-what"><strong>${esc(heard ? (l.name || hit.id) : "Somewhere you have not heard of")}</strong> <span class="hint">${kind}</span></div>`
       + (far ? `<div class="hint rmc-far">${far}</div>` : "")
       + (whose ? `<div class="hint rmc-whose">${whose}</div>` : "")
       + (houseLine ? `<div class="hint rmc-houses">${houseLine}</div>` : "")
-      + `<div class="rmc-acts"><button class="opt" data-rmc-inside="${esc(hit.id)}">Look inside</button>`
+      + `<div class="rmc-acts">${heard ? `<button class="opt" data-rmc-inside="${esc(hit.id)}">Look inside</button>` : ""}`
       + `<button class="opt" data-rmc-travel="${esc(hit.id)}">Travel</button></div>`;
     // ⚠️ PLACED IN CSS PIXELS over the canvas, and kept inside it — a chip half off the right edge is a button
     // nobody can press.
@@ -19285,7 +19286,7 @@ function localSourcesPanel(locationId) {
 
   const authored = `<div class="fsrc-group">
     <div class="fsrc-head">⌂ This building's own</div>
-    <p class="hint" style="margin:0">Nothing authored. A place can carry its own wells and sinks inside its walls (a ward, a shrine, a suppressor) and none of the 143 places does yet — the reader is built and waiting on content.</p>
+    <p class="hint" style="margin:0">Nothing within its walls moves the ground here.</p>
   </div>`;
 
   return `<aside class="field-sources">${ambient}${yours}${authored}</aside>`;
@@ -19926,8 +19927,9 @@ function placeCardHTML(selectedId) {
             const mi = milesFor(days, WORLD_SCALE);   // SNG-537 B6a: the first distance the player has ever been shown in a unit
             return days == null ? "" : `<div class="hint" style="margin-top:4px">${days < 1 ? "less than a day" : `about ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}`}${mi ? ` (about ${mi} miles)` : ""} as the crow flies — ${days > 40 ? "a waygate is the difference between a journey and a life" : "walkable, if you have the season for it"}.</div>`;   /* Aevi F105: walkingDays is the straight line, and "Plan the journey" above carries the road */
           })()}`
-        + `<button class="opt" id="map-lookinside" data-inside="${esc(l.id)}" style="margin:8px 0 0 6px" title="What's within this place">⌂ Look inside</button>`
-        : `<div class="hint" style="margin-top:6px">No road and no route reach ${esc(l.name || l.id)} from ${esc(CONTENT.locations[here]?.name || "here")}${(() => {
+        // F110 (Aevi, playtest S12): the card above keeps an unheard-of place's name, so its door in must too — the location tier names it
+        + (known ? `<button class="opt" id="map-lookinside" data-inside="${esc(l.id)}" style="margin:8px 0 0 6px" title="What's within this place">⌂ Look inside</button>` : "")
+        : `<div class="hint" style="margin-top:6px">No road and no route reach ${known ? esc(l.name || l.id) : "it"} from ${esc(CONTENT.locations[here]?.name || "here")}${(() => {
             // SNG-330 hardening 1 — ⚠️ SAY WHY, AND SAY WHICH. "travel via a connected place" told the player
             // nothing they did not already know; the data to name one is sitting in `connections`. A refusal
             // that does not point anywhere is a dead end wearing an explanation.

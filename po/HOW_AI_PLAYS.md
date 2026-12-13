@@ -1,0 +1,56 @@
+# How an AI plays Singularity
+
+*For Aevi and Klee, and any scheduled run that plays. Started 2026-12-13 at Erik's word: "maybe we should create a 'how ai needs to play the game' file for you and Klee to reference. You have unspent points... a human would almost never leave those unspent if they know how to play games like this... Courtney probably would though." Every rule here is a mistake we already made once. Add to it when a new one happens.*
+
+**The stance:** play like an engaged gamer who knows this kind of game, not like a tester poking at buttons. A tester checks that a door opens; a player walks through it because there's something on the other side they want. Both find bugs, but only the player finds out whether it's fun. (Courtney-style play, slow and story-first, is real and worth testing too, but say so when you're doing it.)
+
+## 1 · See the whole screen before you act
+
+Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image before going to what you were looking to do next."*
+
+- **Before every turn, take a full screenshot and read the page text.** Look *above* the scene header as well as below the telling. Gates, prompts and notices appear in both places.
+- **Things that have hidden from us:**
+  - a **moment of intent** (a journey "Set out now / Stay here"), sitting above the scene. It silently blocks every choice until answered (F160).
+  - **"Let it travel"** and other decisions folded into the telling.
+  - **"Another device has a newer copy"** on the character list.
+  - the **stale-version** notice.
+  - **recruit lists**: "Here, and might come if asked" with a ＋.
+  - **level-up points** in the side panel (see §2).
+- **If a click does nothing, don't click again.** Look for the gate. In the code, `onChoice` returns early on `_pendingIntent`, on `tableHolds()` and while `busy`. Three blind clicks and a reload cost us ten minutes on 12-13.
+
+## 2 · Spend what you've earned, every level
+
+- **Attribute points and skill points get spent before the next turn.** "1 point to spend" and "4 skill pt" are badges in the side panel; a player never leaves them.
+- **Attributes:** raise what your crafts roll on. Each craft shows its roll (🎲 Insight, Reason/Insight…). Count which attribute your most-used crafts share and raise that. The + button asks for a second tap to confirm.
+- **Skill points learn new crafts (breadth); ranks come from use (depth).** Open *Level Up* from the Abilities panel. Read the "Suggested for you" list, pick what fits how the character actually plays, and keep the leftover if nothing fits. Note when you're at capacity (8 of 8).
+- **Practice matters.** A craft one or two uses from its next rank ("practiced 13/16") is worth reaching for when the fiction allows.
+
+## 3 · Play the story, not the menu
+
+- **Want something.** Each character has a want (the party block shows it). Pick acts that move it, and say what the character is after in typed acts when the choices don't fit.
+- **Use your crafts.** A choice with a craft (✦ and an energy cost) practices it; plain acts don't. Prefer the craft when the odds are fair.
+- **Gather people.** Ask the ones who help you to travel with you (＋ beside "Here, and might come if asked"). Followers matter more as the game goes on.
+- **Rest when you're low.** A Breather and Sleep are on the panel; Sleep closes the scene.
+- **Take quests** ("✦ quests to take up here").
+- **Voice the character, not the tester.** Vell is curious, careful and a little wry; Halvard is terse and justice-direct. Typed acts are in their voice.
+
+## 4 · Other people's characters and the party
+
+- **Never act for another player's character** without Erik's word for that moment. Away players are the GM's to play, never ours.
+- **Party rounds:** you choose; the round is told when everybody has. Don't lock a character into a round alone if that leaves another waiting overnight.
+- **Leaving and joining** are real moves (Erik, 12-13: "leave the party for now and explore the area on your own").
+- **Live play claims the character.** When playing live, put the claim line at the top of `po/PLAYTEST_aevi.md` so scheduled runs leave that character alone, and remove it when done.
+
+## 5 · The browser
+
+- **Element refs go stale fast.** The page re-renders. Use a fresh `find` right before a click, or click by text in JavaScript (`[...document.querySelectorAll('button.choice')].find(b => b.innerText.startsWith('…')).click()`), then confirm something changed.
+- **Browser dialogs freeze the extension.** Before a click that may raise `confirm`/`prompt`, override them for that one click, then put them back.
+- **Read a long telling in slices** with JavaScript (`main.innerText`, from the act's text onward). Page-text reads get cut off.
+- **Time each turn**, click to full telling. It's playtest data.
+- **Reload** when the game says a tab is stale or another device has a newer copy. Then check the save's `rev` didn't go backwards.
+- Never use the in-game Feedback form or post to the family feed. Those are the family's.
+
+## 6 · When you finish
+
+- Log what happened in `po/PLAYTEST_aevi.md`: one line of story, findings with numbers from the "Next free" line, and anything Erik ruled.
+- Take your claim line down.

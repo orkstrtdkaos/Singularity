@@ -7,8 +7,8 @@
   "nativeTradition": "verist",
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
-  "level": 9,
-  "xp": 898,
+  "level": 10,
+  "xp": 903,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -92,7 +92,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3535269999666116,
+    "falsehood_truth": 0.35085064996828097,
     "emotional_logical": -0.028408030826165137,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.16252437063646483,
@@ -102,11 +102,11 @@
     "violence_peace": -0.013711406249999995,
     "death_life": -0.005000000000000001
   },
-  "attunement": 9,
-  "maxHealth": 65,
-  "health": 65,
-  "maxEnergy": 164,
-  "energy": 114,
+  "attunement": 10,
+  "maxHealth": 70,
+  "health": 70,
+  "maxEnergy": 169,
+  "energy": 169,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -284,45 +284,32 @@
         "degree": "success",
         "at": "2026-12-13T21:26:50.271Z",
         "day": 6
+      },
+      {
+        "player": "Name the price of staying silent down there aloud, so the singer hears exactly what hiding costs them tonight",
+        "summary": "At the lower switchback bend, Vell named aloud the price of the singer's silence, and the figure at the next turn broke off its note and began walking up the grade to answer.",
+        "narration": "You raise your voice just enough to carry down the grade and name the price, plainly, to the shape at the next turn. Standing still in the dark costs a man his footing here, you say: the haul is halted behind you, every hand on it knows a thin man in a grey coat stood at the bend at grey-dark, and the longer the singer stays hidden and humming, the more that hiding looks like the cut. A voice that answers to someone can walk up the grade and say so tonight. A voice that stays in the dark gets named for the rope. Honest Price holds each word at its true weight, with nothing softened to coax an answer and nothing padded to frighten one.\n\nThe thin flat note stops mid-breath. For a moment nothing climbs the grade but the cold and the faint tick of grown-stone settling. Behind you Dray shifts his grip on the rail, and Hessa takes a half step closer, hands still in her sleeves. Quill lowers her voice to a bare whisper: \"Oh, that landed. Listen, the sandal-scrape has started again, slower.\"\n\nThe narrow shape at the next bend uncurls from its stillness and comes up the grade. It does not hurry and it does not hide. You hear the scrape of each step now, and the first words that reach you are low and cracked from singing: \"Name it, then. What does it cost me to come up?\"\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+        "degree": "success",
+        "at": "2026-12-13T21:27:12.476Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You step to the lip of the bend, past the print and the sawn rope-end, and let Plain Seeing settle on the grade below. It costs little and shows little: the dark falls away in its switchbacks, grown-stone grey on grey, and the thin flat note comes up through it, nearer than a minute ago. The sandal-scrape has stopped. Whoever is singing has stopped walking and is standing somewhere on the next turn down, close enough that the note carries without a wobble now.\n\nThen you find the one thing that does not belong. At the next bend there is a patch of the verge where the shadow lies wrong, too narrow and too upright, the way a man would stand if he held very still with his hood down. It is a shape and not a face, and you give it no more than that. The note comes from it. It stops, starts again, thin and tired, and the shape does not move toward you. Behind you the line is quiet, Dray's breath, Hessa's sleeves, the creak of the halted sledge. Quill's voice comes low at your shoulder. \"There. Don't point.\"",
-      "sceneSummary": "At the mouth of the lower switchback bend, Vell looked down the grade with Plain Seeing and found the singer standing still at the next turn below, a narrow upright shape in the dark, close and not approaching.",
+      "narration": "You raise your voice just enough to carry down the grade and name the price, plainly, to the shape at the next turn. Standing still in the dark costs a man his footing here, you say: the haul is halted behind you, every hand on it knows a thin man in a grey coat stood at the bend at grey-dark, and the longer the singer stays hidden and humming, the more that hiding looks like the cut. A voice that answers to someone can walk up the grade and say so tonight. A voice that stays in the dark gets named for the rope. Honest Price holds each word at its true weight, with nothing softened to coax an answer and nothing padded to frighten one.\n\nThe thin flat note stops mid-breath. For a moment nothing climbs the grade but the cold and the faint tick of grown-stone settling. Behind you Dray shifts his grip on the rail, and Hessa takes a half step closer, hands still in her sleeves. Quill lowers her voice to a bare whisper: \"Oh, that landed. Listen, the sandal-scrape has started again, slower.\"\n\nThe narrow shape at the next bend uncurls from its stillness and comes up the grade. It does not hurry and it does not hide. You hear the scrape of each step now, and the first words that reach you are low and cracked from singing: \"Name it, then. What does it cost me to come up?\"\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+      "sceneSummary": "At the lower switchback bend, Vell named aloud the price of the singer's silence, and the figure at the next turn broke off its note and began walking up the grade to answer.",
       "choices": [
         {
-          "label": "Call down to the shape in a level voice, say your name and that you read the rope, and ask who it is",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2,
-            "violence_peace": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Name the price of staying silent down there aloud, so the singer hears exactly what hiding costs them tonight",
+          "label": "Tell the singer the price of coming up is simple: give a name and where they stood at grey-dark",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
             "falsehood_truth": 0.3
           },
-          "difficulty": "hard",
-          "opposedDifficulty": 45,
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
             "negotiate",
-            "threaten"
+            "persuade"
           ],
           "abilityId": "honest_price",
           "spend": "standard",
@@ -332,47 +319,67 @@
           "emergenceId": null
         },
         {
-          "label": "Quietly lead Dray, Corv and Hessa down the grade in a line, keeping the rope-end and the print behind you untouched",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Hold Verity steady and ask the singer, flat out, whether they cut the rope",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "chaos_order": 0.2
+            "falsehood_truth": 0.4
           },
-          "difficulty": "normal",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "careful",
-            "sneak"
+            "study",
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "verity",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Have Quill read the note once more for whether the singer is answering anything above or below",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
+          "label": "Step back from the lip beside Dray and Corv and let the singer climb into the lamplight unprompted",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": 0.3
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study"
+            "careful",
+            "guard"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": true,
           "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Quill to read whether the singer is walking alone, or has someone behind",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
           "emergenceId": null,
           "from": {
             "id": "quill",
             "name": "Quill"
           },
-          "says": "Let me listen to whether it's answering something."
+          "says": "Give me a breath of quiet and I'll tell you how many feet that is."
         }
       ],
       "deeds": [],
@@ -382,27 +389,28 @@
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "The singer has stopped at the next bend below the print, standing still and singing; Vell has located the shape but not its face."
+          "note": "The singer at the next turn broke off the note and began climbing the grade toward Vell, answering the named price of staying hidden."
         }
       ],
+      "stageOps": [],
       "scene": {
-        "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, night in mid-spring, grey grown-stone, the haul halted behind you, a narrow upright shape standing at the next turn below, the thin note coming from it.",
+        "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, night in mid-spring, grey grown-stone, the haul halted behind you, a narrow figure now climbing the grade from the next turn below, the sandal-scrape slow and steady.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "lens lowered, at your shoulder, watching the shape below and keeping her voice low"
+            "state": "at your shoulder, lens lowered, whispering that the sandal-scrape has started again"
           },
           {
             "name": "Dray Pell",
-            "state": "silent by the rail, eyes on the grade below"
+            "state": "by the rail, silent, grip shifted, eyes on the grade below"
           },
           {
             "name": "Corv Quarrie",
-            "state": "beside the third sledge, hand on the line, hands a little steadier"
+            "state": "beside the third sledge, hand on the line"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "a step behind you, hands in her sleeves, head turned toward the sound"
+            "state": "a step closer behind you, hands in her sleeves, watching the grade"
           },
           {
             "name": "Hobb Tuck",
@@ -411,6 +419,10 @@
           {
             "name": "Wick Tuck",
             "state": "beside his brother, still, listening"
+          },
+          {
+            "name": "the singer",
+            "state": "climbing the grade toward the bend, unhurried, cracked-voiced, asking what coming up will cost"
           }
         ],
         "objects": [
@@ -422,35 +434,45 @@
           "the grey felt scrap at the bend's inner side"
         ],
         "threads": [
-          "a narrow upright shape stands still at the next turn below and sings",
+          "the singer is climbing the grade and asked what coming up will cost",
           "the thin man in the grey coat is still unplaced",
-          "Dray wants to know what Corv saw at grey-dark",
+          "Dray still wants to know what Corv saw at grey-dark",
           "whoever retied the tuck copied Corv's direction but not his tail"
         ]
       },
+      "npcUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "The singer at the next turn of the lower switchback, hearing Vell name the price of staying hidden, stopped singing and began climbing the grade toward the bend, asking aloud what coming up would cost.",
+          "by": "Vell Saumblau",
+          "to": "the singer on the grade",
+          "at": "the lower switchback, Harmonic Heights Lower Terrace"
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet look down the grade"
+        "why": "a few breaths while the figure answers and starts up the grade"
       }
     },
     "sceneState": {
-      "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, night in mid-spring, grey grown-stone, the haul halted behind you, a narrow upright shape standing at the next turn below, the thin note coming from it.",
+      "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, night in mid-spring, grey grown-stone, the haul halted behind you, a narrow figure now climbing the grade from the next turn below, the sandal-scrape slow and steady.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "lens lowered, at your shoulder, watching the shape below and keeping her voice low"
+          "state": "at your shoulder, lens lowered, whispering that the sandal-scrape has started again"
         },
         {
           "name": "Dray Pell",
-          "state": "silent by the rail, eyes on the grade below"
+          "state": "by the rail, silent, grip shifted, eyes on the grade below"
         },
         {
           "name": "Corv Quarrie",
-          "state": "beside the third sledge, hand on the line, hands a little steadier"
+          "state": "beside the third sledge, hand on the line"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "a step behind you, hands in her sleeves, head turned toward the sound"
+          "state": "a step closer behind you, hands in her sleeves, watching the grade"
         },
         {
           "name": "Hobb Tuck",
@@ -459,6 +481,10 @@
         {
           "name": "Wick Tuck",
           "state": "beside his brother, still, listening"
+        },
+        {
+          "name": "the singer",
+          "state": "climbing the grade toward the bend, unhurried, cracked-voiced, asking what coming up will cost"
         }
       ],
       "objects": [
@@ -470,13 +496,13 @@
         "the grey felt scrap at the bend's inner side"
       ],
       "threads": [
-        "a narrow upright shape stands still at the next turn below and sings",
+        "the singer is climbing the grade and asked what coming up will cost",
         "the thin man in the grey coat is still unplaced",
-        "Dray wants to know what Corv saw at grey-dark",
+        "Dray still wants to know what Corv saw at grey-dark",
         "whoever retied the tuck copied Corv's direction but not his tail"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -488,7 +514,7 @@
     "day": 6,
     "hour": 23,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "quill"
@@ -696,14 +722,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Hessa confirmed her full coin was paid; the matched cuts now sit between Vell and Dray Pell on the grade.",
         "Dray named who handled the lashing and admitted Corv was alone at the bend at grey-dark.",
         "The Tuck brothers are called down to account for how the third sledge's load and lashing were set.",
         "The third sledge's lashing was retied in a hand that is not Hobb Tuck's, just before the cut.",
         "Corv tied the hitch right-over-left, tighter and shorter-tailed than the retied tuck on the third sledge; same direction, different hand.",
         "The retied tuck on the third sledge copies Corv's right-over-left direction but is a looser, longer-tailed hand that is neither Corv's nor Hobb's; Dray has seen it.",
         "The retied tuck is shown to be a copyist's hand that watched Corv tie but never learned his tail; the thin man in the grey coat is now the one to find, and Dray has stopped doubting Corv.",
-        "The singer has stopped at the next bend below the print, standing still and singing; Vell has located the shape but not its face."
+        "The singer has stopped at the next bend below the print, standing still and singing; Vell has located the shape but not its face.",
+        "The singer at the next turn broke off the note and began climbing the grade toward Vell, answering the named price of staying hidden."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -3900,7 +3926,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 132,
+    "turnsSinceOffer": 133,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6402,8 +6428,8 @@
     "craft": 3,
     "wits": 5
   },
-  "pendingSubPoints": 0,
-  "skillPoints": 1,
+  "pendingSubPoints": 1,
+  "skillPoints": 3,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -8204,17 +8230,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 20.66668728500827,
-    "patient": 0.6541638416604693,
-    "craft": 0.8417646151327344,
-    "generous": 3.1584685456614374,
-    "cautious": 24.77100488386046,
-    "strategic": 9.520246090783807,
-    "social": 22.05145191968329,
-    "risky": 1.613927611192805,
-    "carousing": 0.061731627489967,
-    "ruthless": 0.7483122745620215,
-    "physical": 0.485115325773818
+    "cerebral": 20.15002010288306,
+    "patient": 0.6378097456189575,
+    "craft": 0.820720499754416,
+    "generous": 3.0795068320199013,
+    "cautious": 24.15172976176395,
+    "strategic": 9.282239938514213,
+    "social": 22.50016562169121,
+    "risky": 1.5735794209129847,
+    "carousing": 0.060188336802717825,
+    "ruthless": 1.729604467697971,
+    "physical": 0.4729874426294725
   },
   "aptitudes": [
     "silver_tongue",
@@ -8224,7 +8250,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 121,
+  "actionCount": 122,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8577,8 +8603,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797197210271,
-  "rev": 383,
+  "updatedAt": 1797197232476,
+  "rev": 384,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8961,10 +8987,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T21:26:50.261Z",
+      "lastAt": "2026-12-13T21:27:12.469Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 55
+      "beats": 56
     }
   ],
   "filmsUnlocked": {
@@ -9762,24 +9788,33 @@
       "day": 6,
       "subjectId": null,
       "at": "the lower switchback's bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f96",
+      "text": "The singer at the next turn of the lower switchback, hearing Vell name the price of staying hidden, stopped singing and began climbing the grade toward the bend, asking aloud what coming up would cost.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the singer on the grade",
+      "at": "the lower switchback, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 111,
-    "choices": 110,
-    "questUpdates": 97,
-    "scene": 110,
-    "factUpdates": 73,
+    "sceneSummary": 112,
+    "choices": 111,
+    "questUpdates": 98,
+    "scene": 111,
+    "factUpdates": 74,
     "codexUpdates": 75,
     "placeUpdates": 42,
     "sceneEnded": 100,
     "generateRequest": 2,
     "characterDeltas": 89,
     "npcUpdates": 98,
-    "timeOps": 88,
+    "timeOps": 89,
     "_engineClosedScene": 6,
     "ledgerEvents": 6,
     "gambitApt": 1,
@@ -9791,7 +9826,7 @@
     "exchangeOps": 2,
     "imagePrompt": 1
   },
-  "_opTurns": 111,
+  "_opTurns": 112,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -10210,9 +10245,9 @@
     "rapport": 2,
     "give": 3,
     "comfort": 1,
-    "threaten": 4,
+    "threaten": 5,
     "finesse": 4,
-    "negotiate": 10,
+    "negotiate": 11,
     "attack": 1,
     "force": 1,
     "guard": 1
@@ -10338,7 +10373,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 86,
+  "_sincePair": 87,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -11131,14 +11166,6 @@
   },
   "storyBefore": [
     {
-      "player": "Turn Plain Seeing on the road verge at the bend before the sledges reach it",
-      "summary": "Vell turned Plain Seeing on the verge at the lower switchback's bend and found the ground bore out Corv Dray's thin man: a single still print at the outer lip, no pacing marks.",
-      "narration": "You slow your breath and let Plain Seeing settle over the verge at the bend, the way you would hold a lamp to a page you already suspect. The haul creaks on behind you. Corv's story goes under the lamp beside the ground: the outer edge of the bend, a man stood there, a man watched the sledges. The ground agrees. Along the outermost lip, where the grown-stone shoulders off toward the drop, the damp dust carries a shallow, narrow-toed print, set down and not shifted, the weight put on one spot and kept there. The marks beside it lead nowhere. Whoever stood here didn't pace, didn't kick the verge, didn't shuffle in the cold. A man who watched without moving is exactly what Corv said, and you tell him so, plainly: the verge holds the stillness he described.\n\n\"That's no guess,\" you say. \"The ground backs your account.\" Corv breathes out through his nose and nods once, his hand easing on the line. Ahead, Dray Pell leans into the curve without turning, and the lead sledge begins to drop its speed for the bend. Below it, close now, the thin flat singing note comes up again, with the dry scrape of a sandal keeping time to it. It sounds a good deal nearer than the last time, and it is not coming from the road above.\n\nQuill has her lens out of her pocket and is murmuring the print's shape to herself. Hessa has stopped looking at you and is looking down the grade, her sleeves pulled over her hands. The third sledge, the one with the cut rope's fresh tail, will reach the narrow place in a few breaths.",
-      "degree": "success",
-      "at": "2026-12-13T18:10:05.839Z",
-      "day": 6
-    },
-    {
       "player": "Hold the haul at the bend's mouth and look at the sawn rope-end beside the print, before the sledges cross it",
       "summary": "At the bend's mouth Vell found the sawn rope-end by the print and saw the cut in the third sledge's own lashing, which broke Dray Pell's claim.",
       "narration": "You lift a hand and call the haul to a stop, and the lead sledge shudders, the ropes going slack behind it. Dray Pell turns on the runners. Corv has already raised a fist to hold the line back. \"Hold,\" he says, and then, low, to you: \"That end. Is it burned or sawn?\"\n\nYou crouch at the bend's mouth with Quill at your shoulder, her lens already up, and let Plain Seeing settle over the rope-end the way you would hold a page to the lamp. It is sawn, one drawn pass, the strands dragged out of true at the edge and still pale, no singe on any of them. It does not rest where a fall of rope would put it. It lies a hand's width from the narrow-toed print, close enough that someone standing there could have reached it. Quill breathes: \"Dust's lifted on the near side. Something came across here and was set down.\"\n\nThen the thing you came to test comes apart in your hands. Dray told you his crew neither cuts rope nor carries felt on a haul. You look past the end to the third sledge, where the load is bound with new hemp, pale as the cut, and a bright fresh slice runs through the lashing at its tail. A clean blade's work, made on this crew's own line. The claim does not hold, and from the set of his shoulders on the lead sledge, Dray knows you can see it.",
@@ -11191,7 +11218,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 47,
+    "read": 48,
     "found": 4,
     "last": [
       {
@@ -11859,12 +11886,12 @@
   },
   "_ideaAgo": 0,
   "_choiceFit": {
-    "turns": 4,
-    "choices": 14,
-    "fitting": 10,
-    "hardestFits": 3,
-    "withCompany": 4,
-    "theirs": 2,
+    "turns": 5,
+    "choices": 17,
+    "fitting": 12,
+    "hardestFits": 4,
+    "withCompany": 5,
+    "theirs": 3,
     "reach": 0
   }
 }

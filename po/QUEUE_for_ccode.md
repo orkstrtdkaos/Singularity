@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-13 14:56 · A MIND THAT ISN'T YOUR OWN — architecture spec **§15** (after §14's choice row)
+Erik: *"skills and monsters that can muddle the mind, or even control it… disabling the free entry and having 3 choices that all comply with a given command is one hell of a game impact."* Four depths as conditions of the mind (muddled, swayed, commanded, ridden) on `conditions.js`; the engine rolls to loosen it each turn; wards count uncast; the command is a hidden canon entry; players can do it to NPCs. **§15e is floors, not preferences:** never intimacy, never past the rating line, never an act that can't be taken back, the screen is never a cage. Four calls for Erik at the end, each with a default.
+
 ### ⛑ 2026-12-13 14:27 · THE CHOICES ARE THE CHARACTER'S OWN THINKING — architecture spec **§14**
 Erik: *"The choices presented reflect the character's mind and abilities. A physical character would think of physical options of increased challenge because that's what they're good at... an intellectual the opposite."* Small and doesn't wait for the waves: one registry row worked out in code (strongest sub-attributes, best crafts here, the background's daily work, temperament), the choices line in the prompt reworded, and `from` on a choice so a companion's idea shows as theirs. The prompt wording is in §14c for you to place. Answers P17 and P6.
 **Added 14:52, §14f:** Erik wants a selector for how the list leans, "like in the party battles": *Lead with* (my best / a mix / something new) and *Stance* (cautious / balanced / aggressive, the order of battle's own three, and the default stance when a fight starts). Plus one rule in every mode: a craft that led three turns running steps back.

@@ -711,3 +711,74 @@ Two small settings, per character, each with a middle that is §14 as written. N
 - the setting is the starting stance of the next battle;
 - a craft that led three turns running doesn't lead the fourth.
 
+## 15 · A mind that isn't your own: muddled, swayed, commanded (Erik, 2026-12-13 14:56)
+
+> "There are probably skills and monsters that can muddle the mind, or even control it. Being able to control the player's or an NPC's selected options is the outcome — disabling the free entry and having 3 choices that all comply with a given command is one hell of a game impact and would be really fun."
+
+It follows from §14 and §12d. If the choices are the character's own thinking, then a craft that gets into their thinking shows up **in the choices**. And a view can be wrong (§12d); this is a view being *steered*.
+
+**What exists to build on:** `conditions.js` (apply, persist, clear on rest or heal; today's conditions are all of the body: staggered, bleeding, incapacitated…). Forty-three crafts carry COMMAND and sixty-nine BIND; several already say this in words and do nothing with it: *Names of Power* ("the less of them is left to refuse you"), *Deep Covenant* ("shapes their choices toward your end"), *Uttered Name*, *Pathos* ("kindles a named emotion… and hands it to someone"). On the other side, *True Ground* and *Held Truth* (Anchored Self) are exactly the wards against it. And "an away player is played by the GM" is already built for the table.
+
+### 15a · Four depths, one mechanism
+
+All four are **conditions of the mind**, on a player's character or an NPC alike. Each changes the choice list; the deeper ones change more.
+
+| Depth | What the player sees | What an NPC's mind gets |
+|---|---|---|
+| **Muddled** | The chances disappear from the choices ("you can't tell how hard anything is"), the labels go vague, and one choice rests on something that isn't so. Typing still works. | its view blurred: one false entry it treats as seen |
+| **Swayed** (a kindled feeling: fear, rage, longing, awe) | The list is pushed hard one way: the stance is **set for them** (§14f: afraid is Cautious, enraged is Aggressive) and the choice "in their own temper" is the feeling's, not theirs. Typing works; acting *against* the feeling takes a roll first. | the feeling as its strongest want this turn |
+| **Commanded** | **The box to type in is gone. Three choices, and all three obey.** They're three *ways* of obeying: to the letter, grudgingly and slowly, or with a twist the one who gave the order didn't think to forbid. That third kind is where the player still plays. | the command as a rule its answer must satisfy |
+| **Ridden** (a thing that wears you) | The player watches. The GM plays the turn, as it does for an away player. Short: a beat or two. | its mind isn't asked; the rider's is |
+
+### 15b · Getting out
+
+- **The engine rolls for you at the start of every turn**, your wards and Insight against the craft's rank. No button. The roll line shows it ("You strain against the name: 62 vs 55, held"). A success loosens it one depth; a crit ends it.
+- **Your own crafts count without being cast.** RESIST and WARD crafts of the mind (True Ground, Anchored Self, a Stillhold's peace) add to that roll by rank. A Verist is hard to command for a reason.
+- **Someone beside you can break it**: a RESTORE or REVEAL craft aimed at you (Verity, Numenwork: "steady a soul in crisis by presence alone"), or simply naming what's happening where you can hear it, which gives your next roll an edge. Another reason not to travel alone.
+- **It ends by its envelope** (this scene, a day, until broken), like a held lie (`lieEnvelope`), and through `conditions.js` like any condition.
+- **A rail:** however strong the craft, a player's character is Commanded or Ridden for **at most three turns running** before a roll at a large edge. Nobody loses an evening.
+
+### 15c · The Canon and the views
+
+- That A commands B is a **canon entry** (`is`, hidden, §12b), with who did it, by what craft, the words of the command and when it ends. The keeper holds what happened under it as B's *deeds*, with the command as their `cause`. So "she did it, under command" is recoverable truth: a REVEAL craft can read it, and a hall can be shown it.
+- **Does the commanded one know?** By degree of the craft's roll: on a plain success they know and can't refuse (a banner says whose will it is). On a crit they **don't**: no banner, the three choices simply read as their own ideas, and where the box was it says only *"Nothing else comes to mind."* That line is the tell, and a sharp player will learn it.
+- Witnesses see what they see. Someone who watched Vell hand over the ledger has a `shown` line that she handed it over. Whether she chose to is another entry.
+
+### 15d · Players do it too
+
+A player's COMMAND or BIND craft does this **to NPCs**: the commanded person's mind is asked for an answer that satisfies the command, and it will look for the same three ways to obey. Taken against their will it's a **trespass** like an unasked reading (§10): they may notice, their disposition falls by the craft's weight, and it goes on your standing with their people.
+
+### 15e · What a command can't do (floors and Erik's own rulings)
+
+- **Never intimacy.** No command, sway or rider compels romance or anything sexual, on a player's character or an NPC, at any rating. Those stay the person's own, always. The rating floors already run on every prompt; this is the same wall, said out loud for this feature. (Mine, and also a floor.)
+- **Never past the player's rating line.** What they're made to do or watch is dialled by their own profile, as the canon lens already does.
+- **Big decisions stay theirs** (Erik, 12-12 20:20: what a player established and their big decisions stay their own). A command that asks for something that can't be taken back — killing an ally, giving away a holding, breaking a vow, their own death — is **never one of the three**. Being ordered to triggers the roll at a large edge instead, and the three choices are ways of *not quite* doing it.
+- **The screen is never a cage.** Ask the GM, Feedback, the sheet and leaving the game all still work. Only the character's act is taken.
+- **Player on player** (one player's craft on another player's character): **off unless the table turns it on**, and never Ridden. Erik's call below.
+
+### 15f · Where the detail lives
+
+As with the Canon (§12g): on the craft and on the creature, in the skill info, filled in by the skills specialists. `mechanic.mind = { does: "muddle" | "sway" | "command" | "ride", feeling?, reach, lasts }` and, for the wards, `mechanic.mind = { resists: true }`. A bestiary entry carries the same field. The engine reads only that.
+
+### 15g · Build
+
+It needs §14's choice row (the list has to be the character's before it can be someone else's) and `conditions.js`. It doesn't need the agent waves: the command is one line in the prompt's choices rule ("all three choices must obey: …; offer three different ways") and a flag that hides the box. Muddled and Swayed first, since they're gentle; Commanded next; Ridden last, at a table that has asked for it.
+
+**Tests:**
+- Commanded: the turn has exactly three choices, the box is absent, and a typed act can't be submitted by any route;
+- each of the three satisfies the command, and one is marked as the twist;
+- the turn-start roll is shown, and three turns running forces the roll at an edge;
+- a ward of the mind raises the roll by its rank without being cast;
+- a command to do something that can't be taken back never appears as a choice;
+- no choice under any depth carries intimacy, at any rating;
+- on a crit the banner is absent and the tell line is present;
+- a commanded NPC's answer satisfies the command, and the canon has the entry with its cause;
+- Ask the GM and Feedback work at every depth;
+- with the table's setting off, one player's craft can't change another player's choices.
+
+**Erik's calls, with the default the build uses until he says otherwise:**
+1. Player on player. *Default: off unless the table turns it on; never Ridden.*
+2. On a crit, the commanded player isn't told (only the tell line). *Default: yes.*
+3. The three-turn rail. *Default: three.*
+4. For a profile rated for young players, Commanded softens to Swayed. *Default: yes.*
+

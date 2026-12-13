@@ -6,7 +6,7 @@
 
 ## You are right about "borne out"
 
-Corv's mind was asked three times. Eight lines went on his sheet, and all eight went on because the GM said its telling had shown them. That is three wants, three fears and two refusals in three turns, for a man Vell had just met. The witness and the accused are the same hand, as you say.
+Corv's mind has been asked five times. Thirteen lines went on his sheet: five wants, five fears and three refusals, for a man Vell had just met. Every one went on because the GM said its telling had shown it, and no want ever replaced another. Only some of what he hides, and two refusals, were held back. The witness and the accused are the same hand, as you say.
 
 ## What doesn't hold
 
@@ -42,7 +42,7 @@ The thin man in the grey coat, the narrow-toed print and the cut rope were none 
 
 ## The smaller change that gets most of it
 
-1. **What happened comes first in the reply.** In all 264 beats the telling was written first and the facts read off it afterwards. Turn that round: the GM writes the beat's entries, each with its cause and who saw it, and then tells the story from them. The page waits for the whole reply anyway, so the order costs nobody time.
+1. **What happened comes first in the reply.** The reply format asks for the telling first and everything it made true after it. Turn that round: the GM writes the beat's entries, each with its cause and who saw it, and then tells the story from them. The page waits for the whole reply anyway, so the order costs nobody time.
 2. **Code checks the entries before the page shows them.** Does the cause exist? Was the witness there? Does it contradict something standing? What fails is logged now, and sent back later.
 3. **A mind cites its reason.** Its packet is numbered, and a new want has to name the line that caused it, newer than the want it replaces. `mindShown` stops being evidence at once. This doesn't need the ledger, so it can go first.
 

@@ -35,7 +35,7 @@ import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat
 import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
-import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind, saidOf } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
+import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
 import { syncReasonWords } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
@@ -225,7 +225,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.7";
+const APP_VERSION = "2.33.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12307,7 +12307,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
   if (minded || _mindMissed.length || kept) _mindTold = { minds: minded || [], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
-  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded, result.turn); } finally { _landing = was776; }
+  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;
 }
@@ -12351,7 +12351,7 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
     const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
-      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), rung: mindRung(person) })) })));
+      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), today: readClock(character.clock).day, rung: mindRung(person) })) })));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     const back = asked.filter(r => r.mind); _mindMissed = asked.filter(r => !r.mind).map(r => ({ who: r.who, error: r.error || "no answer" }));
     return back.length ? back : null;
@@ -12359,21 +12359,23 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
 }
 /** Their standing: what their own sheet says they are, or what they have come to be in this story. */
 const mindRung = (p) => rungOf(p, { tier: CONTENT.npcs?.[p.id]?.tier || null, withYou: activeCompanions(character, CONTENT.companions).some(c => c?.name === p.name) });
-/** The turn is lived: each of them remembers what they wanted, and their sheet grows from what the telling bore out. */
-function mindsRemember(minds, turn) {
+/** The turn is lived: each of them remembers what they wanted, and their sheet takes a line when something that happened to them changed something lasting (CCODE-800). */
+function mindsRemember(minds) {
   try {
     for (const m of minds) {
       const entry = character.npcRegistry?.[m.person.id] || Object.values(character.npcRegistry || {}).find(n => n?.id === m.person.id), day = absoluteWorldDay();
-      m.grew = rememberMind(entry, m.mind, { said: saidOf(turn, m.person), day, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null });
-      m.wrongs = saidOf(turn, m.person).wrong; logSheet(character, entry, m.grew, { day });
+      const { wrote, refused } = rememberMind(entry, m.mind, { day, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null });
+      m.grew = wrote; m.refused = refused; logSheet(character, entry, m.grew, { day });
     }
     saveCharacter(character); paintMind();
   } catch (err) { console.warn("[mind] not kept:", err?.message || err); }
 }
-const GREW = { wants: "Wants", fears: "Fears", refuses: "Won't have", hides: "Keeps back" }, BORNE = { shown: "the telling showed it", twice: "they have said so twice" };
+const GREW = { wants: "Wants", fears: "Fears", refuses: "Won't have", hides: "Keeps back" }, BORNE = { first: "a first reading of them", because: "because of", kept: "kept by hand", shown: "the telling showed it", twice: "they have said so twice" };
+/** Why a line is there: the happening that did it, in so many words, where there is one. */
+const whyGrew = (g) => (g.because ? `because: ${g.because}` : BORNE[g.why] || "kept");
 /** What grew on somebody's sheet, as rows: what their mind has now, and under it in a lighter hand what was replaced, has faded, or was taken off. */
 function grownRows(rec) {
-  const row = (g, now) => `<div class="mind-grown${now ? "" : " past"}"><span><strong>${GREW[g.kind]}:</strong> ${esc(g.text)} <span class="hint">(${BORNE[g.why] || "kept"}${g.day != null ? `, day ${g.day}` : ""}${g.state ? `; ${g.state}` : ""})</span></span>${g.over ? "" : `<button class="dev-fire" data-grown="${esc(g.id)}" data-grown-of="${esc(rec.id)}" data-on="${g.off ? "1" : "0"}">${g.off ? "Put it back" : "Take it off"}</button>`}</div>`;
+  const row = (g, now) => `<div class="mind-grown${now ? "" : " past"}"><span><strong>${GREW[g.kind]}:</strong> ${esc(g.text)} <span class="hint">(${esc(whyGrew(g))}${g.day != null ? `, day ${g.day}` : ""}${g.state ? `; ${g.state}` : ""})</span></span>${g.over ? "" : `<button class="dev-fire" data-grown="${esc(g.id)}" data-grown-of="${esc(rec.id)}" data-on="${g.off || g.old ? "1" : "0"}">${g.off ? "Put it back" : g.old ? "Keep it" : "Take it off"}</button>`}</div>`;
   const all = growthOf(rec, { day: absoluteWorldDay(), rung: mindRung(rec) });
   return all.filter(g => !g.state).map(g => row(g, true)).join("") + all.filter(g => g.state).map(g => row(g, false)).join("");
 }
@@ -12385,8 +12387,8 @@ function mindHTML(narration, turn = null) {
   const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
   if (!m.minds.length && !m.ctx) return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}</div>`;
   return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
-    ${row("Wants", x.mind.wants)}${row("In place of", x.mind.instead)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Won't have", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
-    <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${BORNE[g.why]}${g.was ? `, in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">Nothing new went on their sheet${x.wrongs?.length ? ": the telling went against it" : ""}.</div>` : ""}`).join("")}
+    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Won't have", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
+    <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${whyGrew(g)}${g.was ? `; in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">${x.refused ? `They spoke of a change (${esc(x.mind.change?.text || "who they are")}) and it wasn't written: ${esc(x.refused)}.` : "Nothing changed for good, so nothing went on their sheet."}</div>` : ""}`).join("")}
     ${m.pair ? `<div class="dev-title">The same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, m.minds.length ? undefined : "With the list")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
       : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "their minds" : "that mind"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
 }
@@ -12410,7 +12412,7 @@ function wireMind() {
 function mindRecordHTML() {
   if (!character) return "";
   const changes = [...(character.sheetChanges || [])].reverse(), open = (character._mindTrial?.pairs || []).map((p, i) => ({ p, i })).filter(x => !x.p.better);
-  return (changes.length ? `<details class="mind-waiting"><summary>What play has written on people's sheets (${changes.length})</summary>${changes.slice(0, 30).map(c => `<div class="mind-grown"><span><strong>${esc(c.who || c.npcId)}</strong>, day ${c.day ?? "?"}: ${c.op === "off" ? "taken off" : c.op === "on" ? "put back" : c.op} ${GREW[c.kind]?.toLowerCase() || ""}: ${esc(c.text)}${c.was ? ` <span class="hint">in place of: ${esc(c.was)}</span>` : ""}${BORNE[c.why] ? ` <span class="hint">(${BORNE[c.why]})</span>` : ""}</span></div>`).join("")}<div class="hint">Nobody has to approve these. To take one off, open that person's card.</div></details>` : "")
+  return (changes.length ? `<details class="mind-waiting"><summary>What play has written on people's sheets (${changes.length})</summary>${changes.slice(0, 30).map(c => `<div class="mind-grown"><span><strong>${esc(c.who || c.npcId)}</strong>, day ${c.day ?? "?"}: ${c.op === "off" ? "taken off" : c.op === "on" ? "put back" : c.op} ${GREW[c.kind]?.toLowerCase() || ""}: ${esc(c.text)}${c.was ? ` <span class="hint">in place of: ${esc(c.was)}</span>` : ""}${BORNE[c.why] ? ` <span class="hint">(${esc(whyGrew(c))})</span>` : ""}</span></div>`).join("")}<div class="hint">Nobody has to approve these. To take one off, open that person's card.</div></details>` : "")
     + open.map(({ p, i }) => `<details class="mind-waiting"><summary>Told both ways, not judged yet: ${esc(p.who)}</summary><div class="dev-btns">${votes(`data-mind-pair="${i}"`, null)}</div><div class="mach-label">With the mind</div><div class="mind-without">${esc(p.with)}</div><div class="mach-label">Without it</div><div class="mind-without">${esc(p.without)}</div></details>`).join("");
 }
 document.addEventListener("click", (e) => {   // one ear for all of these, wherever a page shows them

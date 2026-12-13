@@ -184,10 +184,21 @@
           "id"
         ],
         "properties": {
-          "id": { "type": "string" },
-          "why": { "type": "string" },
-          "day": { "type": [ "number", "null" ] },
-          "droppedMint": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "day": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "droppedMint": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       },
@@ -285,7 +296,7 @@
     "grown": {
       "type": "object",
       "additionalProperties": false,
-      "description": "What play has shown this person wants, fears, won't stand for or keeps back, beside what was written for them (`npcgrown.js`, CCODE-795). Lines that are replaced or taken off stay, marked.",
+      "description": "What lasts in this person, beside what was written for them: what they want, fear, won't stand for or keep back (`npcgrown.js`, CCODE-795, 800). Lines that are replaced or taken off stay, marked.",
       "properties": {
         "wants": {
           "type": "array",
@@ -326,7 +337,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`shown` in a telling, or said `twice`"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -335,6 +346,14 @@
               "off": {
                 "type": "boolean",
                 "description": "taken off by hand; it is never written again"
+              },
+              "because": {
+                "type": "string",
+                "description": "the happening that changed it, as they were told it"
+              },
+              "key": {
+                "type": "string",
+                "description": "that happening, for telling it from another: one happening writes one line of a kind"
               }
             }
           }
@@ -378,7 +397,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`shown` in a telling, or said `twice`"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -387,6 +406,14 @@
               "off": {
                 "type": "boolean",
                 "description": "taken off by hand; it is never written again"
+              },
+              "because": {
+                "type": "string",
+                "description": "the happening that changed it, as they were told it"
+              },
+              "key": {
+                "type": "string",
+                "description": "that happening, for telling it from another: one happening writes one line of a kind"
               }
             }
           }
@@ -430,7 +457,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`shown` in a telling, or said `twice`"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -439,6 +466,14 @@
               "off": {
                 "type": "boolean",
                 "description": "taken off by hand; it is never written again"
+              },
+              "because": {
+                "type": "string",
+                "description": "the happening that changed it, as they were told it"
+              },
+              "key": {
+                "type": "string",
+                "description": "that happening, for telling it from another: one happening writes one line of a kind"
               }
             }
           }
@@ -482,7 +517,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`shown` in a telling, or said `twice`"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -491,6 +526,14 @@
               "off": {
                 "type": "boolean",
                 "description": "taken off by hand; it is never written again"
+              },
+              "because": {
+                "type": "string",
+                "description": "the happening that changed it, as they were told it"
+              },
+              "key": {
+                "type": "string",
+                "description": "that happening, for telling it from another: one happening writes one line of a kind"
               }
             }
           }
@@ -500,7 +543,7 @@
     "mindHeard": {
       "type": "object",
       "additionalProperties": false,
-      "description": "What their mind has said once and no telling has shown yet (`npcgrown.js`). Said again on another turn, it is written under `grown`.",
+      "description": "Written by the rule before CCODE-800 (what their mind had said once), and taken off the next time they think. Nothing reads it.",
       "properties": {
         "wants": {
           "type": "array",

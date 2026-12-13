@@ -1,8 +1,11 @@
-// npcgrown.js — CCODE-795 · A PERSON'S SHEET GROWS BY ITSELF (Aevi's `po/SPEC_aevi_agent_architecture.md`, §10).
+// npcgrown.js — CCODE-795, 800 · A PERSON'S SHEET GROWS BY ITSELF (Aevi's `po/SPEC_aevi_agent_architecture.md`, §10 and §12e).
 // Erik, 2026-12-13: "Those character sheets have to be auto updating... I can't give a sayso, the system we built must."
 // What somebody's mind says they want, fear, won't stand for or keep back (`npcmind.js`) is written on their sheet beside what was authored, and their mind reads it from there the next time.
 //
-// ⛔ EVIDENCE, NOT ASSERTION. One answer from one mind writes nothing. A line is written when the telling showed it, or when they have named it on two separate turns.
+// ⛔ PEOPLE CHANGE BECAUSE SOMETHING HAPPENED TO THEM (CCODE-800, Aevi's §12e). A line is written when their mind says something lasting has altered and names the happening that did it, out of the ones it
+// was told; or once, as a first reading, for somebody who has nothing written yet. What they want in a given minute is not a line. It was: a line went on when the telling "showed" it, and the telling is
+// written from the mind's own answer, so it nearly always did. In five turns one hauler got thirteen lines, "to see my words land in that book before I say another syllable" among what he wanted in life.
+// Saying a thing twice isn't a cause either. Lines from that rule stay on the record and are not on anybody's mind, unless somebody keeps one by hand.
 // ⛔ JOINED, NEVER OVERWRITTEN. The authored lines are read from content and this file cannot reach them. A grown line that is replaced stays, with what replaced it; one that is taken off stays too, so it isn't written again.
 // ⛑ DETAIL FOLLOWS WEIGHT (Erik: "the amount of detail should increase" as somebody becomes a legend). How many lines are live, and how long one lasts unsaid, is set by who they are. Falling a rung hides lines and loses none.
 
@@ -16,7 +19,7 @@ export const RUNGS = {
   close: { wants: 4, fears: 4, refuses: 3, hides: 4, facts: 16, days: 120 },
   legend: { wants: 6, fears: 5, refuses: 4, hides: 6, facts: 24, days: Infinity },
 };
-const UNSAID = 10, HEARD = 4, KEPT = 24, LOG = 80;
+const UNSAID = 10, KEPT = 24, LOG = 80, OLD_RULE = new Set(["shown", "twice"]);
 const arr = (x) => (Array.isArray(x) ? x : []);
 
 /** Which rung somebody stands on: their rank in the world, or what they are in this story, whichever is higher. `tier` is their sheet's own. Pure. */
@@ -37,11 +40,11 @@ export const alike = (a, b) => { const x = gist(a), y = gist(b), both = [...x].f
 /** The lines of one kind their mind still has: not replaced, not taken off, not faded; the freshest first, as many as their rung holds. `day` null fades nothing by age. Pure. */
 export function liveGrown(entry, kind, { day = null, rung = null } = {}) {
   const r = RUNGS[rung || rungOf(entry)], lines = arr(entry?.grown?.[kind]);
-  return lines.filter(l => l && !l.over && !l.off && !((Number(l.idle) || 0) >= UNSAID && r.days !== Infinity) && !(day != null && l.seen != null && day - l.seen > r.days))
+  return lines.filter(l => l && !l.over && !l.off && !OLD_RULE.has(l.why) && (l.why === "first" || (!((Number(l.idle) || 0) >= UNSAID && r.days !== Infinity) && !(day != null && l.seen != null && day - l.seen > r.days))))
     .sort((a, b) => (Number(b.seen) || 0) - (Number(a.seen) || 0)).slice(0, r[kind]);
 }
 /** What they wanted once, for somebody whose life is worth the telling. Pure. */
-export const onceWanted = (entry, n = 3) => arr(entry?.grown?.wants).filter(l => l.over && !l.off).slice(-n).map(l => l.text);
+export const onceWanted = (entry, n = 3) => arr(entry?.grown?.wants).filter(l => l.over && !l.off && !OLD_RULE.has(l.why)).slice(-n).map(l => l.text);
 
 /** What drives somebody: what was written for them, else what play put on their record, and beside either the lines that grew. ⛔ `keepsBack` is for their own mind: the GM's line about them does not
  *  print it. Null when there is nothing. Pure. */
@@ -51,41 +54,48 @@ export function drivesOf(authored, entry, at = {}) {
   return grown.length ? { ...(base || {}), ...Object.fromEntries(grown.map(([f, l]) => [f, [...arr(base?.[f]), ...l]])) } : base || null;
 }
 
-/** THE TURN IS LIVED, AND THEIR MIND WRITES BACK. `shown` is what the telling bore out, `wrong` what it went against (the GM's word for both). Changes `entry`; returns what was written, for the log. */
-export function growFrom(entry, mind, { shown = [], wrong = [], day = null, drives = null, rung = null } = {}) {
-  if (!entry || !mind) return [];
-  const g = entry.grown = entry.grown || {}, heard = entry.mindHeard = entry.mindHeard || {}, base = drives || entry.interiority || {}, out = [];
-  for (const [kind, field] of Object.entries(KINDS)) {
-    const text = String(mind[kind] || "").trim(), lines = arr(g[kind]);
-    const same = text && lines.find(l => alike(l.text, text));
-    for (const l of lines) if (!l.over && !l.off && l !== same) l.idle = (Number(l.idle) || 0) + 1;
-    if (!text) continue;
-    if (wrong.includes(kind)) { heard[kind] = arr(heard[kind]).filter(h => !alike(h.text, text)); continue; }
-    if (same && !same.off && !same.over) { same.seen = day; same.idle = 0; same.times = (same.times || 1) + 1; continue; }
-    if (same?.off) continue;   // taken off by hand: it stays off
-    if (arr(base[field]).some(t => alike(t, text))) continue;   // it was written for them already
-    const before = arr(heard[kind]).find(h => alike(h.text, text)), why = shown.includes(kind) ? "shown" : before ? "twice" : null;
-    if (!why) { heard[kind] = [...arr(heard[kind]), { text, day }].slice(-HEARD); continue; }
-    heard[kind] = arr(heard[kind]).filter(h => h !== before);
-    const line = { id: `${kind}-${day ?? 0}-${lines.length}-${plain(text).slice(0, 32).replace(/ /g, "-")}`, text, day, seen: day, idle: 0, times: before ? 2 : 1, why };
-    const old = kind === "wants" && mind.instead ? lines.find(l => !l.over && !l.off && alike(l.text, mind.instead)) : null;
+/** Is there anything written of who they are: for them, by play, or by an earlier reading? Somebody with nothing gets one first reading. Pure. */
+export const hasInside = (entry, authored = null) => [authored, entry?.interiority].some(d => d && Object.values(d).some(v => (Array.isArray(v) ? v.length : v))) || Object.keys(KINDS).some(k => arr(entry?.grown?.[k]).some(l => !OLD_RULE.has(l.why)));
+
+/** THE TURN IS LIVED, AND THEIR MIND WRITES BACK. `mind.first` is a first reading, and counts once; `mind.change` is one lasting thing that altered, with `because`, the happening it came of. What they
+ *  wanted in the moment only keeps alive a line that says the same. Changes `entry`; returns what was `wrote`, for the log, and why a change was `refused`. */
+export function growFrom(entry, mind, { day = null, drives = null } = {}) {
+  if (!entry || !mind) return { wrote: [], refused: "" };
+  const g = entry.grown = entry.grown || {}, base = drives || entry.interiority || {}, wrote = [], c = mind.change, theirs = hasInside(entry, drives);
+  delete entry.mindHeard;   // what the old rule waited to hear twice
+  for (const kind of Object.keys(KINDS)) for (const l of arr(g[kind])) {
+    if (l.over || l.off) continue;
+    if ([mind[kind], c?.kind === kind && c.text].some(t => t && alike(t, l.text))) { l.seen = day; l.idle = 0; l.times = (l.times || 1) + 1; } else l.idle = (Number(l.idle) || 0) + 1;
+  }
+  /** One line on the sheet. Returns why not, or nothing. */
+  const write = (kind, text, why, { was = "", because = null } = {}) => {
+    const lines = arr(g[kind]), open = lines.filter(l => !l.over && (l.off || !OLD_RULE.has(l.why)));
+    // the line it takes the place of may read like it: a secret half out is still about the same thing
+    const old = was ? open.find(l => !l.off && alike(l.text, was)) : null, same = open.find(l => (l === old ? plain(l.text) === plain(text) : alike(l.text, text)));
+    if (same) return same.off ? "somebody took that off their sheet" : "it is on their sheet already";
+    if (arr(base[KINDS[kind]]).some(t => alike(t, text))) return "it was written for them already";
+    if (because && lines.some(l => l.key === because.key)) return "that has changed them once already";
+    if (old && because?.ago != null && day != null && old.day != null && because.ago > day - old.day) return "it happened before the line it would take the place of";
+    const line = { id: `${kind}-${day ?? 0}-${lines.length}-${plain(text).slice(0, 32).replace(/ /g, "-")}`, text, day, seen: day, idle: 0, times: 1, why, ...(because ? { because: because.text, key: because.key } : {}) };
     if (old) old.over = line.id;
     const all = [...lines, line];
-    while (all.length > KEPT) { const dead = all.findIndex(l => l.over || (l.idle || 0) >= UNSAID), i = dead < 0 ? all.findIndex(l => !l.off) : dead; all.splice(Math.max(0, i), 1); }
+    while (all.length > KEPT) { const dead = all.findIndex(l => l.over || OLD_RULE.has(l.why) || (l.idle || 0) >= UNSAID), i = dead < 0 ? all.findIndex(l => !l.off) : dead; all.splice(Math.max(0, i), 1); }
     g[kind] = all;
-    out.push({ kind, op: old ? "replaced" : "added", id: line.id, text, why, ...(old ? { was: old.text } : {}) });
-  }
-  for (const k of Object.keys(heard)) if (!arr(heard[k]).length) delete heard[k];
-  if (!Object.keys(heard).length) delete entry.mindHeard;
+    wrote.push({ kind, op: old ? "replaced" : "added", id: line.id, text, why, ...(because ? { because: because.text } : {}), ...(old ? { was: old.text } : {}) });
+    return "";
+  };
+  let refused = "";
+  if (mind.first) { if (theirs) refused = "they had been read once already"; else for (const [kind, text] of Object.entries(mind.first)) if (KINDS[kind] && text) write(kind, text, "first"); }
+  else if (c) refused = !c.because ? "they gave nothing that had happened to them" : write(c.kind, c.text, "because", c);
   if (!Object.keys(g).length) delete entry.grown;
-  return out;
+  return { wrote, refused };
 }
 
 /** Everything that grew, kind by kind, and for a line their mind hasn't got now, why (`state`). Pure. */
 export function growthOf(entry, at = {}) {
   return Object.keys(KINDS).flatMap(kind => {
     const live = new Set(liveGrown(entry, kind, at).map(l => l.id)), lines = arr(entry?.grown?.[kind]);
-    return lines.map(l => ({ ...l, kind, state: l.off ? "taken off" : l.over ? `now: ${lines.find(o => o.id === l.over)?.text || "something else"}` : live.has(l.id) ? null : "not on their mind now" }));
+    return lines.map(l => ({ ...l, kind, ...(OLD_RULE.has(l.why) && !l.off ? { old: true } : {}), state: l.off ? "taken off" : OLD_RULE.has(l.why) ? "from the old rule, and not on their mind" : l.over ? `now: ${lines.find(o => o.id === l.over)?.text || "something else"}` : live.has(l.id) ? null : "not on their mind now" }));
   });
 }
 
@@ -94,7 +104,7 @@ export function setGrown(entry, id, on) {
   const kind = Object.keys(KINDS).find(k => arr(entry?.grown?.[k]).some(l => l.id === id));
   if (!kind) return null;
   const line = entry.grown[kind].find(l => l.id === id);
-  if (on) { delete line.off; line.idle = 0; } else line.off = true;
+  if (on) { delete line.off; line.idle = 0; if (OLD_RULE.has(line.why)) line.why = "kept"; } else line.off = true;
   return { ...line, kind };
 }
 

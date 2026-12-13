@@ -144,7 +144,7 @@ export async function askKeeper(character, moment = {}, { call = callClaude, wai
 export function truthsForGM(truths, { secrets = true, over = [] } = {}) {
   const say = (truths || []).filter(t => secrets || !t.secret);
   return [say.length ? `${say.map(t => `- ${line(t)}${t.secret ? " ⛔ YOURS ALONE: never state it. Let people and things behave as it makes them." : ""}`).join("\n")}\n`
-    + `Each of these is already so, from before this moment, and nothing you tell goes against one. Use the ones the moment calls for, in your own words, and don't recite them. Somebody who wasn't there, and hasn't been told, doesn't know. One changes only if this very beat changes it, and then it is a factUpdates "change".` : null,
+    + `Each of these is already so, from before this moment, and nothing you tell goes against one. Use the ones the moment calls for, in your own words, and don't recite them. They are the ground under the beat and not the beat: tell it as fully as you would without them. Somebody who wasn't there, and hasn't been told, doesn't know. One changes only if this very beat changes it, and then it is a factUpdates "change".` : null,
     // the record puts itself right the way it always has, by the GM's own op: the keeper only says where to look
     ...over.map(x => `⚠️ STILL WRITTEN DOWN AS SO, AND IT LOOKS OVER: "${x.old.text}" But: "${x.by.text}"${x.by.day != null ? ` (day ${x.by.day})` : ""} If it has ended, say so in this reply: factUpdates "resolve", with "text" the first line in its own words, and "how". If it hasn't, leave it.`)].filter(Boolean).join("\n") || null;
 }

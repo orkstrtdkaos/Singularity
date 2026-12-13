@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F127 · U41 · P44.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F128 · U42 · P45.**
 
 **Session 15 — in progress, started 2026-12-12 20:49 CST (02:49 UTC), hourly run.**
 
@@ -31,6 +31,40 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 15 notes, written as I go (hourly run, 20:49 CST, v2.31.10 live, Claude in Chrome at 1288 px)
+
+No turns, and not by choice: Vell is in the shared scene with Halvard Ness and Usnea Beard, and the game says it is **Halvard's turn** (Company: "Halvard Ness · turn", "Waiting for Halvard Ness"). Her four choices are greyed. The last save by anyone else was 20:11 (38 minutes before the run), so the rules allowed play, but there was nothing to press without Erik's Halvard moving first. Nothing was written to the table chat (it would show on Erik's screen) and no save was changed by me; opening the tab may have sent an unchanged profile (P41).
+
+### a. Work in progress
+
+No open PRs (#9 and #10 merged at 20:40–20:50). Rows added to THE LIST for 2.31.9, 2.31.10 and CCODE-774. Tested:
+- **2.31.10 "(you)" and the table chat:** the party panel reads "♛ Vell Saumblau (you)"; the chat sits under it with its own heading ("Table chat between players; the GM never sees it"), a labelled box and Send. Not used, so no verdict on delivery.
+- **F108 / 2.31.0 "said":** the first real claim is on record. Vell's 19:53 save filed `claim-1`, *basis said*, "He heard the Kept Hunger whisper in the roots three nights ago and came to see what it keeps…", read by Verity as **believes** (honestly held, not proven). The claims machinery works with a real model. But it is filed under "Tamsin Oakhollow Ruhn", who is Usnea Beard (F127).
+- **F108, the lie seen through:** Vell's 20:10 beat put Verity to Corvin before the crowd; his admission went in as a plain `add`, not an `expose`, because his "never opened" was never a claim on record. By design for old lines; still no live "(lie, seen through)".
+- **F121 / F122 before 2.31.10:** on Vell's 19:53 beat (2.31.8) her GM gave Usnea Beard spoken lines ("Her. Yes. Mind the light…", "Pip… She keeps the dark off me", "I did not come to take"), raised his hands for him, and never once used his name: he is "the bark-giant" throughout. That is exactly the gap 2.31.10 closes ("follows he and the giant"). The live session logged the lines as A0; the leftover record is new (F127). 2.31.10 itself is unchecked until a beat is played.
+- **U34:** the left column says whose turn it is; the open party panel says "Vell Saumblau leads · midday" and nothing about the turn (U41).
+
+### b. Turns
+
+None (Halvard's turn; see above). The story stands at Corvin, before the gathered terrace, having said the bundle was opened once in his presence and asking to name the opener out of the hall door's hearing. The four choices waiting for Vell are good ones: hear the name privately (90), press him here with Verity (70), Quill reads the fallen seal (100), or look at who stands at the hall door (no roll).
+
+### c. From "Not yet touched"
+
+The table chat, seen (not sent). The rest of the rotation waits for a run where Vell can act.
+
+### d. Regression
+
+From the live screen: U38 ✅ ("(you)"). F3: the party panel's fold ▼ is still 17×19, the only control under 24 px in the panel. F125 (Vell's pronouns) not testable without a beat.
+
+### e. Interface review (Impeccable lens), party panel and play column at 1288 px
+
+> **Degraded review.** Impeccable's scripts were not run (applied by eye, per its own fallback). One width only (1288 px): the 390 and 768 px frames were not done this run, and nothing was measured outside the party panel and the choice list.
+
+Party panel: 0 texts below AA, one control under 24 px (▼, F3), every box labelled, two font sizes (11, 12 px), no sideways overflow.
+
+- **F127 (P1), another player's character lives in Vell's save as an invented NPC.** Where: Vell's save, `npcRegistry` id `the-bark-giant` named **"Tamsin Oakhollow Ruhn"**; the play screen's Company lists him under "Here, and might come if asked" with a ＋ (recruit) and *friendly*, while "Usnea Beard" is listed under Party. `claim-1` is filed as said by him. Made on Vell's 19:53 beat (2.31.8), before 2.31.10 told the GM how other players' characters are spoken of. 2.31.10 should stop new ones; this one stays. *Fix:* fold an NPC that is another party member into that player's link (or drop it and re-point its facts and claims to the player character), and never offer to recruit a player. → **P44** (save + engine, CCode's). Impeccable: `harden`.
+- **U41 (P2), not your turn, and the play column doesn't say so.** With Halvard to move, Vell's four choices go grey with no `title`, no `aria-describedby` and no line near them; the text box and Act stay live. The only "Waiting for Halvard Ness" is in the left column's Company list, a screen away from the choices, and the open party panel's header says "Vell Saumblau leads", which reads as "your move". *Fix:* a line above the choices ("Halvard Ness's turn — your choices open when he has gone") tied to them with `aria-describedby`, the same words in the party panel's header, and Act and the text box disabled with the same reason (or kept live with a note that typing queues for her turn, if that's the design). Impeccable: `clarify`. Party UI in `app.js`; for CCode with the party work (it may need Erik on whether a player can queue a typed action).
 
 ## Session 14 notes, written as I go (hourly run, 19:49 CST, v2.31.8 on main, sandbox)
 
@@ -1229,6 +1263,7 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 | P40 | 12-12 | **A stand-in NPC made before 2.30.2 keeps another player's role** (F101, F82). **Needs Erik** (story). | Repro: Vell's save on origin (as of 15:46): she is at `harmonic_heights_terrace`, Halvard is listed "· here" in her party panel, and her scene and active quest "The Lawspeaker's Seal" (`quest-the-lawspeakers-seal`) centre on Corvin Aldertide, "a lawspeaker… asking for a Verist to read his seal", invented by her GM at ~14:30 before the GM could see Halvard. Options for Erik: (a) leave it: Corvin is his own man with his own disputed seal, and the GM's next beats offer Halvard as well (2.30.2 already tells it he's near); (b) a one-time note to the GM for this save: "Corvin was a stand-in for the lawspeaker you couldn't see; Halvard Ness is that lawspeaker; let Corvin step aside or become someone else", and the quest's premise names Halvard; (c) a general engine rule: when an NPC's role and errand match a nearby player's character, the GM is told so once and asked to reconcile. Done when: Erik has picked one, and on Vell's next beat at the terrace the telling either brings Halvard into the scene or keeps Corvin plainly distinct. |
 | P41 | 12-12 | **Skip the push when nothing changed** (F113). Ready for CCode (sync module). | Where: `engine/sync.js` `pushCharacterGuarded` (~505) and the profile push in `backupSaves` (~556). Repro: open any character, sit idle on the play screen (or in a shared scene) for five minutes, then `git log --shortstat`: `save:` and `profile:` commits with no file changed. Proposed: the guard already holds `remote`; when it is deep-equal to `character` (or the same sha of the serialized file), return `{ ok: true, reason: "unchanged" }` without a PUT; the profile keeps the sha of the last body it pushed and skips the same. Done when: five idle minutes in a shared scene write no commits, a real turn still writes exactly one save and one profile, and the guard's refusal path is unchanged. *Session 14, after 2.31.7/2.31.8:* saves hold (5 of 5 changed a file); the profile memo is per tab and starts empty, so the first profile push after a reload still writes the same bytes (19:51, 19:53). Compare with the remote once, as saves do. |
 | P43 | 12-12 | **A companion who is a person counts as a traveller** (F126). Engine, so CCode's; **needs Erik** only if some companions should be left out. | Where: `engine/pace.js` `ridersOf` (~92) drops every companion. Repro: Vell (with Quill), Map → a far place → Plan the journey: "with Quill · Hire a horse for 14 crystal — 48 days", priced and timed for one rider. Proposed: a companion counts unless its content says it keeps up on its own (a `keepsUp: true`, or a `form` of beast/bird/motes); Quill, a scholar, counts. Then hire is for 2 riders (28, under the 15-each cap), a kept horse needs two or the card says one is short (CCode's "sell you the second"). Done when Vell's card offers the horse for both of them, or says plainly that Quill would walk. |
+| P44 | 12-12 | **Another player's character saved as an NPC under an invented name** (F127). Ready for CCode (save + engine). | Where: Vell's save (`characters/player-8q2q06/char-mxkh6igz.json`), `npcRegistry` `the-bark-giant` = "Tamsin Oakhollow Ruhn", who is Usnea Beard (player Erik, `char-mr6eq1a5`); `establishedFacts` `claim-1` `saidBy: the-bark-giant`. Repro: open Vell, Company → "Here, and might come if asked" lists Tamsin with ＋. Proposed: on joining or on load, match registry NPCs against the party's characters (name, form, the GM's descriptors from 2.31.10) and fold matches into the player link, re-pointing facts and claims; never offer ＋ for a party member. Done when: Vell's Company shows Usnea once, under Party, and `claim-1` names Usnea Beard. |
 
 ## Not yet touched (so I know what I haven't seen)
 

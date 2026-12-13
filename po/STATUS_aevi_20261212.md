@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48, 18:49 and 19:49 hourly runs, Sessions 11–14)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48, 18:49, 19:49 and 20:49 hourly runs, Sessions 11–15)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F127 · U41 · P44 after Session 14), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F128 · U42 · P45 after Session 15), raised in the same commit as the finding.
 
 ---
 
@@ -26,6 +26,9 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.31.6 | CCODE-772 | What carries you: horses (4×), flight, road crafts; hire or buy on the card; the card's days are the clock's (F118) |
 | 2.31.7 | CCODE-773 | Nobody speaks for the other player (F121, A0); whose people are whose (F122); "(you)" (U38); the join box holds still (F124); same bytes write nothing (P41) |
 | 2.31.8 | live session | The open party panel no longer hides "Do it" (U39) |
+| 2.31.9 | live session | A want the party passed over reads as it was written |
+| CCODE-774 | shared table S1 | One cast for the party (one Corvin), a table chat the GM never sees, the strictest content rating |
+| 2.31.10 | CCODE-775 | The party voice check follows "he" and "the giant"; a turn that didn't go says so and can be resent |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
 
@@ -68,7 +71,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.5 | The first join asks about the scene open now (hour read from Vell's save) | ✅ Live session 19:10: the join box reads Day 1 night → Day 2 dawn, nine hours, no sleep |
 | 2.31.5 | The arrival reads as an arrival, and the GM leaves the other player's character alone in it | ◐ Live 19:10: the arrival reads as one and leaves Vell alone; Halvard's next turn spoke for her (F121 → 2.31.7) |
 | 2.31.5 | Both headers show the same part of the day after each turn | ✅ Live 19:10: both say dawn, and the room is Vell's on both |
-| 2.31.2 | U34: the side panel says whose turn it is when the banner does | ⬜ Needs a shared scene |
+| 2.31.2 | U34: the side panel says whose turn it is when the banner does | ◐ Session 15, live: Company says "Halvard Ness · turn / Waiting for Halvard Ness"; the open party panel says only "Vell Saumblau leads", and the greyed choices say nothing (U41) |
 | 2.31.6 | The card's days, food and clock agree, and the arc is named (F118) | ✅ Session 14, sandbox: card 192.1 days ("The Poles Pull makes every road about 2.2 times as long"), set out on foot, arrived Day 197 from Day 5 |
 | 2.31.6 | Hire or buy a horse on the card; prices | ◐ Session 14, sandbox: "Hire a horse for 14 crystal — 48 days" and "Buy… 20" (arithmetic right); with 0 crystal, refused only at Set out, in good words (U40). Quill isn't counted as a rider (F126 → P43) |
 | 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ⬜ Need a model and a town (and a flyer) |
@@ -78,6 +81,13 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.7 | U38 "(you)", F124 the join box holds still | ⬜ Needs a shared scene |
 | 2.31.7 | P41: the same bytes write nothing | ◐ Session 14, origin after 19:46: 5 of 5 saves changed a file; 2 profile commits (19:51, 19:53) didn't, just after reloads: the profile memo starts empty in each tab (added to P41) |
 | 2.31.8 | U39: the open party panel leaves "Do it" reachable | ✅ Live session, 958 and 390 px |
+| 2.31.10 | U38 "(you)" in the party panel | ✅ Session 15, live at 1288 px: "♛ Vell Saumblau (you)" |
+| CCODE-774 | Table chat: players talk, the GM never sees it | ◐ Session 15: present under the party panel, headed, box labelled. Not sent (it would land on Erik's screen) |
+| 2.31.10 | The voice check follows "he" / "the giant" (no lines for another player's character) | ⬜ Needs a beat. Before it (Vell, 19:53, 2.31.8) the GM gave Usnea Beard three spoken lines as "the bark-giant" and never used his name: the case this fixes |
+| CCODE-774 | One cast: an NPC two players met is one person; a lie broken is broken for the party | ⬜ Needs a beat. Leftover from before: Usnea Beard is in Vell's save as the NPC "Tamsin Oakhollow Ruhn", recruitable (F127 → P44) |
+| CCODE-774 | The strictest content rating while together | ⬜ Not checked |
+| 2.31.10 | A turn that didn't reach the party says so, and resends | ⬜ Not seen (needs a failed send) |
+| 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127) |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
 ---
@@ -149,6 +159,10 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Journeys, 2.31.6 (Session 14):**
 - **P43 / F126:** Quill, a person, isn't counted as a rider (`engine/pace.js` `ridersOf`), so the horse is priced and timed for Vell alone. Count companions unless their content says they keep up on their own.
 - **U40:** the horse buttons don't say she can't pay until Set out refuses; Hire and Buy sit either side of Set out; the arc's reason is the seventh clause of one line. UI, in the travel card.
+
+**Party (Session 15):**
+- **P44 / F127:** Usnea Beard is saved in Vell's game as the NPC "Tamsin Oakhollow Ruhn" (`the-bark-giant`), offered with ＋ to recruit, and her first real claim is filed under that name. Fold party members out of the NPC registry; never offer ＋ for a player. Done-when in the log's P44.
+- **U41:** when it's another player's turn the choices go grey with no reason on the play column, the party panel says "Vell Saumblau leads", and the text box and Act stay live. Say whose turn it is above the choices and in the panel header (may need Erik: can a typed action queue?).
 
 **Saves:**
 - **P41 / F113: skip the push when nothing changed.** ◐ 2.31.7: saves hold; the profile's skip forgets at each reload (Session 14). Idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.

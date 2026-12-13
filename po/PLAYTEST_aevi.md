@@ -12,7 +12,7 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **⛔ LIVE SESSION, 2026-12-13 from 08:50 CST: Aevi is playing Vell (and Klee Halvard) live with Erik's Usnea. Scheduled runs: do not take turns as Vell or touch her party until this line is gone; play the solo character only.**
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F180 · U53 · P59.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F182 · U53 · P60.**
 
 **Solo character: Maren Tollaway (`char-mxlyr5pq`)**, under the player Aevi: a Threnodist cartographer from the feeling coast, made through the opening door (The Thin Place) in Session 27, with Marrow. Played alone, by the two-hourly run (Erik, 2026-12-13 08:08). Not a test character.
 
@@ -102,6 +102,18 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 - **P47 (an old save credited once):** Maren's save has `backfillVersion: 1` and practice still reads 4/8 from the old catch-up; that's the "old save credited once" CCode describes. ◐ (a new character would show the fix).
 - **CCODE-795 names:** `_namesTold {read: 7, found: 0}`; no new person met this run, so "does somebody new get a free name" is still ⬜.
 - **Not reachable alone this run:** F166 (Maren holds 13.33 scrip, not an empty purse), F168, CCODE-796's fourteen-beat reload (Maren's scene is at beat 10), the party rows, CCode's mind asks (minds are off for us).
+
+**b. Maren's turns** (live, 500 px; seconds from click to the full telling). No points to spend (level 1, 35 xp). Before the first, the whole screen: nothing above the header but the update notice; Ilse on the ＋ list; three choices.
+
+| # | What I did | Roll | What I got | Time |
+|---|---|---|---|---|
+| 1 | ＋ Ilse, then *Ask Ilse what the halls say about the gap, and who has ever tried to enter it* (no roll) | — | The halls have no song about the gap; children are kept to the benches, grievers walked back; "if anyone has gone in, they did not come out and tell it." Then the ask and her no (above). The header stayed **The Soundless Gap** though Maren is at the threshold (F48, as last run) | ≤ 48 s (my timer blocked; the telling was there when it freed) |
+| 2 | ✦ Pattern-Sense: open the Writing Case and set the spiral beside the gap's wrong-angled light | 26 vs 46, success, "aided by Writing Case"; 3 energy (96 → 93 ✅) | *"The spiral never closes, and it was never badly drawn. The open end points down the arcade at the gap."* One of the shapes a doorway makes of itself, "an invitation left unfinished on purpose", and what the read can't tell: whether a person, a word or a feeling closes it. **Stage 1 of 3 met** | 14.0 s |
+| 3 | ✦ Numen-Sense, conserve: read the gap itself now she knows its shape | 61 vs 41, failure; 2 energy (93 → 91 ✅) | "Your sense slides off it the way a hand slides off glass"; the hall's feeling "stops at its lip like water at a wall". Marrow "says nothing, which at this point is a comment." | 14.8 s |
+
+As a player: the story finally turned a corner I chose. The failed read from Session 27 paid off with the right tool (the Writing Case she carries), and the failure after it told me something true (feeling at it from the edge won't work; someone has to answer the doorway). Next choices: step into the gap (*"Every instinct says this will fail"*), trace the spiral closed with Named Exclusion (4 energy, *"This feels reckless"*), or go back to Ilse. I'll step in next run. As a designer: every choice now carries a sense line, plain acts too, and they read honestly. "Aided by Writing Case" also showed on the Numen-Sense feel, where a notebook shouldn't help; small, and the roll failed anyway.
+
+**The picture this run (a moment, turn 2):** prompt *"A cupped stone arcade, a lone figure at the lip of a soundless dark gap holding an open notebook up to a slanting wrong-angled light, a ragged grey-black bird perched nearby, the unclosed spiral…"*. What came: a fine, dark vaulted hall in blue-grey with a tiny silhouette at a **bright** doorway. The mood is right; the beat isn't there: no notebook, no bird, no spiral, no wrong-angled light, and the gap is the one lit thing in the picture when the story makes it the dark one. The figure is "a lone figure", not Maren: the GM's `imagePrompt` goes to the painter as written (`engine/art.js` 802), so her look (salt-stiff grey coat, ink on her fingers, twine in her hair) never reaches a moment, though a crit's picture (`critPicturePrompt`) and the portrait carry it (**F181 → P59**). The Pollinations mark is in the corner again (known since Session 3). I found it in the gallery after the turn; I didn't see it in the beat itself.
 
 ## Session 28 notes, written as I go (two-hourly run, 10:49 CST, v2.33.0 → 2.33.1 live, Claude in Chrome at 958 px)
 

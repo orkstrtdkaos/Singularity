@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F112 · U35 · P41.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F113 · U35 · P41.**
 
 **Session 12 — in progress, started 2026-12-12 17:48 CST (hourly run).** No turns: live play saved Vell and Halvard at 17:47.
 
@@ -45,6 +45,34 @@ A local copy of main (v2.31.1) in headless Chrome at 1264 px, Vell's save from 1
 - **F110 and F111 fixed on a branch, draft [PR #9](https://github.com/orkstrtdkaos/Singularity/pull/9)** (`aevi/playtest-20261212-s12`): the card and a cluster's chip offer Look inside only for a place she knows of, and the chip says "Somewhere you have not heard of" like the card; the no-route line says "it"; the F111 line is plain. Looked at at 1264 and 390 px. Smoke passes; how_it_works 4962 ok, 1 fail that main has too (CERTIFY: the docs' craft, place and companion counts are stale). *Left for CCode:* the chip's ground line still names the holder ("The Castellany of the Echo Bridge"), a strong hint at an unheard-of place.
 - **F111 (P3), the inside view speaks builder.** "Nothing authored… none of the 143 places does yet — the reader is built and waiting on content." and "Authored ground — 6 named sites." *Fix (copy, on the branch):* "Nothing within its walls moves the ground here." `/impeccable clarify`. ("Authored ground" stays for now; it sits beside "Ground laid out…" and wants one decision about both. Noted under F111.)
 - **U3, wider:** one inside view, three numbers for one field: the sentence (lattice 0.57), the bar (0.64) and the chip (68%).
+
+### d. Regression (sandbox, local copy of main at 2.31.1 → 2.31.2, Vell's 17:47 save, 1264 px)
+
+| Finding | Now | How I know |
+|---|---|---|
+| F3, controls under 24 px | **Still open, a little better:** 46 of 96 play-screen controls (S7: 50 of 101). Company's → / ✎ / ✕ / ＋ are still 21–23 × 17. | Script on the play screen. |
+| F89, Plan's disabled "Run it" | **Still open:** disabled, no `title`, no `aria-describedby`. | Plan opened, button read. |
+| F17, font sizes | **Still open:** 10 sizes on the play screen (9.5 to 24 px; was 11). | Script. |
+| U9, duplicate update notice | **Fixed:** one notice ("The game was updated to v2.31.1 — 1 fixed. What's new"). | Play screen text. |
+| U13, Boost (✦) unexplained | **Fixed (on hover):** each ✦ carries "Boost — nudge the GM to surface this craft in your options when it fits. Never forces it, never changes a roll." | Its title. |
+| F2, the meta grey | **Nearly gone on the Codex list:** one sub-AA text left, "· also: Harmonic Heights", 3.78:1 at 11 px (S7: 52). | Script. |
+| F108 | **Answered in 2.31.2** (CCODE-770, 18:06), for new turns only; Vell's two old Corvin lines stay plain facts by design. | CCode's note; needs a live truth-craft turn. |
+| U3 | **Still open, wider** (section c). | Map inside view. |
+
+### e. Interface review (Impeccable lens): the Map card, the inside view, the travel card, the Codex person page
+
+> **Degraded review.** By eye and by an in-page script in headless Chrome on a local copy, not Impeccable's own scripts, and not in Erik's Chrome (live play was on). Not checked: a real screen reader, keyboard order on these screens, motion, the location tier at 390 px, and anything with art (the art host was refused in the sandbox, so pictures show as their alt text).
+
+| Screen | Contrast below AA | Controls under 24 px | Smallest text · sizes | Unlabeled | Sideways at 390 |
+|---|---|---|---|---|---|
+| Play screen (with the travel card) | 0 | 46 of 96 (F3) | 9.5 px · 10 sizes (F17) | 0 | 0 |
+| Map, region | 0 | 1 (the version chip) | 11 px · 7 | 0 | 0 |
+| Map, inside view | 0 | — | — | 0 | 0 at 1264 |
+| Codex list | 1 (F2) | 62 of 128 (inline name links, 18–20 px) | 10.6 px · 8 | 0 | 0 |
+| Codex, Corvin's page | 0 | 1 | 10 px · 10 | 0 | 0 |
+
+- **F112 (P3), the kind pill spans the page.** On a Codex topic page ("PERSON ◈") and a quest page ("RESOLVED · PERSONAL") the pill's outline ran the full width, 1068 px, around 10 px words. Cause: `.codex-kind` is a span in lists and a div on those pages. *Fixed on PR #9:* `display: inline-block` (74 × 20 and 146 × 18 now), looked at at 1264 and 390 px. `/impeccable polish`.
+- **What works:** the travel card is the best decision screen in the game: days, rations short, nights out, the worst leg, and a second route, before anything is spent. The unknown-place card's voice ("what it is, you will learn by going") is right; F110 only made its door honest.
 
 ## Session 11 — 2026-12-12, 16:49 to 17:08 CST · v2.30.2 plus PRs #4–#7 (main at 4d70b17) · review and regression from a local copy (1264, 768 and 390 px)
 

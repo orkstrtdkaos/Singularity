@@ -51,6 +51,8 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Read a long telling in slices** with JavaScript (`main.innerText`, from the act's text onward). Page-text reads get cut off.
 - **Time each turn**, click to full telling. It's playtest data.
 - **The pictures move.** The header and scene images pan and zoom, so one screenshot is one frame. Before calling a picture badly cropped, take two or three a few seconds apart (Erik, 12-13, after I logged a moving banner as a bad crop).
+- **The page moves when the scene picture arrives.** It loads a second or two after the play screen and pushes everything down about 220 px, so a click by coordinates from the first screenshot lands in the telling (Session 31). Click by `find` ref or by text in JavaScript, or take the screenshot again once the picture is in.
+- **A contrast script must blend translucent fills.** `rgba(…, 0.14)` read as opaque gives false failures (the gold "on" buttons read 1.00 in Session 31). Composite the alpha over the parent before computing the ratio, or check those by hand.
 - **Never wait more than ~30 s inside one `javascript_tool` call.** The call is cut at 45 s and the tab reads as frozen; a turn that took 15 s then has no timing (Session 29). Wait in short calls, or poll and return.
 - **Reload** when the game says a tab is stale or another device has a newer copy. Then check the save's `rev` didn't go backwards.
 - Never use the in-game Feedback form or post to the family feed. Those are the family's.

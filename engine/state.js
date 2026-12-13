@@ -785,7 +785,7 @@ export async function loadContent() {
   // fold the two that mutate already-loaded maps (accords tag abilities, legends hydrate into npcs).
   // Failure semantics preserved exactly: `region` stays fatal; every optional one keeps its fallback.
   const [region, substrate, greaterArcs, sovereignMarksDoc, sovereignSeatsDoc, genNpc, genLoc, genArc, genCreature, originsDoc, backgroundsDoc, regionsDoc,
-         accords, helpDoc, substrateModel, powerSourcesDoc, foothillsDoc, prologue, legendsLoaded, traitReadoutsDoc, traditionAestheticsDoc, frameContentDoc, frameKindsDoc, receiptLineDoc, consumerMapDoc, moveHintsDoc, ribbonCopyDoc, earnedPowerDoc, localLayoutsDoc, locationKindsDoc, openingDoc, filmDocs, theVeilDoc, powerCosmologyDoc, tierSignalsDoc, tierRarityDoc, seaLanesDoc, localGroundDoc, roadLengthsDoc, partyDoc] = await Promise.all([
+         accords, helpDoc, substrateModel, powerSourcesDoc, foothillsDoc, prologue, legendsLoaded, traitReadoutsDoc, traditionAestheticsDoc, frameContentDoc, frameKindsDoc, receiptLineDoc, consumerMapDoc, moveHintsDoc, ribbonCopyDoc, earnedPowerDoc, localLayoutsDoc, locationKindsDoc, openingDoc, filmDocs, theVeilDoc, powerCosmologyDoc, tierSignalsDoc, tierRarityDoc, seaLanesDoc, localGroundDoc, roadLengthsDoc, partyDoc, playDoc] = await Promise.all([
     fetchJSON("world/regions/valley.json"),
     fetchJSON("content/packs/valley/lore/generative_substrate.json").catch(() => null),           // generation off on a miss
     fetchJSON("content/packs/valley/lore/greater_arcs.json").then(x => x.arcs || []).catch(() => []), // no arc few-shot
@@ -899,9 +899,11 @@ export async function loadContent() {
     // ✅ J1 (ERIK 2026-10-09): a journey takes the road's length. DERIVED like the sea lanes — `tests/world_roads_measure.mjs --write`
     // writes each routed road's length over its straight line, and the push fails when it disagrees with the router.
     fetchJSON("content/packs/core/world/road_lengths.json").catch(() => null),
-    loadRule("party", null)   // CCODE-776: whether a party is told one story together
+    loadRule("party", null),   // CCODE-776: whether a party is told one story together
+    loadRule("play", null)     // CCODE-778: whether the story scrolls back
   ]);
   if (partyDoc) rules.party = partyDoc;
+  if (playDoc) rules.play = playDoc;
   // ⛔ R28 — ATTACHED, not merely fetched, and attached IN THIS WAVE. My first pass put this beside the
   // ladder rule 250 lines up, where `localLayoutsDoc` does not exist yet — the exact temporal-dead-zone
   // shape the comment above the wave warns about. ⚠️ A fetch with no attach is a download thrown away.

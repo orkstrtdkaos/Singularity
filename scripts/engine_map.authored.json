@@ -580,5 +580,20 @@
     "purpose": "The rules of the dice in plain numbers, read from the rules files, with the last roll part by part, for answering questions about them.",
     "playerVisibleSurface": "Ask GM's answers about how a roll works.",
     "whatMakesItFire": "Any question put to Ask GM."
+  },
+  "table.js": {
+    "purpose": "The shared table — one cast, one set of facts, the players' own chat, and the round: who has chosen what, who goes with whom, who is away, and what is still to be told.",
+    "playerVisibleSurface": "The party's panel on the play page: who has chosen, going with somebody, stepping away, and the table chat.",
+    "whatMakesItFire": "Two or more players in one shared scene, on every choice, look and load."
+  },
+  "round.js": {
+    "purpose": "One round, one telling — what a party's round is put to the GM as, and how the reply is divided into what everybody reads and what is each player's own.",
+    "playerVisibleSurface": "The telling everybody in the party reads, and the part under it that only you see.",
+    "whatMakesItFire": "Everybody at the table having chosen, or something the whole party has to be told at once."
+  },
+  "story.js": {
+    "purpose": "The story scrolls back — which earlier tellings are kept with their words, and what stands above and under the one on the page.",
+    "playerVisibleSurface": "Everything above the current telling on the play page, and the mark that says something is unread.",
+    "whatMakesItFire": "Every telling, another player's turn, and the end of a scene."
   }
 }

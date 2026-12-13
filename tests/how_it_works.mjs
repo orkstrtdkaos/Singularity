@@ -9454,7 +9454,7 @@ console.log("\n── §84 · a craft with no `functions` is invisible to the fa
 // directions on its own.
 console.log("\n── §85 · each phase-2 capability, claimed or disclaimed, checked against the engine that would provide it ──");
 {
-  const pg85 = rd("docs/PLAYERS_GUIDE.md"), party85 = rd("engine/party.js");
+  const pg85 = rd("docs/PLAYERS_GUIDE.md"), party85 = rd("engine/party.js") + rd("engine/table.js");   // the round everybody acts in is the table's (CCODE-776)
   const at = pg85.indexOf("## Playing with other people");
   const after = at >= 0 ? pg85.slice(at + 4) : "";
   const body85 = at >= 0 ? pg85.slice(at, after.search(/^## /m) >= 0 ? at + 4 + after.search(/^## /m) : undefined) : "";
@@ -9476,7 +9476,7 @@ console.log("\n── §85 · each phase-2 capability, claimed or disclaimed, ch
   const CAPS85 = [
     { what: "joining someone else's fight", needs: ["joinFight"], disclaim: /joining a fight someone else is in/i },
     { what: "striking the same opponent together", needs: ["mergeStrike", "sharedPool"], disclaim: /striking the same opponent together/i },
-    { what: "a round where everyone acts at once", needs: ["lockDeclaration", "resolveRound"], disclaim: /everyone acts at once/i },
+    { what: "a round where everyone acts at once", needs: ["lockAction", "resolveRound"], disclaim: /everyone acts at once/i },
   ];
   check("§85: ⚠️ the not-built window really holds the clauses it is asked about — the check that stops a vacuous pass",
     nbAt < 0 || CAPS85.filter(c => c.disclaim.test(notBuiltLine)).length === CAPS85.filter(c => !c.needs.every(exported)).length,
@@ -9494,9 +9494,9 @@ console.log("\n── §85 · each phase-2 capability, claimed or disclaimed, ch
   check("§85: ⚠️ …and the not-built sentence still exists while ANY capability is owed — the marker is the mechanism",
     CAPS85.every(c => c.needs.every(exported)) ? true : /DESIGNED AND NOT BUILT/i.test(flat85),   // flattened: the phrase may straddle a line break, and it does
     notBuiltLine ? "present" : "⛔ absent");
-  check("§85: …and what it DOES describe is what the engine does — rotating turns, a scene of six, a beat log",
-    /turns rotate/i.test(body85) && /up to six/i.test(body85)
-    && /export function nextTurn/.test(party85) && /party: 6/.test(party85));
+  check("§85: …and what it DOES describe is what the engine does — nobody waits for a turn, everybody's choice locks, a scene of six",
+    /nobody waits for a turn/i.test(body85) && !/turns rotate/i.test(body85) && /your choice locks/i.test(body85) && /up to six/i.test(body85)
+    && /"sharedTable": true/.test(rd("content/packs/core/rules/party.json")) && /party: 6/.test(party85));
 }
 
 /* ═════ §86 — THE SHARED POOL IS A LEDGER, AND TWO PLAYERS CAN BE ON ONE OPPONENT (2026-09-05) ═════ */
@@ -15328,7 +15328,7 @@ console.log("\n── §200 · which room, not just which place: a named interio
   check("§200: ⛑ and a reload restores it — the line whose absence is the whole defect",
     /sceneSubPlace = character\.activeScene\.subPlace \|\| null;/.test(A200));
   check("§200: ⛔ a real move to another LOCATION leaves the room behind (a sub-place belongs to its parent)",
-    /character\.activeScene = null; sceneTurns = \[\]; sceneState = null; sceneSubPlace = null;/.test(A200));
+    /sceneTurns = endOfScene\(\); character\.activeScene = null; sceneState = null; sceneSubPlace = null;/.test(A200));
   // ⚠️ CCODE-356 RETIRED "with the place still the header", ON ERIK'S RULING: "The location should be a good title size - not
   // crammed inline with everything else. plus it duplicates." The duplicate WAS this — "The Crossing › THE HUB CROSSING". The claim
   // that survives is that the player is shown the room they are in: now as the title, with the parent beside it only when the
@@ -23762,7 +23762,7 @@ console.log("\n── §295 · the odds bar is the dice's own grading, on every 
   // ⛔ CCODE-415: the crit terms now come from `choiceCritTerms`, the one answer the roll path asks too — the rule held here is the same.
   const terms295 = A295.slice(A295.indexOf("function choiceCritTerms("), A295.indexOf("function choiceCritTerms(") + 900);
   check("§295: ⛔ the preview pays the crit terms the roll pays — a craft's own critical and a wild current's widening, from the same helper the roll path spreads — and returns the five-way odds",
-    /\.\.\.choiceCritTerms\(\{ abilityId: ab\.id \}\)/.test(here295) && /critFor\(ab,/.test(terms295) && /wildVariance:/.test(terms295)
+    /\.\.\.choiceCritTerms\(\{ abilityId: ab\.id \}, null\)/.test(here295) && /critFor\(ab,/.test(terms295) && /wildVariance:/.test(terms295)
     && /critProfile\(\{ rules, action, character, aptitudeMods: mods \}\)/.test(here295)
     && /outcomeOdds\(\{ chance, critSuccess: crit\.successChance, critFail: crit\.failChance/.test(here295));
   check("§295: ⛔ …and both places a skill shows its chance draw the bar — every row of the skill list and the skill's hover card — with the numbers in the label for a screen reader, and the ground still named",
@@ -23798,7 +23798,7 @@ console.log("\n── §296 · a choice draws the bar once the sense reads numbe
   const A296 = rd("app.js").replace(/\r\n/g, "\n");
   check("§296: ⛔ the choice preview pays the novelty and crit terms the roll pays — the same `noveltyOf` and `choiceCritTerms` the roll path asks — and draws the bar only through `sensedOdds`",
     A296.includes("Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));")
-    && /const nv = action\.novel \? noveltyOf\(choice\)/.test(A296) && /\.\.\.choiceCritTerms\(choice\),/.test(A296)
+    && /const nv = noveltyOf\(choice\), joint = jointOf\(choice\);/.test(A296) && /\.\.\.choiceCritTerms\(choice\),/.test(A296)
     && /sensedOdds\(chance, sense\.tier,/.test(A296) && (A296.match(/oddsBarHtml\(sensed/g) || []).length === 1);
 }
 
@@ -24375,7 +24375,7 @@ console.log("\n── §303 · a name the roll reads is a name the roll declared
   const body303 = start303 >= 0 ? A303.slice(start303, A303.indexOf("\n}\n", start303)) : "";
   const decl303 = body303.search(/\bconst disc = /), read303 = body303.search(/if \(disc\) resolution\.usedDiscovery = disc\.name;/);
   check("§303: ⛔ the roll path DECLARES the discovered technique before its receipt reads it — in the same function, from the same lookup the old block used",
-    start303 >= 0 && decl303 > 0 && read303 > decl303 && /const disc = nv\.discoveryBonus \? knownDiscovery\(character, abilityIds, action\.noveltyHint\) : null;/.test(body303),
+    start303 >= 0 && decl303 > 0 && read303 > decl303 && /const disc = nv\.discoveryBonus \? pairKnown \|\| knownDiscovery\(character, abilityIds, action\.noveltyHint\) : null;/.test(body303),
     JSON.stringify({ start303, decl303, read303 }));
   // ⛑ CCODE-427 lifted the pause this check held, by sealing the harness — so it now holds the rule the pause stood in for (§306 has the detail)
   check("§303: ⛔ the fire tests never run where they can reach the live scene or the push — every copy's apply is sealed",
@@ -33344,7 +33344,7 @@ console.log("\n── §390 · a name the scene taught itself, and a slot nobody
       const src = rd("app.js").split(String.fromCharCode(10)).filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join(String.fromCharCode(10));
       const i = src.indexOf("turn.sceneSummary = coerceSceneSummary(");
       const j = src.indexOf("correctKnownNames(turn.narration");
-      const k = src.indexOf("sceneTurns.push({ player:");
+      const k = src.indexOf("sceneTurns.push(ownRow(turn,");
       // corrected after the coercion and BEFORE the push that `gm.js` will feed back
       return i > 0 && j > i && k > j;
     })());
@@ -38905,7 +38905,7 @@ console.log("\n── §443 · a narrow screen, and the second character of the 
   const src = rd("app.js"), css = rd("style.css");
   const pin = css.indexOf("position: sticky; top: 12px; }"), free = css.search(/@media \(max-width: 800px\) \{\n  \.layout \{[^}]*\}\n  \.layout > \.sheet, \.layout > \.play \{ grid-area: auto; \}\n  \.sheet \{ position: static; \}/);
   check("§443: ⛔ on a narrow screen the sheet is let go AFTER the rule that pins it — the other way round, the pin wins and the sheet covers the choices (P15)", pin > 0 && free > pin, `pin ${pin}, free ${free}`);
-  check("§443: the story comes before the sheet in the page (P18), and a wide screen still has the sheet on its left", /chrome\(`<div class="layout">\$\{narrowBar\}\$\{main\}\$\{sheet\}<\/div>`\)/.test(src) && /\.layout > \.sheet \{ grid-area: 1 \/ 1; \}/.test(css) && /\.layout > \.play \{ grid-area: 1 \/ 2; \}/.test(css));
+  check("§443: the story comes before the sheet in the page (P18), and a wide screen still has the sheet on its left", /chrome\(`<div class="layout\$\{above778 \? " with-story" : ""\}">\$\{above778\}\$\{narrowBar\}\$\{main\}\$\{sheet\}<\/div>`\)/.test(src) && /\.layout > \.sheet \{ grid-area: 1 \/ 1; \}/.test(css) && /\.layout > \.play \{ grid-area: 1 \/ 2; \}/.test(css));
   check("§443: the line over the story is for narrow screens only, and has the way to the sheet", /\.narrow-bar, \.narrow-only \{ display: none; \}/.test(css) && /data-jump="sheet"/.test(src) && /data-jump="play"/.test(src));
   const held = (src.match(/function turnModuleState\(\) \{\n  return \{([^}]+)\}/) || [])[1].split(",").map(s => s.trim()).filter(Boolean).sort();
   const let_go = (src.match(/function forgetLastCharacter\(\)[\s\S]*?setTurnModuleState\(\{([\s\S]*?)\}\);/) || [])[1];
@@ -39219,12 +39219,12 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     PB.unheardBeat({ by: "u", name: "Usnea Beard", text: "Life and community... perhaps a woman to ride my branches" }).summary === "Usnea Beard wanted something else: Life and community... perhaps a woman to ride my branches. The party went another way.");
   const a = rd("app.js"), L0 = a.indexOf("if (character.sharedSceneId && syncEnabled()) {"), load = a.slice(L0, a.indexOf("const news = await maybeTick();", L0));
   check("§AEVI-PARTY: ⛔ the load path brings back unseen beats from the save's mark and draws the panel at once (Halvard lost Vell's Verity turn to a reload)",
-    /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));
+    /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /const waiting = seen !== null[^\n]*sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /if \(waiting\.length\) takeBeats\(sc, waiting\); else showPartyBanner\(\);/.test(load));
   const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("\n}", a.indexOf("function publishPartyBeat("))), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
   check("§AEVI-PARTY: ⛔ a write that brings a partner's beat back with it leaves it for the poll to show, instead of counting it seen",
     !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} else keepUnsent\(beat\); \}\)/.test(pub));
-  check("§AEVI-PARTY: caught up is kept on the save — on entering, and on Catch up",
-    /function markPartySeen/.test(a) && /markPartySeen\(scene\)/.test(a) && /markPartySeen\(sharedScene\); saveCharacter\(character\)/.test(a));
+  check("§AEVI-PARTY: what has reached me is kept on the save: on entering, and with every turn of theirs that goes into my story",
+    /function markPartySeen/.test(a) && /markPartySeen\(scene\)/.test(a) && /function takeBeats\(sc, beats\) \{[\s\S]{0,500}markPartySeen\(sc\);[\s\S]{0,260}saveCharacter\(character\);/.test(a));
   const sch = JSON.parse(rd("schemas/character.schema.json"));
   check("§AEVI-PARTY: the save field is declared", !!sch.properties?.partySeen);
   const PT = await import("../engine/party.js");
@@ -39236,7 +39236,7 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
   check("§AEVI-PARTY: …and a scene written before that still hides a departed member's want from the GM",
     PT.intentsOf({ ...sc0, party: [sc0.party[0]] }).map(i => i.by).join() === "v");
   check("§AEVI-PARTY: leaving removes the dock, and a save with no mark starts one on load",
-    /saveCharacter\(character\);\n  renderPartyPanel\(\);/.test(a) && /else \{ markPartySeen\(sc\); saveCharacter\(character\); \}/.test(a));
+    /saveCharacter\(character\);\n  renderPartyPanel\(\);/.test(a) && /if \(seen === null\) \{ markPartySeen\(sc\); saveCharacter\(character\); \}/.test(a));
   {
     const mk = n => ({ by: "v", name: "Vell", label: "acted", summary: "s".repeat(400), told: `telling ${n} ` + "x".repeat(2500), at: `2026-12-12T00:00:${String(n).padStart(2, "0")}Z` });
     let sc = { sceneId: "s", party: [{ characterId: "v" }, { characterId: "h" }], beats: [], turn: "v" };
@@ -39244,7 +39244,7 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     const last = sc.beats[sc.beats.length - 1];
     check("§AEVI-PARTY: ⛔ a beat carries the whole telling for the partner, the GM's summary stays short, and only the newest 8 keep it (Erik: 'the catch up … cuts off', 12-12)",
       last.told.startsWith("telling 9") && last.told.length > 2000 && last.summary.length <= 201 && sc.beats.filter(b => b.told).length === 8 && !sc.beats[0].told);
-    check("§AEVI-PARTY: …Catch up shows the telling, and the turn publishes it", /String\(b\.told \|\| b\.summary \|\| ""\)/.test(a) && /partyCatchup: beats/.test(a) && /main\.indexOf\(atTable \? '<div id="table-status">' : '<div class="choices">'\)/.test(a) && /turn\.sceneSummary, turn\.narration\)/.test(a));
+    check("§AEVI-PARTY: …the story shows the telling, and the turn publishes it", /sceneTurns\.push\(b\.unheard \? \{ summary: b\.summary \} : partnerRow\(b\)\)/.test(a) && !/partyCatchup|catchUpParty/.test(a) && /main\.indexOf\(atTable \? '<div id="table-status">' : '<div class="choices">'\)/.test(a) && /turn\.sceneSummary, turn\.narration\)/.test(a));
     check("§AEVI-PARTY: ⛔ a want once said leaves the box, and a half-typed one survives the poll (Erik, 12-12)",
       /value="\$\{esc\(_ppDraft\)\}"/.test(a) && /_ppDraft = ""; const i = document\.getElementById\("pp-intent"\)/.test(a) && !/value="\$\{esc\(mine\?\.text/.test(a));
   }
@@ -39935,8 +39935,8 @@ console.log("\n── §461 · who the others are, what a telling gave them, and
 
   // ── whose people are whose ──
   check("§461: ⛔ F122 — every GM in the party is told who walks with each player, and that is kept current by their own beats", /With Halvard Ness, and here too: Marrow, Ilse\./.test(P.partyBlockForGM(scene, "v"))
-    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine\)/.test(rd("app.js")));
-  check("§461: F123, U38 — Catch up says whose story the \"you\" belongs to, and the party list names you", /As <strong>\$\{esc\(shortName\(b\.name\)\)\}<\/strong>'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
+    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine, whatIDo\(\)\)/.test(rd("app.js")));
+  check("§461: F123, U38 — another player's telling says whose story the \"you\" belongs to, and the party list names you", /As \$\{esc\(shortName\(r\.name\) \|\| r\.name\)\}'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
 
   // ── an idle tab ──
   let pushes = 0; const save = { id: "c", playerKey: "p", name: "C", clock: { day: 1 }, _rev: 3 };
@@ -39974,7 +39974,7 @@ console.log("\n── §462 · S1: one Corvin, whoever met them; what one story 
   check("§462: ⛔ …and nothing private is written where the others' games can read it: not what is really true, not a lie somebody is keeping up", !/"truth"|thinks Vell is a clerk|mast was sound|wells|palm the key/.test(JSON.stringify(F.table)), JSON.stringify(facts.map(f => f.text)));
   const told = T.tableForGM(F);
   check("§462: every GM at the table is told of them once, with each one's standing, and who knows what", (told.match(/^- Corvin/gm) || []).length === 1 && /Toward Vell: warm/.test(told) && /Toward Halvard: cold/.test(told) && /Ilse Corvane Hathe, Cantor — here with Halvard/.test(told) && /\[Corvin says so; exposed\]/.test(told) && /\(known to Halvard\)/.test(told) && T.tableForGM({ ...F, party: F.party.slice(0, 1) }) === null);
-  check("§462: …in the party's part of every turn, and it is kept current by every beat, a start, a join and a load", /partyTimeForGM\(env\.sharedScene, env\.character\.id\), tableForGM\(env\.sharedScene\)/.test(rd("engine/gm_registry.js")) && /return s => seat\(freshenMember\(applyPartyReport/.test(rd("app.js")) && (rd("app.js").match(/seatMine\(\)/g) || []).length === 5);
+  check("§462: …in the party's part of every turn, and it is kept current by every beat, a start, a join and a load", /partyTimeForGM\(env\.sharedScene, env\.character\.id\), tableForGM\(env\.sharedScene\)/.test(rd("engine/gm_registry.js")) && /return s => seat\(freshenMember\(applyPartyReport/.test(rd("app.js")) && (rd("app.js").match(/seatMine\(\)/g) || []).length === 6);
   const gone = T.unseat(F, "h");
   check("§462: who leaves takes their people and their standings with them", !named(gone, "Ilse").length && named(gone, "Corvin").length === 1 && !named(gone, "Corvin")[0].toward.h && /removeMember\(unseat\(s, me\), me\)/.test(rd("app.js")));
 
@@ -40037,7 +40037,7 @@ console.log("\n── §464 · everybody chooses and the choice locks; one call 
   check("§464: ⛔ a choice locks once, with its roll, and nobody else's write changes it", T.hasLocked(one, V) && !T.hasLocked(one, H) && JSON.stringify(T.waitingOn(one)) === '["h"]' && T.lockAction(one, V, { label: "Something else" }, { round: 1, at: at(3) }) === one && T.tableOf(one).locks.v.degree === "success" && T.lockAction(base, "zz", lv, { round: 1, at: at(1) }) === base && T.lockAction(base, V, lv, { round: 2, at: at(1) }) === base);
   check("§464: nothing is told until everybody has chosen", !T.needsTelling(base) && !T.needsTelling(one) && T.needsTelling(both));
   const held = T.callStraggler(T.callStraggler(one, V, H, "wait", { round: 1, at: at(3) }), V, H, "wait", { round: 1, at: at(4) }), guard = T.callStraggler(one, V, H, "guard", { round: 1, at: at(3) }), gm = T.callStraggler(one, V, H, "gm", { round: 1, at: at(3) });
-  check("§464: ⛔ only the leader says whether the party goes on without somebody, waiting is counted, and it is never what they do", T.tableOf(held).held.h === 2 && !T.needsTelling(held) && T.needsTelling(guard) && T.tableOf(guard).locks.h.called === "guard" && T.tableOf(gm).locks.h.called === "gm" && T.callStraggler(T.lockAction(base, H, lh, { round: 1, at: at(1) }), H, V, "guard", { round: 1, at: at(2) }) === T.callStraggler(T.lockAction(base, H, lh, { round: 1, at: at(1) }), H, V, "guard", { round: 1, at: at(2) }) === false
+  check("§464: ⛔ only the leader says whether the party goes on without somebody, waiting is counted, and it is never what they do", T.tableOf(held).held.h === 2 && !T.needsTelling(held) && T.needsTelling(guard) && T.tableOf(guard).locks.h.called === "guard" && !T.tableOf(gm).locks.h && T.tableOf(gm).awayPlayed.h?.by === "leader" && T.needsTelling(gm) && T.callStraggler(T.lockAction(base, H, lh, { round: 1, at: at(1) }), H, V, "guard", { round: 1, at: at(2) }) === T.callStraggler(T.lockAction(base, H, lh, { round: 1, at: at(1) }), H, V, "guard", { round: 1, at: at(2) }) === false
     && !T.tableOf(T.callStraggler(T.lockAction(base, H, lh, { round: 1, at: at(1) }), H, V, "guard", { round: 1, at: at(2) })).locks.v && T.callStraggler(both, V, H, "guard", { round: 1, at: at(4) }) === both);
   const fight = T.lockAction(one, H, { called: "fight", label: "is in a fight of their own" }, { round: 1, at: at(3) }), back = T.lockAction(fight, H, lh, { round: 1, at: at(4) });
   check("§464: a fight of one's own holds the place and can be changed for a choice; when it ends the place is open again", T.needsTelling(fight) && T.tableOf(back).locks.h.label === "Stand between them" && !T.hasLocked(T.backFromFight(fight, H, at(5)), H) && T.backFromFight(both, H, at(5)) === both && !T.needsTelling(T.lockAction(T.lockAction(base, V, { called: "fight", label: "x" }, { round: 1, at: at(1) }), H, { called: "fight", label: "x" }, { round: 1, at: at(1) })));
@@ -40101,14 +40101,146 @@ console.log("\n── §464 · everybody chooses and the choice locks; one call 
   // ── the app ──
   const part = VA.slice(VA.indexOf("THE SHARED TABLE: ONE ROUND, ONE TELLING"), VA.indexOf("function callAtTable("));
   check("§464: ⛔ one line turns it off, and off is taking turns", /rules\?\.party\?\.sharedTable && character\?\.sharedSceneId && sharedScene\?\.party\?\.length > 1/.test(part) && JSON.parse(rd("content/packs/core/rules/party.json")).sharedTable === true && /"rules\/party\.json"/.test(rd("content/packs/core/manifest.json")) && /loadRule\("party", null\)/.test(rd("engine/state.js")) && /if \(partyDoc\) rules\.party = partyDoc;/.test(rd("engine/state.js")) && /sharedScene && !tableOn\(\) && !isMyTurn\(/.test(VA));
-  check("§464: ⛔ a choice is in the save before it is in the scene, so a reload or a dead line loses neither it nor its roll", part.indexOf("character.tableLock = {") < part.indexOf("saveCharacter(character);\n  busy = false;") && part.indexOf("saveCharacter(character);\n  busy = false;") < part.indexOf("await sendToTable();") && /mySays\(\)\.length \|\| \(myLock\(\) && !myLock\(\)\.in\)\) sendToTable\(\)/.test(VA) && /if \(tableOn\(\)\) \{ pendingPartyBeats = \[\];[^\n]*sendToTable\(\); \}/.test(VA));
+  check("§464: ⛔ a choice is in the save before it is in the scene, so a reload or a dead line loses neither it nor its roll", part.indexOf("character.tableLock = {") < part.indexOf("saveCharacter(character);\n  busy = false;") && part.indexOf("saveCharacter(character);\n  busy = false;") < part.indexOf("await sendToTable();") && /mySays\(\)\.length \|\| \(myLock\(\) && !myLock\(\)\.in\)\) sendToTable\(\)/.test(VA) && /if \(tableOn\(\)\) \{ markPartySeen\(sc\);[^\n]*sendToTable\(\); \}/.test(VA));
   check("§464: …a fight of my own and its last blow are told to me, not to the table; everything else I choose locks", /if \(tableOn\(\) && !activeEnc\(\) && !solo && \(resolution \|\| label\)\) \{ await lockForTable\(/.test(VA) && /itemAdvance: itemsAdvanced, solo: !!enc \}\)/.test(VA) && (VA.match(/const wait = tableHolds\(\); if \(wait\)/g) || []).length === 3);
-  check("§464: ⛔ a round that went on without my choice costs nothing, and says so", /const back = Math\.min\(Number\(w\.resolution\?\.energyTaken\) \|\| 0, character\.maxEnergy - character\.energy\);/.test(part) && /w\.round <= row\.n \? roundMissed\(\) : null/.test(part));
+  check("§464: ⛔ a round that went on without my choice costs nothing, and says so", /function giveBack\(n\) \{ const back = Math\.max\(0, Math\.min\(Number\(n\) \|\| 0, character\.maxEnergy - character\.energy\)\);/.test(part) && /giveBack\(/.test(part.slice(part.indexOf("function roundMissed("), part.indexOf("function roundMissed(") + 600)) && /w\.round <= row\.n \? roundMissed\(\) : null/.test(part));
   check("§464: ⛔ each round goes through the door a turn of my own goes through, and is marked lived before anything else can fail", part.indexOf("character.tableSeat = { ...seat, took: row.n") < part.indexOf("await landTurn({ ok: true, turn }") && (VA.match(/await landTurn\(/g) || []).length === 2);
   check("§464: an arrival, a night and the end of the road are told to everybody at once; a scene of the party's ends when its leader says", /if \(tableOn\(\) && !activeEnc\(\)\) return openAtTable\(prompt, news, aside\);/.test(VA) && /!activeEnc\(\) && turn\.sceneSummary && !turn\._round\)/.test(VA) && /The scene is everybody's, and it ends when/.test(VA));
-  check("§464: ⛔ S4 — the column is the telling, my part, who has chosen, my choices, the talk; who has chosen never shows what", /class="only-you" aria-label="Only you see this"/.test(VA) && /id="table-status"/.test(VA) && /id="table-chat-slot"/.test(VA) && /l\?\.called \? CALLED\[l\.called\] : l \? "has chosen"/.test(part) && !/esc\(l\.label\)|esc\(t\.locks/.test(part) && /!turn\._retold && !turn\._round\)/.test(VA));
+  check("§464: ⛔ S4 — the column is the telling, my part, who has chosen, my choices, the talk; who has chosen never shows what", /class="only-you" aria-label="Only you see this"/.test(VA) && /id="table-status"/.test(VA) && /id="table-chat-slot"/.test(VA) && /l\?\.called \? CALLED\[l\.called\] : l\?\.how \? esc\(WITH\[l\.how\]\(l\)\) : l \? "has chosen"/.test(part) && !/esc\(l\.label\)|esc\(t\.locks/.test(part) && /!turn\._retold && !turn\._round\)/.test(VA));
   const cs = JSON.parse(rd("schemas/character.schema.json")).properties;
   check("§464: the save's fields are declared", !!cs.tableLock && !!cs.tableSay && !!cs.tableSeat);
+}
+
+/* ═════ §465 — GOING WITH SOMEBODY, AND SOMEBODY WHO IS AWAY (CCODE-777; Aevi's addenda 3 and 4) ═════ */
+console.log("\n── §465 · back somebody up, put a craft into what they do, stand in front of them, or hold; and a player who is away is played like a companion (CCODE-777) ──");
+{
+  const T = await import("../engine/table.js"), RD = await import("../engine/round.js"), PR = await import("../engine/progression.js"), PC = await import("../engine/practice.js"), P = await import("../engine/party.js"), VA = rd("app.js");
+  const at = (s) => new Date(1.9e12 + s * 1000).toISOString(), V = "v", H = "h", U = "u";
+  const base = { sceneId: "s", createdBy: V, leader: V, beats: [{ by: U, at: at(0), label: "x", summary: "Usnea named the bark" }], intents: { u: { text: "a woman to ride my branches", at: at(0) } },
+    party: [{ characterId: V, name: "Vell Saumblau", does: ["KNOW", "HARM"] }, { characterId: H, name: "Halvard Ness", does: ["PROTECT", "KNOW"] }, { characterId: U, name: "Usnea Beard", pronouns: "they/them", does: ["RESTORE"] }], table: {} };
+  // what the roll says of itself: the die, the chance before its ends are cut, what a helper is worth (`companionBonus`) and what acting alone took off
+  const roll = { d: 62, raw: 54, lo: 5, hi: 95, band: 15, per: 5, room: 10, solo: 4, tags: ["knowledge"], families: ["KNOW"] };
+  const act = { label: "Press Corvin", degree: "partial", family: "KNOW", own: "## RESOLUTION\nResult: partial", roll }, lock = (s, id, l, n) => T.lockAction(s, id, l, { round: 1, at: at(n) });
+  const one = lock(base, V, act, 1);
+
+  // ── backing up ──
+  const back = lock(one, H, { label: "Back Vell up", how: "back", with: V }, 2), h = T.helpOn(back, V);
+  check("§465: ⛔ somebody who backs you up is worth what a companion is (+5) and you are not alone (the 4 for that comes off): the same die, read again", h.plus === 5 && h.solo === 4 && h.chance === 63 && h.was === "partial" && h.degree === "success" && T.helpOn(one, V) === null, JSON.stringify(h));
+  const two = lock(back, U, { label: "Back Vell up", how: "back", with: V }, 3), many = T.helpOn({ ...two, party: two.party.map(m => ({ ...m, does: ["KNOW"] })) }, V), full = T.helpOn(lock(lock(base, V, { ...act, roll: { ...roll, room: 0 } }, 1), H, { label: "x", how: "back", with: V }, 2), V);
+  check("§465: …within the cap companions share: two that fit are +10 at most, none when companions have filled it, and one whose crafts are no help here only keeps you company", many.plus === 10 && full.plus === 0 && full.chance === 58 && T.helpOn(two, V).plus === 5 && T.besides(two, V).find(b => b.id === U).fits === false, JSON.stringify([many, full]));
+  const crit = (d) => T.helpOn(lock(lock(base, V, { ...act, degree: d }, 1), H, { label: "x", how: "back", with: V }, 2), V).degree;
+  check("§465: ⛔ help only helps, and a critical stands as it fell", crit("crit_failure") === "crit_failure" && crit("crit_success") === "crit_success" && crit("success") === "success" && crit("failure") === "success");
+  check("§465: …and the worth of a helper is the companions' own rule, not a number of the table's", /return \{ bonus: Math\.min\(effCap, bonus\), helpers, cap: effCap, per \};/.test(rd("engine/companions.js")) && /resolution\.helpRoom = \{ per: comp\.per, room: comp\.cap - comp\.bonus \};/.test(VA));
+
+  // ── joining with a craft ──
+  const offer = lock(base, H, { label: "Join Vell with Fault-Sense", how: "join", with: V, craft: { id: "fault_sense", name: "Fault-Sense", level: 2 } }, 1);
+  const jl = { ...act, degree: "crit_success", joined: { by: H, name: "Halvard Ness", craft: { id: "fault_sense", name: "Fault-Sense" }, mine: { id: "verity", name: "Verity" }, fresh: true } }, joint = lock(lock(offer, V, jl, 2), U, { label: "Hold, and watch", how: "hold" }, 3);
+  const msg = RD.roundMessage(joint, { teller: V });
+  check("§465: ⛔ a craft joined to an act is in its one roll, and is not counted a second time as a pair of hands", T.helpOn(joint, V).plus === 0 && T.tableOf(joint).locks.h.roll === undefined && (msg.match(/TOGETHER: Vell Saumblau and Halvard Ness, in one act: Verity joined by Fault-Sense\. One roll/g) || []).length === 1 && /Halvard Ness puts Fault-Sense into what Vell Saumblau does\. It is ONE act by two people/.test(msg) && /name it in "discovery" under Vell Saumblau's ops/.test(msg), msg.slice(0, 1600));
+  const resolved = (s, result, n = 9) => T.resolveRound(T.claimTelling(s, { by: V, at: at(n), round: 1 }), { round: 1, by: V, at: at(n + 1), result: { shared: "It is done.", ...result }, told: { locks: Object.fromEntries(Object.entries(T.tableOf(s).locks).map(([k, l]) => [k, l.at])), events: [] } });
+  const J = T.tableOf(resolved(joint, { ops: { v: { discovery: { name: "The Cracked Word", description: "where a lie will break" } } } })).rounds[0];
+  check("§465: ⛔ a strong success with two crafts new to each other is found by both, each told who with, and neither's own ops hold it", J.did.v.found?.name === "The Cracked Word" && J.did.h.found?.name === "The Cracked Word" && J.did.v.found.with === "Halvard Ness" && J.did.h.found.with === "Vell Saumblau" && J.ops.v.discovery === undefined && J.did.v.joined === H && J.did.h.how === "join" && !T.tableOf(resolved(lock(lock(offer, V, { ...jl, degree: "success" }, 2), U, { label: "x", how: "hold" }, 3), {})).rounds[0].did.v.found);
+  const vs = { discoveries: [] }, hs = { discoveries: [] }, f = J.did.v.found;
+  for (const [c, w] of [[vs, "Halvard Ness"], [hs, "Vell Saumblau"]]) PR.recordDiscovery(c, { name: f.name, description: f.description, abilityIds: f.ids, names: f.names, together: w, day: 5 });
+  check("§465: ⛔ …the same find on both saves, known the next time either joins the other with that pair, and not to one pair of hands", vs.discoveries[0].key === hs.discoveries[0].key && !!PR.knownDiscovery(vs, ["verity", "fault_sense"], "", { together: true }) && !!PR.knownDiscovery(hs, ["fault_sense", "verity"], "", { together: true }) && PR.knownDiscovery(vs, ["verity", "fault_sense"]) === null && /only done by two people/.test(PR.discoveriesForGM?.(vs) || rd("engine/progression.js")));
+  const rec = { practice: { coActivations: {} } }; PC.recordTogether(rec, "verity", "fault_sense"); PC.recordTogether(rec, "verity", "verity");
+  check("§465: …the pair counts toward what may ripen, on each sheet, and a craft with itself is no pair", Object.values(rec.practice.coActivations).join() === "1");
+  check("§465: ⛔ the roll, its odds on the button, its crits and whether it is new all ask the same question about somebody's craft", /const nv = noveltyOf\(choice\), joint = jointOf\(choice\);/.test(VA) && (VA.match(/modsWith\(mods, joint/g) || []).length >= 2 && /function noveltyOf\(choice\)[\s\S]{0,700}jointOf\(choice\)/.test(VA) && /function choiceCritTerms\(choice, joint = jointOf\(choice\)\)/.test(VA));
+  const late = lock(one, H, { label: "Join Vell", how: "join", with: V, craft: { id: "fault_sense", name: "Fault-Sense" } }, 2);
+  check("§465: ⛔ a craft that came after the act was chosen is told as help, and its energy goes back", /Halvard Ness goes with Vell Saumblau and backs Vell Saumblau up/.test(RD.roundMessage(lock(late, U, { label: "x", how: "hold" }, 3), { teller: V })) && T.helpOn(late, V).plus === 5 && /else if \(mine\?\.lock\.craft\) \{ const back = giveBack\(mine\.taken\);/.test(VA));
+
+  // ── standing in front of somebody; holding ──
+  const cover = lock(lock(one, H, { label: "Cover Vell", how: "cover", with: V }, 2), U, { label: "Hold, and watch", how: "hold" }, 3);
+  const hit = RD.readRound({ shared: "The beam comes down across the three of them and the lamp goes out.", choices: { Vell: [{ label: "Look up" }] }, ops: { Vell: { characterDeltas: { health: -6, energy: -1 } }, Halvard: { characterDeltas: { health: -1 } } } }, cover);
+  check("§465: ⛔ a hurt meant for somebody who is covered lands on whoever stood there, and it is counted", hit.ops.v.characterDeltas.health === 0 && hit.ops.v.characterDeltas.energy === -1 && hit.ops.h.characterDeltas.health === -7 && hit.took.h === 6 && T.tableOf(resolved(cover, hit)).rounds[0].did.h.took === 6, JSON.stringify(hit.ops));
+  const held = RD.readRound({ shared: "The beam comes down across the three of them and the lamp goes out.", choices: { Vell: [{ label: "Look up" }] }, ops: { Usnea: { characterDeltas: { health: -4 } } } }, lock(lock(lock(base, U, { label: "Hold, and watch", how: "hold" }, 1), H, { label: "Cover Usnea", how: "cover", with: U }, 2), V, act, 3));
+  check("§465: …somebody who only holds can be covered; healing is left where it was meant; and a cover is no help on a roll", held.ops.h.characterDeltas.health === -4 && held.ops.u.characterDeltas.health === 0 && RD.readRound({ shared: "The beam comes down across the three of them and the lamp goes out.", choices: { Vell: [{ label: "Look up" }] }, ops: { Vell: { characterDeltas: { health: 3 } } } }, cover).ops.v.characterDeltas.health === 3 && T.helpOn(cover, V).plus === 0);
+  const cm = RD.roundMessage(cover, { teller: V });
+  check("§465: the GM is told all three as they are", /Halvard Ness stands between Vell Saumblau and harm, and does nothing else/.test(cm) && /Usnea Beard — holds, and watches/.test(cm) && /Usnea Beard starts nothing this round/.test(cm));
+  check("§465: nobody goes with themself, with somebody who is not there, or in a way there is not", [{ how: "back", with: V }, { how: "back", with: "zz" }, { how: "carry", with: H }].every(x => !T.tableOf(lock(base, V, { label: "x", ...x }, 1)).locks.v.how));
+  check("§465: ⛔ the roll that was shared says who was with it, and the last word on it is the last thing the GM reads of it", /⛔ THEIR HELP TURNED IT: the chance is 63, so what would have been a PARTIAL is a SUCCESS\. Tell the SUCCESS/.test(RD.roundMessage(lock(back, U, { label: "x", how: "hold" }, 3), { teller: V })));
+
+  // ── away ──
+  const gone = T.callStraggler(back, V, U, "gm", { round: 1, at: at(3) }), gm = RD.roundMessage(gone, { teller: V });
+  check("§465: ⛔ the leader's call, in a round as in a fight: they are away, the GM has them, and they have locked nothing of their own", JSON.stringify(T.tableOf(gone).awayPlayed.u) === JSON.stringify({ since: at(3), by: "leader" }) && !T.tableOf(gone).locks.u && T.needsTelling(gone) && T.besides(gone, V).some(b => b.id === U && b.how === "back"));
+  check("§465: ⛔ they are told to the GM as a companion is: what they bring, what they want, what they last did, and whom they are with", /### Usnea Beard — IS AWAY, AND YOU PLAY THEM/.test(gm) && /play Usnea like a strong companion/.test(gm) && /What they bring: restore\./.test(gm) && /a woman to ride my branches/.test(gm) && /What they last did: Usnea named the bark\./.test(gm) && /they go with Vell Saumblau and back Vell Saumblau up/.test(gm) && /Usnea Beard: away for now, and yours to play/.test(gm));
+  check("§465: ⛔ …and what is never theirs to decide while they are away is said", ["a big decision", "a promise", "their money spent", "a craft learned", "a step in love", "leaving the party"].every(w => gm.includes(w)));
+  const mine = RD.readRound({ shared: "The beam comes down across the three of them and the lamp goes out.", choices: { Vell: [{ label: "Look up" }] }, ops: { Usnea: { characterDeltas: { health: -2, energy: -3, coin: -40 }, itemUpdates: [{ op: "lose", name: "seal" }], learnAbility: { id: "x" }, codexUpdates: [{ topic: "the cut" }] } } }, gone).ops.u;
+  check("§465: ⛔ …and whatever the telling says, only their body and what they came to know moves", JSON.stringify(mine) === JSON.stringify({ characterDeltas: { health: -2, energy: -3 }, codexUpdates: [{ topic: "the cut" }] }), JSON.stringify(mine));
+  const row = T.tableOf(resolved(gone, {})).rounds[0];
+  check("§465: the round says they were away and beside whom, what the act taught it taught them, and it lands on their save like any other", row.did.u.away && row.did.u.how === "back" && row.did.u.with === V && row.for.includes(U) && /if \(act\?\.degree && act\.degree !== "auto"\) character\.xp \+= /.test(VA) && T.roundsToTake(resolved(gone, {}), U, 0).length === 1);
+  const again = T.lockAction(resolved(gone, {}), U, { label: "Open the book" }, { round: 2, at: at(30) });
+  check("§465: ⛔ they stay away until they choose for themselves again, and that is all it takes; or they say they are back", T.tableOf(resolved(gone, {})).awayPlayed.u && !T.tableOf(again).awayPlayed.u && T.tableOf(again).locks.u && !T.tableOf(T.backFromAway(gone, U)).awayPlayed.u);
+  const lead = T.playAway(one, V, { by: "self", at: at(4) });
+  check("§465: ⛔ a leader who steps away hands the lead on, and the last one playing cannot be away", P.leaderOf(T.playAway(base, V, { by: "self", at: at(4) })) === H && P.leaderOf(lead) === H && T.playAway(T.playAway(T.playAway(base, V, { by: "self", at: at(4) }), H, { by: "self", at: at(5) }), U, { by: "self", at: at(6) }).table.awayPlayed.u === undefined);
+  const cfg = rj("content/packs/core/rules/party.json").awayMinutes, late2 = (s, m) => T.overdue(s, { at: new Date(Date.parse(at(2)) + m * 60000).toISOString(), minutes: cfg });
+  check("§465: ⛔ ten minutes after everybody else is settled, the last one missing is played, and never two of them because one player opened the game; the leader's \"wait\" starts it again; nobody is played because nobody has chosen", cfg === 10 && JSON.stringify(late2(back, 10.1)) === '["u"]' && !late2(back, 9.8).length && !late2(one, 600).length && !T.overdue(T.callStraggler(one, V, H, "gm", { round: 1, at: at(5000) }), { at: at(5100), minutes: cfg }).length && T.overdue(T.callStraggler(one, V, H, "gm", { round: 1, at: at(5000) }), { at: at(5700), minutes: cfg }).join() === U && !T.overdue(base, { at: at(9e5), minutes: cfg }).length && !T.overdue(T.callStraggler(back, V, U, "wait", { round: 1, at: at(500) }), { at: at(700), minutes: cfg }).length && /by: "timeout"/.test(VA));
+  const solo = T.unseat(T.unseat(gone, H), U);
+  check("§465: nobody is left away at a table that is gone", !Object.keys(T.tableOf(solo).awayPlayed).length);
+  let long = T.playAway(base, U, { by: "self", at: at(1) }); for (let n = 1; n <= 30; n++) { for (const id of [V, H]) long = T.lockAction(long, id, { label: "x".repeat(300), own: "o".repeat(6000) }, { round: n, at: at(n * 20) }); long = T.resolveRound(long, { round: n, by: V, at: at(n * 20 + 5), result: { shared: "y".repeat(3500), summary: "s".repeat(200), ops: { u: { characterDeltas: { health: -1 } } } } }); for (const id of [V, H]) long = T.tookRound(long, id, n); }
+  const wait = T.roundsToTake(long, U, 0), kb = JSON.stringify(long, null, 2).length / 1024;
+  check("§465: somebody away for a long evening has it to live when they come back: the last rounds whole, the older as a line, and the file stays small", wait.length === 30 && wait.filter(r => r.brief).length === 30 - T.TABLE_CAPS.rounds && !wait[29].brief && wait.every(r => r.ops.u.characterDeltas.health === -1), `${wait.length} rounds, ${wait.filter(r => r.brief).length} brief, ${kb.toFixed(0)} KB`);
+  check("§465: …and the file stays small", kb < 120, `${kb.toFixed(0)} KB`);
+
+  check("§465: the page shows who goes with whom, and never what somebody has chosen for themself", /l\?\.how \? esc\(WITH\[l\.how\]\(l\)\) : l \? "has chosen"/.test(VA) && /Play me while I/.test(VA) && /data-tt-with="join"/.test(VA));
+  check("§465: U42 — a choice that locks says what it took out of you, as a turn of one's own does", /paid = r\?\.energyTaken \|\| w\?\.taken \|\| 0/.test(VA) && /energy \\u2212\$\{paid\}/.test(VA));
+}
+
+/* ═════ §466 — A PLAYER IS NOBODY'S TOWNSPERSON (CCODE-777; Aevi's F127, P44) ═════ */
+console.log("\n── §466 · somebody another player plays stands in my records once, as who they are (CCODE-777) ──");
+{
+  const B = await import("../engine/partybond.js"), RC = await import("../engine/reconcile.js"), VA = rd("app.js");
+  const scene = { sceneId: "s", party: [{ characterId: "char-mxkh6igz", name: "Vell Saumblau" }, { characterId: "char-mr6eq1a5", name: "Usnea Beard" }, { characterId: "h", name: "Halvard Ness" }],
+    table: { cast: { t: { id: "t", name: "Tamsin Oakhollow Ruhn", toward: {} }, c: { id: "c", name: "Corvin Aldertide", toward: {} } }, facts: [{ text: "The tone is kin.", saidBy: "Tamsin Oakhollow Ruhn", knownTo: [] }] } };
+  const vell = () => ({ id: "char-mxkh6igz", name: "Vell Saumblau", npcRegistry: { "the-bark-giant": { id: "the-bark-giant", name: "Tamsin Oakhollow Ruhn", relationship: 2, aliases: ["the bark-giant"] }, corvin: { id: "corvin", name: "Corvin Aldertide" } },
+    company: [{ npcId: "the-bark-giant" }, { npcId: "corvin" }], establishedFacts: [{ id: "claim-1", text: "The tone is kin.", basis: "said", saidBy: "the-bark-giant", saidByName: "Tamsin Oakhollow Ruhn" }], partyBonds: { "char-mr6eq1a5": { score: 3, heardIn: ["s"], name: "Usnea Beard" } } });
+  const v = vell(), step = RC.CHARACTER_STEPS.find(s => s.id === "the-bark-giant-is-usnea-beard"), said = step.apply(v, { day: 5 });
+  check("§466: ⛔ Vell's save holds Usnea once: the stranger's record is gone from Vell's people and company, and what the stranger said is said by Usnea", !v.npcRegistry["the-bark-giant"] && !!v.npcRegistry.corvin && v.company.length === 1 && v.establishedFacts[0].saidBy === "char-mr6eq1a5" && v.establishedFacts[0].saidByName === "Usnea Beard" && said.notes.length === 1, JSON.stringify(v));
+  check("§466: ⛔ …nothing is lost: the whole record is kept on the link between them, the made-up name is remembered, and no bond moved", v.partyBonds["char-mr6eq1a5"].was[0].relationship === 2 && v.partyBonds["char-mr6eq1a5"].aka.includes("Tamsin Oakhollow Ruhn") && v.partyBonds["char-mr6eq1a5"].score === 3);
+  check("§466: …once, for that save and that name, and no other", !step.apply(v, {}).notes && !step.apply({ ...vell(), id: "x" }, {}).notes && step.playerFacing === true);
+  const seated = B.seatKnownAs(scene, v);
+  check("§466: ⛔ every game at the table learns that name, its row among the party's people goes, and its words are Usnea's", seated.party[1].aka.includes("Tamsin Oakhollow Ruhn") && !seated.table.cast.t && !!seated.table.cast.c && seated.table.facts[0].saidBy === "Usnea Beard" && B.seatKnownAs(seated, v) === seated && B.seatKnownAs(scene, { id: "h" }) === scene);
+  const hal = { id: "h", name: "Halvard Ness", npcRegistry: { a: { id: "a", name: "Tamsin Oakhollow Ruhn" }, b: { id: "b", name: "Vell Orrin" }, c: { id: "c", name: "Usnea Beard" } }, establishedFacts: [] };
+  const folded = B.foldPlayers(hal, seated);
+  check("§466: ⛔ a record by another player's own name, or one the table knows them by, is folded; somebody who only shares a first name is left alone", folded.length === 2 && Object.keys(hal.npcRegistry).join() === "b" && !B.foldPlayers(hal, seated).length, JSON.stringify(folded));
+  check("§466: ⛔ …and a telling cannot write one down again", JSON.stringify(B.withoutPlayers(hal, seated, [{ op: "meet", name: "Usnea" }, { op: "meet", name: "Tamsin Oakhollow Ruhn" }, { op: "meet", name: "Corvin Aldertide" }, { op: "update", npcId: "b", name: "Vell Orrin" }, { op: "note" }]).map(u => u.name || u.op)) === '["Corvin Aldertide","Vell Orrin","note"]');
+  check("§466: …alone there is nobody else to be, and I am not folded into myself", !B.foldPlayers(vell(), { party: [] }).length && B.playerCalled(v, scene, "Vell Saumblau") === null);
+  check("§466: the app folds when a party settles, drops them from every turn's people, and lets a player say who somebody really is", /foldPlayers\(character, sharedScene/.test(VA) && /withoutPlayers\(character, sharedScene/.test(VA) && /played by somebody else, here with you/.test(VA));
+  check("§466: …being listened to does not wipe what the link remembers", (() => { const c = vell(); step.apply(c, {}); B.noteHeard(c, { by: "char-mr6eq1a5", name: "Usnea Beard", sceneId: "s9", rules: {} }); return c.partyBonds["char-mr6eq1a5"].was?.length === 1; })());
+}
+
+/* ═════ §467 — THE STORY SCROLLS BACK (CCODE-778; `po/SPEC_aevi_story_scrollback.md`) ═════ */
+console.log("\n── §467 · every telling stands above the one on the page, the other players' in their place, and nothing has to be caught up on (CCODE-778) ──");
+{
+  const S = await import("../engine/story.js"), GM = await import("../engine/gm.js"), VA = rd("app.js"), css = rd("style.css");
+  const mk = (n, words = 40) => S.ownRow({ sceneSummary: `Beat ${n}.`, narration: `Telling ${n}. ${"word ".repeat(words)}` }, { did: `Do thing ${n}`, degree: "success", at: `2026-12-12T00:${String(n).padStart(2, "0")}:00Z` });
+  let rows = []; for (let n = 1; n <= 3; n++) rows = S.keepWords([...rows, mk(n)]);
+  check("§467: ⛔ after three turns the save holds three tellings, with what was done, how it went and when", rows.length === 3 && rows.every(r => r.narration.startsWith("Telling") && r.player && r.degree === "success" && r.at));
+  for (let n = 4; n <= 15; n++) rows = S.keepWords([...rows, mk(n)]);
+  check("§467: ⛔ the thirteenth takes the words of the oldest and leaves its line", rows.length === 15 && rows.filter(S.wordsOf).length === 12 && !rows[2].narration && rows[2].summary === "Beat 3." && !!rows[3].narration);
+  let big = []; for (let n = 1; n <= 40; n++) big = S.keepWords([...big, mk(n, 2000)]);
+  check("§467: …so a save grows by about 50 KB and no more", JSON.stringify(big).length < 56000 && big.filter(S.wordsOf).every(r => r.narration.length <= 4001), `${(JSON.stringify(big).length / 1024).toFixed(1)} KB`);
+
+  const beat = { by: "h", name: "Halvard Ness", label: "Ask Corvin", degree: "partial", summary: "Halvard asked plainly.", told: "You lean on the rail. QUILLWORT.", at: "2026-12-12T01:00:00Z" };
+  const told = S.partnerRow(beat), scene = [...rows.slice(-2), told, S.wentRow("The night went by.")], now = rows[rows.length - 1].narration;
+  const on = S.storyRows({ before: [mk(0)], turns: scene, now: `${now}\n\n*You found a cord.*` });
+  check("§467: ⛔ the telling on the page is where the story divides: what came before it is above, and what the others did since is under it, in order", on.above.length === 2 && on.since.length === 2 && on.since[0].by === "h" && on.since[1].went && S.storyRows({ turns: scene, now: null }).above.length === 4 && S.storyRows({ turns: scene, now: "Somebody steps out of the dark." }).above.length === 4, JSON.stringify([on.above.length, on.since.length]));
+  check("§467: …another player's telling is never taken for mine, whatever its words", S.storyRows({ turns: [told, mk(5)], now: beat.told }).above.length === 2);
+  check("§467: ⛔ what is unread says who acted and how often, or what happened; read, it says nothing", S.unreadLine([told, S.partnerRow(beat)]) === "Halvard Ness acted: 2 turns to read" && S.unreadLine([S.wentRow("The night went by.")]) === "The night went by." && S.unreadLine([{ ...told, new: undefined }]) === null && S.unreadLine([S.wentRow("x", null, { quiet: true })]) === null);
+
+  const closed = S.closeStory([], rows, { place: "The Cut" });
+  check("§467: ⛔ a scene that ends leaves its tellings on the page: twelve in all, counting the scene that follows, and the last says where it ended", closed.filter(S.wordsOf).length === 12 && closed[closed.length - 1].over === "The Cut" && S.keepBefore(closed, [mk(20), mk(21)]).filter(S.wordsOf).length === 10 && S.closeStory(closed, [], {}).length === closed.length && S.keepBefore(closed, big).length === 0);
+  const gm = GM.renderSceneHistory([{ ...rows[14], only: "A cold hand on your sleeve." }, told]);
+  check("§467: ⛔ the GM is told what another player did, and never reads their telling, which is written to their own \"you\"", gm.includes("Halvard asked plainly.") && !gm.includes("QUILLWORT") && /Told to this player alone: A cold hand/.test(gm), gm.slice(0, 600));
+  check("§467: …and the scenes before this one are not in its memory of this one", !/storyBefore/.test(rd("engine/gm.js")) && !/storyBefore/.test(rd("engine/gm_registry.js")));
+
+  check("§467: ⛔ wherever a scene ends, its tellings are kept: there is one way to end one", (VA.match(/sceneTurns = endOfScene\(\)/g) || []).length >= 8 && (VA.match(/sceneTurns = \[\];/g) || []).length === 2 /* where it is declared, and where a save is opened */ && /character\.storyBefore = closeStory\(/.test(VA));
+  check("§467: ⛔ Catch up is gone, and what it held is in the story", !/pendingPartyBeats|partyCatchup|catchUpParty|party-catchup/.test(VA.replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, "")) && !/party-catchup/.test(css) && /takeBeats\(remote, newBeats\)/.test(VA) && /Read it\$\{there \?/.test(VA));
+  check("§467: ⛔ a look at the party redraws the story and nothing else, so what is being typed stays, and the page does not move under a reader", /function freshStory\(\) \{[\s\S]{0,900}window\.scrollBy\(0, moved\)/.test(VA) && !/renderPlay\(|redrawPlay\(/.test(VA.slice(VA.indexOf("function freshStory()"), VA.indexOf("let _storyEye"))));
+  const dial = rj("content/packs/core/rules/play.json");
+  check("§467: one line turns it off, and how much it keeps and opens is in the same place", dial.scrollback === true && dial.keep === 12 && dial.open === 3 && /"rules\/play\.json"/.test(rd("content/packs/core/manifest.json")) && /loadRule\("play", null\)/.test(rd("engine/state.js")) && /back: CONTENT\.rules\?\.play\?\.scrollback !== false/.test(VA) && /if \(!storyDials\(\)\.back \|\| !rows\.length\) return "";/.test(VA));
+  check("§467: the save's fields are declared", ["storyBefore", "partyBonds", "activeScene"].every(k => !!rj("schemas/character.schema.json").properties[k]) && !!rj("schemas/character.schema.json").properties.activeScene.properties?.turns);
+  check("§467: the page is named for what it is with the story above it, so it comes back to where it was read", /if \(\/\^\\s\*<div class="layout\[ "\]\/\.test\(s\)\) return "play";/.test(VA));
 }
 
 /* ══════════ REPORT ══════════ */

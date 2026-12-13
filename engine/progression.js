@@ -1043,25 +1043,27 @@ export function discoveryKey(abilityIds = [], noveltyHint = "") {
 
 /** If the character already discovered this technique, return it (novelty is
  *  no longer novel — it's earned skill, with a standing bonus). */
-export function knownDiscovery(character, abilityIds, noveltyHint = "") {
-  const key = discoveryKey(abilityIds, noveltyHint);
-  return (character.discoveries || []).find(d => d.key === key) ||
-         (character.discoveries || []).find(d => d.abilities.length > 1 && d.abilities.slice().sort().join("+") === [...abilityIds].sort().join("+")) || null;
+/** CCODE-777: one found by two people (`together`) is known to whoever does it with somebody; one pair of hands does not have it. */
+export function knownDiscovery(character, abilityIds, noveltyHint = "", { together = false } = {}) {
+  const key = discoveryKey(abilityIds, noveltyHint), mine = (character.discoveries || []).filter(d => together || !d.together);
+  return mine.find(d => d.key === key) ||
+         mine.find(d => d.abilities.length > 1 && d.abilities.slice().sort().join("+") === [...abilityIds].sort().join("+")) || null;
 }
 
 /** Record a freshly minted technique (only ever called after a validated
  *  crit-success on a novel/combo action). */
-export function recordDiscovery(character, { name, description, abilityIds, noveltyHint, day }) {
+export function recordDiscovery(character, { name, description, abilityIds, noveltyHint, day, together = null, names = null }) {
   character.discoveries = character.discoveries || [];
   const key = discoveryKey(abilityIds, noveltyHint);
-  if (character.discoveries.some(d => d.key === key)) return null;
+  if (character.discoveries.some(d => d.key === key && !!d.together === !!together)) return null;
   const d = {
     key,
     id: slugify(name),
     name: String(name).slice(0, 60),
     description: smartClamp(String(description || ""), 300), // SNG-152
     abilities: abilityIds,
-    discoveredDay: day ?? null
+    discoveredDay: day ?? null,
+    ...(together ? { together, names } : {})   // CCODE-777: whom it was found with; half of it is theirs
   };
   character.discoveries.push(d);
   return d;
@@ -1223,7 +1225,7 @@ export function abilitiesForGM(character, catalog, branchForks = null, rules = {
           + (sf.offIdiom ? `\nOFF-IDIOM (guidance, do not narrate): ${sf.offIdiom.replace(/^\s*(?:\u26a0\ufe0f?\s*)?Not this craft[.:]?\s*/i, "")}` : ""); })());
   }
   for (const d of character.discoveries || []) {
-    lines.push(`### ✦ Discovered technique: ${d.name}\n${d.description} (combines: ${d.abilities.join(" + ")}; earned through play — no novelty penalty, +bonus)`);
+    lines.push(`### ✦ Discovered technique: ${d.name}\n${d.description} (combines: ${d.abilities.join(" + ")}; ${d.together ? `found together with ${d.together}, and only done by two people, one craft each` : "earned through play — no novelty penalty, +bonus"})`);
   }
   return lines.length ? lines.join("\n\n") : null;
 }

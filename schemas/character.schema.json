@@ -17,7 +17,7 @@
     "tableLock": { "type": ["object", "null"], "description": "CCODE-776: my choice for the round the party is in, with what was rolled for it, until that round is told. It is here before it is in the scene, so a reload or a dead line loses neither.", "properties": { "sceneId": { "type": "string" }, "round": { "type": "integer" }, "at": { "type": "string" }, "lock": { "type": "object" }, "resolution": { "type": ["object", "null"] }, "words": { "type": ["string", "null"] }, "claimReading": { "type": ["object", "null"] }, "lieMaking": { "type": ["object", "null"] }, "jobs": { "type": "array" }, "invitation": { "type": ["string", "null"] }, "in": { "type": "boolean" }, "why": { "type": "string" } } },
     "tableSay": { "type": ["object", "null"], "description": "CCODE-776: what has happened to me that the party's next telling has to know, until the scene has it: { sceneId, list: [{ text, at, now }], why }." },
     "tableSeat": { "type": ["object", "null"], "description": "CCODE-776: the last round of this scene I have lived (`took`), and a line for each I was there for, which go into the chronicle when I leave.", "properties": { "sceneId": { "type": "string" }, "took": { "type": "integer" }, "said": { "type": "array", "maxItems": 40 } } },
-    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what was still waiting behind Catch up instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" }, "chat": { "type": "string", "description": "CCODE-774: the newest line of the table chat this player has read." } } },
+    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what had not reached their story yet instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" }, "chat": { "type": "string", "description": "CCODE-774: the newest line of the table chat this player has read." } } },
     "passage": { "type": ["object", "null"], "description": "CCODE-772: who agreed to carry this character on their next journey from a place, and how: { by, placeId, day, carrier: { how: ride|machine|fly|craft, way: road|air|open, speed, name, by, craftId, toll, tell } }. Gone when the journey ends." },
     "partyTime": { "type": "object", "description": "CCODE-771: in a shared scene, what has passed for this character since they joined and how much of the others' time they have already lived, so an hour passes once for everyone whoever's turn took it. `own` is their clock at the last look, in hours.", "properties": { "sceneId": { "type": "string" }, "own": { "type": "number" }, "spent": { "type": "number" }, "others": { "type": "number" }, "rests": { "type": "object" }, "room": { "type": ["string", "null"] }, "roomAs": { "type": ["string", "null"] } } },
     "worldRevision": {
@@ -400,7 +400,34 @@
         "object",
         "null"
       ],
-      "description": "Serialized in-progress scene so a closed tab resumes exactly where it left off."
+      "description": "Serialized in-progress scene so a closed tab resumes exactly where it left off.",
+      "properties": {
+        "turns": {
+          "type": "array",
+          "maxItems": 40,
+          "description": "CCODE-778: a row for each telling of this scene, oldest first (engine/story.js). `player` is what I did, `narration` the words, `only` what I alone was told, `degree` and `at`; another player's has `by`, `name`, `label` and `told`. The newest twelve keep their words. `new` is one I have not read.",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "storyBefore": {
+      "type": "array",
+      "description": "CCODE-778: the tellings of the scenes before this one that the page still shows, as in `activeScene.turns`; `over` on the last of a scene is where it ended. Twelve tellings in all, with this scene's. The GM never reads it.",
+      "items": { "type": "object" }
+    },
+    "partyBonds": {
+      "type": "object",
+      "description": "Between this character and other players' characters, by character id (engine/partybond.js).",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "score": { "type": "number" },
+          "name": { "type": "string" },
+          "heardIn": { "type": "array" },
+          "aka": { "type": "array", "maxItems": 6, "items": { "type": "string" }, "description": "CCODE-777: names my story once took them for." },
+          "was": { "type": "array", "maxItems": 3, "items": { "type": "object" }, "description": "CCODE-777: the townsperson's record that turned out to be them, whole, so that a wrong fold can be undone." }
+        }
+      }
     },
     "partyForward": {
       "type": "array",

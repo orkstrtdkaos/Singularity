@@ -4,7 +4,7 @@
 //
 // ⛔ THE GM IS TOLD IT THROUGH ONE PLAYER'S GAME. Whoever tells the round has their own quests, claims and history in the prompt, and the others must not read them.
 // So what each player's own game knows about their action travels in their lock, and the message says whose the rest is.
-import { tableOf, tellingOrder, tableForGM } from "./table.js";
+import { tableOf, tellingOrder, tableForGM, besides, helpOn, followedBy } from "./table.js";
 import { leaderOf, intentsOf, THEIRS } from "./party.js";
 import { partyPhase } from "./partytime.js";
 import { smartClamp, namesMatch, normName } from "./namematch.js";
@@ -30,9 +30,34 @@ export function sheetPart(tiers) {
 
 const CALLED = {
   guard: (n) => `${n} has not chosen, and the party goes on: ${n} holds back and keeps watch. Show them there, and start nothing for them.`,
-  gm: (n) => `${n}'s player is away and has left ${n} to you for this round: one sensible, modest act from their own sheet, nothing that cannot be undone, no promise and no secret given away.`,
   fight: (n) => `${n} is in a fight of their own, told on their own screen. Show no more of it than somebody close by would see.`
 };
+// ═══ TOGETHER, AND AWAY (CCODE-777; Aevi's addenda 3 and 4) ═══
+const first = (n) => String(n).split(" ")[0];
+/** Somebody who goes with another: they have no act of their own this round, and the two are told as one. */
+const WITH = {
+  back: (n, o) => `${n} goes with ${o} and backs ${o} up: no act of their own, whatever ${o} does they are beside them in it, helping in the way their own crafts and manner would. Tell it as one act.`,
+  join: (n, o, c) => `${n} puts ${c || "a craft"} into what ${o} does. It is ONE act by two people, told under ${o}'s name, and its dice are already rolled.`,
+  cover: (n, o) => `${n} stands between ${o} and harm, and does nothing else. Whatever would hurt ${o} in this round meets ${n} first: its health loss goes under ${n}'s name, not ${o}'s.`
+};
+/** What the others did to this one's roll, said once and as the last word on it. Pure. */
+function togetherLine(scene, id) {
+  const l = tableOf(scene).locks[id], h = helpOn(scene, id), by = besides(scene, id), lines = [], upper = (d) => String(d || "").replace("_", " ").toUpperCase();
+  if (l?.joined) lines.push(`TOGETHER: ${l.name} and ${by.find(b => b.id === l.joined.by)?.name || "another"}, in one act: ${l.joined.mine?.name || "their craft"} joined by ${l.joined.craft?.name}. One roll, the one above. Tell it as one thing done by two people.${l.joined.fresh && l.degree === "crit_success" ? ` They have found something neither could do alone: name it in "discovery" under ${l.name}'s ops. It belongs to both of them, and only together.` : ""}`);
+  const others = by.filter(b => b.id !== l?.joined?.by).map(b => b.name);
+  if (others.length) lines.push(`${others.join(" and ")} ${others.length > 1 ? "are" : "is"} with ${l.name} in this.${h && h.degree !== h.was ? ` ⛔ THEIR HELP TURNED IT: the chance is ${h.chance}, so what would have been a ${upper(h.was)} is a ${upper(h.degree)}. Tell the ${upper(h.degree)}, and let it be seen who turned it.` : " Let it be seen."}`);
+  else if (h && h.degree !== h.was) lines.push(`⛔ NOT ALONE, and it turned it: the chance is ${h.chance}, so what would have been a ${upper(h.was)} is a ${upper(h.degree)}. Tell the ${upper(h.degree)}.`);
+  return lines.length ? `\n${lines.join("\n")}` : "";
+}
+/** Somebody whose player has stepped away, told to the GM as a companion is told to it. */
+function awayPart(scene, m, sheet, wants) {
+  const n = m.name, o = members(scene).find(x => x.characterId === followedBy(scene))?.name, did = [...arr(scene.beats).filter(b => b.by === m.characterId && !b.unheard).map(b => b.summary), ...tableOf(scene).rounds.map(r => r.did?.[m.characterId]).filter(d => d && !d.away && !d.called).map(d => d.label)].filter(Boolean).slice(-3).map(x => String(x).replace(/[.\s]+$/, "")), want = wants.find(i => i.by === m.characterId);
+  return `### ${n} — IS AWAY, AND YOU PLAY THEM
+${sheet}${n} is with the party and their player is away: play ${first(n)} like a strong companion, who follows the party's lead, helps with their own crafts, and stays entirely themselves.${arr(m.does).length && m.does.length < 6 ? ` What they bring: ${m.does.join(", ").toLowerCase()}.` : ""}${want ? ` They have said they want: ${String(want.text).replace(/[.\s]+$/, "")}.` : ""}${did.length ? `\nWhat they last did: ${did.join(". ")}.` : ""}
+${o ? `In this round they go with ${o} and back ${o} up.` : "In this round they keep with the others."}
+⛔ NEVER FOR THEM: a big decision, a promise, a yes or no that changes their story; a name or a thing about them told otherwise than their player has told it; their money spent, their things given or lost, a craft learned or let go; a step in love; leaving the party. Their choices are written for their player to come back to.`;
+}
+
 /** What the party has read, newest last: the last telling whole, the two before it short. Pure. */
 function readSoFar(scene) {
   const t = tableOf(scene), rounds = t.rounds.slice(-3), lead = leaderOf(scene), last = [...arr(scene.beats)].reverse().find(b => b.by === lead && b.told), before = last ? { name: last.name, text: last.told } : t.before;
@@ -45,20 +70,23 @@ function readSoFar(scene) {
 /** ⛔ THE ROUND, AS THE GM IS TOLD IT. `teller` is whose game the prompt above came from. The players' own talk across the table is not in here. Pure. */
 export function roundMessage(scene, { teller, time = "" } = {}) {
   const t = tableOf(scene), lead = leaderOf(scene), who = members(scene), name = (id) => who.find(m => m.characterId === id)?.name || "somebody", mine = name(teller), locks = tellingOrder(scene);
-  const wants = intentsOf(scene).filter(i => i.by !== lead);
+  const wants = intentsOf(scene).filter(i => i.by !== lead), allWants = intentsOf(scene);
   const says = (m) => [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";
   const under = (s) => String(s).replace(/^#{2,5} /gm, "\u00bb ");   // a heading of their own game's must not read as the next person
   const part = (m) => {
     const l = t.locks[m.characterId], sheet = m.characterId !== teller && t.sheets[m.characterId] ? `${m.name.toUpperCase()}'S OWN SHEET (what ops for ${m.name} may name)\n${under(t.sheets[m.characterId])}\n\n` : "";
+    if (!l && t.awayPlayed[m.characterId]) return awayPart(scene, m, sheet, allWants);
     if (!l) return `### ${m.name} — HAS NOT CHOSEN YET\nShow them there, taking in what happens, and start nothing for them.`;
-    if (l.called) return `### ${m.name} — ${l.label}\n${l.called === "gm" ? sheet : ""}${CALLED[l.called]?.(m.name) || ""}`;
-    return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(l.own) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}`;
+    if (l.called) return `### ${m.name} — ${l.label}\n${CALLED[l.called]?.(m.name) || ""}`;
+    if (l.how === "hold") return `### ${m.name} — holds, and watches\n${sheet}${m.name} starts nothing this round. Show them there, and give them what somebody sees who is only watching.`;
+    if (l.how) return `### ${m.name} — goes with ${name(l.with)}\n${sheet}${WITH[l.how === "join" && t.locks[l.with]?.joined?.by !== m.characterId ? "back" : l.how](m.name, name(l.with), l.craft?.name)}`;
+    return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(l.own) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}${togetherLine(scene, m.characterId)}`;
   };
   const inOrder = [...locks.map(l => who.find(m => m.characterId === l.by)).filter(Boolean), ...who.filter(m => !t.locks[m.characterId])];
   const N = who.map(m => `"${m.name}"`), each = (v) => `{${N.map(n => `${n}: ${v}`).join(", ")}}`;
   return `## ⛔ ${who.length} PEOPLE ARE PLAYING THIS SCENE, AND YOU TELL IT ONCE, TO ALL OF THEM
 ${who.map(m => `- ${m.name} (${says(m)})${m.characterId === lead ? ", who leads" : ""}${arr(m.with).length ? `. With them: ${m.with.join(", ")}` : ""}`).join("\n")}
-Each of them is played by a different person, who reads the same \`shared\` telling as the others and then a private part of their own.
+Each of them is played by a different person${Object.keys(t.awayPlayed).length ? ` (${who.filter(m => t.awayPlayed[m.characterId]).map(m => m.name).join(" and ")}: away for now, and yours to play)` : ""}, who reads the same \`shared\` telling as the others and then a private part of their own.
 The prompt above was gathered by ${mine}'s game. The place and its people belong to all of them. The CHARACTER, the quests, the crafts, the claims and the history in it are ${mine}'S ALONE: the others do not know them, and nothing of them may be shown outside ${mine}'s private part until ${mine} says or does it.
 
 ${[tableForGM(scene), readSoFar(scene), t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : ""].filter(Boolean).join("\n\n")}
@@ -100,7 +128,22 @@ export function readRound(raw, scene) {
   const choices = map(r.choices, v => arr(v).filter(c => c && String(c.label || "").trim()).slice(0, 6));
   if (!Object.values(choices).some(c => c.length)) throw new Error("BAD_SHAPE");
   return { shared, summary: text(r.summary) || smartClamp(shared, 160), private: map(r.private, text), choices, world, people: arr(r.people).filter(p => String(p?.name || "").trim()).slice(0, 10), facts: arr(r.facts).filter(f => f && typeof f === "object").slice(0, 8),
-    ops: map(r.ops, v => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => !NOT_THEIRS.includes(k) && x !== null))) };
+    ...settleOps(scene, map(r.ops, v => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => !NOT_THEIRS.includes(k) && x !== null)))) };
+}
+/** ⛔ TWO THINGS ABOUT OPS ARE NOT LEFT TO THE TELLING. Somebody whose player is away keeps what they own and what they are: only their body and what they came to know
+ *  move (addendum 4). And a hurt meant for somebody who was covered lands on whoever stood there (addendum 3), counted in `took`. Pure. */
+function settleOps(scene, ops) {
+  const t = tableOf(scene), out = { ...ops }, took = {};
+  for (const id of Object.keys(out)) if (t.awayPlayed[id] && !t.locks[id]) { const { health, energy, energyWhy } = obj(out[id].characterDeltas), d = Object.fromEntries(Object.entries({ health, energy, energyWhy }).filter(([, v]) => v !== undefined)); out[id] = { ...(Object.keys(d).length ? { characterDeltas: d } : {}), ...(out[id].codexUpdates ? { codexUpdates: out[id].codexUpdates } : {}) }; }
+  for (const l of Object.values(t.locks)) {
+    const hurt = l.how === "cover" ? Number(out[l.with]?.characterDeltas?.health) : 0;
+    if (!(hurt < 0)) continue;
+    const mine = obj(out[l.by]?.characterDeltas);
+    out[l.with] = { ...out[l.with], characterDeltas: { ...out[l.with].characterDeltas, health: 0 } };
+    out[l.by] = { ...obj(out[l.by]), characterDeltas: { ...mine, health: (Number(mine.health) || 0) + hurt } };
+    took[l.by] = (took[l.by] || 0) - hurt;
+  }
+  return { ops: out, ...(Object.keys(took).length ? { took } : {}) };
 }
 
 const YOU = /(?<![\p{L}'’])(?:you|your|yours|yourself)(?![\p{L}])/iu;

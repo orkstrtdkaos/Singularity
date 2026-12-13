@@ -214,7 +214,7 @@ export function companionBonus(activeCompanions, actionTags = [], rules, charact
       effCap = cap + (t.assistCapBonus ?? 3);
     }
   }
-  return { bonus: Math.min(effCap, bonus), helpers };
+  return { bonus: Math.min(effCap, bonus), helpers, cap: effCap, per };
 }
 
 /** Context block for the GM prompt describing everyone traveling with the character. */

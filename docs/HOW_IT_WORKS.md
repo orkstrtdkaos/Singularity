@@ -598,8 +598,11 @@ working papers; **this is the answer.**
 | 12-12 | ✅ **ONE CAST, AND A TABLE TO TALK AT (CCODE-774, S1 of Aevi's `po/SPEC_aevi_shared_table.md`)** | Two players had met the same man: Halvard's "Corvin" still held that the bundle was never opened, and Vell's "Corvin Aldertide, Lawspeaker" had been broken on that very lie. Erik: *"a shared screen represents a shared story"*, and *"the table chat needs to stay between players."* ⛑ `engine/table.js`: `scene.table` holds one record per person, seated from each player's own save and matched by name; the leader's account of them, the fuller name, and **each player's own standing with them**. A claim one story has broken is broken for the party. Every GM in the party is told of them once, with who knows what. ⛔ The chat is read by nothing that builds a prompt, and the tests hold that by reading the source. ⛔ And a telling the party shares goes by its strictest player's content ceiling. Each GM is told how the others are spoken of and what they look like (F125: one guessed "his" from a name), and a partner's companion speaks on that partner's turn. | §9c, below | `how_it_works.mjs` §462, and two players in the page on copies of the live saves |
 | 12-12 | ✅ **WHO "HE" IS (CCODE-775, Aevi's addenda 1c and 1d)** | ⚠️ **The reading of "he" was withdrawn the same evening (CCODE-776, next row); the turn that did not go stands.** Live on 2.31.8, CCODE-773's check read a paragraph of answers given to Erik's Usnea and let it through: the telling called him "the bark-giant" and "he", and never once his name. *"A0's test was built from one sentence where the GM used the name, and the check learned that sentence"* (Aevi). And a tab on an old build sent no turn while the others waited for it. ⛑ `partyvoice.voicesPartner` follows "he", "she" and "his words" back to whoever the telling last pointed at; knows a player's character by what their sheet calls them; and is told who else is here, so an NPC keeps their own lines. A line nobody can be shown to have said is asked about ("say who by name") and cut only if the second telling still names nobody. The party block tells every GM to use their names. ⛑ A turn the party never got waits on the save (`partyUnsent`), says so in the party panel with the reload that sends it, and goes up on the next look. | §463 (the turn that did not go) | `engine/partyvoice.js`, `engine/party.js`, `engine/gm.js`, `app.js` (`peopleHere`, `keepUnsent`), `schemas/character.schema.json` |
 | 12-12 | ✅ **ONE ROUND, ONE TELLING (CCODE-776, S2 to S5 of `po/SPEC_aevi_shared_table.md` and its addendum 2)** | Erik: *"a shared screen represents a shared story"*. Three players took turns, each with a GM of their own, and read one another's scenes in a box called Catch up. ⛔ **And the rule against speaking for another player is eased.** Erik, 20:20, in Aevi's addendum: *"We have to let the GM tell the stories and reactions of the other characters… it's pretty smooth with player correction, but if stuff happens, oh well… that's fun."* The asking again and the cut of CCODE-773 and 775 are out. Two things stay a player's, said to the GM as one line (`party.THEIRS`): what they have established, and their big decisions. `_partnerVoiced` only writes down what a telling gave them. ⛑ While two or more share a scene everybody's choice **locks** with its roll, and when all have, **one** GM call tells the round to all of them in the third person (`engine/round.js`, `gm.gmRound`). Each reads the same telling and, under it, a part only they see. Each player's own game then lives the round through the door a turn of its own goes through (`app.landTurn`): its own ops, its own standing with people, one clock. ⛔ The roll is on the save before it is in the scene; whoever locks last tells it, and a claim with a three-minute life keeps two tabs from telling it twice; a call that fails leaves every choice locked and says so on every screen. ⛑ Leaving takes home the whole name of somebody half known, whoever was met only there, and what was shown. `rules/party.json` `sharedTable: false` goes back to taking turns. | §464; two browsers on a copy of the live scene with a stand-in GM: choosing, reloading mid-round, a failed call, a fight of one's own, the leader's Wait and Go on, sleep, leaving and coming back, at 1264 and 390 px. ⚠️ Not yet played with a real model at the table | `engine/round.js` (new), `engine/table.js`, `engine/partyvoice.js`, `engine/party.js`, `engine/gm.js`, `engine/claude.js` (`party-round`), `engine/npcs.js`, `engine/state.js`, `app.js` ("THE SHARED TABLE: ONE ROUND, ONE TELLING"), `style.css`, `rules/party.json` (new), `schemas/shared_scene.schema.json`, `schemas/character.schema.json` (`tableLock`, `tableSay`, `tableSeat`) |
+| 12-12 | ✅ **GO WITH SOMEBODY, AND PLAYED WHILE YOU ARE AWAY (CCODE-777, Aevi's addenda 3 and 4 to `po/SPEC_aevi_shared_table.md`)** | Erik: *"We want the ability to take turns, but also to intentionally go with someone else - that allows for blocking and for joint skills."* And: *"if a party has a player afk... they become gm played just like a powerful companion npc."* ⛑ In a round you can **back somebody up**, **join** them with a craft, **cover** them, or **hold**, instead of an act of your own. ⛔ **No number is new**: a helper is `companionBonus`'s +5 inside the cap companions share, and lifts what acting alone costs; a join is `comboAbilities` held by two people, with the same surcharge, the strongest crit per side, and a discovery on both saves; a cover takes the hurt that was meant for them. The help is read against the die already rolled, so it costs no second call. ⛑ Somebody away (their own button, the leader's, or ten minutes of being the last one missing) goes with whoever leads the round; only their body and what they came to know can change, and the XP is theirs. Choosing again is being back. | §9c, below | `how_it_works.mjs` §465, and three players in the page with a stand-in for the GM; not yet played with a real one |
+| 12-12 | ✅ **A PLAYER IS NOBODY'S TOWNSPERSON (CCODE-777, Aevi's F127 and P44)** | Vell's telling met Erik's Usnea Beard before it was told who that was, and wrote down a stranger, "Tamsin Oakhollow Ruhn". From then on Usnea stood in Vell's Company twice, once as a player and once as somebody to ask along. ⛔ A record that goes by another player's name, or one the table knows them by, is folded into the link between the two characters: the whole record is kept there (`partyBonds[id].was`), what it said is said by them, no bond moves, and a telling cannot write it down again. Vell's own is named in a save repair, because nothing in the two names matches. A player can say who somebody really is from the people list. | §9c, below | `how_it_works.mjs` §466, and the repair run on copies of both live saves |
+| 12-12 | ✅ **THE STORY SCROLLS BACK, AND CATCH UP IS GONE (CCODE-778, `po/SPEC_aevi_story_scrollback.md`)** | Erik: *"where you can see the previous turns please! that goes for the game too, i hate that i can't see the previous turns at all."* The page showed one telling; the save already held the words of the last ones and nothing drew them. ⛑ `engine/story.js`: every telling stands above the one on the page, the last three open and the rest a line each until opened, twelve with their words. A scene that ends leaves its tellings there (`storyBefore`), because scenes are short and the last thing you read should not vanish with them. What another player does while you take turns goes into the same column in its place, marked until you have read it. ⛔ The page opens where it did, keeps its place when you come back from another screen, and does not move under somebody who is reading. ⛔ The GM's memory is unchanged: it reads a partner's summary, never the telling written to their "you". | §9e, below | `how_it_works.mjs` §467; in the page at 1264 and 390 px with one, two and three players, through a scene's end, a fight and a reload |
 
-**Last verified: 2026-12-13 · v2.32.0 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.32.1 · 432 crafts.**
 
 ---
 
@@ -1667,6 +1670,9 @@ real consequence for lacking a warder (`PROTECT` missing → `lossMultiplier`); 
 ⛔ **SO BEING THE PARTY'S RESTORER IS CURRENTLY WORSE THAN BEING A BYSTANDER.** The enemy comes for you
 first and you get nothing for it. ⚠️ **The loop is half-built and wired the punishing way round.**
 
+⛑ **Between players it is not (CCODE-777).** At a shared table all the families count: whoever goes with somebody helps if any of theirs fits what is being done, and standing in front of somebody is a thing
+you can choose (§9c). The table above is about companions and allies.
+
 ### ⛔ AND THE ONE FAMILY THAT IS READ IS A DEFAULT
 
 `contributionsOf` adds `HARM` to **every record that is not explicitly forbidden to strike**
@@ -2313,8 +2319,20 @@ paid; everybody sees who has chosen and nobody sees what. When all have, one GM 
 What comes back is one telling in the third person that everybody reads, and for each player a part only they see, choices of their own, and ops of their own. ⛔ **One round is one call**: whoever locked last
 makes it, and a claim on the scene keeps a second tab from making it too. A claim three minutes old is dead. A call that fails twice leaves every choice locked and says so on every screen, with a button.
 
-- **The leader and a straggler.** *Wait* is counted and shown. *Go on, they hold back* closes the round without them. *Let the GM play them* hands the GM their sheet for that round. If their choice comes in after
-  all, its energy comes back and the page says the party went on.
+- **Going with somebody (CCODE-777).** Instead of an act of your own:
+  - **Back them up.** Worth what a companion is: +5 if one of your crafts' families fits what they do, inside the cap their companions share, and they are not acting alone. Nothing to roll or pay.
+  - **Join them with a craft.** One act, one roll, theirs, with your craft in it as the second of a pair (`comboAbilities`): harder while the pair is new, the stronger critical of the two, your own craft's energy from
+    you. A strong success finds a technique, and it is on both sheets, for when one of you joins the other with that pair again. One person cannot do it alone, and a braid still needs one person who holds both.
+    A craft that comes after they have chosen cannot be in the act any more: it counts as backing up, and its energy comes back.
+  - **Cover them.** What would hurt them hurts you. This is kept by the engine and not left to the telling.
+  - **Hold, and watch.** You can still be covered.
+  The help is worked out from the die that was already rolled and can only help; a critical stands as it fell.
+- **Away (CCODE-777).** The leader can wait, go on as if they held back, or let the GM play them; they can say so themselves before they go; and somebody who is the **last** one missing is
+  played by itself after ten minutes (`rules/party.json` `awayMinutes`). Two who are missing are the leader's to decide about. The GM plays them like a strong companion, beside whoever the round follows. Never for them: a big decision, their money, things or crafts, love, leaving. ⛔ The engine holds
+  that: from a round they were away for, only health, energy and what they came to know reach their save, and the XP of the act they were in. A leader who steps away hands the lead on. Choosing is being back, and
+  the rounds they missed are in their story, marked.
+- **A player is nobody's townsperson (CCODE-777, `engine/partybond.js`).** A record in my save that goes by another player's name is folded into the link between us, and the name it had is known at the whole table.
+- If a choice comes in after its round was told, its energy comes back and the page says the party went on.
 - **What is not a choice** (somebody arrives, a night, the end of a road, a fight of one's own) is an *event*: it is put to the next round, and the ones everybody has to hear of at once make a round by themselves.
 - **A fight of one's own** holds its owner's place, and the others play on. When it ends they are told what they missed, with the end of their fight under it.
 - **Living a round.** Each player's own game takes it through `landTurn`, once (`tableSeat.took`): the hour is counted once, from the leader; a person in it is the one that save already knows, under the id it has
@@ -2331,6 +2349,8 @@ account of them stands, the fuller name is used, and each player keeps their own
 ⛔ **The table chat is between the players.** Nothing that builds a prompt reads it. The newest sixty lines are kept.
 
 ⛔ **A telling goes by the strictest player's content ceiling** while a party is together. Each member's own game writes its own; one that has not said counts as PG-13.
+
+⚠️ **Not yet at the table:** a fight the whole party is in still goes by its own round and its own leader's calls, so being away is not carried into it; a planned gambit ignores whoever goes with you.
 
 ---
 
@@ -2361,6 +2381,29 @@ the air. It is in the card's days, in its food and in the clock, and the card na
 
 ---
 
+## 9e · THE STORY SCROLLS BACK
+
+✅ **Erik asked 2026-12-12 (CCODE-778). `engine/story.js` says what stands where; `app.js` draws it.** It is the same alone and in a party.
+
+| What | Where it stands |
+|---|---|
+| the telling you are on | where it always was, and where the page opens |
+| everything told before it | above it, oldest at the top: what you did, how it went, then the words. The last three are open, older ones are a line until you open them |
+| what only you were told | under that telling, marked |
+| what another player did since (taking turns) | under your telling, before your choices, marked until you have read it |
+| a scene that has ended | still there, with a line where it ended |
+| a fight | the whole story folds to one line above it |
+
+**How much is kept.** Twelve tellings with their words, counting this scene and the ones before it. Older ones in the scene keep their one line. `activeScene.turns` holds this scene's, as it always did;
+`character.storyBefore` holds what is left of earlier ones and is **never read by the GM**, whose memory of an ended scene is the chronicle's. A save grows by at most about 50 KB.
+
+**The page does not move under you.** A look at the party redraws the story and nothing else. If you are up in the story when something new is told, a mark at the foot of the screen says so and takes you there. Going to another
+screen and back returns you to the line you were on.
+
+`rules/play.json`: `scrollback: false` takes the part above away; `keep` and `open` are the twelve and the three.
+
+---
+
 ## 10 · KNOWN GAPS
 
 | | |
@@ -2372,7 +2415,7 @@ the air. It is in the card's days, in its food and in the clock, and the card na
 | ⛔ **no general TARGET AFFORDANCE** | a craft whose resolution needs a choice has no way to ask for one. **Three cases now**: `bringForward` needs a pick, `provoke` needs a target, a named-ally intercept needs one. ⚠️ Aevi's shape: a craft declares `needsTarget: "ally"\|"foe"\|"place"` and the declaration surface asks once. **Wants Erik and wants measuring across every craft that needs a pick** |
 | ⚠️ **the folded-casualty pool does not scale with the foe** | so a `downedEffect` authored on all nine companions cannot fire. Inherited from the contribution side |
 
-| ⛔ **party scale reads one contribution family, and it is a default** | `PROTECT` has no party-scale reader at all; `RESTORE` only makes you a target. §7b |
+| ⛔ **party scale reads one contribution family, and it is a default** | `PROTECT` has no party-scale reader for companions (between players, covering somebody is an act of its own: §9c); `RESTORE` only makes you a target. §7b |
 | ⛔ **`deniesPhase` is inert — the vocabularies do not meet** | the only value any content authors is `"setup"`; the only phases anything asks about are `"sense"` (`app.js`) and `"action"` (`skill_battle.js`), compared with `===`. ⚠️ So no craft can shut a step, and `CCODE-41`'s counterplay is advertised and unreachable. ⛔ **Do not simply rename it**: under Erik's 2026-09-07 ruling a denial is a CONDITION and must be an opposed roll first — see `po/SPEC_encounter_overhaul.md` §6
 | ✅ **CLOSED 2026-09-07 — a braid was a bare number for 15 of 28 verbs** | `wovenBonus` reads only the TIER, and a verb with no `persistentEffects` row left nothing — so CCODE-37's *"one turn leaves two things standing"* reached the effect-bearing half only, and `strike ⋈ break` was a +4. ⚑ **Aevi authored all 15**; it reaches 28 of 28 now, with shared `kind`s so a family extends rather than stacks. §145
 | ✅ **CLOSED 2026-09-08 — the three hinge NPCs have records** | Aevi authored Seraphine, Corvane and Aevi-the-Watcher as id-bearing legendaries (L60–62, 16 crafts, domains) after the roster found them hinging four of six arcs while resolving to nothing. ⚠ `the_iron_kestrel_buyer` stays absent and that is correct — *"a hidden hand, not a single person."* §10's check now asserts every hinge RESOLVES |
@@ -2549,7 +2592,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,835 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 31,015 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

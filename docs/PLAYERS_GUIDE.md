@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-13 · v2.32.0 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-13 · v2.32.1 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.
@@ -42,6 +42,10 @@ the usual sense.** It has **places you go**, and each one answers a different qu
 
 The play screen. You type what you do; the world answers. Everything else is somewhere you step out
 to and come back from. When in doubt, you are meant to be here.
+
+**Scroll up to read back.** Everything you were told before stands above what you are on: what you did, how it went, and the words. The last few
+are open, older ones open with a tap, and a scene that has ended is still there with a line under it. *↑ The story so far* takes you to the last one.
+Your place is kept when you look at your pack or the map and come back.
 
 **Two day-counts, and neither is wrong.** The sidebar's *Day N* is your character's story-day — it moves when the story does.
 The *world-day* on an image is the calendar of the world itself, which moves whether or not you play (the world's first day was
@@ -404,11 +408,25 @@ ask them again from their record.
 
 ## Playing with other people
 
-Other players can share a scene with you — same place, same beat log, and each of you sees what the
-others did. The GM's narration for your turn carries the others as present, acting people.
+Other players can share a scene with you: one place, one story, up to six of you.
 
-Turns rotate. When it is yours, you act; when it is not, you watch what your friends do and it lands in
-the same record. A scene holds up to six.
+**Nobody waits for a turn.** Each of you chooses what to do, and your choice locks with its roll. The page shows who has chosen and never
+what. When all of you have, the story is told once, to everybody. Under it there may be a few lines only you can see.
+
+**Or go with somebody.** Instead of an act of your own you can:
+
+- **Back them up.** You lend a hand. If one of your crafts is of use in what they do, their chances are better, and they are not acting alone.
+- **Join them with a craft.** Two crafts, two people, one roll: theirs. It is harder while the pair is new to you. A strong success and you
+  have found a technique the two of you can do together from then on.
+- **Cover them.** What would hurt them hurts you instead.
+- **Hold, and watch.**
+
+Join before they choose: a craft that comes too late counts as a helping hand, and its energy comes back.
+
+**Stepping away?** Say so with *Play me while I'm away*, and the GM plays your character beside the others like a trusted companion. If you go
+quiet, the leader can do it for you, or it happens by itself once you are the only one missing and ten minutes have gone by. Nobody makes a big decision for you,
+spends your money or gives your things away. What you lived through and learned is yours, and the story has it marked when you come back. Choose
+something and you are back.
 
 **Outside a fight, the party has a leader** — whoever opened the scene, and it can be handed to someone else.
 The leader decides where you go and what the party tries. Everyone else says what they *want* — "I'm keeping an
@@ -421,8 +439,8 @@ still say no. From then on hours pass once for all of you, whoever's turn used t
 sleeps and where it goes; if you want either, say so and the party hears it. Your **day number stays your own**, because it
 counts your days on the road, so it will not match your friend's.
 
-**Nobody answers for you, and you don't answer for them.** Ask your friend's character something and the telling stops where the question reaches
-them; they answer on their own turn. The choice says so before you pick it.
+**The story tells all of you.** Your character will react, move and say small things in it, and so will your friends'. What you have named and the big
+decisions stay yours. If something is not how you would have done it, put it right with your next move.
 
 **Talk to each other in the table chat**, in the party panel. It is between you: the GM never sees it, and no character says it.
 What your character says goes in the action box as always.
@@ -438,13 +456,10 @@ at the same one. What they have taken off it, you can see: the number in your na
 blow anyone has landed, and a mender's work counts the same way in the other direction. You can also just
 watch. Stepping out again does not end it — the others are still in it, and what you took off it stays off.
 
-If someone has not declared, the leader chooses — wait for them, skip them (they guard, which still keeps
-them in the fight), or let the GM play them from their own sheet. Waiting is counted, so everyone can see the
-round was held rather than stalled.
+If someone has not chosen, in a fight or out of one, the leader decides: wait for them, go on as if they held back, or let the GM play
+them from their own sheet. Waiting is counted, so everyone can see the round was held rather than stalled.
 
-And that is the honest edge of it today. A round where everyone acts at once is designed and not built —
-for now you still take your turn in order, even when you are both on the same opponent. It is written down in
-full; it is not in your hands yet.
+And that is the honest edge of it today: going with somebody, and being played while you are away, do not reach into a fight you share yet.
 
 ## Bigger than a party
 

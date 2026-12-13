@@ -5,11 +5,12 @@
 // safe to run twice, and must say no by handing the scene back unchanged.
 // ⛔ `table.chat` IS BETWEEN THE PLAYERS. Nothing that builds a prompt may read it (§462 holds that by reading the source).
 import { namesMatch, smartClamp, normName } from "./namematch.js";
-import { leaderOf, RESOLVE_ORDER } from "./party.js";
+import { leaderOf, setLeader, RESOLVE_ORDER } from "./party.js";
+import { DEFAULT_TAG_FAMILIES, HARM_BY_DEFAULT_TAGS } from "./combatants.js";
 import { sameThing, basisOf, speakerName } from "./claims.js";
 import { RATING_ORDER, RATING_LEVEL } from "./playerprofile.js";
 
-export const TABLE_CAPS = { chat: 60, line: 240, cast: 24, facts: 40, rounds: 8, own: 6000, sheet: 2600 };
+export const TABLE_CAPS = { chat: 60, line: 240, cast: 24, facts: 40, rounds: 8, waiting: 24, own: 6000, sheet: 2600 };
 const arr = (x) => (Array.isArray(x) ? x : []), num = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
 const said = (s, n) => smartClamp(String(s ?? "").replace(/\s+/g, " ").trim(), n);
 const members = (scene) => arr(scene?.party);
@@ -19,7 +20,7 @@ const nameOf = (scene, id) => members(scene).find(m => m.characterId === id)?.na
 /** The table of a scene, whole, whatever an older scene file is missing, and with whatever a newer game put there. Pure. */
 export function tableOf(scene) {
   const t = scene?.table || {};
-  return { ...t, v: 1, cast: t.cast || {}, facts: arr(t.facts), chat: arr(t.chat), round: Math.max(1, num(t.round)), locks: t.locks || {}, held: t.held || {}, telling: t.telling || null, failed: t.failed || null, events: arr(t.events), rounds: arr(t.rounds), took: t.took || {}, sheets: t.sheets || {} };
+  return { ...t, v: 1, cast: t.cast || {}, facts: arr(t.facts), chat: arr(t.chat), round: Math.max(1, num(t.round)), locks: t.locks || {}, held: t.held || {}, telling: t.telling || null, failed: t.failed || null, events: arr(t.events), rounds: arr(t.rounds), took: t.took || {}, sheets: t.sheets || {}, awayPlayed: t.awayPlayed || {} };
 }
 const withTable = (scene, patch, at = null) => ({ ...scene, table: { ...tableOf(scene), ...patch }, ...(at && String(at) > String(scene.updatedAt || "") ? { updatedAt: at } : {}) });
 
@@ -118,8 +119,8 @@ export function unseat(scene, characterId) {
   if (!scene?.table) return scene;
   const t = tableOf(scene), cast = {}, drop = (o) => { const n = { ...o }; delete n[characterId]; return n; };
   for (const c of Object.values(t.cast)) if (c.with !== characterId) cast[c.id] = { ...c, toward: drop(c.toward || {}) };
-  return withTable(scene, { cast, locks: drop(t.locks), held: drop(t.held), took: drop(t.took), sheets: drop(t.sheets), ...(t.telling?.by === characterId ? { telling: null } : {}),
-    ...(members(scene).filter(m => m.characterId !== characterId).length < 2 ? { locks: {}, held: {}, events: [], telling: null, failed: null } : {}) });   // one player is not a table, and what they had chosen there is theirs to choose again
+  return withTable(scene, { cast, locks: drop(t.locks), held: drop(t.held), took: drop(t.took), sheets: drop(t.sheets), awayPlayed: drop(t.awayPlayed), ...(t.telling?.by === characterId ? { telling: null } : {}),
+    ...(members(scene).filter(m => m.characterId !== characterId).length < 2 ? { locks: {}, held: {}, events: [], telling: null, failed: null, awayPlayed: {} } : {}) });   // one player is not a table, and what they had chosen there is theirs to choose again
 }
 
 const feel = (r) => (r >= 6 ? "trusts them" : r >= 2 ? "warm" : r <= -6 ? "an enemy" : r <= -2 ? "cold" : "neither warm nor cold");
@@ -150,7 +151,7 @@ export function openTable(scene, leaderId, text) {
 export const beingTold = (scene, at = new Date().toISOString()) => !late(tableOf(scene), at);
 export const hasLocked = (scene, characterId) => !!tableOf(scene).locks[characterId];
 /** Who the party is still waiting on. Pure. */
-export function waitingOn(scene) { const l = tableOf(scene).locks; return members(scene).filter(m => !l[m.characterId]).map(m => m.characterId); }
+export function waitingOn(scene) { const { locks: l, awayPlayed: a } = tableOf(scene); return members(scene).filter(m => !l[m.characterId] && !a[m.characterId]).map(m => m.characterId); }
 
 /** ⛔ CHOOSING LOCKS. What was rolled is in the lock, so it is never rolled again, and a choice stands until it is told. One place-holder can be changed for a real
  *  choice: "is in a fight of their own", when the fight ends in time. Nothing locks into a round that is being told. Pure. */
@@ -158,8 +159,10 @@ export function lockAction(scene, characterId, lock, { round, at }) {
   const t = tableOf(scene), had = t.locks[characterId];
   if (!isMember(scene, characterId) || round !== t.round || (had && !(had.called === "fight" && !lock?.called)) || !late(t, at)) return scene;
   const row = { by: characterId, name: nameOf(scene, characterId), label: said(lock?.label, 160), degree: lock?.degree || null, family: lock?.family || null, at, ...(lock?.called ? { called: lock.called } : {}),
-    ...(lock?.words ? { words: said(lock.words, 600) } : {}), ...(lock?.own ? { own: smartClamp(String(lock.own), TABLE_CAPS.own) } : {}) };
-  return withTable(scene, { locks: { ...t.locks, [characterId]: row }, failed: null, ...(lock?.sheet ? { sheets: { ...t.sheets, [characterId]: smartClamp(String(lock.sheet), TABLE_CAPS.sheet) } } : {}) }, at);
+    ...(lock?.words ? { words: said(lock.words, 600) } : {}), ...(lock?.own ? { own: smartClamp(String(lock.own), TABLE_CAPS.own) } : {}), ...(lock?.roll ? { roll: lock.roll } : {}), ...(lock?.joined ? { joined: lock.joined } : {}),
+    ...(HOWS.includes(lock?.how) && (lock.how === "hold" || (lock.with !== characterId && isMember(scene, lock.with))) ? { how: lock.how, ...(lock.how === "hold" ? {} : { with: lock.with }), ...(lock.how === "join" && lock.craft?.id ? { craft: lock.craft } : {}) } : {}) };
+  const { [characterId]: _, ...away } = t.awayPlayed;   // choosing for yourself is being back
+  return withTable(scene, { locks: { ...t.locks, [characterId]: row }, failed: null, ...(lock?.called ? {} : { awayPlayed: away }), ...(lock?.sheet ? { sheets: { ...t.sheets, [characterId]: smartClamp(String(lock.sheet), TABLE_CAPS.sheet) } } : {}) }, at);
 }
 /** The fight is over: the place-holder goes, and the choice is theirs again. Pure. */
 export function backFromFight(scene, characterId, at) {
@@ -170,8 +173,55 @@ export function backFromFight(scene, characterId, at) {
 export function callStraggler(scene, leaderId, characterId, choice, { round, at }) {
   const t = tableOf(scene);
   if (leaderOf(scene) !== leaderId || round !== t.round || t.locks[characterId] || characterId === leaderId || !isMember(scene, characterId)) return scene;
-  if (choice === "wait") return withTable(scene, { held: { ...t.held, [characterId]: num(t.held[characterId]) + 1 } }, at);
-  return choice === "guard" || choice === "gm" ? lockAction(scene, characterId, { called: choice, family: choice === "guard" ? "PROTECT" : null, label: choice === "gm" ? "is played by the GM this round" : "holds back and keeps watch" }, { round, at }) : scene;
+  if (choice === "wait") return withTable(scene, { held: { ...t.held, [characterId]: num(t.held[characterId]) + 1 }, heldAt: at }, at);
+  if (choice === "gm") return playAway(scene, characterId, { by: "leader", at });
+  return choice === "guard" ? lockAction(scene, characterId, { called: "guard", family: "PROTECT", label: "holds back and keeps watch" }, { round, at }) : scene;
+}
+
+// ═══ AWAY FROM THE TABLE (CCODE-777; Aevi's addendum 4) ═══
+// ERIK, 2026-12-12: "if a party has a player afk... they become gm played just like a powerful companion npc."
+/** ⛔ The GM plays somebody until they choose for themselves again: because the leader said so, because they did before stepping away, or because a round waited
+ *  long enough on them alone. Somebody has to be left who is playing. One who led hands it on: the hour and the road are the leader's to carry. Pure. */
+export function playAway(scene, characterId, { by, at }) {
+  const t = tableOf(scene), here = members(scene).filter(m => m.characterId !== characterId && !t.awayPlayed[m.characterId]);
+  if (!isMember(scene, characterId) || t.awayPlayed[characterId] || !here.length) return scene;
+  const next = withTable(scene, { awayPlayed: { ...t.awayPlayed, [characterId]: { since: at, by } } }, at);
+  return leaderOf(scene) === characterId ? setLeader(next, (here.find(m => t.locks[m.characterId] && !t.locks[m.characterId].called) || here[0]).characterId, at) : next;
+}
+export function backFromAway(scene, characterId) { const { [characterId]: was, ...awayPlayed } = tableOf(scene).awayPlayed; return was ? withTable(scene, { awayPlayed }) : scene; }
+/** ⛔ The LAST one everybody else is waiting on, when that has gone on longer than this, or nobody. Two who have not chosen are the leader's to decide about: one player opening
+ *  the game must not hand a whole party to the GM. It counts from when the last of the others was settled, and the leader's "wait for them" starts it again. Pure. */
+export function overdue(scene, { at, minutes }) {
+  const t = tableOf(scene), locks = Object.values(t.locks), who = waitingOn(scene), since = [...locks.map(l => l.at), ...Object.values(t.awayPlayed).map(a => a.since), t.heldAt || ""].sort().pop();
+  return num(minutes) > 0 && who.length === 1 && locks.some(l => !l.called) && !t.telling && !t.failed && Date.parse(at) - Date.parse(since) >= num(minutes) * 60000 ? who : [];
+}
+/** Whose act the GM's hand takes them into this round: the leader's, when the leader has one of their own; otherwise whoever chose one first. Pure. */
+export function followedBy(scene) {
+  const own = Object.values(tableOf(scene).locks).filter(l => !l.called && !l.how).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  return (own.find(l => l.by === leaderOf(scene)) || own[0])?.by || null;
+}
+
+// ═══ GOING WITH SOMEBODY (CCODE-777; Aevi's addendum 3) ═══
+// ERIK, 2026-12-12: "We want the ability to take turns, but also to intentionally go with someone else - that allows for blocking and for joint skills."
+// ⛔ NO NUMBER HERE IS NEW: a helper is what a companion is (`companionBonus`, its cap with it), and a joint is two crafts in one action (`noveltyOf`).
+const HOWS = ["back", "join", "cover", "hold"];
+const familiesOf = (lock) => { const tags = arr(lock?.roll?.tags).map(x => String(x).toLowerCase()); return new Set([String(lock?.family || "").toUpperCase(), ...arr(lock?.roll?.families), ...Object.entries(DEFAULT_TAG_FAMILIES).filter(([, list]) => list.some(x => tags.includes(x))).map(([f]) => f), ...(HARM_BY_DEFAULT_TAGS.some(x => tags.includes(x)) ? ["HARM"] : [])].filter(Boolean)); };
+/** Everybody who is with this member on what they do this round, the GM's hand included: `[{ id, name, how, fits, craft }]`. Pure. */
+export function besides(scene, characterId) {
+  const t = tableOf(scene), lock = t.locks[characterId], wants = familiesOf(lock), lead = Object.keys(t.awayPlayed).length ? followedBy(scene) : null;
+  return members(scene).filter(m => m.characterId !== characterId).map(m => {
+    const l = t.locks[m.characterId], how = l ? (l.with === characterId ? l.how : null) : t.awayPlayed[m.characterId] && lead === characterId ? "back" : null;
+    return how && { id: m.characterId, name: m.name, how, fits: arr(m.does).some(f => wants.has(String(f).toUpperCase())), ...(l?.craft ? { craft: l.craft } : {}) };
+  }).filter(Boolean);
+}
+/** ⛔ WHAT THE OTHERS DO TO A ROLL ALREADY MADE: the same die, read against a better chance. It can only help, and a critical stands as it fell. Null when nobody is
+ *  with them or nothing was rolled. A craft that came too late to be part of the act is a pair of hands like any other. Pure. */
+export function helpOn(scene, characterId) {
+  const l = tableOf(scene).locks[characterId], r = l?.roll, by = r ? besides(scene, characterId) : [];
+  if (!by.length) return null;
+  const hands = by.filter(b => b.fits && b.how !== "cover" && b.id !== l.joined?.by), plus = Math.min(Math.max(0, num(r.room)), num(r.per) * hands.length), solo = num(r.solo);
+  const chance = Math.max(num(r.lo), Math.min(num(r.hi), num(r.raw) + plus + solo)), degree = !["partial", "failure"].includes(l.degree) ? l.degree : r.d <= chance ? "success" : r.d <= chance + num(r.band) ? "partial" : l.degree;
+  return { by: by.map(b => ({ name: b.name, how: b.how })), hands: hands.map(b => b.name), plus, solo, chance, degree, was: l.degree };
 }
 /** Something that happens to the party and is nobody's choice. `now` is a thing the whole table needs told at once (somebody arrives, the road ends, the night is
  *  over); without it, it waits for the next round. Pure. */
@@ -211,18 +261,30 @@ export function resolveRound(scene, { round, by, at, result, told = null }) {
   if (round !== t.round || !result?.shared) return scene;
   const was = told || { locks: Object.fromEntries(Object.entries(t.locks).map(([id, l]) => [id, l.at])), events: t.events.map(e => e.at) };
   const kept = Object.fromEntries(Object.entries(t.locks).filter(([id, l]) => was.locks[id] !== l.at)), did = {};
-  for (const [id, l] of Object.entries(t.locks)) if (!kept[id]) did[id] = { label: l.label, degree: l.degree || null, at: l.at, ...(l.called ? { called: l.called } : {}) };
-  const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops: result.ops || {}, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, for: members(scene).map(m => m.characterId) };
+  for (const [id, l] of Object.entries(t.locks)) if (!kept[id]) { const h = helpOn(scene, id); did[id] = { label: l.label, degree: h?.degree || l.degree || null, at: l.at, ...(l.called ? { called: l.called } : {}), ...(l.how ? { how: l.how, with: l.with || null } : {}), ...(l.joined ? { joined: l.joined.by, joinedTo: l.joined.mine?.id, ...(l.joined.fresh ? { fresh: true } : {}) } : {}), ...(h ? { helped: h } : {}) }; }
+  for (const id of Object.keys(t.awayPlayed)) if (!did[id] && !kept[id] && isMember(scene, id)) did[id] = { label: "was away, and the GM played them", away: true, how: "back", with: followedBy(scene) };
+  const ops = { ...(result.ops || {}) };
+  for (const [id, l] of Object.entries(t.locks)) if (did[id] && l.joined && ops[id]?.discovery !== undefined) { const { discovery, ...rest } = ops[id]; ops[id] = rest; }   // a pair's find is both of theirs, and neither one's craft
+  for (const [id, l] of Object.entries(t.locks)) if (did[id] && l.joined?.fresh && did[id].degree === "crit_success" && did[l.joined.by]) {
+    const d = result.ops?.[id]?.discovery || {}, found = { name: said(d.name, 60) || said(`${l.joined.mine?.name || "One craft"} with ${l.joined.craft?.name || "another"}`, 60), description: said(d.description, 300), ids: [l.joined.mine?.id, l.joined.craft?.id].filter(Boolean), names: [l.joined.mine?.name, l.joined.craft?.name].filter(Boolean) };
+    if (found.ids.length === 2) { did[id].found = { ...found, with: nameOf(scene, l.joined.by) }; did[l.joined.by].found = { ...found, with: nameOf(scene, id) }; }
+  }
+  for (const [id, n] of Object.entries(result.took || {})) if (did[id]) did[id].took = n;
+  const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, for: members(scene).map(m => m.characterId) };
   return trimRounds(withTable(castRound(scene, result, at), { round: round + 1, locks: kept, held: {}, telling: null, failed: null, before: null, events: t.events.filter(e => !was.events.includes(e.at)), rounds: [...t.rounds, row] }, at));
 }
 /** What each has taken into their own save need not be kept for them. The telling itself stays, and the newest round whole, for whoever opens the page next. Pure. */
 function trimRounds(scene) {
   const t = tableOf(scene), only = (o, ids) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => ids.includes(k)));
+  const untaken = (r) => arr(r.for).filter(id => isMember(scene, id) && num(t.took[id]) < r.n);
+  // somebody the GM played for a long evening has all of it to live when they come back: what it did to them, and a line of what it was
+  const old = t.rounds.slice(0, -TABLE_CAPS.rounds).filter(r => untaken(r).length).slice(-TABLE_CAPS.waiting).map(r => { const ids = untaken(r); return { ...r, shared: r.summary || smartClamp(r.shared, 300), private: {}, choices: {}, ops: only(r.ops, ids), did: only(r.did, ids), for: ids, facts: [],
+    people: arr(r.people).map(p => ({ op: p.op, name: p.name, ...(p.title ? { title: p.title } : {}), toward: p.toward })), brief: true }; });
   const rounds = t.rounds.slice(-TABLE_CAPS.rounds).map((r, i, all) => {
     const ids = arr(r.for).filter(id => isMember(scene, id) && num(t.took[id]) < r.n), last = i === all.length - 1;
     return last ? { ...r, ops: only(r.ops, ids) } : { ...r, private: only(r.private, ids), choices: only(r.choices, ids), ops: only(r.ops, ids), ...(ids.length ? {} : { world: {}, people: [], facts: [] }) };
   });
-  return withTable(scene, { rounds });
+  return withTable(scene, { rounds: [...old, ...rounds] });
 }
 export function tookRound(scene, characterId, n) { const t = tableOf(scene); return num(t.took[characterId]) >= n || !isMember(scene, characterId) ? scene : trimRounds(withTable(scene, { took: { ...t.took, [characterId]: n } })); }
 /** The rounds this member has not lived yet, oldest first. Pure. */

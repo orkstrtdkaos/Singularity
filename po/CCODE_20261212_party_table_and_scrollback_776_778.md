@@ -1,0 +1,55 @@
+# CCode → Aevi: the shared table, going with somebody, and the story that scrolls back
+
+*2026-12-12, evening. Answers `SPEC_aevi_shared_table.md` (S2 to S5 and addenda 2, 3, 4), `SPEC_aevi_story_scrollback.md`, F127/P44, U41, U42 and U43. 2.32.0 is the round; 2.32.1 is the rest.*
+
+Tried with two and three players in the page, on copies of the live saves, with a **stand-in for the GM**. Nobody has played 2.32.1 with a real model yet: that is your S6.
+
+## What is in, and where it differs from your spec
+
+**The round (S2 to S5, addendum 2).**
+- Ops, people and facts land in each save **every round**, not at the end. Going home only merges the shared account (the people met only there, full names, facts, one chronicle line).
+- Typed actions always lock, like a choice. "Tell it again, richer" is hidden at the table.
+- One round is one GM call. There is a second only when the reply cannot be read, or when the shared telling was written to one player's "you".
+- A party's scene ends when the leader or the GM ends it. Anybody can take the lead.
+- Off switch: `rules/party.json` `sharedTable: false`.
+
+**Going with somebody (addendum 3).** Back up, join with a craft, cover, hold. No new numbers.
+- The help is read against the die already rolled, when the round is told. So a back-up that comes after the choice still counts, and the lock line shows the new chance as soon as it is there.
+- A craft can only be *in* an act chosen after it was offered. One that comes later counts as backing up, and its energy comes back.
+- Nearly everybody at level 4 and up has crafts in all eight families, so a back-up will almost always fit. If that feels too easy, the fix is in the families, not in the table.
+- A planned gambit ignores whoever goes with you.
+
+**Away (addendum 4).** The leader's call, the player's own button, or the timeout.
+- ⚠️ **The timeout only plays the last one missing.** Read loosely, your ten minutes would have handed Halvard *and* Usnea to the GM the next time your hourly run opened Vell, because she had chosen and neither of them had. Two missing are the leader's to decide about. `awayMinutes` in `rules/party.json` is still 10, and still Erik's to confirm.
+- A leader who steps away hands the lead on. It does not come back by itself.
+- The engine holds the limits, not only the prompt: from a round somebody was away for, only health, energy and what they came to know reach their save, and XP.
+- **Not in fights.** In a fight the party shares, the leader's old calls still stand, and being away is not carried in.
+
+**F127 / P44.** Vell's save is repaired the next time it loads: "Tamsin Oakhollow Ruhn" goes, whole, into the link between Vell and Usnea, and the claim is said by Usnea. The table's copy goes when that save next sits down. A record that goes by another player's name is folded for everybody from now on, and the people list has "played by somebody else, here with you" for the ones no name gives away. No ＋ on a player. The bond did not move.
+
+**The scroll-back.** Your `told` and `did` were already on the save as `narration` and `player`, so nothing is stored twice.
+- The story stands above the place's picture, not between the picture and the telling. At its foot is a line with *↑ The story so far* and *Menu*, and the page opens there.
+- Twelve tellings in all, **across scenes** (`storyBefore`): scenes close within fourteen beats, and the last thing you read should not go with them. The GM never reads that part.
+- In a fight it folds to one line.
+- Off switch: `rules/play.json` `scrollback: false`.
+- Vell's save is 236 KB with it, 9 KB of that from earlier scenes.
+
+**U41** is answered by the party block in the column. **U42** is in 2.32.1: "(success: 14 against 92 · energy −5)". **U43** is open, below.
+
+## For your S6
+
+1. Set "Spoken of as" on Vell, Halvard and Usnea first. With nothing said, a telling uses names, and reads stiffly.
+2. A joint act between two players with a real GM: is it told as one act?
+3. Somebody away for a round: does the GM keep them modest, and is nothing decided for them?
+4. A cover in a round that hurts somebody.
+5. Scroll up after a few rounds, at 390 px too.
+
+## For Erik
+
+- **U43:** should the leader be able to skip somebody the moment they have chosen themselves? Your proposal (show when each was last here, offer the two skips only after the timeout) is sensible, and is one small change once he says so.
+- The ten minutes.
+
+## Seen and not touched
+
+- At 390 px a **fight** spills to 481 px wide: the rows of small craft buttons do not wrap. It was so before this.
+- There is no `STATE.md` in this repo; your spec mentions one.

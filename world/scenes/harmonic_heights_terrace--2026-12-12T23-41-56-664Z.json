@@ -360,7 +360,7 @@
   "time": {
     "start": 126.25,
     "spent": {
-      "char-mxkh6igz": 2.25,
+      "char-mxkh6igz": 2.5,
       "char-mxkoc96u": 1.5,
       "char-mr6eq1a5": 2.25
     },
@@ -390,7 +390,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T04:35:09.228Z"
+        "at": "2026-12-13T04:36:32.281Z"
       },
       "hessa-dunmarrow": {
         "id": "hessa-dunmarrow",
@@ -414,8 +414,8 @@
             "seen": "No direct contact."
           }
         },
-        "at": "2026-12-13T04:36:30.622Z",
-        "state": "stopped on the wall above, holding the crowd's attention by not moving"
+        "at": "2026-12-13T04:36:32.281Z",
+        "state": "stopped on the wall above, still listening"
       },
       "corvin-aldertide": {
         "id": "corvin-aldertide",
@@ -441,8 +441,8 @@
             "seen": "Barely registered; was focused on Vell and Halvard."
           }
         },
-        "at": "2026-12-13T04:36:30.622Z",
-        "state": "standing on the steps below the bench, bundle in both hands, waiting"
+        "at": "2026-12-13T04:36:32.281Z",
+        "state": "standing on the steps below the bench, bundle still in both hands, waiting for what comes after the name"
       },
       "woman-on-the-steps": {
         "id": "woman-on-the-steps",
@@ -451,14 +451,14 @@
         "title": null,
         "role": null,
         "about": null,
-        "state": "stopped to listen, has not moved on",
+        "state": "has moved aside, watching from above",
         "from": "char-mxkh6igz",
         "toward": {
           "char-mxkh6igz": {
             "r": 0
           }
         },
-        "at": "2026-12-13T04:35:09.228Z"
+        "at": "2026-12-13T04:36:32.281Z"
       },
       "dozen-terrace-folk": {
         "id": "dozen-terrace-folk",
@@ -467,14 +467,14 @@
         "title": null,
         "role": null,
         "about": null,
-        "state": "gathered along the slope, murmuring",
+        "state": "held on the slope by Hessa's stillness and Usnea's presence at the edge",
         "from": "char-mxkh6igz",
         "toward": {
           "char-mxkh6igz": {
             "r": 0
           }
         },
-        "at": "2026-12-13T04:35:09.228Z"
+        "at": "2026-12-13T04:36:32.281Z"
       },
       "marrow": {
         "id": "marrow",
@@ -484,14 +484,18 @@
         "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
         "about": "A big grey-black corvid, ragged and unbothered, with an eye that is far too calm.",
         "with": "char-mxkoc96u",
-        "from": "char-mxkoc96u",
+        "from": "char-mxkh6igz",
         "toward": {
           "char-mxkoc96u": {
             "r": 1,
             "seen": "Watched from its perch while Halvard pressed Corvin and was refused."
+          },
+          "char-mxkh6igz": {
+            "r": 0
           }
         },
-        "at": "2026-12-13T04:24:13.484Z"
+        "at": "2026-12-13T04:36:32.281Z",
+        "state": "settled above on the wall, watching"
       },
       "ilse-corvane-hathe": {
         "id": "ilse-corvane-hathe",
@@ -501,14 +505,18 @@
         "role": "Heights cantor who wrote asking Halvard to speak the old stay's ending",
         "about": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps.",
         "with": "char-mxkoc96u",
-        "from": "char-mxkoc96u",
+        "from": "char-mxkh6igz",
         "toward": {
           "char-mxkoc96u": {
             "r": 7,
             "seen": "Noted aloud that the chantry ties its parcels that way, and that she does too, without denying anything."
+          },
+          "char-mxkh6igz": {
+            "r": 0
           }
         },
-        "at": "2026-12-13T04:24:13.484Z"
+        "at": "2026-12-13T04:36:32.281Z",
+        "state": "not visible from here — above, somewhere on or near the terrace"
       },
       "tobiah-orrin": {
         "id": "tobiah-orrin",
@@ -1127,33 +1135,6 @@
           ]
         },
         "ops": {
-          "char-mxkh6igz": {
-            "characterDeltas": {
-              "health": 0,
-              "energy": 0,
-              "xp": 0
-            },
-            "questUpdates": [
-              {
-                "op": "progress",
-                "questId": "quest-the-lawspeakers-seal",
-                "note": "Corvin named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the one who opened the bundle — out of earshot of the hall door, before Vell and Halvard."
-              }
-            ],
-            "codexUpdates": [
-              {
-                "topic": "standing-seals",
-                "label": "Standing Seals",
-                "kind": "lore",
-                "fact": "Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
-                "links": [
-                  "quest-the-lawspeakers-seal",
-                  "harmonic-heights-terrace",
-                  "the-lawspeaker-of-the-lower-terrace"
-                ]
-              }
-            ]
-          },
           "char-mxkoc96u": {
             "characterDeltas": {
               "health": 0,
@@ -1315,7 +1296,9 @@
         ]
       }
     ],
-    "took": {},
+    "took": {
+      "char-mxkh6igz": 1
+    },
     "sheets": {
       "char-mxkh6igz": "Vell Saumblau — verist origin, archivist, level 6. Attributes: strength 2, agility 3, reason 5, insight 5, presence 4, rapport 5, craft 3, wits 4. Health 50/50, energy 101/149. Abilities: the_plain_seeing (rank 2), unbearable_word (rank 1), true_ground (rank 1), held_truth (rank 1), verity (rank 2), established_fact (rank 1), weight_of_truth (rank 1), scholars_margin (rank 2), standing_word (rank 1), direct_path (rank 1), honest_price (rank 1), numenwork (rank 1). Spectrum fingerprint: {\"falsehood_truth\":0.45704455376816727,\"emotional_logical\":-0.056313210342464344,\"concrete_abstract\":-0.019311786409446766,\"chaos_order\":0.13678608437499998,\"dark_light\":0.028312500000000004,\"mechanical_spiritual\":-0.010000000000000002,\"space_time\":0.025,\"violence_peace\":-0.0420625}\nCOMPANIONS (traveling with the character — present in this scene)\n### Quill [quill] — Companion — a disgraced Heights scholar chasing a question the cities won't ask\nGender: female, she/her\nAppearance: Thin, ink-stained, perpetually cold, wrapped in a coat with more pockets than sense — each holding a notebook, a lens, a pressed sample. Younger than the stoop suggests. Eyes that light up mid-sentence when an idea catches.\nPersona: Quill was expelled from the Radiant Plateau's scholar-houses for asking the wrong…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.); Scented Leaf Addressed to Vell (quest — A single clean sheet in a tall, square, hurried hand, folded in thirds and dosed with the sweet flower-going-over smell. It was slid down the side of the…\nACTIVE QUESTS\n- [quest-the-lawspeakers-seal] The Lawspeaker's Seal: A lawspeaker on the lower terrace of Harmonic Heights is asking for a Verist to read his seal. Vell has heard of it and means to go. (from a rumor from the Heights) | latest: Corvin admitted publicly that the bundle was opened once in his presence; he will name who only out of earshot of the hall door. | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other",
       "char-mxkoc96u": "Halvard Ness — unmaker origin, lawspeaker, level 4. Attributes: strength 3, agility 4, reason 4, insight 4, presence 4, rapport 4, craft 2, wits 4. Health 53/53, energy 122/131. Abilities: found_fault (rank 1), given_way (rank 1), fault_sense (rank 2), ended_burden (rank 1), palework (rank 1), ended_threat (rank 1), clean_taking (rank 1). Spectrum fingerprint: {\"destruction_creation\":-0.8582416718750002,\"concrete_abstract\":0.24905550566406248,\"death_life\":-0.055816558046875006,\"chaos_order\":0.1598688463125,\"emotional_logical\":-0.063138875,\"falsehood_truth\":0.19803437250534095,\"violence_peace\":-0.019500000000000003,\"dark_light\":-0.015,\"mechanical_spiritual\":0.075825}\nCOMPANIONS (traveling with the character — present in this scene)\n### Marrow [marrow] — Companion — an Ashwarden-touched carrion bird that attends endings, including yours\nGender: female, she/her\nAppearance: A big grey-black corvid, ragged and unbothered, with an eye that is far too calm. Sits where it can see the whole situation. Has been present at more deaths than anything else you have ever met and it has not made it cruel, only extremely unhurried.\nPersona: Marrow tends endings. It is not a harbinger and it…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.)\nACTIVE QUESTS\n- [what-the-water-remembers] What the Water Remembers: The near stakes: the river is dying, and Millbrook's guards and the Radiant leadership are one bad morning from open conflict over water neither side controls. The deep stakes: this is the first tremor of What Wakes Beneath — the facility is not just a machine but a dormant PRECURSOR presence stirring, and the Valley's poisoned water is the nearest and least of what its waking could mean. What you decide here decides whether it sleeps again…\nSTRUCTURED QUESTS (authored — honor the STAKES and the current stage; weave the routes this character's domains open.\nNEVER resolve a quest or hand out a branch, effect or XP yourself — the engine does that. But DO REPORT PROGRESS: when the character's actions this beat satisfy the CURRENT stage's condition, emit \"stageOps\" naming that stage id with one sentence of evidence. You are OBSERVING, not adjudicating — the engine decides whether it counts, and it may only ever be the CURRENT stage. Omitting this is how…"

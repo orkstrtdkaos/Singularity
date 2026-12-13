@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 9,
-  "xp": 844,
+  "xp": 849,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -95,7 +95,7 @@
     "falsehood_truth": 0.3706886840544338,
     "emotional_logical": -0.028408030826165137,
     "concrete_abstract": -0.019311786409446766,
-    "chaos_order": 0.1605519690910156,
+    "chaos_order": 0.16252437063646483,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
     "space_time": 0.025,
@@ -106,7 +106,7 @@
   "maxHealth": 65,
   "health": 65,
   "maxEnergy": 164,
-  "energy": 141,
+  "energy": 136,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -248,7 +248,6 @@
       {
         "player": null,
         "summary": "The party descends the lower terrace grade behind Dray Pell's hauling crew with Hessa, Corv watching the line ahead and a thin singing note rising from below the next bend.",
-        "narration": "The switchback runs out below the upper wall, grey stone gone warm in the afternoon sun. Dray Pell's sledges are strung down the grade ahead of you, runners hissing on the crown of each bend, and Hessa walks at your elbow with her hands tucked in her sleeves, saying nothing. Quill is on your other side, one finger crooked around the lens in her pocket. The sawn rope-end and the felt are behind you now, back at the slowing bend, left where they lay.\n\nThe third sledge from the front is yours, and its rope is the first thing your eye goes to. It is new hemp, pale, and the fresh cut at its tail has a cleaner edge than anything your ledger-reading hand has learned to forgive. Dray Pell rides the lead sledge with his back to you. Corv, his lead man, walks beside the second one, a lean fellow with a coil over his shoulder and one hand resting on the line. He has not looked back once, and his shoulders sit like a man who knows exactly how far behind him you are.\n\nThe terrace falls away to the valley floor in long ribbed steps, and the note you heard at dusk is no longer a note but a thread, thin and flat and wavering, carried on the updraft from somewhere below the next bend. Hessa tips her head toward it. \"That's your choir,\" she says. \"Or one throat of it.\" Under the sound there is a second one, nearer: the soft double scrape of a sandal against stone, keeping time.",
         "at": "2026-12-13T17:37:58.807Z",
         "day": 6
       },
@@ -338,18 +337,66 @@
         "degree": "success",
         "at": "2026-12-13T19:52:34.483Z",
         "day": 6
+      },
+      {
+        "player": "Ask Dray to send word up the line for the Tuck brothers and learn what they set on the third sledge",
+        "summary": "At the lower switchback's bend, Dray called the Tuck brothers down the line at Vell's asking; they began to account for setting the third sledge's load, with Corv silent behind them.",
+        "narration": "You tell Dray to send word up the line for the Tuck brothers, and you say it as a request, nothing more. He holds your eye a moment longer than he needs to. Then he turns on the runners, cups a hand to his mouth, and calls back along the halted sledges, flat and carrying: \"Tuck. Both of you. Down here now.\"\n\nTwo men come down the verge at a walk that is slower than it should be, one broad and one stooped, the same brown wool on both. The broad one stops a step short of the third sledge and looks at the lashing before he looks at you. Quill's lens is still angled over the fresh cut, and she does not lower it. When you ask what they set on the third sledge and who bound it, the stooped one begins to answer and the broad one talks across him, hurried, that they set the grown-stone at the loading line, four blocks, wedged and lashed, and left it for Dray's check.\n\nCorv has come up the line behind them with his fist still on the coil. He says nothing, and neither of the Tucks looks at him. Hessa stands a step behind you with her hands in her sleeves, and below the bend the thin singing note comes up the grade, nearer than it was.",
+        "degree": "success",
+        "at": "2026-12-13T20:35:40.130Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You say it flat and low enough that the line behind you cannot hear: the cut on the third sledge's lashing and the sawn end by the print are one blade, one drawn pass, the strands dragging the same way on both. Then you ask who else has had hands on that rope since first grey. You do not raise your voice, and you keep the sawn end in your palm where he can see it.\n\nDray does not answer at once. His jaw works. He looks at the lashing, then at the end in your hand, and the braced boot comes down off the rail. Quill, crouched beside you, says nothing, but she tilts her lens so the light falls across both cuts, and he sees that too. \"My crew checked the lashings at the loading line,\" he says at last, slower than before. \"Corv, myself, the two Tucks who set the third sledge's load.\" He stops, then adds: \"And Corv was down this bend alone at grey-dark. I said so myself.\" He does not say it as an accusation. He says it like a man hearing his own sentence come back at him from the stone.\n\nCorv's fist has not moved from the line. His eyes go to Dray, then to the cut, then to you. Hessa has drawn her hands back into her sleeves, and the singing from below the bend has crept a little nearer, thin and flat.",
-      "sceneSummary": "Vell named the matched cuts to Dray Pell and asked who handled the rope; Dray listed his crew, the Tuck brothers and Corv, and let slip that Corv was alone at the bend at grey-dark.",
+      "narration": "You tell Dray to send word up the line for the Tuck brothers, and you say it as a request, nothing more. He holds your eye a moment longer than he needs to. Then he turns on the runners, cups a hand to his mouth, and calls back along the halted sledges, flat and carrying: \"Tuck. Both of you. Down here now.\"\n\nTwo men come down the verge at a walk that is slower than it should be, one broad and one stooped, the same brown wool on both. The broad one stops a step short of the third sledge and looks at the lashing before he looks at you. Quill's lens is still angled over the fresh cut, and she does not lower it. When you ask what they set on the third sledge and who bound it, the stooped one begins to answer and the broad one talks across him, hurried, that they set the grown-stone at the loading line, four blocks, wedged and lashed, and left it for Dray's check.\n\nCorv has come up the line behind them with his fist still on the coil. He says nothing, and neither of the Tucks looks at him. Hessa stands a step behind you with her hands in her sleeves, and below the bend the thin singing note comes up the grade, nearer than it was.",
+      "sceneSummary": "At the lower switchback's bend, Dray called the Tuck brothers down the line at Vell's asking; they began to account for setting the third sledge's load, with Corv silent behind them.",
       "choices": [
         {
-          "label": "Turn to Corv and ask him straight what he did at the bend, and what he saw there",
+          "label": "Ask the Tucks to show how they knotted the lashing, before you say a word about the cut",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Put the sawn end in front of them and ask which of them knows that blade",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "violence_peace": -0.1
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Turn to Corv and ask him straight what he was doing alone at the bend at grey-dark",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.2
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -358,58 +405,29 @@
             "careful"
           ],
           "abilityId": null,
-          "spend": "standard",
-          "trivial": false
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Ask Dray to send word up the line for the Tuck brothers and learn what they set on the third sledge",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "chaos_order": 0.2
-          },
+          "label": "Write what the Tucks have said in your second book, then look down the grade toward the singing",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "plan"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": false
-        },
-        {
-          "label": "Tell Dray the felt and the cut stay in your keeping until a hall can test them, and that he rides on",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "violence_peace": 0.2,
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
+            "plan",
             "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
-          "trivial": false
-        },
-        {
-          "label": "Walk down past the bend alone toward the thin singing note to see what is making it",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
@@ -423,7 +441,7 @@
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Dray named who handled the lashing and admitted Corv was alone at the bend at grey-dark."
+          "note": "The Tuck brothers are called down to account for how the third sledge's load and lashing were set."
         }
       ],
       "scene": {
@@ -431,11 +449,11 @@
         "npcsPresent": [
           {
             "name": "Dray Pell",
-            "state": "on the lead sledge, boot off the rail, quiet, listing who handled the rope"
+            "state": "on the lead sledge, boot braced on the rail, jaw set, watching the Tucks come down"
           },
           {
             "name": "Corv Dray",
-            "state": "beside you, fist on the line, eyes moving between Dray and the cut"
+            "state": "standing behind the two Tuck brothers with his fist on the coil, silent"
           },
           {
             "name": "Hessa Dunmarrow",
@@ -443,7 +461,15 @@
           },
           {
             "name": "Quill",
-            "state": "crouched beside you, lens angled over both cuts"
+            "state": "crouched beside you, lens angled over the cuts"
+          },
+          {
+            "name": "the broad Tuck brother",
+            "state": "stopped a step short of the third sledge, talking quickly over his brother"
+          },
+          {
+            "name": "the stooped Tuck brother",
+            "state": "beside him, cut off mid-answer"
           }
         ],
         "objects": [
@@ -455,8 +481,8 @@
           "the grey felt scrap at the bend's inner side"
         ],
         "threads": [
-          "Dray has named Corv as alone at the bend at grey-dark; Corv has not answered",
-          "the Tuck brothers set the third sledge's load and have not been asked",
+          "the Tucks say they wedged and lashed four blocks at the loading line and left them for Dray's check",
+          "Corv has not answered Dray naming him alone at the bend at grey-dark",
           "the thin man in the grey coat is still unplaced",
           "the singing note from below the bend is near now"
         ]
@@ -465,55 +491,70 @@
         {
           "op": "update",
           "npcId": "dray-pell",
-          "note": "Listed who handled the third sledge's lashing; let slip that Corv was alone at the bend at grey-dark.",
+          "here": true,
+          "note": "Called the Tuck brothers down the line at Vell's asking, flat and without argument.",
           "learned": [
-            "His crew, the Tuck brothers and Corv all touched the lashing before the haul"
+            "Called for the Tuck brothers when Vell asked, without hesitation"
           ]
         },
         {
-          "op": "update",
-          "npcId": "corv-lead-man",
-          "note": "Heard Dray name him as alone at the bend and has not yet answered."
+          "op": "meet",
+          "npcId": "broad-tuck-brother",
+          "here": true,
+          "name": "Hobb Tuck",
+          "role": "hauler, one of the Tuck brothers",
+          "age": 34,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "A broad hauler in brown wool who talks fast when pressed and looks at the rope before the person.",
+          "note": "Answered Vell's question first and talked over his brother.",
+          "learned": [
+            "Says he and his brother wedged and lashed four blocks at the loading line and left them for Dray's check"
+          ]
         },
         {
-          "op": "update",
-          "npcId": "rope-hauling-woman",
+          "op": "meet",
+          "npcId": "stooped-tuck-brother",
           "here": true,
-          "note": "Stayed quiet at Vell's shoulder while Dray talked."
-        },
-        {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "Angled her lens over both cuts so Dray could see they matched."
+          "name": "Wick Tuck",
+          "role": "hauler, one of the Tuck brothers",
+          "age": 31,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "A stooped hauler in brown wool, quieter than his brother and cut off by him.",
+          "note": "Began to answer Vell and was talked over by his brother.",
+          "learned": [
+            "Was about to speak before his brother cut across him"
+          ]
         }
       ],
       "factUpdates": [
         {
-          "op": "add",
-          "text": "Dray Pell named who handled the third sledge's lashing before the haul: himself, Corv, and the two Tuck brothers who set its load; he added that Corv was alone at the lower switchback bend at grey-dark.",
-          "by": "Dray Pell",
-          "to": "the third sledge's lashing",
-          "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
+          "op": "claim",
+          "text": "The Tuck brothers wedged and lashed four blocks on the third sledge at the loading line and left them for Dray's check.",
+          "saidBy": "broad-tuck-brother",
+          "truth": "open",
+          "speakerBelieves": "true"
         }
       ],
+      "placeUpdates": [],
       "codexUpdates": [
         {
           "topic": "quest-the-lawspeakers-seal",
           "label": "The Lawspeaker's Seal",
           "kind": "lore",
-          "fact": "Dray Pell named the Tuck brothers and Corv as having handled the third sledge's lashing; the same blade cut it and the sawn end by the still print.",
+          "fact": "The Tuck brothers set the third sledge's load at the loading line and were called down to account for it; the broad one answered first and talked over his brother.",
           "links": [
             "harmonic-heights-terrace",
-            "dray-pell",
-            "corv-lead-man"
+            "dray-pell"
           ]
         }
       ],
-      "placeUpdates": [],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet exchange at the bend"
+        "why": "a short exchange while the Tucks walk down the line"
       },
       "sceneEnded": false
     },
@@ -522,11 +563,11 @@
       "npcsPresent": [
         {
           "name": "Dray Pell",
-          "state": "on the lead sledge, boot off the rail, quiet, listing who handled the rope"
+          "state": "on the lead sledge, boot braced on the rail, jaw set, watching the Tucks come down"
         },
         {
           "name": "Corv Dray",
-          "state": "beside you, fist on the line, eyes moving between Dray and the cut"
+          "state": "standing behind the two Tuck brothers with his fist on the coil, silent"
         },
         {
           "name": "Hessa Dunmarrow",
@@ -534,7 +575,11 @@
         },
         {
           "name": "Quill",
-          "state": "crouched beside you, lens angled over both cuts"
+          "state": "crouched beside you, lens angled over the cuts"
+        },
+        {
+          "name": "the broad Tuck brother",
+          "state": "stopped a step short of the third sledge, talking quickly over his brother · beside him, cut off mid-answer"
         }
       ],
       "objects": [
@@ -546,13 +591,13 @@
         "the grey felt scrap at the bend's inner side"
       ],
       "threads": [
-        "Dray has named Corv as alone at the bend at grey-dark; Corv has not answered",
-        "the Tuck brothers set the third sledge's load and have not been asked",
+        "the Tucks say they wedged and lashed four blocks at the loading line and left them for Dray's check",
+        "Corv has not answered Dray naming him alone at the bend at grey-dark",
         "the thin man in the grey coat is still unplaced",
         "the singing note from below the bend is near now"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -563,7 +608,8 @@
     "schemaVersion": 1,
     "day": 6,
     "hour": 21,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -771,14 +817,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Corv named the figure he saw at the lower switchback at grey-dark: a thin man in a grey coat, hood down, at the outer edge of the bend, unknown to him.",
         "Vell recorded Corv's account of the thin man in her second book and held it back from any hall until the felt and cut are tested.",
         "Corv gave Vell the thin man's bearing: narrow-shouldered, unnaturally still, watching the sledges, face unplaced.",
         "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed.",
         "At the bend's mouth, the sawn rope-end lay beside the still print, and the third sledge's lashing showed a fresh blade cut, contradicting Dray Pell's claim that his crew does not cut rope.",
         "The sawn rope-end by the still print and the fresh cut on Dray Pell's third-sledge lashing match as one blade's single drawn pass.",
         "Hessa confirmed her full coin was paid; the matched cuts now sit between Vell and Dray Pell on the grade.",
-        "Dray named who handled the lashing and admitted Corv was alone at the bend at grey-dark."
+        "Dray named who handled the lashing and admitted Corv was alone at the bend at grey-dark.",
+        "The Tuck brothers are called down to account for how the third sledge's load and lashing were set."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1767,7 +1813,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d6] Halted the line at Vell's word and said flatly that his crew does not cut rope and nobody carries felt on a haul.",
         "[d6] Told Vell the sent crew ran the grade before his and that his lead man Corv touched the bend at grey-dark; then fell silent, looking up the grade.",
         "[d6] leads the haul down the grade on the lead sledge, not looking back at you",
         "[d6] Rides the lead sledge, back turned, while Vell and Corv talk behind him.",
@@ -1776,7 +1821,8 @@
         "[d6] Held at the bend; Vell saw the fresh cut on his own third-sledge lashing, which contradicts what he said about his crew.",
         "[d6] Watched Vell compare the cuts from the lead sledge.",
         "[d6] Half-turned on the lead sledge, watching Vell and Hessa speak low.",
-        "[d6] Listed who handled the third sledge's lashing; let slip that Corv was alone at the bend at grey-dark."
+        "[d6] Listed who handled the third sledge's lashing; let slip that Corv was alone at the bend at grey-dark.",
+        "[d6] Called the Tuck brothers down the line at Vell's asking, flat and without argument."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1784,7 +1830,8 @@
         "His crew does not cut rope and carries no felt on a haul",
         "His lead man is named Corv and touched the lower switchback at grey-dark",
         "Knows Vell has seen the cut in his lashing",
-        "His crew, the Tuck brothers and Corv all touched the lashing before the haul"
+        "His crew, the Tuck brothers and Corv all touched the lashing before the haul",
+        "Called for the Tuck brothers when Vell asked, without hesitation"
       ],
       "skillsObserved": [
         "rope and load judgment",
@@ -1805,7 +1852,60 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 14
+      "met": 15,
+      "grown": {
+        "wants": [
+          {
+            "id": "wants-166-0-to-bring-every-load-down-clean-a",
+            "text": "to bring every load down clean and keep my crew whole",
+            "day": 166,
+            "seen": 166,
+            "idle": 0,
+            "times": 1,
+            "why": "first"
+          }
+        ],
+        "fears": [
+          {
+            "id": "fears-166-0-that-someone-under-me-did-someth",
+            "text": "that someone under me did something I'll have to answer for and can't undo",
+            "day": 166,
+            "seen": 166,
+            "idle": 0,
+            "times": 1,
+            "why": "first"
+          }
+        ],
+        "refuses": [
+          {
+            "id": "refuses-166-0-to-carry-blame-for-a-man-who-cut",
+            "text": "to carry blame for a man who cut rope behind my back",
+            "day": 166,
+            "seen": 166,
+            "idle": 0,
+            "times": 1,
+            "why": "first"
+          }
+        ],
+        "hides": [
+          {
+            "id": "hides-166-0-that-i-ve-had-a-doubt-about-corv",
+            "text": "that I've had a doubt about Corv since grey-dark and said nothing",
+            "day": 166,
+            "seen": 166,
+            "idle": 0,
+            "times": 1,
+            "why": "first"
+          }
+        ]
+      },
+      "mind": {
+        "wants": "to know what the Tuck brothers will say before Vell does",
+        "hides": "that I'm not sure anymore what Corv was doing alone at that bend",
+        "day": 166,
+        "rel": 0,
+        "note": ""
+      }
     },
     "ostrey-carter": {
       "id": "ostrey-carter",
@@ -2039,6 +2139,70 @@
         "rel": 5,
         "note": ""
       }
+    },
+    "broad-tuck-brother": {
+      "id": "broad-tuck-brother",
+      "name": "Hobb Tuck",
+      "role": "hauler, one of the Tuck brothers",
+      "description": "A broad hauler in brown wool who talks fast when pressed and looks at the rope before the person.",
+      "firstMet": {
+        "locationId": "harmonic_heights_terrace",
+        "day": 6
+      },
+      "relationship": 0,
+      "history": [
+        "[d6] Answered Vell's question first and talked over his brother."
+      ],
+      "knownFacts": [
+        "Says he and his brother wedged and lashed four blocks at the loading line and left them for Dray's check"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 34,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "harmonic_heights_terrace",
+        "day": 6
+      },
+      "met": 1
+    },
+    "stooped-tuck-brother": {
+      "id": "stooped-tuck-brother",
+      "name": "Wick Tuck",
+      "role": "hauler, one of the Tuck brothers",
+      "description": "A stooped hauler in brown wool, quieter than his brother and cut off by him.",
+      "firstMet": {
+        "locationId": "harmonic_heights_terrace",
+        "day": 6
+      },
+      "relationship": 0,
+      "history": [
+        "[d6] Began to answer Vell and was talked over by his brother."
+      ],
+      "knownFacts": [
+        "Was about to speak before his brother cut across him"
+      ],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 31,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "harmonic_heights_terrace",
+        "day": 6
+      },
+      "met": 1
     }
   },
   "placeMemory": {
@@ -2441,7 +2605,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.33.6",
+    "updatesToldTo": "2.33.8",
     "pressureQueue": [],
     "newsLog": [
       {
@@ -2900,6 +3064,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.6 — 2 fixed, 1 changed.",
         "loggedAt": "2026-12-13T19:48:10.248Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.8",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.8 — 5 fixed, 1 changed.",
+        "loggedAt": "2026-12-13T20:35:08.454Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -2932,7 +3104,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4003,
+    "lastGenCount": 4004,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -2964,7 +3136,7 @@
         "threnodist.deep"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T19:48:05.899Z",
+    "lastSharedReadAt": "2026-12-13T20:35:03.023Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -3814,7 +3986,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 125,
+    "turnsSinceOffer": 126,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7474,7 +7646,8 @@
           "[d6] The verge at the lower switchback's bend carries one narrow-toed print at the outer lip with no pacing marks, supporting the report of a thin man standing still there at grey-dark.",
           "[d6] The sawn rope-end by the still print and the fresh cut on the third sledge's own lashing put a blade on Dray Pell's crew's line, against his word that his crew does not cut rope.",
           "[d6] The sawn end by the still print and the cut on Dray Pell's own lashing share one blade's single drawn pass, tying whoever cut the line on the grade to Dray's crew's gear.",
-          "[d6] Dray Pell named the Tuck brothers and Corv as having handled the third sledge's lashing; the same blade cut it and the sawn end by the still print."
+          "[d6] Dray Pell named the Tuck brothers and Corv as having handled the third sledge's lashing; the same blade cut it and the sawn end by the still print.",
+          "[d6] The Tuck brothers set the third sledge's load at the loading line and were called down to account for it; the broad one answered first and talked over his brother."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -7485,6 +7658,32 @@
         "createdDay": 6,
         "updatedDay": 6,
         "entityId": "quest-the-lawspeakers-seal"
+      },
+      "broad-tuck-brother": {
+        "id": "broad-tuck-brother",
+        "label": "Hobb Tuck",
+        "kind": "person",
+        "facts": [
+          "[d6] hauler, one of the Tuck brothers"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 6,
+        "entityId": "broad-tuck-brother",
+        "updatedDay": 6
+      },
+      "stooped-tuck-brother": {
+        "id": "stooped-tuck-brother",
+        "label": "Wick Tuck",
+        "kind": "person",
+        "facts": [
+          "[d6] hauler, one of the Tuck brothers"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 6,
+        "entityId": "stooped-tuck-brother",
+        "updatedDay": 6
       }
     },
     "deferredMysteries": []
@@ -7559,7 +7758,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -7795,7 +7994,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -7909,7 +8108,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -7958,9 +8157,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 6,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -7973,7 +8172,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
@@ -8011,7 +8210,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -8019,7 +8218,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -8061,7 +8260,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -8069,7 +8268,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -8086,17 +8285,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.1907834801212,
-    "patient": 0.7810057392375918,
-    "craft": 1.004982167520978,
-    "generous": 3.770893321008909,
-    "cautious": 26.249333768990954,
-    "strategic": 8.04009790334695,
-    "social": 24.11334973488387,
-    "risky": 1.9268670121786218,
-    "carousing": 0.07370134558303086,
-    "ruthless": 0.8934094854454144,
-    "physical": 0.5791788379188878
+    "cerebral": 19.71101389311817,
+    "patient": 0.761480595756652,
+    "craft": 0.9798576133329535,
+    "generous": 3.676620987983686,
+    "cautious": 25.59310042476618,
+    "strategic": 8.839095455763276,
+    "social": 23.51051599151177,
+    "risky": 1.8786953368741561,
+    "carousing": 0.07185881194345509,
+    "ruthless": 0.871074248309279,
+    "physical": 0.5646993669709156
   },
   "aptitudes": [
     "silver_tongue",
@@ -8106,7 +8305,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 114,
+  "actionCount": 115,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8433,8 +8632,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797191554483,
-  "rev": 359,
+  "updatedAt": 1797194140139,
+  "rev": 363,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8451,7 +8650,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 57
+    "the_echo_vale": 58
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -8817,10 +9016,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T19:52:34.477Z",
+      "lastAt": "2026-12-13T20:35:40.093Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 48
+      "beats": 49
     }
   ],
   "filmsUnlocked": {
@@ -9548,6 +9747,19 @@
       "by": "Dray Pell",
       "to": "the third sledge's lashing",
       "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "claim-8",
+      "text": "The Tuck brothers wedged and lashed four blocks on the third sledge at the loading line and left them for Dray's check.",
+      "day": 6,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "broad-tuck-brother",
+      "saidByName": "Hobb Tuck",
+      "status": "open",
+      "truth": "open",
+      "speakerBelieves": true,
+      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace"
     }
   ],
   "_debtReceipts": [],
@@ -9944,18 +10156,26 @@
       "day": 6,
       "worldDay": 166,
       "actionCount": 113
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 6,
+      "worldDay": 166,
+      "actionCount": 114
     }
   ],
   "skillUses": {
     "craft": 3,
-    "study": 40,
+    "study": 41,
     "help": 7,
     "careful": 72,
     "scout": 15,
     "investigate": 31,
     "analyze": 10,
     "persuade": 54,
-    "plan": 12,
+    "plan": 13,
     "risky": 11,
     "discipline": 2,
     "gamble": 1,
@@ -10092,7 +10312,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 79,
+  "_sincePair": 80,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10231,506 +10451,507 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "location": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "region": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "mapHere": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "groundDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "sovereignMark": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "seats": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "lore": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "traditionMotiveDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "sheetsDetail": {
-      "reached": 53,
-      "produced": 49
+      "reached": 54,
+      "produced": 50
     },
     "rules": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "recentTurns": {
-      "reached": 53,
-      "produced": 49
+      "reached": 54,
+      "produced": 50
     },
     "timeLabel": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "npcRegistryDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "mintedUnmetDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "standingDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "recalledDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "caravansDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "presenceDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "sceneState": {
-      "reached": 53,
-      "produced": 49
+      "reached": 54,
+      "produced": 50
     },
     "holdingsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "archDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "debtsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "questsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "structuredQuestsDetail": {
-      "reached": 53,
-      "produced": 29
+      "reached": 54,
+      "produced": 30
     },
     "traditionArcDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "companionsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "placeMemoryDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "agesMissingDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "newsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "worldArcsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "legendsPursuableDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "reachableDeadDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "resolution": {
-      "reached": 53,
-      "produced": 51
+      "reached": 54,
+      "produced": 52
     },
     "playerInput": {
-      "reached": 53,
+      "reached": 54,
       "produced": 2
     },
     "exactWords": {
-      "reached": 53,
+      "reached": 54,
       "produced": 12
     },
     "travelDirective": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 3
     },
     "encounterOfferDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 22
     },
     "pairDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "heldDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 6
     },
     "placeSlipDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "claimsDetail": {
-      "reached": 53,
-      "produced": 52
+      "reached": 54,
+      "produced": 53
     },
     "evolvedItemsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "perilNote": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "bookkeepingRestate": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "heldMeetDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "repairPanelDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "teacherDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "availableEncounters": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "partyDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "registerDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "legendDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "assignmentsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "schoolsDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "sharedCanonDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "wishesDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "journeyDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "benchDetail": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "housesHereDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 53,
-      "produced": 53
+      "reached": 54,
+      "produced": 54
     },
     "jobsDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 53,
+      "reached": 54,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 53,
-      "produced": 24
+      "reached": 54,
+      "produced": 25
     },
     "passageDetail": {
-      "reached": 52,
+      "reached": 53,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 16,
-      "produced": 6
+      "reached": 17,
+      "produced": 7
     },
     "namesTakenDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "lastSceneDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "askAlongDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
   "_fireTests": {
-    "at": "2026-12-13T19:48:36.361Z",
-    "build": "2.33.6",
+    "at": "2026-12-13T20:35:40.339Z",
+    "build": "2.33.8",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
+          "chronicle",
           "jobs",
           "storyBefore"
         ],
@@ -10882,7 +11103,7 @@
   "storyBefore": [],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 40,
+    "read": 41,
     "found": 4,
     "last": [
       {
@@ -10925,11 +11146,11 @@
   "_exchangeReceipts": [],
   "_mindTrial": {
     "since": "2026-12-13T17:04:08.865Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
-    "ms": 33267,
-    "read": 12466,
-    "wrote": 1080,
+    "ms": 40129,
+    "read": 14716,
+    "wrote": 1327,
     "last": [
       {
         "at": "2026-12-13T17:04:08.865Z",
@@ -11005,6 +11226,24 @@
         "does": "stop the line with one fist raised, keeping the sledges back, eyes on where Vell is crouching",
         "says": "\"Hold.\" Then, quietly to her: \"That end — is it burned or sawn?\"",
         "hides": "that my stomach dropped the moment she stopped; a cut end changes everything I told her"
+      },
+      {
+        "at": "2026-12-13T20:35:21.860Z",
+        "who": "Dray Pell",
+        "ms": 6862,
+        "wants": "to know what the Tuck brothers will say before Vell does",
+        "feels": "cornered, jaw tight, something cold settling in my gut",
+        "fears": "one of my own crew put that cut there and I didn't see it",
+        "refuses": "to look like I'm hiding them",
+        "does": "turn and call back up the line without hesitation, voice flat and carrying",
+        "says": "Tuck. Both of you. Down here now.",
+        "hides": "that I'm not sure anymore what Corv was doing alone at that bend",
+        "first": {
+          "wants": "to bring every load down clean and keep my crew whole",
+          "fears": "that someone under me did something I'll have to answer for and can't undo",
+          "refuses": "to carry blame for a man who cut rope behind my back",
+          "hides": "that I've had a doubt about Corv since grey-dark and said nothing"
+        }
       }
     ],
     "pairs": [
@@ -11172,17 +11411,61 @@
       "id": "fears-166-4-that-rope-was-cut-after-i-last-w",
       "text": "that rope was cut after I last walked this grade, and my word was already given",
       "why": "shown"
+    },
+    {
+      "at": "2026-12-13T20:35:40.139Z",
+      "day": 166,
+      "npcId": "dray-pell",
+      "who": "Dray Pell",
+      "kind": "wants",
+      "op": "added",
+      "id": "wants-166-0-to-bring-every-load-down-clean-a",
+      "text": "to bring every load down clean and keep my crew whole",
+      "why": "first"
+    },
+    {
+      "at": "2026-12-13T20:35:40.139Z",
+      "day": 166,
+      "npcId": "dray-pell",
+      "who": "Dray Pell",
+      "kind": "fears",
+      "op": "added",
+      "id": "fears-166-0-that-someone-under-me-did-someth",
+      "text": "that someone under me did something I'll have to answer for and can't undo",
+      "why": "first"
+    },
+    {
+      "at": "2026-12-13T20:35:40.139Z",
+      "day": 166,
+      "npcId": "dray-pell",
+      "who": "Dray Pell",
+      "kind": "refuses",
+      "op": "added",
+      "id": "refuses-166-0-to-carry-blame-for-a-man-who-cut",
+      "text": "to carry blame for a man who cut rope behind my back",
+      "why": "first"
+    },
+    {
+      "at": "2026-12-13T20:35:40.139Z",
+      "day": 166,
+      "npcId": "dray-pell",
+      "who": "Dray Pell",
+      "kind": "hides",
+      "op": "added",
+      "id": "hides-166-0-that-i-ve-had-a-doubt-about-corv",
+      "text": "that I've had a doubt about Corv since grey-dark and said nothing",
+      "why": "first"
     }
   ],
   "_keeperTrial": {
     "since": "2026-12-13T19:48:24.440Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
-    "ms": 3409,
-    "read": 10100,
-    "wrote": 139,
-    "gave": 18,
-    "untold": 4,
+    "ms": 4917,
+    "read": 13341,
+    "wrote": 179,
+    "gave": 24,
+    "untold": 5,
     "over": 1,
     "last": [
       {
@@ -11267,6 +11550,32 @@
           },
           {
             "text": "A thin man in a grey coat, hood down, stood at the outer edge of the lower switchback's bend at grey-dark, watching…"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-13T20:35:16.452Z",
+        "ms": 1508,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The sawn rope-end by the print and the fresh cut on the third sledge's lashing were made by the same blade in one…"
+          },
+          {
+            "text": "Dray Pell named who handled the third sledge's lashing before the haul: himself, Corv, and the two Tuck brothers who…"
+          },
+          {
+            "text": "About Corv Dray: Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower…"
+          },
+          {
+            "text": "Corv Dray: Heard Dray name him as alone at the bend and has not yet answered."
+          },
+          {
+            "text": "Corv Dray: Held Vell's eye and gave her the figure he saw at the bend: a thin man, grey coat, hood down, at the outer…",
+            "untold": true
+          },
+          {
+            "text": "The sawn rope-end lies a hand's width from the narrow-toed print at the bend's mouth, and the third sledge's new hemp…"
           }
         ]
       }

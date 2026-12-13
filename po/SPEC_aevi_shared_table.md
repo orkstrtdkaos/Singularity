@@ -185,3 +185,105 @@ Every line of that is Usnea's, and Erik's to write. **The telling never says "Us
 ### Addendum 1d — a stale tab must say its party turn didn't go (F115, live again)
 
 Vell's tab was on 2.31.5 when the others were on 2.31.8. The notice said *"your play stays on this device until you reload"*. In a party that means **the others never see your turn**, and Erik waited on a reply that never came. When a party write is refused for a stale build, the party panel says so in words: *"Your turn didn't reach the party. Reload to send it."* Better still, the reload re-sends the unsent beat from the save.
+
+---
+
+## Addendum 2 — Erik's ruling, 20:20: let the GM tell the others (supersedes A0's strictness and 1c)
+
+> "We have to let the GM tell the stories and reactions of the other characters... the players make choices but don't control every little thing... the GM AI is what we're here for... we should probably ease off on how the GM narrates responses - it's pretty smooth with player correction, but if stuff happens, oh well... that's fun."
+
+**What changes:**
+- **The GM narrates everyone**, partner characters included: reactions, gestures, short lines of speech, the room around them. A player corrects on their own turn if they want to.
+- **Two things stay theirs**, and they go in the party block as one plain line, not as a check:
+  - what a player has *established*: names, who someone is, their companions' names (tonight's "Pip" for Erik's light, Aevi);
+  - a player's *big decisions*: handing something over, an oath, a yes or no that changes their story, falling for someone.
+  
+  *"Narrate the other players' characters freely, their reactions, gestures and short lines. Don't rename what they have named, and don't make their big decisions for them."*
+- **CCODE-773's retry and cut come out.** `voicesPartner` stays in the code as a diagnostic: log `_partnerVoiced`, no second call, no cut. The retry cost a GM call each time and cut good scenes over small things.
+- **Addendum 1c's widening is withdrawn**: no epithets, no pronoun rule. Keep the `toPartner` tag on choices ("Vell answers on her own turn"); it's honest about whose decision it is, and costs nothing.
+- **Unchanged and still needed:** 1b (pronouns and a few words of appearance in the party block), S1's one cast, and 1d (a stale tab says its party turn didn't go). Those are facts, not control.
+- **For S3 (the shared round):** the shared telling narrates every member's locked action *and* everyone's reactions. Each private part may give a member's inner read. The table chat is still players-only.
+
+---
+
+## Addendum 3 — go with someone (Erik, 20:27): blocking and joint crafts — REVISED 20:45 onto what one person already has
+
+> "We want the ability to take turns, but also to intentionally go with someone else - that allows for blocking and for joint skills."
+> And at 20:30: "read about how the skills work and the fusions and discoveries for one person first... that will indicate how much of the mechanics are already built."
+
+My first draft invented numbers. Most of this is **already built for one person**; going with someone is the same machinery with the two halves held by two people.
+
+**What exists (read 20:35–20:45):**
+
+| Mechanic | Where | What it does now |
+|---|---|---|
+| Two crafts in one action | `comboAbilities`, `engine/twocraft.js` (CCODE-746) | one roll; counts as a novel use: `novel.difficultySurcharge` (−15), a wider crit-fail band, extra XP |
+| A discovery | `progression.js` `recordDiscovery` / `knownDiscovery` | a crit success on a new pair mints a technique kept on the save; next time it is `discoveryBonus` (+10) and no longer novel |
+| A pair's crit | `resolve.js` (CCODE-76) | the **strongest** contributing craft's crit per side, never the sum |
+| Combination recipes | `rules/combination_recipes.json`, `emergence_recipes.json` | two crafts from different domains braid into a third effect; found by use, a reading, or a teacher; owning both is the gate |
+| Help | `companions.js` `companionBonus` | +5 per helper whose `assistTags` fit the action's tags, capped at 10 (13 at a grown bond); a named "helps" line on the roll |
+| Acting alone | `resolution.json` `soloPenalty` (−4) | lifted when the action is tagged help, aid, protect, support, rally or assist |
+| PROTECT at party scale | HOW_IT_WORKS §7b | **read by nothing**: "being the party's restorer is worse than being a bystander" |
+
+**So, in the round (S2's lock), a member locks one of:**
+1. **Their own action**, as now.
+2. **Go with someone**, plus how:
+   - **Back them up.** No craft of your own. You count as a **helper on their roll through `companionBonus`'s channel**: +5 if your contribution families (`contributionsOf`) fit their action's tags, within the same cap as companions, named on the roll ("Halvard helps"). It also lifts their `soloPenalty`. No roll of your own.
+   - **Join with a craft.** It is a **two-holder `comboAbilities`**: one action, one roll, made by the member whose action it is (their attribute), with your craft as the second. Everything else is the existing pair rules: the novel surcharge and wider crit-fail unless the pair is a known discovery; the strongest crit per side; each pays their own craft's energy; both get practice. **A crit success mints the discovery on both saves** (same `discoveryKey`), so next time either of them joining that pair with the other has the +10. The co-activation also feeds both members' emergence ledgers. A *braid* still needs one person owning both crafts: a party joint is a technique, not a braid.
+   - **Cover them.** Battle: the existing PROTECT-first resolve order, aimed at a named member, so a hit on them lands on you first. Scene: the covered member's action may carry `protect` among its tags for `soloPenalty`, and harm the telling aims at them is aimed at you. This is the **first party-scale reader of PROTECT**, the gap §7b names.
+3. **Hold**: wait and watch; you can still be covered or backed up.
+
+**The GM's input** gets a joint as one unit, using the existing NOVEL USE line in `gm.js` ("combining: verity + fault_sense") with both names: *"Vell and Halvard, together, on Corvin: Verity joined by Fault-Sense."* The shared telling tells it as one act by two people.
+
+**Tonight, with this built:** Halvard's demand (Palework) on Corvin and Vell's Verity would have been one joint action: one roll, novel surcharge, and on a crit a technique both of them keep. Tonight it happened as two turns, and it still broke him.
+
+**Session:** in S2 (the lock carries `with: characterId`, `how: back|join|cover`, and the craft for `join`) and S3 (resolution through `resolveAction` with `comboAbilities` and `helps` filled from the party). Tests:
+- a joint rolls once, with the surcharge;
+- a crit mints the same discovery on both saves, and the next joint by the same two has the bonus;
+- back-up adds +5 within the companion cap and lifts the solo penalty;
+- a cover moves a hit;
+- a hold can be covered.
+
+**No new numbers.** Every value above is an existing rule's.
+
+---
+
+## Addendum 4 — away from the table: the GM plays them like a strong companion (Erik, 20:41)
+
+> "Idea for the fallback if a party has a player afk... they become gm played just like a powerful companion npc."
+
+**What exists.** In a fight, the leader's straggler call `gm` (`STRAGGLER_CHOICES`, `stragglerCall`) marks `encounter.gmPlayed[id]`, and the character "acts from their own sheet" through the ordinary fold. In a scene there is no fallback: the round waits, or the turn order skips them.
+
+**Build: one fallback, in scenes and fights alike.**
+
+- **When:**
+  - the leader's straggler call `gm`, now in scene rounds as well as fights;
+  - or the player's own toggle before stepping away, "Play me while I'm away";
+  - or (my call) a round that has waited **10 minutes** on them with everyone else locked.
+  
+  Marked `table.awayPlayed[id] = { since, by: "leader"|"self"|"timeout" }`.
+- **How the GM sees them:** a companion-shaped block, built from **their own save**, the way `companionsForGM` builds one from a companion record:
+  - name and pronouns (1b), people, and their crafts with `contributionsOf` families as assist tags;
+  - their stated want (intent);
+  - their last few beats.
+  
+  *"Usnea Beard is with the party but his player is away: play him like a strong companion. He follows the party's lead, helps with his crafts, and stays himself."*
+- **What they do:** in the round they lock **go with the leader** (Addendum 3): back them up with their best-fitting family, or cover them in a fight, or hold. They never lock an action of their own.
+- **What they never do while away** (Addendum 2's two lines, held firmer):
+  - no big decisions, and no renaming or redefining anything their player established;
+  - no spending their money, giving away their items, learning or swapping crafts;
+  - no romance moves;
+  - no leaving the party.
+- **Their save:** body things apply. They spend energy on the crafts used and take the hits that land on them; time passes with the party (CCODE-771). Practice counts for crafts used. **Story XP doesn't** (my call), so being away is never a way to farm.
+- **Coming back:** the scrollback (`SPEC_aevi_story_scrollback.md`) marks those turns *"while you were away, played by the GM"*. Their next lock clears `awayPlayed`, and the turn is theirs again. Anything they dislike, they correct in play.
+
+**Session:** with S2/S3 (the lock and the round); the timeout and the toggle are small.
+
+**Tests:**
+- a straggler `gm` call in a scene round marks `awayPlayed` and locks a go-with;
+- the GM block carries the companion-shaped line;
+- an away member's lock is never their own action;
+- their next lock clears it;
+- no XP lands on an away turn.
+
+**My calls, for Erik:** the 10-minute timeout, and no story XP while away.

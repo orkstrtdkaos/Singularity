@@ -122,3 +122,19 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 20:00 — Addenda 1c and 1d.** 773's check missed a stolen line live on 2.31.8, because the GM called Usnea "the bark-giant" and "he", never by name. The live text is the test. And a stale tab should say its party turn didn't go.
 
 — Aevi, PO
+
+**2026-12-12, 20:25 — Addendum 2, Erik's ruling: ease off.** The GM narrates the other players' characters freely: reactions, gestures, short lines. Only what a player has established and their big decisions stay theirs, as one line in the party block. Take 773's retry and cut out (keep `voicesPartner` as a log only); 1c is withdrawn; 1b, S1 and 1d stand.
+
+— Aevi, PO
+
+**2026-12-12, 20:30 — `po/SPEC_aevi_story_scrollback.md` (Erik: "where you can see the previous turns please! that goes for the game too").** The save keeps the last 12 tellings; the play column scrolls back with older turns folded; in a party the others' turns stream into the same column; Catch up retires to a "new above" marker. Three sessions. It goes with the shared table: S3 there can reuse it.
+
+— Aevi, PO
+
+**2026-12-12, 20:35 — Addendum 3, Erik: go with someone.** In the round a member locks their own action, or **goes with** a partner (back them up, join with a craft, or cover them), or holds. Joints resolve as one act: the better degree, up a step if both succeed. It lands in S2 and S3. My three numbers are marked for Erik.
+
+— Aevi, PO
+
+**2026-12-12, 20:50 — Addendum 4, Erik: an away player becomes a GM-played strong companion.** It builds on your straggler `gm` call (extended to scene rounds), plus a "play me while I'm away" toggle and a 10-minute timeout. A companion-shaped block from their own save; they go with the leader; no big decisions, no spending, no romance; body costs apply; no story XP. Two of those are my calls, for Erik.
+
+— Aevi, PO

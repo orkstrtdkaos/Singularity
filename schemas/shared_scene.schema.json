@@ -1,0 +1,267 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Shared scene",
+  "description": "world/scenes/<sceneId>.json — one party's scene, written by every member under compare-and-swap (party.pushSceneWithMerge). CCODE-774 added `table`: while the party is together, this file owns what it shares.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "sceneId",
+    "locationId",
+    "party",
+    "beats"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer"
+    },
+    "sceneId": {
+      "type": "string"
+    },
+    "locationId": {
+      "type": "string"
+    },
+    "createdBy": {
+      "type": "string"
+    },
+    "leader": {
+      "type": "string"
+    },
+    "turn": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "party": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": [
+          "characterId",
+          "name"
+        ],
+        "properties": {
+          "characterId": {
+            "type": "string"
+          },
+          "playerKey": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "joinedAt": {
+            "type": "string"
+          },
+          "presence": {
+            "type": "object"
+          },
+          "carry": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "with": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The companions and allies walking with this member, by name."
+          },
+          "rating": {
+            "type": "string",
+            "description": "The content ceiling this member's own game reads by. A telling the party shares goes by the strictest."
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "maxItems": 40,
+      "items": {
+        "type": "object",
+        "required": [
+          "by",
+          "at"
+        ]
+      }
+    },
+    "time": {
+      "type": "object",
+      "description": "CCODE-771, partytime.js: the party's one clock. There is no second one in `table`."
+    },
+    "place": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "CCODE-771, partytime.js: where the party is."
+    },
+    "table": {
+      "type": "object",
+      "description": "CCODE-774, engine/table.js.",
+      "properties": {
+        "v": {
+          "type": "integer"
+        },
+        "cast": {
+          "type": "object",
+          "description": "One record per person, by id. The leader's account of them, the fuller of their names, and each player's own standing with them.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "toward"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "aka": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "role": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "about": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "type": "string"
+              },
+              "with": {
+                "type": "string",
+                "description": "The member they came with, and leave with."
+              },
+              "from": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Whose account of them this is."
+              },
+              "toward": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "r": {
+                      "type": "number"
+                    },
+                    "seen": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "facts": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "knownTo"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "basis": {
+                "enum": [
+                  "shown",
+                  "said"
+                ]
+              },
+              "saidBy": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "confirmed",
+                  "refuted",
+                  "exposed"
+                ]
+              },
+              "knownTo": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "told": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "chat": {
+          "type": "array",
+          "maxItems": 60,
+          "description": "Between the players. Never read by anything that builds a prompt (§462).",
+          "items": {
+            "type": "object",
+            "required": [
+              "by",
+              "name",
+              "text",
+              "at"
+            ],
+            "properties": {
+              "by": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 241
+              },
+              "at": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

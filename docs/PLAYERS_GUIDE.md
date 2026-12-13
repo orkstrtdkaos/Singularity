@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-13 · v2.31.8 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-13 · v2.31.10 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.
@@ -423,6 +423,15 @@ counts your days on the road, so it will not match your friend's.
 
 **Nobody answers for you, and you don't answer for them.** Ask your friend's character something and the telling stops where the question reaches
 them; they answer on their own turn. The choice says so before you pick it.
+
+**Talk to each other in the table chat**, in the party panel. It is between you: the GM never sees it, and no character says it.
+What your character says goes in the action box as always.
+
+**Say how your character is spoken of.** Under your character's look, "Spoken of as" is what your friends' games go by; with nothing said, they use the name.
+
+**Somebody you have both met is one person.** They keep their own feelings about each of you, so a man who likes your friend may still
+be cold to you. If one of you caught them in a lie, the party has caught them in it. And the story keeps to the strictest content
+rating among you while you are together.
 
 You can step into a fight someone else is in — one opponent, and everyone who has stepped in is swinging
 at the same one. What they have taken off it, you can see: the number in your narration is counted from every

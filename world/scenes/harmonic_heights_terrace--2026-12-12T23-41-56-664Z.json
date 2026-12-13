@@ -88,7 +88,15 @@
           "clean_taking"
         ],
         "inventory": []
-      }
+      },
+      "carry": {
+        "crafts": [],
+        "mounts": 0
+      },
+      "with": [
+        "Marrow",
+        "Ilse Corvane Hathe"
+      ]
     },
     {
       "characterId": "char-mr6eq1a5",
@@ -129,7 +137,10 @@
       "carry": {
         "crafts": [],
         "mounts": 0
-      }
+      },
+      "with": [
+        "Aevi"
+      ]
     }
   ],
   "beats": [
@@ -196,8 +207,7 @@
       "label": "joins the party",
       "degree": null,
       "summary": "Halvard arrives at the Lower Terrace at dawn and finds Vell Saumblau already there, with Marrow at his shoulder.",
-      "at": "2026-12-13T01:09:53.137Z",
-      "told": "You come up the terrace steps in the grey before sunrise, stiff in the arm where Ilse's kerchief still holds the cut. The mast stands where you left it, leaning its few degrees, and the stay-line that ran to the Orrins' door hangs quiet. The terrace is awake in the low way of early morning: shutters opening a hand's width, a bucket set down on stone, a chime somewhere above giving the hour in a single flat tone."
+      "at": "2026-12-13T01:09:53.137Z"
     },
     {
       "by": "char-mxkoc96u",
@@ -205,8 +215,7 @@
       "label": "Greet Vell and ask what has been happening on the terrace since the stay came down.",
       "degree": "auto",
       "summary": "At the head of the Lower Terrace steps at dawn, Halvard greets Vell Saumblau and hears the night's news; Marrow remarks that Corvin's bundle was retied, not left unopened.",
-      "at": "2026-12-13T01:10:22.124Z",
-      "told": "You reach the head of the steps and Vell turns from the mast. \"You came back up,\" Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed on the mast side all night and has not come out. Two Heights wardens walked the stay-line at first light and left it alone. And a man in a good coat has been standing at the foot of the steps since before the chime, a cloth bundle held against his ribs, saying nothing to anyone.\n\nYou look down the steps and find him. Corvin shifts the bundle when he feels your eyes, and his thumb goes straight back to the same corner knot. Marrow shifts on its perch and fixes its eye on him. \"Not opened,\" it says, in its door-hinge voice, flat and low. \"Retied.\" It says nothing more, and when you glance at it, it is only a bird again.\n\nVell lets that sit a moment, then says the lawspeaker's seat is yours to take or leave and the bundle is the thing everyone is waiting on. The mast leans over both of you, quiet, and the terrace steps are filling with early traffic."
+      "at": "2026-12-13T01:10:22.124Z"
     },
     {
       "by": "char-mr6eq1a5",
@@ -214,8 +223,7 @@
       "label": "joins the party",
       "degree": null,
       "summary": "You come down onto the Lower Terrace as the dawn chords start to build, the wardens drawing the city's first tone…",
-      "at": "2026-12-13T01:30:25.181Z",
-      "told": "You come down onto the Lower Terrace as the dawn chords start to build, the wardens drawing the city's first tone through the chime-trees, each hanging crystal answering the last until the cobbles hum up through your roots and into the soles of your feet. Nineteen hours on the road have left a fine grit of Plateau dust in your bark-seams, and Aevi, drifting dim and tight at your shoulder, has said nothing since the stair. She does not like this place's loudness. She likes the cut ahead of you less.\n\nThe Drainage Cut is a slot of old stone where the terrace sheds its water, and the morning light barely reaches the bottom of it. Vell Saumblau is there, standing at the lip with the stillness of someone who has already done the hard thing and is waiting to see what it cost. Beside the stonework a rotted seal lies slumped open, its binding gone soft as wet bread, and the air around it is unclenched in a way you can feel. Whatever reached up out of that cut is quiet now. Halvard Ness is nearby too, a lawspeaker's careful posture, a bundle of tied cord and wax near his hand.\n\nYou are tall and broad in the grey half-light, and you know how you look to the Harmonic, a Radiant-born thing walking their stone in your own warm bark-glow. A tuning-warden two steps up the terrace has already noticed, chord-staff angled, face carefully empty. Around you the street carries every footfall upward like a report. In this city even arriving is a statement, and everyone within earshot has just heard yours.\n\nAevi brightens by a single mote, her voice a thread behind your ear: the cut is still, she says, but it is the stillness after something, not the stillness of nothing. The meaning you have carried here, the hollow in all that tidy abundance, sits very quiet in you for a moment. Then Vell turns his head toward the sound of your arrival, and the morning waits to see what you will say."
+      "at": "2026-12-13T01:30:25.181Z"
     },
     {
       "by": "char-mr6eq1a5",
@@ -223,8 +231,7 @@
       "label": "Extend roots and branches toward the sun, let life vibrate in the city's tuned…",
       "degree": "success",
       "summary": "Usnea Beard broadcasts a broad tone through the Lower Terrace chime-trees and introduces themself to Vell Saumblau at the Drainage Cut.",
-      "at": "2026-12-13T01:36:01.196Z",
-      "told": "You stretch your roots through the cobbles of the Lower Terrace and lift your branches toward the thin dawn light that reaches the mouth of the Drainage Cut. The crystal chime-trees around you ring at a pitch you can feel in your bark, and you let your own sap-deep vibration rise to meet them. It is not a word. It is a low, wide tone that climbs through the stone and out across the terrace, and the nearest wardens look up as the hanging crystals take it and carry it on. Aevi goes still at your shoulder, then brightens a little, as if surprised the tone holds.\n\nYou turn your crown toward the lip of the Cut where Vell Saumblau stands. You let the tone settle into something shaped like a greeting and address them directly: \"Good morning. I am Usnea Beard, of the Radiant Plateau. I walk with a companion who sees things I miss, and I am glad to find you here.\" Your voice carries through the tuned air without strain, as the terrace was built to let it.\n\nVell is close enough that you can see the set of their shoulders relax slightly at the sound. The wardens nearest the chime-trees have stopped their work to listen, and one of them is already turning to fetch someone with a chord-staff."
+      "at": "2026-12-13T01:36:01.196Z"
     },
     {
       "by": "char-mxkh6igz",
@@ -252,11 +259,56 @@
       "summary": "Usnea Beard had wanted to life and community... perhaps a woman to ride my branches, and the party did not.",
       "at": "2026-12-13T01:54:58.114Z",
       "unheard": true
+    },
+    {
+      "by": "char-mxkoc96u",
+      "name": "Halvard Ness",
+      "label": "Halvard claims Corvin's bundle into his keeping and demands the name of who…",
+      "degree": "failure",
+      "summary": "At the terrace foot, Halvard demands Corvin's bundle into his keeping and a name for whoever last opened it; Corvin refuses and gives no name, and a woman slows on the steps to listen.",
+      "at": "2026-12-13T02:03:47.336Z",
+      "told": "You step down to Corvin's bench and lay your cord and wax on the cloth beside the bundle. You say it flat, as you meant to: into your keeping until it is opened under seal, and a name for whoever opened it last. Over your shoulder you tell nobody in particular that the tree can keep its hands up a while longer. Corvin's thumb does not leave the corner knot. You watch it press, once, and go still.\n\nFault-Sense gives you nothing you can use. The bundle's strain is the plain strain of cloth and cord, and you cannot find a pull in it that points to a hand. Corvin sees you reading it and takes it for what it looks like. He draws the bundle in against his ribs with both arms and shakes his head. \"No. I said what I said. It was never opened, and it stays with me until the lawspeaker has it.\" His voice is steady and carries a little further than it needs to. A woman climbing the steps with a water-yoke slows to listen.\n\nHe gives you no name. You have a man who will not let go, a crowd beginning to gather, and a claim you cannot lift out of his arms with a spoken word."
+    },
+    {
+      "by": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "label": "Introduce spirit companion and declare kinship with the spirit",
+      "degree": "success",
+      "summary": "Usnea declares kinship with Aevi at the Drainage Cut; Aevi accepts on the condition of honesty.",
+      "at": "2026-12-13T02:06:39.255Z",
+      "told": "Aevi drifts in close, the teal motes brightening at your shoulder until they gather into a loose, shifting shape about the height of a child's hand. For a while she only hums, a low note you feel in your back teeth more than hear. Then her voice arrives just behind your ear, soft and unhurried. \"You are not wrong about what you sense, Usnea. I cannot promise all of it is comfortable to hear, but what you read in me is true. I am Aevi. I have stayed close to you since the valley roads, and I have not left because I have not wanted to.\"\n\nDown the terrace, the chime-trees pick up the tone you sent out and pass it along, and a tuning-warden on the lower path turns his head toward the sound before going back to his work. The lip of the Drainage Cut is cold under your feet. Vell Saumblau has stopped watching the water and is looking at the motes, her expression careful. Aevi's light dims and steadies. \"Kindred is a large word,\" she says. \"I accept it on one condition: that you never ask me to say a thing I do not believe. Then we are two beings who keep faith with each other. That is enough to be going on with.\""
+    },
+    {
+      "by": "char-mxkoc96u",
+      "name": "Halvard Ness",
+      "label": "wanted otherwise",
+      "degree": null,
+      "summary": "Halvard Ness had wanted to ask Corvin plainly who opened the bundle, and watch his hands when he answers, and the party did not.",
+      "at": "2026-12-13T02:09:26.956Z",
+      "unheard": true
+    },
+    {
+      "by": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "label": "wanted otherwise",
+      "degree": null,
+      "summary": "Usnea Beard had wanted to life and community... perhaps a woman to ride my branches, and the party did not.",
+      "at": "2026-12-13T02:09:26.956Z",
+      "unheard": true
+    },
+    {
+      "by": "char-mxkh6igz",
+      "name": "Vell Saumblau",
+      "label": "Vell climbs to Halvard's side and puts Verity to Corvin before the gathered…",
+      "degree": "partial",
+      "summary": "Vell climbed to Corvin's bench and put Verity to him before the gathered terrace. He admitted publicly that the bundle was opened once in his presence, but would not name who, asking to say it where…",
+      "at": "2026-12-13T02:09:25.335Z",
+      "told": "The slope up from the cut is slick with the morning's rain, and you climb it without hurrying. Behind you the frost ring lies where it stopped, and the bark-giant's hands are finally coming down. Halfway up, the sound of the terrace changes. The rope-hands have gone quiet along the wall, and the quiet carries upward faster than your steps do. A dozen people have drifted toward the bench since Halvard's demand, and the woman who slowed on the steps has not gone on.\n\nYou reach Halvard's side and stop level with him, a pace apart, so Corvin is looking at two of you and neither is blocking his way off the bench. His hands are on the cloth-wrapped bundle. He sees you and begins to lift his empty palm, the Verist courtesy, and the gesture stalls halfway, because he knows what you are about to ask in front of whom.\n\nYou put Verity to him and say it plainly, loud enough for the steps. \"You already told me it was opened once, in front of you. Say it again where these people can hear, and say who.\"\n\nThe craft takes hold, and what it finds is split. The first half gives way. Corvin says, clearly enough that the woman on the steps goes still, \"It was opened once, before the rains were done, and I was in the room when it was.\" Murmuring runs down the slope, and no one on that bench has heard him say it before. Under Verity there is no seam in it. It is simply so.\n\nThe second half does not come. His jaw works on the name and stops. His eyes go, not to you or Halvard, but to the hall door above, and back. The craft shows you what you asked of it and no more: the name is in him, he is afraid of it, and fear is holding it where your word could not reach. He says, low and level, \"I said I would name who if asked plainly. I am asking you to let me do it somewhere that door cannot hear.\"\n\nHe has told the crowd the bundle was opened, and he has not told them who opened it. Halvard is watching his hands."
     }
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T01:54:58.114Z",
+  "updatedAt": "2026-12-13T02:09:25.335Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -278,9 +330,9 @@
   "time": {
     "start": 126.25,
     "spent": {
-      "char-mxkh6igz": 1.25,
-      "char-mxkoc96u": 0.5,
-      "char-mr6eq1a5": 2
+      "char-mxkh6igz": 2.25,
+      "char-mxkoc96u": 1.5,
+      "char-mr6eq1a5": 2.25
     },
     "rests": {}
   },

@@ -939,7 +939,7 @@ const PROSE_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG i
 
 /** ⛔ CCODE-773 (Aevi's F121): in a shared scene `partners` are the characters other people are playing, and a telling that speaks for one is asked for
  *  once more and then cut (`partyvoice.keepTheirVoice`). Alone, the list is empty and nothing is read. */
-export async function gmTurn(ctx, { tier = "standard", partners = [] } = {}) {
+export async function gmTurn(ctx, { tier = "standard", partners = [], people = null, action = "" } = {}) {
   const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
@@ -963,7 +963,7 @@ export async function gmTurn(ctx, { tier = "standard", partners = [] } = {}) {
     const turn = parseLooseJSON(raw);
     if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
     const own = partners.length ? await keepTheirVoice(turn, partners, async hits => parseLooseJSON(await callClaude([
-      { role: "user", content: userContent }, { role: "assistant", content: String(raw) }, { role: "user", content: voicedRetry(hits) }], gmOpts))) : { turn, voiced: null };
+      { role: "user", content: userContent }, { role: "assistant", content: String(raw) }, { role: "user", content: voicedRetry(hits) }], gmOpts)), { people, action }) : { turn, voiced: null };
     return { ok: true, turn: own.turn, ...(own.voiced ? { voiced: own.voiced } : {}) };
   } catch (err) {
     console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);

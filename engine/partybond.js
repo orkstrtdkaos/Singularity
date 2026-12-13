@@ -71,8 +71,10 @@ export function unheardBeat(intent, at = new Date().toISOString()) {
     name: intent.name || intent.by,
     label: "wanted otherwise",
     degree: null,
-    // ⛔ AEVI 12-12: an intent is typed as a sentence ("Get the bundle into… touches it."), so it read "had wanted to Get … it., and".
-    summary: `${intent.name || intent.by} had wanted to ${String(intent.text || "").trim().replace(/^(to|that)\s+/i, "").replace(/[.!?;:,\s]+$/, "").replace(/^\p{Lu}(?=\p{Ll}+[\s,])/u, c => c.toLowerCase())}, and the party did not.`,
+    // ⛔ AEVI 12-12: a want is typed as anything — a sentence ("Get the bundle into… touches it."), a noun phrase ("Life and community…
+    // perhaps a woman to ride my branches") — so no "had wanted to …" frame fits them all ("had wanted to life and community", live).
+    // A colon does: the want stands as the player typed it, trailing stops trimmed.
+    summary: `${intent.name || intent.by} wanted something else: ${String(intent.text || "").trim().replace(/[.!?;:,\s]+$/, "")}. The party went another way.`,
     at,
     unheard: true,
   };

@@ -595,8 +595,10 @@ working papers; **this is the answer.**
 | 12-12 | ✅ **ONE TIME AND ONE PLACE ONCE STORIES MEET (CCODE-771, from Aevi's F109)** | Erik: *"We have to unify the time and place when people's stories meet. given that you can be on different clocks this probably needs to happen upon joining the other person's shared game and show you what tiem effects it would have on yours. after that, yes, use the leaders clock and location."* ⛔ Before it, two people in one scene kept two clocks and two places: Vell at dawn in the Drainage Cut, Halvard at night in a reading room, both told they were together. ⛑ Joining says first what it does to you; after it the hours pass once for everyone and the leader moves the party. | §9c, below | `how_it_works.mjs` §459, and a two-player trial in the page |
 | 12-12 | ✅ **WHAT CARRIES YOU: HORSES, CRAFTS WORKED ON YOU, FLIGHT (CCODE-772)** | Erik: *"we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other mechanized assist travel... flying is a huge one but that skill is somewhat rare"*, and *"i want the horses and beasts to be about 4x speed."* ⛔ Before it, 27 crafts spoke of travel and none moved a journey; a horse in the pack did nothing; and two story arcs multiplied made every road of Halvard's 3.52 times as long on the clock while the card gave the unslowed days (Aevi's F118). ⛑ The fastest carrier that takes everybody sets the pace, hiring and buying are on the card, and the card's days are the clock's. | §9d, below | `how_it_works.mjs` §460, and a trial in the page: hired, bought, flown |
 | 12-12 | ✅ **ANOTHER PERSON IS PLAYING THEM (CCODE-773, from Aevi's F121)** | Live on 2.31.5 Halvard greeted Vell, and his GM answered for Vell: *"You came back up," Vell says… Vell tells it short*, and a night's report nobody had played. ⛔ The party block already forbade it in so many words; the GM broke it on the case it names, because its own offered choice could not finish without an answer. ⛑ `engine/partyvoice.js` reads every telling in a shared scene: one that speaks for another player is asked for once more with its own sentences quoted, and if it still does it is cut there and ends on the wait. A choice put to a partner says who answers it. Each player's companions and allies are named to every GM (F122). ⛑ And a save or profile that would write the same bytes writes no commit (P41): 67 of 136 and 132 of 136 did on 12-12. | §9c, below | `how_it_works.mjs` §461, and the check run over every party telling in the two live saves: 2 of 12 caught, both the live one |
+| 12-12 | ✅ **ONE CAST, AND A TABLE TO TALK AT (CCODE-774, S1 of Aevi's `po/SPEC_aevi_shared_table.md`)** | Two players had met the same man: Halvard's "Corvin" still held that the bundle was never opened, and Vell's "Corvin Aldertide, Lawspeaker" had been broken on that very lie. Erik: *"a shared screen represents a shared story"*, and *"the table chat needs to stay between players."* ⛑ `engine/table.js`: `scene.table` holds one record per person, seated from each player's own save and matched by name; the leader's account of them, the fuller name, and **each player's own standing with them**. A claim one story has broken is broken for the party. Every GM in the party is told of them once, with who knows what. ⛔ The chat is read by nothing that builds a prompt, and the tests hold that by reading the source. ⛔ And a telling the party shares goes by its strictest player's content ceiling. Each GM is told how the others are spoken of and what they look like (F125: one guessed "his" from a name), and a partner's companion speaks on that partner's turn. | §9c, below | `how_it_works.mjs` §462, and two players in the page on copies of the live saves |
+| 12-12 | ✅ **WHO "HE" IS (CCODE-775, Aevi's addenda 1c and 1d)** | Live on 2.31.8, CCODE-773's check read a paragraph of answers given to Erik's Usnea and let it through: the telling called him "the bark-giant" and "he", and never once his name. *"A0's test was built from one sentence where the GM used the name, and the check learned that sentence"* (Aevi). And a tab on an old build sent no turn while the others waited for it. ⛑ `partyvoice.voicesPartner` follows "he", "she" and "his words" back to whoever the telling last pointed at; knows a player's character by what their sheet calls them; and is told who else is here, so an NPC keeps their own lines. A line nobody can be shown to have said is asked about ("say who by name") and cut only if the second telling still names nobody. The party block tells every GM to use their names. ⛑ A turn the party never got waits on the save (`partyUnsent`), says so in the party panel with the reload that sends it, and goes up on the next look. | §463 (38 siblings of the live lines, 18 that belong to somebody else) | `engine/partyvoice.js`, `engine/party.js`, `engine/gm.js`, `app.js` (`peopleHere`, `keepUnsent`), `schemas/character.schema.json` |
 
-**Last verified: 2026-12-13 · v2.31.8 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.31.10 · 432 crafts.**
 
 ---
 
@@ -2301,7 +2303,17 @@ the next time it looks. ⚠️ **The hours are read off the clock, never off the
 it, and the next thing that does will be counted without being told to.
 
 ⛔ **Nobody speaks for another player (CCODE-773).** Where they stand, and what their own last turn did, the GM may show; their words, their yes and their decisions it
+⛔ **…by any name (CCODE-775).** The check does not need the name: it reads what the telling calls them and whoever "he" points back at, and it is given everybody else who is here.
 may not. It is checked after the telling, not only asked for before it. What somebody else in the scene says *to* them or *about* them is the GM's.
+
+⛔ **One cast (CCODE-774, `engine/table.js`).** Somebody two players have met is one person. `scene.table.cast` is seated from each player's own save when they start,
+join, load or act, and people are matched by name the way the registry matches them: "Corvin" is "Corvin Aldertide" unless two people there could be meant. The leader's
+account of them stands, the fuller name is used, and each player keeps their own standing with them. Who came with a player is marked as theirs and leaves with them.
+`scene.table.facts` is what the party's stories hold about these people, with who knows it; nothing a player is hiding and no GM-only truth is written there.
+
+⛔ **The table chat is between the players.** Nothing that builds a prompt reads it. The newest sixty lines are kept.
+
+⛔ **A telling goes by the strictest player's content ceiling** while a party is together. Each member's own game writes its own; one that has not said counts as PG-13.
 
 ---
 
@@ -2520,7 +2532,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,442 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 30,528 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

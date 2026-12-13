@@ -16,6 +16,53 @@
   "next": [],
   "releases": [
     {
+      "version": "2.31.10",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Table chat",
+          "summary": "The party panel has a chat for the players. The GM never sees it, and nobody's character says it."
+        },
+        {
+          "kind": "fix",
+          "title": "Your words stay yours, whatever they call you",
+          "summary": "In a party, the story could still give your character lines by calling them \"he\" or \"the giant\" and never using their name. It now knows who is meant."
+        },
+        {
+          "kind": "fix",
+          "title": "A turn that didn't go says so",
+          "summary": "If your turn doesn't reach the party, the party panel tells you, and it is sent as soon as it can be. If a new version is out, there is a button to reload and send it."
+        },
+        {
+          "kind": "fix",
+          "title": "One Corvin, not two",
+          "summary": "Somebody two of you have met is now the same person in both stories, with their own feelings about each of you. A lie one of you has broken is broken for the party."
+        },
+        {
+          "kind": "fix",
+          "title": "Your friends' games know who you are",
+          "summary": "They are told how your character is spoken of and what they look like, where they used to guess from the name. And your companions are yours: another player's story no longer speaks for them."
+        },
+        {
+          "kind": "fix",
+          "title": "Party stories keep to the strictest rating",
+          "summary": "While you play together, the story goes by the lowest content rating among the players."
+        }
+      ]
+    },
+    {
+      "version": "2.31.9",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A want the party passed over reads right",
+          "summary": "In a shared scene, when the party goes another way, what you had wanted is shown as you wrote it (\"wanted something else: …\"), whatever shape you wrote it in."
+        }
+      ]
+    },
+    {
       "version": "2.31.8",
       "date": "2026-12-13",
       "entries": [

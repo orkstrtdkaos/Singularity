@@ -113,6 +113,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     minds: c._mindTrial || null,
     // CCODE-798: the Canon keeper's: how often, how long, what it read and wrote, how many truths it handed over and how many of those no other block would have told the GM, and its last few lists.
     keeper: c._keeperTrial || null,
+    // CCODE-803: the choices, held against who they were for: how many lead with what the character is good at, whether the hardest is in their own field, and how often a companion gets a word in.
+    choices: c._choiceFit || null,
     // CCODE-795: what play has written on people's sheets, by rule, newest last.
     sheets: (c.sheetChanges || []).slice(-30),
     ops: {

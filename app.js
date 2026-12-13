@@ -35,6 +35,7 @@ import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat
 import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
+import { waysOfThinking, cleanFrom, noteChoices } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
@@ -225,7 +226,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.8";
+const APP_VERSION = "2.33.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -932,6 +933,7 @@ document.addEventListener("click", (ev) => {
   const open = ev.target?.closest?.("[data-whats-new]");
   if (open) { ev.preventDefault(); showWhatsNew({ all: open.dataset.whatsNew === "all" }); return; }
   if (ev.target?.closest?.("[data-whats-new-dismiss]")) { ev.preventDefault(); markVersionSeen(); return; }
+  if (ev.target?.closest?.("[data-news-dismiss]")) { ev.preventDefault(); ev.target.closest(".news-flash")?.remove(); return; }   // CCODE-805 (Erik): every line of it is in the news log already, so closing it loses nothing
   if (ev.target?.closest?.("[data-change-money]")) { ev.preventDefault(); showChangeMoney(() => { try { renderCharacterScreen(); } catch { /* the purse is redrawn next time */ } }); }   // CCODE-440
 });
 // ⛑ CCODE-457: the field's own numbers — bands, arcs and the nanite table — EXTRACTED from the prototype before it
@@ -12090,7 +12092,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters,
+      fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, choiceWays,
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
       invitationsStore: () => sharedInvites,   // CCODE-360
@@ -12098,6 +12100,20 @@ function gmEnv(extra = {}) {
     },
     ...extra
   };
+}
+
+/** Whose idea a choice is, where it isn't their own: what somebody beside them says, or that it is a reach. */
+const ideaHtml = (c) => (c.from?.name ? `<span class="idea-from">${esc(c.from.name)}${c.says ? `: “${esc(c.says)}”` : "’s idea"}</span>` : c.from === "reach" ? `<span class="idea-from">A reach: not what you’re best at</span>` : "");
+/** CCODE-803 (Aevi's §14): who is beside them and could have the thought they wouldn't: companions, and the people travelling with them. ⛔ Never another player's character: their ideas are their player's. */
+const besideMe = () => [...activeCompanions(character, CONTENT.companions).map(c => ({ id: c.id, name: c.name })),
+  ...activeCompany(character).map(m => ({ id: m.npcId, name: character.npcRegistry?.[m.npcId]?.name || CONTENT.npcs?.[m.npcId]?.name })).filter(p => p.name && (character.npcRegistry?.[p.id]?.status || "active") === "active")].filter((p, i, all) => all.findIndex(o => o.id === p.id) === i);
+/** What this character would think with, HERE: each craft's chance is the one its card shows (`craftChanceHere`). Null if it can't be worked out; the turn goes on without it. */
+function choiceWays() {
+  try {
+    const cat = fullCatalog(), bg = (CONTENT.backgrounds || []).find(b => b.id === character.background) || null;
+    const crafts = (character.abilities || []).map(a => ({ id: a.abilityId, name: cat[a.abilityId]?.name || a.abilityId, chance: craftChanceHere(cat[a.abilityId], a)?.chance ?? null }));
+    return waysOfThinking(character, { background: bg, crafts, missing: functionCoverage(character, cat, FN_INDEX).missing, beside: besideMe() });
+  } catch (err) { console.warn("[choices] how they think was not worked out:", err?.message || err); return null; }
 }
 
 /** ⛔ CCODE-799 (Aevi's F183 / P61) — IN A FIGHT THE ENGINE OWNS HEALTH AND ENERGY. Every blow is off the sheet before the turn is told, and the telling took it off again ("three points of health go out of
@@ -12370,7 +12386,7 @@ function mindsRemember(minds) {
     saveCharacter(character); paintMind();
   } catch (err) { console.warn("[mind] not kept:", err?.message || err); }
 }
-const GREW = { wants: "Wants", fears: "Fears", refuses: "Won't have", hides: "Keeps back" }, BORNE = { first: "a first reading of them", because: "because of", kept: "kept by hand", shown: "the telling showed it", twice: "they have said so twice" };
+const GREW = { wants: "Wants", fears: "Fears", refuses: "Refuses", hides: "Keeps back" }, BORNE = { first: "a first reading of them", because: "because of", kept: "kept by hand", shown: "the telling showed it", twice: "they have said so twice" };
 /** Why a line is there: the happening that did it, in so many words, where there is one. */
 const whyGrew = (g) => (g.because ? `because: ${g.because}` : BORNE[g.why] || "kept");
 /** What grew on somebody's sheet, as rows: what their mind has now, and under it in a lighter hand what was replaced, has faded, or was taken off. */
@@ -12387,7 +12403,7 @@ function mindHTML(narration, turn = null) {
   const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
   if (!m.minds.length && !m.ctx) return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}</div>`;
   return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
-    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Won't have", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
+    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
     <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${whyGrew(g)}${g.was ? `; in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">${x.refused ? `They spoke of a change (${esc(x.mind.change?.text || "who they are")}) and it wasn't written: ${esc(x.refused)}.` : "Nothing changed for good, so nothing went on their sheet."}</div>` : ""}`).join("")}
     ${m.pair ? `<div class="dev-title">The same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, m.minds.length ? undefined : "With the list")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
       : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "their minds" : "that mind"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
@@ -12440,6 +12456,7 @@ function noteNamesTold(texts, shown, ops = {}) {
 }
 async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) {
   const partners773 = partnersNow();
+  try { noteChoices(character, result.turn?.choices, choiceWays(), cleanFrom(result.turn?.choices, besideMe())); } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
   // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
   if (partners773.length && !result.turn._round) { const said = voicesPartner(result.turn?.narration, partners773); if (said.length) character._partnerVoiced = [...(character._partnerVoiced || []), { at: new Date().toISOString(), who: [...new Set(said.map(h => h.who))], sentences: said.map(h => h.sentence).slice(0, 4) }].slice(-12); }
@@ -30532,7 +30549,7 @@ function renderPlay(turn, opts = {}) {
       // actually has a picture to be unhappy with.
       // §179 (Erik 2026-09-12, "the WHO'S HERE list too"): the controls in one cluster that never wraps; a name that is only "—" shows
       // what the person is, in parentheses, until the story gives one.
-      const peopleCtl = (p) => p.id ? `<span class="npc-ctls"><button class="npc-ctl" data-setname="${esc(p.id)}" title="Set or extend this person's name (e.g. Pell → Pell Ran Marsh)">✎</button><button class="npc-ctl" data-mergenpc="${esc(p.id)}" title="This is the same person as someone else you know — merge them">⇊</button>${imagesEnabled() && character.npcRegistry?.[p.id]?.image ? `<button class="npc-ctl" data-repic="${esc(p.id)}" title="Look at ${esc(p.name)}'s picture — and draw it again if it isn't them">↻</button>` : ""}</span>` : "";
+      const peopleCtl = (p) => p.id ? `<span class="npc-ctls"><button class="npc-ctl" data-setname="${esc(p.id)}" title="Set or extend this person's name (e.g. Pell → Pell Ran Marsh). With a middle name, it asks which of it people say.">✎</button><button class="npc-ctl" data-mergenpc="${esc(p.id)}" title="This is the same person as someone else you know — merge them">⇊</button>${imagesEnabled() && character.npcRegistry?.[p.id]?.image ? `<button class="npc-ctl" data-repic="${esc(p.id)}" title="Look at ${esc(p.name)}'s picture — and draw it again if it isn't them">↻</button>` : ""}</span>` : "";
       const shownName = (p) => { const rec = p.id ? character.npcRegistry?.[p.id] : null; const bare = !p.name || p.name === "—" || (rec && nameIsUnknown(rec)); const role = roleInBrief(rec?.role); return bare && role ? `(${role})` : (p.name || "someone"); };
       // ⛑ SNG-638 N5 — THE OFFICE IS SHOWN, and the WHOLE name is what the hover says. A row reading "Maren"
       // beside another row reading "Maren" is the defect Erik named; "Maren · Tuning-Warden of the Lower
@@ -30888,7 +30905,7 @@ function renderPlay(turn, opts = {}) {
     // does not make this unnecessary: a genuine week away should produce more news than fits on a screen.
     // CCODE-758 (Aevi's P5): somebody whose story opens on this screen has not been away. The news is true either way; the heading was not
     const newborn = (character.level || 1) === 1 && !character.xp && sceneTurns.length <= 1;
-    if (body) main += `<div class="news-flash"><div class="news-title">${newborn ? "What people are talking about" : "While you were away…"}</div><div class="news-body">${body}</div></div>`;
+    if (body) main += `<div class="news-flash"><button class="btn secondary news-x" data-news-dismiss title="Close this. It stays in your news log.">Dismiss</button><div class="news-title">${newborn ? "What people are talking about" : "While you were away…"}</div><div class="news-body">${body}</div></div>`;
   }
   if (opts.playerBeat) {
     // SNG-181: render what the player TYPED, in full — not the compact action label. `label` is a
@@ -31136,7 +31153,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -31334,7 +31351,9 @@ function renderPlay(turn, opts = {}) {
     // "name this stranger" and gave no hint it could correct someone already named.
     const cur = character.npcRegistry?.[b.dataset.setname]?.name || "";
     const nn = await askText("Their full name?", { value: cur, hint: "You can extend it: “Pell” → “Pell Ran Marsh”. The old name still works." });
-    if (nn && setNpcName(character, b.dataset.setname, nn, readClock(character.clock).day)) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {}); }
+    // CCODE-804 (Aevi's F188): three names are either what everybody says (Pell Ran Marsh) or a whole name with a middle in it (Corv Ivar Quarrie). Only whoever named them knows which.
+    const parts = String(nn || "").trim().split(/\s+/), said = parts.length > 2 ? await askText("What do people call them?", { value: `${parts[0]} ${parts.at(-1)}`, ok: "That's it", hint: `“${nn.trim()}” is kept as their full name. If people say all of it, type all of it here.` }) : "";
+    if (nn && said !== null && setNpcName(character, b.dataset.setname, nn, readClock(character.clock).day, { said: said || "" })) { saveCharacter(character); renderPlay(character.activeScene?.lastTurn || null, {}); }
   };
   // SNG-400 §3.2: click the death, see the battle. Mints once, then opens it in the lightbox with the
   // SNG-401 controls live — so a composition the build got wrong is the player's to re-describe.

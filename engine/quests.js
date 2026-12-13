@@ -1132,7 +1132,8 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
         break;
       }
       case "ally": {
-        if (e.npc) { const k = e.npc; character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc, ally: true, allyNote: e.note || null }; applied.push({ type: "ally", npc: e.npc }); } // CCODE-20: STAMP id (see npc_state)
+        if (e.npc) { const k = Object.keys(character.npcRegistry || {}).find(x => canonNpcId(x) === canonNpcId(e.npc)) || e.npc;   // CCODE-804: the person already there, as npc_state asks
+          character.npcRegistry[k] = { id: character.npcRegistry[k]?.id || k, ...(character.npcRegistry[k] || {}), name: character.npcRegistry[k]?.name || e.npc, ally: true, allyNote: e.note || null }; applied.push({ type: "ally", npc: e.npc }); } // CCODE-20: STAMP id (see npc_state)
         break;
       }
       case "xp": {

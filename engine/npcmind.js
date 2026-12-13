@@ -90,7 +90,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     person.trueName && person.nameUnknown ? `Your real name is ${person.trueName}. ${you} doesn't know it.` : null,
     temper ? `Your temper: ${temper}.` : null,
     d.driveSummary ? `What drives you: ${smartClamp(d.driveSummary, 300)}` : null,
-    list("What you want in life:", d.wants, 3 + much.wants), list("What you fear:", d.fears, 3 + much.fears), list("You push back when:", d.pushesBackWhen, 3 + much.refuses), list(`What you keep to yourself, and ${you} doesn't know:`, d.keepsBack, 3 + much.hides),
+    list("What you want in life:", d.wants, 3 + much.wants), list("What you fear:", d.fears, 3 + much.fears), list("You push back when:", d.pushesBackWhen, 3), list("What you refuse, whoever asks it:", d.refuses, much.refuses), list(`What you keep to yourself, and ${you} doesn't know:`, d.keepsBack, 3 + much.hides),
     rung === "legend" ? list("What you wanted once, and don't any more:", onceWanted(person), 3) : null,
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
@@ -116,7 +116,7 @@ Decide what YOU want in this moment, and what you would do about it.
 - What ${you} is trying, and how it goes, is already decided. You decide how you take it, never what ${you} does, says or feels.
 - Keep every answer short: at most 30 words each. Plain words.${ratingLine ? `\n- ${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
 ${first
-    ? `- All of that is about this moment. Nobody has written down yet who you are under it. Say it once, in "underneath": what you want in life, what you fear, what you won't stand for, what you keep to yourself. It has to fit what is written below, be about your life and not this moment, and it stands from now on.`
+    ? `- All of that is about this moment. Nobody has written down yet who you are under it. Say it once, in "underneath": what you want in life, what you fear, what you refuse, what you keep to yourself. Answer as you would have a year ago, before any of the numbered things below had happened: they are today, and who you are was there first. Name none of them, and nobody you only think of because of them. It has to fit your work and your temper, and it stands from now on.`
     : `- All of that is about this moment. Under it is who you are, and that seldom changes. "changed" is only for when one of the numbered things below has altered something that lasts: what you want in life, what you fear, what you won't stand for, or what you keep to yourself. Give the number of the thing that did it. What will be over when this talk is over isn't one. Nearly always nothing has, and it is null.`}
 Reply with one JSON object and nothing else:
 {"wants": "what you want right now", "feels": "what you feel", "fears": "what you are afraid of here, or empty", "refuses": "what you won't do or allow here, or empty", "does": "what you do", "says": "what you might say, in your own words, or empty", "hides": "what you keep back from ${you}, or empty", ${first

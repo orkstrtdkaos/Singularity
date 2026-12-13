@@ -50,7 +50,8 @@ export const onceWanted = (entry, n = 3) => arr(entry?.grown?.wants).filter(l =>
  *  print it. Null when there is nothing. Pure. */
 export function drivesOf(authored, entry, at = {}) {
   const own = entry?.interiority && Object.keys(entry.interiority).length ? entry.interiority : null, base = authored || own;
-  const grown = Object.entries(KINDS).map(([k, field]) => [field, liveGrown(entry, k, at).map(l => l.text)]).filter(([, l]) => l.length);
+  // what they refuse has its own heading: "you push back when: to carry blame for another man" says the opposite of what they said
+  const grown = Object.entries(KINDS).map(([k, field]) => [k === "refuses" ? k : field, liveGrown(entry, k, at).map(l => l.text)]).filter(([, l]) => l.length);
   return grown.length ? { ...(base || {}), ...Object.fromEntries(grown.map(([f, l]) => [f, [...arr(base?.[f]), ...l]])) } : base || null;
 }
 

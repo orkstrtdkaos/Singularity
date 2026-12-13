@@ -223,7 +223,7 @@ export function findExistingNpc(reg, id, name = "") {
     // keeps their prior names) — but the matcher never READ them, so a person met again under a name the
     // registry already knew as an alias forked a second record. Match the alias ledger that was being
     // written all along. Exact slug-match only (an explicit prior name), never a lexical loosening.
-    if (nameNorm && (n.aliases || []).some(a => slugify(a) === nameNorm)) return n;
+    if (nameNorm && [n.fullName, ...(n.aliases || [])].some(a => a && slugify(a) === nameNorm)) return n;   // CCODE-804: …or their whole name, with the middle
     // ⛔ CCODE-514 — AND THE TRUE NAME OF A PERSON WHOSE NAME THE CHARACTER HAS NOT LEARNED. A minted person
     // carries `trueName` from the moment they exist and shows a placeholder until the fiction reveals it
     // ("Unmet yet", "the hostel-keeper"). This module WRITES `trueName` in three places and had never READ it,
@@ -999,11 +999,14 @@ export function subjectFromSeed(seed, registry = {}) {
   return (registry || {})[bare] ? bare : null;
 }
 
-export function setNpcName(character, npcId, name, day = null) {
+export function setNpcName(character, npcId, name, day = null, { said = "" } = {}) {
   const n = character.npcRegistry?.[npcId];
   if (!n) return false;
-  const newName = prettifyNpcName(String(name).slice(0, 60));
-  if (!newName || newName === n.name) return false;
+  // CCODE-804 (Aevi's F188): `said` is what people call them, where that isn't the whole of it ("Corv Quarrie", of Corv Ivar Quarrie). `fullName` keeps the whole, as it does for somebody the engine named.
+  const whole = prettifyNpcName(String(name).slice(0, 60)), newName = prettifyNpcName(String(said || "").slice(0, 60)) || whole, full = newName !== whole ? whole : "";
+  if (!newName || (newName === n.name && full === (n.fullName || ""))) return false;
+  if (full) n.fullName = full; else if (newName !== n.name) delete n.fullName;   // an old whole name is not this one's
+  if (newName === n.name) return !!full;
   n.aliases = [...(n.aliases || []), n.name].slice(-4);
   n.history = [...n.history, `[d${day ?? "?"}] You know this person's name now: ${newName} (was "${n.name}")`].slice(-CAPS.history);
   n.name = newName;
@@ -1225,7 +1228,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
   // guess. ⚠️ CCODE-20 already had to write a reconcile step to backfill missing ids, which is the
   // evidence that id-less entries happen; 115 of 115 live entries carry one today, and that is a migration
   // plus luck, not a guarantee.
-  const all = Object.entries(reg).map(([key, n]) => (n && !n.id ? { ...n, id: key } : n)).filter(Boolean);
+  const all = Object.entries(reg).filter(([, n]) => n).map(([key, n]) => (n.id && n.history && n.knownFacts && n.skillsObserved ? n : { history: [], knownFacts: [], skillsObserved: [], ...n, id: n.id || key }));   // CCODE-804: a quest's mark on somebody has no lists until the next time the save opens
   if (!all.length) return null;
   const sceneNames = sceneNpcNames.map(s => s.toLowerCase());
   const relevant = all.filter(n =>
@@ -1268,6 +1271,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
           (d.wants?.length ? ` WANTS (can pull against you): ${d.wants.join(" ")}` : "") +
           (d.fears?.length ? ` FEARS: ${d.fears.join(" ")}` : "") +
           (d.pushesBackWhen?.length ? ` PUSHES BACK WHEN: ${d.pushesBackWhen.join(" ")}` : "") +
+          (d.refuses?.length ? ` REFUSES: ${d.refuses.join("; ")}` : "") +
           (d.emotionalRange ? ` RANGE: ${d.emotionalRange}` : "") +
           (d.acknowledgeTone ? ` TONE (earned approval; sharp when crossed): ${d.acknowledgeTone}` : "")
         : ` ⟡ DRIVEN: ${d.driveSummary || (d.wants || [])[0] || "has their own wants"}`;
@@ -1303,6 +1307,9 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
  *  (e.g. "millbrook") are dropped from prettified names. */
 export function mergeDuplicateNpcs(character, dropTokens = []) {
   const reg = character.npcRegistry || {};
+  // ⛔ CCODE-804 — A MARK A QUEST LEFT (`sister_vreni`: { id, name, questState }) HAS NO LISTS, and everything below reads them. Adelheid's save held one beside the real Sister Vreni, so this threw on
+  // the way in and the character could not be opened at all; the repair that joins such pairs (`npc-registry-canon-id-merge`) runs after it and never got its turn. Every person has their lists from here.
+  for (const [key, n] of Object.entries(reg)) if (n && typeof n === "object") { if (!n.id) n.id = key; for (const f of ["history", "knownFacts", "skillsObserved"]) if (!Array.isArray(n[f])) n[f] = []; }
   const ids = Object.keys(reg);
   for (const id of ids) {
     const n = reg[id];
@@ -1322,7 +1329,11 @@ export function mergeDuplicateNpcs(character, dropTokens = []) {
       keep.relationship = Math.abs(drop.relationship) > Math.abs(keep.relationship) ? drop.relationship : keep.relationship;
       if (!keep.role && drop.role) keep.role = drop.role;
       if (!keep.description && drop.description) keep.description = drop.description;
-      delete reg[drop.id];
+      for (const [f, v] of Object.entries(drop)) if (keep[f] == null && v != null && v !== "") keep[f] = v;   // CCODE-804: what only the other record held (that a quest made them an ally) goes with the person
+      const gone = drop === other ? otherId : id;
+      keep.formerIds = [...new Set([...(keep.formerIds || []), gone])];
+      delete reg[gone];
+      if (gone === id) break;
     }
   }
   for (const n of Object.values(reg)) n.name = prettifyNpcName(n.name, dropTokens);

@@ -41079,6 +41079,95 @@ console.log("\n── §485 · publishing finishes, and skips only what no page 
   check("§485: …and the same look finds it when a page does: the Library's books, the players' names, the shared world", lost(["docs/"]).length > 0 && lost(["players/"]).length > 0 && lost(["world/"]).length > 0);
 }
 
+/* ═════ §486 — WHO SOMEBODY IS WAS THERE BEFORE TODAY (CCODE-802; Aevi's first readings on the real GM, 2026-12-13) ═════ */
+// Dray's first reading came back half a life and half the rope ("to carry blame for a man who cut rope behind my back"). And what he refuses was read back to him, every turn after, as what he pushes back for.
+console.log("\n── §486 · a first reading is of a life, and a refusal is read as one (CCODE-802) ──");
+{
+  const M = await import("../engine/npcmind.js"), G = await import("../engine/npcgrown.js"), N = await import("../engine/npcs.js"), A = rd("app.js");
+  const dray = { id: "dray", name: "Dray Pell", role: "hauler", met: 5, relationship: 0, history: ["[d6] His rope was found sawn."], knownFacts: [], skillsObserved: [], status: "active", lastSeen: { locationId: "bend", day: 6 } };
+  const c = { name: "Vell", npcRegistry: { dray }, establishedFacts: [] }, at = { turns: [{ player: "I hold up the end.", narration: "Dray looks at it." }], day: 166, today: 6 };
+  const ask = M.mindAsk(c, dray, { words: "Whose knife?", ...at });
+  check("§486: ⛔ the first reading is asked for as they were before any of what happened today, naming none of it", /as you would have a year ago, before any of the numbered things below/.test(ask.system) && /Name none of them/.test(ask.system) && /"underneath"/.test(ask.system));
+  const grown = { ...dray, grown: { refuses: [{ id: "r", text: "to carry blame for another man", day: 160, seen: 160, why: "first" }] } }, d = G.drivesOf({ pushesBackWhen: ["his crew is named false"] }, grown, { day: 166 });
+  check("§486: ⛔ what they refuse stands under its own heading, apart from what they push back against", d.refuses.join() === "to carry blame for another man" && d.pushesBackWhen.join() === "his crew is named false");
+  const mine = M.mindAsk(c, grown, { words: "Whose knife?", ...at }), text = mine.system + mine.user;
+  check("§486: …in what they are told of themselves", /What you refuse, whoever asks it:[^\n]*\n?[^\n]*to carry blame for another man/.test(text) && !/push back when:[^\n]*to carry blame/.test(text));
+  const gm = N.npcRegistryForGM({ ...c, npcRegistry: { dray: grown } }, { locationId: "bend", sceneNpcNames: ["Dray Pell"], interiority: { npcs: {} } }) || "";
+  check("§486: …in what the GM is told of them, and on their page", /REFUSES: to carry blame for another man/.test(gm) && !/PUSHES BACK WHEN/.test(gm) && !/Won't have/.test(A), gm.slice(0, 300));
+}
+
+/* ═════ §487 — THE CHOICES ARE THE CHARACTER'S OWN THINKING (CCODE-803; Erik, 2026-12-13; Aevi's architecture §14) ═════ */
+// "A physical character would think of physical options of increased challenge because that's what they're good at... an intellectual the opposite."
+console.log("\n── §487 · the choices are what this character would think of (CCODE-803) ──");
+{
+  const C = await import("../engine/choosing.js"), A = rd("app.js"), GM = rd("engine/gm.js"), RG = await import("../engine/gm_registry.js"), DR = await import("../engine/devreport.js");
+  const subs = (o) => ({ strength: 3, agility: 3, reason: 3, insight: 3, presence: 3, rapport: 3, craft: 3, wits: 3, ...o });
+  const names = (o) => C.strongest(subs(o)).strong.map(([k]) => k).join();
+  check("§487: what they are strongest in is two, or three where the third ties; nobody whose eight are alike has any", names({ insight: 6, rapport: 5, reason: 4 }) === "insight,rapport" && names({ insight: 6, rapport: 5, reason: 5 }) === "insight,reason,rapport" && names({}) === "" && C.strongest(null).strong.length === 0 && names({ strength: 6 }) === "strength");
+  const smith = { name: "Torv", background: "survivalist", subAttributes: subs({ strength: 6, agility: 5, reason: 2 }), bio: { livelihood: "hauls timber", motivation: "to build a village" }, tendencies: { cerebral: 9 } }, reader = { ...smith, name: "Vell", background: "archivist", subAttributes: subs({ insight: 6, rapport: 6, strength: 2 }), bio: { livelihood: "reads old ledgers", motivation: "to build a village" } };
+  const crafts = [{ id: "a", name: "Held Line", chance: 66 }, { id: "b", name: "Long Road", chance: 71 }, { id: "c", name: "Disarm", chance: null }, { id: "d", name: "Stand", chance: 30 }, { id: "e", name: "Edge", chance: 52 }], beside = [{ id: "quill", name: "Quill" }, { id: "hessa-d", name: "Hessa Dunmarrow" }];
+  const bg = rj("content/packs/core/rules/backgrounds.json").backgrounds.find(b => b.id === "archivist"), w = C.waysOfThinking(reader, { background: bg, crafts, missing: ["SHAPE"], beside }), told = C.waysForGM(w), other = C.waysForGM(C.waysOfThinking(smith, { crafts }));
+  check("§487: ⛔ the GM is told what they're best and worst at, the crafts likeliest to land here in order, their days, what moves them, what they have no craft for and who is beside them", /GOOD AT: insight 6, rapport 6\. Poor at:[^.]*strength 2/.test(told) && /Long Road \[b\] 71 in 100; Held Line \[a\] 66 in 100; Edge \[e\] 52/.test(told) && !/Disarm|Stand/.test(told) && /Archivist\. .*Reads old ledgers\. This work, with nobody against them, is "easy"/.test(told) && /to build a village\./.test(told) && /NO CRAFT FOR: shape/.test(told) && /Quill \[quill\], Hessa Dunmarrow \[hessa-d\]/.test(told), told);
+  check("§487: …two different characters are told two different things, one with no bio at all is told less, and nobody's is read off the choices they were once given", /GOOD AT: strength 6, agility 5/.test(other) && !/BESIDE/.test(other) && C.waysForGM(C.waysOfThinking({ name: "x" })) === null && typeof C.waysForGM(C.waysOfThinking({ name: "x", bio: "a line", subAttributes: subs({ wits: 5 }) })) === "string" && !/cerebral/.test(told + other));
+
+  // ── the rule and the row ──
+  const rule = GM.split("\n").find(l => l.startsWith("Choices: 3 or 4")) || "", row = RG.GM_PROMPT_ROWS?.find?.(r => r.key === "choiceWaysDetail") || Object.values(RG).flat().find(r => r?.key === "choiceWaysDetail");
+  check("§487: ⛔ the rule asks for what THIS character would think of, led by what they're good at and ambitious there, with at most one from outside that, and what it always held still stands", /THIS CHARACTER would think of/.test(rule) && /Lead with what they are good at/.test(rule) && /At most ONE comes from outside/.test(rule) && /KNOWS ONLY WHAT THE PLAYER KNOWS/.test(rule) && /SNG-214/.test(rule) && /CALIBRATION RULE/.test(rule) && /"from": null, "says": null/.test(GM));
+  const env = (mode) => ({ app: { choiceWays: () => w, activeEnc: () => (mode ? { state: { mode } } : null) } });
+  check("§487: it is told on a turn and left out of a fight on the panel, which offers no such list; and it comes after the last cache point, since chances change with the place", !!row && row.build(env()) === told && row.build(env("skill_battle")) === null && row.build({ app: {} }) === null && /HOW THEY THINK/.test(GM) && GM.indexOf("if (choiceWaysDetail) player.push") > 0);
+  check("§487: the table is told the same for each of them, and whose the prompt's own line is", /what THAT character would think of, so no two of them get the same list/.test(rd("engine/round.js")));
+
+  // ── what comes back ──
+  const back = [{ label: "a", from: "self", says: "x", subAttribute: "insight", difficulty: "hard" }, { label: "b", from: "Hessa", says: "“Ask at the pump.”" }, { label: "c", from: "reach", difficulty: "very hard" }, { label: "d", from: "Nobody", says: "hm", abilityId: "b", difficulty: "easy" }, { label: "e" }], n = C.cleanFrom(back, beside);
+  check("§487: ⛔ whose idea it is is somebody who is there, or a reach; a name nobody has, and the character's own, leave no mark", !("from" in back[0]) && !("says" in back[0]) && back[1].from.id === "hessa-d" && back[1].says === "Ask at the pump." && back[2].from === "reach" && !("from" in back[3]) && !("says" in back[3]) && !("from" in back[4]) && n.theirs === 1 && n.reach === 1, JSON.stringify(back));
+  const log = { name: "Vell" }; C.noteChoices(log, back, w, n); const one = { ...log._choiceFit }; C.noteChoices(log, [{ label: "z", subAttribute: "strength", difficulty: "hard" }, { label: "y", subAttribute: "insight", difficulty: "easy" }], w, {});
+  check("§487: the dev report keeps count: how many lead with what they're good at, and whether the hardest is in their own field", one.turns === 1 && one.choices === 3 && one.fitting === 2 && one.hardestFits === 1 && log._choiceFit.turns === 2 && log._choiceFit.hardestFits === 1 && log._choiceFit.fitting === 3 && DR.buildDevReport(log).choices === log._choiceFit);
+  C.noteChoices(log, [{ label: "q" }], w, {}); const quiet = C.waysForGM({ ...w, ...C.waysOfThinking({ ...reader, _ideaAgo: log._ideaAgo }, { beside }) }), soon = C.waysForGM(C.waysOfThinking({ ...reader, _ideaAgo: 1 }, { beside }));
+  check("§487: ⛔ after two turns without a word from anybody beside them, one is asked for; one from them and it waits again", log._ideaAgo === 2 && /one of this turn's choices is an idea of theirs/.test(quiet) && !/It has been a while/.test(soon) && (() => { C.noteChoices(log, [{ label: "q" }], w, { theirs: 1 }); return log._ideaAgo === 0; })() && (() => { const alone = {}; C.noteChoices(alone, [{ label: "q" }], C.waysOfThinking(reader, {}), {}); return !("_ideaAgo" in alone); })());
+  check("§487: the button says whose idea it is, escaped, and an idea of the character's own says nothing", /const ideaHtml = \(c\) => \(c\.from\?\.name \? `<span class="idea-from">\$\{esc\(c\.from\.name\)\}/.test(A) && /\$\{esc\(c\.label\)\}\$\{ideaHtml\(c\)\}/.test(A) && /\.idea-from/.test(rd("style.css")));
+  check("§487: ⛔ another player's character never has an idea put in their mouth: only companions and the people travelling with them are beside them", /const besideMe = \(\) => \[\.\.\.activeCompanions\(/.test(A) && !/besideMe = [^\n]*sharedScene/.test(A));
+}
+
+/* ═════ §488 — EVERY SAVE OPENS (CCODE-804, found while trying the choices on three characters) ═════ */
+// Adelheid could not be opened: a quest had left its mark on "sister_vreni" beside the real Sister Vreni, with no lists, and the first thing done to a save read their length.
+console.log("\n── §488 · a quest's mark on somebody doesn't lock the save (CCODE-804) ──");
+{
+  const N = await import("../engine/npcs.js"), Q = await import("../engine/quests.js");
+  const vreni = () => ({ id: "sister-vreni", name: "Sister Vreni", role: "wayhouse sister", met: 23, relationship: 4, history: ["[d2] met"], knownFacts: ["keeps the door"], skillsObserved: [], status: "active" }), mark = (o = {}) => ({ id: "sister_vreni", name: "sister_vreni", questState: "allied", questNote: null, ...o });
+  for (const [how, reg] of [["after", { "sister-vreni": vreni(), sister_vreni: mark() }], ["before", { sister_vreni: mark(), "sister-vreni": vreni() }]]) {
+    const c = { npcRegistry: reg }; let err = ""; try { N.mergeDuplicateNpcs(c, []); } catch (e) { err = e.message; }
+    const left = Object.entries(c.npcRegistry), p = left[0]?.[1];
+    check(`§488: ⛔ a mark with no lists (written ${how} them) joins the person, who keeps all that was theirs and gains that they are an ally`, !err && left.length === 1 && left[0][0] === "sister-vreni" && p.met === 23 && p.history.length === 1 && p.questState === "allied" && !("questNote" in p && p.questNote !== null) && p.formerIds.includes("sister_vreni"), err || JSON.stringify(left));
+  }
+  const alone = { npcRegistry: { grael: { name: "Grael", questState: "fallen" } } }; N.mergeDuplicateNpcs(alone, []);
+  check("§488: …one that stands alone gets their lists and their id", Array.isArray(alone.npcRegistry.grael.history) && Array.isArray(alone.npcRegistry.grael.knownFacts) && alone.npcRegistry.grael.id === "grael");
+  let told = ""; try { told = N.npcRegistryForGM({ name: "x", npcRegistry: { grael: { name: "Grael", ally: true } } }, { sceneNpcNames: ["Grael"] }) || ""; } catch (e) { told = `threw: ${e.message}`; }
+  check("§488: …and the GM can be told about them in the turn the mark was made", /Grael/.test(told) && !/^threw/.test(told), told.slice(0, 160));
+  check("§488: a quest that makes somebody an ally marks the person already there", /case "ally": \{\s+if \(e\.npc\) \{ const k = Object\.keys\(character\.npcRegistry \|\| \{\}\)\.find\(x => canonNpcId\(x\) === canonNpcId\(e\.npc\)\)/.test(rd("engine/quests.js")));
+}
+
+/* ═════ §489 — A MIDDLE NAME HAS SOMEWHERE TO GO (CCODE-804; Aevi's F188) ═════ */
+// Erik had Corv given a middle and a last name; the ✎ kept one `name`, so all three became what people call him.
+console.log("\n── §489 · a whole name is kept, and the first and last are said (CCODE-804) ──");
+{
+  const N = await import("../engine/npcs.js"), mk = (o = {}) => ({ npcRegistry: { corv: { id: "corv", name: "Corv Dray", fullName: "Corv Elt Dray", history: [], knownFacts: [], skillsObserved: [], ...o } } });
+  const set = (t, said, o) => { const c = mk(o), did = N.setNpcName(c, "corv", t, 3, { said }), p = c.npcRegistry.corv; return { did, name: p.name, full: p.fullName || "", reg: c.npcRegistry, was: p.aliases || [] }; };
+  const whole = set("Corv Ivar Quarrie", "Corv Quarrie"), after = set("Corv Ivar Quarrie", "Corv Quarrie", { name: "Corv Ivar Quarrie", fullName: undefined }), same = set("Corv Ivar Quarrie", "Corv Quarrie", { name: "Corv Quarrie", fullName: "Corv Ivar Quarrie" }), pell = set("Pell Ran Marsh", "");
+  check("§489: ⛔ the whole name is kept and people say the part that was chosen, for somebody new and for one already given all three", whole.did && whole.name === "Corv Quarrie" && whole.full === "Corv Ivar Quarrie" && whole.was.includes("Corv Dray") && after.did && after.name === "Corv Quarrie" && after.full === "Corv Ivar Quarrie" && same.did === false);
+  check("§489: somebody who goes by all of it does, and no old whole name is left behind them", pell.name === "Pell Ran Marsh" && pell.full === "" && set("Corv Quarrie", "").full === "" && set("Corv Dray", "").did === false && set("Corv Dray", "").full === "Corv Elt Dray");
+  check("§489: they are found by their whole name, and it makes no second person", N.findExistingNpc(whole.reg, "corv-ivar-quarrie", "Corv Ivar Quarrie")?.id === "corv" && N.findExistingNpc(whole.reg, "x", "Corv Quarrie")?.id === "corv");
+  check("§489: the ✎ asks which of it people say, only when there are three or more", /parts\.length > 2 \? await askText\("What do people call them\?"/.test(rd("app.js")) && /setNpcName\(character, b\.dataset\.setname, nn, readClock\(character\.clock\)\.day, \{ said: said \|\| "" \}\)/.test(rd("app.js")));
+}
+
+/* ═════ §490 — THE NEWS CAN BE CLOSED (CCODE-805; Erik, 2026-12-13: "the while you were away game update doesn't have a dismiss button") ═════ */
+console.log("\n── §490 · the news box closes, and what was in it is kept (CCODE-805) ──");
+{
+  const A = rd("app.js"), box = A.split("\n").find(l => l.includes('main += `<div class="news-flash">')) || "", wired = A.split("\n").find(l => l.includes('closest?.("[data-news-dismiss]")')) || "";
+  check("§490: ⛔ the box has a Dismiss outside the part that scrolls, whatever it is headed", /data-news-dismiss/.test(box) && box.indexOf("data-news-dismiss") < box.indexOf('class="news-body"') && />Dismiss<\/button>/.test(box));
+  check("§490: …it takes away the box it is in and changes nothing on the save", /closest\("\.news-flash"\)\?\.remove\(\)/.test(wired) && !/character|save|worldState/.test(wired.split("//")[0]));
+  check("§490: …because every line shown is in the log, which the News page reads", /newsLogOf\(character\)/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

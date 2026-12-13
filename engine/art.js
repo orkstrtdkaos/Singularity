@@ -327,7 +327,7 @@ function locationImage(location, { ratingLevel = 2 } = {}) {
  *  interior, a dock at dusk — built from the scene anchor's own setting text
  *  (seeded by it, so the same scene keeps the same image across re-renders).
  *  Falls back to the location banner otherwise. */
-export function sceneImage(location, sceneState, { ratingLevel = 2, existing = null } = {}) {
+export function sceneImage(location, sceneState, { ratingLevel = 2, existing = null, who = null } = {}) {
   const mode = getArtMode();
   // ⛔ CCODE-515 (ERIK, IN PLAY): "it gets a new one minted every single beat there... I want it to take the
   // default image or canon image." ⚠️ THE SEED BELOW IS THE BEAT'S OWN SETTING LINE, so every beat at the same
@@ -345,7 +345,9 @@ export function sceneImage(location, sceneState, { ratingLevel = 2, existing = n
     // mid-word leaves a fragment the generator draws as detail, which is the whole reason `battleprompt`
     // trims to whole clauses. The ratchet saw this the moment CCODE-193 lifted it onto its own line; it had
     // been slicing model prose in place for as long as the scene banner has existed.
-    const raw = `${location.name} — ${smartClamp(sceneState.setting, 280)}`;
+    // CCODE-806 (Aevi's F191): the setting says "Maren stands against a pillar", and a painter given a name draws a stranger. Where it names the one whose scene it is, their look goes in, as it does in a moment.
+    const set = smartClamp(sceneState.setting, 280), first = String(who?.name || "").split(/\s+/)[0];
+    const raw = `${location.name} — ${first.length > 2 && set.includes(first) ? momentPicturePrompt(set, who) : set}`;
     return mintURL("location", { raw, safe: sanitizeImagePrompt(raw, { ratingLevel }), seed: sceneState.setting, ratingLevel });
   }
   return locationImage(location, { ratingLevel });

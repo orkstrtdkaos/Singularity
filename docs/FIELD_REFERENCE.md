@@ -752,7 +752,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `resistDrop` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `theNames` | 1 | `root`×1 | ⛔ DARK | — |
 | `penetrationNote` | 1 | `mechanic`×1 | ⛔ DARK | — |
-| `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `corrections.js`, `craftmechanics.js` |
+| `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `choosing.js`, `corrections.js` |
 | `type` | 1 | `mechanic`×1 | ✅ READ | `battle_turn.js`, `borncontract.js`, `canon.js` |
 | `status` | 1 | `root`×1 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
 | `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `recovery_snapshots.js` |

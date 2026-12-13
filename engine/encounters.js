@@ -691,7 +691,7 @@ export function skillBattleRound(state, def, playerDecl, { character, rules, sb,
       events.push(say(pl.opponent, `You drive ${def.opponent.name} back hard — they are shaken, but not done.`));
     }
   }
-  s.log = [...(state.log || []), `r${state.round}: ${playerDecl.function} vs ${oppDecl.function} → momentum ${Math.round(s.momentum)}${outcome ? " — " + outcome : ""}`].slice(-12);
+  s.log = [...(state.log || []), `r${state.round}${phase === "sense" ? ", the look" : ""}: ${playerDecl.noAct ? "you don't look" : playerDecl.function} vs ${oppDecl.function} → momentum ${Math.round(s.momentum)}${outcome ? " — " + outcome : ""}`].slice(-12);   // CCODE-806: skipping the look read as a round stood idle
   return { state: s, player: r.player, opponent: r.opponent, oppDecl, ended, outcome, deltas, events, roundWinner: r.roundWinner, effects: r.effects || [], landed: r.landed || [], pressure: r.pressure, pressureEvent: r.pressureEvent, spent: r.spent, degraded: r.degraded, setupBonus: r.setupBonus, bonusEarned: r.bonusEarned, senseTier: r.senseTier, senseResist: r.senseResist, damage: r.damage,
     // ✅ R35: the death save and the seal it may have left on the player — the ninth and tenth things this seam carries.
     deathSave: r.deathSave || null, sealed: r.state?.playerSealed === true, ground: r.ground || null,

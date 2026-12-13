@@ -15,7 +15,7 @@ export function ensurePractice(character) {
 
 /** Single counting site: call once per validated ability resolution.
  *  2+ abilities in one action increments every pair's co-activation. */
-export function recordUse(character, abilityIds = [], { day = null } = {}) {
+export function recordUse(character, abilityIds = [], { day = null, ground = null } = {}) {
   ensurePractice(character);
   const ids = [...new Set(abilityIds.filter(Boolean))];
   // SNG-173: stamp WHEN, not just how many times. The toolkit's "crafts not yet leaned on" pool read
@@ -26,6 +26,8 @@ export function recordUse(character, abilityIds = [], { day = null } = {}) {
     character.practice.lastUsed = character.practice.lastUsed || {};
     for (const id of ids) character.practice.lastUsed[id] = day;
   }
+  // CCODE-807: and in what kind of place, so "something new" can mean something they haven't tried somewhere like this
+  if (ground) { const g = character.practice.grounds = character.practice.grounds || {}; for (const id of ids) if (!(g[id] || []).includes(ground)) g[id] = [...(g[id] || []), ground].slice(-12); }
   for (const id of ids) character.practice.uses[id] = (character.practice.uses[id] || 0) + 1;
   if (ids.length >= 2) {
     // ⛔ SNG-370 — THE N-WAY KEY, ALONGSIDE THE PAIRS. The loop below records every PAIR, so three crafts

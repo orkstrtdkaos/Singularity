@@ -1219,7 +1219,7 @@ export function temperOf(personality, { words = null, low = 0.35, high = 0.65 } 
   return out.join(", ");
 }
 
-export function npcRegistryForGM(character, { locationId = null, sceneNpcNames = [], interiority = null, communityId = null, rules = null, people = null } = {}) {
+export function npcRegistryForGM(character, { locationId = null, sceneNpcNames = [], interiority = null, communityId = null, rules = null, people = null, saidNo = null } = {}) {
   const ctx = { communityId, rules };
   const reg = character.npcRegistry || {};
   // ⛔ CCODE-220 — THE KEY IS THE ID, SO AN ENTRY MISSING ONE BORROWS IT HERE. `driveOf` reads `n.id`, so
@@ -1288,6 +1288,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
       (desc ? ` ${desc}` : "") +
       (temper ? ` TEMPER: ${temper}.` : "") +
       (note ? ` CURRENT SITUATION: ${note}.` : "") +
+      (saidNo ? saidNo(n, character.name || "this character") : "") +   // CCODE-806: asked to travel along, and said no
       (n.skillsObserved.length ? ` Skills seen: ${n.skillsObserved.join(", ")}.` : "") +
       (facts.length ? ` What they know/have experienced: ${facts.join("; ")}.` : "") +
       (hist.length ? ` History with ${character.name}: ${hist.join(" | ")}` : "") +

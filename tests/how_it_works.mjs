@@ -25771,7 +25771,7 @@ console.log("\n── §327 · the order of battle — stances cut a turn into s
   check("§327: ⛔ WHERE IT REACHES PLAY — the Party and Legion tabs are on the bar and wired; the Party tab's pick is the fight's default in the engine AND the panel; every fight turn hands the GM the party's round; the GM's roster says a band's stance",
     /id="tab-party">⚑ Party</.test(A327) && /id="tab-legion">♜ Legion</.test(A327) && /go\("tab-party", \(\) => renderPartyTab\(\)\)/.test(A327) && /go\("tab-legion", \(\) => renderLegionTab\(\)\)/.test(A327)
     && /chosen: state\.broughtForward \|\| character\?\.partyForward \|\| null/.test(E327) && /chosen: st\.broughtForward \|\| character\.partyForward \|\| null/.test(A327)
-    && /if \(partyLine\) beats\.push\(partyLine\);/.test(A327) && /partyRound\(allies, \{ orders: character\.allyOrders \|\| \{\}, forward: fwdIds/.test(A327)
+    && /if \(partyLine\) beats\.push\(partyLine\);/.test(A327) && /partyRound\(allies, \{ orders: character\.allyOrders \|\| \{\}, stance: leaningOf\(character\)\.stance, forward: fwdIds/.test(A327)
     && /its stance: aggressive — it strikes and breaks first/.test(roster) && /\$\{u\.isLegion \? "" : bandTurnHtml\(u\)\}/.test(A327), roster.slice(0, 200));
 }
 
@@ -40871,7 +40871,7 @@ console.log("\n── §481 · the ＋ asks, with the next thing the player does
   const answer = (ops, o = {}) => { c = me(o); C.askAlong(c, "ilse", { at: "hall" }); const out = C.applyPartyOps(c, ops, { day: 10 }), said = C.answerAlong(c, out, { day: 10 }); return { c, out, said }; };
   const yes = answer([{ op: "join", npcId: "ilse", why: "she wants to see it" }]), no = answer([{ op: "decline", npcId: "Ilse", why: "That place gives nothing." }]), none = answer([]);
   check("§481: ⛔ a yes is a yes: she walks with you, and you aren't asked to say it again", C.activeCompany(yes.c).some(m => m.npcId === "ilse") && yes.out.proposed.length === 0 && yes.said.answer === "yes" && /^Ilse walks with you now/.test(yes.said.line) && !yes.c.askingAlong, JSON.stringify(yes.said));
-  check("§481: ⛔ a no is a no: she isn't with you, why is said, and she isn't offered again for three days, or until she thinks better of you", C.activeCompany(no.c).length === 0 && no.said.line === "Ilse won't come with you for now. That place gives nothing." && C.turnedYouDown(no.c.npcRegistry.ilse, 12) && !C.turnedYouDown(no.c.npcRegistry.ilse, 13) && !C.turnedYouDown({ ...no.c.npcRegistry.ilse, relationship: 4 }, 10), no.said.line);
+  check("§481: ⛔ a no is a no: she isn't with you, why is said, and she isn't offered again for three days, or until she thinks better of you on a later day (CCODE-806)", C.activeCompany(no.c).length === 0 && no.said.line === "Ilse won't come with you for now. That place gives nothing." && C.turnedYouDown(no.c.npcRegistry.ilse, 12) && !C.turnedYouDown(no.c.npcRegistry.ilse, 13) && C.turnedYouDown({ ...no.c.npcRegistry.ilse, relationship: 4 }, 10) && !C.turnedYouDown({ ...no.c.npcRegistry.ilse, relationship: 4 }, 11), no.said.line);
   check("§481: …no answer is said to be none, and the question is gone", none.said.answer === null && /didn't say yes or no/.test(none.said.line) && !none.c.askingAlong && C.activeCompany(none.c).length === 0);
   const typed = me(); C.applyPartyOps(typed, [{ op: "decline", npcId: "ilse", why: "no" }], { day: 10 }); const out = C.applyPartyOps(me(), [{ op: "join", npcId: "ilse" }], { day: 10 });
   check("§481: somebody asked in the player's own typed words can say no the same way, and one who offers is still the player's to take", C.turnedYouDown(typed.npcRegistry.ilse, 10) && out.proposed.length === 1);
@@ -41166,6 +41166,119 @@ console.log("\n── §490 · the news box closes, and what was in it is kept (
   check("§490: ⛔ the box has a Dismiss outside the part that scrolls, whatever it is headed", /data-news-dismiss/.test(box) && box.indexOf("data-news-dismiss") < box.indexOf('class="news-body"') && />Dismiss<\/button>/.test(box));
   check("§490: …it takes away the box it is in and changes nothing on the save", /closest\("\.news-flash"\)\?\.remove\(\)/.test(wired) && !/character|save|worldState/.test(wired.split("//")[0]));
   check("§490: …because every line shown is in the log, which the News page reads", /newsLogOf\(character\)/.test(A));
+}
+
+/* ═════ §491 — THE FIVE SMALL THINGS FROM AEVI'S THIRTIETH SITTING (CCODE-806) ═════ */
+{
+console.log("\n── §491 · nobody is hurt by the telling, and nobody is given another's pronouns (CCODE-806) ──");
+  const GM = await import("../engine/gm.js"), RR = await import("../engine/roundreceipt.js"), CO = await import("../engine/company.js"), NM = await import("../engine/namematch.js"), ART = await import("../engine/art.js"), NP = await import("../engine/npcs.js");
+  const APP = rd("app.js"), CSS = rd("style.css");
+  const reg = { motet: { id: "motet", name: "Motet Tidewell", gender: "woman", pronouns: "she/her" }, coll: { id: "coll", name: "Warden Coll", gender: "man", pronouns: "he/him" } };
+  const said = "Motet Tidewell at the Brine Stair may know his coat";
+  const r = GM.reconcileSceneIdentity({ setting: "a lane", npcsPresent: [{ name: "Motet Tidewell", state: "leans on his broom" }], threads: [said] }, reg);
+  check("§491: ⛔ an open matter about a man nobody has recorded keeps \"his coat\", though the one woman it names is on record (Aevi's F189)", r.scene.threads[0] === said && !r.repaired.some(x => /thread/.test(x.field)), JSON.stringify(r));
+  check("§491: …and what somebody on record is doing is still set right", r.scene.npcsPresent[0].state === "leans on her broom");
+  const st = (setting, present) => GM.reconcileSceneIdentity({ setting, npcsPresent: present, threads: [] }, reg).scene.setting;
+  check("§491: ⛔ the setting isn't \"set right\" while a stranger stands in it, or where it says both he and she", /his hat/.test(st("Motet at the rail, the stranger turning his hat", [{ name: "A salt-coated man", state: "waits" }])) && /his hat/.test(st("Motet at the rail with her ledger, a man turning his hat", [])));
+  check("§491: …and Coll behind her desk is still Coll behind his", /his desk/.test(st("Coll behind her desk", [{ name: "Warden Coll", state: "seated" }])));
+  check("§491: \"Set right\" is said once for each person in a scene, and starts over with the next", /filter\(n => !setRightSaid\.has\(n\)\); setRightSaid = new Set\(\[\.\.\.setRightSaid, \.\.\.who\]\)/.test(APP) && /sceneArtCount = 0; setRightSaid = new Set\(\);/.test(APP) && /if \(who\.length\) character\._correctionAside/.test(APP));
+
+  const none = RR.unhurt({ you: "Maren", them: "the aggressor", took: 0, gave: 0 }).join(" ");
+  check("§491: ⛔ a turn that took nothing from anybody says so to the GM, old wounds included (Aevi's F190)", /NOT HURT THIS TURN: Maren, and the aggressor\./.test(none) && /no old wound opening/.test(none), none);
+  check("§491: …only the one who was spared is named, and when both were hurt nothing is said", /^NOT HURT THIS TURN: Maren\. /.test(RR.unhurt({ you: "Maren", them: "the aggressor", took: 0, gave: 6 })[0]) && RR.unhurt({ took: 3, gave: 4 }).length === 0 && /^NOT HURT THIS TURN: x\. /.test(RR.unhurt({ you: "y", them: "x", took: 3, gave: 0 })[0]));
+  check("§491: …counted from the sheet, before the turn and after it, and put among what is settled", /const hpWas = Number\(character\.health\) \|\| 0, foeWas = /.test(APP) && /beats\.push\(\.\.\.unhurt\(\{ you: character\.name, them: nm, took: hpWas - /.test(APP) && APP.indexOf("beats.push(...unhurt(") < APP.indexOf("A full fight TURN against"));
+
+  check("§491: ⛔ what they did as you each looked isn't called the last round, and the craft's own word isn't said twice (Aevi's F192)", /st\.lastReadWasSense \? "as you sized each other up," : "last round"/.test(APP) && /craft\.toLowerCase\(\)\.includes\(String\(verb\)\.toLowerCase\(\)\) \? `came with/.test(APP) && /fog\.revealed\.band \? ` — \$\{esc\(fog\.revealed\.band\)\}` : fog\.revealed\.outcome/.test(APP));
+  const BT = await import("../engine/battle_turn.js"), ENC = await import("../engine/encounters.js"), { loadContentHeadless } = await import("./headless_content.mjs"), K = await loadContentHeadless(), duel = { id: "d491", type: "duel", flavor: "fight", opponent: { name: "a watcher", threat: 30, tacticTags: [] } };
+  const hero = { id: "h491", name: "H", level: 15, attributes: { practical: 5, physical: 5, mental: 5, social: 5 }, subAttributes: {}, alignment: {}, health: 200, maxHealth: 200, energy: 300, maxEnergy: 300, abilities: [], inventory: [], codex: { schemaVersion: 1, topics: {} } };
+  hero.activeEncounter = { defId: duel.id, state: ENC.startEncounter(duel, { oppSheet: ENC.contestSheetFor(duel, { content: K }) }) };
+  const turn = BT.playTurn(hero, duel, { sense: null, action: { function: "strike", tier: 1, attribute: "physical", intensity: "standard", name: "a strike" }, content: K, rules: K.rules, sb: K.skillBattle.engine, steps: K.intensity.steps, rng: () => 0.5, day: 100, catalog: K.abilities, party: null }), log = hero.activeEncounter.state.log;
+  check("§491: ⛔ a turn played without looking logs the look as one that was skipped, and then the blow", !!turn.rr && log.length === 2 && /^r1, the look: you don't look vs /.test(log[0]) && /^r1: strike vs /.test(log[1]), JSON.stringify(log));
+
+  const none2 = NM.namesNotShown("Motet points toward the Brine Stair.", { shown: "Motet", people: ["Motet Tidewell", "Brin Aldous"] });
+  check("§491: ⛔ a stair isn't a slip for somebody called Brin (Aevi's F193)", none2.every(n => n.why === "no record" && !n.like), JSON.stringify(none2));
+  check("§491: …a person whose name ends like a place is still a person, and a near name is still caught", NM.namesNotShown("It was Pell Ran Marsh who came.", { shown: "", people: ["Pell Ran Marsh"] }).every(n => n.why === "not shown") && NM.namesNotShown("It was Corvan who came.", { shown: "", people: ["Corvin Aldertide"] }).some(n => n.why === "near"));
+
+  globalThis.localStorage = globalThis.localStorage || (() => { const d = {}; return { getItem: k => (k in d ? d[k] : null), setItem: (k, v) => { d[k] = String(v); }, removeItem: k => { delete d[k]; } }; })();
+  ART.setArtMode("generate");
+  const pic = (who, setting) => decodeURIComponent(String(ART.sceneImage({ id: "x", name: "The Gap" }, { setting }, { who }) || "")).replace(/\+/g, " ");
+  const maren = { name: "Maren Tollaway", pronouns: "she/her", appearance: "a broad grey-haired woman in a tarred coat" };
+  check("§491: ⛔ the scene's own picture is of somebody who looks like them, not of a stranger with their name (Aevi's F191)", /tarred coat/.test(pic(maren, "Maren stands against a pillar, the case in her arms")) && !/Maren stands/.test(pic(maren, "Maren stands against a pillar, the case in her arms")), pic(maren, "Maren stands against a pillar"));
+  check("§491: …and a scene they aren't named in is left as it was", !/tarred coat/.test(pic(maren, "An empty arcade at dusk")) && /sceneImage\(location, sceneState, \{ ratingLevel: viewerRatingLevel\(\), who: character,/.test(APP));
+  ART.setArtMode("off");
+
+  const ilse = { id: "ilse", name: "Ilse", relationship: 4, wontCome: { day: 166, rel: 3, why: "will not go where she cannot feel the floor" } };
+  check("§491: ⛔ a no holds for the day it was said, though they like you better by evening (Aevi's P58)", CO.turnedYouDown(ilse, 166) && !CO.turnedYouDown(ilse, 167) && CO.turnedYouDown({ ...ilse, relationship: 3 }, 168) && !CO.turnedYouDown({ ...ilse, relationship: 3 }, 169));
+  const told = NP.npcRegistryForGM({ name: "Maren", npcRegistry: { ilse: { ...ilse, history: [], knownFacts: [], skillsObserved: [] } } }, { sceneNpcNames: ["Ilse"], saidNo: (n, me) => CO.noForGM(n, me, 166) });
+  check("§491: …and the GM is told it stands, so no choice asks again the same night", /ASKED TO TRAVEL WITH Maren, THEY SAID NO: will not go where she cannot feel the floor\. It still stands/.test(told || "") && /saidNo: \(n, me\) => noForGM\(n, me, env\.worldDay \?\? null\)/.test(rd("engine/gm_registry.js")), String(told).slice(0, 300));
+  check("§491: the help beside a line of the review card is the size of the line", /\.sb-review-line \.hint \{[^}]*font: inherit/.test(CSS));
+
+  // P64, P65, F194: what she found when the choices ran on the real GM
+  const C = await import("../engine/choosing.js"), subs = o => ({ strength: 3, agility: 3, reason: 3, insight: 3, presence: 3, rapport: 3, craft: 3, wits: 3, ...o }), nm = l => l.map(([k]) => k).join();
+  const mason = C.strongest({ strength: 4, agility: 4, reason: 2, insight: 2, presence: 2, rapport: 2, craft: 4, wits: 4 }), six = C.strongest({ strength: 4, agility: 4, reason: 4, insight: 4, presence: 4, rapport: 4, craft: 3, wits: 2 });
+  check("§491: ⛔ somebody good at four things alike is told of all four and all four they're poor at; somebody with six alike isn't told the first two on the sheet are their best", nm(mason.strong) === "strength,agility,craft,wits" && nm(mason.weak) === "reason,insight,presence,rapport" && six.strong.length === 0 && nm(six.weak) === "wits", JSON.stringify({ mason, six }));
+  const K491 = [{ id: "see", name: "Plain Seeing", chance: 78 }, { id: "ask", name: "Verity", chance: 60 }], vell = { name: "Vell", subAttributes: subs({ insight: 6, rapport: 6, strength: 2 }) }, ways = (c, o = {}) => C.waysOfThinking(c, { crafts: K491, ...o }), toldV = C.waysForGM(ways(vell));
+  check("§491: ⛔ the GM is told one choice is ambitious, in what they're good at, and what \"hard\" comes to for them in numbers", /THE AMBITIOUS ONE: .*far more than the safe way.*"hard" or "very hard".*with Plain Seeing, "hard" still lands about 63 in 100/.test(toldV) && !/had none/.test(toldV), toldV);
+  check("§491: …by the game's own step for a hard thing, and not called likely where it isn't", /about 58 in 100/.test(C.waysForGM(ways(vell, { hard: -20 }))) && !/no long shot/.test(C.waysForGM(ways(vell, { crafts: [{ id: "x", name: "X", chance: 40 }] }))));
+  const run = [{ label: "a", subAttribute: "insight", difficulty: "easy" }, { label: "b", subAttribute: "wits", difficulty: "normal" }], hard1 = [{ label: "a", subAttribute: "insight", difficulty: "very_hard" }];
+  C.noteChoices(vell, run, ways(vell)); const once = C.waysForGM(ways(vell)); C.noteChoices(vell, run, ways(vell)); const twice = C.waysForGM(ways(vell)); C.noteChoices(vell, hard1, ways(vell)); const after = C.waysForGM(ways(vell));
+  check("§491: ⛔ two safe lists running and the GM is told one is owed; a hard one clears it, and the dev report counts them", !/had none/.test(once) && /The last 2 lists had none, only safe things: this one has it/.test(twice) && !/had none/.test(after) && vell._choiceFit.turns === 3 && vell._choiceFit.hard === 1, JSON.stringify(vell._choiceFit));
+  const stone = { name: "M", subAttributes: { strength: 4, agility: 4, reason: 2, insight: 2, presence: 2, rapport: 2, craft: 4, wits: 4 } }, lid = () => [{ label: "ask", subAttribute: "presence" }, { label: "walk", subAttribute: "rapport" }, { label: "lid", subAttribute: "craft" }], order = (c, l, k = []) => { C.leadWith(l, C.waysOfThinking(c, { crafts: k })); return l.map(x => x.label).join(); };
+  check("§491: ⛔ what they're worst at doesn't open the list while something they're good at is on it, and the rest keep their order", order(stone, lid()) === "lid,ask,walk" && order(stone, lid().slice(0, 2)) === "ask,walk" && order(stone, [{ label: "sing", subAttribute: "presence", abilityId: "song" }, { label: "lid", subAttribute: "craft" }], [{ id: "song", name: "S", chance: 50 }]) === "sing,lid");
+  const GM491 = rd("engine/gm.js"), G = await import("../engine/gm.js"), APP491 = rd("app.js");
+  check("§491: ⛔ whose idea it was, and the words on the button, go to the telling, from a roll and from a thing that needs none", /const idea = resolution\?\.action\?\.idea;/.test(GM491) && /That has been said\. Go on from it/.test(GM491) && /\.\.\.\(choice\.from\?\.name \? \{ idea: \{ name: choice\.from\.name, says: choice\.says \|\| "" \} \} : \{\}\)/.test(APP491));
+  check("§491: ⛔ a craft shows in what they do, and its name isn't a thing that acts in the telling (F196), alone and at a table", /The name is for you: in the telling it shows in how they speak, move or see/.test(GM491) && /Its name is for you, and is never written as a thing that acts/.test(rd("engine/round.js")));
+  check("§491: …and those words are asked for as a suggestion or a question, never a fact not yet shown", /a suggestion or a question and never a fact the telling has not shown/.test(GM491));
+}
+
+/* ═════ §492 — HOW THE LIST LEANS (CCODE-807) ═════ */
+{
+console.log("\n── §492 · what your choices lead with, and how bold they are, is yours to set (CCODE-807) ──");
+  const C = await import("../engine/choosing.js"), OB = await import("../engine/orderofbattle.js"), PR = await import("../engine/practice.js");
+  const APP = rd("app.js"), FAM = { blow: ["HARM"], read: ["KNOW"], guard: ["PROTECT"], weld: ["SHAPE"], song: ["INFLUENCE"], dust: ["KNOW"] }, familiesOf = id => FAM[id];
+  const crafts = [{ id: "blow", name: "The Blow", chance: 80 }, { id: "read", name: "The Read", chance: 70 }, { id: "guard", name: "The Guard", chance: 60 }, { id: "weld", name: "The Weld", chance: 50 }, { id: "song", name: "The Song", chance: 45 }, { id: "dust", name: "The Dust", chance: 8 }];
+  const who = (over = {}) => ({ name: "Tam", subAttributes: { strength: 14, agility: 10, reason: 6, insight: 8, presence: 8, rapport: 7, craft: 9, wits: 8 }, abilities: crafts.map(c => ({ abilityId: c.id })), practice: { uses: { blow: 40, read: 30, guard: 9, weld: 5 }, lastUsed: { blow: 100, read: 100, guard: 99, weld: 80 }, coActivations: {} }, ...over });
+  const list = () => [{ label: "ask", subAttribute: "wits", intentTags: ["ask"] }, { label: "sing", abilityId: "song", subAttribute: "presence" }, { label: "look", abilityId: "read", subAttribute: "insight", intentTags: ["careful"] }, { label: "hit", abilityId: "blow", subAttribute: "strength", intentTags: ["attack"] }];
+  const go = (ch, l = list()) => { const ways = C.waysOfThinking(ch, { crafts, day: 101, kind: "village" }); const led = C.leadWith(l, ways, { familiesOf }); return { ways, led, l, order: l.map(c => c.label).join(" ") }; };
+  const best = go(who({ lean: { lead: "best" } })), fresh = go(who({ lean: { lead: "new" } })), mid = go(who());
+  check("§492: ⛔ with both settings in the middle the list is exactly as the GM wrote it, and the GM is told nothing more", mid.order === "ask sing look hit" && !/HOW THE LIST LEANS/.test(C.waysForGM(mid.ways)), mid.order);
+  check("§492: ⛔ My best and Something new, on the same scene, differ in the first choice", best.l[0].label === "hit" && fresh.l[0].label === "sing", `${best.order} | ${fresh.order}`);
+  check("§492: …and nothing is added, changed or taken away by either", [best, fresh].every(x => x.l.length === 4 && [...x.l].map(({ _n, ...c }) => JSON.stringify(c)).sort().join() === list().map(c => JSON.stringify(c)).sort().join()));
+  check("§492: ⛔ Something new never offers a craft with no fair chance here, or one they don't hold", fresh.ways.fresh.map(c => c.id).join() === "song,weld" && !/dust/.test(C.waysForGM(fresh.ways)), JSON.stringify(fresh.ways.fresh));
+  check("§492: …says why each is new", /The Song \[song\] \(never used\)/.test(C.waysForGM(fresh.ways)) && /The Weld \[weld\] \(not for 21 days\)/.test(C.waysForGM(fresh.ways)));
+  const grounds = C.freshFrom(crafts, who({ practice: { uses: { blow: 9, read: 9 }, lastUsed: { blow: 100, read: 100 }, grounds: { blow: ["village"], read: ["waygate"] } } }), { day: 101, kind: "village" });
+  check("§492: …a craft used only in other kinds of place counts, and one whose places nobody noted doesn't", grounds.find(c => c.id === "read")?.why === "not in a village so far" && !grounds.some(c => c.id === "blow"), JSON.stringify(grounds));
+  const noted = {}; PR.recordUse(noted, ["blow"], { day: 3, ground: "village" }); PR.recordUse(noted, ["blow"], { day: 4, ground: "village" }); PR.recordUse(noted, ["blow"], { day: 4 });
+  check("§492: …which the practice count keeps as they go", noted.practice.grounds.blow.join() === "village" && noted.practice.uses.blow === 3);
+
+  const braid = fresh.ways.braid.map(b => b.id), used = go(who({ lean: { lead: "new" }, practice: { uses: {}, lastUsed: {}, coActivations: Object.fromEntries(crafts.flatMap(a => crafts.map(b => [[a.id, b.id].sort().join("+"), 1]))) } }));
+  check("§492: two crafts never used together are offered as one, and not once every pair has been tried", braid.length === 2 && new RegExp(`"comboAbilities": \\["${braid[0]}", "${braid[1]}"\\]`).test(C.waysForGM(fresh.ways)) && used.ways.braid === null, JSON.stringify(fresh.ways.braid));
+  const two = [{ label: "a", comboAbilities: ["blow", "song"] }, { label: "b", comboAbilities: ["blow", "nobody_has_this"] }, { label: "c", comboAbilities: ["nobody_has_this"], abilityId: "read" }, { label: "d", abilityId: "read" }]; C.cleanBraids(two, crafts.map(c => c.id));
+  check("§492: ⛔ a choice braids only crafts they hold, and is rolled as something new", two[0].novel === true && two[0].abilityId === null && two[1].abilityId === "blow" && !two[1].comboAbilities && two[2].abilityId === "read" && !("comboAbilities" in two[2]) && !two[3].novel, JSON.stringify(two));
+
+  const bold = go(who({ lean: { stance: "aggressive" } })), wary = go(who({ lean: { stance: "cautious" } }));
+  check("§492: ⛔ Cautious and Aggressive reorder the list, and each keeps the other kind on it", bold.l[0].label === "hit" && wary.l[0].label === "look" && bold.l.some(c => c.label === "look") && wary.l.some(c => c.label === "hit"), `${bold.order} | ${wary.order}`);
+  check("§492: …and each asks the GM for one of the other kind", /STANCE|They go carefully.*Keep one bold one/.test(C.waysForGM(wary.ways)) && /They go at things.*Keep one careful one/.test(C.waysForGM(bold.ways)));
+  check("§492: how bold a craft is comes from the order of battle's own weights", C.boldness({}, ["HARM"]) === 1 && C.boldness({}, ["KNOW"]) < 0 && C.boldness({}, ["PROTECT"]) < 0 && C.boldness({}, ["INFLUENCE"]) === 0 && C.boldness({}, ["HARM"], OB.stanceTable({ aggressive: { w: { HARM: 1 } } })) === 0);
+
+  const others = [{ label: "theirs", from: { id: "q", name: "Quill" } }, ...list(), { label: "meet them", encounterId: "e" }, { label: "ask Vell", toPartner: { name: "Vell" } }], o = go(who({ lean: { lead: "best", stance: "aggressive" } }), others);
+  check("§492: ⛔ a companion's idea, a fight on offer and a question for another player keep their places", o.l[0].label === "theirs" && o.l[5].label === "meet them" && o.l[6].label === "ask Vell" && o.l[1].label === "hit", o.order);
+
+  const back = go(who({ lean: { lead: "new" } })).l; go(who({ lean: { stance: "aggressive" } }), back);
+  check("§492: ⛔ flipping them about and back to the middle gives the list as it was written", go(who(), back).order === "ask sing look hit", back.map(c => c.label).join(" "));
+  const tam = who({ lean: { lead: "best" } }), led = []; for (let n = 0; n < 5; n++) { const t = go(tam); C.noteLead(tam, t.led); led.push(t.l[0].label); }
+  check("§492: ⛔ a craft that led three turns running doesn't lead the fourth, whatever the mode, and may again after", led.join() === "hit,hit,hit,look,hit", led.join());
+  const plain = who({ _choiceLed: ["song", "song", "song"] }), pl = go(plain, [list()[1], list()[2], list()[0]]);
+  check("§492: …and in the middle of both settings too, where only that one steps back a place", pl.order === "look sing ask" && /The Song \[song\] has led the list 3 turns running/.test(C.waysForGM(pl.ways)), pl.order);
+  const flip = who(); C.noteLead(flip, "blow"); C.noteLead(flip, "song", { again: true });
+  check("§492: a setting flipped with the list on the page counts that turn once", flip._choiceLed.join() === "song");
+  check("§492: a setting nobody has touched, or one that makes no sense, is the middle", JSON.stringify(C.leaningOf({})) === JSON.stringify({ lead: "mix", stance: "balanced" }) && C.leaningOf({ lean: { lead: "toString", stance: "angry" } }).lead === "mix");
+
+  const { buildFunctionIndex } = await import("../engine/functions.js"), { loadContentHeadless } = await import("./headless_content.mjs"), content = await loadContentHeadless(), rules = content.rules, fnIndex = buildFunctionIndex(content.functionVocabulary), seer = { id: "s", short: "Seer", level: 20, sheet: { attributes: { physical: 6, mental: 6, social: 6, practical: 6 }, subAttributes: {} }, skills: [{ id: "sight", name: "Far Sight", function: "reveal", attribute: "mental", rank: 2, tier: 1 }, { id: "cut", name: "Cut", function: "strike", attribute: "physical", rank: 2, tier: 1 }] };
+  const round = (stance, orders = {}) => OB.partyRound([seer], { orders, stance, forward: ["s"], rules, fnIndex, opposed: 5, rng: () => 0.5 }).forward[0]?.craft;
+  check("§492: ⛔ the stance is how the companions start the next fight, until one is given their own", round("cautious") === "Far Sight" && round("aggressive") === "Cut" && round("aggressive", { s: { stance: "cautious" } }) === "Far Sight" && (APP.match(/stance: leaningOf\(character\)\.stance/g) || []).length === 2 && /stanceOf\(o\.stance \|\| leaningOf\(character\)\.stance\)/.test(APP), [round("cautious"), round("aggressive"), round("aggressive", { s: { stance: "cautious" } })].join());
+  check("§492: both settings are whole in the Play-style section and one tap each above the choices", /sec-title">Play-style<\/span><\/summary><div class="sec-body">\$\{leanPickHtml\(\)\}/.test(APP) && /length > 1\) main \+= leanChipsHtml\(\)/.test(APP) && /\.lean-chip \{[^}]*min-height: 26px/.test(rd("style.css")));
+  check("§492: …and are declared on the save", rj("schemas/character.schema.json").properties.lean.properties.lead.enum.join() === Object.keys(C.LEADS).join() && rj("schemas/character.schema.json").properties.lean.properties.stance.enum.join() === OB.STANCE_NAMES.join());
 }
 
 /* ══════════ REPORT ══════════ */

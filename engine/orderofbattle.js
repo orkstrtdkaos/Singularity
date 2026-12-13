@@ -160,14 +160,14 @@ export function rollOdds(odds, rng = Math.random) {
 }
 
 /** ⛔ THE PARTY'S ROUND: each ally rolls the craft their stance and preferences choose; the ones brought forward are told by name and
- *  craft, the rest are the line. `allies` are job-shaped people; `orders` is { id: { stance, prefer } }; `forward` the ids brought forward.
+ *  craft, the rest are the line. Somebody with no stance of their own takes `stance`, the one the player goes by (CCODE-807). `allies` are job-shaped people; `orders` is { id: { stance, prefer } }; `forward` the ids brought forward.
  *  → { forward: [act], folded: [act], directive } where an act is { id, name, craft, verb, family, degree, said }. Pure given `rng`. */
 export function partyRound(allies = [], { orders = {}, forward = [], rng = Math.random, ...ctx } = {}) {
   const fwd = new Set((forward || []).map(String));
   const acts = [];
   for (const a of allies || []) {
     const o = orders?.[a.id] || {};
-    const c = allyChoice(a, { ...ctx, stance: o.stance, prefer: o.prefer || [] });
+    const c = allyChoice(a, { ...ctx, stance: o.stance || ctx.stance, prefer: o.prefer || [] });
     if (!c) continue;
     const degree = rollOdds(c.odds, rng);
     acts.push({ id: a.id, name: a.short || a.name || a.id, craft: c.name, verb: c.verb || null, family: c.family, degree, said: DEGREE_WORDS[degree] });

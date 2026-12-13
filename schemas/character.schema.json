@@ -585,6 +585,14 @@
         }
       }
     },
+    "lean": {
+      "type": "object",
+      "description": "CCODE-807: how the choices lean for this character (`choosing.js`, `leaningOf`). What they lead with, and a stance that is also how their companions start a fight. Absent: the middle of both.",
+      "properties": {
+        "lead": { "type": "string", "enum": ["best", "mix", "new"] },
+        "stance": { "type": "string", "enum": ["cautious", "balanced", "aggressive"] }
+      }
+    },
     "askingAlong": {
       "type": "object",
       "additionalProperties": false,

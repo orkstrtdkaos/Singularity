@@ -482,8 +482,11 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
 export const NO_STANDS = 3;
 export const turnedYouDown = (entry, day = null) => {
   const no = entry?.wontCome; if (!no) return false;
+  if (day != null && no.day != null && day <= no.day) return true;   // CCODE-806 (P58): a fight watched together made Ilse like her one better, and she was back on the list the same evening. A no holds for its day, whatever else the day brings
   return (Number(entry.relationship) || 0) <= (Number(no.rel) || 0) && (day == null || no.day == null || day - no.day < NO_STANDS);
 };
+/** …as the GM is told it, so that the telling and the choices don't ask again tomorrow's question tonight. "" when there is none. */
+export const noForGM = (entry, me, day = null) => (turnedYouDown(entry, day) ? ` ASKED TO TRAVEL WITH ${me}, THEY SAID NO${entry.wontCome.why ? `: ${smartClamp(entry.wontCome.why, 160).replace(/[.\s]+$/, "")}` : ""}. It still stands: don't offer asking them again.` : "");
 /** Somebody is to be asked along, with the next thing the player does. Changes `character`; returns the ask, or null. */
 export function askAlong(character, npcId, { at = null } = {}) {
   const who = character?.npcRegistry?.[npcId]; if (!who || !isRecruitable(who)) return null;

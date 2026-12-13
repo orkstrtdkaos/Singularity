@@ -233,6 +233,8 @@ export function namesTold(text, shown = "") {
   }
   return [...out].map(([name, x]) => ({ name, ...x }));
 }
+/** "Brine Stair", "Salt Street": a name that ends in a kind of place is a place's, and is like nobody's (Aevi's F193). Pure. */
+export const namesAPlace = (name) => /\s(?:shrine|temple|chapel|mill|ford|bridge|inn|hall|tower|keep|market|square|yard|court|camp|wells?|cistern|docks?|quays?|wharf|harbou?r|landing|quarry|mine|grove|orchard|farm|ruins?|caves?|gates?|pass|crossing|post|stairs?|steps|archive|forge|smithy|store|shop|house|arcade|street|lane|road|row|alley|district|quarter|ward|reach|marsh|fen|moor|hills?|vale|valley|lake|river|bay|shore|coast|isles?|island|arena|library|tavern)$/i.test(String(name || "").trim());
 const holds = (long, short) => normName(long).length >= normName(short).length && namesMatch(long, short);
 /** ⛔ The names a telling used that the GM had not been shown. `shown` is everything that was put in front of it but the rules, `people` the names of everybody on record, `record` every
  *  other name there is. `why`: "not shown" (on record, and the GM did not have it), "fuller" (a longer name for somebody on record), "another" (somebody on record has that given name and is called
@@ -244,7 +246,7 @@ export function namesNotShown(text, { shown = "", people = [], record = [] } = {
   return told.filter(({ name }) => !told.some(o => o.name !== name && o.name.split(" ").includes(name))).map(({ name, words }) => {
     if ([...people, ...record].some(n => holds(n, name))) return { name, words, why: "not shown" };
     const short = people.find(n => holds(name, n)), like = short || (given(name) && name.includes(" ") ? people.find(n => given(n) === given(name)) : null);
-    const near = like ? null : tooLike(name, people) || asFamily(name, people);
+    const near = like || namesAPlace(name) ? null : tooLike(name, people) || asFamily(name, people);
     return like ? { name, words, why: short ? "fuller" : "another", like } : near ? { name, words, why: "near", like: near } : { name, words, why: "no record" };
   });
 }

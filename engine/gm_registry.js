@@ -97,7 +97,7 @@ import { standingForGM } from "./standing.js"; // BATCH-12 §3
 import { renderNamesDeep, offerNames } from "./names.js"; // SNG-182
 import { regionHomeTradition } from "./affiliation.js";
 import { scenesSoFar } from "./story.js";   // CCODE-796
-import { askAlongForGM } from "./company.js";
+import { askAlongForGM, noForGM } from "./company.js";
 import { worldCount, worldCountLabel, positionedPlace, absoluteWorldDay } from "./worldtime.js";
 import { holdsNearForGM, holdsAt } from "./sharedholds.js";
 import { nemesisForGM } from "./nemesis.js";   // ⛔ SNG-648: who the antagonist IS — `pacing.js` never had one to point at   // CCODE-383: a hold nearby is known
@@ -238,7 +238,7 @@ export const GM_CONTEXT = [
     build: (env) => env.time.label },
   { key: "npcRegistryDetail", builder: "npcs.npcRegistryForGM", carries: ["known people", "bonds", "gender/pronouns"],
     reachedBy: "always", spec: "§13", views: ALL,
-    build: (env) => npcRegistryForGM(env.character, { people: env.CONTENT?.npcs || null, locationId: env.character.currentLocationId, sceneNpcNames: (env.sceneState?.npcsPresent || []).map(n => n.name), interiority: env.CONTENT?.npcInteriority, communityId: env.location?.communityId ?? null, rules: env.CONTENT?.rules }) }, // SNG-233 §2b: drives fold into the NPC block
+    build: (env) => npcRegistryForGM(env.character, { people: env.CONTENT?.npcs || null, locationId: env.character.currentLocationId, sceneNpcNames: (env.sceneState?.npcsPresent || []).map(n => n.name), interiority: env.CONTENT?.npcInteriority, communityId: env.location?.communityId ?? null, rules: env.CONTENT?.rules, saidNo: (n, me) => noForGM(n, me, env.worldDay ?? null) }) }, // SNG-233 §2b: drives fold into the NPC block
   // ✅ ERIK 2026-09-12 ("I can't find the Radiant guy who helped finish the Made Gate... the GM doesn't recall him at all"): Bryn Callowell
   // was minted on d14 (twice) and never entered KNOWN PEOPLE — a minted person is registered only by a `meet`, and the GM saw minted people
   // only at their home place. 14 of Silas's 21 minted people sat in that limbo. This row shows every one of them, everywhere, with the id

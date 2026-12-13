@@ -9,6 +9,7 @@
 // ⛔ The list is what they'd think of, never what they may do: anything typed resolves as it always has.
 
 import { smartClamp } from "./namematch.js";
+import { stanceTable, stanceOf } from "./orderofbattle.js";   // one stance, in and out of a fight
 
 const arr = x => (Array.isArray(x) ? x.filter(Boolean) : []);
 const line = s => (/[.!?…"”]$/.test(s) ? s : `${s}.`);
@@ -17,23 +18,25 @@ const plain = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,
 /** After this many turns without an idea from somebody beside them, one is asked for. */
 export const IDEA_EVERY = 2;
 
-/** What they are strongest in and weakest in, among the eight. The strongest are the top two, and a third that ties with the second; nobody whose eight are all alike has either. Pure. */
+/** What they are strongest in and weakest in, among the eight. The strongest are the top two with whatever ties with the second; where more than four tie there, only what stands above them, for the first two
+ *  of six alike are nothing but the order the sheet is written in. The weakest are found the same way from the bottom. Nobody whose eight are all alike has either. Pure. */
 export function strongest(subs) {
   const all = Object.entries(subs || {}).filter(([, v]) => Number.isFinite(Number(v))).map(([k, v]) => [k, Number(v)]).sort((a, b) => b[1] - a[1]);
   if (all.length < 4 || all[0][1] === all.at(-1)[1]) return { strong: [], weak: [] };
-  const second = all[1][1], strong = all.filter(([, v], i) => v > all.at(-1)[1] && (i < 2 || (i === 2 && v === second)));
-  return { strong, weak: all.slice(-2).filter(([, v]) => v <= strong[0][1] - 2) };
+  const FEW = 4, top = all[0][1], low = all.at(-1)[1], group = (edge, test) => { const g = all.filter(([, v]) => test(v, edge)); return g.length <= FEW ? g : all.filter(([, v]) => test(v, edge) && v !== edge); };
+  return { strong: group(all[1][1], (v, e) => v >= e).filter(([, v]) => v > low), weak: group(all.at(-2)[1], (v, e) => v <= e).filter(([, v]) => v <= top - 2) };
 }
 
 /** What this character would think with. `crafts`: the ones they hold, each with the `chance` it has here (null where that can't be told). `beside`: who is with them and could have an idea. Pure. */
-export function waysOfThinking(character, { background = null, crafts = [], missing = [], beside = [] } = {}) {
-  const bio = character?.bio && typeof character.bio === "object" ? character.bio : {};
+export function waysOfThinking(character, { background = null, crafts = [], missing = [], beside = [], day = null, kind = null, hard = -15 } = {}) {
+  const bio = character?.bio && typeof character.bio === "object" ? character.bio : {}, lean = leaningOf(character), fresh = freshFrom(crafts, character, { day, kind }), tired = tiredLead(character);
   return {
+    lean, fresh, braid: lean.lead === "new" ? untriedPair(crafts, fresh, character) : null, tired: tired ? { id: tired, name: arr(crafts).find(c => c.id === tired)?.name || tired } : null,
     name: character?.name || "the character", ...strongest(character?.subAttributes),
     best: arr(crafts).filter(c => c.id && Number.isFinite(c.chance)).sort((a, b) => b.chance - a.chance).slice(0, 3),
     work: [background?.name || words(character?.background, 40).replace(/[-_]+/g, " "), words(background?.gmHint || background?.description, 170), words(bio.livelihood, 170)].filter(Boolean),
     moves: words(bio.motivation, 200),
-    missing: arr(missing).slice(0, 4), beside: arr(beside).slice(0, 4), due: (Number(character?._ideaAgo) || 0) >= IDEA_EVERY,
+    hard, safe: Number(character?._safeFor) || 0, missing: arr(missing).slice(0, 4), beside: arr(beside).slice(0, 4), due: (Number(character?._ideaAgo) || 0) >= IDEA_EVERY,
   };
 }
 
@@ -44,12 +47,108 @@ export function waysForGM(w) {
   const lines = [
     w.strong.length ? `- GOOD AT: ${say(w.strong)}.${w.weak.length ? ` Poor at: ${say(w.weak)}.` : ""}` : null,
     w.best.length ? `- CRAFTS MOST LIKELY TO LAND HERE: ${w.best.map(c => `${c.name} [${c.id}] ${Math.round(c.chance)} in 100`).join("; ")}.` : null,
-    w.work.length ? `- THEIR DAYS ARE MADE OF: ${w.work.map(s => line(s[0].toUpperCase() + s.slice(1))).join(" ")} This work, with nobody against them, is "easy" or "very easy" for them, however fine it is.` : null,
+    w.work.length ? `- THEIR DAYS ARE MADE OF: ${w.work.map(s => line(s[0].toUpperCase() + s.slice(1))).join(" ")} This work, with nobody against them, is "easy" or "very easy" for them, however fine it is; going for far more than the work asks is not.` : null,
+    boldLine(w),
     w.moves ? `- WHAT MOVES THEM: ${line(w.moves)}` : null,
+    leanLine(w),
     w.missing.length ? `- NO CRAFT FOR: ${w.missing.join(", ").toLowerCase()}.` : null,
     w.beside.length ? `- BESIDE THEM, and may think of what they wouldn't: ${w.beside.map(b => `${b.name} [${b.id}]`).join(", ")}.${w.due ? " It has been a while: one of this turn's choices is an idea of theirs." : ""}` : null,
   ].filter(Boolean);
   return lines.length ? lines.join("\n") : null;
+}
+
+/** ⛔ CCODE-806 (Aevi's P64, on the real GM): NOTHING WAS EVER AMBITIOUS. Over three turns the hardest thing a ninth-level reader was offered in her own field landed 80 times in 100. The GM is told what "hard"
+ *  would be for them in numbers, because it was guessing low, and after a few safe lists in a row it is told one is owed. */
+export const SAFE_RUN = 2;
+function boldLine(w) {
+  const c = w.best[0], at = c ? Math.max(5, Math.round(c.chance + (Number(w.hard) || 0))) : null;
+  if (!c && !w.strong.length) return null;
+  return `- THE AMBITIOUS ONE: one choice goes for far more than the safe way gets (all of it at once, the far side, what nobody else would try), in what they are good at. It is "hard" or "very hard", and its label says what it would win.${at >= 35 ? `${at >= 50 ? " That is no long shot for them: with" : " With"} ${c.name}, "hard" still lands about ${at} in 100.` : ""}${w.safe >= SAFE_RUN ? ` ⛔ The last ${w.safe} lists had none, only safe things: this one has it.` : ""}`;
+}
+
+// ═══ HOW THE LIST LEANS (CCODE-807; Aevi's §14f) ═══
+// Erik, 12-13: "We may want a mode selector so players can favor novel approaches, or have their best skill options first, or be aggressive or protective... like in the party battles. As an option... might keep
+// the loop from being too repetitive." Two settings on the character, each with a middle that is the list as it was. The GM is told, and the ORDER is made sure of here, so it holds whatever the GM did.
+// ⛔ It weighs; it never takes a choice away. A cautious character under attack is still offered the blow.
+
+/** What the list leads with, and what each says on its button. */
+export const LEADS = { best: { name: "My best", say: "what you’re strongest at comes first, and the ambitious one is always there" }, mix: { name: "A mix", say: "the list as the story finds it" }, new: { name: "Something new", say: "what you haven’t reached for lately comes first" } };
+export const STANCE_SAYS = { cautious: "looking, guarding and mending come before striking", balanced: "no stance is favoured", aggressive: "striking, breaking and pressing come first" };
+/** The two settings, whatever the save holds. Pure. */
+export const leaningOf = character => ({ lead: Object.hasOwn(LEADS, character?.lean?.lead || "") ? character.lean.lead : "mix", stance: stanceOf(character?.lean?.stance) });
+/** A craft that has led this many turns running steps back a place, whatever the settings. */
+export const LED_RUN = 3;
+export const tiredLead = (character) => { const last = (Array.isArray(character?._choiceLed) ? character._choiceLed : []).slice(-LED_RUN); return last.length === LED_RUN && last[0] && last.every(x => x === last[0]) ? last[0] : null; };
+
+/** The crafts they hold, could land here, and haven't reached for: never used, not for a week, or not in a place of this kind. At most four, the longest left first. Pure. */
+export const QUIET_DAYS = 7, FAIR_CHANCE = 25;
+export function freshFrom(crafts, character, { day = null, kind = null } = {}) {
+  const p = character?.practice || {}, led = new Set(arr(character?._choiceLed).slice(-LED_RUN));
+  return arr(crafts).filter(c => c.id && Number.isFinite(c.chance) && c.chance >= FAIR_CHANCE && !led.has(c.id)).map(c => {
+    const n = Number(p.uses?.[c.id]) || 0, at = p.lastUsed?.[c.id], gone = day != null && at != null ? day - at : null, seen = p.grounds?.[c.id];
+    const [rank, why] = !n ? [4, "never used"] : gone != null && gone >= QUIET_DAYS ? [3, `not for ${gone} days`] : kind && Array.isArray(seen) && !seen.includes(kind) ? [2, `not in a ${String(kind).replace(/_/g, " ")} so far`] : n <= 3 ? [1, n === 1 ? "used once" : `used ${n} times`] : [0, ""];
+    return { id: c.id, name: c.name, chance: c.chance, why, rank };
+  }).filter(c => c.rank).sort((a, b) => b.rank - a.rank || b.chance - a.chance).slice(0, 4);
+}
+/** Two crafts they hold and have never used together: one of the likeliest here, with one they haven't reached for. Null when every such pair has been tried. Pure. */
+function untriedPair(crafts, fresh, character) {
+  const done = character?.practice?.coActivations || {}, tried = (a, b) => [[a, b], [b, a]].some(x => done[x.join("+")] || done[x.join("|")]);
+  const able = arr(crafts).filter(c => c.id && Number.isFinite(c.chance) && c.chance >= FAIR_CHANCE).sort((a, b) => b.chance - a.chance);
+  for (const f of arr(fresh)) for (const c of able.slice(0, 5)) if (c.id !== f.id && !tried(c.id, f.id)) return [{ id: c.id, name: c.name }, { id: f.id, name: f.name }];
+  return null;
+}
+
+/** The settings as the GM is told them; nothing when both are in the middle and nothing has led too long. */
+function leanLine(w) {
+  const { lead, stance } = w.lean || {}, out = [];
+  if (lead === "best") out.push("They want their best first: lead with one of the crafts above or a thing they are good at, and have the ambitious one on the list.");
+  if (lead === "new") out.push(`They want something new: lead with what they haven't reached for lately, where it could really work here${w.fresh?.length ? `: ${w.fresh.map(c => `${c.name} [${c.id}] (${c.why})`).join("; ")}` : ""}.${w.braid ? ` Or two at once, never tried together: ${w.braid[0].name} and ${w.braid[1].name} ("abilityId": null, "comboAbilities": ["${w.braid[0].id}", "${w.braid[1].id}"]).` : ""} Or a way of going at it that their last few turns didn't have. What they always do comes after.`);
+  if (stance === "cautious") out.push("They go carefully: lead with looking, warding, mending, waiting or a way out. Keep one bold one on the list.");
+  if (stance === "aggressive") out.push("They go at things: lead with striking, breaking, pressing or taking. Keep one careful one on the list.");
+  if (w.tired) out.push(`${w.tired.name} [${w.tired.id}] has led the list ${LED_RUN} turns running: not first this time.`);
+  return out.length ? `- HOW THE LIST LEANS: ${out.join(" ")}` : null;
+}
+
+const BOLD = /^(attack|strike|fight|kill|threaten|press|risky|gamble|duel|break|force|seize|take|charge|ambush|challenge|confront|intimidate|provoke|bold|reckless|destroy|chase|demand)$/i;
+const CAREFUL = /^(careful|cautious|guard|defend|defensive|ward|protect|shield|hide|wait|patient|calm|rest|retreat|flee|avoid|scout|observe|study|listen|watch|heal|mend|tend|help|plan|prepare|endure|de-?escalate)$/i;
+/** How bold an approach is, from −1 (looks, wards, waits) to 1 (strikes, breaks, takes): by the order of battle's own weights for what its craft does, and by what the GM tagged it. Pure. */
+export function boldness(choice, families = [], table = null) {
+  const T = table || stanceTable(), by = arr(families).map(f => ((T.aggressive.w[f] ?? 1) - (T.cautious.w[f] ?? 1)) / 3), craft = by.length ? by.reduce((a, b) => a + b, 0) / by.length : 0;
+  const tags = arr(choice?.intentTags || choice?.tags).map(String), told = tags.filter(t => BOLD.test(t)).length - tags.filter(t => CAREFUL.test(t)).length;
+  return Math.max(-1, Math.min(1, craft + Math.max(-1, Math.min(1, told)) * 0.7));
+}
+
+/** The list put in the order the settings ask for. Only the character's OWN choices move, among the places they hold: an idea of somebody beside them, a reach, a fight on offer and a question for another
+ *  player stay where they are. Nothing is added or taken away. Changes the list; returns the craft that leads it ("" when no craft does). */
+export function leadWith(choices, ways, { familiesOf = () => [], table = null } = {}) {
+  if (!Array.isArray(choices) || !ways) return "";
+  const at = choices.map((c, i) => i).filter(i => { const c = choices[i]; return c && c.label && !c.from && !c.encounterId && !c.emergenceId && !c.toPartner; }), crafts = c => [c.abilityId, ...arr(c.comboAbilities)].filter(Boolean);
+  const { lead, stance } = ways.lean || {}, best = arr(ways.best).map(c => c.id), fresh = arr(ways.fresh).map(c => c.id), good = new Set(arr(ways.strong).map(([k]) => k)), place = (list, c, top) => { const n = crafts(c).map(id => list.indexOf(id)).filter(i => i >= 0); return n.length ? top - Math.min(...n) * 0.2 : 0; };
+  const worth = c => {
+    let s = 0;
+    if (lead === "best") s += Math.max(place(best, c, 3), good.has(c.subAttribute) ? 1.5 : 0);
+    if (lead === "new") s += arr(c.comboAbilities).length > 1 ? 3.2 : Math.max(place(fresh, c, 3), crafts(c).length ? 0 : 1);
+    if (stance === "cautious" || stance === "aggressive") s += boldness(c, crafts(c).flatMap(id => familiesOf(id) || []), table) * (stance === "aggressive" ? 2.5 : -2.5);
+    return s;
+  };
+  at.forEach(i => { if (choices[i]._n == null) choices[i]._n = i; });   // the place the GM gave it, so a setting flipped back is the list as it was written
+  let own = at.map(i => choices[i]).sort((a, b) => a._n - b._n);
+  if (lead !== "mix" || stance !== "balanced") own = own.map((c, i) => ({ c, i, s: worth(c) })).sort((a, b) => b.s - a.s || a.i - b.i).map(x => x.c);
+  else { const poor = new Set(arr(ways.weak).map(([k]) => k)), fits = c => good.has(c.subAttribute) || crafts(c).some(id => best.includes(id)), i = own[0] && !crafts(own[0]).length && poor.has(own[0].subAttribute) ? own.findIndex(fits) : -1; if (i > 0) own.unshift(...own.splice(i, 1)); }   // CCODE-806 (P65): what they are worst at doesn't open the list while something they are good at is on it
+  if (ways.tired && own[0] && crafts(own[0])[0] === ways.tired.id) { const next = own.findIndex(c => crafts(c)[0] !== ways.tired.id); if (next > 0) own.unshift(...own.splice(next, 1)); }
+  at.forEach((i, n) => { choices[i] = own[n]; });
+  return own[0] ? crafts(own[0])[0] || "" : "";
+}
+/** The craft that led this turn, kept for the rule above. `again` when the same list was only put in another order. Changes `character`. */
+export function noteLead(character, id, { again = false } = {}) { const l = Array.isArray(character._choiceLed) ? character._choiceLed : []; character._choiceLed = [...(again ? l.slice(0, -1) : l), id || ""].slice(-LED_RUN); }
+/** Two crafts on one choice: only when they hold both. Done together it is something new, and is rolled as that. Changes the choices. */
+export function cleanBraids(choices, held = []) {
+  const mine = new Set(arr(held).map(String));
+  for (const c of arr(choices)) {
+    if (!("comboAbilities" in c)) continue;
+    const two = [...new Set(arr(c.comboAbilities).map(String))].filter(id => mine.has(id));
+    if (two.length === 2) { c.comboAbilities = two; c.abilityId = null; c.novel = true; } else { delete c.comboAbilities; if (!c.abilityId && two.length) c.abilityId = two[0]; }
+  }
 }
 
 /** Whose idea each choice is, made sure of: "reach", or somebody who is there (by id or by name) with what they say. Anything else is the character's own, and has no mark. Changes the choices; returns how
@@ -70,9 +169,11 @@ const BANDS = ["very easy", "easy", "normal", "hard", "very hard"];
 export function noteChoices(character, choices, ways, { theirs = 0, reach = 0 } = {}) {
   const own = arr(choices).filter(c => !c.from && !c.encounterId && c.label); if (!character || !arr(choices).length) return null;
   if (arr(ways?.beside).length) character._ideaAgo = theirs ? 0 : (Number(character._ideaAgo) || 0) + 1;
-  if (!own.length || !ways?.strong?.length) return null;
+  if (!own.length) return null;
+  const isHard = own.some(c => BANDS.indexOf(String(c.difficulty).replace(/_/g, " ")) >= 3); character._safeFor = isHard ? 0 : (Number(character._safeFor) || 0) + 1;   // how many lists running had nothing hard on them
+  if (!ways?.strong?.length) return null;
   const good = new Set(ways.strong.map(([k]) => k)), crafts = new Set(ways.best.map(c => c.id)), fits = c => good.has(c.subAttribute) || crafts.has(c.abilityId);
-  const top = Math.max(...own.map(c => BANDS.indexOf(c.difficulty))), log = character._choiceFit || { turns: 0, choices: 0, fitting: 0, hardestFits: 0, withCompany: 0, theirs: 0, reach: 0 };
-  return character._choiceFit = { turns: log.turns + 1, choices: log.choices + own.length, fitting: log.fitting + own.filter(fits).length, hardestFits: log.hardestFits + (top < 0 || own.some(c => BANDS.indexOf(c.difficulty) === top && fits(c)) ? 1 : 0),
+  const top = Math.max(...own.map(c => BANDS.indexOf(String(c.difficulty).replace(/_/g, " ")))), log = character._choiceFit || { turns: 0, choices: 0, fitting: 0, hardestFits: 0, withCompany: 0, theirs: 0, reach: 0 };
+  return character._choiceFit = { turns: log.turns + 1, choices: log.choices + own.length, fitting: log.fitting + own.filter(fits).length, hardestFits: log.hardestFits + (top < 0 || own.some(c => BANDS.indexOf(String(c.difficulty).replace(/_/g, " ")) === top && fits(c)) ? 1 : 0), hard: (log.hard || 0) + (isHard ? 1 : 0),
     withCompany: log.withCompany + (arr(ways.beside).length ? 1 : 0), theirs: log.theirs + theirs, reach: log.reach + reach };
 }

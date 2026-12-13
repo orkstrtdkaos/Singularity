@@ -157,6 +157,13 @@ export function interactionClause(playerVerb, opponentVerb, { kind = "fight", cl
   return `they ${oPhrase} — ${(soft && (own[soft] || (own[key] ? null : set[soft]))) || set[key] || SB_CLAUSES.fight[key] || set.bothPress}`;
 }
 
+/** ⛔ CCODE-806 (Aevi's F190 / P63): what a turn did NOT do, for the one who tells it. An exchange that took nothing from anybody was told as "drags it open again… hot blood runs down to your wrist", because nothing said
+ *  otherwise. `took` is the health the turn took from the player's character, `gave` what it took from the other side. Returns the lines, none when both were hurt. Pure. */
+export function unhurt({ you = "the character", them = "their opponent", took = 0, gave = 0 } = {}) {
+  const safe = [!(Number(took) > 0) && you, !(Number(gave) > 0) && them].filter(Boolean);
+  return safe.length ? [`NOT HURT THIS TURN: ${safe.join(", and ")}. Tell no new wound on ${safe.length > 1 ? "either of them" : "them"}, no fresh blood, and no old wound opening or getting worse. What it cost is breath, ground, footing or nerve.`] : [];
+}
+
 /** Build the whole receipt line. Everything the app knows is INJECTED (`meterWord`, `meterMax`), so this
  *  function is total over its inputs and a simulation can drive it a hundred thousand times.
  *

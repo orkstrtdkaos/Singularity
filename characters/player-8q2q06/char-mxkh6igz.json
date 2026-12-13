@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 10,
-  "xp": 922,
+  "xp": 932,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -92,9 +92,9 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3483081174698669,
+    "falsehood_truth": 0.35589271159637353,
     "emotional_logical": -0.028408030826165137,
-    "concrete_abstract": -0.019311786409446766,
+    "concrete_abstract": -0.033346197088974426,
     "chaos_order": 0.1693981521046416,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
@@ -323,36 +323,70 @@
         "degree": "partial",
         "at": "2026-12-13T23:10:39.114Z",
         "day": 7
+      },
+      {
+        "player": "Lay the cuff-threads against the sawn rope-end and the third sledge's lashing, fibre against fibre, before the whole crew",
+        "summary": "At the lower switchback bend, Vell laid Aske Verrel's cuff-threads against the sawn rope-end and the third sledge's lashing: same hemp stock, but the threads were shed rather than cut, so they show contact with the rope and not the blade. Hobb Tuck's account of the loading line rang honest.",
+        "narration": "You step to the sledge, lamp low, and ask Aske to hold his left cuff out beside the sawn rope-end Corv kneels to lift from the dust. Quill's lens comes down over both, and Hessa shifts the third sledge's cut lashing into the light so the whole line can see.\n\nYou lay them together, fibre against fibre. The pale threads from his cuff are short and twisted left, the same bleached hemp as the sawn end and the lashing's tail; the same fine grey-white core shows where each snapped. They match as stock. Then Quill turns the lens and you see what they do not match: the sawn end and the lashing both carry the blade's single drawn pass, clean, with threads dragged out of line at the edge. The cuff threads have no such edge. They are not cut, they are shed, plucked loose and caught by wool, as from a coil brushed against or a line leaned on.\n\n\"Same rope stock,\" Quill says, low, pencil moving. \"Not the same event. Those weren't cut off anything. They just came off one.\" Dray Pell's jaw tightens; Corv lets out a breath. Hobb Tuck, at the sledges, says in a rush that he and Wick wedged and lashed four blocks at the loading line and left them for Dray's check. You watch him say it and find nothing false in it. He is only telling it the way he believes it. Aske has not moved his hand from the light. He keeps looking at the hemp.",
+        "degree": "success",
+        "at": "2026-12-13T23:11:06.264Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You hold the lamp low and look at his hands the way you would look at a column of figures that should balance. Quill leans in at your shoulder with her lens, a half-step behind your sight, and between you the plain facts come up. His right palm is callused across the base of the fingers, the wear of someone who grips a staff or a pack-strap, not a line. The nails are clean. There is no grey felt in his cuffs, and no oil-sheen on his sleeves.\n\nBut at the inside of his left wrist, caught in the weave where the grey coat's cuff folds back, a few pale threads lie flat against the wool. They are short and twisted, the colour of fresh hemp. You cannot tell whether they came off a hauling line, a pack-cord, or the sledge's lashing. Aske Verrel feels you looking, turns his left hand palm-up in the light, and lets you look. He says nothing, and his face does not change. Dray Pell's jaw tightens, and Hobb shifts his feet on the stone.\n\nThe account is still fixed, and these threads fit it as easily as they fit the cut. They are a small oddity and nothing more, and you do not yet know what to do with them.",
-      "sceneSummary": "At the lower switchback bend, Vell and Quill studied the singer's hands and sleeves: no felt or blade-oil, but a few pale hemp threads caught in his left cuff, which he let her see.",
+      "narration": "You step to the sledge, lamp low, and ask Aske to hold his left cuff out beside the sawn rope-end Corv kneels to lift from the dust. Quill's lens comes down over both, and Hessa shifts the third sledge's cut lashing into the light so the whole line can see.\n\nYou lay them together, fibre against fibre. The pale threads from his cuff are short and twisted left, the same bleached hemp as the sawn end and the lashing's tail; the same fine grey-white core shows where each snapped. They match as stock. Then Quill turns the lens and you see what they do not match: the sawn end and the lashing both carry the blade's single drawn pass, clean, with threads dragged out of line at the edge. The cuff threads have no such edge. They are not cut, they are shed, plucked loose and caught by wool, as from a coil brushed against or a line leaned on.\n\n\"Same rope stock,\" Quill says, low, pencil moving. \"Not the same event. Those weren't cut off anything. They just came off one.\" Dray Pell's jaw tightens; Corv lets out a breath. Hobb Tuck, at the sledges, says in a rush that he and Wick wedged and lashed four blocks at the loading line and left them for Dray's check. You watch him say it and find nothing false in it. He is only telling it the way he believes it. Aske has not moved his hand from the light. He keeps looking at the hemp.",
+      "sceneSummary": "At the lower switchback bend, Vell laid Aske Verrel's cuff-threads against the sawn rope-end and the third sledge's lashing: same hemp stock, but the threads were shed rather than cut, so they show contact with the rope and not the blade. Hobb Tuck's account of the loading line rang honest.",
       "choices": [
         {
-          "label": "Ask Aske Verrel plainly where the hemp threads in his left cuff came from, and let him answer in the light",
+          "label": "Ask Aske plainly how hemp from this rope got into his cuff if he never touched the line",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "careful"
+            "study"
           ],
           "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Lay the cuff-threads against the sawn rope-end and the third sledge's lashing, fibre against fibre, before the whole crew",
+          "label": "Name the full price of this night to the whole crew, who touched the line and what each of them stands to lose by the truth",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.4,
+            "chaos_order": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "negotiate",
+            "risky"
+          ],
+          "abilityId": "honest_price",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Set Corv's tuck beside the retied tuck once more and look for the hand that dressed the long tail",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.5,
-            "concrete_abstract": -0.3
+            "falsehood_truth": 0.2
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -360,18 +394,19 @@
             "study",
             "careful"
           ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
-          "_n": 1
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
         },
         {
-          "label": "Ask Quill whether the threads could have come off a pack-cord or must have come off hauling line",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
+          "label": "Ask Hessa what she makes of how the Tuck brothers and Aske stand with each other",
+          "attribute": "social",
+          "subAttribute": "insight",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
@@ -379,74 +414,64 @@
             "help"
           ],
           "abilityId": null,
-          "trivial": false,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
           "from": {
-            "id": "quill",
-            "name": "Quill"
+            "id": "rope-hauling-woman",
+            "name": "Hessa Dunmarrow"
           },
-          "says": "Those threads — are they line-hemp or pack-cord? Can you tell by the twist?"
-        },
-        {
-          "label": "Name aloud every hand that touched that lashing and every hand that stood at this bend, and have each state it in turn under a Standing Word, so the whole night's account is fixed at once",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.6,
-            "chaos_order": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "lead",
-            "risky"
-          ],
-          "abilityId": "standing_word",
-          "spend": "standard",
-          "trivial": false,
-          "_n": 3
+          "says": "You watched the sledges all night, Hessa. Who stood near whom?"
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 5
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Plain Seeing on Aske Verrel's hands and sleeves found no grey felt and no blade-oil, only a few pale hemp threads caught in his left cuff; their source is unknown."
+          "title": "The Lawspeaker's Seal",
+          "note": "Aske Verrel's cuff-threads match the sawn rope-end and the lashing in hemp stock, but were shed rather than cut, so they show contact with the line and not the blade."
         }
       ],
+      "stageOps": [],
       "scene": {
-        "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, the singer standing in the light beside the narrow-toed print at the outer lip, his left hand turned palm-up.",
+        "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, the singer standing in the light beside the narrow-toed print, his left cuff held out beside the sawn rope-end.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "at your shoulder, lens angled over the singer's cuff, pencil moving"
+            "state": "at your shoulder, lens over the cuff-threads and the rope-end, pencil moving"
           },
           {
             "name": "Dray Pell",
-            "state": "beside you at the lip, jaw tight, watching the singer's cuff"
+            "state": "beside you at the lip, jaw tight, watching the threads"
           },
           {
             "name": "Corv Quarrie",
-            "state": "beside you at the lip, coil at his feet, hands open"
+            "state": "kneeling to hold the sawn rope-end in the light, hands open"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "a step behind your shoulder, eyes on the singer's face"
+            "state": "holding the third sledge's cut lashing up to the lamp"
           },
           {
             "name": "Hobb Tuck",
-            "state": "at the sledges, rope-end hanging, shifting his feet"
+            "state": "at the sledges, rope-end hanging, having just given his account in a rush"
           },
           {
             "name": "Wick Tuck",
-            "state": "beside his brother, eyes on the singer's boots"
+            "state": "beside his brother, eyes on the threads"
           },
           {
             "name": "Aske Verrel",
-            "state": "standing in the lamplight beside the print, hood back, ragged-breathed, his left hand held palm-up to be seen"
+            "state": "standing in the lamplight with his left cuff held out, looking at the hemp"
           }
         ],
         "objects": [
@@ -459,44 +484,77 @@
           "Vell's second book, in her coat"
         ],
         "threads": [
-          "Aske's admission is fixed but who retied the tuck and sawed the line is still unknown",
-          "pale hemp threads in Aske's left cuff — their source is unknown",
-          "his heel does not match the print's dragged heel",
-          "who he was watching the sledges for",
-          "whether he is the thin man Corv saw"
+          "the cuff-threads are the same rope stock but shed, not cut: who leaned on or handled that line, and when",
+          "who retied the tuck and sawed the line",
+          "whether Aske is the thin man Corv saw",
+          "who Aske was watching the sledges for"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "aske-verrel",
+          "npcId": "quill",
           "here": true,
-          "note": "Let Vell examine his hands and sleeves, turning his left palm up in the lamplight; said nothing about the hemp threads in his cuff.",
+          "note": "Confirmed the cuff-threads are the same stock as the sawn rope but shed rather than cut.",
           "learned": [
-            "Has a callus across the base of the fingers consistent with a staff or pack-strap",
-            "Has a few pale hemp threads caught in his left cuff"
+            "The cuff-threads share the rope's hemp stock but carry no blade edge"
           ]
         },
         {
           "op": "update",
           "npcId": "dray-pell",
           "here": true,
-          "note": "Watched the singer's cuff closely, jaw tight."
+          "note": "Watched the cuff-threads laid against the sawn end and his own lashing, jaw tight."
         },
         {
           "op": "update",
-          "npcId": "quill",
+          "npcId": "corv-lead-man",
           "here": true,
-          "note": "Angled her lens over the singer's cuff and helped Vell read the threads."
+          "note": "Held the sawn rope-end steady for the comparison."
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Held the third sledge's cut lashing to the lamp."
+        },
+        {
+          "op": "update",
+          "npcId": "hobb-tuck",
+          "here": true,
+          "note": "Gave his account of the loading line in a rush while the threads were compared.",
+          "learned": [
+            "Says he and Wick wedged and lashed four blocks at the loading line"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "wick-tuck",
+          "here": true
+        },
+        {
+          "op": "update",
+          "npcId": "aske-verrel",
+          "here": true,
+          "note": "Held out his left cuff beside the rope-end and kept looking at the hemp.",
+          "learned": [
+            "Cuff threads match the sawn rope's stock but were shed, not cut"
+          ]
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "A few short twisted pale hemp threads are caught in the weave of Aske Verrel's left coat cuff; no grey felt or blade-oil is on his hands or sleeves. Their source is not yet known.",
+          "text": "The pale hemp threads in Aske Verrel's left cuff are the same rope stock as the sawn rope-end and the third sledge's lashing, but they were shed from contact with the line, not cut by the blade.",
           "by": "Vell Saumblau",
-          "to": "Aske Verrel's left cuff",
-          "at": "the lower switchback bend"
+          "to": "Aske Verrel's cuff-threads, the sawn rope-end and the third sledge's lashing",
+          "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
+        },
+        {
+          "op": "expose",
+          "id": "claim-8",
+          "text": "The Tuck brothers wedged and lashed four blocks on the third sledge at the loading line and left them for Dray's check.",
+          "how": "Plain Seeing finds Hobb Tuck is not making it up: he believes it as he tells it, and no more than that can be told from it."
         }
       ],
       "codexUpdates": [
@@ -504,44 +562,49 @@
           "topic": "quest-the-lawspeakers-seal",
           "label": "The Lawspeaker's Seal",
           "kind": "lore",
-          "fact": "Aske Verrel's hands and sleeves carry no grey felt or blade-oil, only a few pale hemp threads caught in his left cuff, source unknown.",
+          "fact": "Aske Verrel's cuff-threads are the same hemp stock as the sawn rope-end and the third sledge's lashing, but shed through contact rather than cut by the blade, so they link him to the rope and not to the cut.",
           "links": [
-            "harmonic-heights-terrace"
+            "harmonic-heights-terrace",
+            "the-singer"
           ]
         }
       ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a brief careful comparison at the bend"
+      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, the singer standing in the light beside the narrow-toed print at the outer lip, his left hand turned palm-up.",
+      "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, the singer standing in the light beside the narrow-toed print, his left cuff held out beside the sawn rope-end.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "at your shoulder, lens angled over the singer's cuff, pencil moving"
+          "state": "at your shoulder, lens over the cuff-threads and the rope-end, pencil moving"
         },
         {
           "name": "Dray Pell",
-          "state": "beside you at the lip, jaw tight, watching the singer's cuff"
+          "state": "beside you at the lip, jaw tight, watching the threads"
         },
         {
           "name": "Corv Quarrie",
-          "state": "beside you at the lip, coil at his feet, hands open"
+          "state": "kneeling to hold the sawn rope-end in the light, hands open"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "a step behind your shoulder, eyes on the singer's face"
+          "state": "holding the third sledge's cut lashing up to the lamp"
         },
         {
           "name": "Hobb Tuck",
-          "state": "at the sledges, rope-end hanging, shifting his feet"
+          "state": "at the sledges, rope-end hanging, having just given his account in a rush"
         },
         {
           "name": "Wick Tuck",
-          "state": "beside his brother, eyes on the singer's boots"
+          "state": "beside his brother, eyes on the threads"
         },
         {
           "name": "Aske Verrel",
-          "state": "standing in the lamplight beside the print, hood back, ragged-breathed, his left hand held palm-up to be seen"
+          "state": "standing in the lamplight with his left cuff held out, looking at the hemp"
         }
       ],
       "objects": [
@@ -554,14 +617,13 @@
         "Vell's second book, in her coat"
       ],
       "threads": [
-        "Aske's admission is fixed but who retied the tuck and sawed the line is still unknown",
-        "pale hemp threads in Aske's left cuff — their source is unknown",
-        "his heel does not match the print's dragged heel",
-        "who he was watching the sledges for",
-        "whether he is the thin man Corv saw"
+        "the cuff-threads are the same rope stock but shed, not cut: who leaned on or handled that line, and when",
+        "who retied the tuck and sawed the line",
+        "whether Aske is the thin man Corv saw",
+        "who Aske was watching the sledges for"
       ]
     },
-    "beats": 10,
+    "beats": 11,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -573,7 +635,7 @@
     "day": 7,
     "hour": 1,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "quill"
@@ -781,14 +843,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The retied tuck on the third sledge copies Corv's right-over-left direction but is a looser, longer-tailed hand that is neither Corv's nor Hobb's; Dray has seen it.",
         "The retied tuck is shown to be a copyist's hand that watched Corv tie but never learned his tail; the thin man in the grey coat is now the one to find, and Dray has stopped doubting Corv.",
         "The singer has stopped at the next bend below the print, standing still and singing; Vell has located the shape but not its face.",
         "The singer at the next turn broke off the note and began climbing the grade toward Vell, answering the named price of staying hidden.",
         "The singer climbed into the lamplight at the lower switchback bend and stopped at its edge, asking what coming up would cost.",
         "The singer stepped to the narrow-toed print and set his boot beside it: same narrow last, a squarer heel. He admits he stood at the bend at grey-dark and denies touching the rope.",
         "Aske Verrel's admission that he stood at the bend at grey-dark and did not touch the rope is fixed under a Standing Word before Dray Pell's crew.",
-        "Plain Seeing on Aske Verrel's hands and sleeves found no grey felt and no blade-oil, only a few pale hemp threads caught in his left cuff; their source is unknown."
+        "Plain Seeing on Aske Verrel's hands and sleeves found no grey felt and no blade-oil, only a few pale hemp threads caught in his left cuff; their source is unknown.",
+        "Aske Verrel's cuff-threads match the sawn rope-end and the lashing in hemp stock, but were shed rather than cut, so they show contact with the line and not the blade."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1496,7 +1558,6 @@
       },
       "relationship": 10,
       "history": [
-        "[d6] walks beside you down the grade, listening toward the singing",
         "[d6] Walks a step behind Vell and gives a short approving breath at her plain answer to Corv.",
         "[d6] Heard the name given and breathed out slowly.",
         "[d6] Watching down the grade toward the singing, hands drawn into her sleeves.",
@@ -1505,7 +1566,8 @@
         "[d6] Stayed quiet at Vell's shoulder while Dray talked.",
         "[d6] Stood a step behind Vell, hands in her sleeves, watching Dray.",
         "[d6] Took her hands out of her sleeves and watched the figure at the edge of the light.",
-        "[d7] Kept her eyes on the singer's face as his account was fixed."
+        "[d7] Kept her eyes on the singer's face as his account was fixed.",
+        "[d7] Held the third sledge's cut lashing to the lamp."
       ],
       "knownFacts": [
         "Cannot leave the wall until the week's rope is paid out",
@@ -1534,7 +1596,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 31,
+      "met": 32,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
       "_portraitTier": "devoted"
     },
@@ -1597,7 +1659,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d6] Followed Vell's look to the bend and reached for her lens without a word.",
         "[d6] Climbed down behind Vell and watched the felt without comment.",
         "[d6] walks at your side, hand on her lens",
         "[d6] Repeated the description under her breath and put her lens aside.",
@@ -1606,13 +1667,15 @@
         "[d6] Held her lens over both cuts and confirmed they drag the same way.",
         "[d6] Angled her lens over both cuts so Dray could see they matched.",
         "[d6] Read the singing note aloud as one real walking singer, close and coming up the grade; would not say it follows the thin man.",
-        "[d7] Angled her lens over the singer's cuff and helped Vell read the threads."
+        "[d7] Angled her lens over the singer's cuff and helped Vell read the threads.",
+        "[d7] Confirmed the cuff-threads are the same stock as the sawn rope but shed rather than cut."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
         "Admitted she only truly knows the wax is tied with rope-twine, not that it is a cantor's.",
         "Thinks echoes sit differently when the sun is on the crystal",
-        "The thin flat note is sung by one walking singer with a sandal-scrape, coming up the grade toward the bend"
+        "The thin flat note is sung by one walking singer with a sandal-scrape, coming up the grade toward the bend",
+        "The cuff-threads share the rope's hemp stock but carry no blade edge"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1628,7 +1691,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 29
+      "met": 30
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1778,7 +1841,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d6] Half-turned on the lead sledge, watching Vell and Hessa speak low.",
         "[d6] Listed who handled the third sledge's lashing; let slip that Corv was alone at the bend at grey-dark.",
         "[d6] Called the Tuck brothers down the line at Vell's asking, flat and without argument.",
         "[d6] Went quiet looking at the retied tuck; his jaw stopped working.",
@@ -1787,7 +1849,8 @@
         "[d6] Accepted that the tuck was not Corv's and turned his question on what Corv saw at grey-dark.",
         "[d6] Held the lip beside Vell, shoulders squared, one hand near the lamp, as the singer came into the light.",
         "[d7] Watched the singer's admission fixed, jaw set.",
-        "[d7] Watched the singer's cuff closely, jaw tight."
+        "[d7] Watched the singer's cuff closely, jaw tight.",
+        "[d7] Watched the cuff-threads laid against the sawn end and his own lashing, jaw tight."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1817,7 +1880,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 22,
+      "met": 23,
       "grown": {
         "wants": [
           {
@@ -1909,7 +1972,6 @@
       },
       "relationship": 8,
       "history": [
-        "[d6] Watched the two cuts compared and said nothing.",
         "[d6] Heard Dray name him as alone at the bend and has not yet answered.",
         "[d6] Watched the retied tuck and said nothing.",
         "[d6] Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare.",
@@ -1918,7 +1980,8 @@
         "[d6] Answered Dray level; his hands are not quite steady.",
         "[d6] You know this person's name now: Corv Quarrie (was \"Corv Ivar Quarrie\")",
         "[d6] Dropped his coil and stood plain in the lamplight, hands open, as the singer came up.",
-        "[d7] Eased as the singer's account was fixed; his own is not in question."
+        "[d7] Eased as the singer's account was fixed; his own is not in question.",
+        "[d7] Held the sawn rope-end steady for the comparison."
       ],
       "knownFacts": [
         "Says he has cut rope on this grade a hundred times and never left an end lying",
@@ -1945,7 +2008,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 17,
+      "met": 18,
       "grown": {
         "wants": [
           {
@@ -4045,7 +4108,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 137,
+    "turnsSinceOffer": 138,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7712,7 +7775,8 @@
           "[d6] The third sledge's lashing was retied in a right-over-left tuck by a hand that is not Hobb Tuck's, then cut just past it, so whoever cut the line first undid and retied the Tucks' knot.",
           "[d6] The retied tuck on the third sledge copies Corv's right-over-left direction but is looser with a long tail; Hobb, Wick, Corv and Dray all say what they say honestly, and the hand that made it is another's.",
           "[d7] Aske Verrel's admission that he stood at the lower switchback bend at grey-dark watching the sledges, and did not touch the rope, is fixed under a Standing Word; his boot matches the narrow last of the print but not its dragged heel.",
-          "[d7] Aske Verrel's hands and sleeves carry no grey felt or blade-oil, only a few pale hemp threads caught in his left cuff, source unknown."
+          "[d7] Aske Verrel's hands and sleeves carry no grey felt or blade-oil, only a few pale hemp threads caught in his left cuff, source unknown.",
+          "[d7] Aske Verrel's cuff-threads are the same hemp stock as the sawn rope-end and the third sledge's lashing, but shed through contact rather than cut by the blade, so they link him to the rope and not to the cut."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -8373,17 +8437,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 20.159954162825738,
-    "patient": 0.5763809436384635,
-    "craft": 0.7416751772157639,
-    "generous": 2.7829130331933407,
-    "cautious": 26.604969473353496,
-    "strategic": 10.313872830311036,
-    "social": 20.33312720937927,
-    "risky": 1.422024667615764,
-    "carousing": 0.05439147112547512,
-    "ruthless": 1.5630226130295553,
-    "physical": 0.4274330243219412
+    "cerebral": 20.655955308755093,
+    "patient": 0.5619714200475019,
+    "craft": 0.7231332977853698,
+    "generous": 2.7133402073635073,
+    "cautious": 26.93984523651966,
+    "strategic": 10.05602600955326,
+    "social": 19.82479902914479,
+    "risky": 1.38647405092537,
+    "carousing": 0.053031684347338244,
+    "ruthless": 1.5239470477038164,
+    "physical": 0.41674719871389265
   },
   "aptitudes": [
     "silver_tongue",
@@ -8393,7 +8457,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 126,
+  "actionCount": 127,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8762,8 +8826,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797203439114,
-  "rev": 395,
+  "updatedAt": 1797203466264,
+  "rev": 396,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -9146,10 +9210,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T23:10:39.097Z",
+      "lastAt": "2026-12-13T23:11:06.257Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 60
+      "beats": 61
     }
   ],
   "filmsUnlocked": {
@@ -9894,7 +9958,12 @@
       "status": "open",
       "truth": "open",
       "speakerBelieves": true,
-      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace"
+      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace",
+      "readBy": {
+        "craft": "Plain Seeing",
+        "day": 7
+      },
+      "read": "believes"
     },
     {
       "id": "third-sledge-lashing",
@@ -9996,24 +10065,33 @@
       "by": "Vell Saumblau",
       "to": "Aske Verrel's left cuff",
       "at": "the lower switchback bend"
+    },
+    {
+      "id": "f101",
+      "text": "The pale hemp threads in Aske Verrel's left cuff are the same rope stock as the sawn rope-end and the third sledge's lashing, but they were shed from contact with the line, not cut by the blade.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "Aske Verrel's cuff-threads, the sawn rope-end and the third sledge's lashing",
+      "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 115,
-    "choices": 114,
-    "questUpdates": 101,
-    "scene": 114,
-    "factUpdates": 77,
-    "codexUpdates": 77,
+    "sceneSummary": 116,
+    "choices": 115,
+    "questUpdates": 102,
+    "scene": 115,
+    "factUpdates": 78,
+    "codexUpdates": 78,
     "placeUpdates": 42,
-    "sceneEnded": 103,
+    "sceneEnded": 104,
     "generateRequest": 2,
-    "characterDeltas": 90,
-    "npcUpdates": 101,
-    "timeOps": 91,
+    "characterDeltas": 91,
+    "npcUpdates": 102,
+    "timeOps": 92,
     "_engineClosedScene": 6,
     "ledgerEvents": 6,
     "gambitApt": 1,
@@ -10025,7 +10103,7 @@
     "exchangeOps": 2,
     "imagePrompt": 2
   },
-  "_opTurns": 115,
+  "_opTurns": 116,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -10448,13 +10526,21 @@
       "day": 7,
       "worldDay": 166,
       "actionCount": 125
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 7,
+      "worldDay": 166,
+      "actionCount": 126
     }
   ],
   "skillUses": {
     "craft": 3,
-    "study": 47,
+    "study": 48,
     "help": 7,
-    "careful": 79,
+    "careful": 80,
     "scout": 16,
     "investigate": 31,
     "analyze": 10,
@@ -10596,7 +10682,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 91,
+  "_sincePair": 92,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -11393,14 +11479,6 @@
   },
   "storyBefore": [
     {
-      "player": "Ask Dray to send word up the line for the Tuck brothers and learn what they set on the third sledge",
-      "summary": "At the lower switchback's bend, Dray called the Tuck brothers down the line at Vell's asking; they began to account for setting the third sledge's load, with Corv silent behind them.",
-      "narration": "You tell Dray to send word up the line for the Tuck brothers, and you say it as a request, nothing more. He holds your eye a moment longer than he needs to. Then he turns on the runners, cups a hand to his mouth, and calls back along the halted sledges, flat and carrying: \"Tuck. Both of you. Down here now.\"\n\nTwo men come down the verge at a walk that is slower than it should be, one broad and one stooped, the same brown wool on both. The broad one stops a step short of the third sledge and looks at the lashing before he looks at you. Quill's lens is still angled over the fresh cut, and she does not lower it. When you ask what they set on the third sledge and who bound it, the stooped one begins to answer and the broad one talks across him, hurried, that they set the grown-stone at the loading line, four blocks, wedged and lashed, and left it for Dray's check.\n\nCorv has come up the line behind them with his fist still on the coil. He says nothing, and neither of the Tucks looks at him. Hessa stands a step behind you with her hands in her sleeves, and below the bend the thin singing note comes up the grade, nearer than it was.",
-      "degree": "success",
-      "at": "2026-12-13T20:35:40.130Z",
-      "day": 6
-    },
-    {
       "player": "Ask the Tucks to show how they knotted the lashing, before you say a word about the cut",
       "summary": "Vell asked the Tuck brothers to show how they tied the lashing and found the third sledge's tail was retied in a different hand than Hobb's, just before the cut.",
       "narration": "You ask it plainly and ask it first: show me how you knotted the lashing. Not a word about the cut. The broad Tuck brother blinks, then shrugs and reaches for the nearest free rope-end with the quick ease of a man who has tied the same hitch ten thousand times. His hands answer before his mouth does. Quill's lens drifts toward his fingers, and you feel her go still beside you, which is how you know she's seeing what you're seeing.\n\nPlain Seeing settles over the knot like a held breath, and the knot has nothing to hide. A haul-hitch, two turns round the sledge rail, the tail doubled back and tucked left-over-right, the same way he has done it since he was a boy. Then you set it against the third sledge's lashing, and the lashing is wrong in one place only: the tail there is tucked right-over-left, tight and neat and clearly not his hand. The cut sits just past that tuck. Whoever sawed it undid a Tuck knot, retied it in their own habit, and cut the tail clean. \"That's not how I leave it,\" the broad one says, looking at his own knot and then at the sledge. His voice has dropped the hurry. \"I'd have tucked it the other way. Always do.\"\n\nThe stooped brother is nodding before his brother finishes, and for once nobody talks over him. \"Hobb ties left,\" Wick says quietly. \"Always has. Dray checks it at the line and he never retied it either.\" Behind them Corv Dray has not moved, his fist still on the coil, but his eyes have gone to the third sledge's lashing and stayed there. Dray's jaw has stopped working. The long amber light lies across all of it, and a thin singing note comes up from below the bend, closer than before.",
@@ -11413,7 +11491,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 52,
+    "read": 53,
     "found": 4,
     "last": [
       {
@@ -12093,24 +12171,19 @@
   },
   "_ideaAgo": 0,
   "_choiceFit": {
-    "turns": 9,
-    "choices": 30,
-    "fitting": 23,
-    "hardestFits": 7,
-    "hard": 2,
-    "withCompany": 9,
-    "theirs": 6,
+    "turns": 10,
+    "choices": 33,
+    "fitting": 26,
+    "hardestFits": 8,
+    "hard": 3,
+    "withCompany": 10,
+    "theirs": 7,
     "reach": 0
   },
   "_safeFor": 0,
   "_choiceLed": [
     "honest_price",
+    "",
     ""
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

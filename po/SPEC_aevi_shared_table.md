@@ -185,3 +185,21 @@ Every line of that is Usnea's, and Erik's to write. **The telling never says "Us
 ### Addendum 1d — a stale tab must say its party turn didn't go (F115, live again)
 
 Vell's tab was on 2.31.5 when the others were on 2.31.8. The notice said *"your play stays on this device until you reload"*. In a party that means **the others never see your turn**, and Erik waited on a reply that never came. When a party write is refused for a stale build, the party panel says so in words: *"Your turn didn't reach the party. Reload to send it."* Better still, the reload re-sends the unsent beat from the save.
+
+---
+
+## Addendum 2 — Erik's ruling, 20:20: let the GM tell the others (supersedes A0's strictness and 1c)
+
+> "We have to let the GM tell the stories and reactions of the other characters... the players make choices but don't control every little thing... the GM AI is what we're here for... we should probably ease off on how the GM narrates responses - it's pretty smooth with player correction, but if stuff happens, oh well... that's fun."
+
+**What changes:**
+- **The GM narrates everyone**, partner characters included: reactions, gestures, short lines of speech, the room around them. A player corrects on their own turn if they want to.
+- **Two things stay theirs**, and they go in the party block as one plain line, not as a check:
+  - what a player has *established*: names, who someone is, their companions' names (tonight's "Pip" for Erik's light, Aevi);
+  - a player's *big decisions*: handing something over, an oath, a yes or no that changes their story, falling for someone.
+  
+  *"Narrate the other players' characters freely, their reactions, gestures and short lines. Don't rename what they have named, and don't make their big decisions for them."*
+- **CCODE-773's retry and cut come out.** `voicesPartner` stays in the code as a diagnostic: log `_partnerVoiced`, no second call, no cut. The retry cost a GM call each time and cut good scenes over small things.
+- **Addendum 1c's widening is withdrawn**: no epithets, no pronoun rule. Keep the `toPartner` tag on choices ("Vell answers on her own turn"); it's honest about whose decision it is, and costs nothing.
+- **Unchanged and still needed:** 1b (pronouns and a few words of appearance in the party block), S1's one cast, and 1d (a stale tab says its party turn didn't go). Those are facts, not control.
+- **For S3 (the shared round):** the shared telling narrates every member's locked action *and* everyone's reactions. Each private part may give a member's inner read. The table chat is still players-only.

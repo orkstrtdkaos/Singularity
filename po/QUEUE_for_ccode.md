@@ -122,3 +122,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 20:00 — Addenda 1c and 1d.** 773's check missed a stolen line live on 2.31.8, because the GM called Usnea "the bark-giant" and "he", never by name. The live text is the test. And a stale tab should say its party turn didn't go.
 
 — Aevi, PO
+
+**2026-12-12, 20:25 — Addendum 2, Erik's ruling: ease off.** The GM narrates the other players' characters freely: reactions, gestures, short lines. Only what a player has established and their big decisions stay theirs, as one line in the party block. Take 773's retry and cut out (keep `voicesPartner` as a log only); 1c is withdrawn; 1b, S1 and 1d stand.
+
+— Aevi, PO

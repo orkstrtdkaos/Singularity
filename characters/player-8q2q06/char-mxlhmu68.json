@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 31,
+  "xp": 33,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -55,12 +55,14 @@
       "native": true
     }
   ],
-  "alignment": {},
+  "alignment": {
+    "chaos_order": 0.010000000000000002
+  },
   "attunement": 1,
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 100,
-  "energy": 100,
+  "energy": 97,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -135,24 +137,46 @@
         "summary": "You asked Ysolt who in the Assize signed her posting; she gave the season and the receipt-by-runner but not the signer's name, and admitted the dressed stone puts her in an awkward position either way.",
         "narration": "Ysolt's brass rule goes back into her apron pocket before she answers, and the tide-sound of the water in the slot carries across the gap between you while she thinks. \"The Assize posted me in the autumn, after the survey,\" she says. \"Warden's seal, cut by the Weighmaster's clerk at the gate yard. I can give you the month. I can't give you the name of whoever pressed the seal on my paper, because I never saw their face. The paper came down the road by a runner, and I signed the receipt.\"\n\nShe turns her eyes to the far pier and keeps them there. \"I'm telling you that plainly because you asked it plainly. But it's only my account. The Assize logs a warden's posting in its own ledger, and I can't open that book for you.\" Behind her, the heron lifts one foot and sets it down again in the shallows below the dressed stone. Bristle has gone still against your leg, nose toward the pier, and the hair along his neck sits flat. He is watching the water at the slot, not Ysolt.\n\nShe says nothing for a moment, then adds, quieter, \"If the stone was dressed after the autumn survey, it was dressed after I took the post. So either I missed a mason's crew on my own pier, or the Assize cut it without telling its own warden. I don't like either one.\" The river has risen another finger against the quay while she spoke.",
         "at": "2026-12-13T09:50:54.242Z"
+      },
+      {
+        "player": "Propose you both walk the road toward the gate yard tonight and ask the clerk directly",
+        "summary": "You and Ysolt set out for the Weighmaster's gate yard at night; your sense of the way failed you among forking causeways, and the road ended at a milestone whose Weighgate mark had been freshly chiselled off.",
+        "narration": "You put it to Ysolt plainly: shoulder the road tonight, reach the gate yard, ask the clerk who pressed the seal. She nods once and falls in beside you with Bristle ranging ahead. Past the last tolerance post the road bends away from the river, and you reach for the bearing you always carry. It does not come. The dressed-stone causeway forks, then forks again around quarry spoil and dark sluice-cuts, and every heading feels as sure as the last. You walk it anyway, and the dusk comes down while you do.\n\nBristle is the first to stop. He plants at a milestone whose carved face has been chiselled smooth, one notched ear flat, and will not go on. Ysolt holds her lantern to the stone. \"That's the old Weighgate mark,\" she says slowly. \"It's been dressed off. Fresh.\" Beyond it the road is only road, with no yard-light showing and no sound of a gate, and Ysolt is quiet in the way of someone who has just seen another piece of work she was never told about.\n\nYou have lost an hour and the evening's last light, and you are no nearer the clerk. The river is still rising behind you, and the slot at the far pier is still drawing water.",
+        "degree": "failure",
+        "at": "2026-12-13T09:51:56.100Z"
       }
     ],
     "lastTurn": {
-      "narration": "Ysolt's brass rule goes back into her apron pocket before she answers, and the tide-sound of the water in the slot carries across the gap between you while she thinks. \"The Assize posted me in the autumn, after the survey,\" she says. \"Warden's seal, cut by the Weighmaster's clerk at the gate yard. I can give you the month. I can't give you the name of whoever pressed the seal on my paper, because I never saw their face. The paper came down the road by a runner, and I signed the receipt.\"\n\nShe turns her eyes to the far pier and keeps them there. \"I'm telling you that plainly because you asked it plainly. But it's only my account. The Assize logs a warden's posting in its own ledger, and I can't open that book for you.\" Behind her, the heron lifts one foot and sets it down again in the shallows below the dressed stone. Bristle has gone still against your leg, nose toward the pier, and the hair along his neck sits flat. He is watching the water at the slot, not Ysolt.\n\nShe says nothing for a moment, then adds, quieter, \"If the stone was dressed after the autumn survey, it was dressed after I took the post. So either I missed a mason's crew on my own pier, or the Assize cut it without telling its own warden. I don't like either one.\" The river has risen another finger against the quay while she spoke.",
-      "sceneSummary": "You asked Ysolt who in the Assize signed her posting; she gave the season and the receipt-by-runner but not the signer's name, and admitted the dressed stone puts her in an awkward position either way.",
+      "narration": "You put it to Ysolt plainly: shoulder the road tonight, reach the gate yard, ask the clerk who pressed the seal. She nods once and falls in beside you with Bristle ranging ahead. Past the last tolerance post the road bends away from the river, and you reach for the bearing you always carry. It does not come. The dressed-stone causeway forks, then forks again around quarry spoil and dark sluice-cuts, and every heading feels as sure as the last. You walk it anyway, and the dusk comes down while you do.\n\nBristle is the first to stop. He plants at a milestone whose carved face has been chiselled smooth, one notched ear flat, and will not go on. Ysolt holds her lantern to the stone. \"That's the old Weighgate mark,\" she says slowly. \"It's been dressed off. Fresh.\" Beyond it the road is only road, with no yard-light showing and no sound of a gate, and Ysolt is quiet in the way of someone who has just seen another piece of work she was never told about.\n\nYou have lost an hour and the evening's last light, and you are no nearer the clerk. The river is still rising behind you, and the slot at the far pier is still drawing water.",
+      "sceneSummary": "You and Ysolt set out for the Weighmaster's gate yard at night; your sense of the way failed you among forking causeways, and the road ended at a milestone whose Weighgate mark had been freshly chiselled off.",
       "choices": [
         {
-          "label": "Ask where the Assize keeps its warden-ledger, and whether anyone at the gate yard would let you see it",
+          "label": "Cast about the milestone and the verge for any sign of which way the yard lies",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Ysolt which way the yard-road ran when she walked it with the runner's paper",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "study"
+            "persuade"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -162,39 +186,34 @@
           "emergenceId": null
         },
         {
-          "label": "Take the plumb-line back to the far pier and read the water pulling into the slot, with Bristle at the edge",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": -0.3
-          },
-          "difficulty": "normal",
+          "label": "Turn back to the quay and watch the slot until morning light shows the road",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
             "careful"
           ],
-          "abilityId": "rivercraft",
-          "spend": "standard",
+          "abilityId": null,
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Propose you both walk the road toward the gate yard tonight and ask the clerk directly",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "chaos_order": 0.2
-          },
+          "label": "Try the nearest fork and walk it hard until something answers",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "travel"
+            "travel",
+            "risky"
           ],
-          "abilityId": "way_sense",
+          "abilityId": "spanwork",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -213,29 +232,28 @@
         {
           "op": "progress",
           "questId": "the-oar-kept-end-for-end",
-          "note": "Ysolt says her posting came by runner after the autumn survey, sealed at the Weighmaster's gate yard; she cannot name the signer, and the dressed stone postdates her posting."
+          "note": "You and Ysolt set out toward the Weighmaster's gate yard and lost the road in the dark; the old Weighgate milestone has been freshly dressed smooth."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "Weighgate quay at Bedrock, outdoors on the dressed-stone landing at early-rains evening; low amber light, spray on the CROSSING: BY WEIGHT, BY LEAVE plank, the river risen another finger and touching the lowest tolerance cut.",
+        "setting": "On the dressed-stone causeway road away from Weighgate quay, outdoors at night in the early rains, with lantern light and rising damp; a chiselled-smooth milestone stands where the road forks past quarry spoil.",
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "standing by the quay post, rule pocketed, eyes on the far pier, unsettled by what her own account implies"
+            "state": "holding her lantern to the dressed-off milestone, unsettled and silent"
           }
         ],
         "objects": [
-          "the mooring ring and carved tolerances",
-          "the CROSSING: BY WEIGHT, BY LEAVE plank on the post",
-          "the far pier with the freshly dressed stone and the filled flood-cut",
-          "your bedroll against the quay wall",
-          "the grey heron in the shallows below the far pier"
+          "the milestone with its Weighgate mark chiselled off",
+          "Ysolt's lantern",
+          "forking causeway and quarry spoil",
+          "Bristle planted at the stone"
         ],
         "threads": [
-          "Who in the Assize signed Ysolt's posting, and why the dressed stone was cut without her knowing",
-          "The slot behind the filled flood-cut is drawing water back in as the river rises",
-          "Where the Assize keeps its warden-ledger and who may read it"
+          "Who dressed the milestone smooth, and why",
+          "Which fork leads to the Weighmaster's gate yard",
+          "Who in the Assize signed Ysolt's posting",
+          "The slot at the far pier still drawing water as the river rises"
         ]
       },
       "npcUpdates": [
@@ -243,66 +261,40 @@
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Answered plainly that her posting came by runner after the autumn survey, sealed at the gate yard, signer unseen; admitted the dressed stone leaves her either careless or kept in the dark.",
+          "note": "Walked the night road with you toward the gate yard and stopped with you at the dressed-off milestone.",
           "learned": [
-            "Her posting came by runner after the autumn survey, sealed from the Weighmaster's gate yard.",
-            "She never saw who pressed the seal and signed only the receipt.",
-            "She cannot open the Assize's warden-ledger for a stranger."
-          ],
-          "relationshipDelta": 0
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "claim",
-          "text": "Ysolt was posted warden at Weighgate in the autumn, after the survey, by a sealed paper that came down the road by runner from the Weighmaster's gate yard; she signed the receipt and never saw who sealed it.",
-          "saidBy": "ysolt-brandreth",
-          "truth": "true",
-          "speakerBelieves": "true"
-        }
-      ],
-      "placeUpdates": [],
-      "codexUpdates": [
-        {
-          "topic": "bedrock",
-          "label": "Bedrock",
-          "kind": "place",
-          "entityId": "bedrock",
-          "fact": "Ysolt says wardens at Weighgate are posted by sealed paper sent from the Weighmaster's gate yard and logged in an Assize warden-ledger she cannot open for a stranger.",
-          "links": [
-            "ysolt-brandreth",
-            "the-oar-kept-end-for-end"
+            "She did not know the Weighgate milestone had been dressed off."
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short exchange on the quay"
+        "hoursPassed": 1.5,
+        "why": "a night walk that lost its way among forking causeways"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Weighgate quay at Bedrock, outdoors on the dressed-stone landing at early-rains evening; low amber light, spray on the CROSSING: BY WEIGHT, BY LEAVE plank, the river risen another finger and touching the lowest tolerance cut.",
+      "setting": "On the dressed-stone causeway road away from Weighgate quay, outdoors at night in the early rains, with lantern light and rising damp; a chiselled-smooth milestone stands where the road forks past quarry spoil.",
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "standing by the quay post, rule pocketed, eyes on the far pier, unsettled by what her own account implies"
+          "state": "holding her lantern to the dressed-off milestone, unsettled and silent"
         }
       ],
       "objects": [
-        "the mooring ring and carved tolerances",
-        "the CROSSING: BY WEIGHT, BY LEAVE plank on the post",
-        "the far pier with the freshly dressed stone and the filled flood-cut",
-        "your bedroll against the quay wall",
-        "the grey heron in the shallows below the far pier"
+        "the milestone with its Weighgate mark chiselled off",
+        "Ysolt's lantern",
+        "forking causeway and quarry spoil",
+        "Bristle planted at the stone"
       ],
       "threads": [
-        "Who in the Assize signed Ysolt's posting, and why the dressed stone was cut without her knowing",
-        "The slot behind the filled flood-cut is drawing water back in as the river rises",
-        "Where the Assize keeps its warden-ledger and who may read it"
+        "Who dressed the milestone smooth, and why",
+        "Which fork leads to the Weighmaster's gate yard",
+        "Who in the Assize signed Ysolt's posting",
+        "The slot at the far pier still drawing water as the river rises"
       ]
     },
-    "beats": 10,
+    "beats": 11,
     "subPlace": {
       "slug": "weighgate-quay",
       "name": "Weighgate quay",
@@ -312,8 +304,9 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 21,
-    "realAnchor": null
+    "hour": 22,
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -470,14 +463,14 @@
         "s1"
       ],
       "progress": [
-        "↳ You crossed the river at Bedrock and landed at the far pier where the heron stands over its spot.",
         "Ysolt would not say what the masons marked on the spring crossing; she points to the Assize ledgers, which she cannot open for you.",
         "Working the flood-marks beside Ysolt, you found a freshly dressed stone above an old cut that was not there at the autumn survey; she now treats you as someone to talk to.",
         "Closer inspection of the dressed stone shows the face carefully cut but the foot rushed, with fresh dust still in the angle of the old cut.",
         "Pressing the wet spot at the dressed stone's foot, you found the old flood-cut packed with lime putty and faced over, with a deeper slot behind it. Ysolt says the Assize never fills a cut.",
         "The water at the slot's mouth would not read under the plumb-line; Ysolt says the filled cut was never meant to be read by anyone.",
         "Rested through the day at Weighgate quay; the water at the filled slot is pulling back in as the river rises.",
-        "Ysolt says her posting came by runner after the autumn survey, sealed at the Weighmaster's gate yard; she cannot name the signer, and the dressed stone postdates her posting."
+        "Ysolt says her posting came by runner after the autumn survey, sealed at the Weighmaster's gate yard; she cannot name the signer, and the dressed stone postdates her posting.",
+        "You and Ysolt set out toward the Weighmaster's gate yard and lost the road in the dark; the old Weighgate milestone has been freshly dressed smooth."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T06:54:20.796Z",
@@ -505,17 +498,18 @@
         "[d1] She watched you crumble the putty and said the Assize never fills a cut; she has set her rule down and is no longer measuring.",
         "[d1] Watched you fail to read the water at the slot and said the filled cut was never cut to be read.",
         "[d1] Waited out your rest at the quay and returned to the far pier alone to look at the slot again; she tells you the water is pulling back in.",
-        "[d1] Answered plainly that her posting came by runner after the autumn survey, sealed at the gate yard, signer unseen; admitted the dressed stone leaves her either careless or kept in the dark."
+        "[d1] Answered plainly that her posting came by runner after the autumn survey, sealed at the gate yard, signer unseen; admitted the dressed stone leaves her either careless or kept in the dark.",
+        "[d1] Walked the night road with you toward the gate yard and stopped with you at the dressed-off milestone."
       ],
       "knownFacts": [
-        "The Assize logs the river by stone and weight, not by who crossed it.",
         "She did not find the freshly dressed stone at the autumn survey and says so openly.",
         "The Assize cuts a new mark beside an old one and leaves the old one open for the next warden.",
         "She says the Assize cuts its marks to be read by anyone, and this filled cut was not cut to be read.",
         "She looked at the slot while you slept and saw the water pulling back into it as the river rose",
         "Her posting came by runner after the autumn survey, sealed from the Weighmaster's gate yard.",
         "She never saw who pressed the seal and signed only the receipt.",
-        "She cannot open the Assize's warden-ledger for a stranger."
+        "She cannot open the Assize's warden-ledger for a stranger.",
+        "She did not know the Weighgate milestone had been dressed off."
       ],
       "skillsObserved": [
         "flood-mark surveying with plumb-line and brass rule"
@@ -533,7 +527,7 @@
         "locationId": "bedrock",
         "day": 1
       },
-      "met": 9,
+      "met": 10,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     }
   },
@@ -1691,7 +1685,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 10
+    "turnsSinceOffer": 11
   },
   "domains": {
     "primary": "horizon",
@@ -2929,19 +2923,19 @@
     }
   },
   "tendencies": {
-    "craft": 11.433125251271665,
-    "risky": 11.497569140968777,
-    "cautious": 4.477832160150146,
-    "cerebral": 5.549144269525146,
-    "social": 1.881095693359375,
-    "generous": 0.9036878906249999,
-    "strategic": 0.975
+    "craft": 11.147297119989874,
+    "risky": 11.210129912444557,
+    "cautious": 4.365886356146392,
+    "cerebral": 5.410415662787018,
+    "social": 2.8340683010253906,
+    "generous": 0.8810956933593749,
+    "strategic": 0.9506249999999999
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 8,
+  "actionCount": 9,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3156,8 +3150,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797155454242,
-  "rev": 29,
+  "updatedAt": 1797155516100,
+  "rev": 30,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3260,480 +3254,480 @@
     }
   ],
   "regionsKnown": {
-    "the_given_land": 10
+    "the_given_land": 11
   },
   "_promptRows": {
     "character": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "location": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "region": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "mapHere": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "groundDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "seats": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "lore": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "traditionMotiveDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sheetsDetail": {
-      "reached": 10,
-      "produced": 8
-    },
-    "rules": {
-      "reached": 10,
-      "produced": 10
-    },
-    "recentTurns": {
-      "reached": 10,
-      "produced": 8
-    },
-    "timeLabel": {
-      "reached": 10,
-      "produced": 10
-    },
-    "npcRegistryDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 9
     },
+    "rules": {
+      "reached": 11,
+      "produced": 11
+    },
+    "recentTurns": {
+      "reached": 11,
+      "produced": 9
+    },
+    "timeLabel": {
+      "reached": 11,
+      "produced": 11
+    },
+    "npcRegistryDetail": {
+      "reached": 11,
+      "produced": 10
+    },
     "mintedUnmetDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "standingDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "recalledDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 2
     },
     "bearingsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "caravansDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "presenceDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sceneState": {
-      "reached": 10,
-      "produced": 8
+      "reached": 11,
+      "produced": 9
     },
     "holdingsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "archDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "debtsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "questsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "structuredQuestsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "traditionArcDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "companionsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "placeMemoryDetail": {
-      "reached": 10,
-      "produced": 9
+      "reached": 11,
+      "produced": 10
     },
     "agesMissingDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "worldArcsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "legendsPursuableDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "reachableDeadDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "resolution": {
-      "reached": 10,
-      "produced": 8
+      "reached": 11,
+      "produced": 9
     },
     "playerInput": {
-      "reached": 10,
+      "reached": 11,
       "produced": 2
     },
     "exactWords": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 3
     },
     "teacherOfferDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 10,
-      "produced": 3
+      "reached": 11,
+      "produced": 4
     },
     "pairDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "heldDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 10,
-      "produced": 5
-    },
-    "claimsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 6
     },
+    "claimsDetail": {
+      "reached": 11,
+      "produced": 7
+    },
     "evolvedItemsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "perilNote": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 10,
-      "produced": 9
+      "reached": 11,
+      "produced": 10
     },
     "heldMeetDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "teacherDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "availableEncounters": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "partyDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "registerDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "legendDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "schoolsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sharedCanonDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "wishesDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "benchDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "housesHereDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "jobsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 10,
-      "produced": 2
+      "reached": 11,
+      "produced": 3
     }
   },
   "localLayouts": {
@@ -3809,13 +3803,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T09:50:54.232Z",
+      "lastAt": "2026-12-13T09:51:56.003Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 10
+      "beats": 11
     }
   ],
-  "_sincePair": 15,
+  "_sincePair": 16,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -3891,7 +3885,7 @@
     "uses": {
       "rivercraft": 3,
       "folded_pace": 1,
-      "way_sense": 2,
+      "way_sense": 3,
       "road_ahead": 1,
       "spanwork": 1,
       "land_knowledge": 1,
@@ -3908,29 +3902,29 @@
   "forkChoices": {},
   "backfillVersion": 1,
   "skillUses": {
-    "travel": 1,
+    "travel": 2,
     "careful": 5,
     "study": 6,
-    "persuade": 2,
+    "persuade": 3,
     "risky": 1,
     "help": 1,
     "plan": 1
   },
   "_opEmitted": {
-    "choices": 7,
-    "sceneSummary": 7,
-    "scene": 7,
+    "choices": 8,
+    "sceneSummary": 8,
+    "scene": 8,
     "stageOps": 1,
-    "npcUpdates": 6,
-    "timeOps": 4,
-    "characterDeltas": 6,
-    "sceneEnded": 6,
-    "questUpdates": 5,
+    "npcUpdates": 7,
+    "timeOps": 5,
+    "characterDeltas": 7,
+    "sceneEnded": 7,
+    "questUpdates": 6,
     "factUpdates": 4,
     "placeUpdates": 3,
     "codexUpdates": 4
   },
-  "_opTurns": 7,
+  "_opTurns": 8,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

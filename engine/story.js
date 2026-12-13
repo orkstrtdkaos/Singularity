@@ -2,10 +2,11 @@
 // ⛔ ERIK: "i hate that i can't see the previous turns at all." The page showed one telling, and everything before it was gone from the screen, though the save
 // still held it. A row of the story is one telling: what I did, how it went, and the words themselves; or what another player did while I was looking at mine.
 // The newest dozen keep their words. Older ones keep the line that sums them up, and a scene that ends leaves the GM's memory (the chronicle has it) without
-// leaving the page: its rows stand above the next scene's until a dozen newer tellings have pushed them out. Nothing here draws; everything here is pure.
+// leaving the page: its rows stay in the story until a dozen newer tellings have pushed them out. Nothing here draws; everything here is pure.
+// CCODE-790: the story is read DOWN from the game, newest first. It stood above the telling, and opening it pushed the game off the screen.
 import { smartClamp } from "./namematch.js";
 
-export const STORY = { keep: 12, open: 3, words: 4000, only: 1200 };
+export const STORY = { keep: 12, open: 0, tidy: 6, words: 4000, only: 1200 };
 const arr = (x) => (Array.isArray(x) ? x : []);
 export const wordsOf = (r) => r?.narration || r?.told || "";
 const start = (t) => String(t || "").replace(/\s+/g, " ").trim().slice(0, 160).trim();   // prose-cap-ok: compared, never shown
@@ -13,16 +14,16 @@ const start = (t) => String(t || "").replace(/\s+/g, " ").trim().slice(0, 160).t
 export const isTelling = (r, text) => !!start(text) && start(wordsOf(r)) === start(text);
 
 /** A telling of my own, as it is kept. `player` is what the player did or typed. */
-export function ownRow(turn, { did = null, degree = null, at = null } = {}) {
-  return { player: did || null, summary: turn.sceneSummary, narration: smartClamp(String(turn.narration || ""), STORY.words), ...(degree && degree !== "auto" ? { degree } : {}), ...(at ? { at } : {}) };
+export function ownRow(turn, { did = null, degree = null, at = null, day = null } = {}) {
+  return { player: did || null, summary: turn.sceneSummary, narration: smartClamp(String(turn.narration || ""), STORY.words), ...(degree && degree !== "auto" ? { degree } : {}), ...(at ? { at } : {}), ...(day ? { day } : {}) };
 }
 /** Another player's turn, as their story told it. The GM reads the summary; the words are theirs, told to their own "you", and are for the page. */
-export function partnerRow(beat) {
+export function partnerRow(beat, { day = null } = {}) {
   return { by: beat.by, name: beat.name, player: null, label: beat.label || null, summary: `${beat.name}: ${beat.summary}`, ...(beat.told ? { told: smartClamp(String(beat.told), STORY.words) } : {}),
-    ...(beat.degree && beat.degree !== "auto" ? { degree: beat.degree } : {}), at: beat.at || null, new: true };
+    ...(beat.degree && beat.degree !== "auto" ? { degree: beat.degree } : {}), at: beat.at || null, ...(day ? { day } : {}), new: true };
 }
 /** What the party did that was nobody's turn: a night, a road, a new place. At the table it is read with the round, and nothing has to point at it. */
-export const wentRow = (text, at = null, { quiet = false } = {}) => ({ summary: text, went: true, at, ...(quiet ? {} : { new: true }) });
+export const wentRow = (text, at = null, { quiet = false, day = null } = {}) => ({ summary: text, went: true, at, ...(day ? { day } : {}), ...(quiet ? {} : { new: true }) });
 
 /** Only the newest keep their words, so a save grows by a known amount. */
 export function keepWords(rows, keep = STORY.keep) {
@@ -46,17 +47,31 @@ export function closeStory(before, turns, { place = null, keep = STORY.keep } = 
   return keepBefore([...arr(before), ...rows.map((r, i) => (i === rows.length - 1 ? { ...r, over: place || true } : r))], [], keep);
 }
 
-/** What stands above the telling on the page, and what has happened since it. `now` is that telling's text; with none (the next is being told) everything is
- *  above, and a telling that is in no row (somebody has stepped out in front of you) has everything above it too. */
+/** What came before the telling on the page, and what has happened since it. `now` is that telling's text; with none (the next is being told) everything
+ *  came before, and so it did for a telling that is in no row (somebody has stepped out in front of you). */
 export function storyRows({ before = [], turns = [], now = null } = {}) {
   const all = [...arr(before), ...arr(turns)];
   if (now) for (let i = all.length - 1; i >= 0; i--) if (!all[i].by && isTelling(all[i], now)) return { above: all.slice(0, i), since: all.slice(i + 1), over: all[i].over || null };
   return { above: all, since: [], over: null };
 }
+/** The first sentence of a telling, for the one line it is while it is folded. Pure. */
+export function firstLine(r, max = 180) {
+  const t = String(wordsOf(r) || (r?.by ? String(r.summary || "").replace(`${r.name}: `, "") : "")).replace(/[*_#`]+/g, "").replace(/\s+/g, " ").trim(), m = /^.{12,}?[.!?…]["”’')\]]*(?=\s|$)/u.exec(t);
+  return smartClamp(m ? m[0] : t, max);
+}
+/** ⛔ ERIK, 2026-12-13: "The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy."
+ *  The story as it stands under the game: newest first, the oldest last, a day at a time, and the older days of a long story folded to one line each (not what was told before a
+ *  telling kept its day: nobody can say how old that is). What has lost its words comes last of all. `back: false` leaves only what has happened since the telling on the page. Pure. */
+export function storyColumn(args, { tidy = STORY.tidy, back = true } = {}) {
+  const { above, since } = storyRows(args), all = back ? [...above, ...since] : since, told = all.findIndex(wordsOf), from = told >= 0 ? told : all.length - since.length;
+  const days = [], rows = all.slice(from).reverse();
+  for (const r of rows) { const day = r.day ?? null, last = days[days.length - 1]; if (last?.day === day) last.rows.push(r); else days.push({ day, rows: [r] }); }
+  return { days: days.map((d, i) => ({ ...d, beats: d.rows.filter(r => !r.went).length, folded: i > 0 && !!d.day && rows.length > tidy })), older: all.slice(0, from).reverse(), count: all.length };
+}
 /** CCODE-781 (Aevi's F131): the choices on the page were written before the others' last tellings, so they say so. Null when nothing has been told since. Pure. */
 export function offeredBefore(rows) {
   const who = [...new Set((rows || []).filter(r => r?.by).map(r => String(r.name || "").split(" ")[0]).filter(Boolean))];
-  return who.length ? `These were offered before what ${who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}` : who[0]} did since. Read that first, or write your own.` : null;
+  return who.length ? `These were offered before what ${who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}` : who[0]} did since. Read that first, just below, or write your own.` : null;
 }
 /** Who did what the player has not read yet, said in a few words. */
 export function unreadLine(rows) {

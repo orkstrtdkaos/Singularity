@@ -611,8 +611,9 @@ working papers; **this is the answer.**
 | 12-13 | ✅ **EVERYBODY THE ROUND WAITS FOR HAS A CLOCK, AND THE LEAD IS NEVER WITH SOMEBODY WHO IS AWAY (CCODE-786, Aevi's 4c, U45, P45)** | Only the LAST one missing was played after ten minutes. Two who were missing were left to the leader, and a leader who was missing held everybody | Each is timed from when the round began to wait for them, or the last sign of them; when all who are missing are past `awayMinutes` the GM plays them and the round is told. Touching the page, talking, or "I'm still here" is a sign. The lead goes to whoever chose first this round, else who has been in the party longest, the telling says so, and it does not go back by itself. Nobody can hand it to somebody who is away | §471 |
 | 12-13 | ✅ **A NAME THE GM WAS NOT SHOWN IS WRITTEN DOWN (CCODE-788, Aevi's "look before you name")** | A second Corvin, with another surname, had walked into a scene that had one | Each telling is read for names against what the prompt said of this story: on record and not shown, a fuller name for somebody, another with somebody's given name, or on no record. The last thirty and how many tellings were read are in the dev report (`names`). ⛔ A log: nothing is asked again and nothing is changed. Six names in the 289 tellings the saves hold, five of them places or people on no record and one a word (Braille) | §472 |
 | 12-13 | ✅ **A JOURNEY NOBODY ASKED FOR, AND A QUESTION NOBODY COULD SEE (CCODE-789, Aevi's F160)** | Vell's choice was to ask Hessa "what she saw go into the hall". That was read as Vell going to a hall, and "the hall" as part of The Hall of Mirrors: 607 days away, and never heard of. The question it raised stood above the place header, off the screen from the choices it held, so every choice looked dead | What follows an asking, a telling or a watching is not the player's own move (`ownMoves`). A guess has to name the place: its whole name, or part of it for a place they know (`guessHolds`, `engine/intent.js`). Over 296 acts in the saves only that one reads differently. The question stands directly above the choices, which are greyed while it does, says what was chosen, and comes into view whenever it holds something back (`showAsked`, `app.js`) | §473 |
+| 12-13 | ✅ **THE STORY IS UNDER THE GAME (CCODE-790, addendum 1 of `po/SPEC_aevi_story_scrollback.md`)** | Erik: *"The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy."* ⛔ Since CCODE-778 every telling stood above the one on the page, so opening one pushed the scene and its choices off the screen | One column: the scene, the telling and the choices at the top, and the story under them, newest first, each telling a line until it is opened, days as quiet dividers, older days folded. `engine/story.js` `storyColumn` says what stands where; §9e has the table | §474 |
 
-**Last verified: 2026-12-13 · v2.32.8 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.32.9 · 432 crafts.**
 
 ---
 
@@ -2403,19 +2404,21 @@ the air. It is in the card's days, in its food and in the clock, and the card na
 | What | Where it stands |
 |---|---|
 | the telling you are on | where it always was, and where the page opens |
-| everything told before it | above it, oldest at the top: what you did, how it went, then the words. The last three are open, older ones are a line until you open them |
+| everything told before it | under the choices, in the same column, **newest first and the oldest at the bottom** (Erik 2026-12-13, CCODE-790: *"The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy"*). Each is one line, what you did and how the telling begins, until you open it. Nothing you open can move the choices |
+| another day | a quiet line with its number. Once the story is longer than six tellings, the days before the newest fold to "Day 4 — 9 beats" |
 | what only you were told | under that telling, marked |
-| what another player did since (taking turns) | under your telling, before your choices, marked until you have read it |
-| a scene that has ended | still there, with a line where it ended |
-| a fight | the whole story folds to one line above it |
+| what another player did since (taking turns) | at the top of the story, with their name, marked until you have read it |
+| a scene that has ended | still there, with its place over the last of its tellings |
+| the one you just read, while the next is being told | open, at the top of the story |
 
 **How much is kept.** Twelve tellings with their words, counting this scene and the ones before it. Older ones in the scene keep their one line. `activeScene.turns` holds this scene's, as it always did;
 `character.storyBefore` holds what is left of earlier ones and is **never read by the GM**, whose memory of an ended scene is the chronicle's. A save grows by at most about 50 KB.
 
-**The page does not move under you.** A look at the party redraws the story and nothing else. If you are up in the story when something new is told, a mark at the foot of the screen says so and takes you there. Going to another
+**The page does not move under you.** A look at the party redraws the story and nothing else. Once the game is out of sight, "Back to now" stays at the top of the story.
+If you are down in the story when something new is told, you stay on your line, what you were reading stays open, and a mark at the foot of the screen says it has come. Going to another
 screen and back returns you to the line you were on.
 
-`rules/play.json`: `scrollback: false` takes the part above away; `keep` and `open` are the twelve and the three.
+`rules/play.json`: `scrollback: false` leaves only what the others have done since; `keep` is the twelve, `open` how many stand open (none), `tidy` the six.
 
 ---
 
@@ -2607,7 +2610,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 31,139 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 31,153 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

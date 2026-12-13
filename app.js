@@ -170,7 +170,7 @@ import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from 
 import { ownPart, sheetPart, turnOfRound, leadLine } from "./engine/round.js";   // CCODE-776
 import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
-import { STORY, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, unreadLine, isTelling, wordsOf, offeredBefore } from "./engine/story.js";   // CCODE-778: the story scrolls back
+import { STORY, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore } from "./engine/story.js";   // CCODE-778: the story scrolls back
 import { noteHeard, unheardOf, unheardBeat, partyBondOf, playerCalled, foldPlayer, foldPlayers, withoutPlayers, seatKnownAs } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
@@ -220,7 +220,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.32.8";
+const APP_VERSION = "2.32.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6590,7 +6590,7 @@ function keepUpWithParty() {
     else if (ahead.hours >= 4) said.push(`${hoursWords(ahead.hours)} have passed. It is ${now}.`);
   }
   if (ahead.place && standWithLeader(ahead.place)) said.push(`You are with ${leader} at ${placeWords(ahead.place)}.`);
-  if (said.length) sceneTurns.push(wentRow(said.join(" "), new Date().toISOString(), { quiet: tableOn() }));
+  if (said.length) sceneTurns.push(wentRow(said.join(" "), new Date().toISOString(), { quiet: tableOn(), day: storyDay() }));
   if (ahead.hours || said.length) saveCharacter(character);
   return said;
 }
@@ -6655,7 +6655,7 @@ const lastBeatAt = (sc) => (sc?.beats || []).reduce((m, b) => (String(b?.at || "
 function markPartySeen(sc) { if (sc?.sceneId) character.partySeen = { sceneId: sc.sceneId, at: lastBeatAt(sc), ...(_chatSeen ? { chat: _chatSeen } : {}) }; }
 /** CCODE-778: what the other players did goes into my own story, in its place, and is marked unread. ⛔ The page is not drawn again from a look: what is being typed stays. */
 function takeBeats(sc, beats) {
-  for (const b of beats) sceneTurns.push(b.unheard ? { summary: b.summary } : partnerRow(b));
+  for (const b of beats) sceneTurns.push(b.unheard ? { summary: b.summary, day: storyDay() } : partnerRow(b, { day: storyDay() }));
   sceneTurns = keepWords(sceneTurns, storyDials().keep);
   markPartySeen(sc);   // it is in my story now, so the save holds it; `new` on the row says it is unread
   if (character.activeScene) character.activeScene.turns = sceneTurns;
@@ -6965,7 +6965,7 @@ function maybeAdvancePartyRound() {
       // ⚑ §4c — ONE NARRATION FOR THE WHOLE ROUND, in the ruled order, and it is CHEAPER: three players, one call.
       const pool2 = sharedPool(next);
       const lines = order.map(l => `${partyNameOf(l.by)}: ${l.label || l.name}`).join("; ");
-      sceneTurns.push({ summary: `Round ${n} — ${lines}` });
+      sceneTurns.push({ summary: `Round ${n} — ${lines}`, day: storyDay() });
       renderPlay(character.activeScene?.lastTurn || null, {
         aside: `Round ${n}, all at once — ${lines}.${pool2 ? ` ${next.encounter.name}: ${pool2.remaining} of ${pool2.max} left${pool2.down ? " — it is down" : ""}.` : ""}`,
       });
@@ -6974,9 +6974,9 @@ function maybeAdvancePartyRound() {
     });
 }
 
-/* ═══ THE STORY SO FAR ═══ CCODE-778 (Aevi's SPEC_aevi_story_scrollback). Every telling I have had stands above the one on the page, and what the other players
- * did since stands under it, in the order it happened. `rules/play.json` `scrollback: false` takes the part above away. */
-const storyDials = () => ({ keep: CONTENT.rules?.play?.keep ?? STORY.keep, open: CONTENT.rules?.play?.open ?? STORY.open, back: CONTENT.rules?.play?.scrollback !== false });
+/* ═══ THE STORY SO FAR ═══ CCODE-778, CCODE-790 (Aevi's SPEC_aevi_story_scrollback and its addendum). One column to read: the telling on the page and its choices at the
+ * top, and under them every telling before it, mine and the other players', newest first. Nothing in it can move the game. `rules/play.json` `scrollback: false` takes it away. */
+const storyDials = () => ({ keep: CONTENT.rules?.play?.keep ?? STORY.keep, open: CONTENT.rules?.play?.open ?? STORY.open, tidy: CONTENT.rules?.play?.tidy ?? STORY.tidy, back: CONTENT.rules?.play?.scrollback !== false });
 /** A scene is over: the GM's memory of it is the chronicle's, and its tellings stay on the page. Returns the empty list the next scene starts from. */
 function endOfScene() {
   const at = character.activeScene?.locationId || character.currentLocationId;
@@ -6984,47 +6984,65 @@ function endOfScene() {
   return [];
 }
 const myStory = (now) => storyRows({ before: character.storyBefore, turns: sceneTurns, now });
+const storyDay = () => readClock(character.clock).day;
 let _storyTurn = null;                    // the telling on the page
 const _storyFolds = new Map();            // rows the reader opened or folded, so drawing the page again keeps them as they were
 const rowKey = (r) => `${r.at || ""}|${String(r.summary || "").slice(0, 60)}`;   // prose-cap-ok: a key
-function storyRowHtml(r, open = true) {
-  const words = wordsOf(r), end = r.over ? `<div class="st-end">${r.over === true ? "The scene ended." : `The scene at ${esc(r.over)} ended.`}</div>` : "";
-  if (r.went || (!r.by && !r.player && !words)) return `<p class="st-went${r.new ? " st-new" : ""}">${esc(r.summary || "")}</p>${end}`;
+/** One telling: a line while it is folded (what was done, and how the telling begins), and the whole of it when it is opened. */
+function storyRowHtml(r, open = false) {
+  const words = wordsOf(r), end = r.over ? `<div class="st-end">${r.over === true ? "The scene before this one" : `Before this, at ${esc(r.over)}`}</div>` : "";   // newest first, so a scene is named over the last of its tellings
+  if (r.went || (!r.by && !r.player && !words)) return `${end}<p class="st-went${r.new ? " st-new" : ""}" data-story-row="${esc(rowKey(r))}">${esc(r.summary || "")}</p>`;
   const how = r.degree ? ` <span class="hint">(${esc(String(r.degree).replace("_", " "))})</span>` : "", was = _storyFolds.get(rowKey(r));
-  const head = r.by ? `<strong>${esc(r.name)}</strong> — ${esc(r.label || "acted")}` : r.away ? "While you were away, the GM played you" : esc(r.player || smartClamp(r.summary || "", 110));
+  const head = r.by ? `<strong>${esc(r.name)}</strong> — ${esc(r.label || "acted")}` : r.away ? "While you were away, the GM played you" : esc(r.player || smartClamp(r.summary || "", 110)), first = r.by || r.player || r.away ? firstLine(r) : "";
   const only = r.only ? `<div class="st-only"><span class="sys-label">Only you saw this</span>${r.only.split(/\n\n+/).map(renderProseHtml).join("")}</div>` : "";
-  return `<details class="st-row${r.by ? " st-theirs" : ""}${r.new ? " st-new" : ""}" data-story-row="${esc(rowKey(r))}"${(was ?? (open || r.new)) ? " open" : ""}><summary>${head}${how}</summary><div class="st-told">${
-    r.by && r.told ? `<div class="st-as">As ${esc(shortName(r.name) || r.name)}'s story told it</div>` : ""}${(words || (r.by ? String(r.summary).replace(`${r.name}: `, "") : r.summary) || "").split(/\n\n+/).map(renderProseHtml).join("")}${only}</div></details>${end}`;
+  return `${end}<details class="st-row${r.by ? " st-theirs" : ""}${r.new ? " st-new" : ""}" data-story-row="${esc(rowKey(r))}"${(was ?? open) ? " open" : ""}><summary>${r.new ? `<span class="pp-tag pp-waiting">new</span> ` : ""}<span class="st-act">${head}</span>${how}${first ? ` <span class="st-first">${esc(first)}</span>` : ""}</summary><div class="st-told">${
+    r.by && r.told ? `<div class="st-as">As ${esc(shortName(r.name) || r.name)}'s story told it</div>` : ""}${(words || (r.by ? String(r.summary).replace(`${r.name}: `, "") : r.summary) || "").split(/\n\n+/).map(renderProseHtml).join("")}${only}</div></details>`;
 }
-/** Everything above the telling on the page: the last few unfolded, older ones folded, and the ones whose words are no longer kept behind one line. */
-function storyAboveHtml(rows) {
-  if (!storyDials().back || !rows.length) return "";
-  const told = rows.filter(r => wordsOf(r)), first = told.length ? rows.indexOf(told[0]) : rows.length, open = new Set(told.slice(-storyDials().open));
-  const older = rows.slice(0, first), fold = activeEnc();   // in a fight the page is the fight's, and the story is one tap away
-  const body = `${older.length ? `<details class="st-older"><summary>Earlier still, in a line each (${older.length})</summary>${older.map(r => `<p class="st-brief">${r.player ? `<span class="st-did">${esc(smartClamp(r.player, 140))}</span> ` : ""}${esc(r.summary || "")}</p>`).join("")}</details>` : ""}${rows.slice(first).map(r => storyRowHtml(r, open.has(r))).join("")}`;
-  return `<section class="story-above" id="story-above" aria-label="The story so far">${fold ? `<details class="st-older"><summary>The story so far (${rows.length})</summary>${body}</details>` : body}</section>
-    <div class="st-foot" id="story-now"><button type="button" class="opt" data-story="back">↑ The story so far</button><button type="button" class="opt" data-story="menu">Menu</button></div>`;
+/** Everything told before the telling on the page, under the game: the newest first, a day at a time, and the ones whose words are no longer kept behind one line at the
+ *  very end. While the next is being told, the one just read is open at the top of it. */
+function storyColumnHtml(now, { telling = false } = {}) {
+  const dials = storyDials(), col = storyColumn({ before: character.storyBefore, turns: sceneTurns, now }, dials), open = new Set(col.days.flatMap(d => d.rows).filter(r => wordsOf(r) && !r.by).slice(0, Math.max(dials.open, telling ? 1 : 0)));
+  if (!col.count) return "";
+  const many = col.days.length > 1, name = (d) => (d.day ? `Day ${d.day}` : "Earlier"), key = (d) => `day|${d.day}`;
+  const days = col.days.map(d => {
+    const rows = d.rows.map(r => storyRowHtml(r, open.has(r))).join("");
+    return d.folded ? `<details class="st-day" data-story-row="${esc(key(d))}"${_storyFolds.get(key(d)) ? " open" : ""}><summary>${name(d)} — ${d.beats === 1 ? "one beat" : `${d.beats} beats`}</summary>${rows}</details>` : `${many ? `<div class="st-dayhead">${name(d)}</div>` : ""}${rows}`;
+  }).join("");
+  const older = col.older.length ? `<details class="st-older" data-story-row="older"${_storyFolds.get("older") ? " open" : ""}><summary>Earlier still, in a line each (${col.older.length})</summary>${col.older.map(r => `<p class="st-brief">${r.player ? `<span class="st-did">${esc(smartClamp(r.player, 140))}</span> ` : ""}${esc(r.summary || "")}</p>`).join("")}</details>` : "";
+  return `<div class="st-head"><span class="sys-label">The story so far</span><button type="button" class="opt" data-story="now">↑ Back to now</button></div>${days}${older}`;
 }
-const storySinceHtml = (rows) => rows.map(r => storyRowHtml(r, true)).join("");
 const pageTo = (el) => { if (el) window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 8)); };
+const gameTop = () => document.querySelector(".layout");   // where the game stands: the scene, the telling, the choices
+/** The line the reader is on, when they have gone down into the story past the game; null while the game is in front of them. What they are reading stays open when the
+ *  page is drawn again, and `keepPlace` puts the page back there. Asked before the story is drawn. */
+function storyPlace() {
+  const col = document.getElementById("story-so-far"); if (!col || col.getBoundingClientRect().top >= 0) return null;
+  const row = [...col.querySelectorAll("[data-story-row]")].find(r => r.getBoundingClientRect().bottom > 48);
+  if (row?.open) _storyFolds.set(row.dataset.storyRow, true);
+  return { key: row?.dataset.storyRow || null, top: row ? row.getBoundingClientRect().top : 0 };
+}
+function keepPlace(was) {
+  const row = was?.key && [...document.querySelectorAll("#story-so-far [data-story-row]")].find(r => r.dataset.storyRow === was.key), moved = row ? row.getBoundingClientRect().top - was.top : 0;
+  if (Math.abs(moved) > 1) window.scrollBy(0, moved);
+}
+let _backEye = null;
 function tieStory() {
-  for (const s of app.querySelectorAll("[data-story-row] > summary")) s.onclick = () => _storyFolds.set(s.parentElement.dataset.storyRow, !s.parentElement.open);   // the reader's own folding, and not the page's
-  for (const b of app.querySelectorAll("[data-story]")) b.onclick = () => {
-    if (b.dataset.story === "menu") { window.scrollTo(0, 0); document.getElementById("nav-roster")?.focus({ preventScroll: true }); return; }
-    const fight = app.querySelector("#story-above > .st-older:only-child"); if (fight) fight.open = true;
-    pageTo([...app.querySelectorAll("#story-above .st-row")].pop() || document.getElementById("story-above"));
-  };
+  const col = document.getElementById("story-so-far"), head = col?.querySelector(".st-head");
+  for (const s of app.querySelectorAll("#story-so-far details > summary")) s.onclick = () => _storyFolds.set(s.parentElement.dataset.storyRow, !s.parentElement.open);   // the reader's own folding, and not the page's
+  const now = col?.querySelector("[data-story=now]"); if (now) now.onclick = () => pageTo(gameTop());
+  _backEye?.disconnect(); _backEye = null;
+  const box = app.querySelector(".play .freeform") || app.querySelector(".play .transcript");
+  if (head && box && typeof IntersectionObserver === "function") { _backEye = new IntersectionObserver(([e]) => head.classList.toggle("past", !e.isIntersecting && e.boundingClientRect.top < 0)); _backEye.observe(box); }   // the way back is offered once the game is out of sight
   watchUnread();
 }
 /** What the others did has come while my page was open: only the story is drawn again, and the page does not move under the reader. */
 function freshStory() {
-  if (onPlayScreen() && !busy) {
-    const since = document.getElementById("story-since"), above = document.getElementById("story-above"), low = document.getElementById("story-now"), was = low?.getBoundingClientRect().top, rows = myStory(_storyTurn?.narration || null);
-    if (since) since.innerHTML = storySinceHtml(rows.since);
-    if (above && !activeEnc()) { const t = document.createElement("template"); t.innerHTML = storyAboveHtml(rows.above); const next = t.content.querySelector("#story-above"); if (next) above.replaceWith(next); }
-    if (low && was !== undefined) { const moved = low.getBoundingClientRect().top - was; if (Math.abs(moved) > 1) window.scrollBy(0, moved); }
-    try { linkifyKnown(document.getElementById("story-since")); } catch { /* names stay plain text */ }
-    tieStory();
+  const col = onPlayScreen() && !busy ? document.getElementById("story-so-far") : null;
+  if (col) {
+    const was = storyPlace();
+    col.innerHTML = storyColumnHtml(_storyTurn?.narration || null);
+    try { linkifyKnown(col); } catch { /* names stay plain text */ }
+    tieStory(); keepPlace(was);
   }
   showPartyBanner();
 }
@@ -7048,15 +7066,15 @@ function showPartyBanner(note = null) {
   if (!line) { hidePartyBanner(); return; }
   let el = document.getElementById("party-banner");
   if (!el) { el = document.createElement("div"); el.id = "party-banner"; el.className = "party-banner"; document.body.appendChild(el); }
-  const to = () => document.querySelector(".st-new") || document.getElementById("story-now") || document.querySelector(".play"), there = onPlayScreen() ? to() : null, up = there && there.getBoundingClientRect().top < 0;
+  const to = () => (note ? null : document.querySelector(".st-new")) || gameTop(), there = onPlayScreen() ? to() : null, up = there && there.getBoundingClientRect().top < 0;
   const yourTurn = sharedScene && !tableOn() && isMyTurn(sharedScene, character.id);
   el.innerHTML = `<span class="pb-dot"></span><span class="pb-text">${esc(line)}${yourTurn ? " · your turn" : ""}</span><button class="pb-btn" id="pb-read">Read it${there ? (up ? " ↑" : " ↓") : ""}</button><button class="pb-x" id="pb-dismiss" aria-label="Dismiss">×</button>`;
   el.style.display = "flex";
-  document.getElementById("pb-read").onclick = () => { if (!onPlayScreen()) redrawPlay(); pageTo(to()); storyRead(); };
+  document.getElementById("pb-read").onclick = () => { if (!onPlayScreen()) redrawPlay(); const at = to(); if (at?.matches("details.st-row")) at.open = true; pageTo(at); storyRead(); };
   document.getElementById("pb-dismiss").onclick = () => hidePartyBanner();
   if (note && there && typeof IntersectionObserver === "function") {   // the reader has come down to it on their own
     const eye = new IntersectionObserver(seen => { if (seen.some(e => e.isIntersecting)) { eye.disconnect(); if (el.textContent.includes(note)) hidePartyBanner(); } });
-    eye.observe(there);
+    eye.observe(document.getElementById("beat-now") || there);
   }
 }
 function hidePartyBanner() {
@@ -14228,7 +14246,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   if (sharedScene && turn.sceneSummary && (turn._round || !tableOn())) settleIntents(turn);
   // chronicle + scene persistence
   if (turn.sceneSummary) {
-    sceneTurns.push(ownRow(turn, { did: playerWords, degree: resolution?.degree, at: new Date().toISOString() })); // SNG-081: keep the player's half
+    sceneTurns.push(ownRow(turn, { did: playerWords, degree: resolution?.degree, at: new Date().toISOString(), day: storyDay() })); // SNG-081: keep the player's half
     if (sceneTurns.length > SCENE_TURN_CAP) sceneTurns = sceneTurns.slice(-SCENE_TURN_CAP); // CCODE-02: bounded storage
     sceneTurns = keepWords(sceneTurns, storyDials().keep); character.storyBefore = keepBefore(character.storyBefore, sceneTurns, storyDials().keep);   // CCODE-778
     // SNG-266/1d: the count of beats this scene has ACTUALLY run, which `sceneTurns.length` stops telling us
@@ -30614,14 +30632,11 @@ function renderPlay(turn, opts = {}) {
     // active encounter). This is Erik's ask: obviously in an encounter, moves grouped in the gear, not clunky.
   }
   if (atTable) { const at = main.lastIndexOf('<div class="choices">'), slot = `<div id="table-status"></div>`; main = turn && at >= 0 ? main.slice(0, at) + slot + main.slice(at) : main + slot; }
-  // ⛔ AEVI 12-12 — WHAT THE PARTY DID SINCE YOUR LAST TURN goes AFTER your own telling and before your choices: read top to bottom it is your turn, then
-  // theirs, then what you do now. CCODE-778: it is the same story as the part above, so it stays there when you act, and nothing has to be caught up on.
-  const story778 = myStory(turn?.narration || null), above778 = storyAboveHtml(story778.above); _storyTurn = turn;
+  // ⛔ CCODE-790 (Erik): everything told before, and what the others did since, is under the game and never between the telling and its choices.
+  _storyTurn = turn;
   {
     // F131: a party that took turns, or began before there was a round, has choices written before the others' last tellings
-    const old = turn?.choices?.length && !myLock() && !tableHolds() ? offeredBefore(story778.since) : null; if (old) main = main.replace(/<div class="choices">(?![\s\S]*<div class="choices">)/, m => `<p class="hint choices-old">${esc(old)}</p>${m}`);
-    const blk = `<div class="story-since" id="story-since">${storySinceHtml(story778.since)}</div>`, at = main.indexOf(atTable ? '<div id="table-status">' : '<div class="choices">');
-    main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
+    const old = turn?.choices?.length && !myLock() && !tableHolds() ? offeredBefore(myStory(turn.narration || null).since) : null; if (old) main = main.replace(/<div class="choices">(?![\s\S]*<div class="choices">)/, m => `<p class="hint choices-old">${esc(old)}</p>${m}`);
   }
   if (asked) { const at = main.lastIndexOf('<div class="choices">'); main = turn && at >= 0 ? `${main.slice(0, at)}${asked}<div class="choices waiting">${main.slice(at + '<div class="choices">'.length)}` : main + asked; }   // CCODE-789
   main += `</div>`;
@@ -30663,18 +30678,17 @@ function renderPlay(turn, opts = {}) {
       flavors.map(f => `<button class="dev-fire" data-fire="${f}">${f}</button>`).join("")
     }<button class="dev-fire" data-fire-aggro="fight" title="SNG-246: fire a fight as the AGGRESSOR — the engage button reads 'Press the attack', not 'stand and meet it'">⚔ attack (you start it)</button></div><div class="dev-hint">Fires the flavor here (danger gate bypassed for testing). Fight/chase/dangerous show a decline/flee choice before anything starts. <b>⚔ attack</b> frames YOU as the aggressor. Each combat round now writes a receipt + machine-tab log (🔬 Machine → Combat rounds → Copy).</div></div>`;
   }
-  main += `</div>`;
+  const wasOpen = onPlayScreen(), reading = wasOpen ? storyPlace() : null;
+  main += `<section class="story-col" id="story-so-far" aria-label="The story so far">${storyColumnHtml(turn?.narration || null, { telling: !!opts.thinking })}</section></div>`;
 
-  // ⛔ CCODE-778: THE PAGE OPENS AT THE TELLING AND NOT AT THE TOP OF THE STORY, and a new telling is brought up the same way — unless the reader has gone up
-  // into the story while it was being told: then the page stays, and a mark says it has come.
-  const foot778 = document.getElementById("story-now"), wasOpen = onPlayScreen(), footWas = foot778 ? foot778.getBoundingClientRect().top : null, upInStory = footWas > window.innerHeight * 0.8, back778 = !wasOpen && _playScroll?.turns === sceneTurns.length;
+  // ⛔ CCODE-778, CCODE-790: a new telling is brought up from its top — unless the reader has gone down into the story while it was being told: then the page stays with
+  // what they are reading, and a mark says it has come.
   const told778 = turn?.narration ? turn.narration.slice(0, 120) : null, fresh778 = told778 && told778 !== _storyShown;   // prose-cap-ok: compared, never shown
-  chrome(`<div class="layout${above778 ? " with-story" : ""}">${above778}${narrowBar}${main}${sheet}</div>`);
+  chrome(`<div class="layout">${narrowBar}${main}${sheet}</div>`);
   tieStory();
   if (told778) _storyShown = told778;
-  const now778 = document.getElementById("story-now"), fight778 = !!activeEnc(), begun778 = fight778 && !_storyFight; _storyFight = fight778;   // a fight beginning is a new page too; its rounds are not
-  if (now778 && !opts.thinking && !back778 && (!wasOpen || begun778 || (fresh778 && !fight778))) { if (wasOpen && upInStory && !begun778) showPartyBanner("The story has gone on."); else pageTo(now778); }
-  else if (now778 && wasOpen && footWas !== null && !upInStory) { const moved = now778.getBoundingClientRect().top - footWas; if (Math.abs(moved) > 1) window.scrollBy(0, moved); }   // what is above has grown or folded: the reader stays where they were
+  const fight778 = !!activeEnc(), begun778 = fight778 && !_storyFight; _storyFight = fight778;   // a fight beginning is a new page too; its rounds are not
+  if (wasOpen && !opts.thinking) { if (begun778 || (fresh778 && !fight778 && !reading)) pageTo(gameTop()); else { keepPlace(reading); if (fresh778 && reading && !fight778) showPartyBanner("The story has gone on."); } }
   for (const b of app.querySelectorAll("[data-jump]")) b.onclick = () => {   // the page and a screen reader's place in it, together
     const to = app.querySelector(`.layout > .${b.dataset.jump}`); if (!to) return;
     to.focus({ preventScroll: true }); window.scrollTo(0, to.getBoundingClientRect().top + window.scrollY - 8);

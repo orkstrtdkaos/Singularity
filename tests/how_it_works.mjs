@@ -38919,7 +38919,7 @@ console.log("\n── §443 · a narrow screen, and the second character of the 
   const src = rd("app.js"), css = rd("style.css");
   const pin = css.indexOf("position: sticky; top: 12px; }"), free = css.search(/@media \(max-width: 800px\) \{\n  \.layout \{[^}]*\}\n  \.layout > \.sheet, \.layout > \.play \{ grid-area: auto; \}\n  \.sheet \{ position: static; \}/);
   check("§443: ⛔ on a narrow screen the sheet is let go AFTER the rule that pins it — the other way round, the pin wins and the sheet covers the choices (P15)", pin > 0 && free > pin, `pin ${pin}, free ${free}`);
-  check("§443: the story comes before the sheet in the page (P18), and a wide screen still has the sheet on its left", /chrome\(`<div class="layout\$\{above778 \? " with-story" : ""\}">\$\{above778\}\$\{narrowBar\}\$\{main\}\$\{sheet\}<\/div>`\)/.test(src) && /\.layout > \.sheet \{ grid-area: 1 \/ 1; \}/.test(css) && /\.layout > \.play \{ grid-area: 1 \/ 2; \}/.test(css));
+  check("§443: the story comes before the sheet in the page (P18), and a wide screen still has the sheet on its left", /chrome\(`<div class="layout">\$\{narrowBar\}\$\{main\}\$\{sheet\}<\/div>`\)/.test(src) && /\.layout > \.sheet \{ grid-area: 1 \/ 1; \}/.test(css) && /\.layout > \.play \{ grid-area: 1 \/ 2; \}/.test(css));
   check("§443: the line over the story is for narrow screens only, and has the way to the sheet", /\.narrow-bar, \.narrow-only \{ display: none; \}/.test(css) && /data-jump="sheet"/.test(src) && /data-jump="play"/.test(src));
   const held = (src.match(/function turnModuleState\(\) \{\n  return \{([^}]+)\}/) || [])[1].split(",").map(s => s.trim()).filter(Boolean).sort();
   const let_go = (src.match(/function forgetLastCharacter\(\)[\s\S]*?setTurnModuleState\(\{([\s\S]*?)\}\);/) || [])[1];
@@ -39258,7 +39258,7 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     const last = sc.beats[sc.beats.length - 1];
     check("§AEVI-PARTY: ⛔ a beat carries the whole telling for the partner, the GM's summary stays short, and only the newest 8 keep it (Erik: 'the catch up … cuts off', 12-12)",
       last.told.startsWith("telling 9") && last.told.length > 2000 && last.summary.length <= 201 && sc.beats.filter(b => b.told).length === 8 && !sc.beats[0].told);
-    check("§AEVI-PARTY: …the story shows the telling, and the turn publishes it", /sceneTurns\.push\(b\.unheard \? \{ summary: b\.summary \} : partnerRow\(b\)\)/.test(a) && !/partyCatchup|catchUpParty/.test(a) && /main\.indexOf\(atTable \? '<div id="table-status">' : '<div class="choices">'\)/.test(a) && /turn\.sceneSummary, turn\.narration\)/.test(a));
+    check("§AEVI-PARTY: …the story shows the telling, and the turn publishes it", /sceneTurns\.push\(b\.unheard \? \{ summary: b\.summary, day: storyDay\(\) \} : partnerRow\(b, \{ day: storyDay\(\) \}\)\)/.test(a) && !/partyCatchup|catchUpParty/.test(a) && /id="story-so-far"/.test(a) && /turn\.sceneSummary, turn\.narration\)/.test(a));
     check("§AEVI-PARTY: ⛔ a want once said leaves the box, and a half-typed one survives the poll (Erik, 12-12)",
       /value="\$\{esc\(_ppDraft\)\}"/.test(a) && /_ppDraft = ""; const i = document\.getElementById\("pp-intent"\)/.test(a) && !/value="\$\{esc\(mine\?\.text/.test(a));
   }
@@ -40230,7 +40230,7 @@ console.log("\n── §466 · somebody another player plays stands in my record
 }
 
 /* ═════ §467 — THE STORY SCROLLS BACK (CCODE-778; `po/SPEC_aevi_story_scrollback.md`) ═════ */
-console.log("\n── §467 · every telling stands above the one on the page, the other players' in their place, and nothing has to be caught up on (CCODE-778) ──");
+console.log("\n── §467 · every telling stays on the page, the other players' in their place, and nothing has to be caught up on (CCODE-778) ──");
 {
   const S = await import("../engine/story.js"), GM = await import("../engine/gm.js"), VA = rd("app.js"), css = rd("style.css");
   const mk = (n, words = 40) => S.ownRow({ sceneSummary: `Beat ${n}.`, narration: `Telling ${n}. ${"word ".repeat(words)}` }, { did: `Do thing ${n}`, degree: "success", at: `2026-12-12T00:${String(n).padStart(2, "0")}:00Z` });
@@ -40244,7 +40244,7 @@ console.log("\n── §467 · every telling stands above the one on the page, t
   const beat = { by: "h", name: "Halvard Ness", label: "Ask Corvin", degree: "partial", summary: "Halvard asked plainly.", told: "You lean on the rail. QUILLWORT.", at: "2026-12-12T01:00:00Z" };
   const told = S.partnerRow(beat), scene = [...rows.slice(-2), told, S.wentRow("The night went by.")], now = rows[rows.length - 1].narration;
   const on = S.storyRows({ before: [mk(0)], turns: scene, now: `${now}\n\n*You found a cord.*` });
-  check("§467: ⛔ the telling on the page is where the story divides: what came before it is above, and what the others did since is under it, in order", on.above.length === 2 && on.since.length === 2 && on.since[0].by === "h" && on.since[1].went && S.storyRows({ turns: scene, now: null }).above.length === 4 && S.storyRows({ turns: scene, now: "Somebody steps out of the dark." }).above.length === 4, JSON.stringify([on.above.length, on.since.length]));
+  check("§467: ⛔ the telling on the page is where the story divides: what came before it, and what the others did since, in order", on.above.length === 2 && on.since.length === 2 && on.since[0].by === "h" && on.since[1].went && S.storyRows({ turns: scene, now: null }).above.length === 4 && S.storyRows({ turns: scene, now: "Somebody steps out of the dark." }).above.length === 4, JSON.stringify([on.above.length, on.since.length]));
   check("§467: …another player's telling is never taken for mine, whatever its words", S.storyRows({ turns: [told, mk(5)], now: beat.told }).above.length === 2);
   check("§467: ⛔ what is unread says who acted and how often, or what happened; read, it says nothing", S.unreadLine([told, S.partnerRow(beat)]) === "Halvard Ness acted: 2 turns to read" && S.unreadLine([S.wentRow("The night went by.")]) === "The night went by." && S.unreadLine([{ ...told, new: undefined }]) === null && S.unreadLine([S.wentRow("x", null, { quiet: true })]) === null);
 
@@ -40256,11 +40256,11 @@ console.log("\n── §467 · every telling stands above the one on the page, t
 
   check("§467: ⛔ wherever a scene ends, its tellings are kept: there is one way to end one", (VA.match(/sceneTurns = endOfScene\(\)/g) || []).length >= 8 && (VA.match(/sceneTurns = \[\];/g) || []).length === 2 /* where it is declared, and where a save is opened */ && /character\.storyBefore = closeStory\(/.test(VA));
   check("§467: ⛔ Catch up is gone, and what it held is in the story", !/pendingPartyBeats|partyCatchup|catchUpParty|party-catchup/.test(VA.replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, "")) && !/party-catchup/.test(css) && /takeBeats\(remote, newBeats\)/.test(VA) && /Read it\$\{there \?/.test(VA));
-  check("§467: ⛔ a look at the party redraws the story and nothing else, so what is being typed stays, and the page does not move under a reader", /function freshStory\(\) \{[\s\S]{0,900}window\.scrollBy\(0, moved\)/.test(VA) && !/renderPlay\(|redrawPlay\(/.test(VA.slice(VA.indexOf("function freshStory()"), VA.indexOf("let _storyEye"))));
+  check("§467: ⛔ a look at the party redraws the story and nothing else, so what is being typed stays, and the page does not move under a reader", /function freshStory\(\) \{[\s\S]{0,500}tieStory\(\); keepPlace\(was\);/.test(VA) && /function keepPlace\(was\) \{[\s\S]{0,300}window\.scrollBy\(0, moved\)/.test(VA) && !/renderPlay\(|redrawPlay\(/.test(VA.slice(VA.indexOf("function freshStory()"), VA.indexOf("let _storyEye"))));
   const dial = rj("content/packs/core/rules/play.json");
-  check("§467: one line turns it off, and how much it keeps and opens is in the same place", dial.scrollback === true && dial.keep === 12 && dial.open === 3 && /"rules\/play\.json"/.test(rd("content/packs/core/manifest.json")) && /loadRule\("play", null\)/.test(rd("engine/state.js")) && /back: CONTENT\.rules\?\.play\?\.scrollback !== false/.test(VA) && /if \(!storyDials\(\)\.back \|\| !rows\.length\) return "";/.test(VA));
+  check("§467: one line turns it off, and how much it keeps and opens is in the same place", dial.scrollback === true && dial.keep === 12 && /"rules\/play\.json"/.test(rd("content/packs/core/manifest.json")) && /loadRule\("play", null\)/.test(rd("engine/state.js")) && /back: CONTENT\.rules\?\.play\?\.scrollback !== false/.test(VA) && /storyColumn\(\{[^\n]*\}, dials\)/.test(VA));
   check("§467: the save's fields are declared", ["storyBefore", "partyBonds", "activeScene"].every(k => !!rj("schemas/character.schema.json").properties[k]) && !!rj("schemas/character.schema.json").properties.activeScene.properties?.turns);
-  check("§467: the page is named for what it is with the story above it, so it comes back to where it was read", /if \(\/\^\\s\*<div class="layout\[ "\]\/\.test\(s\)\) return "play";/.test(VA));
+  check("§467: the page is named for what it is, so it comes back to where it was read", /if \(\/\^\\s\*<div class="layout\[ "\]\/\.test\(s\)\) return "play";/.test(VA));
 }
 
 /* ═════ §468 — A CLAIM IS ON RECORD ONCE (CCODE-779; Aevi's F128) ═════ */
@@ -40298,9 +40298,9 @@ console.log("\n── §469 · a party shares the hour and each keeps their own 
 {
   const S = await import("../engine/story.js"), R = await import("../engine/round.js"), VA = rd("app.js");
   const vell = S.partnerRow({ by: "v", name: "Vell Saumblau", told: "You climb to the bench. He admits it.", at: "2026-12-13T02:09:25Z" }), usnea = S.partnerRow({ by: "u", name: "Usnea Beard", told: "You sit by the water.", at: "2026-12-13T02:10:00Z" });
-  check("§469: ⛔ choices written before another player's telling say whose, once each", S.offeredBefore([vell, vell]) === "These were offered before what Vell did since. Read that first, or write your own." && /Vell and Usnea did since/.test(S.offeredBefore([vell, usnea])));
+  check("§469: ⛔ choices written before another player's telling say whose, once each", S.offeredBefore([vell, vell]) === "These were offered before what Vell did since. Read that first, just below, or write your own." && /Vell and Usnea did since/.test(S.offeredBefore([vell, usnea])));
   check("§469: …and say nothing when only time has passed, or nothing has", S.offeredBefore([S.wentRow("The night went by.")]) === null && S.offeredBefore([]) === null);
-  check("§469: …it stands above the choices, never once mine is made", /!myLock\(\) && !tableHolds\(\) \? offeredBefore\(story778\.since\)/.test(VA) && /choices-old/.test(VA));
+  check("§469: …it stands above the choices, never once mine is made", /!myLock\(\) && !tableHolds\(\) \? offeredBefore\(myStory\(turn\.narration \|\| null\)\.since\)/.test(VA) && /choices-old/.test(VA));
   check("§469: …a choice made on another screen is said as made, and nothing asks for it again", /You have chosen, on another screen: /.test(VA) && /if \(l && !l\.called\) return "You have chosen\./.test(VA) && /const goes = !w && !there && !telling/.test(VA));
   check("§469: ⛔ beside other players the header says the day is your own and the hour the party's; alone it reads as it always has", /time\.label\.replace\(\/\^Day \/, "Your day "\)\) : time\.label|replace\(\/\^Day \/, "Your day "\) : time\.label/.test(VA) && /The hour is the party's\. The day is your own count/.test(VA));
   const ask = R.roundMessage({ sceneId: "s", leader: "v", party: [{ characterId: "v", name: "Vell Saumblau" }, { characterId: "u", name: "Usnea Beard" }], beats: [], table: { locks: { v: { by: "v", name: "Vell Saumblau", label: "Ask" }, u: { by: "u", name: "Usnea Beard", label: "Sit" } } } }, { teller: "v" });
@@ -40415,6 +40415,36 @@ console.log("\n── §473 · a guess names a place or it is no guess, and what
   check("§473: the app asks both before it raises a journey, and looks among the places the character knows first", /filter\(Boolean\)\.map\(ownMoves\)/.test(ti) && /if \(!guessHolds\(cand, all\[destId\], \{ known: knows\(destId\)/.test(ti) && ti.indexOf("filter(([id]) => knows(id))") < ti.indexOf("|| resolveLocationId(cand, all,"));
   check("§473: ⛔ the question is put in directly above the choices, which are greyed while it stands; with no choices on the page it still shows", /\$\{main\.slice\(0, at\)\}\$\{asked\}<div class="choices waiting">/.test(VA) && /: main \+ asked;/.test(VA) && /\.choices\.waiting \.choice/.test(CSS) && /aria-disabled="true"/.test(VA));
   check("§473: ⛔ whatever it holds back brings the player to it: a choice, typed words, and the moment it is asked; and what was typed stays", (VA.match(/if \(character\._pendingIntent\) \{ showAsked\(\); return; \}/g) || []).length === 2 && /redrawPlay\(\);\n\s*showAsked\(\);/.test(VA.replace(/\r/g, "")) && !/Answer the moment of intent first/.test(VA) && /scrollIntoView\(\{ block: "center" \}\)/.test(VA.slice(VA.indexOf("function showAsked("), VA.indexOf("async function onChoice("))));
+}
+
+/* ═════ §474 — ONE COLUMN TO READ (CCODE-790; addendum 1 of `po/SPEC_aevi_story_scrollback.md`) ═════ */
+console.log("\n── §474 · the story is under the game, newest first, and opening it never moves the choices (CCODE-790) ──");
+{
+  const S = await import("../engine/story.js"), VA = rd("app.js"), css = rd("style.css"), dial = rj("content/packs/core/rules/play.json");
+  const mk = (n, day, over) => ({ ...S.ownRow({ sceneSummary: `Beat ${n}.`, narration: `The lamp of beat ${n} is lit. And then more of it.` }, { did: `Do thing ${n}`, degree: "success", at: `2026-12-13T00:${String(n).padStart(2, "0")}:00Z`, day }), ...(over ? { over } : {}) });
+  const line = (c) => c.days.map(d => `${d.day ?? "?"}${d.folded ? "+" : ""}[${d.rows.map(r => /\d+/.exec(r.summary)?.[0] || r.summary).join(",")}]`).join(" ");
+  const turns = [mk(1, 4), mk(2, 4), mk(3, 5)], now = turns[2].narration;
+  const c = S.storyColumn({ turns, now });
+  check("§474: ⛔ what came before the telling on the page is under it, the newest first and the oldest last", line(c) === "4[2,1]" && c.count === 2, line(c));
+  const next = S.storyColumn({ turns: [...turns, mk(4, 5)], now: mk(4, 5).narration });
+  check("§474: ⛔ a fresh telling goes on the page, and the one before it joins the story at its top", line(next) === "5[3] 4[2,1]", line(next));
+  const theirs = { ...S.partnerRow({ by: "h", name: "Halvard Ness", label: "Ask Corvin", summary: "Halvard Ness asked.", told: "You ask him. He looks away.", at: "x" }, { day: 5 }) };
+  const both = S.storyColumn({ turns: [...turns, theirs, S.wentRow("The night went by.", "y", { day: 5 })], now });
+  check("§474: …what the others did since stands over it, in the same column, with whose it is", both.days[0].rows[0].went && both.days[0].rows[1].name === "Halvard Ness" && both.days[0].beats === 1 && both.days[1].rows.length === 2, line(both));
+  check("§474: …and with the story turned off, that is all there is", line(S.storyColumn({ turns: [...turns, theirs], now }, { back: false })) === "5[Halvard Ness: Halvard Ness asked.]");
+  const long = [1, 2, 3, 4].map(n => mk(n, 3)).concat([5, 6, 7].map(n => mk(n, 4)), [8, 9].map(n => mk(n, 5)));
+  const l = S.storyColumn({ turns: long, now: null });
+  check("§474: ⛔ a long story folds its older days to one line each, and never the newest; a short one folds nothing", line(l) === "5[9,8] 4+[7,6,5] 3+[4,3,2,1]" && l.days[2].beats === 4 && !S.storyColumn({ turns: long.slice(2, 8), now: null }).days.some(d => d.folded), line(l));
+  check("§474: …and what was told before a telling kept its day is not folded under a day nobody can name", !S.storyColumn({ turns: [...long.slice(0, 7).map(({ day, ...r }) => r), mk(8, 5)], now: null }).days[1].folded);
+  const worn = S.storyColumn({ turns: S.keepWords(Array.from({ length: 15 }, (_, i) => mk(i + 1, 5))), now: null });
+  check("§474: what has lost its words comes last of all", worn.older.map(r => r.summary).join() === "Beat 3.,Beat 2.,Beat 1." && worn.days[0].rows.length === 12 && worn.days[0].rows[11].summary === "Beat 4.");
+  check("§474: a folded telling is one line: what was done, and how the telling begins", S.firstLine(mk(1, 5)) === "The lamp of beat 1 is lit." && S.firstLine({ narration: "Mr. Vane *nods* once. Then goes." }) === "Mr. Vane nods once." && S.firstLine({ by: "h", name: "Halvard", summary: "Halvard: He waits by the door. Long." }) === "He waits by the door." && /white-space: nowrap; overflow: hidden; text-overflow: ellipsis/.test(css) && dial.open === 0 && dial.tidy === 6);
+
+  const at = (s) => VA.indexOf(s), play = VA.slice(at("function renderPlay(turn"));
+  check("§474: ⛔ nothing of the story is drawn above the game or between the telling and its choices: it is the last thing in the column", play.indexOf('id="story-so-far"') > play.indexOf('id="freeform-input"') && play.indexOf('id="story-so-far"') > play.indexOf('id="table-chat-slot"') && /chrome\(`<div class="layout">\$\{narrowBar\}\$\{main\}\$\{sheet\}<\/div>`\)/.test(play) && !/story-above|story-since|with-story|st-foot/.test(VA + css));
+  check("§474: ⛔ the page is moved for a new telling only when the game is in front of the reader; down in the story they stay on their line, and what they are reading stays open", /\(fresh778 && !fight778 && !reading\)\) pageTo\(gameTop\(\)\); else \{ keepPlace\(reading\)/.test(play) && /if \(row\?\.open\) _storyFolds\.set\(row\.dataset\.storyRow, true\);/.test(VA) && /const was = storyPlace\(\);\s*\n\s*col\.innerHTML = storyColumnHtml/.test(VA));
+  check("§474: the way back to the game is offered once it is out of sight", /head\.classList\.toggle\("past", !e\.isIntersecting && e\.boundingClientRect\.top < 0\)/.test(VA) && /\.st-head \.opt \{[^}]*visibility: hidden/.test(css) && /\.st-head\.past \.opt \{ visibility: visible; \}/.test(css));
+  check("§474: every row says what day it was", (VA.match(/sceneTurns\.push\(/g) || []).length === (VA.match(/sceneTurns\.push\([^\n]*day: storyDay\(\)/g) || []).length);
 }
 
 /* ══════════ REPORT ══════════ */

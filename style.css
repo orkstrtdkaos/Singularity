@@ -1876,15 +1876,20 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .party-panel .pp-fold { margin-left: auto; background: none; border: none; color: var(--ink-dim); cursor: pointer; font-size: 11px; padding: 2px 4px; }
 .party-panel .pp-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; }
 .party-panel .pp-body[hidden] { display: none; }
-/* CCODE-778: the story so far stands above the telling on the page, in its column; what the others did since stands under it */
-.layout.with-story > .story-above { grid-area: 1 / 2; }
-.layout.with-story > .st-foot { grid-area: 2 / 2; }
-.layout.with-story > .sheet { grid-area: 3 / 1; }
-.layout.with-story > .play { grid-area: 3 / 2; }
-.story-above { padding: 4px 22px; border-left: 2px solid var(--border); }
-.st-foot { display: flex; gap: 8px; }
-.st-foot .opt { width: auto; margin: 0; }
-.st-row { margin: 0 0 14px; }
+/* CCODE-790: one column to read. The game is at the top of it, and the story so far is under the game, newest first; nothing in it can move the choices */
+.story-col { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--border); }
+.story-col:empty { display: none; }
+.st-head { display: flex; align-items: center; gap: 10px; min-height: 34px; position: sticky; top: 0; z-index: 3; background: var(--panel); padding: 4px 0; }
+.st-head .sys-label { font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); }
+.st-head .opt { width: auto; margin: 0 0 0 auto; visibility: hidden; }
+.st-head.past .opt { visibility: visible; }
+.st-dayhead, .st-day > summary { font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); padding: 8px 0 4px; }
+.st-dayhead { border-bottom: 1px solid var(--border); margin: 0 0 6px; }
+.st-day > summary { cursor: pointer; }
+.st-row { margin: 0 0 4px; }
+.st-row[open] { margin-bottom: 14px; }
+.st-act { color: var(--ink); }
+.st-row[open] > summary .st-first { display: none; }
 .st-row > summary { cursor: pointer; list-style: none; padding: 6px 0; font-family: var(--font-ui); font-size: 13px; color: var(--ink-dim); overflow-wrap: anywhere; }
 .st-row > summary::-webkit-details-marker { display: none; }
 .st-row > summary::before { content: "▸ "; color: var(--accent2); }
@@ -1901,13 +1906,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .st-went { font-style: italic; }
 .st-did { color: var(--ink); }
 .st-did::before { content: "▸ "; color: var(--accent2); }
-.st-end { margin: 2px 0 20px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); }
-.story-since:empty { display: none; }
-.story-since { margin: 4px 0 18px; }
-@media (max-width: 800px) {
-  .layout.with-story > .story-above, .layout.with-story > .st-foot, .layout.with-story > .sheet, .layout.with-story > .play { grid-area: auto; }
-  .story-above { padding: 4px 12px; }
-}
+.st-end { margin: 12px 0 8px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); }
 .party-panel .pp-member { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .party-panel .pp-me .pp-name { color: var(--ink); }
 .party-panel .pp-name { color: var(--ink-dim); }

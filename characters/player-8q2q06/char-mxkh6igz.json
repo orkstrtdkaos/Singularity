@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 8,
-  "xp": 733,
+  "xp": 738,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -88,7 +88,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.447139340642414,
+    "falsehood_truth": 0.4397823736102933,
     "emotional_logical": -0.026767901192426752,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.1479494411484375,
@@ -232,56 +232,25 @@
         "narration": "Deep night on the lower terrace, and the Chime Line has gone quiet in the way a held breath is quiet. The wind-chimes the size of trees hang nearly still, and every footstep you take on the grown crystal carries upward in a small dry report. Behind you the signed leaf and its two witnesses are a bench away; ahead, the Terrace Edge falls off into dark, and somewhere out in it is the loose-voice choir Hessa agreed to walk you toward.\n\nHessa keeps a pace ahead with a coil of rope over one shoulder she has not put down, and she does not speak. Quill walks at your elbow with her coat pockets clinking softly, a notebook already half out of one of them. The air tastes faintly of cold stone. Out past the last lamp, a tone starts and does not finish: a low note, then the start of a second, then a third that does not agree with either. It does not sound like a choir. It sounds like several people each trying to remember the same song and each remembering a different one.\n\nHessa stops at the edge of the lamplight and lifts her chin toward the sound, then looks at you and says nothing about the coin. \"That's the Quiet Room's side,\" she says, low. \"Voices go loose there. I'll walk you to the door of it and not past.\"",
         "at": "2026-12-13T16:34:00.480Z",
         "day": 6
+      },
+      {
+        "player": "Hold still at the edge of the light and listen to the three notes with Plain Seeing, to hear which of them is actually being sung",
+        "summary": "At the edge of the lamplight, Vell used Plain Seeing to sort the choir's three notes: two are terrace echoes, one is a single thin voice, wavering and walking.",
+        "narration": "You hold still at the edge of the lamplight and let the Plain Seeing settle behind your eyes. The disagreement out in the dark sorts itself. Two of the three notes are echoes: one is the Chime Line's slow swell coming back off the Terrace Edge a half-beat late, the other is the same echo bent once more off the grown crystal of the Quiet Room. Only the third is being sung. It is thin and flat, held on a single breath, and it wavers exactly where a throat would tire.\n\nQuill's whisper comes at your shoulder, fast and low. \"The two that agree are only the terrace answering itself. The one that wavers is the one worth the trip. Whoever is making it has not stopped for breath in a long while.\" Hessa has not moved. She has shifted the rope on her shoulder and turned her head toward the Quiet Room's side of the dark, and her jaw is set like someone who has just heard a thing she was hoping not to.\n\nBeneath the wavering tone you catch something the echoes cannot account for: a slow, regular scrape, like a sandal dragged on crystal, keeping time with the breath. One singer, then, and walking while it sings.",
+        "degree": "success",
+        "at": "2026-12-13T16:34:48.775Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "Deep night on the lower terrace, and the Chime Line has gone quiet in the way a held breath is quiet. The wind-chimes the size of trees hang nearly still, and every footstep you take on the grown crystal carries upward in a small dry report. Behind you the signed leaf and its two witnesses are a bench away; ahead, the Terrace Edge falls off into dark, and somewhere out in it is the loose-voice choir Hessa agreed to walk you toward.\n\nHessa keeps a pace ahead with a coil of rope over one shoulder she has not put down, and she does not speak. Quill walks at your elbow with her coat pockets clinking softly, a notebook already half out of one of them. The air tastes faintly of cold stone. Out past the last lamp, a tone starts and does not finish: a low note, then the start of a second, then a third that does not agree with either. It does not sound like a choir. It sounds like several people each trying to remember the same song and each remembering a different one.\n\nHessa stops at the edge of the lamplight and lifts her chin toward the sound, then looks at you and says nothing about the coin. \"That's the Quiet Room's side,\" she says, low. \"Voices go loose there. I'll walk you to the door of it and not past.\"",
-      "sceneSummary": "Deep in the night, Vell, Quill and Hessa Dunmarrow reach the edge of the lamplight on the lower terrace, where the loose, disagreeing voices of the choir begin.",
+      "narration": "You hold still at the edge of the lamplight and let the Plain Seeing settle behind your eyes. The disagreement out in the dark sorts itself. Two of the three notes are echoes: one is the Chime Line's slow swell coming back off the Terrace Edge a half-beat late, the other is the same echo bent once more off the grown crystal of the Quiet Room. Only the third is being sung. It is thin and flat, held on a single breath, and it wavers exactly where a throat would tire.\n\nQuill's whisper comes at your shoulder, fast and low. \"The two that agree are only the terrace answering itself. The one that wavers is the one worth the trip. Whoever is making it has not stopped for breath in a long while.\" Hessa has not moved. She has shifted the rope on her shoulder and turned her head toward the Quiet Room's side of the dark, and her jaw is set like someone who has just heard a thing she was hoping not to.\n\nBeneath the wavering tone you catch something the echoes cannot account for: a slow, regular scrape, like a sandal dragged on crystal, keeping time with the breath. One singer, then, and walking while it sings.",
+      "sceneSummary": "At the edge of the lamplight, Vell used Plain Seeing to sort the choir's three notes: two are terrace echoes, one is a single thin voice, wavering and walking.",
       "choices": [
         {
-          "label": "Hold still at the edge of the light and listen to the three notes with Plain Seeing, to hear which of them is actually being sung",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill what she makes of the three notes that will not agree",
+          "label": "Tell Hessa the voice is one person walking, and ask if she knows who keeps that kind of vigil",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Hessa, plainly, what she has heard the voices say when they go loose here, and what she will not say",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
@@ -289,55 +258,94 @@
             "careful"
           ],
           "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
+          "trivial": true
         },
         {
-          "label": "Walk on toward the sound, one step ahead of Hessa, and see where the loose voices come from",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Ask Quill to read the thin note against what she knows of loose-voice choirs, and whether it can be answered safely",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "trivial": true
+        },
+        {
+          "label": "Walk toward the single voice, keeping the Chime Line behind you as a marker to retreat to",
+          "attribute": "physical",
+          "subAttribute": "agility",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "risky"
+            "careful"
           ],
-          "abilityId": "thin_place_sense",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
+          "abilityId": null,
+          "trivial": false
+        },
+        {
+          "label": "Call out plainly, in a level voice, who you are and that you have come to listen, not to take",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "negotiate"
+          ],
+          "abilityId": "weight_of_truth",
+          "spend": "standard",
+          "trivial": false
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
-      "questUpdates": [
+      "questUpdates": [],
+      "npcUpdates": [
         {
-          "op": "progress",
-          "questId": "quest-the-lawspeakers-seal",
-          "note": "Vell has left the signed first leaf with Corvin and Ilse and is now walking out toward the loose-voice choir with Hessa and Quill, in the dark of the night."
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Went still beside Vell at the edge of the light, her head turned toward the single voice, uneasy.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire.",
+          "relationshipDelta": 0
         }
       ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Of the three notes at the edge of the lamplight, two are the terrace's own echoes (one off the Terrace Edge, one bent off the Quiet Room's crystal); only the third, a thin flat note that wavers like a tiring throat, is actually sung, by one walking singer, with a sandal-scrape keeping time to its breath.",
+          "subjectId": "harmonic-heights-terrace",
+          "at": "the edge of the lamplight beside the Terrace Edge"
+        }
+      ],
+      "placeUpdates": [],
+      "codexUpdates": [],
       "scene": {
-        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the wind-chimes of the Chime Line hang nearly still, and a few loose, disagreeing tones drift in from the dark beyond, toward the Quiet Room.",
+        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the Chime Line hangs nearly still, and out in the dark toward the Quiet Room one thin, wavering voice is singing while a slow footstep scrapes in time with it.",
         "npcsPresent": [
           {
             "name": "Hessa Dunmarrow",
-            "state": "standing a pace ahead with a coil of rope on one shoulder, looking toward the sound and waiting"
+            "state": "standing a pace ahead with the rope coil on one shoulder, head turned toward the single voice, uneasy and silent"
           },
           {
             "name": "Quill",
-            "state": "at Vell's elbow, notebook half out of a pocket, listening hard"
+            "state": "at Vell's elbow, notebook half out of her pocket, whispering her read of the notes"
           }
         ],
         "objects": [
@@ -346,39 +354,24 @@
           "the dark drop of the Terrace Edge"
         ],
         "threads": [
+          "one thin voice is singing out in the dark, walking as it sings",
           "Hessa will walk Vell to the door of the loose-voice choir and not past it",
           "Hessa is still owed her afternoon's coin in the morning",
           "the signed leaf is with Corvin and Ilse"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "rope-hauling-woman",
-          "here": true,
-          "note": "Walked Vell out past the last lamp toward the loose-voice choir and stopped at its edge, repeating that she will go no further than the door.",
-          "learned": [
-            "Will walk Vell to the door of the Quiet Room's side and not past it"
-          ]
-        },
-        {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "Walking at Vell's elbow toward the loose voices, notebook ready."
-        }
-      ]
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the wind-chimes of the Chime Line hang nearly still, and a few loose, disagreeing tones drift in from the dark beyond, toward the Quiet Room.",
+      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the Chime Line hangs nearly still, and out in the dark toward the Quiet Room one thin, wavering voice is singing while a slow footstep scrapes in time with it.",
       "npcsPresent": [
         {
           "name": "Hessa Dunmarrow",
-          "state": "standing a pace ahead with a coil of rope on one shoulder, looking toward the sound and waiting"
+          "state": "standing a pace ahead with the rope coil on one shoulder, head turned toward the single voice, uneasy and silent"
         },
         {
           "name": "Quill",
-          "state": "at Vell's elbow, notebook half out of a pocket, listening hard"
+          "state": "at Vell's elbow, notebook half out of her pocket, whispering her read of the notes"
         }
       ],
       "objects": [
@@ -387,18 +380,19 @@
         "the dark drop of the Terrace Edge"
       ],
       "threads": [
+        "one thin voice is singing out in the dark, walking as it sings",
         "Hessa will walk Vell to the door of the loose-voice choir and not past it",
         "Hessa is still owed her afternoon's coin in the morning",
         "the signed leaf is with Corvin and Ilse"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 2,
+    "hour": 3,
     "realAnchor": null,
     "part": 0.25
   },
@@ -1336,7 +1330,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d5] Still watching the shape of the thing below",
         "[d5] Gave Vell the smallest tilt of the chin toward the hall.",
         "[d5] Told Vell a woman in a grey cantor's stole entered the hall unannounced and the door was opened for her before she knocked.",
         "[d5] Declined to swear the grey-stoled woman was Ilse by name; pointed out the Cantor uses a side door, and that the front door opened for the woman before she knocked.",
@@ -1345,7 +1338,8 @@
         "[d5] Agreed fair coin to watch the hall steps and kitchen yard; her name stays out of it and she may stop whenever it exceeds watching.",
         "[d5] Vell told her aloud, at the crate, that her coin is owed and will be brought in the morning; she nodded and said she would be on the wall.",
         "[d5] Vell asked her plainly to walk out to the loose-voice choir, owning the afternoon's debt and naming what she would not ask; Hessa agreed to the walking and no further.",
-        "[d6] Walked Vell out past the last lamp toward the loose-voice choir and stopped at its edge, repeating that she will go no further than the door."
+        "[d6] Walked Vell out past the last lamp toward the loose-voice choir and stopped at its edge, repeating that she will go no further than the door.",
+        "[d6] Went still beside Vell at the edge of the light, her head turned toward the single voice, uneasy."
       ],
       "knownFacts": [
         "Hauls for the terrace wardens, paid by the week regardless of what she says",
@@ -1374,7 +1368,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 15
+      "met": 16
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -1435,7 +1429,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d5] Followed Vell into the Cantor's kitchen room, silent, holding the folded leaf.",
         "[d5] Asked whether the third stone's crack matched the Kept Hunger's; Ilse could not say.",
         "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
         "[d5] Said low and without a footnote that three leaves would need the stone seen for the third.",
@@ -1444,7 +1437,8 @@
         "[d5] Stayed quiet at Vell's shoulder through the settling of the pay.",
         "[d5] Stood quiet at Vell's shoulder through the counting, and let out a breath when the coin was done.",
         "[d5] Followed Vell down from the bench and watched Hessa agree.",
-        "[d6] Walking at Vell's elbow toward the loose voices, notebook ready."
+        "[d6] Walking at Vell's elbow toward the loose voices, notebook ready.",
+        "[d6] Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1464,7 +1458,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 13
+      "met": 14
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -3407,7 +3401,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 100,
+    "turnsSinceOffer": 101,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7618,20 +7612,19 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.685576425509574,
-    "patient": 1.4339811700570235,
-    "craft": 1.8452175599567087,
-    "generous": 4.819744891479268,
-    "cautious": 21.23000609259367,
-    "strategic": 7.087522083135994,
-    "social": 26.86305835667443,
-    "risky": 3.537862622322694,
-    "carousing": 0.13532082603784878,
-    "ruthless": 1.6403623109475278,
-    "physical": 1.063412861065462
+    "cerebral": 23.118437014871834,
+    "patient": 1.398131640805598,
+    "craft": 1.799087120957791,
+    "generous": 4.6992512691922865,
+    "cautious": 21.699255940278828,
+    "strategic": 6.910334031057594,
+    "social": 26.19148189775757,
+    "risky": 3.4494160567646266,
+    "carousing": 0.13193780538690256,
+    "ruthless": 1.5993532531738397,
+    "physical": 1.0368275395388256
   },
   "aptitudes": [
-    "strategist",
     "silver_tongue",
     "scholar",
     "orator",
@@ -7639,7 +7632,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 90,
+  "actionCount": 91,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7948,8 +7941,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797179640480,
-  "rev": 304,
+  "updatedAt": 1797179688775,
+  "rev": 305,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8332,10 +8325,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T16:34:00.469Z",
+      "lastAt": "2026-12-13T16:34:48.769Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 23
+      "beats": 24
     }
   ],
   "filmsUnlocked": {
@@ -8879,23 +8872,30 @@
       "by": "Vell Saumblau",
       "to": "Hessa Dunmarrow",
       "at": "the terrace wall beside the Warden Council's hall"
+    },
+    {
+      "id": "harmonic-heights-terrace",
+      "text": "Of the three notes at the edge of the lamplight, two are the terrace's own echoes (one off the Terrace Edge, one bent off the Quiet Room's crystal); only the third, a thin flat note that wavers like a tiring throat, is actually sung, by one walking singer, with a sandal-scrape keeping time to its…",
+      "day": 6,
+      "subjectId": "harmonic-heights-terrace",
+      "at": "the edge of the lamplight beside the Terrace Edge"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 84,
-    "choices": 83,
+    "sceneSummary": 85,
+    "choices": 84,
     "questUpdates": 77,
-    "scene": 83,
-    "factUpdates": 55,
+    "scene": 84,
+    "factUpdates": 56,
     "codexUpdates": 67,
     "placeUpdates": 37,
-    "sceneEnded": 77,
+    "sceneEnded": 78,
     "generateRequest": 2,
     "characterDeltas": 67,
-    "npcUpdates": 74,
+    "npcUpdates": 75,
     "timeOps": 67,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
@@ -8907,13 +8907,13 @@
     "_leads": 2,
     "exchangeOps": 1
   },
-  "_opTurns": 84,
+  "_opTurns": 85,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 8.5
+    "quill": 8.75
   },
   "bondLogFrom": 0,
   "practice": {
@@ -9226,13 +9226,21 @@
       "day": 5,
       "worldDay": 166,
       "actionCount": 80
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 6,
+      "worldDay": 166,
+      "actionCount": 90
     }
   ],
   "skillUses": {
     "craft": 3,
-    "study": 33,
+    "study": 34,
     "help": 6,
-    "careful": 54,
+    "careful": 55,
     "scout": 11,
     "investigate": 30,
     "analyze": 10,
@@ -9356,7 +9364,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 54,
+  "_sincePair": 55,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10106,13 +10114,6 @@
   },
   "storyBefore": [
     {
-      "player": "Ask her what was in the bundle when she opened it, and what she tied back in its place",
-      "summary": "Under Verity, Ilse Corvane Hathe admitted she opened the bundle, found three seal-stones, one already cracked, and tied back two plus a river-pebble in the third's felt without telling anyone.",
-      "narration": "You put it to her as a colleague would, and Verity comes up under the words. \"When you opened the bundle, what was in it? And what did you tie back in its place?\" Ilse does not look at the kettle or at Quill. She looks at her own open hands. \"Seal-stones,\" she says. \"Three of them, wrapped separately in grey felt, with the lawspeaker's bearing-slip folded between the second and third. I counted them against the slip on this table. All three were there.\"\n\nShe stops, and the answer bends. \"I tied back two.\" Under Verity it holds true, and you hear where it costs her. The third stone she took out because the closing-ring on it was already cracked when she lifted the felt, and she would not tie a cracked thing back into a sealed parcel and call the parcel whole. She wrapped a plain river-pebble in its felt to keep the weight right, and she told no one, not Corvin, not the hall. \"Settling it properly,\" she says, and for the first time her carrying voice drops below its careful level. \"That was my word for it. It is not what I did.\"\n\nQuill's pencil has stopped. She takes a half-step, as if to speak, and keeps it to a breath: \"Cracked the way the Kept Hunger's was?\" Ilse's eyes close briefly. \"I did not look at it long enough to say.\" Verity gives no answer on that. She may mean she did not look, or that she would rather not have looked.",
-      "degree": "success",
-      "at": "2026-12-13T15:28:28.738Z"
-    },
-    {
       "player": "Ask where the cracked third stone is now, and who else has seen it",
       "summary": "Under Verity, Ilse revealed the cracked third stone is hidden in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
       "narration": "You ask it plainly, the way you'd ask for a missing receipt: where is the third stone now, and who else has set eyes on it? Verity comes up under the words, and Quill goes still at the door, the folded leaf pressed flat to her coat.\n\nIlse does not reach for the kettle this time. She turns her palm over on her knee as if the answer were written there. \"It's in the bread crock on the shelf by the door, wrapped in a tea-cloth, under the heel of last week's loaf.\" Her mouth tightens. \"No one has seen it but me. I will not say that I have not looked at it. Twice. Once to be sure of the crack, once because I could not stop.\" It holds, every word. Then the answer keeps going, and you can hear her decide not to stop it. \"There is one more. The crack ran the wrong way for a plain flaw. It ran in a spiral, and the Kept Hunger's closing-ring cracked in a spiral too. I did not tell Corvin that. I did not tell anyone.\"\n\nQuill makes a small sound behind you and bites it off. Under Verity nothing in Ilse's account gives against the true, and you can see what it cost her to hand it over, because she sits very straight, as though waiting to be told how bad it is. The bread crock is four steps from where you stand.",
@@ -10189,7 +10190,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 15,
+    "read": 16,
     "found": 0,
     "last": []
   },

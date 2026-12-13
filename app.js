@@ -286,7 +286,7 @@ window.addEventListener("keydown", e => {
   const pop = e.key === "Escape" && document.getElementById("help-pop");
   if (!pop || document.querySelector("dialog[open]")) return;   // a game box asked over the card answers its own Escape
   e.preventDefault(); e.stopImmediatePropagation();
-  pop.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  pop.click();   // the same click a tap outside the card makes: target is the overlay itself
 }, true);
 // SNG-118: tap a play-style aptitude chip → its effect + description (reuses the one popover surface).
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-aptchip]"); if (el) { e.preventDefault(); showPopoverText(el.dataset.aptchip); } });

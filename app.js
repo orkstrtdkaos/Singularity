@@ -7255,7 +7255,7 @@ function tableStatusHTML() {
       <span class="pp-tag ${l ? "pp-locked" : "pp-waiting"}">${l?.called ? CALLED[l.called] : l ? "has chosen" : telling ? "waiting" : "choosing\u2026"}</span>${t.held[id] ? ` <span class="hint">waited for ${t.held[id]}\u00d7</span>` : ""}${bond.score > 0 ? ` <span class="hint" title="They have been listened to, and it counts between your characters">\u2661 ${bond.score}</span>` : ""}
       ${want ? `<div class="pp-intent">wants: ${esc(want.text)}</div>` : ""}</li>`;
   }).join("");
-  const r = w?.resolution, rolled = r?.roll != null && r.degree ? ` <span class="hint">(${esc(String(r.degree).replace("_", " "))}: ${r.roll} against ${r.chance})</span>` : "", others = waiting.filter(id => id !== me), names = (ids) => ids.map(id => shortName(partyNameOf(id)) || partyNameOf(id)).join(" and ");
+  const r = w?.resolution, rolled = r?.roll != null && r.degree ? ` <span class="hint">(${esc(String(r.degree).replace("_", " "))}: ${r.roll} against ${r.chance}${r.energyTaken ? ` \u00b7 energy \u2212${r.energyTaken}` : ""})</span>` : "", others = waiting.filter(id => id !== me), names = (ids) => ids.map(id => shortName(partyNameOf(id)) || partyNameOf(id)).join(" and ");
   const unsent = w?.why || mineAt(character.tableSay)?.why;
   const line = t.failed && !telling ? `<div class="ts-failed"><strong>The GM could not tell this round.</strong> Everybody's choices stand. <button class="opt pp-mini" data-tt-again="1">Try again</button></div>`
     : telling ? `<div class="thinking ts-telling"><span class="think-dot" aria-hidden="true"></span>The round is being told\u2026</div>`

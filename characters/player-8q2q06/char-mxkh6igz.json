@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 8,
-  "xp": 768,
+  "xp": 773,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -102,7 +102,7 @@
   "maxHealth": 60,
   "health": 60,
   "maxEnergy": 159,
-  "energy": 145,
+  "energy": 140,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -243,7 +243,6 @@
       {
         "player": null,
         "summary": "Deep in the night, Vell, Quill and Hessa Dunmarrow reach the edge of the lamplight on the lower terrace, where the loose, disagreeing voices of the choir begin.",
-        "narration": "Deep night on the lower terrace, and the Chime Line has gone quiet in the way a held breath is quiet. The wind-chimes the size of trees hang nearly still, and every footstep you take on the grown crystal carries upward in a small dry report. Behind you the signed leaf and its two witnesses are a bench away; ahead, the Terrace Edge falls off into dark, and somewhere out in it is the loose-voice choir Hessa agreed to walk you toward.\n\nHessa keeps a pace ahead with a coil of rope over one shoulder she has not put down, and she does not speak. Quill walks at your elbow with her coat pockets clinking softly, a notebook already half out of one of them. The air tastes faintly of cold stone. Out past the last lamp, a tone starts and does not finish: a low note, then the start of a second, then a third that does not agree with either. It does not sound like a choir. It sounds like several people each trying to remember the same song and each remembering a different one.\n\nHessa stops at the edge of the lamplight and lifts her chin toward the sound, then looks at you and says nothing about the coin. \"That's the Quiet Room's side,\" she says, low. \"Voices go loose there. I'll walk you to the door of it and not past.\"",
         "at": "2026-12-13T16:34:00.480Z",
         "day": 6
       },
@@ -328,22 +327,32 @@
         "degree": "success",
         "at": "2026-12-13T17:01:41.008Z",
         "day": 6
+      },
+      {
+        "player": "Tell Dray Pell to halt the line at the bend so you can look at the rope-end and the felt",
+        "summary": "Vell had Dray Pell halt the haul at the lower switchback's bend and climbed down to examine the sawn rope-end and the grey felt, which Dray says his crew did not leave.",
+        "narration": "You lift one hand and say it low, over the grind of the runners: \"Dray. Hold the line at the bend.\" He looks at you, then at the verge, then lifts his own hand. The count stops mid-word. The haulers sag against their straps, the ropes go slack, and the third sledge shudders and settles, runners still ticking as the stone cools beneath them. The sledge ahead keeps rolling a few lengths on its own weight before its crew catches it.\n\nYou climb down onto the switchback with Quill a half-step behind you. The rope-end lies where the cut wall's shade falls, a hand's width from the runner-groove, its sawn face still pale. Up close you can see the stroke went one way, a single drawn pass, and a few threads at the edge were pulled out of line the way a blade drags them. The grey felt is snagged on its chip of grown-stone, and when you turn the chip toward the light the weave shows close and even, the same as Ilse's wrapping.\n\nDray comes down the line with his thumbs hooked in his belt and stops short of the dust. \"My crew doesn't cut rope, and nobody carries felt on a haul,\" he says. Behind him the haulers have gone quiet, and one of them is looking up the grade, not at you.",
+        "degree": "success",
+        "at": "2026-12-13T17:02:15.222Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You turn your eyes to the lower switchback as the sledge tips into the approach, and let Plain Seeing settle once and lightly, just enough to clear the glare off the stone. The light is flat and white, and nothing hides in it. On the inside of the bend, where the cut wall throws a strip of shade, the verge is dark with damp dust. In the dust, a hand's width from the runner-groove, lies a short length of rope-end, cut clean and not frayed. It was sawn through with a blade, and the cut face is still pale and unweathered.\n\nBeside it the dust is pressed in a shallow dish, the size of a boot-heel, and in the dish a scrap of grey felt has snagged on a chip of grown-stone. It is the same grey, close-wefted stuff Ilse wrapped her seal-stones in. You see no second print and no bootmark leading away, only the dish, the rope-end and the felt, set at the one place on the bend where a sledge must slow. Dray Pell's count carries on low and flat beside you. He has not seen it, and the crew's eyes are on the straps.\n\nQuill leans close against your shoulder. She has followed your look and says nothing, but her hand goes to the pocket where her lens lives. The sledge is a few lengths from the bend, and the haulers will take it at a walk.",
-      "sceneSummary": "Vell read the lower switchback as the sledge approached and found a clean-cut rope-end and a scrap of grey felt, the same stuff Ilse wrapped her seal-stones in, laid at the slowing point of the bend.",
+      "narration": "You lift one hand and say it low, over the grind of the runners: \"Dray. Hold the line at the bend.\" He looks at you, then at the verge, then lifts his own hand. The count stops mid-word. The haulers sag against their straps, the ropes go slack, and the third sledge shudders and settles, runners still ticking as the stone cools beneath them. The sledge ahead keeps rolling a few lengths on its own weight before its crew catches it.\n\nYou climb down onto the switchback with Quill a half-step behind you. The rope-end lies where the cut wall's shade falls, a hand's width from the runner-groove, its sawn face still pale. Up close you can see the stroke went one way, a single drawn pass, and a few threads at the edge were pulled out of line the way a blade drags them. The grey felt is snagged on its chip of grown-stone, and when you turn the chip toward the light the weave shows close and even, the same as Ilse's wrapping.\n\nDray comes down the line with his thumbs hooked in his belt and stops short of the dust. \"My crew doesn't cut rope, and nobody carries felt on a haul,\" he says. Behind him the haulers have gone quiet, and one of them is looking up the grade, not at you.",
+      "sceneSummary": "Vell had Dray Pell halt the haul at the lower switchback's bend and climbed down to examine the sawn rope-end and the grey felt, which Dray says his crew did not leave.",
       "choices": [
         {
-          "label": "Tell Dray Pell to halt the line at the bend so you can look at the rope-end and the felt",
+          "label": "Ask Dray which of his haulers was last down this switchback before dawn, and who ran the grade ahead of the crew",
           "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "persuade"
+            "persuade",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -353,17 +362,19 @@
           "emergenceId": null
         },
         {
-          "label": "Say nothing to the crew, and have Quill read the felt and rope-cut from the sledge with her lens as you pass",
+          "label": "Crouch at the boot-heel dish and read how long the dust has held it, and which way the walker went",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "falsehood_truth": 0.4
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
-          "abilityId": null,
+          "abilityId": "the_plain_seeing",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -371,27 +382,27 @@
           "emergenceId": null
         },
         {
-          "label": "Lean out as the runner passes and hook the grey felt off the stone before the crew rolls over it",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Take the rope-end and the felt, wrap them in a fold of your leaf, and send the sledge on with the crew",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "steal",
-            "risky"
+            "careful",
+            "plan"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Let the sledge pass the bend, keep your book shut, and watch the grade below for whoever laid it",
-          "attribute": "mental",
-          "subAttribute": "wits",
+          "label": "Walk the rest of the bend on foot, eyes on the verge, to see whether anything else was left below the slowing point",
+          "attribute": "physical",
+          "subAttribute": "agility",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -402,7 +413,7 @@
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
@@ -411,47 +422,48 @@
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "xp": 3
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Vell found a clean-cut rope-end and a scrap of grey felt matching Ilse's seal-stone wrapping on the lower switchback, set where a sledge must slow."
+          "note": "Halted the haul at the lower switchback and examined the sawn rope-end and grey felt up close; Dray Pell says his crew did not leave either."
         }
       ],
       "stageOps": [],
       "scene": {
-        "setting": "Riding the third roped sledge down the grade from the upper wall of Harmonic Heights' lower terrace, in flat white afternoon light, a few lengths short of the lower switchback's inside bend.",
+        "setting": "Standing on the lower switchback of the grade below Harmonic Heights' lower terrace, on the inside of the bend where the cut wall throws a strip of shade, in flat white afternoon light. The haul is halted behind the third sledge.",
         "npcsPresent": [
           {
             "name": "Dray Pell",
-            "state": "walking beside the line, calling the count low and flat, eyes on the ropes"
+            "state": "standing at the edge of the damp dust, thumbs in his belt, saying his crew does not cut rope or carry felt"
           },
           {
             "name": "Quill",
-            "state": "seated close beside Vell, hand on her lens pocket, watching the bend"
+            "state": "a half-step behind Vell, hand near her lens pocket, looking at the felt"
           },
           {
             "name": "the hauling crew",
-            "state": "leaning into the straps, hauling in time with the count"
+            "state": "slack on their straps behind the stopped third sledge; one is looking up the grade"
           }
         ],
         "objects": [
-          "the third sledge with its grown-stone block",
-          "taut haul ropes",
+          "the third sledge with its grown-stone block, runners ticking as they cool",
+          "slack haul ropes",
+          "a clean-cut rope-end with a single drawn blade-pass in the damp dust",
+          "a scrap of grey felt snagged on a chip of grown-stone, close even weave",
+          "a boot-heel-sized dish in the dust",
           "Vell's blue day-book and second book",
-          "the folded leaf of cantor's wax",
-          "a clean-cut rope-end in the damp dust of the verge",
-          "a scrap of grey felt snagged on a chip of grown-stone",
-          "a boot-heel-sized dish in the dust"
+          "the folded leaf of cantor's wax"
         ],
         "threads": [
           "Vell owes Dray Pell crystal at the bottom of the grade",
           "the rope-end and felt were laid at the slowing point of the bend and not by the crew",
           "the grey felt matches Ilse's seal-stone wrapping",
           "the drag-marks on the lower switchback were laid by a practiced crew ahead of the first haul",
+          "a hauler is looking up the grade, away from the rope-end",
           "the thin voice from the dark is silent but still out there"
         ]
       },
@@ -460,93 +472,86 @@
           "op": "update",
           "npcId": "dray-pell",
           "here": true,
-          "note": "Kept his count and his eyes on the ropes; did not see the rope-end or the felt."
+          "note": "Halted the line at Vell's word and said flatly that his crew does not cut rope and nobody carries felt on a haul.",
+          "learned": [
+            "His crew does not cut rope and carries no felt on a haul"
+          ],
+          "skillsObserved": [
+            "holding a moving haul line on a word"
+          ],
+          "relationshipDelta": 0
         },
         {
           "op": "update",
           "npcId": "quill",
           "here": true,
-          "note": "Followed Vell's look to the bend and reached for her lens without a word."
+          "note": "Climbed down behind Vell and watched the felt without comment.",
+          "relationshipDelta": 0
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "At the inside of the lower switchback's bend lie a clean-cut rope-end, sawn with a blade and still pale, and a scrap of grey felt snagged on a chip of grown-stone, beside a boot-heel-sized dish in the damp dust, at the one place a sledge must slow.",
-          "by": "unknown",
-          "to": "the verge of the lower switchback",
-          "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
-        },
-        {
-          "op": "add",
-          "text": "The grey felt snagged on the stone is the same close-wefted grey as the felt Ilse wrapped her seal-stones in.",
+          "text": "The rope-end at the lower switchback was sawn through by one drawn pass of a blade, with a few threads dragged out of line at the edge, and the grey felt snagged on the grown-stone chip is the same close even weave as Ilse's seal-stone wrapping. Dray Pell says his crew neither cuts rope nor carries felt on a haul.",
           "by": "Vell Saumblau",
-          "to": "the scrap of grey felt",
-          "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
+          "to": "the rope-end and felt",
+          "at": "the inside of the lower switchback's bend"
         }
       ],
       "placeUpdates": [
         {
-          "note": "A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "standing-seals",
-          "label": "Standing Seals",
-          "kind": "lore",
-          "fact": "A scrap of grey felt matching the wrapping of the disputed bundle's seal-stones was found beside a sawn rope-end at the slowing point of the lower switchback, hinting someone has been carrying the felt or its contents down the grade.",
-          "links": [
-            "quest-the-lawspeakers-seal",
-            "ilse-corvane-hathe",
-            "harmonic-heights-terrace"
-          ]
+          "note": "The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found.",
+          "subPlace": {
+            "name": "The Lower Switchback",
+            "parent": "harmonic_heights_terrace",
+            "note": "The slowing bend of the grade below the upper wall, where a sawn rope-end and a scrap of grey felt were laid in the damp dust.",
+            "visited": true
+          }
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "the last stretch of the approach to the bend"
+        "why": "a short halt on the grade to examine the bend"
       },
-      "imagePrompt": "",
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Riding the third roped sledge down the grade from the upper wall of Harmonic Heights' lower terrace, in flat white afternoon light, a few lengths short of the lower switchback's inside bend.",
+      "setting": "Standing on the lower switchback of the grade below Harmonic Heights' lower terrace, on the inside of the bend where the cut wall throws a strip of shade, in flat white afternoon light. The haul is halted behind the third sledge.",
       "npcsPresent": [
         {
           "name": "Dray Pell",
-          "state": "walking beside the line, calling the count low and flat, eyes on the ropes"
+          "state": "standing at the edge of the damp dust, thumbs in his belt, saying his crew does not cut rope or carry felt"
         },
         {
           "name": "Quill",
-          "state": "seated close beside Vell, hand on her lens pocket, watching the bend"
+          "state": "a half-step behind Vell, hand near her lens pocket, looking at the felt"
         },
         {
           "name": "the hauling crew",
-          "state": "leaning into the straps, hauling in time with the count"
+          "state": "slack on their straps behind the stopped third sledge; one is looking up the grade"
         }
       ],
       "objects": [
-        "the third sledge with its grown-stone block",
-        "taut haul ropes",
+        "the third sledge with its grown-stone block, runners ticking as they cool",
+        "slack haul ropes",
+        "a clean-cut rope-end with a single drawn blade-pass in the damp dust",
+        "a scrap of grey felt snagged on a chip of grown-stone, close even weave",
+        "a boot-heel-sized dish in the dust",
         "Vell's blue day-book and second book",
-        "the folded leaf of cantor's wax",
-        "a clean-cut rope-end in the damp dust of the verge",
-        "a scrap of grey felt snagged on a chip of grown-stone",
-        "a boot-heel-sized dish in the dust"
+        "the folded leaf of cantor's wax"
       ],
       "threads": [
         "Vell owes Dray Pell crystal at the bottom of the grade",
         "the rope-end and felt were laid at the slowing point of the bend and not by the crew",
         "the grey felt matches Ilse's seal-stone wrapping",
         "the drag-marks on the lower switchback were laid by a practiced crew ahead of the first haul",
-        "the thin voice from the dark is silent but still out there"
+        "a hauler is looking up the grade, away from the rope-end"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
-      "slug": "the-upper-wall",
-      "name": "The Upper Wall",
+      "slug": "the-lower-switchback",
+      "name": "The Lower Switchback",
       "day": 6
     }
   },
@@ -555,7 +560,7 @@
     "day": 6,
     "hour": 15,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -763,14 +768,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Ilse's three crystals are counted and purse-sealed; the leaf is paid. Next is Hessa at the terrace wall, then Corvin with Ilse beside Vell.",
         "Vell has carried the signed first leaf up to Corvin's bench with Ilse beside her, having promised Hessa her coin aloud in the morning.",
         "Vell put the signed first leaf into Corvin's hands with Ilse beside her; he is reading Ilse's witnessed name.",
         "Vell has left the signed first leaf with Corvin and Ilse and is now walking out toward the loose-voice choir with Hessa and Quill, in the dark of the night.",
         "Vell has the signed first leaf with Corvin and Ilse, and has turned the party back from the choir's edge; Hessa named Dray Pell's upper-wall crew and the carter Ostrey for a ride down in the morning.",
         "Vell secured a place on Dray Pell's lead hauling sledge down to the valley floor, payment due at the bottom.",
         "Vell learned unclaimed fresh drag-marks run down the lower switchback ahead of the first haul.",
-        "Vell found a clean-cut rope-end and a scrap of grey felt matching Ilse's seal-stone wrapping on the lower switchback, set where a sledge must slow."
+        "Vell found a clean-cut rope-end and a scrap of grey felt matching Ilse's seal-stone wrapping on the lower switchback, set where a sledge must slow.",
+        "Halted the haul at the lower switchback and examined the sawn rope-end and grey felt up close; Dray Pell says his crew did not leave either."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1592,7 +1597,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d5] Stood quiet at Vell's shoulder through the counting, and let out a breath when the coin was done.",
         "[d5] Followed Vell down from the bench and watched Hessa agree.",
         "[d6] Walking at Vell's elbow toward the loose voices, notebook ready.",
         "[d6] Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire.",
@@ -1601,7 +1605,8 @@
         "[d6] Kept the first watch through the night, hummed low to signal nothing had changed, and woke Vell at no point because nothing came close.",
         "[d6] Read the drag-marks as someone wanting to be early down the grade.",
         "[d6] Sat on the lead sledge, watching the switchback with Vell.",
-        "[d6] Followed Vell's look to the bend and reached for her lens without a word."
+        "[d6] Followed Vell's look to the bend and reached for her lens without a word.",
+        "[d6] Climbed down behind Vell and watched the felt without comment."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1622,7 +1627,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 20
+      "met": 21
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1776,14 +1781,17 @@
         "[d6] Agreed to carry Vell and Quill down on the lead sledge for a named crystal price, payable at the bottom.",
         "[d6] Reported fresh unclaimed drag-marks on the lower switchback and advised Vell to ride low and keep her book shut.",
         "[d6] Stood by while Vell read the grade; kept to his count along the ropes.",
-        "[d6] Kept his count and his eyes on the ropes; did not see the rope-end or the felt."
+        "[d6] Kept his count and his eyes on the ropes; did not see the rope-end or the felt.",
+        "[d6] Halted the line at Vell's word and said flatly that his crew does not cut rope and nobody carries felt on a haul."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
-        "Noticed damp stone dust on the lower switchback verge before the first crew ran"
+        "Noticed damp stone dust on the lower switchback verge before the first crew ran",
+        "His crew does not cut rope and carries no felt on a haul"
       ],
       "skillsObserved": [
-        "rope and load judgment"
+        "rope and load judgment",
+        "holding a moving haul line on a word"
       ],
       "status": "active",
       "sex": "male",
@@ -1800,7 +1808,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 4
+      "met": 5
     },
     "ostrey-carter": {
       "id": "ostrey-carter",
@@ -1928,7 +1936,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d5] The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove.",
         "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare.",
         "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked.",
         "[d5] The Cantor's side door of the Warden Council's hall lets onto the kitchen yard.",
@@ -1939,7 +1946,8 @@
         "[d6] Dray Pell's hauling crew loads grown-stone blocks on roped sledges at the upper wall before first grey, bound down the grade to the valley floor.",
         "[d6] Fresh unclaimed drag-marks of a sledge's width run down the lower switchback ahead of the first haul, with damp stone dust on the verge.",
         "[d6] Fresh drag-marks on the lower switchback were read as the work of a practiced crew: the runners ride the crown of each bend and avoid the loose verge.",
-        "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow."
+        "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow.",
+        "[d6] The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found."
       ],
       "flags": {},
       "subPlaces": {
@@ -1982,6 +1990,14 @@
           "lastSeen": 6,
           "visited": true,
           "note": "The haulers' loading line, above the lowest terrace stairs."
+        },
+        "the-lower-switchback": {
+          "name": "The Lower Switchback",
+          "parentId": "harmonic_heights_terrace",
+          "day": 6,
+          "lastSeen": 6,
+          "visited": true,
+          "note": "The slowing bend of the grade below the upper wall, where a sawn rope-end and a scrap of grey felt were laid in the damp dust."
         }
       },
       "lastVisit": 5,
@@ -1993,8 +2009,8 @@
         "violence_peace"
       ],
       "lastEntered": {
-        "slug": "the-upper-wall",
-        "name": "The Upper Wall",
+        "slug": "the-lower-switchback",
+        "name": "The Lower Switchback",
         "day": 6
       }
     }
@@ -3559,7 +3575,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 111,
+    "turnsSinceOffer": 112,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7797,17 +7813,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 18.898152442548888,
-    "patient": 1.0854110066139986,
-    "craft": 1.396684622500862,
-    "generous": 5.240638973262592,
-    "cautious": 22.279626418227355,
-    "strategic": 9.917901478009933,
-    "social": 22.98042228064164,
-    "risky": 2.677883859524191,
-    "carousing": 0.1024272264326445,
-    "ruthless": 1.2416253046519572,
-    "physical": 0.8049199306636897
+    "cerebral": 18.425698631485165,
+    "patient": 1.0582757314486486,
+    "craft": 1.3617675069383404,
+    "generous": 5.109622998931027,
+    "cautious": 22.72263575777167,
+    "strategic": 9.669953941059685,
+    "social": 23.4059117236256,
+    "risky": 2.610936763036086,
+    "carousing": 0.09986654577182838,
+    "ruthless": 1.2105846720356583,
+    "physical": 0.7847969323970975
   },
   "aptitudes": [
     "silver_tongue",
@@ -7817,7 +7833,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 101,
+  "actionCount": 102,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8136,8 +8152,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797181301008,
-  "rev": 322,
+  "updatedAt": 1797181335222,
+  "rev": 323,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8154,7 +8170,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 43
+    "the_echo_vale": 44
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -8520,10 +8536,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T17:01:40.999Z",
+      "lastAt": "2026-12-13T17:02:15.218Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 34
+      "beats": 35
     }
   ],
   "filmsUnlocked": {
@@ -9129,24 +9145,44 @@
       "by": "Vell Saumblau",
       "to": "the scrap of grey felt",
       "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f79",
+      "text": "The rope-end at the lower switchback was sawn through by one drawn pass of a blade, with a few threads dragged out of line at the edge, and the grey felt snagged on the grown-stone chip is the same close even weave as Ilse's seal-stone wrapping. Dray Pell says his crew neither cuts rope nor…",
+      "day": 6,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the rope-end and felt",
+      "at": "the inside of the lower switchback's bend"
+    },
+    {
+      "id": "claim-4",
+      "text": "His crew neither cuts rope nor carries felt on a haul.",
+      "day": 6,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "dray-pell",
+      "saidByName": "Dray Pell",
+      "status": "open",
+      "at": "The Upper Wall, Harmonic Heights — Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 94,
-    "choices": 93,
-    "questUpdates": 81,
-    "scene": 93,
-    "factUpdates": 61,
+    "sceneSummary": 95,
+    "choices": 94,
+    "questUpdates": 82,
+    "scene": 94,
+    "factUpdates": 62,
     "codexUpdates": 68,
-    "placeUpdates": 40,
-    "sceneEnded": 86,
+    "placeUpdates": 41,
+    "sceneEnded": 87,
     "generateRequest": 2,
-    "characterDeltas": 75,
-    "npcUpdates": 82,
-    "timeOps": 75,
+    "characterDeltas": 76,
+    "npcUpdates": 83,
+    "timeOps": 76,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -9157,7 +9193,7 @@
     "_leads": 2,
     "exchangeOps": 2
   },
-  "_opTurns": 94,
+  "_opTurns": 95,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -9498,11 +9534,11 @@
     "craft": 3,
     "study": 35,
     "help": 7,
-    "careful": 60,
+    "careful": 61,
     "scout": 14,
     "investigate": 30,
     "analyze": 10,
-    "persuade": 46,
+    "persuade": 47,
     "plan": 12,
     "risky": 11,
     "discipline": 2,
@@ -9623,7 +9659,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 65,
+  "_sincePair": 66,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9762,479 +9798,479 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "location": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "region": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "mapHere": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "groundDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sovereignMark": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "seats": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "lore": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "traditionMotiveDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sheetsDetail": {
-      "reached": 39,
-      "produced": 36
+      "reached": 40,
+      "produced": 37
     },
     "rules": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "recentTurns": {
-      "reached": 39,
-      "produced": 36
+      "reached": 40,
+      "produced": 37
     },
     "timeLabel": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "npcRegistryDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "mintedUnmetDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "standingDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "recalledDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "caravansDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "presenceDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sceneState": {
-      "reached": 39,
-      "produced": 36
+      "reached": 40,
+      "produced": 37
     },
     "holdingsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "archDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "debtsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "questsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "structuredQuestsDetail": {
-      "reached": 39,
-      "produced": 15
+      "reached": 40,
+      "produced": 16
     },
     "traditionArcDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "companionsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "placeMemoryDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "agesMissingDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "newsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "worldArcsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "legendsPursuableDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "reachableDeadDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "resolution": {
-      "reached": 39,
-      "produced": 38
+      "reached": 40,
+      "produced": 39
     },
     "playerInput": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "exactWords": {
-      "reached": 39,
+      "reached": 40,
       "produced": 11
     },
     "travelDirective": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 3
     },
     "encounterOfferDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 8
     },
     "teacherOfferDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 19
     },
     "pairDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "heldDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 4
     },
     "placeSlipDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "claimsDetail": {
-      "reached": 39,
-      "produced": 38
+      "reached": 40,
+      "produced": 39
     },
     "evolvedItemsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "perilNote": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "bookkeepingRestate": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "heldMeetDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "repairPanelDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "teacherDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "availableEncounters": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "partyDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "registerDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "legendDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "assignmentsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "schoolsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sharedCanonDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "wishesDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "journeyDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "benchDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "housesHereDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "jobsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 39,
-      "produced": 18
+      "reached": 40,
+      "produced": 19
     },
     "passageDetail": {
-      "reached": 38,
+      "reached": 39,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     }
   },
@@ -10397,7 +10433,7 @@
   "storyBefore": [],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 26,
+    "read": 27,
     "found": 3,
     "last": [
       {

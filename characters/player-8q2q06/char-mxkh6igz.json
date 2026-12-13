@@ -213,13 +213,243 @@
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "harmonic_heights_terrace",
+    "turns": [
+      {
+        "player": "Ask Hessa whether the woman in the grey stole is Ilse Corvane Hathe",
+        "summary": "Vell asked Hessa whether the grey-stoled woman was Ilse Corvane Hathe; Hessa would not swear to the name but said the hall door opened before the woman knocked, and the Cantor uses a side door, not the front.",
+        "narration": "You cross the wet stone to the wall where Hessa is paying out rope, Quill a step behind you with her notebook already half open. You keep it plain: the woman in the grey stole, the one who went into the hall. Is that Ilse Corvane Hathe, the Cantor of the Lower Terrace?\n\nHessa doesn't stop hauling. She takes another arm's length of rope, then lets it rest against the wall and turns her weathered face toward the hall. \"Stole was grey, hood was back, and that's all I'll swear to,\" she says. \"I've hauled this wall eleven years. The Cantor has her own door, round the side, and she goes in it. This one came up the front steps like she wanted to be seen coming and not stopped.\" She wipes her palm on her thigh. \"Could be her. Could be somebody who wears her colour. I'm not saying yes to a name I didn't see her answer to.\"\n\nShe tilts her chin the smallest degree toward the hall's long low front. \"But the door opened before she touched it. Nobody does that for a stranger. Whoever holds that door knew she was coming.\" Quill glances at you, lips pressed together, plainly biting back a dozen footnotes, and writes one line instead.",
+        "at": "2026-12-13T15:01:34.263Z"
+      }
+    ],
+    "lastTurn": {
+      "narration": "You cross the wet stone to the wall where Hessa is paying out rope, Quill a step behind you with her notebook already half open. You keep it plain: the woman in the grey stole, the one who went into the hall. Is that Ilse Corvane Hathe, the Cantor of the Lower Terrace?\n\nHessa doesn't stop hauling. She takes another arm's length of rope, then lets it rest against the wall and turns her weathered face toward the hall. \"Stole was grey, hood was back, and that's all I'll swear to,\" she says. \"I've hauled this wall eleven years. The Cantor has her own door, round the side, and she goes in it. This one came up the front steps like she wanted to be seen coming and not stopped.\" She wipes her palm on her thigh. \"Could be her. Could be somebody who wears her colour. I'm not saying yes to a name I didn't see her answer to.\"\n\nShe tilts her chin the smallest degree toward the hall's long low front. \"But the door opened before she touched it. Nobody does that for a stranger. Whoever holds that door knew she was coming.\" Quill glances at you, lips pressed together, plainly biting back a dozen footnotes, and writes one line instead.",
+      "sceneSummary": "Vell asked Hessa whether the grey-stoled woman was Ilse Corvane Hathe; Hessa would not swear to the name but said the hall door opened before the woman knocked, and the Cantor uses a side door, not the front.",
+      "choices": [
+        {
+          "label": "Go to the hall's front steps and look at the door and the ground before it",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Corvin whether the Cantor ever comes in by the front steps",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Hessa who keeps the front door of the hall, and who would open it unprompted",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Wait out of sight beside the hall wall and watch the door for the woman to come out",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "hide",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {},
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "Hessa will not swear the grey-stoled woman was Ilse, but says the Cantor uses a side door and the hall's front door opened for the woman before she knocked."
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors on the lower terrace of Harmonic Heights, at the wall beside the Warden Council's long low hall, mid-afternoon. Wet stone underfoot, the hall's front steps and door in view across the flags.",
+        "npcsPresent": [
+          {
+            "name": "Hessa Dunmarrow",
+            "state": "leaning on the rope at the terrace wall, answering carefully"
+          },
+          {
+            "name": "Quill",
+            "state": "beside Vell, notebook open, writing one line"
+          },
+          {
+            "name": "Corvin Aldertide",
+            "state": "at the lawspeaker's bench by the hall wall, both hands on the cloth-wrapped bundle"
+          },
+          {
+            "name": "Halvard Ness",
+            "state": "nearby, watching"
+          },
+          {
+            "name": "Usnea Beard",
+            "state": "nearby, watching"
+          },
+          {
+            "name": "a dozen terrace folk",
+            "state": "loosely gathered, murmuring"
+          }
+        ],
+        "objects": [
+          "rope along the terrace wall",
+          "the hall's front steps and door",
+          "cloth-wrapped seal bundle",
+          "Flake of Cantor's Wax"
+        ],
+        "threads": [
+          "whether the grey-stoled woman is Ilse Corvane Hathe",
+          "who opened the hall door before she knocked",
+          "what the bundle held before it was opened"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Declined to swear the grey-stoled woman was Ilse by name; pointed out the Cantor uses a side door, and that the front door opened for the woman before she knocked.",
+          "learned": [
+            "The Cantor has her own door round the side of the hall and uses it",
+            "The woman in the grey stole came up the front steps as if wanting to be seen and not stopped"
+          ]
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Hessa Dunmarrow says the Cantor has her own side door and does not use the hall's front steps; the woman in the grey stole came up the front steps, and the front door opened before she knocked. Hessa will not swear the woman was Ilse.",
+          "by": "Hessa Dunmarrow",
+          "to": "the grey-stoled woman's entry",
+          "at": "the Warden Council's hall, lower terrace of Harmonic Heights"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "standing-seals",
+          "label": "Standing Seals",
+          "kind": "lore",
+          "fact": "Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted.",
+          "links": [
+            "harmonic-heights-terrace",
+            "quest-the-lawspeakers-seal"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked.",
+          "subPlace": {
+            "name": "The Warden Council's hall",
+            "parent": "harmonic_heights_terrace",
+            "note": "A long low hall on the lower terrace; the Cantor uses a side door, and the front door opened unprompted for a woman in a grey stole.",
+            "visited": false
+          }
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a brief exchange with Hessa"
+      },
+      "sceneEnded": false
+    },
+    "sceneState": {
+      "setting": "Outdoors on the lower terrace of Harmonic Heights, at the wall beside the Warden Council's long low hall, mid-afternoon. Wet stone underfoot, the hall's front steps and door in view across the flags.",
+      "npcsPresent": [
+        {
+          "name": "Hessa Dunmarrow",
+          "state": "leaning on the rope at the terrace wall, answering carefully"
+        },
+        {
+          "name": "Quill",
+          "state": "beside Vell, notebook open, writing one line"
+        },
+        {
+          "name": "Corvin Aldertide",
+          "state": "at the lawspeaker's bench by the hall wall, both hands on the cloth-wrapped bundle"
+        },
+        {
+          "name": "Halvard Ness",
+          "state": "nearby, watching"
+        },
+        {
+          "name": "Usnea Beard",
+          "state": "nearby, watching"
+        },
+        {
+          "name": "a dozen terrace folk",
+          "state": "loosely gathered, murmuring"
+        }
+      ],
+      "objects": [
+        "rope along the terrace wall",
+        "the hall's front steps and door",
+        "cloth-wrapped seal bundle",
+        "Flake of Cantor's Wax"
+      ],
+      "threads": [
+        "whether the grey-stoled woman is Ilse Corvane Hathe",
+        "who opened the hall door before she knocked",
+        "what the bundle held before it was opened"
+      ]
+    },
+    "beats": 1,
+    "subPlace": null
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
     "hour": 14,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -427,14 +657,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who.",
         "A bark-giant at the cut says the vessel whispered in the roots three nights before it rose. Verity finds he believes it, nothing more.",
         "Corvin admitted publicly that the bundle was opened once in his presence; he will name who only out of earshot of the hall door.",
         "Corvin named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the one who opened the bundle — out of earshot of the hall door, before Vell and Halvard.",
         "Halvard's Fault Sense named the gap in Corvin's account: 'settling properly' was Ilse's framing, accepted without examination. The question now is whether the bundle holds what it held before she opened it.",
         "The fallen Kept Hunger seal shows a later-cut notch and parcel-wax, tying it to the hand that opened and retied Corvin's bundle.",
         "Vell lifted the cantor's wax from the fallen seal's notch and kept it, then climbed back and watched the terrace react in silence.",
-        "Hessa saw a woman in a grey cantor's stole enter the Warden Council's hall unannounced; the door was opened for her before she knocked."
+        "Hessa saw a woman in a grey cantor's stole enter the Warden Council's hall unannounced; the door was opened for her before she knocked.",
+        "Hessa will not swear the grey-stoled woman was Ilse, but says the Cantor uses a side door and the hall's front door opened for the woman before she knocked."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -747,7 +977,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d3] Told Vell where the lawspeaker waits and that he will not go inside.",
         "[d5] out on the terrace wall at dawn hauling rope with other hands, near the cut",
         "[d5] hauling rope along the wall, slower while Vell passes and Halvard reads",
         "[d5] Stopped hauling rope to watch Vell confront Corvin.",
@@ -756,11 +985,14 @@
         "[d5] Watched the group go down the steps; her stillness helped keep the crowd back.",
         "[d5] Still watching the shape of the thing below",
         "[d5] Gave Vell the smallest tilt of the chin toward the hall.",
-        "[d5] Told Vell a woman in a grey cantor's stole entered the hall unannounced and the door was opened for her before she knocked."
+        "[d5] Told Vell a woman in a grey cantor's stole entered the hall unannounced and the door was opened for her before she knocked.",
+        "[d5] Declined to swear the grey-stoled woman was Ilse by name; pointed out the Cantor uses a side door, and that the front door opened for the woman before she knocked."
       ],
       "knownFacts": [
         "Saw a grey-stoled woman enter the Warden Council's hall unannounced just after Vell climbed back down",
-        "Has hauled on the lower terrace wall for eleven years and knows who is let in and who waits"
+        "Has hauled on the lower terrace wall for eleven years and knows who is let in and who waits",
+        "The Cantor has her own door round the side of the hall and uses it",
+        "The woman in the grey stole came up the front steps as if wanting to be seen and not stopped"
       ],
       "skillsObserved": [
         "close observation of who enters the hall"
@@ -778,7 +1010,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 9
+      "met": 10
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -1079,7 +1311,8 @@
         "[d5] At dawn the Kept Hunger was stilled at the mouth of the drainage cut; its rotted seal lies fallen on the wet stone and the frost there has stopped spreading.",
         "[d5] A bark-giant wanderer arrived at the drainage cut at dawn, drawn by what he says he heard in the roots, and was made to show his hands before he spoke.",
         "[d5] The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove.",
-        "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare."
+        "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare.",
+        "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked."
       ],
       "flags": {},
       "subPlaces": {
@@ -1087,9 +1320,9 @@
           "name": "The Warden Council's hall",
           "parentId": "harmonic_heights_terrace",
           "day": 3,
-          "lastSeen": 3,
+          "lastSeen": 5,
           "visited": false,
-          "note": "A long low hall on the lower terrace where the public meets the council."
+          "note": "A long low hall on the lower terrace; the Cantor uses a side door, and the front door opened unprompted for a woman in a grey stole."
         },
         "the-drainage-cut": {
           "name": "The Drainage Cut",
@@ -2726,7 +2959,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 80,
+    "turnsSinceOffer": 81,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6134,7 +6367,8 @@
           "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall.",
           "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks.",
           "[d5] Corvin Aldertide has now said before a gathered crowd that the disputed bundle was opened once in his presence. The opener's name is the missing piece, and he fears the hall door more than the question.",
-          "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward."
+          "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
+          "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -6917,17 +7151,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 29.423101003431224,
-    "patient": 2.319827809152036,
-    "craft": 0.1699507552492334,
-    "generous": 0.8510652767220457,
-    "cautious": 20.065907273311677,
-    "strategic": 9.27897241628002,
-    "social": 17.203400353011485,
-    "risky": 4.529489749303037,
-    "carousing": 0.21891571657635028,
-    "ruthless": 2.653701586520589,
-    "physical": 1.7203396942872617
+    "cerebral": 28.687523478345444,
+    "patient": 2.2618321139232354,
+    "craft": 0.16570198636800254,
+    "generous": 0.8297886448039945,
+    "cautious": 20.564259591478883,
+    "strategic": 9.04699810587302,
+    "social": 17.773315344186198,
+    "risky": 4.416252505570461,
+    "carousing": 0.21344282366194153,
+    "ruthless": 2.587359046857574,
+    "physical": 1.6773312019300801
   },
   "aptitudes": [
     "strategist",
@@ -6937,7 +7171,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 71,
+  "actionCount": 72,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7205,8 +7439,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797174049454,
-  "rev": 258,
+  "updatedAt": 1797174094263,
+  "rev": 259,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -7579,10 +7813,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T15:00:49.442Z",
+      "lastAt": "2026-12-13T15:01:34.256Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 3
+      "beats": 4
     }
   ],
   "filmsUnlocked": {
@@ -7983,24 +8217,35 @@
       "by": "a woman in a grey cantor's stole",
       "to": "the Warden Council's hall door",
       "at": "the Warden Council's hall, lower terrace of Harmonic Heights"
+    },
+    {
+      "id": "claim-3",
+      "text": "The Cantor has her own side door and does not use the hall's front steps; the woman in the grey stole came up the front steps, and the front door opened before she knocked. Hessa will not swear the woman was Ilse.",
+      "day": 5,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "rope-hauling-woman",
+      "saidByName": "Hessa Dunmarrow",
+      "status": "open",
+      "at": "the Warden Council's hall, lower terrace of Harmonic Heights"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 68,
-    "choices": 67,
-    "questUpdates": 61,
-    "scene": 67,
-    "factUpdates": 43,
-    "codexUpdates": 57,
-    "placeUpdates": 32,
-    "sceneEnded": 64,
+    "sceneSummary": 69,
+    "choices": 68,
+    "questUpdates": 62,
+    "scene": 68,
+    "factUpdates": 44,
+    "codexUpdates": 58,
+    "placeUpdates": 33,
+    "sceneEnded": 65,
     "generateRequest": 2,
     "characterDeltas": 55,
-    "npcUpdates": 58,
-    "timeOps": 57,
+    "npcUpdates": 59,
+    "timeOps": 58,
     "_engineClosedScene": 3,
     "ledgerEvents": 3,
     "gambitApt": 1,
@@ -8010,7 +8255,7 @@
     "_round": 2,
     "_leads": 2
   },
-  "_opTurns": 68,
+  "_opTurns": 69,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8299,11 +8544,11 @@
     "craft": 1,
     "study": 29,
     "help": 2,
-    "careful": 43,
+    "careful": 44,
     "scout": 9,
     "investigate": 28,
     "analyze": 10,
-    "persuade": 30,
+    "persuade": 31,
     "plan": 10,
     "risky": 10,
     "discipline": 2,
@@ -8423,7 +8668,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 34,
+  "_sincePair": 35,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9171,14 +9416,6 @@
     }
   },
   "storyBefore": [
-    {
-      "player": "I leave the bench where Corvin waits and cross the terrace to the man by the leaning mast with the kerchief on his forearm: Halvard Ness, the lawspeaker I walked all this way to find. I show him the cut page and the seal's impression. \"I was told someone else reads seals here. I'd rather hear it from you.\"",
-      "summary": "Vell crossed the lower terrace to Halvard Ness, showed him the cut page and the seal's impression, and he read the pattern as Unmaker work, fixed wrong, leaving the word beneath it for a Verist to hear.",
-      "narration": "You leave Corvin's bench and cross the terrace, boots loud on the wet stone, rope-hands on the wall falling quiet as you pass. Halvard Ness straightens from the leaning mast. He is about your age, a worn canvas coat, a grey kerchief knotted round one forearm. He does not offer a hand. He waits until you stop, then looks at what you are holding out.\n\nYou show him the cut page first, your own hand breaking off at the short upright tick, then the seal's impression pressed into the paper beside it. \"I was told someone else reads seals here,\" you say. \"I'd rather hear it from you.\" He takes the impression by its edges, tilts it toward the brightening sky, and his thumb stops over the lower curve of the mark. \"Someone told you right, and told you the half that suited them,\" he says. \"Who sent you to me?\"\n\nHe turns the page over and runs his eye down the gutter where it was cut. \"This is a seal of the Unmakers' pattern, and it was fixed wrong. Whoever set it said it in a hurry, or said it to someone who was not listening.\" His voice stays level. \"I read the impression, not the word under it. The word is a Verist's work, and you have walked here with the one thing I don't have.\" Over by the hall wall Corvin has not moved, both hands still on his bundle, but he is watching the two of you openly now. The rope-hands have started hauling again, slower."
-    },
-    {
-      "summary": "Halvard Ness: Halvard handed Vell's seal impression back, named the seal an Unmaker's set wrong, refused the bench, and read Corvin's bundle with Fault-Sense: the knot at its corner is freshly tied, contradicting…"
-    },
     {
       "player": "With Halvard a step behind me, I walk to Corvin and put Verity to him. \"You've said the bundle was never opened. Say it once more, to me, and I'll know.\"",
       "summary": "Vell put Verity to Corvin Aldertide and broke his claim that the seal bundle was never opened; he admitted it was opened once, in his presence, and offered to name who did it.",

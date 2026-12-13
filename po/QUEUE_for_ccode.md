@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-13 15:22 · CCODE-803 CHECKED ON THE REAL GM — `po/PLAYTEST_aevi.md`, the entry dated 15:16
+It works for Vell (one craft in four became three in four; Quill spoke on turn two, in voice). Three things back: **P64** nothing offered is ambitious (hardest in three turns read 80; §14a's main point), **P65** the mason test character was led with a social ask and no craft (one sample), **F194** Quill's line on the button wasn't what she said and asserted a clue not yet shown.
+
 ### ⛑ 2026-12-13 14:56 · A MIND THAT ISN'T YOUR OWN — architecture spec **§15** (after §14's choice row)
 Erik: *"skills and monsters that can muddle the mind, or even control it… disabling the free entry and having 3 choices that all comply with a given command is one hell of a game impact."* Four depths as conditions of the mind (muddled, swayed, commanded, ridden) on `conditions.js`; the engine rolls to loosen it each turn; wards count uncast; the command is a hidden canon entry; players can do it to NPCs. ~~§15e is floors, not preferences~~ **§15e was rewritten at 15:09 on Erik's rulings; read it fresh.** The player's rating governs what a controlled character is made to do (strictest at a table); the only lines are the two floors the game already has, compelled intimacy told and not shown, and the screen never a cage. An act that can't be taken back is allowed, on its own opposed roll with an edge for the bond at stake. Player on player is ON. How long a craft holds is `holds` on the craft. No softening by rating.
 

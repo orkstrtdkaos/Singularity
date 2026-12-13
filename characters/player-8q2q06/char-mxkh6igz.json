@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 7,
-  "xp": 630,
+  "xp": 635,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -84,7 +84,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.44940857428698233,
+    "falsehood_truth": 0.4369381455726332,
     "emotional_logical": -0.06349754982534113,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13994678015624998,
@@ -98,7 +98,7 @@
   "maxHealth": 55,
   "health": 54,
   "maxEnergy": 154,
-  "energy": 136,
+  "energy": 131,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -232,23 +232,28 @@
         "narration": "You hold the question level and let Verity run under it, the way you'd lay a straightedge along a column. Hessa lets the rope go slack against the wall and looks at you properly for the first time. There's no flinch in it, only a tired sort of amusement.\n\n\"Gain?\" she says. \"Nothing. I haul for the terrace wardens, they pay by the week, and they'd pay the same if I never said a word to you.\" Her thumb works at a frayed strand. \"I'm telling you because a woman walked up those steps like she wanted to be watched, and nobody's asked me one honest thing about it in three days. You asked. If you ask me for more, I'll tell you what I saw and no further, and I'll want to be left out of whatever it turns into.\" The answer holds. Every piece of it rings true to Verity, and nothing underneath shifts. She means it, and she is not hiding a master.\n\nThe weight of it settles, and with it something you hadn't asked for: Hessa still doesn't know the woman's name, and she's chosen not to guess one. The claim stands plainly now. The Cantor's side door is a fact, the front steps are a fact, and the door opening before the knock is a fact. The name is the one thing she will not hand you, and that is honesty rather than evasion. Beside you, Quill's pencil scratches one line and stops. Across the flags, Corvin's grip on the bundle hasn't loosened, and the crowd has gone quiet enough to hear the rope creak.",
         "degree": "success",
         "at": "2026-12-13T15:05:53.047Z"
+      },
+      {
+        "player": "Ask Hessa if she'd know the grey-stoled woman's face again, and where she might be found",
+        "summary": "Hessa said she would know the grey-stoled woman's face again but cannot say where she went; she offered to watch the hall steps and confirm a face, nothing more.",
+        "narration": "Hessa lets the rope lie slack and looks past you at the hall's front door, then back. \"Her face, yes. I was close enough to see a mole under the left eye and a scuffed heel on the right boot. I'd know it again.\" She works her thumb along the frayed strand. \"Where she's found is a different question. She went in the front and I never saw her come out. The Cantor's side door lets onto the kitchen yard, and a woman who wanted to leave unwatched would use it.\"\n\nShe tips her chin toward the steps. \"If you want her face, sit where I sit and watch who leaves before the lamps are lit. I can't leave the wall until the week's rope is paid out, but I'll look at whoever comes down those steps, and I'll tell you yes or no. Nothing more than that.\"\n\nQuill's pencil scratches once beside you. \"A mole and a heel,\" she murmurs. \"That's more than the bundle gave us.\" Across the flags the dozen terrace folk have gone quiet, and Corvin sits very still at his bench, both hands on the cloth.",
+        "degree": "success",
+        "at": "2026-12-13T15:08:15.049Z"
       }
     ],
     "lastTurn": {
-      "narration": "You hold the question level and let Verity run under it, the way you'd lay a straightedge along a column. Hessa lets the rope go slack against the wall and looks at you properly for the first time. There's no flinch in it, only a tired sort of amusement.\n\n\"Gain?\" she says. \"Nothing. I haul for the terrace wardens, they pay by the week, and they'd pay the same if I never said a word to you.\" Her thumb works at a frayed strand. \"I'm telling you because a woman walked up those steps like she wanted to be watched, and nobody's asked me one honest thing about it in three days. You asked. If you ask me for more, I'll tell you what I saw and no further, and I'll want to be left out of whatever it turns into.\" The answer holds. Every piece of it rings true to Verity, and nothing underneath shifts. She means it, and she is not hiding a master.\n\nThe weight of it settles, and with it something you hadn't asked for: Hessa still doesn't know the woman's name, and she's chosen not to guess one. The claim stands plainly now. The Cantor's side door is a fact, the front steps are a fact, and the door opening before the knock is a fact. The name is the one thing she will not hand you, and that is honesty rather than evasion. Beside you, Quill's pencil scratches one line and stops. Across the flags, Corvin's grip on the bundle hasn't loosened, and the crowd has gone quiet enough to hear the rope creak.",
-      "sceneSummary": "Vell asked Hessa why she was volunteering what she saw; under Verity, Hessa's answer held true: she gains nothing, hauls for the terrace wardens, and speaks only because someone finally asked, wanting to stay out of whatever follows.",
+      "narration": "Hessa lets the rope lie slack and looks past you at the hall's front door, then back. \"Her face, yes. I was close enough to see a mole under the left eye and a scuffed heel on the right boot. I'd know it again.\" She works her thumb along the frayed strand. \"Where she's found is a different question. She went in the front and I never saw her come out. The Cantor's side door lets onto the kitchen yard, and a woman who wanted to leave unwatched would use it.\"\n\nShe tips her chin toward the steps. \"If you want her face, sit where I sit and watch who leaves before the lamps are lit. I can't leave the wall until the week's rope is paid out, but I'll look at whoever comes down those steps, and I'll tell you yes or no. Nothing more than that.\"\n\nQuill's pencil scratches once beside you. \"A mole and a heel,\" she murmurs. \"That's more than the bundle gave us.\" Across the flags the dozen terrace folk have gone quiet, and Corvin sits very still at his bench, both hands on the cloth.",
+      "sceneSummary": "Hessa said she would know the grey-stoled woman's face again but cannot say where she went; she offered to watch the hall steps and confirm a face, nothing more.",
       "choices": [
         {
-          "label": "Ask Hessa if she'd know the grey-stoled woman's face again, and where she might be found",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
+          "label": "Take the place beside Hessa at the wall and watch the hall steps until the lamps are lit",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -259,15 +264,33 @@
           "emergenceId": null
         },
         {
-          "label": "Cross the flags and test the hall's front door yourself",
-          "attribute": "practical",
-          "subAttribute": "wits",
+          "label": "Show Hessa the flake of cantor's wax and ask whether she has seen a parcel tied like it carried in or out of the hall",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go round the side of the hall toward the Cantor's door and the kitchen yard, and look for a way out she might have used",
+          "attribute": "physical",
+          "subAttribute": "agility",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "risky"
+            "sneak"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -277,37 +300,15 @@
           "emergenceId": null
         },
         {
-          "label": "Return to Corvin and ask what the bundle held before it was opened",
+          "label": "Thank Hessa and walk back to the bench to ask Corvin whether the Cantor knows he named her",
           "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "study"
-          ],
-          "abilityId": "verity",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Have Quill compare the cantor's wax against what Hessa described",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": -0.1
-          },
+          "subAttribute": "rapport",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "plan"
+            "negotiate",
+            "persuade"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -328,33 +329,65 @@
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Hessa, questioned under Verity, confirmed she speaks without gain; she holds to side door vs front steps but still will not name the grey-stoled woman."
+          "note": "Hessa says she would know the grey-stoled woman's face again (a mole under the left eye, a scuffed right heel) and offers to confirm a face from the wall; where the woman went is still unknown."
+        }
+      ],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Said she would know the grey-stoled woman's face again and offered to watch the hall steps and say yes or no to a face, nothing more.",
+          "learned": [
+            "Would know the grey-stoled woman's face again: a mole under the left eye, a scuffed heel on the right boot",
+            "Never saw the grey-stoled woman leave by the front steps",
+            "Cannot leave the wall until the week's rope is paid out"
+          ],
+          "relationshipDelta": 1
         }
       ],
       "factUpdates": [
         {
-          "op": "claim",
-          "saidBy": "rope-hauling-woman",
-          "text": "The Cantor has her own side door and does not use the hall's front steps; the woman in the grey stole came up the front steps, and the front door opened before she knocked. Hessa will not swear the woman was Ilse.",
-          "truth": true,
-          "speakerBelieves": true
-        },
+          "op": "add",
+          "text": "Hessa Dunmarrow saw the grey-stoled woman close enough to mark a mole under the left eye and a scuffed heel on the right boot, and says she would know her face again. She never saw her come out of the hall.",
+          "subjectId": "rope-hauling-woman",
+          "by": "Hessa Dunmarrow",
+          "at": "the terrace wall beside the Warden Council's hall"
+        }
+      ],
+      "codexUpdates": [
         {
-          "op": "confirm",
-          "id": "claim-3",
-          "how": "Verity found Hessa's account true under direct questioning about her motive and her master."
+          "topic": "standing-seals",
+          "label": "Standing Seals",
+          "kind": "lore",
+          "fact": "Hessa Dunmarrow can recognise the grey-stoled woman by sight (a mole under the left eye, a scuffed right heel) but did not see her leave the hall; the Cantor's own side door opens onto the kitchen yard.",
+          "links": [
+            "harmonic-heights-terrace",
+            "quest-the-lawspeakers-seal"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The Cantor's side door of the Warden Council's hall lets onto the kitchen yard.",
+          "subPlace": {
+            "name": "The Kitchen Yard",
+            "parent": "harmonic_heights_terrace",
+            "note": "Behind the Warden Council's hall; the Cantor's side door opens onto it.",
+            "visited": false
+          }
         }
       ],
       "scene": {
-        "setting": "Outdoors on the lower terrace of Harmonic Heights, at the wall beside the Warden Council's long low hall, mid-afternoon. Wet stone underfoot, the hall's front steps and door in view across the flags.",
+        "setting": "Outdoors on the lower terrace of Harmonic Heights, at the wall beside the Warden Council's long low hall, afternoon. Wet stone underfoot, the hall's front steps and door in view across the flags.",
         "npcsPresent": [
           {
             "name": "Hessa Dunmarrow",
-            "state": "leaning on the slack rope at the terrace wall, having answered plainly"
+            "state": "leaning on the slack rope at the terrace wall, offering to watch the steps for a face"
           },
           {
             "name": "Quill",
-            "state": "beside Vell, notebook open, one line written"
+            "state": "beside Vell, notebook open, writing down the mole and the heel"
           },
           {
             "name": "Corvin Aldertide",
@@ -381,48 +414,22 @@
         ],
         "threads": [
           "whether the grey-stoled woman is Ilse Corvane Hathe",
-          "who opened the hall door before she knocked",
+          "where the grey-stoled woman went after entering the hall",
           "what the bundle held before it was opened"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "rope-hauling-woman",
-          "here": true,
-          "note": "Vell asked why she was telling this; under Verity Hessa answered that she gains nothing, works for the terrace wardens, and wants to be left out of whatever follows.",
-          "learned": [
-            "Hauls for the terrace wardens, paid by the week regardless of what she says",
-            "Asked no honest question about the grey-stoled woman for three days before Vell"
-          ],
-          "relationshipDelta": 1
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "harmonic-heights-terrace",
-          "label": "Harmonic Heights — Lower Terrace",
-          "kind": "place",
-          "entityId": "harmonic-heights-terrace",
-          "fact": "Hessa Dunmarrow, questioned under Verity, confirmed she speaks without gain and hauls for the terrace wardens; her account of the side door, front steps, and the unprompted door stands true.",
-          "links": [
-            "standing-seals",
-            "quest-the-lawspeakers-seal"
-          ]
-        }
-      ],
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower terrace of Harmonic Heights, at the wall beside the Warden Council's long low hall, mid-afternoon. Wet stone underfoot, the hall's front steps and door in view across the flags.",
+      "setting": "Outdoors on the lower terrace of Harmonic Heights, at the wall beside the Warden Council's long low hall, afternoon. Wet stone underfoot, the hall's front steps and door in view across the flags.",
       "npcsPresent": [
         {
           "name": "Hessa Dunmarrow",
-          "state": "leaning on the slack rope at the terrace wall, having answered plainly"
+          "state": "leaning on the slack rope at the terrace wall, offering to watch the steps for a face"
         },
         {
           "name": "Quill",
-          "state": "beside Vell, notebook open, one line written"
+          "state": "beside Vell, notebook open, writing down the mole and the heel"
         },
         {
           "name": "Corvin Aldertide",
@@ -449,17 +456,17 @@
       ],
       "threads": [
         "whether the grey-stoled woman is Ilse Corvane Hathe",
-        "who opened the hall door before she knocked",
+        "where the grey-stoled woman went after entering the hall",
         "what the bundle held before it was opened"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 15,
+    "hour": 16,
     "realAnchor": null,
     "part": 0.5
   },
@@ -669,14 +676,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Corvin admitted publicly that the bundle was opened once in his presence; he will name who only out of earshot of the hall door.",
         "Corvin named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the one who opened the bundle — out of earshot of the hall door, before Vell and Halvard.",
         "Halvard's Fault Sense named the gap in Corvin's account: 'settling properly' was Ilse's framing, accepted without examination. The question now is whether the bundle holds what it held before she opened it.",
         "The fallen Kept Hunger seal shows a later-cut notch and parcel-wax, tying it to the hand that opened and retied Corvin's bundle.",
         "Vell lifted the cantor's wax from the fallen seal's notch and kept it, then climbed back and watched the terrace react in silence.",
         "Hessa saw a woman in a grey cantor's stole enter the Warden Council's hall unannounced; the door was opened for her before she knocked.",
         "Hessa will not swear the grey-stoled woman was Ilse, but says the Cantor uses a side door and the hall's front door opened for the woman before she knocked.",
-        "Hessa, questioned under Verity, confirmed she speaks without gain; she holds to side door vs front steps but still will not name the grey-stoled woman."
+        "Hessa, questioned under Verity, confirmed she speaks without gain; she holds to side door vs front steps but still will not name the grey-stoled woman.",
+        "Hessa says she would know the grey-stoled woman's face again (a mole under the left eye, a scuffed right heel) and offers to confirm a face from the wall; where the woman went is still unknown."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -987,9 +994,8 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "relationship": 2,
+      "relationship": 3,
       "history": [
-        "[d5] hauling rope along the wall, slower while Vell passes and Halvard reads",
         "[d5] Stopped hauling rope to watch Vell confront Corvin.",
         "[d5] Stopped hauling rope on the terrace wall to watch Vell go down to the cut.",
         "[d5] Stopped hauling rope on the wall to listen to Corvin's admission.",
@@ -998,15 +1004,18 @@
         "[d5] Gave Vell the smallest tilt of the chin toward the hall.",
         "[d5] Told Vell a woman in a grey cantor's stole entered the hall unannounced and the door was opened for her before she knocked.",
         "[d5] Declined to swear the grey-stoled woman was Ilse by name; pointed out the Cantor uses a side door, and that the front door opened for the woman before she knocked.",
-        "[d5] Vell asked why she was telling this; under Verity Hessa answered that she gains nothing, works for the terrace wardens, and wants to be left out of whatever follows."
+        "[d5] Vell asked why she was telling this; under Verity Hessa answered that she gains nothing, works for the terrace wardens, and wants to be left out of whatever follows.",
+        "[d5] Said she would know the grey-stoled woman's face again and offered to watch the hall steps and say yes or no to a face, nothing more."
       ],
       "knownFacts": [
-        "Saw a grey-stoled woman enter the Warden Council's hall unannounced just after Vell climbed back down",
         "Has hauled on the lower terrace wall for eleven years and knows who is let in and who waits",
         "The Cantor has her own door round the side of the hall and uses it",
         "The woman in the grey stole came up the front steps as if wanting to be seen and not stopped",
         "Hauls for the terrace wardens, paid by the week regardless of what she says",
-        "Asked no honest question about the grey-stoled woman for three days before Vell"
+        "Asked no honest question about the grey-stoled woman for three days before Vell",
+        "Would know the grey-stoled woman's face again: a mole under the left eye, a scuffed heel on the right boot",
+        "Never saw the grey-stoled woman leave by the front steps",
+        "Cannot leave the wall until the week's rope is paid out"
       ],
       "skillsObserved": [
         "close observation of who enters the hall"
@@ -1024,7 +1033,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 11
+      "met": 12
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -1326,7 +1335,8 @@
         "[d5] A bark-giant wanderer arrived at the drainage cut at dawn, drawn by what he says he heard in the roots, and was made to show his hands before he spoke.",
         "[d5] The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove.",
         "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare.",
-        "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked."
+        "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked.",
+        "[d5] The Cantor's side door of the Warden Council's hall lets onto the kitchen yard."
       ],
       "flags": {},
       "subPlaces": {
@@ -1345,6 +1355,14 @@
           "lastSeen": 5,
           "visited": true,
           "note": "A dry drainage cut below the lower terrace where the Kept Hunger came up and was stilled."
+        },
+        "the-kitchen-yard": {
+          "name": "The Kitchen Yard",
+          "parentId": "harmonic_heights_terrace",
+          "day": 5,
+          "lastSeen": 5,
+          "visited": false,
+          "note": "Behind the Warden Council's hall; the Cantor's side door opens onto it."
         }
       },
       "lastVisit": 5,
@@ -2973,7 +2991,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 82,
+    "turnsSinceOffer": 83,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6382,7 +6400,8 @@
           "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks.",
           "[d5] Corvin Aldertide has now said before a gathered crowd that the disputed bundle was opened once in his presence. The opener's name is the missing piece, and he fears the hall door more than the question.",
           "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
-          "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted."
+          "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted.",
+          "[d5] Hessa Dunmarrow can recognise the grey-stoled woman by sight (a mole under the left eye, a scuffed right heel) but did not see her leave the hall; the Cantor's own side door opens onto the kitchen yard."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -7166,17 +7185,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 28.970335391386808,
-    "patient": 2.2052863110751546,
-    "craft": 0.16155943670880246,
-    "generous": 0.8090439286838946,
-    "cautious": 20.05015310169191,
-    "strategic": 9.820823153226193,
-    "social": 18.328982460581543,
-    "risky": 4.3058461929312,
-    "carousing": 0.208106753070393,
-    "ruthless": 2.5226750706861347,
-    "physical": 1.635397921881828
+    "cerebral": 28.246077006602135,
+    "patient": 2.1501541532982755,
+    "craft": 0.1575204507910824,
+    "generous": 0.7888178304667972,
+    "cautious": 20.548899274149612,
+    "strategic": 9.575302574395538,
+    "social": 18.870757899067005,
+    "risky": 4.198200038107919,
+    "carousing": 0.20290408424363318,
+    "ruthless": 2.459608193918981,
+    "physical": 1.5945129738347823
   },
   "aptitudes": [
     "strategist",
@@ -7187,7 +7206,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 73,
+  "actionCount": 74,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7456,15 +7475,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797174353047,
-  "rev": 263,
+  "updatedAt": 1797174495049,
+  "rev": 264,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 14
+    "the_echo_vale": 15
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7830,10 +7849,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T15:05:53.038Z",
+      "lastAt": "2026-12-13T15:08:15.044Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 5
+      "beats": 6
     }
   ],
   "filmsUnlocked": {
@@ -8249,23 +8268,31 @@
       "speakerBelieves": true,
       "settledDay": 5,
       "how": "Verity found Hessa's account true under direct questioning about her motive and her master."
+    },
+    {
+      "id": "rope-hauling-woman",
+      "text": "Hessa Dunmarrow saw the grey-stoled woman close enough to mark a mole under the left eye and a scuffed heel on the right boot, and says she would know her face again. She never saw her come out of the hall.",
+      "day": 5,
+      "subjectId": "rope-hauling-woman",
+      "by": "Hessa Dunmarrow",
+      "at": "the terrace wall beside the Warden Council's hall"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 70,
-    "choices": 69,
-    "questUpdates": 63,
-    "scene": 69,
-    "factUpdates": 45,
-    "codexUpdates": 59,
-    "placeUpdates": 33,
-    "sceneEnded": 66,
+    "sceneSummary": 71,
+    "choices": 70,
+    "questUpdates": 64,
+    "scene": 70,
+    "factUpdates": 46,
+    "codexUpdates": 60,
+    "placeUpdates": 34,
+    "sceneEnded": 67,
     "generateRequest": 2,
-    "characterDeltas": 56,
-    "npcUpdates": 60,
+    "characterDeltas": 57,
+    "npcUpdates": 61,
     "timeOps": 58,
     "_engineClosedScene": 3,
     "ledgerEvents": 3,
@@ -8276,7 +8303,7 @@
     "_round": 2,
     "_leads": 2
   },
-  "_opTurns": 70,
+  "_opTurns": 71,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8565,11 +8592,11 @@
     "craft": 1,
     "study": 29,
     "help": 2,
-    "careful": 44,
+    "careful": 45,
     "scout": 10,
     "investigate": 29,
     "analyze": 10,
-    "persuade": 32,
+    "persuade": 33,
     "plan": 10,
     "risky": 10,
     "discipline": 2,
@@ -8689,7 +8716,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 36,
+  "_sincePair": 37,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -8809,475 +8836,475 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "location": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "region": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "mapHere": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "groundDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sovereignMark": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "seats": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "lore": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "traditionMotiveDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sheetsDetail": {
-      "reached": 10,
-      "produced": 9
+      "reached": 11,
+      "produced": 10
     },
     "rules": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "recentTurns": {
-      "reached": 10,
-      "produced": 9
+      "reached": 11,
+      "produced": 10
     },
     "timeLabel": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "npcRegistryDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "mintedUnmetDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "standingDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "recalledDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "bearingsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "caravansDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "presenceDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sceneState": {
-      "reached": 10,
-      "produced": 9
+      "reached": 11,
+      "produced": 10
     },
     "holdingsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "archDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "debtsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "questsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "structuredQuestsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "companionsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "placeMemoryDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "agesMissingDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "newsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "worldArcsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "legendsPursuableDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "reachableDeadDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "resolution": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "playerInput": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "exactWords": {
-      "reached": 10,
+      "reached": 11,
       "produced": 4
     },
     "travelDirective": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 2
     },
     "teacherOfferDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 5
     },
     "pairDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "heldDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 2
     },
     "placeSlipDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "claimsDetail": {
-      "reached": 10,
-      "produced": 9
+      "reached": 11,
+      "produced": 10
     },
     "evolvedItemsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "perilNote": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "bookkeepingRestate": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "heldMeetDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "repairPanelDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "teacherDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "availableEncounters": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "partyDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "registerDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "legendDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "assignmentsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "schoolsDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "sharedCanonDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "wishesDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "journeyDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "benchDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "housesHereDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "jobsDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 7
     },
     "passageDetail": {
-      "reached": 9,
+      "reached": 10,
       "produced": 0
     }
   },
@@ -9437,11 +9464,6 @@
     }
   },
   "storyBefore": [
-    {
-      "player": "\"Halvard, with me.\" I go down to the drainage cut where the Kept Hunger still stands and put Unbearable Word to it, the one true thing it can't bear, to stop it before it comes up onto the terrace again.",
-      "summary": "Vell took Halvard down to the drainage cut and spoke Unbearable Word to the Kept Hunger, stilling it and loosening its rotted seal.",
-      "narration": "You walk the length of the terrace wall with Halvard a step behind, past the hauling hands, who have stopped their rope again to watch you go, and down the slope to where the drainage cut opens in the stone. The Kept Hunger stands at its mouth with its back to you. It is grey and tall, lopsided, and the rotted seal on its chest hangs from one strap. White frost rims the stones around its feet and stops a stride short of yours. Halvard halts at your shoulder and does not speak.\n\nYou stand where it would have to turn to see you and say the one thing you know to be so: \"You were built to keep a thing, and the keeping failed, and nobody came to tell you it was over. You aren't holding anything now. You are only holding.\" You are certain of every word, and that is why it lands. The vessel does not flinch. It stops moving altogether, the way a hand stops when it forgets what it was reaching for. The frost ring shivers once and goes still. Something inside the grey shell makes a low sound like a latch giving, and the strap holding the seal lets go and drops it to the wet stone.\n\nIt does not turn on you or come up the slope. It stands there, emptied of its errand, and you feel the cost in your own chest, where the word came out of you and will not go back in. Quill's hand finds your sleeve. Up on the wall the rope-hands have gone quiet. Halvard is looking at the fallen seal, then at you, with the face of someone deciding what he just saw."
-    },
     {
       "player": "Ask Quill what the vessel was built to hold, now that it has stopped.",
       "summary": "Vell asked Quill what the Kept Hunger was made to hold; Quill read it as a vessel that kept one thing still, whose seal rotted and left its keeping running on nothing, and cannot say whether what it held is gone or loose.",

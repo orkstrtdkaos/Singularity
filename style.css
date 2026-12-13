@@ -1094,6 +1094,7 @@ img[data-lightbox] { cursor: zoom-in; }
 .screen label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-dim); margin-bottom: 4px; }
 .screen .hint { font-size: 12px; color: var(--ink-dim); margin-top: 3px; }
 /* CCODE-355: the player's own words need room to be written in — a note, not a code field */
+#set-key, #set-pat { width: min(100%, 360px); }   /* Aevi F148: 139 px cut their "Not needed — …" placeholders */
 #set-wishes { display: block; width: 100%; box-sizing: border-box; min-height: 96px; resize: vertical; font-family: var(--font); font-size: 14px; line-height: 1.5; }
 .opt-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .opt { background: var(--panel2); border: 1px solid var(--border); color: var(--ink); border-radius: 8px; padding: 8px 14px; font-size: 13px; }

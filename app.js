@@ -10959,8 +10959,8 @@ function renderCreate() {
     chrome(`<div class="screen">
       <h2>${esc(state.name)}'s Story</h2>
       <p class="hint" style="margin-bottom:14px">This is what makes them a character and not a bystander. The GM grounds every scene in it. Fill it in, or let the valley weave a draft you can edit.${state.bioDraft ? " <strong>What you said about yourself is already here.</strong> Change anything you like." : ""}</p>
-      ${FIELDS.map(([k, label, ph]) => `<div class="field"><label>${label}</label><input id="bio-${k}" value="${esc(bio[k])}" placeholder="${esc(ph)}"></div>`).join("")}
-      <div class="field"><label>Their story so far</label><textarea id="bio-story" rows="4" style="width:100%" placeholder="A few sentences tying it together">${esc(bio.story)}</textarea></div>
+      ${FIELDS.map(([k, label, ph]) => `<div class="field"><label for="bio-${k}">${label}</label><input id="bio-${k}" style="width:100%" value="${esc(bio[k])}" placeholder="${esc(ph)}"></div>`).join("")}
+      <div class="field"><label for="bio-story">Their story so far</label><textarea id="bio-story" rows="4" style="width:100%" placeholder="A few sentences tying it together">${esc(bio.story)}</textarea></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button class="btn secondary" id="bio-weave">✦ Weave in the valley</button>
         ${revertTo ? `<button class="btn secondary" id="bio-revert">↺ Revert to what I wrote</button>` : ""}

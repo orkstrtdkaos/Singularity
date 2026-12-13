@@ -505,7 +505,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.33.5",
+    "updatesToldTo": "2.33.6",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -528,7 +528,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4002,
+    "lastGenCount": 4003,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -575,7 +575,7 @@
         "echo_vale.thornwake_glade"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T18:50:08.990Z",
+    "lastSharedReadAt": "2026-12-13T19:47:45.765Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1525,6 +1525,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.5 — 10 fixed, 2 changed.",
         "loggedAt": "2026-12-13T18:50:14.316Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.6",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.6 — 1 fixed.",
+        "loggedAt": "2026-12-13T19:47:51.271Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -2268,7 +2276,10 @@
         "aliases": [],
         "createdDay": 1,
         "entityId": "the-thin-door",
-        "updatedDay": 1
+        "updatedDay": 1,
+        "summary": "A spiral on the Tide Steps landing resists Pattern-Sense readings, its family unknown, and seems to pull the eye toward a gap in its line; Maren copied it into her notebook. The far end of Wellspring's arcade holds a doorway-sized soundless gap, lit at the same wrong angle as the landing spiral, where the amplified grief does not enter and the air tastes of metal, as Maren noticed on the hillside. Marrow says nothing in the gap is ending or living and that it cannot attend the place, which it does not like. Ilse, eleven years a Threnodist, has never walked to the gap and cannot feel toward it; the halls keep no song or story of it, children are kept back, and no one is known to have…",
+        "summarisedAt": 8,
+        "summaryDay": 1
       }
     }
   },
@@ -2304,7 +2315,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2314,7 +2325,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -2326,7 +2337,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -2346,7 +2357,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -2369,9 +2380,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2418,7 +2429,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -2430,7 +2441,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -2442,9 +2453,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -2457,7 +2468,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -2469,7 +2480,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2489,7 +2500,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -2501,7 +2512,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -2521,7 +2532,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -2637,7 +2648,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -2686,9 +2697,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -2697,7 +2708,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -2705,7 +2716,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2728,7 +2739,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -2736,7 +2747,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -2753,7 +2764,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -2765,7 +2776,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -2773,7 +2784,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -2785,7 +2796,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
@@ -3031,8 +3042,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797188385885,
-  "rev": 47,
+  "updatedAt": 1797191271271,
+  "rev": 50,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3740,24 +3751,23 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 14,
-    "choices": 14,
-    "characterDeltas": 13,
-    "scene": 14,
+    "sceneSummary": 13,
+    "choices": 13,
+    "characterDeltas": 12,
+    "scene": 13,
     "npcUpdates": 8,
-    "codexUpdates": 8,
+    "codexUpdates": 7,
     "placeUpdates": 5,
-    "timeOps": 10,
-    "sceneEnded": 13,
-    "questUpdates": 9,
+    "timeOps": 9,
+    "sceneEnded": 12,
+    "questUpdates": 8,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 2,
-    "newEncounter": 1,
-    "ledgerEvents": 1
+    "factUpdates": 1,
+    "newEncounter": 1
   },
-  "_opTurns": 14,
+  "_opTurns": 13,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-13T18:51:30.405Z",

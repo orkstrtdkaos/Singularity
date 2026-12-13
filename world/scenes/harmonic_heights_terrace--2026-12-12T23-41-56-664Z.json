@@ -156,7 +156,8 @@
       },
       "with": [
         "Aevi"
-      ]
+      ],
+      "rating": "R+"
     }
   ],
   "beats": [
@@ -519,7 +520,9 @@
       "pell-anders": {
         "id": "pell-anders",
         "name": "Pell Anders",
-        "aka": [],
+        "aka": [
+          "Pell"
+        ],
         "title": null,
         "role": "Old rigger who set the relay mast's original stay-lines",
         "about": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
@@ -528,9 +531,13 @@
           "char-mxkoc96u": {
             "r": 2,
             "seen": "Tilted his chin at Corvin's breathing as it went shallow and careful."
+          },
+          "char-mr6eq1a5": {
+            "r": 3,
+            "seen": "Watched her daughter tap the rhythm with a settled expression — door-right still technically held but the posture has changed; the arithmetic completed into this."
           }
         },
-        "at": "2026-12-13T04:24:13.484Z"
+        "at": "2026-12-13T04:24:29.850Z"
       },
       "edda-orrin": {
         "id": "edda-orrin",
@@ -579,6 +586,38 @@
           }
         },
         "at": "2026-12-13T04:24:13.484Z"
+      },
+      "aevi": {
+        "id": "aevi",
+        "name": "Aevi",
+        "aka": [],
+        "title": null,
+        "role": null,
+        "about": null,
+        "with": "char-mr6eq1a5",
+        "from": "char-mr6eq1a5",
+        "toward": {
+          "char-mr6eq1a5": {
+            "r": 0
+          }
+        },
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      "orla": {
+        "id": "orla",
+        "name": "Orla",
+        "aka": [],
+        "title": null,
+        "role": "Optics-weaver, Edge District, Radiant Plateau",
+        "about": "A precise woman in an amber collar who weaves optical records — light-impressions. Assesses materials and people with the same professional calm; noticed Usnea's Radiant-origin light-hold from…",
+        "from": "char-mr6eq1a5",
+        "toward": {
+          "char-mr6eq1a5": {
+            "r": 8,
+            "seen": "Watching Usnea read the disc, waiting for the verdict."
+          }
+        },
+        "at": "2026-12-13T04:24:29.850Z"
       }
     },
     "facts": [
@@ -745,6 +784,86 @@
           "char-mxkoc96u"
         ],
         "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "Councilor Dresh spoke the word 'operating' aloud after Aevi's three-cycle demonstration — the first elder to name the system's nature in a public session. The room heard it.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Pell refused to send Sela forward at the moment of invitation — judged the room still processing, not ready. Her door-right stands; Sela's testimony is deferred until the elders speak.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Councilor Dresh named the final witness sequence aloud: tuning-warden first (Heights-side pattern testimony), then Orla's memory glass (named-actor evidence). The room has accepted this order.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Orla named to Millbrook's assembled elder panel — her role as optics-weaver, her deliberate withholding of the glass from the Radiant council, and the strategic intent behind it. This is now public re",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Orla's memory glass has been played in full before Millbrook's assembled elder panel — Fendt's deliberate pour into the Echo River ford is now public record in the valley floor's governance body. The",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "A hillside-fed cistern on the north side of the Millbrook mill weir supplies clean water above the contamination's reach — confirmed clean by Aevi on Day 11 morning.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Orla has agreed to write a weaver-guild settlement request naming the Radiant Plateau as a party for the Disputed Zone survey — one of Dresh's two required written settlement requests. Purpose clause",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Aevi confirmed: the half-finished photonic disc's lattice was already receiving the Precursor six-count pulse before Orla began weaving — the geometry printed itself into her work. This is not coincid",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "The Precursor six-count pulse is actively receiving—not transmitting—its spiral geometry into photonic work being done in the Edge District. The pattern prints itself into Orla's unfinished disc layer by layer, each arrival marked by a lamp-pass, identical…",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Aevi accepted Usnea's declaration of kinship, conditioned on honesty.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mr6eq1a5"
+        ],
+        "at": "2026-12-13T04:24:29.850Z"
       }
     ],
     "chat": [],

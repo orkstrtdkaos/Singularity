@@ -11,7 +11,7 @@
   "xp": 18,
   "attributes": {
     "physical": 3,
-    "mental": 3,
+    "mental": 4,
     "social": 3,
     "practical": 3
   },
@@ -65,7 +65,7 @@
   "maxHealth": 38,
   "health": 38,
   "maxEnergy": 108,
-  "energy": 104,
+  "energy": 101,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -637,10 +637,24 @@
         "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Radiant Council is stronger than it was — 32 more under it.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Harmonic Council is stronger than it was — 28 more under it.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.32.7",
+    "updatesToldTo": "2.33.0",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -663,7 +677,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3999,
+    "lastGenCount": 4000,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -705,9 +719,12 @@
       ],
       "char-mxkh6igz::2026-12-13T15:08:47.055Z": [
         "valley.radiant_plateau_edge"
+      ],
+      "char-mxkh6igz::2026-12-13T15:27:08.568Z": [
+        "echo_vale.thornwake_glade"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T15:13:22.526Z",
+    "lastSharedReadAt": "2026-12-13T16:50:09.635Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1625,6 +1642,30 @@
         "worldDay": 166,
         "text": "The game was updated to v2.32.7 — 2 changed.",
         "loggedAt": "2026-12-13T15:13:28.858Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Radiant Council is stronger than it was — 32 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T16:50:14.933Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Harmonic Council is stronger than it was — 28 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T16:50:14.933Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.0",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.0 — 1 new, 6 fixed, 4 changed.",
+        "loggedAt": "2026-12-13T16:50:14.933Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -1654,13 +1695,13 @@
     "strength": 3,
     "agility": 3,
     "reason": 3,
-    "insight": 3,
+    "insight": 5,
     "presence": 3,
     "rapport": 3,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 2,
+  "pendingSubPoints": 0,
   "skillPoints": 0,
   "discoveries": [],
   "ladderPaid": {
@@ -2397,7 +2438,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2407,8 +2448,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 32,
+      "grewDay": 1
     },
     "power_harmonic_heights": {
       "known": {
@@ -2417,8 +2460,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 1
     },
     "power_millbrook_council": {
       "known": {
@@ -2435,8 +2480,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 1
     },
     "power_grovehome_moot": {
       "known": {
@@ -2456,9 +2503,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2505,8 +2552,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 1
     },
     "power_seraphic_orders": {
       "known": {
@@ -2515,8 +2564,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 44,
+      "grewDay": 1
     },
     "power_deepwood_moot": {
       "known": {
@@ -2525,9 +2576,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -2540,8 +2591,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 24,
+      "grewDay": 1
     },
     "power_wayhouse_compact": {
       "known": {
@@ -2550,8 +2603,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 18,
+      "grewDay": 1
     },
     "power_bedrock_assize": {
       "known": {
@@ -2568,8 +2623,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 1
     },
     "power_court_of_the_turned_coat": {
       "known": {
@@ -2578,8 +2635,10 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 26,
+      "grewDay": 1
     },
     "power_stillhold_calm": {
       "known": {
@@ -2596,8 +2655,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 7,
+      "grewDay": 1
     },
     "power_table_of_kept_terms": {
       "known": {
@@ -2710,8 +2771,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 58,
+      "grewDay": 1
     },
     "power_drowned_crown": {
       "known": {
@@ -2757,9 +2820,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_keelmouth_slip",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -2768,14 +2831,18 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 14,
+      "grewDay": 1
     },
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 18,
+      "grewDay": 1
     },
     "power_vacated_custody": {
       "lastVerb": "levy",
@@ -2795,14 +2862,18 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 1
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 1
     },
     "power_the_scouring": {
       "lossFrom": null,
@@ -2816,8 +2887,10 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 14,
+      "grewDay": 1
     },
     "power_hand_of_the_open_figure": {
       "lastVerb": "patrol",
@@ -2826,14 +2899,18 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 1
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 10,
+      "grewDay": 1
     },
     "power_council_of_mavens": {
       "lastVerb": "protect",
@@ -2842,7 +2919,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
@@ -3079,8 +3156,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797174808860,
-  "rev": 14,
+  "updatedAt": 1797180656151,
+  "rev": 18,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3111,479 +3188,479 @@
   "_pinsInitialized": true,
   "establishedFacts": [],
   "regionsKnown": {
-    "the_feeling_coast": 4
+    "the_feeling_coast": 5
   },
   "_promptRows": {
     "character": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "location": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "region": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "mapHere": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "groundDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "seats": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "lore": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "traditionMotiveDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "sheetsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "rules": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "recentTurns": {
-      "reached": 4,
-      "produced": 3
-    },
-    "timeLabel": {
-      "reached": 4,
+      "reached": 5,
       "produced": 4
     },
+    "timeLabel": {
+      "reached": 5,
+      "produced": 5
+    },
     "npcRegistryDetail": {
-      "reached": 4,
-      "produced": 3
+      "reached": 5,
+      "produced": 4
     },
     "mintedUnmetDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "standingDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "recalledDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "caravansDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "presenceDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "sceneState": {
-      "reached": 4,
-      "produced": 3
+      "reached": 5,
+      "produced": 4
     },
     "holdingsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "archDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "debtsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "questsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "structuredQuestsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "traditionArcDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "companionsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "placeMemoryDetail": {
-      "reached": 4,
-      "produced": 3
+      "reached": 5,
+      "produced": 4
     },
     "agesMissingDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "worldArcsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "legendsPursuableDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "reachableDeadDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "resolution": {
-      "reached": 4,
-      "produced": 3
+      "reached": 5,
+      "produced": 4
     },
     "playerInput": {
-      "reached": 4,
+      "reached": 5,
       "produced": 1
     },
     "exactWords": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 1
     },
     "teacherOfferDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 4,
-      "produced": 1
+      "reached": 5,
+      "produced": 2
     },
     "pairDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "heldDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "claimsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "perilNote": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 4,
-      "produced": 3
+      "reached": 5,
+      "produced": 4
     },
     "heldMeetDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "teacherDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "availableEncounters": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "partyDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "registerDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "legendDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "schoolsDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "sharedCanonDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "wishesDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "benchDetail": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "housesHereDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 4,
-      "produced": 4
+      "reached": 5,
+      "produced": 5
     },
     "jobsDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     }
   },
@@ -3796,7 +3873,7 @@
     "schemaVersion": 1,
     "uses": {
       "pattern_sense": 4,
-      "numen_sense": 4,
+      "numen_sense": 5,
       "order_sense": 4,
       "formcraft": 4,
       "physicians_tome": 4,
@@ -3806,7 +3883,8 @@
     "coActivations": {},
     "aspirations": [],
     "lastUsed": {
-      "pattern_sense": 166
+      "pattern_sense": 166,
+      "numen_sense": 166
     }
   },
   "companionBonds": {

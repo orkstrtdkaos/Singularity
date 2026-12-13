@@ -187,7 +187,7 @@
       }
     ],
     "lastTurn": {
-      "narration": "\"A rib,\" Ilse says, and her whole face tilts toward you, as if the word itself were something to be felt. \"Yes. Of course.\" She doesn't ask what happened or why you are on the floor. She has watched all of it from the benches, and she says so with her eyes before she says anything else. \"The halls keep a bonesetter for the fishers, a woman who works the east stair. The tide breaks more ribs here than the knives do.\"\n\nShe crouches, hands still open, and the wet on her face doesn't hurt her voice. \"Her name is Carol Lyall. She works out of the netting sheds below the east stair, where the fishers' quarter begins, and she'll be there until the lamps come up. You can't walk it with that rib unless you go slowly. I can take your arm.\" A pause, honest as everything she says. \"It is the same way the salt-coated man went, up the arcade and then down. I won't tell you that is nothing.\"\n\nMarrow shifts against your hip, a rustle of grey-black feathers, and turns its calm eye down the arcade where the man went. It says nothing, and the silence has the same weight it had when you asked it to bring the thing to you.",
+      "narration": "\"A rib,\" Ilse says, and her whole face tilts toward you, as if the word itself were something to be felt. \"Yes. Of course.\" She doesn't ask what happened or why you are on the floor. She has watched all of it from the benches, and she says so with her eyes before she says anything else. \"The halls keep a bonesetter for the fishers, a woman who works the east stair. The tide breaks more ribs here than the knives do.\"\n\nShe crouches, hands still open, and the wet on her face doesn't hurt her voice. \"Her name is Carol Lyall. She works out of the netting sheds below the east stair, where the fishers' quarter begins, and she'll be there until the lamps come up. You can't walk it with that rib unless you go slowly. I can take your arm.\" A pause, honest as everything she says. \"It is the same way the salt-coated man went, up the arcade and then down. I won't tell you that is nothing.\"\n\nMarrow shifts against your hip, a rustle of grey-black feathers, and turns its calm eye down the arcade where the man went. It says nothing, and the silence has the same weight it had when you asked it to bring the thing to you.\n\n*✦ The world grows — **Carol Lyall** is now a real presence in this place.*",
       "sceneSummary": "Maren asked Ilse who could properly set her cracked rib; Ilse named Carol Lyall, a bonesetter in the netting sheds below the east stair, on the same way the salt-coated man took.",
       "choices": [
         {
@@ -701,7 +701,10 @@
         "primary": "threnodist"
       },
       "domainsSource": "derived",
-      "heardOf": true
+      "heardOf": true,
+      "_filledFromGenerate": true,
+      "_mergedFrom": "carol-lyall",
+      "appearance": "A broad, weathered woman in a salt-stiff apron over a faded blue smock, forearms scarred pale from net-cord and old splints, grey hair tied up with a strip of tarred line. Her hands are large, warm, and steady. A satchel of linen bindings, a clay pot of comfrey salve, and a coil of cord hang at her hip. Her shed smells of brine, tar, and drying kelp."
     }
   },
   "placeMemory": {
@@ -2675,7 +2678,8 @@
         "label": "Carol Lyall",
         "kind": "person",
         "facts": [
-          "[d1] Bonesetter of the fishers' quarter"
+          "[d1] Bonesetter of the fishers' quarter",
+          "[d1] Bonesetter"
         ],
         "links": [],
         "aliases": [],
@@ -3277,6 +3281,14 @@
   },
   "gallery": [
     {
+      "kind": "npc",
+      "prompt": "Carol Lyall",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=55432&nologo=true",
+      "caption": "Carol Lyall",
+      "worldDay": 166,
+      "at": "2026-12-13T22:51:28.239Z"
+    },
+    {
       "kind": "moment",
       "prompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren bound her wound at the lip of the gap, finding and easing a second hurt under the f",
       "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%E2%80%A6.%20The%20moment%3A%20Maren%20bound%20her%20wound%20at%20the%20lip%20of%20the%20gap%2C%20finding%20and%20easing%20a%20second%20hurt%20under%20the%20first%2C%20while%20Marrow%20settled%20on%20her%20knee%20and%20Ilse%20came%20down%E2%80%A6%2C%20at%20Wellspring%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=99438&nologo=true",
@@ -3453,11 +3465,110 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797202281327,
-  "rev": 79,
+  "updatedAt": 1797202288239,
+  "rev": 80,
   "generated": {
     "schemaVersion": 1,
-    "npc": {},
+    "npc": {
+      "carol-lyall-bonesetter": {
+        "schemaVersion": 1,
+        "id": "carol-lyall-bonesetter",
+        "name": "Carol Lyall",
+        "tradition": "tidewright",
+        "tier": "common",
+        "alignment": "neither",
+        "role": "Bonesetter",
+        "archetype": "the healer",
+        "spectrum": {
+          "emotional_logical": 0.7,
+          "falsehood_truth": 0.2
+        },
+        "sex": "female",
+        "age": 58,
+        "gender": "woman",
+        "pronouns": "she/her",
+        "appearance": "A broad, weathered woman in a salt-stiff apron over a faded blue smock, forearms scarred pale from net-cord and old splints, grey hair tied up with a strip of tarred line. Her hands are large, warm, and steady. A satchel of linen bindings, a clay pot of comfrey salve, and a coil of cord hang at her hip. Her shed smells of brine, tar, and drying kelp.",
+        "disposition": "Blunt, unhurried, and openly moved by other people's pain. She weeps freely while she works and does not apologise for it. Trusts a stranger quickly if they are honest about hurting; wary of anyone who hides a wound.",
+        "wants": "To see the fishers' quarter's broken and bruised mended well enough that the people who depend on their hands can go back to the water.",
+        "knowledge": [
+          "Which of the stair-hands broke a rib last spring and set it crooked on purpose, so it would hold under the net.",
+          "A bone can be set in a single breath if the one setting it is not afraid of the sound it makes.",
+          "The tide-wardens' sealed ledger lists every bonesetting in the quarter, and she has never once let them read her copy."
+        ],
+        "fears": [
+          "A patient dying under her hands while the whole quarter watches and grieves with her.",
+          "Losing the feeling for the work, so that setting a bone becomes only a task."
+        ],
+        "rivals": [],
+        "deathRoad": null,
+        "offscreenVerbs": [
+          "sets a child's wrist at the east stair and sings to keep them still",
+          "trades comfrey salve for a week of mended nets",
+          "sits up with a drowned man's widow until the lamps go out"
+        ],
+        "personalVerbs": [
+          "humming over a splint",
+          "weeping openly at a clean break",
+          "telling a patient the truth about how long the healing will take"
+        ],
+        "placing": "A bonesetter in her netting shed below the east stair of Wellspring, sorting bindings by the tide-line of the morning's catch.",
+        "homeLocation": "wellspring",
+        "assistTags": [
+          "heal",
+          "bind",
+          "ward",
+          "steady"
+        ],
+        "vocation": "ATTENDANT",
+        "domains": {
+          "primary": "threnodist"
+        },
+        "fullName": "Carol Maud Lyall",
+        "nameKnown": "many",
+        "title": "Bonesetter of the Fishers' Quarter",
+        "legend": {
+          "tier": "common",
+          "alignment": "neither",
+          "presencePattern": {
+            "beats": [],
+            "rarity": "common"
+          },
+          "signature": "Sets bones in the netting shed below the east stair, and the whole quarter knows the sound of her weeping over a clean break. Men who would not cry for themselves will cry for her.",
+          "threading": "",
+          "weight": 8
+        },
+        "_gen": {
+          "entityId": "carol-lyall",
+          "type": "npc",
+          "birthWeight": 1,
+          "engagementScore": 0,
+          "tier": "fresh",
+          "rating": "PG-13",
+          "provenance": {
+            "playerKey": "player-8q2q06",
+            "characterId": "char-mxlyr5pq",
+            "locationId": "wellspring",
+            "day": 1,
+            "worldDay": null,
+            "hint": "Carol Lyall, bonesetter of the fishers' quarter, in her netting shed below the east stair",
+            "why": "Maren is likely to seek her out to have the cracked rib set"
+          },
+          "attentionHistory": [],
+          "createdDay": 1,
+          "repaired": false,
+          "stubbed": false,
+          "romanceEligible": true
+        },
+        "domainsSource": "derived",
+        "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=55432&nologo=true",
+        "personality": {
+          "warmth": 0.45,
+          "trust": 0.55,
+          "candor": 0.6,
+          "patience": 0.55
+        }
+      }
+    },
     "location": {},
     "arc": {},
     "creature": {},

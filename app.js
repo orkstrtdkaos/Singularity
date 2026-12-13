@@ -5404,7 +5404,13 @@ function domainCircleSVG(idx, { primary = null, secondary = null, tertiary = nul
   const roleOf = t => t === primary ? "primary" : t === secondary ? "secondary" : t === tertiary ? "tertiary" : closed.has(t) ? "closed" : selectable(t) ? "pickable" : "dim";
   const antiP = primary ? antipodeOf(primary, idx) : null;
   const at = t => nodes.find(z => z.t === t);
-  return `<svg viewBox="0 0 520 430" class="great-circle">
+  // Aevi's F160: the circle had no name. A circle nobody can pick from is one picture, named by what it shows;
+  // one with pickable nodes is a group of buttons, named so a screen reader knows where it is.
+  const picks = [["primary", primary], ["secondary", secondary], ["tertiary", tertiary]].filter(([, t]) => t).map(([k, t]) => `${k} ${traditionLabel(t)}`);
+  const anyPick = nodes.some(nd => selectable(nd.t));
+  const named = anyPick ? `role="group" aria-label="The great circle — pick a people${picks.length ? `; so far: ${esc(picks.join(", "))}` : ""}"`
+    : `role="img" aria-label="The great circle${picks.length ? `: ${esc(picks.join(", "))}` : ""}"`;
+  return `<svg viewBox="0 0 520 430" class="great-circle" ${named}>
     <circle cx="${cx}" cy="${cy}" r="${R}" class="gc-ring"/>
     ${primary && antiP && at(primary) && at(antiP) ? `<line x1="${at(primary).x}" y1="${at(primary).y}" x2="${at(antiP).x}" y2="${at(antiP).y}" class="gc-axis"/>` : ""}
     ${nodes.map(nd => { const role = roleOf(nd.t); const st = (idx.stations || []).find(s => s.traditionId === nd.t);
@@ -10937,7 +10943,7 @@ function renderCreate() {
       <h2>Who walks with you?</h2>
       <p class="hint" style="margin-bottom:10px">A companion is yours from the first step. Pick who — and call them what you like.</p>
       <div class="companion-pick">
-        ${roster.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" data-comp="${esc(c.id)}">
+        ${roster.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" aria-pressed="${c.id === state.companionId}" data-comp="${esc(c.id)}">
           <strong>${esc(c.name)}</strong>
           <span class="companion-role">${esc((c.role || "").split("—").slice(1).join("—").trim() || c.role || "")}</span>
         </button>`).join("")}
@@ -11421,7 +11427,8 @@ function renderCreate() {
     };
   }
 
-  /** Prologue step 4: the companion arrives IN the scene — choose + name who stays. */
+  /** Prologue step 4: the companion arrives IN the scene — choose + name who stays.
+   *  Aevi's F161: the picked card was shown by colour only (as the Library's rows were, F149); it says so now (aria-pressed). */
   function renderPrologueCompanion() {
     const o = opening();
     const beat = o.companionBeat || {};
@@ -11434,7 +11441,7 @@ function renderCreate() {
       <h2>Someone stayed</h2>
       <p class="prologue-situation">${esc(beat.situation || "When it was over, someone was still there.")}</p>
       <div class="companion-pick" style="margin-top:10px">
-        ${offered.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" data-comp="${esc(c.id)}"><strong>${esc(c.name)}</strong></button>`).join("")}
+        ${offered.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" aria-pressed="${c.id === state.companionId}" data-comp="${esc(c.id)}"><strong>${esc(c.name)}</strong></button>`).join("")}
       </div>
       <div class="companion-detail"><p class="map-details-desc">${esc(companionProse(chosen, state.companionGender, arrival))}</p>
         <div class="field" style="margin-top:8px"><label for="comp-name">Name (optional)</label><input id="comp-name" value="${esc(state.companionName)}" placeholder="${esc(chosen.name)}"></div>

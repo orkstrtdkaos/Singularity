@@ -172,7 +172,8 @@
       "weight": 2,
       "spread": [
         "valley.harmonic_heights",
-        "valley.radiant_plateau"
+        "valley.radiant_plateau",
+        "valley.the_reclamation_site"
       ],
       "day": 1
     },
@@ -273,7 +274,9 @@
         "investigation"
       ],
       "weight": 2,
-      "spread": [],
+      "spread": [
+        "valley.the_kindly_rest"
+      ],
       "_bonusApplied": 0.25,
       "day": 10
     },
@@ -395,7 +398,11 @@
           "energyCost": null,
           "trivial": true,
           "encounterId": null,
-          "emergenceId": null
+          "emergenceId": null,
+          "toPartner": {
+            "id": "char-mxkh6igz",
+            "name": "Vell"
+          }
         },
         {
           "label": "Ask the approaching warden what the tone signal means before anyone else answers",
@@ -1630,7 +1637,7 @@
   },
   "worldState": {
     "schemaVersion": 1,
-    "lastTickDay": 12,
+    "lastTickDay": 13,
     "eventStages": {
       "water_crisis": {
         "stage": 2,
@@ -1659,22 +1666,6 @@
       "falsehood_truth": -0.05
     },
     "news": [
-      {
-        "day": 12,
-        "worldDay": 100,
-        "text": "Overseer Grael of the Edge District is spoken of: a daughter who thinks he is a clerk.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "radiant_plateau_edge"
-      },
-      {
-        "day": 12,
-        "worldDay": 100,
-        "text": "Pell: Pell found a folded bill of sale tucked inside her father's old ledger — his signature, a buyer's name she doesn't recognize, and a property she never knew existed, which is more than she had yesterday and less than she can make sense of yet.",
-        "tier": "ambient",
-        "section": "world",
-        "figureId": "pell"
-      },
       {
         "day": 12,
         "worldDay": 100,
@@ -1848,10 +1839,28 @@
         "tier": "ambient",
         "section": "world",
         "figureId": "brynjar-andyrsson"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "As far as the_reclamation_site: Brokered a one-week irrigation truce between Holloway and Renn, reframing a personal dispute as a shared contamination problem for the village elders",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "valley",
+        "communityId": "valley.the_reclamation_site"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "As far as the_kindly_rest: Invited Aevi to demonstrate the six-fold count directly above the evidence — the rhythm made plain and visible to every elder in Millbrook's common house.",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "valley",
+        "communityId": "valley.the_kindly_rest"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-13T01:29:49.019Z",
+    "lastSharedReadAt": "2026-12-13T01:50:15.106Z",
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
     "lastGenCount": 3985,
@@ -7938,7 +7947,7 @@
     "retrievalTried": {
       "the_farwalker": 99
     },
-    "updatesToldTo": "2.31.6",
+    "updatesToldTo": "2.31.8",
     "newsLog": [
       {
         "day": 12,
@@ -8429,6 +8438,34 @@
         "worldDay": 166,
         "text": "The game was updated to v2.31.6 — 1 new, 1 fixed, 1 changed.",
         "loggedAt": "2026-12-13T01:27:55.721Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "As far as the_reclamation_site: Brokered a one-week irrigation truce between Holloway and Renn, reframing a personal dispute as a shared contamination problem for the village elders",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "valley",
+        "communityId": "valley.the_reclamation_site",
+        "loggedAt": "2026-12-13T01:50:20.904Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "As far as the_kindly_rest: Invited Aevi to demonstrate the six-fold count directly above the evidence — the rhythm made plain and visible to every elder in Millbrook's common house.",
+        "tier": "event",
+        "section": "elsewhere",
+        "regionId": "valley",
+        "communityId": "valley.the_kindly_rest",
+        "loggedAt": "2026-12-13T01:50:20.904Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.31.8",
+        "worldDay": 166,
+        "text": "The game was updated to v2.31.8 — 4 fixed.",
+        "loggedAt": "2026-12-13T01:50:20.904Z"
       }
     ],
     "debts": {},
@@ -10326,8 +10363,8 @@
     "peacemaker"
   ],
   "actionCount": 153,
-  "updatedAt": 1797125761196,
-  "rev": 87,
+  "updatedAt": 1797126620904,
+  "rev": 89,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10574,23 +10611,22 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 5,
-    "choices": 5,
+    "sceneSummary": 4,
+    "choices": 4,
     "offer": 2,
-    "scene": 4,
-    "npcUpdates": 4,
+    "scene": 3,
+    "npcUpdates": 3,
     "codexUpdates": 2,
     "imagePrompt": 2,
     "gambitApt": 2,
-    "sceneEnded": 4,
-    "characterDeltas": 3,
+    "sceneEnded": 3,
+    "characterDeltas": 2,
     "factUpdates": 1,
     "placeUpdates": 1,
     "timeOps": 2,
-    "_opNote": 1,
-    "timeAdvanceHours": 1
+    "_opNote": 1
   },
-  "_opTurns": 5,
+  "_opTurns": 4,
   "syncedAt": 1791462705516,
   "placeEdges": {},
   "ladderPaid": {
@@ -10638,7 +10674,7 @@
   },
   "bands": [],
   "_silasGrantsRevoked": true,
-  "_lastProjectDay": 12,
+  "_lastProjectDay": 13,
   "featureOffers": [],
   "precursorAxes": [
     "falsehood_truth"
@@ -10692,18 +10728,18 @@
         "how": "home",
         "day": null
       },
-      "lastVerb": "toll",
-      "lastVerbDay": 12
+      "lastVerb": "raid",
+      "lastVerbDay": 13
     },
     "power_gralloch_crown": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "recruit",
-      "lastVerbDay": 12,
-      "wins": 1,
-      "winHow": "recruit",
+      "lastVerb": "expand",
+      "lastVerbDay": 13,
+      "wins": 2,
+      "winHow": "expand",
       "grownHeads": 23,
       "grewDay": 12
     },
@@ -10712,48 +10748,54 @@
         "how": "home",
         "day": null
       },
-      "lastVerb": "extort",
-      "lastVerbDay": 12
+      "lastVerb": "inform",
+      "lastVerbDay": 13
     },
     "power_echo_bridge": {
       "known": {
         "how": "home",
         "day": null
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "toll",
+      "lastVerbDay": 13
     },
     "power_ender_host": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "levy",
-      "lastVerbDay": 12
+      "lastVerb": "expand",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_radiant_plateau": {
       "known": {
         "how": "home",
         "day": null
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "expand",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_harmonic_heights": {
       "known": {
         "how": "home",
         "day": null
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "expand",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_millbrook_council": {
       "known": {
         "how": "home",
         "day": null
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 12,
+      "lastVerb": "protect",
+      "lastVerbDay": 13,
       "wins": 1,
       "winHow": "quest",
       "grownHeads": 4,
@@ -10764,47 +10806,57 @@
         "how": "renown",
         "day": null
       },
-      "lossFrom": "power_blaze_unshadowed",
-      "lossHow": "feud",
-      "losses": 1,
-      "lastVerb": "patrol",
-      "lastVerbDay": 12,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
       "lost": {
         "0": 28
       },
-      "shrankDay": 12
+      "shrankDay": 12,
+      "wins": 0,
+      "winHow": null
     },
     "power_grovehome_moot": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 0,
+      "winHow": null,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0
     },
     "power_scaffold_court": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 12
+      "lastVerb": "crusade",
+      "lastVerbDay": 13,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1
     },
     "power_pressureholt_schedule": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 12
+      "lastVerb": "tax",
+      "lastVerbDay": 13
     },
     "power_cairnhold_wardens": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 12,
+      "lastVerb": "crusade",
+      "lastVerbDay": 13,
       "lossFrom": "power_harvest_hand",
       "lossHow": "feud",
       "losses": 1,
@@ -10815,58 +10867,69 @@
         "how": "renown",
         "day": null
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_grand_lattice": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "levy",
+      "lastVerbDay": 13
     },
     "power_hollow_court": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 12
+      "lastVerb": "expand",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_seraphic_orders": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "levy",
-      "lastVerbDay": 12
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_deepwood_moot": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "feud",
+      "lastVerbDay": 13,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1
     },
     "power_keepers_of_the_slow_hour": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_wayhouse_compact": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 12,
-      "wins": 1,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 12
     },
@@ -10875,206 +10938,232 @@
         "how": "renown",
         "day": null
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_halls_of_wellspring": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_court_of_the_turned_coat": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "expand",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "expand"
     },
     "power_stillhold_calm": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "inform",
+      "lastVerbDay": 13
     },
     "power_the_ones_called": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_table_of_kept_terms": {
       "known": {
         "how": "renown",
         "day": null
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 12,
+      "lastVerb": "inform",
+      "lastVerbDay": 13,
       "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 12
     },
     "power_edge_riders": {
-      "lastVerb": "extort",
-      "lastVerbDay": 12
+      "lastVerb": "raid",
+      "lastVerbDay": 13
     },
     "power_keelmouth_slip": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "tax",
+      "lastVerbDay": 13
     },
     "power_firstsight_barony": {
-      "lastVerb": "toll",
-      "lastVerbDay": 12
+      "lastVerb": "levy",
+      "lastVerbDay": 13
     },
     "power_blaze_unshadowed": {
-      "lastVerb": "feud",
-      "lastVerbDay": 12,
-      "lossFrom": "power_glass_assembly",
-      "lossHow": "feud",
-      "losses": 1,
+      "lastVerb": "protect",
+      "lastVerbDay": 13,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
-      "shrankDay": 12
+      "shrankDay": 12,
+      "heldDay": 13
     },
     "power_flesh_temple": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_vacated_custody": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "levy",
+      "lastVerbDay": 13
     },
     "power_the_ceaseless": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 12,
-      "wins": 1,
-      "winHow": "recruit",
+      "lastVerb": "feud",
+      "lastVerbDay": 13,
+      "wins": 0,
+      "winHow": null,
       "grownHeads": 10,
-      "grewDay": 12
+      "grewDay": 12,
+      "lossFrom": "power_scaffold_court",
+      "lossHow": "crusade",
+      "losses": 1
     },
     "power_long_choir": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_harvest_hand": {
-      "lastVerb": "feud",
-      "lastVerbDay": 12,
-      "lossFrom": "power_cairnhold_wardens",
-      "lossHow": "feud",
-      "losses": 1,
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 12
       },
-      "shrankDay": 12
+      "shrankDay": 12,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_the_scouring": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_harborward": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_hand_of_the_open_figure": {
-      "lastVerb": "quest",
-      "lastVerbDay": 12,
+      "lastVerb": "patrol",
+      "lastVerbDay": 13,
       "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 12
     },
     "power_the_bloodless_hold": {
-      "lastVerb": "expand",
-      "lastVerbDay": 12,
-      "wins": 1,
-      "winHow": "expand",
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 12
     },
     "power_keepers_of_the_told_ground": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "quest",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_council_of_mavens": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_anvilhall": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "tax",
+      "lastVerbDay": 13
     },
     "power_long_delve": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "inform",
+      "lastVerbDay": 13
     },
     "power_greyspire": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "patrol",
+      "lastVerbDay": 13
     },
     "power_deepmark": {
-      "lastVerb": "tax",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_undermere": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "smuggle",
+      "lastVerbDay": 13
     },
     "power_evenwood": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "patrol",
+      "lastVerbDay": 13
     },
     "power_silverbough": {
-      "lastVerb": "inform",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_highmere": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "inform",
+      "lastVerbDay": 13
     },
     "power_windspire": {
-      "lastVerb": "protect",
-      "lastVerbDay": 12
+      "lastVerb": "patrol",
+      "lastVerbDay": 13
     },
     "power_coral_court": {
-      "lastVerb": "inform",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_saltmarch": {
-      "lastVerb": "tax",
-      "lastVerbDay": 12
+      "lastVerb": "smuggle",
+      "lastVerbDay": 13
     },
     "power_greywater_kin": {
-      "lastVerb": "inform",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_tidewrought": {
-      "lastVerb": "smuggle",
-      "lastVerbDay": 12
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_drowned_crown": {
-      "lastVerb": "inform",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_leviathan_road": {
-      "lastVerb": "feud",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     },
     "power_sunfold": {
-      "lastVerb": "tax",
-      "lastVerbDay": 12
+      "lastVerb": "recruit",
+      "lastVerbDay": 13,
+      "wins": 1,
+      "winHow": "recruit"
     },
     "power_hanging_weather": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 12
+      "lastVerb": "protect",
+      "lastVerbDay": 13
     }
   },
   "tradeSettled": {},

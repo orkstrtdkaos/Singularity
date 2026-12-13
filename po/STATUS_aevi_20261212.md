@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48, 18:49, 19:49, 20:49 and 21:49 hourly runs, Sessions 11–17)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–18; last 2026-12-13 00:05 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F137 · U46 · P45 after Session 18), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F137 · U46 · P46 after Session 18), raised in the same commit as the finding.
 
 ---
 
@@ -150,6 +150,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **U44 (P3, Session 17): the away player's private part in round 2 is in the third person** ("Usnea feels the deep vibration…") where every other private part, his own round 1 included, is "you". The prompt for an away member's private part should ask for second person like the rest. Where: the round telling's away block (`engine/table.js` / the GM prompt for `awayPlayed`). Done when: an away member's `only` text addresses them as "you".
 
+**P45 / U45 (P2, Session 18): the lead can be passed to a player the GM is playing.** "Pass the lead to Usnea" is offered while Usnea is away; `playAway` hands the lead *off* an away leader, so handing it *to* one undoes that. Where: `app.js` ~7441 and `setLeader` (`engine/party.js` 277). Fix: leave `awayPlayed` members out and have `setLeader` refuse them. Done when: an away member is never offered the lead. Details in the log's P45.
+
 **Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
 
 **F104: fold `gen-object-object`** (an "[Object Object]" place from August, in 4 of Erik's saves, canon and the ledger); details in the playtest log.
@@ -234,6 +236,8 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 ~~PR #8~~ **merged to main 17:15** (CI green: tsc, test): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Looked at at 1264 and 390 px. No version bump.
 
 ~~PR #9~~ **merged to main 20:50 (Erik, 20:35: "make it so they get incorporated")**: F110 (Look inside only for places she knows of), F111 (the inside view in plain words), F112 (the kind pill fits). Brought up to date with 2.31.10 + PR #10 first (the `app.js` line count, 30,528); smoke and how_it_works 5107 ok on the merged tree; CI green (tsc, test); the map card looked at again at 1264 and 390 px. No version bump.
+
+~~PR #13~~ **merged to main 00:03, Dec 13 (Session 18)**: a linked name keeps its "'s" on its line (F136; `linkNames`, app.js). Up to date with main; smoke and how_it_works 5212 ok on the merged tree; CI green (tsc, test); looked at at 1264 and 390 px in the sandbox. No version bump.
 
 ~~PR #11~~ **merged to main 22:15 (Session 16)**: the Codex alias line "· also: …" 3.78 → 5.4:1 (F2's last sub-AA text on the Codex). Brought up to date with 2.32.2 twice (its U42 half dropped for CCode's); smoke and how_it_works 5191 ok on the merged tree; CI green (tsc, test); looked at at 1264 and 390 px. No version bump.
 

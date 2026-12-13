@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 53,
+  "xp": 55,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -151,60 +151,29 @@
         "narration": "You ask Ysolt which fork the yard-road takes. She stands over the dressed-off stone a long moment, lantern low, then points her brass rule down the left-hand cut, where the causeway slabs run true and the quarry spoil has been raked back. \"The Weighmaster's carts keep that one clear,\" she says. You follow it with Bristle at your heel, the lantern throwing your shadows long across wet stone.\n\nThe gate yard is a squat dressed-stone court behind a low arch, one lit window at its far end. A clerk sits behind it, ink-stained to the knuckle, a tolerance gauge hung at his belt and a ledger open under a shuttered lamp. He does not look up at once. Ysolt gives her name and her post, and you ask your question plainly: who pressed the seal on her posting paper. He answers the way the Assize answers everything, with a rule: a seal is the Assize's, and the hand that presses it is not the Assize's to name to a stranger.\n\nThen the road goes against you for a moment. Your first words are wrong for the room, too blunt, and he shuts the ledger over his thumb. Ysolt cuts in, quieter than you would have been, and puts her own receipt on the desk. You try again from the other side, asking nothing of the Assize, only what the yard itself did that autumn. His thumb comes out of the ledger. \"The paper went out under the Warden-Registrar's hand,\" he says, tight and reluctant, \"on a day the Registrar was not in the yard.\" He will say nothing further, and his eyes go to the arch behind you.\n\nYou have a name for the office, and no name for the person. Ysolt has gone very still beside you, the lantern steady in her fist. Bristle is staring at the arch, ears flat.",
         "degree": "completed_rough",
         "at": "2026-12-13T09:54:37.093Z"
+      },
+      {
+        "player": "Turn to see what Bristle is watching under the arch",
+        "summary": "You turned to see what Bristle watched under the arch; your Way-Sense slipped badly and left you giddy and disoriented, while Ysolt steadied you and the clerk watched you instead of the arch.",
+        "narration": "You turn toward the arch and reach for your bearing, and it comes back wrong. For a moment the yard tilts: the arch reads as behind you, then beside you, then somewhere you walked through an hour ago. You put a hand on the cold wall to stop the swing. You have lost the shape of the court, and Bristle's flat ears and fixed stare are the only fixed point you can find.\n\nIt costs you a beat. Ysolt's hand lands on your sleeve, hard, and steadies you before you've asked. \"Easy,\" she says, low. \"It's only a doorway.\" The clerk has not moved. He watches you, not the arch, and the ledger under his hand stays half shut.\n\nBristle gives a short, wet growl, aimed under the arch. Your eyes have not cleared enough to say what he sees there. You make out damp slabs, the dark mouth of the road you came by, and the faint drip of water off the keystone, and the sense that the quiet beyond it has a shape. Ysolt lifts her lantern an inch higher and takes a half-step to put herself between you and the arch.",
+        "degree": "crit_failure",
+        "at": "2026-12-13T09:55:20.479Z"
       }
     ],
     "lastTurn": {
-      "narration": "You ask Ysolt which fork the yard-road takes. She stands over the dressed-off stone a long moment, lantern low, then points her brass rule down the left-hand cut, where the causeway slabs run true and the quarry spoil has been raked back. \"The Weighmaster's carts keep that one clear,\" she says. You follow it with Bristle at your heel, the lantern throwing your shadows long across wet stone.\n\nThe gate yard is a squat dressed-stone court behind a low arch, one lit window at its far end. A clerk sits behind it, ink-stained to the knuckle, a tolerance gauge hung at his belt and a ledger open under a shuttered lamp. He does not look up at once. Ysolt gives her name and her post, and you ask your question plainly: who pressed the seal on her posting paper. He answers the way the Assize answers everything, with a rule: a seal is the Assize's, and the hand that presses it is not the Assize's to name to a stranger.\n\nThen the road goes against you for a moment. Your first words are wrong for the room, too blunt, and he shuts the ledger over his thumb. Ysolt cuts in, quieter than you would have been, and puts her own receipt on the desk. You try again from the other side, asking nothing of the Assize, only what the yard itself did that autumn. His thumb comes out of the ledger. \"The paper went out under the Warden-Registrar's hand,\" he says, tight and reluctant, \"on a day the Registrar was not in the yard.\" He will say nothing further, and his eyes go to the arch behind you.\n\nYou have a name for the office, and no name for the person. Ysolt has gone very still beside you, the lantern steady in her fist. Bristle is staring at the arch, ears flat.",
-      "sceneSummary": "You and Ysolt reached the Weighmaster's gate yard. After a rough start the clerk admitted her posting paper went out under the Warden-Registrar's hand on a day the Registrar was absent, and no further.",
+      "narration": "You turn toward the arch and reach for your bearing, and it comes back wrong. For a moment the yard tilts: the arch reads as behind you, then beside you, then somewhere you walked through an hour ago. You put a hand on the cold wall to stop the swing. You have lost the shape of the court, and Bristle's flat ears and fixed stare are the only fixed point you can find.\n\nIt costs you a beat. Ysolt's hand lands on your sleeve, hard, and steadies you before you've asked. \"Easy,\" she says, low. \"It's only a doorway.\" The clerk has not moved. He watches you, not the arch, and the ledger under his hand stays half shut.\n\nBristle gives a short, wet growl, aimed under the arch. Your eyes have not cleared enough to say what he sees there. You make out damp slabs, the dark mouth of the road you came by, and the faint drip of water off the keystone, and the sense that the quiet beyond it has a shape. Ysolt lifts her lantern an inch higher and takes a half-step to put herself between you and the arch.",
+      "sceneSummary": "You turned to see what Bristle watched under the arch; your Way-Sense slipped badly and left you giddy and disoriented, while Ysolt steadied you and the clerk watched you instead of the arch.",
       "choices": [
         {
-          "label": "Ask the clerk who was holding the Registrar's seal that day",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Turn to see what Bristle is watching under the arch",
+          "label": "Hold the wall, let your head settle, then ask Ysolt what she can see under the arch",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": "way_sense",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Quietly ask Ysolt whether the Registrar's name means anything to her",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "help",
-            "careful"
+            "careful",
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -214,16 +183,50 @@
           "emergenceId": null
         },
         {
-          "label": "Ask the clerk to open the Registrar's day-book to the autumn entry",
+          "label": "Crouch beside Bristle and read what he is staring at from his line of sight",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Turn back to the clerk and press him on who held the Registrar's seal that day",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {
-            "chaos_order": 0.2
-          },
-          "difficulty": "very hard",
+          "axes": {},
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Call out into the dark under the arch and tell whoever is there to show themselves",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "threaten",
             "risky"
           ],
           "abilityId": null,
@@ -236,38 +239,35 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "energy": -6
+        "health": 0,
+        "energy": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "At the Weighmaster's gate yard the clerk admitted Ysolt's posting paper went out under the Warden-Registrar's hand on a day the Registrar was absent from the yard."
-        }
-      ],
-      "stageOps": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "Inside the Weighmaster's gate yard, a squat dressed-stone court behind a low arch, at night in the early rains; one lit window and a shuttered lamp, with damp rising off the slabs.",
+        "setting": "Inside the Weighmaster's gate yard, a squat dressed-stone court behind a low arch, at deep night in the early rains; one lit window and a shuttered lamp, with damp rising off the slabs. You are steadying yourself against the wall after your sense of direction failed.",
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "standing at your shoulder with her lantern, very still, her receipt on the clerk's desk"
+            "state": "holding your sleeve, lantern raised, half-stepped between you and the arch"
           },
           {
             "name": "the gate yard clerk",
-            "state": "behind his desk with the ledger half-shut, watching the arch behind you"
+            "state": "behind his desk, ledger half-shut, watching you"
+          },
+          {
+            "name": "Bristle",
+            "state": "planted at the arch, ears flat, growling low at the dark beyond"
           }
         ],
         "objects": [
-          "Ysolt's posting receipt on the desk",
+          "Ysolt's posting receipt on the clerk's desk",
           "the clerk's ledger and shuttered lamp",
-          "the low arch you came through",
-          "Bristle at the arch, ears flat"
+          "the low arch you came through, water dripping from its keystone"
         ],
         "threads": [
-          "Who held the Registrar's seal on the day the Registrar was absent",
           "What Bristle is reacting to at the arch",
+          "Who held the Registrar's seal on the day the Registrar was absent",
           "Who in the Assize signed Ysolt's posting",
           "The slot at the far pier still drawing water as the river rises"
         ]
@@ -277,98 +277,49 @@
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Put her receipt on the clerk's desk and stayed silent at your side after the clerk named the Registrar's office.",
-          "learned": [
-            "Learned the paper that posted her went out under the Warden-Registrar's hand on a day the Registrar was not in the yard"
-          ],
-          "relationshipDelta": 1
+          "note": "Steadied you by the sleeve when your bearing failed, and moved herself between you and the arch."
         },
         {
-          "op": "meet",
+          "op": "update",
           "npcId": "gate-yard-clerk",
           "here": true,
-          "name": "Hale Ostrander",
-          "role": "Weighmaster's clerk at the gate yard",
-          "age": 44,
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "description": "A narrow, ink-stained clerk with a tolerance gauge at his belt, careful about what he says aloud.",
-          "note": "Refused to name the sealer, then admitted the paper went out under the Warden-Registrar's hand on a day the Registrar was absent.",
-          "learned": [
-            "Knows more about who held the seal that day than he will say"
-          ]
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "claim",
-          "text": "The paper that posted Ysolt as warden went out under the Warden-Registrar's hand on a day the Registrar was not in the gate yard.",
-          "saidBy": "gate-yard-clerk",
-          "truth": "true",
-          "speakerBelieves": "true"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "The Weighmaster's gate yard: a squat dressed-stone court behind a low arch, with a clerk's lit window at its far end and the left-hand causeway fork kept clear of spoil by the Weighmaster's carts.",
-          "subPlace": {
-            "name": "Weighmaster's gate yard",
-            "parent": "bedrock",
-            "note": "A dressed-stone court where the Assize clerk records wardens' postings.",
-            "visited": true
-          }
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "bedrock",
-          "label": "Bedrock",
-          "kind": "place",
-          "entityId": "bedrock",
-          "fact": "The Weighmaster's gate yard clerk says Ysolt's posting paper went out under the Warden-Registrar's hand on a day the Registrar was not in the yard. (Clerk's word only.)",
-          "links": [
-            "ysolt-brandreth",
-            "the-oar-kept-end-for-end"
-          ]
+          "note": "Watched you rather than the arch as your sense of direction slipped."
         }
       ],
       "timeOps": {
-        "hoursPassed": 2,
-        "why": "the night walk to the gate yard and the questioning"
-      },
-      "moveTo": {
-        "location": "Weighmaster's gate yard",
-        "why": "followed the left-hand causeway fork to the gate yard"
-      },
-      "sceneEnded": false
+        "hoursPassed": 0.1,
+        "why": "a brief moment turning to look"
+      }
     },
     "sceneState": {
-      "setting": "Inside the Weighmaster's gate yard, a squat dressed-stone court behind a low arch, at night in the early rains; one lit window and a shuttered lamp, with damp rising off the slabs.",
+      "setting": "Inside the Weighmaster's gate yard, a squat dressed-stone court behind a low arch, at deep night in the early rains; one lit window and a shuttered lamp, with damp rising off the slabs. You are steadying yourself against the wall after your sense of direction failed.",
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "standing at your shoulder with her lantern, very still, her receipt on the clerk's desk"
+          "state": "holding your sleeve, lantern raised, half-stepped between you and the arch"
         },
         {
           "name": "the gate yard clerk",
-          "state": "behind his desk with the ledger half-shut, watching the arch behind you"
+          "state": "behind his desk, ledger half-shut, watching you"
+        },
+        {
+          "name": "Bristle",
+          "state": "planted at the arch, ears flat, growling low at the dark beyond"
         }
       ],
       "objects": [
-        "Ysolt's posting receipt on the desk",
+        "Ysolt's posting receipt on the clerk's desk",
         "the clerk's ledger and shuttered lamp",
-        "the low arch you came through",
-        "Bristle at the arch, ears flat"
+        "the low arch you came through, water dripping from its keystone"
       ],
       "threads": [
-        "Who held the Registrar's seal on the day the Registrar was absent",
         "What Bristle is reacting to at the arch",
+        "Who held the Registrar's seal on the day the Registrar was absent",
         "Who in the Assize signed Ysolt's posting",
         "The slot at the far pier still drawing water as the river rises"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -380,7 +331,7 @@
     "day": 2,
     "hour": 0,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "bristle"
@@ -569,7 +520,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] You crossed to her pier without a knock against the stone; she has not yet looked up.",
         "[d1] She went still when you knelt and felt the carved mark with your bare hand, and noted it aloud without looking up.",
         "[d1] You showed her your brother's oar and asked about the spring crossing; she deflected, naming the Assize ledgers and her own lack of standing to open them.",
         "[d1] You offered to work beside her rather than question her. She let you take the plumb-line, called the marks to you, and then spoke to you directly about the freshly dressed stone.",
@@ -578,7 +528,8 @@
         "[d1] Waited out your rest at the quay and returned to the far pier alone to look at the slot again; she tells you the water is pulling back in.",
         "[d1] Answered plainly that her posting came by runner after the autumn survey, sealed at the gate yard, signer unseen; admitted the dressed stone leaves her either careless or kept in the dark.",
         "[d1] Walked the night road with you toward the gate yard and stopped with you at the dressed-off milestone.",
-        "[d1] Put her receipt on the clerk's desk and stayed silent at your side after the clerk named the Registrar's office."
+        "[d1] Put her receipt on the clerk's desk and stayed silent at your side after the clerk named the Registrar's office.",
+        "[d2] Steadied you by the sleeve when your bearing failed, and moved herself between you and the arch."
       ],
       "knownFacts": [
         "The Assize cuts a new mark beside an old one and leaves the old one open for the next warden.",
@@ -604,9 +555,9 @@
       "domainsSource": "role",
       "lastSeen": {
         "locationId": "bedrock",
-        "day": 1
+        "day": 2
       },
-      "met": 11,
+      "met": 12,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     },
     "gate-yard-clerk": {
@@ -620,7 +571,8 @@
       },
       "relationship": 0,
       "history": [
-        "[d1] Refused to name the sealer, then admitted the paper went out under the Warden-Registrar's hand on a day the Registrar was absent."
+        "[d1] Refused to name the sealer, then admitted the paper went out under the Warden-Registrar's hand on a day the Registrar was absent.",
+        "[d2] Watched you rather than the arch as your sense of direction slipped."
       ],
       "knownFacts": [
         "Knows more about who held the seal that day than he will say"
@@ -637,9 +589,9 @@
       "domainsSource": "derived",
       "lastSeen": {
         "locationId": "bedrock",
-        "day": 1
+        "day": 2
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
@@ -1805,7 +1757,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 12
+    "turnsSinceOffer": 13
   },
   "domains": {
     "primary": "horizon",
@@ -3057,19 +3009,19 @@
     }
   },
   "tendencies": {
-    "craft": 10.868614691990127,
-    "risky": 10.929876664633444,
-    "cautious": 4.256739197242732,
-    "cerebral": 6.275155271217342,
-    "social": 5.763216593499756,
-    "generous": 0.8590683010253904,
-    "strategic": 3.926859375
+    "craft": 10.596899324690373,
+    "risky": 10.656629748017608,
+    "cautious": 5.150320717311663,
+    "cerebral": 6.118276389436908,
+    "social": 5.619136178662262,
+    "generous": 0.8375915934997556,
+    "strategic": 4.828687890625
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 10,
+  "actionCount": 11,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3284,8 +3236,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797155677093,
-  "rev": 34,
+  "updatedAt": 1797155720479,
+  "rev": 35,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3950,13 +3902,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T09:54:36.991Z",
+      "lastAt": "2026-12-13T09:55:20.385Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 12
+      "beats": 13
     }
   ],
-  "_sincePair": 17,
+  "_sincePair": 18,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -3965,12 +3917,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": null,
-      "summary": "You arrive by skiff at Bedrock's Weighgate quay in the early-rains flood, with Bristle at your side. A mason measures the high-water marks while the heron that follows you lands on the far pier.",
-      "narration": "You pole your skiff in under the Weighgate quay at Bedrock with the morning rain still dripping off the dressed stone. Every edge here is square, and beside the mooring ring a tolerance is carved into the block: a hand's breadth of draft, no more. The river is high and brown with the early melt. A grey heron stands on the lowest step, one leg drawn up, and it does not startle when your hull knocks the stone.\n\nAcross the water a mason in a leather apron kneels at the waterline with a brass rule and a plumb-line, reading the flood-marks cut into the pier. She does not look up when you tie off. She says to the pier, flatly, that the river has stood a finger above last year's mark for three days, and that a finger is not nothing. Behind you Bristle jumps to the quay and plants himself between your legs and the stranger, watching her hands rather than her face. Your brother's oar lies end for end along the thwart, as it always does, wet and dark where the rain has found it.\n\nThe heron lifts, crosses forty strides of open water in four slow beats, and settles again on the far pier, among the flood-marks the mason is measuring. It turns its head and looks back at you. The ferry-rope on this side is slack, and someone has hung a plank on the quay post that reads CROSSING: BY WEIGHT, BY LEAVE.",
-      "at": "2026-12-13T06:54:37.724Z"
-    },
     {
       "player": "Pole across to the far pier and see what the heron is standing over",
       "summary": "Poling Weighgate's flood across to the far pier, you land beside the heron and the mason's marks.",
@@ -4051,7 +3997,7 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 2,
-    "careful": 5,
+    "careful": 6,
     "study": 6,
     "persuade": 4,
     "risky": 1,
@@ -4059,18 +4005,18 @@
     "plan": 2,
     "prepare": 1,
     "investigate": 1,
-    "scout": 1,
+    "scout": 2,
     "rapport": 1,
     "negotiate": 1
   },
   "_opEmitted": {
-    "choices": 9,
-    "sceneSummary": 9,
-    "scene": 9,
+    "choices": 10,
+    "sceneSummary": 10,
+    "scene": 10,
     "stageOps": 1,
-    "npcUpdates": 8,
-    "timeOps": 6,
-    "characterDeltas": 8,
+    "npcUpdates": 9,
+    "timeOps": 7,
+    "characterDeltas": 9,
     "sceneEnded": 8,
     "questUpdates": 7,
     "factUpdates": 5,
@@ -4078,7 +4024,7 @@
     "codexUpdates": 5,
     "moveTo": 1
   },
-  "_opTurns": 9,
+  "_opTurns": 10,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

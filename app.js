@@ -6777,7 +6777,7 @@ function renderPartyPanel() {
       ${roster}
       ${!iLead && others.length ? `<button class="opt pp-mini" data-pp-take="1" title="Take the lead \u2014 a leader is never assigned by the engine">Take the lead</button>` : ""}
       <div class="pp-intent-row">
-        <input id="pp-intent" placeholder="${mine ? "Reaching for something else?" : "What are you reaching for?"}" value="${esc(_ppDraft)}" maxlength="120">
+        <input id="pp-intent" aria-label="What you are reaching for" placeholder="${mine ? "Reaching for something else?" : "What are you reaching for?"}" value="${esc(_ppDraft)}" maxlength="120">
         <button class="opt pp-mini" data-pp-intent="1" title="State it \u2014 it costs nothing, blocks nobody, and you may change your mind">Say it</button>
       </div>
       ${fightBlock}
@@ -24260,7 +24260,7 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
   if (gv) gv.onclick = () => renderCodexScreen("", gv.dataset.questgiver);
   const rBtn = document.getElementById("quest-resolve");
   if (rBtn) rBtn.onclick = async () => {
-    if (!await askYes(`Mark "${q.title}" done? Use this when the story has finished it and the log has not noticed.`, { yes: "It is done", no: "Not yet" })) return;
+    if (!await askYes(`Mark "${q.title}" done? It pays 25 xp. Use this when the story has finished it and the log has not noticed.`, { yes: "It is done", no: "Not yet" })) return;
     applyQuestUpdates(character, [{ op: "complete", questId: q.id, xpReward: 25, note: "You called this done." }]);
     saveCharacter(character);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${q.title} is done (+25 xp).` });
@@ -29329,7 +29329,7 @@ function renderPlay(turn, opts = {}) {
         </button>`; }).join("") || "<div class='insight'>no undertakings yet — the valley will provide</div>"}
       ${(() => { const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState)); return avail.length ? `<div class="hint" style="margin-top:4px">✦ ${avail.length} quest${avail.length === 1 ? "" : "s"} to take up here</div>` : ""; })()}
       ${(() => { const all = myQuests();   // ⛔ SNG-542: one reader here too. Status is not prose, but a rendering line that reaches past the reader is where the next prose read gets written.
-        return `<button class="opt" id="open-questlog" style="display:block;width:100%;margin-top:4px">📜 Quest Log${all.some(q => q.status !== "active") ? ` — ${all.filter(q => q.status === "completed" || q.status === "resolved").length} done · ${all.filter(q => q.status === "failed").length} failed` : ""}</button>`; })()}
+        return `<button class="opt" id="open-questlog" style="display:block;width:100%;margin-top:4px">📜 Quest Log${all.some(q => q.status !== "active") ? ` — ${all.filter(q => q.status === "completed" || q.status === "resolved").length} done${all.some(q => q.status === "failed") ? ` · ${all.filter(q => q.status === "failed").length} failed or let go` : ""}` : ""}</button>`; })()}
     </div></details>
     ${(() => { // SNG-120/126: Company — Party (players) + Companions (catalog) + Allies (NPC party members, roles)
       const comps = (character.companions || []).filter(id => CONTENT.companions[id]);

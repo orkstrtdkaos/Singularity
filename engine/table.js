@@ -98,7 +98,8 @@ export function seatPeople(scene, characterId, people = [], at = null) {
 /** What this player's story holds about these people and this place: what it has shown, and what was claimed and how that stands. Nothing that is being kept
  *  from them, and no lie of their own. Pure. */
 export function factsOf(character, { names = [], limit = 10 } = {}) {
-  const about = [...new Set(names.flatMap(n => String(n || "").split(/[^\p{L}'’-]+/u)).filter(w => w.length >= 4 && /^\p{Lu}/u.test(w)))].map(w => new RegExp(`(?<!\\p{L})${w.replace(/[.*+?^${}()|[\]\\-]/g, "\\$&")}(?!\\p{L})`, "u"));
+  // ⛔ Playtest S16: a hyphen is never escaped here. Under the "u" flag "\-" outside a class is an invalid escape, so one hyphenated name ("Tuning-warden") threw and every scene push failed; a bare "-" is already literal.
+  const about = [...new Set(names.flatMap(n => String(n || "").split(/[^\p{L}'’-]+/u)).filter(w => w.length >= 4 && /^\p{Lu}/u.test(w)))].map(w => new RegExp(`(?<!\\p{L})${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "u"));
   return arr(character?.establishedFacts).filter(f => f?.text && !f.ended && !f.hidden && basisOf(f) !== "held" && !(basisOf(f) === "said" && f.saidBy === "you") && about.some(w => w.test(f.text) || (basisOf(f) === "said" && w.test(speakerName(character, f)))))
     .slice(-limit).map(f => ({ text: said(f.text, 260), basis: basisOf(f), ...(basisOf(f) === "said" ? { saidBy: said(speakerName(character, f), 60), status: f.status || "open" } : {}) }));
 }

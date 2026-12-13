@@ -89,9 +89,9 @@
   ],
   "alignment": {
     "falsehood_truth": 0.4397823736102933,
-    "emotional_logical": -0.026767901192426752,
+    "emotional_logical": -0.04042950613280541,
     "concrete_abstract": -0.019311786409446766,
-    "chaos_order": 0.1479494411484375,
+    "chaos_order": 0.1605519690910156,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
     "space_time": 0.025,
@@ -166,6 +166,20 @@
           "effect-resolvable"
         ]
       }
+    },
+    {
+      "id": null,
+      "name": "Writing Case",
+      "kind": "misc",
+      "qty": 1,
+      "consumable": false
+    },
+    {
+      "id": null,
+      "name": "Trade Tokens",
+      "kind": "misc",
+      "qty": 1,
+      "consumable": false
     }
   ],
   "deeds": [
@@ -240,74 +254,98 @@
         "degree": "success",
         "at": "2026-12-13T16:34:48.775Z",
         "day": 6
+      },
+      {
+        "player": "Before we go a step nearer that voice, I turn to Hessa in the lamplight and settle what I owe. I count her afternoon's pay out of my purse into her hand, the sum she named when I hired her, aloud, coin by coin, so it's paid and spoken. Then I tell her we're going back from the edge tonight: we sleep, and in the morning I ask around the terrace for a ride and supplies before we go anywhere near the choir.",
+        "summary": "Vell paid Hessa her afternoon's coin aloud and turned the party back from the choir's edge to rest, planning to find a ride and supplies from the terrace folk in the morning.",
+        "narration": "You turn your back on the dark and count it out in the last of the lamplight, aloud, one coin to a number. The sum is the one Hessa named when you hired her, and each coin lands in her calloused palm with a small flat sound the terrace carries up and away. When you reach the end you say so: \"That's the afternoon, paid.\" Hessa closes her fingers without looking down, shifts the rope coil on her shoulder, and nods once.\n\nThen you tell her the rest. You are going back from the edge tonight, to sleep, and in the morning you will ask around the terrace for a ride and supplies before you go anywhere near the choir. Her shoulders drop a little. \"Good,\" she says, her voice kept low, her head still half turned toward the one wavering voice. \"That one isn't going anywhere, and I'd rather meet it with a day's food in me.\" Quill lets out a breath you hadn't noticed her holding and pushes the notebook back into her pocket. \"I'd like to hear it again in daylight,\" she whispers. \"Echoes sit differently when the sun is on the crystal.\"\n\nThe three of you start back toward the lamps. Behind you the thin note keeps on, flat and patient, and the slow scrape of its walker keeps time with it. Hessa falls in beside you and says she can ask the hauling crews at the wall before the morning rope goes out. They would know who is heading down to the valley floor and who has a spare seat on a cart.",
+        "at": "2026-12-13T16:46:55.062Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You hold still at the edge of the lamplight and let the Plain Seeing settle behind your eyes. The disagreement out in the dark sorts itself. Two of the three notes are echoes: one is the Chime Line's slow swell coming back off the Terrace Edge a half-beat late, the other is the same echo bent once more off the grown crystal of the Quiet Room. Only the third is being sung. It is thin and flat, held on a single breath, and it wavers exactly where a throat would tire.\n\nQuill's whisper comes at your shoulder, fast and low. \"The two that agree are only the terrace answering itself. The one that wavers is the one worth the trip. Whoever is making it has not stopped for breath in a long while.\" Hessa has not moved. She has shifted the rope on her shoulder and turned her head toward the Quiet Room's side of the dark, and her jaw is set like someone who has just heard a thing she was hoping not to.\n\nBeneath the wavering tone you catch something the echoes cannot account for: a slow, regular scrape, like a sandal dragged on crystal, keeping time with the breath. One singer, then, and walking while it sings.",
-      "sceneSummary": "At the edge of the lamplight, Vell used Plain Seeing to sort the choir's three notes: two are terrace echoes, one is a single thin voice, wavering and walking.",
+      "narration": "You turn your back on the dark and count it out in the last of the lamplight, aloud, one coin to a number. The sum is the one Hessa named when you hired her, and each coin lands in her calloused palm with a small flat sound the terrace carries up and away. When you reach the end you say so: \"That's the afternoon, paid.\" Hessa closes her fingers without looking down, shifts the rope coil on her shoulder, and nods once.\n\nThen you tell her the rest. You are going back from the edge tonight, to sleep, and in the morning you will ask around the terrace for a ride and supplies before you go anywhere near the choir. Her shoulders drop a little. \"Good,\" she says, her voice kept low, her head still half turned toward the one wavering voice. \"That one isn't going anywhere, and I'd rather meet it with a day's food in me.\" Quill lets out a breath you hadn't noticed her holding and pushes the notebook back into her pocket. \"I'd like to hear it again in daylight,\" she whispers. \"Echoes sit differently when the sun is on the crystal.\"\n\nThe three of you start back toward the lamps. Behind you the thin note keeps on, flat and patient, and the slow scrape of its walker keeps time with it. Hessa falls in beside you and says she can ask the hauling crews at the wall before the morning rope goes out. They would know who is heading down to the valley floor and who has a spare seat on a cart.",
+      "sceneSummary": "Vell paid Hessa her afternoon's coin aloud and turned the party back from the choir's edge to rest, planning to find a ride and supplies from the terrace folk in the morning.",
       "choices": [
         {
-          "label": "Tell Hessa the voice is one person walking, and ask if she knows who keeps that kind of vigil",
+          "label": "Take the party back to the lamps and find a place on the terrace to sleep until morning",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Hessa to name the hauling crews and the carters she'd trust, and write them in the second book",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "persuade"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Stay a moment longer at the lamp's edge and turn Plain Seeing on the singer's footstep, to learn how far off it is",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "trivial": true
-        },
-        {
-          "label": "Ask Quill to read the thin note against what she knows of loose-voice choirs, and whether it can be answered safely",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
+            "scout",
             "study",
             "careful"
           ],
-          "abilityId": null,
-          "trivial": true
+          "abilityId": "the_plain_seeing",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Walk toward the single voice, keeping the Chime Line behind you as a marker to retreat to",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Ask Quill, quietly, what she thinks a thin voice like that wants from anyone who comes close",
+          "attribute": "mental",
+          "subAttribute": "reason",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "study"
           ],
           "abilityId": null,
-          "trivial": false
-        },
-        {
-          "label": "Call out plainly, in a level voice, who you are and that you have come to listen, not to take",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "negotiate"
-          ],
-          "abilityId": "weight_of_truth",
-          "spend": "standard",
-          "trivial": false
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [],
       "npcUpdates": [
@@ -315,37 +353,48 @@
           "op": "update",
           "npcId": "rope-hauling-woman",
           "here": true,
-          "note": "Went still beside Vell at the edge of the light, her head turned toward the single voice, uneasy.",
-          "relationshipDelta": 0
+          "note": "Vell paid her afternoon's coin aloud at the lamp's edge and turned the party back from the choir; she offered to ask the hauling crews for a ride in the morning.",
+          "relationshipDelta": 1,
+          "learned": [
+            "Was paid her afternoon's coin in full, aloud, by Vell",
+            "Offered to ask the hauling crews at the wall about a ride down to the valley floor"
+          ]
         },
         {
           "op": "update",
           "npcId": "quill",
           "here": true,
-          "note": "Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire.",
-          "relationshipDelta": 0
+          "note": "Relieved to turn back; wants to hear the choir again in daylight, when the sun is on the crystal.",
+          "learned": [
+            "Thinks echoes sit differently when the sun is on the crystal"
+          ]
+        }
+      ],
+      "exchangeOps": [
+        {
+          "op": "pay",
+          "amount": 3,
+          "currency": "coin",
+          "to": "Hessa Dunmarrow",
+          "with": "rope-hauling-woman"
         }
       ],
       "factUpdates": [
         {
-          "op": "add",
-          "text": "Of the three notes at the edge of the lamplight, two are the terrace's own echoes (one off the Terrace Edge, one bent off the Quiet Room's crystal); only the third, a thin flat note that wavers like a tiring throat, is actually sung, by one walking singer, with a sandal-scrape keeping time to its breath.",
-          "subjectId": "harmonic-heights-terrace",
-          "at": "the edge of the lamplight beside the Terrace Edge"
+          "op": "resolve",
+          "text": "Hessa is still owed her afternoon's coin in the morning"
         }
       ],
-      "placeUpdates": [],
-      "codexUpdates": [],
       "scene": {
-        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the Chime Line hangs nearly still, and out in the dark toward the Quiet Room one thin, wavering voice is singing while a slow footstep scrapes in time with it.",
+        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge, the party turning back toward the lamps; the Chime Line hangs nearly still and, out in the dark toward the Quiet Room, one thin wavering voice is still singing with a slow footstep scraping in time.",
         "npcsPresent": [
           {
             "name": "Hessa Dunmarrow",
-            "state": "standing a pace ahead with the rope coil on one shoulder, head turned toward the single voice, uneasy and silent"
+            "state": "walking beside Vell with the rope coil on her shoulder, the coin closed in her fist, head half-turned toward the distant voice"
           },
           {
             "name": "Quill",
-            "state": "at Vell's elbow, notebook half out of her pocket, whispering her read of the notes"
+            "state": "at Vell's elbow, notebook put away, whispering about hearing the choir again by daylight"
           }
         ],
         "objects": [
@@ -354,24 +403,27 @@
           "the dark drop of the Terrace Edge"
         ],
         "threads": [
-          "one thin voice is singing out in the dark, walking as it sings",
-          "Hessa will walk Vell to the door of the loose-voice choir and not past it",
-          "Hessa is still owed her afternoon's coin in the morning",
+          "one thin voice is still singing out in the dark, walking as it sings",
+          "the party is going back to sleep; in the morning Vell will ask around for a ride and supplies before approaching the choir",
+          "Hessa will ask the hauling crews at the wall about a ride to the valley floor",
           "the signed leaf is with Corvin and Ilse"
         ]
       },
-      "sceneEnded": false
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a brief settling of the debt and the walk back toward the lamps"
+      }
     },
     "sceneState": {
-      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the Chime Line hangs nearly still, and out in the dark toward the Quiet Room one thin, wavering voice is singing while a slow footstep scrapes in time with it.",
+      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge, the party turning back toward the lamps; the Chime Line hangs nearly still and, out in the dark toward the Quiet Room, one thin wavering voice is still singing with a slow footstep scraping in time.",
       "npcsPresent": [
         {
           "name": "Hessa Dunmarrow",
-          "state": "standing a pace ahead with the rope coil on one shoulder, head turned toward the single voice, uneasy and silent"
+          "state": "walking beside Vell with the rope coil on her shoulder, the coin closed in her fist, head half-turned toward the distant"
         },
         {
           "name": "Quill",
-          "state": "at Vell's elbow, notebook half out of her pocket, whispering her read of the notes"
+          "state": "at Vell's elbow, notebook put away, whispering about hearing the choir again by daylight"
         }
       ],
       "objects": [
@@ -380,13 +432,13 @@
         "the dark drop of the Terrace Edge"
       ],
       "threads": [
-        "one thin voice is singing out in the dark, walking as it sings",
-        "Hessa will walk Vell to the door of the loose-voice choir and not past it",
-        "Hessa is still owed her afternoon's coin in the morning",
+        "one thin voice is still singing out in the dark, walking as it sings",
+        "the party is going back to sleep; in the morning Vell will ask around for a ride and supplies before approaching the choir",
+        "Hessa will ask the hauling crews at the wall about a ride to the valley floor",
         "the signed leaf is with Corvin and Ilse"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
@@ -394,7 +446,7 @@
     "day": 6,
     "hour": 3,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -1328,9 +1380,8 @@
         "locationId": "the_unblinking_stone",
         "day": 3
       },
-      "relationship": 6,
+      "relationship": 7,
       "history": [
-        "[d5] Gave Vell the smallest tilt of the chin toward the hall.",
         "[d5] Told Vell a woman in a grey cantor's stole entered the hall unannounced and the door was opened for her before she knocked.",
         "[d5] Declined to swear the grey-stoled woman was Ilse by name; pointed out the Cantor uses a side door, and that the front door opened for the woman before she knocked.",
         "[d5] Vell asked why she was telling this; under Verity Hessa answered that she gains nothing, works for the terrace wardens, and wants to be left out of whatever follows.",
@@ -1339,17 +1390,18 @@
         "[d5] Vell told her aloud, at the crate, that her coin is owed and will be brought in the morning; she nodded and said she would be on the wall.",
         "[d5] Vell asked her plainly to walk out to the loose-voice choir, owning the afternoon's debt and naming what she would not ask; Hessa agreed to the walking and no further.",
         "[d6] Walked Vell out past the last lamp toward the loose-voice choir and stopped at its edge, repeating that she will go no further than the door.",
-        "[d6] Went still beside Vell at the edge of the light, her head turned toward the single voice, uneasy."
+        "[d6] Went still beside Vell at the edge of the light, her head turned toward the single voice, uneasy.",
+        "[d6] Vell paid her afternoon's coin aloud at the lamp's edge and turned the party back from the choir; she offered to ask the hauling crews for a ride in the morning."
       ],
       "knownFacts": [
-        "Hauls for the terrace wardens, paid by the week regardless of what she says",
-        "Asked no honest question about the grey-stoled woman for three days before Vell",
         "Would know the grey-stoled woman's face again: a mole under the left eye, a scuffed heel on the right boot",
         "Never saw the grey-stoled woman leave by the front steps",
         "Cannot leave the wall until the week's rope is paid out",
         "Agreed to be paid fair coin for an afternoon's watch, on stated terms, with her name kept out of it",
         "Does not like places where voices go loose",
-        "Will walk Vell to the door of the Quiet Room's side and not past it"
+        "Will walk Vell to the door of the Quiet Room's side and not past it",
+        "Was paid her afternoon's coin in full, aloud, by Vell",
+        "Offered to ask the hauling crews at the wall about a ride down to the valley floor"
       ],
       "skillsObserved": [
         "close observation of who enters the hall",
@@ -1368,7 +1420,9 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 16
+      "met": 17,
+      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
+      "_portraitTier": "devoted"
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -1429,7 +1483,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d5] Asked whether the third stone's crack matched the Kept Hunger's; Ilse could not say.",
         "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
         "[d5] Said low and without a footnote that three leaves would need the stone seen for the third.",
         "[d5] Came to Vell's shoulder when the stone was unwrapped and went quiet at the spiral crack.",
@@ -1438,11 +1491,13 @@
         "[d5] Stood quiet at Vell's shoulder through the counting, and let out a breath when the coin was done.",
         "[d5] Followed Vell down from the bench and watched Hessa agree.",
         "[d6] Walking at Vell's elbow toward the loose voices, notebook ready.",
-        "[d6] Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire."
+        "[d6] Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire.",
+        "[d6] Relieved to turn back; wants to hear the choir again in daylight, when the sun is on the crystal."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
-        "Admitted she only truly knows the wax is tied with rope-twine, not that it is a cantor's."
+        "Admitted she only truly knows the wax is tied with rope-twine, not that it is a cantor's.",
+        "Thinks echoes sit differently when the sun is on the crystal"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1458,7 +1513,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 14
+      "met": 15
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1980,7 +2035,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.32.10",
+    "updatesToldTo": "2.33.0",
     "pressureQueue": [
       {
         "source": "threat-attack",
@@ -2490,6 +2545,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.32.10 — 4 fixed.",
         "loggedAt": "2026-12-13T16:33:46.003Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.0",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.0 — 1 new, 3 changed.",
+        "loggedAt": "2026-12-13T16:46:05.894Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -2551,7 +2614,7 @@
         "unmaker.clearing"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T16:33:40.973Z",
+    "lastSharedReadAt": "2026-12-13T16:46:00.729Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -3401,7 +3464,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 101,
+    "turnsSinceOffer": 102,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7085,7 +7148,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -7321,7 +7384,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -7435,7 +7498,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -7491,15 +7554,15 @@
         "0": 14
       },
       "shrankDay": 1,
-      "wins": 1,
-      "winHow": "expand",
+      "wins": 0,
+      "winHow": null,
       "grownHeads": 14,
       "grewDay": 5
     },
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
@@ -7537,7 +7600,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -7545,7 +7608,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -7587,7 +7650,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 6,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -7595,7 +7658,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 6,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -7612,17 +7675,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.118437014871834,
-    "patient": 1.398131640805598,
-    "craft": 1.799087120957791,
-    "generous": 4.6992512691922865,
-    "cautious": 21.699255940278828,
-    "strategic": 6.910334031057594,
-    "social": 26.19148189775757,
-    "risky": 3.4494160567646266,
-    "carousing": 0.13193780538690256,
-    "ruthless": 1.5993532531738397,
-    "physical": 1.0368275395388256
+    "cerebral": 22.540476089500036,
+    "patient": 1.363178349785458,
+    "craft": 1.7541099429338463,
+    "generous": 6.581769987462479,
+    "cautious": 21.156774541771856,
+    "strategic": 6.737575680281154,
+    "social": 25.53669485031363,
+    "risky": 3.363180655345511,
+    "carousing": 0.12863936025223,
+    "ruthless": 1.5593694218444936,
+    "physical": 1.010906851050355
   },
   "aptitudes": [
     "silver_tongue",
@@ -7632,7 +7695,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 91,
+  "actionCount": 92,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7689,6 +7752,16 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 99,
   "gallery": [
+    {
+      "kind": "portrait",
+      "prompt": "A weathered woman hauling rope along the terrace wall, unbothered by a grey coat., character portrait, named Hessa Dunmarrow, woman, terrace hand",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
+      "caption": "Hessa Dunmarrow — devoted",
+      "worldDay": 166,
+      "at": "2026-12-13T16:46:55.056Z",
+      "subjectKind": "npc",
+      "subjectId": "rope-hauling-woman"
+    },
     {
       "kind": "quest",
       "prompt": "A lone figure at the edge of a spreading fog of pale singing shapes, mapping its growth, the drift stretching to the horizon.",
@@ -7941,8 +8014,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797179688775,
-  "rev": 305,
+  "updatedAt": 1797180415062,
+  "rev": 311,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -7959,7 +8032,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 33
+    "the_echo_vale": 34
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -8325,10 +8398,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T16:34:48.769Z",
+      "lastAt": "2026-12-13T16:46:55.046Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 24
+      "beats": 25
     }
   ],
   "filmsUnlocked": {
@@ -8871,7 +8944,10 @@
       "subjectId": null,
       "by": "Vell Saumblau",
       "to": "Hessa Dunmarrow",
-      "at": "the terrace wall beside the Warden Council's hall"
+      "at": "the terrace wall beside the Warden Council's hall",
+      "ended": {
+        "day": 6
+      }
     },
     {
       "id": "harmonic-heights-terrace",
@@ -8885,18 +8961,18 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 85,
-    "choices": 84,
+    "sceneSummary": 86,
+    "choices": 85,
     "questUpdates": 77,
-    "scene": 84,
-    "factUpdates": 56,
+    "scene": 85,
+    "factUpdates": 57,
     "codexUpdates": 67,
     "placeUpdates": 37,
     "sceneEnded": 78,
     "generateRequest": 2,
-    "characterDeltas": 67,
-    "npcUpdates": 75,
-    "timeOps": 67,
+    "characterDeltas": 68,
+    "npcUpdates": 76,
+    "timeOps": 68,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -8905,9 +8981,9 @@
     "onlyYou": 2,
     "_round": 2,
     "_leads": 2,
-    "exchangeOps": 1
+    "exchangeOps": 2
   },
-  "_opTurns": 85,
+  "_opTurns": 86,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -9239,7 +9315,7 @@
   "skillUses": {
     "craft": 3,
     "study": 34,
-    "help": 6,
+    "help": 7,
     "careful": 55,
     "scout": 11,
     "investigate": 30,
@@ -9252,7 +9328,7 @@
     "travel": 15,
     "prepare": 2,
     "rapport": 2,
-    "give": 2,
+    "give": 3,
     "comfort": 1,
     "threaten": 4,
     "finesse": 4,
@@ -9261,8 +9337,8 @@
     "force": 1
   },
   "purse": {
-    "crystal": 0,
-    "coin": 0,
+    "crystal": 3,
+    "coin": 7,
     "paper": 0,
     "marks": 0,
     "scrip": {}
@@ -9364,7 +9440,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 55,
+  "_sincePair": 56,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9464,6 +9540,25 @@
       "note": "author edit",
       "at": "2026-12-12T21:23:56.121Z",
       "worldDay": 165
+    },
+    {
+      "kind": "grantItem",
+      "name": "Writing Case",
+      "note": "author edit",
+      "at": "2026-12-13T16:45:17.862Z",
+      "worldDay": 166
+    },
+    {
+      "kind": "grantItem",
+      "name": "Trade Tokens",
+      "note": "author edit",
+      "at": "2026-12-13T16:45:19.373Z",
+      "worldDay": 166
+    },
+    {
+      "kind": "purse",
+      "note": "Erik 10:44: the 3 crystals Ilse paid before the purse fix (2.32.10), and 10 old coin as the starting purse never given",
+      "at": "2026-12-13T16:45:31.850Z"
     }
   ],
   "sharedSceneId": null,
@@ -9484,481 +9579,481 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "location": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "region": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "mapHere": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "groundDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "sovereignMark": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "seats": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "lore": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "traditionMotiveDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "sheetsDetail": {
-      "reached": 29,
-      "produced": 26
+      "reached": 30,
+      "produced": 27
     },
     "rules": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "recentTurns": {
-      "reached": 29,
-      "produced": 26
+      "reached": 30,
+      "produced": 27
     },
     "timeLabel": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "npcRegistryDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "mintedUnmetDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "standingDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "recalledDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "caravansDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "presenceDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "sceneState": {
-      "reached": 29,
-      "produced": 26
+      "reached": 30,
+      "produced": 27
     },
     "holdingsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "archDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "debtsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "questsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "structuredQuestsDetail": {
-      "reached": 29,
-      "produced": 5
+      "reached": 30,
+      "produced": 6
     },
     "traditionArcDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "companionsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "placeMemoryDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "agesMissingDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "newsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "worldArcsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "legendsPursuableDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "reachableDeadDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "resolution": {
-      "reached": 29,
-      "produced": 28
+      "reached": 30,
+      "produced": 29
     },
     "playerInput": {
-      "reached": 29,
+      "reached": 30,
       "produced": 1
     },
     "exactWords": {
-      "reached": 29,
-      "produced": 10
+      "reached": 30,
+      "produced": 11
     },
     "travelDirective": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 2
     },
     "encounterOfferDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 5
     },
     "teacherOfferDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 16
     },
     "pairDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "heldDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 4
     },
     "placeSlipDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "claimsDetail": {
-      "reached": 29,
-      "produced": 28
+      "reached": 30,
+      "produced": 29
     },
     "evolvedItemsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "perilNote": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "bookkeepingRestate": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "heldMeetDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "repairPanelDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "teacherDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "availableEncounters": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "partyDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "registerDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "legendDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "assignmentsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "schoolsDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "sharedCanonDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "wishesDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "journeyDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "benchDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "housesHereDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "jobsDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 14
     },
     "passageDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     }
   },
   "_fireTests": {
-    "at": "2026-12-13T16:34:00.660Z",
-    "build": "2.32.10",
+    "at": "2026-12-13T16:46:55.236Z",
+    "build": "2.33.0",
     "results": [
       {
         "op": "jobOps",
@@ -10114,13 +10209,6 @@
   },
   "storyBefore": [
     {
-      "player": "Ask where the cracked third stone is now, and who else has seen it",
-      "summary": "Under Verity, Ilse revealed the cracked third stone is hidden in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
-      "narration": "You ask it plainly, the way you'd ask for a missing receipt: where is the third stone now, and who else has set eyes on it? Verity comes up under the words, and Quill goes still at the door, the folded leaf pressed flat to her coat.\n\nIlse does not reach for the kettle this time. She turns her palm over on her knee as if the answer were written there. \"It's in the bread crock on the shelf by the door, wrapped in a tea-cloth, under the heel of last week's loaf.\" Her mouth tightens. \"No one has seen it but me. I will not say that I have not looked at it. Twice. Once to be sure of the crack, once because I could not stop.\" It holds, every word. Then the answer keeps going, and you can hear her decide not to stop it. \"There is one more. The crack ran the wrong way for a plain flaw. It ran in a spiral, and the Kept Hunger's closing-ring cracked in a spiral too. I did not tell Corvin that. I did not tell anyone.\"\n\nQuill makes a small sound behind you and bites it off. Under Verity nothing in Ilse's account gives against the true, and you can see what it cost her to hand it over, because she sits very straight, as though waiting to be told how bad it is. The bread crock is four steps from where you stand.",
-      "degree": "crit_success",
-      "at": "2026-12-13T15:33:54.890Z"
-    },
-    {
       "player": "I tell Ilse plainly that this needs a true record, made by someone who isn't her or Corvin, and that copying records is how I earn my bread. With Honest Price I name it as work: I'll set down the bundle's true account, the two stones, the pebble, and the cracked third as I find it, in a clean hand for the hall, and I ask who pays a copyist for that here and what the going rate is. I owe Hessa her afternoon's coin and I won't pretend I don't.",
       "summary": "Vell named the true account of the bundle as copyist's work and asked its price; Ilse gave the hall's rate and offered to pay the first leaf herself, with Corvin likely to cover the rest.",
       "narration": "You say it as a trade, because it is one. A true account of the bundle, set down by a hand that is neither hers nor Corvin's: the two stones, the river-pebble in its felt, the cracked third as it lies. In a clean copyist's hand, for the hall. Then the price, the way Honest Price wants it said: you will want paying for it, and you ask who pays a copyist for this on the Lower Terrace and what the going rate is. You add that you owe a woman on the terrace wall her afternoon's coin, and you do not intend to pretend otherwise.\n\nIlse does not flinch at the money, and that is what tells you the craft has landed. The room settles around the number being allowed to exist. \"The Warden Council pays for terrace records,\" she says, \"out of the hall's petty box, and the clerk there counts it by the leaf. Three small crystals a leaf, four if it wants the hall's own paper.\" Her mouth tightens, plain and unamused. \"An account like this would run to three leaves, and the hall would not pay it, because the hall would have to read it first. Corvin would, from his own purse, if I put it to him properly. I would pay the first leaf myself.\" Every part of it holds. She is not buying you off; she is pricing a thing she has decided she wants made.\n\nShe does not mention the stone in the crock again. She does look at it, once, at the shelf by the door and the loaf's heel, and then back at you. By the door Quill has lowered the folded leaf, and she says, low and without a footnote for once, \"Three leaves, and you will want to see the stone for the third.\" She is right, and neither of you has asked Ilse for it yet.",
@@ -10190,9 +10278,16 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 16,
-    "found": 0,
-    "last": []
+    "read": 17,
+    "found": 1,
+    "last": [
+      {
+        "at": "2026-12-13T16:46:55.043Z",
+        "name": "I'd",
+        "words": "ce. \"That one isn't going anywhere, and I'd rather meet it with a day's food in me.",
+        "why": "no record"
+      }
+    ]
   },
   "chronicleCache": {
     "hash": "d2|b|c|q|L7|She woke with a page missing from her own notebo",
@@ -10205,5 +10300,14 @@
     "quest-the-choir-that-means-nothing": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20drifting%20region%20of%20pale%2C%20mouthless%20singing%20figures%20on%20a%20hillside%20%E2%80%94%20expression%20severed%20from%20all%20feeling%2C%20a%20hollow%20choir%20spreading%20like%20fog%2C%20their%20song%20visible%20as%20colourless%20ripples%20in%20the%20air.%20A%20Threnodist%20master%20at%20the%20edge%2C%20appalled.%20Epic%20scale%2C%20desaturated%2C%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=40937&nologo=true",
     "quest-the-choir-that-means-nothing-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lone%20figure%20at%20the%20edge%20of%20a%20spreading%20fog%20of%20pale%20singing%20shapes%2C%20mapping%20its%20growth%2C%20the%20drift%20stretching%20to%20the%20horizon.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=61999&nologo=true"
   },
-  "_exchangeReceipts": []
+  "_exchangeReceipts": [
+    {
+      "op": "pay",
+      "ok": true,
+      "currency": "coin",
+      "amount": 3,
+      "settled": true,
+      "said": "Paid 3 old coin to Hessa Dunmarrow"
+    }
+  ]
 }

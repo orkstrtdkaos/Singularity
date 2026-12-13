@@ -353,3 +353,8 @@ The cost is spread across the players' own keys. Wall time is about one weave pl
 - P5, a live test with four or more (stand-ins allowed).
 
 *Status: proposal, not for building until Erik ratifies.*
+
+
+### 4b · Live evidence for the timeout (2026-12-13, 08:08)
+
+The table sat on round 3 from 22:47 on 12-12 to past 07:00 on 12-13, waiting on two members who had gone to bed. Nine hourly playtest runs in a row found Vell unable to play, and correctly refused to lock her in alone. Overnight is the ordinary case for a family table, not an edge case: **some away-player timeout is needed**. Whether it's 10 minutes is still U43, Erik's call. The playtest now has a solo character, so it no longer stalls on this.

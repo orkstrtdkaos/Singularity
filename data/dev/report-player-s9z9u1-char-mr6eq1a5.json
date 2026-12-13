@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-13T04:26:09.041Z",
-  "build": "2.32.2",
+  "at": "2026-12-13T04:43:01.148Z",
+  "build": "2.32.3",
   "field": null,
   "character": {
     "id": "char-mr6eq1a5",
     "name": "Usnea Beard",
     "playerKey": "player-s9z9u1",
     "level": 5,
-    "rev": 113,
+    "rev": 131,
     "day": 13,
-    "turns": 5,
+    "turns": 6,
     "countingSince": "2026-12-13T01:30:01.310Z",
     "countsCoverWholeLife": false
   },
@@ -23,20 +23,22 @@
   },
   "ops": {
     "emitted": {
-      "sceneSummary": 5,
-      "choices": 5,
+      "sceneSummary": 6,
+      "choices": 6,
       "offer": 2,
-      "scene": 4,
-      "npcUpdates": 4,
+      "scene": 5,
+      "npcUpdates": 5,
       "codexUpdates": 2,
       "imagePrompt": 2,
       "gambitApt": 2,
       "sceneEnded": 4,
-      "characterDeltas": 3,
-      "factUpdates": 2,
+      "characterDeltas": 4,
+      "factUpdates": 3,
       "placeUpdates": 1,
       "timeOps": 3,
-      "_opNote": 1
+      "_opNote": 1,
+      "onlyYou": 1,
+      "_round": 1
     },
     "outcomes": {
       "offer": {
@@ -90,28 +92,29 @@
     "neverCount": 39,
     "knownCount": 51,
     "unknown": {
-      "timeAdvanceHours": 1
+      "timeAdvanceHours": 1,
+      "onlyYou": 1
     },
     "inProse": {},
     "emptyClaims": 0
   },
   "coverage": {
     "npcRegistry": {
-      "n": 15,
+      "n": 17,
       "fields": {
         "age": 0,
         "sex": 12,
         "gender": 12,
         "pronouns": 12,
-        "role": 13,
+        "role": 15,
         "description": 13,
         "bondType": 0,
-        "relationship": 15,
-        "status": 15,
+        "relationship": 17,
+        "status": 17,
         "knownFacts": 13,
         "skillsObserved": 12,
         "deeds": 0,
-        "domains": 14,
+        "domains": 16,
         "inventory": 0
       }
     },
@@ -126,8 +129,8 @@
     }
   },
   "fireTests": {
-    "at": "2026-12-13T02:06:39.424Z",
-    "build": "2.31.8",
+    "at": "2026-12-13T04:42:13.728Z",
+    "build": "2.32.3",
     "results": [
       {
         "op": "jobOps",

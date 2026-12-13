@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 7,
-  "xp": 617,
+  "xp": 620,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -83,7 +83,7 @@
     "falsehood_truth": 0.4541923260797589,
     "emotional_logical": -0.056313210342464344,
     "concrete_abstract": -0.019311786409446766,
-    "chaos_order": 0.13678608437499998,
+    "chaos_order": 0.13994678015624998,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
     "space_time": 0.025,
@@ -92,9 +92,9 @@
   },
   "attunement": 7,
   "maxHealth": 55,
-  "health": 55,
+  "health": 54,
   "maxEnergy": 154,
-  "energy": 151,
+  "energy": 146,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -131,6 +131,23 @@
       "kind": "quest",
       "qty": 1,
       "description": "A single clean sheet in a tall, square, hurried hand, folded in thirds and dosed with the sweet flower-going-over smell. It was slid down the side of the registry's spent-leaf basket and is addressed to Vell by name.",
+      "consumable": false,
+      "_contract": {
+        "verdict": "reject",
+        "missing": [
+          "id"
+        ],
+        "vague": [
+          "effect-resolvable"
+        ]
+      }
+    },
+    {
+      "id": null,
+      "name": "Flake of Cantor's Wax",
+      "kind": "quest",
+      "qty": 1,
+      "description": "A curled flake of rope-twine parcel-wax lifted from the later notch on the Kept Hunger's fallen seal. It holds the notch's print and one hair of twine.",
       "consumable": false,
       "_contract": {
         "verdict": "reject",
@@ -200,8 +217,7 @@
     "turns": [
       {
         "player": null,
-        "summary": "At night on the lower terrace of Harmonic Heights, a rotted-seal containment vessel, the Kept Hunger, comes out of the drainage cut and reaches for Vell and Quill.",
-        "narration": "The lamp-lines along the terrace wall have burned down to a few orange beads, and past the last of them the drainage cut opens in the dark. You stand where the hard path ends and the slope starts. The cold coming up out of the cut is wrong for early rains: dry and still, with the smell of a sealed cellar opened after years. Quill has stopped talking. Her notebook is half out of her coat and she has forgotten it.\n\nThe thing steps out from the cut's mouth into the thin light, and it is not walking so much as being carried by its own weight. It is a tall vessel-shape of dull grey metal, split down one seam where the seal rotted through, and what shows in the split is darker than the night around it. It stops an arm's length from the terrace stones. The wet ground under it has gone white with frost in a ring. It turns toward you slowly, the way a person turns toward a name they half remember.\n\nIt reaches. The gesture is almost careful, an open grip held out to close around whatever is warm. You can feel it in your chest and wrists, a pull to be still, to be kept. Quill's breath shows pale in the air, and she has put herself half a step behind your shoulder. Behind you the Warden Council's hall is a dark shape along the wall, and the lawspeaker's bench is somewhere beyond it, with a man on it who has been waiting for you."
+        "summary": "At night on the lower terrace of Harmonic Heights, a rotted-seal containment vessel, the Kept Hunger, comes out of the drainage cut and reaches for Vell and Quill."
       },
       {
         "player": null,
@@ -294,18 +310,45 @@
         "narration": "You leave Halvard to Corvin and go back down the slope alone, Quill a step behind you. The mist has burned off the cut's mouth. The fallen seal lies where it dropped, a grey ring of closing-stone about the width of a shield, wet from the rain, its rotted edge crumbled against the frost-whitened ground. You crouch and let the Plain Seeing settle over it, nothing held back, just looking.\n\nThe maker's work is plain once you stop expecting it to hide. Sixteen close-cut notches run the rim, each laid by a steady hand with a fine chisel. Quill breathes beside you, naming it low: the closing-ring pattern, Ashwarden, exactly as the old keeping-vessels carried it. One notch breaks the set. Where the rot has eaten the others soft, this one is crisp and shallow, its walls a paler grey, and its angle sits a hair off the rest. It was cut later, by a hand that learned the pattern but not the maker's habit. Cut once and cut cleanly. The seal was closed, opened, and closed again by someone who knew how.\n\nYou turn the ring over. Frost has stopped at the crisp notch's edge as if it too noticed. In the pale groove, pressed into the stone dust and still tacky from the rain, there is a smear of wax the color of rope-twine. It is the kind used to tie a parcel back shut.\n\nQuill says nothing for a moment, then, very quietly, \"That isn't a lawspeaker's seal. That's a cantor's.\"",
         "degree": "crit_success",
         "at": "2026-12-13T14:57:24.297Z"
+      },
+      {
+        "player": "Lift the wax with a blade and keep it, then say nothing yet and watch who reacts when you climb back",
+        "summary": "Vell lifted the cantor's wax from the fallen seal's notch and kept it, cutting her finger slightly, then climbed back in silence; Corvin flinched at her coat, and a Council man at the hall door looked and went in.",
+        "narration": "You work the point of your pen-knife under the lip of the wax and lever. The wax is hard and a little greasy, and it comes away in one curled flake, the shape of the notch printed on its underside. A hair of rope-twine is pressed into it. You fold it into a clean corner of leaf and tuck it into your coat. Quill watches your hands and says nothing, which for her is its own kind of comment. Your thumb has barely left the stone when the blade skates on the frost and opens a thin cut across your forefinger.\n\nYou stand and climb the slope without hurrying, wrapping the finger in the edge of your sleeve. Corvin and Halvard are at the foot of the steps. Corvin has not let go of the bundle, and his eyes go to your coat, then away. On the wall above, Hessa Dunmarrow has stopped pretending to haul rope. Marrow shifts on the stone beside her. Up at the hall's long shadow, a man in a Council sash has come to the door. He looks down the slope once, turns, and goes back inside.\n\nYou say nothing. You let the quiet stretch, and nobody breaks it who ought to. Corvin's grip loosens and tightens again. Hessa, who owes you nothing, is the only one who meets your eye, and she gives you the smallest tilt of her chin toward the hall.\n\n*✦ Flake of Cantor's Wax — added to your pack.*",
+        "degree": "partial",
+        "at": "2026-12-13T14:58:06.041Z"
       }
     ],
     "lastTurn": {
-      "narration": "You leave Halvard to Corvin and go back down the slope alone, Quill a step behind you. The mist has burned off the cut's mouth. The fallen seal lies where it dropped, a grey ring of closing-stone about the width of a shield, wet from the rain, its rotted edge crumbled against the frost-whitened ground. You crouch and let the Plain Seeing settle over it, nothing held back, just looking.\n\nThe maker's work is plain once you stop expecting it to hide. Sixteen close-cut notches run the rim, each laid by a steady hand with a fine chisel. Quill breathes beside you, naming it low: the closing-ring pattern, Ashwarden, exactly as the old keeping-vessels carried it. One notch breaks the set. Where the rot has eaten the others soft, this one is crisp and shallow, its walls a paler grey, and its angle sits a hair off the rest. It was cut later, by a hand that learned the pattern but not the maker's habit. Cut once and cut cleanly. The seal was closed, opened, and closed again by someone who knew how.\n\nYou turn the ring over. Frost has stopped at the crisp notch's edge as if it too noticed. In the pale groove, pressed into the stone dust and still tacky from the rain, there is a smear of wax the color of rope-twine. It is the kind used to tie a parcel back shut.\n\nQuill says nothing for a moment, then, very quietly, \"That isn't a lawspeaker's seal. That's a cantor's.\"",
-      "sceneSummary": "At the fallen seal beside the drainage cut, Vell read the closing-ring and found one notch cut later than the rest, by a hand that knew the Ashwarden pattern, with parcel-wax pressed into the groove.",
+      "narration": "You work the point of your pen-knife under the lip of the wax and lever. The wax is hard and a little greasy, and it comes away in one curled flake, the shape of the notch printed on its underside. A hair of rope-twine is pressed into it. You fold it into a clean corner of leaf and tuck it into your coat. Quill watches your hands and says nothing, which for her is its own kind of comment. Your thumb has barely left the stone when the blade skates on the frost and opens a thin cut across your forefinger.\n\nYou stand and climb the slope without hurrying, wrapping the finger in the edge of your sleeve. Corvin and Halvard are at the foot of the steps. Corvin has not let go of the bundle, and his eyes go to your coat, then away. On the wall above, Hessa Dunmarrow has stopped pretending to haul rope. Marrow shifts on the stone beside her. Up at the hall's long shadow, a man in a Council sash has come to the door. He looks down the slope once, turns, and goes back inside.\n\nYou say nothing. You let the quiet stretch, and nobody breaks it who ought to. Corvin's grip loosens and tightens again. Hessa, who owes you nothing, is the only one who meets your eye, and she gives you the smallest tilt of her chin toward the hall.\n\n*✦ Flake of Cantor's Wax — added to your pack.*",
+      "sceneSummary": "Vell lifted the cantor's wax from the fallen seal's notch and kept it, cutting her finger slightly, then climbed back in silence; Corvin flinched at her coat, and a Council man at the hall door looked and went in.",
       "choices": [
         {
-          "label": "Carry the seal up and set it before Halvard and Corvin, with the wax-marked notch showing",
+          "label": "Walk up to the hall door and ask for whoever the sash-man went to fetch",
           "attribute": "social",
           "subAttribute": "presence",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Cross to Hessa on the wall and ask quietly what she saw go into the hall",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.2
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -314,63 +357,46 @@
             "careful"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Ask Quill whether the later notch could have been cut by someone untrained in Ashwarden work",
+          "label": "Show Halvard the wax privately and ask him what it does to Corvin's account",
           "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "very easy",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study"
+            "plan",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Lift the wax with a blade and keep it, then say nothing yet and watch who reacts when you climb back",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "chaos_order": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "plan"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Press Plain Seeing further into the seal's inner face to read what it held",
+          "label": "Put the bundle question to Corvin plainly with Verity, here in front of the crowd",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.5
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
+            "persuade",
             "risky"
           ],
-          "abilityId": "the_plain_seeing",
+          "abilityId": "verity",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -380,88 +406,90 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "health": -1,
+        "energy": 0,
+        "inventoryAdd": [
+          {
+            "name": "Flake of Cantor's Wax",
+            "kind": "quest",
+            "description": "A curled flake of rope-twine parcel-wax lifted from the later notch on the Kept Hunger's fallen seal. It holds the notch's print and one hair of twine."
+          }
+        ]
       },
-      "ledgerEvents": [
-        {
-          "what": "Vell read the fallen seal at the drainage cut and found one notch cut later by a trained hand, with parcel-wax in the groove",
-          "tags": [
-            "investigation",
-            "truth"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {
-            "falsehood_truth": 0.02
-          },
-          "impactsLocal": false
-        }
-      ],
+      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "The fallen Kept Hunger seal shows a later-cut notch and parcel-wax, tying it to the hand that opened and retied Corvin's bundle."
+          "note": "Vell lifted the cantor's wax from the fallen seal's notch and kept it, then climbed back and watched the terrace react in silence."
         }
       ],
       "scene": {
-        "setting": "At the mouth of the drainage cut below the lower terrace of Harmonic Heights, midday after the morning mist has burned off. Wet stone and frost-whitened ground; the Warden Council's hall is a long shape on the terrace above, thirty paces up the slope.",
+        "setting": "On the slope between the mouth of the drainage cut and the foot of the steps below the lower terrace of Harmonic Heights, midday after the mist has burned off. Wet stone and frost-whitened ground; the Warden Council's hall is a long shape on the terrace above.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "crouched beside Vell at the fallen seal, notebook open, eyes on the later notch"
+            "state": "a step behind Vell, notebook closed, watching her hands"
           },
           {
             "name": "Corvin Aldertide",
-            "state": "standing on the steps above with Halvard, bundle gripped tight"
+            "state": "at the foot of the steps with Halvard, gripping the cloth-wrapped bundle"
           },
           {
             "name": "Halvard Ness",
-            "state": "on the steps above beside Corvin"
+            "state": "beside Corvin, listening"
           },
           {
             "name": "Usnea Beard",
-            "state": "near the cut's mouth, hands lowered, watching from the edge"
-          },
-          {
-            "name": "Marrow",
-            "state": "on the wall above, watching"
+            "state": "near the cut's mouth, hands lowered"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "on the wall above, still"
+            "state": "on the wall above, no longer hauling rope, watching Vell"
+          },
+          {
+            "name": "Marrow",
+            "state": "on the wall beside Hessa, watching"
+          },
+          {
+            "name": "the Council man in the sash",
+            "state": "went back inside the hall after looking down the slope"
           }
         ],
         "objects": [
-          "the fallen seal, a grey closing-stone ring with sixteen notches",
-          "the later-cut notch with a smear of rope-twine wax in its groove",
+          "the fallen seal with its later notch, now bare of wax",
+          "a folded leaf holding the lifted wax flake, in Vell's coat",
           "the frost ring, stopped spreading",
-          "the cloth-wrapped bundle in Corvin's hands, up on the steps"
+          "the cloth-wrapped bundle in Corvin's hands"
         ],
         "threads": [
-          "Whether Ilse Corvane Hathe cut the later notch and used cantor's wax to retie the bundle too",
+          "Whether Ilse Corvane Hathe cut the later notch and retied the bundle with cantor's wax",
+          "What the Council man's look means and who he went to fetch",
           "Whether the bundle holds what it held before she opened it",
-          "What the Kept Hunger held, gone or loose",
-          "Whether anyone on the slope is carrying word toward the hall"
+          "What the Kept Hunger held, gone or loose"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "quill",
+          "npcId": "the-lawspeaker-of-the-lower-terrace",
           "here": true,
-          "note": "Helped Vell read the closing-ring; named the wax as a cantor's, not a lawspeaker's.",
-          "learned": [
-            "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying"
-          ]
+          "note": "His eyes went to Vell's coat when she climbed back, and his grip on the bundle shifted."
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Gave Vell the smallest tilt of the chin toward the hall."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The fallen Kept Hunger seal bears one notch cut later than the original sixteen, by a trained hand, with rope-twine parcel-wax in its groove; Quill says the wax is a cantor's.",
+          "text": "Vell lifted the rope-twine wax from the later notch of the fallen seal and keeps it folded in a leaf; the notch is now bare.",
           "by": "Vell Saumblau",
-          "to": "the fallen seal",
-          "at": "the mouth of the drainage cut"
+          "to": "the wax in the seal's later notch",
+          "at": "in Vell's coat"
         }
       ],
       "codexUpdates": [
@@ -469,7 +497,7 @@
           "topic": "the-kept-hunger",
           "label": "The Kept Hunger",
           "kind": "lore",
-          "fact": "The fallen seal carries one later-cut notch made by a trained hand, with parcel-wax pressed in the groove. Whoever last closed it knew the Ashwarden pattern, and Quill says the wax is a cantor's.",
+          "fact": "Vell lifted the cantor's parcel-wax from the later notch on the fallen seal; it bears the notch's print and a hair of rope-twine, and can be set beside Ilse Corvane Hathe's own wax.",
           "links": [
             "standing-seals",
             "harmonic-heights-terrace"
@@ -478,59 +506,57 @@
       ],
       "placeUpdates": [
         {
-          "note": "The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove."
+          "note": "The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare."
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short, careful read of the seal"
-      },
-      "sceneEnded": false,
-      "imagePrompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: At the fallen seal beside the drainage cut, Vell read the closing-ring and found one notch cut later than the rest, by a hand that knew the…, at Harmonic Heights — Lower Terrace",
-      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20At%20the%20fallen%20seal%20beside%20the%20drainage%20cut%2C%20Vell%20read%20the%20closing-ring%20and%20found%20one%20notch%20cut%20later%20than%20the%20rest%2C%20by%20a%20hand%20that%20knew%20the%E2%80%A6%2C%20at%20Harmonic%20Heights%20%E2%80%94%20Lower%20Terrace%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=14720&nologo=true"
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "At the mouth of the drainage cut below the lower terrace of Harmonic Heights, midday after the morning mist has burned off. Wet stone and frost-whitened ground; the Warden Council's hall is a long shape on the terrace above, thirty paces up the slope.",
+      "setting": "On the slope between the mouth of the drainage cut and the foot of the steps below the lower terrace of Harmonic Heights, midday after the mist has burned off. Wet stone and frost-whitened ground; the Warden Council's hall is a long shape on the terrace above.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "crouched beside Vell at the fallen seal, notebook open, eyes on the later notch"
+          "state": "a step behind Vell, notebook closed, watching her hands"
         },
         {
           "name": "Corvin Aldertide",
-          "state": "standing on the steps above with Halvard, bundle gripped tight"
+          "state": "at the foot of the steps with Halvard, gripping the cloth-wrapped bundle"
         },
         {
           "name": "Halvard Ness",
-          "state": "on the steps above beside Corvin"
+          "state": "beside Corvin, listening"
         },
         {
           "name": "Usnea Beard",
-          "state": "near the cut's mouth, hands lowered, watching from the edge"
-        },
-        {
-          "name": "Marrow",
-          "state": "on the wall above, watching"
+          "state": "near the cut's mouth, hands lowered"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "on the wall above, still"
+          "state": "on the wall above, no longer hauling rope, watching Vell"
+        },
+        {
+          "name": "Marrow",
+          "state": "on the wall beside Hessa, watching"
+        },
+        {
+          "name": "the Council man in the sash",
+          "state": "went back inside the hall after looking down the slope"
         }
       ],
       "objects": [
-        "the fallen seal, a grey closing-stone ring with sixteen notches",
-        "the later-cut notch with a smear of rope-twine wax in its groove",
+        "the fallen seal with its later notch, now bare of wax",
+        "a folded leaf holding the lifted wax flake, in Vell's coat",
         "the frost ring, stopped spreading",
-        "the cloth-wrapped bundle in Corvin's hands, up on the steps"
+        "the cloth-wrapped bundle in Corvin's hands"
       ],
       "threads": [
-        "Whether Ilse Corvane Hathe cut the later notch and used cantor's wax to retie the bundle too",
+        "Whether Ilse Corvane Hathe cut the later notch and retied the bundle with cantor's wax",
+        "What the Council man's look means and who he went to fetch",
         "Whether the bundle holds what it held before she opened it",
-        "What the Kept Hunger held, gone or loose",
-        "Whether anyone on the slope is carrying word toward the hall"
+        "What the Kept Hunger held, gone or loose"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-drainage-cut",
       "name": "The Drainage Cut",
@@ -540,7 +566,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 13,
+    "hour": 14,
     "realAnchor": null
   },
   "companions": [
@@ -749,14 +775,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Vell reached the bench and learned the lawspeaker's name, Corvin Aldertide; he holds a disputed standing seal and will only have it read in the open.",
         "Vell showed Halvard Ness the cut page and the seal's impression; he read it as Unmaker pattern, fixed wrong, and left the word beneath it to a Verist.",
         "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who.",
         "A bark-giant at the cut says the vessel whispered in the roots three nights before it rose. Verity finds he believes it, nothing more.",
         "Corvin admitted publicly that the bundle was opened once in his presence; he will name who only out of earshot of the hall door.",
         "Corvin named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the one who opened the bundle — out of earshot of the hall door, before Vell and Halvard.",
         "Halvard's Fault Sense named the gap in Corvin's account: 'settling properly' was Ilse's framing, accepted without examination. The question now is whether the bundle holds what it held before she opened it.",
-        "The fallen Kept Hunger seal shows a later-cut notch and parcel-wax, tying it to the hand that opened and retied Corvin's bundle."
+        "The fallen Kept Hunger seal shows a later-cut notch and parcel-wax, tying it to the hand that opened and retied Corvin's bundle.",
+        "Vell lifted the cantor's wax from the fallen seal's notch and kept it, then climbed back and watched the terrace react in silence."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1076,7 +1102,8 @@
         "[d5] Stopped hauling rope on the terrace wall to watch Vell go down to the cut.",
         "[d5] Stopped hauling rope on the wall to listen to Corvin's admission.",
         "[d5] Watched the group go down the steps; her stillness helped keep the crowd back.",
-        "[d5] Still watching the shape of the thing below"
+        "[d5] Still watching the shape of the thing below",
+        "[d5] Gave Vell the smallest tilt of the chin toward the hall."
       ],
       "knownFacts": [],
       "skillsObserved": [],
@@ -1093,7 +1120,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 7
+      "met": 8
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -1115,7 +1142,8 @@
         "[d5] Left on his bench by the hall wall while Vell went down to the drainage cut.",
         "[d5] Under Verity before the crowd he admitted the bundle was opened once in his presence; he held back the name out of fear of the hall door and asked to give it privately.",
         "[d5] Followed her down the steps without being led; gave the name when asked out of earshot of the door. No warmth added — this was relief, not gratitude.",
-        "[d5] She held her silence and let Halvard's question land; Corvin registers her presence as witness, not interrogator"
+        "[d5] She held her silence and let Halvard's question land; Corvin registers her presence as witness, not interrogator",
+        "[d5] His eyes went to Vell's coat when she climbed back, and his grip on the bundle shifted."
       ],
       "knownFacts": [
         "Will not carry the seal inside the hall; has waited on the bench since the rains began.",
@@ -1139,7 +1167,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 8
+      "met": 9
     },
     "quill": {
       "id": "quill",
@@ -1392,7 +1420,8 @@
         "[d5] On the night Vell arrived, the Kept Hunger came out of the dry drainage cut onto the lower terrace; the ground there frosted white around it.",
         "[d5] At dawn the Kept Hunger was stilled at the mouth of the drainage cut; its rotted seal lies fallen on the wet stone and the frost there has stopped spreading.",
         "[d5] A bark-giant wanderer arrived at the drainage cut at dawn, drawn by what he says he heard in the roots, and was made to show his hands before he spoke.",
-        "[d5] The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove."
+        "[d5] The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove.",
+        "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare."
       ],
       "flags": {},
       "subPlaces": {
@@ -3039,7 +3068,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 78,
+    "turnsSinceOffer": 79,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6546,7 +6575,8 @@
           "[d5] Quill reads it as a keeping-vessel, one of the Ashwardens' arms-around-something works, not a weapon: it reached for the terrace because it was trying to keep what was nearest after its seal rotted. Whether its original charge is gone or loose is unknown.",
           "[d5] A bark-giant says the vessel whispered in the roots three nights before it came up onto the terrace. This is his word, and not yet confirmed.",
           "[d5] The bark-giant sincerely believes the vessel whispered in the roots three nights before it rose. Verity can show only that he believes it, not that it is true.",
-          "[d5] The fallen seal carries one later-cut notch made by a trained hand, with parcel-wax pressed in the groove. Whoever last closed it knew the Ashwarden pattern, and Quill says the wax is a cantor's."
+          "[d5] The fallen seal carries one later-cut notch made by a trained hand, with parcel-wax pressed in the groove. Whoever last closed it knew the Ashwarden pattern, and Quill says the wax is a cantor's.",
+          "[d5] Vell lifted the cantor's parcel-wax from the later notch on the fallen seal; it bears the notch's print and a hair of rope-twine, and can be set beside Ilse Corvane Hathe's own wax."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -7225,17 +7255,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.95132255456276,
-    "patient": 2.4403185369120695,
-    "craft": 0.17877791479209298,
-    "generous": 0.8952691931329869,
-    "cautious": 19.030540195462645,
-    "strategic": 8.73527670351613,
-    "social": 17.04499708403575,
-    "risky": 4.764749243185312,
-    "carousing": 0.23028609238800818,
-    "ruthless": 2.7915335558401986,
-    "physical": 1.8096933010253904
+    "cerebral": 30.177539490698692,
+    "patient": 2.379310573489268,
+    "craft": 0.17430846692229066,
+    "generous": 0.8728874633046623,
+    "cautious": 19.55477669057608,
+    "strategic": 9.516894785928226,
+    "social": 16.618872156934856,
+    "risky": 4.645630512105679,
+    "carousing": 0.22452894007830798,
+    "ruthless": 2.7217452169441936,
+    "physical": 1.7644509684997556
   },
   "aptitudes": [
     "strategist",
@@ -7245,7 +7275,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 69,
+  "actionCount": 70,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7513,15 +7543,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797173844307,
-  "rev": 251,
+  "updatedAt": 1797173886041,
+  "rev": 252,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 10
+    "the_echo_vale": 11
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7887,16 +7917,17 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T14:57:24.283Z",
+      "lastAt": "2026-12-13T14:58:06.034Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 1
+      "beats": 2
     }
   ],
   "filmsUnlocked": {
     "film_arcs_and_powers": 165,
     "film_light_dark": 165,
-    "film_foothills": 165
+    "film_foothills": 165,
+    "film_life_death": 166
   },
   "establishedFacts": [
     {
@@ -8272,23 +8303,32 @@
       "saidByName": "Quill",
       "status": "open",
       "at": "The Drainage Cut, Harmonic Heights — Lower Terrace"
+    },
+    {
+      "id": "f55",
+      "text": "Vell lifted the rope-twine wax from the later notch of the fallen seal and keeps it folded in a leaf; the notch is now bare.",
+      "day": 5,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the wax in the seal's later notch",
+      "at": "in Vell's coat"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 66,
-    "choices": 65,
-    "questUpdates": 59,
-    "scene": 65,
-    "factUpdates": 41,
-    "codexUpdates": 55,
-    "placeUpdates": 31,
-    "sceneEnded": 62,
+    "sceneSummary": 67,
+    "choices": 66,
+    "questUpdates": 60,
+    "scene": 66,
+    "factUpdates": 42,
+    "codexUpdates": 56,
+    "placeUpdates": 32,
+    "sceneEnded": 63,
     "generateRequest": 2,
-    "characterDeltas": 53,
-    "npcUpdates": 56,
+    "characterDeltas": 54,
+    "npcUpdates": 57,
     "timeOps": 56,
     "_engineClosedScene": 2,
     "ledgerEvents": 3,
@@ -8299,7 +8339,7 @@
     "_round": 2,
     "_leads": 2
   },
-  "_opTurns": 66,
+  "_opTurns": 67,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8588,12 +8628,12 @@
     "craft": 1,
     "study": 29,
     "help": 2,
-    "careful": 41,
+    "careful": 42,
     "scout": 9,
     "investigate": 28,
     "analyze": 10,
     "persuade": 29,
-    "plan": 9,
+    "plan": 10,
     "risky": 10,
     "discipline": 2,
     "gamble": 1,
@@ -8712,7 +8752,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 32,
+  "_sincePair": 33,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -8832,475 +8872,475 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "location": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "region": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "mapHere": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "groundDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sovereignMark": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "seats": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "lore": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "traditionMotiveDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sheetsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "rules": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "recentTurns": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "timeLabel": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "npcRegistryDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "mintedUnmetDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "standingDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "recalledDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "bearingsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "caravansDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "presenceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sceneState": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "holdingsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "archDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "debtsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "questsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "structuredQuestsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "companionsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "placeMemoryDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "agesMissingDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "newsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "worldArcsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "legendsPursuableDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "reachableDeadDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "resolution": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "playerInput": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "exactWords": {
-      "reached": 6,
+      "reached": 7,
       "produced": 3
     },
     "travelDirective": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "teacherOfferDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 4
     },
     "pairDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "heldDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 1
     },
     "placeSlipDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "claimsDetail": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "evolvedItemsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "perilNote": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "bookkeepingRestate": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "heldMeetDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "repairPanelDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "teacherDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "availableEncounters": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "partyDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "registerDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "legendDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "assignmentsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "schoolsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sharedCanonDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "wishesDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "journeyDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "benchDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "housesHereDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "worldCountLabel": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "jobsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 6,
-      "produced": 4
+      "reached": 7,
+      "produced": 5
     },
     "passageDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 0
     }
   },

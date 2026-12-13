@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-13T19:13:42.793Z",
-  "build": "2.33.5",
+  "at": "2026-12-13T20:52:36.688Z",
+  "build": "2.33.8",
   "field": null,
   "character": {
     "id": "char-mxlyr5pq",
     "name": "Maren Tollaway",
     "playerKey": "player-8q2q06",
     "level": 1,
-    "rev": 47,
+    "rev": 61,
     "day": 1,
-    "turns": 14,
+    "turns": 16,
     "countingSince": "2026-12-13T14:53:53.764Z",
     "countsCoverWholeLife": false
   },
@@ -23,30 +23,94 @@
   },
   "names": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 11,
-    "found": 0,
-    "last": []
+    "read": 14,
+    "found": 1,
+    "last": [
+      {
+        "at": "2026-12-13T20:51:07.792Z",
+        "name": "Brine Stair",
+        "words": "o. Motet Tidewell keeps the door at the Brine Stair, and she notices coats.\" Ilse is carefu",
+        "why": "near",
+        "like": "Bricke of the Making"
+      }
+    ]
   },
   "minds": null,
+  "keeper": {
+    "since": "2026-12-13T20:50:21.799Z",
+    "asked": 2,
+    "failed": 0,
+    "ms": 1954,
+    "read": 3265,
+    "wrote": 74,
+    "gave": 10,
+    "untold": 0,
+    "over": 0,
+    "last": [
+      {
+        "at": "2026-12-13T20:50:21.799Z",
+        "ms": 986,
+        "of": 23,
+        "gave": [
+          {
+            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
+          },
+          {
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
+          },
+          {
+            "text": "Maren copied the unclosed spiral from the Tide Steps landing into her notebook; her reading of it failed."
+          },
+          {
+            "text": "Maren tried to read the soundless gap directly with Numen-Sense; the hall's feeling stops at its lip and the reading…"
+          },
+          {
+            "text": "A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's amplified grief floods the reading and…"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-13T20:50:54.842Z",
+        "ms": 968,
+        "of": 25,
+        "gave": [
+          {
+            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
+          },
+          {
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
+          },
+          {
+            "text": "About Ilse Marenne Tideward: has not lied to anyone who came up the Tide Steps in eleven years and will not start now"
+          },
+          {
+            "text": "Ilse Marenne Tideward: Came down the arcade after the theft, apologised for only watching, and noted she felt Maren…"
+          },
+          {
+            "text": "About Ilse Marenne Tideward: has walked the halls eleven years and never gone to the far end of the arcade"
+          }
+        ]
+      }
+    ]
+  },
   "sheets": [],
   "ops": {
     "emitted": {
-      "sceneSummary": 14,
-      "choices": 14,
-      "characterDeltas": 13,
-      "scene": 14,
-      "npcUpdates": 8,
+      "sceneSummary": 16,
+      "choices": 16,
+      "characterDeltas": 14,
+      "scene": 16,
+      "npcUpdates": 10,
       "codexUpdates": 8,
-      "placeUpdates": 5,
-      "timeOps": 10,
-      "sceneEnded": 13,
-      "questUpdates": 9,
+      "placeUpdates": 6,
+      "timeOps": 12,
+      "sceneEnded": 15,
+      "questUpdates": 10,
       "partyOps": 1,
       "stageOps": 1,
       "imagePrompt": 1,
-      "factUpdates": 2,
-      "newEncounter": 1,
-      "ledgerEvents": 1
+      "factUpdates": 1,
+      "newEncounter": 2
     },
     "outcomes": {},
     "never": [
@@ -71,6 +135,7 @@
       "intentsHeard",
       "itemUpdates",
       "jobOps",
+      "ledgerEvents",
       "mapOps",
       "markDefiningMoment",
       "markTeacher",
@@ -88,7 +153,7 @@
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 37,
+    "neverCount": 38,
     "knownCount": 52,
     "unknown": {},
     "inProse": {},
@@ -96,21 +161,21 @@
   },
   "coverage": {
     "npcRegistry": {
-      "n": 1,
+      "n": 2,
       "fields": {
-        "age": 1,
-        "sex": 1,
-        "gender": 1,
-        "pronouns": 1,
-        "role": 1,
-        "description": 1,
+        "age": 2,
+        "sex": 2,
+        "gender": 2,
+        "pronouns": 2,
+        "role": 2,
+        "description": 2,
         "bondType": 0,
-        "relationship": 1,
-        "status": 1,
+        "relationship": 2,
+        "status": 2,
         "knownFacts": 1,
         "skillsObserved": 0,
         "deeds": 0,
-        "domains": 1,
+        "domains": 2,
         "inventory": 0
       }
     },
@@ -125,14 +190,15 @@
     }
   },
   "fireTests": {
-    "at": "2026-12-13T18:51:30.405Z",
-    "build": "2.33.5",
+    "at": "2026-12-13T20:50:36.803Z",
+    "build": "2.33.8",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
-          "jobs"
+          "jobs",
+          "storyBefore"
         ],
         "why": null
       },
@@ -232,492 +298,496 @@
   },
   "promptRows": {
     "character": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "location": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "region": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "mapHere": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "groundDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "seats": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "lore": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "traditionMotiveDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "sheetsDetail": {
-      "reached": 15,
-      "produced": 0
+      "reached": 18,
+      "produced": 2
     },
     "rules": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "recentTurns": {
-      "reached": 15,
-      "produced": 14
+      "reached": 18,
+      "produced": 16
     },
     "timeLabel": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "npcRegistryDetail": {
-      "reached": 15,
-      "produced": 14
+      "reached": 18,
+      "produced": 17
     },
     "mintedUnmetDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "standingDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "recalledDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "caravansDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "presenceDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "sceneState": {
-      "reached": 15,
-      "produced": 14
+      "reached": 18,
+      "produced": 16
     },
     "holdingsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "archDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "debtsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "questsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "structuredQuestsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "traditionArcDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "companionsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "placeMemoryDetail": {
-      "reached": 15,
-      "produced": 14
+      "reached": 18,
+      "produced": 17
     },
     "agesMissingDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "worldArcsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "legendsPursuableDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "reachableDeadDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "resolution": {
-      "reached": 15,
-      "produced": 10
+      "reached": 18,
+      "produced": 12
     },
     "playerInput": {
-      "reached": 15,
-      "produced": 5
+      "reached": 18,
+      "produced": 6
     },
     "exactWords": {
-      "reached": 15,
+      "reached": 18,
       "produced": 1
     },
     "travelDirective": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 15,
-      "produced": 1
+      "reached": 18,
+      "produced": 3
     },
     "teacherOfferDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 4
     },
     "pairDetail": {
-      "reached": 15,
-      "produced": 12
+      "reached": 18,
+      "produced": 14
     },
     "heldDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 15,
-      "produced": 4
+      "reached": 18,
+      "produced": 7
     },
     "claimsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "perilNote": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 15,
-      "produced": 3
+      "reached": 18,
+      "produced": 4
     },
     "masteryDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 15,
-      "produced": 14
+      "reached": 18,
+      "produced": 17
     },
     "heldMeetDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "teacherDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "availableEncounters": {
-      "reached": 15,
-      "produced": 12
+      "reached": 18,
+      "produced": 14
     },
     "partyDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "registerDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "legendDetail": {
-      "reached": 15,
-      "produced": 0
+      "reached": 18,
+      "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "schoolsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "sharedCanonDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "wishesDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "benchDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "housesHereDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 15,
-      "produced": 15
+      "reached": 18,
+      "produced": 18
     },
     "jobsDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 15,
+      "reached": 18,
       "produced": 7
     },
     "lastSceneDetail": {
-      "reached": 7,
-      "produced": 0
+      "reached": 10,
+      "produced": 1
     },
     "npcMindDetail": {
-      "reached": 7,
+      "reached": 10,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 10,
+      "produced": 10
     },
     "askAlongDetail": {
-      "reached": 7,
+      "reached": 10,
       "produced": 1
+    },
+    "truthsDetail": {
+      "reached": 3,
+      "produced": 2
     }
   },
   "world": {

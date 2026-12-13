@@ -88,6 +88,11 @@ The floating dock goes, because the column *is* the party. Solo play is unchange
 - *Verify:* after leave, the save's place, clock, chronicle and registry match the table; there is one Corvin in the registry, not two; re-entering solo play reads naturally.
 
 **S6 — Aevi's live test.** Two tabs, three rounds, a straggler, a leave, a rejoin. Findings go to `PLAYTEST_aevi.md`.
+  **And one measurement** (Aevi, 20:50): does a party make more story per player, or divide it? Per player per hour of play, solo against the shared table:
+  - how many beats moved one of *their own* threads (their quest, their want, a craft of theirs landing);
+  - how many quest steps advanced.
+  
+  If the table's numbers are lower for each player than solo, the shared telling is spreading one story thin, and S3's prompt needs to give each member's thread its own room.
 
 ## STATE, rollback, tests
 

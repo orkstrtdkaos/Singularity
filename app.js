@@ -29950,8 +29950,8 @@ function renderPlay(turn, opts = {}) {
     <details class="sidebar-sec" data-sec="playstyle"${sectionOpen("playstyle", false) ? " open" : ""}><summary><span class="sec-title">Play-style</span></summary><div class="sec-body">${aptitudeChips()}</div></details>
     <details class="sidebar-sec" data-sec="maprest"${sectionOpen("maprest", false) ? " open" : ""}><summary><span class="sec-title">Map &amp; Rest</span></summary><div class="sec-body">
       <button class="opt map-open" id="open-map" style="margin:2px 0 6px; display:block; width:100%">🗺 Open Map — travel & places</button>
-      <button class="opt" id="do-breather" style="margin-top:8px; display:block; width:100%">Breather (+${recoveryEnergy("breather", character, rules)} energy, 1h)</button>
-      <button class="opt" id="do-rest" style="margin-top:4px; display:block; width:100%">Sleep (+${recoveryEnergy("sleep", character, rules)} energy, ${rules.recovery?.sleep?.hours ?? 8}h)</button>
+      <button class="opt" id="do-breather" style="margin-top:8px; display:block; width:100%" title="An hour off your feet. The scene stays open.">Breather (+${recoveryEnergy("breather", character, rules)} energy, 1h)</button>
+      <button class="opt" id="do-rest" style="margin-top:4px; display:block; width:100%" title="Sleep until the hours have passed. This scene closes and is written into your chronicle; a new one opens when you wake.">Sleep (+${recoveryEnergy("sleep", character, rules)} energy, ${rules.recovery?.sleep?.hours ?? 8}h)</button>
       ${/* CCODE-03: the player can always close a scene themselves — the GM should do it, but a
             scene that won't end is the player's to end. Writes the chronicle entry either way. */""}
       <button class="opt" id="do-endscene" style="margin-top:8px; display:block; width:100%" title="Draw this scene to a close and write it into your chronicle. A new scene opens on your next action.">⏹ End this scene${sceneTurns.length ? ` (${sceneTurns.length} beat${sceneTurns.length === 1 ? "" : "s"})` : ""}</button>

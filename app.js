@@ -29069,7 +29069,8 @@ function skillBattlePanel() {
   // line that repeats every round: "Kestrin is set to feint" reads; "Kestrin of the Riven Marches is set to
   // feint", six rounds running, does not.
   const oppFull = def.opponent?.name || sbLex().other;
-  const oppShort = String(oppFull).split(/\s+(?:of|the|de|van|ap)\s+/i)[0].split(/\s+/)[0] || oppFull;
+  // F185 (Aevi, S29): an unnamed foe is "the aggressor"; its first word alone read "last round the moved".
+  const oppShort = /^(?:the|a|an)\s/i.test(String(oppFull)) ? String(oppFull).replace(/^\w+/, w => w.toLowerCase()) : (String(oppFull).split(/\s+(?:of|the|de|van|ap)\s+/i)[0].split(/\s+/)[0] || oppFull);
   // CCODE-45: which STEP of the turn we are selecting for, and what is picked so far (2 = a braid).
   const turn = sbTurn();
   // CCODE-41/48: a craft can BLIND you to your own senses (deniesPhase). If the sense step is denied this turn,
@@ -29168,7 +29169,7 @@ function skillBattlePanel() {
         ${verbs ? verbs.slice(1).map(({ s: v, i: vi }) => {
           const vOn = sel.indexOf(vi) >= 0, vPick = sel.indexOf(vi);
           const vOdds = priceOf(v), vFin = finisherPotential(v, fullCatalog()[v.id], sb);
-          return `<button class="btn secondary sb-skill${vOn ? " on" : ""}" data-sbskill="${vi}" title="${vOn ? "Deselect" : "Use ${esc(v.name)} as a ${esc(v.function)}"}">${vOn ? `<span class="sb-pick-n">${vPick + 1}</span> ` : ""}${esc(v.function)} <span class="cost">T${v.tier}${v.energyCost ? ` · ${v.energyCost}e` : ""}</span>${vOdds ? `<span class="sb-odds sb-odds-${vOdds.show}" title="${esc(vOdds.tip)}">${esc(vOdds.label)}</span>` : ""}${vFin?.can ? `<span class="sb-fin" title="FINISHING POTENTIAL">\u26a1</span>` : ""}</button>`;
+          return `<button class="btn secondary sb-skill${vOn ? " on" : ""}" data-sbskill="${vi}" title="${vOn ? "Deselect" : `Use ${esc(v.name)} as a ${esc(v.function)}`}">${vOn ? `<span class="sb-pick-n">${vPick + 1}</span> ` : ""}${esc(v.function)} <span class="cost">T${v.tier}${v.energyCost ? ` · ${v.energyCost}e` : ""}</span>${vOdds ? `<span class="sb-odds sb-odds-${vOdds.show}" title="${esc(vOdds.tip)}">${esc(vOdds.label)}</span>` : ""}${vFin?.can ? `<span class="sb-fin" title="FINISHING POTENTIAL">\u26a1</span>` : ""}</button>`;
         }).join("") : ""}
       </div>`;
     }).join("");

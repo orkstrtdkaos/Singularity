@@ -232,6 +232,9 @@
         "player": null,
         "summary": "Halvard arrives at the Lower Terrace at dawn and finds Vell Saumblau already there, with Marrow at his shoulder.",
         "narration": "You come up the terrace steps in the grey before sunrise, stiff in the arm where Ilse's kerchief still holds the cut. The mast stands where you left it, leaning its few degrees, and the stay-line that ran to the Orrins' door hangs quiet. The terrace is awake in the low way of early morning: shutters opening a hand's width, a bucket set down on stone, a chime somewhere above giving the hour in a single flat tone."
+      },
+      {
+        "summary": "You are with Vell Saumblau at The Drainage Cut, Harmonic Heights — Lower Terrace."
       }
     ],
     "lastTurn": {
@@ -349,7 +352,11 @@
       ]
     },
     "beats": 1,
-    "subPlace": null
+    "subPlace": {
+      "slug": "the-drainage-cut",
+      "name": "The Drainage Cut",
+      "day": 2
+    }
   },
   "clock": {
     "schemaVersion": 1,
@@ -1229,12 +1236,20 @@
           "lastSeen": 1,
           "visited": true,
           "note": "Orsolo's reading room at the foot of the Heights."
+        },
+        "the-drainage-cut": {
+          "name": "The Drainage Cut",
+          "parentId": "harmonic_heights_terrace",
+          "day": 2,
+          "lastSeen": 2,
+          "visited": true,
+          "note": ""
         }
       },
       "lastEntered": {
-        "slug": "lower-reading-room",
-        "name": "Lower Reading Room",
-        "day": 1
+        "slug": "the-drainage-cut",
+        "name": "The Drainage Cut",
+        "day": 2
       },
       "lastVisit": 1,
       "vectorsKnown": [
@@ -6602,8 +6617,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797124193140,
-  "rev": 108,
+  "updatedAt": 1797124204436,
+  "rev": 109,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -6634,7 +6649,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_unmade": 20,
-    "the_echo_vale": 22
+    "the_echo_vale": 23
   },
   "localLayouts": {
     "the_scour": {
@@ -7182,7 +7197,7 @@
     "spent": 0.25,
     "others": 0,
     "rests": {},
-    "room": null,
-    "roomAs": null
+    "room": "The Drainage Cut",
+    "roomAs": "The Drainage Cut"
   }
 }

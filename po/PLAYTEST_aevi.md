@@ -12,7 +12,7 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F129 · U44 · P45.**
 
-**Session 16 — in progress, started 2026-12-12 21:49 CST (03:49 UTC).**
+**Session 16 — 2026-12-12, 21:49 to 22:20 CST · v2.32.0 → 2.32.2 (live) · Claude in Chrome, my own tab, 1288 px (390 and 768 px in an iframe); sandbox at 1264 and 390 px for the PR.** The first live round: Vell, leading a three-player table, **locked her choice** (agree to hear Corvin's name out of earshot; success 14 vs 92) in about a second; it reached origin at once and survived a reload. S2 ◐ and S4 ✅ on THE LIST; S3 (the telling) waits on Halvard and Usnea. "What they've told you" seen with a real claim. New: **U42** (the lock's 5 energy unsaid), **U43** (the leader can skip others the instant they've chosen; needs Erik), **F128** (one claim on record three times); P44 had spread to the shared table's cast. **CCode answered within the hour:** U42 in 2.32.1, F127/P44 and F128 in 2.32.1–2.32.2; all three ✅ live at 22:16 (Usnea once, under Party, no ＋; the claim is Usnea's; "1 claim" on the Codex list; F67's last "[d5]" gone). Regression: F5, F89, F3, F17 open. **[PR #11](https://github.com/orkstrtdkaos/Singularity/pull/11) merged** (22:15): the Codex alias line meets AA (F2's last text). Its U42 half was dropped in favour of CCode's. The notes are below, under "Session 16 notes".
 
 **Session 15 — 2026-12-12, 20:49 to 21:16 CST · v2.31.10 (live) · Claude in Chrome, my own tab, 1288 px · no turns: Vell is in the shared scene and it is Halvard Ness's turn, so her choices are greyed.** No open PRs. THE LIST caught up with 2.31.9, 2.31.10 and CCODE-774 (seven new rows). Seen live: "(you)" ✅, the table chat ◐ (not sent). From Vell's saves: **the first real claim is on record** (`claim-1`, read by Verity as *believes*), but filed under "Tamsin Oakhollow Ruhn", who is **Usnea Beard** saved as an NPC, recruitable with ＋ (**F127 → P44**). Vell's 19:53 beat gave Usnea three spoken lines as "the bark-giant", the case 2.31.10 fixes; 2.31.10 itself waits on a beat. New: **U41** (not your turn, and the play column doesn't say so). Not done: 390/768 px, Vell's turns, a "Not yet touched" item beyond the table chat. The notes are below, under "Session 15 notes".
 
@@ -89,6 +89,17 @@ Screens touched: the play screen with the new party block (live 1288 px; 390 and
 | Character list | 0 | 2: "switch" 37×16, 🗑 22×23 (F5) | 0 | 4 | none |
 
 **Critique, by eye.** The party block is the best new screen in a while: one column, the state of the round in one sentence, the members as a list with plain tags, and the leader's calls set apart under a dashed rule. It reads the same at 390 px, with the call buttons wrapping two to a row. Two things would make it better: the calls sit at the same weight as "Wait for them" though two of the three hand away another player's turn (U43; `clarify`), and the greyed choices underneath still look pressable at a glance (opacity only; `polish`). Not checked: a real screen reader; keyboard order through the new block; the round being told and the private part (no telling happened).
+
+### After the PR: 2.32.1 and 2.32.2, live at 22:16
+
+| Finding | Seen | State |
+|---|---|---|
+| U42 | "(success: 14 against 92 · energy −5)" | ✅ 2.32.1 (CCODE-777/778) |
+| F127 / P44 | Company: Usnea under Party only; "Here, and might come if asked" is Hessa and Corvin; no Tamsin anywhere on the play screen or in the Codex | ✅ in Vell's save. ◐ the shared table's `table.cast` still holds `tamsin-oakhollow-ruhn` at 22:18 (CCode: "the table's copy goes when that save next sits down"; it hadn't after one load) |
+| F128 | The Kept Hunger: "4 facts · 1 claim"; the two hedged lines no longer stand as facts; "(claim) Usnea Beard says: …" | ✅ 2.32.2 (CCODE-779) |
+| Codex claim mark (my P32 note) | "1 fact · 1 claim" on the person, "4 facts · 1 claim" on the Kept Hunger | ✅ 2.32.2 |
+| F67 | No "[dN]" on the Kept Hunger (CCode: the hidden sixth line was the last one) | ✅ |
+| 2.32.1 scroll-back | "↑ The story so far" is on the play screen | ◐ seen present, not scrolled |
 
 ### New findings (Session 16)
 
@@ -1333,7 +1344,7 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 
 ## Not yet touched (so I know what I haven't seen)
 
-The party's **table chat** was seen in Session 15 but nothing sent; a message to a real partner is still untested · Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9, no craft taken) · Plan **assessed and run** with a model (opened in Session 9) · Codex and Play-style after a turn (first look, read-only, in Session 7) · "Mark this stage met" on a structured quest (seen, not pressed, Session 13) · the Map **Set out** with a model telling the legs (Set out, a perilous leg and an arrival pressed in the sandbox, Session 14) · a horse **bought or hired with crystal**, a flyer, a road craft (2.31.6) · rest: **Sleep** (a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
+The party's **table chat** was seen in Session 15 but nothing sent; the **round** locked (Session 16) but never told; **going with somebody**, **away**, and the **scroll-back** (2.32.1) not yet used; a message to a real partner is still untested · Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9, no craft taken) · Plan **assessed and run** with a model (opened in Session 9) · Play-style after a turn (the Codex was read after turns, with a claim in it, in Session 16) · "Mark this stage met" on a structured quest (seen, not pressed, Session 13) · the Map **Set out** with a model telling the legs (Set out, a perilous leg and an arrival pressed in the sandbox, Session 14) · a horse **bought or hired with crystal**, a flyer, a road craft (2.31.6) · rest: **Sleep** (a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
 a hold · a party **in a fight or on the road** (a shared scene started, joined and played live at 17:40) · read-aloud **with sound** (toggles in Session 9) · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
 and measured in Session 6) · the play screen at 390 px with a live turn (measured read-only at 2.28.7 in Session 7) · the 2.30.0 "You may already have done this part of it" card (needs a model) · the describe door carrying attributes, story and sex (P2, built in 2.30.0).
 

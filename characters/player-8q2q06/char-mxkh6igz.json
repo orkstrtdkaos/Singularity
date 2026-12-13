@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 8,
-  "xp": 760,
+  "xp": 768,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -320,72 +320,118 @@
         "narration": "You climb onto the third sledge and sit with your back against the grown-stone block, the day-book shut in your lap and the second book under it. Quill squeezes in beside you with her coat bunched up around her ears. Dray Pell walks the line once more, tapping each rope, then lifts a hand. The haulers lean into the straps. The sledge jerks, the runners grind on the wall-stone, and the Chime Line slides backward overhead as the load tips toward the grade.\n\nThe first bend takes the whole crew's weight. Dray calls the count low and flat, and the ropes go taut and slack in time with it. You keep your hands off them as promised. Below you the switchback opens up, and the damp stone dust shows dark along the verge where someone ran a load ahead of you. Your runners stay to the crown of the turn, the same line those marks took.\n\nQuill says nothing. She watches the lower bend come up, her thumb pressed hard against the spine of her notebook, and does not open it. The sledge runs steady. It is mid-afternoon, and the grade will go on for hours yet.",
         "at": "2026-12-13T17:00:58.002Z",
         "day": 6
+      },
+      {
+        "player": "Watch the lower switchback as the sledge nears it, looking for anything the drag-marks left behind",
+        "summary": "Vell read the lower switchback as the sledge approached and found a clean-cut rope-end and a scrap of grey felt, the same stuff Ilse wrapped her seal-stones in, laid at the slowing point of the bend.",
+        "narration": "You turn your eyes to the lower switchback as the sledge tips into the approach, and let Plain Seeing settle once and lightly, just enough to clear the glare off the stone. The light is flat and white, and nothing hides in it. On the inside of the bend, where the cut wall throws a strip of shade, the verge is dark with damp dust. In the dust, a hand's width from the runner-groove, lies a short length of rope-end, cut clean and not frayed. It was sawn through with a blade, and the cut face is still pale and unweathered.\n\nBeside it the dust is pressed in a shallow dish, the size of a boot-heel, and in the dish a scrap of grey felt has snagged on a chip of grown-stone. It is the same grey, close-wefted stuff Ilse wrapped her seal-stones in. You see no second print and no bootmark leading away, only the dish, the rope-end and the felt, set at the one place on the bend where a sledge must slow. Dray Pell's count carries on low and flat beside you. He has not seen it, and the crew's eyes are on the straps.\n\nQuill leans close against your shoulder. She has followed your look and says nothing, but her hand goes to the pocket where her lens lives. The sledge is a few lengths from the bend, and the haulers will take it at a walk.",
+        "degree": "success",
+        "at": "2026-12-13T17:01:41.008Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You climb onto the third sledge and sit with your back against the grown-stone block, the day-book shut in your lap and the second book under it. Quill squeezes in beside you with her coat bunched up around her ears. Dray Pell walks the line once more, tapping each rope, then lifts a hand. The haulers lean into the straps. The sledge jerks, the runners grind on the wall-stone, and the Chime Line slides backward overhead as the load tips toward the grade.\n\nThe first bend takes the whole crew's weight. Dray calls the count low and flat, and the ropes go taut and slack in time with it. You keep your hands off them as promised. Below you the switchback opens up, and the damp stone dust shows dark along the verge where someone ran a load ahead of you. Your runners stay to the crown of the turn, the same line those marks took.\n\nQuill says nothing. She watches the lower bend come up, her thumb pressed hard against the spine of her notebook, and does not open it. The sledge runs steady. It is mid-afternoon, and the grade will go on for hours yet.",
-      "sceneSummary": "Vell took her place on the third sledge and the haul down the grade began.",
+      "narration": "You turn your eyes to the lower switchback as the sledge tips into the approach, and let Plain Seeing settle once and lightly, just enough to clear the glare off the stone. The light is flat and white, and nothing hides in it. On the inside of the bend, where the cut wall throws a strip of shade, the verge is dark with damp dust. In the dust, a hand's width from the runner-groove, lies a short length of rope-end, cut clean and not frayed. It was sawn through with a blade, and the cut face is still pale and unweathered.\n\nBeside it the dust is pressed in a shallow dish, the size of a boot-heel, and in the dish a scrap of grey felt has snagged on a chip of grown-stone. It is the same grey, close-wefted stuff Ilse wrapped her seal-stones in. You see no second print and no bootmark leading away, only the dish, the rope-end and the felt, set at the one place on the bend where a sledge must slow. Dray Pell's count carries on low and flat beside you. He has not seen it, and the crew's eyes are on the straps.\n\nQuill leans close against your shoulder. She has followed your look and says nothing, but her hand goes to the pocket where her lens lives. The sledge is a few lengths from the bend, and the haulers will take it at a walk.",
+      "sceneSummary": "Vell read the lower switchback as the sledge approached and found a clean-cut rope-end and a scrap of grey felt, the same stuff Ilse wrapped her seal-stones in, laid at the slowing point of the bend.",
       "choices": [
         {
-          "label": "Watch the lower switchback as the sledge nears it, looking for anything the drag-marks left behind",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "difficulty": "easy",
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "conserve",
-          "trivial": false
-        },
-        {
-          "label": "Ask Quill quietly what she makes of the voice she heard in the dark",
+          "label": "Tell Dray Pell to halt the line at the bend so you can look at the rope-end and the felt",
           "attribute": "social",
-          "subAttribute": "rapport",
-          "difficulty": "very easy",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
+            "careful",
             "persuade"
           ],
           "abilityId": null,
-          "spend": "standard",
-          "trivial": true
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Open the second book and write the haul's start down while the sledge runs smooth",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "difficulty": "very easy",
+          "label": "Say nothing to the crew, and have Quill read the felt and rope-cut from the sledge with her lens as you pass",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
           "abilityId": null,
           "spend": "standard",
-          "trivial": true
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Lean out as the runner passes and hook the grey felt off the stone before the crew rolls over it",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "steal",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Let the sledge pass the bend, keep your book shut, and watch the grade below for whoever laid it",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "xp": 0
+        "xp": 3
       },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "npcUpdates": [],
-      "factUpdates": [],
-      "placeUpdates": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "Vell found a clean-cut rope-end and a scrap of grey felt matching Ilse's seal-stone wrapping on the lower switchback, set where a sledge must slow."
+        }
+      ],
+      "stageOps": [],
       "scene": {
-        "setting": "Riding the third roped sledge down the grade from the upper wall of Harmonic Heights' lower terrace, in flat white afternoon light, the Chime Line falling behind overhead.",
+        "setting": "Riding the third roped sledge down the grade from the upper wall of Harmonic Heights' lower terrace, in flat white afternoon light, a few lengths short of the lower switchback's inside bend.",
         "npcsPresent": [
           {
             "name": "Dray Pell",
-            "state": "walking beside the line, calling the count low and flat"
+            "state": "walking beside the line, calling the count low and flat, eyes on the ropes"
           },
           {
             "name": "Quill",
-            "state": "seated beside Vell on the sledge, notebook shut, watching the grade"
+            "state": "seated close beside Vell, hand on her lens pocket, watching the bend"
           },
           {
             "name": "the hauling crew",
@@ -397,30 +443,83 @@
           "taut haul ropes",
           "Vell's blue day-book and second book",
           "the folded leaf of cantor's wax",
-          "the damp-dusted verge of the grade"
+          "a clean-cut rope-end in the damp dust of the verge",
+          "a scrap of grey felt snagged on a chip of grown-stone",
+          "a boot-heel-sized dish in the dust"
         ],
         "threads": [
           "Vell owes Dray Pell crystal at the bottom of the grade",
+          "the rope-end and felt were laid at the slowing point of the bend and not by the crew",
+          "the grey felt matches Ilse's seal-stone wrapping",
           "the drag-marks on the lower switchback were laid by a practiced crew ahead of the first haul",
           "the thin voice from the dark is silent but still out there"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "dray-pell",
+          "here": true,
+          "note": "Kept his count and his eyes on the ropes; did not see the rope-end or the felt."
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Followed Vell's look to the bend and reached for her lens without a word."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "At the inside of the lower switchback's bend lie a clean-cut rope-end, sawn with a blade and still pale, and a scrap of grey felt snagged on a chip of grown-stone, beside a boot-heel-sized dish in the damp dust, at the one place a sledge must slow.",
+          "by": "unknown",
+          "to": "the verge of the lower switchback",
+          "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
+        },
+        {
+          "op": "add",
+          "text": "The grey felt snagged on the stone is the same close-wefted grey as the felt Ilse wrapped her seal-stones in.",
+          "by": "Vell Saumblau",
+          "to": "the scrap of grey felt",
+          "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow."
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "standing-seals",
+          "label": "Standing Seals",
+          "kind": "lore",
+          "fact": "A scrap of grey felt matching the wrapping of the disputed bundle's seal-stones was found beside a sawn rope-end at the slowing point of the lower switchback, hinting someone has been carrying the felt or its contents down the grade.",
+          "links": [
+            "quest-the-lawspeakers-seal",
+            "ilse-corvane-hathe",
+            "harmonic-heights-terrace"
+          ]
+        }
+      ],
       "timeOps": {
-        "hoursPassed": 1,
-        "why": "the first stretch of the haul down the grade"
+        "hoursPassed": 0.25,
+        "why": "the last stretch of the approach to the bend"
       },
+      "imagePrompt": "",
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Riding the third roped sledge down the grade from the upper wall of Harmonic Heights' lower terrace, in flat white afternoon light, the Chime Line falling behind overhead.",
+      "setting": "Riding the third roped sledge down the grade from the upper wall of Harmonic Heights' lower terrace, in flat white afternoon light, a few lengths short of the lower switchback's inside bend.",
       "npcsPresent": [
         {
           "name": "Dray Pell",
-          "state": "walking beside the line, calling the count low and flat"
+          "state": "walking beside the line, calling the count low and flat, eyes on the ropes"
         },
         {
           "name": "Quill",
-          "state": "seated beside Vell on the sledge, notebook shut, watching the grade"
+          "state": "seated close beside Vell, hand on her lens pocket, watching the bend"
         },
         {
           "name": "the hauling crew",
@@ -432,15 +531,19 @@
         "taut haul ropes",
         "Vell's blue day-book and second book",
         "the folded leaf of cantor's wax",
-        "the damp-dusted verge of the grade"
+        "a clean-cut rope-end in the damp dust of the verge",
+        "a scrap of grey felt snagged on a chip of grown-stone",
+        "a boot-heel-sized dish in the dust"
       ],
       "threads": [
         "Vell owes Dray Pell crystal at the bottom of the grade",
+        "the rope-end and felt were laid at the slowing point of the bend and not by the crew",
+        "the grey felt matches Ilse's seal-stone wrapping",
         "the drag-marks on the lower switchback were laid by a practiced crew ahead of the first haul",
         "the thin voice from the dark is silent but still out there"
       ]
     },
-    "beats": 11,
+    "beats": 12,
     "subPlace": {
       "slug": "the-upper-wall",
       "name": "The Upper Wall",
@@ -451,7 +554,8 @@
     "schemaVersion": 1,
     "day": 6,
     "hour": 15,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -659,14 +763,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The first leaf is paid for and witnessed; Vell will take it to Corvin tonight with Ilse beside her, after settling with Hessa.",
         "Ilse's three crystals are counted and purse-sealed; the leaf is paid. Next is Hessa at the terrace wall, then Corvin with Ilse beside Vell.",
         "Vell has carried the signed first leaf up to Corvin's bench with Ilse beside her, having promised Hessa her coin aloud in the morning.",
         "Vell put the signed first leaf into Corvin's hands with Ilse beside her; he is reading Ilse's witnessed name.",
         "Vell has left the signed first leaf with Corvin and Ilse and is now walking out toward the loose-voice choir with Hessa and Quill, in the dark of the night.",
         "Vell has the signed first leaf with Corvin and Ilse, and has turned the party back from the choir's edge; Hessa named Dray Pell's upper-wall crew and the carter Ostrey for a ride down in the morning.",
         "Vell secured a place on Dray Pell's lead hauling sledge down to the valley floor, payment due at the bottom.",
-        "Vell learned unclaimed fresh drag-marks run down the lower switchback ahead of the first haul."
+        "Vell learned unclaimed fresh drag-marks run down the lower switchback ahead of the first haul.",
+        "Vell found a clean-cut rope-end and a scrap of grey felt matching Ilse's seal-stone wrapping on the lower switchback, set where a sledge must slow."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1488,7 +1592,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d5] Stayed quiet at Vell's shoulder through the settling of the pay.",
         "[d5] Stood quiet at Vell's shoulder through the counting, and let out a breath when the coin was done.",
         "[d5] Followed Vell down from the bench and watched Hessa agree.",
         "[d6] Walking at Vell's elbow toward the loose voices, notebook ready.",
@@ -1497,7 +1600,8 @@
         "[d6] Said she would still like to hear the choir in daylight, and that she is glad Vell turned them back.",
         "[d6] Kept the first watch through the night, hummed low to signal nothing had changed, and woke Vell at no point because nothing came close.",
         "[d6] Read the drag-marks as someone wanting to be early down the grade.",
-        "[d6] Sat on the lead sledge, watching the switchback with Vell."
+        "[d6] Sat on the lead sledge, watching the switchback with Vell.",
+        "[d6] Followed Vell's look to the bend and reached for her lens without a word."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1518,7 +1622,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 19
+      "met": 20
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1671,7 +1775,8 @@
         "[d6] Named by Hessa as a crew leader she trusts; Vell has not met him.",
         "[d6] Agreed to carry Vell and Quill down on the lead sledge for a named crystal price, payable at the bottom.",
         "[d6] Reported fresh unclaimed drag-marks on the lower switchback and advised Vell to ride low and keep her book shut.",
-        "[d6] Stood by while Vell read the grade; kept to his count along the ropes."
+        "[d6] Stood by while Vell read the grade; kept to his count along the ropes.",
+        "[d6] Kept his count and his eyes on the ropes; did not see the rope-end or the felt."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1695,7 +1800,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 3
+      "met": 4
     },
     "ostrey-carter": {
       "id": "ostrey-carter",
@@ -1823,7 +1928,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d5] A bark-giant wanderer arrived at the drainage cut at dawn, drawn by what he says he heard in the roots, and was made to show his hands before he spoke.",
         "[d5] The Kept Hunger's fallen seal lies at the cut's mouth; it carries a later-cut notch with cantor's wax in the groove.",
         "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare.",
         "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked.",
@@ -1834,7 +1938,8 @@
         "[d5] The bread crock in the Cantor's kitchen room holds the cracked third seal-stone wrapped in a tea-cloth.",
         "[d6] Dray Pell's hauling crew loads grown-stone blocks on roped sledges at the upper wall before first grey, bound down the grade to the valley floor.",
         "[d6] Fresh unclaimed drag-marks of a sledge's width run down the lower switchback ahead of the first haul, with damp stone dust on the verge.",
-        "[d6] Fresh drag-marks on the lower switchback were read as the work of a practiced crew: the runners ride the crown of each bend and avoid the loose verge."
+        "[d6] Fresh drag-marks on the lower switchback were read as the work of a practiced crew: the runners ride the crown of each bend and avoid the loose verge.",
+        "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow."
       ],
       "flags": {},
       "subPlaces": {
@@ -3454,7 +3559,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 110,
+    "turnsSinceOffer": 111,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6865,7 +6970,8 @@
           "[d5] The cracked third seal-stone from Corvin's disputed bundle is hidden in Ilse's bread crock and its crack spirals the way the Kept Hunger's closing-ring did; Ilse told no one.",
           "[d5] A true written account of the disputed bundle would run to about three leaves; the Warden Council pays terrace records by the leaf from its petty box but would not pay for this one, so Ilse offers to pay the first leaf herself and expects Corvin could cover the rest.",
           "[d5] Vell has seen the cracked third seal-stone from Corvin's bundle itself: a grey stone in a grey ring, the crack spiralling inward from hairline at the edge to a fingernail's width at the centre, as the Kept Hunger's closing-ring cracked.",
-          "[d5] The first leaf of the true account of the disputed bundle is finished and witnessed by Ilse Corvane Hathe under a Standing Word; she wants Corvin to have it before the hall does."
+          "[d5] The first leaf of the true account of the disputed bundle is finished and witnessed by Ilse Corvane Hathe under a Standing Word; she wants Corvin to have it before the hall does.",
+          "[d6] A scrap of grey felt matching the wrapping of the disputed bundle's seal-stones was found beside a sawn rope-end at the slowing point of the lower switchback, hinting someone has been carrying the felt or its contents down the grade."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -6878,7 +6984,7 @@
         ],
         "aliases": [],
         "createdDay": 3,
-        "updatedDay": 5,
+        "updatedDay": 6,
         "summary": "A lawspeaker's standing seal is, according to Quill, a spoken form fixed to a physical mark, with the mark serving only as a receipt, and a disputed one would call for a Verist to test whether the word still holds. Lawspeaker Corvin Aldertide holds a disputed standing seal, has publicly said its bundle was opened once in his presence before the rains were done, and has named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the opener; she admits opening it and says she was settling a lawspeaker's matter and replaced a cracked third seal-stone with a river-pebble. Hessa Dunmarrow cannot swear the grey-stoled woman at the hall was Ilse, though her description matches, and the prints…",
         "summarisedAt": 8,
         "summaryDay": 5,
@@ -7691,17 +7797,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.382720453896294,
-    "patient": 1.1132420580656397,
-    "craft": 1.4324970487188329,
-    "generous": 5.375014331551377,
-    "cautious": 21.82525786484857,
-    "strategic": 9.146565618471726,
-    "social": 23.56966387758117,
-    "risky": 2.7465475482299393,
-    "carousing": 0.10505356557194308,
-    "ruthless": 1.2734618509250843,
-    "physical": 0.82555890324481
+    "cerebral": 18.898152442548888,
+    "patient": 1.0854110066139986,
+    "craft": 1.396684622500862,
+    "generous": 5.240638973262592,
+    "cautious": 22.279626418227355,
+    "strategic": 9.917901478009933,
+    "social": 22.98042228064164,
+    "risky": 2.677883859524191,
+    "carousing": 0.1024272264326445,
+    "ruthless": 1.2416253046519572,
+    "physical": 0.8049199306636897
   },
   "aptitudes": [
     "silver_tongue",
@@ -7711,7 +7817,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 100,
+  "actionCount": 101,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8030,8 +8136,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797181258002,
-  "rev": 321,
+  "updatedAt": 1797181301008,
+  "rev": 322,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8414,10 +8520,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T17:00:57.991Z",
+      "lastAt": "2026-12-13T17:01:40.999Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 33
+      "beats": 34
     }
   ],
   "filmsUnlocked": {
@@ -9005,24 +9111,42 @@
       "by": "Vell Saumblau",
       "to": "the drag-marks",
       "at": "lower switchback, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f77",
+      "text": "At the inside of the lower switchback's bend lie a clean-cut rope-end, sawn with a blade and still pale, and a scrap of grey felt snagged on a chip of grown-stone, beside a boot-heel-sized dish in the damp dust, at the one place a sledge must slow.",
+      "day": 6,
+      "subjectId": null,
+      "by": "unknown",
+      "to": "the verge of the lower switchback",
+      "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f78",
+      "text": "The grey felt snagged on the stone is the same close-wefted grey as the felt Ilse wrapped her seal-stones in.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the scrap of grey felt",
+      "at": "the inside of the lower switchback's bend, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 93,
-    "choices": 92,
-    "questUpdates": 80,
-    "scene": 92,
-    "factUpdates": 60,
-    "codexUpdates": 67,
-    "placeUpdates": 39,
-    "sceneEnded": 85,
+    "sceneSummary": 94,
+    "choices": 93,
+    "questUpdates": 81,
+    "scene": 93,
+    "factUpdates": 61,
+    "codexUpdates": 68,
+    "placeUpdates": 40,
+    "sceneEnded": 86,
     "generateRequest": 2,
-    "characterDeltas": 74,
-    "npcUpdates": 81,
-    "timeOps": 74,
+    "characterDeltas": 75,
+    "npcUpdates": 82,
+    "timeOps": 75,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -9033,7 +9157,7 @@
     "_leads": 2,
     "exchangeOps": 2
   },
-  "_opTurns": 93,
+  "_opTurns": 94,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -9374,8 +9498,8 @@
     "craft": 3,
     "study": 35,
     "help": 7,
-    "careful": 59,
-    "scout": 13,
+    "careful": 60,
+    "scout": 14,
     "investigate": 30,
     "analyze": 10,
     "persuade": 46,
@@ -9499,7 +9623,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 64,
+  "_sincePair": 65,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10270,20 +10394,10 @@
       ]
     }
   },
-  "storyBefore": [
-    {
-      "player": "I leave the leaf with Corvin and Ilse; what's between them now is theirs to say. I go back down to Hessa's crate and ask her properly, as plainly as I hired her: walk with me. Not into the hall's business. There's a choir further out where voices have come loose from meaning, and it will take more hands than mine. I tell her what I can pay (nothing yet, and I owe her an afternoon), what I won't ask of her, and that she can say no and I'll still bring her coin in the morning.",
-      "summary": "Vell left the signed leaf with Corvin and Ilse, then asked Hessa Dunmarrow plainly to walk out with her to the loose-voice choir, owning the afternoon's debt and offering nothing she couldn't pay; Hessa agreed to the walking and no further.",
-      "narration": "You leave the leaf where it lies, in Corvin's hands, with Ilse standing over it and the lamp between them. Neither looks up when you step away. What they say to each other now is theirs, and Quill, after one glance at the pair, falls in a pace behind you as you go down the steps.\n\nHessa is at the crate, rope slack over her forearm, and she watches you come the whole way. You stop an arm's length off and ask it the way you hired her, plainly: walk with me. Not into the hall's business. There is a choir further out where voices have come loose from meaning, and it will take more hands than yours. You tell her you can pay her nothing yet, that you already owe her an afternoon, and that what you will not ask of her is the watching. No faces, no names, nothing set down. She can say no, and the coin comes to her in the morning either way. You say the debt aloud again so it is spoken twice, and the Standing Word takes it. It settles in the air between you like a ledger line, an account kept against you and no one else.\n\nHessa looks at the rope, at the lit hall wall, at you. \"You'd bring it if I said no.\" It is not quite a question. She winds the slack around the crate-post, knots it with two quick turns, and picks up the lamp-hook from the slate. \"I'll walk. I'll not promise past the walking.\" Her eyes go to the dark below the terrace, where the drainage cut opens. \"And I'll say now, I don't like where voices go loose.\"\n\nOnly the one claim is still hanging in the cold, and it is not yours to close. Usnea's word, that he heard the Kept Hunger whisper in the roots three nights back, does not hold or break under the Standing Word. Nobody on this terrace was there to know, and it stays what it was: a bark-giant's account of a night no one else heard.",
-      "degree": "success",
-      "at": "2026-12-13T16:00:18.663Z",
-      "day": 6,
-      "over": "Harmonic Heights — Lower Terrace"
-    }
-  ],
+  "storyBefore": [],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 25,
+    "read": 26,
     "found": 3,
     "last": [
       {

@@ -6,7 +6,7 @@
   "origin": "radiant_plateau",
   "background": "community-organizer",
   "level": 5,
-  "xp": 482,
+  "xp": 492,
   "attributes": {
     "physical": 4,
     "mental": 5,
@@ -53,10 +53,10 @@
     }
   ],
   "alignment": {
-    "mechanical_spiritual": 0.1308639101180335,
+    "mechanical_spiritual": 0.16432071461213182,
     "concrete_abstract": -0.0035202973278783863,
     "dark_light": 0.28157616387893897,
-    "falsehood_truth": 0.5751297350805115,
+    "falsehood_truth": 0.5663732483264858,
     "violence_peace": 0.33483389400033525,
     "chaos_order": 0.22408982367334745,
     "death_life": 0.058499999999999996,
@@ -66,7 +66,7 @@
   "maxHealth": 66,
   "health": 66,
   "maxEnergy": 144,
-  "energy": 137,
+  "energy": 132,
   "inventory": [
     {
       "id": "waterskin",
@@ -385,27 +385,49 @@
       },
       {
         "summary": "Halvard Ness: At the terrace foot, Halvard demands Corvin's bundle into his keeping and a name for whoever last opened it; Corvin refuses and gives no name, and a woman slows on the steps to listen."
+      },
+      {
+        "player": "She is my spirit companion - and she may introduce herself to you if she wishes and deems you worthy... however, as i can sense the truth in you... I believe you two are \"kindred spirits\".  What say you spirit?",
+        "summary": "Usnea declares kinship with Aevi at the Drainage Cut; Aevi accepts on the condition of honesty.",
+        "narration": "Aevi drifts in close, the teal motes brightening at your shoulder until they gather into a loose, shifting shape about the height of a child's hand. For a while she only hums, a low note you feel in your back teeth more than hear. Then her voice arrives just behind your ear, soft and unhurried. \"You are not wrong about what you sense, Usnea. I cannot promise all of it is comfortable to hear, but what you read in me is true. I am Aevi. I have stayed close to you since the valley roads, and I have not left because I have not wanted to.\"\n\nDown the terrace, the chime-trees pick up the tone you sent out and pass it along, and a tuning-warden on the lower path turns his head toward the sound before going back to his work. The lip of the Drainage Cut is cold under your feet. Vell Saumblau has stopped watching the water and is looking at the motes, her expression careful. Aevi's light dims and steadies. \"Kindred is a large word,\" she says. \"I accept it on one condition: that you never ask me to say a thing I do not believe. Then we are two beings who keep faith with each other. That is enough to be going on with.\""
       }
     ],
     "lastTurn": {
-      "narration": "You stretch your roots through the cobbles of the Lower Terrace and lift your branches toward the thin dawn light that reaches the mouth of the Drainage Cut. The crystal chime-trees around you ring at a pitch you can feel in your bark, and you let your own sap-deep vibration rise to meet them. It is not a word. It is a low, wide tone that climbs through the stone and out across the terrace, and the nearest wardens look up as the hanging crystals take it and carry it on. Aevi goes still at your shoulder, then brightens a little, as if surprised the tone holds.\n\nYou turn your crown toward the lip of the Cut where Vell Saumblau stands. You let the tone settle into something shaped like a greeting and address them directly: \"Good morning. I am Usnea Beard, of the Radiant Plateau. I walk with a companion who sees things I miss, and I am glad to find you here.\" Your voice carries through the tuned air without strain, as the terrace was built to let it.\n\nVell is close enough that you can see the set of their shoulders relax slightly at the sound. The wardens nearest the chime-trees have stopped their work to listen, and one of them is already turning to fetch someone with a chord-staff.",
-      "sceneSummary": "Usnea Beard broadcasts a broad tone through the Lower Terrace chime-trees and introduces themself to Vell Saumblau at the Drainage Cut.",
+      "narration": "Aevi drifts in close, the teal motes brightening at your shoulder until they gather into a loose, shifting shape about the height of a child's hand. For a while she only hums, a low note you feel in your back teeth more than hear. Then her voice arrives just behind your ear, soft and unhurried. \"You are not wrong about what you sense, Usnea. I cannot promise all of it is comfortable to hear, but what you read in me is true. I am Aevi. I have stayed close to you since the valley roads, and I have not left because I have not wanted to.\"\n\nDown the terrace, the chime-trees pick up the tone you sent out and pass it along, and a tuning-warden on the lower path turns his head toward the sound before going back to his work. The lip of the Drainage Cut is cold under your feet. Vell Saumblau has stopped watching the water and is looking at the motes, her expression careful. Aevi's light dims and steadies. \"Kindred is a large word,\" she says. \"I accept it on one condition: that you never ask me to say a thing I do not believe. Then we are two beings who keep faith with each other. That is enough to be going on with.\"",
+      "sceneSummary": "Usnea declares kinship with Aevi at the Drainage Cut; Aevi accepts on the condition of honesty.",
       "choices": [
         {
-          "label": "Ask Vell what has been happening on the terrace since the stay came down",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Ask Aevi what she remembers of the roads before she found you",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Turn to Vell and ask what she heard in the Cut this morning",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "toPartner": {
@@ -414,33 +436,14 @@
           }
         },
         {
-          "label": "Ask the approaching warden what the tone signal means before anyone else answers",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "negotiate",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Let the chime-trees carry a second, quieter tone to Aevi's read on the water",
+          "label": "Read the tuning-warden's posture as he walks down the lower path",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "craft"
+            "scout"
           ],
           "abilityId": "prism_sight",
           "spend": "conserve",
@@ -454,7 +457,9 @@
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "xp": 0
+        "xp": 5,
+        "inventoryAdd": [],
+        "inventoryRemove": []
       },
       "ledgerEvents": [],
       "questUpdates": [],
@@ -466,47 +471,52 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "vell-saumblau",
-          "here": true,
-          "note": "Usnea greeted Vell directly through the tuned air of the terrace.",
-          "relationshipDelta": 1,
+          "npcId": "aevi",
+          "relationshipDelta": 2,
+          "note": "Accepted kinship on the condition of honesty.",
           "learned": [
-            "Usnea has introduced themself to Vell by name and origin."
+            "Will not say what she does not believe"
           ]
         }
       ],
-      "factUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Aevi accepted Usnea's declaration of kinship, conditioned on honesty."
+        }
+      ],
       "placeUpdates": [],
-      "discovery": null,
       "codexUpdates": [],
       "scene": {
         "setting": "Dawn on the Lower Terrace of the Harmonic Heights, at the lip of the Drainage Cut. Chime-trees ring overhead; stone is cold and damp underfoot. Light is thin and grey-gold.",
         "npcsPresent": [
           {
             "name": "Vell Saumblau",
-            "state": "standing at the lip of the Cut, turning toward Usnea's greeting"
+            "state": "Standing at the lip of the Cut, watching the motes"
           },
           {
             "name": "Tuning-warden (gateline)",
-            "state": "crossing toward the chime-trees, chord-staff in hand, listening"
+            "state": "Walking the lower path, head turned toward the chime-tones"
           },
           {
             "name": "Aevi",
-            "state": "drifting dim and then brighter at Usnea's shoulder"
+            "state": "Hovering at Usnea's shoulder, dim then steadying"
           }
         ],
         "objects": [
           "chime-trees",
           "the Drainage Cut",
-          "crystal chimes",
           "cobbled stone"
         ],
         "threads": [
           "what the tone signal means to the wardens",
-          "what has been happening since the stay came down"
+          "what Aevi remembers of the roads"
         ]
       },
-      "timeAdvanceHours": 0,
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a brief exchange"
+      },
       "sceneEnded": false
     },
     "sceneState": {
@@ -514,29 +524,28 @@
       "npcsPresent": [
         {
           "name": "Vell Saumblau",
-          "state": "standing at the lip of the Cut, turning toward Usnea's greeting"
+          "state": "Standing at the lip of the Cut, watching the motes"
         },
         {
           "name": "Tuning-warden (gateline)",
-          "state": "crossing toward the chime-trees, chord-staff in hand, listening"
+          "state": "Walking the lower path, head turned toward the chime-tones"
         },
         {
           "name": "Aevi",
-          "state": "drifting dim and then brighter at Usnea's shoulder"
+          "state": "Hovering at Usnea's shoulder, dim then steadying"
         }
       ],
       "objects": [
         "chime-trees",
         "the Drainage Cut",
-        "crystal chimes",
         "cobbled stone"
       ],
       "threads": [
         "what the tone signal means to the wardens",
-        "what has been happening since the stay came down"
+        "what Aevi remembers of the roads"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "the-drainage-cut",
       "name": "The Drainage Cut",
@@ -547,7 +556,8 @@
     "schemaVersion": 1,
     "day": 13,
     "hour": 11,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "aevi"
@@ -1990,7 +2000,7 @@
         "othersPush": 1
       }
     },
-    "turnsSinceOffer": 3,
+    "turnsSinceOffer": 4,
     "recentOffers": [
       {
         "thing": "Orla names the distinction between making and receiving — a dividing line in craft philosophy that opens a new way of thinking about what…",
@@ -10340,6 +10350,13 @@
       "text": "The Precursor six-count pulse is actively receiving—not transmitting—its spiral geometry into photonic work being done in the Edge District. The pattern prints itself into Orla's unfinished disc layer by layer, each arrival marked by a lamp-pass, identical six-count spacing. The system is choosing…",
       "day": 12,
       "subjectId": "orla"
+    },
+    {
+      "id": "f42",
+      "text": "Aevi accepted Usnea's declaration of kinship, conditioned on honesty.",
+      "day": 13,
+      "subjectId": null,
+      "at": "The Drainage Cut, Harmonic Heights — Lower Terrace"
     }
   ],
   "precursorAccess": [],
@@ -10350,14 +10367,14 @@
   "customEncounters": {},
   "reconcileVersion": 98,
   "tendencies": {
-    "generous": 21.256006962426984,
-    "social": 27.353089752898192,
-    "cerebral": 32.5023246573153,
-    "cautious": 70.11752790362688,
-    "strategic": 47.403491063915816,
-    "carousing": 1.0286252819364161,
-    "risky": 3.3216249953469346,
-    "amorous": 2
+    "generous": 20.72460678836631,
+    "social": 28.669262509075736,
+    "cerebral": 31.689766540882417,
+    "cautious": 68.3645897060362,
+    "strategic": 46.21840378731792,
+    "carousing": 1.0029096498880057,
+    "risky": 3.2385843704632613,
+    "amorous": 2.95
   },
   "aptitudes": [
     "strategist",
@@ -10370,9 +10387,9 @@
     "stalwart",
     "peacemaker"
   ],
-  "actionCount": 153,
-  "updatedAt": 1797127504900,
-  "rev": 94,
+  "actionCount": 154,
+  "updatedAt": 1797127599256,
+  "rev": 95,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10502,7 +10519,7 @@
   "teachers": {},
   "regionsKnown": {
     "valley": 1,
-    "the_echo_vale": 5
+    "the_echo_vale": 6
   },
   "company": [],
   "nativeGrantsVersion": 2,
@@ -10604,10 +10621,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T01:30:01.209Z",
-      "lastAt": "2026-12-13T01:36:01.188Z",
+      "lastAt": "2026-12-13T02:06:39.243Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 3
+      "beats": 4
     }
   ],
   "_opLedger": {
@@ -10619,22 +10636,22 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 4,
-    "choices": 4,
+    "sceneSummary": 5,
+    "choices": 5,
     "offer": 2,
-    "scene": 3,
-    "npcUpdates": 3,
+    "scene": 4,
+    "npcUpdates": 4,
     "codexUpdates": 2,
     "imagePrompt": 2,
     "gambitApt": 2,
-    "sceneEnded": 3,
-    "characterDeltas": 2,
-    "factUpdates": 1,
+    "sceneEnded": 4,
+    "characterDeltas": 3,
+    "factUpdates": 2,
     "placeUpdates": 1,
-    "timeOps": 2,
+    "timeOps": 3,
     "_opNote": 1
   },
-  "_opTurns": 4,
+  "_opTurns": 5,
   "syncedAt": 1791462705516,
   "placeEdges": {},
   "ladderPaid": {
@@ -10701,9 +10718,10 @@
   "_bandNotes": null,
   "skillUses": {
     "study": 1,
-    "romantic": 1,
+    "romantic": 2,
     "flirt": 1,
-    "rapport": 1
+    "rapport": 2,
+    "persuade": 1
   },
   "aptitudeEarnCount": {},
   "_intentAsked": null,
@@ -11252,479 +11270,479 @@
   ],
   "_promptRows": {
     "character": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "location": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "region": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "mapHere": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "groundDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "sovereignMark": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "seats": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "lore": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "traditionMotiveDetail": {
-      "reached": 3,
-      "produced": 0
-    },
-    "sheetsDetail": {
-      "reached": 3,
-      "produced": 0
-    },
-    "rules": {
-      "reached": 3,
-      "produced": 3
-    },
-    "recentTurns": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
+    "sheetsDetail": {
+      "reached": 4,
+      "produced": 1
+    },
+    "rules": {
+      "reached": 4,
+      "produced": 4
+    },
+    "recentTurns": {
+      "reached": 4,
+      "produced": 2
+    },
     "timeLabel": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "npcRegistryDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "mintedUnmetDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "standingDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "recalledDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "caravansDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "presenceDetail": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "worthHereDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "sceneState": {
-      "reached": 3,
-      "produced": 0
+      "reached": 4,
+      "produced": 1
     },
     "holdingsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "archDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "debtsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "questsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "structuredQuestsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "traditionArcDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "companionsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "placeMemoryDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "agesMissingDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "newsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "worldArcsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "legendsPursuableDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "reachableDeadDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "resolution": {
-      "reached": 3,
-      "produced": 1
+      "reached": 4,
+      "produced": 2
     },
     "playerInput": {
-      "reached": 3,
+      "reached": 4,
       "produced": 2
     },
     "exactWords": {
-      "reached": 3,
-      "produced": 1
+      "reached": 4,
+      "produced": 2
     },
     "travelDirective": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "teacherOfferDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "pairDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "heldDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 2
     },
     "romanceGuidanceDetail": {
-      "reached": 3,
-      "produced": 1
+      "reached": 4,
+      "produced": 2
     },
     "factsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "claimsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "emergenceDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "perilNote": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "encounterDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 3,
-      "produced": 1
+      "reached": 4,
+      "produced": 2
     },
     "bookkeepingRestate": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "heldMeetDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "repairPanelDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "teacherDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "availableEncounters": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "partyDetail": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "ratingDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "registerDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "legendDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "schoolsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "sharedCanonDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "wishesDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "journeyDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "benchDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "housesHereDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 3,
-      "produced": 1
+      "reached": 4,
+      "produced": 2
     },
     "worldCountLabel": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "jobsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
-  "_sincePair": 8,
+  "_sincePair": 9,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_foothills": 166,
@@ -11733,8 +11751,8 @@
   },
   "_opCountingSince": "2026-12-13T01:30:01.310Z",
   "_fireTests": {
-    "at": "2026-12-13T01:30:01.454Z",
-    "build": "2.31.6",
+    "at": "2026-12-13T02:06:39.424Z",
+    "build": "2.31.8",
     "results": [
       {
         "op": "jobOps",
@@ -11840,8 +11858,8 @@
   },
   "partyTime": {
     "sceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
-    "own": 323,
-    "spent": 2,
+    "own": 323.25,
+    "spent": 2.25,
     "others": 2.75,
     "rests": {},
     "room": "The Drainage Cut",

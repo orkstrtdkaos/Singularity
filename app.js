@@ -4746,7 +4746,7 @@ function renderSettings(note = "") {
       <textarea id="set-wishes" rows="4" maxlength="600" placeholder="e.g. gathering herbs and making remedies, painting at a cabin with a view, tea with the villagers, a little gentle adventure — nothing grim">${esc(profile.wishes || "")}</textarea>
       <div class="hint">In your own words. The GM reads it every turn, the way a table agrees what kind of game it wants before anyone rolls: it shapes what the world offers you and how heavy things get. It never changes your content rating, and it never takes a choice away from you.</div></div>
     <div class="field"><label>Anthropic API key</label>
-      <input id="set-key" type="password" value="${esc(getOwnApiKey())}" placeholder="${usingFamilyKey() ? "Not needed — you're playing on the family key" : "sk-ant-..."}">
+      <input id="set-key" type="password" value="${esc(getOwnApiKey())}" placeholder="${usingFamilyKey() ? "Not needed — you're on the family key" : "sk-ant-..."}">
       <div class="hint">${usingFamilyKey() ? "You're signed in as family, so the game runs on Erik's key and you can leave this empty. Paste your own key only if you'd rather use it." : "Stored in this browser's localStorage only. Never written to any file or repo."}</div></div>
     <div class="field"><label>Scene &amp; item art</label>
       <select id="set-art">
@@ -4792,12 +4792,12 @@ function renderSettings(note = "") {
         <option value="story" ${ts.mode === "story" ? "selected" : ""}>Story time — the clock moves with play</option>
         <option value="real" ${ts.mode === "real" ? "selected" : ""}>Real time — the world's clock runs even while you're away</option>
       </select>
-      <input id="set-time-ratio" type="number" min="1" max="168" value="${ts.ratio}" style="margin-top:6px; width:120px"> <span class="hint" style="display:inline">game-hours per real hour (24 = one game day per real hour)</span>
+      <div style="margin-top:6px"><input id="set-time-ratio" type="number" min="1" max="168" value="${ts.ratio}" style="width:120px" aria-label="Game-hours per real hour"> <span class="hint" style="display:inline">game-hours per real hour (24 = one game day per real hour)</span></div>
       <div class="hint">Story: +1h per beat, +3h travel, +8h rest. Real: in-game time keeps flowing between sessions — the world will feel like it moved without you.</div></div>
     <div class="field"><label>Shared world sync (optional — GitHub)</label>
       <input id="set-owner" value="${esc(sc.owner)}" placeholder="GitHub owner (e.g. orkstrtdkaos)" style="margin-bottom:6px">
       <input id="set-repo" value="${esc(sc.repo)}" placeholder="Repo (e.g. Singularity)" style="margin-bottom:6px">
-      <input id="set-pat" type="password" value="${esc(getOwnSyncPat())}" placeholder="${sc.pat && !getOwnSyncPat() ? "Not needed — family saves back up automatically" : "GitHub PAT with contents:write"}">
+      <input id="set-pat" type="password" value="${esc(getOwnSyncPat())}" placeholder="${sc.pat && !getOwnSyncPat() ? "Not needed — family saves sync" : "GitHub PAT with contents:write"}">
       <div class="hint">${sc.pat && !getOwnSyncPat() ? "You're signed in as family, so your character and profile back up to the shared world automatically. Leave this empty." : "When set, your character, player profile, and world events back up to the shared repo. Leave empty for local-only play."}</div>
       <button class="btn secondary" id="set-synctest" style="margin-top:6px">Test the connection</button>
       <div id="set-syncresult" class="hint" style="margin-top:6px"></div></div>
@@ -27358,8 +27358,8 @@ async function renderLibrary(catIdx = 0, entryId = null) {
       : entry.kind === "md" ? libMdToHtml(data) : loreToHtml(data, 0); }
   chrome(`<div class="screen screen-ground">
     <h2>📖 The Library <span class="hint" style="text-transform:none">— the world's guide, open to read</span></h2>
-    <div class="library-cats">${LIBRARY_INDEX.map((c, i) => `<button class="lib-cat ${i === catIdx ? "on" : ""}" data-libcat="${i}">${esc(c.cat)}</button>`).join("")}</div>
-    <div class="library-entries">${cat.entries.map(e => `<button class="lib-entry ${e.id === entry.id ? "on" : ""}" data-libentry="${esc(e.id)}">${esc(e.label)}</button>`).join("")}</div>
+    <div class="library-cats">${LIBRARY_INDEX.map((c, i) => `<button class="lib-cat ${i === catIdx ? "on" : ""}" aria-pressed="${i === catIdx}" data-libcat="${i}">${esc(c.cat)}</button>`).join("")}</div>
+    <div class="library-entries">${cat.entries.map(e => `<button class="lib-entry ${e.id === entry.id ? "on" : ""}" aria-pressed="${e.id === entry.id}" data-libentry="${esc(e.id)}">${esc(e.label)}</button>`).join("")}</div>
     <div class="library-body"><h3 class="lore-title">${esc(entry.label)}</h3>${body}</div>
     <button class="btn secondary" id="lib-back" style="margin-top:14px">Back</button>
   </div>`);
@@ -27835,7 +27835,7 @@ function renderGambitBuilder(status = "") {
       ${hasPlanDiscussion() ? `<button class="btn secondary" id="g-fill" title="Pull the goal and steps from what you just worked out with the GM">✦ Fill from our conversation</button>` : ""}
       <button class="btn secondary" id="g-assess">Assess plan</button>
       <button class="btn secondary" id="g-advise">✦ GM, look at this</button>
-      <button class="btn" id="g-run" ${g.assessed ? "" : "disabled"}>Run it</button>
+      <button class="btn" id="g-run" ${g.assessed ? "" : `disabled title="Assess the plan first: Run it opens once your odds are read"`}>Run it</button>
       <button class="btn secondary" id="g-startover" title="Clear this plan and start fresh — costs nothing, keeps nothing">↺ Start over</button>
       <button class="btn secondary" id="g-cancel">Back</button>
     </div>

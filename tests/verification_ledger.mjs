@@ -27,7 +27,7 @@
 // Usage:  node tests/verification_ledger.mjs          → verify + print
 //         node tests/verification_ledger.mjs --write  → verify + rewrite SYSTEM_SPEC.md §4c in place
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1537,7 +1537,11 @@ function runSuite() {
   // and the ledger could not point at it. Same dialect (ok/FAIL), same normalisation at the door.
   for (const f of ["tests/smoke.mjs", "tests/content_ci.mjs", "tests/wiring_audit.mjs"]) {
     let o = "";
-    try { o = execFileSync(process.execPath, [join(root, f)], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }); }
+    // ⛑ CCODE-785: the runner has just run these three on this same tree, so it hands over what they printed and they are not run twice. The
+    // folder is made fresh for each run and is gone when it ends. Run on its own, or with one of the three missing, the ledger runs them itself.
+    const given = process.env.SUITE_OUTPUT_DIR ? join(process.env.SUITE_OUTPUT_DIR, `${f.slice(6, -4)}.txt`) : "";
+    if (given && existsSync(given)) o = readFileSync(given, "utf8");
+    else try { o = execFileSync(process.execPath, [join(root, f)], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }); }
     catch (e) { o = String(e.stdout || ""); }
     // ⛔ DID IT FINISH? A suite that DIED halfway still hands back everything it printed before it died, and
     // every gate below that point then reads as MISSING. ⚠️ Aevi read one such run as "96 requirements name a

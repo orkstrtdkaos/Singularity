@@ -5,6 +5,7 @@
 //
 // Run: node tests/content_ci.mjs   (exit 1 on any violation)
 
+import "./lib/remember_reads.mjs";   // first: a file is read from the disk once (CCODE-785)
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";

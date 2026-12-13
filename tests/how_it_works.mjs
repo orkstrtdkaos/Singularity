@@ -17,6 +17,7 @@
 // ⚠️ AND THE GAPS IN §10 ARE ASSERTED AS CURRENTLY-TRUE. When one is fixed, its check goes RED and the
 // doc must be edited. A known gap that silently closes is a doc that silently rots.
 
+import "./lib/remember_reads.mjs";   // first: a file is read from the disk once (CCODE-785)
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -2469,7 +2470,7 @@ console.log("\n── §180 · the suites run in a pool; the hook skips a tree t
   const runner180 = rd("scripts/run_tests.mjs");
   check("§180: ⛔ the suites run in a pool, not one after another — spawn under a job count, results reported in SUITES order, the serial loop kept as an escape hatch",
     /import \{ spawnSync, spawn \} from "node:child_process";/.test(runner180) && /RUN_TESTS_SERIAL/.test(runner180) && /RUN_TESTS_JOBS/.test(runner180)
-    && /for \(const \[name, cmd, args\] of \(serial \? run : \[\]\)\) \{/.test(runner180) && /pooled\[i\] = await runOne\(run\[i\]\)/.test(runner180) && /results\.push\(\.\.\.pooled\)/.test(runner180));
+    && /for \(const \[name, cmd, args\] of \(serial \? run : \[\]\)\) \{/.test(runner180) && /pooled\[i\] = await runOne\(run\[i\]/.test(runner180) && /results\.push\(\.\.\.pooled\)/.test(runner180));
   const hook180 = rd(".githooks/pre-push"), hook180b = rd("scripts/hooks/pre-push");
   // ⛔ CCODE-460: AND SOMETHING MUST WRITE THE MARK. This check asserted the hook CONTAINS the skip and never that
   // the file it reads is written by anyone — and nothing was writing it, so the skip had never fired once while the
@@ -40192,7 +40193,7 @@ console.log("\n── §465 · back somebody up, put a craft into what they do, 
   const lead = T.playAway(one, V, { by: "self", at: at(4) });
   check("§465: ⛔ a leader who steps away hands the lead on, and the last one playing cannot be away", P.leaderOf(T.playAway(base, V, { by: "self", at: at(4) })) === H && P.leaderOf(lead) === H && T.playAway(T.playAway(T.playAway(base, V, { by: "self", at: at(4) }), H, { by: "self", at: at(5) }), U, { by: "self", at: at(6) }).table.awayPlayed.u === undefined);
   const cfg = rj("content/packs/core/rules/party.json").awayMinutes, late2 = (s, m) => T.overdue(s, { at: new Date(Date.parse(at(2)) + m * 60000).toISOString(), minutes: cfg });
-  check("§465: ⛔ ten minutes after everybody else is settled, the last one missing is played, and never two of them because one player opened the game; the leader's \"wait\" starts it again; nobody is played because nobody has chosen", cfg === 10 && JSON.stringify(late2(back, 10.1)) === '["u"]' && !late2(back, 9.8).length && !late2(one, 600).length && !T.overdue(T.callStraggler(one, V, H, "gm", { round: 1, at: at(5000) }), { at: at(5100), minutes: cfg }).length && T.overdue(T.callStraggler(one, V, H, "gm", { round: 1, at: at(5000) }), { at: at(5700), minutes: cfg }).join() === U && !T.overdue(base, { at: at(9e5), minutes: cfg }).length && !T.overdue(T.callStraggler(back, V, U, "wait", { round: 1, at: at(500) }), { at: at(700), minutes: cfg }).length && /by: "timeout"/.test(VA));
+  check("§465: ⛔ ten minutes after everybody else is settled, whoever is missing is played (two of them too, since Erik's word of 12-13: CCODE-786); the leader's \"wait\" starts it again; nobody is played because nobody has chosen", cfg === 10 && JSON.stringify(late2(back, 10.1)) === '["u"]' && !late2(back, 9.8).length && late2(one, 10.1).join() === "h,u" && !T.overdue(T.callStraggler(one, V, H, "gm", { round: 1, at: at(5000) }), { at: at(5100), minutes: cfg }).length && T.overdue(T.callStraggler(one, V, H, "gm", { round: 1, at: at(5000) }), { at: at(5700), minutes: cfg }).join() === U && !T.overdue(base, { at: at(9e5), minutes: cfg }).length && !T.overdue(T.callStraggler(back, V, U, "wait", { round: 1, at: at(500) }), { at: at(700), minutes: cfg }).length && /by: "timeout"/.test(VA));
   const solo = T.unseat(T.unseat(gone, H), U);
   check("§465: nobody is left away at a table that is gone", !Object.keys(T.tableOf(solo).awayPlayed).length);
   let long = T.playAway(base, U, { by: "self", at: at(1) }); for (let n = 1; n <= 30; n++) { for (const id of [V, H]) long = T.lockAction(long, id, { label: "x".repeat(300), own: "o".repeat(6000) }, { round: n, at: at(n * 20) }); long = T.resolveRound(long, { round: n, by: V, at: at(n * 20 + 5), result: { shared: "y".repeat(3500), summary: "s".repeat(200), ops: { u: { characterDeltas: { health: -1 } } } } }); for (const id of [V, H]) long = T.tookRound(long, id, n); }
@@ -40338,6 +40339,65 @@ console.log("\n── §470 · whoever chose first does not shut the door: a cra
     check("§470: ⛔ F135 — a round that walks the party to another spot moves the room: the leader enters it, the others follow the leader, and nobody is moved alone", lead.length === 2 && lead[0].subPlace.name === "The steps below the hall" && JSON.stringify(other) === JSON.stringify([{ note: "The bench is empty." }, { note: "A cord left on the rail." }]) && /another spot WITHIN the place/.test(m), JSON.stringify([lead, other]));
   }
   check("§470: ⛔ U44 — somebody who is away is still \"you\" in their own part", /Their `private` part is written to them as "you"/.test(RD.roundMessage(T.playAway(one, U, { by: "leader", at: at(4) }), { teller: V })));
+}
+
+/* ═════ §471 — WHO IS AWAY, WHO LEADS, AND A SUITE THAT READS A FILE ONCE (CCODE-785, 786) ═════ */
+console.log("\n── §471 · everybody the round has waited ten minutes on is played; a sign of them starts it again; the lead goes to who chose first, and is said (CCODE-786) ──");
+{
+  const T = await import("../engine/table.js"), RD = await import("../engine/round.js"), P = await import("../engine/party.js"), VA = rd("app.js");
+  const at = (s) => new Date(1.9e12 + s * 1000).toISOString(), V = "v", H = "h", U = "u", min = 60, names = { v: "Vell", h: "Halvard", u: "Usnea" };
+  const base = { sceneId: "s", createdBy: H, leader: H, beats: [], intents: {}, party: [{ characterId: H, name: "Halvard Ness" }, { characterId: U, name: "Usnea Beard" }, { characterId: V, name: "Vell Saumblau" }], table: {} };
+  const lock = (s, id, n, l = {}) => T.lockAction(s, id, { label: "Look", ...l }, { round: T.tableOf(s).round, at: at(n) }), due = (s, n) => T.overdue(s, { at: at(n), minutes: 10 }).join();
+  const take = (s, n) => T.overdue(s, { at: at(n), minutes: 10 }).reduce((a, id) => T.playAway(a, id, { by: "timeout", at: at(n) }), s);
+  const told = (s, n) => T.resolveRound(s, { round: T.tableOf(s).round, by: V, at: at(n), result: { shared: "The lamp goes out." } });
+
+  const one = lock(base, V, 0);
+  check("§471: ⛔ ERIK 12-13, \"I'm ok with the away timer\" — two who are missing are both played after ten minutes, and the round goes", due(one, 9.9 * min) === "" && due(one, 10 * min) === "h,u" && T.needsTelling(take(one, 10 * min)) && Object.values(T.tableOf(take(one, 10 * min)).awayPlayed).every(a => a.by === "timeout"));
+  check("§471: ⛔ a table nobody is at is asleep and not stalled: with nothing chosen no timer runs and no lead moves", due(base, 9e6) === "" && T.waitedOn(base, H, at(9e6)) === null && take(base, 9e6) === base && due(T.lockAction(base, V, { called: "fight" }, { round: 1, at: at(0) }), 9e6) === "");
+  const here = T.stillHere(one, U, at(8 * min)), talk = T.postChat(one, { by: U, text: "one sec", at: at(8 * min) }), want = P.stateIntent(one, U, "to go home", at(8 * min));
+  check("§471: ⛔ any sign of one of them keeps the round open for all of them: \"I'm still here\", a line in the chat, a want, a choice", [here, talk, want, lock(one, U, 8 * min)].every(s => due(s, 17.9 * min) === "") && [here, talk, want].every(s => due(s, 18 * min) === "h,u") && due(lock(one, U, 8 * min), 18 * min) === "h");
+  check("§471: …and a line from somebody who has chosen does not hold the others' clock", due(T.postChat(one, { by: V, text: "anyone?", at: at(9 * min) }), 10 * min) === "h,u");
+  check("§471: \"I'm still here\" is safe to land twice, is never older than what is there, and is not for somebody who isn't at the table or is away", T.stillHere(here, U, at(8 * min)) === here && T.stillHere(here, U, at(7 * min)) === here && T.stillHere(one, "zz", at(1)) === one && (() => { const a = T.playAway(one, U, { by: "self", at: at(1) }); return T.stillHere(a, U, at(2)) === a; })());
+  check("§471: how long it has waited on each is said in minutes, from the last choice or the last sign of them, and not of anybody who has chosen or is away", T.waitedOn(one, H, at(4 * min)) === 4 && T.waitedOn(here, U, at(9 * min)) === 1 && T.waitedOn(here, H, at(9 * min)) === 9 && T.waitedOn(one, V, at(9 * min)) === null && T.waitedOn(T.playAway(one, U, { by: "self", at: at(1) }), U, at(9 * min)) === null);
+
+  // ── the lead ──
+  const led = take(one, 10 * min), both = T.playAway(lock(lock(base, V, 0), U, 30), H, { by: "timeout", at: at(11 * min) });
+  check("§471: ⛔ \"if the leader is away it will switch to an active player\": whoever chose first this round, or who has been here longest", P.leaderOf(led) === V && P.leaderOf(both) === V && P.leaderOf(T.playAway(base, H, { by: "self", at: at(0) })) === U);
+  const row = T.lastRound(told(led, 11 * min)), back = T.lastRound(told(lock(led, H, 10.5 * min), 11 * min)), after = told(led, 11 * min);
+  check("§471: ⛔ it is said once, in one plain line, under the round it changed in", RD.leadLine(row, id => names[id]) === "Vell is leading while Halvard is away." && RD.leadLine(back, id => names[id]) === "Vell leads now: Halvard was away." && RD.leadLine(T.lastRound(told(lock(after, V, 12 * min), 13 * min)), id => names[id]) === "" && /leadLine\(row, \(id\) =>/.test(VA), JSON.stringify([row.passed, back.passed]));
+  check("§471: ⛔ coming back does not bring the lead back, by a choice or by saying so (CCODE-771)", P.leaderOf(lock(led, H, 10.5 * min)) === V && P.leaderOf(T.backFromAway(led, H, at(11 * min))) === V && T.heardFrom(T.backFromAway(led, H, at(11 * min)), H) === at(11 * min));
+  check("§471: ⛔ AEVI'S U45 — the lead is not given to somebody who is away, nor left to them by whoever goes; they can take it, and then they are back", P.setLeader(led, H) === led && P.leaderOf(P.removeMember(T.unseat(led, V), V)) === H && (() => { const s = T.playAway(lock(base, V, 0), U, { by: "leader", at: at(5) }); return P.leaderOf(P.removeMember(P.setLeader({ ...s, createdBy: U }, H), H)) === V; })() && P.leaderOf(P.setLeader(T.backFromAway(led, H, at(9)), H)) === H && /m\.characterId !== me && !away\[m\.characterId\]\)\.map\(m => `<button class="opt pp-mini" data-pp-pass/.test(VA) && /setLeader\(backFromAway\(sc, me, /.test(VA));
+
+  // ── the page ──
+  const st = VA.slice(VA.indexOf("function tableStatusHTML()"), VA.indexOf("function paintTable()")), tf = VA.slice(VA.indexOf("function hereIfTouched()"), VA.indexOf("function sayAtTable("));
+  check("§471: the minutes stand beside the name and on the leader's buttons, and whoever is waited on is told how long is left, with a button", /for \$\{mins\(id\)\}/.test(st) && /has not chosen\$\{mins\(id\)/.test(st) && /The GM plays you \$\{left\(waiting\)\} unless you choose/.test(st) && /data-tt-here="1">I'm still here/.test(st) && /\[data-tt-here\]/.test(VA));
+  check("§471: ⛔ somebody halfway through a long answer is here: a touch or a key on the page says so for them, from when it was, and not before half the wait is gone", /waited >= awayAfter\(\) \/ 2/.test(tf) && /new Date\(_touched\)/.test(tf) && /\["pointerdown", "keydown"\]/.test(VA) && /hereIfTouched\(\);\n  if \(mySays\(\)/.test(VA));
+
+  // ── the suites ──
+  const RR = await import("./lib/remember_reads.mjs"), fs = await import("node:fs"), os = await import("node:os"), dir = fs.mkdtempSync(join(os.tmpdir(), "once-")), f = join(dir, "a.txt"), r0 = RR.remembered.repeats;
+  fs.writeFileSync(f, "one"); const a = fs.readFileSync(f, "utf8"), a2 = fs.readFileSync(f, "utf8"), rep = RR.remembered.repeats - r0;
+  fs.writeFileSync(f, "two"); const b = fs.readFileSync(f, "utf8"); fs.rmSync(dir, { recursive: true }); let gone = false; try { fs.readFileSync(f, "utf8"); } catch { gone = true; }
+  const RT = rd("scripts/run_tests.mjs"), VL = rd("tests/verification_ledger.mjs");
+  check("§471: ⛔ CCODE-785 — a suite reads a file from the disk once, and never sees an old one: what is written is read again, and what is removed is gone", a === "one" && a2 === "one" && rep === 1 && b === "two" && gone && ["how_it_works", "smoke", "content_ci"].every(n => rd(`tests/${n}.mjs`).indexOf("remember_reads") < rd(`tests/${n}.mjs`).indexOf('from "node:fs"')));
+  check("§471: ⛔ the ledger reads what the three suites said in this same run, from a folder made for it; run by itself it runs them", /mkdtempSync/.test(RT) && /at\(n\) >= 0 && at\(n\) < at\(name\)/.test(RT) && /given && existsSync\(given\)/.test(VL) && /execFileSync\(/.test(VL) && /unfinished\.push\(f\)/.test(VL));
+}
+
+/* ═════ §472 — LOOK BEFORE YOU NAME, AS A LOG (CCODE-788; Aevi's gm-agent spec, "one guard") ═════ */
+console.log("\n── §472 · a name the GM used and was not shown is written down, and nothing else is done about it (CCODE-788) ──");
+{
+  const { namesNotShown: N, namesTold } = await import("../engine/namematch.js"), VA = rd("app.js"), GMS = rd("engine/gm.js");
+  const shown = "## KNOWN PEOPLE\nCorvin Aldertide, keeper of the terrace. Warden Coll stands at the Salt Gate. The Zone lies east of the hall, and then the river runs beside it.";
+  const people = ["Corvin Aldertide", "Warden Coll", "Teva Brandt", "Sable"], run = (s, more = {}) => N(s, { shown, people, record: ["The Glass Quay"], ...more }), why = (s) => run(s).map(x => `${x.name}:${x.why}${x.like ? `:${x.like}` : ""}`).join(" | ");
+  check("§472: ⛔ the second Corvin — a given name that is on record, with another name behind it — says who it is like", why("The boy says Corvin Vale sent him.") === "Corvin Vale:another:Corvin Aldertide", why("The boy says Corvin Vale sent him."));
+  check("§472: a name on no record, one on record that the GM had not been shown, and a longer name for somebody are told apart", why("They ask for Maren Holt, and then for Teva, and then for Sable Marrow at the Glass Quay.") === "Maren Holt:no record | Teva:not shown | Sable Marrow:fuller:Sable | Glass Quay:not shown", why("They ask for Maren Holt, and then for Teva, and then for Sable Marrow at the Glass Quay."));
+  check("§472: ⛔ what the GM was shown is nothing to write down: whole, by a part, with the title, in the possessive, joined to another word", why("Beside Corvin, Warden Coll nods. Coll's lamp is lit. Aldertide looks to the Zone-facing wall by the Salt Gate.") === "", why("Beside Corvin, Warden Coll nods. Coll's lamp is lit. Aldertide looks to the Zone-facing wall by the Salt Gate."));
+  check("§472: a sentence's first word, a shout, and a word the prompt writes small are not names; a name that opens a sentence is one when it is written inside another too", why("Lanterns burn. STOP, he says. They cross the River.") === "" && namesTold("Quill laughs. They ask Quill why.").map(x => x.name).join() === "Quill" && namesTold("Quill laughs.").length === 0);
+  check("§472: it carries the words around it, so the log can be judged without the save", run("The boy says Corvin Vale sent him.")[0].words.includes("says Corvin Vale sent") && N("", {}).length === 0 && N(null).length === 0);
+  const fn = VA.slice(VA.indexOf("function noteNamesTold("), VA.indexOf("async function landTurn("));
+  check("§472: ⛔ a log, and only a log: nothing is asked again, nothing in the telling moves, it can fail without costing the beat, and somebody this telling records is an arrival", /catch \(err\) \{ console\.warn\("\[names\] not read:/.test(fn) && !/gmTurn|gmRound|turn\.narration =/.test(fn) && /n\.why === "no record" && put\.includes\(n\.name\)/.test(fn) && /read: log\.read \+ 1/.test(fn) && /\.slice\(-30\)/.test(fn));
+  check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.world, t\.scene, t\.state, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 2 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
+  const { buildDevReport } = await import("../engine/devreport.js");
+  check("§472: the dev report carries it, with how many tellings were read", buildDevReport({ _namesTold: { read: 9, found: 1, last: [{ name: "Corvin Vale" }] } }).names.read === 9 && buildDevReport({}).names === null);
 }
 
 /* ══════════ REPORT ══════════ */

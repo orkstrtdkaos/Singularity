@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F148 · U52 · P52.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F150 · U52 · P52.**
 
 **Session 24 — in progress, started 2026-12-13 05:48 CST (11:48 UTC).**
 
@@ -68,6 +68,36 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 | 15 | Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil (offered; tuned to ✦ Way-Sense, standard) | 67 vs 40, failure; 3 energy | No bearing in the dark; a sloped slab, Ysolt catches her sleeve at the rim ("You are walking us off it"); the spoil is dragged flat, wheel-wide, over something; one dry knock down the causeway | ~15 s | A failure that still moves the mystery, and Way-Sense failing reads as the bearing not coming. Good |
 | 16 | Push on toward the knocking, trusting your feet over the lost bearing (offered, ✦ Road Ahead · 3) | 50 vs 44, partial; "aided by Waterskin" (F37); 3 energy | Road Ahead carries her fifty paces on; the cost lands as aching calves and not knowing where on the causeway she is; a low dark shape on the spoil, and the knock again | 14.0 s | Partial told as partial: ground covered, bearing lost. The craft's own words ("ground is all this craft asks for") in the telling. Good |
 | 17 | Ask Ysolt to read the dragged spoil and what it was pulled over (offered, no craft) | 38 vs 35, partial; 5 energy | Ysolt, with her brass rule: "one pull, wheel-wide", the spoil laid back by hand, "it is still down there"; she won't name it until it's measured | 15.5 s | The best line of the night is a mason refusing to name what she can't weigh. A 35% roll on asking your own companion to look is U48 again |
+
+**c. Not yet touched: Settings and the Library** (live, 1236 px; neither opened since Sessions 9–13).
+- **Settings** reads well: every box has its label and a plain hint, and the family hints say what not to fill ("Leave this empty"). Four font sizes (12–21 px), contrast ✅ (0 texts below AA), no unnamed control, no sideways scroll. The five checkboxes are 13×13, but each sits in a full-width label that takes the click, so they pass (WCAG 2.5.8's equivalent-target exception).
+- **F148 (P3, layout + copy; Impeccable `layout`, `clarify`):** the API key and GitHub token boxes are 139 px wide, so their family placeholders were cut: "Not needed — you're play…" and "Not needed — family sav…". The game-hours box sat beside the Time passage select, so its unit wrapped as "game- / hours per real hour". Its accessible name was "Time passage", the select's label. **Fixed on [PR #19](https://github.com/orkstrtdkaos/Singularity/pull/19).**
+- **Library:** the world guide opens on "Exesa — the world, entire" and reads beautifully. Six sections, one row of entries each. Contrast ✅ for players (only the DEV badge, 4.33:1). No sideways scroll.
+- **F149 (P2, a11y; Impeccable `audit` → `harden`):** the section row and the entry row show which one is open **by colour only**. No `aria-pressed`, `aria-current` or `aria-selected` anywhere on the screen (0 of 74 controls), so a screen reader hears eleven identical buttons. **Fixed on PR #19** (`aria-pressed` on both rows).
+- **U12's leftover, still:** `docs/PLAYERS_GUIDE.md` line 14 still sends the player to `SKILLS.md` ("Every craft… is listed in SKILLS.md"), a file a player can't open; the Library's "Powers & Crafts" is the place. It's a tested doc (how_it_works §PG), so it's left for CCode rather than a playtest PR.
+- Seen in passing: the "Updated to v2.32.6" notice shows on every screen until Dismiss. Once dismissed, it stays gone after a reload. Not a finding: earlier runs never pressed Dismiss.
+
+**d. Regression** (live 2.32.6; rows not re-checked in Sessions 21–23).
+- **F48 open** (narrated travel doesn't move the character): two beats walked the test character out of the gate yard and fifty paces down the causeway, and the header still reads "Weighmaster's gate yard". Session 22's walk did move the room, so it depends on whether the GM sends a move. 2.30.1's "rooms are left behind" only covers rooms she has already left.
+- **F37 open:** "aided by Waterskin" on a partial walk down a dark causeway (turn 16). It's the third time a waterskin has aided an act it has no part in.
+- **F89:** Plan's disabled "Run it" still had no `title` live. **Fixed on PR #19.**
+- **F144, F146 ✅ live** (section a).
+- **F3:** on the Library, 54 of 74 controls are under 24 px, nearly all linked names in running text (23 px tall). Those fall under the inline-text exception. The real small ones are the same as on the play screen.
+
+**e. Interface review (Impeccable `audit` + `critique`).**
+
+⚠️ DEGRADED: single-context (hourly run; Impeccable's guidance read and applied by hand, its detector and scripts not run; no screen reader, touch, zoom or reduced-motion test). Screens: the play screen through three turns, the Plan builder, Settings and the Library (live, 1236 px). Settings and the Library were also checked in headless Chrome at 1264 and 390 px on PR #19's tree. Not checked: 768 px, and the live site at 390 (the PR's sandbox stood in).
+- **Audit:** Settings: 26 controls; contrast ✅; 4 font sizes; no unnamed control; F148. Library: 74 controls; contrast ✅; 10 font sizes (10–22 px), smallest 10 (the DEV badge); F149. Play screen: as in Session 23, so not re-measured.
+- **Critique.**
+  - Settings is honest and long. Each dial says what it changes *and what it never changes* ("it never raises the ceiling"), which is the best thing about it.
+  - Its one Save sits at the very bottom of a page about four screens long, with nothing to say a change is unsaved. That's U-material, but I didn't change a setting to prove it, so it isn't logged.
+  - The Library is a real book, which is right for Read mode. It needed only the open tab to be said aloud.
+  - The play screen's three beats were the GM at its steady best: a failure that moved the mystery, a partial told as a partial, and a companion who refuses to name what she can't weigh.
+- **Nielsen, for these screens:**
+  - 3: match with the real world, user control, consistency, error recovery, help, recognition, flexibility, minimalism.
+  - 2: visibility of system status (hidden odds, U48; the room not following the walk, F48) and error prevention (U48).
+
+**New findings (Session 24).** F148 (P3) and F149 (P2), above; both on PR #19.
 
 ## Session 23 notes, written as I go (hourly run, 04:50 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 

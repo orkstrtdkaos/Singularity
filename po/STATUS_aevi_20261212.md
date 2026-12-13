@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–28; last 2026-12-13 11:08 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–29; last 2026-12-13 13:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F176 · U53 · P59 after Session 28), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F188 · U54 · P62 after Session 29), raised in the same commit as the finding.
 
 ---
 
@@ -40,6 +40,11 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.32.10 | CCODE-791 | Money paid in the story reaches the purse (F169); a spoken debt is recorded; Back keeps the beat (F170); Learn shows its lock (F168) |
 | 2.33.0 | CCODE-792 | Split up, stay a party (addendum 7): groups by place, Meanwhile, going to a friend, the area, the clock cap and the call for help |
 | 2.33.1 | CCODE-793 | One NPC mind, as a trial that is off (Machine → Model & cost); the hourly runs leave it off |
+| 2.33.2 | CCODE-794 | Aevi's open list: a hire with an empty purse is refused or owed (F166); companions keep the player's acts (F167); one choice, one act (U49); Marrow is "it" (P56); level-up advice in names (P38); P47, P36, P48–P54, P43/U40, P41, U46, U47, U51, F93 |
+| 2.33.3 | CCODE-795 | NPC minds on in developer play (`?mind=0` turns them off for a visit); sheets that grow themselves (§10); names from the pools, look-alikes logged (§9); F173–F177 |
+| 2.33.4 | CCODE-796 | The page outlives the scene (F178); a person a thread names gets a mind (Corv) |
+| 2.33.5 | CCODE-797 | ＋ asks, with the next thing you do; a no stands three days (F172 / P58, Erik's ruling); a family name can't be minted from another person's first name (F179) |
+| main (PR #24) | Aevi, S29 | The fight panel: the foe's name, a variant's title, the player's words keep their case (F185, F186). No version bump |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -58,7 +63,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.29.1 | The own-story fold | ✅ Both characters, 13:55 |
 | 2.29.1 | The GM reports stages already lived | ❌ Didn't happen with Sonnet. Replaced in 2.30.0 by the engine's own question |
 | 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right. Session 20, the describe-door test character: stage 1 of 3 met on beat 1 (the crossing itself, before the heron's spot was seen); beats 2–4 held at 1 of 3. Session 21: still 1 of 3 after seven beats, though beat 6 found the heron's spot (a putty-filled slot); no closing choice yet. Session 22: eleven beats; the catch-up card offered stage 2 after beat 9 (answered Not yet); no closing choice |
-| 2.30.0 | The catch-up card ("You may already have done this part") | ✅ **Session 22, live**, after the test character's ninth beat: the card, the reason, the stage, "Yes, mark it done" / "Not yet" (696×50 each). I answered Not yet; it went, as designed. The reason is in the judge's voice and cut at 260 characters (F143 → P49). Before: Both arcs were closed by hand before it shipped. Session 20: the test character's story is open (1 of 3) and no card came, rightly (nothing lived before the story). Needs a story that gets ahead of its stages |
+| 2.30.0 | The catch-up card ("You may already have done this part") | ✅ **Session 29 again** (2.33.5, Maren): the reason now starts "You…" and ends on a sentence (P49 ✅), but it offered "learn what its symbol says" one beat before she had read it; I answered Not yet and the stage landed on the next beat by itself. ✅ **Session 22, live**, after the test character's ninth beat: the card, the reason, the stage, "Yes, mark it done" / "Not yet" (696×50 each). I answered Not yet; it went, as designed. The reason is in the judge's voice and cut at 260 characters (F143 → P49). Before: Both arcs were closed by hand before it shipped. Session 20: the test character's story is open (1 of 3) and no card came, rightly (nothing lived before the story). Needs a story that gets ahead of its stages |
 | 2.30.0 | Describing yourself fills attributes and story fields (P2) | ✅ Session 19, live (test character "Test — describe 2026-12-13"): attributes 4/2/2/4 from "strong arms… bad at reading", sex female from "a woman", livelihood, joy, why and story in her words. But the companion she named was swapped (F137 → P46), and the Story step cut what it carried (F138, PR #14) |
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
@@ -91,7 +96,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.7 | F121: a telling that speaks for the partner is asked again, or cut at "You wait for Vell's answer." How often it asks again; whether a cut one still reads | — Superseded by 2.32.0 (Erik's ruling: the GM tells the other characters again; the asking-again and the cut are out). Session 17 |
 | 2.31.7 | F122 interim: each GM hears the others' companions and allies | ⬜ Needs a shared scene |
 | 2.31.7 | U38 "(you)", F124 the join box holds still | ⬜ Needs a shared scene |
-| 2.31.7 | P41: the same bytes write nothing | ◐ Session 14, origin after 19:46: 5 of 5 saves changed a file; 2 profile commits (19:51, 19:53) didn't, just after reloads: the profile memo starts empty in each tab (added to P41) |
+| 2.31.7 | P41: the same bytes write nothing | ✅ Session 29: 13 save and profile commits from Maren's game, every one changed lines (none empty). ◐ Session 14, origin after 19:46: 5 of 5 saves changed a file; 2 profile commits (19:51, 19:53) didn't, just after reloads: the profile memo starts empty in each tab (added to P41) |
 | 2.31.8 | U39: the open party panel leaves "Do it" reachable | ✅ Live session, 958 and 390 px |
 | 2.31.10 | U38 "(you)" in the party panel | ✅ Session 15, live at 1288 px: "♛ Vell Saumblau (you)" |
 | CCODE-774 | Table chat: players talk, the GM never sees it | ◐ Session 15: present under the party panel, headed, box labelled. Not sent (it would land on Erik's screen) |
@@ -134,6 +139,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.10 | F168: a gated craft shows its lock on the plain list before Learn | ⬜ Needs skill points (Maren has none until level 2) |
 | 2.33.0 | CCode's four: a typed choice that takes you away alone; going back to somebody; alone, absent players kept out; a friend's Meanwhile not known in your scene | ⬜ Needs a party. Maren plays alone; Vell's table is the live session's |
 | 2.33.1 | One NPC mind (trial, off by default) | — Not for the scheduled run (CCode: leave it off unless Erik says) |
+| 2.33.2 | CCODE-794's five asks: F166 a hire with an empty purse; F167 "the wax I lifted"; U49 two-part choices; P56 a new character with Marrow has no "her"; P38 the advice in names | ⬜ None reachable on Maren this run (13.33 scrip, no hire; no two-part choice offered; no new character; no points). U49 needs a compound choice; P56 a new opening-door character |
+| 2.33.2 | P47: a new character starts with 0 xp and no practice; an old save is credited once | ◐ Session 29: Maren (an old save) keeps the 4/8 practice from the old catch-up, `backfillVersion: 1`, as designed. A new character would show the fix |
+| 2.33.3 | CCODE-795: does somebody new get one of the free names? | ⬜ No new person this run (`_namesTold {read: 7, found: 0}`). Minds: not for the scheduled run (`?mind=0`) |
+| 2.33.4 | CCODE-796: a scene past fourteen beats, reload, the same beat and choices | ⬜ Maren's scene is at about beat 10. (F178 itself ✅ by the live session, 12:08) |
+| 2.33.5 | CCODE-797: ＋ asks with the next act; they answer in that telling; a no holds; the line over the box | ✅ **Session 29, live, the hard case:** ＋ on Ilse (who had refused before 2.33.5), then an unrelated ask: one telling, both answered, she held her no in her own voice; "(… won't come with you for now: …)" above the telling; she left the ＋ list; the line over the box sits with the choices at 500 px. Copy nit F180 |
+| main (PR #24) | F185, F186: the fight's fog line names "the aggressor"; a variant's title is filled in; the review card keeps the player's case | ✅ Session 29, headless Chrome at 1264 and 390 px (the review card; titles "Use Pattern-Sense as a foresee"). The fog line itself needs a told round: ⬜ live next run. **Merged 13:12** (smoke, how_it_works 5428 ok; CI green). No version bump |
 | main (PR #23) | F171: a typed act shows the words typed, not the parser's label | ✅ Session 28: headless Chrome at 1264 and 390 px with the site's CSS, and the line live at 958 px. **Merged 11:04** (smoke, how_it_works 5325 ok on the tree merged with v2.33.1; CI green). No version bump. Live once it reaches the site |
 
 ---
@@ -170,10 +181,21 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U50 (Session 22): what should a plan step cost when the same act is offered unrolled?** "Ask Ysolt which way the yard-road ran" was a choice with "no roll — just do it" (0 energy); in Plan it rolled at 54 and cost 3. Proposed: a plan step of an unrolled kind is unrolled and free, and "no read" gets a title. The explaining half is CCode's whatever the answer.
 - **P57 / F159 (Session 27): the opening door starts a character over capacity** ("3 of 2 learned crafts"; the next load repairs it with a note). Should the opening grant three counted crafts at level 1? Details in the log's P57.
 - **Design, from the opening door's audit (Session 27):** the great circle is unreadable at 390 px (labels about 4 px) and the background is a 40-item select. Both `adapt`/`onboard` work, not small fixes.
-- **P58 / F172 (Session 28): the ＋ recruits someone who just said no in the story.** Ilse refused Maren in the telling and is still one tap from joining. Ask in a beat, or take a refusal off the list for a while? Details in the log's P58.
+- **U53 (Session 29): the price of a fight.** A "modest" foe took 27 of 38 health and 36 energy from level-1 Maren in three exchanges, at 35% and 13%, every craft "a long shot"; the sizing card's numbers (45 vs 64) and words ("they have an edge") disagree. Details in the log's Session 29 c.
+- ~~**P58 / F172 (Session 28): the ＋ recruits someone who just said no in the story.**~~ Erik ruled; built in 2.33.5 (CCODE-797); ✅ live, Session 29. Ilse refused Maren in the telling and is still one tap from joining. Ask in a beat, or take a refusal off the list for a while? Details in the log's P58.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 29 (the first fight, and the ＋):**
+- **P60 / F182 (P1):** a move typed in the fight's action box resolves in 0.5 s as a strike, with no telling ("⚔ You strike with I step back to the very lip of the gap and hold the Writing"), for 21 health. Details and done-when in the log's P60.
+- **P61 / F183 (P2):** a round's harm charged twice (receipt −3 hp; the bar −6 when the telling, "Three points of health", landed). Log's P61.
+- **F187 (P2, layout):** the fight's variant chips run past the card at 500 px; "surge" past the panel at 390. Wrap the variants under their craft below ~600 px.
+- **F184 (P3):** "nobody else here brings RESTORE, PROTECT or KNOW" while the panel lists Maren's reveal crafts and Physician's Tome.
+- **F185 leftovers (P3, copy):** "that is 2 of 1: you break" (`engine/roundreceipt.js` 193); "last round the aggressor guard with…" (the verb); the GM narrating health in numbers. The name and the case are fixed on PR #24.
+- **P59 / F181 (P3, art):** a GM-made moment picture never carries the character's look (`engine/art.js` 802). Log's P59.
+- **F180 (P3, copy):** the decline line pastes the GM's note with a capital after the colon (`engine/company.js` 520).
+- **Done in 2.33.2–2.33.5, struck below:** P47/F139/F164, P48, P49, P50, P51, P52, P53, P54, P43/U40, P41, U46, U47, U51, F93, F173–F179, P58.
 
 ~~**F129 / PR #12**~~ ✅ **merged 22:40 as v2.32.3** (a hyphenated name no longer stops the party). Usnea's round-1 lock should go up the next time his game loads; round 1's telling not yet seen. Still open: **F130** three clocks at one table (Day 5 / 2 / 13) and **F131** a member's choices written before the table's newest beat.
 
@@ -193,17 +215,17 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **U49 (P3, Session 21): a two-part offered choice is told for its first half only.** "…look at the chisel-lines and what the heron is watching" got the chisel-lines; "pole across and see what the heron is standing over" got the crossing; both dropped halves were the story's own hook. Where: the GM turn prompt for the chosen act. Proposed: tell both clauses, or have the choice-writer offer one act per choice. Done when: across ten compound choices, every telling answers both halves.
 
-**F143 / P49 (P3, Session 22): the catch-up card's reason is the judge's note.** "Working with Ysolt, the character examined…", cut mid-clause at 260 characters, on a card that says "You may already have done…". Where: `engine/quests.js` `buildLivedStagesPrompt` / `noteLivedStages`. Ask for "You…" under 200 characters; clamp at a sentence end. Done when: a card's reason starts "You" and reads whole. Details in the log's P49.
+~~**F143 / P49 (P3, Session 22): the catch-up card's reason is the judge's note.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). "Working with Ysolt, the character examined…", cut mid-clause at 260 characters, on a card that says "You may already have done…". Where: `engine/quests.js` `buildLivedStagesPrompt` / `noteLivedStages`. Ask for "You…" under 200 characters; clamp at a sentence end. Done when: a card's reason starts "You" and reads whole. Details in the log's P49.
 
-**U51 (P3, Session 22): Plan's wall shows only the step that failed.** Step 1's success isn't on it, and "Accept the failure and press on with the rest" is offered on the last step. Where: the wall screen in `app.js` (gambit run). Show the steps so far; say "Accept the failure and finish" on the last step. Done when: the wall lists each step run so far with its roll.
+~~**U51 (P3, Session 22): Plan's wall shows only the step that failed.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). Step 1's success isn't on it, and "Accept the failure and press on with the rest" is offered on the last step. Where: the wall screen in `app.js` (gambit run). Show the steps so far; say "Accept the failure and finish" on the last step. Done when: the wall lists each step run so far with its roll.
 
 **F144 (Session 22)**: Plan's step boxes were one line, so a step was cut off; fixed on [PR #17](https://github.com/orkstrtdkaos/Singularity/pull/17) (text boxes that grow; labels tied). **Merged 04:06** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
 **F146 (Session 23)**: the popover surface (`#help-pop`, 27 openers) moved no focus and ignored Escape; fixed on [PR #18](https://github.com/orkstrtdkaos/Singularity/pull/18), **merged 05:14** (import_integrity, smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
-**F145 / P50 (P3, Session 23): a claim is stamped with the day and room from the start of its turn.** A Plan walks and can cross midnight in one turn, so its claims land a day and a room early. Where: `app.js` ~12964 `memCtx` (read before the turn's clock and room move), used by `applyFactUpdates` ~13023. Done when: a plan's claim carries the day and room it was said in. Details in the log's P50.
+~~**F145 / P50 (P3, Session 23): a claim is stamped with the day and room from the start of its turn.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). A Plan walks and can cross midnight in one turn, so its claims land a day and a room early. Where: `app.js` ~12964 `memCtx` (read before the turn's clock and room move), used by `applyFactUpdates` ~13023. Done when: a plan's claim carries the day and room it was said in. Details in the log's P50.
 
-**F147 / P51 (P3, Session 23): Play-style's "from where you came from".** `engine/playerprofile.js` `aptitudeStandingLine`: "part of where you came from — it does not fade"; and set the name line apart from the description in the card (`app.js` ~22077). Details in the log's P51.
+~~**F147 / P51 (P3, Session 23): Play-style's "from where you came from".**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). `engine/playerprofile.js` `aptitudeStandingLine`: "part of where you came from — it does not fade"; and set the name line apart from the description in the card (`app.js` ~22077). Details in the log's P51.
 
 **F148, F149, F89 (Session 24)**: Settings' key and token boxes cut their family placeholders and the ratio box wrapped its unit (F148); the Library showed the open section by colour only (F149); Plan's disabled Run it said nothing (F89). Fixed on [PR #19](https://github.com/orkstrtdkaos/Singularity/pull/19), **merged 06:11** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
@@ -211,7 +233,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **F150 + F5 (Session 25)**: Settings' repo and token boxes announced only "Shared world sync…" (`tieLabels` gave extra controls the group label alone); Delete was 22×23 and 8 px from Play. Fixed on [PR #20](https://github.com/orkstrtdkaos/Singularity/pull/20), **merged 07:01** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
-**F151 / P52 (P2, rating, Session 25): a softened feed entry still shows the poster's scene line.** `engine/feed.js` `feedForViewer` (line 72) blanks narration, image and caption on "adapt" but keeps `location` (from `turn.scene.setting`, GM prose at the poster's rating): Silas Weir's World-day 25 stub shows "The wolverine's flesh has been eased away; the skeletal frame…". Drop `location` on "adapt" (or keep a place name only). Done when: a lensed entry shows name and world day, no setting prose, and a feed test pins it. Details in the log's P52.
+~~**F151 / P52 (P2, rating, Session 25): a softened feed entry still shows the poster's scene line.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). `engine/feed.js` `feedForViewer` (line 72) blanks narration, image and caption on "adapt" but keeps `location` (from `turn.scene.setting`, GM prose at the poster's rating): Silas Weir's World-day 25 stub shows "The wolverine's flesh has been eased away; the skeletal frame…". Drop `location` on "adapt" (or keep a place name only). Done when: a lensed entry shows name and world day, no setting prose, and a feed test pins it. Details in the log's P52.
 
 **F152, F155, F156 (Session 26)**: a craft picked on the wheel opened its card below the fold with no sign (F152); the wheel opened from the play screen came back to the sheet (F155); "1 entries" (F156). Fixed on [PR #21](https://github.com/orkstrtdkaos/Singularity/pull/21), **merged 08:17** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
@@ -219,19 +241,19 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **P56 / F158 (P2, Session 27): the creation field gives away Marrow's hidden truth** ("MARROW IS: female (as written)"; Hush reads "female (as written)" too), and her first scene said "her feathers". Erik's 2026-09-01 ruling keeps her "it" until bond 10. `companionGenderField` (`app.js` ~10923) prints `base.gender`. Proposed: a staged-reveal companion carries a presented form that the field and the GM use until the reveal. Done-when in the log's P56.
 
-**F164 → P47 (P2, Session 27): the catch-up runs for the opening door's character too, on its first reload** (+16 xp after three beats), and writes "Your bond with undefined has grown to 0.25" for a bond that didn't move (`engine/backfill.js` 62 and 120). Added to P47.
+~~**F164 → P47 (P2, Session 27): the catch-up runs for the opening door's character too, on its first reload**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). (+16 xp after three beats), and writes "Your bond with undefined has grown to 0.25" for a bond that didn't move (`engine/backfill.js` 62 and 120). Added to P47.
 
-**P53 (P3, Session 26, narrowed by Erik): G and PG image prompts may carry a clothing word.** `engine/art.js` `CEILING_TONE` [0] and [1] only; PG-13 and up unchanged; keep the strip able to remove the old wording (CCODE-182). Done-when in the log's P53.
+~~**P53 (P3, Session 26, narrowed by Erik): G and PG image prompts may carry a clothing word.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). `engine/art.js` `CEILING_TONE` [0] and [1] only; PG-13 and up unchanged; keep the strip able to remove the old wording (CCODE-182). Done-when in the log's P53.
 
-**F154 / P54 (P3, Session 26): one craft card, two different locks.** Skydancer says "your tertiary tops out at Tier II" at its head and "outside your domains" at its foot, the second being `learnAbility`'s fallback `why` (`engine/progression.js` 868/876). Return the band's reason, or drop the foot lock when the head names the domain gate. Done when: a tier-capped tertiary craft shows one reason. Details in the log's P54.
+~~**F154 / P54 (P3, Session 26): one craft card, two different locks.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). Skydancer says "your tertiary tops out at Tier II" at its head and "outside your domains" at its foot, the second being `learnAbility`'s fallback `why` (`engine/progression.js` 868/876). Return the band's reason, or drop the foot lock when the head names the domain gate. Done when: a tier-capped tertiary craft shows one reason. Details in the log's P54.
 
 **F171 (Session 28)**: a typed act showed the parser's label ("…accompany the player to the gap, staying…") instead of the words typed. Fixed on [PR #23](https://github.com/orkstrtdkaos/Singularity/pull/23), **merged 11:04** (smoke and how_it_works 5325 ok on the tree merged with v2.33.1; CI green; looked at at 1264 and 390 px in headless Chrome and at 958 px live). No version bump.
 
-**F173 (P3, Session 28): the stale-version notice re-renders the play screen without the act line and roll receipt.** Seen when 2.33.1 arrived mid-scene. Done when: the notice appears and the beat's act line and roll stay (F170's family).
+~~**F173 (P3, Session 28): the stale-version notice re-renders the play screen without the act line and roll receipt.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). Seen when 2.33.1 arrived mid-scene. Done when: the notice appears and the beat's act line and roll stay (F170's family).
 
-**F174 (P3, Session 28): the story so far files one day under "Day 1" and "Earlier".** Done when: one day's beats sit under one heading, or "Earlier" says what it means.
+~~**F174 (P3, Session 28): the story so far files one day under "Day 1" and "Earlier".**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). Done when: one day's beats sit under one heading, or "Earlier" says what it means.
 
-**F175 (P3, a11y, Session 28): name buttons inside the story-so-far `<summary>`.** Done when: a row's summary is plain text and names link only inside the opened row.
+~~**F175 (P3, a11y, Session 28): name buttons inside the story-so-far `<summary>`.**~~ ✅ 2.33.2–2.33.3 (CCODE-794/795). Done when: a row's summary is plain text and names link only inside the opened row.
 
 **F48 (P2, Session 24; better in Session 28: two walking beats moved the header, the third, back to a threshold, didn't):** two beats walked the test character down the causeway and the header stayed "Weighmaster's gate yard". The room moves only when the GM sends a move. Done when: a telling that walks the character somewhere new moves the header.
 

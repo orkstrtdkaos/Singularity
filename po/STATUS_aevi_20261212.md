@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–21; last 2026-12-13 03:07 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–22; last 2026-12-13 04:08 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F143 · U50 · P49 after Session 21), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F145 · U52 · P50 after Session 22), raised in the same commit as the finding.
 
 ---
 
@@ -46,17 +46,17 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5" |
+| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5". Session 22: "✦ Way-Sense · 3 energy" charged standard 3, "· conserve, 2 energy" charged conserve 2 |
 | 2.29.0 | The GM keeps who did what | ⬜ Not checked on purpose |
 | 2.29.0 | Two crafts offered together at good moments | ⬜ Not seen |
 | 2.29.1 | The own-story fold | ✅ Both characters, 13:55 |
 | 2.29.1 | The GM reports stages already lived | ❌ Didn't happen with Sonnet. Replaced in 2.30.0 by the engine's own question |
-| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right. Session 20, the describe-door test character: stage 1 of 3 met on beat 1 (the crossing itself, before the heron's spot was seen); beats 2–4 held at 1 of 3. Session 21: still 1 of 3 after seven beats, though beat 6 found the heron's spot (a putty-filled slot); no closing choice yet |
-| 2.30.0 | The catch-up card ("You may already have done this part") | ⬜ **Not checked.** Both arcs were closed by hand before it shipped. Session 20: the test character's story is open (1 of 3) and no card came, rightly (nothing lived before the story). Needs a story that gets ahead of its stages |
+| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right. Session 20, the describe-door test character: stage 1 of 3 met on beat 1 (the crossing itself, before the heron's spot was seen); beats 2–4 held at 1 of 3. Session 21: still 1 of 3 after seven beats, though beat 6 found the heron's spot (a putty-filled slot); no closing choice yet. Session 22: eleven beats; the catch-up card offered stage 2 after beat 9 (answered Not yet); no closing choice |
+| 2.30.0 | The catch-up card ("You may already have done this part") | ✅ **Session 22, live**, after the test character's ninth beat: the card, the reason, the stage, "Yes, mark it done" / "Not yet" (696×50 each). I answered Not yet; it went, as designed. The reason is in the judge's voice and cut at 260 characters (F143 → P49). Before: Both arcs were closed by hand before it shipped. Session 20: the test character's story is open (1 of 3) and no card came, rightly (nothing lived before the story). Needs a story that gets ahead of its stages |
 | 2.30.0 | Describing yourself fills attributes and story fields (P2) | ✅ Session 19, live (test character "Test — describe 2026-12-13"): attributes 4/2/2/4 from "strong arms… bad at reading", sex female from "a woman", livelihood, joy, why and story in her words. But the companion she named was swapped (F137 → P46), and the Story step cut what it carried (F138, PR #14) |
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
-| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict. Session 21: three more beats ("the far pier", "walk the plank over"), still none. Seven beats, one town |
+| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict. Session 21: three more beats ("the far pier", "walk the plank over"), still none. Seven beats, one town. Session 22: two beats walked the road from the quay to the gate yard, which is in Bedrock: no card, and the room moved to "Weighmaster's gate yard" ✅. Nine beats |
 | 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ✅ Live session 17:40 (v2.31.0): Vell and Halvard on the Lower Terrace; the GM sent Vell to Halvard and kept him as the lawspeaker (F82 holds). New: the GM voiced the other player (F107) |
 | 2.30.2 | The meet-up buttons and "near" wording, live | ✅ Live session 17:40: both play screens named the other; start, then join, in four clicks; banner "Shared scene: Vell Saumblau, Halvard Ness". Side panel lags the banner by a poll (U34) |
 | main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
@@ -93,7 +93,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | CCODE-774 | One cast: an NPC two players met is one person; a lie broken is broken for the party | ⬜ Needs a beat. Leftover from before: Usnea Beard is in Vell's save as the NPC "Tamsin Oakhollow Ruhn", recruitable (F127 → P44) |
 | CCODE-774 | The strictest content rating while together | ◐ Session 17: in code (`tellingCeiling` → `partyCeiling`, app.js ~5528). The table is PG-13, PG-13 and R+ (Usnea); both rounds read PG-13. Not proved: no beat yet that would have gone past PG-13 |
 | 2.31.10 | A turn that didn't reach the party says so, and resends | ⬜ Not seen (needs a failed send) |
-| 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127) |
+| 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127). Session 22, the test character: five claims (`claim-1`…`claim-5`, basis "said"), each from a person's words; all stamped day 1, though the last was said on Day 2 by the header |
 | 2.32.0 S4 | The play column is the table; the dock is gone | ✅ Session 16, live 1288 px, and 390 / 768 px in an iframe: party block above the choices, nothing clipped, no sideways scroll, every control in it ≥ 24 px and named. A floating party panel still flashes over the character list while the game loads |
 | 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock's 5 energy: ✅ said since 2.32.1 (seen live 22:16) |
 | 2.32.0 S3 | One GM call per round; same shared text on every screen; private part only on its owner's; a failed call keeps the locks | ✅ Session 17, from the record (2.32.3): rounds 1 (22:36) and 2 (22:46) each one entry by the leader; the shared text is byte-identical in all three saves (1,928 and 572 characters); each save holds its own different private part (`only`). A failed call: not seen. Before: ❌ Erik, 22:21: take the others' turns. Vell locked, Halvard backed her up, Usnea chose, and **his lock never reached the table**: a hyphenated name ("Tuning-warden") throws in `engine/table.js` `factsOf` and fails every scene push (**F129, P0**). Fix on **PR #12**, left for CCode (Erik, 22:30). Also seen: three clocks at one table (F130), Halvard's choices from before Vell's beat (F131) |
@@ -111,7 +111,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.4 | F130 live: "Your day N" in the header, no day in the party block | ✅ Session 18, live: "Your day 5, midday (mid-spring)"; "The party · midday · The Drainage Cut…" |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 | main (PR #15) | F141: a linked name asks "where" for a place, "what" for a thing, "who" for a person | ✅ Session 21, live v2.32.6: 26 linked names on the play screen, each with the right word (Bedrock "where", Channel Pole "what", Ysolt "who") |
-| main (PR #16) | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px (titles present, layout unchanged). Live once it reaches the site |
+| main (PR #16) | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px. ✅ **Live, Session 22**: both titles on v2.32.6 as served |
+| main (PR #17) | F144: Plan's goal and steps show their whole text; labels tied | ✅ Session 22, headless Chrome at 1264 and 390 px. Live once it reaches the site |
 
 ---
 
@@ -141,8 +142,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
-- **Vell's turns (Sessions 17–21, no turns; still round 3 at 02:49, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **Vell's turns (Sessions 17–22, no turns; still round 3 at 03:49, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
 - **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card?
+- **U50 (Session 22): what should a plan step cost when the same act is offered unrolled?** "Ask Ysolt which way the yard-road ran" was a choice with "no roll — just do it" (0 energy); in Plan it rolled at 54 and cost 3. Proposed: a plan step of an unrolled kind is unrolled and free, and "no read" gets a title. The explaining half is CCode's whatever the answer.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
@@ -164,6 +166,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 **F141 (Session 20)**: every linked name asked "who is this?", places and things too; fixed on [PR #15](https://github.com/orkstrtdkaos/Singularity/pull/15), **merged 02:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
 **U49 (P3, Session 21): a two-part offered choice is told for its first half only.** "…look at the chisel-lines and what the heron is watching" got the chisel-lines; "pole across and see what the heron is standing over" got the crossing; both dropped halves were the story's own hook. Where: the GM turn prompt for the chosen act. Proposed: tell both clauses, or have the choice-writer offer one act per choice. Done when: across ten compound choices, every telling answers both halves.
+
+**F143 / P49 (P3, Session 22): the catch-up card's reason is the judge's note.** "Working with Ysolt, the character examined…", cut mid-clause at 260 characters, on a card that says "You may already have done…". Where: `engine/quests.js` `buildLivedStagesPrompt` / `noteLivedStages`. Ask for "You…" under 200 characters; clamp at a sentence end. Done when: a card's reason starts "You" and reads whole. Details in the log's P49.
+
+**U51 (P3, Session 22): Plan's wall shows only the step that failed.** Step 1's success isn't on it, and "Accept the failure and press on with the rest" is offered on the last step. Where: the wall screen in `app.js` (gambit run). Show the steps so far; say "Accept the failure and finish" on the last step. Done when: the wall lists each step run so far with its roll.
+
+**F144 (Session 22)**: Plan's step boxes were one line, so a step was cut off; fixed on [PR #17](https://github.com/orkstrtdkaos/Singularity/pull/17) (text boxes that grow; labels tied). **Merged 04:06** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
 **F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
@@ -203,14 +211,14 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - **F94:** the plain list shows Learn buttons the gate would refuse (Whole Truth, with no teacher and too few points).
 - **F93:** Repair pre-ticks a fix nobody asked for ("Scholar's Margin rank 2 → 1"), so one Apply lowers a rank.
 - **U26:** nothing flags unspent points after a level-up.
-- **U28:** points banked at capacity aren't explained.
+- ~~**U28**~~ ✅ (Session 22): "at capacity; points bank until your next level".
 - **U29:** no undo on learning a craft.
 - **U30 / P37 / F87:** the wheel can't be read on a phone, and its List view can't be read at all.
 - **U31:** Author mode's skill-point edit takes no reason.
 
 **Journeys, 2.31.6 (Session 14):**
 - **P43 / F126:** Quill, a person, isn't counted as a rider (`engine/pace.js` `ridersOf`), so the horse is priced and timed for Vell alone. Count companions unless their content says they keep up on their own.
-- **U40:** the horse buttons don't say she can't pay until Set out refuses; Hire and Buy sit either side of Set out; the arc's reason is the seventh clause of one line. UI, in the travel card.
+- **U40:** the horse buttons don't say she can't pay until Set out refuses; Hire and Buy sit either side of Set out; the arc's reason is the seventh clause of one line. UI, in the travel card. Session 22: "Buy a horse to keep, 66.67 Given Land scrip" offered to a character holding 13.33, with no word; the price in two decimals.
 
 **Party (Session 15):**
 - ~~**P44 / F127**~~ ✅ 2.32.1 (above).

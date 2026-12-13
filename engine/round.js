@@ -69,7 +69,7 @@ function readSoFar(scene) {
 }
 
 /** ⛔ THE ROUND, AS THE GM IS TOLD IT. `teller` is whose game the prompt above came from. The players' own talk across the table is not in here. Pure. */
-export function roundMessage(scene, { teller, time = "" } = {}) {
+export function roundMessage(scene, { teller, time = "", spread = null } = {}) {
   const t = tableOf(scene), lead = leaderOf(scene), who = members(scene), name = (id) => who.find(m => m.characterId === id)?.name || "somebody", mine = name(teller), locks = tellingOrder(scene);
   const wants = intentsOf(scene).filter(i => i.by !== lead), allWants = intentsOf(scene);
   const says = (m) => [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";
@@ -90,7 +90,7 @@ ${who.map(m => `- ${m.name} (${says(m)})${m.characterId === lead ? ", who leads"
 Each of them is played by a different person${Object.keys(t.awayPlayed).length ? ` (${who.filter(m => t.awayPlayed[m.characterId]).map(m => m.name).join(" and ")}: away for now, and yours to play)` : ""}, who reads the same \`shared\` telling as the others and then a private part of their own.
 The prompt above was gathered by ${mine}'s game. The place and its people belong to all of them. The CHARACTER, the quests, the crafts, the claims and the history in it are ${mine}'S ALONE: the others do not know them, and nothing of them may be shown outside ${mine}'s private part until ${mine} says or does it.
 
-${[tableForGM(scene), readSoFar(scene), t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : ""].filter(Boolean).join("\n\n")}
+${[spread, tableForGM(scene), readSoFar(scene), t.events.length ? `## WHAT HAS HAPPENED SINCE\n${t.events.map(e => `- ${e.text}`).join("\n")}` : "", wants.length ? `## WHAT THEY HAVE SAID THEY WANT (${name(lead)} leads)\n${wants.map(i => `- ${i.name} wants: ${i.text}`).join("\n")}` : ""].filter(Boolean).join("\n\n")}
 
 ## WHAT EACH OF THEM DOES, ALL AT ONCE${time ? ` — ${time}` : partyPhase(scene) ? ` — it is ${partyPhase(scene)}` : ""}
 The dice are already rolled; tell each outcome as it is given. Where it matters who is first, this is the order: whoever protects, then whoever finds out, then whoever harms, then whoever mends, then the rest as listed. What stands under a name is about that one alone: an op or a choice it asks for goes under THEIR name in your reply.
@@ -106,12 +106,13 @@ ${inOrder.map(part).join("\n\n")}
 - \`choices\`: 3 or 4 for each, as that character, with their own crafts. At least one that does not wait on another player's character.
 - \`ops\`: for each, what changes for that character alone: characterDeltas, itemUpdates, questUpdates, stageOps, codexUpdates, deeds, ledgerEvents, partyOps, exchangeOps and every other op of the reply format above, in the same shapes. Not the ones that are \`world\`, \`people\` or \`facts\` here.
 - \`world\`: what is the same for all of them: scene, timeOps, moveTo, placeUpdates, newEncounter, intentsHeard, sceneEnded. One hour and one place: the party goes nowhere unless ${name(lead)} chose to go. When this round has taken them to another spot WITHIN the place (down the steps, into the hall, out of earshot), say so once in placeUpdates, {"subPlace": {"name": "what they would call the spot", "parent": "the place it is in", "visited": true}}, using the name it has already if it has one: the header above their story reads it.
+- \`apart\`: almost always empty. Only for somebody whose OWN choice this round was to leave the others and go off alone to another spot close by: {"place": "what they would call the spot"}${spread ? `, or {"to": "name"} when they go to somebody of the party who is elsewhere` : ""}. Never your idea, never for somebody away, and never when they all go together. They are gone from the others as the round ends: tell them leaving in \`shared\`, what they find there in their \`private\`, and write their choices for that place.
 - \`people\`: everybody else who mattered in this round, ONE entry each, by the name in the record above, in the shape of npcUpdates, with \`toward\` in place of relationshipDelta and note: they may warm to one of the party and cool to another.
 - \`facts\`: in the shape of factUpdates, with \`knownTo\`: who heard or saw it. Leave knownTo out when all of them did.
 
 ## ⛔ YOUR REPLY: THIS REPLACES THE REPLY FORMAT ABOVE. One JSON object and nothing else:
 {"shared": "…", "summary": "one line for all of their chronicles, by name", "private": ${each('"…"')}, "choices": ${each("[…]")}, "ops": ${each("{}")},
- "world": {"scene": {…}, "timeOps": {…}}, "people": [{"op": "meet|update", "name": "…", "title": "…", "role": "…", "here": true, "state": "what they are doing now", "toward": ${each('{"delta": 0, "note": "what passed between them"}')}}], "facts": [{"op": "add", "text": "…"}]}`;
+ "world": {"scene": {…}, "timeOps": {…}}, "apart": {}, "people": [{"op": "meet|update", "name": "…", "title": "…", "role": "…", "here": true, "state": "what they are doing now", "toward": ${each('{"delta": 0, "note": "what passed between them"}')}}], "facts": [{"op": "add", "text": "…"}]}`;
 }
 
 // ═══ READING IT ═══
@@ -130,7 +131,9 @@ export function readRound(raw, scene) {
   for (const k of WORLD) if (r.world?.[k] !== undefined && r.world[k] !== null) world[k] = r.world[k];
   const choices = map(r.choices, v => arr(v).filter(c => c && String(c.label || "").trim()).slice(0, 6));
   if (!Object.values(choices).some(c => c.length)) throw new Error("BAD_SHAPE");
-  return { shared, summary: text(r.summary) || smartClamp(shared, 160), private: map(r.private, text), choices, world, people: arr(r.people).filter(p => String(p?.name || "").trim()).slice(0, 10), facts: arr(r.facts).filter(f => f && typeof f === "object").slice(0, 8),
+  // CCODE-792: nobody is taken off by a telling: they chose it themselves, this round, and for themselves alone
+  const locks = tableOf(scene).locks, apart = Object.fromEntries(Object.entries(byMember(r.apart, scene)).map(([id, a]) => [id, { place: smartClamp(text(typeof a === "string" ? a : a?.place), 80), to: smartClamp(text(a?.to), 60) }]).filter(([id, a]) => (a.place || a.to) && locks[id] && !locks[id].called && !locks[id].how));
+  return { shared, summary: text(r.summary) || smartClamp(shared, 160), private: map(r.private, text), choices, world, ...(Object.keys(apart).length ? { apart } : {}), people: arr(r.people).filter(p => String(p?.name || "").trim()).slice(0, 10), facts: arr(r.facts).filter(f => f && typeof f === "object").slice(0, 8),
     ...settleOps(scene, map(r.ops, v => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => !NOT_THEIRS.includes(k) && x !== null)))) };
 }
 /** ⛔ TWO THINGS ABOUT OPS ARE NOT LEFT TO THE TELLING. Somebody whose player is away keeps what they own and what they are: only their body and what they came to know
@@ -166,7 +169,9 @@ export function leadLine(row, nameOf = (id) => id) {
 /** ⛔ ONE ROUND AS ONE PLAYER'S TURN, for the same door a turn of their own goes through. The hour, the road and a new fight are the leader's to carry, once: the
  *  others are brought along by `partytime.js`. `known(name)` is who somebody is in this player's own story: `{ id, name }`, or null. Pure. */
 export function turnOfRound(row, characterId, { leads = false, nameOfMe = "", known = () => null } = {}) {
-  const w = obj(row.world), mine = (map) => Object.entries(obj(map)).find(([k]) => k === characterId || (nameOfMe && namesMatch(nameOfMe, k)))?.[1];
+  const gone = !!row.apart?.[characterId], w = gone ? {} : obj(row.world);   // CCODE-792: the room, its people and its hours stay with the others (`landApart` has my share of the hours)
+  if (gone) leads = false;
+  const mine = (map) => Object.entries(obj(map)).find(([k]) => k === characterId || (nameOfMe && namesMatch(nameOfMe, k)))?.[1];
   const idOf = (n) => known(n)?.id || null;
   const people = arr(row.people).map(p => { const { toward, state, ...rest } = p, me = mine(toward), k = known(p.name), id = k?.id, n = me && typeof me === "object" ? me : { delta: me };
     return { ...rest, op: id ? "update" : "meet", ...(id ? { npcId: id } : {}), ...(id && fullerName(k, p.name) ? { revealName: p.name } : {}), ...(Number.isFinite(Number(n.delta)) && Number(n.delta) ? { relationshipDelta: Number(n.delta) } : {}), ...(n.note ? { note: String(n.note) } : {}) }; });

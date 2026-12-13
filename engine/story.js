@@ -62,11 +62,22 @@ export function firstLine(r, max = 180) {
 /** ⛔ ERIK, 2026-12-13: "The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy."
  *  The story as it stands under the game: newest first, the oldest last, a day at a time, and the older days of a long story folded to one line each (not what was told before a
  *  telling kept its day: nobody can say how old that is). What has lost its words comes last of all. `back: false` leaves only what has happened since the telling on the page. Pure. */
-export function storyColumn(args, { tidy = STORY.tidy, back = true } = {}) {
-  const { above, since } = storyRows(args), all = back ? [...above, ...since] : since, told = all.findIndex(wordsOf), from = told >= 0 ? told : all.length - since.length;
+export function storyColumn({ meanwhile = [], ...args }, { tidy = STORY.tidy, back = true } = {}) {
+  const { above, since } = storyRows(args), all = back ? [...above, ...since] : [...since];
+  // CCODE-792: what the rest of the party did while it was elsewhere stands where it happened in my own story, under the day my story had got to
+  for (const m of arr(meanwhile)) { const i = all.findIndex(r => r.at && String(r.at) > String(m.at)), to = i < 0 ? all.length : i; all.splice(to, 0, { ...m, day: all[to - 1]?.day ?? all[to]?.day ?? m.day }); }
+  const told = all.findIndex(wordsOf), from = told >= 0 ? told : all.length - since.length;
   const days = [], rows = all.slice(from).reverse();
   for (const r of rows) { const day = r.day ?? null, last = days[days.length - 1]; if (last?.day === day) last.rows.push(r); else days.push({ day, rows: [r] }); }
-  return { days: days.map((d, i) => ({ ...d, beats: d.rows.filter(r => !r.went).length, folded: i > 0 && !!d.day && rows.length > tidy })), older: all.slice(0, from).reverse(), count: all.length };
+  return { days: days.map((d, i) => ({ ...d, beats: d.rows.filter(r => !r.went && !r.meanwhile).length, folded: i > 0 && !!d.day && rows.length > tidy })), older: all.slice(0, from).reverse(), count: all.length };
+}
+/** ⛔ CCODE-792 — MEANWHILE (Aevi's addendum 7d): what the others did apart from me, kept beside my story and never in it. `sceneTurns` is the GM's memory of the scene, and a player
+ *  reading of a friend's adventure does not make their character know it. So these rows are a list of their own (`character.meanwhile`), no prompt reads it, and they point at
+ *  nothing: no banner, only a quiet mark until they have been on the screen. The oldest go with the story they stood in. Pure. */
+export function keepMeanwhile(had, fresh = [], { day = null, since = "", keep = 24, words = 6 } = {}) {
+  const key = (r) => `${r.by}|${r.at}`, seen = new Set(arr(had).map(key)), rows = [...arr(had), ...arr(fresh).filter(r => !seen.has(key(r))).map(r => ({ ...r, meanwhile: true, ...(day ? { day } : {}), new: true }))]
+    .filter(r => !since || String(r.at) >= String(since)).sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-keep);
+  return rows.map((r, i) => { if (!r.told || i >= rows.length - words) return r; const { told, ...rest } = r; return rest; });
 }
 /** CCODE-781 (Aevi's F131): the choices on the page were written before the others' last tellings, so they say so. Null when nothing has been told since. Pure. */
 export function offeredBefore(rows) {

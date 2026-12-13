@@ -88,10 +88,14 @@ export function meetingWords(plan, leader) {
 /** The mark a save keeps: what has passed for me in this scene, and how much of everyone else's I have already lived. */
 export function markPartyTime(character, scene) {
   const t = scene.time || {};
-  character.partyTime = { sceneId: scene.sceneId, own: clockHours(character.clock), spent: num(t.spent?.[character.id]), others: othersSpent(scene, character.id), rests: { ...(t.rests || {}) } };
+  character.partyTime = { sceneId: scene.sceneId, ...(t.id ? { clock: t.id } : {}), own: clockHours(character.clock), spent: num(t.spent?.[character.id]), others: othersSpent(scene, character.id), met: metSpent(scene), rests: { ...(t.rests || {}) } };
   return character.partyTime;
 }
-export const keepsPartyTime = (character, scene) => !!scene?.sceneId && character?.partyTime?.sceneId === scene.sceneId && partyHours(scene) != null;
+/** CCODE-792: a party that has split up keeps a clock for each group (`time.id`), and a mark against one says nothing of another. */
+export const sameClock = (character, scene) => (character?.partyTime?.clock || null) === (scene?.time?.id || null);
+export const keepsPartyTime = (character, scene) => !!scene?.sceneId && character?.partyTime?.sceneId === scene.sceneId && sameClock(character, scene) && partyHours(scene) != null;
+/** The hours that ran on for a group when later ones came to it (`strands.js`). */
+const metSpent = (scene) => r2(Object.entries(scene?.time?.spent || {}).reduce((a, [k, v]) => a + (k.startsWith("met:") ? Math.max(0, num(v)) : 0), 0));
 
 /** Join the party's hour: the clock moves by what `hoursToMeet` says, and the mark is set. Returns the hours. */
 export function meetPartyTime(character, scene) {
@@ -125,7 +129,7 @@ export function countRest(character, kind) { const m = character?.partyTime; if 
 
 const PLACE_FIELDS = ["id", "name", "regionId", "parentId", "descriptionSeed", "appearance", "tags", "connections", "dangerLevel", "worldPos", "waygate"];
 /** ⛑ A place this game made up is on one save only, so it travels with the scene: name, look and ground, and nothing of its history. */
-function cleanPlace(p) {
+export function cleanPlace(p) {
   const rec = p.record && typeof p.record === "object" ? Object.fromEntries(PLACE_FIELDS.filter(k => p.record[k] != null).map(k => [k,
     k === "descriptionSeed" || k === "appearance" ? smartClamp(String(p.record[k]), 600) : p.record[k]])) : null;
   return { locationId: String(p.locationId), name: String(p.name || "").slice(0, 80), room: p.room ? String(p.room).slice(0, 80) : null,
@@ -135,13 +139,13 @@ function cleanPlace(p) {
 /** What I have to tell the scene, as it stands now: a copy, so a write that lands later says what was true when it was sent. */
 export function partyReport(character, place) {
   const m = character?.partyTime;
-  return m ? { id: character.id, sceneId: m.sceneId, spent: m.spent, rests: { ...m.rests }, place: place ? cleanPlace(place) : null } : null;
+  return m ? { id: character.id, sceneId: m.sceneId, ...(m.clock ? { clock: m.clock } : {}), spent: m.spent, rests: { ...m.rests }, place: place ? cleanPlace(place) : null } : null;
 }
 
 /** PURE and idempotent. A total only ever grows. ⛔ The place and the rests are the leader's, and who leads is read from the scene being
  *  written, not from the one this client last saw. */
 export function applyPartyReport(scene, report) {
-  if (!report || scene?.sceneId !== report.sceneId || partyHours(scene) == null) return scene;
+  if (!report || scene?.sceneId !== report.sceneId || (report.clock || null) !== (scene.time?.id || null) || partyHours(scene) == null) return scene;
   const t = scene.time, leads = leaderOf(scene) === report.id;
   const time = { ...t, spent: { ...t.spent, [report.id]: Math.max(num(t.spent?.[report.id]), report.spent) }, rests: { ...t.rests } };
   if (leads) for (const [k, n] of Object.entries(report.rests)) time.rests[k] = Math.max(num(time.rests[k]), num(n));
@@ -158,7 +162,7 @@ export function reportIsNews(scene, report) {
 export function partyAhead(character, scene) {
   if (!keepsPartyTime(character, scene)) return null;
   const m = character.partyTime, leads = leaderOf(scene) === character.id, n = (k) => (leads ? 0 : Math.max(0, num(scene.time.rests?.[k]) - num(m.rests?.[k])));
-  return { hours: Math.max(0, r2(othersSpent(scene, character.id) - m.others)), slept: n("sleep"), breathers: n("breather"), place: !leads && scene.place?.locationId ? scene.place : null };
+  return { hours: Math.max(0, r2(othersSpent(scene, character.id) - m.others)), met: Math.max(0, r2(metSpent(scene) - num(m.met))), slept: n("sleep"), breathers: n("breather"), place: !leads && scene.place?.locationId ? scene.place : null };
 }
 /** Live the hours the others' turns passed. My own since the last look are counted first, so they stay mine. */
 export function followHours(character, scene) {
@@ -167,7 +171,7 @@ export function followHours(character, scene) {
   countHours(character);
   if (ahead.hours) setClock(character.clock, clockHours(character.clock) + ahead.hours);
   const m = character.partyTime;
-  m.own = clockHours(character.clock); m.others = othersSpent(scene, character.id);
+  m.own = clockHours(character.clock); m.others = othersSpent(scene, character.id); m.met = metSpent(scene);
   if (leaderOf(scene) !== character.id) m.rests = { ...(scene.time.rests || {}) };
   return ahead.hours;
 }
@@ -183,7 +187,7 @@ export function partyTimeForGM(scene, myCharacterId) {
   if (!phase || (scene.party || []).length < 2) return null;
   const name = (id) => scene.party.find(m => m.characterId === id)?.name || "the leader", leader = name(lead), me = name(myCharacterId);
   const where = placeWords(scene.place);
-  return `⛔ ONE TIME AND ONE PLACE. ${leader} leads, and the party's hour and place are ${leader}'s: ${phase}${where ? `, at ${where}` : ""}. Everyone in the party is there, at that hour. A day number is one person's own count of their days on the road: never compare two of them, and never call one wrong.\n`
+  return `⛔ ONE TIME AND ONE PLACE. ${leader} leads, and the party's hour and place are ${leader}'s: ${phase}${where ? `, at ${where}` : ""}. ${scene.strand ? "Everyone who is with them is there" : "Everyone in the party is there"}, at that hour. A day number is one person's own count of their days on the road: never compare two of them, and never call one wrong.\n`
     + (lead === myCharacterId
       ? `Where ${me} goes, the party goes, and the hours you pass in "timeOps" pass for all of them.`
       : `${me} does not lead. Do not move ${me} to another place ("moveTo"), and do not pass a night or a long wait: if ${me} wants either, let them say so, and leave it to ${leader}. The short time this beat takes passes for everyone.`);

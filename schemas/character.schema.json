@@ -17,9 +17,9 @@
     "tableLock": { "type": ["object", "null"], "description": "CCODE-776: my choice for the round the party is in, with what was rolled for it, until that round is told. It is here before it is in the scene, so a reload or a dead line loses neither.", "properties": { "sceneId": { "type": "string" }, "round": { "type": "integer" }, "at": { "type": "string" }, "lock": { "type": "object" }, "resolution": { "type": ["object", "null"] }, "words": { "type": ["string", "null"] }, "claimReading": { "type": ["object", "null"] }, "lieMaking": { "type": ["object", "null"] }, "jobs": { "type": "array" }, "invitation": { "type": ["string", "null"] }, "in": { "type": "boolean" }, "why": { "type": "string" } } },
     "tableSay": { "type": ["object", "null"], "description": "CCODE-776: what has happened to me that the party's next telling has to know, until the scene has it: { sceneId, list: [{ text, at, now }], why }." },
     "tableSeat": { "type": ["object", "null"], "description": "CCODE-776: the last round of this scene I have lived (`took`), and a line for each I was there for, which go into the chronicle when I leave.", "properties": { "sceneId": { "type": "string" }, "took": { "type": "integer" }, "said": { "type": "array", "maxItems": 40 } } },
-    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what had not reached their story yet instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" }, "chat": { "type": "string", "description": "CCODE-774: the newest line of the table chat this player has read." } } },
+    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what had not reached their story yet instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" }, "chat": { "type": "string", "description": "CCODE-774: the newest line of the table chat this player has read." }, "away": { "type": "string", "description": "CCODE-792: the newest thing the rest of the party did elsewhere that is in `meanwhile`." } } },
     "passage": { "type": ["object", "null"], "description": "CCODE-772: who agreed to carry this character on their next journey from a place, and how: { by, placeId, day, carrier: { how: ride|machine|fly|craft, way: road|air|open, speed, name, by, craftId, toll, tell } }. Gone when the journey ends." },
-    "partyTime": { "type": "object", "description": "CCODE-771: in a shared scene, what has passed for this character since they joined and how much of the others' time they have already lived, so an hour passes once for everyone whoever's turn took it. `own` is their clock at the last look, in hours.", "properties": { "sceneId": { "type": "string" }, "own": { "type": "number" }, "spent": { "type": "number" }, "others": { "type": "number" }, "rests": { "type": "object" }, "room": { "type": ["string", "null"] }, "roomAs": { "type": ["string", "null"] } } },
+    "partyTime": { "type": "object", "description": "CCODE-771: in a shared scene, what has passed for this character since they joined and how much of the others' time they have already lived, so an hour passes once for everyone whoever's turn took it. `own` is their clock at the last look, in hours.", "properties": { "sceneId": { "type": "string" }, "own": { "type": "number" }, "spent": { "type": "number" }, "others": { "type": "number" }, "rests": { "type": "object" }, "room": { "type": ["string", "null"] }, "roomAs": { "type": ["string", "null"] }, "clock": { "type": "string", "description": "CCODE-792: which group's clock this is a mark against, while the party is spread out." }, "met": { "type": "number", "description": "CCODE-792: the hours of it that came with somebody who joined." }, "waited": { "type": "number", "description": "CCODE-792: the hour at which I last rested while the others caught up." } } },
     "worldRevision": {
       "type": "integer",
       "minimum": 0,
@@ -413,6 +413,12 @@
     "storyBefore": {
       "type": "array",
       "description": "CCODE-778: the tellings of the scenes before this one that the page still shows, as in `activeScene.turns`; `over` on the last of a scene is where it ended. Twelve tellings in all, with this scene's. The GM never reads it.",
+      "items": { "type": "object" }
+    },
+    "meanwhile": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "CCODE-792: what the rest of the party did while it was elsewhere, shown in the story where it happened: { at, by, who, names, where, line, told?, you?, day, meanwhile: true, new? }. For the player. The GM never reads it, and the character does not know it.",
       "items": { "type": "object" }
     },
     "partyBonds": {

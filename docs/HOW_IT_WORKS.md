@@ -613,8 +613,9 @@ working papers; **this is the answer.**
 | 12-13 | ✅ **A JOURNEY NOBODY ASKED FOR, AND A QUESTION NOBODY COULD SEE (CCODE-789, Aevi's F160)** | Vell's choice was to ask Hessa "what she saw go into the hall". That was read as Vell going to a hall, and "the hall" as part of The Hall of Mirrors: 607 days away, and never heard of. The question it raised stood above the place header, off the screen from the choices it held, so every choice looked dead | What follows an asking, a telling or a watching is not the player's own move (`ownMoves`). A guess has to name the place: its whole name, or part of it for a place they know (`guessHolds`, `engine/intent.js`). Over 296 acts in the saves only that one reads differently. The question stands directly above the choices, which are greyed while it does, says what was chosen, and comes into view whenever it holds something back (`showAsked`, `app.js`) | §473 |
 | 12-13 | ✅ **THE STORY IS UNDER THE GAME (CCODE-790, addendum 1 of `po/SPEC_aevi_story_scrollback.md`)** | Erik: *"The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy."* ⛔ Since CCODE-778 every telling stood above the one on the page, so opening one pushed the scene and its choices off the screen | One column: the scene, the telling and the choices at the top, and the story under them, newest first, each telling a line until it is opened, days as quiet dividers, older days folded. `engine/story.js` `storyColumn` says what stands where; §9e has the table | §474 |
 | 12-13 | ✅ **WHAT THE STORY PAYS REACHES THE PURSE; BACK BRINGS THE BEAT BACK; NO LEARN BUTTON REFUSES (CCODE-791; Aevi's F168, F169, F170)** | ⛔ `exchangeOps`, `strikeOps`, `bandOps`, `deathOps` and `projectOps` were applied only inside "a fight is on, and the turn sent fight ops", so in ordinary play all five were dropped without a word: three crystals counted into Vell's hand, and an empty purse. A spoken debt was never sent, because the GM's rule said "never in coin". The beat that ended a scene was kept nowhere, so ← Back drew an empty page. The level-up list asked one of the Learn gates and the button asked all of them | Every step of a turn stands by itself, and a purse that moves says so under the beat. A promise to pay is a debt, in the money of the place. `_lastPage` keeps the beat that ended the scene until the next one opens. `learnState` asks `canLearnAbility` | §475 |
+| 12-13 | ✅ **SPLIT UP, STAY A PARTY (CCODE-792; addendum 7 of Aevi's `po/SPEC_aevi_shared_table.md`)** | Erik: *"limited autonomy to explore and act in an area without waiting on anyone who isn't in the same exact area… They can even go help out if needed."* Until now a party was one place and one round: one of three who wanted to look in the mill loft held up the other two, or left the party | `engine/strands.js`: whoever stands in one place and room is a group with a table, a clock and a story of its own, and groups that meet are one again at the next round, at the later hour. What the others did is a *Meanwhile* in my story, read by no prompt. Six hours is as far as one group may run ahead, nobody leaves the area while the party is spread over it, and a friend who is losing, badly hurt or calling is said at the top of the screen. Tried live with three players and a stand-in GM | §476 |
 
-**Last verified: 2026-12-13 · v2.32.10 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.33.0 · 432 crafts.**
 
 ---
 
@@ -2363,6 +2364,22 @@ join, load or act, and people are matched by name the way the registry matches t
 account of them stands, the fuller name is used, and each player keeps their own standing with them. Who came with a player is marked as theirs and leaves with them.
 `scene.table.facts` is what the party's stories hold about these people, with who knows it; nothing a player is hiding and no GM-only truth is written there.
 
+⛔ **Split up, stay a party (Erik, 2026-12-13; CCODE-792, `engine/strands.js`).** *"Limited autonomy to explore and act in an area without waiting on anyone who isn't in the same exact area… while everyone gets to read
+about their friends' adventures. They can even go help out if needed."* The members standing in one **place and room** are a *strand*. Each strand has its own table, clock, beats and fight, and a round waits only on the people in it;
+somebody alone plays ordinary turns. The party keeps one roster, one leader and one table chat.
+
+- **How it stays simple.** The party's file holds every strand, and each game is given a *view* of it: its own strand, looking exactly like a party of that size (`viewOf`). Every write goes through one door (`pushScene`) and is folded
+  back (`inStrand`). A party that is together has no strands, and then nothing of this runs.
+- **Going off.** "Go off on your own" names a room or a place close by; or what you choose in a round takes you away and the GM says so (`apart`). You keep your own people and what only you know. Nobody goes in the middle of a round they have chosen in.
+- **Meeting.** Two strands in one place are one, at the **next round**: whoever walks in on a round that has begun waits for it ("Go in now" after three minutes), and the arrival is told to all of them. The **later** hour is everybody's, and the page says
+  so ("An hour passes for you"). Whoever was there first keeps their table. A round told as somebody arrives has its hours counted once (`hourOf`).
+- **The clock cap.** Six hours ahead of the slowest strand (`rules/party.json` `strandHours`), the next choice waits: rest while they catch up, or go to them.
+- **The area.** The same location, the same settlement, or half a day's walk (`STRANDS.walkDays`). ⚠️ Not `connections`: measured over the 183 placed locations, half of those are more than sixteen days apart. While the party is spread out, no road, ship or
+  job leaves the area, and the GM's `moveTo` out of it is refused, with the same words: gather them, or leave the party.
+- **Meanwhile.** What the other strands are told goes into my story where it happened, as a line with the whole telling to open (`character.meanwhile`, the newest 24, six of them whole). ⛔ It is for the player: no prompt reads it, and the character does not know it.
+- **Trouble.** Badly hurt (a quarter of their health), losing a fight (two fifths, in one), or **calling the others** (costs a turn, needs no craft) is said at the top of every other strand's screen, with a button to go there. Everything else waits in the story.
+- ⚠️ **Erik's to set:** how big the area is, the six hours, and whether a call should need a craft.
+
 ⛔ **The table chat is between the players.** Nothing that builds a prompt reads it. The newest sixty lines are kept.
 
 ⛔ **A telling goes by the strictest player's content ceiling** while a party is together. Each member's own game writes its own; one that has not said counts as PG-13.
@@ -2611,7 +2628,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 31,162 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 31,410 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

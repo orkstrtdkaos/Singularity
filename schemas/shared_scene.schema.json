@@ -88,6 +88,29 @@
               "type": "string"
             },
             "description": "CCODE-777: names a telling once gave this member before it knew who they were. A game that hears one knows whom it means."
+          },
+          "trouble": {
+            "type": "object",
+            "description": "CCODE-792: what this member's own game says of them that the others ought to hear of at once (a banner on their screens). A call stands until somebody comes or it is taken back.",
+            "required": [
+              "why",
+              "at"
+            ],
+            "properties": {
+              "why": {
+                "enum": [
+                  "hurt",
+                  "losing",
+                  "call"
+                ]
+              },
+              "at": {
+                "type": "string"
+              },
+              "words": {
+                "type": "string"
+              }
+            }
           }
         }
       }
@@ -105,7 +128,7 @@
     },
     "time": {
       "type": "object",
-      "description": "CCODE-771, partytime.js: the party's one clock. There is no second one in `table`."
+      "description": "CCODE-771, partytime.js: the party's one clock. There is no second one in `table`. CCODE-792: a group that went off has a clock of its own, known by `id`; hours that came with somebody who joined are in `spent` under `met:`, a walk under `walk:`, and a round that parted its leader from the rest under `round:`."
     },
     "place": {
       "type": [
@@ -308,7 +331,7 @@
         "rounds": {
           "type": "array",
           "maxItems": 32,
-          "description": "The last eight rounds told, whole; behind them, in a line each, the ones somebody who was away has still to live."
+          "description": "The last eight rounds told, whole; behind them, in a line each, the ones somebody who was away has still to live. CCODE-792: `apart` names whoever this round took off on their own, and where to."
         },
         "took": {
           "type": "object",
@@ -361,6 +384,159 @@
             "null"
           ],
           "description": "CCODE-786: the lead went from somebody away to somebody who was there. Said once under the next telling, and then it goes."
+        }
+      }
+    },
+    "strands": {
+      "type": "object",
+      "description": "CCODE-792, engine/strands.js: the groups of a party that has spread out, besides the one the file itself holds. Each has its own place, clock, table, beats and fight. A party that is together has none.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "ids",
+          "place",
+          "time",
+          "table",
+          "beats"
+        ],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 6,
+            "items": {
+              "type": "string"
+            }
+          },
+          "lead": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who makes the calls that are this group's own, when the party's leader is elsewhere."
+          },
+          "place": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "locationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "communityId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "settlementId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "time": {
+            "type": "object"
+          },
+          "table": {
+            "type": "object",
+            "description": "As `table`, without the talk between the players: that is the whole party's and stays there."
+          },
+          "beats": {
+            "type": "array",
+            "maxItems": 40
+          },
+          "turn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "encounter": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "encounters": {
+            "type": "object"
+          },
+          "placed": {
+            "type": "integer",
+            "description": "The count of `moves` when this group came to its place. Where two meet, the one that was there first keeps its table and its clock."
+          },
+          "from": {
+            "type": "string",
+            "description": "Where they came from, in words."
+          }
+        }
+      }
+    },
+    "strandLead": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "CCODE-792: as a strand's `lead`, for the group the file itself holds."
+    },
+    "moves": {
+      "type": "integer",
+      "description": "CCODE-792: how many times somebody of the party has gone off, walked or met while it was spread out."
+    },
+    "placed": {
+      "type": "integer",
+      "description": "CCODE-792: as a strand's `placed`, for the group the file itself holds."
+    },
+    "meanwhile": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "CCODE-792: what each group has been told while the party was spread out, for the players of the others to read. No prompt reads it: a friend's adventure read on the page is not something a character knows (§476). The newest six keep the whole telling.",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "by",
+          "who",
+          "names",
+          "line"
+        ],
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "who": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Who was there, and so has it as their own story."
+          },
+          "names": {
+            "type": "string"
+          },
+          "where": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "told": {
+            "type": "string"
+          },
+          "you": {
+            "type": "boolean",
+            "description": "It was told to one player as \"you\"."
+          },
+          "did": {
+            "type": "string"
+          }
         }
       }
     }

@@ -169,8 +169,9 @@ import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncoun
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { ownPart, sheetPart, turnOfRound, leadLine } from "./engine/round.js";   // CCODE-776
 import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
-import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
-import { STORY, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore } from "./engine/story.js";   // CCODE-778: the story scrolls back
+import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, sameClock, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
+import { STRANDS, isSplit, viewOf, inStrand, stepApart, walkTo, waitingToJoin, comeInNow, tellAndPart, hoursAhead, leavesTheOthers, nearBy, walkHours, meanwhileSince, setTrouble, elsewhere, strandsForGM } from "./engine/strands.js";   // CCODE-792: split up, stay a party
+import { STORY, keepMeanwhile, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore } from "./engine/story.js";   // CCODE-778: the story scrolls back
 import { noteHeard, unheardOf, unheardBeat, partyBondOf, playerCalled, foldPlayer, foldPlayers, withoutPlayers, seatKnownAs } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
@@ -220,7 +221,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.32.10";
+const APP_VERSION = "2.33.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -503,7 +504,7 @@ function showMergePicker(fromId) {
     .sort((a, b) => (!!b.why - !!a.why)
       || Math.abs(b.n.relationship || 0) - Math.abs(a.n.relationship || 0)
       || String(a.n.name || "").localeCompare(String(b.n.name || "")));
-  const players = (sharedScene?.party || []).filter(m => m.characterId !== character.id);   // CCODE-777: or somebody another player plays
+  const players = (wholeParty()?.party || []).filter(m => m.characterId !== character.id);   // CCODE-777: or somebody another player plays
   if (!others.length && !players.length) { alert("There's no one else you know to merge them with yet."); return; }
   const pop = document.createElement("div");
   pop.id = "help-pop"; pop.className = "help-overlay";
@@ -986,6 +987,15 @@ let gambitDraft = null;  // in-progress plan: {goal, steps: [{text, fallback}], 
 let pendingGambitProposal = null; // SNG-088B: a plan the GM sketched this turn, to open the builder pre-filled
 let lastPlayerText = ""; // last freeform/ask input — restored into the box if the GM errors
 let sharedScene = null;  // SNG-001: the shared scene object (party play), null when solo
+/* ⛔ CCODE-792 (Aevi's addendum 7, "split up, stay a party"): `sharedScene` IS MY GROUP OF THE PARTY, as a scene of its own: whoever stands where I stand, our hour, our table.
+ * `wholeParty()` is the file it was read from, for the few things that are about everybody: who is a player's character, how strong a telling may be, and where the others are.
+ * A party that is together is one group, and the two are the same object. */
+const _wholeOf = new WeakMap();
+const myStrand = (whole, who = character?.id) => { const v = whole ? viewOf(whole, who) : null; if (v) _wholeOf.set(v, whole); return v; };
+const wholeParty = () => (sharedScene ? _wholeOf.get(sharedScene) || sharedScene : null);
+const apartNow = () => !!(CONTENT?.rules?.party?.sharedTable && character?.sharedSceneId && sharedScene && isSplit(wholeParty()) && sharedScene.party.some(m => m.characterId === character.id));
+/** Every write of a shared scene. It is given my group, and lands in the party's file; `whole` is for what moves somebody from one group to another. */
+async function pushScene(id, write, seed = null, { whole = false, ...opts } = {}) { const me = character.id; return myStrand(await pushSceneWithMerge(id, whole ? write : inStrand(me, write), seed, opts), me); }
 let partyPoll = null;    // poll timer while a shared scene is active
 let seenBeats = 0;       // remote beats already rendered
 
@@ -3042,7 +3052,7 @@ function saveLegStatus(map) { try { localStorage.setItem("singularity.previewLeg
 // ⛑ 2026-12-12: `sceneSummary` is IN the reply format (gm.js, "one line for the chronicle") and was not in this set, so
 // every single turn logged "the GM emitted sceneSummary, which this engine has no op for — discarded" and counted it
 // in the dev report. It is read on every beat. The false alarm this comment warns about, by the other road.
-const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "gambitApt", "narration", "choices", "sceneSummary"]);
+const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "goesTo", "gambitApt", "narration", "choices", "sceneSummary"]);
 
 // ⛑ SNG-559 — THE OUTPUT GOES TO THE REPO, BECAUSE ERIK SHOULD NOT HAVE TO CARRY IT. His words: "I don't want to have
 // to copy and paste anything... so make it so the outputs go back to the repo for you to read as needed." So the loop is:
@@ -5584,7 +5594,7 @@ function senseTierFor() {
 /** The active player's content ceiling preset (feeds generation + the per-entity tag). */
 function ratingCeilingNow() { return ratingCeiling(profile); }
 /** CCODE-774: the ceiling of a TELLING. In a party somebody else reads it too, so it is the strictest player's. */
-function tellingCeiling() { return character?.sharedSceneId && sharedScene ? partyCeiling(sharedScene, character.id, ratingCeiling(profile)) : ratingCeiling(profile); }
+function tellingCeiling() { return character?.sharedSceneId && sharedScene ? partyCeiling(wholeParty(), character.id, ratingCeiling(profile)) : ratingCeiling(profile); }
 
 /** The CONTENT CEILING block fed to the GM (consumer a: narration tone). Names the ceiling
  *  + the two absolute floors. Cached in tier 1 (stable per session). */
@@ -6461,7 +6471,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo())), character.id, character.activeScene?.lastTurn?.narration));
+  const pushed = await pushScene(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe(), whatIDo())), character.id, character.activeScene?.lastTurn?.narration));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -6519,15 +6529,15 @@ async function lookForParty(none) {
   const here = partyPlaceNow();
   const scenes = await listScenesAt(character.currentLocationId, { communityId: here.communityId, settlementId: here.settlementId });   // CCODE-359
   const open = scenes.find(sc => !sc.party.some(m => m.characterId === character.id));
-  if (open) { const at = await askToMeet(open); if (at) await joinPartyScene(open.sceneId, at); else renderPlay(character.activeScene?.lastTurn || null, {}); return; }
+  if (open) { const at = await askToMeet(myStrand(open)); if (at) await joinPartyScene(open.sceneId, at); else renderPlay(character.activeScene?.lastTurn || null, {}); return; }
   if (await askYes(none)) await startPartyScene(); else renderPlay(character.activeScene?.lastTurn || null, {});
 }
 
 async function joinPartyScene(sceneId, at = {}) {
   const mine = walkingWithMe(), seat = seatMine();
-  const joined = await pushSceneWithMerge(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo())));
+  const joined = await pushScene(sceneId, s => seat(freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine, whatIDo())));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
-  if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }
+  if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }   // CCODE-792: and whoever joins a party that is spread out joins its leader
   await meetParty(joined);
 }
 
@@ -6587,6 +6597,7 @@ function keepUpWithParty() {
     const now = readClock(character.clock).phase;
     if (kind === "sleep") said.push(`The party has slept${got ? ` (${got})` : ""}. It is ${now}.`);
     else if (kind) said.push(`The party took an hour off its feet${got ? ` (${got})` : ""}.`);
+    else if (ahead.met >= 0.75) said.push(`${upFirst(hoursWords(ahead.met))} ${hoursWords(ahead.met) === "an hour" ? "passes" : "pass"} for you: whoever came to you had lived that much longer. It is ${now}.`);   // CCODE-792
     else if (ahead.hours >= 4) said.push(`${hoursWords(ahead.hours)} have passed. It is ${now}.`);
   }
   if (ahead.place && standWithLeader(ahead.place)) said.push(`You are with ${leader} at ${placeWords(ahead.place)}.`);
@@ -6597,9 +6608,10 @@ function keepUpWithParty() {
 
 /** A shared scene seen again, on load or on a look: keep up with it, or meet it if this save never did (a scene from before it kept time). */
 let _askedToMeet = null;
-async function settleIntoParty() {
+async function settleIntoParty(before = null) {
   if (!sharedScene || busy) return;
-  if (foldPlayers(character, sharedScene, { day: readClock(character.clock).day }).length) saveCharacter(character);   // CCODE-777: nobody at this table is a townsperson in my records
+  if (foldPlayers(character, wholeParty(), { day: readClock(character.clock).day }).length) saveCharacter(character);   // CCODE-777: nobody at this table is a townsperson in my records
+  if (character.partyTime?.sceneId === sharedScene.sceneId && partyHours(sharedScene) != null && !sameClock(character, sharedScene)) { if (!activeEnc()) changeStrands(before); return; }   // CCODE-792
   if (keepsPartyTime(character, sharedScene)) {
     const said = keepUpWithParty();
     if (said.length) freshStory();   // CCODE-778: in the story where it happened
@@ -6607,7 +6619,7 @@ async function settleIntoParty() {
   }
   if (leaderOf(sharedScene) === character.id) {   // the leader's hour is the party's: the scene starts keeping it, or is brought on to it
     const id = character.id, sceneId = sharedScene.sceneId, mine = clockHours(character.clock), here = partyPlaceNow();
-    const next = await pushSceneWithMerge(sceneId, sc => openPartyTime(sc, mine, here));
+    const next = await pushScene(sceneId, sc => openPartyTime(sc, mine, here));
     if (!next || character?.id !== id || character.sharedSceneId !== sceneId) return;
     sharedScene = next;
     if (partyHours(next) == null) return;
@@ -6641,18 +6653,226 @@ function keepPartyStep() {
 
 /** What only the leader can do, asked by someone who follows: they may say they want it, which the leader and the leader's GM hear.
  *  Returns true when the door is not theirs. */
-async function leaderDecides(rule, want) {
+async function leaderDecides(rule, want, to = null) {
+  if (to && outOfReach(to)) return true;   // CCODE-792
   if (!iFollow()) { const wait = tableHolds(); if (wait) redrawPlay(undefined, { aside: wait }); return !!wait; }   // CCODE-776: what I have chosen is told first
-  const lead = partyNameOf(leaderOf(sharedScene));
+  const lead = partyNameOf(leaderOf(sharedScene)), near = to && tableOn() && nearBy(partyPlaceNow(), spotAt(to), CONTENT.locations) ? spotAt(to) : null;
+  if (near) { if (await askYes(`${rule(lead)}\n\n${near.name} is close by. Go there on your own? You stay in the party, and have a scene of your own until you meet again.`, { yes: "Go on my own", no: "Stay with them" })) goOff(near); return true; }
   if (await askYes(`${rule(lead)}\n\nTell the party you want to ${want}?`, { yes: "Tell them", no: "Not now" })) partySceneOr(sc => stateIntent(sc, character.id, want));
   return true;
+}
+
+/* ═══ SPLIT UP, STAY A PARTY ═══ CCODE-792 (Aevi's addendum 7; Erik: "limited autonomy to explore and act in an area without waiting on anyone who isn't in the same exact
+ * area… while everyone gets to read about their friends' adventures. They can even go help out if needed."). `engine/strands.js` keeps the groups; this is where a player goes off,
+ * comes back, calls out, and sees where the others are. */
+const upFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1), reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const spreadWords = (around) => `Your party is spread around ${around}. Gather them first, or go on alone and leave the party.`;
+const walkWords = (h) => (h < 0.4 ? "a few minutes" : h < 0.8 ? "half an hour" : hoursWords(h));
+/** A spot as somebody in the same place says it: the room alone. */
+const spotWords = (p) => (p?.room && p.locationId === character.currentLocationId ? p.room : placeWords(p));
+const strandHours = () => Number(CONTENT.rules?.party?.strandHours) || STRANDS.hours;
+let _offOpen = false, _offDraft = "", _cameAt = 0, _nearMe = { at: null, list: [] };
+const _troubleSeen = new Set();
+/** A place by its id, as the party's file holds one. */
+function spotAt(id) {
+  const loc = CONTENT.locations?.[id] || null, made = character.generated?.location?.[id] || null;
+  return { locationId: id, name: loc?.name || made?.name || id, room: null, communityId: loc?.communityId || null, settlementId: whereOf({ currentLocationId: id }, CONTENT.locations || {})?.settlementId || null, record: made };
+}
+/** The places I know that are a short walk from here. */
+function placesNear() {
+  const here = character.currentLocationId;
+  if (_nearMe.at !== here) { const from = partyPlaceNow(); _nearMe = { at: here, list: Object.keys(CONTENT.locations || {}).filter(id => id !== here && isPlaceKnown(character, id, CONTENT.locations)).map(spotAt).filter(p => nearBy(from, p, CONTENT.locations)) }; }
+  return _nearMe.list;
+}
+const roomsHere = () => Object.values(character.placeMemory?.[character.currentLocationId]?.subPlaces || {}).map(r => r?.name).filter(Boolean);
+/** What somebody calls a spot: a place close by, or else a room of where they are. */
+function spotNamed(text, from = partyPlaceNow()) {
+  const name = smartClamp(String(text || "").replace(/\s+/g, " ").trim().replace(/^(?:to|into|up to|down to) /i, "").replace(new RegExp(`,? (?:at|in) ${reEsc(from.name || "\u0000")}$|, ${reEsc(from.name || "\u0000")}$`, "i"), ""), 60);
+  if (!name) return null;
+  return placesNear().find(p => normName(p.name) === normName(name)) || { ...from, room: roomsHere().find(r => normName(r) === normName(name)) || name };
+}
+/** Where a round took somebody who chose to go: to one of the party who is elsewhere, or to a spot close by. */
+function spotsApart(apart, scene) {
+  const from = scene.place || partyPlaceNow(), groups = elsewhere(wholeParty(), character.id), out = {};
+  for (const [id, a] of Object.entries(apart)) {
+    const g = a.to ? groups.find(s => s.names.some(n => namesMatch(n, a.to))) : null, place = g?.place || (a.place ? spotNamed(a.place, from) : null);
+    if (place) out[id] = { ...(g ? { to: g.ids[0] } : { place }), hours: walkHours(from, place, CONTENT.locations) };
+  }
+  return Object.keys(out).length < scene.party.length ? out : {};   // all of them together is the party going, and that is the leader's
+}
+/** True when a road leads out of the area my party is spread over, and I have been told so. */
+function outOfReach(id) {
+  const around = apartNow() && CONTENT.locations?.[id] ? leavesTheOthers(wholeParty(), character.id, spotAt(id), CONTENT.locations) : null;
+  if (around) redrawPlay(undefined, { aside: spreadWords(around) });
+  return !!around;
+}
+/** Why I can't choose just now, on account of the others being elsewhere: I have come in on the middle of something, or my day has run too far ahead of theirs. */
+function waitsApart() {
+  const whole = wholeParty(), w = waitingToJoin(whole, character.id), ahead = hoursAhead(whole, character.id);
+  if (w?.first) { _cameAt = _cameAt || Date.now(); return `You have come to where ${w.names} ${w.ids.length > 1 ? "are" : "is"}. They are in the middle of something, and you are in it with them from the next round.`; }
+  _cameAt = 0;
+  return ahead >= strandHours() ? `The others are still in the middle of things: your day is ${hoursWords(ahead)} ahead of theirs. Rest while they catch up, or go to them.` : null;
+}
+
+/** A change of who is with whom, written whole, with my hours and people up to date first. Returns what my group was, or null when nothing came of it. */
+async function moveMe(change) {
+  const me = character, was = sharedScene, mine = withMyHours(s => s);
+  busy = true;
+  let next = null;
+  try { next = await writeTable(w => change(inStrand(me.id, mine)(w)), { whole: true }); } finally { busy = false; }
+  if (character !== me) return null;
+  const moved = next && ((was.time?.id || null) !== (next.time?.id || null) || placeWords(was.place) !== placeWords(next.place));
+  if (!moved) { redrawPlay(undefined, { aside: next ? "Something has just begun where you are. Go when it is over." : syncErrorMessage("That didn't reach the party") }); return null; }
+  return was;
+}
+/** I am with other people than I was, or alone: their hour is mine, I stand where they stand, and the people I only met at the last table come with me. */
+function changeStrands(was = null, { quiet = false } = {}) {
+  const me = character, sc = sharedScene, from = me.currentLocationId, fresh = !sameClock(me, sc);
+  if (fresh && was?.party?.length > 1) takePeopleHome(was);
+  const hours = fresh ? meetPartyTime(me, sc) : followHours(me, sc);
+  if (hours > 0) settleJobsNow();
+  if (sc.place) standWithLeader(sc.place);
+  if (me.currentLocationId !== from) { sceneTurns = endOfScene(); me.activeScene = null; }
+  if (fresh) { seenBeats = sc.beats.length; markPartySeen(sc); }
+  if (!tableOn() && myLock() && !roundsToTake(sc, me.id, tookSoFar()).length) roundMissed();
+  _nearMe.at = null;
+  const others = sc.party.filter(m => m.characterId !== me.id).map(m => m.name).join(" and "), long = hours >= 0.75 ? `${upFirst(hoursWords(hours))} ${hoursWords(hours) === "an hour" ? "passes" : "pass"} for you. ` : "";
+  const said = others ? `${long}You are with ${others}${sc.place ? ` at ${placeWords(sc.place)}` : ""}.` : "";
+  if (said) sceneTurns.push(wentRow(said, new Date().toISOString(), { quiet: true, day: storyDay() }));
+  saveCharacter(me);
+  if (!quiet && onPlayScreen() && !busy) redrawPlay(undefined, said ? { aside: said } : {}); else renderPartyPanel();
+  if (tableOn()) tableTurn();
+}
+const notNow = () => (busy ? "One moment." : activeEnc() ? "Not while this is still happening. Finish it first." : tableOn() && (myLock() || hasLocked(sharedScene, character.id) || beingTold(sharedScene)) ? "You have chosen for this round. Go when it has been told." : null);
+/** ⛔ I GO MY OWN WAY, AND STAY IN THE PARTY: a scene of my own opens there, unless one of the party is there already. */
+async function goOff(where) {
+  const no = notNow(), to = typeof where === "string" ? spotNamed(where) : where; if (no || !to) { if (no) redrawPlay(undefined, { aside: no }); return; }
+  const me = character, hours = walkHours(partyPlaceNow(), to, CONTENT.locations), others = sharedScene.party.filter(m => m.characterId !== me.id).map(m => m.name).join(" and ");
+  if (!hours) { redrawPlay(undefined, { aside: `You are at ${placeWords(to)} already.` }); return; }
+  const was = await moveMe(w => stepApart(w, me.id, { place: to, hours })); if (!was) return;
+  _offDraft = ""; _offOpen = false;
+  changeStrands(was, { quiet: true });
+  if (tableOn() || waitsApart()) { redrawPlay(); return; }   // somebody of the party stands there, and the arrival is told to both
+  sceneState = null;
+  await startScene(`(${me.name} has gone off alone to ${placeWords(to)}, ${walkWords(hours)} away. ${others} stayed behind; they are still of one party, and other people play them. Open with ${me.name} getting there and what is there to find. It takes a few minutes, not an hour.)`);
+}
+/** To where one of the others is: on my own, or, when I lead the ones with me, all of us. The arrival is told at their table. */
+async function goTo(id, { together = false } = {}) {
+  const me = character, to = elsewhere(wholeParty(), me.id).find(s => s.ids.includes(id)), no = notNow(); if (no || !to?.place) { if (no) redrawPlay(undefined, { aside: no }); return; }
+  const hours = walkHours(partyPlaceNow(), to.place, CONTENT.locations), was = await moveMe(w => walkTo(w, me.id, id, { hours, together })); if (!was) return;
+  for (const t of to.trouble) _troubleSeen.add(`${t.id}|${t.why}|${t.at}`);
+  changeStrands(was);
+}
+/** Into the round as it stands, when the wait has been long. */
+async function goInNow() { const at = new Date().toISOString(), was = await moveMe(w => comeInNow(w, character.id, { at })); if (was) changeStrands(was); }
+/** A breather while the others' day catches up with mine. It costs no hours, because they are the hours being waited for; once for each wait. */
+function restForThem() {
+  const m = character.partyTime; if (!m || m.waited === partyHours(sharedScene)) return;
+  m.waited = partyHours(sharedScene);
+  const got = restBody("breather").gained; saveCharacter(character);
+  redrawPlay(undefined, { aside: `You rest while the others catch up${got ? ` (${got})` : ""}.` });
+}
+/** ⛔ "CALL THE OTHERS": the players elsewhere see it at the top of their screen, and it takes my turn. Whether anybody comes is theirs to say. */
+async function callOthers() {
+  const no = activeEnc() ? null : notNow() || tableHolds(); if (no) { redrawPlay(undefined, { aside: no }); return; }
+  const me = character, at = new Date().toISOString(), who = elsewhere(wholeParty(), me.id).flatMap(s => s.names).join(" and "); if (!who) return;
+  await writeTable(w => setTrouble(w, me.id, { why: "call", at }), { whole: true });
+  if (character !== me) return;
+  if (activeEnc()) renderPartyPanel(); else await onFreeform(`I call out to ${who} for help.`);
+}
+/** What of mine the others ought to hear of at once. The call stands until somebody comes, or I take it back. */
+function myTrouble() {
+  if (!apartNow()) return null;
+  const left = Number(character.health) / Math.max(1, Number(character.maxHealth) || 1), enc = activeEnc(), foe = enc?.def?.opponent?.name, had = wholeParty().party.find(m => m.characterId === character.id)?.trouble;
+  return enc && left <= 0.4 ? { why: "losing", words: foe ? `against ${foe}` : "" } : left <= 0.25 ? { why: "hurt" } : had?.why === "call" ? had : null;
+}
+async function tellOfTrouble() {
+  const me = character, had = wholeParty()?.party.find(m => m.characterId === me.id)?.trouble || null, now = myTrouble();
+  if (_fireTestDry || (had?.why || "") === (now?.why || "") && (had?.words || "") === (now?.words || "")) return;
+  await writeTable(w => setTrouble(w, me.id, now ? { ...now, at: now.at || new Date().toISOString() } : null), { whole: true });
+  if (character === me) renderPartyPanel();
+}
+/** A friend in real trouble is said at the top of my screen, whatever I am doing (7d). Everything else of theirs waits in the story. */
+function showTrouble() {
+  const key = (t) => `${t.id}|${t.why}|${t.at}`, rows = apartNow() ? elsewhere(wholeParty(), character.id).flatMap(s => s.trouble.map(t => ({ ...t, place: s.place }))).filter(t => !_troubleSeen.has(key(t))) : [];
+  let el = document.getElementById("party-trouble");
+  if (!rows.length) { el?.remove(); return; }
+  const now = rows.map(key).join(); if (el?.dataset.for === now) return;
+  if (!el) { el = document.createElement("div"); el.id = "party-trouble"; el.className = "party-trouble"; el.setAttribute("role", "alert"); document.body.appendChild(el); }
+  const WHY = { losing: t => `is losing a fight${t.words ? ` ${t.words}` : ""}`, hurt: () => "is badly hurt", call: () => "is calling for you" };
+  el.dataset.for = now;
+  el.innerHTML = rows.map((t, i) => `<div class="pt-row"><span><strong>${esc(t.name)}</strong> ${esc((WHY[t.why] || WHY.call)(t))}${t.place ? `, at ${esc(spotWords(t.place))}` : ""}.</span><button class="opt pp-mini" data-pt-go="${i}">Go to ${esc(shortName(t.name) || t.name)}</button><button class="pb-x" data-pt-x="${i}" aria-label="Dismiss">×</button></div>`).join("");
+  for (const b of el.querySelectorAll("[data-pt-go]")) b.onclick = () => goTo(rows[b.dataset.ptGo].id);
+  for (const b of el.querySelectorAll("[data-pt-x]")) b.onclick = () => { _troubleSeen.add(key(rows[b.dataset.ptX])); showTrouble(); };
+}
+/** What the others have been doing goes into my story as it is found: a mark there, and nothing that interrupts. */
+function takeMeanwhile() {
+  const whole = wholeParty(), me = character; if (!whole?.meanwhile?.length) return;
+  const last = whole.meanwhile.reduce((m, r) => (String(r.at) > m ? String(r.at) : m), ""), seen = (me.partySeen?.sceneId === whole.sceneId && me.partySeen.away) || whole.party.find(m => m.characterId === me.id)?.joinedAt || last;
+  if (me.partySeen?.away === last) return;
+  const from = new Date(Math.max(0, Date.parse(seen) - 900000)).toISOString();   // another player's clock may run a little behind mine, and a row is never taken twice
+  const rows = meanwhileSince(whole, me.id, from), was = (me.meanwhile || []).length, oldest = [...(me.storyBefore || []), ...sceneTurns].find(r => r.at)?.at || "";
+  me.meanwhile = keepMeanwhile(me.meanwhile, rows, { day: storyDay(), since: oldest, keep: STRANDS.meanwhile, words: STRANDS.words });
+  me.partySeen = { ...(me.partySeen?.sceneId === whole.sceneId ? me.partySeen : { sceneId: whole.sceneId, at: lastBeatAt(sharedScene) }), away: last };
+  saveCharacter(me);
+  if (me.meanwhile.length !== was || rows.length) freshStory();
+}
+/** My beat is in the party's file. It may have walked me in on somebody, or set out to. */
+function afterBeat(goes) {
+  const me = character; if (_fireTestDry || !sharedScene) return;
+  if (!sameClock(me, sharedScene)) { const look = () => (character !== me || !sharedScene ? null : busy ? setTimeout(look, 500) : settleIntoParty()); look(); return; }
+  const g = goes && apartNow() ? elsewhere(wholeParty(), me.id).find(s => s.names.some(n => namesMatch(n, String(goes)))) : null;
+  if (g) { const go = () => (character !== me || !apartNow() ? null : busy ? setTimeout(go, 500) : goTo(g.ids[0])); go(); }
+}
+
+/** Where the others are, and the way to them. */
+function othersHTML() {
+  const me = character.id, groups = elsewhere(wholeParty(), me); if (!groups.length) return "";
+  const mine = partyHours(sharedScene), here = partyPlaceNow(), can = !notNow() && !waitingToJoin(wholeParty(), me), lead = sharedScene.party.length > 1 && leaderOf(sharedScene) === me, fresh = (character.meanwhile || []).filter(r => r.new).length;
+  const WHY = { losing: "losing a fight", hurt: "badly hurt", call: "calling for you" };
+  return `<div class="ts-others"><div class="pp-head">Elsewhere${fresh ? ` <button class="link-btn" data-ap-read="1">${fresh} new in the story ↓</button>` : ""}</div><ul>${groups.map(s => {
+    const who = s.names.map(n => shortName(n) || n).join(" and "), off = Math.round((mine ?? 0) - (s.hours ?? mine ?? 0)), t = s.trouble[0], walk = s.place ? walkHours(here, s.place, CONTENT.locations) : 0;
+    return `<li class="ts-who"><span class="ts-name">${esc(s.names.join(" and "))}<span class="hint">${s.place ? ` · ${esc(spotWords(s.place))}` : ""}${Math.abs(off) >= 1 ? ` · ${esc(hoursWords(off))} ${off > 0 ? "behind you" : "ahead of you"}` : ""}</span></span>
+      ${t ? `<span class="pp-tag ts-bad">${WHY[t.why] || WHY.call}</span>` : s.fights.length ? `<span class="pp-tag pp-waiting">in a fight</span>` : ""}
+      ${can && walk ? `<button class="opt pp-mini" data-ap-go="${esc(s.ids[0])}" title="${esc(upFirst(walkWords(walk)))} on foot">Go to ${esc(who)}</button>${lead ? `<button class="opt pp-mini" data-ap-go="${esc(s.ids[0])}" data-ap-all="1">All of us go</button>` : ""}` : ""}</li>`; }).join("")}</ul></div>`;
+}
+/** The door out of a table, and back onto the same road later. */
+function offHTML({ free }) {
+  const others = othersHTML();
+  if (!free || (sharedScene.party.length < 2)) return others;
+  const ideas = [...new Set([...roomsHere().filter(r => normName(r) !== normName(sharedScene.place?.room || "")), ...placesNear().map(p => p.name)])].slice(0, 30);
+  return `${others}<details class="ts-more ts-off"${_offOpen ? " open" : ""}><summary>Go off on your own</summary>
+      <p class="hint">To a room here or a place close by. You stay in the party and play a scene of your own without waiting for anybody, and you read what the others do in the story. Meet them again whenever you like.</p>
+      <div class="pp-intent-row"><input id="ts-off-to" list="ts-off-list" aria-label="Where you go" placeholder="Where do you go?" value="${esc(_offDraft)}" maxlength="60" autocomplete="off"><datalist id="ts-off-list">${ideas.map(n => `<option value="${esc(n)}"></option>`).join("")}</datalist><button class="opt pp-mini" data-ap-off="1">Go</button></div>
+    </details>`;
+}
+/** The page's party part while I am on my own: where the others are, how to come to them, and why I wait if I do. */
+function apartStatusHTML() {
+  const me = character.id, whole = wholeParty(), wait = waitsApart(), came = waitingToJoin(whole, me)?.first, called = whole.party.find(m => m.characterId === me)?.trouble?.why === "call", rested = character.partyTime?.waited === partyHours(sharedScene);
+  return `<section class="table-status ts-apart" aria-label="The party">
+    <div class="ts-top"><strong>You are on your own for now</strong><span class="hint">${[partyPhase(sharedScene), placeWords(sharedScene.place)].filter(Boolean).map(x => ` · ${esc(x)}`).join("")}</span></div>
+    <div role="status">${wait ? `<p class="ts-mine">${esc(wait)}${came && Date.now() - _cameAt > 180000 ? ` <button class="opt pp-mini" data-ap-in="1">Go in now</button>` : ""}${!came && !rested ? ` <button class="opt pp-mini" data-ap-rest="1">Rest while they catch up</button>` : ""}</p>` : ""}${unsentHTML()}</div>
+    ${othersHTML()}
+    ${came ? "" : `<div class="ts-call">${called ? `<span class="hint">You have called for the others. They can see it.</span><button class="opt pp-mini" data-ap-hush="1">Never mind</button>` : wait ? "" : `<button class="opt pp-mini" data-ap-call="1" title="It takes your turn. They see it at the top of their screen.">Call the others</button>`}</div>`}
+  </section>`;
+}
+function wireApart(root) {
+  const on = (q, f) => { for (const b of root.querySelectorAll(q)) b.onclick = () => { b.disabled = true; f(b); }; };
+  on("[data-ap-go]", b => goTo(b.dataset.apGo, { together: !!b.dataset.apAll })); on("[data-ap-in]", () => goInNow()); on("[data-ap-rest]", () => restForThem()); on("[data-ap-call]", () => callOthers());
+  on("[data-ap-hush]", () => writeTable(w => setTrouble(w, character.id, null), { whole: true }).then(() => renderPartyPanel()));
+  const read = root.querySelector("[data-ap-read]"); if (read) read.onclick = () => pageTo(document.querySelector("#story-so-far .st-mw.st-new") || document.getElementById("story-so-far"));
+  const off = root.querySelector(".ts-off"); if (!off) return;
+  off.ontoggle = (e) => { _offOpen = e.target.open; };
+  const to = off.querySelector("#ts-off-to"), go = () => { if (_offDraft.trim()) goOff(_offDraft); };
+  to.oninput = () => { _offDraft = to.value; }; to.onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } };
+  off.querySelector("[data-ap-off]").onclick = go;
 }
 
 /** ⛔ AEVI 12-12: WHAT THIS PLAYER HAS ACTUALLY SEEN, kept on the save — the newest beat time they have caught up to. `seenBeats`
  *  lives only in the tab, and the load path set it to every beat in the scene, so a reload swallowed whatever was still waiting
  *  behind the Catch up banner (Halvard lost Vell's Verity turn that way). The tab may forget; the save remembers. */
 const lastBeatAt = (sc) => (sc?.beats || []).reduce((m, b) => (String(b?.at || "") > m ? String(b.at) : m), "");
-function markPartySeen(sc) { if (sc?.sceneId) character.partySeen = { sceneId: sc.sceneId, at: lastBeatAt(sc), ...(_chatSeen ? { chat: _chatSeen } : {}) }; }
+function markPartySeen(sc) { if (sc?.sceneId) { const away = character.partySeen?.sceneId === sc.sceneId ? character.partySeen.away : null; character.partySeen = { sceneId: sc.sceneId, at: lastBeatAt(sc), ...(_chatSeen ? { chat: _chatSeen } : {}), ...(away ? { away } : {}) }; } }
 /** CCODE-778: what the other players did goes into my own story, in its place, and is marked unread. ⛔ The page is not drawn again from a look: what is being typed stays. */
 function takeBeats(sc, beats) {
   for (const b of beats) sceneTurns.push(b.unheard ? { summary: b.summary, day: storyDay() } : partnerRow(b, { day: storyDay() }));
@@ -6671,7 +6891,7 @@ function enterPartyScene(scene) {
   character.tableSeat = { sceneId: scene.sceneId, took: tableOf(scene).round - 1, said: [] };   // CCODE-776: what was told before I came is not mine to live
   saveCharacter(character);
   watchParty();
-  renderPlay(character.activeScene?.lastTurn || null, { aside: `Shared scene: ${scene.party.map(m => m.name).join(", ")}. ${!CONTENT.rules?.party?.sharedTable ? "Turns rotate — act when it's yours." : scene.party.length > 1 ? "Everybody chooses, and the story is told to all of you at once." : "When somebody joins you, the story is told to both of you at once."}` });
+  renderPlay(character.activeScene?.lastTurn || null, { aside: `Shared scene: ${wholeParty().party.map(m => m.name).join(", ")}. ${!CONTENT.rules?.party?.sharedTable ? "Turns rotate — act when it's yours." : scene.party.length > 1 ? "Everybody chooses, and the story is told to all of you at once." : "When somebody joins you, the story is told to both of you at once."}` });
   renderPartyPanel();   // CCODE-771: the dock at once, not at the first look twenty seconds later
 }
 
@@ -6682,10 +6902,10 @@ async function leavePartyScene() {
   const id = character.sharedSceneId, missed = roundMissed(NEVER_TOLD);
   if (CONTENT.rules?.party?.sharedTable) takeTableHome();
   if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
-  hidePartyBanner();
+  hidePartyBanner(); document.getElementById("party-trouble")?.remove();
   sharedScene = null; character.sharedSceneId = null; delete character.partyTime; saveCharacter(character);
   renderPartyPanel();   // ⛔ AEVI 12-12: with no scene this removes the dock — it stayed up, live buttons and all, after Halvard left
-  if (id) { const me = character.id; pushSceneWithMerge(id, s => removeMember(unseat(s, me), me)); }
+  if (id) { const me = character.id; pushScene(id, s => removeMember(unseat(s, me), me)); }
   renderPlay(character.activeScene?.lastTurn || null, { aside: ["You part ways with the party — solo play resumes.", missed].filter(Boolean).join(" ") });
 }
 
@@ -6693,8 +6913,10 @@ async function pollPartyScene() {
   if (!character?.sharedSceneId || (busy && !_telling)) return;
   if (Date.now() - _lastLook < 19000 && !(tableOn() && (myLock() || mySays().length || needsTelling(sharedScene) || beingTold(sharedScene)))) return;
   _lastLook = Date.now();
-  const me = character, remote = await fetchScene(character.sharedSceneId);
+  const me = character, before = sharedScene, remote = myStrand(await fetchScene(character.sharedSceneId), me.id);
   if (!remote || character !== me || remote.sceneId !== me.sharedSceneId) return;
+  const others792 = !!before && (before.time?.id || null) !== (remote.time?.id || null);   // CCODE-792: I am with other people than I was, and what they did before I came is in Meanwhile
+  if (others792) seenBeats = remote.beats.length;
   const hadNew = remote.beats.length > seenBeats;
   const newBeats = remote.beats.slice(seenBeats).filter(b => b.by !== character.id), was = tableOn() ? sharedScene.party : null;
   sharedScene = remote;
@@ -6703,13 +6925,14 @@ async function pollPartyScene() {
     if (tableOn()) markPartySeen(remote);   // CCODE-776: what the others do is told in the round
     else takeBeats(remote, newBeats);
   }
-  if (!!was !== tableOn()) {   // CCODE-776: somebody came, or the last of them went, and the page is another page
-    const others = (was || remote.party).filter(m => m.characterId !== me.id).map(m => m.name).join(" and "), missed = was && roundMissed(NEVER_TOLD);
+  if (!!was !== tableOn() && !others792) {   // CCODE-776: somebody came, or the last of them went, and the page is another page
+    const them = (was || remote.party).filter(m => m.characterId !== me.id), others = them.map(m => m.name).join(" and "), still = them.every(m => wholeParty().party.some(x => x.characterId === m.characterId)), had = them.every(m => _wholeOf.get(before)?.party.some(x => x.characterId === m.characterId)), missed = was && !roundsToTake(remote, me.id, tookSoFar()).length && roundMissed(NEVER_TOLD);
     if (was) { delete me.tableSay; saveCharacter(me); }
-    if (onPlayScreen() && !busy && !activeEnc()) redrawPlay(undefined, { aside: was ? `${others} has left, and the story is yours alone again. ${missed || ""}`.trim() : `${others} has joined you. From here on everybody chooses, and the story is told to all of you at once.` });
+    if (onPlayScreen() && !busy && !activeEnc()) redrawPlay(undefined, { aside: was ? `${others} ${still ? `${them.length > 1 ? "have" : "has"} gone off elsewhere. You are still one party, and the scene here is yours.` : apartNow() ? "has left the party. The scene here is yours until you meet the others." : "has left, and the story is yours alone again."} ${missed || ""}`.trim() : `${others} ${had ? `${them.length > 1 ? "have" : "has"} come to where you are` : "has joined you"}. From here on everybody chooses, and the story is told to all of you at once.` });
   }
   if (character.partyUnsent) sendUnsent();   // CCODE-775
-  settleIntoParty();    // CCODE-771: the hours the others' turns took, and where the leader has gone
+  settleIntoParty(before);    // CCODE-771: the hours the others' turns took, and where the leader has gone
+  takeMeanwhile(); tellOfTrouble();   // CCODE-792
   renderPartyPanel();   // ⚑ the panel is its own node, so a poll may repaint it without touching the input or the beat
   if (sharedScene?.encounter && allLocked(sharedScene)) maybeAdvancePartyRound();   // the last lock may have been someone else's
   if (tableOn() && activeEnc() && !hasLocked(sharedScene, me.id) && !beingTold(sharedScene)) writeTable(withMyPart(s => s));   // nobody waits for somebody who is fighting
@@ -6724,10 +6947,10 @@ async function pollPartyScene() {
  * ⚠️ IT IS THE ONLY PARTY SURFACE. If a thing cannot be done here, it cannot be done. */
 function partySceneOr(fn) {   // every write goes through the merge, so two players acting at once cannot lose one
   if (!sharedScene || !character?.sharedSceneId) return Promise.resolve(null);
-  return pushSceneWithMerge(character.sharedSceneId, fn).then(next => { if (next) { sharedScene = next; renderPartyPanel(); } return next; });
+  return pushScene(character.sharedSceneId, fn).then(next => { if (next) { sharedScene = next; renderPartyPanel(); } return next; });
 }
 
-function partyNameOf(id) { return sharedScene?.party?.find(m => m.characterId === id)?.name || id; }
+function partyNameOf(id) { return wholeParty()?.party?.find(m => m.characterId === id)?.name || id; }
 
 /** ⚑ §4c IN THE PLAYER'S WORDS. The engine's RESOLVE_ORDER is the ruling; these are the same four in the language of
  *  the table, so the panel can say WHY waiting for everyone is worth it: your ward is known before their blow lands. */
@@ -6735,7 +6958,8 @@ const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", 
 
 /** ⛔ THE PANEL. Scene mode above the rule, battle mode below it; the seam is absolute (§2). */
 /** Who is here and whose turn it is, for the side panel. */
-const sidePartyHTML = () => tableOn() ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${hasLocked(sharedScene, m.characterId) || (m.characterId === character.id && myLock()) ? `<span class="rep-band trusted">has chosen</span>` : ""}</div>`).join("")}<div class="hint">${esc(tableHolds() || "Choose when you are ready.")}</div>` : `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
+const sidePartyHTML = () => (apartNow() ? `${tableOn() ? sideGroupHTML() : `<div class="known-npc"><span class="npc-name">${esc(character.name)} (you)</span> <span class="hint">on your own</span></div>${waitsApart() ? `<div class="hint">Waiting for the others.</div>` : ""}`}${elsewhere(wholeParty(), character.id).map(s => `<div class="known-npc"><span class="npc-name">${esc(s.names.join(", "))}</span> <span class="hint">${esc(s.place?.room || s.place?.name || "elsewhere")}</span></div>`).join("")}` : sideGroupHTML());
+const sideGroupHTML = () => tableOn() ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${hasLocked(sharedScene, m.characterId) || (m.characterId === character.id && myLock()) ? `<span class="rep-band trusted">has chosen</span>` : ""}</div>`).join("")}<div class="hint">${esc(tableHolds() || "Choose when you are ready.")}</div>` : `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
 /** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
 function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
 let _ppDraft = "";   // AEVI 12-12: what is typed in the party box and not yet said
@@ -6769,11 +6993,12 @@ async function sendChat() {
   const text = _chatDraft.trim(); if (!text || !sharedScene) return;
   const line = { by: character.id, name: character.name, text, at: new Date().toISOString() }, id = character.sharedSceneId;
   _chatDraft = ""; _chatNote = "";
-  sharedScene = postChat(sharedScene, line); renderPartyPanel();   // theirs at once; the write follows
-  const next = await pushSceneWithMerge(id, sc => postChat(sc, line), null, { index: false });
+  const whole = wholeParty(), shown = (v) => { if (whole !== sharedScene) _wholeOf.set(v, whole); return v; };
+  sharedScene = shown(postChat(sharedScene, line)); renderPartyPanel();   // theirs at once; the write follows
+  const next = await pushScene(id, sc => postChat(sc, line), null, { index: false });
   if (character?.sharedSceneId !== id) return;
   if (next) sharedScene = next;
-  else { _chatNote = "That didn't go through. It's back in the box to send again."; _chatDraft = _chatDraft || text; const t = tableOf(sharedScene); sharedScene = { ...sharedScene, table: { ...t, chat: t.chat.filter(c => !(c.by === line.by && c.at === line.at)) } }; }
+  else { _chatNote = "That didn't go through. It's back in the box to send again."; _chatDraft = _chatDraft || text; const t = tableOf(sharedScene); sharedScene = shown({ ...sharedScene, table: { ...t, chat: t.chat.filter(c => !(c.by === line.by && c.at === line.at)) } }); }
   renderPartyPanel();
 }
 /** The party's buttons, wherever they are drawn. */
@@ -6785,7 +7010,7 @@ function wirePartyButtons(el) {
   // ⛔ AEVI 12-12 (Erik: "the party wants stays in the text entry after you say it") — once said, the want lives in the roster
   // line above, so the box empties; a half-typed one survives the poll's redraw instead of being reset to the saved want.
   const ppIn = document.getElementById("pp-intent"); if (ppIn) ppIn.oninput = () => { _ppDraft = ppIn.value; };
-  el.querySelector("[data-pp-intent]").onclick = () => {
+  const sayIt = el.querySelector("[data-pp-intent]"); if (sayIt) sayIt.onclick = () => {
     const text = (document.getElementById("pp-intent")?.value || "").trim();
     if (text) { _ppDraft = ""; const i = document.getElementById("pp-intent"); if (i) i.value = ""; partySceneOr(sc => stateIntent(sc, me, text)); }
   };
@@ -6794,6 +7019,7 @@ function wirePartyButtons(el) {
   const closeBtn = el.querySelector("[data-pp-close]"); if (closeBtn) closeBtn.onclick = () => partySceneOr(sc => closeSharedEncounter(sc));
   const openBtn = el.querySelector("[data-pp-open]"); if (openBtn) openBtn.onclick = () => openSharedFight();
   for (const b of el.querySelectorAll("[data-pp-call]")) b.onclick = () => callStragglers(b.dataset.ppCall);
+  if (el.id === "party-panel") wireApart(el);
 }
 /** The fight the party shares, or the offer to share mine. */
 function partyFightHTML() {
@@ -6830,12 +7056,14 @@ function partyFightHTML() {
     </div>` : (enc ? `
     <div class="pp-fight">
       <div class="hint">You are in a fight of your own.</div>
-      <button class="opt pp-mini" data-pp-open="1" title="Open it to the party \u2014 one opponent, one pool, everyone declaring at once">Fight this together</button>
+      ${apartNow() && sharedScene.party.length < 2 ? "" : `<button class="opt pp-mini" data-pp-open="1" title="Open it to the party \u2014 one opponent, one pool, everyone declaring at once">Fight this together</button>`}
+      ${apartNow() ? (wholeParty().party.find(m => m.characterId === me)?.trouble ? `<span class="hint">The others can see that you need them.</span>` : `<button class="opt pp-mini" data-ap-call="1">Call the others</button>`) : ""}
     </div>` : "");
 }
 function renderPartyPanel() {
   paintSideParty();
-  if (tableOn() && !activeEnc() && paintTable()) { document.getElementById("party-panel")?.remove(); document.body.style.paddingBottom = ""; return; }   // CCODE-776: at the table the page is the party's
+  showTrouble();
+  if ((tableOn() || apartNow()) && !activeEnc() && paintTable()) { document.getElementById("party-panel")?.remove(); document.body.style.paddingBottom = ""; return; }   // CCODE-776: at the table the page is the party's
   let el = document.getElementById("party-panel");
   if (!sharedScene || !character?.sharedSceneId) { if (el) { el.remove(); document.body.style.paddingBottom = ""; } return; }
   if (!el) {
@@ -6876,14 +7104,15 @@ function renderPartyPanel() {
   el.innerHTML = `
     <div class="pp-top">
       <strong>The party</strong>
-      <span class="hint">${esc(partyNameOf(lead))} leads${partyPhase(sharedScene) ? ` \u00b7 ${esc(partyPhase(sharedScene))}` : ""}</span>
+      <span class="hint">${apartNow() && !others.length ? "You are on your own for now" : `${esc(partyNameOf(lead))} leads`}${partyPhase(sharedScene) ? ` \u00b7 ${esc(partyPhase(sharedScene))}` : ""}</span>
       ${unread ? `<span class="pp-tag pp-waiting">${unread} new</span>` : ""}
       <button class="pp-fold" data-pp-fold="1" title="${collapsed ? "Open" : "Fold"} the party panel">${collapsed ? "\u25b2" : "\u25bc"}</button>
     </div>
     ${unsentHTML()}
     <div class="pp-body" ${collapsed ? "hidden" : ""}>
-      ${sharedScene.place ? `<div class="hint pp-where">All of you are at ${esc(placeWords(sharedScene.place))}.</div>` : ""}
+      ${sharedScene.place ? `<div class="hint pp-where">${apartNow() ? (others.length ? "You are together" : "You are") : "All of you are"} at ${esc(placeWords(sharedScene.place))}.</div>` : ""}
       ${roster}
+      ${elsewhere(wholeParty(), me).map(s => `<div class="pp-member"><span class="pp-name">${esc(s.names.join(" and "))}</span> <span class="hint">${esc(s.place ? `at ${spotWords(s.place)}` : "elsewhere")}</span></div>`).join("")}
       ${!iLead && others.length ? `<button class="opt pp-mini" data-pp-take="1" title="Take the lead \u2014 a leader is never assigned by the engine">Take the lead</button>` : ""}
       <div class="pp-intent-row">
         <input id="pp-intent" aria-label="What you are reaching for" placeholder="${mine ? "Reaching for something else?" : "What are you reaching for?"}" value="${esc(_ppDraft)}" maxlength="120">
@@ -6987,9 +7216,14 @@ const myStory = (now) => storyRows({ before: character.storyBefore, turns: scene
 const storyDay = () => readClock(character.clock).day;
 let _storyTurn = null;                    // the telling on the page
 const _storyFolds = new Map();            // rows the reader opened or folded, so drawing the page again keeps them as they were
-const rowKey = (r) => `${r.at || ""}|${String(r.summary || "").slice(0, 60)}`;   // prose-cap-ok: a key
+const rowKey = (r) => `${r.at || ""}|${String(r.summary || r.line || "").slice(0, 60)}`;   // prose-cap-ok: a key
 /** One telling: a line while it is folded (what was done, and how the telling begins), and the whole of it when it is opened. */
 function storyRowHtml(r, open = false) {
+  if (r.meanwhile) {   // CCODE-792: a friend's adventure, elsewhere, as one line and the whole of it
+    const at = `<span class="st-act">Meanwhile${r.where ? `, at ${esc(r.where.replace(`, ${CONTENT.locations?.[character.currentLocationId]?.name}`, ""))}` : ""}</span> · <span class="st-first"><strong>${esc(r.names || "The others")}</strong>: ${esc(String(r.line || "").replace(new RegExp(`^${reEsc(String(r.names || ""))}: `), ""))}</span>`, mark = r.new ? `<span class="pp-tag pp-waiting">new</span> ` : "";
+    return r.told ? `<details class="st-row st-mw${r.new ? " st-new" : ""}" data-story-row="${esc(rowKey(r))}"${_storyFolds.get(rowKey(r)) ? " open" : ""}><summary>${mark}${at}</summary><div class="st-told"><div class="st-as">${r.you ? `As ${esc(r.names)}'s story told it. Your character doesn't know of it yet.` : "Your character doesn't know of it yet."}</div>${r.told.split(/\n\n+/).map(renderProseHtml).join("")}</div></details>`
+      : `<p class="st-went st-mw${r.new ? " st-new" : ""}" data-story-row="${esc(rowKey(r))}">${mark}${at}</p>`;
+  }
   const words = wordsOf(r), end = r.over ? `<div class="st-end">${r.over === true ? "The scene before this one" : `Before this, at ${esc(r.over)}`}</div>` : "";   // newest first, so a scene is named over the last of its tellings
   if (r.went || (!r.by && !r.player && !words)) return `${end}<p class="st-went${r.new ? " st-new" : ""}" data-story-row="${esc(rowKey(r))}">${esc(r.summary || "")}</p>`;
   const how = r.degree ? ` <span class="hint">(${esc(String(r.degree).replace("_", " "))})</span>` : "", was = _storyFolds.get(rowKey(r));
@@ -7001,7 +7235,7 @@ function storyRowHtml(r, open = false) {
 /** Everything told before the telling on the page, under the game: the newest first, a day at a time, and the ones whose words are no longer kept behind one line at the
  *  very end. While the next is being told, the one just read is open at the top of it. */
 function storyColumnHtml(now, { telling = false } = {}) {
-  const dials = storyDials(), col = storyColumn({ before: character.storyBefore, turns: sceneTurns, now }, dials), open = new Set(col.days.flatMap(d => d.rows).filter(r => wordsOf(r) && !r.by).slice(0, Math.max(dials.open, telling ? 1 : 0)));
+  const dials = storyDials(), col = storyColumn({ before: character.storyBefore, turns: sceneTurns, now, meanwhile: character.meanwhile }, dials), open = new Set(col.days.flatMap(d => d.rows).filter(r => wordsOf(r) && !r.by).slice(0, Math.max(dials.open, telling ? 1 : 0)));
   if (!col.count) return "";
   const many = col.days.length > 1, name = (d) => (d.day ? `Day ${d.day}` : "Earlier"), key = (d) => `day|${d.day}`;
   const days = col.days.map(d => {
@@ -7056,7 +7290,7 @@ function watchUnread() {
 }
 function storyRead() {
   _storyEye?.disconnect(); _storyEye = null; hidePartyBanner();
-  let n = 0; for (const r of [...sceneTurns, ...(character.storyBefore || [])]) if (r?.new) { delete r.new; n++; }
+  let n = 0; for (const r of [...sceneTurns, ...(character.storyBefore || []), ...(character.meanwhile || [])]) if (r?.new) { delete r.new; n++; }
   if (n) saveCharacter(character);
 }
 
@@ -7067,7 +7301,7 @@ function showPartyBanner(note = null) {
   let el = document.getElementById("party-banner");
   if (!el) { el = document.createElement("div"); el.id = "party-banner"; el.className = "party-banner"; document.body.appendChild(el); }
   const to = () => (note ? null : document.querySelector(".st-new")) || gameTop(), there = onPlayScreen() ? to() : null, up = there && there.getBoundingClientRect().top < 0;
-  const yourTurn = sharedScene && !tableOn() && isMyTurn(sharedScene, character.id);
+  const yourTurn = sharedScene && !tableOn() && !apartNow() && isMyTurn(sharedScene, character.id);
   el.innerHTML = `<span class="pb-dot"></span><span class="pb-text">${esc(line)}${yourTurn ? " · your turn" : ""}</span><button class="pb-btn" id="pb-read">Read it${there ? (up ? " ↑" : " ↓") : ""}</button><button class="pb-x" id="pb-dismiss" aria-label="Dismiss">×</button>`;
   el.style.display = "flex";
   document.getElementById("pb-read").onclick = () => { if (!onPlayScreen()) redrawPlay(); const at = to(); if (at?.matches("details.st-row")) at.open = true; pageTo(at); storyRead(); };
@@ -7104,7 +7338,7 @@ function settleIntents(turn) {
   if (nudges.length) { saveCharacter(character); }
   if (unheard.length) {
     // ⚑ ONE BEAT EACH, IN THE SHARED LOG — a thread the GM may pick up a scene later, not a debt anyone pays.
-    pushSceneWithMerge(character.sharedSceneId, sc => unheard.reduce((acc, i) => {
+    pushScene(character.sharedSceneId, sc => unheard.reduce((acc, i) => {
       const b = unheardBeat(i);
       return b ? mergeBeat(acc, b) : acc;
     }, sc)).then(next => { if (next) { sharedScene = next; renderPartyPanel(); } });   // ⛔ AEVI 12-12: `seenBeats` is the poll's to move (see publishPartyBeat)
@@ -7158,7 +7392,7 @@ function publishPartyBeat(label, degree, summary, told) {
   if (!sharedScene || !character.sharedSceneId) return;
   const beat = { by: character.id, name: character.name, label: arrivalOr(label), degree, summary, ...(told ? { told } : {}), at: new Date().toISOString() };
   const encReceipt = activeEnc() ? encounterReceiptForGM(activeEnc().state, activeEnc().def, null, null) : null;
-  pushSceneWithMerge(character.sharedSceneId, withMyHours(s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt)))
+  return pushScene(character.sharedSceneId, withMyHours(s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt)))
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
     // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
     // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
@@ -7177,7 +7411,7 @@ function keepUnsent(beat) {
 function sendUnsent() {
   const w = character?.partyUnsent; if (!w || !sharedScene || w.sceneId !== character.sharedSceneId) return Promise.resolve();
   const me = character;
-  return pushSceneWithMerge(w.sceneId, withMyHours(s => (s.party.some(m => m.characterId === me.id) ? w.beats.reduce((a, b) => mergeBeat(a, b), s) : s))).then(next => {
+  return pushScene(w.sceneId, withMyHours(s => (s.party.some(m => m.characterId === me.id) ? w.beats.reduce((a, b) => mergeBeat(a, b), s) : s))).then(next => {
     if (!next || character !== me) return;
     delete me.partyUnsent; saveCharacter(me); sharedScene = next; renderPartyPanel();
   });
@@ -7198,6 +7432,7 @@ const tookSoFar = () => Number(mineAt(character.tableSeat)?.took) || 0;
 const onPlayScreen = () => !!document.querySelector(".play .transcript");
 /** Why I can't choose just now, in words, or null. A fight of my own goes by its own rules. */
 function tableHolds() {
+  if (!activeEnc() && apartNow()) { const wait = waitsApart(); if (wait) return wait; }   // CCODE-792
   if (!tableOn() || activeEnc()) return null;
   if (_telling || beingTold(sharedScene)) return "The round is being told. It will be here in a moment.";
   if (myLock()) return "You have chosen. The round is told when everybody has.";
@@ -7215,9 +7450,9 @@ function redrawPlay(turn = character.activeScene?.lastTurn || null, opts = {}) {
   if (on && !now.disabled) { now.focus({ preventScroll: true }); now.setSelectionRange(at ?? text.length, at ?? text.length); }
 }
 /** A write of the scene for the table: kept out of the list of open scenes, and forgotten if I have left or changed character meanwhile. */
-async function writeTable(fn) {
+async function writeTable(fn, { whole = false } = {}) {
   const me = character, id = me?.sharedSceneId; if (!id) return null;
-  const next = await pushSceneWithMerge(id, fn, null, { index: false });
+  const next = await pushScene(id, fn, null, { index: false, whole });
   if (next && character === me && me.sharedSceneId === id) sharedScene = next;
   return next;
 }
@@ -7325,7 +7560,7 @@ function giveBack(n) { const back = Math.max(0, Math.min(Number(n) || 0, charact
  *  write and every look; the scene file decides who does it. */
 async function tableTurn() {
   if (busy || _telling || _landing || _reading || !character?.sharedSceneId || !sharedScene) return;
-  if (!tableOn() && (myLock() || mySays().length)) {   // the others left before it could be told
+  if (!tableOn() && (myLock() || mySays().length) && !roundsToTake(sharedScene, character.id, tookSoFar()).length) {   // the others left before it could be told
     const missed = roundMissed(NEVER_TOLD); delete character.tableSay; saveCharacter(character);
     if (missed && onPlayScreen() && !activeEnc()) redrawPlay(undefined, { aside: missed });
   }
@@ -7349,14 +7584,15 @@ async function tellTheRound() {
     let result = null, why = "", shown = "";
     try {
       const env = gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} });
-      ({ result, shown } = await gmRound({ ...assembleGMContext("turn", env), recentTurns: [] }, claimed, { teller: me.id, time: `it is ${partyPhase(claimed) || env.time.phase} at ${placeWords(claimed.place) || env.location?.name || "this place"}` }));
+      ({ result, shown } = await gmRound({ ...assembleGMContext("turn", env), recentTurns: [] }, claimed, { teller: me.id, time: `it is ${partyPhase(claimed) || env.time.phase} at ${placeWords(claimed.place) || env.location?.name || "this place"}`, spread: strandsForGM(wholeParty(), me.id) }));
     } catch (err) { why = err?.message || "no answer"; console.warn("[table] the round was not told:", why); }
     if (character !== me) return;
     if (result && shown) noteNamesTold([result.shared, ...Object.values(result.private || {})], shown, result);   // the teller's game reads it, once for the table
+    if (result?.apart) result.apart = spotsApart(result.apart, claimed);   // CCODE-792
     const done = new Date().toISOString();
     for (let i = 0; i < 3 && !next && character === me; i++) {   // a telling that has been paid for is worth three tries at putting it down
       if (i) await new Promise(r => setTimeout(r, 2500 * i));
-      next = await writeTable(sc => (result ? resolveRound(sc, { round, by: me.id, at: done, result, told }) : failRound(sc, { round, by: me.id, at, why })));
+      next = result ? await writeTable(tellAndPart(me.id, round, sc => resolveRound(sc, { round, by: me.id, at: done, result, told })), { whole: true }) : await writeTable(sc => failRound(sc, { round, by: me.id, at, why }));
     }
   } finally {
     _telling = false; busy = false;
@@ -7378,7 +7614,8 @@ async function landRounds() {
   if (_landing || _telling || _reading || busy || !character?.sharedSceneId || !sharedScene || activeEnc()) return false;
   const me = character, rows = roundsToTake(sharedScene, me.id, tookSoFar()), upTo = tableOf(sharedScene).round - 1;
   if (!rows.length) {
-    if (upTo > tookSoFar()) { me.tableSeat = { ...(mineAt(me.tableSeat) || { sceneId: me.sharedSceneId, said: [] }), took: upTo }; saveCharacter(me); }   // rounds from before I sat down, or gone from the file
+    if (upTo > tookSoFar()) { const w = myLock(); if (w && !w.in && w.round <= upTo) w.round = upTo + 1;   // CCODE-792: the count of a group I came to, or that came to me; what I have chosen is for the round that is open
+      me.tableSeat = { ...(mineAt(me.tableSeat) || { sceneId: me.sharedSceneId, said: [] }), took: upTo }; saveCharacter(me); }   // rounds from before I sat down, or gone from the file
     return false;
   }
   _landing = true; busy = true;
@@ -7460,15 +7697,19 @@ async function openAtTable(prompt, news, aside) {
 /** ⛔ S5 · WHAT GOES HOME when I leave. Each round has put its own changes in my save already; this is what no one round says: the people I only met at this table, the
  *  whole name of somebody I knew by half of one, what was shown or said there, and one line for the chronicle. It works from the save alone when the scene is gone. */
 function takeTableHome() {
-  const seat = mineAt(character.tableSeat), others = (sharedScene?.party || []).filter(m => m.characterId !== character.id).map(m => m.name);
-  if (sharedScene && seat) {
-    const reg = Object.values(character.npcRegistry || {}).filter(n => n?.name), d = digestTable(sharedScene, character.id, { people: reg.map(n => ({ id: n.id, name: n.name, title: n.title, aka: [...(n.aliases || []), n.trueName].filter(Boolean) })), facts: (character.establishedFacts || []).map(f => f?.text).filter(Boolean) });
+  const seat = mineAt(character.tableSeat), others = (wholeParty()?.party || []).filter(m => m.characterId !== character.id).map(m => m.name);
+  if (seat) takePeopleHome(sharedScene);
+  if (seat?.said?.length) (character.chronicle = character.chronicle || []).push(smartClamp(`${others.length ? `With ${others.join(" and ")}. ` : ""}${seat.said.join(" ")}`, 900));
+  delete character.tableSeat; delete character.tableSay;
+}
+/** …the people and the facts of one table: when I leave the party, and when I leave the others' table for one of my own (CCODE-792). */
+function takePeopleHome(scene) {
+  if (scene) {
+    const reg = Object.values(character.npcRegistry || {}).filter(n => n?.name), d = digestTable(scene, character.id, { people: reg.map(n => ({ id: n.id, name: n.name, title: n.title, aka: [...(n.aliases || []), n.trueName].filter(Boolean) })), facts: (character.establishedFacts || []).map(f => f?.text).filter(Boolean) });
     const day = readClock(character.clock).day, loc = CONTENT.locations?.[character.currentLocationId] || null;
     for (let i = 0; i < d.people.length; i += 5) applyNpcUpdates(character, d.people.slice(i, i + 5).map(p => ({ op: p.id ? "update" : "meet", npcId: p.id || p.name, name: p.name, ...(p.fuller ? { revealName: p.name } : {}), ...(p.title ? { title: p.title } : {}), ...(p.role && !p.id ? { role: p.role } : {}), ...(p.about && !p.id ? { description: p.about } : {}), ...(p.r ? { relationshipDelta: p.r } : {}), ...(p.seen && !p.id ? { note: p.seen } : {}) })), { day, npcs: CONTENT.npcs || {}, powers: CONTENT.powers || [] });
     if (d.facts.length) applyFactUpdates(character, d.facts.flatMap(f => (f.basis !== "said" ? [{ op: "add", text: f.text }] : [{ op: "claim", text: f.text, saidBy: (f.saidBy && whoInMyStory(f.saidBy)?.id) || f.saidBy || undefined, truth: "open" }, ...({ confirmed: [{ op: "confirm", text: f.text }], refuted: [{ op: "refute", text: f.text }], exposed: [{ op: "expose", text: f.text }] }[f.status] || [])])), { day, locationId: character.currentLocationId, regionId: loc?.regionId || null });
   }
-  if (seat?.said?.length) (character.chronicle = character.chronicle || []).push(smartClamp(`${others.length ? `With ${others.join(" and ")}. ` : ""}${seat.said.join(" ")}`, 900));
-  delete character.tableSeat; delete character.tableSay;
 }
 
 /** Who the party is waiting for, what I have chosen, and what the leader may do about it. The column IS the party here, so there is no dock. */
@@ -7513,7 +7754,7 @@ function tableStatusHTML() {
     <div class="ts-top"><strong>The party</strong><span class="hint">${[partyPhase(sharedScene), placeWords(sharedScene.place)].filter(Boolean).map(x => ` \u00b7 ${esc(x)}`).join("")}</span></div>
     <ul>${who}</ul>
     <div role="status">${line}${withMe ? `<p class="ts-mine">${withMe}</p>` : ""}${unsent ? `<div class="pp-unsent"><strong>That hasn't reached the party yet.</strong> ${unsent === "stale" ? `A new version of the game is out. Reload to send it. <button class="opt pp-mini" data-pp-reload="1">Reload now</button>` : "It will be sent again in a moment."}</div>` : unsentHTML()}</div>
-    ${calls}${goes}${partyFightHTML()}
+    ${calls}${goes}${offHTML({ free: !w && !there && !telling && !iAmAway })}${partyFightHTML()}
     <details class="ts-more ts-rest"${_tableMore ? " open" : ""}><summary>Wants, the lead, and stepping away</summary>
       <div class="pp-intent-row"><input id="pp-intent" aria-label="Tell the party what you want" placeholder="Tell the party what you want" value="${esc(_ppDraft)}" maxlength="120"><button class="opt pp-mini" data-pp-intent="1">Say it</button></div>
       <div class="opt-row">${iLead ? sharedScene.party.filter(m => m.characterId !== me && !away[m.characterId]).map(m => `<button class="opt pp-mini" data-pp-pass="${esc(m.characterId)}">Pass the lead to ${esc(shortName(m.name) || m.name)}</button>`).join("") : `<button class="opt pp-mini" data-pp-take="1">Take the lead</button>`}${away[me] ? "" : `<button class="opt pp-mini" data-tt-away="1" title="The GM plays you beside the party, as a companion would be, until you choose something again">Play me while I'm away</button>`}</div>
@@ -7525,8 +7766,8 @@ function paintTable() {
   const slot = document.getElementById("table-status"), chat = document.getElementById("table-chat-slot"); if (!slot || !chat) return false;
   if (_chatOpen === null) _chatOpen = window.innerWidth > 600;
   if (document.activeElement?.matches?.(".ts-join select")) return true;   // an open list is not drawn over
-  const focus = ["pp-intent", "tc-text"].includes(document.activeElement?.id) && document.activeElement, where = focus ? { id: focus.id, at: focus.selectionStart } : null, fresh = _chatOpen ? 0 : chatNew();
-  slot.innerHTML = tableStatusHTML();
+  const focus = ["pp-intent", "tc-text", "ts-off-to"].includes(document.activeElement?.id) && document.activeElement, where = focus ? { id: focus.id, at: focus.selectionStart } : null, fresh = _chatOpen ? 0 : chatNew();
+  slot.innerHTML = tableOn() ? tableStatusHTML() : apartStatusHTML();
   chat.innerHTML = `<details class="tc-fold"${_chatOpen ? " open" : ""}><summary>Table chat${fresh ? ` <span class="pp-tag pp-waiting">${fresh} new</span>` : ""}</summary>${chatHTML()}</details>`;
   wirePartyButtons(slot);
   for (const b of slot.querySelectorAll("[data-tt-call]")) b.onclick = () => callAtTable(b.dataset.ttWho, b.dataset.ttCall);
@@ -7535,7 +7776,8 @@ function paintTable() {
   const here = slot.querySelector("[data-tt-here]"); if (here) here.onclick = () => { here.disabled = true; sayStillHere(); };
   for (const b of slot.querySelectorAll("[data-tt-with]")) b.onclick = () => goWith(b.dataset.ttWith, b.dataset.ttWho || null, b.parentElement.querySelector("select")?.value || null);
   for (const s of slot.querySelectorAll(".ts-join select")) s.onchange = () => { _joinCraft = s.value; };
-  slot.querySelector(".ts-rest").ontoggle = (e) => { _tableMore = e.target.open; };
+  wireApart(slot);
+  const rest = slot.querySelector(".ts-rest"); if (rest) rest.ontoggle = (e) => { _tableMore = e.target.open; };
   const goes = slot.querySelector(".ts-with"); if (goes) goes.ontoggle = (e) => { _tableWith = e.target.open; };
   if (_joinDrawn !== joinKey()) { _joinDrawn = joinKey(); if (!busy && !activeEnc()) setTimeout(() => { if (onPlayScreen() && !busy && tableOn()) redrawPlay(undefined, _roundShown.n === character.activeScene?.lastTurn?._round ? _roundShown.shown : {}); }, 0); }   // the odds on the buttons count a craft somebody has put in
   chat.querySelector("details").ontoggle = (e) => { if (_chatOpen === e.target.open) return; _chatOpen = e.target.open; renderPartyPanel(); };
@@ -11654,7 +11896,7 @@ async function enterPlay() {
   ensureBondPortraits(character);    // SNG-136: retro backfill — an already-devoted bond (Pell) gets its portrait once
   let met776 = null;
   if (character.sharedSceneId && syncEnabled()) {
-    met776 = fetchScene(character.sharedSceneId).then(sc => {
+    met776 = fetchScene(character.sharedSceneId).then(all => { const sc = myStrand(all);   // CCODE-792
       if (sc && sc.party.some(m => m.characterId === character.id)) {
         sharedScene = sc;
         // ⛔ AEVI 12-12: beats the player never caught up on come back as the banner, not into the void. A save from before this
@@ -11664,6 +11906,7 @@ async function enterPlay() {
         if (seen === null) { markPartySeen(sc); saveCharacter(character); }   // a save from before the mark starts one here, so the NEXT reload keeps what it should
         seenBeats = sc.beats.length;
         settleIntoParty();                        // CCODE-771
+        takeMeanwhile();
         _chatSeen = String(character.partySeen?.chat || "");
         renderPartyPanel();                       // the panel now, not at the first poll twenty seconds later
         if (sc.party.find(m => m.characterId === character.id)?.rating !== ratingCeiling(profile) || !Object.values(tableOf(sc).cast).some(c => c.toward?.[character.id])) partySceneOr(seatMine());   // CCODE-774: a party that met before it had a table
@@ -11801,7 +12044,7 @@ function gmEnv(extra = {}) {
   // were being computed here and thrown away after one consumer took a slice of them.
   const arcFx = arcEffectsNow();
   return {
-    character, location: hereNow(), CONTENT, sceneTurns, sceneState, sceneSubPlace, sharedScene, profile, lastRoll: _lastRoll,
+    character, location: hereNow(), CONTENT, sceneTurns, sceneState, sceneSubPlace, sharedScene, partyWhole: wholeParty(), profile, lastRoll: _lastRoll,
     arcEffects: arcFx,                         // SNG-273/302: what a carried thing fetches HERE, with the arc in force
     arcMoods: npcMoodLines(arcFx),             // SNG-273: an advanced arc changes how people carry themselves
     sceneBeats, rules: CONTENT.rules,          // SNG-266/1d: the pacing directive reads both — a builder
@@ -12022,7 +12265,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
  *  are different findings. */
 function noteNamesTold(texts, shown, ops = {}) {
   try {
-    const reg = Object.values(character.npcRegistry || {}), table = sharedScene ? [...Object.values(tableOf(sharedScene).cast), ...(sharedScene.party || [])] : [], named = (o) => Object.values(o || {}).map(x => x?.name || x?.title).filter(Boolean);
+    const reg = Object.values(character.npcRegistry || {}), table = sharedScene ? [...Object.values(tableOf(sharedScene).cast), ...(wholeParty().party || [])] : [], named = (o) => Object.values(o || {}).map(x => x?.name || x?.title).filter(Boolean);
     const people = [character.name, ...[...reg, ...table, ...Object.values(CONTENT.npcs || {})].flatMap(p => [p?.name, p?.trueName, ...(p?.aliases || []), ...(p?.aka || [])])].filter(Boolean);
     const record = [...named(CONTENT.locations), ...named(CONTENT.regions), ...named(CONTENT.abilities), ...named(CONTENT.traditions), ...named(character.codex?.topics)];
     const { narration, onlyYou, choices, sceneSummary, shared, private: _private, summary, did, ...wrote } = ops, put = JSON.stringify(wrote);
@@ -12861,8 +13104,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   try { touchSession(character, { nowISO: new Date().toISOString(), worldDay: absoluteWorldDay() }); } catch { /* session marker is best-effort */ }
 
   if (sharedScene) {   // CCODE-777: another player's character is met as themself, and never written down as one of the townspeople
-    if (turn.npcUpdates) turn.npcUpdates = withoutPlayers(character, sharedScene, turn.npcUpdates);
-    if (Array.isArray(turn.scene?.npcsPresent)) turn.scene.npcsPresent = turn.scene.npcsPresent.filter(n => !playerCalled(character, sharedScene, typeof n === "string" ? n : n?.name));
+    if (turn.npcUpdates) turn.npcUpdates = withoutPlayers(character, wholeParty(), turn.npcUpdates);
+    if (Array.isArray(turn.scene?.npcsPresent)) turn.scene.npcsPresent = turn.scene.npcsPresent.filter(n => !playerCalled(character, wholeParty(), typeof n === "string" ? n : n?.name));
   }
   settlePairs(turn, character);   // CCODE-746: a two-craft choice stands only on a turn that was due one, and only with two crafts they hold
   // deltas from the GM (bounded trust: clamp everything)
@@ -14036,9 +14279,13 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   if (moveRef && iFollow()) {
     if (resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null }) !== character.currentLocationId) {
       logOpOutcome("moveTo", "refused-party");
-      character._correctionAside = [character._correctionAside, `You are still with ${partyNameOf(leaderOf(sharedScene))} at ${CONTENT.locations[character.currentLocationId]?.name || "the same place"}. The party goes where ${partyNameOf(leaderOf(sharedScene))} goes; to go your own way, leave the party.`].filter(Boolean).join(" ");
+      character._correctionAside = [character._correctionAside, `You are still with ${partyNameOf(leaderOf(sharedScene))} at ${CONTENT.locations[character.currentLocationId]?.name || "the same place"}. The party goes where ${partyNameOf(leaderOf(sharedScene))} goes; to go your own way close by, use “Go off on your own”.`].filter(Boolean).join(" ");
     }
     moveRef = null;
+  }
+  if (moveRef && apartNow()) {   // CCODE-792: nobody is told out of the area while the party is spread over it
+    const to792 = resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null }), round792 = to792 && leavesTheOthers(wholeParty(), character.id, spotAt(to792), CONTENT.locations);
+    if (round792) { logOpOutcome("moveTo", "refused-apart"); character._correctionAside = [character._correctionAside, spreadWords(round792)].filter(Boolean).join(" "); moveRef = null; }
   }
   let refusedMove = false; // CCODE-158: set when an unearned relocation is offered instead of imposed
   if (moveRef) {
@@ -14243,7 +14490,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   }
   if (iFollow() && sharedScene.place && keepsPartyTime(character, sharedScene)) standWithLeader(sharedScene.place);   // CCODE-771: and in the leader's room
   // party: publish this beat to the shared scene (fire-and-forget)
-  if (sharedScene && turn.sceneSummary && !turn._round) { if (tableOn()) sayAtTable(`${character.name}: ${turn.sceneSummary}`); else publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration); }
+  if (sharedScene && turn.sceneSummary && !turn._round) { if (tableOn()) sayAtTable(`${character.name}: ${turn.sceneSummary}`); else publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration)?.then(() => afterBeat(turn.goesTo)); }
   // ⛔ SPEC_intent_heard_and_unheard — settled on the LEADER'S turn, because the leader's turn IS the party's decision.
   if (sharedScene && turn.sceneSummary && (turn._round || !tableOn())) settleIntents(turn);
   // chronicle + scene persistence
@@ -16015,7 +16262,7 @@ function reachOnRoad(locId, roadHours, { halt = false, plan = null } = {}) {
  *  from where they are, with what was walked kept (`logJourneyOn`). */
 async function setOutOnJourney() {
   if (busy || roadWalking) return;
-  if (await leaderDecides(l => `The party goes where ${l} goes.`, `set out for ${character?.journey?.destName || "the road"}`)) return;
+  if (await leaderDecides(l => `The party goes where ${l} goes.`, `set out for ${character?.journey?.destName || "the road"}`, character?.journey?.destId)) return;
   const plan = character?.journey;
   if (!plan || !CONTENT.locations[plan.destId]) return;
   if (activeEnc()) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Not while this is still happening — finish it, then take to the road." }); return; }
@@ -16241,7 +16488,7 @@ function legPlanHtml(g) {
 
 async function travelTo(locId, { cost } = {}) {
   if (busy) return;
-  if (await leaderDecides(l => `The party goes where ${l} goes.`, `go to ${CONTENT.locations?.[locId]?.name || "another place"}`)) return;
+  if (await leaderDecides(l => `The party goes where ${l} goes.`, `go to ${CONTENT.locations?.[locId]?.name || "another place"}`, locId)) return;
   // SNG-273: a closing world makes the ROADS cost more. ✅ CCODE-772: that is a journey's to count (`planJourney`'s `slow`); the only `cost` given here is a gate's, and a gate is no road
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day); // §2: returning to a grown place keeps it alive
   addKnownPlace(locId); // SNG-117: somewhere you've been is known
@@ -22504,7 +22751,7 @@ function wireHoldingOffers() {
     const id = btn.dataset.holdSail; const sel = btn.parentElement?.querySelector(`select[data-hold-dest="${id}"]`);
     const h = (character.holdings || []).find(x => x.id === id); const to = sel?.value;
     if (!h || !to) return;
-    if (character.currentLocationId === h.locationId && await leaderDecides(l => `You are aboard, and the party goes where ${l} goes.`, `sail ${h.name} to ${CONTENT.locations?.[to]?.name || to}`)) return;
+    if (character.currentLocationId === h.locationId && await leaderDecides(l => `You are aboard, and the party goes where ${l} goes.`, `sail ${h.name} to ${CONTENT.locations?.[to]?.name || to}`, to)) return;
     const here = CONTENT.locations?.[h.locationId] || null;
     const r = sailHolding(character, h, to, { locations: CONTENT.locations, npcs: character.npcRegistry, cfg: CONTENT.rules?.economy?.carriage,
       routeDays: walkingDays(here, CONTENT.locations[to]), worldDay: absoluteWorldDay(), aboard: character.currentLocationId === h.locationId });
@@ -26276,7 +26523,7 @@ function renderJobsTab(selId = null) {
     const pick = new Set((_jobsUi.pick[job.id] || []).map(String));
     const team = pool.filter(p => pick.has(String(p.id)) && !awayOnJob(character, p.id));
     if (!team.length) return;
-    if (team.some(p => p.isYou) && await leaderDecides(l => `You are in a party, and it goes where ${l} goes. Your people can do this one without you.`, `go and do “${job.label}”`)) return;
+    if (team.some(p => p.isYou) && await leaderDecides(l => `You are in a party, and it goes where ${l} goes. Your people can do this one without you.`, `go and do “${job.label}”`, job.where || null)) return;
     const plan = planJob(job, team, ctx);
     const cost = jobCost(job);
     const jobReg2 = CONTENT.locations?.[job.where]?.regionId || null;
@@ -29785,6 +30032,7 @@ function renderPlay(turn, opts = {}) {
     ? `<div class="beat" id="beat-now">${beatSpeakCtl}${turn.narration.split(/\n\n+/).map(renderProseHtml).join("")}</div>${turn.onlyYou ? `<section class="only-you" aria-label="Only you see this"><div class="sys-label">Only you see this</div>${turn.onlyYou.split(/\n\n+/).map(renderProseHtml).join("")}</section>` : ""}`
     : "";
   const atTable = tableOn() && !activeEnc();   // CCODE-776 (S4): the column is the party's: the telling, my part, who has chosen, my choices, the talk
+  const slots = atTable || (apartNow() && !activeEnc());   // CCODE-792: and on my own, where the others are and how to come to them
   let beatPlacedInRibbon = false;   // set when the ribbon takes it, so it can never render twice
 
   // SNG-088B / SNG-091: the GM sketched a plan this turn — open the builder pre-filled instead of the
@@ -29964,7 +30212,7 @@ function renderPlay(turn, opts = {}) {
       const roster = companyRoster(character, { rules: CONTENT.rules });
       const inRoster = id => roster.some(r => r.npcId === id);
       const recruitable = (knownPeopleAt(character, character.currentLocationId, { locations: CONTENT.locations, npcs: CONTENT.npcs }) || [])
-        .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]) && !playerCalled(character, sharedScene, p.name));
+        .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]) && !playerCalled(character, wholeParty(), p.name));
       if (!partyOn && !comps.length && !roster.length && !recruitable.length) return ""; // truly solo → the section disappears
       const count = (sharedScene?.party?.length || 0) + comps.length + roster.length;
       const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `<div id="side-party">${sidePartyHTML()}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
@@ -30640,7 +30888,7 @@ function renderPlay(turn, opts = {}) {
     // rules bind either way (onChoice/onFreeform route through duelRound/challengeStage/puzzleAttempt on an
     // active encounter). This is Erik's ask: obviously in an encounter, moves grouped in the gear, not clunky.
   }
-  if (atTable) { const at = main.lastIndexOf('<div class="choices">'), slot = `<div id="table-status"></div>`; main = turn && at >= 0 ? main.slice(0, at) + slot + main.slice(at) : main + slot; }
+  if (slots) { const at = main.lastIndexOf('<div class="choices">'), slot = `<div id="table-status"></div>`; main = turn && at >= 0 ? main.slice(0, at) + slot + main.slice(at) : main + slot; }
   // ⛔ CCODE-790 (Erik): everything told before, and what the others did since, is under the game and never between the telling and its choices.
   _storyTurn = turn;
   {
@@ -30680,7 +30928,7 @@ function renderPlay(turn, opts = {}) {
             default still lives in Settings, and `_richNextTurn` stays wired for it. */""}
       <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`;
   }
-  if (atTable) main += `<div id="table-chat-slot"></div>`;
+  if (slots) main += `<div id="table-chat-slot"></div>`;
   if (isDev()) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${
@@ -31023,7 +31271,7 @@ function renderPlay(turn, opts = {}) {
   const leaveBtn = document.getElementById("party-leave");
   if (leaveBtn) leaveBtn.onclick = () => leavePartyScene();
   // turn gate: not your turn → choices and Act wait (Ask GM stays open)
-  if (atTable) renderPartyPanel();
+  if (slots) renderPartyPanel();
   else if (sharedScene && !tableOn() && !isMyTurn(sharedScene, character.id)) {
     for (const b of app.querySelectorAll("[data-choice], [data-encact], #gambit-open")) b.disabled = true;
     const goBtn = document.getElementById("freeform-go");

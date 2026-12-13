@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
- "_doc": "Party play. `sharedTable`: while two or more players share a scene, everybody's choice locks and one GM call tells the round to all of them (CCODE-776, engine/table.js and engine/round.js). false goes back to taking turns, each with a telling of their own. `awayMinutes`: how long a round waits, once somebody has chosen, on everybody who has not and has given no sign of being there, before the GM plays them until they are back (CCODE-777, 786). `heardBond` (engine/partybond.js) is the bond a heard want is worth; left out, the module's own number stands.",
+ "_doc": "Party play. `sharedTable`: while two or more players share a scene, everybody's choice locks and one GM call tells the round to all of them (CCODE-776, engine/table.js and engine/round.js). false goes back to taking turns, each with a telling of their own. `awayMinutes`: how long a round waits, once somebody has chosen, on everybody who has not and has given no sign of being there, before the GM plays them until they are back (CCODE-777, 786). `strandHours`: a party may spread out over an area, each group with a clock of its own (CCODE-792, engine/strands.js); how many hours one may run ahead of the slowest before it waits for them. `heardBond` (engine/partybond.js) is the bond a heard want is worth; left out, the module's own number stands.",
  "sharedTable": true,
- "awayMinutes": 10
+ "awayMinutes": 10,
+ "strandHours": 6
 }

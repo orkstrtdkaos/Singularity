@@ -38,6 +38,9 @@ export function postChat(scene, { by, name, text, at }) {
   if (!line || !isMember(scene, by) || t.chat.some(c => c.by === by && c.at === at)) return scene;
   return withTable(scene, { chat: [...t.chat, { by, name: said(name || nameOf(scene, by), 40), text: line, at }].sort((a, b) => String(a.at).localeCompare(String(b.at))).slice(-TABLE_CAPS.chat) }, at);
 }
+/** CCODE-792: the talk is the party's and not one group's: a group's table is kept without it, and shown with it. Only this file reads it. Pure. */
+export const withoutTalk = (table) => { const { chat, ...rest } = table && typeof table === "object" ? table : {}; return rest; };
+export const withTalkOf = (table, whose) => ({ ...(table && typeof table === "object" ? table : {}), chat: arr(whose?.chat) });
 /** Lines by somebody else since the one I last saw. Pure. */
 export function chatSince(scene, me, seenAt = "") { return tableOf(scene).chat.filter(c => c.by !== me && String(c.at) > String(seenAt || "")); }
 
@@ -129,6 +132,26 @@ export function unseat(scene, characterId) {
   for (const c of Object.values(t.cast)) if (c.with !== characterId) cast[c.id] = { ...c, toward: drop(c.toward || {}) };
   return withTable(scene, { cast, locks: drop(t.locks), held: drop(t.held), took: drop(t.took), sheets: drop(t.sheets), awayPlayed: drop(t.awayPlayed), here: drop(t.here), ...(t.telling?.by === characterId ? { telling: null } : {}),
     ...(members(scene).filter(m => m.characterId !== characterId).length < 2 ? { locks: {}, held: {}, events: [], telling: null, failed: null, awayPlayed: {}, passed: null } : {}) });   // one player is not a table, and what they had chosen there is theirs to choose again
+}
+
+/** CCODE-792: two groups of one party come together. The table of whoever was there goes on, with the people, the record and the untaken rounds of whoever came; a person both
+ *  have met is one person, and what one group learned is still marked as known to them. Rounds go on from the higher number, so nobody is told that they have had the next one. Pure. */
+export function joinTables(here, came) {
+  const a = tableOf({ table: here }), b = tableOf({ table: came }), cast = { ...a.cast }, facts = [...a.facts], fights = (locks) => Object.fromEntries(Object.entries(locks).filter(([, l]) => l.called === "fight"));
+  for (const c of Object.values(b.cast)) {
+    const alike = Object.values(cast).filter(x => samePerson(x, c)), one = alike.find(x => exactly(x, c)) || (alike.length === 1 ? alike[0] : null);
+    if (!one) { let id = c.id; while (cast[id]) id += "-2"; cast[id] = { ...c, id }; continue; }
+    const fuller = normName(c.name).length > normName(one.name).length ? c.name : one.name;
+    cast[one.id] = { ...one, name: fuller, aka: [...new Set([...goesBy(one), ...goesBy(c)].filter(n => normName(n) !== normName(fuller)))].slice(0, 4), title: one.title || c.title || null, role: one.role || c.role || null, about: one.about || c.about || null, ...(one.with || c.with ? { with: one.with || c.with } : {}), toward: { ...one.toward, ...c.toward } };
+  }
+  for (const f of b.facts) {
+    const i = facts.findIndex(x => sameThing(x.text, f.text)), x = facts[i];
+    if (i < 0) { facts.push(f); continue; }
+    const settled = [f, x].find(y => y.status && y.status !== "open");
+    facts[i] = { ...x, knownTo: [...new Set([...arr(x.knownTo), ...arr(f.knownTo)])], ...(settled ? { status: settled.status } : {}) };
+  }
+  return { ...a, cast, facts: facts.slice(-TABLE_CAPS.facts), round: Math.max(a.round, b.round), locks: { ...a.locks, ...fights(b.locks) }, held: {}, events: [...a.events, ...b.events].slice(-6),
+    rounds: [...b.rounds.filter(r => arr(r.for).some(id => num(b.took[id]) < r.n) && !a.rounds.some(x => x.n === r.n && x.at === r.at)), ...a.rounds], took: { ...b.took, ...a.took }, sheets: { ...a.sheets, ...b.sheets }, awayPlayed: { ...a.awayPlayed, ...b.awayPlayed }, here: { ...a.here, ...b.here } };
 }
 
 const feel = (r) => (r >= 6 ? "trusts them" : r >= 2 ? "warm" : r <= -6 ? "an enemy" : r <= -2 ? "cold" : "neither warm nor cold");
@@ -311,7 +334,7 @@ export function resolveRound(scene, { round, by, at, result, told = null }) {
     if (found.ids.length === 2) { did[id].found = { ...found, with: nameOf(scene, j.by) }; did[j.by].found = { ...found, with: nameOf(scene, id) }; }
   }
   for (const [id, n] of Object.entries(result.took || {})) if (did[id]) did[id].took = n;
-  const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, ...(t.passed && leaderOf(scene) === t.passed.to && isMember(scene, t.passed.from) ? { passed: { ...t.passed, away: !!t.awayPlayed[t.passed.from] } } : {}), for: members(scene).map(m => m.characterId) };
+  const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, ...(t.passed && leaderOf(scene) === t.passed.to && isMember(scene, t.passed.from) ? { passed: { ...t.passed, away: !!t.awayPlayed[t.passed.from] } } : {}), ...(Object.keys(result.apart || {}).length ? { apart: result.apart } : {}), for: members(scene).map(m => m.characterId) };
   return trimRounds(withTable(castRound(scene, result, at), { round: round + 1, locks: kept, held: {}, telling: null, failed: null, before: null, passed: null, events: t.events.filter(e => !was.events.includes(e.at)), rounds: [...t.rounds, row] }, at));
 }
 /** What each has taken into their own save need not be kept for them. The telling itself stays, and the newest round whole, for whoever opens the page next. Pure. */

@@ -1950,6 +1950,20 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .table-status summary, .tc-fold > summary { cursor: pointer; color: var(--ink-dim); padding: 4px 0; }
 .table-status .pp-intent-row { display: flex; gap: 6px; margin: 6px 0; }
 .table-status .pp-intent-row input { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 6px 8px; }
+/* CCODE-792: where the others are, and a friend in trouble */
+.table-status .ts-others { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.table-status .ts-others .ts-name { flex: 1 1 200px; }
+.table-status .ts-others .link-btn { font-size: 12px; margin-left: 8px; }
+.table-status .ts-bad { color: var(--danger, #c0392b); border-color: currentColor; }
+.ts-apart .ts-call { border-top: none; padding-top: 0; }
+.st-row.st-mw:not([open]) > summary { white-space: normal; overflow: visible; }
+.st-row.st-mw[open] > summary .st-first { display: inline; }
+.st-mw { border-left: 2px solid var(--border); padding-left: 10px; }
+.party-trouble { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 210; width: max-content; max-width: calc(100vw - 20px); background: var(--panel); border: 1px solid var(--danger, #c0392b); border-radius: 10px; padding: 8px 12px; font-family: var(--font-ui); font-size: 13px; color: var(--ink); box-shadow: 0 4px 18px rgba(0,0,0,.4); }
+.party-trouble .pt-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.party-trouble .pt-row + .pt-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.party-trouble .pb-x { background: none; border: none; color: var(--ink-dim); font-size: 20px; line-height: 1; cursor: pointer; padding: 6px 8px; }
+.party-trouble .pt-row > span { flex: 1 1 180px; }
 .table-status .pp-fight { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
 .table-status .pp-head { color: var(--ink); margin-bottom: 4px; }
 .table-status .pp-bar { height: 6px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin: 4px 0; }

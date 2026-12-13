@@ -12733,7 +12733,7 @@ console.log("\n── §132 · the fight belongs to everyone, and the leader nev
   const src = rd("engine/party.js");
   const names = [...src.matchAll(/^export (?:async )?function (\w+)|^export const (\w+)/gm)].map(m => m[1] || m[2]);
   const imported = new Set(((app.match(/import \{([^}]*)\} from "\.\/engine\/party\.js"/) || [])[1] || "").split(",").map(x => x.trim()));
-  const unread = names.filter(n => !imported.has(n) && !/^(OPEN_INDEX_PATH|scenePath|lastSceneError|sceneIsOpen|closeScene|nextTurn|ledgerSum|compactLedger|THEIRS)$/.test(n));   // THEIRS is a line of the prompt: this module and round.js say it (CCODE-776)
+  const unread = names.filter(n => !imported.has(n) && !/^(OPEN_INDEX_PATH|scenePath|lastSceneError|sceneIsOpen|closeScene|nextTurn|ledgerSum|compactLedger|THEIRS|CAPS)$/.test(n));   // THEIRS is a line of the prompt: this module and round.js say it (CCODE-776)
   check("§132: ⛔ EVERY PARTY EXPORT THE PLAYER NEEDS IS REACHED FROM THE APP — the fourth door, for all of phase 2",
     unread.length === 0, unread.length ? `still unread: ${unread.join(", ")}` : `${imported.size} imported of ${names.length}`);
   for (const [what, re] of [
@@ -24538,6 +24538,7 @@ console.log("\n── §306 · the fire tests, sealed — every door applyTurn c
     _partyStepTimer: "tells the party of a step that was not a turn, and it is set from saveCharacter after its dry return, so a fire test never reaches it (CCODE-771)",
     _sendingTable: "sendToTable returns first while a fire test runs, and the harness's party scene is null (CCODE-776)",
     _livedAsking: "asked on a timer after the beat, and the timer is not set while a fire test runs (CCODE-760)",
+    ...Object.fromEntries(["_askedToMeet", "_nearMe", "partyPoll", "busy"].map(v => [v, "what a beat that walked me to one of my own party sets going: afterBeat returns first while a fire test runs (CCODE-792)"])),
     _peopleVocab: "a memo of the people vocabulary, built from CONTENT.npcs alone — nothing of the character is in it",
   };
   const reached306 = Object.keys(reach306?.written || {});
@@ -39800,7 +39801,7 @@ console.log("\n── §459 · the party's one hour and one place, what joining 
   // ── the doors ──
   const A = rd("app.js"), fn = (s) => A.slice(A.indexOf(s), A.indexOf("\n}\n", A.indexOf(s)));
   check("§459: ⛔ both buttons go through one question, which says it all before the yes, and only a yes joins",
-    /const at = await askToMeet\(open\); if \(at\) await joinPartyScene\(open\.sceneId, at\);/.test(fn("async function lookForParty(")) && (A.match(/lookForParty\("/g) || []).length === 2 && (A.match(/joinPartyScene\(/g) || []).length === 2
+    /const at = await askToMeet\(myStrand\(open\)\); if \(at\) await joinPartyScene\(open\.sceneId, at\);/.test(fn("async function lookForParty(")) && (A.match(/lookForParty\("/g) || []).length === 2 && (A.match(/joinPartyScene\(/g) || []).length === 2
     && /meetingWords\(plan, leader\)/.test(fn("async function askToMeet(")));
   check("§459: ⛔ the doors that move the party or pass a night ask whose they are, before anything is spent",
     [["async function travelTo(", "noteGeneratedAttention"], ["async function setOutOnJourney(", "beginRoadOn"], ["async function rest(", "restBody"]].every(([f, spent]) => { const s = fn(f); return s.includes("await leaderDecides(") && s.indexOf("await leaderDecides(") < s.indexOf(spent); })
@@ -40225,7 +40226,7 @@ console.log("\n── §466 · somebody another player plays stands in my record
   check("§466: ⛔ a record by another player's own name, or one the table knows them by, is folded; somebody who only shares a first name is left alone", folded.length === 2 && Object.keys(hal.npcRegistry).join() === "b" && !B.foldPlayers(hal, seated).length, JSON.stringify(folded));
   check("§466: ⛔ …and a telling cannot write one down again", JSON.stringify(B.withoutPlayers(hal, seated, [{ op: "meet", name: "Usnea" }, { op: "meet", name: "Tamsin Oakhollow Ruhn" }, { op: "meet", name: "Corvin Aldertide" }, { op: "update", npcId: "b", name: "Vell Orrin" }, { op: "note" }]).map(u => u.name || u.op)) === '["Corvin Aldertide","Vell Orrin","note"]');
   check("§466: …alone there is nobody else to be, and I am not folded into myself", !B.foldPlayers(vell(), { party: [] }).length && B.playerCalled(v, scene, "Vell Saumblau") === null);
-  check("§466: the app folds when a party settles, drops them from every turn's people, and lets a player say who somebody really is", /foldPlayers\(character, sharedScene/.test(VA) && /withoutPlayers\(character, sharedScene/.test(VA) && /played by somebody else, here with you/.test(VA));
+  check("§466: the app folds when a party settles, drops them from every turn's people, and lets a player say who somebody really is", /foldPlayers\(character, wholeParty\(\)/.test(VA) && /withoutPlayers\(character, wholeParty\(\)/.test(VA) && /played by somebody else, here with you/.test(VA));
   check("§466: …being listened to does not wipe what the link remembers", (() => { const c = vell(); step.apply(c, {}); B.noteHeard(c, { by: "char-mr6eq1a5", name: "Usnea Beard", sceneId: "s9", rules: {} }); return c.partyBonds["char-mr6eq1a5"].was?.length === 1; })());
 }
 
@@ -40463,6 +40464,117 @@ console.log("\n── §475 · what the story pays reaches the purse, Back bring
   check("§475: ⛔ the beat that ended a scene is what Back comes back to, for that character in that place, until the next one opens", /if \(character\.activeScene\) _lastPage = null;\s*else if \(turn\) _lastPage = \{ turn, who: character\.id, at: character\.currentLocationId \};\s*else if \(!opts\.thinking && !opts\.error && _lastPage\?\.who === character\.id && _lastPage\.at === character\.currentLocationId\) turn = _lastPage\.turn;/.test(app));
   const ls = app.slice(app.indexOf("const learnState = ab => {"), app.indexOf("const learnable = Object.values(CONTENT.abilities)"));
   check("§475: ⛔ the list asks the same question the button asks, so a craft whose people have not been won is locked, with the reason, before it is pressed", /const real = canLearnAbility\(character, ab\.id, fullCatalog\(\), rules, \{ free: ripe,/.test(ls) && /why: real\.why/.test(ls) && !/meetsLearnGate/.test(ls));
+}
+
+/* ═════ §476 — SPLIT UP, STAY A PARTY (CCODE-792; `po/SPEC_aevi_shared_table.md`, addendum 7) ═════ */
+console.log("\n── §476 · the party can spread out: each group plays its own rounds, and they are one again where they meet (CCODE-792) ──");
+{
+  const X = await import("../engine/strands.js"), T = await import("../engine/table.js"), PT = await import("../engine/partytime.js"), PA = await import("../engine/party.js"), R = await import("../engine/round.js");
+  const at = (n) => `2026-12-13T12:${String(n).padStart(2, "0")}:00.000Z`, hall = { locationId: "hh", name: "Harmonic Heights", room: "the terrace", settlementId: "hh_town" }, mill = { ...hall, room: "the mill loft" };
+  const who = (id, name) => ({ characterId: id, playerKey: `p-${id}`, name, level: 5, health: 30, maxHealth: 30 });
+  const base = () => PT.openPartyTime({ sceneId: "s1", locationId: "hh", createdBy: "a", leader: "a", party: [who("a", "Aster Vane"), who("b", "Bryn Oake"), who("c", "Corin Ashe")], beats: [], turn: "a", updatedAt: at(0), table: { round: 4, took: { a: 3, b: 3, c: 3 }, chat: [{ by: "a", name: "Aster", text: "hi", at: at(0) }],
+    cast: { tam: { id: "tam", name: "Tam Reed", with: "c", toward: { c: "warm" } }, keeper: { id: "keeper", name: "Orla Finch", role: "miller", toward: {} } }, facts: [{ text: "The weir is cracked.", knownTo: ["a", "b", "c"], status: "open" }, { text: "Corin owes the ferryman.", knownTo: ["c"], status: "open" }] } }, 100, hall);
+  const lock = (s, id, n = 1) => X.inStrand(id, v => T.lockAction(v, id, { label: `${id} acts`, kind: "act" }, { round: T.tableOf(v).round, at: at(n) }))(s);
+  // …and the leader's own game has taken it, with `h` hours of it counted
+  const counted = (s, id, h) => X.inStrand(id, v => T.tookRound({ ...v, time: { ...v.time, spent: { ...v.time.spent, [id]: (v.time.spent[id] || 0) + h } } }, id, T.tableOf(v).round - 1))(s);
+  const tell = (s, by, n, more = {}) => { let o = X.inStrand(by, v => T.claimTelling(v, { by, at: at(n), round: T.tableOf(v).round }))(s); const round = T.tableOf(X.viewOf(o, by)).round; o = X.inStrand(by, v => T.resolveRound(v, { round, by, at: at(n), result: { shared: `Told ${n}.`, summary: `Line ${n}.`, private: {}, choices: {}, world: {}, people: [], ...more } }))(o); o = X.landApart(o, by, round); return more.fresh ? o : counted(o, PA.leaderOf(X.viewOf(o, by)), 0); };
+
+  const s0 = base();
+  check("§476: ⛔ a party that is together is its own view: nothing here runs, and nothing is written", X.viewOf(s0, "a") === s0 && X.inStrand("b", v => v)(s0) === s0 && !X.isSplit(s0) && X.settleStrands(s0) === s0);
+
+  const s1 = X.stepApart(s0, "c", { place: mill, hours: 0.25 }), vc = X.viewOf(s1, "c"), va = X.viewOf(s1, "a");
+  check("§476: ⛔ somebody goes off alone and the party is still the party: one roster, one leader, two groups", X.isSplit(s1) && s1.party.length === 3 && s1.leader === "a" && vc.party.length === 1 && vc.leader === "c" && va.party.map(m => m.characterId).join() === "a,b" && va.leader === "a" && vc.place.room === "the mill loft" && va.place.room === "the terrace");
+  check("§476: …their own people and what they know go with them, and stay known", !!T.tableOf(vc).cast.tam && !T.tableOf(va).cast.tam && !!T.tableOf(va).cast.keeper && T.tableOf(vc).facts.length === 2 && T.tableOf(va).facts.every(f => !/ferryman/.test(f.text)), JSON.stringify(T.tableOf(va).facts));
+  check("§476: …their own clock starts at the party's hour and the walk; the others' does not move", PT.partyHours(vc) === 100.25 && PT.partyHours(va) === 100 && vc.time.id && !va.time.id);
+  check("§476: …and the talk between the players is still everybody's", T.tableOf(vc).chat.length === 1 && T.tableOf(X.viewOf(X.inStrand("c", v => T.postChat(v, { by: "c", name: "Corin", text: "up here", at: at(1) }))(s1), "a")).chat.length === 2);
+  check("§476: …done twice it is done once", JSON.stringify(X.stepApart(s1, "c", { place: mill, hours: 0.25 })) === JSON.stringify(s1));
+
+  let s2 = lock(lock(s1, "a"), "b");
+  check("§476: ⛔ two who stand together wait on each other and on nobody else", T.needsTelling(X.viewOf(s2, "a")) && !T.needsTelling(X.viewOf(s2, "c")) && T.waitingOn(X.viewOf(s1, "a")).join() === "a,b");
+  s2 = tell(s2, "a", 5);
+  check("§476: …their round is told and lands, and the one who is elsewhere has no part in it", T.tableOf(X.viewOf(s2, "a")).round === 5 && T.roundsToTake(X.viewOf(s2, "a"), "b", 3).length === 1 && T.roundsToTake(X.viewOf(s2, "c"), "c", 3).length === 0 && T.tableOf(X.viewOf(s2, "c")).round === 4);
+  const beat = { by: "c", name: "Corin Ashe", label: "Search the loft", degree: "success", summary: "Corin found a ledger under the boards.", told: "You lift the board. QUILLWORT.", at: at(6) };
+  const s3 = X.inStrand("c", v => PA.mergeBeat(v, beat))(s2);
+  check("§476: ⛔ meanwhile: each group's doings are there for the others to read, as a line and the whole telling, and never its own", X.meanwhileSince(s3, "a").map(r => r.line).join() === "Corin found a ledger under the boards." && /QUILLWORT/.test(X.meanwhileSince(s3, "a")[0].told) && X.meanwhileSince(s3, "c").map(r => r.line).join() === "Line 5." && !X.meanwhileSince(s3, "a", at(6)).length);
+  const gm = [X.strandsForGM(s3, "a"), PA.partyBlockForGM(X.viewOf(s3, "a"), "a"), PT.partyTimeForGM(X.viewOf(s3, "a"), "a"), T.tableForGM(X.viewOf(s3, "a")), R.roundMessage(X.viewOf(s3, "a"), { teller: "a", spread: X.strandsForGM(s3, "a") })].join("\n");
+  check("§476: ⛔ the GM of one group knows the others exist and where, and nothing of what they did there: reading it as a player teaches a character nothing", /Corin Ashe: at the mill loft/.test(gm) && !/under the boards|QUILLWORT/.test(gm) && /NOT in this scene/.test(gm), gm.slice(0, 400));
+  check("§476: …and no prompt is built from it", !/meanwhile/i.test(["gm.js", "gm_registry.js", "round.js", "party.js", "table.js", "partytime.js"].map(f => rd("engine/" + f)).join("\n").replace(/Meanwhile,/g, "")));
+
+  // walking in: the ones who come are later, so the hour runs on for those who were there
+  const later = X.inStrand("c", v => ({ ...v, time: { ...v.time, spent: { c: 3 } } }))(s3), back = X.walkTo(later, "c", "a", { hours: 0.25 });
+  check("§476: ⛔ walking back in makes one group again, at one hour: the later of the two", !X.isSplit(back) && back.party.length === 3 && PT.partyHours(back) === 103.5 && back.place.room === "the terrace" && !back.strandLead, `${PT.partyHours(back)}`);
+  check("§476: …everybody's people are at the table again, and what was learned apart is known to who learned it", !!T.tableOf(back).cast.tam && !!T.tableOf(back).cast.keeper && T.tableOf(back).facts.find(f => /ferryman/.test(f.text)).knownTo.join() === "c");
+  check("§476: …and their arrival is told to all of them, once", T.tableOf(back).events.filter(e => /Corin Ashe comes to where Aster Vane and Bryn Oake are, from the mill loft/.test(e.text)).length === 1 && T.needsTelling(back), JSON.stringify(T.tableOf(back).events));
+  const here = { id: "a", clock: { day: 4, hour: 4 }, partyTime: { sceneId: "s1", own: 100, spent: 0, others: 0, met: 0, rests: {} } };
+  check("§476: ⛔ \"an hour passes for you\": a game that waited knows how many of its hours were the meeting's", PT.partyAhead(here, back).met === 3.5 && PT.partyAhead(here, back).hours === 3.5, JSON.stringify(PT.partyAhead(here, back)));
+
+  // …and into the middle of a round
+  const mid = lock(s3, "a", 20), came = X.walkTo(mid, "c", "a", { hours: 0.25 });
+  check("§476: ⛔ walking in on a round that is under way is not walking into it: they stand there, and are in it from the next", X.isSplit(came) && X.waitingToJoin(came, "c").names === "Aster Vane and Bryn Oake" && X.waitingToJoin(came, "c").first && T.waitingOn(X.viewOf(came, "a")).join() === "b");
+  const after = tell(lock(came, "b", 21), "a", 22);
+  check("§476: …the write that ends the round brings them in", !X.isSplit(after) && T.waitingOn(after).length === 3 && T.tableOf(after).round === 6 && T.roundsToTake(after, "c", 4).length === 0, JSON.stringify(T.tableOf(after).rounds.map(r => [r.n, r.for])));
+  check("§476: …or they go in as it stands, when the wait is long: what is chosen stays chosen", !X.isSplit(X.comeInNow(came, "c", { at: at(30) })) && T.hasLocked(X.comeInNow(came, "c", { at: at(30) }), "a") && T.waitingOn(X.comeInNow(came, "c", { at: at(30) })).join() === "b,c");
+  const telling = X.inStrand("a", v => T.claimTelling(v, { by: "a", at: at(30), round: T.tableOf(v).round }))(lock(came, "b", 29));
+  check("§476: …but never while it is being told", X.comeInNow(telling, "c", { at: at(31) }) === telling);
+
+  // the leader goes, and the one they leave leads there
+  const gone = X.stepApart(s0, "a", { place: mill, hours: 0.25 });
+  check("§476: ⛔ when the leader goes off, the rest are not stuck: one of them leads where they stand, and the leader is the leader again when they meet", X.viewOf(gone, "b").leader === "b" && X.viewOf(gone, "a").leader === "a" && gone.leader === "a" && PA.leaderOf(X.walkTo(gone, "a", "b")) === "a");
+  const three = X.stepApart(X.stepApart(s0, "c", { place: mill }), "b", { place: { ...hall, room: "the cellar" } });
+  check("§476: three in three places are three groups; two of them meeting leaves two", Object.keys(three.strands).length === 2 && Object.keys(X.walkTo(three, "b", "c").strands).length === 1 && X.viewOf(X.walkTo(three, "b", "c"), "b").party.length === 2 && X.viewOf(X.walkTo(three, "b", "c"), "a").party.length === 1);
+  const left = X.inStrand("a", v => PA.removeMember(v, "a"))(gone);
+  check("§476: somebody who leaves the party from a group of one takes the group with them, and no one is lost", !X.isSplit(left) && left.party.map(m => m.characterId).join() === "b,c" && PA.leaderOf(left) === "b" && left.place.room === "the terrace" && !left.closedAt, JSON.stringify({ l: left.leader, p: left.place, s: left.strands }));
+  const joined = X.inStrand("d", v => PA.addMember(v, { id: "d", name: "Dara Holt", level: 2, abilities: [] }))(s3);
+  check("§476: somebody new joins the leader's group", joined.party.length === 4 && X.viewOf(joined, "d").party.map(m => m.characterId).join() === "a,b,d");
+
+  // a round that parts them
+  const part = tell(lock(lock(lock(s0, "a"), "b"), "c"), "a", 40, { apart: { c: { place: mill, hours: 0.25 } }, world: { timeOps: { hoursPassed: 1 } } });
+  check("§476: ⛔ a round in which somebody's own choice took them away: they go as it lands, and have that round to read", X.isSplit(part) && X.viewOf(part, "c").party.length === 1 && T.roundsToTake(X.viewOf(part, "c"), "c", 3).length === 1 && T.roundsToTake(X.viewOf(part, "a"), "a", 3).length === 1, JSON.stringify(X.elsewhere(part, "a")));
+  const raw = { shared: "Corin goes up to the loft, and the others stay where they are by the fire.", summary: "x", private: {}, choices: { "Aster Vane": [{ label: "a" }], "Bryn Oake": [{ label: "a" }], "Corin Ashe": [{ label: "a" }] }, apart: { "Corin Ashe": { place: "the mill loft" }, "Bryn Oake": { place: "the well" } }, ops: {}, world: {}, people: [] };
+  const read = R.readRound(raw, lock(lock(s0, "a"), "c"));
+  check("§476: ⛔ …and only somebody who chose this round can be taken away by it", read.apart?.c?.place === "the mill loft" && !read.apart.b, JSON.stringify(read.apart));
+
+  // the area, the clock, trouble
+  const locs = { hh: { id: "hh", name: "Harmonic Heights", settlementId: "t", regionId: "r", coords: { x: 0, y: 0 } } };
+  check("§476: ⛔ nobody walks out of the area while the party is spread over it; together, or with the others, they may", X.leavesTheOthers(s1, "a", { locationId: "far" }, locs) === "Harmonic Heights" && X.leavesTheOthers(s1, "c", { locationId: "far" }, locs) === "Harmonic Heights" && X.leavesTheOthers(s0, "a", { locationId: "far" }, locs) === null && X.leavesTheOthers(s1, "c", { ...hall, room: "x" }, locs) === null);
+  check("§476: ⛔ how far ahead one group's day has run", X.hoursAhead(later, "c") >= 3 && X.hoursAhead(later, "a") === 0 && X.hoursAhead(s0, "a") === 0);
+  const hurt = X.setTrouble(s3, "c", { why: "losing", at: at(50), words: "a fight in the loft" });
+  check("§476: ⛔ a friend in trouble is known to the others at once, and it is over when it is over", X.elsewhere(hurt, "a")[0].trouble[0].why === "losing" && !X.elsewhere(X.setTrouble(hurt, "c", null), "a")[0].trouble.length && X.setTrouble(hurt, "c", { why: "losing", at: at(51), words: "a fight in the loft" }) === hurt);
+  const full = X.stepApart({ ...s0, party: [...s0.party, who("d", "D"), who("e", "E"), who("f", "F")] }, "c", { place: mill });
+  check("§476: a party is six wherever its people stand", X.inStrand("g", v => PA.addMember(v, { id: "g", name: "G", level: 1, abilities: [] }))(full).party.length === 6 && full.party.length === 6);
+  const pair = X.stepApart(s0, "c", { place: mill }), went = X.walkTo(pair, "a", "c", { hours: 0.25, together: true });
+  check("§476: the two who are together can go to the third together", !X.isSplit(went) && went.place.room === "the mill loft" && X.walkTo(lock(pair, "b"), "a", "c", { together: true }).strands && X.isSplit(X.walkTo(lock(pair, "b"), "a", "c", { together: true })));
+  const led = tell(lock(lock(lock(s0, "a"), "b"), "c"), "a", 41, { apart: { a: { place: mill, hours: 0.25 } }, world: { timeOps: { hoursPassed: 2 } } });
+  check("§476: ⛔ the hours of a round that parted them have passed on both sides, whoever it was that went", PT.partyHours(X.viewOf(led, "a")) === 102.25 && PT.partyHours(X.viewOf(led, "b")) === 102 && PT.partyHours(X.viewOf(part, "c")) === 101.25, [PT.partyHours(X.viewOf(led, "a")), PT.partyHours(X.viewOf(led, "b")), PT.partyHours(X.viewOf(part, "c"))].join());
+  const write = (v) => T.resolveRound(v, { round: 4, by: "a", at: at(42), result: { shared: "Told.", summary: "x", private: {}, choices: {}, world: {}, people: [], apart: { c: { place: mill, hours: 0 } } } }), ready = X.inStrand("a", v => T.claimTelling(v, { by: "a", at: at(42), round: 4 }))(lock(lock(lock(s0, "a"), "b"), "c")), put1 = X.tellAndPart("a", 4, write)(ready);
+  check("§476: …and the write that parts them, run again on a file that has it, brings nobody back", X.isSplit(put1) && (() => { const on = X.inStrand("c", v => ({ ...v, place: { ...hall, room: "the weir" } }))(put1); return X.tellAndPart("a", 4, write)(on) === on; })());
+  const calls = X.setTrouble(s3, "c", { why: "call", at: at(50) });
+  check("§476: a call for help is answered when somebody comes", !X.walkTo(calls, "a", "c", { together: true }).party.some(m => m.trouble) && !X.isSplit(X.walkTo(calls, "a", "c", { together: true })));
+
+  // seen live: Vell walked in while the two there were being told a round of an hour, and everybody lost that hour twice
+  const away = X.stepApart(s0, "c", { place: mill, hours: 0.25 }), coming = X.walkTo(lock(lock(away, "a"), "b"), "c", "a", { hours: 0.25 }), landed = tell(coming, "a", 43, { fresh: true, world: { timeOps: { hoursPassed: 2 } } });
+  check("§476: ⛔ who walks in as a round lands does not pass that round's hours a second time", X.isSplit(coming) && !X.isSplit(landed) && PT.partyHours(landed) === 100 && PT.partyHours(counted(landed, "a", 2)) === 102, `${PT.partyHours(landed)}`);
+  const both = X.tellAndPart("a", 4, v => T.resolveRound(v, { round: 4, by: "a", at: at(44), result: { shared: "Told.", summary: "x", private: {}, choices: {}, world: {}, people: [], apart: { b: { place: { ...hall, room: "the weir" }, hours: 0 } } } }))(X.inStrand("a", v => T.claimTelling(v, { by: "a", at: at(44), round: 4 }))(coming));
+  check("§476: …and when the same round takes one of them away, who comes finds only the other", X.isSplit(both) && X.viewOf(both, "c").party.map(m => m.characterId).join() === "a,c" && T.tableOf(X.viewOf(both, "c")).events.some(e => /Corin Ashe comes to where Aster Vane is/.test(e.text)), JSON.stringify(T.tableOf(X.viewOf(both, "c")).events.map(e => e.text.slice(0, 90))));
+  check("§476: …and a round both tables hold is there once", (() => { const r = T.tableOf(X.viewOf(both, "c")).rounds.map(x => `${x.n}|${x.at}`); return new Set(r).size === r.length; })() && T.joinTables({ round: 5, rounds: [{ n: 4, at: "x", for: ["a", "c"] }] }, { round: 5, rounds: [{ n: 4, at: "x", for: ["a", "c"] }], took: {} }).rounds.length === 1);
+
+  // the page's own list
+  const ST = await import("../engine/story.js"), mw = ST.keepMeanwhile([], X.meanwhileSince(s3, "a"), { day: 9 });
+  const col = ST.storyColumn({ before: [], turns: [ST.ownRow({ sceneSummary: "One.", narration: "Telling one, and it is long enough." }, { at: at(2), day: 9 }), ST.ownRow({ sceneSummary: "Two.", narration: "Telling two, and it is long enough." }, { at: at(9), day: 9 })], meanwhile: mw });
+  check("§476: ⛔ in the story it stands where it happened, between the tellings on either side of it, and is no beat of mine", col.days.length === 1 && col.days[0].rows.map(r => r.summary || r.line).join("|") === "Two.|Corin found a ledger under the boards.|One." && col.days[0].beats === 2, JSON.stringify(col.days.map(d => d.rows.map(r => r.summary || r.line))));
+  const many = Array.from({ length: 40 }, (_, i) => ({ by: "c", who: ["c"], names: "Corin", line: `L${i}`, told: "x".repeat(3000), at: `2026-12-13T1${Math.floor(i / 10)}:${String(i % 10)}0:00.000Z` }));
+  check("§476: …and it costs a save a known amount", ST.keepMeanwhile(many.slice(0, 20), many.slice(15)).length === 24 && ST.keepMeanwhile([], many).filter(r => r.told).length === 6 && JSON.stringify(ST.keepMeanwhile([], many)).length < 24000);
+
+  // ── the page, and who may read what ──
+  const { readdirSync } = await import("node:fs"), A = rd("app.js"), readers = readdirSync(join(root, "engine")).filter(f => f.endsWith(".js") && /\.meanwhile\b|meanwhileSince|keepMeanwhile/.test(rd(`engine/${f}`)));
+  const lines = A.split("\n").filter(l => /\.meanwhile\b|keepMeanwhile\(/.test(l) && !/^import /.test(l));
+  check("§476: ⛔ what a friend did elsewhere is for the player to read: no file that builds a prompt reads it, and no line of the page that does hands it to one", JSON.stringify(readers) === '["story.js","strands.js"]' && lines.length && !lines.some(l => /gmTurn|gmAsk|Detail|playerInput|runGM|gmRound/.test(l)), readers.join(", "));
+  const secret = X.inStrand("c", v => PA.mergeBeat(v, { by: "c", name: "Corin", at: at(60), label: "looked", summary: "Corin read the ZEBRAQUARTZ page.", told: "You read the ZEBRAQUARTZ page, and nobody else is here to see it." }))(X.stepApart(s0, "c", { place: mill }));
+  check("§476: …by what they return: neither the round's prompt nor the party block of the others has a word of it", JSON.stringify(secret).includes("ZEBRAQUARTZ") && ![X.strandsForGM(secret, "a"), T.tableForGM(X.viewOf(secret, "a")), PA.partyBlockForGM(X.viewOf(secret, "a"), "a"), R.roundMessage(X.viewOf(secret, "a"), { teller: "a" })].some(b => /ZEBRAQUARTZ/.test(typeof b === "string" ? b : JSON.stringify(b) || "")));
+  check("§476: ⛔ every write of a shared scene on the page goes through the one door that gives it my group", (A.match(/(?<!\w)pushSceneWithMerge\(/g) || []).length === 1 && /inStrand\(me, write\)/.test(A) && (A.match(/fetchScene\(character\.sharedSceneId\)/g) || []).length === 2 && /myStrand\(await fetchScene\(/.test(A) && /const sc = myStrand\(all\)/.test(A));
+  const sch = JSON.parse(rd("schemas/shared_scene.schema.json")).properties, st = sch.strands.additionalProperties.properties, row = Object.values(secret.strands)[0];
+  check("§476: the file says what it holds", Object.keys(row).every(k => st[k]) && Object.keys(secret).filter(k => ["strands", "strandLead", "moves", "placed", "meanwhile"].includes(k)).every(k => sch[k]) && secret.meanwhile.every(m => Object.keys(m).every(k => sch.meanwhile.items.properties[k])), Object.keys(row).filter(k => !st[k]).join());
+  check("§476: the cap is the rules' own number, and the module's stands where they have none", JSON.parse(rd("content/packs/core/rules/party.json")).strandHours === X.STRANDS.hours && /rules\?\.party\?\.strandHours/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

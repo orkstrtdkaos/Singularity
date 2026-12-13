@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-13 · v2.32.10 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-13 · v2.33.0 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.
@@ -441,6 +441,10 @@ counts your days on the road, so it will not match your friend's.
 
 **The story tells all of you.** Your character will react, move and say small things in it, and so will your friends'. What you have named and the big
 decisions stay yours. If something is not how you would have done it, put it right with your next move.
+
+**You can split up and still be a party.** Open "Go off on your own" and name a room or a place close by. You play a scene of your own there without waiting for anybody, and nobody waits for you. What your friends do shows up in your
+story as *Meanwhile*, a line you can open; your character doesn't know it until somebody tells them. When you walk into the same room you are one table again from the next round, and whoever's day was behind catches up. One of you can
+run about six hours ahead before you have to wait, and nobody takes a road out of the area until you are together again. If you are in trouble, **call the others**: they see it at the top of their screen, and can come.
 
 **Talk to each other in the table chat**, in the party panel. It is between you: the GM never sees it, and no character says it.
 What your character says goes in the action box as always.

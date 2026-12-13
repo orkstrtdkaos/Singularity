@@ -94,6 +94,15 @@ export function practiceRankReady(character, abilityId, rules) {
   return (character.practice?.uses?.[abilityId] || 0) >= need;
 }
 
+/** CCODE-777 (Aevi's addendum 3): a craft of mine and a craft of somebody else's in one act. The pair counts for what may ripen out of it, on both sheets; a braid
+ *  still asks for one person who holds both. My own craft's use is `recordUse`'s to count. */
+export function recordTogether(character, mine, theirs) {
+  if (!mine || !theirs || mine === theirs) return;
+  ensurePractice(character);
+  const key = discoveryKey([mine, theirs]);
+  character.practice.coActivations[key] = (character.practice.coActivations[key] || 0) + 1;
+}
+
 // ---------- emergence (Phase B): the rarity gradient, read from the ledger ----------
 
 /** Tier 2 (common): authored combo recipes whose co-activation has ripened. */

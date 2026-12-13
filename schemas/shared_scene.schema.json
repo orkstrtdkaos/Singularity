@@ -73,6 +73,21 @@
           "rating": {
             "type": "string",
             "description": "The content ceiling this member's own game reads by. A telling the party shares goes by the strictest."
+          },
+          "does": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "CCODE-777: the families of help this member's crafts are, for whoever they go with."
+          },
+          "aka": {
+            "type": "array",
+            "maxItems": 6,
+            "items": {
+              "type": "string"
+            },
+            "description": "CCODE-777: names a telling once gave this member before it knew who they were. A game that hears one knows whom it means."
           }
         }
       }
@@ -267,7 +282,7 @@
         },
         "locks": {
           "type": "object",
-          "description": "This round's choices, by member: what they do and what was rolled for it."
+          "description": "This round's choices, by member: what they do and what was rolled for it (`roll`: the die, the chance, and what a helper can still add). `how` (back, join, cover, hold) with `with` and `craft` is going with somebody instead; `joined` is the craft of theirs that is in my act."
         },
         "held": {
           "type": "object"
@@ -292,8 +307,8 @@
         },
         "rounds": {
           "type": "array",
-          "maxItems": 8,
-          "description": "The last rounds told."
+          "maxItems": 32,
+          "description": "The last eight rounds told, whole; behind them, in a line each, the ones somebody who was away has still to live."
         },
         "took": {
           "type": "object",
@@ -309,6 +324,29 @@
         "sheets": {
           "type": "object",
           "description": "What each player's game says the GM needs of their sheet, sent with their choice."
+        },
+        "heldAt": {
+          "type": "string",
+          "description": "When the leader last said to wait, so the waiting is counted from there."
+        },
+        "awayPlayed": {
+          "type": "object",
+          "description": "CCODE-777: whom the GM plays until they choose for themselves again.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "since": {
+                "type": "string"
+              },
+              "by": {
+                "enum": [
+                  "leader",
+                  "self",
+                  "timeout"
+                ]
+              }
+            }
+          }
         }
       }
     }

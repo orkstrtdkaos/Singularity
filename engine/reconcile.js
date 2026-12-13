@@ -22,6 +22,7 @@ import { canRaiseBand, raiseBand } from "./melee.js";   // R49: the fellowship t
 import { worldPosForGenerated } from "./worldmap.js";
 import { personName, looksLikeRole } from "./names.js";
 import { sexFromGender, sexUnsaid, normalizeSex, mergePeople, correctKnownNames, knownNameWords } from "./npcs.js";
+import { foldPlayer } from "./partybond.js";   // CCODE-777: somebody else's character is nobody's townsperson
 import { holdPurposeOf } from "./assignments.js";   // ✅ Aevi item 13: a charge knows which hold and which purpose it is about   // ⛔ step 75: Erik's ruling — the sex matches the gender, and gender leads   // ⛔ step 73: everyone already met has the name the world knows them by
 import { grantMartialKit, retiredBaselineIds } from "./martial.js";
 import { applyLadderGrants } from "./ladder.js";
@@ -3395,6 +3396,16 @@ export const CHARACTER_STEPS = [
         joined.push(loc.name || canonId);
       }
       return joined.length ? { notes: joined.map(n => `The game had made a second ${n}, in the wrong part of the world. There is one again. What you did there is kept.`) } : {};
+    }
+  },
+  {
+    version: 99, id: "the-bark-giant-is-usnea-beard", playerFacing: true,
+    // ⛔ CCODE-777 (Aevi's F127). Vell's telling of 2026-12-12 met another player's character before it was told who that was, and wrote down "Tamsin Oakhollow
+    // Ruhn", a stranger she could ask along. Nothing in the two records matches by name, so this one is named. The rule for every other save is `foldPlayers`.
+    apply: (c, ctx) => {
+      if (c?.id !== "char-mxkh6igz" || c.npcRegistry?.["the-bark-giant"]?.name !== "Tamsin Oakhollow Ruhn") return {};
+      foldPlayer(c, "the-bark-giant", { characterId: "char-mr6eq1a5", name: "Usnea Beard" }, { day: ctx?.day ?? null });
+      return { notes: ["The bark-giant at the drainage cut was Usnea Beard, who is played by somebody else. Your records hold Usnea once now, by name."] };
     }
   },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content

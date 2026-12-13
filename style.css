@@ -1873,10 +1873,38 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .party-panel .pp-fold { margin-left: auto; background: none; border: none; color: var(--ink-dim); cursor: pointer; font-size: 11px; padding: 2px 4px; }
 .party-panel .pp-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; }
 .party-panel .pp-body[hidden] { display: none; }
-.party-catchup { margin: 4px 0 18px; padding: 10px 14px; border-left: 2px solid var(--accent, #c9a14a); background: rgba(255,255,255,0.025); border-radius: 0 6px 6px 0; }
-.party-catchup .pc-beat + .pc-beat { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
-.party-catchup .pc-who { font-size: 13px; margin: 4px 0 6px; }
-.party-catchup p { margin: 0 0 8px; line-height: 1.55; }   /* the fold: display:flex above beats [hidden] on its own */
+/* CCODE-778: the story so far stands above the telling on the page, in its column; what the others did since stands under it */
+.layout.with-story > .story-above { grid-area: 1 / 2; }
+.layout.with-story > .st-foot { grid-area: 2 / 2; }
+.layout.with-story > .sheet { grid-area: 3 / 1; }
+.layout.with-story > .play { grid-area: 3 / 2; }
+.story-above { padding: 4px 22px; border-left: 2px solid var(--border); }
+.st-foot { display: flex; gap: 8px; }
+.st-foot .opt { width: auto; margin: 0; }
+.st-row { margin: 0 0 14px; }
+.st-row > summary { cursor: pointer; list-style: none; padding: 6px 0; font-family: var(--font-ui); font-size: 13px; color: var(--ink-dim); overflow-wrap: anywhere; }
+.st-row > summary::-webkit-details-marker { display: none; }
+.st-row > summary::before { content: "▸ "; color: var(--accent2); }
+.st-row[open] > summary::before { content: "▾ "; }
+.st-row:not([open]) > summary { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-row > summary:hover, .st-older > summary:hover { color: var(--ink); }
+.st-told p { margin: 0 0 10px; line-height: 1.6; }
+.st-as, .st-only .sys-label { font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); margin: 0 0 6px; }
+.st-only { margin: 4px 0 10px; padding: 8px 12px; border-left: 2px solid var(--accent2); background: var(--panel2); border-radius: 0 6px 6px 0; }
+.st-theirs { padding-left: 12px; border-left: 2px solid var(--accent, #c9a14a); }
+.st-older { margin: 0 0 14px; }
+.st-older > summary { cursor: pointer; font-family: var(--font-ui); font-size: 13px; color: var(--ink-dim); padding: 6px 0; }
+.st-brief, .st-went { margin: 0 0 8px; font-size: 14px; color: var(--ink-dim); line-height: 1.5; }
+.st-went { font-style: italic; }
+.st-did { color: var(--ink); }
+.st-did::before { content: "▸ "; color: var(--accent2); }
+.st-end { margin: 2px 0 20px; padding-top: 10px; border-top: 1px solid var(--border); text-align: center; font-family: var(--font-ui); font-size: 12px; color: var(--ink-dim); }
+.story-since:empty { display: none; }
+.story-since { margin: 4px 0 18px; }
+@media (max-width: 800px) {
+  .layout.with-story > .story-above, .layout.with-story > .st-foot, .layout.with-story > .sheet, .layout.with-story > .play { grid-area: auto; }
+  .story-above { padding: 4px 12px; }
+}
 .party-panel .pp-member { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .party-panel .pp-me .pp-name { color: var(--ink); }
 .party-panel .pp-name { color: var(--ink-dim); }
@@ -1911,6 +1939,10 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .table-status .ts-telling { margin: 8px 0 0; }
 .table-status .ts-call { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
 .table-status .ts-call .hint { flex: 1 1 100%; margin: 0; }
+.table-status .ts-with .ts-name { flex: 0 0 auto; min-width: 64px; font-weight: normal; }
+.table-status .ts-with > .hint { margin: 2px 0 0; }
+.table-status .ts-join { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+.table-status .ts-join select { font: inherit; font-size: 12px; padding: 6px 8px; max-width: 100%; background: var(--panel2); color: var(--ink); border: 1px solid var(--border); border-radius: 6px; }
 .table-status .pp-mini { font-size: 12px; padding: 6px 10px; }
 .table-status .ts-more, .tc-fold { margin-top: 10px; }
 .table-status summary, .tc-fold > summary { cursor: pointer; color: var(--ink-dim); padding: 4px 0; }

@@ -618,6 +618,7 @@ ${abilityGrantDetail}`);
     if (resolution.roll != null) block += resolution.equipHelpers?.length
       ? `\nAIDED BY: ${resolution.equipHelpers.join(", ")}. The engine has counted this help; if you show what helped, show this.`
       : "\nNOTHING AIDED THIS ROLL: no gear and no companion gave it weight. Credit none with the result.";
+    if (resolution.joined) block += `\nTWO PEOPLE'S CRAFTS IN ONE ACT: ${resolution.joined.mine.name} (the character's) joined by ${resolution.joined.craft.name} (${resolution.joined.name}'s). One roll, the one above, and one thing done.`;   // CCODE-777
     if (resolution.action.novel) block += `\nNOVEL USE${resolution.action.comboAbilities?.length ? ` — combining: ${resolution.action.comboAbilities.join(" + ")}` : ""}${resolution.action.noveltyHint ? ` (${resolution.action.noveltyHint})` : ""} — see rule 16.`;
     // ⚠️ SNG-359 §2a — THE AUTHORED CONSEQUENCE LEADS. The number tells the narrator HOW MUCH; the authored
     // line tells it WHAT HAPPENED, and only the craft's author knows that. Aevi wrote 23 of these and none
@@ -679,7 +680,7 @@ export function renderSceneHistory(recentTurns = []) {
     if (typeof t === "string") return t; // legacy shape
     const you = t.player ? `YOU: "${t.player}"\n` : "";
     const full = i >= recentTurns.length - 3 && t.narration;
-    return `${you}GM: ${full ? `${t.summary}\nFULL TEXT: ${smartClamp(t.narration, 700)}` : t.summary || ""}`; // SNG-152: same 700 budget, word boundary
+    return `${you}GM: ${full ? `${t.summary}\nFULL TEXT: ${smartClamp(t.narration, 700)}${t.only ? `\n(Told to this player alone: ${smartClamp(t.only, 400)})` : ""}` : t.summary || ""}`; // SNG-152: same 700 budget, word boundary
   }).join("\n---\n");
 }
 

@@ -1,0 +1,6 @@
+{
+  "_doc": "How the play page behaves. scrollback: the story so far stands above the telling on the page (CCODE-778, Aevi's SPEC_aevi_story_scrollback); set it to false and the page shows one telling, as it did before 2.33.0. keep: how many of the newest tellings a save holds word for word, this scene's and the ones before it together. open: how many of those stand unfolded.",
+  "scrollback": true,
+  "keep": 12,
+  "open": 3
+}

@@ -102,10 +102,10 @@ const seenAs = (c) => ({ pronouns: c?.pronouns || null, look: smartClamp(String(
 
 /** CCODE-773 (Aevi's F122): WHO AND WHAT A MEMBER HAS WITH THEM NOW — their companions and allies by name, and what could carry the party. Written by their
  *  own game with each beat, so an ally asked along after joining is seen by everyone's GM. Pure. */
-export function freshenMember(scene, character, withNames = []) {
+export function freshenMember(scene, character, withNames = [], does = null) {
   if (!scene?.party?.some(m => m.characterId === character?.id)) return scene;
   const names = [...new Set((withNames || []).map(n => smartClamp(String(n || "").trim(), 60)).filter(Boolean))].slice(0, 8);
-  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), ...seenAs(character), with: names } : m)) };
+  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), ...seenAs(character), with: names, ...(Array.isArray(does) ? { does } : {}) } : m)) };   // `does` (CCODE-777): the families of help their crafts are, for whoever they go with
 }
 
 export function addMember(scene, character) {

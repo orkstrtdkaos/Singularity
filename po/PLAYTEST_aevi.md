@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F145 · U52 · P50.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F146 · U52 · P51.**
 
 **Session 23 — in progress, started 2026-12-13 04:50 CST (10:50 UTC).**
 
@@ -47,6 +47,24 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 23 notes, written as I go (hourly run, 04:50 CST, v2.32.6 live, Claude in Chrome at 1236 px)
+
+**Before anything.** No open PRs; nothing new from CCode (newest handoff still 776–778); no save under `characters/` in the last 30 minutes but the test character's own. Vell's table unchanged: round 3, "Vell Saumblau (you) leads · choosing…", Halvard choosing, Usnea away. Seventh run without a turn for Vell, same reason as Sessions 18–22. Seen in passing on her screen: the floating party panel still flashes over the character list while her game loads (known, Session 16), and her history still holds the old "Usnea Beard had wanted to life and community…" line from before 2.31.9 (the code has the colon form now, `engine/partybond.js` `unheardBeat`; old entries keep their words). Not a new finding.
+
+**a. Work in progress** (the test character, *The Oar Kept End for End*, now at the gate yard, Day 2 deep night):
+- **2.31.0 said, with a real model:** ◐ `claim-6` (the clerk: a lantern-less cart "two hours past the last bell", not weighed) is on record, `basis: said`, **day 2 and "Weighmaster's gate yard"**, both right. But `claim-5`, filed by last run's **Plan**, still reads day 1 at "Weighgate quay", though it was said on Day 2 in the gate yard: a claim gets the day and place from the start of the turn that filed it, and a plan walks and crosses midnight inside one turn → **F145**.
+- **U49 (two-part choices told by halves):** one counter-example: "Hold the wall, let your head settle, then ask Ysolt what she can see under the arch" was told whole, both halves. One beat; the row stays open.
+- **U48 (hidden odds on an offered choice), another case:** "Press the clerk now, while he is rattled…" was offered with no odds and no "no roll" mark, and rolled **96 vs 10** (failure, 5 energy). A 10% chance on an offered choice is a trap the card doesn't show; added to U48, still Erik's.
+- **2.29.0 craft named and charged, 2.30.1 road card:** not exercised (three craftless beats, no road).
+
+**b. Turns (the test character; Vell can't).** At 1236 px.
+
+| # | What I did | Roll | What I got | Click to full telling | Read |
+|---|---|---|---|---|---|
+| 12 | Hold the wall, let my head settle, then ask Ysolt what she sees under the arch (offered, "no roll — just do it") | none; 0 energy | The court stops swinging; Ysolt: "No cart, no footprint", but the spoil on the left-hand cut has been pulled back across the slabs. The clerk's hand closes on his lamp: "If you've brought someone with you, say so now, Warden" | 11–15 s | Both halves told; a quiet beat that moves the mystery. Good |
+| 13 | Press the clerk now, while he is rattled, for the name of whoever held the Registrar's seal (offered) | **96 vs 10**, failure; aided by Bristle; 5 energy | Hale Ostrander closes "like a shutter": the yard keeps no account of who touches a seal, and "you are not to ask that here, not tonight" | 13.2 s | An honest failure, and the right one for pushing too soon. But 10% was never on the card (U48) |
+| 14 | Tell Hale I won't press again; ask only what came down the road tonight (offered) | 12 vs 26, success; 5 energy | A cart, no lantern, two hours past the last bell, took the left-hand fork and was never weighed: "too light to be stone, too heavy to be empty" | 14.6 s | The best kind of recovery beat: backing off bought the clue. The story turns on that cart now |
 
 ## Session 22 notes, written as I go (hourly run, 03:49 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 

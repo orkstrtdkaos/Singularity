@@ -1803,7 +1803,7 @@
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-13T01:25:23.491Z",
+    "lastSharedReadAt": "2026-12-13T01:28:05.950Z",
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
     "lastGenCount": 3985,
@@ -7890,7 +7890,7 @@
     "retrievalTried": {
       "the_farwalker": 99
     },
-    "updatesToldTo": "2.31.5",
+    "updatesToldTo": "2.31.6",
     "newsLog": [
       {
         "day": 12,
@@ -8373,6 +8373,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.31.5 — 44 new, 89 fixed, 27 changed.",
         "loggedAt": "2026-12-13T01:25:33.534Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.31.6",
+        "worldDay": 166,
+        "text": "The game was updated to v2.31.6 — 1 new, 1 fixed, 1 changed.",
+        "loggedAt": "2026-12-13T01:27:55.721Z"
       }
     ],
     "debts": {},
@@ -9494,7 +9502,10 @@
           "Tuning-Warden",
           "Tuning-Warden — Lower Terrace Gateline"
         ],
-        "entityId": "gateline-warden"
+        "entityId": "gateline-warden",
+        "summary": "The tuning-warden is the gateline warden on the Lower Terrace of the Harmonic Heights. Three springs ago, as an apprentice, he witnessed six-count channel light from inside the stone at a lower terrace flow-gate, a sighting that predates his post and the current contamination crisis and may connect the Heights' channels to the system. He kept no record, and he has agreed to testify Thursday, naming the six-count channel light precisely, after gate-senior sanction. Records also show him re-calibrating the third gate anchor after a recurring half-step drift, and keeping to routine gate-checks in the meantime.",
+        "summarisedAt": 8,
+        "summaryDay": 12
       },
       "power-switchback-tollmen": {
         "id": "power-switchback-tollmen",
@@ -10261,8 +10272,8 @@
     "peacemaker"
   ],
   "actionCount": 152,
-  "updatedAt": 1797125133534,
-  "rev": 69,
+  "updatedAt": 1797125311944,
+  "rev": 79,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10624,8 +10635,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 23,
       "grewDay": 12
     },
@@ -10676,8 +10687,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 12
     },
@@ -10787,8 +10798,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 12
     },
@@ -10839,8 +10850,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 12
     },
@@ -10878,8 +10889,8 @@
     "power_the_ceaseless": {
       "lastVerb": "recruit",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 12
     },
@@ -10909,16 +10920,16 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 12
     },
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 12,
-      "wins": 0,
-      "winHow": null,
+      "wins": 2,
+      "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 12
     },
@@ -11064,5 +11075,6 @@
     "regionId": "valley",
     "keys": {}
   },
-  "damagesClosed": {}
+  "damagesClosed": {},
+  "journey": null
 }

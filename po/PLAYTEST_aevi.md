@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F128 · U44 · P45.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F129 · U44 · P45.**
 
 **Session 16 — in progress, started 2026-12-12 21:49 CST (03:49 UTC).**
 
@@ -63,10 +63,23 @@ One turn this run; the round can't be told until Halvard and Usnea choose, and t
 
 Codex opened in 1.5 s. People, Places, Factions, Lore; search works on a name. The first live claim sits on the speaker's page only ("What they've told you"). Nothing on the list or the topic row says a person has told you something unconfirmed; a player has to open each person to find their claims. Noted under U42's neighbour, not a new number: it belongs to P32 (Codex) when CCode next touches it.
 
+### d. Regression (live, v2.32.0, 1288 px; findings not re-checked in Sessions 13–15 first)
+
+| Finding | Seen now | State |
+|---|---|---|
+| F5 Delete beside Play | 🗑 is 22×23 px, 8 px right of Play (58×35); it has a name ("Delete Vell Saumblau") and a title | Open, unchanged |
+| F67 "[d5] [d5]" in the Codex | The whole list and the Kept Hunger's three shown facts read "Day 5 …" with no "[dN]" | ◐ Not seen; the Kept Hunger shows 3 of its 6 facts, so the old doubled one may be among the hidden |
+| F16 two clocks ("since world-day …") | No "world-day" anywhere on the play screen | ◐ Not seen on this screen (it was on the sheet's history line) |
+| F89 Plan's disabled button says nothing | Disabled now because Vell has locked; its title is still "Plan a multi-step gambit", no reason | Open (the reason is new: a lock) |
+| F3 controls under 24 px | 50 on the play screen (the ✦ boosts 13×12, ⓘ 16×16, the Company ＋ 17 px); every control in the new party block is ≥ 24 | Open; the new work is clean |
+| F17 font sizes | 9 sizes on the play screen (9.5 to 24 px); 9.5 px is the smallest | Open (was 11) |
+| U41 whose turn | Gone with turns in 2.32.0 | ✅ |
+
 ### New findings (Session 16)
 
 - **U42 (P3), a party lock takes energy and doesn't say so.** Where: the play column's party block (`app.js` `tableStatusHTML`, the `rolled` hint). Vell locked a no-craft choice: "(success: 14 against 92)", and energy fell 106 → 101 with no line saying why. Solo play's receipt says "Energy −5: an action without a craft 5" (`energyLineHtml`). *Fix:* add the energy to the lock's hint, "(success: 14 against 92 · energy −5)", from `w.resolution.energyTaken`. Impeccable: `clarify`. Small; UI.
 - **U43 (P2, needs Erik), the leader can skip the others the instant they choose.** Where: the party block, leader only. "Go on, they hold back" and "Let the GM play them" appear for every member who hasn't chosen as soon as the leader locks, with nothing about how long they've been gone or whether their tab is open. A leader can hand a friend's character to the GM ten seconds into a round. *Proposed:* show each member's last activity ("here now" / "away 40 min"), and offer the two skip calls only after the spec's timeout (10 minutes, still Erik's call) or when the member's tab is closed; "Wait for them" stays. Impeccable: `clarify`, `harden`.
+- **F128 (P3), one claim on record three times.** Where: Vell's save and the Codex's Kept Hunger page. Usnea's word ("the Kept Hunger whispered in the roots three nights ago") is `claim-1` (a claim, on Tamsin's page, read by Verity as *believes*), and also two plain facts on the Kept Hunger: "A bark-giant says the vessel whispered… This is his word, and not yet confirmed." and "The bark-giant sincerely believes… Verity can show only that he believes it." The GM hedged them in words because they're said, not shown, but they went in as shown facts. When the claim is confirmed or refuted, the two plain facts won't change, and the Codex will hold both stories. *Fix:* when a turn files a `claim`, drop `add` facts in the same turn whose text matches it (same speaker, same content), or attach them to the claim; and tell the GM that a said thing goes in as a claim only. → for CCode with said-and-shown (P27's family); engine. Impeccable: `harden`.
 - **F127 / P44 grew:** the shared table's one cast (`table.cast`, CCODE-774) now carries `tamsin-oakhollow-ruhn`, seeded from Vell's registry at 02:50, so all three GMs hear Usnea Beard as an NPC. P44's done-when now includes the table.
 - **Codex, for P32 when next touched:** a person with an unconfirmed claim on their page looks like any other on the People list ("Tamsin Oakhollow Ruhn · 1 fact"). A small "(said something)" mark on the row would let a player find claims without opening everyone.
 

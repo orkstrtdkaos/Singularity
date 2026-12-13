@@ -620,6 +620,17 @@ function showWhoIs(known) {
  *  Only names the world can ANSWER for are linked: `knownIndex` is built from the roster, the arcs, the
  *  player's own codex and the titles actually earned. A name with no record stays plain text.
  */
+/** F141 — the link's question follows what the name is: a place is asked "where", a thing, creature, arc or power "what",
+ *  a person "who". A Codex topic answers by its own kind; one with no kind keeps "who is this?", as every link did before. */
+function whoisAsk(kind, id) {
+  if (kind === "codex") {
+    const t = Object.values(character?.codex?.topics || {}).find(t => (t?.entityId || t?.id) === id);
+    kind = t?.kind || kind;
+  }
+  if (kind === "place") return "where is this?";
+  if (["thing", "creature", "arc", "faction", "item", "object", "tier"].includes(kind)) return "what is this?";
+  return "who is this?";
+}
 function linkifyKnown(root) {
   if (!root || !character) return;
   let index;
@@ -675,7 +686,7 @@ function linkifyKnown(root) {
       const b = document.createElement("button");
       b.className = "whois"; b.type = "button";
       b.dataset.whois = best.e.id; b.dataset.whoiskind = best.e.kind;
-      b.title = "who is this?";
+      b.title = whoisAsk(best.e.kind, best.e.id);   // F141: a place is "where", a thing "what"; a person "who"
       b.textContent = best.e.name;
       cursor = best.at + best.e.name.length;
       // F136: a button is an inline block, so a line could break between "Corvin" and the "'s" glued to it. Keep what is glued to the name on its line.

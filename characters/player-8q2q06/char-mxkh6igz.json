@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 7,
-  "xp": 675,
+  "xp": 680,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -84,8 +84,8 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4321285562651684,
-    "emotional_logical": -0.06349754982534113,
+    "falsehood_truth": 0.4455221284519099,
+    "emotional_logical": -0.07032267233407408,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13994678015624998,
     "dark_light": 0.028312500000000004,
@@ -98,7 +98,7 @@
   "maxHealth": 55,
   "health": 54,
   "maxEnergy": 154,
-  "energy": 104,
+  "energy": 100,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -287,14 +287,61 @@
         "narration": "You ask it plainly, the way you'd ask for a missing receipt: where is the third stone now, and who else has set eyes on it? Verity comes up under the words, and Quill goes still at the door, the folded leaf pressed flat to her coat.\n\nIlse does not reach for the kettle this time. She turns her palm over on her knee as if the answer were written there. \"It's in the bread crock on the shelf by the door, wrapped in a tea-cloth, under the heel of last week's loaf.\" Her mouth tightens. \"No one has seen it but me. I will not say that I have not looked at it. Twice. Once to be sure of the crack, once because I could not stop.\" It holds, every word. Then the answer keeps going, and you can hear her decide not to stop it. \"There is one more. The crack ran the wrong way for a plain flaw. It ran in a spiral, and the Kept Hunger's closing-ring cracked in a spiral too. I did not tell Corvin that. I did not tell anyone.\"\n\nQuill makes a small sound behind you and bites it off. Under Verity nothing in Ilse's account gives against the true, and you can see what it cost her to hand it over, because she sits very straight, as though waiting to be told how bad it is. The bread crock is four steps from where you stand.",
         "degree": "crit_success",
         "at": "2026-12-13T15:33:54.890Z"
+      },
+      {
+        "player": "I tell Ilse plainly that this needs a true record, made by someone who isn't her or Corvin, and that copying records is how I earn my bread. With Honest Price I name it as work: I'll set down the bundle's true account, the two stones, the pebble, and the cracked third as I find it, in a clean hand for the hall, and I ask who pays a copyist for that here and what the going rate is. I owe Hessa her afternoon's coin and I won't pretend I don't.",
+        "summary": "Vell named the true account of the bundle as copyist's work and asked its price; Ilse gave the hall's rate and offered to pay the first leaf herself, with Corvin likely to cover the rest.",
+        "narration": "You say it as a trade, because it is one. A true account of the bundle, set down by a hand that is neither hers nor Corvin's: the two stones, the river-pebble in its felt, the cracked third as it lies. In a clean copyist's hand, for the hall. Then the price, the way Honest Price wants it said: you will want paying for it, and you ask who pays a copyist for this on the Lower Terrace and what the going rate is. You add that you owe a woman on the terrace wall her afternoon's coin, and you do not intend to pretend otherwise.\n\nIlse does not flinch at the money, and that is what tells you the craft has landed. The room settles around the number being allowed to exist. \"The Warden Council pays for terrace records,\" she says, \"out of the hall's petty box, and the clerk there counts it by the leaf. Three small crystals a leaf, four if it wants the hall's own paper.\" Her mouth tightens, plain and unamused. \"An account like this would run to three leaves, and the hall would not pay it, because the hall would have to read it first. Corvin would, from his own purse, if I put it to him properly. I would pay the first leaf myself.\" Every part of it holds. She is not buying you off; she is pricing a thing she has decided she wants made.\n\nShe does not mention the stone in the crock again. She does look at it, once, at the shelf by the door and the loaf's heel, and then back at you. By the door Quill has lowered the folded leaf, and she says, low and without a footnote for once, \"Three leaves, and you will want to see the stone for the third.\" She is right, and neither of you has asked Ilse for it yet.",
+        "degree": "success",
+        "at": "2026-12-13T15:34:38.127Z"
       }
     ],
     "lastTurn": {
-      "narration": "You ask it plainly, the way you'd ask for a missing receipt: where is the third stone now, and who else has set eyes on it? Verity comes up under the words, and Quill goes still at the door, the folded leaf pressed flat to her coat.\n\nIlse does not reach for the kettle this time. She turns her palm over on her knee as if the answer were written there. \"It's in the bread crock on the shelf by the door, wrapped in a tea-cloth, under the heel of last week's loaf.\" Her mouth tightens. \"No one has seen it but me. I will not say that I have not looked at it. Twice. Once to be sure of the crack, once because I could not stop.\" It holds, every word. Then the answer keeps going, and you can hear her decide not to stop it. \"There is one more. The crack ran the wrong way for a plain flaw. It ran in a spiral, and the Kept Hunger's closing-ring cracked in a spiral too. I did not tell Corvin that. I did not tell anyone.\"\n\nQuill makes a small sound behind you and bites it off. Under Verity nothing in Ilse's account gives against the true, and you can see what it cost her to hand it over, because she sits very straight, as though waiting to be told how bad it is. The bread crock is four steps from where you stand.",
-      "sceneSummary": "Under Verity, Ilse revealed the cracked third stone is hidden in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
+      "narration": "You say it as a trade, because it is one. A true account of the bundle, set down by a hand that is neither hers nor Corvin's: the two stones, the river-pebble in its felt, the cracked third as it lies. In a clean copyist's hand, for the hall. Then the price, the way Honest Price wants it said: you will want paying for it, and you ask who pays a copyist for this on the Lower Terrace and what the going rate is. You add that you owe a woman on the terrace wall her afternoon's coin, and you do not intend to pretend otherwise.\n\nIlse does not flinch at the money, and that is what tells you the craft has landed. The room settles around the number being allowed to exist. \"The Warden Council pays for terrace records,\" she says, \"out of the hall's petty box, and the clerk there counts it by the leaf. Three small crystals a leaf, four if it wants the hall's own paper.\" Her mouth tightens, plain and unamused. \"An account like this would run to three leaves, and the hall would not pay it, because the hall would have to read it first. Corvin would, from his own purse, if I put it to him properly. I would pay the first leaf myself.\" Every part of it holds. She is not buying you off; she is pricing a thing she has decided she wants made.\n\nShe does not mention the stone in the crock again. She does look at it, once, at the shelf by the door and the loaf's heel, and then back at you. By the door Quill has lowered the folded leaf, and she says, low and without a footnote for once, \"Three leaves, and you will want to see the stone for the third.\" She is right, and neither of you has asked Ilse for it yet.",
+      "sceneSummary": "Vell named the true account of the bundle as copyist's work and asked its price; Ilse gave the hall's rate and offered to pay the first leaf herself, with Corvin likely to cover the rest.",
       "choices": [
         {
-          "label": "Ask her to take the stone out and set it on the table, and read it with Plain Seeing",
+          "label": "Ask Ilse to let you see the cracked third stone, so the account is written from the thing itself",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Take the stone's whole matter to Corvin first, and ask him to commission the account from his own purse",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "plan"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Ilse who told her she might open the bundle, and why the hall's front door opened before she knocked",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
@@ -304,27 +351,7 @@
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Ilse who told her she might open the bundle, and why the front door opened for her before she knocked",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "study"
+            "persuade"
           ],
           "abilityId": "verity",
           "spend": "standard",
@@ -334,14 +361,13 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Quill, quietly, whether a spiral crack in a closing-ring means anything she has read",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Step out to the wall and pay Hessa her afternoon's coin before you do anything else",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
             "help"
           ],
           "abilityId": null,
@@ -350,38 +376,20 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null
-        },
-        {
-          "label": "Tell Ilse you will carry this to Corvin yourself, and ask her to come with you",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "lead",
-            "negotiate"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Ilse says the cracked third stone is in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring."
+          "note": "Ilse accepts that a true account of the bundle must be written by a third hand and priced the work; the cracked third stone is still unseen by Vell."
         }
       ],
       "scene": {
@@ -389,11 +397,11 @@
         "npcsPresent": [
           {
             "name": "Ilse Corvane Hathe",
-            "state": "seated on the far stool, hands open on her knees, sitting very straight after handing over where the stone is and what its crack looks like"
+            "state": "seated on the far stool, hands open on her knees, having named the hall's rate and offered to pay the first leaf herself"
           },
           {
             "name": "Quill",
-            "state": "just inside the door, holding the folded leaf, pencil stilled, bitten off a sound"
+            "state": "just inside the door, folded leaf lowered, watching the shelf by the door"
           }
         ],
         "objects": [
@@ -402,14 +410,15 @@
           "two stools and a bench",
           "unlit lamp",
           "kettle on a hook over banked coals",
-          "bread crock on the shelf by the door, with the cracked third stone wrapped in a tea-cloth under last week's loaf",
+          "bread crock on the shelf by the door, with the cracked third stone wrapped in a tea-cloth",
           "Flake of Cantor's Wax in its folded leaf"
         ],
         "threads": [
-          "the cracked third stone is in the bread crock and not yet seen by Vell",
-          "its crack spirals like the Kept Hunger's closing-ring",
+          "the cracked third stone is in the bread crock and not yet seen by Vell; its crack spirals like the Kept Hunger's closing-ring",
           "who told Ilse she might open the bundle",
-          "why the front door opened for her before she knocked"
+          "why the front door opened for her before she knocked",
+          "Vell owes Hessa her afternoon's coin",
+          "who pays for the account: Ilse the first leaf, Corvin perhaps the rest"
         ]
       },
       "npcUpdates": [
@@ -417,11 +426,9 @@
           "op": "update",
           "npcId": "ilse-corvane-hathe",
           "here": true,
-          "note": "Under Verity, told Vell the cracked third stone is in her bread crock, seen by no one else but her, and that its crack spirals like the Kept Hunger's closing-ring; admitted she did not tell Corvin or anyone.",
+          "note": "Priced the work of a true written account: the hall's petty box pays three small crystals a leaf, four on the hall's own paper, but would not pay this account; she will pay the first leaf herself and thinks Corvin would cover the rest.",
           "learned": [
-            "Keeps the cracked third stone wrapped in a tea-cloth in her bread crock",
-            "Has looked at the stone twice, once to confirm the crack and once without reason",
-            "Noticed the crack spirals like the Kept Hunger's closing-ring and told no one"
+            "The Warden Council pays terrace records out of the hall's petty box by the leaf, but would not pay for this account because the hall would have to read it first"
           ],
           "relationshipDelta": 1
         },
@@ -429,25 +436,15 @@
           "op": "update",
           "npcId": "quill",
           "here": true,
-          "note": "Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
-          "relationshipDelta": 0
+          "note": "Said low and without a footnote that three leaves would need the stone seen for the third."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The cracked third seal-stone from the disputed bundle is kept by Ilse Corvane Hathe in her bread crock, wrapped in a tea-cloth under last week's loaf; no one but Ilse has seen it.",
-          "subjectId": "ilse-corvane-hathe",
+          "text": "A true account of the disputed bundle would run to about three leaves; the Warden Council's petty box pays three small crystals a leaf, four on the hall's own paper, but would not pay for this account, and Ilse offers to pay the first leaf herself.",
           "by": "Ilse Corvane Hathe",
-          "to": "the cracked third seal-stone",
-          "at": "the Cantor's kitchen room, bread crock on the shelf by the door"
-        },
-        {
-          "op": "add",
-          "text": "The crack in the third seal-stone runs in a spiral, as the Kept Hunger's closing-ring cracked; Ilse told no one.",
-          "subjectId": "ilse-corvane-hathe",
-          "by": "Ilse Corvane Hathe",
-          "to": "the cracked third seal-stone",
+          "to": "the true account of the bundle",
           "at": "the Cantor's kitchen room"
         }
       ],
@@ -456,53 +453,25 @@
           "topic": "standing-seals",
           "label": "Standing Seals",
           "kind": "lore",
-          "fact": "The cracked third seal-stone from Corvin's disputed bundle is hidden in Ilse's bread crock and its crack spirals the way the Kept Hunger's closing-ring did; Ilse told no one.",
+          "fact": "A true written account of the disputed bundle would run to about three leaves; the Warden Council pays terrace records by the leaf from its petty box but would not pay for this one, so Ilse offers to pay the first leaf herself and expects Corvin could cover the rest.",
           "links": [
-            "quest-the-lawspeakers-seal",
-            "the-kept-hunger",
-            "ilse-corvane-hathe"
-          ]
-        },
-        {
-          "topic": "the-kept-hunger",
-          "label": "The Kept Hunger",
-          "kind": "lore",
-          "fact": "The crack on the bundle's third seal-stone spirals the way the Kept Hunger's closing-ring cracked, which may link the stone to the vessel's rotted seal.",
-          "links": [
-            "standing-seals",
+            "ilse-corvane-hathe",
             "quest-the-lawspeakers-seal"
           ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "The bread crock in the Cantor's kitchen room holds the cracked third seal-stone wrapped in a tea-cloth.",
-          "subPlace": {
-            "name": "The Cantor's Kitchen Room",
-            "parent": "harmonic_heights_terrace",
-            "note": "A small warm room off the Cantor's side-door passage; the cracked third stone is hidden in the bread crock by the door.",
-            "visited": true
-          }
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short exchange"
-      },
-      "sceneEnded": false,
-      "imagePrompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Under Verity, Ilse revealed the cracked third stone is hidden in her bread crock, seen by no one else, and that its crack spirals like the Kept…, at Harmonic Heights — Lower Terrace",
-      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Under%20Verity%2C%20Ilse%20revealed%20the%20cracked%20third%20stone%20is%20hidden%20in%20her%20bread%20crock%2C%20seen%20by%20no%20one%20else%2C%20and%20that%20its%20crack%20spirals%20like%20the%20Kept%E2%80%A6%2C%20at%20Harmonic%20Heights%20%E2%80%94%20Lower%20Terrace%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=19843&nologo=true"
+      "sceneEnded": false
     },
     "sceneState": {
       "setting": "Indoors in the Cantor's kitchen room, off a narrow stone passage behind the side door of the Warden Council's hall, early evening. The lamp is unlit, grey light from a small window, a kettle ticking on a hook over banked coals.",
       "npcsPresent": [
         {
           "name": "Ilse Corvane Hathe",
-          "state": "seated on the far stool, hands open on her knees, sitting very straight after handing over where the stone is and what i"
+          "state": "seated on the far stool, hands open on her knees, having named the hall's rate and offered to pay the first leaf herself"
         },
         {
           "name": "Quill",
-          "state": "just inside the door, holding the folded leaf, pencil stilled, bitten off a sound"
+          "state": "just inside the door, folded leaf lowered, watching the shelf by the door"
         }
       ],
       "objects": [
@@ -515,13 +484,14 @@
         "Flake of Cantor's Wax in its folded leaf"
       ],
       "threads": [
-        "the cracked third stone is in the bread crock and not yet seen by Vell",
-        "its crack spirals like the Kept Hunger's closing-ring",
+        "the cracked third stone is in the bread crock and not yet seen by Vell; its crack spirals like the Kept Hunger's closing-ring",
         "who told Ilse she might open the bundle",
-        "why the front door opened for her before she knocked"
+        "why the front door opened for her before she knocked",
+        "Vell owes Hessa her afternoon's coin",
+        "who pays for the account: Ilse the first leaf, Corvin perhaps the rest"
       ]
     },
-    "beats": 10,
+    "beats": 11,
     "subPlace": {
       "slug": "the-cantor-s-kitchen-room",
       "name": "The Cantor's Kitchen Room",
@@ -531,7 +501,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 19,
+    "hour": 20,
     "realAnchor": null,
     "part": 0.75
   },
@@ -741,14 +711,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Hessa says she would know the grey-stoled woman's face again (a mole under the left eye, a scuffed right heel) and offers to confirm a face from the wall; where the woman went is still unknown.",
         "Vell hired Hessa Dunmarrow to watch the hall steps and kitchen yard on stated terms and confirm the grey-stoled woman's face by yes or no.",
         "Vell read the ground at the Cantor's kitchen yard and found one set of scuffed-heel prints going in at the side door and none coming out; Quill admits she may have overstated the wax as a cantor's.",
         "Quill conceded the wax proves only rope-twine parcel-wax, not a cantor's tying; the identity of the grey-stoled woman and whose hand laid the wax stay open.",
         "Vell knocked at the Cantor's side door; a woman matching Hessa's description (mole under the left eye, grey stole) answered and expected her.",
         "Ilse Corvane Hathe confirmed herself as the grey-stoled woman at the Cantor's side door and admitted she opened the bundle; Vell now sits with her under Verity.",
         "Ilse confirmed the bundle held three seal-stones; one was already cracked, she removed it and tied back a river-pebble in its felt. The cracked stone's whereabouts and who sanctioned her opening are still unknown.",
-        "Ilse says the cracked third stone is in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring."
+        "Ilse says the cracked third stone is in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
+        "Ilse accepts that a true account of the bundle must be written by a third hand and priced the work; the cracked third stone is still unseen by Vell."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1164,7 +1134,8 @@
         "[d5] Walked the kitchen yard's edge with Vell; admitted she is less sure the wax is a cantor's than she sounded.",
         "[d5] Followed Vell into the Cantor's kitchen room, silent, holding the folded leaf.",
         "[d5] Asked whether the third stone's crack matched the Kept Hunger's; Ilse could not say.",
-        "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off."
+        "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
+        "[d5] Said low and without a footnote that three leaves would need the stone seen for the third."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1184,7 +1155,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 6
+      "met": 7
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1282,23 +1253,24 @@
         "locationId": null,
         "day": 5
       },
-      "relationship": 2,
+      "relationship": 3,
       "history": [
         "[d5] Sex recorded as female, from the gender on the record.",
         "[d5] Opened the Cantor's side door to Vell's knock and said Corvin had been saying a Verist would come; has not yet said whether she is the woman Hessa saw.",
         "[d5] Under Verity she agreed to let Vell in and sit; led her to the kitchen room, named herself, and admitted she opened the bundle.",
         "[d5] Under Verity she admitted the bundle held three seal-stones, that she removed a cracked third and tied back a river-pebble in its felt, and that 'settling it properly' was not what she did.",
-        "[d5] Under Verity, told Vell the cracked third stone is in her bread crock, seen by no one else but her, and that its crack spirals like the Kept Hunger's closing-ring; admitted she did not tell Corvin or anyone."
+        "[d5] Under Verity, told Vell the cracked third stone is in her bread crock, seen by no one else but her, and that its crack spirals like the Kept Hunger's closing-ring; admitted she did not tell Corvin or anyone.",
+        "[d5] Priced the work of a true written account: the hall's petty box pays three small crystals a leaf, four on the hall's own paper, but would not pay this account; she will pay the first leaf herself and thinks Corvin would cover the rest."
       ],
       "knownFacts": [
-        "She confirmed she is the Cantor Corvin named and that she opened the bundle",
         "She says she would sooner meet a Verist at her own door than be found through someone else's mouth",
         "Opened the bundle and counted three seal-stones against the bearing-slip",
         "Removed a cracked third stone and wrapped a river-pebble in its felt",
         "Told no one, not Corvin and not the hall",
         "Keeps the cracked third stone wrapped in a tea-cloth in her bread crock",
         "Has looked at the stone twice, once to confirm the crack and once without reason",
-        "Noticed the crack spirals like the Kept Hunger's closing-ring and told no one"
+        "Noticed the crack spirals like the Kept Hunger's closing-ring and told no one",
+        "The Warden Council pays terrace records out of the hall's petty box by the leaf, but would not pay for this account because the hall would have to read it first"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1310,7 +1282,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 5,
+      "met": 6,
       "domains": {
         "primary": "verist"
       },
@@ -3106,7 +3078,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 90,
+    "turnsSinceOffer": 91,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6519,7 +6491,8 @@
           "[d5] The wax lifted from the later notch proves only rope-twine parcel-wax with one hair of twine; Quill concedes she overread it as a cantor's tying from two examples.",
           "[d5] The grey-stoled woman is Ilse Corvane Hathe, Cantor of the Lower Terrace; she admitted opening the bundle and received Vell and Quill in her own kitchen room.",
           "[d5] The disputed bundle held three seal-stones with a bearing-slip; Ilse Corvane Hathe says the third already had a cracked closing-ring and she replaced it with a river-pebble in its felt before tying the bundle closed.",
-          "[d5] The cracked third seal-stone from Corvin's disputed bundle is hidden in Ilse's bread crock and its crack spirals the way the Kept Hunger's closing-ring did; Ilse told no one."
+          "[d5] The cracked third seal-stone from Corvin's disputed bundle is hidden in Ilse's bread crock and its crack spirals the way the Kept Hunger's closing-ring did; Ilse told no one.",
+          "[d5] A true written account of the disputed bundle would run to about three leaves; the Warden Council pays terrace records by the leaf from its petty box but would not pay for this one, so Ilse offers to pay the first leaf herself and expects Corvin could cover the rest."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -7314,17 +7287,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 27.465397343436067,
-    "patient": 1.8009510435312204,
-    "craft": 0.13193780538690256,
-    "generous": 2.378843785652486,
-    "cautious": 20.921993871685324,
-    "strategic": 8.901288634889646,
-    "social": 21.329672046903415,
-    "risky": 4.443236434749548,
-    "carousing": 0.1699507552492334,
-    "ruthless": 2.0601471465296557,
-    "physical": 1.3355506626103093
+    "cerebral": 27.778762409850163,
+    "patient": 1.7559272674429398,
+    "craft": 0.12863936025223,
+    "generous": 2.3193726910111736,
+    "cautious": 20.39894402489319,
+    "strategic": 8.678756419017404,
+    "social": 23.79643024573083,
+    "risky": 4.332155523880809,
+    "carousing": 0.16570198636800254,
+    "ruthless": 2.0086434678664142,
+    "physical": 1.3021618960450516
   },
   "aptitudes": [
     "strategist",
@@ -7335,7 +7308,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 81,
+  "actionCount": 82,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7612,15 +7585,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797176034895,
-  "rev": 279,
+  "updatedAt": 1797176078128,
+  "rev": 280,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 22
+    "the_echo_vale": 23
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7986,10 +7959,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T15:33:54.791Z",
+      "lastAt": "2026-12-13T15:34:38.030Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 13
+      "beats": 14
     }
   ],
   "filmsUnlocked": {
@@ -8488,23 +8461,32 @@
       "by": "Ilse Corvane Hathe",
       "to": "the cracked third seal-stone",
       "at": "the Cantor's kitchen room"
+    },
+    {
+      "id": "f67",
+      "text": "A true account of the disputed bundle would run to about three leaves; the Warden Council's petty box pays three small crystals a leaf, four on the hall's own paper, but would not pay for this account, and Ilse offers to pay the first leaf herself.",
+      "day": 5,
+      "subjectId": null,
+      "by": "Ilse Corvane Hathe",
+      "to": "the true account of the bundle",
+      "at": "the Cantor's kitchen room"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 76,
-    "choices": 75,
-    "questUpdates": 69,
-    "scene": 75,
-    "factUpdates": 51,
-    "codexUpdates": 64,
+    "sceneSummary": 77,
+    "choices": 76,
+    "questUpdates": 70,
+    "scene": 76,
+    "factUpdates": 52,
+    "codexUpdates": 65,
     "placeUpdates": 37,
-    "sceneEnded": 71,
+    "sceneEnded": 72,
     "generateRequest": 2,
-    "characterDeltas": 61,
-    "npcUpdates": 66,
+    "characterDeltas": 62,
+    "npcUpdates": 67,
     "timeOps": 61,
     "_engineClosedScene": 3,
     "ledgerEvents": 4,
@@ -8515,7 +8497,7 @@
     "_round": 2,
     "_leads": 2
   },
-  "_opTurns": 76,
+  "_opTurns": 77,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8537,7 +8519,7 @@
       "unbearable_word": 2,
       "standing_word": 6,
       "direct_path": 2,
-      "honest_price": 1
+      "honest_price": 2
     },
     "coActivations": {
       "true_ground+verity": 0,
@@ -8840,21 +8822,21 @@
     "help": 3,
     "careful": 49,
     "scout": 11,
-    "investigate": 29,
+    "investigate": 30,
     "analyze": 10,
-    "persuade": 38,
+    "persuade": 39,
     "plan": 10,
     "risky": 11,
     "discipline": 2,
     "gamble": 1,
     "travel": 12,
     "prepare": 2,
-    "rapport": 1,
+    "rapport": 2,
     "give": 2,
     "comfort": 1,
     "threaten": 4,
     "finesse": 2,
-    "negotiate": 4,
+    "negotiate": 5,
     "attack": 1,
     "force": 1
   },
@@ -8962,7 +8944,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 44,
+  "_sincePair": 45,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9082,475 +9064,475 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "location": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "region": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "mapHere": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "groundDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "sovereignMark": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "seats": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "lore": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "traditionMotiveDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "sheetsDetail": {
-      "reached": 18,
-      "produced": 17
+      "reached": 19,
+      "produced": 18
     },
     "rules": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "recentTurns": {
-      "reached": 18,
-      "produced": 17
+      "reached": 19,
+      "produced": 18
     },
     "timeLabel": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "npcRegistryDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "mintedUnmetDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "standingDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "recalledDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "caravansDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "presenceDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "sceneState": {
-      "reached": 18,
-      "produced": 17
+      "reached": 19,
+      "produced": 18
     },
     "holdingsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "archDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "debtsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "questsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "structuredQuestsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "companionsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "placeMemoryDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "agesMissingDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "newsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "worldArcsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "legendsPursuableDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "reachableDeadDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "resolution": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "playerInput": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "exactWords": {
-      "reached": 18,
-      "produced": 5
+      "reached": 19,
+      "produced": 6
     },
     "travelDirective": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 2
     },
     "teacherOfferDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 18,
-      "produced": 10
+      "reached": 19,
+      "produced": 11
     },
     "pairDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "heldDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 3
     },
     "placeSlipDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "claimsDetail": {
-      "reached": 18,
-      "produced": 17
+      "reached": 19,
+      "produced": 18
     },
     "evolvedItemsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "perilNote": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "bookkeepingRestate": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "heldMeetDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "repairPanelDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "teacherDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "availableEncounters": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "partyDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "registerDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "legendDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "assignmentsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "schoolsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "sharedCanonDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "wishesDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "journeyDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "benchDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "housesHereDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "jobsDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 18,
-      "produced": 9
+      "reached": 19,
+      "produced": 10
     },
     "passageDetail": {
-      "reached": 17,
+      "reached": 18,
       "produced": 0
     }
   },
@@ -9712,13 +9694,6 @@
   },
   "storyBefore": [
     {
-      "player": "Lift the wax with a blade and keep it, then say nothing yet and watch who reacts when you climb back",
-      "summary": "Vell lifted the cantor's wax from the fallen seal's notch and kept it, cutting her finger slightly, then climbed back in silence; Corvin flinched at her coat, and a Council man at the hall door looked and went in.",
-      "narration": "You work the point of your pen-knife under the lip of the wax and lever. The wax is hard and a little greasy, and it comes away in one curled flake, the shape of the notch printed on its underside. A hair of rope-twine is pressed into it. You fold it into a clean corner of leaf and tuck it into your coat. Quill watches your hands and says nothing, which for her is its own kind of comment. Your thumb has barely left the stone when the blade skates on the frost and opens a thin cut across your forefinger.\n\nYou stand and climb the slope without hurrying, wrapping the finger in the edge of your sleeve. Corvin and Halvard are at the foot of the steps. Corvin has not let go of the bundle, and his eyes go to your coat, then away. On the wall above, Hessa Dunmarrow has stopped pretending to haul rope. Marrow shifts on the stone beside her. Up at the hall's long shadow, a man in a Council sash has come to the door. He looks down the slope once, turns, and goes back inside.\n\nYou say nothing. You let the quiet stretch, and nobody breaks it who ought to. Corvin's grip loosens and tightens again. Hessa, who owes you nothing, is the only one who meets your eye, and she gives you the smallest tilt of her chin toward the hall.\n\n*✦ Flake of Cantor's Wax — added to your pack.*",
-      "degree": "partial",
-      "at": "2026-12-13T14:58:06.041Z"
-    },
-    {
       "player": "Cross to Hessa on the wall and ask quietly what she saw go into the hall",
       "summary": "Vell crossed to Hessa on the wall; Hessa said a woman in a grey cantor's stole went into the Warden Council's hall unannounced, the door opened for her before she knocked.",
       "narration": "You leave Corvin's bench behind and cross the wet flagstones toward the wall, keeping your cut finger wrapped in your sleeve. Hessa Dunmarrow hasn't moved. She stands with her rope coiled loose over one forearm, and the bird is still on the coping beside her. She doesn't turn her head as you come up. She watches the hall door instead.\n\n\"You want to know who went in,\" she says, low, before you've asked. \"Not the sash man. He was already inside when the mist lifted.\" She shifts the rope to the other arm. \"A woman came along the upper rail just after you climbed back down. Grey cantor's stole, hood back, no hurry in her. She didn't look at the cut, and she didn't look at you. She went to the hall door like someone who's been told where to stand.\"\n\nShe finally glances at you, then at the sleeve around your finger, and her mouth tightens a fraction. \"The sash man opened it for her before she knocked. That's not the door of a hall that's surprised.\" Marrow shifts on the stone and says nothing. Hessa adds, quieter still: \"I've hauled on this wall eleven years. I know who's let in and who waits. She's let in.\"",
@@ -9729,7 +9704,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 5,
+    "read": 6,
     "found": 0,
     "last": []
   },

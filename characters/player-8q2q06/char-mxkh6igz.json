@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 9,
-  "xp": 870,
+  "xp": 888,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -92,7 +92,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.35404653735912645,
+    "falsehood_truth": 0.3563442104911701,
     "emotional_logical": -0.028408030826165137,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.16252437063646483,
@@ -253,16 +253,24 @@
         "degree": "success",
         "at": "2026-12-13T20:37:24.212Z",
         "day": 6
+      },
+      {
+        "player": "Lay Corv's hitch beside the sledge's tuck and show Dray exactly how they differ",
+        "summary": "Vell laid Corv's hitch beside the sledge's retied tuck and showed Dray the difference: same direction, but a looser, longer-tailed hand that is neither Corv's nor Hobb's.",
+        "narration": "You lay Corv's hitch across the third sledge's rail, tail to tail against the retied tuck, and hold them there for Dray to see. Plain Seeing settles on the two knots and they come apart cleanly. The turns are the same, right over left, which is what made them look alike. But Corv's tail is dressed short and flat, bitten down tight. The sledge's tuck sits loose, the tail left long, and the hand that made it let the rope do the work. Quill's lens drifts in over your wrist. \"Same direction, different hand,\" she murmurs, and she is careful to say it for Dray and not for you.\n\nDray steps in close and looks from one to the other without touching either. His jaw is tight. \"Right-over-left is Corv's way,\" he says slowly. \"It isn't the Tucks'. And that,\" and he nods at the sledge, \"isn't Corv's either. Corv doesn't leave a tail like that. Not ever.\" Behind his brother, Wick lets out a breath he must have been holding since the knots came out. Corv hasn't moved his palm. He is watching Dray's face and nothing else.\n\nYou turn the account over once more, the way you would a ledger line. Hobb's story holds as far as it goes. Corv's holds, and the Tucks' holds, and Dray's does too. Nobody here is making up what they say. What none of them can tell you is who stood at the bend at grey-dark with a hand that ties like Corv's, loosely, and a blade. The tuck was copied by someone who watched Corv tie and did it badly, and who did not know how he leaves a tail. Dray looks up from the rope at the dark below the bend, where the thin note has come nearer.",
+        "degree": "crit_success",
+        "at": "2026-12-13T21:17:03.378Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You turn to Corv and ask him to tie the hitch the way he ties it. He takes a breath through his nose and sets the coil down at his boot. Then he reaches past Hobb for the free rope-end, and his hands go to it without any hurry.\n\nTwo turns round the sledge rail, tail doubled back, and he tucks it right-over-left. His fingers are very steady. He lays the finished hitch across his open palm where you can see it, and looks at you rather than at the knot. \"Right-over-left. Always have,\" he says. \"You'll see it's not the same.\"\n\nYou look from his hitch to the tuck on the third sledge's tail. He's right that it isn't the same. His turns lie tighter, the tail dressed short and flat, and the one on the lashing sits loose, with the tail left long before the cut took it. Both tuck the same way, though, and that is the part nobody has said aloud yet. Behind him Hobb has gone still with his own rope-end hanging from his fist, and Wick is looking at Dray. Dray hasn't moved at all. Quill lowers her lens an inch and lets out a small breath, as if she means to speak and thinks better of it.",
-      "sceneSummary": "Vell asked Corv to tie the hitch his way; he tied it right-over-left, steady and tighter-dressed than the retied tuck on the sledge, which tucks the same way but is a different hand's work.",
+      "narration": "You lay Corv's hitch across the third sledge's rail, tail to tail against the retied tuck, and hold them there for Dray to see. Plain Seeing settles on the two knots and they come apart cleanly. The turns are the same, right over left, which is what made them look alike. But Corv's tail is dressed short and flat, bitten down tight. The sledge's tuck sits loose, the tail left long, and the hand that made it let the rope do the work. Quill's lens drifts in over your wrist. \"Same direction, different hand,\" she murmurs, and she is careful to say it for Dray and not for you.\n\nDray steps in close and looks from one to the other without touching either. His jaw is tight. \"Right-over-left is Corv's way,\" he says slowly. \"It isn't the Tucks'. And that,\" and he nods at the sledge, \"isn't Corv's either. Corv doesn't leave a tail like that. Not ever.\" Behind his brother, Wick lets out a breath he must have been holding since the knots came out. Corv hasn't moved his palm. He is watching Dray's face and nothing else.\n\nYou turn the account over once more, the way you would a ledger line. Hobb's story holds as far as it goes. Corv's holds, and the Tucks' holds, and Dray's does too. Nobody here is making up what they say. What none of them can tell you is who stood at the bend at grey-dark with a hand that ties like Corv's, loosely, and a blade. The tuck was copied by someone who watched Corv tie and did it badly, and who did not know how he leaves a tail. Dray looks up from the rope at the dark below the bend, where the thin note has come nearer.",
+      "sceneSummary": "Vell laid Corv's hitch beside the sledge's retied tuck and showed Dray the difference: same direction, but a looser, longer-tailed hand that is neither Corv's nor Hobb's.",
       "choices": [
         {
-          "label": "Ask Corv who else on this grade ties right-over-left, and who'd have the run of the third sledge",
-          "attribute": "social",
-          "subAttribute": "insight",
+          "label": "Tell Dray plainly that whoever retied it copied Corv's direction without knowing how he dresses a tail, and that the thin man in the grey coat is the one to find",
+          "attribute": "mental",
+          "subAttribute": "reason",
           "axes": {
             "falsehood_truth": 0.3
           },
@@ -272,25 +280,43 @@
             "persuade",
             "study"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "verity",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Lay Corv's hitch beside the sledge's tuck and show Dray exactly how they differ",
+          "label": "Ask Corv what he did after he saw the thin man at the bend at grey-dark",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Set the single narrow-toed print beside the sledge's cut and name the thin man as the stranger on this grade",
           "attribute": "mental",
-          "subAttribute": "reason",
+          "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.25
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "plan"
+            "scout",
+            "study"
           ],
           "abilityId": "the_plain_seeing",
           "spend": "standard",
@@ -300,40 +326,18 @@
           "emergenceId": null
         },
         {
-          "label": "Tell Corv you believe the thin man at the bend is who you want, and ask what he did after seeing him",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
+          "label": "Say nothing yet and listen toward the thin singing note below the bend as it nears",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "scout"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Walk the sledges down the bend's mouth toward the singing note, with the print left untouched behind you",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {
-            "chaos_order": 0.1
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
+            "scout",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "standard",
+          "abilityId": "thin_place_sense",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -344,28 +348,39 @@
       "characterDeltas": {
         "health": 0,
         "energy": 0,
-        "inventoryAdd": [],
-        "inventoryRemove": [],
-        "xp": 2
+        "xp": 10
       },
-      "ledgerEvents": [],
+      "ledgerEvents": [
+        {
+          "what": "Vell laid Corv's hitch beside the retied tuck on the third sledge before Dray Pell and the Tuck brothers and showed it was a different, looser hand.",
+          "tags": [
+            "inquiry"
+          ],
+          "visibility": "witnessed",
+          "spectrumDeltas": {
+            "falsehood_truth": 0.1
+          },
+          "impactsLocal": false
+        }
+      ],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Corv tied the hitch right-over-left, tighter and shorter-tailed than the retied tuck on the third sledge; same direction, different hand."
+          "note": "The retied tuck on the third sledge copies Corv's right-over-left direction but is a looser, longer-tailed hand that is neither Corv's nor Hobb's; Dray has seen it."
         }
       ],
+      "stageOps": [],
       "scene": {
         "setting": "Outdoors at the mouth of the lower switchback bend on the Lower Terrace grade, night in mid-spring, grey grown-stone, the haul halted behind you, a thin singing note close below.",
         "npcsPresent": [
           {
             "name": "Dray Pell",
-            "state": "on the lead sledge, boot down off the rail, silent, watching the two hitches"
+            "state": "standing close to the third sledge's rail, looking from Corv's hitch to the retied tuck, jaw tight, eyes turning toward the dark below the bend"
           },
           {
-            "name": "Corv Dray",
-            "state": "standing with his finished hitch open on his palm, eyes on Vell, hands steady"
+            "name": "Corv Ivar Quarrie",
+            "state": "palm still level, watching Dray's face, saying nothing"
           },
           {
             "name": "Hessa Dunmarrow",
@@ -373,29 +388,29 @@
           },
           {
             "name": "Quill",
-            "state": "crouched beside you, lens lowered an inch, about to speak and holding it"
+            "state": "beside you, lens drifted in over the two knots, speaking low for Dray's ears"
           },
           {
             "name": "Hobb Tuck",
-            "state": "holding a free rope-end, still, looking at Corv's hitch"
+            "state": "holding the free rope-end, still, eyes on Corv's hitch"
           },
           {
             "name": "Wick Tuck",
-            "state": "beside his brother, looking toward Dray"
+            "state": "beside his brother, breath let out, looking at Dray"
           }
         ],
         "objects": [
-          "the sawn rope-end in Vell's palm",
-          "the narrow-toed print at the outer lip",
-          "the third sledge's lashing, tail retied right-over-left and then cut, loose and long-tailed",
-          "Corv's finished hitch, tight and short-tailed",
+          "Corv's hitch laid beside the sledge's retied tuck, one short and flat, one loose and long-tailed",
+          "the sawn rope-end",
+          "the narrow-toed print at the outer lip of the bend",
+          "the third sledge's lashing, retied right-over-left and cut just past the tuck",
           "the halted line of roped sledges",
           "Vell's second book, in her coat",
           "the grey felt scrap at the bend's inner side"
         ],
         "threads": [
-          "whoever retied the tail ties right-over-left like Corv but in a looser hand, and is not Hobb",
-          "Corv has not yet answered what he did after seeing the thin man",
+          "whoever retied the tuck copied Corv's direction but not his tail, and is not Hobb",
+          "Corv has not yet said what he did after seeing the thin man",
           "the thin man in the grey coat is still unplaced",
           "the singing note from below the bend is near now"
         ]
@@ -403,55 +418,99 @@
       "npcUpdates": [
         {
           "op": "update",
+          "npcId": "dray-pell",
+          "here": true,
+          "note": "Stood close over the two hitches and said Corv's way is right-over-left and the sledge's tuck is not his; looked down the bend toward the singing.",
+          "relationshipDelta": 1
+        },
+        {
+          "op": "update",
           "npcId": "corv-lead-man",
           "here": true,
-          "note": "Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare.",
+          "note": "Held his palm level while Vell laid his hitch against the sledge's tuck, and watched Dray's face rather than the knots.",
           "learned": [
-            "Ties right-over-left, tight, with the tail dressed short and flat"
-          ],
-          "skillsObserved": [
-            "haul-hitch knotting"
+            "Dray said aloud that Corv does not leave a tail like the one on the sledge"
           ],
           "relationshipDelta": 1
         },
         {
           "op": "update",
-          "npcId": "dray-pell",
+          "npcId": "broad-tuck-brother",
           "here": true,
-          "note": "Watched Corv tie and said nothing."
+          "note": "Stood still beside Wick with the rope-end, watching Corv's hitch as it was set against the sledge's tuck."
         },
         {
           "op": "update",
-          "npcId": "broad-tuck-brother",
+          "npcId": "wick-tuck",
           "here": true,
-          "note": "Went still, rope-end hanging, watching Corv's hitch."
+          "note": "Let out a held breath when the knots came apart and looked to Dray."
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Stood a step behind Vell, hands in her sleeves, watching Dray."
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Held her lens over the two knots and said, for Dray's ears, that the direction matches and the hand does not."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Corv Dray ties his haul-hitch right-over-left, tight, with the tail dressed short and flat; the retied tuck on the third sledge's lashing tucks the same way but sits loose with a long tail, a different hand's work.",
-          "by": "Corv Dray",
-          "to": "the haul-hitch",
+          "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv never does, so whoever made it watched him tie and did not know how he dresses a tail.",
+          "by": "Vell Saumblau",
+          "to": "the retied tuck on the third sledge's lashing",
           "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
+        },
+        {
+          "op": "add",
+          "text": "Dray Pell saw Corv's hitch laid beside the retied tuck and said aloud that the tuck is neither a Tuck's tie nor Corv's.",
+          "by": "Dray Pell",
+          "to": "the retied tuck on the third sledge's lashing",
+          "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
+        },
+        {
+          "op": "expose",
+          "id": "claim-4",
+          "how": "Plain Seeing laid the sledge's own lashing, retied and cut by a hand not his crew's, against the crew's hitches, and the crew's claim that nobody on it cuts rope or retied the line does not stand beside what the knot shows."
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quick comparison at the bend"
-      },
-      "sceneEnded": false
+      "codexUpdates": [
+        {
+          "topic": "quest-the-lawspeakers-seal",
+          "label": "The Lawspeaker's Seal",
+          "kind": "lore",
+          "fact": "The retied tuck on the third sledge copies Corv's right-over-left direction but is looser with a long tail; Hobb, Wick, Corv and Dray all say what they say honestly, and the hand that made it is another's.",
+          "links": [
+            "corv-lead-man",
+            "dray-pell",
+            "harmonic-heights-terrace"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "At the lower switchback bend, Corv's hitch was laid beside the third sledge's retied tuck and the two compared before Dray Pell and the crew."
+        }
+      ],
+      "sceneEnded": false,
+      "imagePrompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Vell laid Corv's hitch beside the sledge's retied tuck and showed Dray the difference: same direction, but a looser, longer-tailed hand that is…, at Harmonic Heights — Lower Terrace",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Vell%20laid%20Corv's%20hitch%20beside%20the%20sledge's%20retied%20tuck%20and%20showed%20Dray%20the%20difference%3A%20same%20direction%2C%20but%20a%20looser%2C%20longer-tailed%20hand%20that%20is%E2%80%A6%2C%20at%20Harmonic%20Heights%20%E2%80%94%20Lower%20Terrace%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=59191&nologo=true"
     },
     "sceneState": {
       "setting": "Outdoors at the mouth of the lower switchback bend on the Lower Terrace grade, night in mid-spring, grey grown-stone, the haul halted behind you, a thin singing note close below.",
       "npcsPresent": [
         {
           "name": "Dray Pell",
-          "state": "on the lead sledge, boot down off the rail, silent, watching the two hitches"
+          "state": "standing close to the third sledge's rail, looking from Corv's hitch to the retied tuck, jaw tight, eyes turning toward "
         },
         {
-          "name": "Corv Dray",
-          "state": "standing with his finished hitch open on his palm, eyes on Vell, hands steady"
+          "name": "Corv Ivar Quarrie",
+          "state": "palm still level, watching Dray's face, saying nothing"
         },
         {
           "name": "Hessa Dunmarrow",
@@ -459,34 +518,34 @@
         },
         {
           "name": "Quill",
-          "state": "crouched beside you, lens lowered an inch, about to speak and holding it"
+          "state": "beside you, lens drifted in over the two knots, speaking low for Dray's ears"
         },
         {
           "name": "Hobb Tuck",
-          "state": "holding a free rope-end, still, looking at Corv's hitch"
+          "state": "holding the free rope-end, still, eyes on Corv's hitch"
         },
         {
           "name": "Wick Tuck",
-          "state": "beside his brother, looking toward Dray"
+          "state": "beside his brother, breath let out, looking at Dray"
         }
       ],
       "objects": [
-        "the sawn rope-end in Vell's palm",
-        "the narrow-toed print at the outer lip",
-        "the third sledge's lashing, tail retied right-over-left and then cut, loose and ",
-        "Corv's finished hitch, tight and short-tailed",
+        "Corv's hitch laid beside the sledge's retied tuck, one short and flat, one loose",
+        "the sawn rope-end",
+        "the narrow-toed print at the outer lip of the bend",
+        "the third sledge's lashing, retied right-over-left and cut just past the tuck",
         "the halted line of roped sledges",
         "Vell's second book, in her coat",
         "the grey felt scrap at the bend's inner side"
       ],
       "threads": [
-        "whoever retied the tail ties right-over-left like Corv but in a looser hand, and is not Hobb",
-        "Corv has not yet answered what he did after seeing the thin man",
+        "whoever retied the tuck copied Corv's direction but not his tail, and is not Hobb",
+        "Corv has not yet said what he did after seeing the thin man",
         "the thin man in the grey coat is still unplaced",
         "the singing note from below the bend is near now"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -496,7 +555,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 21,
+    "hour": 22,
     "realAnchor": null,
     "part": 0.75
   },
@@ -706,14 +765,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed.",
         "At the bend's mouth, the sawn rope-end lay beside the still print, and the third sledge's lashing showed a fresh blade cut, contradicting Dray Pell's claim that his crew does not cut rope.",
         "The sawn rope-end by the still print and the fresh cut on Dray Pell's third-sledge lashing match as one blade's single drawn pass.",
         "Hessa confirmed her full coin was paid; the matched cuts now sit between Vell and Dray Pell on the grade.",
         "Dray named who handled the lashing and admitted Corv was alone at the bend at grey-dark.",
         "The Tuck brothers are called down to account for how the third sledge's load and lashing were set.",
         "The third sledge's lashing was retied in a hand that is not Hobb Tuck's, just before the cut.",
-        "Corv tied the hitch right-over-left, tighter and shorter-tailed than the retied tuck on the third sledge; same direction, different hand."
+        "Corv tied the hitch right-over-left, tighter and shorter-tailed than the retied tuck on the third sledge; same direction, different hand.",
+        "The retied tuck on the third sledge copies Corv's right-over-left direction but is a looser, longer-tailed hand that is neither Corv's nor Hobb's; Dray has seen it."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1421,7 +1480,6 @@
       },
       "relationship": 10,
       "history": [
-        "[d6] Slept at her crate at the edge of the light and was up coiling rope before first grey, watching the wall.",
         "[d6] Led Vell to the upper wall and introduced Dray Pell, then stayed back and watched.",
         "[d6] Thanked again by Vell; returned to her crate with a coil of rope.",
         "[d6] walks beside you down the grade, listening toward the singing",
@@ -1430,7 +1488,8 @@
         "[d6] Watching down the grade toward the singing, hands drawn into her sleeves.",
         "[d6] Watched Dray as the lashing was seen.",
         "[d6] Told Vell quietly that the full coin reached her, counted aloud at the crate, and that nothing hangs on it.",
-        "[d6] Stayed quiet at Vell's shoulder while Dray talked."
+        "[d6] Stayed quiet at Vell's shoulder while Dray talked.",
+        "[d6] Stood a step behind Vell, hands in her sleeves, watching Dray."
       ],
       "knownFacts": [
         "Cannot leave the wall until the week's rope is paid out",
@@ -1459,7 +1518,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 28,
+      "met": 29,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
       "_portraitTier": "devoted"
     },
@@ -1700,9 +1759,8 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
-        "[d6] Rides the lead sledge, back turned, while Vell and Corv talk behind him.",
         "[d6] Riding the lead sledge, back turned, unaware of what Corv has just told Vell.",
         "[d6] Riding the lead sledge, easing into the bend, still unaware of what Corv has told Vell.",
         "[d6] Held at the bend; Vell saw the fresh cut on his own third-sledge lashing, which contradicts what he said about his crew.",
@@ -1711,7 +1769,8 @@
         "[d6] Listed who handled the third sledge's lashing; let slip that Corv was alone at the bend at grey-dark.",
         "[d6] Called the Tuck brothers down the line at Vell's asking, flat and without argument.",
         "[d6] Went quiet looking at the retied tuck; his jaw stopped working.",
-        "[d6] Watched Corv tie and said nothing."
+        "[d6] Watched Corv tie and said nothing.",
+        "[d6] Stood close over the two hitches and said Corv's way is right-over-left and the sledge's tuck is not his; looked down the bend toward the singing."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1741,7 +1800,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 17,
+      "met": 18,
       "grown": {
         "wants": [
           {
@@ -1749,7 +1808,7 @@
             "text": "to bring every load down clean and keep my crew whole",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -1760,7 +1819,7 @@
             "text": "that someone under me did something I'll have to answer for and can't undo",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -1771,7 +1830,7 @@
             "text": "to carry blame for a man who cut rope behind my back",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -1783,16 +1842,16 @@
             "day": 166,
             "seen": 166,
             "idle": 0,
-            "times": 1,
+            "times": 2,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to know what the Tuck brothers will say before Vell does",
-        "hides": "that I'm not sure anymore what Corv was doing alone at that bend",
+        "wants": "to see clearly whether the cut tuck matches Corv's hand or the Tuck brothers'",
+        "hides": "that I doubted Corv at grey-dark and said nothing to anyone",
         "day": 166,
-        "rel": 0,
+        "rel": 1,
         "note": ""
       }
     },
@@ -1831,9 +1890,8 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "relationship": 6,
+      "relationship": 7,
       "history": [
-        "[d6] Held Vell's eye and gave her the figure he saw at the bend: a thin man, grey coat, hood down, at the outer edge, a stranger to him.",
         "[d6] Watched Vell write his account of the thin man in her second book and heard it would go nowhere until the felt and cut were tested.",
         "[d6] Gave the thin man's bearing once Vell repeated her condition; kept the face unplaced.",
         "[d6] Heard Vell say the ground backed his account of the thin man; eased on the line.",
@@ -1842,7 +1900,8 @@
         "[d6] Heard Dray name him as alone at the bend and has not yet answered.",
         "[d6] Watched the retied tuck and said nothing.",
         "[d6] Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare.",
-        "[d6] You know this person's name now: Corv Ivar Quarrie (was \"Corv Dray\")"
+        "[d6] You know this person's name now: Corv Ivar Quarrie (was \"Corv Dray\")",
+        "[d6] Held his palm level while Vell laid his hitch against the sledge's tuck, and watched Dray's face rather than the knots."
       ],
       "knownFacts": [
         "Says he has cut rope on this grade a hundred times and never left an end lying",
@@ -1850,7 +1909,8 @@
         "Asked how Vell would test it, and was told felt against felt and cut against blade before any name",
         "Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower switchback at grey-dark; did not know him off this grade",
         "The thin man stood perfectly still while everything else on the grade moved, and watched the sledges rather than the road",
-        "Ties right-over-left, tight, with the tail dressed short and flat"
+        "Ties right-over-left, tight, with the tail dressed short and flat",
+        "Dray said aloud that Corv does not leave a tail like the one on the sledge"
       ],
       "skillsObserved": [
         "haul-hitch knotting"
@@ -1868,7 +1928,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 13,
+      "met": 14,
       "grown": {
         "wants": [
           {
@@ -1876,7 +1936,7 @@
             "text": "to know who Vell Saumblau is protecting or hunting before I hand anything over",
             "day": 166,
             "seen": 166,
-            "idle": 5,
+            "idle": 6,
             "times": 1,
             "why": "shown"
           },
@@ -1885,7 +1945,7 @@
             "text": "to give a name that lands safely, not to regret it before we reach the bottom",
             "day": 166,
             "seen": 166,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "shown"
           },
@@ -1894,7 +1954,7 @@
             "text": "to see my words land in that book before I say another syllable",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "shown"
           },
@@ -1903,7 +1963,7 @@
             "text": "to know the name stays in that second book and nowhere else before I say more",
             "day": 166,
             "seen": 166,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "shown"
           },
@@ -1912,7 +1972,7 @@
             "text": "to know what she sees at that rope-end before we move the sledges another foot",
             "day": 166,
             "seen": 166,
-            "idle": 1,
+            "idle": 2,
             "times": 1,
             "why": "shown"
           },
@@ -1921,7 +1981,7 @@
             "text": "to be trusted with the hard work, not just the heavy loads",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -1932,7 +1992,7 @@
             "text": "naming someone and having it used wrong",
             "day": 166,
             "seen": 166,
-            "idle": 5,
+            "idle": 6,
             "times": 1,
             "why": "shown"
           },
@@ -1941,7 +2001,7 @@
             "text": "that the name reaches somewhere I didn't intend before the felt and the cut are tested",
             "day": 166,
             "seen": 166,
-            "idle": 4,
+            "idle": 5,
             "times": 1,
             "why": "shown"
           },
@@ -1950,7 +2010,7 @@
             "text": "she writes it down and it travels faster than the felt can be tested",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "shown"
           },
@@ -1959,7 +2019,7 @@
             "text": "that more detail is more rope around someone's neck before the felt and cut are even tested",
             "day": 166,
             "seen": 166,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "shown"
           },
@@ -1968,7 +2028,7 @@
             "text": "that rope was cut after I last walked this grade, and my word was already given",
             "day": 166,
             "seen": 166,
-            "idle": 1,
+            "idle": 2,
             "times": 1,
             "why": "shown"
           },
@@ -1977,7 +2037,7 @@
             "text": "that one day a job I vouch for will go wrong and I won't see it coming",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -1988,7 +2048,7 @@
             "text": "to give a name without knowing what happens next with it",
             "day": 166,
             "seen": 166,
-            "idle": 5,
+            "idle": 6,
             "times": 1,
             "why": "shown"
           },
@@ -1997,7 +2057,7 @@
             "text": "to add anything more until the ink is on the page and I see it",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "shown"
           },
@@ -2006,7 +2066,7 @@
             "text": "to give bearing and face without hearing her repeat the condition first",
             "day": 166,
             "seen": 166,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "shown"
           },
@@ -2015,7 +2075,7 @@
             "text": "to let loyalty to Dray run ahead of what is true",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -2026,23 +2086,25 @@
             "text": "that I am more uncertain of people than I let on — I read rope better than I read men",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "to know where this is pointing before I put my hands in it",
-        "hides": "that my hands are very steady and I want them to be watching that",
+        "wants": "to hear what Dray says when he sees it laid out plain",
+        "hides": "that my chest is tight",
         "day": 166,
-        "rel": 6,
+        "rel": 7,
         "note": ""
       },
       "aliases": [
         "Corv Dray"
       ],
-      "nameRevealed": true
+      "nameRevealed": true,
+      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lean%20hauler%20with%20a%20coil%20over%20one%20shoulder%20and%20a%20hand%20resting%20on%20the%20line%2C%20walking%20just%20ahead%20of%20you.%2C%20character%20portrait%2C%20named%20Corv%20Ivar%20Quarrie%2C%20man%2C%20Dray%20Pell's%20lead%20man%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=99950&nologo=true",
+      "_portraitTier": "devoted"
     },
     "broad-tuck-brother": {
       "id": "broad-tuck-brother",
@@ -2057,7 +2119,8 @@
       "history": [
         "[d6] Answered Vell's question first and talked over his brother.",
         "[d6] Showed his own habitual left-over-right hitch and saw the sledge's retied tuck was not his.",
-        "[d6] Went still, rope-end hanging, watching Corv's hitch."
+        "[d6] Went still, rope-end hanging, watching Corv's hitch.",
+        "[d6] Stood still beside Wick with the rope-end, watching Corv's hitch as it was set against the sledge's tuck."
       ],
       "knownFacts": [
         "Says he and his brother wedged and lashed four blocks at the loading line and left them for Dray's check",
@@ -2079,7 +2142,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 3
+      "met": 4
     },
     "stooped-tuck-brother": {
       "id": "stooped-tuck-brother",
@@ -2213,7 +2276,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked.",
         "[d5] The Cantor's side door of the Warden Council's hall lets onto the kitchen yard.",
         "[d5] The kitchen yard behind the Warden Council's hall is wet slate with a rain-barrel, split kindling, and the Cantor's worn-step side door; one set of scuffed-heel prints leads to the door and none lead away.",
         "[d5] The Cantor's side door opens onto a warm side passage with a kettle cooling inside.",
@@ -2224,7 +2286,8 @@
         "[d6] Fresh drag-marks on the lower switchback were read as the work of a practiced crew: the runners ride the crown of each bend and avoid the loose verge.",
         "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow.",
         "[d6] The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found.",
-        "[d6] A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges."
+        "[d6] A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges.",
+        "[d6] At the lower switchback bend, Corv's hitch was laid beside the third sledge's retied tuck and the two compared before Dray Pell and the crew."
       ],
       "flags": {},
       "subPlaces": {
@@ -3903,7 +3966,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 128,
+    "turnsSinceOffer": 129,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7565,7 +7628,8 @@
           "[d6] The sawn end by the still print and the cut on Dray Pell's own lashing share one blade's single drawn pass, tying whoever cut the line on the grade to Dray's crew's gear.",
           "[d6] Dray Pell named the Tuck brothers and Corv as having handled the third sledge's lashing; the same blade cut it and the sawn end by the still print.",
           "[d6] The Tuck brothers set the third sledge's load at the loading line and were called down to account for it; the broad one answered first and talked over his brother.",
-          "[d6] The third sledge's lashing was retied in a right-over-left tuck by a hand that is not Hobb Tuck's, then cut just past it, so whoever cut the line first undid and retied the Tucks' knot."
+          "[d6] The third sledge's lashing was retied in a right-over-left tuck by a hand that is not Hobb Tuck's, then cut just past it, so whoever cut the line first undid and retied the Tucks' knot.",
+          "[d6] The retied tuck on the third sledge copies Corv's right-over-left direction but is looser with a long tail; Hobb, Wick, Corv and Dray all say what they say honestly, and the hand that made it is another's."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -8203,17 +8267,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.71278258214546,
-    "patient": 0.7238824913411672,
-    "craft": 0.9314771436746389,
-    "generous": 3.495087826701991,
-    "cautious": 26.30444109129335,
-    "strategic": 8.402665117634964,
-    "social": 23.349684264430877,
-    "risky": 1.7859347546159945,
-    "carousing": 0.068310783103747,
-    "ruthless": 0.8280649572990084,
-    "physical": 0.5368173357267266
+    "cerebral": 20.219963017591823,
+    "patient": 0.7057854290576381,
+    "craft": 0.9081902150827729,
+    "generous": 3.4077106310344414,
+    "cautious": 25.646830064011013,
+    "strategic": 9.19259848969409,
+    "social": 22.765942157820106,
+    "risky": 1.7412863857505947,
+    "carousing": 0.06660301352615332,
+    "ruthless": 0.8073633333665332,
+    "physical": 0.5233969023335584
   },
   "aptitudes": [
     "silver_tongue",
@@ -8223,7 +8287,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 117,
+  "actionCount": 118,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8280,6 +8344,24 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 100,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Vell laid Corv's hitch beside the sledge's retied tuck and showed Dray the difference: same dire",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Vell%20laid%20Corv's%20hitch%20beside%20the%20sledge's%20retied%20tuck%20and%20showed%20Dray%20the%20difference%3A%20same%20direction%2C%20but%20a%20looser%2C%20longer-tailed%20hand%20that%20is%E2%80%A6%2C%20at%20Harmonic%20Heights%20%E2%80%94%20Lower%20Terrace%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=59191&nologo=true",
+      "caption": "Vell laid Corv's hitch beside the sledge's retied tuck and showed Dray the difference: sam",
+      "worldDay": 166,
+      "at": "2026-12-13T21:17:03.384Z"
+    },
+    {
+      "kind": "portrait",
+      "prompt": "A lean hauler with a coil over one shoulder and a hand resting on the line, walking just ahead of you., character portrait, named Corv Ivar Quarrie, man, Dray Pell's lead man",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lean%20hauler%20with%20a%20coil%20over%20one%20shoulder%20and%20a%20hand%20resting%20on%20the%20line%2C%20walking%20just%20ahead%20of%20you.%2C%20character%20portrait%2C%20named%20Corv%20Ivar%20Quarrie%2C%20man%2C%20Dray%20Pell's%20lead%20man%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=99950&nologo=true",
+      "caption": "Corv Ivar Quarrie — devoted",
+      "worldDay": 166,
+      "at": "2026-12-13T21:17:03.371Z",
+      "subjectKind": "npc",
+      "subjectId": "corv-lead-man"
+    },
     {
       "kind": "moment",
       "prompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Vell asked the Tuck brothers to show how they tied the lashing and found the third sledge's tail",
@@ -8558,8 +8640,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797196558119,
-  "rev": 372,
+  "updatedAt": 1797196623389,
+  "rev": 375,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8942,10 +9024,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T20:37:24.203Z",
+      "lastAt": "2026-12-13T21:17:03.356Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 51
+      "beats": 52
     }
   ],
   "filmsUnlocked": {
@@ -9704,26 +9786,44 @@
       "by": "Corv Dray",
       "to": "the haul-hitch",
       "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f92",
+      "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv never does, so whoever made it watched him tie and did not know how he dresses a tail.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the retied tuck on the third sledge's lashing",
+      "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f93",
+      "text": "Dray Pell saw Corv's hitch laid beside the retied tuck and said aloud that the tuck is neither a Tuck's tie nor Corv's.",
+      "day": 6,
+      "subjectId": null,
+      "by": "Dray Pell",
+      "to": "the retied tuck on the third sledge's lashing",
+      "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 108,
-    "choices": 107,
-    "questUpdates": 94,
-    "scene": 107,
-    "factUpdates": 71,
-    "codexUpdates": 74,
-    "placeUpdates": 41,
-    "sceneEnded": 98,
+    "sceneSummary": 109,
+    "choices": 108,
+    "questUpdates": 95,
+    "scene": 108,
+    "factUpdates": 72,
+    "codexUpdates": 75,
+    "placeUpdates": 42,
+    "sceneEnded": 99,
     "generateRequest": 2,
-    "characterDeltas": 88,
-    "npcUpdates": 96,
+    "characterDeltas": 89,
+    "npcUpdates": 97,
     "timeOps": 86,
     "_engineClosedScene": 6,
-    "ledgerEvents": 5,
+    "ledgerEvents": 6,
     "gambitApt": 1,
     "moveTo": 7,
     "newEncounter": 1,
@@ -9733,7 +9833,7 @@
     "exchangeOps": 2,
     "imagePrompt": 1
   },
-  "_opTurns": 108,
+  "_opTurns": 109,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -10116,18 +10216,26 @@
       "day": 6,
       "worldDay": 166,
       "actionCount": 115
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 6,
+      "worldDay": 166,
+      "actionCount": 117
     }
   ],
   "skillUses": {
     "craft": 3,
-    "study": 42,
+    "study": 43,
     "help": 7,
     "careful": 74,
     "scout": 15,
     "investigate": 31,
     "analyze": 10,
     "persuade": 55,
-    "plan": 13,
+    "plan": 14,
     "risky": 11,
     "discipline": 2,
     "gamble": 1,
@@ -10264,7 +10372,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 82,
+  "_sincePair": 83,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10900,14 +11008,13 @@
     }
   },
   "_fireTests": {
-    "at": "2026-12-13T20:35:40.339Z",
-    "build": "2.33.8",
+    "at": "2026-12-13T21:17:03.593Z",
+    "build": "2.33.9",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
-          "chronicle",
           "jobs",
           "storyBefore"
         ],
@@ -11058,14 +11165,6 @@
   },
   "storyBefore": [
     {
-      "player": "Tell him the truth: you'll set it in your book and test it before anyone's name goes near a hall",
-      "summary": "Vell told Corv plainly she would record his word and test the felt and cut before any name reached a hall; he eased and did not name anyone yet.",
-      "narration": "\"I'll put it in my book,\" you tell him, \"and I'll test it before any name goes near a hall.\" You say it level, and you do not promise him more than that. Corv's grip loosens a finger's width on the haul rope. He nods once at the road ahead.\n\n\"Test it how?\" he asks, still not looking at you, and you tell him: the felt against the felt, the cut against the blade, and a name only if the first two agree. Behind you Hessa lets out a short breath through her nose, which from her is approval. Quill's finger stays crooked around the lens in her pocket. The singing from below the next bend has grown thinner, and the sandal-scrape keeping time with it comes from somewhere left of the road.\n\nThe third sledge's pale hemp rope runs taut beside you, the furred tail swaying with each step. Corv watches it too. \"Dray won't thank me for talking,\" he says, quieter, and he does not speak again for the length of the bend, but he walks a half-step closer to you than he did.",
-      "degree": "success",
-      "at": "2026-12-13T17:51:48.800Z",
-      "day": 6
-    },
-    {
       "player": "Hold Corv's eye and wait for the name he's been carrying since the bend",
       "summary": "Vell held Corv's eye and waited; he gave her the name he carried from the bend: a thin man in a grey coat, hood down, standing at the outer edge, no one he knew.",
       "narration": "You don't say anything. You let the next length of road go by under the runners and keep your eyes on his, steady, not pressing, the way you wait on a clerk who is deciding whether the figure in front of him is safe to read aloud. Corv's jaw works once. He looks at the valley floor, then back at you, and this time he doesn't look away.\n\n\"Thin man,\" he says, low enough that the sledge-creak almost covers it. \"Grey coat, hood down. Standing at the outer edge of the bend, watching the sledges go by. Not a hand off this grade; I'd have known him.\" He shifts the coil on his shoulder. \"That's what I saw. I'm not saying it's who cut your rope. I'm saying it's who was there.\"\n\nHessa's breath goes out through her nose again, slower this time. Quill has stopped fiddling with the lens; her lips move around the words grey coat, hood down, filing them. Ahead, Dray Pell rides the lead sledge with his back to all of it, and below the next bend the thin singing note wavers on, the sandal-scrape still keeping time with it, nearer now than it was.\n\n*You feel it settle into you — a new steadiness. (Level 9: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
@@ -11149,7 +11248,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 43,
+    "read": 44,
     "found": 4,
     "last": [
       {
@@ -11824,5 +11923,15 @@
       "without": 1,
       "same": 0
     }
+  },
+  "_ideaAgo": 1,
+  "_choiceFit": {
+    "turns": 1,
+    "choices": 4,
+    "fitting": 3,
+    "hardestFits": 1,
+    "withCompany": 1,
+    "theirs": 0,
+    "reach": 0
   }
 }

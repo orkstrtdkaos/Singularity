@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.33.4",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reloading doesn't move your story",
+          "summary": "If a scene had just closed, reloading the page opened a new one and said you had done things you hadn't. Now you come back to the same page and the same choices."
+        },
+        {
+          "kind": "fix",
+          "title": "Long scenes don't lose their place",
+          "summary": "After fourteen turns the game starts a new scene. The GM used to forget who was standing there and what had just been said. It remembers now."
+        }
+      ]
+    },
+    {
       "version": "2.33.3",
       "date": "2026-12-13",
       "entries": [

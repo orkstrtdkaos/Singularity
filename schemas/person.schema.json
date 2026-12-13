@@ -281,6 +281,325 @@
     "hurt": {
       "type": "object",
       "description": "a wound this person took and has not yet put behind them — `{ day, by, why, cruel? }` (SNG-657 §3B). ⛑ Written when they stood against the leader of a raid and lost, and when a cruel power overran the place they kept. ⛔ HURT, NOT KILLED: a named defender lost to a line in a pass report is exactly what §3C forbids in the other direction, and a cruel escalation is the GM's beat to narrate. ⚠️ `additionalProperties` is false here, so a save whose keeper has been wounded would fail validation without this row."
+    },
+    "grown": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What play has shown this person wants, fears, won't stand for or keeps back, beside what was written for them (`npcgrown.js`, CCODE-795). Lines that are replaced or taken off stay, marked.",
+      "properties": {
+        "wants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "seen": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "idle": {
+                "type": "number"
+              },
+              "times": {
+                "type": "number"
+              },
+              "why": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`shown` in a telling, or said `twice`"
+              },
+              "over": {
+                "type": "string",
+                "description": "the id of the line that took its place"
+              },
+              "off": {
+                "type": "boolean",
+                "description": "taken off by hand; it is never written again"
+              }
+            }
+          }
+        },
+        "fears": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "seen": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "idle": {
+                "type": "number"
+              },
+              "times": {
+                "type": "number"
+              },
+              "why": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`shown` in a telling, or said `twice`"
+              },
+              "over": {
+                "type": "string",
+                "description": "the id of the line that took its place"
+              },
+              "off": {
+                "type": "boolean",
+                "description": "taken off by hand; it is never written again"
+              }
+            }
+          }
+        },
+        "refuses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "seen": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "idle": {
+                "type": "number"
+              },
+              "times": {
+                "type": "number"
+              },
+              "why": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`shown` in a telling, or said `twice`"
+              },
+              "over": {
+                "type": "string",
+                "description": "the id of the line that took its place"
+              },
+              "off": {
+                "type": "boolean",
+                "description": "taken off by hand; it is never written again"
+              }
+            }
+          }
+        },
+        "hides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "seen": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "idle": {
+                "type": "number"
+              },
+              "times": {
+                "type": "number"
+              },
+              "why": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "`shown` in a telling, or said `twice`"
+              },
+              "over": {
+                "type": "string",
+                "description": "the id of the line that took its place"
+              },
+              "off": {
+                "type": "boolean",
+                "description": "taken off by hand; it is never written again"
+              }
+            }
+          }
+        }
+      }
+    },
+    "mindHeard": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What their mind has said once and no telling has shown yet (`npcgrown.js`). Said again on another turn, it is written under `grown`.",
+      "properties": {
+        "wants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "fears": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "refuses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "hides": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "day": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "mind": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What they wanted and hid the last time they were asked, so their mind can say whether it has changed (`npcmind.js`, `rememberMind`).",
+      "properties": {
+        "wants": {
+          "type": "string"
+        },
+        "hides": {
+          "type": "string"
+        },
+        "day": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "rel": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
     }
   }
 }

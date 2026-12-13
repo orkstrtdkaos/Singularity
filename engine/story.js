@@ -41,10 +41,18 @@ export function keepBefore(before, turns, keep = STORY.keep) {
   return rows.slice(from);
 }
 /** A scene is over: its rows join the ones before it, and the last of them says where it ended. */
-export function closeStory(before, turns, { place = null, keep = STORY.keep } = {}) {
+/** CCODE-796 (Aevi's F178): `cut` says the ENGINE closed it, by its length, and nobody went anywhere. The GM's memory runs on over a cut (`scenesSoFar`), where after a real ending it starts anew. */
+export function closeStory(before, turns, { place = null, keep = STORY.keep, cut = false } = {}) {
   const rows = arr(turns);
   if (!rows.length) return keepBefore(before, [], keep);
-  return keepBefore([...arr(before), ...rows.map((r, i) => (i === rows.length - 1 ? { ...r, over: place || true } : r))], [], keep);
+  return keepBefore([...arr(before), ...rows.map((r, i) => (i === rows.length - 1 ? { ...r, over: place || true, ...(cut ? { cut: true } : {}) } : r))], [], keep);
+}
+/** What has been told in this scene, newest last, for whoever has to go on from it: its own beats, and, when the engine cut the scene in the middle, the ones from before the cut. At most `n`. Pure. */
+export function scenesSoFar(before, turns, n = 6) {
+  const own = arr(turns), was = arr(before), cut = own.length < n && was.at(-1)?.cut;
+  if (!cut) return own.slice(-n);
+  const from = was.slice(0, -1).findLastIndex(r => r.over && !r.cut);   // a real ending is as far back as it goes
+  return [...was.slice(from + 1), ...own].slice(-n);
 }
 
 /** What came before the telling on the page, and what has happened since it. `now` is that telling's text; with none (the next is being told) everything

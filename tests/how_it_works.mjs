@@ -40253,7 +40253,7 @@ console.log("\n── §467 · every telling stays on the page, the other player
   check("§467: ⛔ a scene that ends leaves its tellings on the page: twelve in all, counting the scene that follows, and the last says where it ended", closed.filter(S.wordsOf).length === 12 && closed[closed.length - 1].over === "The Cut" && S.keepBefore(closed, [mk(20), mk(21)]).filter(S.wordsOf).length === 10 && S.closeStory(closed, [], {}).length === closed.length && S.keepBefore(closed, big).length === 0);
   const gm = GM.renderSceneHistory([{ ...rows[14], only: "A cold hand on your sleeve." }, told]);
   check("§467: ⛔ the GM is told what another player did, and never reads their telling, which is written to their own \"you\"", gm.includes("Halvard asked plainly.") && !gm.includes("QUILLWORT") && /Told to this player alone: A cold hand/.test(gm), gm.slice(0, 600));
-  check("§467: …and the scenes before this one are not in its memory of this one", !/storyBefore/.test(rd("engine/gm.js")) && !/storyBefore/.test(rd("engine/gm_registry.js")));
+  check("§467: …and the scenes before this one are not in its memory of this one (but for one the engine cut in the middle, CCODE-796)", !/storyBefore/.test(rd("engine/gm.js")) && (rd("engine/gm_registry.js").match(/storyBefore/g) || []).length === 1 && /scenesSoFar\(env\.character\?\.storyBefore, env\.sceneTurns/.test(rd("engine/gm_registry.js")) && S.scenesSoFar(closed, []).length === 0 && S.scenesSoFar(closed, [mk(20)]).length === 1);
 
   check("§467: ⛔ wherever a scene ends, its tellings are kept: there is one way to end one", (VA.match(/sceneTurns = endOfScene\(\)/g) || []).length >= 8 && (VA.match(/sceneTurns = \[\];/g) || []).length === 2 /* where it is declared, and where a save is opened */ && /character\.storyBefore = closeStory\(/.test(VA));
   check("§467: ⛔ Catch up is gone, and what it held is in the story", !/pendingPartyBeats|partyCatchup|catchUpParty|party-catchup/.test(VA.replace(/^\s*(?:\/\/|\*|\/\*).*$/gm, "")) && !/party-catchup/.test(css) && /takeBeats\(remote, newBeats\)/.test(VA) && /Read it\$\{there \?/.test(VA));
@@ -40808,6 +40808,52 @@ console.log("\n── §479 · who thinks this round, sheets that grow by rule, 
   check("§479: a row that opens has no button inside its button (F175)", /"OPTION", "SUMMARY"\]\)/.test(A));
   const vell = { name: "Vell", origin: "verist", form: `A woman in her early thirties, tall and slender. ${"Clear grey-blue eyes. ".repeat(10)}A dark blue wool coat over a cream linen blouse.`, inventory: [{ name: "Traveler's Pack" }, { name: "Waterskin" }, { name: "knife", customName: "Pagecutter" }], bio: { motivation: "She doesn't know what she wrote on it." } }, seed = ART.characterPromptSeed(vell), once = ART.characterPromptSeed(vell, { appearanceOverride: "at her desk by lamplight" });
   check("§479: ⛔ her portrait has her blue coat in it, with or without words for this one picture; not her waterskin, and nothing nobody can draw (F177)", [seed, once].every(s => /dark blue wool coat over a cream linen blouse/.test(s) && !/Waterskin|Traveler|doesn't know/.test(s) && /Pagecutter/.test(s)) && once.startsWith("at her desk by lamplight"), once);
+}
+
+/* ═════ §480 — THE PAGE OUTLIVES THE SCENE (CCODE-796; Aevi's F178) ═════ */
+// Vell's save, 12-13 11:04: thirteen beats, then one more, and the engine closed the scene in the middle of a question to Dray. Nothing of it was left in the save but one line of chronicle. She reloaded, and was told she had
+// walked on down with the haul and left the cut rope lying.
+console.log("\n── §480 · a scene that ends keeps its page, its people and what was just said (CCODE-796) ──");
+{
+  const E = (f) => import(`../engine/${f}.js`), A = rd("app.js"), ST = await E("story"), GR = await E("gm_registry"), { buildTiers } = await E("gm"), M = await E("npcmind");
+  const row = (n, o = {}) => ({ player: `act ${n}`, summary: `s${n}`, narration: `Telling ${n}.`, ...o }), names = (l) => l.map(r => r.summary).join();
+  const cut = ST.closeStory([], [1, 2, 3, 4, 5, 6, 7, 8].map(n => row(n)), { place: "The Terrace", cut: true }), ended = ST.closeStory([], [row(1), row(2)], { place: "The Terrace" });
+  check("§480: ⛔ when the engine cuts a scene by its length, whoever tells the next beat still has the ones before it", names(ST.scenesSoFar(cut, [])) === "s3,s4,s5,s6,s7,s8" && names(ST.scenesSoFar(cut, [row(9), row(10)])) === "s5,s6,s7,s8,s9,s10", names(ST.scenesSoFar(cut, [])));
+  check("§480: …six at most, so in a few beats the new scene stands alone", names(ST.scenesSoFar(cut, [9, 10, 11, 12, 13, 14, 15].map(n => row(n)))) === "s10,s11,s12,s13,s14,s15" && names(ST.scenesSoFar(cut, [row(9)], 2)) === "s8,s9");
+  check("§480: a scene that really ended stays ended, and a cut never reaches back past one", ST.scenesSoFar(ended, []).length === 0 && names(ST.scenesSoFar(ST.closeStory(ended, [row(3), row(4)], { cut: true }), [row(5)])) === "s3,s4,s5" && names(ST.scenesSoFar(ST.closeStory(cut, [row(9)], {}), [row(10)])) === "s10");
+  check("§480: …and two cuts in a row are one scene still; no story at all is nothing", names(ST.scenesSoFar(ST.closeStory(ST.closeStory(ended, [row(3)], { cut: true }), [row(4)], { cut: true }), [])) === "s3,s4" && ST.scenesSoFar(undefined, undefined).length === 0);
+
+  const G = (key) => GR.GM_CONTEXT.find(r => r.key === key), hist = G("recentTurns"), last = G("lastSceneDetail"), pace = G("scenePacingDetail");
+  check("§480: the GM's own memory is read that way", names(hist.build({ character: { storyBefore: cut }, sceneTurns: [row(9)] })) === "s4,s5,s6,s7,s8,s9" && names(hist.build({ character: {}, sceneTurns: [row(9)], recentTurnsWindow: 4 })) === "s9");
+  const closedOn = { locationId: "t", did: "Ask Hessa to go home", lastTurn: { narration: "Hessa goes back up to her crate. Dray waits.", choices: [{ label: "x" }] }, scene: { npcsPresent: [{ name: "Dray Pell", state: "at the bend" }, "Quill"] } };
+  const said = last.build({ character: { closedOn }, sceneTurns: [] });
+  check("§480: ⛔ the first beat after an ending is handed how it ended: what was done, the telling, and who was there", /^YOU: "Ask Hessa to go home"\nGM: Hessa goes back up to her crate\. Dray waits\.\nThere at the end: Dray Pell \(at the bend\); Quill\.$/.test(said), said);
+  check("§480: …only the first, only alone, and only when one has ended", last.build({ character: { closedOn }, sceneTurns: [row(1)] }) === null && last.build({ character: { closedOn }, sceneTurns: [], sharedScene: {} }) === null && last.build({ character: {}, sceneTurns: [] }) === null && last.views.join() === "turn");
+  const t = buildTiers({ character: { name: "Vell", attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, abilities: [], level: 1, health: 1, energy: 1 }, location: { name: "x" }, region: {}, rules: {}, recentTurns: [], playerInput: "hi", lastSceneDetail: said });
+  check("§480: …and told that whoever left has left, and that the player has done nothing since", /HOW THE SCENE BEFORE ENDED[^\n]*Somebody who left has left[^\n]*The player has done nothing since[^\n]*\nYOU: "Ask Hessa/.test(t.state) && !/HOW THE SCENE BEFORE/.test(t.rules + t.world + t.scene));
+  const beats = (n) => pace.build({ rules: { scene: { softCloseBeats: 8, hardCloseBeats: 14 } }, sceneBeats: n, sceneTurns: [] }) || "";
+  check("§480: ⛔ the GM is asked to close a long scene on the very beat the engine would cut it, not the one after", /THIS BEAT/.test(beats(13)) && !/THIS BEAT/.test(beats(12)) && /natural close/.test(beats(12)) && beats(0) === "");
+
+  // the page
+  const land = A.slice(A.indexOf("const hardClose = CONTENT.rules?.scene?.hardCloseBeats"), A.indexOf('applyStep("affiliateSweep"'));
+  check("§480: ⛔ cut by the engine, nobody has gone anywhere: the people and the room stay, and the next scene is open on the same page", /sceneTurns = endOfScene\(\{ cut: true \}\); character\._intentAsked = null;/.test(land) && !/sceneState = null/.test(land) && /if \(turn\._engineClosedScene\) character\.activeScene = \{ locationId: character\.currentLocationId, turns: sceneTurns, lastTurn: turn, sceneState, beats: 0, subPlace: sceneSubPlace \};/.test(land));
+  check("§480: ⛔ ended by the telling, its page is kept until another beat takes its place", /if \(character\.activeScene\) delete character\.closedOn;\s*else character\.closedOn = \{[^}]*lastTurn: turn, did: playerWords \|\| null, scene: endedIn \};/.test(land) && /endedIn = sceneState; sceneTurns = endOfScene\(\);/.test(A));
+  const enter = A.slice(A.indexOf("async function enterPlay()"), A.indexOf("async function startScene("));
+  check("§480: ⛔ a reload brings that page back with its choices, in the same place and alone; with nothing left to choose, a new scene opens", /left796\?\.locationId === character\.currentLocationId && !left796\.lastTurn\?\._round && left796\.lastTurn\?\.narration && left796\.lastTurn\.choices\?\.length;/.test(enter) && /if \(stillOpen && !busy && !tableOn\(\)\) renderPlay\(left796\.lastTurn, \{ resumed: true/.test(enter) && /turns\?\.length \|\| character\.activeScene\?\.lastTurn\?\.narration\)/.test(enter));
+  check("§480: a new scene begins its count at nothing", /function endOfScene\(\{ cut = false \} = \{\}\) \{[^]*?sceneBeats = 0;[^]*?return \[\];/.test(A) && /sceneTurns = \[\];\s*sceneBeats = 0;\s*sceneState = null;/.test(enter) && (A.match(/arrived: scenesSoFar\(/g) || []).length === 2);
+
+  // ⛔ 2.33.3 wrote three fields on people that no schema named. Nothing noticed until a save held them, and then the next push was stopped.
+  const G80 = await E("npcgrown"), man = { id: "x", name: "X" }, log80 = {}, ps = JSON.parse(rd("schemas/person.schema.json")), cs = JSON.parse(rd("schemas/character.schema.json"));
+  const all = { wants: "to see the rope tested", fears: "a name used wrong", refuses: "to be hurried", hides: "that he saw someone" };
+  G80.logSheet(log80, man, M.rememberMind(man, all, { said: { shown: ["wants", "fears"], wrong: [] }, day: 3 }));
+  M.rememberMind(man, { ...all, wants: "a hot meal and his bed", hides: "a letter sewn in his coat", instead: all.wants }, { said: { shown: ["wants"], wrong: [] }, day: 4 }); G80.setGrown(man, man.grown.fears[0].id, false);
+  const lineKeys = Object.keys(ps.properties.grown.properties.wants.items.properties);
+  check("§480: ⛔ everything a growing sheet writes is in the schema, before a save holds it", ["grown", "mindHeard", "mind"].every(k => man[k] && Object.keys(man[k]).every(f => ps.properties[k]?.properties?.[f])) && Object.values(man.grown).flat().every(l => Object.keys(l).every(k => lineKeys.includes(k))) && log80.sheetChanges.length === 2 && log80.sheetChanges.every(c => Object.keys(c).every(k => cs.properties.sheetChanges.items.properties[k])) && !!cs.properties.closedOn, JSON.stringify(man).slice(0, 700));
+
+  // the suspect
+  const person = (id, name, met) => ({ id, name, met, relationship: 0, history: [], knownFacts: [], status: "active" }), vell = { name: "Vell", npcRegistry: { corv: person("corv", "Corv", 1), tobb: person("tobb", "Tobb", 1), dray: person("dray", "Dray Pell", 5) } };
+  const ask = (words, threads) => M.whoseMinds(vell, { here: ["Corv", "Tobb", "Dray Pell"], words, threads }).map(p => p.id).join();
+  check("§480: somebody met once has a mind when the scene's own loose ends turn on them, and only when they are spoken to", ask("I talk rope with Corv.", ["Corv, last to touch the lower switchback, has not looked back"]) === "corv" && ask("I talk rope with Corv.", []) === "" && ask("I talk rope with Tobb.", ["Corv has not looked back"]) === "" && ask("I look at the sky.", ["Corv has not looked back"]) === "" && /threads: sceneState\?\.threads \|\| \[\], target:/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

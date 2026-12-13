@@ -42,12 +42,14 @@ const moved = (p) => !!p.mind && ((Number(p.relationship) || 0) !== (Number(p.mi
 
 /** WHOSE MINDS. Of the people here who matter: the ones the player's words name, in the order they name them; when everybody is spoken to, the ones it matters to most; else the only one here, when the
  *  last telling was with them. Then the one the act is turned on (`target`), and whoever's standing has moved since they last thought. `here` is the scene's own list of names. `not` is whoever is
- *  played by somebody (or travels with them, and has a place of their own in the telling). At most `MIND.most`. Pure. */
-export function whoseMinds(character, { here = [], words = "", last = "", not = [], drives = {}, target = "" } = {}) {
+ *  played by somebody (or travels with them, and has a place of their own in the telling), `threads` the scene's open ends. At most `MIND.most`. Pure. */
+export function whoseMinds(character, { here = [], words = "", last = "", not = [], drives = {}, target = "", threads = [] } = {}) {
   const out = new Set(not.map(plain)), names = here.map(plain);
   const reg = Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).filter(p => p.name && !called(p).some(n => out.has(n)));
   const present = reg.filter(p => called(p).some(n => names.some(h => h === n || h.startsWith(`${n} `) || n.startsWith(`${h} `) || n.endsWith(` ${h}`))));
-  const able = present.filter(p => matters(p, drivesOf(drives[p.id], p)));
+  // CCODE-796 (Aevi, on Corv): somebody met once has no mind of their own, and the one a mystery turns on has usually been met once. One the scene's own loose ends name is somebody it turns on.
+  const loose = [].concat(threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")).join(" . ");
+  const able = present.filter(p => matters(p, drivesOf(drives[p.id], p) || (loose && namedAt(p, loose, present.filter(o => o !== p)) >= 0)));
   const others = (p) => present.filter(o => o !== p), at = able.map(p => ({ p, i: namedAt(p, words, others(p)) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i).map(x => x.p);
   const elsewhere = !at.length && present.some(p => namedAt(p, words, others(p)) >= 0);   // they are talking to somebody the story has made nothing of yet
   const spoken = at.length ? at : elsewhere ? []

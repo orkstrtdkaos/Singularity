@@ -94,6 +94,7 @@ import { livingWorldForGM } from "./generate.js";
 import { standingForGM } from "./standing.js"; // BATCH-12 §3
 import { renderNamesDeep, offerNames } from "./names.js"; // SNG-182
 import { regionHomeTradition } from "./affiliation.js";
+import { scenesSoFar } from "./story.js";   // CCODE-796
 import { worldCount, worldCountLabel, positionedPlace, absoluteWorldDay } from "./worldtime.js";
 import { holdsNearForGM, holdsAt } from "./sharedholds.js";
 import { nemesisForGM } from "./nemesis.js";   // ⛔ SNG-648: who the antagonist IS — `pacing.js` never had one to point at   // CCODE-383: a hold nearby is known
@@ -225,7 +226,10 @@ export const GM_CONTEXT = [
     build: (env) => env.CONTENT.rules },
   { key: "recentTurns", builder: "app.sceneTurns window", carries: ["scene history"],
     reachedBy: "always", spec: "§11", views: ALL,
-    build: (env) => env.sceneTurns.slice(-(env.recentTurnsWindow ?? 6)) },
+    build: (env) => scenesSoFar(env.character?.storyBefore, env.sceneTurns, env.recentTurnsWindow ?? 6) },   // CCODE-796: over a cut, the scene goes on
+  { key: "lastSceneDetail", builder: "gm_registry.lastSceneForGM", carries: ["the closing beat of the scene before, what was done in it, and who was there at the end"],
+    reachedBy: "the first beat after a scene has ended, when the player is alone", spec: "CCODE-796 (Aevi's F178)", views: ["turn"],
+    build: (env) => (env.sharedScene || env.sceneTurns?.length ? null : lastSceneForGM(env.character)) },
   { key: "timeLabel", builder: "worldtime.readClock", carries: ["time of day"],
     reachedBy: "always", spec: "§10", views: ALL,
     build: (env) => env.time.label },
@@ -902,7 +906,8 @@ export const GM_CONTEXT = [
       const hard = env.rules?.scene?.hardCloseBeats ?? 14;
       const n = env.sceneBeats ?? env.sceneTurns?.length ?? 0;
       if (n < soft) return null;
-      return n >= hard
+      // ⛔ CCODE-796 (F178): `n` is how many have been told, and this beat is one more. Asked at `n >= hard`, the warning came a beat AFTER the engine had closed the scene, so it was never heard once.
+      return n + 1 >= hard
         ? `THIS SCENE HAS RUN ${n} BEATS — past its length. Bring it to an honest close THIS BEAT unless the character is mid-action — IF YOU DO NOT, THE ENGINE CLOSES IT FOR YOU and your sceneSummary becomes the chronicle entry as-is, so write that summary as if it were the last thing you say about this scene: let the moment finish, and emit "sceneEnded": true with a sceneSummary covering the whole scene. A new scene opens on the next beat.`
         : `This scene has run ${n} beats. Start looking for its natural close — when the current exchange resolves, end it ("sceneEnded": true) with a summing-up. Do not force it mid-action.`;
     } },
@@ -1033,6 +1038,13 @@ export function askedMeetsForGM(character) {
     + ` — if they ARE that person, emit {op:"meet", npcId:"${a.candidates[0].id}", sameAs:"${a.candidates[0].id}"} next beat; if not, {op:"update", npcId:"${a.id}", distinctFrom:["${a.candidates[0].id}"]} and it will not be raised again.`).join("\n");
 }
 
+/** CCODE-796 (Aevi's F178) — THE LAST THING THAT WAS TOLD, for the beat that opens the next scene. The chronicle has one line of it, and from one line the GM sent somebody home and then had her at the
+ *  player's elbow, and left evidence lying that the player had never put down. Null when no scene has just ended. Pure. */
+export function lastSceneForGM(character) {
+  const was = character?.closedOn, told = was?.lastTurn?.narration; if (!told) return null;
+  const there = (was.scene?.npcsPresent || []).map(n => (typeof n === "string" ? n : n?.name ? `${n.name}${n.state ? ` (${n.state})` : ""}` : null)).filter(Boolean);
+  return [was.did ? `YOU: "${smartClamp(String(was.did), 300)}"` : null, `GM: ${smartClamp(String(told), 1400)}`, there.length ? `There at the end: ${there.join("; ")}.` : null].filter(Boolean).join("\n");
+}
 export function restateForGM(character) {
   const lt = character?.activeScene?.lastTurn;
   if (!lt || !lt._applyFailed) return null;

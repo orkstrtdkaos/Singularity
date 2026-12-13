@@ -173,7 +173,7 @@ import { ownPart, sheetPart, turnOfRound, leadLine } from "./engine/round.js";  
 import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, stillHere, waitedOn, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, sameClock, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { STRANDS, isSplit, viewOf, inStrand, stepApart, walkTo, waitingToJoin, comeInNow, tellAndPart, hoursAhead, leavesTheOthers, nearBy, walkHours, meanwhileSince, setTrouble, elsewhere, strandsForGM } from "./engine/strands.js";   // CCODE-792: split up, stay a party
-import { STORY, keepMeanwhile, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore } from "./engine/story.js";   // CCODE-778: the story scrolls back
+import { STORY, keepMeanwhile, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, storyColumn, firstLine, unreadLine, isTelling, wordsOf, offeredBefore, scenesSoFar } from "./engine/story.js";   // CCODE-778: the story scrolls back
 import { noteHeard, unheardOf, unheardBeat, partyBondOf, playerCalled, foldPlayer, foldPlayers, withoutPlayers, seatKnownAs } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
@@ -223,7 +223,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.3";
+const APP_VERSION = "2.33.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7226,9 +7226,10 @@ function maybeAdvancePartyRound() {
  * top, and under them every telling before it, mine and the other players', newest first. Nothing in it can move the game. `rules/play.json` `scrollback: false` takes it away. */
 const storyDials = () => ({ keep: CONTENT.rules?.play?.keep ?? STORY.keep, open: CONTENT.rules?.play?.open ?? STORY.open, tidy: CONTENT.rules?.play?.tidy ?? STORY.tidy, back: CONTENT.rules?.play?.scrollback !== false });
 /** A scene is over: the GM's memory of it is the chronicle's, and its tellings stay on the page. Returns the empty list the next scene starts from. */
-function endOfScene() {
+function endOfScene({ cut = false } = {}) {
   const at = character.activeScene?.locationId || character.currentLocationId;
-  character.storyBefore = closeStory(character.storyBefore, sceneTurns, { place: CONTENT.locations?.[at]?.name || null, keep: storyDials().keep });
+  character.storyBefore = closeStory(character.storyBefore, sceneTurns, { place: CONTENT.locations?.[at]?.name || null, keep: storyDials().keep, cut });
+  sceneBeats = 0;   // CCODE-796: or the first beat of the next scene is told it has run fourteen already
   return [];
 }
 const myStory = (now) => storyRows({ before: character.storyBefore, turns: sceneTurns, now });
@@ -11905,6 +11906,7 @@ function answerLivedStrip(yes) {
 async function enterPlay() {
   forgetLastCharacter();
   sceneTurns = [];
+  sceneBeats = 0;
   sceneState = null;
   flushFeedbackQueue(); // SNG-066: send any feedback captured while sync was off
   hydrateGeneratedIntoContent(character); // SNG-BATCH-9: make this character's grown world live + revisitable
@@ -11969,8 +11971,9 @@ async function enterPlay() {
     const own = takeUpOwnStory();
     if (own) { backfillAside = backfillAside ? backfillAside + "\n\n" + own : own; saveCharacter(character); }
   }
-  if (character.activeScene?.turns?.length) {
-    sceneTurns = character.activeScene.turns;
+  const left796 = character.closedOn, stillOpen = !character.activeScene && left796?.locationId === character.currentLocationId && !left796.lastTurn?._round && left796.lastTurn?.narration && left796.lastTurn.choices?.length;
+  if (character.activeScene?.turns?.length || character.activeScene?.lastTurn?.narration) {   // CCODE-796: a scene the engine has only just cut has no beats yet, and is open all the same
+    sceneTurns = character.activeScene.turns || [];
     sceneBeats = character.activeScene.beats || sceneTurns.length;   // a reload must not restart the clock
     sceneState = character.activeScene.sceneState || null;
     // ⛑ SNG-555: and the ROOM comes back with the scene. Without this line the reload rebuilt from the parent
@@ -11979,7 +11982,9 @@ async function enterPlay() {
     renderPlay(character.activeScene.lastTurn, { resumed: true, newsFlash: news, aside: backfillAside });
   } else {
     if (met776) await raceTimeout(met776, 9000, "GH_TIMEOUT").catch(() => null);   // CCODE-776: whether a scene opens for me alone is the party's to say
-    if (!busy) startScene(undefined, news, backfillAside);
+    // CCODE-796 (F178): the scene ended, and its last page still offers something to do. That page comes back; the next scene opens on what the player chooses there
+    if (stillOpen && !busy && !tableOn()) renderPlay(left796.lastTurn, { resumed: true, newsFlash: news, aside: backfillAside });
+    else if (!busy) startScene(undefined, news, backfillAside);
   }
   // SNG-098 C: a skill-battle in progress resumes into the contest panel (never stranded mid-fight on reload).
   if (character.activeEncounter?.state?.mode === "skill_battle") renderSkillBattle();
@@ -12206,7 +12211,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
       intentPending: !!character._pendingIntent,
       worldActing: !!worldPressureDetail || !!encounterWeaveDetail || !!encounterOfferDetail || !!fightFramingDetail,
       lull: quietTurns >= 1,
-      arrived: (sceneTurns?.length || 0) <= 1,
+      arrived: scenesSoFar(character.storyBefore, sceneTurns).length <= 1,   // CCODE-796: a scene the engine cut is not an arrival
       turnsSinceOffer: character.worldState?.turnsSinceOffer ?? Infinity
     });
     if (!room) return null;
@@ -12234,7 +12239,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
       intentPending: !!character._pendingIntent,
       generalOfferThisBeat: !!offerDetail,
       lull: quietTurns >= 1,
-      arrived: (sceneTurns?.length || 0) <= 1,
+      arrived: scenesSoFar(character.storyBefore, sceneTurns).length <= 1,   // CCODE-796: a scene the engine cut is not an arrival
       turnsSinceOffer: character.worldState?.turnsSinceOffer ?? Infinity
     });
     if (!room) return null;
@@ -12297,14 +12302,14 @@ const mindOn = () => { try { const now = new URLSearchParams(location.search).ge
 function waitingSays(text) { const el = document.getElementById("thinking-now"); if (el) { const dot = el.querySelector(".think-dot"); el.textContent = text; if (dot) el.prepend(dot); } }
 async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
   try {
-    const drives = CONTENT.npcInteriority?.npcs || {}, last = [...sceneTurns].reverse().find(t => t?.narration)?.narration || "";
-    const people = whoseMinds(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
+    const drives = CONTENT.npcInteriority?.npcs || {}, told = scenesSoFar(character.storyBefore, sceneTurns), last = [...told].reverse().find(t => t?.narration)?.narration || "";
+    const people = whoseMinds(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, threads: sceneState?.threads || [], target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
     if (!people.length) return null;
     waitingSays(`${people.map(p => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${people.length > 1 ? "are" : "is"} weighing it…`);
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
     const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
-      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: sceneTurns, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), rung: mindRung(person) })) })));
+      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), rung: mindRung(person) })) })));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     const back = asked.filter(r => r.mind);
     return back.length ? back : null;
@@ -14603,6 +14608,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // ⛔ SPEC_intent_heard_and_unheard — settled on the LEADER'S turn, because the leader's turn IS the party's decision.
   if (sharedScene && turn.sceneSummary && (turn._round || !tableOn())) settleIntents(turn);
   // chronicle + scene persistence
+  let endedIn = null;   // who was there when it ended
   if (turn.sceneSummary) {
     sceneTurns.push(ownRow(turn, { did: playerWords, degree: resolution?.degree, at: new Date().toISOString(), day: storyDay() })); // SNG-081: keep the player's half
     if (sceneTurns.length > SCENE_TURN_CAP) sceneTurns = sceneTurns.slice(-SCENE_TURN_CAP); // CCODE-02: bounded storage
@@ -14612,7 +14618,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     // path that ends one already nulls `activeScene`, and a counter needing six manual resets would
     // eventually miss one and leave a scene permanently "long".
     sceneBeats = (character.activeScene?.beats || 0) + 1;
-    if (turn.sceneEnded) { character.chronicle.push(turn.sceneSummary); sceneTurns = endOfScene(); sceneState = null; sceneSubPlace = null; character._intentAsked = null; } // SNG-145: a new scene may ask again
+    if (turn.sceneEnded) { character.chronicle.push(turn.sceneSummary); endedIn = sceneState; sceneTurns = endOfScene(); sceneState = null; sceneSubPlace = null; character._intentAsked = null; } // SNG-145: a new scene may ask again
   }
   // THE HARD CLOSE (SNG-266/1d). The soft rung ASKS the GM to close; this rung does not ask. A scene that
   // runs forever is not a long scene — it is a scene with no chronicle entry, no per-scene XP boundary, and
@@ -14622,11 +14628,16 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   const hardClose = CONTENT.rules?.scene?.hardCloseBeats ?? 14;
   if (!turn.sceneEnded && sceneBeats >= hardClose && !activeEnc() && turn.sceneSummary && !turn._round) {   // CCODE-776: a party's scene is closed for all of them or not at all
     turn.sceneEnded = true;
-    character.chronicle.push(turn.sceneSummary);
-    sceneTurns = endOfScene(); sceneState = null; sceneSubPlace = null; character._intentAsked = null;
     turn._engineClosedScene = sceneBeats;
+    character.chronicle.push(turn.sceneSummary);
+    sceneTurns = endOfScene({ cut: true }); character._intentAsked = null;   // who is here, and the room, stay: nobody has gone anywhere (CCODE-796)
   }
   character.activeScene = turn.sceneEnded ? null : { locationId: character.currentLocationId, turns: sceneTurns, lastTurn: turn, sceneState, beats: sceneBeats, subPlace: sceneSubPlace };
+  // ⛔ CCODE-796 (Aevi's F178) — WHAT IS ON THE PAGE OUTLIVES THE SCENE. A scene that had ended left nothing in the save, so a reload found none, opened another, and told the player things they had never
+  // done in place of the four choices they were looking at. Cut by the engine, the next scene has begun already, on this page. Ended by the telling, the page is kept until another beat takes its place.
+  if (turn._engineClosedScene) character.activeScene = { locationId: character.currentLocationId, turns: sceneTurns, lastTurn: turn, sceneState, beats: 0, subPlace: sceneSubPlace };
+  if (character.activeScene) delete character.closedOn;
+  else character.closedOn = { locationId: character.currentLocationId, lastTurn: turn, did: playerWords || null, scene: endedIn };
   // ✅ AEVI F (CCODE-725): everyone the turn brought in, by whatever door, practises something before the save
   applyStep("affiliateSweep", () => affiliateRegistry(character, affiliateNpc, { authored: CONTENT.npcs || null }));
   saveCharacter(character); if (!_fireTestDry) saveProfile(profile);
@@ -28397,7 +28408,7 @@ async function autofillGambitFromConversation(announce = true) {
   const g = gambitDraft;
   if (!g) return;
   try {
-    const ex = await extractGambit({ recentTurns: (sceneTurns || []).slice(-6), maxSteps: CONTENT.rules.gambit?.maxSteps ?? 5 });
+    const ex = await extractGambit({ recentTurns: scenesSoFar(character.storyBefore, sceneTurns), maxSteps: CONTENT.rules.gambit?.maxSteps ?? 5 });
     const steps = (Array.isArray(ex?.steps) ? ex.steps : [])
       .map(s => ({ text: String(s?.text || "").slice(0, 300), fallback: String(s?.fallback || "").slice(0, 300) }))
       .filter(s => s.text);

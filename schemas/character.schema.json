@@ -509,6 +509,78 @@
           "boolean"
         ]
       }
+    },
+    "sheetChanges": {
+      "type": "array",
+      "description": "Every line that was written on, replaced on or taken off somebody's sheet by play, newest last, at most 80 (`npcgrown.js`, `logSheet`).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string"
+          },
+          "day": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "npcId": {
+            "type": "string"
+          },
+          "who": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "op": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "why": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "was": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "closedOn": {
+      "type": "object",
+      "description": "The last page of a scene that has ended, kept until another beat takes its place, so a reload comes back to it and the next telling goes on from it (CCODE-796).",
+      "properties": {
+        "locationId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastTurn": {
+          "type": "object"
+        },
+        "did": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scene": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
     }
   }
 }

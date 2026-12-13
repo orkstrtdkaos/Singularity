@@ -1110,8 +1110,8 @@ img[data-lightbox] { cursor: zoom-in; }
 .roster-name { white-space: normal; }
 .roster-who > .hint { margin-top: 2px; display: block; }
 /* SNG: character delete is a de-emphasized 🗑 (not a button beside Play) that expands to a two-step confirm */
-.roster-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.roster-del-icon { background: none; border: none; color: var(--ink-dim); opacity: .5; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px; line-height: 1; }
+.roster-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.roster-del-icon { background: none; border: none; color: var(--ink-dim); opacity: .5; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px; line-height: 1;  min-width: 28px; min-height: 28px; } /* Aevi's F5: a 24 px target at least, and a clear step from Play */
 /* CCODE-756: the game's own question box, in place of the browser's */
 /* CCODE-773 (Aevi's F124): held from its top edge. Centred, it rose 28 px when its own text settled, and a click aimed at Join landed on nothing. */
 .game-box { margin: max(24px, 10vh) auto auto; border: 1px solid var(--accent); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 18px 20px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - max(24px, 10vh) - 24px); overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.6); }

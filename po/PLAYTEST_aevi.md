@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F139 · U48 · P47.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F142 · U49 · P49.**
 
 **Session 20 — in progress, started 2026-12-13 01:50 CST (07:50 UTC).**
 
@@ -41,6 +41,27 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 20 notes, written as I go (hourly run, 01:50 CST, v2.32.6 live, Claude in Chrome at 1236–1288 px)
+
+**Before anything.** No open PRs; nothing new on main since Session 19 (no CCode commit, no CCODE handoff); the last saves are Session 19's own test character (00:54). Vell's table, opened read-only: still round 3, "Vell Saumblau (you) leads · choosing…", "Halvard Ness · choosing…", Usnea "away, the GM plays them". Fourth run without a turn for Vell (same reason as Sessions 18–19). The floating party panel still flashes over the character list while her game loads (noted on THE LIST's S4 row).
+
+**a. Work in progress, through the test character's turns.** Vell can't move, so I played the describe-door character ("Test — describe 2026-12-13", own story *The Oar Kept End for End* open, stage 0 of 3) for the rows a fresh story can answer:
+- **2.30.1, ordinary words don't raise the road card:** ◐ three beats of "pole across", "the far pier", "the spring crossing", "cross the river": no road card, no departure. Three beats, one town; not a verdict.
+- **2.29.1, pace:** the own story's stage 1 of 3 was met on beat 1 ("You crossed the river at Bedrock and landed at the far pier"), before the telling had shown what the heron stood over. Beats 2–3 failed and held at 1 of 3. No closing choice yet (none due at stage 1).
+- **2.30.0, the catch-up card:** not shown, rightly: a 1-hour-old character has lived nothing.
+
+**b. Turns (the test character; Vell can't).** All three offered choices, at 1288 px.
+
+| # | What I did | Roll | What I got | Click to full telling | Read |
+|---|---|---|---|---|---|
+| 1 | Pole across to the far pier and see what the heron is standing over (✦ Rivercraft, 5 energy) | 15 vs 59, success, "aided by Waterskin" (F37) | A clean ferry-glide across the flood, landed "square… without a knock"; stage 1 of 3 met. The heron and what it stands over never appear in the telling; "a swallow of water from the Waterskin steadies your throat" is there only to earn the aid line. | ~9 s | Good river-work prose, but the stage landed on the crossing, not on what she came to see |
+| 2 | Kneel and feel the carved mark (✦ Way-Sense, conserve 2) | 87 vs 27, failure | "You reach for the bearing of it… and nothing comes." The heron lowers its head toward the spot; Ysolt, without looking up: one who feels a flood-mark bare-handed "has either been taught to or has lost something here." | ~13 s | The best failure I've read here: honest, and it still gives the scene a turn. The choices then say "three springs running" where the opening said "three days" (small drift) |
+| 3 | Show Ysolt your brother's oar and ask whether the masons marked the water the day of the spring crossing (no craft) | **22 vs 5**, failure | She logs the river "by stone and by the day's weight, not by who was on it"; the ledgers aren't hers to open "for a ferrywoman who walks up with a stranger's oar." | ~13 s | The scene is right. The roll is not: see U48 |
+
+- **U48 (P2, needs Erik; joins P6 and P17): an offered plain question rolled at 5%, blind, for 5 energy.** "Why?" says: presence 2 (+20), hard (−15), total 5; crit success 11%, **crit failure 14%**, so a botch was likelier than a yes. The card showed only ⚙: a fresh character's sense tier is 0 ("flying blind", `engine/sense.js` `renderSense`), so no words at all, while two sibling cards said "no roll — just do it". Asking a question about your own dead brother is the heart of this character's story; she paid 5 of 100 energy to hit a wall she couldn't see. Proposal for Erik: either a GM-offered question with no craft doesn't roll "hard" (P17's point: daily work and plain speech aren't reckless), or tier 0 still gets one honest word on the card ("This feels like a long shot"). (Impeccable: `clarify`.)
+- **F139 (P2) → P47: a brand-new character is "caught up" on deeds it never did.** On first opening: "Catching up on all you've done: • Tallied your past deeds: +4 experience. • Your practice with 7 abilities is now on the ledger", and every craft reads "practiced 1/8" before its first use. `engine/backfill.js` is the one-time credit for characters made *before* XP and the practice ledger existed (`needsBackfill`: `backfillVersion < 1`); a character made today isn't stamped at creation, so it runs on them too. Free xp and practice from nothing, and a line that tells a new player they have a past.
+- **F140 (P3) → P48: a stranger's deed filed as "Your work while you were elsewhere".** The same digest: "Morvane of the Harvest Hand has finished what they started — and found Neth… standing where they meant to arrive" under *your work*, for a character with no work. `engine/worldtick.js` 847 maps every line of the delegated-work pass to `section: "yours"`, and that pass also carries the seat claims (`applySeatClaims`, `finishNews` in `engine/sovereign.js`), which are world news.
 
 ## Session 19 notes, written as I go (hourly run, 00:49 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 

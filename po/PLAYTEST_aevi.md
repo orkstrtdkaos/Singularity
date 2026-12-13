@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F142 · U49 · P49.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F143 · U50 · P49.**
 
 **Session 21 — in progress, started 2026-12-13 02:49 CST (08:49 UTC).**
 
@@ -43,6 +43,41 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 21 notes, written as I go (hourly run, 02:49 CST, v2.32.6 live, Claude in Chrome at 1236 px)
+
+**Before anything.** No open PRs; nothing new from CCode since Session 20 (newest handoff 776–778); no save under `characters/` in the last 30 minutes except my own runs. Vell's table (`world/scenes/harmonic_heights_terrace--2026-12-12T23-41-56-664Z.json`) is unchanged since 22:47: round 3, waiting on Vell and Halvard. Fifth run without a turn for Vell, same reason as Sessions 18–20. I didn't open her game this time (opening it pushes a save, P41), and read the table from the repo instead.
+
+**a. Work in progress, through the test character again** ("Test — describe 2026-12-13", own story *The Oar Kept End for End*, 1 of 3):
+- **2.29.1, pace:** seven beats in, still stage 1 of 3. The heron's spot was *found* on beat 6 (a putty-filled slot under fresh-dressed stone), but no stage line came. Stage 1's own words were already "where the heron stands over its spot", so stage 2 is presumably "who filled it". No closing choice (none due). Still ◐, now with seven beats on record.
+- **2.29.0, choices name the right craft and charge it:** ✅ again: "Take the plumb-line… ✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5"; the no-craft choices charged 5 as the tune box says.
+- **2.30.1, ordinary words and the road card:** ◐ three more beats of "the far pier", "walk the hemp-roped plank over": no road card. Seven beats now, one town.
+- **F141 (PR #15) live:** ✅ on v2.32.6 as served: 26 linked names, "where is this?" on Bedrock, Weighgate, the quay and the room title, "what is this?" on the Channel Pole and the Traveler's Pack, "who is this?" on Ysolt and in Company.
+
+**b. Turns (the test character; Vell can't).** At 1236 px.
+
+| # | What I did | Roll | What I got | Click to full telling | Read |
+|---|---|---|---|---|---|
+| 5 | Kneel at the dressed stone and look closely at the fresh chisel-lines **and what the heron is watching beneath them** (offered, no craft, 5 energy) | 37 vs 41, success | One paragraph: flat-tooth chisel work, "dressed the face carefully and then rushed the foot", fresh dust in the angle. Good detail. **The heron's half of the choice is never told**, the second time on this story (turn 1 dropped it too) | ~17 s | Thin for a success; see U49 |
+| 6 | Press the wet spot at the stone's foot and feel what is under it (offered, no craft) | 57 vs 46, partial | Lime putty faced with stone dust; behind it the old cut runs deep, "the water pooling at the mouth of it is not coming from the river". Ysolt, quietly: the Assize "does not fill a cut. It cuts a new one beside it." | ~17 s | The best beat of the story so far: the partial gives a real find and a cost (Bristle won't go near) |
+| 7 | Take the plumb-line and test how the water behaves at the mouth of the slot (✦ Rivercraft, 5) | 58 vs 28, failure; "the lattice crowds your signal — your craft ran at 74%" | The bob won't settle; "You have a swinging string and no answer." Ysolt: "whatever this is, it was not cut to be read." | ~14 s | Honest failure that still moves the scene: the water has crept closer |
+
+- **U49 (P3, for CCode, the GM prompt): a two-part offered choice is told for its first half only.** "…look at the chisel-lines **and what the heron is watching**" got the chisel-lines; turn 1's "pole across **and see what the heron is standing over**" got the crossing. Both second halves were the story's own hook. Where: the turn prompt that carries the chosen action (`engine/` GM context for the player's act). Proposed: when the chosen action has two clauses joined by "and", tell both, or have the choice-writer offer one act per choice. Done when: across ten compound choices, each telling answers both halves. (Impeccable: n/a, narrative.)
+
+**c. Not yet touched: rest, Sleep, pressed live.** Map & Rest → "Sleep (+40 energy, 8h)" at Day 1 midday, energy 68: energy 100 (capped), Day 1 evening, "The scene at Bedrock ended.", then "The valley takes shape…" and a waking scene ~18 s after the click. The waking scene kept every thread: Ysolt watching her wake ("The water at that slot hasn't dropped. It's pulling back in."), the heron where it stood, the pole, rope and oar in the boat, and four fresh choices that pick up the slot. No dialog. Two things: the button gave no sign for ~2.5 s after the click (then the page jumped), and **nothing said Sleep would close the scene** I was in the middle of (F142). Breather keeps it open; neither button said which.
+- **F142 (P3): the rest buttons don't say what they do to the scene.** Sleep runs `endOfScene()` (by design: "hours pass — the old scene has dissolved"); only "End this scene" had a `title`. Fix: a title on each. (Impeccable: `clarify`.) **Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16).**
+
+**d. Regression (live 2.32.6).**
+- **F141** ✅ live (above).
+- **F5** open, and two shapes at 390 px (iframe): in the test character's row the long name pushes 🗑 *under* Play (Play y 468–503, 🗑 y 511–534, both ending at x 334); in Vell's row 🗑 sits 8 px right of Play (304 → 312). Both 22×23.
+- **U3** better: each field chip's tooltip now names both numbers and says which is which ("a craft drawing on it runs at 34% of its strength… and it stands at 27% here"). The chip's number still moved within one place and one scene (Metaphysical 76% → 70% → 72% across the sleep), with nothing saying why.
+- **F3** open: 53 of 132 controls under 24 px at 1236 (most are linked names inline in the story, which WCAG excuses; the rest are F3's known ✦ 13×12, ⓘ 16×16, ⌂ 22×19, the section heads 18 px tall).
+- **F17** open: 12 sizes (9.5 to 24) on the play screen.
+- **F2 / F78** holding: the only sub-AA texts are dev-only (DEV 4.33, Test encounters 4.16–4.37).
+
+**e. Interface review (Impeccable `audit` + `critique`).** ⚠️ DEGRADED: single-context (hourly run; Impeccable's guidance read and applied by hand, its detector and scripts not run; no screen reader, touch, zoom or reduced-motion test). Screens: the play screen and its tune box (1236 px), Map & Rest (1236 px live; 390 px in an iframe; 1264 and 390 px in headless Chrome for PR #16), the character list at 390 px. Not checked: 768 px this run, the Map, the sheet's other screens.
+- Audit: contrast ✅ for players; Map & Rest all four buttons 250–328 × 34–35, one size (13 px), none unlabeled, no overflow at 390 (375 = 375); targets ❌ elsewhere (F3); F5 at 390 as above.
+- Critique: the tune box for a choice with no craft says only "An action without a craft always costs 5 energy" and offers seven crafts with no odds (a fresh character's sense tier is 0, U48), so the choice the box exists for, which craft fits, can't be made from what it shows. Sleep is the strongest piece of this run: one tap, honest numbers in the label, and the story carries on as if the GM had been watching the slot all night. The weak joins were again things a player can't see: which half of a choice will be told (U49), and that resting ends the scene (F142).
 
 ## Session 20 notes, written as I go (hourly run, 01:50 CST, v2.32.6 live, Claude in Chrome at 1236–1288 px)
 

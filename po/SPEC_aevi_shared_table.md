@@ -154,3 +154,10 @@ and then a whole night's report in Vell's mouth, none of which Vell played.
 ### Order
 
 A0 first (it is live harm, and it's small). Then the stopgap label and the companions line. Then S1 with the cast above.
+
+### Addendum 1b — who the others are, at a glance (live, 19:30, Erik's Usnea Beard joins)
+
+- **F125 — the GM guessed Vell's pronouns.** Erik's GM wrote "Vell turns his head". `partyBlockForGM` hands each GM the other members' **names** only, so the GM guessed from the name.
+- **Build:** each member line in `partyBlockForGM` carries the pronouns from their own save, plus a few words of appearance if the save has it: `- Vell Saumblau (she/her; slight, ink on her fingers) is HERE…`. The cast's `toward` (S1) stays separate. This is only how someone looks and is named.
+- **Test:** a party scene with Vell → the block contains "she/her" on Vell's line.
+- **A0 seen live, on the third player, before 2.31.7:** Vell's GM gave Usnea a spoken apology and his raised hands, and named his companion light "Pip, a seedling-light". In his own world she is Aevi. That is the same rule CCODE-773 now checks, plus one thing the check doesn't cover yet: **a partner's companion is theirs too.** Naming it, or giving it words or acts, belongs to its player's turn. Add the partner's companions and allies (from the 773 companions line) to the names `voicesPartner` reads.

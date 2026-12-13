@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F125 · U39 · P43.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F126 · U40 · P43.**
 
 **Session 13 — 2026-12-12, 18:49 to 19:12 CST · v2.31.2 → 2.31.5 (main) · no turns (both tabs of the live party were still open, saving at 18:28 and 18:40); Vell's 18:19 save in a sandboxed local copy at 1264, 768 and 390 px.** From the shared scene on origin: F107 held on the one beat played after its fix (no words or choices for Halvard; his body still written for him); F108 still has no live test. New rows on THE LIST for 2.31.3–2.31.5, which shipped during the run. First presses of the Quest Log's "This is done" and "Let it go". Regression: U12 fixed; F67, F16, P36, F112 (on main) open; F3 better (39 of 99). New: **F113** (idle tabs write empty save commits → P41), **F117** (done pays 25 xp unsaid), **F118** (a road takes longer than its card says; CCode's "F113", renumbered), **F119**, **F120**. Fixed on draft **[PR #10](https://github.com/orkstrtdkaos/Singularity/pull/10)**: F117 (copy), F119, F120's label. **PR #9** brought up to date with main (it had a conflict). The notes are below, under "Session 13 notes".
 
@@ -1278,3 +1278,9 @@ Both tabs reloaded onto 2.31.5; each whole screen read before acting (Erik, 18:2
 - **F123 — the partner's telling is in their "you".** Catch up shows Halvard's turn as written for him: on Vell's screen, "You come up the terrace steps…" is Halvard. The label helps; a shared telling has to be third person (P42 says so).
 - **F124 — the join box moved under the click.** It rose about 28 px as the page settled after load, so a click aimed at Join Vell missed. Minor.
 - **U38 — the party list reads as if Vell were "you".** The side panel shows "Vell Saumblau · turn", then "you" on its own line. Name the row "Halvard Ness (you)", as the dock already does.
+
+## Erik joins with Usnea Beard (2026-12-12, 19:30, v2.31.6 → 2.31.8)
+
+- **F125 — the GM guessed Vell's pronouns** ("Vell turns his head"); the party block carries names only. → Spec addendum 1b.
+- **A0 on the third player** (before 2.31.7 reached my tab): Vell's GM wrote Usnea's apology, his raised hands, and renamed his light "Pip". → 1b: a partner's companions are theirs too.
+- **U39 — the open party panel hid "Do it"** at 958 px, and the page wouldn't scroll past it; a typed action could only go after folding the panel. **Fixed, 2.31.8:** the page leaves room under the panel at every width. UI-checked at 958 and 390.

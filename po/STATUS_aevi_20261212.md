@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–29; last 2026-12-13 13:20 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–30; last 2026-12-13 15:10 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F188 · U54 · P62 after Session 29), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F194 · U54 · P64 after Session 30), raised in the same commit as the finding.
 
 ---
 
@@ -45,6 +45,10 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.33.4 | CCODE-796 | The page outlives the scene (F178); a person a thread names gets a mind (Corv) |
 | 2.33.5 | CCODE-797 | ＋ asks, with the next thing you do; a no stands three days (F172 / P58, Erik's ruling); a family name can't be minted from another person's first name (F179) |
 | main (PR #24) | Aevi, S29 | The fight panel: the foe's name, a variant's title, the player's words keep their case (F185, F186). No version bump |
+| 2.33.6 | CCODE-798 | The Canon keeper, on trial: what is already so and bears on this turn, handed to the GM (dev panel shows the list) |
+| 2.33.7 | CCODE-799 | A move typed in a fight is read for what it does and reviewed; a blow is taken once; F180, F181/P59 (moments), F184, F185, F187 |
+| 2.33.8 | CCODE-800 | What lasts in somebody changes when something happened to them (sheets by a cause) |
+| main (no bump) | CCODE-801 | An update that has started to publish finishes |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -141,10 +145,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.33.1 | One NPC mind (trial, off by default) | — Not for the scheduled run (CCode: leave it off unless Erik says) |
 | 2.33.2 | CCODE-794's five asks: F166 a hire with an empty purse; F167 "the wax I lifted"; U49 two-part choices; P56 a new character with Marrow has no "her"; P38 the advice in names | ⬜ None reachable on Maren this run (13.33 scrip, no hire; no two-part choice offered; no new character; no points). U49 needs a compound choice; P56 a new opening-door character |
 | 2.33.2 | P47: a new character starts with 0 xp and no practice; an old save is credited once | ◐ Session 29: Maren (an old save) keeps the 4/8 practice from the old catch-up, `backfillVersion: 1`, as designed. A new character would show the fix |
-| 2.33.3 | CCODE-795: does somebody new get one of the free names? | ⬜ No new person this run (`_namesTold {read: 7, found: 0}`). Minds: not for the scheduled run (`?mind=0`) |
+| 2.33.3 | CCODE-795: does somebody new get one of the free names? | ✅ **Session 30, one sample:** the new person **Motet Tidewell** (Wellspring, the Brine Stair) is a given and a family name from the Threnodist pools (`minted_names.json` given/threnodist, family/threnodist). Minds stay off for the scheduled run. Side note F193: the names log took "Brine Stair" for a look-alike |
 | 2.33.4 | CCODE-796: a scene past fourteen beats, reload, the same beat and choices | ⬜ Maren's scene is at about beat 10. (F178 itself ✅ by the live session, 12:08) |
-| 2.33.5 | CCODE-797: ＋ asks with the next act; they answer in that telling; a no holds; the line over the box | ✅ **Session 29, live, the hard case:** ＋ on Ilse (who had refused before 2.33.5), then an unrelated ask: one telling, both answered, she held her no in her own voice; "(… won't come with you for now: …)" above the telling; she left the ＋ list; the line over the box sits with the choices at 500 px. Copy nit F180 |
-| main (PR #24) | F185, F186: the fight's fog line names "the aggressor"; a variant's title is filled in; the review card keeps the player's case | ✅ Session 29, headless Chrome at 1264 and 390 px (the review card; titles "Use Pattern-Sense as a foresee"). The fog line itself needs a told round: ⬜ live next run. **Merged 13:12** (smoke, how_it_works 5428 ok; CI green). No version bump |
+| 2.33.5 | CCODE-797: ＋ asks with the next act; they answer in that telling; a no holds; the line over the box | ✅ **Session 29, live, the hard case:** ＋ on Ilse (who had refused before 2.33.5), then an unrelated ask: one telling, both answered, she held her no in her own voice; "(… won't come with you for now: …)" above the telling; she left the ＋ list; the line over the box sits with the choices at 500 px. Copy nit F180. **◐ Session 30:** the same day she refused, Ilse is back on "might come if asked" with a ＋, and a choice offers asking her again (P58 row) |
+| 2.33.6 | CCODE-798, the Canon keeper's five checks | ◐ Run by the live session on Vell (log, "2.33.6, the Canon keeper on the real GM", 13:50): 1 mostly, 2 ✅, 3 ✅, 4 one pair voted *without*, 5 ✅. Session 30 saw the dev panel on Maren's turns; not judged |
+| 2.33.7 | CCODE-799, the fight's five checks | ✅ 1–4, **Session 30, live, Maren**: the dare read as **Face Them Down** in ~1 s, on the review card with her words, and the telling followed it; an odd move (humming the dirge) read as Face Them Down, fair; **health held** through both tellings (19 → 19; 19 → 6 at Execute, then held: **P61 ✅**); no "points". ⬜ 5, a moment picture with Maren in it: none came. **P60 ✅, F184 ✅, F185 fog ✅, F187 ✅ at 390 px.** New from the same fight: F190/P63 (an even exchange told with a wound), F192 |
+| 2.33.8 | CCODE-800, sheets by a cause | ◐ Run by the live session on Vell (14:40): checks 1, 2 and 5 answered, 3 too few turns, 4 not tried. Minds are off for the scheduled run |
+| main | CCODE-801: an update that has started to publish finishes | ⬜ Not seen (needs a publish mid-update) |
+| main (PR #24) | F185, F186: the fight's fog line names "the aggressor"; a variant's title is filled in; the review card keeps the player's case | ✅ Session 29, headless (the review card, the titles). **Fog line ✅ live, Session 30** ("the aggressor" in every line). **Merged 13:12**; no version bump |
 | main (PR #23) | F171: a typed act shows the words typed, not the parser's label | ✅ Session 28: headless Chrome at 1264 and 390 px with the site's CSS, and the line live at 958 px. **Merged 11:04** (smoke, how_it_works 5325 ok on the tree merged with v2.33.1; CI green). No version bump. Live once it reaches the site |
 
 ---
@@ -187,14 +195,23 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 30 (the fight on 2.33.8):**
+- **P62 / F189 (P2, `engine/gm.js` `reconcileSceneIdentity`):** the pronoun repair turned the salt-coated man's coat into Motet Tidewell's ("may know **her** coat") and says "Set right: pronouns for Motet Tidewell" over every telling. Log's P62.
+- **P63 / F190 (P2, the fight prompt):** an even exchange with no harm is told with a reopened wound; tell the GM plainly when nobody was hurt. Log's P63.
+- **F192 (P3, the fight panel):** "last round the aggressor moved, and faltered" before any exchange (Meet the aggressor is logged as an idle round); after it, "chose to strike with a hard strike — a faltering move, and faltered" says the verb and the band twice.
+- **F193 (P3, names):** the names log took the place "Brine Stair" for a look-alike of "Bricke of the Making".
+- **P59 grows (F191, art):** the scene banner names the character with none of her look ("Maren stands against a pillar…" drew a bare-shouldered stranger). Moments got [YOU] in 2.33.7; banners didn't.
+- **P58 ◐ (from Erik's ruling, built in 2.33.5):** Ilse is back on the ＋ list the same day she refused.
+
 **From Session 29 (the first fight, and the ＋):**
-- **P60 / F182 (P1):** a move typed in the fight's action box resolves in 0.5 s as a strike, with no telling ("⚔ You strike with I step back to the very lip of the gap and hold the Writing"), for 21 health. Details and done-when in the log's P60.
-- **P61 / F183 (P2):** a round's harm charged twice (receipt −3 hp; the bar −6 when the telling, "Three points of health", landed). Log's P61.
-- **F187 (P2, layout):** the fight's variant chips run past the card at 500 px; "surge" past the panel at 390. Wrap the variants under their craft below ~600 px.
-- **F184 (P3):** "nobody else here brings RESTORE, PROTECT or KNOW" while the panel lists Maren's reveal crafts and Physician's Tome.
+- ~~**P60 / F182 (P1):** a move typed in the fight's action box resolves in 0.5 s as a strike, with no telling ("⚔ You strike with I step back to the very lip of the gap and hold the Writing"), for 21 health. Details and done-when in the log's P60.~~ ✅ fixed in 2.33.7, checked live Session 30
+- ~~**P61 / F183 (P2):** a round's harm charged twice (receipt −3 hp; the bar −6 when the telling, "Three points of health", landed). Log's P61.~~ ✅ fixed in 2.33.7, checked live Session 30
+- ~~**F187 (P2, layout):** the fight's variant chips run past the card at 500 px; "surge" past the panel at 390. Wrap the variants under their craft below ~600 px.~~ ✅ fixed in 2.33.7, checked live Session 30
+- ~~**F184 (P3):** "nobody else here brings RESTORE, PROTECT or KNOW" while the panel lists Maren's reveal crafts and Physician's Tome.~~ ✅ fixed in 2.33.7, checked live Session 30
 - **F185 leftovers (P3, copy):** "that is 2 of 1: you break" (`engine/roundreceipt.js` 193); "last round the aggressor guard with…" (the verb); the GM narrating health in numbers. The name and the case are fixed on PR #24.
 - **P59 / F181 (P3, art):** a GM-made moment picture never carries the character's look (`engine/art.js` 802). Log's P59.
-- **F180 (P3, copy):** the decline line pastes the GM's note with a capital after the colon (`engine/company.js` 520).
+- ~~**F180 (P3, copy):** the decline line pastes the GM's note with a capital after the colon (`engine/company.js` 520).~~ fixed in 2.33.7 (CCode); not seen live yet
+- **Done in 2.33.7 (CCODE-799), checked Session 30:** P60, P61, F184, F185 (fog line), F187; F180 not seen live.
 - **Done in 2.33.2–2.33.5, struck below:** P47/F139/F164, P48, P49, P50, P51, P52, P53, P54, P43/U40, P41, U46, U47, U51, F93, F173–F179, P58.
 
 ~~**F129 / PR #12**~~ ✅ **merged 22:40 as v2.32.3** (a hyphenated name no longer stops the party). Usnea's round-1 lock should go up the next time his game loads; round 1's telling not yet seen. Still open: **F130** three clocks at one table (Day 5 / 2 / 13) and **F131** a member's choices written before the table's newest beat.

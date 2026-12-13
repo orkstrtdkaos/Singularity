@@ -686,3 +686,28 @@ Rails for every wave: three model hops in a row on a solo turn; a mind rail of f
 - with a companion present, at least one turn in three carries a choice from them, marked as theirs;
 - a typed act outside the list resolves exactly as before.
 
+### 14f · A selector for how the list leans (Erik, 2026-12-13 14:52)
+
+> "We may want a mode selector so players can favor novel approaches, or have their best skill options first, or be aggressive or protective... like in the party battles. As an option... might keep the loop from being too repetitive."
+
+Two small settings, per character, each with a middle that is §14 as written. Nobody has to touch them.
+
+| Setting | Positions | What it changes |
+|---|---|---|
+| **Lead with** | **My best** · A mix · **Something new** | *My best*: the strongest crafts here come first and the ambitious one is always among them. *Something new*: the list favours what they haven't used lately: a craft with little practice, one never used in this kind of place, a braid they hold and haven't tried, an approach from outside their last few turns. Still theirs, still possible; just not the usual. |
+| **Stance** | **Cautious** · Balanced · **Aggressive** | The same three words, and the same idea, as the order of battle (`orderofbattle.js`: a stance is a set of weights over read, guard, mend, strike, move, break). Out of a fight they weigh the list the same way: *Cautious* leads with reading, warding, mending and waiting; *Aggressive* with striking, breaking, pressing and taking. |
+
+- **One stance, in and out of a fight.** The character's setting is the default stance when a battle starts, so a player sets how they play once.
+- **It weighs; it doesn't remove.** A cautious character under attack is still offered the blow. The reach, the companion's idea and typing (§14b) stay in every mode.
+- **Where it lives.** In the Play-style section that's already beside the game, and as two small chips above the choices so it can be flipped mid-scene. At a table, each player has their own.
+- **Code, not a model.** "What they haven't used lately" is already countable (each craft's practice count and last use); the stance weights already exist. The row §14c adds to the prompt carries the two settings as one short line.
+
+**And the loop gets a rule of its own, whatever the mode** (Klee's catch: you practise what you choose and are offered what you practise). If the same craft has led the list three turns running, it steps back a place and something else leads. *Something new* is that rule turned up on purpose.
+
+**Tests:**
+- *My best* and *Something new*, on the same saved scene, differ in their first choice;
+- *Something new* never offers a craft the character doesn't hold or can't use here;
+- *Cautious* and *Aggressive* reorder the list and each keeps at least one choice of the other kind;
+- the setting is the starting stance of the next battle;
+- a craft that led three turns running doesn't lead the fourth.
+

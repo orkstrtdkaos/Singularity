@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–21; last 2026-12-13 03:10 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–21; last 2026-12-13 03:07 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -165,7 +165,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **U49 (P3, Session 21): a two-part offered choice is told for its first half only.** "…look at the chisel-lines and what the heron is watching" got the chisel-lines; "pole across and see what the heron is standing over" got the crossing; both dropped halves were the story's own hook. Where: the GM turn prompt for the chosen act. Proposed: tell both clauses, or have the choice-writer offer one act per choice. Done when: across ten compound choices, every telling answers both halves.
 
-**F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:08** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
+**F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
 **A new character's first opening (Session 20):**
 - **P47 / F139 (P2):** a brand-new character is "caught up" on deeds it never did (+4 xp, practice 1/8 on 7 crafts): `engine/backfill.js` runs because creation never stamps `backfillVersion`. Stamp it at creation. Done-when in the log's P47.

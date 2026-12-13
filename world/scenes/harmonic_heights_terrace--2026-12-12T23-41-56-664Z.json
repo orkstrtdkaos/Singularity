@@ -10,7 +10,7 @@
       "playerKey": "player-8q2q06",
       "joinedAt": "2026-12-12T23:41:56.664Z",
       "presence": {
-        "level": 6,
+        "level": 7,
         "attributes": {
           "physical": 3,
           "mental": 5,
@@ -27,8 +27,8 @@
           "craft": 3,
           "wits": 4
         },
-        "health": 50,
-        "maxHealth": 50,
+        "health": 55,
+        "maxHealth": 55,
         "abilities": [
           "the_plain_seeing",
           "unbearable_word",
@@ -405,7 +405,7 @@
   "time": {
     "start": 126.25,
     "spent": {
-      "char-mxkh6igz": 2.5,
+      "char-mxkh6igz": 2.75,
       "char-mxkoc96u": 1.5,
       "char-mr6eq1a5": 2.25
     },
@@ -444,7 +444,7 @@
             "seen": "Registered that Halvard found the fault she was circling"
           }
         },
-        "at": "2026-12-13T04:46:58.967Z",
+        "at": "2026-12-13T04:47:00.356Z",
         "state": "a step behind Vell, notebook half-drawn, eyes pulling toward the drainage cut mouth"
       },
       "hessa-dunmarrow": {
@@ -469,8 +469,8 @@
             "seen": "No direct exchange"
           }
         },
-        "at": "2026-12-13T04:46:58.967Z",
-        "state": "stopped on the wall above, still listening, holding the crowd by not moving"
+        "at": "2026-12-13T04:47:00.356Z",
+        "state": "stopped on the wall above, still listening, still holding the crowd's attention by not moving"
       },
       "corvin-aldertide": {
         "id": "corvin-aldertide",
@@ -496,8 +496,8 @@
             "seen": "Corvin has not looked at Usnea; they are present as weight, not question"
           }
         },
-        "at": "2026-12-13T04:46:58.967Z",
-        "state": "standing on the steps, bundle gripped tight, the question hanging in front of him"
+        "at": "2026-12-13T04:47:00.356Z",
+        "state": "standing on the steps below the bench, bundle gripped tighter than before, waiting for what Halvard's question makes of"
       },
       "woman-on-the-steps": {
         "id": "woman-on-the-steps",
@@ -506,7 +506,7 @@
         "title": null,
         "role": null,
         "about": null,
-        "state": "has moved aside, watching from above",
+        "state": "has moved aside above, watching",
         "from": "char-mxkh6igz",
         "toward": {
           "char-mxkh6igz": {
@@ -519,7 +519,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T04:45:36.032Z"
+        "at": "2026-12-13T04:47:00.356Z"
       },
       "dozen-terrace-folk": {
         "id": "dozen-terrace-folk",
@@ -528,7 +528,7 @@
         "title": null,
         "role": null,
         "about": null,
-        "state": "held on the slope by Hessa's stillness and Usnea's presence at the edge",
+        "state": "held on the slope, not advancing",
         "from": "char-mxkh6igz",
         "toward": {
           "char-mxkh6igz": {
@@ -541,7 +541,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T04:45:36.032Z"
+        "at": "2026-12-13T04:47:00.356Z"
       },
       "marrow": {
         "id": "marrow",
@@ -564,8 +564,8 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T04:45:36.032Z",
-        "state": "settled above on the wall, watching"
+        "at": "2026-12-13T04:47:00.356Z",
+        "state": "settled above on the wall, watching without moving"
       },
       "ilse-corvane-hathe": {
         "id": "ilse-corvane-hathe",
@@ -1233,18 +1233,6 @@
           ]
         },
         "ops": {
-          "char-mxkh6igz": {
-            "characterDeltas": {
-              "energy": -2
-            },
-            "questUpdates": [
-              {
-                "op": "progress",
-                "questId": "quest-the-lawspeakers-seal",
-                "note": "Halvard's Fault Sense named the gap in Corvin's account: 'settling properly' was Ilse's framing, accepted without examination. The question now is whether the bundle holds what it held before she opened it."
-              }
-            ]
-          },
           "char-mxkoc96u": {
             "characterDeltas": {
               "energy": -2
@@ -1431,7 +1419,7 @@
       }
     ],
     "took": {
-      "char-mxkh6igz": 1,
+      "char-mxkh6igz": 2,
       "char-mr6eq1a5": 1,
       "char-mxkoc96u": 1
     },

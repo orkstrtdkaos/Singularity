@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 26,
+  "xp": 29,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -60,7 +60,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 100,
-  "energy": 78,
+  "energy": 73,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -164,21 +164,28 @@
         "narration": "You shift your weight onto your knees and put your face close to the dressed stone. The chisel-lines are pale and sharp as split bread, a mason's flat-tooth work, each stroke running the same way. Along the lower edge, where the stone meets the old square cut, the lines change. They stop being even. Someone dressed the face carefully and then rushed the foot, as if the light was going or the water was rising behind them. A thin grit of fresh stone dust still clings in the angle of the cut, beaded by rain.",
         "degree": "success",
         "at": "2026-12-13T08:50:49.890Z"
+      },
+      {
+        "player": "Press the wet spot at the stone's foot and feel what is under it",
+        "summary": "At the foot of the freshly dressed stone you found the old flood-cut packed with putty and a hidden slot behind it; Ysolt said the Assize never fills a cut.",
+        "narration": "You lay your palm flat on the wet spot at the stone's foot and press down. Cold water seeps up through the dust and into the creases of your hand. Under the skin of wet, something gives: a sliver of the old square cut has been packed with lime putty and faced over with stone dust, and it dents under your thumb. Someone filled the cut in a hurry and let the rain finish the job.\n\nYou work your thumbnail along the seam. A little of the putty crumbles away, and behind it the old flood-cut runs deeper than the new face, a dark slot as wide as two fingers. You can't tell how far it goes, and the water pooling at the mouth of it is not coming from the river. The heron has stopped watching you and watches the slot. Bristle presses against your knee and whines once, low, and does not go nearer.\n\nYsolt has stopped writing figures. She has set the brass rule down on the block and is looking at your thumb, then at the crumbled putty, and her mouth goes thin. She says the Assize does not fill a cut. It cuts a new one beside it and leaves the old one open so the next warden can read it. She says it quietly, to the stone.",
+        "degree": "partial",
+        "at": "2026-12-13T08:51:39.744Z"
       }
     ],
     "lastTurn": {
-      "narration": "You shift your weight onto your knees and put your face close to the dressed stone. The chisel-lines are pale and sharp as split bread, a mason's flat-tooth work, each stroke running the same way. Along the lower edge, where the stone meets the old square cut, the lines change. They stop being even. Someone dressed the face carefully and then rushed the foot, as if the light was going or the water was rising behind them. A thin grit of fresh stone dust still clings in the angle of the cut, beaded by rain.",
-      "sceneSummary": "Kneeling at the freshly dressed stone, you read the rushed chisel-work at its foot and the wet spot the heron guards.",
+      "narration": "You lay your palm flat on the wet spot at the stone's foot and press down. Cold water seeps up through the dust and into the creases of your hand. Under the skin of wet, something gives: a sliver of the old square cut has been packed with lime putty and faced over with stone dust, and it dents under your thumb. Someone filled the cut in a hurry and let the rain finish the job.\n\nYou work your thumbnail along the seam. A little of the putty crumbles away, and behind it the old flood-cut runs deeper than the new face, a dark slot as wide as two fingers. You can't tell how far it goes, and the water pooling at the mouth of it is not coming from the river. The heron has stopped watching you and watches the slot. Bristle presses against your knee and whines once, low, and does not go nearer.\n\nYsolt has stopped writing figures. She has set the brass rule down on the block and is looking at your thumb, then at the crumbled putty, and her mouth goes thin. She says the Assize does not fill a cut. It cuts a new one beside it and leaves the old one open so the next warden can read it. She says it quietly, to the stone.",
+      "sceneSummary": "At the foot of the freshly dressed stone you found the old flood-cut packed with putty and a hidden slot behind it; Ysolt said the Assize never fills a cut.",
       "choices": [
         {
-          "label": "Press the wet spot at the stone's foot and feel what is under it",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Ask Ysolt who else has been working this pier since the autumn survey",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
@@ -189,25 +196,25 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Ysolt who among the masons dresses stone with a flat-tooth like this",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Work the putty out of the slot with the Channel Pole and see how deep it runs",
+          "attribute": "physical",
+          "subAttribute": "craft",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "study"
+            "study",
+            "careful"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Have Bristle work the stone's foot and the block around it by scent",
+          "label": "Let Bristle get his nose to the slot and watch what he reads",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -215,7 +222,7 @@
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "help"
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -225,7 +232,7 @@
           "emergenceId": null
         },
         {
-          "label": "Set your brother's oar against the stone and sight along it as you would a bearing",
+          "label": "Take the plumb-line and test how the water behaves at the mouth of the slot",
           "attribute": "mental",
           "subAttribute": "wits",
           "axes": {},
@@ -233,9 +240,9 @@
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "gamble"
+            "plan"
           ],
-          "abilityId": null,
+          "abilityId": "rivercraft",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -254,24 +261,23 @@
         {
           "op": "progress",
           "questId": "the-oar-kept-end-for-end",
-          "note": "Closer inspection of the dressed stone shows the face carefully cut but the foot rushed, with fresh dust still in the angle of the old cut."
+          "note": "Pressing the wet spot at the dressed stone's foot, you found the old flood-cut packed with lime putty and faced over, with a deeper slot behind it. Ysolt says the Assize never fills a cut."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "Outdoors on the lowest block at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the block with your brother's oar wedged across its gunwale; you are kneeling at the foot of the freshly dressed stone.",
+        "setting": "Outdoors on the lowest block at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the block with your brother's oar wedged across its gunwale; you are kneeling at the foot of the freshly dressed stone, your thumb at the crumbled putty seam.",
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "kneeling a little way along the block with the brass rule set down, watching you read the stone"
+            "state": "kneeling a little way along the block, brass rule set down, staring at the packed cut"
           },
           {
             "name": "Bristle",
-            "state": "on the steps a pace behind your knee, nose working toward the stone's foot"
+            "state": "pressed against your knee, whining low, keeping back from the slot"
           },
           {
             "name": "the grey heron",
-            "state": "standing on the lowest step, head lowered toward the wet spot at the foot of the dressed stone"
+            "state": "on the lowest step, watching the slot at the stone's foot"
           }
         ],
         "objects": [
@@ -282,28 +288,46 @@
           "the brass rule on the block",
           "the carved flood-marks",
           "the freshly dressed stone with pale chisel-lines",
-          "the rushed chisel-work along its lower edge",
-          "fresh stone dust in the angle of the old cut",
-          "the wet spot at its foot"
+          "the crumbling lime putty at its foot",
+          "a dark slot behind the putty, two fingers wide",
+          "water pooling at the slot's mouth"
         ],
         "threads": [
-          "Who dressed the stone above the old cut, and why was its foot rushed?",
-          "What is the heron standing over?",
+          "Who dressed the stone and packed the old cut, and why?",
+          "Where does the slot behind the putty lead, and why is water coming from it?",
           "The masons' record of the spring crossing is in the Assize ledgers, which Ysolt cannot open for you.",
           "The river stands a finger above last year's mark."
         ]
       },
-      "npcUpdates": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "ysolt-brandreth",
+          "here": true,
+          "note": "She watched you crumble the putty and said the Assize never fills a cut; she has set her rule down and is no longer measuring.",
+          "learned": [
+            "The Assize cuts a new mark beside an old one and leaves the old one open for the next warden."
+          ],
+          "relationshipDelta": 0
+        }
+      ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The freshly dressed stone on the far pier is carefully cut on its face but rushed along its lower edge, with fresh stone dust still caught in the angle of the old flood-cut.",
+          "text": "The old flood-cut at the foot of the freshly dressed stone on the far pier has been packed with lime putty and faced with stone dust; behind the putty a deeper slot, two fingers wide, runs back into the pier, and water pools at its mouth.",
           "at": "the far pier across from Weighgate quay"
+        },
+        {
+          "op": "claim",
+          "text": "The Assize never fills a flood-cut: it cuts a new one beside the old and leaves the old one open for the next warden to read.",
+          "saidBy": "ysolt-brandreth",
+          "truth": "true",
+          "speakerBelieves": "true"
         }
       ],
       "placeUpdates": [
         {
-          "note": "The freshly dressed stone on the far pier was carefully faced but rushed at its foot, with fresh dust in the old cut."
+          "note": "At the foot of the freshly dressed stone on the far pier, the old flood-cut is packed with lime putty and faced over; a deeper slot runs back behind it, with water pooling at its mouth."
         }
       ],
       "codexUpdates": [
@@ -312,32 +336,29 @@
           "label": "Bedrock",
           "kind": "place",
           "entityId": "bedrock",
-          "fact": "The freshly dressed stone on the far pier is carefully faced but rushed along its foot, with fresh stone dust still in the angle of the old flood-cut.",
+          "fact": "The old flood-cut beneath the freshly dressed stone on the far pier has been filled with lime putty and faced over, and a deeper slot runs back behind it. Ysolt says the Assize never fills a cut.",
           "links": [
-            "the-oar-kept-end-for-end"
+            "the-oar-kept-end-for-end",
+            "ysolt-brandreth"
           ]
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quarter hour spent kneeling at the stone"
-      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lowest block at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the block with your brother's oar wedged across its gunwale; you are kneeling at the foot of the freshly dressed stone.",
+      "setting": "Outdoors on the lowest block at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the block with your brother's oar wedged across its gunwale; you are kneeling at the foot of the freshly dressed stone, your thumb at the crumbled putty seam.",
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "kneeling a little way along the block with the brass rule set down, watching you read the stone"
+          "state": "kneeling a little way along the block, brass rule set down, staring at the packed cut"
         },
         {
           "name": "Bristle",
-          "state": "on the steps a pace behind your knee, nose working toward the stone's foot"
+          "state": "pressed against your knee, whining low, keeping back from the slot"
         },
         {
           "name": "the grey heron",
-          "state": "standing on the lowest step, head lowered toward the wet spot at the foot of the dressed stone"
+          "state": "on the lowest step, watching the slot at the stone's foot"
         }
       ],
       "objects": [
@@ -348,18 +369,18 @@
         "the brass rule on the block",
         "the carved flood-marks",
         "the freshly dressed stone with pale chisel-lines",
-        "the rushed chisel-work along its lower edge",
-        "fresh stone dust in the angle of the old cut",
-        "the wet spot at its foot"
+        "the crumbling lime putty at its foot",
+        "a dark slot behind the putty, two fingers wide",
+        "water pooling at the slot's mouth"
       ],
       "threads": [
-        "Who dressed the stone above the old cut, and why was its foot rushed?",
-        "What is the heron standing over?",
+        "Who dressed the stone and packed the old cut, and why?",
+        "Where does the slot behind the putty lead, and why is water coming from it?",
         "The masons' record of the spring crossing is in the Assize ledgers, which Ysolt cannot open for you.",
         "The river stands a finger above last year's mark."
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "weighgate-quay",
       "name": "Weighgate quay",
@@ -369,7 +390,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null,
     "part": 0.5
   },
@@ -531,7 +552,8 @@
         "↳ You crossed the river at Bedrock and landed at the far pier where the heron stands over its spot.",
         "Ysolt would not say what the masons marked on the spring crossing; she points to the Assize ledgers, which she cannot open for you.",
         "Working the flood-marks beside Ysolt, you found a freshly dressed stone above an old cut that was not there at the autumn survey; she now treats you as someone to talk to.",
-        "Closer inspection of the dressed stone shows the face carefully cut but the foot rushed, with fresh dust still in the angle of the old cut."
+        "Closer inspection of the dressed stone shows the face carefully cut but the foot rushed, with fresh dust still in the angle of the old cut.",
+        "Pressing the wet spot at the dressed stone's foot, you found the old flood-cut packed with lime putty and faced over, with a deeper slot behind it. Ysolt says the Assize never fills a cut."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T06:54:20.796Z",
@@ -555,12 +577,14 @@
         "[d1] You crossed to her pier without a knock against the stone; she has not yet looked up.",
         "[d1] She went still when you knelt and felt the carved mark with your bare hand, and noted it aloud without looking up.",
         "[d1] You showed her your brother's oar and asked about the spring crossing; she deflected, naming the Assize ledgers and her own lack of standing to open them.",
-        "[d1] You offered to work beside her rather than question her. She let you take the plumb-line, called the marks to you, and then spoke to you directly about the freshly dressed stone."
+        "[d1] You offered to work beside her rather than question her. She let you take the plumb-line, called the marks to you, and then spoke to you directly about the freshly dressed stone.",
+        "[d1] She watched you crumble the putty and said the Assize never fills a cut; she has set her rule down and is no longer measuring."
       ],
       "knownFacts": [
         "She was not warden at Weighgate in the spring.",
         "The Assize logs the river by stone and weight, not by who crossed it.",
-        "She did not find the freshly dressed stone at the autumn survey and says so openly."
+        "She did not find the freshly dressed stone at the autumn survey and says so openly.",
+        "The Assize cuts a new mark beside an old one and leaves the old one open for the next warden."
       ],
       "skillsObserved": [
         "flood-mark surveying with plumb-line and brass rule"
@@ -578,7 +602,7 @@
         "locationId": "bedrock",
         "day": 1
       },
-      "met": 5,
+      "met": 6,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     }
   },
@@ -588,7 +612,8 @@
       "notes": [
         "[d1] At the Weighgate quay a tolerance is cut into the stone beside the mooring ring, and a plank on the post reads CROSSING: BY WEIGHT, BY LEAVE. The river stands a finger above last year's flood-mark.",
         "[d1] [d1] A freshly dressed stone, pale chisel-lines still sharp, sits above an old square flood-cut on the far pier. It was not there at the autumn survey. The heron watches the wet spot at its foot.",
-        "[d1] The freshly dressed stone on the far pier was carefully faced but rushed at its foot, with fresh dust in the old cut."
+        "[d1] The freshly dressed stone on the far pier was carefully faced but rushed at its foot, with fresh dust in the old cut.",
+        "[d1] At the foot of the freshly dressed stone on the far pier, the old flood-cut is packed with lime putty and faced over; a deeper slot runs back behind it, with water pooling at its mouth."
       ],
       "flags": {},
       "subPlaces": {
@@ -1720,7 +1745,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 6
+    "turnsSinceOffer": 7
   },
   "domains": {
     "primary": "horizon",
@@ -2412,7 +2437,8 @@
           "[d1] The Weighgate quay carries its tolerances cut into the stone, and a plank at the crossing reads BY WEIGHT, BY LEAVE. The masons measure the flood-marks on the piers each rains.",
           "[d0] The Masons' court at Bedrock. It weighs everything, judges by the weight, and has never been shown wrong. The Cornerstone sits at its head.",
           "[d1] On the far pier opposite Weighgate quay, a stone above an old flood-cut was freshly dressed after the autumn survey, which the flood-warden Ysolt Brandreth says she did not find there.",
-          "[d1] The freshly dressed stone on the far pier is carefully faced but rushed along its foot, with fresh stone dust still in the angle of the old flood-cut."
+          "[d1] The freshly dressed stone on the far pier is carefully faced but rushed along its foot, with fresh stone dust still in the angle of the old flood-cut.",
+          "[d1] The old flood-cut beneath the freshly dressed stone on the far pier has been filled with lime putty and faced over, and a deeper slot runs back behind it. Ysolt says the Assize never fills a cut."
         ],
         "links": [
           "the-oar-kept-end-for-end",
@@ -2956,18 +2982,18 @@
     }
   },
   "tendencies": {
-    "craft": 12.335339707031249,
-    "risky": 12.404869013671872,
-    "cautious": 3.805547265625,
-    "cerebral": 2.8305472656250004,
-    "social": 0.9506249999999999,
-    "generous": 0.975
+    "craft": 12.026956214355467,
+    "risky": 12.094747288330074,
+    "cautious": 4.710408583984375,
+    "cerebral": 3.759783583984375,
+    "social": 0.9268593749999999,
+    "generous": 0.9506249999999999
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 5,
+  "actionCount": 6,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3182,8 +3208,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797151849890,
-  "rev": 19,
+  "updatedAt": 1797151899744,
+  "rev": 20,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3250,482 +3276,502 @@
       "day": 1,
       "subjectId": null,
       "at": "the far pier across from Weighgate quay"
+    },
+    {
+      "id": "f5",
+      "text": "The old flood-cut at the foot of the freshly dressed stone on the far pier has been packed with lime putty and faced with stone dust; behind the putty a deeper slot, two fingers wide, runs back into the pier, and water pools at its mouth.",
+      "day": 1,
+      "subjectId": null,
+      "at": "the far pier across from Weighgate quay"
+    },
+    {
+      "id": "claim-3",
+      "text": "The Assize never fills a flood-cut: it cuts a new one beside the old and leaves the old one open for the next warden to read.",
+      "day": 1,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "ysolt-brandreth",
+      "saidByName": "Ysolt Brandreth",
+      "status": "open",
+      "truth": "true",
+      "speakerBelieves": true,
+      "at": "Weighgate quay, Bedrock"
     }
   ],
   "regionsKnown": {
-    "the_given_land": 6
+    "the_given_land": 7
   },
   "_promptRows": {
     "character": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "location": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "region": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "mapHere": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "groundDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "seats": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "lore": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "traditionMotiveDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sheetsDetail": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "rules": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "recentTurns": {
-      "reached": 6,
-      "produced": 5
-    },
-    "timeLabel": {
-      "reached": 6,
+      "reached": 7,
       "produced": 6
     },
+    "timeLabel": {
+      "reached": 7,
+      "produced": 7
+    },
     "npcRegistryDetail": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "mintedUnmetDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "standingDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "recalledDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "caravansDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "presenceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sceneState": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "holdingsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "archDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "debtsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "questsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "structuredQuestsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "traditionArcDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "companionsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "placeMemoryDetail": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "agesMissingDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "worldArcsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "legendsPursuableDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "reachableDeadDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "resolution": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "playerInput": {
-      "reached": 6,
+      "reached": 7,
       "produced": 1
     },
     "exactWords": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 6,
-      "produced": 0
+      "reached": 7,
+      "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 1
     },
     "teacherOfferDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 2
     },
     "pairDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "heldDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 6,
-      "produced": 1
-    },
-    "claimsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 2
     },
+    "claimsDetail": {
+      "reached": 7,
+      "produced": 3
+    },
     "evolvedItemsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "perilNote": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "heldMeetDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "teacherDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "availableEncounters": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "partyDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "registerDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "legendDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "schoolsDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "sharedCanonDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "wishesDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "benchDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "housesHereDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "jobsDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     }
   },
@@ -3802,13 +3848,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T08:50:49.880Z",
+      "lastAt": "2026-12-13T08:51:39.739Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 6
+      "beats": 7
     }
   ],
-  "_sincePair": 11,
+  "_sincePair": 12,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -3845,27 +3891,27 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 1,
-    "careful": 4,
-    "study": 3,
+    "careful": 5,
+    "study": 4,
     "persuade": 1,
     "risky": 1,
     "help": 1
   },
   "_opEmitted": {
-    "choices": 4,
-    "sceneSummary": 4,
-    "scene": 4,
+    "choices": 5,
+    "sceneSummary": 5,
+    "scene": 5,
     "stageOps": 1,
-    "npcUpdates": 3,
+    "npcUpdates": 4,
     "timeOps": 3,
-    "characterDeltas": 3,
-    "sceneEnded": 3,
-    "questUpdates": 2,
-    "factUpdates": 2,
-    "placeUpdates": 2,
-    "codexUpdates": 2
+    "characterDeltas": 4,
+    "sceneEnded": 4,
+    "questUpdates": 3,
+    "factUpdates": 3,
+    "placeUpdates": 3,
+    "codexUpdates": 3
   },
-  "_opTurns": 4,
+  "_opTurns": 5,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

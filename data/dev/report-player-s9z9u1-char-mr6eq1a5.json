@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-13T04:44:14.568Z",
+  "at": "2026-12-13T04:49:08.591Z",
   "build": "2.32.3",
   "field": null,
   "character": {
     "id": "char-mr6eq1a5",
     "name": "Usnea Beard",
     "playerKey": "player-s9z9u1",
-    "level": 5,
-    "rev": 131,
+    "level": 6,
+    "rev": 134,
     "day": 13,
-    "turns": 6,
+    "turns": 7,
     "countingSince": "2026-12-13T01:30:01.310Z",
     "countsCoverWholeLife": false
   },
@@ -23,22 +23,22 @@
   },
   "ops": {
     "emitted": {
-      "sceneSummary": 6,
-      "choices": 6,
+      "sceneSummary": 7,
+      "choices": 7,
       "offer": 2,
-      "scene": 5,
-      "npcUpdates": 5,
+      "scene": 6,
+      "npcUpdates": 6,
       "codexUpdates": 2,
       "imagePrompt": 2,
       "gambitApt": 2,
       "sceneEnded": 4,
       "characterDeltas": 4,
-      "factUpdates": 3,
+      "factUpdates": 4,
       "placeUpdates": 1,
       "timeOps": 3,
       "_opNote": 1,
-      "onlyYou": 1,
-      "_round": 1
+      "onlyYou": 2,
+      "_round": 2
     },
     "outcomes": {
       "offer": {
@@ -93,28 +93,28 @@
     "knownCount": 51,
     "unknown": {
       "timeAdvanceHours": 1,
-      "onlyYou": 1
+      "onlyYou": 2
     },
     "inProse": {},
     "emptyClaims": 0
   },
   "coverage": {
     "npcRegistry": {
-      "n": 17,
+      "n": 18,
       "fields": {
         "age": 0,
         "sex": 12,
         "gender": 12,
         "pronouns": 12,
-        "role": 15,
+        "role": 16,
         "description": 13,
         "bondType": 0,
-        "relationship": 17,
-        "status": 17,
+        "relationship": 18,
+        "status": 18,
         "knownFacts": 13,
         "skillsObserved": 12,
         "deeds": 0,
-        "domains": 16,
+        "domains": 17,
         "inventory": 0
       }
     },

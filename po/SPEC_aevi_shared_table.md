@@ -274,7 +274,7 @@ My first draft invented numbers. Most of this is **already built for one person*
   - no spending their money, giving away their items, learning or swapping crafts;
   - no romance moves;
   - no leaving the party.
-- **Their save:** body things apply. They spend energy on the crafts used and take the hits that land on them; time passes with the party (CCODE-771). Practice counts for crafts used. **Story XP doesn't** (my call), so being away is never a way to farm.
+- **Their save:** body things apply. They spend energy on the crafts used and take the hits that land on them; time passes with the party (CCODE-771). Practice counts for crafts used, and **XP lands as it would for any turn** (Erik, 20:44: "NPCs gain experience... the point of this game is to play and have fun... I don't think farming a problem right now").
 - **Coming back:** the scrollback (`SPEC_aevi_story_scrollback.md`) marks those turns *"while you were away, played by the GM"*. Their next lock clears `awayPlayed`, and the turn is theirs again. Anything they dislike, they correct in play.
 
 **Session:** with S2/S3 (the lock and the round); the timeout and the toggle are small.
@@ -284,6 +284,6 @@ My first draft invented numbers. Most of this is **already built for one person*
 - the GM block carries the companion-shaped line;
 - an away member's lock is never their own action;
 - their next lock clears it;
-- no XP lands on an away turn.
+- an away turn earns XP like any other.
 
-**My calls, for Erik:** the 10-minute timeout, and no story XP while away.
+**My call, for Erik:** the 10-minute timeout. (XP while away: Erik ruled yes, 20:44.)

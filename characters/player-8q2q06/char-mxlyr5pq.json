@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 1,
-  "xp": 47,
+  "xp": 57,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -63,9 +63,9 @@
   },
   "attunement": 1,
   "maxHealth": 38,
-  "health": 11,
+  "health": 19,
   "maxEnergy": 108,
-  "energy": 55,
+  "energy": 53,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -116,13 +116,215 @@
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "wellspring",
+    "turns": [
+      {
+        "player": "Bind your forearm and let Marrow settle you before you decide anything",
+        "summary": "Maren bound her wound at the lip of the gap, finding and easing a second hurt under the first, while Marrow settled on her knee and Ilse came down the arcade to speak to her.",
+        "narration": "You sit down on the cold stone with your back to a pillar and strip the cuff of your sleeve open to the elbow. The cut is long and clean, a hook's work, and it is not the cut that worries you. Your fingers find the place under it where the muscle has gone loose and hot, and you press until the heat gives a little. The tome's old discipline takes over from there: wash it with what is left in the Waterskin, draw the lips together, bind it tight with a strip torn from your hem. The bleeding stops. Under it you find a second fault, a bruised tendon the blade barely grazed, and you ease that too. Both close, and your arm stops shaking.\n\nMarrow does not hop away this time. It walks up your leg to your knee and settles there with its wings folded, grey-black and heavy, watching the binding with the same flat patience it brings to everything. It does not croak. Its silence is the timed kind, and you feel your breath slow to match it. The weeping in the arcade goes on at the edge of hearing, and for the first time since the Tide Steps it is only noise, not something pressing on you.\n\nAt the far threshold Ilse has finally moved. She comes down the arcade slowly, tide-grey hem dragging, hands open and held a little away from her sides. She stops a few paces off and does not touch you. \"Your arm is closed,\" she says, wet-faced and steady. \"I could feel you decide to stop bleeding.\" She looks past you at the gap, then back. \"He took what you copied. I'm sorry. I kept my word and watched, and I wish I hadn't had to.\"",
+        "degree": "crit_success",
+        "at": "2026-12-13T20:50:36.682Z",
+        "day": 1
+      }
+    ],
+    "lastTurn": {
+      "narration": "You sit down on the cold stone with your back to a pillar and strip the cuff of your sleeve open to the elbow. The cut is long and clean, a hook's work, and it is not the cut that worries you. Your fingers find the place under it where the muscle has gone loose and hot, and you press until the heat gives a little. The tome's old discipline takes over from there: wash it with what is left in the Waterskin, draw the lips together, bind it tight with a strip torn from your hem. The bleeding stops. Under it you find a second fault, a bruised tendon the blade barely grazed, and you ease that too. Both close, and your arm stops shaking.\n\nMarrow does not hop away this time. It walks up your leg to your knee and settles there with its wings folded, grey-black and heavy, watching the binding with the same flat patience it brings to everything. It does not croak. Its silence is the timed kind, and you feel your breath slow to match it. The weeping in the arcade goes on at the edge of hearing, and for the first time since the Tide Steps it is only noise, not something pressing on you.\n\nAt the far threshold Ilse has finally moved. She comes down the arcade slowly, tide-grey hem dragging, hands open and held a little away from her sides. She stops a few paces off and does not touch you. \"Your arm is closed,\" she says, wet-faced and steady. \"I could feel you decide to stop bleeding.\" She looks past you at the gap, then back. \"He took what you copied. I'm sorry. I kept my word and watched, and I wish I hadn't had to.\"",
+      "sceneSummary": "Maren bound her wound at the lip of the gap, finding and easing a second hurt under the first, while Marrow settled on her knee and Ilse came down the arcade to speak to her.",
+      "choices": [
+        {
+          "label": "Ask Ilse who in Wellspring would know the salt-coated man, and where he would have gone",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Follow the stranger up the arcade while his trail is fresh",
+          "attribute": "practical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "risky",
+            "travel"
+          ],
+          "abilityId": "solved_route",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Rest here a while and let Marrow keep watch, then think",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "sustain"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Turn back to the gap and test what the metal taste is telling you",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 8,
+        "energy": 0,
+        "xp": 2
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-thin-door",
+          "note": "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows."
+        }
+      ],
+      "scene": {
+        "setting": "Seated on the stone floor of Wellspring's public arcade, back to a pillar near the soundless gap at the far end, where the ceiling dips low. Afternoon light falls at the same wrong angle as on the Tide Steps landing; the hall's amplified weeping is loud but distant.",
+        "npcsPresent": [
+          {
+            "name": "Marrow, the carrion bird",
+            "state": "perched on your knee, wings folded, watching your binding"
+          },
+          {
+            "name": "Ilse Marenne Tideward",
+            "state": "standing a few paces off, hands open, wet-faced and steady, having just spoken to you"
+          },
+          {
+            "name": "the woman on the bench",
+            "state": "silent, watching"
+          },
+          {
+            "name": "the two men by the pillar",
+            "state": "quiet, one still on the floor"
+          },
+          {
+            "name": "the girl",
+            "state": "quiet, watching"
+          }
+        ],
+        "objects": [
+          "the soundless gap, a cold presence at your back",
+          "Waterskin, lighter now",
+          "the strip of hem binding your forearm"
+        ],
+        "threads": [
+          "the salt-coated man left up the arcade with your Writing Case",
+          "Ilse has an apology and perhaps more to say",
+          "what the metal taste and the gap are"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "ilse-threnodist-wellspring",
+          "here": true,
+          "note": "Came down the arcade after the theft, apologised for only watching, and noted she felt Maren decide to stop bleeding.",
+          "learned": [
+            "Felt Maren's choice to stop the bleeding as it happened"
+          ],
+          "relationshipDelta": 1
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "binding the wound and a short breather"
+      },
+      "sceneEnded": false,
+      "imagePrompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren bound her wound at the lip of the gap, finding and easing a second hurt under the first, while Marrow settled on her knee and Ilse came down…, at Wellspring",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%E2%80%A6.%20The%20moment%3A%20Maren%20bound%20her%20wound%20at%20the%20lip%20of%20the%20gap%2C%20finding%20and%20easing%20a%20second%20hurt%20under%20the%20first%2C%20while%20Marrow%20settled%20on%20her%20knee%20and%20Ilse%20came%20down%E2%80%A6%2C%20at%20Wellspring%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=99438&nologo=true"
+    },
+    "sceneState": {
+      "setting": "Seated on the stone floor of Wellspring's public arcade, back to a pillar near the soundless gap at the far end, where the ceiling dips low. Afternoon light falls at the same wrong angle as on the Tide Steps landing; the hall's amplified weeping is loud but distant.",
+      "npcsPresent": [
+        {
+          "name": "Marrow, the carrion bird",
+          "state": "perched on your knee, wings folded, watching your binding"
+        },
+        {
+          "name": "Ilse Marenne Tideward",
+          "state": "standing a few paces off, hands open, wet-faced and steady, having just spoken to you"
+        },
+        {
+          "name": "the woman on the bench",
+          "state": "silent, watching"
+        },
+        {
+          "name": "the two men by the pillar",
+          "state": "quiet, one still on the floor"
+        },
+        {
+          "name": "the girl",
+          "state": "quiet, watching"
+        }
+      ],
+      "objects": [
+        "the soundless gap, a cold presence at your back",
+        "Waterskin, lighter now",
+        "the strip of hem binding your forearm"
+      ],
+      "threads": [
+        "the salt-coated man left up the arcade with your Writing Case",
+        "Ilse has an apology and perhaps more to say",
+        "what the metal taste and the gap are"
+      ]
+    },
+    "beats": 1,
+    "subPlace": {
+      "slug": "the-soundless-gap",
+      "name": "The Soundless Gap",
+      "day": 1
+    }
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 1,
     "hour": 15,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "marrow"
@@ -284,14 +486,14 @@
         "s1"
       ],
       "progress": [
-        "Maren crossed Wellspring's arcade and stands at the edge of the soundless gap, close enough to read it.",
         "Marrow reads the soundless gap as neither ending nor living, a place it cannot attend.",
         "Ilse cannot go near the soundless gap but will keep watch from the arcade's threshold.",
         "Ilse says the halls have no song or story about the soundless gap and no one known to have entered it; she will watch from the threshold but will not go near it.",
         "The spiral's open end points at the soundless gap; the door is a doorway left unfinished on purpose, and the means of closing it is still unknown.",
         "↳ Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.",
         "Maren tried to read the soundless gap directly with Numen-Sense and failed; the hall's grief drowned the reading, and she learned only that the gap is not empty and the hall's feeling stops at its lip.",
-        "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown."
+        "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown.",
+        "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -315,7 +517,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "relationship": 3,
+      "relationship": 4,
       "history": [
         "[d1] Met at the foot of the Tide Steps; asked what Maren was actually feeling and would not accept 'fine'.",
         "[d1] Maren answered honestly: frightened, curious, unable to tell which is louder. Ilse accepted it and noted Maren saw the spiral before the people.",
@@ -325,17 +527,18 @@
         "[d1] Stayed at the arcade's threshold while Maren walked to the far end.",
         "[d1] Declined to accompany Maren to the gap, admitting she has never walked to the arcade's far end in eleven years; offered to keep watch from the threshold.",
         "[d1] Told Maren the halls have no song or story about the soundless gap and that she knows of no one who has gone in; declined to travel with Maren, promising to keep watch from the threshold.",
-        "[d1] keeps watch from the arcade's far threshold as promised"
+        "[d1] keeps watch from the arcade's far threshold as promised",
+        "[d1] Came down the arcade after the theft, apologised for only watching, and noted she felt Maren decide to stop bleeding."
       ],
       "knownFacts": [
-        "wonders whether the unclosed spiral was left open for someone to close",
         "leads arrivals up the steps by the hand, without hurry",
         "noticed Maren's attention going to the far end of the arcade",
         "has walked the halls eleven years and never gone to the far end of the arcade",
         "cannot feel her way toward the soundless gap and will not pretend to",
         "the halls have made no song or story about the soundless gap",
         "keeps children to the benches and walks wandering grievers back before they reach the gap",
-        "has not lied to anyone who came up the Tide Steps in eleven years and will not start now"
+        "has not lied to anyone who came up the Tide Steps in eleven years and will not start now",
+        "Felt Maren's choice to stop the bleeding as it happened"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -351,7 +554,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 9,
+      "met": 10,
       "wontCome": {
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
@@ -505,7 +708,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.33.6",
+    "updatesToldTo": "2.33.8",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -528,7 +731,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4003,
+    "lastGenCount": 4004,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -575,7 +778,7 @@
         "echo_vale.thornwake_glade"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T19:47:45.765Z",
+    "lastSharedReadAt": "2026-12-13T20:49:58.417Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1533,6 +1736,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.6 — 1 fixed.",
         "loggedAt": "2026-12-13T19:47:51.271Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.8",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.8 — 5 fixed, 1 changed.",
+        "loggedAt": "2026-12-13T20:50:05.683Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -1540,7 +1751,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 15
+    "turnsSinceOffer": 16
   },
   "domains": {
     "primary": "figurist",
@@ -2315,7 +2526,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2325,7 +2536,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -2337,7 +2548,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -2357,7 +2568,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -2380,9 +2591,9 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "crusade",
       "lastVerbDay": 1,
       "lost": {
@@ -2429,7 +2640,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -2441,7 +2652,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -2453,9 +2664,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
@@ -2468,7 +2679,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -2480,7 +2691,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2500,7 +2711,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -2512,7 +2723,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -2532,7 +2743,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -2648,7 +2859,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -2697,9 +2908,9 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -2708,7 +2919,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -2716,7 +2927,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2739,7 +2950,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -2747,7 +2958,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -2764,7 +2975,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -2776,7 +2987,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -2784,7 +2995,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -2796,23 +3007,23 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 15.597318066446341,
-    "risky": 10.09228507113369,
-    "social": 3.6005792585707055,
-    "cautious": 6.252678987080228,
-    "strategic": 1.6977474970216366,
-    "generous": 0.9268593749999999
+    "cerebral": 15.207385114785183,
+    "risky": 9.839977944355347,
+    "social": 3.510564777106438,
+    "cautious": 7.096362012403222,
+    "strategic": 1.6553038095960957,
+    "generous": 1.9036878906249999
   },
   "aptitudes": [
     "scholar",
     "daredevil"
   ],
-  "actionCount": 10,
+  "actionCount": 11,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -2873,6 +3084,14 @@
     }
   },
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren bound her wound at the lip of the gap, finding and easing a second hurt under the f",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%E2%80%A6.%20The%20moment%3A%20Maren%20bound%20her%20wound%20at%20the%20lip%20of%20the%20gap%2C%20finding%20and%20easing%20a%20second%20hurt%20under%20the%20first%2C%20while%20Marrow%20settled%20on%20her%20knee%20and%20Ilse%20came%20down%E2%80%A6%2C%20at%20Wellspring%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=99438&nologo=true",
+      "caption": "Maren bound her wound at the lip of the gap, finding and easing a second hurt under the fi",
+      "worldDay": 166,
+      "at": "2026-12-13T20:50:36.685Z"
+    },
     {
       "kind": "moment",
       "prompt": "A cupped stone arcade, a lone figure at the lip of a soundless dark gap holding an open notebook up to a slanting wrong-angled light, a ragged grey-black bird perched nearby, the unclosed spiral on th",
@@ -3042,8 +3261,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797191271271,
-  "rev": 50,
+  "updatedAt": 1797195036685,
+  "rev": 54,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3091,495 +3310,499 @@
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 15
+    "the_feeling_coast": 16
   },
   "_promptRows": {
     "character": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "location": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "region": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "mapHere": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "groundDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "seats": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "lore": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "traditionMotiveDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "sheetsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "rules": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "recentTurns": {
-      "reached": 15,
+      "reached": 16,
       "produced": 14
     },
     "timeLabel": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "npcRegistryDetail": {
-      "reached": 15,
-      "produced": 14
+      "reached": 16,
+      "produced": 15
     },
     "mintedUnmetDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "standingDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "recalledDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "caravansDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "presenceDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "sceneState": {
-      "reached": 15,
+      "reached": 16,
       "produced": 14
     },
     "holdingsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "archDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "debtsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "questsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "structuredQuestsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "traditionArcDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "companionsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "placeMemoryDetail": {
-      "reached": 15,
-      "produced": 14
+      "reached": 16,
+      "produced": 15
     },
     "agesMissingDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "worldArcsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "legendsPursuableDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "reachableDeadDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "resolution": {
-      "reached": 15,
-      "produced": 10
+      "reached": 16,
+      "produced": 11
     },
     "playerInput": {
-      "reached": 15,
+      "reached": 16,
       "produced": 5
     },
     "exactWords": {
-      "reached": 15,
+      "reached": 16,
       "produced": 1
     },
     "travelDirective": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 15,
-      "produced": 1
+      "reached": 16,
+      "produced": 2
     },
     "teacherOfferDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 4
     },
     "pairDetail": {
-      "reached": 15,
-      "produced": 12
+      "reached": 16,
+      "produced": 13
     },
     "heldDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 15,
-      "produced": 4
+      "reached": 16,
+      "produced": 5
     },
     "claimsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "perilNote": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 3
     },
     "masteryDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 15,
-      "produced": 14
+      "reached": 16,
+      "produced": 15
     },
     "heldMeetDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "teacherDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "availableEncounters": {
-      "reached": 15,
-      "produced": 12
+      "reached": 16,
+      "produced": 13
     },
     "partyDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "registerDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "legendDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "schoolsDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "sharedCanonDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "wishesDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "benchDetail": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "housesHereDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 15,
-      "produced": 15
+      "reached": 16,
+      "produced": 16
     },
     "jobsDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 15,
+      "reached": 16,
       "produced": 7
     },
     "lastSceneDetail": {
-      "reached": 7,
-      "produced": 0
+      "reached": 8,
+      "produced": 1
     },
     "npcMindDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "askAlongDetail": {
-      "reached": 7,
+      "reached": 8,
+      "produced": 1
+    },
+    "truthsDetail": {
+      "reached": 1,
       "produced": 1
     }
   },
@@ -3646,13 +3869,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T18:59:45.880Z",
+      "lastAt": "2026-12-13T20:50:36.671Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 15
+      "beats": 16
     }
   ],
-  "_sincePair": 20,
+  "_sincePair": 21,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -3661,12 +3884,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Take Ilse's hand and climb with her toward the weeping halls",
-      "summary": "Maren took Ilse's hand and climbed the Tide Steps to the threshold of Wellspring's public halls, where Ilse wondered aloud whether the unclosed spiral was left open for someone to close.",
-      "narration": "Her hand is cold and wet and closes around yours without hurry, the grip of someone who has pulled a great many arrivals up out of the tide. The first step sends water out of the bowl worn into it and over your boots. You climb. The notebook stays open against your ribs, the crooked last turn of the spiral still drying, and you feel the city adjust to your weight the way a room adjusts to a new voice.\n\nIt grows louder with every step. A man's sobbing, wide and unembarrassed, carries from a gallery overhead, and under it a woman's laughter, cracked in the middle, and neither stops for the other. Your own breath catches. Ilse does not look back at you. \"Let it come up,\" she says. \"The steps are built for it. They hold what you don't.\" Behind you Marrow drops from its perch and lands two steps above, folding its wings with the air of something that has watched many people climb and will watch you.\n\nThe stair levels onto a terrace of pale stone where the tide-slick ends and the halls begin: a long arcade, its curved ceiling thrown back like a cupped hand, every sound inside it doubled and returned. Ilse slows at the threshold and, for the first time, looks at the notebook. \"Whoever carved that on the landing did not mean it to be finished,\" she says quietly. \"I have wondered, these years, whether it was left open for someone to close.\"",
-      "at": "2026-12-13T14:55:21.832Z"
-    },
     {
       "player": "Step into the arcade and let the hall's amplified grief reach you, using Numen-Sense to feel where the place is thin",
       "summary": "Maren stepped into Wellspring's arcade and used Numen-Sense to read the place, finding a soundless thin spot at the far end where the light falls at the same wrong angle as the spiral.",
@@ -3751,33 +3968,34 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 13,
-    "choices": 13,
-    "characterDeltas": 12,
-    "scene": 13,
-    "npcUpdates": 8,
+    "sceneSummary": 14,
+    "choices": 14,
+    "characterDeltas": 13,
+    "scene": 14,
+    "npcUpdates": 9,
     "codexUpdates": 7,
     "placeUpdates": 5,
-    "timeOps": 9,
-    "sceneEnded": 12,
-    "questUpdates": 8,
+    "timeOps": 10,
+    "sceneEnded": 13,
+    "questUpdates": 9,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
     "factUpdates": 1,
     "newEncounter": 1
   },
-  "_opTurns": 13,
+  "_opTurns": 14,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
-    "at": "2026-12-13T18:51:30.405Z",
-    "build": "2.33.5",
+    "at": "2026-12-13T20:50:36.803Z",
+    "build": "2.33.8",
     "results": [
       {
         "op": "jobOps",
         "verdict": "applied",
         "moved": [
-          "jobs"
+          "jobs",
+          "storyBefore"
         ],
         "why": null
       },
@@ -3877,11 +4095,11 @@
   },
   "skillUses": {
     "persuade": 3,
-    "careful": 7,
+    "careful": 8,
     "study": 6,
     "scout": 2,
     "travel": 1,
-    "help": 1,
+    "help": 2,
     "rapport": 1
   },
   "practice": {
@@ -3891,7 +4109,7 @@
       "numen_sense": 6,
       "order_sense": 4,
       "formcraft": 4,
-      "physicians_tome": 4,
+      "physicians_tome": 5,
       "named_exclusion": 4,
       "solved_route": 5
     },
@@ -3900,7 +4118,8 @@
     "lastUsed": {
       "pattern_sense": 166,
       "numen_sense": 166,
-      "solved_route": 166
+      "solved_route": 166,
+      "physicians_tome": 166
     }
   },
   "companionBonds": {
@@ -3936,7 +4155,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 11,
+    "read": 12,
     "found": 0,
     "last": []
   },
@@ -3995,225 +4214,39 @@
   },
   "activeEncounter": null,
   "_intentAsked": null,
-  "closedOn": {
-    "locationId": "wellspring",
-    "lastTurn": {
-      "narration": "You lower your hand and let the Writing Case slip from under your arm. It lands on the stone between you with a flat slap that the hall swallows, and you step back from it, then back again, until the lip of the gap is a cold presence at your heels. Your forearm is open and your breath comes short. Whatever you tried against his guard has run out of you, and you can feel how little is left.\n\nThe salt-coated man does not strike again. The hooked blade stays high and narrow while he crouches, one knee down, and drags the case toward him with his free hand. He does not open it. He weighs it in his palm and glances once at the gap, and his flat face tightens at the edges before he turns it away. \"Not the steps,\" he mutters. \"Not yet.\" Then he is on his feet and backing up the arcade, case under his coat, hook trailing, his boots loud on the stone in a place where nothing else has a voice of its own.\n\nBehind him the weeping goes on, thin and late. At the arcade's far threshold Ilse has not moved. Her open hands are shaking, and she has kept her word to the letter: she has watched. Marrow comes down off its stone in a clumsy hop and lands near your boot, eye on the blood running to your wrist. The metal taste is still in your mouth, and the spiral you copied is gone, carried off in the stranger's coat.\n\n*− Writing Case — taken from you.*",
-      "sceneSummary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
-      "choices": [
-        {
-          "label": "Follow the salt-coated man up the arcade and see where he takes the case",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "risky"
-          ],
-          "abilityId": "solved_route",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Cross to Ilse at the threshold and ask what she saw of him, and whether he is known in the halls",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Bind your forearm and let Marrow settle you before you decide anything",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "help"
-          ],
-          "abilityId": "physicians_tome",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Turn back to the soundless gap with the spiral still fresh in your head and try to draw it again from memory",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "inventoryRemove": [
-          "Writing Case"
-        ],
-        "xp": 0
-      },
-      "ledgerEvents": [
-        {
-          "what": "Maren yielded her Writing Case, holding the copied unclosed spiral, to a salt-coated stranger at the soundless gap in Wellspring.",
-          "tags": [
-            "theft",
-            "yield"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": false
-        }
-      ],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-thin-door",
-          "note": "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown."
-        }
-      ],
-      "scene": {
-        "setting": "Indoors, at the lip of the soundless gap at the far end of Wellspring's public arcade; afternoon, early rains; the low ceiling dips overhead and the amplified weeping reaches you thin and late from far down the arcade; the salt-coated man is backing away up the arcade with your Writing Case; Ilse watches from the distant threshold",
-        "npcsPresent": [
+  "_keeperTrial": {
+    "since": "2026-12-13T20:50:21.799Z",
+    "asked": 1,
+    "failed": 0,
+    "ms": 986,
+    "read": 1414,
+    "wrote": 37,
+    "gave": 5,
+    "untold": 0,
+    "over": 0,
+    "last": [
+      {
+        "at": "2026-12-13T20:50:21.799Z",
+        "ms": 986,
+        "of": 23,
+        "gave": [
           {
-            "name": "the salt-coated man",
-            "state": "retreating up the arcade with your Writing Case under his coat, hooked blade trailing"
+            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
           },
           {
-            "name": "Marrow, the carrion bird",
-            "state": "hopped down beside your boot, eye on your bleeding forearm"
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
           },
           {
-            "name": "Ilse, a Threnodist in a tide-grey robe",
-            "state": "at the arcade's far threshold, hands open and shaking, still not moving closer"
+            "text": "Maren copied the unclosed spiral from the Tide Steps landing into her notebook; her reading of it failed."
           },
           {
-            "name": "the woman on the bench",
-            "state": "silent, watching"
+            "text": "Maren tried to read the soundless gap directly with Numen-Sense; the hall's feeling stops at its lip and the reading…"
           },
           {
-            "name": "the two men by the pillar",
-            "state": "quiet, one still on the floor"
-          },
-          {
-            "name": "the girl",
-            "state": "quiet, watching"
+            "text": "A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's amplified grief floods the reading and…"
           }
-        ],
-        "objects": [
-          "the soundless gap, doorway-sized, at your back",
-          "the low-dipping ceiling above it",
-          "the wrong-angled light lying across the stone at the gap's lip",
-          "blood on your forearm and wrist"
-        ],
-        "threads": [
-          "the salt-coated man carries off the Writing Case with the spiral; who sent him is unknown",
-          "the spiral's open end points at the gap and something must close it; you do not yet know what",
-          "your forearm is cut and bleeding",
-          "Ilse watches from the threshold but will not come",
-          "the metal taste is present here"
         ]
-      },
-      "npcUpdates": [],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip of the soundless gap after she yielded to him; he wanted it and whatever she took from the Tide Steps, and he is afraid of the gap.",
-          "by": "the salt-coated man",
-          "to": "Writing Case",
-          "at": "with the salt-coated man, leaving up the arcade"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "A salt-coated stranger who fears the soundless gap took Maren's Writing Case and the copied spiral at the gap's lip; someone sent him, and he was after whatever she took from the Tide Steps.",
-          "links": [
-            "wellspring"
-          ]
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short moment as the stranger withdraws"
-      },
-      "sceneEnded": true
-    },
-    "did": null,
-    "scene": {
-      "setting": "Indoors, at the lip of the soundless gap at the far end of Wellspring's public arcade; afternoon, early rains; the low ceiling dips overhead and the amplified weeping reaches you thin and late from far down the arcade; the salt-coated man is backing away up the arcade with your Writing Case; Ilse watches from the distant threshold",
-      "npcsPresent": [
-        {
-          "name": "the salt-coated man",
-          "state": "retreating up the arcade with your Writing Case under his coat, hooked blade trailing"
-        },
-        {
-          "name": "Marrow, the carrion bird",
-          "state": "hopped down beside your boot, eye on your bleeding forearm"
-        },
-        {
-          "name": "Ilse, a Threnodist in a tide-grey robe",
-          "state": "at the arcade's far threshold, hands open and shaking, still not moving closer"
-        },
-        {
-          "name": "the woman on the bench",
-          "state": "silent, watching"
-        },
-        {
-          "name": "the two men by the pillar",
-          "state": "quiet, one still on the floor"
-        },
-        {
-          "name": "the girl",
-          "state": "quiet, watching"
-        }
-      ],
-      "objects": [
-        "the soundless gap, doorway-sized, at your back",
-        "the low-dipping ceiling above it",
-        "the wrong-angled light lying across the stone at the gap's lip",
-        "blood on your forearm and wrist"
-      ],
-      "threads": [
-        "the salt-coated man carries off the Writing Case with the spiral; who sent him is unknown",
-        "the spiral's open end points at the gap and something must close it; you do not yet know what",
-        "your forearm is cut and bleeding",
-        "Ilse watches from the threshold but will not come",
-        "the metal taste is present here"
-      ]
-    }
+      }
+    ]
   }
 }

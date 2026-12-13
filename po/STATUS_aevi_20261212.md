@@ -29,6 +29,8 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.31.9 | live session | A want the party passed over reads as it was written |
 | CCODE-774 | shared table S1 | One cast for the party (one Corvin), a table chat the GM never sees, the strictest content rating |
 | 2.31.10 | CCODE-775 | The party voice check follows "he" and "the giant"; a turn that didn't go says so and can be resent |
+| 2.32.1 | CCODE-777, 778 | Go with somebody (back up, join, cover, hold); played while you're away (the timeout plays only the last one missing); the story scrolls back; another player is no longer also a stranger (F127/P44); the lock says its energy (U42) |
+| 2.32.2 | CCODE-779 | A claim is on record once (F128); the Codex list marks claims |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -90,9 +92,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.10 | A turn that didn't reach the party says so, and resends | ⬜ Not seen (needs a failed send) |
 | 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127) |
 | 2.32.0 S4 | The play column is the table; the dock is gone | ✅ Session 16, live 1288 px, and 390 / 768 px in an iframe: party block above the choices, nothing clipped, no sideways scroll, every control in it ≥ 24 px and named. A floating party panel still flashes over the character list while the game loads |
-| 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock doesn't say its 5 energy (U42) |
+| 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock's 5 energy: ✅ said since 2.32.1 (seen live 22:16) |
 | 2.32.0 S3 | One GM call per round; same shared text on every screen; private part only on its owner's; a failed call keeps the locks | ⬜ Vell's lock is in (round 1); waiting on Halvard and Usnea. Needs the other players (S6, live session) |
 | 2.32.0 | The leader's calls: wait, go on without, let the GM play them | ◐ Seen, not pressed (each acts on another player's character). They appear the moment the leader locks (U43, needs Erik) |
+| 2.32.1 | F127 / P44: Usnea is one person in Vell's game | ✅ Session 16, live 22:16: Usnea under Party only, no ＋, the claim is Usnea's. ◐ The shared table's `table.cast` still holds `tamsin-oakhollow-ruhn` (22:18) |
+| 2.32.2 | F128: a claim once; the Codex list marks claims | ✅ Session 16, live: "4 facts · 1 claim" on the Kept Hunger, "(claim) Usnea Beard says…" |
+| 2.32.1 | CCode's S6 list: a joint act told as one; away kept modest; a cover that hurts; scroll-back after rounds at 390 px | ⬜ Needs the others at the table (S6). "↑ The story so far" is present (seen, not scrolled) |
 | 2.32.0 S5 | Leaving takes the table's people and facts home; one Corvin in the registry | ⬜ Not tried: leaving would end Erik's three-player table |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
@@ -167,11 +172,11 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - **U40:** the horse buttons don't say she can't pay until Set out refuses; Hire and Buy sit either side of Set out; the arc's reason is the seventh clause of one line. UI, in the travel card.
 
 **Party (Session 15):**
-- **P44 / F127:** Usnea Beard is saved in Vell's game as the NPC "Tamsin Oakhollow Ruhn" (`the-bark-giant`), offered with ＋ to recruit, and her first real claim is filed under that name. Fold party members out of the NPC registry; never offer ＋ for a player. Done-when in the log's P44.
+- ~~**P44 / F127**~~ ✅ 2.32.1 (above).
 - ~~**U41**~~ ✅ answered by 2.32.0 (no turns; the column says what it waits for).
-- **P44 has spread (Session 16):** the shared table's `table.cast` now holds `tamsin-oakhollow-ruhn`, so every GM at the table hears Usnea as an NPC.
-- **U42:** a party lock takes its energy (5 for a plain action) and says only the roll. Add "· energy −5" to the lock's hint from `resolution.energyTaken`. Small, UI.
-- **U43 (needs Erik):** the leader's "Go on, they hold back" and "Let the GM play them" appear the instant the leader locks. Show each member's last activity and offer the skips after the timeout (the spec's 10 minutes is Erik's call).
+- ~~**P44 / F127**~~ ✅ 2.32.1, seen live (Session 16). Left: the shared table's cast copy (`tamsin-oakhollow-ruhn`) hadn't folded after one load at 22:18.
+- ~~**U42**~~ ✅ 2.32.1. ~~**F128**~~ ✅ 2.32.2.
+- **U43 (needs Erik; CCode agrees with the proposal and waits on him, with the ten minutes):** the leader's "Go on, they hold back" and "Let the GM play them" appear the instant the leader locks. Show each member's last activity and offer the skips after the timeout (the spec's 10 minutes is Erik's call).
 
 **Saves:**
 - **P41 / F113: skip the push when nothing changed.** ◐ 2.31.7: saves hold; the profile's skip forgets at each reload (Session 14). Idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.
@@ -191,7 +196,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - **F106 (P2):** at 390 px the Map's place card is a bottom sheet cut off at the map's edge; "Look inside" and "Show on region map" are below its fold with no cue. Layout: let the sheet rise to its content on narrow screens.
 - **F16:** two clocks.
 
-**Codex:** ~~P31 / F64, F65, F66~~ ✅ (Session 11). Left in P32: a fact stored as `"[d5] [d5] …"` renders "Day 5 [d5] …" (F67; still so in Session 13, on the Kept Hunger's page).
+**Codex:** ~~P31 / F64, F65, F66~~ ✅ (Session 11). ~~F67~~ ✅ (2.32.2, seen Session 16).
 
 **Party panel (whoever is working on it):** **F120:** at 768 px the open panel covers the end of a quest page (the last story lines, the spoiler hint) with no room to scroll them clear; give the page bottom padding while they overlap, or open it folded below ~1000 px. (Its want box's missing label is on PR #10.)
 
@@ -211,6 +216,8 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 ~~PR #8~~ **merged to main 17:15** (CI green: tsc, test): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Looked at at 1264 and 390 px. No version bump.
 
 ~~PR #9~~ **merged to main 20:50 (Erik, 20:35: "make it so they get incorporated")**: F110 (Look inside only for places she knows of), F111 (the inside view in plain words), F112 (the kind pill fits). Brought up to date with 2.31.10 + PR #10 first (the `app.js` line count, 30,528); smoke and how_it_works 5107 ok on the merged tree; CI green (tsc, test); the map card looked at again at 1264 and 390 px. No version bump.
+
+~~PR #11~~ **merged to main 22:15 (Session 16)**: the Codex alias line "· also: …" 3.78 → 5.4:1 (F2's last sub-AA text on the Codex). Brought up to date with 2.32.2 twice (its U42 half dropped for CCode's); smoke and how_it_works 5191 ok on the merged tree; CI green (tsc, test); looked at at 1264 and 390 px. No version bump.
 
 ~~PR #10~~ **merged to main 20:40**: "This is done" says it pays 25 xp (F117); a let-go quest is "failed or let go", and "· 0 failed" is hidden (F119); the party want box has a name (F120). Smoke and how_it_works 5107 ok on main + #10; CI green. No version bump.
 

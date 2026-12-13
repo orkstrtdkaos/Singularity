@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "id": "dev_report",
+  "at": "2026-12-13T06:54:20.971Z",
+  "build": "2.32.6",
+  "field": {
+    "where": "bedrock",
+    "lat": -10,
+    "lon": 115,
+    "density": 0.24,
+    "ordered": 0,
+    "wild": 0,
+    "anchor": "The High Temple of the Body — a veil nexus, 7° off",
+    "inside": []
+  },
+  "character": {
+    "id": "char-mxlhmu68",
+    "name": "Test — describe 2026-12-13",
+    "playerKey": "player-8q2q06",
+    "level": 1,
+    "rev": 5,
+    "day": 1,
+    "turns": 0,
+    "countingSince": null,
+    "countsCoverWholeLife": false
+  },
+  "contract": {
+    "axesDropped": [],
+    "axesDroppedN": 0,
+    "handoverRefused": [],
+    "handoverRefusedN": 0
+  },
+  "ops": {
+    "emitted": {},
+    "outcomes": {},
+    "never": [
+      "adoptSchool",
+      "arcOps",
+      "bandOps",
+      "characterDeltas",
+      "codexUpdates",
+      "deathOps",
+      "debtOps",
+      "deeds",
+      "delegateOps",
+      "deriveItem",
+      "discovery",
+      "encounterOps",
+      "exchangeOps",
+      "factUpdates",
+      "gambitApt",
+      "gambitOps",
+      "generateRequest",
+      "holdTrades",
+      "holdingOps",
+      "imageMedium",
+      "imagePrompt",
+      "intentsHeard",
+      "itemUpdates",
+      "jobOps",
+      "ledgerEvents",
+      "mapOps",
+      "markDefiningMoment",
+      "markTeacher",
+      "moveTo",
+      "newAbility",
+      "newEncounter",
+      "npcUpdates",
+      "offer",
+      "offerAcquisition",
+      "offerIntent",
+      "offerPromotion",
+      "partyOps",
+      "passageOps",
+      "placeUpdates",
+      "projectOps",
+      "questUpdates",
+      "scene",
+      "sceneEnded",
+      "sceneSummary",
+      "stageOps",
+      "standingOps",
+      "stateOps",
+      "strikeOps",
+      "timeOps",
+      "unlockPrecursor",
+      "unlockSubstrate"
+    ],
+    "neverCount": 51,
+    "knownCount": 51,
+    "unknown": {},
+    "inProse": {},
+    "emptyClaims": 0
+  },
+  "coverage": {
+    "npcRegistry": {
+      "n": 0,
+      "fields": {
+        "age": 0,
+        "sex": 0,
+        "gender": 0,
+        "pronouns": 0,
+        "role": 0,
+        "description": 0,
+        "bondType": 0,
+        "relationship": 0,
+        "status": 0,
+        "knownFacts": 0,
+        "skillsObserved": 0,
+        "deeds": 0,
+        "domains": 0,
+        "inventory": 0
+      }
+    },
+    "inventory": {
+      "n": 4,
+      "fields": {
+        "customName": 0,
+        "aliases": 0,
+        "kind": 4,
+        "description": 4
+      }
+    }
+  },
+  "fireTests": null,
+  "promptRows": {
+    "character": {
+      "reached": 1,
+      "produced": 1
+    },
+    "location": {
+      "reached": 1,
+      "produced": 1
+    },
+    "region": {
+      "reached": 1,
+      "produced": 1
+    },
+    "mapHere": {
+      "reached": 1,
+      "produced": 1
+    },
+    "groundDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "sovereignMark": {
+      "reached": 1,
+      "produced": 0
+    },
+    "seats": {
+      "reached": 1,
+      "produced": 1
+    },
+    "lore": {
+      "reached": 1,
+      "produced": 1
+    },
+    "traditionMotiveDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sheetsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "rules": {
+      "reached": 1,
+      "produced": 1
+    },
+    "recentTurns": {
+      "reached": 1,
+      "produced": 0
+    },
+    "timeLabel": {
+      "reached": 1,
+      "produced": 1
+    },
+    "npcRegistryDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "mintedUnmetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "npcSeedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "traditionVocab": {
+      "reached": 1,
+      "produced": 1
+    },
+    "standingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "recalledDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "bearingsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "caravansDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "commandDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "presenceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worthHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "inventoryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sceneState": {
+      "reached": 1,
+      "produced": 0
+    },
+    "holdingsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "archDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "moneyDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "debtsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "carriedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "abilityLawDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "questsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "structuredQuestsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "traditionArcDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "npcErrandsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "codexDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "companionsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "placeMemoryDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "agesMissingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "newsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "worldArcsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "legendsPursuableDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "wakesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "arcMoodDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "reachableDeadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "undeadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "threatToPlayer": {
+      "reached": 1,
+      "produced": 0
+    },
+    "guardiansDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "resolution": {
+      "reached": 1,
+      "produced": 0
+    },
+    "playerInput": {
+      "reached": 1,
+      "produced": 1
+    },
+    "exactWords": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelDirective": {
+      "reached": 1,
+      "produced": 0
+    },
+    "itemAdvance": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterWeaveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterOfferDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "fightFramingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "abilityGrantDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "stageRevealDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "itemEvolveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldPressureDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "offerDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "teacherOfferDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "substrateDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "pairDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "heldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "lieMadeDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "claimReadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "placeSlipDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "romanceGuidanceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "factsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "claimsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "evolvedItemsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "opLossNote": {
+      "reached": 1,
+      "produced": 0
+    },
+    "emergenceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "perilNote": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "masteryDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bookkeepingRestate": {
+      "reached": 1,
+      "produced": 0
+    },
+    "couldBeHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "heldMeetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "askedMeetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "anomalyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "repairPanelDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "teacherDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "toolkitDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "availableEncounters": {
+      "reached": 1,
+      "produced": 1
+    },
+    "partyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "ratingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "registerDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "legendDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "livingWorldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "assignmentsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "latentArcsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "seasonalDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "schoolsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sharedCanonDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "wishesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldMovedOnDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "companionLivesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "homeDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "invitationsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bandsJoinedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelersHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "journeyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "journeyUnderwayDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "passageDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "powersHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "benchDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "housesHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "nemesisDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "holdsNearDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelersDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "worldCountLabel": {
+      "reached": 1,
+      "produced": 1
+    },
+    "jobsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "waygateDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "readAloudDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "scenePacingDetail": {
+      "reached": 1,
+      "produced": 0
+    }
+  },
+  "world": {
+    "locations": 185,
+    "abilities": 441,
+    "npcs": 218
+  }
+}

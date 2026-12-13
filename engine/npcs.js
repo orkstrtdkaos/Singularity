@@ -7,7 +7,7 @@
 
 import { slugify } from "./quests.js";
 import { recordPledge, releasePledge } from "./death.js";   // SNG-653: "have they said so" — a promise, kept beside the bond it is not
-import { smartClamp, normName, canonNpcId } from "./namematch.js"; // SNG-152: model prose clamps on a word boundary, never mid-word   // ⛔ CCODE-24's `_`≡`-` rule, now shared with the WRITERS
+import { smartClamp, normName, canonNpcId, notBorrowed } from "./namematch.js"; // SNG-152: model prose clamps on a word boundary, never mid-word   // ⛔ CCODE-24's `_`≡`-` rule, now shared with the WRITERS
 import { isMinorSubject, ageGateGap } from "./art.js";
 const ADULT_YEARS = 18;   // SNG-556 (Erik 2026-09-13): "adult is 18" — the one line the age gate turns on.
 import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone MUST write the codex — direct, never injected
@@ -497,7 +497,8 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       // said why — "a reader with no writer, the fourth door again". Both halves are closed now: the detector sees
       // a role in the name field, and the pools make a real name available the moment it does.
       let n0CompletedWith = null;
-      const first = personName({ proposed: prettifyNpcName(String(u.name || id)), role: u.role, max: 60, tradition: ctx.homeTradition || null,   // CCODE-795: from the people of the place, not the eight names everybody shares
+      const own797 = notBorrowed(String(u.name || ""), Object.values(reg).filter(x => x && !x.nameUnknown).map(x => x.name), { about: [u.role, u.title, u.description, u.note].filter(Boolean).join(" . "), told: ctx.told || "" });   // CCODE-797 (F179)
+      const first = personName({ proposed: prettifyNpcName(own797 || id), role: u.role, max: 60, tradition: ctx.homeTradition || null,   // CCODE-795: from the people of the place, not the eight names everybody shares
         pools: ctx.rules?.mintedNames || null, taken: Object.values(reg).map(x => x?.trueName || x?.name).filter(Boolean),
         nameNotYetLearned: true });
       // ⛔ SNG-638 N2 — AND WHAT THE NAMER REPORTS IS READ. `personName` now says when it completed a

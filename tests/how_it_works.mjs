@@ -2098,6 +2098,7 @@ console.log("\n── §171 · the repair note measures the state ──");
     fams171.length >= 16 && fams171.every(f => ["bandOps", "codexUpdates", "deathOps", "debtOps", "encounterOps", "exchangeOps", "factUpdates", "holdingOps", "mapOps", "newEncounter", "npcUpdates", "partyOps", "placeUpdates", "projectOps", "questUpdates", "questDeadlines", "refusalSignal", "relationshipDeltas", "strikeOps", "holdTrades",
       // ⚠️ CCODE-725 adds `affiliateSweep` (Aevi's F): the turn's last step, which writes `domains`/`people` onto registry entries that have none
       "affiliateSweep",
+      "askAlong",   // CCODE-797: what the person who was asked along said, done; only ever after a turn, never from a question
       // ⚠️ CCODE-772 adds `passageOps`: who agreed to carry them, written to `character.passage`, which the fingerprint reads whole like any other field
       "passageOps"].includes(f)), fams171.join(","));
 }
@@ -24205,7 +24206,7 @@ console.log("\n── §300 · jobs — sent, timed, and decided by the dice the
     /if \(turn\.jobOps\?\.length\)[\s\S]{0,900}postJob\(character,/.test(A300)
     && /advanceClock\(character\.clock, hours\);\n  settleJobsNow\(\);/.test(A300)
     && /async function maybeTick\(\) \{\n  tellTheWorld\(\);[^\n]*\n  const currentDay = readClock\(character\.clock\)\.day;\n  settleJobsNow\(\);/.test(A300)
-    && /if \(!result\.ok\) \{ renderPlay\(null, \{ error: result\.error \}\); return null; \}\n[\s\S]{0,300}await landTurn\(result, \{[^\n]*jobs: jobsTold420/.test(A300) && /async function landTurn\([\s\S]{0,3800}markJobsTold\(character, jobs\);/.test(A300));
+    && /if \(!result\.ok\) \{ renderPlay\(null, \{ error: result\.error \}\); return null; \}\n[\s\S]{0,500}await landTurn\(result, \{[^\n]*jobs: jobsTold420/.test(A300) && /async function landTurn\([\s\S]{0,3800}markJobsTold\(character, jobs\);/.test(A300));
   check("§300: …and the Jobs tab is a tab, whose send refuses before it charges and runs the clock when you go yourself",
     /id="tab-jobs"/.test(A300) && /go\("tab-jobs", \(\) => renderJobsTab\(\)\)/.test(A300)
     && A300.indexOf("const r = sendOnJob(character, job.id") < A300.indexOf("if (due442s > 0) payAt(character, due442s, jobReg2")
@@ -32096,7 +32097,7 @@ console.log("\n── §384 · the buttons that did nothing ──");
     && CB384.heldBack(null, "x") === false && CB384.heldBack({}, null) === false);
   // ⛔ AND THE BUTTON WRITES WHAT THE READER READS. A gate on the engine alone would have passed the whole time
   // this was broken: the write and the read have to be the same field name, and that is the defect.
-  const APP384 = rd("app.js").replace(/\r\n/g, "\n");
+  const APP384 = rd("app.js").replace(/\r\n/g, "\n") + "\n" + rd("engine/company.js").replace(/\r\n/g, "\n").split("// ═══ ASKED, NOT ADDED")[1];   // CCODE-797: the ＋ asks now, and the join it leads to is made in company.js
   check("§384: ⛔ …and the BUTTON writes the field the reader reads — the engine half alone was never the bug",
     /\[data-ally-hold\]/.test(APP384) && /o\.holdBack = !o\.holdBack;/.test(APP384)
     && /holdBack/.test(rd("engine/combatants.js")));
@@ -40837,7 +40838,7 @@ console.log("\n── §480 · a scene that ends keeps its page, its people and 
   // the page
   const land = A.slice(A.indexOf("const hardClose = CONTENT.rules?.scene?.hardCloseBeats"), A.indexOf('applyStep("affiliateSweep"'));
   check("§480: ⛔ cut by the engine, nobody has gone anywhere: the people and the room stay, and the next scene is open on the same page", /sceneTurns = endOfScene\(\{ cut: true \}\); character\._intentAsked = null;/.test(land) && !/sceneState = null/.test(land) && /if \(turn\._engineClosedScene\) character\.activeScene = \{ locationId: character\.currentLocationId, turns: sceneTurns, lastTurn: turn, sceneState, beats: 0, subPlace: sceneSubPlace \};/.test(land));
-  check("§480: ⛔ ended by the telling, its page is kept until another beat takes its place", /if \(character\.activeScene\) delete character\.closedOn;\s*else character\.closedOn = \{[^}]*lastTurn: turn, did: playerWords \|\| null, scene: endedIn \};/.test(land) && /endedIn = sceneState; sceneTurns = endOfScene\(\);/.test(A));
+  check("§480: ⛔ ended by the telling, its page is kept until another beat takes its place", /if \(character\.activeScene\) delete character\.closedOn;\s*else character\.closedOn = \{[^}]*lastTurn: turn, did: did797 \|\| null, scene: endedIn \};/.test(land) && /endedIn = sceneState; sceneTurns = endOfScene\(\);/.test(A));
   const enter = A.slice(A.indexOf("async function enterPlay()"), A.indexOf("async function startScene("));
   check("§480: ⛔ a reload brings that page back with its choices, in the same place and alone; with nothing left to choose, a new scene opens", /left796\?\.locationId === character\.currentLocationId && !left796\.lastTurn\?\._round && left796\.lastTurn\?\.narration && left796\.lastTurn\.choices\?\.length;/.test(enter) && /if \(stillOpen && !busy && !tableOn\(\)\) renderPlay\(left796\.lastTurn, \{ resumed: true/.test(enter) && /turns\?\.length \|\| character\.activeScene\?\.lastTurn\?\.narration\)/.test(enter));
   check("§480: a new scene begins its count at nothing", /function endOfScene\(\{ cut = false \} = \{\}\) \{[^]*?sceneBeats = 0;[^]*?return \[\];/.test(A) && /sceneTurns = \[\];\s*sceneBeats = 0;\s*sceneState = null;/.test(enter) && (A.match(/arrived: scenesSoFar\(/g) || []).length === 2);
@@ -40854,6 +40855,49 @@ console.log("\n── §480 · a scene that ends keeps its page, its people and 
   const person = (id, name, met) => ({ id, name, met, relationship: 0, history: [], knownFacts: [], status: "active" }), vell = { name: "Vell", npcRegistry: { corv: person("corv", "Corv", 1), tobb: person("tobb", "Tobb", 1), dray: person("dray", "Dray Pell", 5) } };
   const ask = (words, threads) => M.whoseMinds(vell, { here: ["Corv", "Tobb", "Dray Pell"], words, threads }).map(p => p.id).join();
   check("§480: somebody met once has a mind when the scene's own loose ends turn on them, and only when they are spoken to", ask("I talk rope with Corv.", ["Corv, last to touch the lower switchback, has not looked back"]) === "corv" && ask("I talk rope with Corv.", []) === "" && ask("I talk rope with Tobb.", ["Corv has not looked back"]) === "" && ask("I look at the sky.", ["Corv has not looked back"]) === "" && /threads: sceneState\?\.threads \|\| \[\], target:/.test(A));
+}
+
+/* ═════ §481 — ASKED, NOT ADDED (CCODE-797; Aevi's F172, P58 and F179) ═════ */
+// Maren asked Ilse to come near the gap, and Ilse said no. The ＋ beside Ilse's name would still have put her in the company. Erik: "The + should somehow ask the person... maybe it adds the request in as part of your next beat and action."
+console.log("\n── §481 · the ＋ asks, with the next thing the player does, and their answer counts (CCODE-797) ──");
+{
+  const E = (f) => import(`../engine/${f}.js`), A = rd("app.js"), C = await E("company"), GR = await E("gm_registry"), { buildTiers } = await E("gm"), NM = await E("namematch"), NP = await E("npcs"), R = await E("round");
+  const who = (o = {}) => ({ id: "ilse", name: "Ilse", met: 4, relationship: 3, status: "active", history: [], knownFacts: [], ...o });
+  const me = (o = {}) => ({ name: "Maren", currentLocationId: "hall", company: [], npcRegistry: { ilse: who(o) } }), row = GR.GM_CONTEXT.find(r => r.key === "askAlongDetail");
+  let c = me(); C.askAlong(c, "ilse", { at: "hall" });
+  check("§481: ⛔ a tap puts nobody in the company: it waits for the next thing the player does, in this place", C.activeCompany(c).length === 0 && C.askingNow(c, "hall")?.name === "Ilse" && C.askingNow(c, "road") === null && C.askAlong(me({ relationship: -6 }), "ilse", { at: "hall" }) === null && C.askAlong(me(), "nobody") === null);
+  const env = (o = {}) => ({ character: c, resolution: { degree: "auto", action: { label: "Sweep the hall" } }, app: { activeEnc: () => null }, ...o }), told = row.build(env());
+  check("§481: ⛔ the GM is handed it beside the act: that she is asked, that she answers here as herself, and the one op that records it", /As they do this, Maren also asks Ilse \(npcId "ilse"\)/.test(told) && /ANSWERS IN THIS TELLING/.test(told) && /they still mean it/.test(told) && /"op":"join","npcId":"ilse"/.test(told) && /"op":"decline","npcId":"ilse"/.test(told), told);
+  check("§481: …only with something the player does, and never in the middle of a fight", row.build(env({ resolution: null })) === null && row.build(env({ app: { activeEnc: () => ({}) } })) === null && row.views.join() === "turn");
+  const t = buildTiers({ character: { name: "Maren", attributes: { physical: 2, mental: 2, social: 2, practical: 2 }, abilities: [], level: 1, health: 1, energy: 1 }, location: { name: "x" }, region: {}, rules: {}, recentTurns: [], playerInput: null, resolution: env().resolution, askAlongDetail: told });
+  check("§481: …in what changes every turn, after the act, so nothing that was cached is spoiled and it goes to the table with the player's own part", /## RESOLUTION[\s\S]*## SOMEBODY IS ASKED TO COME ALONG/.test(t.player) && !/SOMEBODY IS ASKED/.test(t.rules + t.world + t.scene + t.state) && JSON.stringify(R.ownPart({ player: ["## SOMEBODY IS ASKED TO COME ALONG\nx"], scene: [], world: [] })).includes("ASKED TO COME ALONG"));
+
+  const answer = (ops, o = {}) => { c = me(o); C.askAlong(c, "ilse", { at: "hall" }); const out = C.applyPartyOps(c, ops, { day: 10 }), said = C.answerAlong(c, out, { day: 10 }); return { c, out, said }; };
+  const yes = answer([{ op: "join", npcId: "ilse", why: "she wants to see it" }]), no = answer([{ op: "decline", npcId: "Ilse", why: "That place gives nothing." }]), none = answer([]);
+  check("§481: ⛔ a yes is a yes: she walks with you, and you aren't asked to say it again", C.activeCompany(yes.c).some(m => m.npcId === "ilse") && yes.out.proposed.length === 0 && yes.said.answer === "yes" && /^Ilse walks with you now/.test(yes.said.line) && !yes.c.askingAlong, JSON.stringify(yes.said));
+  check("§481: ⛔ a no is a no: she isn't with you, why is said, and she isn't offered again for three days, or until she thinks better of you", C.activeCompany(no.c).length === 0 && no.said.line === "Ilse won't come with you for now: That place gives nothing." && C.turnedYouDown(no.c.npcRegistry.ilse, 12) && !C.turnedYouDown(no.c.npcRegistry.ilse, 13) && !C.turnedYouDown({ ...no.c.npcRegistry.ilse, relationship: 4 }, 10), no.said.line);
+  check("§481: …no answer is said to be none, and the question is gone", none.said.answer === null && /didn't say yes or no/.test(none.said.line) && !none.c.askingAlong && C.activeCompany(none.c).length === 0);
+  const typed = me(); C.applyPartyOps(typed, [{ op: "decline", npcId: "ilse", why: "no" }], { day: 10 }); const out = C.applyPartyOps(me(), [{ op: "join", npcId: "ilse" }], { day: 10 });
+  check("§481: somebody asked in the player's own typed words can say no the same way, and one who offers is still the player's to take", C.turnedYouDown(typed.npcRegistry.ilse, 10) && out.proposed.length === 1);
+  const withHer = me(); C.recruit(withHer, "ilse", { day: 1 }); C.applyPartyOps(withHer, [{ op: "decline", npcId: "ilse", why: "x" }], { day: 10 });
+  check("§481: somebody already walking with you can't decline to", !withHer.npcRegistry.ilse.wontCome && C.activeCompany(withHer).length === 1);
+  check("§481: what the player did is kept with the question in it, so the GM's memory has both", C.withAsk("I climb down.", { name: "Ilse" }) === "I climb down, and I ask Ilse to walk with me" && C.withAsk("I ask Ilse to walk with me.", { name: "Ilse", alone: true }) === "I ask Ilse to walk with me." && C.withAsk("x", null) === "x");
+
+  const handler = A.slice(A.indexOf('for (const btn of app.querySelectorAll("[data-recruit]"))'), A.indexOf('for (const btn of app.querySelectorAll("[data-partally]"))'));
+  check("§481: ⛔ the button only asks, on the play page and in the party tab for anybody who is here", /toggleAsk\(btn\.dataset\.recruit\)/.test(handler) && !/recruit\(character/.test(handler) && /if \(here797\.has\(id\) && !activeEnc\(\)\) \{ askAlong\(character, id/.test(A) && /!turnedYouDown\(character\.npcRegistry\?\.\[p\.id\], absoluteWorldDay\(\)\)/.test(A));
+  check("§481: ⛔ alone it is answered by the next telling, at the table by the round it went with, and a telling that failed leaves it waiting", /askingAlong\.sent = tableOn\(\) && !solo \? "round" : "told"/.test(A) && /\(ask\.sent === "round"\) === !!turn\._round/.test(A) && /if \(!result\.ok && character\.askingAlong\) delete character\.askingAlong\.sent;/.test(A));
+  check("§481: with nothing else to do, the empty box asks; and it can be left", /ff\.value\.trim\(\) \|\| !askThemNow\(\) \? onFreeform\(ff\.value\)/.test(A) && /id="ask-along-off">Don't ask</.test(A));
+  const ps = JSON.parse(rd("schemas/person.schema.json")).properties, cs = JSON.parse(rd("schemas/character.schema.json")).properties;
+  check("§481: …and what it keeps is in the schemas", Object.keys(no.c.npcRegistry.ilse.wontCome).every(k => ps.wontCome.properties[k]) && ["npcId", "name", "at", "sent", "alone"].every(k => cs.askingAlong.properties[k]));
+
+  // F179: the telling said "Corv, his lead man", and the record in the same reply said "Corv Dray"
+  const people = ["Dray Pell", "Corvin Aldertide", "Hessa Dunmarrow"], told179 = "Corv, his lead man, walks beside the second one.";
+  check("§481: ⛔ a boss's first name is not his man's family name (F179)", NM.notBorrowed("Corv Dray", people, { about: "Dray Pell's lead man", told: told179 }) === "Corv");
+  check("§481: …unless the telling said it, or nothing ties the two, or it is nobody's first name", NM.notBorrowed("Corv Dray", people, { about: "Dray Pell's lead man", told: "Corv Dray looks up." }) === "Corv Dray" && NM.notBorrowed("Corv Dray", people, { about: "a hauler" }) === "Corv Dray" && NM.notBorrowed("Corv Pell", people, { about: "Dray Pell's son" }) === "Corv Pell");
+  const v = { name: "Vell", npcRegistry: { "dray-pell": who({ id: "dray-pell", name: "Dray Pell" }) } };
+  NP.applyNpcUpdates(v, [{ op: "meet", npcId: "corv-lead-man", name: "Corv Dray", role: "Dray Pell's lead man" }], { day: 6, told: told179 });
+  check("§481: …and the record is made under the name the player has read", v.npcRegistry["corv-lead-man"]?.name === "Corv", v.npcRegistry["corv-lead-man"]?.name);
+  check("§481: ⛔ the mind's panel goes by the turn, so the game's own notices under a telling don't hide it, and one that gave no answer says so", /turn !== m\.turn && !isTelling\(\{ narration: m\.told \}, narration\)/.test(A) && /was asked and gave no answer/.test(A) && /minded \|\| _mindMissed\.length/.test(A) && /mindHTML\(turn\?\.narration, turn\)/.test(A));
 }
 
 /* ══════════ REPORT ══════════ */

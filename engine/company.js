@@ -11,6 +11,7 @@
 import { relationshipBand, isPartnerAdjacent, findExistingNpc } from "./npcs.js";
 import { companyPlaces } from "./ladder.js";
 import { abilityTier } from "./skilltree.js";
+import { smartClamp } from "./namematch.js";
 
 export const COMPANY_ROLES = ["companion", "trainer", "liaison", "partner", "ally"];
 const RECRUIT_BANDS = ["devoted", "ally"]; // CCODE-511: a bond this strong earns a NAMED PLACE at your side (relationshipBand)
@@ -402,7 +403,7 @@ export function teacherOfferReady(character, { catalog = {}, traditionIndex = nu
  *  and it says why — an unexplained refusal is indistinguishable from a bug. */
 export function applyPartyOps(character, ops = [], { day = null, registry = null, ladder = null } = {}) {
   ensureCompany(character);
-  const out = { departed: [], proposed: [], notes: [] };
+  const out = { departed: [], proposed: [], declined: [], notes: [] };
   const reg = registry || character?.npcRegistry || {};
   const nameOf = (id) => reg[id]?.name || id;
   for (const raw of Array.isArray(ops) ? ops : []) {
@@ -418,6 +419,12 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
         out.departed.push({ npcId, why: raw?.why || null });
         out.notes.push(`${nameOf(npcId)} is no longer travelling with you${raw?.why ? ` — ${raw.why}` : ""}.`);
       }
+    } else if (op === "decline") {
+      // CCODE-797: they were asked along and said no. It stands for a while, so the ＋ doesn't go over their head.
+      const who = findExistingNpc(reg, npcId, String(raw?.name || ""));
+      if (!who || activeCompany(character).some(m => m.npcId === who.id)) continue;
+      who.wontCome = { day, why: smartClamp(String(raw?.why || ""), 160) || null, rel: Number(who.relationship) || 0 };
+      out.declined.push({ npcId: String(who.id), name: who.name || who.id, why: who.wontCome.why });
     } else if (op === "join") {
       // ⛔ CCODE-514 · SNG-658 §4.3 — A JOIN MUST POINT AT A PERSON. Erik, in play: "i asked the GM to add
       // Estry to my party and he agreed, but it didn't do anything functionally." Estry is registered as
@@ -465,4 +472,51 @@ export function applyPartyOps(character, ops = [], { day = null, registry = null
     }
   }
   return out;
+}
+
+// ═══ ASKED, NOT ADDED (CCODE-797; Aevi's F172, P58) ═══
+// Ilse said no in the telling, and the ＋ beside her name would still have put her in the company. Erik, 12-13: "The + should somehow ask the person... maybe it adds the request in as part of your next beat and action."
+// So a tap waits on the save, goes to the GM with whatever the player does next, and the person answers in that telling. Their answer is the one that counts.
+
+/** How many days of the world a no stands, unless they come to think better of you first. */
+export const NO_STANDS = 3;
+export const turnedYouDown = (entry, day = null) => {
+  const no = entry?.wontCome; if (!no) return false;
+  return (Number(entry.relationship) || 0) <= (Number(no.rel) || 0) && (day == null || no.day == null || day - no.day < NO_STANDS);
+};
+/** Somebody is to be asked along, with the next thing the player does. Changes `character`; returns the ask, or null. */
+export function askAlong(character, npcId, { at = null } = {}) {
+  const who = character?.npcRegistry?.[npcId]; if (!who || !isRecruitable(who)) return null;
+  return (character.askingAlong = { npcId: String(npcId), name: who.name || String(npcId), at });
+}
+/** The ask that is waiting, while it still makes sense: in the place it was meant for, to somebody who could come and hasn't. Pure. */
+export function askingNow(character, at = null) {
+  const a = character?.askingAlong, who = a && character.npcRegistry?.[a.npcId];
+  return who && a.at === at && isRecruitable(who) && !activeCompany(character).some(m => String(m.npcId) === a.npcId) ? a : null;
+}
+/** What the player does, with the ask said beside it. Pure. */
+export const withAsk = (words, ask) => (!ask || ask.alone ? words : `${String(words || "").trim().replace(/[.!,;]+$/, "") || "I wait"}, and I ask ${ask.name} to walk with me`);
+/** The ask, for whoever tells the beat. Pure. */
+export function askAlongForGM(character, at = null) {
+  const a = askingNow(character, at); if (!a) return null;
+  const me = character.name || "the character", who = character.npcRegistry[a.npcId], sworn = [who.bondType, who.kin, who.bondStage].includes("sworn");
+  return `${a.alone ? `${me} asks` : `As they do this, ${me} also asks`} ${a.name} (npcId "${a.npcId}") to travel with them: a plain question, said aloud. Nothing was rolled for it.${sworn ? ` ${a.name} is sworn to ${me}.` : ""}
+${a.name} ANSWERS IN THIS TELLING, in words of their own, out of who they are: what they want and fear, what they would be leaving, how things stand with ${me}, and what they have already said in this story. If they turned it down a moment ago they still mean it, unless something has changed. Yes, no, and "not until..." are all good answers.
+Then record it with exactly one op. A yes: "partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}, and the engine seats them at once, so don't tell the player to confirm it. A no or a not yet: {"op":"decline","npcId":"${a.npcId}","why":"their reason, in a few words"}. If they truly can't be asked just now, show that, and send neither.`;
+}
+/** The beat is told: what they said is done. `out` is what `applyPartyOps` made of the turn. A yes needs no second yes from the player, who asked. Changes `character` and `out`; returns the answer and the line that says it. */
+export function answerAlong(character, out, { day = null, ladder = null, sheet = null } = {}) {
+  const a = character?.askingAlong; if (!a) return null;
+  delete character.askingAlong;
+  const name = character.npcRegistry?.[a.npcId]?.name || a.name, yes = (out?.proposed || []).find(p => String(p.npcId) === a.npcId), no = (out?.declined || []).find(p => String(p.npcId) === a.npcId);
+  if (yes) {
+    out.proposed = out.proposed.filter(p => p !== yes);
+    out.notes = (out.notes || []).filter(n => !String(n).startsWith(`${yes.name} travels with you`));   // said below, once
+    const r = recruit(character, a.npcId, { roles: offeredRoles(sheet || {}), teaches: sheet?.teaches || null, liaisonFor: sheet?.liaisonFor || null, day, ladder });
+    if (!r.ok) return { answer: null, npcId: a.npcId, line: r.why };
+    delete character.npcRegistry[a.npcId].wontCome;
+    return { answer: "yes", npcId: a.npcId, line: `${name} walks with you now${r.placed === "line" ? `, in the line. You can bring ${r.places} forward, and closeness is what earns a named place` : ""}.` };
+  }
+  if (no) return { answer: "no", npcId: a.npcId, line: `${name} won't come with you for now${no.why ? `: ${no.why.replace(/[.\s]+$/, "")}` : ""}.` };
+  return { answer: null, npcId: a.npcId, line: `${name} didn't say yes or no. You can ask again.` };
 }

@@ -581,6 +581,33 @@
           ]
         }
       }
+    },
+    "askingAlong": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Who is to be asked to walk with the character, with the next thing the player does (`company.js`, `askAlong`). Gone once they have answered, or the place is left.",
+      "properties": {
+        "npcId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sent": {
+          "type": "string",
+          "description": "`told` alone, `round` at the table: the question is on its way"
+        },
+        "alone": {
+          "type": "boolean",
+          "description": "the question is the whole act"
+        }
+      }
     }
   }
 }

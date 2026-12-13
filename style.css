@@ -1069,6 +1069,9 @@ img[data-lightbox] { cursor: zoom-in; }
 .choice:disabled { opacity: .5; cursor: default; }
 .choice .sense { display: block; font-size: 12px; color: var(--accent2); font-style: italic; margin-top: 2px; }
 .choice .ability-tag { color: var(--accent); font-size: 12px; }
+.ask-along { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 10px; border-left: 3px solid var(--accent); font-size: 14px; }   /* CCODE-797 */
+.ask-along .company-action { font-size: 13px; padding: 5px 10px; }
+.ask-along + .freeform { margin-top: 6px; }
 .freeform { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }   /* 2026-09-06 measured at 375px: nowrap squeezed the Act / Ask GM chips to 2px and pushed ⚙ Plan off the edge */
 .freeform input { flex: 1 1 160px; min-width: 0; }
 .freeform .mode-chips { flex: 0 0 auto; }   /* the chips are the mode — they never shrink to nothing */

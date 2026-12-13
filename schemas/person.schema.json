@@ -600,6 +600,28 @@
           "type": "string"
         }
       }
+    },
+    "wontCome": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "They were asked to come along and said no (`company.js`, CCODE-797): the day, why, and how things stood. It stands three days of the world, or until they think better of the character.",
+      "properties": {
+        "day": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "why": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rel": {
+          "type": "number"
+        }
+      }
     }
   }
 }

@@ -95,6 +95,7 @@ import { standingForGM } from "./standing.js"; // BATCH-12 §3
 import { renderNamesDeep, offerNames } from "./names.js"; // SNG-182
 import { regionHomeTradition } from "./affiliation.js";
 import { scenesSoFar } from "./story.js";   // CCODE-796
+import { askAlongForGM } from "./company.js";
 import { worldCount, worldCountLabel, positionedPlace, absoluteWorldDay } from "./worldtime.js";
 import { holdsNearForGM, holdsAt } from "./sharedholds.js";
 import { nemesisForGM } from "./nemesis.js";   // ⛔ SNG-648: who the antagonist IS — `pacing.js` never had one to point at   // CCODE-383: a hold nearby is known
@@ -630,6 +631,9 @@ export const GM_CONTEXT = [
       const free = namesFreeHere(env.character, env.location, env.CONTENT);
       return `${l.join(", ")}${free.length ? `\nFREE, and the way the people of this country are named: ${free.map(f => f.name).join(", ")}.` : ""}`;
     } },
+  { key: "askAlongDetail", builder: "company.askAlongForGM", carries: ["who the player asks to travel with them, beside what they do this turn", "that the person answers in the telling", "the one op that records the answer"],
+    reachedBy: "the player tapped \uff0b beside somebody who is here, and then acted", spec: "CCODE-797 (Aevi's F172, P58)", views: ["turn"],
+    build: (env) => (env.resolution && !env.app?.activeEnc?.() ? askAlongForGM(env.character, env.character?.currentLocationId || null) : null) },
   { key: "pairDetail", builder: "twocraft.PAIR_PROMPT when one is due (app.js)", carries: ["offer a choice that uses two of their crafts together"],
     reachedBy: "a turn that is due one", spec: "CCODE-746", views: ["turn"],
     build: (env) => env.ephemera?.pairDetail ?? null },

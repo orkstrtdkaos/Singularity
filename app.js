@@ -105,7 +105,7 @@ import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbidd
 import { assaultableAt, garrisonContingents, noteHoldLoss, takeHold, encounterOwnerFilter, seedPowerKnowledge, isKnownPower, powersReaching, dangerLiftAt, movePowerStanding, exposeMarket, marketFeeAt} from "./engine/powers.js";
 import { buildNemesisPrompt, applyNemesisChoice } from "./engine/nemesis.js";   // ⛔ SNG-648: the choosing call   // SNG-634 C5: their holds are places you can take   // CCODE-457: why the ground here reads the way it does · CCODE-472: and the layer the map draws
 import { FIRE_TESTS, diffKeys } from "./engine/firetests.js";   // SNG-560: the parts that have never been used
-import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany } from "./engine/company.js";
+import { ensureCompany, companyRoster, recruit, partCompany, isRecruitable, bondAllowsForward, forwardCompany, offeredRoles, trainerFor, liaisonFactions, roleBadges, teacherOfferReady, applyPartyOps, activeCompany, formerCompany, askAlong, askingNow, withAsk, answerAlong, turnedYouDown } from "./engine/company.js";
 import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, rosterLine, levelOfPerson } from "./engine/fellowship.js";
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
@@ -223,7 +223,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.4";
+const APP_VERSION = "2.33.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12262,7 +12262,8 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   hearHeld(character, { regionId: hereNow()?.regionId || null, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), placeName: hereNow()?.name || null });   // CCODE-769: what people here have been made to believe
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
-  const minded = mindOn() && !activeEnc() && !travelDirective && !(tableOn() && !solo) ? await mindsOfWhoIsHere({ resolution, words: exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "" }) : null;   // CCODE-793
+  _mindMissed = [];
+  const minded = mindOn() && !activeEnc() && !travelDirective && !(tableOn() && !solo) ? await mindsOfWhoIsHere({ resolution, words: withAsk(exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "", resolution ? askingNow(character, character.currentLocationId) : null) }) : null;   // CCODE-793
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     ephemera: { npcMindDetail: minded ? mindsForGM(minded) : null, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
@@ -12278,14 +12279,16 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   // so no builder reports itself and no row can be forgotten. Dev-only: a player build passes no tally and counts nothing.
   if (isDevMode()) env.tally = (character._promptRows = character._promptRows || {});
   const turnCtx354 = assembleGMContext("turn", env);
+  if (turnCtx354.askAlongDetail) character.askingAlong.sent = tableOn() && !solo ? "round" : "told";   // CCODE-797: it goes with this one
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
   // ⛔ CCODE-776: with the party at one table a choice is not told by itself. It locks, and the round is told when everybody has chosen.
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
   const before793 = minded ? { ...turnCtx354, npcMindDetail: null, ...structuredClone({ character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null }) } : null;   // the side by side tells the turn from where it stood, not from after it
   const result = await gmTurn(turnCtx354, { tier });
   busy = false;
+  if (!result.ok && character.askingAlong) delete character.askingAlong.sent;   // CCODE-797: nobody has heard it yet
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
-  if (minded) _mindTold = { minds: minded, ctx: before793, tier, told: result.turn?.narration || "" };
+  if (minded || _mindMissed.length) _mindTold = { minds: minded || [], missed: _mindMissed, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded, result.turn); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
@@ -12297,6 +12300,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
  * the turn is told; `npcmind.js` says what they are told, and the GM tells the turn as ever. The page shows the minds under the telling, with a button that tells the SAME turn without them, so the
  * two can be read side by side. Their sheets grow by rule (`npcgrown.js`; Erik: "I can't give a sayso, the system we built must"), every line is logged, and any of them can be taken off again. */
 let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
+let _mindMissed = [];   // who was asked for this turn and gave no answer, so the page can say so
 const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
 /** The waiting line says what it is waiting on, when that is not the GM. */
 function waitingSays(text) { const el = document.getElementById("thinking-now"); if (el) { const dot = el.querySelector(".think-dot"); el.textContent = text; if (dot) el.prepend(dot); } }
@@ -12311,7 +12315,7 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
       dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), rung: mindRung(person) })) })));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
-    const back = asked.filter(r => r.mind);
+    const back = asked.filter(r => r.mind); _mindMissed = asked.filter(r => !r.mind).map(r => ({ who: r.who, error: r.error || "no answer" }));
     return back.length ? back : null;
   } catch (err) { console.warn("[mind] not asked:", err?.message || err); return null; }   // a trial never costs a beat
   finally { waitingSays("The GM is writing…"); }
@@ -12337,16 +12341,19 @@ function grownRows(rec) {
   return all.filter(g => !g.state).map(g => row(g, true)).join("") + all.filter(g => g.state).map(g => row(g, false)).join("");
 }
 const votes = (attr, better) => [["with", "With the mind"], ["without", "Without it"], ["same", "No difference"]].map(([w, label]) => `<button class="dev-fire" ${attr} data-mind-better="${w}" ${better === w ? "disabled" : ""}>${label}</button>`).join("");
-function mindHTML(narration) {
-  const m = _mindTold; if (!m || !mindOn() || m.told !== (narration || "")) return "";
+function mindHTML(narration, turn = null) {
+  // ⛔ CCODE-797 (Aevi's F179): the same turn, not the same text. The game writes its own notices under a telling ("Verity is fluent now"), and on every turn that had one the panel was gone.
+  const m = _mindTold; if (!m || !mindOn() || (turn !== m.turn && !isTelling({ narration: m.told }, narration))) return "";
   const row = (label, text) => (text ? `<div><strong>${label}:</strong> ${esc(text)}</div>` : "");
-  return `<div class="dev-panel" id="mind-trial">${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
+  const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
+  if (!m.minds.length) return `<div class="dev-panel" id="mind-trial">${missed}</div>`;
+  return `<div class="dev-panel" id="mind-trial">${missed}${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
     ${row("Wants", x.mind.wants)}${row("In place of", x.mind.instead)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Won't have", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
     <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${BORNE[g.why]}${g.was ? `, in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">Nothing new went on their sheet${x.wrongs?.length ? ": the telling went against it" : ""}.</div>` : ""}`).join("")}
     ${m.pair ? `<div class="dev-title">The same turn without ${m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better)}</div><div class="mind-without">${esc(m.pair.full)}</div>`
       : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${m.minds.length > 1 ? "them" : "it"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
 }
-function paintMind() { const el = document.getElementById("mind-trial"); if (el && _mindTold) { el.outerHTML = mindHTML(_mindTold.told); wireMind(); } }
+function paintMind() { const el = document.getElementById("mind-trial"); if (el && _mindTold) { el.outerHTML = mindHTML(_mindTold.told, _mindTold.turn); wireMind(); } }
 function wireMind() {
   const el = document.getElementById("mind-trial"), m = _mindTold; if (!el || !m) return;
   const other = el.querySelector("[data-mind-other]"), { ctx: before793 } = m;
@@ -13404,6 +13411,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
     placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
+    told: turn.narration || "",   // CCODE-797: what the player has read somebody called
     npcs: CONTENT.npcs || {},   // ⛔ CCODE-421: a person met or revealed under an authored person's name is that person — one id
     // R49: what counts as a story that already exists — the quests this character holds and the arcs the world has
     questIds: new Set((character.quests || []).map(q => q && q.id).filter(Boolean)),
@@ -13676,6 +13684,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     replanHere();
   });
   const partyResult = applyStep("partyOps", () => applyPartyOps(character, turn.partyOps || [], { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder })) || { departed: [], proposed: [], notes: [] };
+  // ✅ CCODE-797 (Erik, 12-13: the ＋ "should somehow ask the person... as part of your next beat and action"): they were asked in this beat, and what they said in it is done
+  let did797 = playerWords;
+  { const ask = character.askingAlong;
+    if (ask?.sent && (ask.sent === "round") === !!turn._round) {
+      did797 = withAsk(playerWords, ask);
+      const said = applyStep("askAlong", () => answerAlong(character, partyResult, { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder, sheet: CONTENT.npcs?.[ask.npcId] || null }));
+      if (said?.line) partyResult.notes = [...(partyResult.notes || []), said.line];
+    } else if (ask && !ask.sent && !askingNow(character, character.currentLocationId)) delete character.askingAlong;   // the place or the person is behind you
+  }
   if (partyResult.proposed?.length) character.pendingCompanyOffers = partyResult.proposed;
   // ✅ ERIK 2026-09-12 (§172): a REFUSED join was computed and shown to nobody — Maren accepted the road and the company was full, and
   // the note saying so went into `out.notes` with no reader. A state change nobody can see is worse than one that did not happen.
@@ -14610,7 +14627,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // chronicle + scene persistence
   let endedIn = null;   // who was there when it ended
   if (turn.sceneSummary) {
-    sceneTurns.push(ownRow(turn, { did: playerWords, degree: resolution?.degree, at: new Date().toISOString(), day: storyDay() })); // SNG-081: keep the player's half
+    sceneTurns.push(ownRow(turn, { did: did797, degree: resolution?.degree, at: new Date().toISOString(), day: storyDay() })); // SNG-081: keep the player's half
     if (sceneTurns.length > SCENE_TURN_CAP) sceneTurns = sceneTurns.slice(-SCENE_TURN_CAP); // CCODE-02: bounded storage
     sceneTurns = keepWords(sceneTurns, storyDials().keep); character.storyBefore = keepBefore(character.storyBefore, sceneTurns, storyDials().keep);   // CCODE-778
     // SNG-266/1d: the count of beats this scene has ACTUALLY run, which `sceneTurns.length` stops telling us
@@ -14637,7 +14654,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // done in place of the four choices they were looking at. Cut by the engine, the next scene has begun already, on this page. Ended by the telling, the page is kept until another beat takes its place.
   if (turn._engineClosedScene) character.activeScene = { locationId: character.currentLocationId, turns: sceneTurns, lastTurn: turn, sceneState, beats: 0, subPlace: sceneSubPlace };
   if (character.activeScene) delete character.closedOn;
-  else character.closedOn = { locationId: character.currentLocationId, lastTurn: turn, did: playerWords || null, scene: endedIn };
+  else character.closedOn = { locationId: character.currentLocationId, lastTurn: turn, did: did797 || null, scene: endedIn };
   // ✅ AEVI F (CCODE-725): everyone the turn brought in, by whatever door, practises something before the save
   applyStep("affiliateSweep", () => affiliateRegistry(character, affiliateNpc, { authored: CONTENT.npcs || null }));
   saveCharacter(character); if (!_fireTestDry) saveProfile(profile);
@@ -26020,14 +26037,34 @@ function showOutfit(unitId, index) {
  *  ⛑ And it writes through `recruit`, the one writer of a company row, so a player's ask and the GM's
  *  `partyOps` join land identically — including the `companyPlaces` cap, which decides who comes FORWARD and
  *  no longer refuses the join. */
+/** Put the question to somebody here with the next thing I do, or leave it after all. Whatever is half-typed stays in the box. */
+function toggleAsk(id) {
+  if (busy || !id) return;
+  if (activeEnc()) { redrawPlay(undefined, { aside: "Not while this is going on. Finish here first." }); return; }
+  if (character.askingAlong?.npcId === id) { if (character.askingAlong.sent) return; delete character.askingAlong; } else askAlong(character, id, { at: character.currentLocationId });
+  saveCharacter(character); redrawPlay();
+}
+/** The line over the box: who is about to be asked. Nothing while the question is already on its way. */
+function askAlongHTML() {
+  const a = askMode || activeEnc() ? null : askingNow(character, character.currentLocationId); if (!a || a.sent) return "";
+  return `<div class="ask-along" role="status"><span>You'll ask <strong>${esc(a.name)}</strong> to walk with you, along with what you do next.</span> <button type="button" class="company-action" id="ask-along-off">Don't ask</button></div>`;
+}
+/** Nothing else to do: the question is the act. */
+function askThemNow() {
+  const a = askingNow(character, character.currentLocationId); if (!a || a.sent || busy || activeEnc()) return false;
+  a.alone = true;
+  onChoice({ label: `Ask ${a.name} to walk with you`, attribute: "social", intentTags: ["talk"], trivial: true, exactWords: `I ask ${a.name} to walk with me.` }).finally(() => { if (character.askingAlong === a && !a.sent) delete a.alone; });
+  return true;
+}
 function showPartyAddPicker() {
   document.getElementById("help-pop")?.remove();
   const reg = character.npcRegistry || {};
   const already = new Set(activeCompany(character).map(m => String(m.npcId)));
   for (const cid of (character.companions || [])) already.add(String(cid));
   const ctx = obCtx();
+  const here797 = new Set((knownPeopleAt(character, character.currentLocationId, { locations: CONTENT.locations, npcs: CONTENT.npcs }) || []).map(p => String(p.id)));   // CCODE-797: somebody here is asked, not added
   const rows = Object.entries(reg)
-    .filter(([id, n]) => !already.has(String(id)) && !heardOnly(n) && isRecruitable({ ...n, id }))
+    .filter(([id, n]) => !already.has(String(id)) && !heardOnly(n) && isRecruitable({ ...n, id }) && !(here797.has(String(id)) && turnedYouDown(n, absoluteWorldDay())))
     .map(([id, n]) => {
       const does = contributionsOf({ ...n, id }, { evidence: true });
       // ⛑ THE BOND IS SHOWN, NEVER USED AS A BAR — it is what the player is deciding about, and the card says
@@ -26040,7 +26077,7 @@ function showPartyAddPicker() {
   const pop = document.createElement("div");
   pop.id = "help-pop"; pop.className = "help-overlay";
   const line = (r) => `<button class="opt" data-party-take="${esc(r.id)}" data-hay="${esc(String(r.n.name || "").toLowerCase() + " " + String(r.n.role || "").toLowerCase())}" style="display:block;width:100%;text-align:left;margin:2px 0">
-    ${esc(r.n.name || r.id)} <span class="cost">${esc(r.n.role || "")}${r.n.role ? " · " : ""}level ${r.level} · ${esc(r.band)}${r.forward ? " · can be brought forward" : " · stands in the line"}</span></button>`;
+    ${esc(r.n.name || r.id)} <span class="cost">${esc(r.n.role || "")}${r.n.role ? " · " : ""}level ${r.level} · ${esc(r.band)}${r.forward ? " · can be brought forward" : " · stands in the line"}${here797.has(r.id) ? " · here: you'll ask them in the story" : ""}</span></button>`;
   pop.innerHTML = `<div class="help-card" role="dialog" aria-label="Ask someone to walk with you" style="max-height:min(86vh,760px); display:flex; flex-direction:column; overflow:hidden">
     <div class="whois-head" style="flex:0 0 auto">Who walks with you?</div>
     <div style="flex:0 0 auto; padding:6px 0">
@@ -26061,6 +26098,7 @@ function showPartyAddPicker() {
   filt.focus();
   for (const b of pop.querySelectorAll("[data-party-take]")) b.onclick = () => {
     const id = b.dataset.partyTake;
+    if (here797.has(id) && !activeEnc()) { askAlong(character, id, { at: character.currentLocationId }); saveCharacter(character); close(); askMode = false; renderPlay(character.activeScene?.lastTurn || null); return; }
     const r = recruit(character, id, { roles: ["ally"], day: absoluteWorldDay(), ladder: CONTENT.rules?.subAttributeLadder || null });
     const nm = character.npcRegistry?.[id]?.name || CONTENT.npcs?.[id]?.name || id;   // ⚠️ every `nameOf` in this file is a LOCAL closure; there is no global one to call
     // ⛔ CCODE-555 — THIS GUARD FIRED ON EVERY SUCCESS. `recruit` returned a company ENTRY, which has no `ok`, so
@@ -30359,7 +30397,8 @@ function renderPlay(turn, opts = {}) {
       const roster = companyRoster(character, { rules: CONTENT.rules });
       const inRoster = id => roster.some(r => r.npcId === id);
       const recruitable = (knownPeopleAt(character, character.currentLocationId, { locations: CONTENT.locations, npcs: CONTENT.npcs }) || [])
-        .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]) && !playerCalled(character, wholeParty(), p.name));
+        .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]) && !playerCalled(character, wholeParty(), p.name) && !turnedYouDown(character.npcRegistry?.[p.id], absoluteWorldDay()));
+      const asking797 = askingNow(character, character.currentLocationId);
       if (!partyOn && !comps.length && !roster.length && !recruitable.length) return ""; // truly solo → the section disappears
       const count = (sharedScene?.party?.length || 0) + comps.length + roster.length;
       const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `<div id="side-party">${sidePartyHTML()}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
@@ -30384,7 +30423,7 @@ function renderPlay(turn, opts = {}) {
       // CCODE-748 (F26): somebody who would come if asked is not yet an ally, so the two stopped sharing a heading
       const allyBody = (roster.length || recruitable.length) ? `<div class="company-group">${roster.length ? `<div class="sys-label">Allies</div>` : ""}${
         roster.map(r => `<div class="company-row" title="${esc(roleBadges(r.roles))}${r.teaches ? " · teaches " + traditionLabel(r.teaches) : ""}${r.liaisonFor ? " · liaison" : ""}"><span class="company-name">${esc(r.name)}</span><span class="company-badge" title="roles they hold in your company">${esc(roleBadges(r.roles))}</span>${r.teaches ? `<span class="company-badge on" title="a trainer — their presence lets you learn this people's capstones">⚔</span>` : ""}${r.liaisonFor ? `<span class="company-badge" title="a liaison — faster standing with their people">🤝</span>` : ""}<span class="company-actions">${r.recruited ? `<button class="company-action ally-part" data-partally="${esc(r.npcId)}" title="Part ways">✕</button>` : ""}</span></div>`).join("")
-      }${recruitable.length ? `<div class="sys-label">Here, and might come if asked</div>` : ""}${recruitable.map(p => `<div class="company-row" title="${esc(p.label || "at your side")}"><span class="company-name">${esc(p.name)}</span><span class="company-badge hint">${esc(p.label || "at your side")}</span><span class="company-actions"><button class="company-action recruit" data-recruit="${esc(p.id)}" title="Ask them to travel with you">＋</button></span></div>`).join("")}</div>` : "";
+      }${recruitable.length ? `<div class="sys-label">Here, and might come if asked</div>` : ""}${recruitable.map(p => `<div class="company-row" title="${esc(p.label || "at your side")}"><span class="company-name">${esc(p.name)}</span><span class="company-badge hint">${esc(p.label || "at your side")}</span><span class="company-actions"><button class="company-action recruit${asking797?.npcId === p.id ? " on" : ""}" data-recruit="${esc(p.id)}" aria-pressed="${asking797?.npcId === p.id}" aria-label="Ask ${esc(p.name)} to walk with you" title="${asking797?.npcId === p.id ? "You'll ask them with what you do next. Tap to leave it" : "Ask them to walk with you, with what you do next"}">${asking797?.npcId === p.id ? "asking" : "＋"}</button></span></div>`).join("")}</div>` : "";
       // ⛔ SNG-355 §1d — THOSE WHO TRAVELLED WITH YOU. Departure is a status now, so the roster can say
       // what it never could: who walked with you, and for how long. Aevi: a companion panel that cannot
       // say "travelled with you, days 17–34" is missing the interesting half.
@@ -31060,12 +31099,12 @@ function renderPlay(turn, opts = {}) {
     // outside its one border. Erik's ask was the whole encounter in one container, and for a fight or a
     // standoff the skill-battle panel IS the action choices; leaving it here would have left the commonest
     // kinds exactly as split as before.
-    main += `<div class="freeform">
+    main += `${askAlongHTML()}<div class="freeform">
       <div class="mode-chips">
         <button id="mode-act" class="mode-chip ${askMode ? "" : "active"}" title="Act in the scene">Act</button>
         <button id="mode-ask" class="mode-chip ${askMode ? "active" : ""}" title="Ask the GM out-of-character — context, rules, what your character would know. Never advances the story.">Ask GM</button>
       </div>
-      <input id="freeform-input" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
+      <input id="freeform-input" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : askingNow(character, character.currentLocationId) && !character.askingAlong.sent ? "Add what you do, or only ask…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
       <button id="freeform-go" ${busy ? "disabled" : ""}>${askMode ? "Ask" : "Do it"}</button>
       ${activeEnc() && activeEnc().state?.mode !== "skill_battle" ? `<button id="moves-open" class="mode-toggle ${movesOpen ? "apt" : ""}" title="Encounter moves — grouped by family (ward / sense / strike …) + the ways out. Rules enforced." ${busy ? "disabled" : ""}>⚙ Moves</button>` : ""}
       ${/* ⛔ CCODE-493 (ERIK, 2026-09-25): "you can remove the 'Rich' button from this bar. the Retell with more
@@ -31076,7 +31115,7 @@ function renderPlay(turn, opts = {}) {
       <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`;
   }
   if (slots) main += `<div id="table-chat-slot"></div>`;
-  main += mindHTML(turn?.narration);   // CCODE-793: nothing at all unless the trial is on
+  main += mindHTML(turn?.narration, turn);   // CCODE-793: nothing at all unless the trial is on
   if (isDev()) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${
@@ -31175,20 +31214,9 @@ function renderPlay(turn, opts = {}) {
   };
   // SNG-126: recruit a strong-bonded present NPC into your company (roles from their authored record),
   // and part ways with a recruited ally. partner is bond-derived (SNG-108), never set here.
-  for (const btn of app.querySelectorAll("[data-recruit]")) btn.onclick = async () => {
-    const id = btn.dataset.recruit; const cat = CONTENT.npcs[id] || {}; const nm = character.npcRegistry?.[id]?.name || cat.name || "They";
-    if (!await askYes(`Ask ${nm} to travel with you?`)) return;
-    // ⛑ CCODE-555 — THE LADDER DECIDES THE NAMED PLACES, NOT WHO MAY COME (Erik, CCODE-511). The refusal this
-    // branch used to print was the cap turning away someone who would have come; `placed` says which tier they
-    // landed in instead, and a real refusal still speaks rather than being swallowed.
-    const joined = recruit(character, id, { roles: offeredRoles(cat), teaches: cat.teaches || null, liaisonFor: cat.liaisonFor || null, day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder });
-    if (!joined.ok) {
-      renderPlay(character.activeScene?.lastTurn || null, { aside: joined.why });
-      return;
-    }
-    saveCharacter(character);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `${nm} joins your company${joined.placed === "line" ? `, in the line — you can bring ${joined.places} forward, and closeness is what earns a named place` : ""}${cat.teaches ? ` — they can teach you the ${traditionLabel(cat.teaches)} craft` : ""}${cat.liaisonFor ? `, and speak for you among their people` : ""}.` });
-  };
+  // ⛔ CCODE-797 (Aevi's F172): this put them in the company behind a yes or no of the PLAYER'S. Now it only says that they are to be asked, and they answer in the telling of whatever the player does next.
+  for (const btn of app.querySelectorAll("[data-recruit]")) btn.onclick = () => toggleAsk(btn.dataset.recruit);
+  { const b = document.getElementById("ask-along-off"); if (b) b.onclick = () => toggleAsk(character.askingAlong?.npcId); }
   for (const btn of app.querySelectorAll("[data-partally]")) btn.onclick = async () => {
     const id = btn.dataset.partally; const nm = character.npcRegistry?.[id]?.name || "They";
     if (!await askYes(`Part ways with ${nm}?`)) return;
@@ -31378,7 +31406,7 @@ function renderPlay(turn, opts = {}) {
   if (askBtn) askBtn.onclick = () => setMode(true);
   if (ff && go) {
     if (opts.error && lastPlayerText) ff.value = lastPlayerText; // never lose what they wrote
-    const submit = () => askMode ? onAsk(ff.value) : onFreeform(ff.value);
+    const submit = () => askMode ? onAsk(ff.value) : ff.value.trim() || !askThemNow() ? onFreeform(ff.value) : null;
     go.onclick = submit;
     ff.onkeydown = e => { if (e.key === "Enter") submit(); };
   }

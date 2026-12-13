@@ -201,6 +201,15 @@ export function asFamily(name, people = []) {
   return last.length ? people.find(p => { const g = givenNamePastTitle(p); return g.length > 2 && last.includes(g) && !normName(name).startsWith(g); }) || null : null;
 }
 
+/** ⛔ CCODE-797 (Aevi's F179) — "Corv, his lead man", said the telling of Dray Pell's haul, and the record made in the same reply said "Corv Dray". From there it reached the mind, the scene, and the book Vell writes in.
+ *  A family name that is somebody's FIRST name, on a person described by that somebody, is the writer's slip: it comes off, unless the telling has said it to the player. Pure. */
+export function notBorrowed(name, people = [], { about = "", told = "" } = {}) {
+  const from = asFamily(name, people); if (!from) return name;
+  const g = givenNamePastTitle(from), words = String(name).trim().split(/\s+/);
+  if (!normName(about).split(" ").includes(g) || ` ${normName(told)} `.includes(` ${normName(name)} `)) return name;
+  return words.filter((w, i) => !i || normName(w) !== g).join(" ");
+}
+
 /** What the people of this story are called, for whoever has to name a new one: given names only, the ones met most first. Pure. */
 export function namesTaken(character, others = [], limit = 60) {
   const met = Object.values(character?.npcRegistry || {}).filter(n => n?.name && !n.nameUnknown).sort((a, b) => (Number(b.met) || 0) - (Number(a.met) || 0)).map(n => n.name);

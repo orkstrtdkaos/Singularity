@@ -126,21 +126,28 @@
         "degree": "crit_success",
         "at": "2026-12-13T20:50:36.682Z",
         "day": 1
+      },
+      {
+        "player": "Ask Ilse who in Wellspring would know the salt-coated man, and where he would have gone",
+        "summary": "Maren asked Ilse where the salt-coated man might have gone; Ilse offered the fishers' quarter below the east stair and named Motet Tidewell at the Brine Stair as someone who would know his coat.",
+        "narration": "Ilse takes the question without hurrying it. She glances up the arcade, to where the man went, then back at your bound arm. \"Salt on the coat, a hooked blade, and afraid of the gap,\" she says. \"That is three things, and none of them is a name. The halls are loud, and loud places hide people well.\"\n\nShe tells you what she can, and keeps it plain. Wellspring has a fishers' quarter below the east stair, where the tide-nets are mended and the clothes stay white with dried brine. A man who dresses in salt belongs to the water or lives beside it. \"The Threnodists who keep the lower halls would see him come and go. Motet Tidewell keeps the door at the Brine Stair, and she notices coats.\" Ilse is careful to say she has no reason to think he went that way, only that it is where salt-coated men tend to be known.\n\nMarrow shifts on your knee and says nothing, though its eye is fixed up the arcade where the man left. The hall's weeping rolls over you, loud and distant. Behind you the gap stays as quiet as before.",
+        "at": "2026-12-13T20:51:07.800Z",
+        "day": 1
       }
     ],
     "lastTurn": {
-      "narration": "You sit down on the cold stone with your back to a pillar and strip the cuff of your sleeve open to the elbow. The cut is long and clean, a hook's work, and it is not the cut that worries you. Your fingers find the place under it where the muscle has gone loose and hot, and you press until the heat gives a little. The tome's old discipline takes over from there: wash it with what is left in the Waterskin, draw the lips together, bind it tight with a strip torn from your hem. The bleeding stops. Under it you find a second fault, a bruised tendon the blade barely grazed, and you ease that too. Both close, and your arm stops shaking.\n\nMarrow does not hop away this time. It walks up your leg to your knee and settles there with its wings folded, grey-black and heavy, watching the binding with the same flat patience it brings to everything. It does not croak. Its silence is the timed kind, and you feel your breath slow to match it. The weeping in the arcade goes on at the edge of hearing, and for the first time since the Tide Steps it is only noise, not something pressing on you.\n\nAt the far threshold Ilse has finally moved. She comes down the arcade slowly, tide-grey hem dragging, hands open and held a little away from her sides. She stops a few paces off and does not touch you. \"Your arm is closed,\" she says, wet-faced and steady. \"I could feel you decide to stop bleeding.\" She looks past you at the gap, then back. \"He took what you copied. I'm sorry. I kept my word and watched, and I wish I hadn't had to.\"",
-      "sceneSummary": "Maren bound her wound at the lip of the gap, finding and easing a second hurt under the first, while Marrow settled on her knee and Ilse came down the arcade to speak to her.",
+      "narration": "Ilse takes the question without hurrying it. She glances up the arcade, to where the man went, then back at your bound arm. \"Salt on the coat, a hooked blade, and afraid of the gap,\" she says. \"That is three things, and none of them is a name. The halls are loud, and loud places hide people well.\"\n\nShe tells you what she can, and keeps it plain. Wellspring has a fishers' quarter below the east stair, where the tide-nets are mended and the clothes stay white with dried brine. A man who dresses in salt belongs to the water or lives beside it. \"The Threnodists who keep the lower halls would see him come and go. Motet Tidewell keeps the door at the Brine Stair, and she notices coats.\" Ilse is careful to say she has no reason to think he went that way, only that it is where salt-coated men tend to be known.\n\nMarrow shifts on your knee and says nothing, though its eye is fixed up the arcade where the man left. The hall's weeping rolls over you, loud and distant. Behind you the gap stays as quiet as before.",
+      "sceneSummary": "Maren asked Ilse where the salt-coated man might have gone; Ilse offered the fishers' quarter below the east stair and named Motet Tidewell at the Brine Stair as someone who would know his coat.",
       "choices": [
         {
-          "label": "Ask Ilse who in Wellspring would know the salt-coated man, and where he would have gone",
+          "label": "Go to the Brine Stair and find Motet Tidewell",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "travel",
             "scout"
           ],
           "abilityId": null,
@@ -151,34 +158,33 @@
           "emergenceId": null
         },
         {
-          "label": "Follow the stranger up the arcade while his trail is fresh",
-          "attribute": "practical",
-          "subAttribute": "agility",
+          "label": "Ask Ilse to come with you up the arcade, even as far as the threshold",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {},
-          "difficulty": "hard",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "risky",
-            "travel"
+            "persuade",
+            "help"
           ],
-          "abilityId": "solved_route",
-          "spend": "standard",
+          "abilityId": null,
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Rest here a while and let Marrow keep watch, then think",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Ask Marrow what it saw of the man as he left",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "sustain"
+            "study",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -188,38 +194,36 @@
           "emergenceId": null
         },
         {
-          "label": "Turn back to the gap and test what the metal taste is telling you",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "hard",
+          "label": "Sit a while longer and let the hall's grief settle before you move",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "careful",
+            "endure"
           ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
+          "abilityId": null,
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 8,
+        "health": 0,
         "energy": 0,
-        "xp": 2
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows."
+          "note": "Maren has a lead on the salt-coated man: the fishers' quarter below the east stair, and Motet Tidewell at the Brine Stair."
         }
       ],
       "scene": {
@@ -227,11 +231,11 @@
         "npcsPresent": [
           {
             "name": "Marrow, the carrion bird",
-            "state": "perched on your knee, wings folded, watching your binding"
+            "state": "perched on your knee, watching up the arcade where the man went"
           },
           {
             "name": "Ilse Marenne Tideward",
-            "state": "standing a few paces off, hands open, wet-faced and steady, having just spoken to you"
+            "state": "standing a few paces off, hands open, having just answered your question"
           },
           {
             "name": "the woman on the bench",
@@ -253,7 +257,7 @@
         ],
         "threads": [
           "the salt-coated man left up the arcade with your Writing Case",
-          "Ilse has an apology and perhaps more to say",
+          "Motet Tidewell at the Brine Stair may know his coat",
           "what the metal taste and the gap are"
         ]
       },
@@ -262,31 +266,64 @@
           "op": "update",
           "npcId": "ilse-threnodist-wellspring",
           "here": true,
-          "note": "Came down the arcade after the theft, apologised for only watching, and noted she felt Maren decide to stop bleeding.",
+          "note": "Told Maren the salt-coated man is likely tied to the fishers' quarter below the east stair, and named Motet Tidewell at the Brine Stair as someone who would know his coat.",
           "learned": [
-            "Felt Maren's choice to stop the bleeding as it happened"
+            "knows the fishers' quarter lies below the east stair and that Motet Tidewell keeps the door at the Brine Stair"
           ],
-          "relationshipDelta": 1
+          "relationshipDelta": 0
+        },
+        {
+          "op": "meet",
+          "npcId": "motet-tidewell-brine-stair",
+          "here": false,
+          "name": "Motet Tidewell",
+          "role": "Keeper of the door at the Brine Stair",
+          "sex": "female",
+          "gender": "woman",
+          "pronouns": "she/her",
+          "age": 50,
+          "description": "Named by Ilse as a door-keeper at the Brine Stair who notices coats; not yet met.",
+          "note": "Named by Ilse as someone who would recognise the salt-coated man."
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "wellspring",
+          "label": "Wellspring",
+          "kind": "place",
+          "entityId": "wellspring",
+          "fact": "The fishers' quarter lies below the east stair, where tide-nets are mended; the Brine Stair there is kept by Motet Tidewell, who notices who comes and goes.",
+          "links": [
+            "motet-tidewell-brine-stair"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "subPlace": {
+            "name": "The Brine Stair",
+            "parent": "wellspring",
+            "note": "A stair door in the fishers' quarter below the east stair, kept by Motet Tidewell; not yet visited.",
+            "visited": false
+          }
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "binding the wound and a short breather"
+        "why": "a short exchange with Ilse"
       },
-      "sceneEnded": false,
-      "imagePrompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren bound her wound at the lip of the gap, finding and easing a second hurt under the first, while Marrow settled on her knee and Ilse came down…, at Wellspring",
-      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%E2%80%A6.%20The%20moment%3A%20Maren%20bound%20her%20wound%20at%20the%20lip%20of%20the%20gap%2C%20finding%20and%20easing%20a%20second%20hurt%20under%20the%20first%2C%20while%20Marrow%20settled%20on%20her%20knee%20and%20Ilse%20came%20down%E2%80%A6%2C%20at%20Wellspring%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=99438&nologo=true"
+      "sceneEnded": false
     },
     "sceneState": {
       "setting": "Seated on the stone floor of Wellspring's public arcade, back to a pillar near the soundless gap at the far end, where the ceiling dips low. Afternoon light falls at the same wrong angle as on the Tide Steps landing; the hall's amplified weeping is loud but distant.",
       "npcsPresent": [
         {
           "name": "Marrow, the carrion bird",
-          "state": "perched on your knee, wings folded, watching your binding"
+          "state": "perched on your knee, watching up the arcade where the man went"
         },
         {
           "name": "Ilse Marenne Tideward",
-          "state": "standing a few paces off, hands open, wet-faced and steady, having just spoken to you"
+          "state": "standing a few paces off, hands open, having just answered your question"
         },
         {
           "name": "the woman on the bench",
@@ -308,11 +345,11 @@
       ],
       "threads": [
         "the salt-coated man left up the arcade with your Writing Case",
-        "Ilse has an apology and perhaps more to say",
+        "Motet Tidewell at the Brine Stair may know her coat",
         "what the metal taste and the gap are"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-soundless-gap",
       "name": "The Soundless Gap",
@@ -322,9 +359,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 15,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 16,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -486,14 +522,14 @@
         "s1"
       ],
       "progress": [
-        "Marrow reads the soundless gap as neither ending nor living, a place it cannot attend.",
         "Ilse cannot go near the soundless gap but will keep watch from the arcade's threshold.",
         "Ilse says the halls have no song or story about the soundless gap and no one known to have entered it; she will watch from the threshold but will not go near it.",
         "The spiral's open end points at the soundless gap; the door is a doorway left unfinished on purpose, and the means of closing it is still unknown.",
         "↳ Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.",
         "Maren tried to read the soundless gap directly with Numen-Sense and failed; the hall's grief drowned the reading, and she learned only that the gap is not empty and the hall's feeling stops at its lip.",
         "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown.",
-        "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows."
+        "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows.",
+        "Maren has a lead on the salt-coated man: the fishers' quarter below the east stair, and Motet Tidewell at the Brine Stair."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -519,7 +555,6 @@
       },
       "relationship": 4,
       "history": [
-        "[d1] Met at the foot of the Tide Steps; asked what Maren was actually feeling and would not accept 'fine'.",
         "[d1] Maren answered honestly: frightened, curious, unable to tell which is louder. Ilse accepted it and noted Maren saw the spiral before the people.",
         "[d1] Watched Maren fail to place the spiral, noted the symbol was weighing on her, and offered again to guide her up the steps.",
         "[d1] Led Maren up the Tide Steps to the halls' threshold; wondered aloud whether the unclosed spiral was left open for someone to close.",
@@ -528,17 +563,18 @@
         "[d1] Declined to accompany Maren to the gap, admitting she has never walked to the arcade's far end in eleven years; offered to keep watch from the threshold.",
         "[d1] Told Maren the halls have no song or story about the soundless gap and that she knows of no one who has gone in; declined to travel with Maren, promising to keep watch from the threshold.",
         "[d1] keeps watch from the arcade's far threshold as promised",
-        "[d1] Came down the arcade after the theft, apologised for only watching, and noted she felt Maren decide to stop bleeding."
+        "[d1] Came down the arcade after the theft, apologised for only watching, and noted she felt Maren decide to stop bleeding.",
+        "[d1] Told Maren the salt-coated man is likely tied to the fishers' quarter below the east stair, and named Motet Tidewell at the Brine Stair as someone who would know his coat."
       ],
       "knownFacts": [
-        "leads arrivals up the steps by the hand, without hurry",
         "noticed Maren's attention going to the far end of the arcade",
         "has walked the halls eleven years and never gone to the far end of the arcade",
         "cannot feel her way toward the soundless gap and will not pretend to",
         "the halls have made no song or story about the soundless gap",
         "keeps children to the benches and walks wandering grievers back before they reach the gap",
         "has not lied to anyone who came up the Tide Steps in eleven years and will not start now",
-        "Felt Maren's choice to stop the bleeding as it happened"
+        "Felt Maren's choice to stop the bleeding as it happened",
+        "knows the fishers' quarter lies below the east stair and that Motet Tidewell keeps the door at the Brine Stair"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -554,12 +590,38 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 10,
+      "met": 11,
       "wontCome": {
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
         "rel": 3
       }
+    },
+    "motet-tidewell-brine-stair": {
+      "id": "motet-tidewell-brine-stair",
+      "name": "Motet Tidewell",
+      "role": "Keeper of the door at the Brine Stair",
+      "description": "Named by Ilse as a door-keeper at the Brine Stair who notices coats; not yet met.",
+      "firstMet": {
+        "locationId": "wellspring",
+        "day": 1
+      },
+      "relationship": 0,
+      "history": [
+        "[d1] Named by Ilse as someone who would recognise the salt-coated man."
+      ],
+      "knownFacts": [],
+      "skillsObserved": [],
+      "status": "active",
+      "sex": "female",
+      "gender": "woman",
+      "pronouns": "she/her",
+      "age": 50,
+      "domains": {
+        "primary": "threnodist"
+      },
+      "domainsSource": "derived",
+      "heardOf": true
     }
   },
   "placeMemory": {
@@ -597,6 +659,14 @@
           "lastSeen": 1,
           "visited": true,
           "note": "A doorway-sized stretch at the arcade's far end where the amplified grief does not reach."
+        },
+        "the-brine-stair": {
+          "name": "The Brine Stair",
+          "parentId": "wellspring",
+          "day": 1,
+          "lastSeen": 1,
+          "visited": false,
+          "note": "A stair door in the fishers' quarter below the east stair, kept by Motet Tidewell; not yet visited."
         }
       },
       "lastEntered": {
@@ -1751,7 +1821,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 16
+    "turnsSinceOffer": 17
   },
   "domains": {
     "primary": "figurist",
@@ -2455,11 +2525,13 @@
         "label": "Wellspring",
         "kind": "place",
         "facts": [
-          "[d1] A tidal city where feeling is public and amplified by its architecture; arrivals at the waygate below the Tide Steps are felt by the whole city, and the Threnodists greet them by asking what they actually feel."
+          "[d1] A tidal city where feeling is public and amplified by its architecture; arrivals at the waygate below the Tide Steps are felt by the whole city, and the Threnodists greet them by asking what they actually feel.",
+          "[d1] The fishers' quarter lies below the east stair, where tide-nets are mended; the Brine Stair there is kept by Motet Tidewell, who notices who comes and goes."
         ],
         "links": [
           "power-halls-of-wellspring",
-          "the-thin-door"
+          "the-thin-door",
+          "motet-tidewell-brine-stair"
         ],
         "aliases": [],
         "createdDay": 1,
@@ -2491,6 +2563,19 @@
         "summary": "A spiral on the Tide Steps landing resists Pattern-Sense readings, its family unknown, and seems to pull the eye toward a gap in its line; Maren copied it into her notebook. The far end of Wellspring's arcade holds a doorway-sized soundless gap, lit at the same wrong angle as the landing spiral, where the amplified grief does not enter and the air tastes of metal, as Maren noticed on the hillside. Marrow says nothing in the gap is ending or living and that it cannot attend the place, which it does not like. Ilse, eleven years a Threnodist, has never walked to the gap and cannot feel toward it; the halls keep no song or story of it, children are kept back, and no one is known to have…",
         "summarisedAt": 8,
         "summaryDay": 1
+      },
+      "motet-tidewell-brine-stair": {
+        "id": "motet-tidewell-brine-stair",
+        "label": "Motet Tidewell",
+        "kind": "person",
+        "facts": [
+          "[d1] Keeper of the door at the Brine Stair"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "motet-tidewell-brine-stair",
+        "updatedDay": 1
       }
     }
   },
@@ -3012,18 +3097,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 15.207385114785183,
-    "risky": 9.839977944355347,
-    "social": 3.510564777106438,
-    "cautious": 7.096362012403222,
-    "strategic": 1.6553038095960957,
-    "generous": 1.9036878906249999
+    "cerebral": 14.827200486915553,
+    "risky": 9.593978495746462,
+    "social": 4.422800657678777,
+    "cautious": 6.918952962093141,
+    "strategic": 2.613921214356193,
+    "generous": 1.8560956933593749
   },
   "aptitudes": [
     "scholar",
     "daredevil"
   ],
-  "actionCount": 11,
+  "actionCount": 12,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3261,8 +3346,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797195036685,
-  "rev": 54,
+  "updatedAt": 1797195067800,
+  "rev": 55,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3869,13 +3954,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T20:50:36.671Z",
+      "lastAt": "2026-12-13T20:51:07.792Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 16
+      "beats": 17
     }
   ],
-  "_sincePair": 21,
+  "_sincePair": 22,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -3884,14 +3969,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Step into the arcade and let the hall's amplified grief reach you, using Numen-Sense to feel where the place is thin",
-      "summary": "Maren stepped into Wellspring's arcade and used Numen-Sense to read the place, finding a soundless thin spot at the far end where the light falls at the same wrong angle as the spiral.",
-      "narration": "You let go of Ilse's hand at the threshold and step in under the cupped ceiling. The sound arrives first, a man's wide sobbing from the gallery and a woman's cracked laughter below it, thrown back and doubled by the curved stone until it presses on your sternum. This is the city's own gift to you, and it is generous: you feel its volume without being flattened by it. You reach for what Numen-Sense gives you, the density of meaning in a place, and the amplification works like a lens. The whole arcade lies readable under your attention, thick where people have wept for years, worn smooth like the steps.\n\nThen you find the thin place. At the far end of the arcade, where the ceiling dips lowest and the echo has nothing to return, the sound drops out. It is not silence so much as a gap the size of a doorway. The weeping and the laughter bend around it and do not enter. And the light there falls at the same wrong angle as on the landing. Your eyes go to it and your thoughts go with them, the way they did with the spiral, but this time you are looking with the right sense, and the pull does not slide off. It feels like being listened to.\n\nBehind you, Ilse has stopped at the threshold and is watching your face. Two steps down, Marrow has gone very still, its calm eye on the far end of the hall. The Writing Case sits open against your ribs, the crooked spiral on its first page, and you feel how much more it would be worth with the gap written beside it.",
-      "degree": "success",
-      "at": "2026-12-13T16:51:18.404Z",
-      "day": 1
-    },
     {
       "player": "Walk the length of the arcade toward the soundless gap, through the weeping",
       "summary": "Maren walked the length of Wellspring's arcade through the weeping crowd to the edge of the soundless gap at its far end, with Marrow following and halting short of it.",
@@ -3968,23 +4045,23 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 14,
-    "choices": 14,
-    "characterDeltas": 13,
-    "scene": 14,
-    "npcUpdates": 9,
-    "codexUpdates": 7,
-    "placeUpdates": 5,
-    "timeOps": 10,
-    "sceneEnded": 13,
-    "questUpdates": 9,
+    "sceneSummary": 15,
+    "choices": 15,
+    "characterDeltas": 14,
+    "scene": 15,
+    "npcUpdates": 10,
+    "codexUpdates": 8,
+    "placeUpdates": 6,
+    "timeOps": 11,
+    "sceneEnded": 14,
+    "questUpdates": 10,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
     "factUpdates": 1,
     "newEncounter": 1
   },
-  "_opTurns": 14,
+  "_opTurns": 15,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-13T20:50:36.803Z",
@@ -4094,10 +4171,10 @@
     ]
   },
   "skillUses": {
-    "persuade": 3,
+    "persuade": 4,
     "careful": 8,
     "study": 6,
-    "scout": 2,
+    "scout": 3,
     "travel": 1,
     "help": 2,
     "rapport": 1
@@ -4155,9 +4232,17 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 12,
-    "found": 0,
-    "last": []
+    "read": 13,
+    "found": 1,
+    "last": [
+      {
+        "at": "2026-12-13T20:51:07.792Z",
+        "name": "Brine Stair",
+        "words": "o. Motet Tidewell keeps the door at the Brine Stair, and she notices coats.\" Ilse is carefu",
+        "why": "near",
+        "like": "Bricke of the Making"
+      }
+    ]
   },
   "_exchangeReceipts": [],
   "customEncounters": {

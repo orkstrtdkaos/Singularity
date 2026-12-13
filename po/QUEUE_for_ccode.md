@@ -162,3 +162,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-13 11:20 · Results for CCode:** `po/AEVI_20261213_mind_trial_results.md`. The one-mind trial on the real model; Erik: "WAY better to have thinking." Asks: on for dev now, widen to addressed + affected (cap 2), the mind offers wants back to the NPC sheet, a near-name check (Corv/Corvin), portraits need the Look card.
 
 - **2026-12-13 11:25 · Erik ruled (11:19):** architecture spec §9, the People agent keeps the names. CCode first: report which minting paths skip the SNG-639 pools and the near-match check; then one *who is this?* and one *name them*, owned by the People agent. Also: the plan decides who thinks each round (no fixed cap).
+
+- **2026-12-13 11:30 · Erik ruled (11:20):** architecture spec §10, character sheets update themselves. A mind's want/fear/secret is written when the telling bears it out (or two minds agree); joined, never overwriting authored lines; superseded not deleted; fades; capped; secrets stay secret; every write logged and revertible in Author mode. No human approval step.

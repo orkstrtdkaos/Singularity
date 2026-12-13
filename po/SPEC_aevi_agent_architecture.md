@@ -350,3 +350,42 @@ The 👥 People librarian and 🧬 People forge become **the keeper of the name 
 - a need for "a haul boss's lead man" returns an existing crew member if one is known;
 - a new name never repeats a given name met on that save;
 - a count of unrecorded names per 100 tellings, before and after.
+
+
+## 10 · Character sheets update themselves (Erik, 2026-12-13 11:20)
+
+> "Those character sheets have to be auto updating... I can't give a sayso, the system we built must."
+
+A person's sheet (`npcRegistry` entry plus `interiority`: drive, wants, fears, pushes-back-when, knownFacts, statusNote) is **read** by their mind every turn they think. From here the mind's answers **write back** without anyone approving them. The rules do the approving:
+
+**What can be written**
+- a **want**, **fear** or **push-back** the mind names;
+- a **kept-back** thing, which becomes a secret on the sheet;
+- a **status** change ("no longer trusts Corv");
+- a **known fact** the person witnessed in the beat.
+
+**When it's written: evidence, not assertion**
+- **Borne out:** the Continuity analyst (or, before the agents exist, a check after the telling) finds the telling *shows* it. Dray's doubt about Corv was shown (he looks up the grade), so it's written. A mind's guess that the telling contradicts is dropped.
+- **Or repeated:** the same want named by the person's mind on two separate turns is written even if no single telling showed it.
+- Nothing is written from one unconfirmed mind call. That's what stops drift.
+
+**How it's written**
+- **Joined, never overwritten.** Authored lines (Erik's, Aevi's) stay as they are and are marked `authored`. Play-grown lines sit beside them, marked `grown` with the turn, day and save they came from.
+- **Superseded, not deleted.** A grown want that changes ("wants the bundle kept" → "wants the bundle opened in front of the hall") keeps the old line as `superseded` with a pointer, so a person's history is readable.
+- **Fading.** A grown line with no renewal fades after a set span (start: 30 world days, or ten turns that person thinks in without it) and drops out of the mind's view, though it stays in the record. Authored lines never fade.
+- **Caps.** At most 3 wants, 3 fears and 3 push-backs live at once per person; the oldest grown one yields first.
+- **Secrets stay secret.** A kept-back line is marked so no telling states it, only shows it (the trial's rule, made permanent), and so no other person's mind is ever handed it.
+- **Who it belongs to.** Sheets are per save until a person enters shared canon; then the Canon keeper (§2, L6) folds grown lines into the shared sheet with the same evidence rule, across saves.
+
+**Seen and undoable:** every write goes to a per-character `sheetChanges` log (who, which line, why, from which turn). The person's card shows grown lines in a lighter hand. Author mode can revert any of them. Nobody has to approve, and anybody can see.
+
+**Tests:**
+- a want shown in the telling lands on the sheet as `grown`;
+- a want the telling contradicts doesn't land;
+- the same want twice lands without a showing;
+- an authored line is never changed;
+- a superseded line keeps its pointer;
+- a kept-back line never appears in any telling's text, or in another person's mind input;
+- a stale grown line leaves the mind's view after the fade span.
+
+**Phase:** right after the one-mind trial goes default-on for dev. It's small: the mind's output is already structured (`wants`, `feels`, `keepsBack`), and the check after the telling is one string comparison plus one small model judgement on the turns that matter.

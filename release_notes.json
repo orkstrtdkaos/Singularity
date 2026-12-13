@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.31.7",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Nobody speaks for your friend's character",
+          "summary": "In a shared scene the story could answer for the other player: greet them and it made up what they said. It is checked now. The telling stops where your words reach them, and they answer on their own turn. A choice that asks them something says so."
+        },
+        {
+          "kind": "fix",
+          "title": "Everyone knows who is with you",
+          "summary": "Somebody who joins you as an ally is now known in the other players' stories too."
+        },
+        {
+          "kind": "fix",
+          "title": "Clearer party labels",
+          "summary": "Catch up says whose story you are reading, the party list shows your own name, and the Join box no longer moves as it opens."
+        },
+        {
+          "kind": "internal",
+          "title": "No empty saves",
+          "summary": "A save or profile that has not changed is no longer sent again."
+        }
+      ]
+    },
+    {
       "version": "2.31.6",
       "date": "2026-12-13",
       "entries": [

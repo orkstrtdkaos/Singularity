@@ -15200,6 +15200,7 @@ console.log("\n── §198 · the profile's failure is the profile's, and the s
       return realFetch198(url, opts);
     };
     let r2;
+    prof198.touched198 = 41;   // CCODE-773: an unchanged profile is not put up twice, so this one has changed
     try { char198.rev = 41; r2 = await SY198.backupSaves(char198, prof198); } finally { globalThis.fetch = realFetch198; }
 
     // ⛑ THE SAVE WENT UP. That is the fact the old code destroyed, and the only one that matters to a player mid-session.
@@ -39900,6 +39901,54 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   check("§460: every plan is laid with who could carry them, the one laid on the road too", (A.match(/\.\.\.carriedBy772\(\)/g) || []).length === 2);
   check("§460: the GM has the operation, is told how fast is not its to say, and reads the offer back", /"passageOps": \[\{"op": "lend\|end"/.test(rd("engine/gm.js")) && /THE ENGINE SAYS HOW FAST/.test(rd("engine/gm.js")) && /applyStep\("passageOps"/.test(A) && /passageForGM\(env\.character\)/.test(rd("engine/gm_registry.js")));
   check("§460: the save field is declared", !!JSON.parse(rd("schemas/character.schema.json")).properties.passage);
+}
+
+/* ═════ §461 — ANOTHER PERSON IS PLAYING THEM (CCODE-773; Aevi's F121, F122, F123, F124, U38, P41) ═════ */
+console.log("\n── §461 · a telling that speaks for another player is asked for again and then cut; whose people are whose; and an idle tab writes nothing (CCODE-773) ──");
+{
+  const V = await import("../engine/partyvoice.js"), P = await import("../engine/party.js"), GM = await import("../engine/gm.js"), S = await import("../engine/sync.js");
+  const scene = { sceneId: "s", createdBy: "v", party: [{ characterId: "h", name: "Halvard Ness", with: ["Marrow", "Ilse"] }, { characterId: "v", name: "Vell Saumblau" }], beats: [{ by: "v", name: "Vell Saumblau", label: "Ask the mast-keeper what was sealed", summary: "Vell asks the mast-keeper what was sealed under the stay.", at: "1" }], encounters: {} };
+  const them = V.partnersOf(scene, "h"), hits = (t) => V.voicesPartner(t, them).map(h => h.sentence);
+  // Aevi, live on 2.31.5, 12-12 19:10
+  const live = 'You come up the terrace steps in the grey before sunrise. "You came back up," Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed.';
+  check("§461: ⛔ the live telling is caught at both places it spoke for Vell", JSON.stringify(hits(live)) === JSON.stringify(['"You came back up," Vell says, and glances at the kerchief on your arm.', "Vell tells it short."]), JSON.stringify(hits(live)));
+  const bad = ["Vell nods.", '"No." Vell shakes her head.', "Vell, still damp from the cut, answers you.", "Vell tells you that the seal failed.", '"I saw it," says Vell Saumblau.', 'Vell turns. "I saw it," she says.', "Vell looks at the rain. She tells you about the reading room.", 'Vell: "I saw it."', "Vell’s answer comes slowly.", "“It broke,” Vell said. The wind moves.", "Ilse waits. Vell quietly agrees."];
+  check("§461: …a line, a report, a nod, a yes, in straight quotes or curly, by first name, whole name or \"she\"", bad.every(t => hits(t).length === 1), bad.filter(t => hits(t).length !== 1).join(" | "));
+  const good = ["Vell turns from the mast.", "Vell glances at the kerchief on your arm.", '"Vell says you saw it," Ilse tells you.', "You wait for Vell's answer.", 'Ilse looks past Vell. "No," she says.', "Vell is by the rail. Corvin comes up. He tells you about the reading room.", "Vell says nothing.", "You ask Vell what she saw.", '"What did you see?" Ilse asks Vell.', "Until Vell answers, the room holds its breath.", "What Vell told you still sits badly.", "Corvin nods at Vell.", 'Vell stands by the rail, and Corvin says, "Not opened."', 'Vell is here. Corvin folds his arms. "Not opened," he says.'];
+  check("§461: ⛔ …and nothing else: where they stand, what an NPC says to them or about them, and waiting on them, are the GM's to tell", good.every(t => !hits(t).length), good.filter(t => hits(t).length).join(" | "));
+  check("§461: what they themselves did on their own turn may be shown", !hits("Vell asks the mast-keeper what was sealed under the stay.").length && !V.voicesPartner(live, []).length);
+  const cut = V.withoutTheirVoice(live, them);
+  check("§461: ⛔ a cut telling ends where they would have spoken, and says it is their answer that is waited for", cut.narration === "You come up the terrace steps in the grey before sunrise.\n\nYou wait for Vell's answer." && !hits(cut.narration).length && V.withoutTheirVoice("Vell nods. The mast comes down.", them).narration.trim() === "The mast comes down.");
+
+  // ── the second ask ──
+  let asked = 0; const turn = () => ({ narration: live, choices: [], factUpdates: [{ op: "claim", text: "Vell said the stay fell at midnight", saidBy: "Vell" }, { op: "add", text: "The stay is down" }] });
+  const clean = await V.keepTheirVoice({ narration: "Corvin folds his arms.", choices: [] }, them, async () => { asked++; return null; });
+  const again = await V.keepTheirVoice(turn(), them, async (h) => { asked++; return { narration: "You greet Vell. Corvin looks up.", choices: [], asked: V.voicedRetry(h) }; });
+  const still = await V.keepTheirVoice(turn(), them, async () => { asked++; return turn(); }), broke = await V.keepTheirVoice(turn(), them, async () => { throw new Error("network"); });
+  check("§461: ⛔ a clean telling costs nothing; one that speaks for them is asked for once more with its own sentences quoted; and what still does, or cannot be asked, is cut",
+    clean.voiced === null && asked === 3 - 1 && again.turn.narration === "You greet Vell. Corvin looks up." && again.voiced.retried && !again.voiced.cut.length && /- "You came back up," Vell says/.test(again.turn.asked)
+    && still.voiced.cut.length === 2 && /You wait for Vell's answer\.$/.test(still.turn.narration) && broke.voiced.retried === false && /You wait for Vell's answer\.$/.test(broke.turn.narration), String(asked));
+  check("§461: …and what they are supposed to have said does not go in the ledger", still.turn.factUpdates.length === 1 && still.turn.factUpdates[0].text === "The stay is down");
+  check("§461: the turn itself runs it, only where somebody else is playing, and a fuller retelling is held to it too",
+    /const own = partners\.length \? await keepTheirVoice\(/.test(rd("engine/gm.js")) && /gmTurn\(turnCtx354, \{ tier, partners: partners773 \}\)/.test(rd("app.js")) && /if \(richer && !voicesPartner\(richer, partnersNow\(\)\)\.length\)/.test(rd("app.js")));
+
+  // ── the choice that invited it ──
+  const to = (l) => V.partnerAddressed(l, them)?.name || null;
+  check("§461: ⛔ a choice that asks, tells, shows or gives to another player's character is marked, and one only about them is not",
+    ["Greet Vell and ask what has been happening on the terrace since the stay came down.", "Show the list to Vell", "Offer Vell the kerchief", "Talk it over with Vell", "Show Corvin's list to Vell", "Turn to Vell and ask what she made of the seal"].every(l => to(l) === "Vell")
+    && ["Ask Corvin about Vell", "Walk over to Vell and ask Corvin for the list", "Tell Corvin that Vell saw the seal", "Step back, let Vell take the next question, and watch how Ilse answers", "Follow Vell down to the cut"].every(l => to(l) === null));
+  check("§461: …its card says who answers it, and the GM is told to leave the answer open", /answers on their own turn<\/span>/.test(rd("app.js")) && /THIS ACTION IS FOR VELL/.test(V.partnerActionForGM("Greet Vell", them)) && V.partnerActionForGM("Ask Corvin", them) === null && /partnerActionForGM\(env\.resolution\?\.action\?\.label/.test(rd("engine/gm_registry.js")));
+
+  // ── whose people are whose ──
+  check("§461: ⛔ F122 — every GM in the party is told who walks with each player, and that is kept current by their own beats", /With Halvard Ness, and here too: Marrow, Ilse\./.test(P.partyBlockForGM(scene, "v"))
+    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine\)/.test(rd("app.js")));
+  check("§461: F123, U38 — Catch up says whose story the \"you\" belongs to, and the party list names you", /As <strong>\$\{esc\(shortName\(b\.name\)\)\}<\/strong>'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
+
+  // ── an idle tab ──
+  let pushes = 0; const save = { id: "c", playerKey: "p", name: "C", clock: { day: 1 }, _rev: 3 };
+  const go = (remote) => S.pushCharacterGuarded(save, { fetch: async () => remote, push: async () => { pushes++; }, enabled: () => true });
+  const same = await go(JSON.parse(JSON.stringify(save))), moved = await go({ ...save, clock: { day: 0 } }), fresh = await go(null);
+  check("§461: ⛔ P41 — a save that would write the same bytes writes no commit (67 of 136 on 12-12 did); a changed one and a first one still do", same.ok && same.reason === "unchanged" && moved.ok && fresh.ok && pushes === 2, `${same.reason} ${moved.reason} ${fresh.reason} ${pushes}`);
 }
 
 /* ══════════ REPORT ══════════ */

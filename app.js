@@ -165,7 +165,8 @@ import { hearHeld, notForTheWorld } from "./engine/held_world.js";   // CCODE-76
 import { notePerception, perceivedVectors, vectorSummary } from "./engine/vectors.js";
 import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: domain → tradition → tier → function family, each part collapsible
 import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
-import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf } from "./engine/party.js";
+import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
+import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { noteHeard, unheardOf, unheardBeat, partyBondOf } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
@@ -216,7 +217,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.6";
+const APP_VERSION = "2.31.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6391,7 +6392,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, scene);
+  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, freshenMember(scene, character, walkingWithMe()));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -6454,7 +6455,8 @@ async function lookForParty(none) {
 }
 
 async function joinPartyScene(sceneId, at = {}) {
-  const joined = await pushSceneWithMerge(sceneId, s => addMember(openPartyTime(s, at?.hours, at?.place), character));
+  const mine = walkingWithMe();
+  const joined = await pushSceneWithMerge(sceneId, s => freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
   if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }
   await meetParty(joined);
@@ -6640,7 +6642,7 @@ const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", 
 
 /** ⛔ THE PANEL. Scene mode above the rule, battle mode below it; the seam is absolute (§2). */
 /** Who is here and whose turn it is, for the side panel. */
-const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
+const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
 /** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
 function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
 let _ppDraft = "";   // AEVI 12-12: what is typed in the party box and not yet said
@@ -6906,11 +6908,21 @@ function arrivalOr(label) {
   return label === "acted" && iFollow() && !sharedScene.beats.some(b => b.by === character.id && !b.unheard && String(b.at) > since) ? "joins the party" : label;
 }
 
+/** CCODE-773: the characters other people are playing in this scene, for anything that must not speak for them. Alone, nobody. One the GM was asked to play in
+ *  a shared fight is the GM's until that round is over. */
+function partnersNow() {
+  if (!character?.sharedSceneId || !sharedScene) return [];
+  const played = sharedScene.encounter?.gmPlayed || {};
+  return partnersOf(sharedScene, character.id).filter(p => !played[p.id]);
+}
+/** CCODE-773: who walks with me, by name, as the others' games are told it. */
+const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
+
 /** CCODE-771: a write of the scene that carries my hours up with it, and the place when I lead. The report is taken now, not when the write lands. */
 function withMyHours(write) {
   countHours(character);
-  const rep = partyReport(character, partyPlaceNow());
-  return s => applyPartyReport(write(s), rep);
+  const rep = partyReport(character, partyPlaceNow()), mine = walkingWithMe();
+  return s => freshenMember(applyPartyReport(write(s), rep), character, mine);
 }
 
 function publishPartyBeat(label, degree, summary, told) {
@@ -11367,9 +11379,15 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   if (isDevMode()) env.tally = (character._promptRows = character._promptRows || {});
   const turnCtx354 = assembleGMContext("turn", env);
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
-  const result = await gmTurn(turnCtx354, { tier });
+  const partners773 = partnersNow();
+  const result = await gmTurn(turnCtx354, { tier, partners: partners773 });
   busy = false;
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
+  markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
+  if (result.voiced) {   // Aevi's F121: kept on the save, so a telling that spoke for someone can be read back
+    character._partnerVoiced = [...(character._partnerVoiced || []), { at: new Date().toISOString(), ...result.voiced }].slice(-12);
+    console.warn(`[party] the telling spoke for ${result.voiced.who.join(" and ")}${result.voiced.retried ? "; asked again" : ""}${result.voiced.cut.length ? "; cut" : ""}`);
+  }
   // ⛔ CCODE-436 — THE GM'S AXES ARE CLEANED HERE, ONCE, for every reader after: the button's chance, the preview, the action, the stored
   // beat. Its choices returned the schema's placeholder literally (`"axes": {"spectrumId": 0.4}`) and 13 of 16 saves drifted into it.
   // A drop is COUNTED where the intent parser's are, so the dev report can see the GM still doing it.
@@ -29833,6 +29851,7 @@ function renderPlay(turn, opts = {}) {
     }
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
+      const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${esc(c.toPartner.name)} answers on their own turn</span>` : "";   // CCODE-773
       const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
       const sp = spendOf(c);
       if (sp.crafts.length) {
@@ -29896,7 +29915,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}">${esc(c.label)}${abilityHtml}${senseHtml}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}">${esc(c.label)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -29911,7 +29930,7 @@ function renderPlay(turn, opts = {}) {
   // the same type, and nothing showed where theirs ended (Erik: "the catch up doesn't show you fully what has happened").
   if (opts.partyCatchup?.length || opts.partyWent?.length) {
     const blk = `<div class="party-catchup"><div class="sys-label">Since your last turn</div>${(opts.partyCatchup || []).map(b =>
-      `<div class="pc-beat"><div class="pc-who"><strong>${esc(b.name)}</strong> \u2014 ${esc(b.label)}${b.degree ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
+      `<div class="pc-beat"><div class="pc-who">${b.told ? `As <strong>${esc(shortName(b.name))}</strong>'s story told it` : `<strong>${esc(b.name)}</strong>`} \u2014 ${esc(b.label)}${b.degree && b.degree !== "auto" ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
         String(b.told || b.summary || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`).join("")}${opts.partyWent?.length ? `<div class="pc-beat"><p>${esc(opts.partyWent.join(" "))}</p></div>` : ""}</div>`;
     const at = main.indexOf('<div class="choices">');
     main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
@@ -30216,7 +30235,7 @@ function renderPlay(turn, opts = {}) {
     retellBtn.disabled = true; retellBtn.textContent = "✦ Retelling…";
     try {
       const richer = await reNarrateRich(turn.narration, { ratingLine: ratingLineForGM() });
-      if (richer) {
+      if (richer && !voicesPartner(richer, partnersNow()).length) {   // CCODE-773: a fuller telling may not put words in another player's mouth either
         turn.narration = richer; turn._retold = true;
         if (character.activeScene && character.activeScene.lastTurn === turn) { try { saveCharacter(character); } catch { /* display-only enrich */ } }
         renderPlay(turn, opts);

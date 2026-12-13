@@ -1112,7 +1112,8 @@ img[data-lightbox] { cursor: zoom-in; }
 .roster-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 .roster-del-icon { background: none; border: none; color: var(--ink-dim); opacity: .5; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px; line-height: 1; }
 /* CCODE-756: the game's own question box, in place of the browser's */
-.game-box { margin: auto; border: 1px solid var(--accent); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 18px 20px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+/* CCODE-773 (Aevi's F124): held from its top edge. Centred, it rose 28 px when its own text settled, and a click aimed at Join landed on nothing. */
+.game-box { margin: max(24px, 10vh) auto auto; border: 1px solid var(--accent); border-radius: 12px; background: var(--panel); color: var(--ink); padding: 18px 20px; width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - max(24px, 10vh) - 24px); overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
 .game-box::backdrop { background: rgba(8,9,12,.66); }
 .game-box h3 { margin: 0 0 10px; font-size: 17px; color: var(--accent); }
 .game-box p { margin: 0 0 10px; line-height: 1.5; }

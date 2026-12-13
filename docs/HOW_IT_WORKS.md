@@ -594,8 +594,9 @@ working papers; **this is the answer.**
 | 12-12 | ✅ **SAID, SHOWN AND HELD — LIES AND MYSTERIES CAN BE PLAYED (CCODE-764 to 769, `po/SPEC_aevi_said_and_shown.md`)** | Erik: *"we need lies and mysteries!"*, from Klee's P27: "Dren Marr claims Vell left the leaf" was filed beside the real facts and the next telling built on it. ⛑ A ledger line is now **shown**, **said** or **held**, and it has its days. Erik's rulings the same afternoon: the truth of a claim is fixed when it is made; a lie reaches as far as its craft's power, rank and intensity say; plain labels in the Codex; and *"true claims need to be timestamped as well... truth and fictions can change through time and action."* Dry run over every real save: 4 of 347 lines were somebody's word filed as fact, all in Vell's. No save is changed; they are put right in play. | §9b, below | `how_it_works.mjs` §452–§457 |
 | 12-12 | ✅ **ONE TIME AND ONE PLACE ONCE STORIES MEET (CCODE-771, from Aevi's F109)** | Erik: *"We have to unify the time and place when people's stories meet. given that you can be on different clocks this probably needs to happen upon joining the other person's shared game and show you what tiem effects it would have on yours. after that, yes, use the leaders clock and location."* ⛔ Before it, two people in one scene kept two clocks and two places: Vell at dawn in the Drainage Cut, Halvard at night in a reading room, both told they were together. ⛑ Joining says first what it does to you; after it the hours pass once for everyone and the leader moves the party. | §9c, below | `how_it_works.mjs` §459, and a two-player trial in the page |
 | 12-12 | ✅ **WHAT CARRIES YOU: HORSES, CRAFTS WORKED ON YOU, FLIGHT (CCODE-772)** | Erik: *"we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other mechanized assist travel... flying is a huge one but that skill is somewhat rare"*, and *"i want the horses and beasts to be about 4x speed."* ⛔ Before it, 27 crafts spoke of travel and none moved a journey; a horse in the pack did nothing; and two story arcs multiplied made every road of Halvard's 3.52 times as long on the clock while the card gave the unslowed days (Aevi's F118). ⛑ The fastest carrier that takes everybody sets the pace, hiring and buying are on the card, and the card's days are the clock's. | §9d, below | `how_it_works.mjs` §460, and a trial in the page: hired, bought, flown |
+| 12-12 | ✅ **ANOTHER PERSON IS PLAYING THEM (CCODE-773, from Aevi's F121)** | Live on 2.31.5 Halvard greeted Vell, and his GM answered for Vell: *"You came back up," Vell says… Vell tells it short*, and a night's report nobody had played. ⛔ The party block already forbade it in so many words; the GM broke it on the case it names, because its own offered choice could not finish without an answer. ⛑ `engine/partyvoice.js` reads every telling in a shared scene: one that speaks for another player is asked for once more with its own sentences quoted, and if it still does it is cut there and ends on the wait. A choice put to a partner says who answers it. Each player's companions and allies are named to every GM (F122). ⛑ And a save or profile that would write the same bytes writes no commit (P41): 67 of 136 and 132 of 136 did on 12-12. | §9c, below | `how_it_works.mjs` §461, and the check run over every party telling in the two live saves: 2 of 12 caught, both the live one |
 
-**Last verified: 2026-12-13 · v2.31.6 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.31.7 · 432 crafts.**
 
 ---
 
@@ -2299,6 +2300,9 @@ grows, so a report that arrives late, twice or out of order changes nothing. Eac
 the next time it looks. ⚠️ **The hours are read off the clock, never off the code that moved it**: a road, a rest, a job and a telling all move
 it, and the next thing that does will be counted without being told to.
 
+⛔ **Nobody speaks for another player (CCODE-773).** Where they stand, and what their own last turn did, the GM may show; their words, their yes and their decisions it
+may not. It is checked after the telling, not only asked for before it. What somebody else in the scene says *to* them or *about* them is the GM's.
+
 ---
 
 ## 9d · WHAT CARRIES YOU
@@ -2516,7 +2520,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,419 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 30,438 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

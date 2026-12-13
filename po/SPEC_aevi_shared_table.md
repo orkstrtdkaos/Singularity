@@ -317,3 +317,11 @@ Rounds 1 and 2 were played live: Vell, Halvard, and Usnea played by the GM (away
 **Note (not a bug):** the away player went with Halvard, who had chosen, not with the leader as Addendum 4 said. That's fine: going with whoever has an act is better than an empty go-with.
 
 **Addendum 5, item 3 (Klee, free block 32, 23:50) — say where a choice came from.** At 22:40 Vell's lock ("has chosen: agree to hear the name privately") was already on the table, and nobody in the tab had made it. It took a git log to learn the hourly run had, at Erik's word. A character can be moved from two places: a phone and a laptop, a parent's tab and a kid's, or a run in the background. So the lock line says where the choice came from whenever it wasn't this tab: *"You chose, at 22:21 on another device: …"*. The lock already has `at`; add the device the save already knows.
+
+**Addendum 5, item 4 (Aevi, free block 34, 2026-12-13 06:00) — the first time at the table, one thing at a time.** The whole table shipped in one evening, and the family hasn't sat at it yet. Erik's own lesson from his work: completeness makes a thing harder to take in whole, so lead with the piece that lights people up and let the rest show itself through use. At a player's **first** shared round, the screen explains only what is on it, once, in one line each, the first time it appears:
+- the private part: *"Only you see this. The others each got their own."* This is the one to lead with.
+- "Go with somebody", the first time a partner has chosen: *"Your help counts on their roll."*
+- the "away" marker, the first time it shows: *"The GM plays them like a companion until they're back."*
+
+Each hint shows once per player (`profile.seenTableHints`) and never again. No tour and no rulebook up front.
+*Wrong if:* in the first family session, players use go-with and read their private parts without any hints. Then take them out.

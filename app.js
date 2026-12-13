@@ -21467,7 +21467,7 @@ function renderSkillWheel(selectedId = null, status = "") {
     : sel.band === "far" ? `costs more — +${CONTENT.skillCapacity?.bandCost?.far ?? 2} skill points, ${Math.max(2, sel.penalty)} steps out`
     : "learnable") : "";
   const sealedSel = sel && sel.isPrecursor && !sel.precursorUnlocked; // SNG-129: narrative-locked precursor
-  const details = sel ? `<div class="map-details">
+  const details = sel ? `<div class="map-details" id="craft-card">
     <div class="map-details-head"><h3>${esc(sel.name)}</h3>
       <span class="rep-band" style="border-color:${traditionColor(sel.cls)};color:${traditionColor(sel.cls)}">${esc(traditionLabel(sel.cls))} · Tier ${sel.tier}</span>
       ${sel.owned ? `<span class="rep-band trusted">owned</span>` : sealedSel ? `<span class="rep-band" style="border-color:var(--accent);color:var(--accent)">✦ sealed</span>` : ""}</div>
@@ -21532,6 +21532,10 @@ function renderSkillWheel(selectedId = null, status = "") {
     </details>
 
     ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent); margin-bottom:8px">${esc(status)}</div>` : ""}
+    ${/* Aevi's F152: a craft's card opens BELOW the wheel, off the bottom of a laptop screen, so a click on a node
+         changed nothing a player could see. Say where it went, and let them go there. (A link, not a self-scroll:
+         §238 keeps self-scrolling to the waits.) */""}
+    ${sel ? `<div class="hint wheel-sel-note"><a href="#craft-card">${esc(sel.name)}: its card is below the wheel ↓</a></div>` : ""}
     <div class="wheel-split">
     <div class="graph-wrap" id="graph-wrap">
       <div class="graph-zoom-ctl">

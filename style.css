@@ -540,6 +540,8 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .map-details { background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin-top: 12px; font-family: var(--font-ui); font-size: 13px; }
 /* SNG-223: the craft's generated image in its detail panel. */
 .craft-detail-art { display: block; width: 100%; max-width: 300px; margin: 10px auto; border-radius: 9px; border: 1px solid var(--border); cursor: zoom-in; }
+.wheel-sel-note { margin: 0 0 6px; } .wheel-sel-note a { color: var(--accent); }  /* Aevi's F152 */
+#craft-card { scroll-margin-top: 56px; }
 .map-details-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
 .map-details-head h3 { font-family: var(--font); color: var(--accent); font-weight: normal; font-size: 17px; }
 .map-details-desc { color: var(--ink); font-family: var(--font); margin-bottom: 6px; }

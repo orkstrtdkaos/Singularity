@@ -53,6 +53,11 @@ export function storyRows({ before = [], turns = [], now = null } = {}) {
   if (now) for (let i = all.length - 1; i >= 0; i--) if (!all[i].by && isTelling(all[i], now)) return { above: all.slice(0, i), since: all.slice(i + 1), over: all[i].over || null };
   return { above: all, since: [], over: null };
 }
+/** CCODE-781 (Aevi's F131): the choices on the page were written before the others' last tellings, so they say so. Null when nothing has been told since. Pure. */
+export function offeredBefore(rows) {
+  const who = [...new Set((rows || []).filter(r => r?.by).map(r => String(r.name || "").split(" ")[0]).filter(Boolean))];
+  return who.length ? `These were offered before what ${who.length > 1 ? `${who.slice(0, -1).join(", ")} and ${who[who.length - 1]}` : who[0]} did since. Read that first, or write your own.` : null;
+}
 /** Who did what the player has not read yet, said in a few words. */
 export function unreadLine(rows) {
   const fresh = arr(rows).filter(r => r?.new), who = [...new Set(fresh.filter(r => r.by).map(r => r.name))], n = fresh.filter(r => r.by).length;

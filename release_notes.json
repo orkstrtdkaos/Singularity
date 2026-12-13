@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.32.4",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Switching characters keeps every save",
+          "summary": "If you opened another character within a minute of playing one, the first one's last changes could stay on this device only. Now they go up as you leave."
+        },
+        {
+          "kind": "change",
+          "title": "Your day, the party's hour",
+          "summary": "In a party the time at the top now says \"Your day\": everybody shares the hour, and each of you counts your own days on the road. Choices written before your friends' latest turn say so."
+        },
+        {
+          "kind": "fix",
+          "title": "One odd name can't hold up a party",
+          "summary": "If something in your story can't be shared with the party, your choice now goes through without it."
+        }
+      ]
+    },
+    {
       "version": "2.32.3",
       "date": "2026-12-13",
       "entries": [

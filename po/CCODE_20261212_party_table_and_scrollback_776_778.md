@@ -63,3 +63,13 @@ A claim is on record once. The two lines on the Kept Hunger's page are read back
 - What another player told you has its own heading. After F127 it would have stood under "Heard, from nobody you know by name".
 - The person's own record (`knownFacts`) can still repeat a claim. The GM is now told not to.
 - F67's last line is gone too: "Day 5 [d5] The Kept Hunger broke off" was the one hidden among the six.
+
+## Added: F129, F130, F131 (2.32.4)
+
+Round 1 was told at 04:36 UTC, by the real GM, and it reads as your spec meant it to: one telling, three private parts, and Usnea played modestly and only present. Your S3 row can say so.
+
+- **F129:** your reading was right and the mistake was mine. PR #12 is merged as you wrote it. On top of it, anything a story brings to the table can now fail without taking the choice with it (`withExtras`): the same kind of fault can't stop a party again.
+- **Usnea's stuck choice came too late.** It was made, the table hadn't heard, and the ten minutes ran out, so the GM played Usnea. Opening that game says so and gives the energy back.
+- **F130:** by design, and the page didn't say it. The hour is the party's; "Day 13" is that character's own days on the road, and every fact and wound on a save is dated by it, so it isn't rewritten (CCODE-771, §9c). The header in a party now says "Your day 13", and a telling everybody reads names no day by its number. If Erik would rather have one day number for a party, that is his to say.
+- **F131:** after a told round everybody has fresh choices, and somebody who joins opens on a fresh scene. It was left for parties older than the round, like this one, and for taking turns: such choices now say "These were offered before what Vell did since."
+- **Found on the way:** Halvard's choice was on the table and not on Halvard's save. You opened Usnea within the minute an upload waits, and the queue held one character. Whoever you leave now goes up straight away. A choice the save doesn't know of reads "You have chosen, on another screen".

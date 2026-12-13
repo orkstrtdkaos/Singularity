@@ -14408,11 +14408,23 @@ console.log("\n── §190 · the push rides on the save, a failure says so, an
     /import \{[^}]*\bsaveCharacter as persistCharacter\b/.test(A190)
     && (A190.match(/^function saveCharacter\(c, opts\) \{$/gm) || []).length === 1
     // (CCODE-427: the one prefix allowed is the fire tests' dry return — a copy under test is neither stored nor pushed; §306)
-    && /function saveCharacter\(c, opts\) \{\s*\n(?:\s*if \(_fireTestDry\) return;[^\n]*\n)?\s*const r = persistCharacter\(c, opts\);\s*\n\s*_syncTarget = c \|\| _syncTarget;\s*\n\s*queueSync\(\);/.test(A190)
+    && /function saveCharacter\(c, opts\) \{\s*\n(?:\s*if \(_fireTestDry\) return;[^\n]*\n)?\s*const r = persistCharacter\(c, opts\);\s*\n(?:\s*if \(c[^\n]*_syncOwed\.(?:set|delete)\([^\n]*\n){2}\s*_syncTarget = c \|\| _syncTarget;\s*\n\s*queueSync\(\);/.test(A190)
     && !/\bpersistCharacter\(/.test(A190.replace(/const r = persistCharacter\(c, opts\);/, "")),
     `${saveCalls} save sites`);
   check("§190: …and the local write happens FIRST and is never made to wait on the network — a save that did not happen must never be reported as one that did",
-    /const r = persistCharacter\(c, opts\);[\s\S]{0,120}queueSync\(\);\s*\n(?:\s*if \(c === character\) keepPartyStep\(\);[^\n]*\n)?\s*return r;/.test(A190));   // CCODE-771: the party is told after the write, never before it
+    /const r = persistCharacter\(c, opts\);[\s\S]{0,360}queueSync\(\);\s*\n\s*sendOwed\(\);\s*\n(?:\s*if \(c === character\) keepPartyStep\(\);[^\n]*\n)?\s*return r;/.test(A190));   // CCODE-771: the party is told after the write, never before it
+  {
+    // CCODE-782: the queue itself, run: A is saved, B is opened inside the minute, and both go up, each once and A first
+    const at = A190.indexOf("const _syncOwed = new Map();"), part = (name) => { const i = A190.indexOf(name), j = A190.indexOf("\n}\n", i); return A190.slice(i, j + 3); };
+    const run = new Function("backupSaves", `let _fireTestDry = 0, _syncTimer = null, _syncInFlight = false, _syncDirty = false, _syncTarget = null, character = null, profile = { playerKey: "p" }; const SYNC_IDLE_MS = 5, _syncOwed = new Map();
+      const persistCharacter = () => {}, keepPartyStep = () => {}, syncEnabled = () => true, noteLastPush = () => {}, tellTheWorld = () => {}, clearSyncNote = () => {}, showSyncNote = () => {};
+      ${part("function saveCharacter(c, opts) {")}\n${part("function queueSync(")}\n${part("async function sendOwed() {")}\n${part("async function flushSync() {")}\nreturn saveCharacter;`);
+    const went = [], save = run(async (c, p) => { await new Promise(r => setTimeout(r, 3)); went.push(`${c.id}${c.rev}${p ? "+profile" : ""}`); return { ok: true }; });
+    save({ id: "A", rev: 1 }); save({ id: "A", rev: 2 }); save({ id: "B", rev: 1 }); await new Promise(r => setTimeout(r, 60));
+    const first = went.join(); went.length = 0;
+    save({ id: "B", rev: 2 }); save({ id: "A", rev: 3 }); save({ id: "B", rev: 3 }); await new Promise(r => setTimeout(r, 90));
+    check("§190: ⛔ opening somebody else does not drop the upload of whoever was open: both go up, each with their last copy", at > 0 && first === "A2,B1+profile" && went.filter(x => x.startsWith("A")).pop() === "A3" && went.filter(x => x.startsWith("B")).pop() === "B3+profile", `${first} · ${went.join()}`);
+  }
   check("§190: ⛔ the push is DEBOUNCED and flushed when the page hides — 176 call sites must not be 176 PUTs, and closing a tab is when the last change has to leave",
     // ⚠️ SNG-559: these two pinned the WHOLE one-liner of each hide-handler, so both broke the moment the dev report
     // started flushing beside the save on the same events — a gate failing over a line it does not own. What it owns
@@ -20967,7 +20979,7 @@ console.log("\n── §262 · the season is the world's, and no ticket number r
   const A262 = rd("app.js").replace(/\r\n/g, "\n");
   // CCODE-757 (F73): "the same for everyone" was read beside two travellers in two seasons. The season is the world's for a BAND (`worldSeason`)
   check("§262: ⛔ the clock's popup says the season belongs to the world and to this part of it, in words a player reads",
-    /title="Your own days on the road, and the time of day\. The season is this part of the world's: far north or south of here, the year has others\."/.test(A262));
+    /"Your own days on the road, and the time of day\."\} The season is this part of the world's: far north or south of here, the year has others\."/.test(A262));
 
   /* ---- 2 · ⛔ THE SWEEP ---- */
   // ⚑ MEASURED with `stringsOf`: 53 string literals in app.js and the engine (outside the GM registry's own metadata and the GM prompt)
@@ -39974,6 +39986,9 @@ console.log("\n── §462 · S1: one Corvin, whoever met them; what one story 
   check("§462: ⛔ …and nothing private is written where the others' games can read it: not what is really true, not a lie somebody is keeping up", !/"truth"|thinks Vell is a clerk|mast was sound|wells|palm the key/.test(JSON.stringify(F.table)), JSON.stringify(facts.map(f => f.text)));
   { let threw = null, hit = [];
     try { hit = T.factsOf({ establishedFacts: [{ text: "The Tuning-warden turned his head toward the sound." }, { text: "Nothing of his here." }] }, { names: ["Tuning-warden", "Corvin"] }); } catch (e) { threw = e.message; }
+    const quiet = console.error; let said = ""; console.error = (...a) => { said = a.join(" "); };
+    const sc = { party: [], table: { locks: { v: { label: "Ask Corvin" } } } }, kept = T.withExtras(sc, () => { throw new Error("a name nobody could read"); }), fine = T.withExtras(sc, x => ({ ...x, more: 1 })); console.error = quiet;
+    check("§462: ⛔ what a story brings to the table can fail without stopping the choice it travels with, and says so", kept === sc && fine.more === 1 && /could read/.test(said) && /withExtras\(rateMember\(sc0, me\.id, rating\), sc1 =>/.test(rd("app.js")));
     check("§462: ⛔ a hyphenated name never breaks the table (playtest S16: \"Tuning-warden\" made an invalid /u escape, and every scene push failed)", !threw && hit.length === 1 && /Tuning-warden/.test(hit[0].text)); }
   const told = T.tableForGM(F);
   check("§462: every GM at the table is told of them once, with each one's standing, and who knows what", (told.match(/^- Corvin/gm) || []).length === 1 && /Toward Vell: warm/.test(told) && /Toward Halvard: cold/.test(told) && /Ilse Corvane Hathe, Cantor — here with Halvard/.test(told) && /\[Corvin says so; exposed\]/.test(told) && /\(known to Halvard\)/.test(told) && T.tableForGM({ ...F, party: F.party.slice(0, 1) }) === null);
@@ -40274,6 +40289,20 @@ console.log("\n── §468 · what somebody only said is one claim, wherever th
   check("§468: the Codex shows it, and its list says where the claims are", /What's been said about it/.test(VA) && /learnedAndSaid\(character, open\)/.test(VA) && /`\$\{c\} claim\$\{c === 1/.test(VA) && /"What the party has told you", partyWords/.test(VA));
   check("§468: a day is said once, however the line was stored (F67)", JSON.stringify(C.factParts("[d5] [d5] The Kept Hunger broke off.")) === '{"day":5,"text":"The Kept Hunger broke off."}' && C.factParts("[d2] A page was cut.").text === "A page was cut." && (() => { const c = { id: "q", codex: { topics: {} } }; C.applyCodexUpdates(c, [{ topic: "the-cut", label: "The Cut", kind: "lore", fact: "[d5] It is dry." }], { day: 5 }); return Object.values(c.codex.topics)[0].facts[0] === "[d5] It is dry."; })());
   check("§468: the GM is told the claim is the record", /The claim IS the record of it: never write it a second time/.test(gm));
+}
+
+/* ═════ §469 — WHOSE DAY, AND CHOICES FROM BEFORE (CCODE-781; Aevi's F130 and F131) ═════ */
+console.log("\n── §469 · a party shares the hour and each keeps their own day, said on the page; choices older than the others' tellings say so (CCODE-781) ──");
+{
+  const S = await import("../engine/story.js"), R = await import("../engine/round.js"), VA = rd("app.js");
+  const vell = S.partnerRow({ by: "v", name: "Vell Saumblau", told: "You climb to the bench. He admits it.", at: "2026-12-13T02:09:25Z" }), usnea = S.partnerRow({ by: "u", name: "Usnea Beard", told: "You sit by the water.", at: "2026-12-13T02:10:00Z" });
+  check("§469: ⛔ choices written before another player's telling say whose, once each", S.offeredBefore([vell, vell]) === "These were offered before what Vell did since. Read that first, or write your own." && /Vell and Usnea did since/.test(S.offeredBefore([vell, usnea])));
+  check("§469: …and say nothing when only time has passed, or nothing has", S.offeredBefore([S.wentRow("The night went by.")]) === null && S.offeredBefore([]) === null);
+  check("§469: …it stands above the choices, never once mine is made", /!myLock\(\) && !tableHolds\(\) \? offeredBefore\(story778\.since\)/.test(VA) && /choices-old/.test(VA));
+  check("§469: …a choice made on another screen is said as made, and nothing asks for it again", /You have chosen, on another screen: /.test(VA) && /if \(l && !l\.called\) return "You have chosen\./.test(VA) && /const goes = !w && !there && !telling/.test(VA));
+  check("§469: ⛔ beside other players the header says the day is your own and the hour the party's; alone it reads as it always has", /time\.label\.replace\(\/\^Day \/, "Your day "\)\) : time\.label|replace\(\/\^Day \/, "Your day "\) : time\.label/.test(VA) && /The hour is the party's\. The day is your own count/.test(VA));
+  const ask = R.roundMessage({ sceneId: "s", leader: "v", party: [{ characterId: "v", name: "Vell Saumblau" }, { characterId: "u", name: "Usnea Beard" }], beats: [], table: { locks: { v: { by: "v", name: "Vell Saumblau", label: "Ask" }, u: { by: "u", name: "Usnea Beard", label: "Sit" } } } }, { teller: "v" });
+  check("§469: …and a telling that everybody reads names no day by its number", /No day by its number: each of them counts their own\./.test(ask));
 }
 
 /* ══════════ REPORT ══════════ */

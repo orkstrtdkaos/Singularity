@@ -95,6 +95,13 @@ export function seatPeople(scene, characterId, people = [], at = null) {
   return withTable(scene, { cast });
 }
 
+/** ⛔ WHAT A STORY BRINGS TO THE TABLE IS EXTRA; THE CHOICE IT TRAVELS WITH IS NOT. Every write of the scene carries the player's people and facts along, so when one name
+ *  could not be read (F129: "Tuning-warden"), the write was refused whole, every seven seconds, and three people waited on a choice already made. The scene goes as it was,
+ *  without them, and the fault is said in the console. */
+export function withExtras(scene, add) {
+  try { return add(scene) || scene; } catch (err) { console.error("[table] left out what this story brings to the table:", err?.message || err); return scene; }
+}
+
 /** What this player's story holds about these people and this place: what it has shown, and what was claimed and how that stands. Nothing that is being kept
  *  from them, and no lie of their own. Pure. */
 export function factsOf(character, { names = [], limit = 10 } = {}) {

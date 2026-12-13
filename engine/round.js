@@ -97,7 +97,7 @@ The dice are already rolled; tell each outcome as it is given. Where it matters 
 ${inOrder.map(part).join("\n\n")}
 
 ## HOW TO TELL IT
-- \`shared\`: 3 to 6 short paragraphs, THIRD PERSON and present tense, every one of them by name (${who.map(m => m.name.split(" ")[0]).join(", ")}). "You" is not in it anywhere. Name a player's character in every paragraph they appear in; never only "he", "she" or what they are. One stretch of time, one place, and what each of them does changes what the others meet.
+- \`shared\`: 3 to 6 short paragraphs, THIRD PERSON and present tense, every one of them by name (${who.map(m => m.name.split(" ")[0]).join(", ")}). "You" is not in it anywhere. Name a player's character in every paragraph they appear in; never only "he", "she" or what they are. No day by its number: each of them counts their own. One stretch of time, one place, and what each of them does changes what the others meet.
 - Tell what every one of them chose, AND how they all take what the others do. ${THEIRS.replace("their own turn", "the choice they make next")}
 - \`private\`: for each, second person ("you"), 0 to 3 short paragraphs of what only they perceive or learn: what their craft read, what was said to them alone, what they carry and what it does, what this means to a quest of theirs, how it sits with them. What a craft told one of them is theirs to share or keep, so it goes here and not into \`shared\`. Never repeat the shared telling. An empty string when there is nothing.
 - \`choices\`: 3 or 4 for each, as that character, with their own crafts. At least one that does not wait on another player's character.

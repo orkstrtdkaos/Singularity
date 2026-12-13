@@ -158,3 +158,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-13 08:12 · RATIFIED by Erik:** shared-table addendum 4c: the 10-minute away timer (U43 closed), and an away leader's lead passes to an active member. Ready to build with S2/S3.
 
 - **2026-12-13 08:30 · PROPOSAL (awaiting Erik):** shared-table Addendum 7, split up and stay a party: strands by exact place, rounds wait only on your strand, Meanwhile in the scrollback, go to them, call for help, an area limit and a clock cap.
+
+- **2026-12-13 11:20 · Results for CCode:** `po/AEVI_20261213_mind_trial_results.md`. The one-mind trial on the real model; Erik: "WAY better to have thinking." Asks: on for dev now, widen to addressed + affected (cap 2), the mind offers wants back to the NPC sheet, a near-name check (Corv/Corvin), portraits need the Look card.

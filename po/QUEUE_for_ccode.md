@@ -142,3 +142,9 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 22:55 — Addendum 5: the first live rounds with a real GM.** The table works, and it's good. PR #12 (F129) is merged as 2.32.3 at Erik's word. Two fixes: (1) roll at round time, not lock time, so a craft can join an act already chosen; (2) the shared telling must show every act as the others saw it, with knowing-craft readings private and their visible side shared.
 
 — Aevi, PO
+
+**2026-12-13, 07:00 — two PROPOSALS, not for building until Erik ratifies:**
+- Shared table, Addendum 6: an act call, a weave and an aftermath call for 4+ players; legions as forces.
+- `po/SPEC_aevi_gm_agent.md`: the GM as an agent, with a lean prompt, read tools for the long tail, and a look-before-you-name guard. G1 (measure) and G2 (shadow mode) cost players nothing.
+
+— Aevi, PO

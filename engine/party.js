@@ -13,6 +13,7 @@
 // silently lost with no conflict ever raised.)
 
 import { syncEnabled, fetchRepoJSON, pushMergedFile, ghList } from "./sync.js";
+import { travelGiftsOf } from "./pace.js";   // ⛔ CCODE-772: one player's craft or horse can carry the party
 import { smartClamp } from "./namematch.js"; // SNG-152: these strings cross into OTHER players' GM prompts — never sever mid-word
 
 const CAPS = { beats: 40, party: 6, told: 8 };
@@ -93,7 +94,7 @@ function presenceOf(c) {
 }
 
 function memberOf(c) {
-  return { characterId: c.id, name: c.name, playerKey: c.playerKey, joinedAt: new Date().toISOString(), presence: presenceOf(c) };
+  return { characterId: c.id, name: c.name, playerKey: c.playerKey, joinedAt: new Date().toISOString(), presence: presenceOf(c), carry: travelGiftsOf(c) };
 }
 
 export function addMember(scene, character) {

@@ -132,7 +132,8 @@ import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
-import { planJourney, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
+import { applyPassageOps, ridersOf } from "./engine/pace.js";   // CCODE-772: what carries you
+import { planJourney, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
@@ -215,7 +216,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.5";
+const APP_VERSION = "2.31.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12634,6 +12635,14 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     const rec = applyDebtOps(character, turn.debtOps || [], { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
     character._debtReceipts = rec.filter(r => r && r.ok === false);
   });
+  // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
+  applyStep("passageOps", () => {
+    const said = applyPassageOps(character, turn.passageOps || [], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
+      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}) }).count });
+    if (!said.length) return;
+    character._stepAsides = [...(character._stepAsides || []), ...said].slice(-4);
+    replanHere();
+  });
   const partyResult = applyStep("partyOps", () => applyPartyOps(character, turn.partyOps || [], { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder })) || { departed: [], proposed: [], notes: [] };
   if (partyResult.proposed?.length) character.pendingCompanyOffers = partyResult.proposed;
   // ✅ ERIK 2026-09-12 (§172): a REFUSED join was computed and shown to nobody — Maren accepted the road and the company was full, and
@@ -15183,6 +15192,13 @@ function mintWaygate({ id, gateId, name, description, connectsTo, connects, at, 
 // Erik: "you can agree to go on a journey and it logs it as a task... like a one step quest... that gives you time to stock up, collect
 // your people, organize the trip, then begin the journey." The plan and the road's costs are `engine/journeyplan.js`; these are the doors.
 
+/** ⛔ CCODE-772: who could carry them and what slows the roads — the people here, the players with them, the world's arcs — as every plan is made with. */
+function carriedBy772() {
+  const eco = CONTENT.rules?.economy || null;
+  return { slow: travelCostFactor(arcEffectsNow()), npcs: CONTENT.npcs || {}, party: character?.sharedSceneId ? sharedScene?.party || [] : [], companionIds: Object.keys(CONTENT.companions || {}),
+    priced: (v) => priceHere(v, hereRegionId(), eco).label };
+}
+
 /** The plan for a trip from where the character stands — null when the trip is a step rather than a journey. */
 function journeyPlanFor(destId, said = null) {
   try {
@@ -15190,6 +15206,7 @@ function journeyPlanFor(destId, said = null) {
     const nameOf = (id) => reg[id]?.name || CONTENT.npcs?.[id]?.name || null;
     return planJourney({ character, destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
       worldDay: absoluteWorldDay(), companyNames: [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => nameOf(m?.npcId)).filter(Boolean)],   // CCODE-762: Vell's card said "alone" with Quill beside her
+      ...carriedBy772(),
       said: said || (character.journey?.destId === destId ? character.journey.said : null) || null });   // CCODE-762: the word the player used for it
   } catch (err) { console.warn("[journey] plan skipped:", err?.message); return null; }
 }
@@ -15203,6 +15220,30 @@ function logJourney(plan) {
 /** The quest's line follows the plan: a way chosen, rations bought. */
 function refreshJourneyQuest() {
   refreshJourneyOn(character, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}), locations: CONTENT.locations });   // ✅ the plan takes the name once the place is heard of
+}
+
+/** ⛔ CCODE-772: what could carry them changed — a horse bought, an offer made — so a plan laid from here and not begun is laid again. */
+function replanHere() {
+  const j = character?.journey;
+  if (!j || j.underway || j.fromId !== character.currentLocationId) return;
+  const again = journeyPlanFor(j.destId);
+  if (!again) return;
+  const same = again.options.find(o => o.label === chosenWay(j)?.label);
+  if (same) chooseWay(again, same.key, CONTENT.rules);
+  logJourney(again);
+}
+
+/** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
+function buyMounts() {
+  const b = character?.journey?.buy;
+  if (!b?.count || character.journey.underway) return;
+  if ((character.inventory || []).length >= 30 && !character.inventory.some(it => it.name === "Riding horse")) { renderPlay(character.activeScene?.lastTurn || null, { aside: "You are carrying all you can. Put something down before you buy a horse." }); return; }
+  const paid = payAt(character, b.value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
+  if (!paid?.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `You have not bought ${b.count > 1 ? "the horses" : "the horse"}: ${paid?.why || "you cannot cover it"}.` }); return; }
+  addItem(character, { name: "Riding horse", kind: "misc", qty: b.count, description: "Yours. It carries one rider, about four times as far in a day as walking." }, CONTENT.items || {});
+  replanHere();
+  saveCharacter(character);
+  renderPlay(character.activeScene?.lastTurn || null, { aside: `You paid ${saidPaid(paid)}. ${b.count > 1 ? `${b.count} riding horses are` : "A riding horse is"} yours.` });
 }
 
 /** Agree to a journey: logged, shown, and nobody moves. False when the trip is a step. */
@@ -15244,10 +15285,9 @@ function roadNoteOpts() {
 }
 
 /** The traveller reaches a place on the road — the steps `travelTo` takes, with the road's own hours in place of a step's three. */
-function reachOnRoad(locId, roadHours, { halt = false } = {}) {
-  // SNG-273: a closing world makes the roads cost more — the same factor a step pays
-  const factor = travelCostFactor(arcEffectsNow());
-  const hours = Math.max(1, Math.round(roadHours * (factor?.mult || 1)));
+function reachOnRoad(locId, roadHours, { halt = false, plan = null } = {}) {
+  // SNG-273: a closing world makes the roads cost more. ✅ CCODE-772 (F118): the plan has it in its days, so it is not charged twice; a plan laid before that has no `slow`
+  const hours = Math.max(1, Math.round(roadHours * (plan && plan.slow === undefined ? travelCostFactor(arcEffectsNow()).mult : 1)));
   addKnownPlace(locId);
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day);
   character.currentLocationId = locId;
@@ -15287,8 +15327,15 @@ async function setOutOnJourney() {
     return;
   }
   ensureLegsOn(plan, { locations: CONTENT.locations, character, rules: CONTENT.rules, abilities: fullCatalog(), content: CONTENT });
-  const fresh671 = !plan.underway;
+  const fresh671 = !plan.underway, way772 = chosenWay(plan);
+  if (way772?.fee && !way772.paid) {   // ⛔ CCODE-772: a hired horse is paid for before it is ridden, in the money of the place
+    const paid = payAt(character, way772.fee, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
+    if (!paid?.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `You have not set out. ${way772.choice}: ${paid?.why || "you cannot cover it"}. You could earn it, ask somebody to carry you, or go another way.` }); return; }
+    way772.paid = saidPaid(paid);
+  }
   beginRoadOn(plan, { worldDay: absoluteWorldDay() });
+  if (fresh671 && way772?.paid) noteRoadOn(character, plan, `Paid ${way772.paid} for ${way772.carrier?.name || "the ride"}.`, roadNoteOpts());
+  if (fresh671 && way772?.carrier?.craftId && !way772.carrier.by) recordUse(character, [way772.carrier.craftId], { day: absoluteWorldDay() });   // a craft that carries a road is practised by it
   // ✅ AEVI's words (Erik's ruling 2): the passage is taken at the coastal end — said once, on the road's own record
   if (fresh671 && chosenWay(plan)?.kind === "water") noteRoadOn(character, plan, seaWayWords(CONTENT.rules).taken, roadNoteOpts());
   roadWalking = true;
@@ -15303,7 +15350,7 @@ async function walkRoad(plan) {
     if (!leg) { await arriveByRoad(plan); return; }
     if (legEarnsGambit(leg, CONTENT.rules)) {
       const g = legGambitFor(leg, roadCtx(leg.toId), { abilities: fullCatalog(), energy: energyAfterLeg(character, plan, { rules: CONTENT.rules, abilities: fullCatalog() }) });
-      g.around = aroundLeg(plan, leg, CONTENT.locations, { character, content: CONTENT, march: journeyCraftsOf(character, CONTENT.rules, fullCatalog()).march?.share || 0 });
+      g.around = aroundLeg(plan, leg, CONTENT.locations, { character, content: CONTENT, march: chosenWay(plan)?.march ?? (journeyCraftsOf(character, CONTENT.rules, fullCatalog()).march?.share || 0), slow: plan.slow?.mult || 1 });
       plan.underway.pending = g;
       noteRoadOn(character, plan, null, roadNoteOpts());
       saveCharacter(character);
@@ -15311,7 +15358,7 @@ async function walkRoad(plan) {
       return;
     }
     const out = walkLegOn(character, plan, { rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog() });
-    reachOnRoad(leg.toId, out.hours, { halt: out.arrived });
+    reachOnRoad(leg.toId, out.hours, { halt: out.arrived, plan });
     noteRoadOn(character, plan, `Reached ${leg.toName} — day ${plan.underway.countedDays} of the road.`, roadNoteOpts());
     if (out.arrived) { await arriveByRoad(plan); return; }
     saveCharacter(character);
@@ -15349,7 +15396,7 @@ async function takeDangerousLeg() {
   if (!g || !leg || g.legIndex !== leg.i || character.currentLocationId !== leg.fromId) { await setOutOnJourney(); return; }
   const out = walkLegOn(character, plan, { rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog() });
   u.inGambit = g;
-  reachOnRoad(leg.toId, out.hours, { halt: true });
+  reachOnRoad(leg.toId, out.hours, { halt: true, plan });
   noteRoadOn(character, plan, `Took the leg into ${leg.toName} — day ${u.countedDays} of the road.`, roadNoteOpts());
   saveCharacter(character);
   faceLegPlan();
@@ -15451,7 +15498,7 @@ async function goAroundDanger() {
   const plan = character?.journey, g = plan?.underway?.pending;
   if (!g?.around) return;
   const next = planJourney({ character, destId: plan.destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
-    worldDay: absoluteWorldDay(), route: { options: [g.around.option] }, companyNames: plan.company || [] });
+    worldDay: absoluteWorldDay(), route: { options: [g.around.option] }, companyNames: plan.company || [], ...carriedBy772() });
   if (!next) { renderPlay(character.activeScene?.lastTurn || null, { aside: `There is no way round ${g.toName} from here.` }); return; }
   logJourney(next);
   noteRoadOn(character, next, `Went around ${g.toName}.`, roadNoteOpts());
@@ -15484,9 +15531,7 @@ function legPlanHtml(g) {
 async function travelTo(locId, { cost } = {}) {
   if (busy) return;
   if (await leaderDecides(l => `The party goes where ${l} goes.`, `go to ${CONTENT.locations?.[locId]?.name || "another place"}`)) return;
-  // SNG-273: a closing world makes the ROADS cost more — a property of the world, not a tax on the traveller.
-  { const t = travelCostFactor(arcEffectsNow());
-    if (t.mult !== 1 && cost?.hours) cost = { ...cost, hours: Math.max(0.25, Math.round(cost.hours * t.mult * 4) / 4) }; }
+  // SNG-273: a closing world makes the ROADS cost more. ✅ CCODE-772: that is a journey's to count (`planJourney`'s `slow`); the only `cost` given here is a gate's, and a gate is no road
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day); // §2: returning to a grown place keeps it alive
   addKnownPlace(locId); // SNG-117: somewhere you've been is known
   character.currentLocationId = locId;
@@ -29715,8 +29760,9 @@ function renderPlay(turn, opts = {}) {
       <div class="jc-line">${esc(journeyLine(j, { carried: carried387 }))}</div>
       ${roadsYouKnowLine(j, CONTENT.rules) ? `<div class="jc-line hint">${esc(roadsYouKnowLine(j, CONTENT.rules))}</div>` : ""}
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
-      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}">${esc(o.choice ? `${o.choice} — ${o.days} days` : `${o.days} days ${o.label}`)}</button>`).join("")}</div>` : ""}
-      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> <button class="btn secondary" id="journey-cancel">Stay</button></div>
+      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}">${esc(wayWords(o))}</button>`).join("")}</div>` : ""}
+      ${j.only?.length ? `<div class="jc-line hint">${esc(j.only.join(". "))}.</div>` : ""}
+      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy">Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
     </div>`;
   }
   main += newBuildBannerHtml();   // ⛔ CCODE-396: a newer build is out, and the reload is the player's to take
@@ -30097,6 +30143,7 @@ function renderPlay(turn, opts = {}) {
   for (const mapBtn of app.querySelectorAll("#open-map, [data-open-map]")) mapBtn.onclick = () => { reseedRegionMap(); renderMap(); };   // ✅ ruling 2: an open reseeds the wrong regions' drawing
   const arriveBtn = document.getElementById("do-arrive"); if (arriveBtn) arriveBtn.onclick = () => arriveAtPending(); // SNG-122
   const journeyGo = document.getElementById("journey-go"); if (journeyGo) journeyGo.onclick = () => setOutOnJourney();   // CCODE-387
+  const journeyBuy = document.getElementById("journey-buy"); if (journeyBuy) journeyBuy.onclick = () => buyMounts();   // CCODE-772
   const journeyStay = document.getElementById("journey-cancel"); if (journeyStay) journeyStay.onclick = () => cancelJourney();
   // ⛔ CCODE-396: the reload is a button, and "not yet" is an answer — the tab keeps playing and the offer comes back on the next check
   const buildGo = document.getElementById("build-reload");

@@ -85,6 +85,8 @@ export function ensureLegsOn(plan, { locations = {}, character = null, rules = {
 /** ⛔ SETTING OUT: the road's record begins on the plan — where from, which way, nothing walked yet. Once only. Mutates the plan. */
 export function beginRoadOn(plan, { worldDay = null } = {}) {
   if (!plan) return null;
+  const c = chosenWay(plan)?.carrier;
+  if (!plan.underway && (c?.how === "ride" || c?.how === "machine")) plan.riding = c;   // ⛔ CCODE-772: what they ride stays under them, whatever the road does next
   if (!plan.underway) plan.underway = { startedWorldDay: worldDay, fromId: plan.fromId, fromName: plan.fromName, wayKey: plan.chosenKey, legIndex: 0,
     daysWalked: 0, countedDays: 0, foodDaysLeft: 0, rationsEaten: 0, foraged: 0, hungryDays: 0, healthTaken: 0, legs: [], stops: [], pending: null, inGambit: null };
   return plan.underway;
@@ -134,7 +136,7 @@ export function energyAfterLeg(character, plan, { rules = {}, abilities = {} } =
   const crafts = journeyCraftsOf(character, rules, abilities);
   const share = hungerCost(Number(u?.hungryDays) || 0, character, rules, crafts).energyShare;
   const rested = Math.round((Number(character?.maxEnergy) || Number(character?.energy) || 0) * share);
-  return Math.max(0, ((Number(leg?.days) || 0) >= 1 ? rested : Math.min(Number(character?.energy) || 0, rested)) - (Number(leg?.gate?.energy) || 0));
+  return Math.max(0, ((Number(leg?.days) || 0) >= 1 ? rested : Math.min(Number(character?.energy) || 0, rested)) - (Number(leg?.gate?.energy ?? leg?.toll) || 0));
 }
 
 /** ⛔ A LEG WALKED: its days spent (`spendRoadOn`), and the road moves on to the next. The app moves the traveller, turns the clock and asks
@@ -142,7 +144,7 @@ export function energyAfterLeg(character, plan, { rules = {}, abilities = {} } =
 export function walkLegOn(character, plan, { rules = {}, catalog = {}, abilities = {}, rng = Math.random } = {}) {
   const u = plan?.underway, leg = currentLeg(plan);
   if (!u || !leg) return null;
-  const spent = spendRoadOn(character, plan, leg.days, { rules, catalog, abilities, rng, toll: leg.gate?.energy || 0 });
+  const spent = spendRoadOn(character, plan, leg.days, { rules, catalog, abilities, rng, toll: leg.gate?.energy || leg.toll || 0 });   // CCODE-772: a craft that carries you is paid for on the road, like a gate
   u.legs = [...(u.legs || []), { i: leg.i, fromName: leg.fromName, toId: leg.toId, toName: leg.toName, days: leg.days, danger: leg.danger, roof: !!leg.roof }];
   u.legIndex = (Number(u.legIndex) || 0) + 1;
   u.pending = null;
@@ -234,12 +236,12 @@ export function legGambitFor(leg, ctx, { abilities = {}, energy = null } = {}) {
 /** ⛔ GO AROUND — the road to the journey's end that does not pass through the perilous place, offered only when it is a real way round
  *  (no more than `altFactor` of what is left) and never when the perilous place IS the journey's end. `option` is a way as `planJourney` takes
  *  one; `days` is what it will take this traveller. Null otherwise. Pure. */
-export function aroundLeg(plan, leg, locations = {}, { altFactor = 1.6, march = 0, character = null, content = null } = {}) {
+export function aroundLeg(plan, leg, locations = {}, { altFactor = 1.6, march = 0, slow = 1, character = null, content = null } = {}) {
   if (!plan || !leg || leg.toId === plan.destId) return null;
   const r = roadRoute(leg.fromId, plan.destId, locations, { banned: [leg.toId], character, content });
   if (!r?.path?.length || r.path.includes(leg.toId)) return null;
   const ahead = (chosenWay(plan)?.legs || []).slice(Number(plan.underway?.legIndex) || 0).reduce((n, l) => n + (Number(l.days) || 0), 0);
-  const days = r.days * (1 - (Number(march) || 0));
+  const days = r.days * (1 - (Number(march) || 0)) * (Number(slow) || 1);
   if (!(ahead > 0) || days > ahead * altFactor) return null;
   return { days: round1(days), avoids: leg.toId, option: { kind: "road", label: `around ${leg.toName}`, days: r.days, energy: 0, legs: r.legs, path: r.path, avoids: leg.toId } };
 }
@@ -314,6 +316,7 @@ export function endJourneyOn(character, { atName = null } = {}) {
   const q = (character.quests || []).find(x => x && x.id === plan.id);
   if (q && q.status === "active") { q.status = "resolved"; q.progress = [...(q.progress || []), line].slice(-8); }
   character.journey = null;
+  character.passage = null;   // CCODE-772: who was carrying them has done so
   return line;
 }
 

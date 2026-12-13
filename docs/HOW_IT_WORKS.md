@@ -593,8 +593,9 @@ working papers; **this is the answer.**
 | 09-30 | ✅ **GUARDING IS THE WATCH (CCODE-568)** | ✅ **ERIK:** *"yes, merge guarding into the watch - proceed."* ⛑ They were one mechanism wearing two controls: `workMods().watch` folded everyone at the Guarding job into the SAME watch `holding.garrison` feeds, and the `guard` kind reached **nothing else** — a second door onto one room, which is what he saw on the card as "post a guard" beside "put someone to Guarding". ⚡ **MEASURED BEFORE TOUCHING IT:** both cost 3 a pass (`garrisonUpkeepPerHand` equals `wagePerHand`) and **zero person-assignments in the live saves sat on guard-work**, so the merge moves nobody and changes nobody's keep. Retired from `WORK_KINDS` and from Aevi's authored `holdWork.kinds` together, because a dead authored key reads as a live feature; `workMods().watch` now reads `patrol` alone. | `§330`, re-pointed and extended: the offered kinds are seven; and **GUARDING IS THE WATCH** asserted as the READER BOTH WAYS — patrol joins the watch, the garrison IS it, and putting somebody to "guard" is refused in words — rather than as a bare absence, which would fire the day Erik changes his mind. Step 92 moves anyone a save still holds at `work.guard` onto the watch, driven through the runner with the version moving | ⛔ **A RETIRED KIND STRANDS WHOEVER WAS ON IT** — not counted by the watch, not assignable, not rendered: a paid hand who does nothing on a screen that cannot show them. The migration was written for a population of ZERO, which is exactly when it is cheap. ⚠️ And re-pointing §330's fixture, I first put the band's hands in `tended.garrison` ALONE — a posted hand costs upkeep, so the "kept accounts are a tenth less" comparison started measuring the watch's wage bill instead. The garrison sits on BOTH fixtures now. ⬜ **PATROLLING IS IN THE SAME POSITION AND WAS LEFT ALONE:** it too reaches only the watch, and its own line promises eyes on the road that nothing implements — that goes to Erik as its own question rather than being answered in passing |
 | 12-12 | ✅ **SAID, SHOWN AND HELD — LIES AND MYSTERIES CAN BE PLAYED (CCODE-764 to 769, `po/SPEC_aevi_said_and_shown.md`)** | Erik: *"we need lies and mysteries!"*, from Klee's P27: "Dren Marr claims Vell left the leaf" was filed beside the real facts and the next telling built on it. ⛑ A ledger line is now **shown**, **said** or **held**, and it has its days. Erik's rulings the same afternoon: the truth of a claim is fixed when it is made; a lie reaches as far as its craft's power, rank and intensity say; plain labels in the Codex; and *"true claims need to be timestamped as well... truth and fictions can change through time and action."* Dry run over every real save: 4 of 347 lines were somebody's word filed as fact, all in Vell's. No save is changed; they are put right in play. | §9b, below | `how_it_works.mjs` §452–§457 |
 | 12-12 | ✅ **ONE TIME AND ONE PLACE ONCE STORIES MEET (CCODE-771, from Aevi's F109)** | Erik: *"We have to unify the time and place when people's stories meet. given that you can be on different clocks this probably needs to happen upon joining the other person's shared game and show you what tiem effects it would have on yours. after that, yes, use the leaders clock and location."* ⛔ Before it, two people in one scene kept two clocks and two places: Vell at dawn in the Drainage Cut, Halvard at night in a reading room, both told they were together. ⛑ Joining says first what it does to you; after it the hours pass once for everyone and the leader moves the party. | §9c, below | `how_it_works.mjs` §459, and a two-player trial in the page |
+| 12-12 | ✅ **WHAT CARRIES YOU: HORSES, CRAFTS WORKED ON YOU, FLIGHT (CCODE-772)** | Erik: *"we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other mechanized assist travel... flying is a huge one but that skill is somewhat rare"*, and *"i want the horses and beasts to be about 4x speed."* ⛔ Before it, 27 crafts spoke of travel and none moved a journey; a horse in the pack did nothing; and two story arcs multiplied made every road of Halvard's 3.52 times as long on the clock while the card gave the unslowed days (Aevi's F118). ⛑ The fastest carrier that takes everybody sets the pace, hiring and buying are on the card, and the card's days are the clock's. | §9d, below | `how_it_works.mjs` §460, and a trial in the page: hired, bought, flown |
 
-**Last verified: 2026-12-13 · v2.31.5 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.31.6 · 432 crafts.**
 
 ---
 
@@ -2300,6 +2301,33 @@ it, and the next thing that does will be counted without being told to.
 
 ---
 
+## 9d · WHAT CARRIES YOU
+
+✅ **Erik ruled 2026-12-12 (CCODE-772). `engine/pace.js` holds the speeds and who can carry whom; `engine/journeyplan.js` lays the roads with them.**
+Every number can be overridden in `rules.journey.pace`.
+
+| How | Pace | Who it carries |
+|---|---|---|
+| on foot | 1× | everybody |
+| Shortened Road, and the other road crafts | 2× (the craft's own words, by rank) | the wielder and whoever walks with them |
+| a horse or other riding beast, or a riding machine | **4× (Erik)** | one person each |
+| a boat on water | 3×, as before | everybody |
+| flight, by craft, beast or machine | **6×, in a straight line** over what stands on the road | by the craft's rank: the wielder alone, or the party |
+| Waygate, the craft | about an hour, to a place you have stood in | the party |
+
+**The rules.** The fastest carrier sets the pace and **nothing multiplies**: a horse under Shortened Road is a horse. A way is offered only when it carries
+**everybody going**; if it would leave somebody behind, the card says so. A craft counts if it is yours, or belongs to someone at your side, or to another
+player in your party. Companions keep up by themselves.
+
+**Getting one.** Where people live and the country is no worse than tense, horses are hired for the trip (2 crystal and a quarter a day each, 15 at most) or bought to
+keep (20). Anybody in play can offer to carry you; the GM files it with `passageOps`, and it stands until you go. ⚠️ **The telling says who offers; the engine says how
+fast**, and an offered craft must be one that person has at a rank that carries others.
+
+**What slows a road.** The world's arcs can (*"the roads between poles are not roads any more"*). **Only the worst one counts, only on roads**, never on water, through a gate or in
+the air. It is in the card's days, in its food and in the clock, and the card names the arc.
+
+---
+
 ## 10 · KNOWN GAPS
 
 | | |
@@ -2488,7 +2516,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,372 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 30,419 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

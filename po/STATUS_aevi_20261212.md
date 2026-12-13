@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–18; last 2026-12-13 00:05 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–19; last 2026-12-13 01:35 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F137 · U46 · P46 after Session 18), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F139 · U48 · P47 after Session 19), raised in the same commit as the finding.
 
 ---
 
@@ -53,7 +53,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.29.1 | The GM reports stages already lived | ❌ Didn't happen with Sonnet. Replaced in 2.30.0 by the engine's own question |
 | 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right |
 | 2.30.0 | The catch-up card ("You may already have done this part") | ⬜ **Not checked.** Both arcs were closed by hand before it shipped. Needs a character with an open own story |
-| 2.30.0 | Describing yourself fills attributes and story fields (P2) | ⬜ Not checked. Needs a new character |
+| 2.30.0 | Describing yourself fills attributes and story fields (P2) | ✅ Session 19, live (test character "Test — describe 2026-12-13"): attributes 4/2/2/4 from "strong arms… bad at reading", sex female from "a woman", livelihood, joy, why and story in her words. But the companion she named was swapped (F137 → P46), and the Story step cut what it carried (F138, PR #14) |
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
 | 2.30.1 | Ordinary words don't raise the road card by mistake | ⬜ Not checked |
@@ -61,7 +61,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.30.2 | The meet-up buttons and "near" wording, live | ✅ Live session 17:40: both play screens named the other; start, then join, in four clicks; banner "Shared scene: Vell Saumblau, Halvard Ness". Side panel lags the banner by a poll (U34) |
 | main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
 | main 16:38 | PR #7, the Company panel | ✅ Session 11, looked at at 1264 px (390 in section e of the log): one row each, Vell not on her own list. The → buttons are 23×17 (F3) |
-| main 16:38 | PR #5, the opening globe's traveller lights | ⬜ Needs a new character (the lights come after the opening film) |
+| main 16:38 | PR #5, the opening globe's traveller lights | ◐ Session 19, a new character's opening film: it zooms straight to Bedrock; no other traveller's light in the frames I caught. Worth one slow watch |
 | 2.29.0 | P29 / P30: the story said to a screen reader; landmarks | ✅ in code (CCODE-751): `#said` live region holds the newest telling; one `main`, one `nav`. No real screen reader yet |
 | 2.29.1 | F34, a moment picture on a crit | ❌ No picture on Vell's crit (turn 58). Not re-checked since |
 | 2.31.0 | Said: somebody's word is filed as "(claim) X says: …" | ❌ → answered in 2.31.2 (see below). Live 17:40 (F108): Corvin's "never opened" was never filed. Session 12 read Vell's 17:47 save: 0 claims in 46 facts; Corvin's Codex page shows only "lawspeaker holding a disputed standing seal" |
@@ -139,6 +139,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
+- **Vell's turns (Sessions 17–19, no turns):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
 
@@ -153,6 +155,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 **P45 / U45 (P2, Session 18): the lead can be passed to a player the GM is playing.** "Pass the lead to Usnea" is offered while Usnea is away; `playAway` hands the lead *off* an away leader, so handing it *to* one undoes that. Where: `app.js` ~7441 and `setLeader` (`engine/party.js` 277). Fix: leave `awayPlayed` members out and have `setLeader` refuse them. Done when: an away member is never offered the lead. Details in the log's P45.
 
 **Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
+
+**F138 (Session 19)**: the Story step's one-line answers were 181 px boxes and their labels untied; fixed on [PR #14](https://github.com/orkstrtdkaos/Singularity/pull/14), **merged 01:37** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at live at 1236 px and at 1264 and 390 px in headless Chrome). No version bump.
+
+**Creation (Session 19):**
+- **U46 (P2):** "Suggested for you" on "What have you learned?" re-draws after each pick, so a second tap lands on a different craft (mine took Folded Pace for Wayfinding). Keep the list still until both picks are made, or show the picks with ✕. Where: the creation picks step (`app.js`, the "Suggested for you" list). Done when: two taps in the same place pick what the player saw.
+- **U47 (P3):** the sheet says "2 points to spend" a minute after the attribute step said "Points left: 0"; nothing calls them a starting allowance. One line where they appear.
 
 **F104: fold `gen-object-object`** (an "[Object Object]" place from August, in 4 of Erik's saves, canon and the ledger); details in the playtest log.
 
@@ -178,7 +186,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 
 **Level Up and crafts** (today's live findings, one root):
-- **P38 / F90 / F91 / U32:** the suggester argues gaps the character's own people already fill, speaks engine, and serves the same picks after a strip. It should look at the home people first. Session 17 (2.32.3): Vell's four picks are all 3-point somatic or rootkin crafts, one of them **False Stance (Deceive, Conceal) for a Verist**, each tagged only "✦ suits how you play", while her own people's crafts stay unlearned.
+- **P38 / F90 / F91 / U32:** (Session 19: creation offered False Stance to a ferrywoman too) the suggester argues gaps the character's own people already fill, speaks engine, and serves the same picks after a strip. It should look at the home people first. Session 17 (2.32.3): Vell's four picks are all 3-point somatic or rootkin crafts, one of them **False Stance (Deceive, Conceal) for a Verist**, each tagged only "✦ suits how you play", while her own people's crafts stay unlearned.
 - **F94:** the plain list shows Learn buttons the gate would refuse (Whole Truth, with no teacher and too few points).
 - **F93:** Repair pre-ticks a fix nobody asked for ("Scholar's Margin rank 2 → 1"), so one Apply lowers a rank.
 - **U26:** nothing flags unspent points after a level-up.

@@ -325,3 +325,31 @@ Rounds 1 and 2 were played live: Vell, Halvard, and Usnea played by the GM (away
 
 Each hint shows once per player (`profile.seenTableHints`) and never again. No tour and no rulebook up front.
 *Wrong if:* in the first family session, players use go-with and read their private parts without any hints. Then take them out.
+
+---
+
+## Addendum 6 — PROPOSAL, pending Erik's yes: scaling to six players, companions and legions (2026-12-13 06:50)
+
+> Erik: "each person still uses their own call for their action and there is a group narration action... somehow this will keep the story from thinning... or do we just need more response allowed... Think ahead to 6 people playing... and their companions and a bunch of enemies... the band fights legions."
+
+**Why not only a bigger response:** last night's 3-player round was one call, about 4.2k out and about 70 s. At six players with companions and a legion, one call means 3 minutes or more, and one voice juggling six private parts, six choice sets and an army. It thins *more* as the table grows (addendum 5, fix 2, happened at three).
+
+**Proposal: three steps.**
+1. **The act call, per player, at lock.** On the player's own client and key, while the others are still choosing, so its latency is hidden. It is today's solo turn: their roll, their craft's find, their companions' actions. It returns `public` (2 to 4 sentences of what an onlooker would see, facts only) and `privateNotes` (kept, not shown yet).
+2. **The weave call, one per round.** Inputs: every member's `public` beat, the table (place, clock, cast, facts), and the enemy forces. Output: the shared telling. It settles collisions (two hands on one bundle), the order of things, and how the world answers. Its size stays near-constant whatever N is, because it weaves beats instead of writing parts.
+3. **The aftermath call, per player, in parallel after the weave.** Their private part (from `privateNotes`, now knowing what everyone actually did) and their next choices.
+
+The cost is spread across the players' own keys. Wall time is about one weave plus one short call.
+
+**Legions:** in the weave, enemies are **forces, not individuals**: units with strength and morale on the existing battle machinery (shared pool, resolve order PROTECT, KNOW, HARM, RESTORE). The weave tells fronts ("the left line buckles"). Each act call gets the player's **own front**: what is in front of them. **Companions live inside their player's act call**, so twelve companions don't swell the weave.
+
+**Threshold:** keep today's single `party-round` call up to 3 members (with addendum 5's every-act rule). Switch to the three-step pipeline at 4 or more.
+
+**Sessions, if Erik says yes:**
+- P1, the act call with `public`/`privateNotes`;
+- P2, the weave with collisions;
+- P3, the aftermath and the threshold switch;
+- P4, forces and fronts for legions;
+- P5, a live test with four or more (stand-ins allowed).
+
+*Status: proposal, not for building until Erik ratifies.*

@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 9,
+  "xp": 11,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -60,7 +60,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 100,
-  "energy": 95,
+  "energy": 93,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -136,13 +136,21 @@
         "narration": "You lay the Channel Pole against the quay stone, push off, and the skiff slides into the brown current. The water is high and quick, but your hands know this kind of river. You feel for the slack under the near eddy and ride it, then ferry the bow upstream of the far pier so the flood does the crossing for you. A swallow of water from the Waterskin steadies your throat. You land square against the pier's lowest block without a knock.\n\n*✦ The Oar Kept End for End (1 of 3) — You crossed the river at Bedrock and landed at the far pier where the heron stands over its spot.*",
         "degree": "success",
         "at": "2026-12-13T07:51:11.739Z"
+      },
+      {
+        "player": "Kneel and feel the carved mark with your own hands",
+        "summary": "You knelt at the far pier and felt the carved flood-mark with your hands, but the stone gave you no bearing; Ysolt took note of it without looking up.",
+        "narration": "You step out onto the lowest block, crouch beside the heron, and put your palm flat on the carved mark. The groove is cut clean and square, deeper than your finger is long, and the rain has made the stone slick. You reach for the bearing of it, the way the line runs and where it points, and nothing comes. The stone is cold and wet and tells you only that someone measured it carefully.\n\nThe heron lowers its head toward the spot it has been watching, and for a moment you think you might see what holds it there. You can't. The rain beads in the cut, the current slaps the block under your knee, and whatever the bird is standing over stays between its feet and the water, out of your reach.\n\nAlong the pier, Ysolt Brandreth stops moving her rule. She still has not looked up, but her plumb-line has gone still, and she speaks to the stone again, flat and unhurried: a person who kneels and feels a flood-mark with their bare hand has either been taught to or has lost something here. At your side Bristle shifts in the skiff and whines once, low, with his nose pointed at the mark and not at you.",
+        "degree": "failure",
+        "at": "2026-12-13T07:51:40.306Z"
       }
     ],
     "lastTurn": {
-      "narration": "You lay the Channel Pole against the quay stone, push off, and the skiff slides into the brown current. The water is high and quick, but your hands know this kind of river. You feel for the slack under the near eddy and ride it, then ferry the bow upstream of the far pier so the flood does the crossing for you. A swallow of water from the Waterskin steadies your throat. You land square against the pier's lowest block without a knock.\n\n*✦ The Oar Kept End for End (1 of 3) — You crossed the river at Bedrock and landed at the far pier where the heron stands over its spot.*",
+      "narration": "You step out onto the lowest block, crouch beside the heron, and put your palm flat on the carved mark. The groove is cut clean and square, deeper than your finger is long, and the rain has made the stone slick. You reach for the bearing of it, the way the line runs and where it points, and nothing comes. The stone is cold and wet and tells you only that someone measured it carefully.\n\nThe heron lowers its head toward the spot it has been watching, and for a moment you think you might see what holds it there. You can't. The rain beads in the cut, the current slaps the block under your knee, and whatever the bird is standing over stays between its feet and the water, out of your reach.\n\nAlong the pier, Ysolt Brandreth stops moving her rule. She still has not looked up, but her plumb-line has gone still, and she speaks to the stone again, flat and unhurried: a person who kneels and feels a flood-mark with their bare hand has either been taught to or has lost something here. At your side Bristle shifts in the skiff and whines once, low, with his nose pointed at the mark and not at you.",
+      "sceneSummary": "You knelt at the far pier and felt the carved flood-mark with your hands, but the stone gave you no bearing; Ysolt took note of it without looking up.",
       "choices": [
         {
-          "label": "Show Ysolt the heron's stand and ask her to read the mark",
+          "label": "Ask Ysolt what the mark is for, and why the river has stood a finger high three springs running",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
@@ -160,7 +168,25 @@
           "emergenceId": null
         },
         {
-          "label": "Kneel and feel the carved mark with your own hands",
+          "label": "Show Ysolt your brother's oar and ask whether the masons marked the water the day of the spring crossing",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Stay low beside the heron and watch the spot it is looking at until you can tell what is there",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -170,7 +196,7 @@
             "study",
             "careful"
           ],
-          "abilityId": "way_sense",
+          "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
@@ -178,105 +204,106 @@
           "emergenceId": null
         },
         {
-          "label": "Leave the pier alone and sit a moment with your brother's oar",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Put the Channel Pole into the water beside the pier and feel for the bottom where the heron stands",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful"
+            "scout",
+            "craft"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
       ],
-      "sceneSummary": "Poling Weighgate's flood across to the far pier, you land beside the heron and the mason's marks.",
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "Outdoors at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the pier's lowest dressed-stone block, and the flood-marks are cut into the stone above you.",
+        "setting": "Outdoors on the lowest block at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the block beside you, and the flood-marks are cut into the stone above.",
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "kneeling at the waterline of the far pier a short way along, reading the flood-marks with her brass rule and plumb-line"
+            "state": "kneeling at the waterline a short way along the pier, her brass rule and plumb-line held still, not looking at you"
           },
           {
             "name": "Bristle",
-            "state": "in the skiff beside you, nose lifted, watching the mason's hands"
+            "state": "in the skiff beside you, whining low, nose pointed at the carved mark"
           },
           {
             "name": "the grey heron",
-            "state": "standing on the lowest step of the pier, still, looking down at one spot"
+            "state": "standing on the lowest step beside you, head lowered toward one spot at the water's edge"
           }
         ],
         "objects": [
           "your skiff",
           "your brother's oar, end for end along the thwart",
           "the Channel Pole",
-          "the flood-marks cut into the pier",
+          "the carved flood-mark under your hand",
           "the brass rule and plumb-line",
           "the spot the heron is looking at"
         ],
         "threads": [
           "What is the heron standing over?",
           "The river stands a finger above last year's mark, and Ysolt says a finger is not nothing.",
-          "Ysolt has still not looked up at you."
+          "Ysolt has noticed you feeling the mark but has not looked up."
         ]
       },
-      "stageOps": [
-        {
-          "questId": "the-oar-kept-end-for-end",
-          "stageId": "s1",
-          "evidence": "You crossed the river at Bedrock and landed at the far pier where the heron stands over its spot."
-        }
-      ],
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "You crossed to her pier without a knock against the stone; she has not yet looked up."
+          "note": "She went still when you knelt and felt the carved mark with your bare hand, and noted it aloud without looking up.",
+          "learned": [],
+          "skillsObserved": [],
+          "relationshipDelta": 0
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short pole across the flood"
-      }
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the pier's lowest dressed-stone block, and the flood-marks are cut into the stone above you.",
+      "setting": "Outdoors on the lowest block at the foot of the far pier across the river from Weighgate quay, Bedrock; early-rains morning, light rain, brown high water. Your skiff is held against the block beside you, and the flood-marks are cut into the stone above.",
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "kneeling at the waterline of the far pier a short way along, reading the flood-marks with her brass rule and plumb-line"
+          "state": "kneeling at the waterline a short way along the pier, her brass rule and plumb-line held still, not looking at you"
         },
         {
           "name": "Bristle",
-          "state": "in the skiff beside you, nose lifted, watching the mason's hands"
+          "state": "in the skiff beside you, whining low, nose pointed at the carved mark"
         },
         {
           "name": "the grey heron",
-          "state": "standing on the lowest step of the pier, still, looking down at one spot"
+          "state": "standing on the lowest step beside you, head lowered toward one spot at the water's edge"
         }
       ],
       "objects": [
         "your skiff",
         "your brother's oar, end for end along the thwart",
         "the Channel Pole",
-        "the flood-marks cut into the pier",
+        "the carved flood-mark under your hand",
         "the brass rule and plumb-line",
         "the spot the heron is looking at"
       ],
       "threads": [
         "What is the heron standing over?",
         "The river stands a finger above last year's mark, and Ysolt says a finger is not nothing.",
-        "Ysolt has still not looked up at you."
+        "Ysolt has noticed you feeling the mark but has not looked up."
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "weighgate-quay",
       "name": "Weighgate quay",
@@ -286,7 +313,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 8,
+    "hour": 9,
     "realAnchor": null,
     "part": 0.5
   },
@@ -466,7 +493,8 @@
       "relationship": 0,
       "history": [
         "[d1] She spoke to the pier rather than to you, a mason's way of not yet counting you as someone to talk to.",
-        "[d1] You crossed to her pier without a knock against the stone; she has not yet looked up."
+        "[d1] You crossed to her pier without a knock against the stone; she has not yet looked up.",
+        "[d1] She went still when you knelt and felt the carved mark with your bare hand, and noted it aloud without looking up."
       ],
       "knownFacts": [],
       "skillsObserved": [],
@@ -483,7 +511,7 @@
         "locationId": "bedrock",
         "day": 1
       },
-      "met": 2
+      "met": 3
     }
   },
   "placeMemory": {
@@ -1589,10 +1617,10 @@
     ],
     "worldMovedOnSeen": {
       "water_crisis": {
-        "beats": 2
+        "beats": 3
       }
     },
-    "turnsSinceOffer": 2
+    "turnsSinceOffer": 3
   },
   "domains": {
     "primary": "horizon",
@@ -2789,16 +2817,16 @@
     }
   },
   "tendencies": {
-    "craft": 13.65,
-    "risky": 12.674999999999999,
-    "cautious": 1,
-    "cerebral": 1
+    "craft": 13.30875,
+    "risky": 12.358125,
+    "cautious": 1.975,
+    "cerebral": 1.975
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 1,
+  "actionCount": 2,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3005,8 +3033,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797148271739,
-  "rev": 10,
+  "updatedAt": 1797148300306,
+  "rev": 11,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3037,479 +3065,479 @@
   "_pinsInitialized": true,
   "establishedFacts": [],
   "regionsKnown": {
-    "the_given_land": 2
+    "the_given_land": 3
   },
   "_promptRows": {
     "character": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "location": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "region": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "mapHere": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "groundDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "seats": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "lore": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "traditionMotiveDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sheetsDetail": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "rules": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "recentTurns": {
-      "reached": 2,
-      "produced": 1
-    },
-    "timeLabel": {
-      "reached": 2,
+      "reached": 3,
       "produced": 2
     },
+    "timeLabel": {
+      "reached": 3,
+      "produced": 3
+    },
     "npcRegistryDetail": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "mintedUnmetDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "standingDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "recalledDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "caravansDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "presenceDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sceneState": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "holdingsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "archDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "debtsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "questsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "structuredQuestsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "traditionArcDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "companionsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "placeMemoryDetail": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "agesMissingDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "worldArcsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "legendsPursuableDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "reachableDeadDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "resolution": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "playerInput": {
-      "reached": 2,
+      "reached": 3,
       "produced": 1
     },
     "exactWords": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 1
     },
     "teacherOfferDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 2,
-      "produced": 1
-    },
-    "pairDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 2
     },
+    "pairDetail": {
+      "reached": 3,
+      "produced": 3
+    },
     "heldDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "claimsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "perilNote": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 2,
-      "produced": 1
+      "reached": 3,
+      "produced": 2
     },
     "heldMeetDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "teacherDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "availableEncounters": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "partyDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "registerDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "legendDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "schoolsDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "sharedCanonDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "wishesDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "benchDetail": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "housesHereDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 2,
-      "produced": 2
+      "reached": 3,
+      "produced": 3
     },
     "jobsDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 2,
+      "reached": 3,
       "produced": 0
     }
   },
@@ -3586,13 +3614,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T07:51:11.729Z",
+      "lastAt": "2026-12-13T07:51:40.303Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 2
+      "beats": 3
     }
   ],
-  "_sincePair": 7,
+  "_sincePair": 8,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -3611,7 +3639,7 @@
     "uses": {
       "rivercraft": 2,
       "folded_pace": 1,
-      "way_sense": 1,
+      "way_sense": 2,
       "road_ahead": 1,
       "spanwork": 1,
       "land_knowledge": 1,
@@ -3620,7 +3648,8 @@
     "coActivations": {},
     "aspirations": [],
     "lastUsed": {
-      "rivercraft": 166
+      "rivercraft": 166,
+      "way_sense": 166
     }
   },
   "teachers": {},
@@ -3628,18 +3657,20 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 1,
-    "careful": 1,
-    "study": 1
+    "careful": 2,
+    "study": 2
   },
   "_opEmitted": {
-    "choices": 1,
-    "sceneSummary": 1,
-    "scene": 1,
+    "choices": 2,
+    "sceneSummary": 2,
+    "scene": 2,
     "stageOps": 1,
-    "npcUpdates": 1,
-    "timeOps": 1
+    "npcUpdates": 2,
+    "timeOps": 1,
+    "characterDeltas": 1,
+    "sceneEnded": 1
   },
-  "_opTurns": 1,
+  "_opTurns": 2,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

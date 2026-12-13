@@ -405,3 +405,45 @@ A person's sheet (`npcRegistry` entry plus `interiority`: drive, wants, fears, p
 - a stale grown line leaves the mind's view after the fade span.
 
 **Phase:** right after the one-mind trial goes default-on for dev. It's small: the mind's output is already structured (`wants`, `feels`, `keepsBack`), and the check after the telling is one string comparison plus one small model judgement on the turns that matter.
+
+## 11 · PROPOSAL: minds that act: opponents, people with wants, and parties the game leads (Erik, 2026-12-13 11:28)
+
+> "I can't wait to apply thinking to nemesis and opponents — and to people like Pell, who I want to have and act on wants. This will let NPCs be party leaders too. So the player can join a party that is all game engine."
+
+Same mind and the same §10 sheet. Three new places it runs, each through a coordinator that already exists in §2.
+
+### 11a · Opponents think (Encounter & Battle coordinator)
+
+- A **nemesis** (`nemesis.js` already picks one per character) and any **significant foe** in a fight get a mind each round, through the Force commander: *wants* this fight (to win, to survive, to humiliate, to protect someone behind them, to buy time), *would* (a tactic, in plain words), *keeps back* (a weakness, a plan, an ally on the way).
+- The engine's dice stay the engine's: the mind chooses **what** the foe tries, never whether it lands.
+- A foe's kept-back is reachable by REVEAL crafts mid-fight, by §10's degrees: reading a nemesis's plan is a real move.
+- **A nemesis remembers.** What it wanted and how it went is written to its sheet (§10, at its rung), so the next meeting starts from the last one: a grudge, a lesson learned, a changed tactic.
+- **Cost:** one mind per significant foe per round, rabble never (the Force commander moves them as a body). Battle runs Immersed (§7a), so this is where depth is worth paying for.
+
+### 11b · People act on their wants (World stewards: the World tick and the People forge)
+
+- A person with a live **want** (§10) at the **significant** rung or above gets a **want step** on the world tick: does the want move today? Usually not. When it does, it becomes an **event** in the `changes` log (§7c), naming the people and places it touches, with a salience.
+- **Pell is the example.** He wants to know whether his crew is being set up and isn't sure Corv came back. A want step might send him up the grade looking for Corv. That's an event touching Corv, Pell and the switchback. If Vell is still there it **intrudes** (Pell comes back down with news); if she's gone it **lies** until she asks after him; if it moves a thread she's on, it **waits** for her next pause.
+- Wants move at the person's pace, not the player's: most steps do nothing, and the rate rises with salience and rung.
+- **Cost:** a want step is a small Haiku call, only for people whose wants are live and dirty, batched per tick.
+
+### 11c · Parties the game leads
+
+- A party's **leader can be a person** (`party.js` `setLeader` takes an id; today only player characters hold it). An NPC party exists when a significant person's want needs hands: a caravan master, a war-band captain, a pilgrim leading a choir-ward, Pell running a search for Corv.
+- **The leader's mind sets the party's course** each round from its wants: where they go, what they try. Its members are the GM's to play, the way an away player is (Addendum 4), each with their own mind if they're significant.
+- **A player can join** (the join box, or "Ask to walk with them"). Once in, the round waits **only on the player(s)**; the NPCs lock at once. The player chooses their own act, or **goes with** the leader (Addendum 3) for back-up, joint crafts or cover. The player can disagree, argue the leader round (a social roll against the leader's wants), or leave (Addendum 7: split up, stay a party).
+- **Quests can come from the leader.** A leader's want becomes a job on the player's board (`jobOps`) when it needs the player specifically: "Pell's search: help find Corv, wages on the board."
+- **A party that is all game engine** is just an NPC-led party with the player as its only human. It's the same table code, the same Meanwhile, the same timer. That's the payoff of building the shared table on general rules.
+
+### Phase
+
+After §10 (sheets that update) and the People agent's names (§9). Order:
+1. **11a**, opponents. It's the smallest, and fights are where players feel minds first.
+2. **11b**, want steps, shadow first: log what would have moved for a week, then let it write events.
+3. **11c**, NPC-led parties, once a player has joined at least one live table with other players and Addendum 7's strands exist.
+
+**Tests:**
+- a nemesis's second meeting starts from its sheet's record of the first;
+- a want step that touches an immersed person intrudes, one that touches nobody present lies;
+- an NPC-led party round waits only on its human members;
+- a player can leave an NPC party mid-quest and the party goes on without them.

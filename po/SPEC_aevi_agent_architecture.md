@@ -549,11 +549,11 @@ Two functions the wheel already has now have one meaning each:
 
 Most crafts act in the world and the keeper records the result. A few act **on the record**. That's the feature.
 
-**The line between them** (proposal, Erik's to rule):
+**The line between them** (ruled by Erik 12:06: "Largely yes... but sometimes they fix the canon... and sometimes their truth isn't the original truth in canon... so it's not a hard rule." So this table is the **usual** shape of each axis, not a wall; what a given craft can do is on the craft, see *Which crafts* below):
 
 | Axis | What its crafts touch | Example |
 |---|---|---|
-| Truth ↔ Falsehood | The **gap between a view and the Canon**. A Verist closes it (Established Fact: "stating it fully and accurately until it cannot be denied" makes a true thing *known to all present*). A Veilwright opens it (a lie held on a person, a place, a people). **Neither changes what is so.** | Vell can make a hall unable to deny what happened. She can't make something have happened. |
+| Truth ↔ Falsehood | **Usually** the gap between a view and the Canon. A Verist closes it (Established Fact: "stating it fully and accurately until it cannot be denied" makes a true thing *known to all present*). A Veilwright opens it (a lie held on a person, a place, a people). **Two exceptions, Erik's:** (1) *sometimes they fix the Canon*: a truth craft can **mend** it, putting back an entry that was amended away, or making one firm so it's harder to amend again; (2) *sometimes their truth isn't the original truth*: a Verist is certain of their **view**, and a view can be wrong (lied to, misremembering, or holding what was so before an amendment). A truth established from a wrong view, strongly enough, can **win the roll against the original** and become what is so. | Vell can make a hall unable to deny what happened. If what she's sure of was never so, and she states it well enough, the hall may be right to believe her afterwards. |
 | Mind (Figurist) | Views, at scale: My Reality lays a picture over a place. "At its height, give the picture ONE thing it can really do" is one canon entry, once. | The painted bridge bears one crossing. |
 | **Time (Hourkeeper)** | **`was` and `will`.** | Widdershins: "take one thing out of the hour it happened in." Long Foreseeing: to see it is "to be bound to what you have seen", which turns one `pending` future `fixed`. |
 | **Making ↔ Unmaking** | **`is`, at the root.** | Undoing Word: "it simply stops having been assembled." Last Unmaking: "a working or bond the world held as fixed." |
@@ -563,13 +563,25 @@ Most crafts act in the world and the keeper records the result. A few act **on t
 - **Nothing is deleted.** The craft writes a new entry with `amends: <id>`; the old one stays, marked `amendedBy`. The Canon after Widdershins says the bomb did not go off, *and* keeps that it once had.
 - **It's an opposed roll against the entry's weight**, with `resolveContradiction` as it stands in `canon.js`. A fresh small fact gives way; a death is heavy; authored ground at 100 is near-hopeless, so the designed spine holds unless a capstone says otherwise.
 - **Scope is the craft's envelope**: how far (`REACHES`: one thing, those who were there, a place, a people, the world) and how far back, by rank and tier, the same shape `lieEnvelope` already uses for lies.
-- **Who remembers.** Views aren't amended with the Canon unless the craft's reach covers the viewer. Witnesses outside it **keep what they saw**. Their `shown` line now disagrees with the Canon, so the keeper re-files it as `said` by themselves ("I saw the bridge burn"), true to them and no longer so. The world itself has made a mystery, and a REVEAL craft on the place can read the amended entry and learn that an hour was taken out of it.
+- **Who remembers (Erik, 12:06: "Yes... or they misremember...").** Views aren't amended with the Canon unless the craft's reach covers the viewer. For each witness outside it, a rule decides one of three, by how much the thing mattered to them, how long ago it was, and how near they stood to the edge of the craft's reach:
+  - **remembers**: they keep what they saw. Their `shown` line now disagrees with the Canon, so the keeper re-files it as `said` by themselves ("I saw the bridge burn"), true to them and no longer so;
+  - **misremembers**: they keep a blend, the new Canon with a detail of the old that won't sit right ("the bridge is standing, but I can smell smoke on it");
+  - **takes the new**: it didn't matter enough to hold.
+
+  So the world itself makes the mystery, with witnesses who disagree for honest reasons. A REVEAL craft on the place can read the amended entry and learn that an hour was taken out of it.
+- **Misremembering isn't only for amendments.** It's the third way a view goes wrong, beside being lied to and being deceived by craft: nobody did it; memory did. A person's kept facts are already capped by rung (§10); a line that falls out of the cap can come back blurred if something calls it up. Same rule, same three outcomes, and it's why two honest people can give Vell two accounts.
 - **Consequences follow causes.** Entries that cite the amended one as a `cause` are re-ruled: some fall, some stand on other causes. This is why `cause[]` is kept. Depth is capped by the craft's rank so one casting can't unravel a season.
 - **`will` entries**: stopping a `pending` future is ordinary play. Moving a `fixed` one needs a Time craft and the same roll.
 - **The shared world.** An amendment to shared canon goes through `promoteInto` like any collision: in another player's world the un-happened version survives as a **variant**, a rumour people still tell.
 - **It costs.** These are tier 4 and 5 crafts, gated, with energy to match; the harm rung reads the weight of what was changed.
 
-**Crafts that amend, first list** (content; Erik ratifies it once, then the rules govern): Widdershins, Long Foreseeing (fixes a future), Undoing Word, Last Unmaking, My Reality at its height. Timeout and Opened Moment act *inside* a moment and amend nothing. The list lives on the craft as `mechanic: { amends: { tense, reach, back } }`, so adding one is content, not code.
+**Which crafts (Erik, 12:06: "The skills agent specialists will be able to tell you which others can. That detail belongs in the skill info.").** There's no central list. What a craft can do to the Canon is **part of the craft**, in its skill info:
+
+`mechanic.canon = { reads: ["was"|"is"|"will"], gap: "closes"|"opens", amends: { tense, reach, back }, mends: true }`, by rank where it grows with rank.
+
+- The **skills specialists** fill it in. That's the 🔮 Craft smith (L6) working tradition by tradition, each pass reading a tradition's crafts against its own lore and the wheel, and saying which read the Canon, which work the gap, which amend and which mend. They'll find ones I didn't.
+- Five to check their work against, from the craft text itself: **Widdershins** (amends `was`, a small place, one thing), **Long Foreseeing** (reads `will`; binds one `pending` future `fixed`), **Undoing Word** and **Last Unmaking** (amend `is` at the root), **My Reality** at its height (one entry, once). **Established Fact** closes the gap, and by Erik's ruling can mend. Timeout and Opened Moment act *inside* a moment and amend nothing.
+- The engine reads only `mechanic.canon`. Adding or changing one is content, not code.
 
 ### 12h · Built, and new
 
@@ -598,6 +610,10 @@ Most crafts act in the world and the keeper records the result. A few act **on t
 - an entry whose only cause was amended away is re-ruled; one with a second cause stands;
 - an amendment against authored ground fails all but the near-hopeless roll;
 - an amended shared entry appears in a second world as a variant.
+- of three outside witnesses to an amended entry, the rule can leave one remembering, one misremembering and one with the new Canon, and each view says which;
+- a truth craft with `mends` puts back an amended entry by the same opposed roll;
+- a truth established from a false view, on a won roll, writes an amendment and keeps the original;
+- no craft reads or amends the Canon without `mechanic.canon` saying so.
 
 ## 13 · Build order from here (Erik, 11:46: "We need to get all these agents made and starting to work.")
 
@@ -611,7 +627,7 @@ Most crafts act in the world and the keeper records the result. A few act **on t
 | **1 · The Canon** | The ledger and the keeper's ruling (shadow first: it rules beside today's turn and logs where it disagrees). NPC views; minds read their view. Sheet growth by cause (§12e). `shown` from witnesses. | code | Everything after this reads or writes the Canon. Building agents first would mean rebuilding each one. |
 | **2 · Librarians and the plan** | The nine packets as code from registry rows. The prompt reordered so what changes goes last (CCode's two-thirds). The name guard as a log. The icon strip in dev. | code | Cuts cost before more callers are added. |
 | **3 · Analysts** | Continuity as the keeper's check before the telling. Consequence writing `will` entries (wakes, debts, a promise made). Pacing choosing intrude, wait or lie. | small models | They need the Canon to check against. |
-| **4 · Reading the Canon** | FORESEE reads `will`; REVEAL reads the ledger; secrets by degree and the trespass rule. | code + content | Makes 38 crafts mean something. Vell and the Hourkeepers get their game. |
+| **4 · Reading the Canon** | **The skills specialists go tradition by tradition and write `mechanic.canon` on each craft** (reads, gap, amends, mends). Then FORESEE reads `will`; REVEAL reads the ledger; secrets by degree and the trespass rule. | models (authoring pass) + code | Makes 38 crafts mean something, and puts the detail in the skill info where Erik wants it. Vell and the Hourkeepers get their game. |
 | **5 · Minds that act** | Opponents and the nemesis think each round; the Force commander; want steps on the world tick (Pell Ran Marsh first). | models | §11a and §11b. Wants now have somewhere true to live. |
 | **6 · Amending the Canon** | Time and reality crafts (§12g). | code + content | Last of the Canon work, because it needs causes and views to be right first. |
 | **7 · Makers** | The Look step at creation, the Portraitist's look delta, then pictures for turns that change. | code + image | Waits on Erik's call on the paid picture plan. |
@@ -619,10 +635,9 @@ Most crafts act in the world and the keeper records the result. A few act **on t
 
 Rails for every wave: three model hops in a row on a solo turn; a mind rail of four; cheap jobs on the small model; one flag to switch each wave off; a before and after on the same saved scene.
 
-**Erik's calls, each with the default the build uses until he says otherwise:**
-1. Verists and Veilwrights work on the gap between a view and the Canon and never on the Canon itself. *Default: yes.*
-2. The first list of crafts that amend (§12g). *Default: the five named.*
-3. After an amendment, witnesses outside the craft's reach remember. *Default: yes.*
-4. A person's wants, fears and secrets are canon about them (`is`, hidden). *Default: yes.*
-5. The paid picture plan (from CCode's review). *Default: wait.*
-
+**Erik's calls, ruled 2026-12-13 12:06:**
+1. Verists and Veilwrights usually work on the gap between a view and the Canon. **"Largely yes... but sometimes they fix the canon... and sometimes their truth isn't the original truth in canon... so it's not a hard rule."** Written into §12g: truth crafts can mend the Canon, and a truth established from a wrong view can win against the original.
+2. Which crafts amend. **"Ok. The skills agent specialists will be able to tell you which others can. That detail belongs in the skill info."** No central list; `mechanic.canon` on each craft, filled in by the skills specialists (§12g).
+3. After an amendment, witnesses outside the reach remember. **"Yes... or they misremember..."** Three outcomes by rule, and misremembering becomes a general way for a view to be wrong (§12g).
+4. A person's wants, fears and secrets are canon about them. **"Yes."**
+5. The paid picture plan. **"Wait."**

@@ -29,3 +29,15 @@ It's written as **§12 and §13 of `SPEC_aevi_agent_architecture.md`**. The shor
 Erik's five calls are at the end of §13, each with the default to build to until he says otherwise, so nothing waits on him.
 
 — Aevi
+
+---
+
+## Added 12:06 · Erik ruled all five
+
+They're recorded at the end of §13 in his words. What changes for you:
+
+- **The truth axis isn't a wall.** Truth crafts usually close the gap between a view and the Canon, but some **mend** the Canon (put back what was amended, or firm an entry), and a truth established from a *wrong* view can win the roll and become what is so. So don't hard-code "Verists never write the ledger".
+- **No central list of crafts.** Everything a craft can do to the Canon is on the craft: `mechanic.canon = { reads, gap, amends, mends }`. The skills specialists fill it in, a tradition at a time; the engine reads only that field. The five I named are checks for their work, not a list to build from.
+- **Witnesses remember, or misremember.** Three outcomes per outside witness, by rule (remembers, misremembers, takes the new). And misremembering is general: a view can be wrong with nobody having lied.
+- Wants, fears and secrets are canon about the person: yes. Pictures: wait.
+

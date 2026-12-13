@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 10,
-  "xp": 959,
+  "xp": 967,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -92,10 +92,10 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.33871183977845903,
+    "falsehood_truth": 0.3467762477895361,
     "emotional_logical": -0.028408030826165137,
     "concrete_abstract": -0.033346197088974426,
-    "chaos_order": 0.1693981521046416,
+    "chaos_order": 0.17592824449940953,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
     "space_time": 0.025,
@@ -106,7 +106,7 @@
   "maxHealth": 70,
   "health": 70,
   "maxEnergy": 169,
-  "energy": 136,
+  "energy": 132,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -269,46 +269,57 @@
         "degree": "success",
         "at": "2026-12-13T23:13:56.089Z",
         "day": 7
+      },
+      {
+        "player": "Settle in your own mind what the board must show before anyone reaches the hut, and say it aloud so it stands on the record before the crew hears it",
+        "summary": "Walking down to the upper store, Vell stated aloud what the tally-board must show for Aske's account to stand, so the test is on record before the crew reaches the hut; a light shows under the store-keeper's door.",
+        "narration": "You say it aloud while the lamp still swings and the hut is a dark square at the grade's foot. \"Before anyone reaches the board, here is what it must show: one coil of this hemp signed out to Aske Verrel this morning, in the second's hand, with the hour set beside it. A line for the coil, a mark for the hand. If it holds that, Aske's account stands. If it holds nothing, we will all have heard that it should have.\" The words settle into the stone and stay there. Nobody has to agree for it to be kept.\n\nDray stops with the lamp half-raised and does not argue. Corv shifts his coil on his shoulder and nods once, short, as a man does when a rule he already lives by is put into the open. Aske's hand goes to his buttoned cuff, then falls away. \"That's fair,\" he says, and it costs him something to say it plain. Hessa, a step behind with the cut lashing in her sleeve, watches the rest of you in turn and keeps her mouth shut. Quill's pencil is already moving, copying the sentence out whole, and she mutters that it is rare to see the test written before the answer.\n\nThe store-sheds are close enough now to smell: tar, damp hemp, cold lamp-oil. A thin light shows under the hut's door, so someone is awake behind it, and a latch scrapes on the far side before anyone has knocked.",
+        "degree": "crit_success",
+        "at": "2026-12-13T23:14:21.184Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You ask it low, under the scrape of boots, the way you would ask a clerk what he knew of the man who kept the next desk: beyond the tally-board, what is there to know of the store-keeper's second. Quill's pencil is already moving at your shoulder, and she angles a half-step closer to Aske's side without being asked.\n\nAske answers without slowing, eyes on the grade. \"Short man. Keeps the board neat, the figures squared off in rows. Moves like he's always counting something under his breath.\" He lets a few steps go by. \"That's what I have. We didn't talk beyond the coil, and I never asked his name. I'd like to have it now.\" It comes out plain and a little tired, a man giving what he owns and not dressing it up. Nothing in his voice reaches past what he says.\n\nIt is thin, and it is shaped like the truth. It names no one and it does not bend toward any story. Ahead of you Dray holds the lamp steady and does not turn his head. Behind you Corv's coil shifts on his shoulder, and Hessa's step stays even, the cut lashing still wrapped in her sleeve. Below, the grade bends toward the store-sheds, and the board in the keeper's hut is the only thing on this road that has written the answer down.",
-      "sceneSummary": "Walking down to the upper store, Vell asked Aske what he knew of the store-keeper's second; he gave only a short man who keeps the tally-board neatly, and no name.",
+      "narration": "You say it aloud while the lamp still swings and the hut is a dark square at the grade's foot. \"Before anyone reaches the board, here is what it must show: one coil of this hemp signed out to Aske Verrel this morning, in the second's hand, with the hour set beside it. A line for the coil, a mark for the hand. If it holds that, Aske's account stands. If it holds nothing, we will all have heard that it should have.\" The words settle into the stone and stay there. Nobody has to agree for it to be kept.\n\nDray stops with the lamp half-raised and does not argue. Corv shifts his coil on his shoulder and nods once, short, as a man does when a rule he already lives by is put into the open. Aske's hand goes to his buttoned cuff, then falls away. \"That's fair,\" he says, and it costs him something to say it plain. Hessa, a step behind with the cut lashing in her sleeve, watches the rest of you in turn and keeps her mouth shut. Quill's pencil is already moving, copying the sentence out whole, and she mutters that it is rare to see the test written before the answer.\n\nThe store-sheds are close enough now to smell: tar, damp hemp, cold lamp-oil. A thin light shows under the hut's door, so someone is awake behind it, and a latch scrapes on the far side before anyone has knocked.",
+      "sceneSummary": "Walking down to the upper store, Vell stated aloud what the tally-board must show for Aske's account to stand, so the test is on record before the crew reaches the hut; a light shows under the store-keeper's door.",
       "choices": [
         {
-          "label": "Lay it out for Dray and Corv as you walk: if the board shows no coil signed out to Aske, what does that do to his account, and to theirs",
-          "attribute": "mental",
-          "subAttribute": "reason",
+          "label": "Knock at the store-keeper's hut and ask plainly for the second and the tally-board",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Ask Corv, quietly, what the store-keeper's second is like to deal with and who else might sign for a coil",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
+          "label": "Have the second read every line signed out this morning aloud, and set the board against the sledge line and the cuff-threads in front of the whole crew",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.5
+          },
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "scout"
+            "plan",
+            "study",
+            "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "honest_price",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -316,22 +327,20 @@
           "_n": 1
         },
         {
-          "label": "Settle in your own mind what the board must show before anyone reaches the hut, and say it aloud so it stands on the record before the crew hears it",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Stop outside the hut and take a clear look at who is inside and what the door hides before anyone knocks",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.5,
-            "chaos_order": 0.3
+            "concrete_abstract": -0.2
           },
-          "difficulty": "hard",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "persuade",
-            "risky"
+            "scout",
+            "careful"
           ],
-          "abilityId": "standing_word",
-          "spend": "standard",
+          "abilityId": "numenwork",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -339,23 +348,27 @@
           "_n": 2
         },
         {
-          "label": "Walk on in silence and take the grade's measure; watch who watches the lamp",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask Dray whether anyone but the second ever had cause to touch the board",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "persuade",
+            "plan"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 3
+          "from": {
+            "id": "quill",
+            "name": "Quill"
+          },
+          "says": "Before we knock, ask him who else has a hand on that board. It would be a pity to trust it and find it was open to anyone."
         }
       ],
       "deeds": [],
@@ -369,32 +382,32 @@
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Walking down to the upper store, Aske described the store-keeper's second only as a short man who keeps the tally-board; no name yet. The board remains the check."
+          "note": "Vell stated aloud, before the crew, what the store-keeper's tally-board must show for Aske's account to stand; the party is at the store-sheds and a light shows under the hut's door."
         }
       ],
       "stageOps": [],
       "scene": {
-        "setting": "Outdoors on the Lower Terrace grade, descending the lower switchback toward the upper store, deep night in mid-spring, grey grown-stone under lamplight.",
+        "setting": "Outdoors at the foot of the lower switchback, just short of the upper store-sheds, deep night in mid-spring, grey grown-stone under Dray's lamp; the store-keeper's hut ahead shows a thin light under its door.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "at your shoulder, pencil moving on the page"
+            "state": "at your shoulder, copying your stated test onto the page"
           },
           {
             "name": "Dray Pell",
-            "state": "ahead with the lamp, not turning his head"
+            "state": "holding the lamp, saying nothing"
           },
           {
             "name": "Corv Quarrie",
-            "state": "behind you, coil over his shoulder"
+            "state": "beside you, coil over his shoulder, nodding"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "a step behind Dray, cut lashing wrapped in her sleeve"
+            "state": "a step behind, cut lashing wrapped in her sleeve"
           },
           {
             "name": "Aske Verrel",
-            "state": "one pace ahead, half-crystal pocketed, cuff buttoned down"
+            "state": "one pace ahead, cuff buttoned down, half-crystal pocketed"
           }
         ],
         "objects": [
@@ -402,65 +415,106 @@
           "Corv's coil of rope",
           "the third sledge's cut lashing, wrapped in Hessa's sleeve",
           "the sawn rope-end, left at the bend",
-          "Vell's second book, in her coat"
+          "Vell's second book, in her coat",
+          "the store-keeper's hut and its tally-board, ahead"
         ],
         "threads": [
-          "who the store-keeper's short second is and whether the upper-store tally-board shows a coil signed out to Aske",
+          "whether the board shows a coil signed out to Aske, in the second's hand and with an hour set against it",
+          "who the store-keeper's short second is",
           "who retied the tuck and sawed the line",
           "whether Aske brushed the line without knowing",
-          "who Aske was watching the sledges for",
-          "whether the loading-shed rack stock was checked"
+          "who someone inside the hut is, with a light on at this hour"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "aske-verrel",
+          "npcId": "dray-pell",
           "here": true,
-          "note": "Answered Vell's question about the store-keeper's second plainly: a short man who keeps the tally-board neatly, no name, nothing more.",
-          "learned": [
-            "Describes the store-keeper's second as short, neat with the board, always seeming to count",
-            "Never asked the second's name and would like to have it"
-          ],
-          "relationshipDelta": 0
+          "note": "Raised no argument when Vell put the test aloud; keeps the lamp steady and walks on."
         },
         {
           "op": "update",
-          "npcId": "quill",
+          "npcId": "corv-lead-man",
           "here": true,
-          "note": "Moved closer to Aske's side and kept her pencil on the page as he answered."
+          "note": "Nodded once at the test Vell stated aloud; his coil still on his shoulder."
+        },
+        {
+          "op": "update",
+          "npcId": "the-singer",
+          "here": true,
+          "note": "Called Vell's stated test fair, plainly, and let his hand fall from his cuff."
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Said nothing, watching each of you in turn."
         }
       ],
-      "factUpdates": [],
-      "codexUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Before the party reached the upper store hut, Vell stated aloud, in front of Dray Pell, Corv, Hessa, Aske and Quill, what the tally-board must show for Aske Verrel's account to stand: one coil of this hemp signed out to Aske this morning, in the second's hand, with the hour set beside it. A coil unsigned or an unlisted hour means his account does not stand.",
+          "by": "Vell Saumblau",
+          "to": "the tally-board test",
+          "at": "foot of the lower switchback, short of the upper store hut"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "The upper store-sheds sit at the foot of the lower switchback; the store-keeper's hut, with a light showing under its door at this hour, is the first building the grade reaches.",
+          "subPlace": {
+            "name": "The Upper Store Hut",
+            "parent": "harmonic_heights_terrace",
+            "note": "The store-keeper's hut at the foot of the lower switchback, where the tally-board is kept.",
+            "visited": false
+          }
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "quest-the-lawspeakers-seal",
+          "label": "The Lawspeaker's Seal",
+          "kind": "lore",
+          "fact": "Before reaching the store hut, Vell said aloud what the tally-board must show for Aske Verrel's account to stand, so the test is on the record before anyone sees the board.",
+          "links": [
+            "standing-word",
+            "aske-verrel",
+            "harmonic-heights-terrace"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a stretch of the walk down the grade"
+        "why": "a few minutes walking down to the store-sheds"
       },
-      "sceneEnded": false
+      "sceneEnded": false,
+      "imagePrompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Walking down to the upper store, Vell stated aloud what the tally-board must show for Aske's account to stand, so the test is on record before the…, at Harmonic Heights — Lower Terrace",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Walking%20down%20to%20the%20upper%20store%2C%20Vell%20stated%20aloud%20what%20the%20tally-board%20must%20show%20for%20Aske's%20account%20to%20stand%2C%20so%20the%20test%20is%20on%20record%20before%20the%E2%80%A6%2C%20at%20Harmonic%20Heights%20%E2%80%94%20Lower%20Terrace%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=55137&nologo=true"
     },
     "sceneState": {
-      "setting": "Outdoors on the Lower Terrace grade, descending the lower switchback toward the upper store, deep night in mid-spring, grey grown-stone under lamplight.",
+      "setting": "Outdoors at the foot of the lower switchback, just short of the upper store-sheds, deep night in mid-spring, grey grown-stone under Dray's lamp; the store-keeper's hut ahead shows a thin light under its door.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "at your shoulder, pencil moving on the page"
+          "state": "at your shoulder, copying your stated test onto the page"
         },
         {
           "name": "Dray Pell",
-          "state": "ahead with the lamp, not turning his head"
+          "state": "holding the lamp, saying nothing"
         },
         {
           "name": "Corv Quarrie",
-          "state": "behind you, coil over his shoulder"
+          "state": "beside you, coil over his shoulder, nodding"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "a step behind Dray, cut lashing wrapped in her sleeve"
+          "state": "a step behind, cut lashing wrapped in her sleeve"
         },
         {
           "name": "Aske Verrel",
-          "state": "one pace ahead, half-crystal pocketed, cuff buttoned down"
+          "state": "one pace ahead, cuff buttoned down, half-crystal pocketed"
         }
       ],
       "objects": [
@@ -468,17 +522,18 @@
         "Corv's coil of rope",
         "the third sledge's cut lashing, wrapped in Hessa's sleeve",
         "the sawn rope-end, left at the bend",
-        "Vell's second book, in her coat"
+        "Vell's second book, in her coat",
+        "the store-keeper's hut and its tally-board, ahead"
       ],
       "threads": [
-        "who the store-keeper's short second is and whether the upper-store tally-board shows a coil signed out to Aske",
+        "whether the board shows a coil signed out to Aske, in the second's hand and with an hour set against it",
+        "who the store-keeper's short second is",
         "who retied the tuck and sawed the line",
         "whether Aske brushed the line without knowing",
-        "who Aske was watching the sledges for",
-        "whether the loading-shed rack stock was checked"
+        "who someone inside the hut is, with a light on at this hour"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -489,7 +544,8 @@
     "schemaVersion": 1,
     "day": 7,
     "hour": 4,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -697,14 +753,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Plain Seeing on Aske Verrel's hands and sleeves found no grey felt and no blade-oil, only a few pale hemp threads caught in his left cuff; their source is unknown.",
         "Aske Verrel's cuff-threads match the sawn rope-end and the lashing in hemp stock, but were shed rather than cut, so they show contact with the line and not the blade.",
         "Aske Verrel says the cuff-threads came from a coil carried that morning from the upper store, and admits he may have brushed the line unknowing.",
         "Corv says upper-store and shed-rack hemp are the same spinning; the cuff-threads cannot be traced to one source by fibre alone, and Corv did not pull from the upper store today.",
         "Aske says he walked up from the low yard gate and was handed the coil by the store-keeper's short second who keeps the tally-board; he conceded he may have brushed the line. Corv says the tally-board would hold any sign-out.",
         "Aske agreed to walk down to the upper store with Vell and have the store-keeper's second and the tally-board answer before the crew; Dray will come too.",
         "Vell paid Aske his half-crystal before the crew and set out for the upper store, with Dray Pell, Corv, Hessa and Quill along, to have the store-keeper's second and the tally-board answer.",
-        "Walking down to the upper store, Aske described the store-keeper's second only as a short man who keeps the tally-board; no name yet. The board remains the check."
+        "Walking down to the upper store, Aske described the store-keeper's second only as a short man who keeps the tally-board; no name yet. The board remains the check.",
+        "Vell stated aloud, before the crew, what the store-keeper's tally-board must show for Aske's account to stand; the party is at the store-sheds and a light shows under the hut's door."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1412,7 +1468,6 @@
       },
       "relationship": 10,
       "history": [
-        "[d6] Watching down the grade toward the singing, hands drawn into her sleeves.",
         "[d6] Watched Dray as the lashing was seen.",
         "[d6] Told Vell quietly that the full coin reached her, counted aloud at the crate, and that nothing hangs on it.",
         "[d6] Stayed quiet at Vell's shoulder while Dray talked.",
@@ -1421,7 +1476,8 @@
         "[d7] Kept her eyes on the singer's face as his account was fixed.",
         "[d7] Held the third sledge's cut lashing to the lamp.",
         "[d7] Wrapped the third sledge's cut lashing in her sleeve to carry it down.",
-        "[d7] Fell in behind Dray with the cut lashing in her sleeve."
+        "[d7] Fell in behind Dray with the cut lashing in her sleeve.",
+        "[d7] Said nothing, watching each of you in turn."
       ],
       "knownFacts": [
         "Cannot leave the wall until the week's rope is paid out",
@@ -1450,7 +1506,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 34,
+      "met": 35,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
       "_portraitTier": "devoted"
     },
@@ -1695,7 +1751,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d6] Watched Corv tie and said nothing.",
         "[d6] Stood close over the two hitches and said Corv's way is right-over-left and the sledge's tuck is not his; looked down the bend toward the singing.",
         "[d6] Accepted that the tuck was not Corv's and turned his question on what Corv saw at grey-dark.",
         "[d6] Held the lip beside Vell, shoulders squared, one hand near the lamp, as the singer came into the light.",
@@ -1704,7 +1759,8 @@
         "[d7] Watched the cuff-threads laid against the sawn end and his own lashing, jaw tight.",
         "[d7] Handed Corv the first word on the store stock instead of answering himself.",
         "[d7] Said he will leave Hobb and Wick with the line and walk down with Vell.",
-        "[d7] Took the lamp and led the party downgrade, leaving the Tuck brothers with the line."
+        "[d7] Took the lamp and led the party downgrade, leaving the Tuck brothers with the line.",
+        "[d7] Raised no argument when Vell put the test aloud; keeps the lamp steady and walks on."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1734,7 +1790,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 26,
+      "met": 27,
       "grown": {
         "wants": [
           {
@@ -1826,7 +1882,6 @@
       },
       "relationship": 8,
       "history": [
-        "[d6] Held his palm level while Vell laid his hitch against the sledge's tuck, and watched Dray's face rather than the knots.",
         "[d6] Answered Dray level; his hands are not quite steady.",
         "[d6] You know this person's name now: Corv Quarrie (was \"Corv Ivar Quarrie\")",
         "[d6] Dropped his coil and stood plain in the lamplight, hands open, as the singer came up.",
@@ -1835,7 +1890,8 @@
         "[d7] Answered that upper-store coil does not ride in line stock without a cross-check and that he did not pull from it today; added that the store and rack hemp are the same spinning.",
         "[d7] Said the store-keeper's second keeps the tally-board and any coil leaving the upper store would be signed out on it.",
         "[d7] Named the store-keeper's hut as where the tally-board is kept.",
-        "[d7] Picked up his coil and followed the party down."
+        "[d7] Picked up his coil and followed the party down.",
+        "[d7] Nodded once at the test Vell stated aloud; his coil still on his shoulder."
       ],
       "knownFacts": [
         "Asked how Vell would test it, and was told felt against felt and cut against blade before any name",
@@ -1863,7 +1919,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 22,
+      "met": 23,
       "grown": {
         "wants": [
           {
@@ -2128,7 +2184,8 @@
       "history": [
         "[d7] Stepped to the print at Vell's request and set his boot beside it; admitted standing at the bend at grey-dark, denied touching the rope.",
         "[d7] Repeated his admission at Vell's asking and had it fixed under a Standing Word: he stood at the bend at grey-dark watching the sledges and did not touch the rope.",
-        "[d7] Offered the upper-store coil as the source of the hemp and conceded he may have brushed the line unknowing."
+        "[d7] Offered the upper-store coil as the source of the hemp and conceded he may have brushed the line unknowing.",
+        "[d7] Called Vell's stated test fair, plainly, and let his hand fall from his cuff."
       ],
       "knownFacts": [
         "Stood at the outer lip of the lower switchback at grey-dark watching the sledges",
@@ -2149,7 +2206,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 3,
+      "met": 4,
       "grown": {
         "wants": [
           {
@@ -2304,7 +2361,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d5] The Cantor's side door of the Warden Council's hall lets onto the kitchen yard.",
         "[d5] The kitchen yard behind the Warden Council's hall is wet slate with a rain-barrel, split kindling, and the Cantor's worn-step side door; one set of scuffed-heel prints leads to the door and none lead away.",
         "[d5] The Cantor's side door opens onto a warm side passage with a kettle cooling inside.",
         "[d5] The Cantor's side door opens onto a short stone passage leading to a small kitchen room with a scrubbed table and a hooked kettle over banked coals.",
@@ -2315,7 +2371,8 @@
         "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow.",
         "[d6] The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found.",
         "[d6] A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges.",
-        "[d6] At the lower switchback bend, Corv's hitch was laid beside the third sledge's retied tuck and the two compared before Dray Pell and the crew."
+        "[d6] At the lower switchback bend, Corv's hitch was laid beside the third sledge's retied tuck and the two compared before Dray Pell and the crew.",
+        "[d7] The upper store-sheds sit at the foot of the lower switchback; the store-keeper's hut, with a light showing under its door at this hour, is the first building the grade reaches."
       ],
       "flags": {},
       "subPlaces": {
@@ -2366,6 +2423,14 @@
           "lastSeen": 6,
           "visited": true,
           "note": "The slowing bend of the grade; a sawn rope-end and grey felt lie at its inner side, a single still print at its outer lip."
+        },
+        "the-upper-store-hut": {
+          "name": "The Upper Store Hut",
+          "parentId": "harmonic_heights_terrace",
+          "day": 7,
+          "lastSeen": 7,
+          "visited": false,
+          "note": "The store-keeper's hut at the foot of the lower switchback, where the tally-board is kept."
         }
       },
       "lastVisit": 5,
@@ -4018,7 +4083,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 144,
+    "turnsSinceOffer": 145,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7689,7 +7754,8 @@
           "[d7] Aske Verrel's cuff-threads are the same hemp stock as the sawn rope-end and the third sledge's lashing, but shed through contact rather than cut by the blade, so they link him to the rope and not to the cut.",
           "[d7] Aske Verrel says the cuff-threads came from a coil carried from the upper store that morning, and concedes he may have brushed the sledge line without knowing; the threads cannot be traced to one source or the other by fibre alone.",
           "[d7] Aske Verrel says he came up from the low yard gate and was handed an upper-store coil by the store-keeper's short second who keeps the tally-board; Corv says the tally-board would record any coil signed out. Neither claim is checked yet.",
-          "[d7] Vell, Aske Verrel and Dray Pell are going down to the upper store to have the store-keeper's short second and the tally-board answer whether a coil was signed out to Aske."
+          "[d7] Vell, Aske Verrel and Dray Pell are going down to the upper store to have the store-keeper's short second and the tally-board answer whether a coil was signed out to Aske.",
+          "[d7] Before reaching the store hut, Vell said aloud what the tally-board must show for Aske Verrel's account to stand, so the test is on the record before anyone sees the board."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -8351,17 +8417,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.456519392133007,
-    "patient": 0.48277183304503346,
-    "craft": 0.6212208935433653,
-    "generous": 2.3309445620436495,
-    "cautious": 24.973714342848904,
-    "strategic": 9.589438179094056,
-    "social": 21.7644364884966,
-    "risky": 1.1910759073442483,
-    "carousing": 0.045557838972782656,
-    "ruthless": 1.3091746011235772,
-    "physical": 0.35801430795623457
+    "cerebral": 20.92010640732968,
+    "patient": 0.4707025372189076,
+    "craft": 0.6056903712047812,
+    "generous": 2.2726709479925584,
+    "cautious": 24.349371484277682,
+    "strategic": 10.349702224616705,
+    "social": 22.220325576284186,
+    "risky": 2.161299009660642,
+    "carousing": 0.04441889299846309,
+    "ruthless": 1.2764452360954877,
+    "physical": 0.34906395025732867
   },
   "aptitudes": [
     "silver_tongue",
@@ -8371,7 +8437,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 133,
+  "actionCount": 134,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8428,6 +8494,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 100,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: Walking down to the upper store, Vell stated aloud what the tally-board must show for Aske's acc",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20woman%20in%20her%20early%20thirties%2C%20tall%20and%20slender%2C%20with%20a%20calm%2C%20intelligent%20oval%20face%2C%20high%E2%80%A6.%20The%20moment%3A%20Walking%20down%20to%20the%20upper%20store%2C%20Vell%20stated%20aloud%20what%20the%20tally-board%20must%20show%20for%20Aske's%20account%20to%20stand%2C%20so%20the%20test%20is%20on%20record%20before%20the%E2%80%A6%2C%20at%20Harmonic%20Heights%20%E2%80%94%20Lower%20Terrace%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=55137&nologo=true",
+      "caption": "Walking down to the upper store, Vell stated aloud what the tally-board must show for Aske",
+      "worldDay": 166,
+      "at": "2026-12-13T23:14:21.190Z"
+    },
     {
       "kind": "moment",
       "prompt": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high…. The moment: At the lower switchback bend, Vell fixed Aske Verrel's admission under a Standing Word: he stood",
@@ -8740,8 +8814,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797203636093,
-  "rev": 408,
+  "updatedAt": 1797203661190,
+  "rev": 410,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8758,7 +8832,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 76
+    "the_echo_vale": 77
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -9124,10 +9198,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T23:13:56.084Z",
+      "lastAt": "2026-12-13T23:14:21.086Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 67
+      "beats": 68
     }
   ],
   "filmsUnlocked": {
@@ -10054,24 +10128,33 @@
       "by": "Vell Saumblau",
       "to": "Aske Verrel",
       "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f108",
+      "text": "Before the party reached the upper store hut, Vell stated aloud, in front of Dray Pell, Corv, Hessa, Aske and Quill, what the tally-board must show for Aske Verrel's account to stand: one coil of this hemp signed out to Aske this morning, in the second's hand, with the hour set beside it. A coil…",
+      "day": 7,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the tally-board test",
+      "at": "foot of the lower switchback, short of the upper store hut"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 122,
-    "choices": 121,
-    "questUpdates": 108,
-    "scene": 121,
-    "factUpdates": 82,
-    "codexUpdates": 81,
-    "placeUpdates": 42,
-    "sceneEnded": 110,
+    "sceneSummary": 123,
+    "choices": 122,
+    "questUpdates": 109,
+    "scene": 122,
+    "factUpdates": 83,
+    "codexUpdates": 82,
+    "placeUpdates": 43,
+    "sceneEnded": 111,
     "generateRequest": 2,
-    "characterDeltas": 96,
-    "npcUpdates": 108,
-    "timeOps": 97,
+    "characterDeltas": 97,
+    "npcUpdates": 109,
+    "timeOps": 98,
     "_engineClosedScene": 7,
     "ledgerEvents": 6,
     "gambitApt": 1,
@@ -10083,7 +10166,7 @@
     "exchangeOps": 2,
     "imagePrompt": 2
   },
-  "_opTurns": 122,
+  "_opTurns": 123,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -10103,7 +10186,7 @@
       "held_truth": 4,
       "scholars_margin": 6,
       "unbearable_word": 2,
-      "standing_word": 10,
+      "standing_word": 11,
       "direct_path": 2,
       "honest_price": 5,
       "known_price": 2
@@ -10551,9 +10634,9 @@
     "scout": 16,
     "investigate": 31,
     "analyze": 10,
-    "persuade": 59,
-    "plan": 17,
-    "risky": 11,
+    "persuade": 60,
+    "plan": 18,
+    "risky": 12,
     "discipline": 2,
     "gamble": 1,
     "travel": 19,
@@ -10689,7 +10772,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 98,
+  "_sincePair": 99,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10828,503 +10911,503 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "location": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "region": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "mapHere": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "groundDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "sovereignMark": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "seats": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "lore": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "traditionMotiveDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "sheetsDetail": {
-      "reached": 72,
-      "produced": 68
+      "reached": 73,
+      "produced": 69
     },
     "rules": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "recentTurns": {
-      "reached": 72,
-      "produced": 68
+      "reached": 73,
+      "produced": 69
     },
     "timeLabel": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "npcRegistryDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "mintedUnmetDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "standingDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "recalledDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "caravansDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "presenceDetail": {
-      "reached": 72,
-      "produced": 10
+      "reached": 73,
+      "produced": 11
     },
     "worthHereDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "sceneState": {
-      "reached": 72,
-      "produced": 68
+      "reached": 73,
+      "produced": 69
     },
     "holdingsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "archDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "debtsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "questsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "structuredQuestsDetail": {
-      "reached": 72,
-      "produced": 48
+      "reached": 73,
+      "produced": 49
     },
     "traditionArcDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "companionsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "placeMemoryDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "agesMissingDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "newsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "worldArcsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "legendsPursuableDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "reachableDeadDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "resolution": {
-      "reached": 72,
-      "produced": 70
+      "reached": 73,
+      "produced": 71
     },
     "playerInput": {
-      "reached": 72,
+      "reached": 73,
       "produced": 2
     },
     "exactWords": {
-      "reached": 72,
+      "reached": 73,
       "produced": 12
     },
     "travelDirective": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 4
     },
     "encounterOfferDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 72,
-      "produced": 31
+      "reached": 73,
+      "produced": 32
     },
     "pairDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "heldDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 11
     },
     "placeSlipDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "claimsDetail": {
-      "reached": 72,
-      "produced": 71
+      "reached": 73,
+      "produced": 72
     },
     "evolvedItemsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "perilNote": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "bookkeepingRestate": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "heldMeetDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "repairPanelDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "teacherDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "availableEncounters": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "partyDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "registerDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "legendDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "assignmentsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "schoolsDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "sharedCanonDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "wishesDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "journeyDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "benchDetail": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "housesHereDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 72,
-      "produced": 72
+      "reached": 73,
+      "produced": 73
     },
     "jobsDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 72,
+      "reached": 73,
       "produced": 32
     },
     "passageDetail": {
-      "reached": 71,
+      "reached": 72,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 35,
+      "reached": 36,
       "produced": 17
     },
     "namesTakenDetail": {
-      "reached": 29,
-      "produced": 29
+      "reached": 30,
+      "produced": 30
     },
     "lastSceneDetail": {
-      "reached": 25,
+      "reached": 26,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "askAlongDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "choiceWaysDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "mindHeldDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     }
   },
@@ -11486,14 +11569,6 @@
   },
   "storyBefore": [
     {
-      "player": "Name the price of staying silent down there aloud, so the singer hears exactly what hiding costs them tonight",
-      "summary": "At the lower switchback bend, Vell named aloud the price of the singer's silence, and the figure at the next turn broke off its note and began walking up the grade to answer.",
-      "narration": "You raise your voice just enough to carry down the grade and name the price, plainly, to the shape at the next turn. Standing still in the dark costs a man his footing here, you say: the haul is halted behind you, every hand on it knows a thin man in a grey coat stood at the bend at grey-dark, and the longer the singer stays hidden and humming, the more that hiding looks like the cut. A voice that answers to someone can walk up the grade and say so tonight. A voice that stays in the dark gets named for the rope. Honest Price holds each word at its true weight, with nothing softened to coax an answer and nothing padded to frighten one.\n\nThe thin flat note stops mid-breath. For a moment nothing climbs the grade but the cold and the faint tick of grown-stone settling. Behind you Dray shifts his grip on the rail, and Hessa takes a half step closer, hands still in her sleeves. Quill lowers her voice to a bare whisper: \"Oh, that landed. Listen, the sandal-scrape has started again, slower.\"\n\nThe narrow shape at the next bend uncurls from its stillness and comes up the grade. It does not hurry and it does not hide. You hear the scrape of each step now, and the first words that reach you are low and cracked from singing: \"Name it, then. What does it cost me to come up?\"\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-      "degree": "success",
-      "at": "2026-12-13T21:27:12.476Z",
-      "day": 6
-    },
-    {
       "player": "Step back from the lip beside Dray and Corv and let the singer climb into the lamplight unprompted",
       "summary": "Vell stepped back beside Dray and Corv at the lower switchback bend and let the singer climb into the lamplight: a thin figure in a grey coat who stopped at the edge of the light and asked again what coming up would cost.",
       "narration": "You step back from the lip, a pace behind Dray and Corv, and let the three of you stand as a line against the lamplight. Dray's shoulders square. Corv drops his coil off his shoulder onto the stone and stands where the lamp catches him plainly, hands open at his sides. Behind you the roped sledges creak once against their lines and go still, and Hobb and Wick stop shifting their feet.\n\nThe sandal-scrape comes up the grade, slow and even, a step and a pause and a step. The thin flat note has stopped altogether, and what replaces it is breathing, a long worn-out draw of air that carries up the last turn ahead of its owner. Quill's lens stays down. Hessa, a step behind your shoulder, takes her hands out of her sleeves.\n\nThen the singer rounds the bend and the lamplight finds a narrow figure, hood back, cracked mouth still half-open on the end of the note. A grey coat, long in the sleeve and tight across thin shoulders, and narrow-toed boots gone pale with the dust of the grade. The figure stops at the edge of the light, well short of the print at the outer lip, and looks at each of you in turn before it speaks, and it asks the same question again, lower now: what will coming up cost?",
@@ -11560,7 +11635,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 59,
+    "read": 60,
     "found": 4,
     "last": [
       {
@@ -12063,49 +12138,15 @@
   ],
   "_keeperTrial": {
     "since": "2026-12-13T19:48:24.440Z",
-    "asked": 22,
+    "asked": 23,
     "failed": 0,
-    "ms": 23350,
-    "read": 76340,
-    "wrote": 983,
-    "gave": 150,
+    "ms": 24227,
+    "read": 80119,
+    "wrote": 1020,
+    "gave": 155,
     "untold": 9,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-13T23:11:13.400Z",
-        "ms": 897,
-        "of": 48,
-        "gave": [
-          {
-            "text": "The pale hemp threads in Aske Verrel's left cuff are the same rope stock as the sawn rope-end and the third sledge's…"
-          },
-          {
-            "text": "Aske Verrel said: \"He stood at the bend at grey-dark watching the sledges, and did not touch the rope.\" Nobody has…"
-          },
-          {
-            "text": "Aske Verrel: Repeated his admission at Vell's asking and had it fixed under a Standing Word: he stood at the bend at…"
-          },
-          {
-            "text": "About Aske Verrel: Says he did not touch the rope"
-          },
-          {
-            "text": "A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood…"
-          },
-          {
-            "text": "The singer's boot set beside the narrow-toed print at the outer lip shows the same narrow last but a squarer heel; the…"
-          },
-          {
-            "text": "The sawn rope-end by the print and the fresh cut on the third sledge's lashing were made by the same blade in one…"
-          },
-          {
-            "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv…"
-          },
-          {
-            "text": "Vell told Dray Pell and Corv, before the crew, that whoever retied the third sledge's tuck copied Corv's direction…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T23:11:44.738Z",
         "ms": 1069,
@@ -12236,6 +12277,28 @@
             "text": "The singer's boot set beside the narrow-toed print at the outer lip shows the same narrow last but a squarer heel; the…"
           }
         ]
+      },
+      {
+        "at": "2026-12-13T23:14:02.083Z",
+        "ms": 877,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Corv Quarrie: Named the store-keeper's hut as where the tally-board is kept."
+          },
+          {
+            "text": "Corv Quarrie said: \"A coil leaving the upper store would be signed out on the tally-board kept by the store-keeper's…"
+          },
+          {
+            "text": "Aske Verrel said: \"Aske Verrel walked up to the bend from the low yard gate under the store-sheds, and was handed the…"
+          },
+          {
+            "text": "Corv Dray ties his haul-hitch right-over-left, tight, with the tail dressed short and flat; the retied tuck on the…"
+          },
+          {
+            "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv…"
+          }
+        ]
       }
     ],
     "pairs": [
@@ -12262,15 +12325,15 @@
       "same": 0
     }
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 0,
   "_choiceFit": {
-    "turns": 16,
-    "choices": 53,
-    "fitting": 42,
-    "hardestFits": 14,
-    "hard": 9,
-    "withCompany": 16,
-    "theirs": 11,
+    "turns": 17,
+    "choices": 56,
+    "fitting": 45,
+    "hardestFits": 15,
+    "hard": 10,
+    "withCompany": 17,
+    "theirs": 12,
     "reach": 0
   },
   "_safeFor": 0,
@@ -12278,5 +12341,9 @@
     "",
     "",
     ""
-  ]
+  ],
+  "_placeSlip": {
+    "id": "old_switchback",
+    "name": "Switchback"
+  }
 }

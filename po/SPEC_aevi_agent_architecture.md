@@ -641,3 +641,48 @@ Rails for every wave: three model hops in a row on a solo turn; a mind rail of f
 3. After an amendment, witnesses outside the reach remember. **"Yes... or they misremember..."** Three outcomes by rule, and misremembering becomes a general way for a view to be wrong (§12g).
 4. A person's wants, fears and secrets are canon about them. **"Yes."**
 5. The paid picture plan. **"Wait."**
+
+## 14 · The choices are the character's own thinking (Erik, 2026-12-13 14:27)
+
+> "The choices presented reflect the character's mind and abilities. A physical character would think of physical options of increased challenge because that's what they're good at... an intellectual the opposite."
+
+**Today** the rule is variety for its own sake: "3 or 4, genuinely different approaches" (`engine/gm.js`, the choices line, and SNG-214 for the crafts on them). It doesn't look at who is choosing. A smith and an archivist in the same doorway are offered the same four.
+
+**The change:** a turn's choices are **what this character would think of**. In §12's terms, the list is part of the character's *view*. The door is the same door; what each person sees in it isn't.
+
+### 14a · What shapes the list
+
+| From the sheet | What it does to the choices |
+|---|---|
+| **What they're good at** (top sub-attributes; the crafts with the best chance *here*; what their background does every day) | Most of the list comes from here, **and it reaches higher**. A strong climber is offered the wall, not the stair. An archivist is offered the cross-check across six weeks of ledgers, not "look closer". Ambition scales with competence: the hard thing in their own field is the thing they'd think of. |
+| **Their mind** (temperament, drive, wants, fears, from the bio and, once it exists, their own sheet as §10 keeps it) | One choice is how *they* would react, in their voice. Vell, who can't leave a wrong word alone, is offered the correction. |
+| **What they don't have** | They aren't handed it. A character with no way to move isn't offered the leap. |
+
+### 14b · So nobody is boxed in
+
+- **Typing is always open** (rule 7 already says so). The list is what they'd think of, never what they're allowed to do.
+- **The thought they wouldn't have comes from someone beside them.** A companion or party member offers the option from outside their grain, in that person's voice: *Quill: "We could just ask at the pump."* It's marked as theirs. This gives companions a job every turn, and it's the plainest reason to travel with someone unlike you.
+- **Variety still holds, inside the character's range.** SNG-214's rule stays: no two choices the same approach, no craft repeated across the list.
+- **One reach.** When the scene has an obvious answer outside their strengths, one choice may be it, marked as a reach ("This feels reckless" already exists). A character who only ever sees their best side never has a reason to learn anything.
+- **At a table, each player sees their own list** for the same beat. Three people, one locked door, three different sets of ideas.
+
+### 14c · How it's built (small; it doesn't wait for the waves)
+
+- **Code** works out a short line per turn, the same way it already works out chances: their two strongest sub-attributes, their three best crafts for this place, their background's daily work, and two words of temperament. One new registry row, placed late in the prompt because it changes with the scene.
+- **The prompt's choices line** changes from "genuinely different approaches" to: *different approaches this character would think of; lead with what they're good at and let the best of those be ambitious; one in their own temper; one reach at most; never one they have no means for.*
+- **Choice fields** gain `from: "self" | "<companion or member id>" | "reach"`, so the screen can show whose idea it is.
+- **When the agents exist**, this is the 🧭 Choice writer reading the 📜 Self packet and the character's own mind. Nothing here needs them first.
+
+### 14d · It also answers two findings
+
+- **P17** (Vell's pencil rubbing was "reckless" at 35% though she has done it "a hundred times"): her background's daily work now shapes both what she's offered and how hard it reads.
+- **P6** (every starting craft at 18–32%): the list leads with where the character is strongest in this place, so a new player's first choices aren't four long shots.
+
+### 14e · Tests
+
+- two characters with opposite strengths, given the same saved scene, get lists that share at most one choice;
+- the hardest choice on a list is in one of the character's two strongest fields;
+- no choice needs a function the character has no craft for, unless it's marked a reach or comes from someone beside them;
+- with a companion present, at least one turn in three carries a choice from them, marked as theirs;
+- a typed act outside the list resolves exactly as before.
+

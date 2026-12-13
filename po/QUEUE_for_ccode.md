@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-13 14:27 · THE CHOICES ARE THE CHARACTER'S OWN THINKING — architecture spec **§14**
+Erik: *"The choices presented reflect the character's mind and abilities. A physical character would think of physical options of increased challenge because that's what they're good at... an intellectual the opposite."* Small and doesn't wait for the waves: one registry row worked out in code (strongest sub-attributes, best crafts here, the background's daily work, temperament), the choices line in the prompt reworded, and `from` on a choice so a companion's idea shows as theirs. The prompt wording is in §14c for you to place. Answers P17 and P6.
+
 ### ⛑ 2026-12-13 11:46 · THE CANON, AND THE BUILD ORDER — `po/AEVI_20261213_the_canon.md`
 Erik: *"The fix is a Canon keeper… We need to get all these agents made and starting to work."* Architecture spec **§12** (truth is ruled before the telling; views; sheets grow on a cause; FORESEE and REVEAL read the ledger; time and reality crafts amend it) and **§13** (eight waves). **Review §12 first, then Wave 1 in shadow.** §10's "borne out" is superseded by §12e.
 

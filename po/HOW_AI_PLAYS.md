@@ -21,7 +21,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 ## 2 · Spend what you've earned, every level
 
 - **Attribute points and skill points get spent before the next turn.** "1 point to spend" and "4 skill pt" are badges in the side panel; a player never leaves them.
-- **Attributes:** raise what your crafts roll on. Each craft shows its roll (🎲 Insight, Reason/Insight…). Count which attribute your most-used crafts share and raise that. The + button asks for a second tap to confirm.
+- **Attributes:** raise what your crafts roll on. Spend them by real taps (the computer tool, or a `find` ref clicked twice): two scripted `.click()` calls in one script don't spend (U27). Each craft shows its roll (🎲 Insight, Reason/Insight…). Count which attribute your most-used crafts share and raise that. The + button asks for a second tap to confirm.
 - **Skill points learn new crafts (breadth); ranks come from use (depth).** Open *Level Up* from the Abilities panel. Read the "Suggested for you" list, pick what fits how the character actually plays, and keep the leftover if nothing fits. Note when you're at capacity (8 of 8).
 - **Practice matters.** A craft one or two uses from its next rank ("practiced 13/16") is worth reaching for when the fiction allows.
 
@@ -29,7 +29,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 
 - **Want something.** Each character has a want (the party block shows it). Pick acts that move it, and say what the character is after in typed acts when the choices don't fit.
 - **Use your crafts.** A choice with a craft (✦ and an energy cost) practices it; plain acts don't. Prefer the craft when the odds are fair.
-- **Gather people.** Ask the ones who help you to travel with you (＋ beside "Here, and might come if asked"). Followers matter more as the game goes on.
+- **Gather people.** Ask the ones who help you to travel with you (＋ beside "Here, and might come if asked"). Followers matter more as the game goes on. **Ask in the story first** (a typed act in your voice), and use the ＋ only for someone the telling says is willing: if they just said no, the ＋ would override them (Session 28, F172).
 - **When someone becomes an ally, or you gain coin or a place, open the character sheet's tabs** (Erik, 12-13: "did you check your character screens to see where you might want her to work for you?"). **⚒ Work** posts a job and puts people on it (Watch, Escort, Carry word, Seek, Work a place, Trade trip, Treat with). **⌂ Holdings** has the places you hold and who works them. **⚔ Bands** and **♜ Legion** have your forces. The **Purse** says what you can actually pay; check it before you promise money in a typed act.
 - **Fixing what the game got wrong goes through its own doors, in this order**, and only with Erik's word: **🔧 Repair character** on the sheet (data wrong since creation: origin, background, form, domains, crafts you never chose, ranks that drifted; every change logged and reversible), then **⚙ Author** (god-mode: xp, level, skill points, vitals, abilities, items, world arcs; logged). Neither can set the purse yet (12-13); until it can, say so and ask before touching a save by hand. A hand edit bumps `rev` and leaves an `authorEdits` line.
 - **Rest when you're low.** A Breather and Sleep are on the panel; Sleep closes the scene.

@@ -1804,14 +1804,6 @@
       {
         "day": 12,
         "worldDay": 166,
-        "text": "Halvex Coil, the Rewriter is spoken of: patching a district into silence.",
-        "tier": "murmur",
-        "section": "world",
-        "locationId": "the_service_ways"
-      },
-      {
-        "day": 12,
-        "worldDay": 166,
         "text": "Word from Radiant Plateau — Edge District — Overseer Grael of the Edge District: noticing a name that should not be there.",
         "tier": "murmur",
         "section": "world",
@@ -1966,13 +1958,21 @@
         "tier": "event",
         "section": "elsewhere",
         "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "Word reaches you: Vell laid Corv's hitch beside the retied tuck on the third sledge before Dray Pell and the Tuck brothers and showed it was a different, looser hand. (near harmonic heights terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "locationId": "harmonic_heights_terrace"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-13T20:56:58.804Z",
+    "lastSharedReadAt": "2026-12-13T23:26:35.688Z",
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "lastGenCount": 4004,
+    "lastGenCount": 4007,
     "wantProgress": {
       "holloway": {
         "progress": 0,
@@ -7477,6 +7477,9 @@
       ],
       "char-mxlyr5pq::2026-12-13T18:59:45.886Z": [
         "threnodist.deep"
+      ],
+      "char-mxkh6igz::2026-12-13T21:17:03.381Z": [
+        "echo_vale.radiant_plateau"
       ]
     },
     "unavenged": {
@@ -8071,7 +8074,7 @@
     "retrievalTried": {
       "the_farwalker": 99
     },
-    "updatesToldTo": "2.33.8",
+    "updatesToldTo": "2.33.11",
     "newsLog": [
       {
         "day": 12,
@@ -8706,6 +8709,23 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.8 — 1 fixed, 1 changed.",
         "loggedAt": "2026-12-13T20:57:04.420Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "Word reaches you: Vell laid Corv's hitch beside the retied tuck on the third sledge before Dray Pell and the Tuck brothers and showed it was a different, looser hand. (near harmonic heights terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-13T23:26:41.950Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.33.11",
+        "worldDay": 166,
+        "text": "The game was updated to v2.33.11 — 4 new, 6 fixed, 2 changed.",
+        "loggedAt": "2026-12-13T23:26:41.950Z"
       }
     ],
     "debts": {},
@@ -10674,8 +10694,8 @@
     "peacemaker"
   ],
   "actionCount": 154,
-  "updatedAt": 1797195424420,
-  "rev": 140,
+  "updatedAt": 1797204401950,
+  "rev": 142,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -11052,7 +11072,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 23,
       "grewDay": 12
@@ -11080,7 +11100,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -11090,7 +11110,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 13
@@ -11102,7 +11122,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 13
@@ -11133,7 +11153,7 @@
         "0": 28
       },
       "shrankDay": 12,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 13
@@ -11158,9 +11178,9 @@
       },
       "lastVerb": "crusade",
       "lastVerbDay": 13,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 30
       },
@@ -11193,7 +11213,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 13
@@ -11213,7 +11233,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 13
@@ -11225,7 +11245,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 13
@@ -11237,9 +11257,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 13,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 8
       },
@@ -11252,7 +11272,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 13
@@ -11264,7 +11284,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 12
@@ -11284,7 +11304,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 13
@@ -11296,7 +11316,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 13
@@ -11316,7 +11336,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 13
@@ -11360,7 +11380,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 13
@@ -11387,7 +11407,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 13
@@ -11408,7 +11428,7 @@
     "power_the_scouring": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 13
@@ -11416,7 +11436,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 13
@@ -11432,7 +11452,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 12
@@ -11440,7 +11460,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 13
@@ -11500,7 +11520,7 @@
     "power_tidewrought": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 13
@@ -11516,7 +11536,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_hanging_weather": {

@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 10,
-  "xp": 941,
+  "xp": 946,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -92,7 +92,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3454431722157271,
+    "falsehood_truth": 0.3431710136049408,
     "emotional_logical": -0.028408030826165137,
     "concrete_abstract": -0.033346197088974426,
     "chaos_order": 0.1693981521046416,
@@ -106,7 +106,7 @@
   "maxHealth": 70,
   "health": 70,
   "maxEnergy": 169,
-  "energy": 150,
+  "energy": 145,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -239,238 +239,120 @@
     "Vell finished the first leaf of the bundle's true account at Ilse's table and Ilse wrote her name to it as witness; the account is now fixed and Ilse wants Corvin to have it before the hall does.",
     "Vell left the signed leaf with Corvin and Ilse, then asked Hessa Dunmarrow plainly to walk out with her to the loose-voice choir, owning the afternoon's debt and offering nothing she couldn't pay; Hessa agreed to the walking and no further.",
     "Vell asked Dray Pell who last ran the lower switchback before the crew. He named the sent crew ahead of them and his own lead man, Corv, who touched the bend at grey-dark.",
-    "Vell asked the Tuck brothers to show how they tied the lashing and found the third sledge's tail was retied in a different hand than Hobb's, just before the cut."
+    "Vell asked the Tuck brothers to show how they tied the lashing and found the third sledge's tail was retied in a different hand than Hobb's, just before the cut.",
+    "At the lower switchback bend, Vell asked Aske where he walked from and who gave him the coil: the low yard gate, and the store-keeper's short second who keeps the tally-board; he conceded he may have brushed the line. Corv noted the tally-board would hold the sign-out mark."
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_unblinking_stone",
   "activeScene": {
     "locationId": "harmonic_heights_terrace",
-    "turns": [
-      {
-        "player": "Turn to Corv and ask him to tie the hitch the way he ties it",
-        "summary": "Vell asked Corv to tie the hitch his way; he tied it right-over-left, steady and tighter-dressed than the retied tuck on the sledge, which tucks the same way but is a different hand's work.",
-        "degree": "success",
-        "at": "2026-12-13T20:37:24.212Z",
-        "day": 6
-      },
-      {
-        "player": "Lay Corv's hitch beside the sledge's tuck and show Dray exactly how they differ",
-        "summary": "Vell laid Corv's hitch beside the sledge's retied tuck and showed Dray the difference: same direction, but a looser, longer-tailed hand that is neither Corv's nor Hobb's.",
-        "narration": "You lay Corv's hitch across the third sledge's rail, tail to tail against the retied tuck, and hold them there for Dray to see. Plain Seeing settles on the two knots and they come apart cleanly. The turns are the same, right over left, which is what made them look alike. But Corv's tail is dressed short and flat, bitten down tight. The sledge's tuck sits loose, the tail left long, and the hand that made it let the rope do the work. Quill's lens drifts in over your wrist. \"Same direction, different hand,\" she murmurs, and she is careful to say it for Dray and not for you.\n\nDray steps in close and looks from one to the other without touching either. His jaw is tight. \"Right-over-left is Corv's way,\" he says slowly. \"It isn't the Tucks'. And that,\" and he nods at the sledge, \"isn't Corv's either. Corv doesn't leave a tail like that. Not ever.\" Behind his brother, Wick lets out a breath he must have been holding since the knots came out. Corv hasn't moved his palm. He is watching Dray's face and nothing else.\n\nYou turn the account over once more, the way you would a ledger line. Hobb's story holds as far as it goes. Corv's holds, and the Tucks' holds, and Dray's does too. Nobody here is making up what they say. What none of them can tell you is who stood at the bend at grey-dark with a hand that ties like Corv's, loosely, and a blade. The tuck was copied by someone who watched Corv tie and did it badly, and who did not know how he leaves a tail. Dray looks up from the rope at the dark below the bend, where the thin note has come nearer.",
-        "degree": "crit_success",
-        "at": "2026-12-13T21:17:03.378Z",
-        "day": 6
-      },
-      {
-        "player": "Tell Dray plainly that whoever retied it copied Corv's direction without knowing how he dresses a tail, and that the thin man in the grey coat is the one to find",
-        "summary": "At the lower switchback bend, Vell told Dray that the retied tuck was made by someone who copied Corv's direction without knowing his tail, and that the thin man in the grey coat is the one to find. Dray, no longer doubting Corv, pressed him on what he saw at grey-dark.",
-        "narration": "You say it plainly, to Dray and not to the knots: whoever retied the tuck copied Corv's direction and never learned how he dresses a tail. They watched him tie from a distance and got the turn right and the finish wrong. The man who made it is the thin man in the grey coat, or someone sent by him, and he is the one to find. Verity holds the words steady, and nothing in them can be argued back into the dark. Quill's lens stays over the two knots for a breath longer, then lifts, and she nods once for Dray.\n\nDray takes it slowly. His eyes stay on the two hitches laid side by side on the rail, the short flat tail and the long loose one, and you watch the doubt he has carried since the bend go out of his shoulders and leave something heavier behind. Then he turns his head and looks hard at Corv. \"Grey coat,\" he says, low. \"At grey-dark, on the verge. Did you see him, or didn't you?\" It is not an accusation now. It is the question he swallowed once and does not mean to swallow twice.\n\nCorv answers without looking away from Dray's face. \"I told you the tail,\" he says. \"I told you the man.\" His palm is still open under the hitch, and it is not as steady as it was a minute ago. \"He stood at the outer lip like a post. If he's the one who retied it, he did it while we were all looking at the road, and he's not going to stay where the print is.\" Hessa shifts a step behind you, and below the bend the thin singing note has come close enough to hear the breath in it.",
-        "degree": "success",
-        "at": "2026-12-13T21:17:49.485Z",
-        "day": 6
-      },
-      {
-        "player": "Have Quill say what she makes of the singing note, and whether it follows the thin man",
-        "summary": "At the lower switchback bend, Quill read the singing note as one real walking singer, close and coming up the grade, and could not say whether it follows the thin man in the grey coat.",
-        "narration": "Quill tips her head toward the dark below the bend and doesn't lift her lens. \"Oh, that's — that's the one that's actually sung,\" she says. \"The other two are the terrace talking to itself. This one has a throat in it. Listen to the wobble.\" The thin flat note comes up again, tired and close, with the scrape of a sandal keeping time under it.\n\n\"Whoever's making it is walking, not standing,\" she goes on, quieter now. \"Steady pace, same side of the grade as the cut. Does it follow the thin man? I can't say that. A man who stood still at grey-dark and watched sledges doesn't sound like a man who sings his way down a switchback. If it's him, he's stopped caring who hears. If it isn't, someone else is on this grade tonight.\" She finally lowers the lens and looks at you. \"The note's nearer than it was a minute ago. Whatever it is, it's coming up to us, not going away.\"\n\nDray has gone silent beside the rail, his eyes still on Corv. Hessa's hands stay in her sleeves, and her head turns a little toward the sound. Hobb and Wick Tuck have stopped fidgeting with the rope altogether. The note wavers once more, and the sandal-scrape stops.",
-        "at": "2026-12-13T21:18:20.721Z",
-        "day": 6
-      },
-      {
-        "player": "Step to the edge of the bend and look down the grade toward the note",
-        "summary": "At the mouth of the lower switchback bend, Vell looked down the grade with Plain Seeing and found the singer standing still at the next turn below, a narrow upright shape in the dark, close and not approaching.",
-        "narration": "You step to the lip of the bend, past the print and the sawn rope-end, and let Plain Seeing settle on the grade below. It costs little and shows little: the dark falls away in its switchbacks, grown-stone grey on grey, and the thin flat note comes up through it, nearer than a minute ago. The sandal-scrape has stopped. Whoever is singing has stopped walking and is standing somewhere on the next turn down, close enough that the note carries without a wobble now.\n\nThen you find the one thing that does not belong. At the next bend there is a patch of the verge where the shadow lies wrong, too narrow and too upright, the way a man would stand if he held very still with his hood down. It is a shape and not a face, and you give it no more than that. The note comes from it. It stops, starts again, thin and tired, and the shape does not move toward you. Behind you the line is quiet, Dray's breath, Hessa's sleeves, the creak of the halted sledge. Quill's voice comes low at your shoulder. \"There. Don't point.\"",
-        "degree": "success",
-        "at": "2026-12-13T21:26:50.271Z",
-        "day": 6
-      },
-      {
-        "player": "Name the price of staying silent down there aloud, so the singer hears exactly what hiding costs them tonight",
-        "summary": "At the lower switchback bend, Vell named aloud the price of the singer's silence, and the figure at the next turn broke off its note and began walking up the grade to answer.",
-        "narration": "You raise your voice just enough to carry down the grade and name the price, plainly, to the shape at the next turn. Standing still in the dark costs a man his footing here, you say: the haul is halted behind you, every hand on it knows a thin man in a grey coat stood at the bend at grey-dark, and the longer the singer stays hidden and humming, the more that hiding looks like the cut. A voice that answers to someone can walk up the grade and say so tonight. A voice that stays in the dark gets named for the rope. Honest Price holds each word at its true weight, with nothing softened to coax an answer and nothing padded to frighten one.\n\nThe thin flat note stops mid-breath. For a moment nothing climbs the grade but the cold and the faint tick of grown-stone settling. Behind you Dray shifts his grip on the rail, and Hessa takes a half step closer, hands still in her sleeves. Quill lowers her voice to a bare whisper: \"Oh, that landed. Listen, the sandal-scrape has started again, slower.\"\n\nThe narrow shape at the next bend uncurls from its stillness and comes up the grade. It does not hurry and it does not hide. You hear the scrape of each step now, and the first words that reach you are low and cracked from singing: \"Name it, then. What does it cost me to come up?\"\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-        "degree": "success",
-        "at": "2026-12-13T21:27:12.476Z",
-        "day": 6
-      },
-      {
-        "player": "Step back from the lip beside Dray and Corv and let the singer climb into the lamplight unprompted",
-        "summary": "Vell stepped back beside Dray and Corv at the lower switchback bend and let the singer climb into the lamplight: a thin figure in a grey coat who stopped at the edge of the light and asked again what coming up would cost.",
-        "narration": "You step back from the lip, a pace behind Dray and Corv, and let the three of you stand as a line against the lamplight. Dray's shoulders square. Corv drops his coil off his shoulder onto the stone and stands where the lamp catches him plainly, hands open at his sides. Behind you the roped sledges creak once against their lines and go still, and Hobb and Wick stop shifting their feet.\n\nThe sandal-scrape comes up the grade, slow and even, a step and a pause and a step. The thin flat note has stopped altogether, and what replaces it is breathing, a long worn-out draw of air that carries up the last turn ahead of its owner. Quill's lens stays down. Hessa, a step behind your shoulder, takes her hands out of her sleeves.\n\nThen the singer rounds the bend and the lamplight finds a narrow figure, hood back, cracked mouth still half-open on the end of the note. A grey coat, long in the sleeve and tight across thin shoulders, and narrow-toed boots gone pale with the dust of the grade. The figure stops at the edge of the light, well short of the print at the outer lip, and looks at each of you in turn before it speaks, and it asks the same question again, lower now: what will coming up cost?",
-        "at": "2026-12-13T21:27:42.590Z",
-        "day": 7
-      },
-      {
-        "player": "Ask the singer to step up to the print and set a boot beside it, in the light, before anyone speaks",
-        "summary": "At the lower switchback bend the singer stepped to the narrow-toed print at Vell's request and set his boot beside it in the lamplight: same narrow last, a squarer heel, close but not the same foot. He admitted he stood there at grey-dark watching the sledges, and denied touching the rope.",
-        "narration": "The singer comes forward out of the dark and stops where the lamp first reaches him: a thin man in a long grey coat, hood back, narrow-toed boots gone pale with stone dust. You ask him to step up to the print at the outer lip and set a boot beside it, in the light, before anyone says a word. Quill leans her lens toward the lip so the print shows clear.\n\nHe looks at the print, then at the line of you, and does not argue. He crosses the last few paces slowly, the sandal-scrape giving way to a plain boot-step, and lowers one foot into the damp dust a hand's width from the old mark. The toe is as narrow as the print's, and the length is close. But the heel sets down square and clean where the print's heel is a little dragged, as if the man who stood here had been leaning his weight forward on the lip. Quill murmurs that it is the same last and not quite the same foot. Dray says nothing, and his hand drifts away from the lamp.\n\nThe singer does not look at Dray or Corv. He looks at you, and his breath is still ragged from the climb. \"That is where I stood,\" he says, low and level. \"Not tonight. At grey-dark, as your man says. I was watching the sledges. I did not touch the rope.\" Behind you Hobb Tuck lets out a held breath, and Hessa takes one step nearer your shoulder and no more.",
-        "degree": "success",
-        "at": "2026-12-13T21:40:54.476Z",
-        "day": 7
-      },
-      {
-        "player": "Fix his admission under a Standing Word so it cannot be softened later",
-        "summary": "At the lower switchback bend, Vell fixed Aske Verrel's admission under a Standing Word: he stood at the bend at grey-dark watching the sledges and did not touch the rope.",
-        "narration": "You hold the lamp-lit silence a moment, then say it aloud so every hand on the lip can hear: that this man stood at the bend at grey-dark watching the sledges, and that he did not touch the rope. You speak it the way a Verist fixes any account, plainly, with nothing added and nothing left out, and you ask him to say it after you so it is his word and not yours. Aske Verrel looks at the print, then at you, and says it flat: he stood here, he watched the sledges, he never laid a hand on the line.\n\nThe Standing Word takes cleanly. You feel the account set the way wet clay sets, each part of it true and fixed in the place it was said: the bend, the hour, the watching, the denial. It cannot be softened into 'passing' or 'happened to be near', and it cannot be quietly widened later either. Corv's face does not change, but his shoulders ease a little. Dray's jaw works once. Hobb and Wick Tuck stay still at the sledges, rope-end hanging, and Wick's eyes go to the singer's boots and stay there.\n\nQuill has her lens down and her pencil moving. 'That is a fixed thing now,' she says quietly. 'He cannot say he was somewhere else, and we cannot say he said more.' Hessa, a step behind your shoulder, has not taken her eyes off the singer's face since he stepped into the light.",
-        "degree": "crit_success",
-        "at": "2026-12-13T21:41:58.557Z",
-        "day": 7
-      },
-      {
-        "player": "Look hard at the singer's hands and sleeves for rope-fibre, blade-oil or grey felt",
-        "summary": "At the lower switchback bend, Vell and Quill studied the singer's hands and sleeves: no felt or blade-oil, but a few pale hemp threads caught in his left cuff, which he let her see.",
-        "narration": "You hold the lamp low and look at his hands the way you would look at a column of figures that should balance. Quill leans in at your shoulder with her lens, a half-step behind your sight, and between you the plain facts come up. His right palm is callused across the base of the fingers, the wear of someone who grips a staff or a pack-strap, not a line. The nails are clean. There is no grey felt in his cuffs, and no oil-sheen on his sleeves.\n\nBut at the inside of his left wrist, caught in the weave where the grey coat's cuff folds back, a few pale threads lie flat against the wool. They are short and twisted, the colour of fresh hemp. You cannot tell whether they came off a hauling line, a pack-cord, or the sledge's lashing. Aske Verrel feels you looking, turns his left hand palm-up in the light, and lets you look. He says nothing, and his face does not change. Dray Pell's jaw tightens, and Hobb shifts his feet on the stone.\n\nThe account is still fixed, and these threads fit it as easily as they fit the cut. They are a small oddity and nothing more, and you do not yet know what to do with them.",
-        "degree": "partial",
-        "at": "2026-12-13T23:10:39.114Z",
-        "day": 7
-      },
-      {
-        "player": "Lay the cuff-threads against the sawn rope-end and the third sledge's lashing, fibre against fibre, before the whole crew",
-        "summary": "At the lower switchback bend, Vell laid Aske Verrel's cuff-threads against the sawn rope-end and the third sledge's lashing: same hemp stock, but the threads were shed rather than cut, so they show contact with the rope and not the blade. Hobb Tuck's account of the loading line rang honest.",
-        "narration": "You step to the sledge, lamp low, and ask Aske to hold his left cuff out beside the sawn rope-end Corv kneels to lift from the dust. Quill's lens comes down over both, and Hessa shifts the third sledge's cut lashing into the light so the whole line can see.\n\nYou lay them together, fibre against fibre. The pale threads from his cuff are short and twisted left, the same bleached hemp as the sawn end and the lashing's tail; the same fine grey-white core shows where each snapped. They match as stock. Then Quill turns the lens and you see what they do not match: the sawn end and the lashing both carry the blade's single drawn pass, clean, with threads dragged out of line at the edge. The cuff threads have no such edge. They are not cut, they are shed, plucked loose and caught by wool, as from a coil brushed against or a line leaned on.\n\n\"Same rope stock,\" Quill says, low, pencil moving. \"Not the same event. Those weren't cut off anything. They just came off one.\" Dray Pell's jaw tightens; Corv lets out a breath. Hobb Tuck, at the sledges, says in a rush that he and Wick wedged and lashed four blocks at the loading line and left them for Dray's check. You watch him say it and find nothing false in it. He is only telling it the way he believes it. Aske has not moved his hand from the light. He keeps looking at the hemp.",
-        "degree": "success",
-        "at": "2026-12-13T23:11:06.264Z",
-        "day": 7
-      },
-      {
-        "player": "Ask Aske plainly how hemp from this rope got into his cuff if he never touched the line",
-        "summary": "At the lower switchback bend, Vell asked Aske Verrel how the hemp got into his cuff; he offered a coil from the upper store and admitted he might have brushed the line without knowing, leaving the threads unexplained.",
-        "narration": "You ask it plainly, the way you would ask a clerk about a figure that does not foot: if you never touched the line, how did its hemp get into your cuff. Quill keeps her lens over the threads and the sawn end, and her pencil stops moving. Dray's jaw is set. Corv holds the rope-end steady in the lamplight without a word.\n\nAske looks at the cuff first, then at the rope, then back at you. He is not hiding the look; he is working the answer out aloud. \"I carried a coil from the upper store this morning,\" he says. \"Same stock, I'd think. That is all I have.\" It is an answer that fits the threads and nothing else, and he seems to know how small it sounds. Then he adds, more slowly, \"I did not lay a hand on the sledge line. If I brushed past it, walking, I did not know I had.\"\n\nThat last turn is not what the Word fixed, and he does not pretend it is. Quill murmurs at your elbow that a coil from the upper store would shed exactly these threads, and so would the line itself; the fibre cannot tell you which. Hessa holds the cut lashing a little higher. Somebody at the sledges breathes out. The cuff has not cleared him or caught him, and his own account has just grown a margin it did not have a minute ago.",
-        "degree": "partial",
-        "at": "2026-12-13T23:11:39.540Z",
-        "day": 7
-      },
-      {
-        "player": "Ask Corv and Dray whether any coil from the upper store ever rode in the sledge line's stock",
-        "summary": "At the lower switchback bend, Vell asked Corv and Dray whether upper-store coil ever rode in the sledge line's stock; Corv said not without a cross-check and not by his hand today, and that the store and rack hemp are the same spinning, so the cuff-threads cannot be traced by fibre.",
-        "narration": "You turn from Aske to the two men holding the grade and ask it as plainly as you would ask a clerk about a stock-count: did any coil from the upper store ever ride in the sledge line's stock. Quill's pencil stays still. The lamp holds steady between you.\n\nCorv sets the sawn rope-end down on the damp grown-stone, squares it so the cut face points away from the print, and thinks it through before he opens his mouth. \"Upper store coil wouldn't ride in line stock without a cross-check,\" he says. \"I didn't pull from there today. The line stock came off the loading shed rack.\" He stops there, and you watch him stop: he does not add that he watched every coil's origin, because he did not. He watched the loads. He looks at Dray.\n\nDray has been watching Corv's face more than your question. He turns his head, gives his lead man one flat look, and says, \"Corv. You handled the store stock this season. You tell it.\" It hands the first word to the one man who can give it, and it commits Dray to nothing. Corv rubs his thumb along the coil-strap at his shoulder and says the rack stock and the upper-store stock are cut from the same spinning, same bleached hemp, same twist, and that anyone who has carried either would swear to the other by feel alone.",
-        "at": "2026-12-13T23:12:04.649Z",
-        "day": 7
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You turn from Aske to the two men holding the grade and ask it as plainly as you would ask a clerk about a stock-count: did any coil from the upper store ever ride in the sledge line's stock. Quill's pencil stays still. The lamp holds steady between you.\n\nCorv sets the sawn rope-end down on the damp grown-stone, squares it so the cut face points away from the print, and thinks it through before he opens his mouth. \"Upper store coil wouldn't ride in line stock without a cross-check,\" he says. \"I didn't pull from there today. The line stock came off the loading shed rack.\" He stops there, and you watch him stop: he does not add that he watched every coil's origin, because he did not. He watched the loads. He looks at Dray.\n\nDray has been watching Corv's face more than your question. He turns his head, gives his lead man one flat look, and says, \"Corv. You handled the store stock this season. You tell it.\" It hands the first word to the one man who can give it, and it commits Dray to nothing. Corv rubs his thumb along the coil-strap at his shoulder and says the rack stock and the upper-store stock are cut from the same spinning, same bleached hemp, same twist, and that anyone who has carried either would swear to the other by feel alone.",
-      "sceneSummary": "At the lower switchback bend, Vell asked Corv and Dray whether upper-store coil ever rode in the sledge line's stock; Corv said not without a cross-check and not by his hand today, and that the store and rack hemp are the same spinning, so the cuff-threads cannot be traced by fibre.",
+      "narration": "You put it to him the way you would ask a clerk where a figure came from: where did you walk from at grey-dark, and who in the upper store put that coil in your hand. Quill's pencil lifts a finger's width off the page and waits. Dray's jaw has not loosened since the lamp came out.\n\nAske answers without looking at the others. \"Came up from the low yard gate, the one under the store-sheds. The coil was handed to me by the store-keeper's second, a short man who keeps the tally-board. I didn't get his name.\" He stops, and you watch him decide whether to say the rest. \"I may have brushed the line coming up the grade. Brushed. I'd not call it touching.\"\n\nCorv's thumb stops on his coil-strap. The tally-board is something he knows, and he says so flatly: the second keeps the sign-out marks, and a coil leaving the upper store would be written there. Hessa's hand tightens on the cut lashing. Whether the board shows it, and who the short man is, both lie behind a gate and a shed now, where nobody on this grade can reach them tonight.",
+      "sceneSummary": "At the lower switchback bend, Vell asked Aske where he walked from and who gave him the coil: the low yard gate, and the store-keeper's short second who keeps the tally-board; he conceded he may have brushed the line. Corv noted the tally-board would hold the sign-out mark.",
       "choices": [
         {
-          "label": "Ask Corv to walk the line stock back to the shed rack and the upper store, and name who set out each coil that morning",
+          "label": "Ask Corv to name the store-keeper's second and say whether the tally-board would show a coil signed out to Aske",
           "attribute": "mental",
-          "subAttribute": "reason",
+          "subAttribute": "insight",
           "axes": {
             "falsehood_truth": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful",
-            "plan"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Name the full price of what is at stake here aloud, so Aske, Dray, Corv and the Tucks each hear what the truth will cost them",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.4,
-            "chaos_order": 0.2
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "negotiate",
-            "risky"
-          ],
-          "abilityId": "honest_price",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Ask Aske where he walked from at grey-dark, and who in the upper store handed him the coil",
-          "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
             "study",
-            "persuade",
             "careful"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Offer Aske a plain price for walking down to the upper store with you now, to have the second and the board answer in front of the crew",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate",
+            "plan"
+          ],
+          "abilityId": "honest_price",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "_n": 1
+        },
+        {
+          "label": "Set down in your second book, before them all, exactly what Aske said about the gate and the second, and fix it under a Standing Word",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.3,
+            "chaos_order": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "study"
+          ],
+          "abilityId": "standing_word",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
           "_n": 2
         },
         {
-          "label": "Ask Hessa whether she has seen anyone carry hemp up or down from the upper store before first grey",
+          "label": "Turn to the Tuck brothers and ask whether either of them saw anyone from the upper store near the loading line before the haul",
           "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "help"
+            "persuade",
+            "scout"
           ],
           "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "from": {
-            "id": "rope-hauling-woman",
-            "name": "Hessa Dunmarrow"
-          },
-          "says": "Hessa, you watched the wall before first grey. Did anyone carry hemp up or down from the upper store?"
+          "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Corv says upper-store and shed-rack hemp are the same spinning; the cuff-threads cannot be traced to one source by fibre alone, and Corv did not pull from the upper store today."
+          "note": "Aske says he walked up from the low yard gate and was handed the coil by the store-keeper's short second who keeps the tally-board; he conceded he may have brushed the line. Corv says the tally-board would hold any sign-out."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, Aske standing in the light beside the narrow-toed print with his left cuff held out.",
+        "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, Aske standing in the light beside the narrow-toed print with his left cuff still held out.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "at your shoulder, lens lowered from the cuff-threads, pencil still, listening"
+            "state": "at your shoulder, lens lowered, pencil lifted off the page, listening"
           },
           {
             "name": "Dray Pell",
-            "state": "beside you at the lip, jaw tight, having handed Corv the first word"
+            "state": "beside you at the lip, jaw tight, saying nothing"
           },
           {
             "name": "Corv Quarrie",
-            "state": "standing over the sawn rope-end he has set down, thumb on his coil-strap, answering carefully"
+            "state": "standing over the set-down rope-end, thumb on his coil-strap, having just named the tally-board"
           },
           {
             "name": "Hessa Dunmarrow",
@@ -486,7 +368,7 @@
           },
           {
             "name": "Aske Verrel",
-            "state": "standing in the lamplight, left cuff out, waiting"
+            "state": "standing in the lamplight, cuff out, having answered and waiting"
           }
         ],
         "objects": [
@@ -499,7 +381,7 @@
           "Vell's second book, in her coat"
         ],
         "threads": [
-          "whether any upper-store coil ever rode in the sledge line",
+          "who the store-keeper's short second is, and whether the upper-store tally-board shows a coil signed out to Aske",
           "who retied the tuck and sawed the line",
           "whether Aske brushed the line without knowing",
           "who Aske was watching the sledges for"
@@ -508,51 +390,73 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "corv-lead-man",
+          "npcId": "aske-verrel",
           "here": true,
-          "note": "Answered that upper-store coil does not ride in line stock without a cross-check and that he did not pull from it today; added that the store and rack hemp are the same spinning.",
+          "note": "Told Vell he came up from the low yard gate and was handed the coil by the store-keeper's short second who keeps the tally-board; conceded he may have brushed the line.",
           "learned": [
-            "Line stock came off the loading shed rack this morning",
-            "Upper-store and rack hemp are the same spinning and twist"
+            "Came up the grade from the low yard gate under the store-sheds",
+            "Was handed the coil by the store-keeper's second, a short man who keeps the tally-board, whose name he did not get"
           ]
         },
         {
           "op": "update",
-          "npcId": "dray-pell",
+          "npcId": "corv-lead-man",
           "here": true,
-          "note": "Handed Corv the first word on the store stock instead of answering himself."
+          "note": "Said the store-keeper's second keeps the tally-board and any coil leaving the upper store would be signed out on it.",
+          "learned": [
+            "Knows the upper store's second keeps the sign-out tally-board"
+          ]
         }
       ],
       "factUpdates": [
         {
-          "op": "add",
-          "text": "Corv Quarrie says the sledge line's stock came off the loading shed rack this morning and that he did not pull any upper-store coil, and that the upper-store and rack hemp are the same spinning, so the cuff-threads cannot be traced to either source by fibre alone.",
-          "by": "Corv Quarrie",
-          "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
+          "op": "claim",
+          "text": "Aske Verrel walked up to the bend from the low yard gate under the store-sheds, and was handed the upper-store coil by the store-keeper's second, a short man who keeps the tally-board, whose name he did not get.",
+          "saidBy": "aske-verrel",
+          "truth": "open",
+          "speakerBelieves": "true"
+        },
+        {
+          "op": "claim",
+          "text": "A coil leaving the upper store would be signed out on the tally-board kept by the store-keeper's second.",
+          "saidBy": "corv-lead-man",
+          "truth": "open",
+          "speakerBelieves": "true"
         }
       ],
-      "codexUpdates": [],
-      "placeUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "quest-the-lawspeakers-seal",
+          "label": "The Lawspeaker's Seal",
+          "kind": "lore",
+          "fact": "Aske Verrel says he came up from the low yard gate and was handed an upper-store coil by the store-keeper's short second who keeps the tally-board; Corv says the tally-board would record any coil signed out. Neither claim is checked yet.",
+          "links": [
+            "harmonic-heights-terrace",
+            "aske-verrel"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quick exchange at the bend"
+        "why": "a brief exchange at the bend"
       },
-      "sceneEnded": false
+      "sceneEnded": true,
+      "_engineClosedScene": 14
     },
     "sceneState": {
-      "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, Aske standing in the light beside the narrow-toed print with his left cuff held out.",
+      "setting": "Outdoors at the lip of the lower switchback bend on the Lower Terrace grade, deep night in mid-spring, grey grown-stone under lamplight, the haul halted behind you, Aske standing in the light beside the narrow-toed print with his left cuff still held out.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "at your shoulder, lens lowered from the cuff-threads, pencil still, listening"
+          "state": "at your shoulder, lens lowered, pencil lifted off the page, listening"
         },
         {
           "name": "Dray Pell",
-          "state": "beside you at the lip, jaw tight, having handed Corv the first word"
+          "state": "beside you at the lip, jaw tight, saying nothing"
         },
         {
           "name": "Corv Quarrie",
-          "state": "standing over the sawn rope-end he has set down, thumb on his coil-strap, answering carefully"
+          "state": "standing over the set-down rope-end, thumb on his coil-strap, having just named the tally-board"
         },
         {
           "name": "Hessa Dunmarrow",
@@ -568,7 +472,7 @@
         },
         {
           "name": "Aske Verrel",
-          "state": "standing in the lamplight, left cuff out, waiting"
+          "state": "standing in the lamplight, cuff out, having answered and waiting"
         }
       ],
       "objects": [
@@ -581,13 +485,13 @@
         "Vell's second book, in her coat"
       ],
       "threads": [
-        "whether any upper-store coil ever rode in the sledge line",
+        "who the store-keeper's short second is, and whether the upper-store tally-board shows a coil signed out to Aske",
         "who retied the tuck and sawed the line",
         "whether Aske brushed the line without knowing",
         "who Aske was watching the sledges for"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -598,7 +502,8 @@
     "schemaVersion": 1,
     "day": 7,
     "hour": 3,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -806,14 +711,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The singer at the next turn broke off the note and began climbing the grade toward Vell, answering the named price of staying hidden.",
         "The singer climbed into the lamplight at the lower switchback bend and stopped at its edge, asking what coming up would cost.",
         "The singer stepped to the narrow-toed print and set his boot beside it: same narrow last, a squarer heel. He admits he stood at the bend at grey-dark and denies touching the rope.",
         "Aske Verrel's admission that he stood at the bend at grey-dark and did not touch the rope is fixed under a Standing Word before Dray Pell's crew.",
         "Plain Seeing on Aske Verrel's hands and sleeves found no grey felt and no blade-oil, only a few pale hemp threads caught in his left cuff; their source is unknown.",
         "Aske Verrel's cuff-threads match the sawn rope-end and the lashing in hemp stock, but were shed rather than cut, so they show contact with the line and not the blade.",
         "Aske Verrel says the cuff-threads came from a coil carried that morning from the upper store, and admits he may have brushed the line unknowing.",
-        "Corv says upper-store and shed-rack hemp are the same spinning; the cuff-threads cannot be traced to one source by fibre alone, and Corv did not pull from the upper store today."
+        "Corv says upper-store and shed-rack hemp are the same spinning; the cuff-threads cannot be traced to one source by fibre alone, and Corv did not pull from the upper store today.",
+        "Aske says he walked up from the low yard gate and was handed the coil by the store-keeper's short second who keeps the tally-board; he conceded he may have brushed the line. Corv says the tally-board would hold any sign-out."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1935,7 +1840,6 @@
       },
       "relationship": 8,
       "history": [
-        "[d6] Watched the retied tuck and said nothing.",
         "[d6] Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare.",
         "[d6] You know this person's name now: Corv Ivar Quarrie (was \"Corv Dray\")",
         "[d6] Held his palm level while Vell laid his hitch against the sledge's tuck, and watched Dray's face rather than the knots.",
@@ -1944,17 +1848,18 @@
         "[d6] Dropped his coil and stood plain in the lamplight, hands open, as the singer came up.",
         "[d7] Eased as the singer's account was fixed; his own is not in question.",
         "[d7] Held the sawn rope-end steady for the comparison.",
-        "[d7] Answered that upper-store coil does not ride in line stock without a cross-check and that he did not pull from it today; added that the store and rack hemp are the same spinning."
+        "[d7] Answered that upper-store coil does not ride in line stock without a cross-check and that he did not pull from it today; added that the store and rack hemp are the same spinning.",
+        "[d7] Said the store-keeper's second keeps the tally-board and any coil leaving the upper store would be signed out on it."
       ],
       "knownFacts": [
-        "Heard what Dray said at the bend and is not claiming he was not there",
         "Asked how Vell would test it, and was told felt against felt and cut against blade before any name",
         "Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower switchback at grey-dark; did not know him off this grade",
         "The thin man stood perfectly still while everything else on the grade moved, and watched the sledges rather than the road",
         "Ties right-over-left, tight, with the tail dressed short and flat",
         "Dray said aloud that Corv does not leave a tail like the one on the sledge",
         "Line stock came off the loading shed rack this morning",
-        "Upper-store and rack hemp are the same spinning and twist"
+        "Upper-store and rack hemp are the same spinning and twist",
+        "Knows the upper store's second keeps the sign-out tally-board"
       ],
       "skillsObserved": [
         "haul-hitch knotting"
@@ -1972,7 +1877,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 19,
+      "met": 20,
       "grown": {
         "wants": [
           {
@@ -2265,7 +2170,7 @@
             "text": "to be heard truly, not managed or used — one clear account that stands on its own legs",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -2276,7 +2181,7 @@
             "text": "that the truth is never enough once someone has already decided the shape of it",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -2287,7 +2192,7 @@
             "text": "to sing a word I don't believe, or fix an account I know is bent",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
@@ -2298,14 +2203,14 @@
             "text": "that I am lonelier than I let on, and that the walking suits me because staying always costs more",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "first"
           }
         ]
       },
       "mind": {
-        "wants": "an answer that holds — I don't want to scramble, I want to give Vell the true thing and have it believed",
+        "wants": "to give the plain true answer without it sounding like I'm building a wall around myself",
         "hides": "that I am not entirely certain I didn't brush the line without thinking — not touch, brush",
         "day": 166,
         "rel": 0,
@@ -4126,7 +4031,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 140,
+    "turnsSinceOffer": 141,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7795,14 +7700,16 @@
           "[d7] Aske Verrel's admission that he stood at the lower switchback bend at grey-dark watching the sledges, and did not touch the rope, is fixed under a Standing Word; his boot matches the narrow last of the print but not its dragged heel.",
           "[d7] Aske Verrel's hands and sleeves carry no grey felt or blade-oil, only a few pale hemp threads caught in his left cuff, source unknown.",
           "[d7] Aske Verrel's cuff-threads are the same hemp stock as the sawn rope-end and the third sledge's lashing, but shed through contact rather than cut by the blade, so they link him to the rope and not to the cut.",
-          "[d7] Aske Verrel says the cuff-threads came from a coil carried from the upper store that morning, and concedes he may have brushed the sledge line without knowing; the threads cannot be traced to one source or the other by fibre alone."
+          "[d7] Aske Verrel says the cuff-threads came from a coil carried from the upper store that morning, and concedes he may have brushed the sledge line without knowing; the threads cannot be traced to one source or the other by fibre alone.",
+          "[d7] Aske Verrel says he came up from the low yard gate and was handed an upper-store coil by the store-keeper's short second who keeps the tally-board; Corv says the tally-board would record any coil signed out. Neither claim is checked yet."
         ],
         "links": [
           "harmonic-heights-terrace",
           "corv-lead-man",
           "dray-pell",
           "the-singer",
-          "standing-word"
+          "standing-word",
+          "aske-verrel"
         ],
         "aliases": [],
         "createdDay": 6,
@@ -8456,17 +8363,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.611067515385308,
-    "patient": 0.5342240811826564,
-    "craft": 0.6874285912072171,
-    "generous": 2.5793690346249343,
-    "cautious": 26.6096903779665,
-    "strategic": 9.559509725331568,
-    "social": 19.820949577080764,
-    "risky": 1.3180168946609296,
-    "carousing": 0.050413244932688416,
-    "ruthless": 1.4487021622234404,
-    "physical": 0.39617030577739415
+    "cerebral": 22.070790827500677,
+    "patient": 0.52086847915309,
+    "craft": 0.6702428764270366,
+    "generous": 2.514884808759311,
+    "cautious": 26.94444811851734,
+    "strategic": 9.320521982198278,
+    "social": 20.325425837653746,
+    "risky": 1.2850664722944063,
+    "carousing": 0.0491529138093712,
+    "ruthless": 1.4124846081678544,
+    "physical": 0.3862660481329593
   },
   "aptitudes": [
     "silver_tongue",
@@ -8476,7 +8383,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 129,
+  "actionCount": 130,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8845,8 +8752,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797203524653,
-  "rev": 400,
+  "updatedAt": 1797203551077,
+  "rev": 402,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8863,7 +8770,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 72
+    "the_echo_vale": 73
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -9229,10 +9136,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T23:12:04.646Z",
+      "lastAt": "2026-12-13T23:12:31.067Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 63
+      "beats": 64
     }
   ],
   "filmsUnlocked": {
@@ -10124,25 +10031,51 @@
       "saidByName": "Corv Quarrie",
       "status": "open",
       "at": "the lower switchback bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "claim-12",
+      "text": "Aske Verrel walked up to the bend from the low yard gate under the store-sheds, and was handed the upper-store coil by the store-keeper's second, a short man who keeps the tally-board, whose name he did not get.",
+      "day": 7,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "the-singer",
+      "saidByName": "Aske Verrel",
+      "status": "open",
+      "truth": "open",
+      "speakerBelieves": true,
+      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace"
+    },
+    {
+      "id": "claim-13",
+      "text": "A coil leaving the upper store would be signed out on the tally-board kept by the store-keeper's second.",
+      "day": 7,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "corv-lead-man",
+      "saidByName": "Corv Quarrie",
+      "status": "open",
+      "truth": "open",
+      "speakerBelieves": true,
+      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 118,
-    "choices": 117,
-    "questUpdates": 104,
-    "scene": 117,
-    "factUpdates": 80,
-    "codexUpdates": 79,
+    "sceneSummary": 119,
+    "choices": 118,
+    "questUpdates": 105,
+    "scene": 118,
+    "factUpdates": 81,
+    "codexUpdates": 80,
     "placeUpdates": 42,
-    "sceneEnded": 106,
+    "sceneEnded": 107,
     "generateRequest": 2,
     "characterDeltas": 93,
-    "npcUpdates": 104,
-    "timeOps": 93,
-    "_engineClosedScene": 6,
+    "npcUpdates": 105,
+    "timeOps": 94,
+    "_engineClosedScene": 7,
     "ledgerEvents": 6,
     "gambitApt": 1,
     "moveTo": 7,
@@ -10153,7 +10086,7 @@
     "exchangeOps": 2,
     "imagePrompt": 2
   },
-  "_opTurns": 118,
+  "_opTurns": 119,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -10592,17 +10525,25 @@
       "day": 7,
       "worldDay": 166,
       "actionCount": 127
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 7,
+      "worldDay": 166,
+      "actionCount": 129
     }
   ],
   "skillUses": {
     "craft": 3,
-    "study": 50,
+    "study": 51,
     "help": 7,
-    "careful": 81,
+    "careful": 82,
     "scout": 16,
     "investigate": 31,
     "analyze": 10,
-    "persuade": 57,
+    "persuade": 58,
     "plan": 16,
     "risky": 11,
     "discipline": 2,
@@ -10740,7 +10681,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 94,
+  "_sincePair": 95,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10879,503 +10820,503 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "location": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "region": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "mapHere": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "groundDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "sovereignMark": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "seats": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "lore": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "traditionMotiveDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "sheetsDetail": {
-      "reached": 68,
-      "produced": 64
+      "reached": 69,
+      "produced": 65
     },
     "rules": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "recentTurns": {
-      "reached": 68,
-      "produced": 64
+      "reached": 69,
+      "produced": 65
     },
     "timeLabel": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "npcRegistryDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "mintedUnmetDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "standingDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "recalledDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "caravansDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "presenceDetail": {
-      "reached": 68,
-      "produced": 6
+      "reached": 69,
+      "produced": 7
     },
     "worthHereDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "sceneState": {
-      "reached": 68,
-      "produced": 64
+      "reached": 69,
+      "produced": 65
     },
     "holdingsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "archDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "debtsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "questsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "structuredQuestsDetail": {
-      "reached": 68,
-      "produced": 44
+      "reached": 69,
+      "produced": 45
     },
     "traditionArcDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "companionsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "placeMemoryDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "agesMissingDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "newsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "worldArcsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "legendsPursuableDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "reachableDeadDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "resolution": {
-      "reached": 68,
-      "produced": 66
+      "reached": 69,
+      "produced": 67
     },
     "playerInput": {
-      "reached": 68,
+      "reached": 69,
       "produced": 2
     },
     "exactWords": {
-      "reached": 68,
+      "reached": 69,
       "produced": 12
     },
     "travelDirective": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 4
     },
     "encounterOfferDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 30
     },
     "pairDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "heldDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 11
     },
     "placeSlipDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "claimsDetail": {
-      "reached": 68,
-      "produced": 67
+      "reached": 69,
+      "produced": 68
     },
     "evolvedItemsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "perilNote": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "bookkeepingRestate": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "heldMeetDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "repairPanelDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "teacherDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "availableEncounters": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "partyDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "registerDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "legendDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "assignmentsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "schoolsDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "sharedCanonDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "wishesDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "journeyDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "benchDetail": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "housesHereDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 68,
-      "produced": 68
+      "reached": 69,
+      "produced": 69
     },
     "jobsDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 68,
+      "reached": 69,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 68,
-      "produced": 31
+      "reached": 69,
+      "produced": 32
     },
     "passageDetail": {
-      "reached": 67,
+      "reached": 68,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 31,
-      "produced": 13
+      "reached": 32,
+      "produced": 14
     },
     "namesTakenDetail": {
-      "reached": 25,
-      "produced": 25
+      "reached": 26,
+      "produced": 26
     },
     "lastSceneDetail": {
-      "reached": 21,
+      "reached": 22,
       "produced": 0
     },
     "truthsDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "askAlongDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "choiceWaysDetail": {
-      "reached": 12,
-      "produced": 12
+      "reached": 13,
+      "produced": 13
     },
     "mindHeldDetail": {
-      "reached": 4,
+      "reached": 5,
       "produced": 0
     }
   },
@@ -11535,10 +11476,106 @@
       ]
     }
   },
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Tell Dray plainly that whoever retied it copied Corv's direction without knowing how he dresses a tail, and that the thin man in the grey coat is the one to find",
+      "summary": "At the lower switchback bend, Vell told Dray that the retied tuck was made by someone who copied Corv's direction without knowing his tail, and that the thin man in the grey coat is the one to find. Dray, no longer doubting Corv, pressed him on what he saw at grey-dark.",
+      "narration": "You say it plainly, to Dray and not to the knots: whoever retied the tuck copied Corv's direction and never learned how he dresses a tail. They watched him tie from a distance and got the turn right and the finish wrong. The man who made it is the thin man in the grey coat, or someone sent by him, and he is the one to find. Verity holds the words steady, and nothing in them can be argued back into the dark. Quill's lens stays over the two knots for a breath longer, then lifts, and she nods once for Dray.\n\nDray takes it slowly. His eyes stay on the two hitches laid side by side on the rail, the short flat tail and the long loose one, and you watch the doubt he has carried since the bend go out of his shoulders and leave something heavier behind. Then he turns his head and looks hard at Corv. \"Grey coat,\" he says, low. \"At grey-dark, on the verge. Did you see him, or didn't you?\" It is not an accusation now. It is the question he swallowed once and does not mean to swallow twice.\n\nCorv answers without looking away from Dray's face. \"I told you the tail,\" he says. \"I told you the man.\" His palm is still open under the hitch, and it is not as steady as it was a minute ago. \"He stood at the outer lip like a post. If he's the one who retied it, he did it while we were all looking at the road, and he's not going to stay where the print is.\" Hessa shifts a step behind you, and below the bend the thin singing note has come close enough to hear the breath in it.",
+      "degree": "success",
+      "at": "2026-12-13T21:17:49.485Z",
+      "day": 6
+    },
+    {
+      "player": "Have Quill say what she makes of the singing note, and whether it follows the thin man",
+      "summary": "At the lower switchback bend, Quill read the singing note as one real walking singer, close and coming up the grade, and could not say whether it follows the thin man in the grey coat.",
+      "narration": "Quill tips her head toward the dark below the bend and doesn't lift her lens. \"Oh, that's — that's the one that's actually sung,\" she says. \"The other two are the terrace talking to itself. This one has a throat in it. Listen to the wobble.\" The thin flat note comes up again, tired and close, with the scrape of a sandal keeping time under it.\n\n\"Whoever's making it is walking, not standing,\" she goes on, quieter now. \"Steady pace, same side of the grade as the cut. Does it follow the thin man? I can't say that. A man who stood still at grey-dark and watched sledges doesn't sound like a man who sings his way down a switchback. If it's him, he's stopped caring who hears. If it isn't, someone else is on this grade tonight.\" She finally lowers the lens and looks at you. \"The note's nearer than it was a minute ago. Whatever it is, it's coming up to us, not going away.\"\n\nDray has gone silent beside the rail, his eyes still on Corv. Hessa's hands stay in her sleeves, and her head turns a little toward the sound. Hobb and Wick Tuck have stopped fidgeting with the rope altogether. The note wavers once more, and the sandal-scrape stops.",
+      "at": "2026-12-13T21:18:20.721Z",
+      "day": 6
+    },
+    {
+      "player": "Step to the edge of the bend and look down the grade toward the note",
+      "summary": "At the mouth of the lower switchback bend, Vell looked down the grade with Plain Seeing and found the singer standing still at the next turn below, a narrow upright shape in the dark, close and not approaching.",
+      "narration": "You step to the lip of the bend, past the print and the sawn rope-end, and let Plain Seeing settle on the grade below. It costs little and shows little: the dark falls away in its switchbacks, grown-stone grey on grey, and the thin flat note comes up through it, nearer than a minute ago. The sandal-scrape has stopped. Whoever is singing has stopped walking and is standing somewhere on the next turn down, close enough that the note carries without a wobble now.\n\nThen you find the one thing that does not belong. At the next bend there is a patch of the verge where the shadow lies wrong, too narrow and too upright, the way a man would stand if he held very still with his hood down. It is a shape and not a face, and you give it no more than that. The note comes from it. It stops, starts again, thin and tired, and the shape does not move toward you. Behind you the line is quiet, Dray's breath, Hessa's sleeves, the creak of the halted sledge. Quill's voice comes low at your shoulder. \"There. Don't point.\"",
+      "degree": "success",
+      "at": "2026-12-13T21:26:50.271Z",
+      "day": 6
+    },
+    {
+      "player": "Name the price of staying silent down there aloud, so the singer hears exactly what hiding costs them tonight",
+      "summary": "At the lower switchback bend, Vell named aloud the price of the singer's silence, and the figure at the next turn broke off its note and began walking up the grade to answer.",
+      "narration": "You raise your voice just enough to carry down the grade and name the price, plainly, to the shape at the next turn. Standing still in the dark costs a man his footing here, you say: the haul is halted behind you, every hand on it knows a thin man in a grey coat stood at the bend at grey-dark, and the longer the singer stays hidden and humming, the more that hiding looks like the cut. A voice that answers to someone can walk up the grade and say so tonight. A voice that stays in the dark gets named for the rope. Honest Price holds each word at its true weight, with nothing softened to coax an answer and nothing padded to frighten one.\n\nThe thin flat note stops mid-breath. For a moment nothing climbs the grade but the cold and the faint tick of grown-stone settling. Behind you Dray shifts his grip on the rail, and Hessa takes a half step closer, hands still in her sleeves. Quill lowers her voice to a bare whisper: \"Oh, that landed. Listen, the sandal-scrape has started again, slower.\"\n\nThe narrow shape at the next bend uncurls from its stillness and comes up the grade. It does not hurry and it does not hide. You hear the scrape of each step now, and the first words that reach you are low and cracked from singing: \"Name it, then. What does it cost me to come up?\"\n\n*You feel it settle into you — a new steadiness. (Level 10: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+      "degree": "success",
+      "at": "2026-12-13T21:27:12.476Z",
+      "day": 6
+    },
+    {
+      "player": "Step back from the lip beside Dray and Corv and let the singer climb into the lamplight unprompted",
+      "summary": "Vell stepped back beside Dray and Corv at the lower switchback bend and let the singer climb into the lamplight: a thin figure in a grey coat who stopped at the edge of the light and asked again what coming up would cost.",
+      "narration": "You step back from the lip, a pace behind Dray and Corv, and let the three of you stand as a line against the lamplight. Dray's shoulders square. Corv drops his coil off his shoulder onto the stone and stands where the lamp catches him plainly, hands open at his sides. Behind you the roped sledges creak once against their lines and go still, and Hobb and Wick stop shifting their feet.\n\nThe sandal-scrape comes up the grade, slow and even, a step and a pause and a step. The thin flat note has stopped altogether, and what replaces it is breathing, a long worn-out draw of air that carries up the last turn ahead of its owner. Quill's lens stays down. Hessa, a step behind your shoulder, takes her hands out of her sleeves.\n\nThen the singer rounds the bend and the lamplight finds a narrow figure, hood back, cracked mouth still half-open on the end of the note. A grey coat, long in the sleeve and tight across thin shoulders, and narrow-toed boots gone pale with the dust of the grade. The figure stops at the edge of the light, well short of the print at the outer lip, and looks at each of you in turn before it speaks, and it asks the same question again, lower now: what will coming up cost?",
+      "at": "2026-12-13T21:27:42.590Z",
+      "day": 7
+    },
+    {
+      "player": "Ask the singer to step up to the print and set a boot beside it, in the light, before anyone speaks",
+      "summary": "At the lower switchback bend the singer stepped to the narrow-toed print at Vell's request and set his boot beside it in the lamplight: same narrow last, a squarer heel, close but not the same foot. He admitted he stood there at grey-dark watching the sledges, and denied touching the rope.",
+      "narration": "The singer comes forward out of the dark and stops where the lamp first reaches him: a thin man in a long grey coat, hood back, narrow-toed boots gone pale with stone dust. You ask him to step up to the print at the outer lip and set a boot beside it, in the light, before anyone says a word. Quill leans her lens toward the lip so the print shows clear.\n\nHe looks at the print, then at the line of you, and does not argue. He crosses the last few paces slowly, the sandal-scrape giving way to a plain boot-step, and lowers one foot into the damp dust a hand's width from the old mark. The toe is as narrow as the print's, and the length is close. But the heel sets down square and clean where the print's heel is a little dragged, as if the man who stood here had been leaning his weight forward on the lip. Quill murmurs that it is the same last and not quite the same foot. Dray says nothing, and his hand drifts away from the lamp.\n\nThe singer does not look at Dray or Corv. He looks at you, and his breath is still ragged from the climb. \"That is where I stood,\" he says, low and level. \"Not tonight. At grey-dark, as your man says. I was watching the sledges. I did not touch the rope.\" Behind you Hobb Tuck lets out a held breath, and Hessa takes one step nearer your shoulder and no more.",
+      "degree": "success",
+      "at": "2026-12-13T21:40:54.476Z",
+      "day": 7
+    },
+    {
+      "player": "Fix his admission under a Standing Word so it cannot be softened later",
+      "summary": "At the lower switchback bend, Vell fixed Aske Verrel's admission under a Standing Word: he stood at the bend at grey-dark watching the sledges and did not touch the rope.",
+      "narration": "You hold the lamp-lit silence a moment, then say it aloud so every hand on the lip can hear: that this man stood at the bend at grey-dark watching the sledges, and that he did not touch the rope. You speak it the way a Verist fixes any account, plainly, with nothing added and nothing left out, and you ask him to say it after you so it is his word and not yours. Aske Verrel looks at the print, then at you, and says it flat: he stood here, he watched the sledges, he never laid a hand on the line.\n\nThe Standing Word takes cleanly. You feel the account set the way wet clay sets, each part of it true and fixed in the place it was said: the bend, the hour, the watching, the denial. It cannot be softened into 'passing' or 'happened to be near', and it cannot be quietly widened later either. Corv's face does not change, but his shoulders ease a little. Dray's jaw works once. Hobb and Wick Tuck stay still at the sledges, rope-end hanging, and Wick's eyes go to the singer's boots and stay there.\n\nQuill has her lens down and her pencil moving. 'That is a fixed thing now,' she says quietly. 'He cannot say he was somewhere else, and we cannot say he said more.' Hessa, a step behind your shoulder, has not taken her eyes off the singer's face since he stepped into the light.",
+      "degree": "crit_success",
+      "at": "2026-12-13T21:41:58.557Z",
+      "day": 7
+    },
+    {
+      "player": "Look hard at the singer's hands and sleeves for rope-fibre, blade-oil or grey felt",
+      "summary": "At the lower switchback bend, Vell and Quill studied the singer's hands and sleeves: no felt or blade-oil, but a few pale hemp threads caught in his left cuff, which he let her see.",
+      "narration": "You hold the lamp low and look at his hands the way you would look at a column of figures that should balance. Quill leans in at your shoulder with her lens, a half-step behind your sight, and between you the plain facts come up. His right palm is callused across the base of the fingers, the wear of someone who grips a staff or a pack-strap, not a line. The nails are clean. There is no grey felt in his cuffs, and no oil-sheen on his sleeves.\n\nBut at the inside of his left wrist, caught in the weave where the grey coat's cuff folds back, a few pale threads lie flat against the wool. They are short and twisted, the colour of fresh hemp. You cannot tell whether they came off a hauling line, a pack-cord, or the sledge's lashing. Aske Verrel feels you looking, turns his left hand palm-up in the light, and lets you look. He says nothing, and his face does not change. Dray Pell's jaw tightens, and Hobb shifts his feet on the stone.\n\nThe account is still fixed, and these threads fit it as easily as they fit the cut. They are a small oddity and nothing more, and you do not yet know what to do with them.",
+      "degree": "partial",
+      "at": "2026-12-13T23:10:39.114Z",
+      "day": 7
+    },
+    {
+      "player": "Lay the cuff-threads against the sawn rope-end and the third sledge's lashing, fibre against fibre, before the whole crew",
+      "summary": "At the lower switchback bend, Vell laid Aske Verrel's cuff-threads against the sawn rope-end and the third sledge's lashing: same hemp stock, but the threads were shed rather than cut, so they show contact with the rope and not the blade. Hobb Tuck's account of the loading line rang honest.",
+      "narration": "You step to the sledge, lamp low, and ask Aske to hold his left cuff out beside the sawn rope-end Corv kneels to lift from the dust. Quill's lens comes down over both, and Hessa shifts the third sledge's cut lashing into the light so the whole line can see.\n\nYou lay them together, fibre against fibre. The pale threads from his cuff are short and twisted left, the same bleached hemp as the sawn end and the lashing's tail; the same fine grey-white core shows where each snapped. They match as stock. Then Quill turns the lens and you see what they do not match: the sawn end and the lashing both carry the blade's single drawn pass, clean, with threads dragged out of line at the edge. The cuff threads have no such edge. They are not cut, they are shed, plucked loose and caught by wool, as from a coil brushed against or a line leaned on.\n\n\"Same rope stock,\" Quill says, low, pencil moving. \"Not the same event. Those weren't cut off anything. They just came off one.\" Dray Pell's jaw tightens; Corv lets out a breath. Hobb Tuck, at the sledges, says in a rush that he and Wick wedged and lashed four blocks at the loading line and left them for Dray's check. You watch him say it and find nothing false in it. He is only telling it the way he believes it. Aske has not moved his hand from the light. He keeps looking at the hemp.",
+      "degree": "success",
+      "at": "2026-12-13T23:11:06.264Z",
+      "day": 7
+    },
+    {
+      "player": "Ask Aske plainly how hemp from this rope got into his cuff if he never touched the line",
+      "summary": "At the lower switchback bend, Vell asked Aske Verrel how the hemp got into his cuff; he offered a coil from the upper store and admitted he might have brushed the line without knowing, leaving the threads unexplained.",
+      "narration": "You ask it plainly, the way you would ask a clerk about a figure that does not foot: if you never touched the line, how did its hemp get into your cuff. Quill keeps her lens over the threads and the sawn end, and her pencil stops moving. Dray's jaw is set. Corv holds the rope-end steady in the lamplight without a word.\n\nAske looks at the cuff first, then at the rope, then back at you. He is not hiding the look; he is working the answer out aloud. \"I carried a coil from the upper store this morning,\" he says. \"Same stock, I'd think. That is all I have.\" It is an answer that fits the threads and nothing else, and he seems to know how small it sounds. Then he adds, more slowly, \"I did not lay a hand on the sledge line. If I brushed past it, walking, I did not know I had.\"\n\nThat last turn is not what the Word fixed, and he does not pretend it is. Quill murmurs at your elbow that a coil from the upper store would shed exactly these threads, and so would the line itself; the fibre cannot tell you which. Hessa holds the cut lashing a little higher. Somebody at the sledges breathes out. The cuff has not cleared him or caught him, and his own account has just grown a margin it did not have a minute ago.",
+      "degree": "partial",
+      "at": "2026-12-13T23:11:39.540Z",
+      "day": 7
+    },
+    {
+      "player": "Ask Corv and Dray whether any coil from the upper store ever rode in the sledge line's stock",
+      "summary": "At the lower switchback bend, Vell asked Corv and Dray whether upper-store coil ever rode in the sledge line's stock; Corv said not without a cross-check and not by his hand today, and that the store and rack hemp are the same spinning, so the cuff-threads cannot be traced by fibre.",
+      "narration": "You turn from Aske to the two men holding the grade and ask it as plainly as you would ask a clerk about a stock-count: did any coil from the upper store ever ride in the sledge line's stock. Quill's pencil stays still. The lamp holds steady between you.\n\nCorv sets the sawn rope-end down on the damp grown-stone, squares it so the cut face points away from the print, and thinks it through before he opens his mouth. \"Upper store coil wouldn't ride in line stock without a cross-check,\" he says. \"I didn't pull from there today. The line stock came off the loading shed rack.\" He stops there, and you watch him stop: he does not add that he watched every coil's origin, because he did not. He watched the loads. He looks at Dray.\n\nDray has been watching Corv's face more than your question. He turns his head, gives his lead man one flat look, and says, \"Corv. You handled the store stock this season. You tell it.\" It hands the first word to the one man who can give it, and it commits Dray to nothing. Corv rubs his thumb along the coil-strap at his shoulder and says the rack stock and the upper-store stock are cut from the same spinning, same bleached hemp, same twist, and that anyone who has carried either would swear to the other by feel alone.",
+      "at": "2026-12-13T23:12:04.649Z",
+      "day": 7
+    },
+    {
+      "player": "Ask Aske where he walked from at grey-dark, and who in the upper store handed him the coil",
+      "summary": "At the lower switchback bend, Vell asked Aske where he walked from and who gave him the coil: the low yard gate, and the store-keeper's short second who keeps the tally-board; he conceded he may have brushed the line. Corv noted the tally-board would hold the sign-out mark.",
+      "narration": "You put it to him the way you would ask a clerk where a figure came from: where did you walk from at grey-dark, and who in the upper store put that coil in your hand. Quill's pencil lifts a finger's width off the page and waits. Dray's jaw has not loosened since the lamp came out.\n\nAske answers without looking at the others. \"Came up from the low yard gate, the one under the store-sheds. The coil was handed to me by the store-keeper's second, a short man who keeps the tally-board. I didn't get his name.\" He stops, and you watch him decide whether to say the rest. \"I may have brushed the line coming up the grade. Brushed. I'd not call it touching.\"\n\nCorv's thumb stops on his coil-strap. The tally-board is something he knows, and he says so flatly: the second keeps the sign-out marks, and a coil leaving the upper store would be written there. Hessa's hand tightens on the cut lashing. Whether the board shows it, and who the short man is, both lie behind a gate and a shed now, where nobody on this grade can reach them tonight.",
+      "degree": "success",
+      "at": "2026-12-13T23:12:31.073Z",
+      "day": 7,
+      "over": "Harmonic Heights — Lower Terrace",
+      "cut": true
+    }
+  ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 55,
+    "read": 56,
     "found": 4,
     "last": [
       {
@@ -11581,30 +11618,12 @@
   "_exchangeReceipts": [],
   "_mindTrial": {
     "since": "2026-12-13T17:04:08.865Z",
-    "asked": 17,
+    "asked": 18,
     "failed": 0,
-    "ms": 92974,
-    "read": 38326,
-    "wrote": 3220,
+    "ms": 98212,
+    "read": 40695,
+    "wrote": 3402,
     "last": [
-      {
-        "at": "2026-12-13T20:37:09.020Z",
-        "who": "Corv Dray",
-        "ms": 7305,
-        "wants": "to know where this is pointing before I put my hands in it",
-        "feels": "steady, but aware something is being settled right now",
-        "fears": "my knot will tell a story I don't yet understand",
-        "refuses": "to hesitate or look away from whatever the comparison shows",
-        "does": "sets down the coil, takes the rope-end, and ties the hitch clean and slow — two turns, tail doubled, tucked right-over-left",
-        "says": "Right-over-left. Always have. You'll see it's not the same.",
-        "hides": "that my hands are very steady and I want them to be watching that",
-        "first": {
-          "wants": "to be trusted with the hard work, not just the heavy loads",
-          "fears": "that one day a job I vouch for will go wrong and I won't see it coming",
-          "refuses": "to let loyalty to Dray run ahead of what is true",
-          "hides": "that I am more uncertain of people than I let on — I read rope better than I read men"
-        }
-      },
       {
         "at": "2026-12-13T21:16:41.098Z",
         "who": "Corv Ivar Quarrie",
@@ -11718,6 +11737,18 @@
         "does": "turn my head to Corv, give him the first word with one flat look",
         "says": "\"Corv. You handled the store stock this season. You tell it.\"",
         "hides": "that I already half-believe the coil story is true, and that scares me more than a lie would"
+      },
+      {
+        "at": "2026-12-13T23:12:15.406Z",
+        "who": "Aske Verrel",
+        "ms": 5238,
+        "wants": "to give the plain true answer without it sounding like I'm building a wall around myself",
+        "feels": "tired and cornered, but not dishonest — the facts are what they are",
+        "fears": "that a true answer delivered badly looks like a lie",
+        "refuses": "",
+        "does": "holds still, keeps my eyes on Vell, answers straight",
+        "says": "Came up from the low yard gate. The coil was handed off by the store-keeper's second — short man, keeps the tally-board. Didn't get his name.",
+        "hides": "that I am not entirely certain I didn't brush the line without thinking — not touch, brush"
       }
     ],
     "pairs": [
@@ -12047,43 +12078,15 @@
   ],
   "_keeperTrial": {
     "since": "2026-12-13T19:48:24.440Z",
-    "asked": 18,
+    "asked": 19,
     "failed": 0,
-    "ms": 19602,
-    "read": 61481,
-    "wrote": 815,
-    "gave": 126,
+    "ms": 20548,
+    "read": 64928,
+    "wrote": 860,
+    "gave": 131,
     "untold": 9,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-13T21:40:37.251Z",
-        "ms": 1179,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Corv Quarrie: Saw a thin man in a grey coat, hood down, watching the sledges from the outer edge of the lower…"
-          },
-          {
-            "text": "Vell told Dray Pell and Corv, before the crew, that whoever retied the third sledge's tuck copied Corv's direction…"
-          },
-          {
-            "text": "At the inside of the lower switchback's bend lie a clean-cut rope-end, sawn with a blade and still pale, and a scrap…"
-          },
-          {
-            "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv…"
-          },
-          {
-            "text": "A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood…"
-          },
-          {
-            "text": "At the outer lip of the lower switchback's bend, a single narrow-toed print lies undisturbed in the damp dust, with no…"
-          },
-          {
-            "text": "The sawn rope-end by the print and the fresh cut on the third sledge's lashing were made by the same blade in one…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T21:41:39.738Z",
         "ms": 1121,
@@ -12238,6 +12241,28 @@
             "text": "Corv Dray ties his haul-hitch right-over-left, tight, with the tail dressed short and flat; the retied tuck on the…"
           }
         ]
+      },
+      {
+        "at": "2026-12-13T23:12:11.070Z",
+        "ms": 946,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Aske Verrel: Offered the upper-store coil as the source of the hemp and conceded he may have brushed the line unknowing."
+          },
+          {
+            "text": "Corv Quarrie: Answered that upper-store coil does not ride in line stock without a cross-check and that he did not…"
+          },
+          {
+            "text": "The pale hemp threads in Aske Verrel's left cuff are the same rope stock as the sawn rope-end and the third sledge's…"
+          },
+          {
+            "text": "The retied tuck on the third sledge copies Corv's right-over-left direction but leaves the tail long and loose as Corv…"
+          },
+          {
+            "text": "Aske Verrel: Repeated his admission at Vell's asking and had it fixed under a Standing Word: he stood at the bend at…"
+          }
+        ]
       }
     ],
     "pairs": [
@@ -12264,14 +12289,14 @@
       "same": 0
     }
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_choiceFit": {
-    "turns": 12,
-    "choices": 39,
-    "fitting": 30,
-    "hardestFits": 10,
-    "hard": 5,
-    "withCompany": 12,
+    "turns": 13,
+    "choices": 43,
+    "fitting": 33,
+    "hardestFits": 11,
+    "hard": 6,
+    "withCompany": 13,
     "theirs": 9,
     "reach": 0
   },

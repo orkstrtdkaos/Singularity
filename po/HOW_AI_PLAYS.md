@@ -50,6 +50,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Browser dialogs freeze the extension.** Before a click that may raise `confirm`/`prompt`, override them for that one click, then put them back.
 - **Read a long telling in slices** with JavaScript (`main.innerText`, from the act's text onward). Page-text reads get cut off.
 - **Time each turn**, click to full telling. It's playtest data.
+- **The pictures move.** The header and scene images pan and zoom, so one screenshot is one frame. Before calling a picture badly cropped, take two or three a few seconds apart (Erik, 12-13, after I logged a moving banner as a bad crop).
 - **Never wait more than ~30 s inside one `javascript_tool` call.** The call is cut at 45 s and the tab reads as frozen; a turn that took 15 s then has no timing (Session 29). Wait in short calls, or poll and return.
 - **Reload** when the game says a tab is stale or another device has a newer copy. Then check the save's `rev` didn't go backwards.
 - Never use the in-game Feedback form or post to the family feed. Those are the family's.

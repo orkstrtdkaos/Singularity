@@ -172,3 +172,58 @@ Each phase has a before/after on the **same saved scene**, compared on tokens, w
 - **Code where code can.** Seven of the nine librarians need no model at all.
 
 *Status: proposal, not for building until Erik ratifies. Recommended start: phase A in shadow mode, which costs players nothing and tells us which of the 122 rows earn their place.*
+
+## 7 · Depth and deltas: fast because it only touches what moved (Erik, 07:43)
+
+> "Pulling in the relevant context with the appropriate depth... if traveling that might not include the minds of nearby NPCs in as much detail as if you've been acting in a spot for a while... so you can immerse and pull out of it to flow to another immersion. The agents don't need to pull everything every turn, they need to pull deltas and only get exercised when there is a change. Changes can come in from the world though too... so it isn't always predictable."
+
+### 7a · Immersion depth
+
+Every place and person carries a depth for this player:
+
+| Depth | When | What the librarians carry | Minds |
+|---|---|---|---|
+| **Passing** | on the road, moving through | names, the danger level, landmarks, the road ahead | none |
+| **Present** | arrived; first turns here | short cards for those present, worth-here, what's open, threads within reach | only for someone who acts on the player |
+| **Immersed** | several turns here, or direct attention (talking to, reading, fighting) | full cards, history, everything said and shown, relationships, dispositions toward each member | the addressed and the affected |
+
+- **Depth rises** with turns spent and with *direct attention*: talking to Corvin immerses Corvin, not the whole terrace. **It falls** when the player leaves, one step per scene away.
+- **Leaving cools; it doesn't discard.** Deep packets are kept (cached per character, keyed by place or person). Returning re-immerses cheaply: the cached packet plus the deltas since. That's how play flows from one immersion to the next.
+- Coordinators set the floor: **Journey runs Passing** unless an encounter fires; **Battle runs Immersed** for combatants and Passing for bystanders; **Scene** starts at Present and earns Immersed.
+
+### 7b · Deltas: build once, touch what moved
+
+- Every packet records its **sources** (the registry rows and entity ids it read) and a hash.
+- Every applied op (`npcUpdates`, a claim filed, a quest step, a disposition shift, an item moved) **marks its entities dirty** in a per-character `changes` log.
+- Next turn, a librarian rebuilds **only the packets whose sources are dirty**. A mind runs only if its person was **addressed, affected, or dirty**. A quiet turn may run no minds and rebuild one packet.
+- The prompt follows suit: settled packets sit in the **cached prefix**; each turn adds a short **"since last turn"** block of the deltas, not a re-send.
+
+### 7c · The world's changes come in through the same door
+
+Not everything that moves is the player's doing. These all write **events** to the same `changes` log, each naming the people, places and threads it touches:
+- the world tick, the arc and wake stewards, legends and fates;
+- other players at the table, travelers, shared canon;
+- news, and a sovereign's or a faction's move.
+
+Because the librarians track what the player is immersed in, a world event that touches Corvin dirties his packet exactly as the player's own act would. There's no separate path for the unpredictable.
+
+**Does it break in now?** Each event carries a `salience`. The ⏱️ **Pacing analyst** decides, per event:
+- **intrude**: the hall door opens; it enters this telling;
+- **wait**: it lands at the next natural pause, such as the scene's end, arrival, or rest;
+- **lie**: it's there to be found, surfacing when the player looks (news, rumor, a changed face).
+
+`pressure.js` and `seeking.js` already hold "things that want to happen to the player"; they become the intrude and wait queues.
+
+### 7d · What it should cost
+
+| Turn kind | Model calls | What runs |
+|---|---|---|
+| A quiet scene turn | plan (Haiku) + narrator | 0 to 1 packet rebuilds; minds only for the addressed |
+| Talking to someone | plan + 1 mind + narrator | that person's packet warm; Continuity post-check |
+| A road turn | plan + narrator, often Haiku-fast | Passing packets; Danger only |
+| Arriving somewhere known | plan + narrator | cached Immersed packets + the deltas since |
+| A party round, 6 players | 6 act calls in parallel + weave + 6 aftermaths in parallel | each act is one of the rows above |
+
+**Tests:** a turn with no dirty sources rebuilds zero packets; a world event touching an immersed person dirties exactly that packet; leaving drops depth one step and keeps the cache; Journey never runs a mind unless an encounter fires.
+
+**Phase:** this belongs in **phase A** (the plan and the librarians) and **phase B** (the lean GM). Depth and deltas are what make the lean prompt stay lean.

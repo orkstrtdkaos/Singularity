@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F134 · U44 · P45.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F135 · U45 · P45.**
 
 **Session 17 — in progress, started 2026-12-12 22:50 CST (hourly run).** Live play is on (Vell, Halvard, Usnea saved 22:47–22:49), so no turns and no saves this run: local copy only.
 
@@ -35,6 +35,23 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 17 notes, written as I go (hourly run, 22:50 CST, v2.32.3 on main)
+
+Live play was on (Vell, Halvard and Usnea saved 22:47–22:49; the live session had just merged PR #12 as 2.32.3), so no turns and no saves: everything here is read from origin, read-only. No open PRs.
+
+### a. Work in progress (THE LIST, section 2)
+
+- **S3, one round, one telling: ✅ from the record.** Rounds 1 (22:36) and 2 (22:46) are one entry each, by the leader. The shared text is byte-identical in all three saves (1,928 and 572 characters); each save's `only` holds its own private part, three different ones per round.
+- **F129 / 2.32.3: ◐.** Scene pushes work again (two rounds told, every write landed). But Usnea's held lock never reached the table: I walked every scene version from 22:15 on and none holds a lock of his; round 1 records him "away, and the GM played them" (timeout 22:35:07). → **F134**.
+- **F127 leftover: ✅.** `table.cast` no longer holds `tamsin-oakhollow-ruhn`; the name is Usnea's `aka`; no save's registry has a Tamsin.
+- **S6: ◐.** A joint act told as one ✅ (Vell's walk, Halvard's back-up, one movement). Away kept modest ✅ (Usnea has no words in either round). But his round-2 private part is in the third person → **U44**.
+- **F130: still ❌.** Days 5 / 2 / 13 in the three saves, all at hour 12.
+- **Strictest rating: ◐**, in code (`tellingCeiling`), both rounds read PG-13 at a PG-13 / PG-13 / R+ table; nothing yet tested the ceiling.
+- **F121 and the 2.31.10 voice check:** superseded by 2.32.0 (Erik's ruling), so closed on THE LIST rather than left ⬜.
+
+- **F134 (P1) — a lock held while scene pushes failed never reached the table after they were fixed.** Details and done-when on THE LIST, section B.
+- **U44 (P3) — the away player's private part speaks of him as "Usnea"**, where every other one says "you".
 
 ## Session 16 notes, written as I go (hourly run, 21:49 CST, v2.32.0 live, Claude in Chrome at 1288 px)
 

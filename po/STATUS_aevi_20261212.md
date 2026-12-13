@@ -111,7 +111,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.4 | F130 live: "Your day N" in the header, no day in the party block | ✅ Session 18, live: "Your day 5, midday (mid-spring)"; "The party · midday · The Drainage Cut…" |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 | main (PR #15) | F141: a linked name asks "where" for a place, "what" for a thing, "who" for a person | ✅ Session 21, live v2.32.6: 26 linked names on the play screen, each with the right word (Bedrock "where", Channel Pole "what", Ysolt "who") |
-| PR #16 | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px (titles present, layout unchanged). Live once it reaches the site |
+| main (PR #16) | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px (titles present, layout unchanged). Live once it reaches the site |
 
 ---
 
@@ -165,7 +165,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **U49 (P3, Session 21): a two-part offered choice is told for its first half only.** "…look at the chisel-lines and what the heron is watching" got the chisel-lines; "pole across and see what the heron is standing over" got the crossing; both dropped halves were the story's own hook. Where: the GM turn prompt for the chosen act. Proposed: tell both clauses, or have the choice-writer offer one act per choice. Done when: across ten compound choices, every telling answers both halves.
 
-**F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only).
+**F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:08** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
 **A new character's first opening (Session 20):**
 - **P47 / F139 (P2):** a brand-new character is "caught up" on deeds it never did (+4 xp, practice 1/8 on 7 crafts): `engine/backfill.js` runs because creation never stamps `backfillVersion`. Stamp it at creation. Done-when in the log's P47.

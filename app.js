@@ -272,6 +272,22 @@ app.addEventListener("click", e => {
   if (known) showWhoIs(known);
 });
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-breakdown]"); if (el) { e.preventDefault(); try { showBreakdownPopover(JSON.parse(el.dataset.breakdown)); } catch { /* malformed — no popup */ } } });
+// ⛔ AEVI S23 (F146) — THE ONE POPOVER SURFACE TAKES THE KEYBOARD. Twenty-seven openers build `#help-pop` (a play-style chip, an ⓘ, a
+// linked name, a companion card…), and none moved focus into it or let Escape close it: a keyboard player stayed on the chip
+// behind the card, and Escape did nothing. Escape now does what a tap outside the card does (each opener's own `close` runs,
+// so a braid moment is still marked seen); focus goes to the card when it opens and back to the opener when it goes.
+let _popOpener = null;
+new MutationObserver(() => {
+  const pop = document.getElementById("help-pop"), card = pop?.querySelector("[role=dialog]") || pop?.firstElementChild;
+  if (card && !pop.dataset.kb) { pop.dataset.kb = "1"; _popOpener = document.activeElement !== document.body ? document.activeElement : null; card.tabIndex = -1; card.focus({ preventScroll: true }); }
+  else if (!pop && _popOpener) { const o = _popOpener; _popOpener = null; if (o.isConnected && (document.activeElement === document.body || !document.activeElement)) o.focus({ preventScroll: true }); }
+}).observe(document.body, { childList: true });
+window.addEventListener("keydown", e => {
+  const pop = e.key === "Escape" && document.getElementById("help-pop");
+  if (!pop || document.querySelector("dialog[open]")) return;   // a game box asked over the card answers its own Escape
+  e.preventDefault(); e.stopImmediatePropagation();
+  pop.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+}, true);
 // SNG-118: tap a play-style aptitude chip → its effect + description (reuses the one popover surface).
 app.addEventListener("click", e => { const el = e.target.closest?.("[data-aptchip]"); if (el) { e.preventDefault(); showPopoverText(el.dataset.aptchip); } });
 // SNG-134 Part 2: ONE hover/tap detail for a skill / name / item, everywhere they appear (data-entity="kind:id").

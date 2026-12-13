@@ -2717,3 +2717,5 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .band-hands { margin: 6px 0; border-left: 2px solid var(--line); padding-left: 8px; }
 .band-hands > summary { cursor: pointer; padding: 4px 0; list-style-position: inside; }
 .band-hands > summary:focus-visible { outline: 2px solid var(--accent, #e8c14a); outline-offset: 2px; }
+/* AEVI S23 (F146): the popover card takes focus when it opens, so the keyboard is in it; the card itself needs no ring */
+#help-pop [role=dialog][tabindex="-1"]:focus { outline: none; }

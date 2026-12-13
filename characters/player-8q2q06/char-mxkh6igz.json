@@ -7543,8 +7543,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797173886041,
-  "rev": 252,
+  "updatedAt": 1797173898928,
+  "rev": 253,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -8775,7 +8775,51 @@
     }
   },
   "journey": null,
-  "_pendingIntent": null,
+  "_pendingIntent": {
+    "kind": "departure",
+    "act": "a place you have not heard of, outward and widdershins from here is about 607 days away: about 606.8 days on foot, by way of Axis Gate · 304 rations for the road — you carry 0 (304 short) · 602 nights in the open, 4 under a roof · the worst of the road: The Sunken Choir (perilous) · with Quill · The Poles Pull makes every road about 2.2 times as long: the roads between poles are not roads any more.",
+    "cost": "A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready. That is by the roads and gates you know. Ask around before you set out: somebody may know a shorter way.",
+    "options": [
+      {
+        "id": "plan",
+        "label": "Plan the journey to a place you have not heard of, outward and widdershins from here"
+      },
+      {
+        "id": "go",
+        "label": "Set out now"
+      },
+      {
+        "id": "stay",
+        "label": "Stay here"
+      }
+    ],
+    "default": "plan",
+    "said": null,
+    "journeyDestId": "the_hall_of_mirrors",
+    "guessed": true,
+    "resume": {
+      "choice": {
+        "label": "Cross to Hessa on the wall and ask quietly what she saw go into the hall",
+        "attribute": "social",
+        "subAttribute": "rapport",
+        "axes": {
+          "falsehood_truth": 0.2
+        },
+        "difficulty": "easy",
+        "opposedDifficulty": null,
+        "intentTags": [
+          "persuade",
+          "careful"
+        ],
+        "abilityId": null,
+        "spend": "conserve",
+        "energyCost": null,
+        "trivial": false,
+        "encounterId": null,
+        "emergenceId": null
+      }
+    }
+  },
   "locationImages": {
     "the_unblinking_stone_gate_yard": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Plainyard%3A%20A%20bare%20stone%20yard%20with%20a%20wall%20and%20a%20gate%20arch%20and%20nothing%20else%3A%20no%20ornament%2C%20no%20benches%2C%20no%20shade.%20A%20Verist%20stands%20at%20the%20city%20door%20and%20asks%20one%20question%20of%20everyone%20who%20comes%20through.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=10334&nologo=true",
     "the_unblinking_stone": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/The%20Unblinking%20Stone%3A%20Buildings%20of%20unadorned%20grey%20stone%20%E2%80%94%20no%20carving%2C%20no%20paint%2C%20no%20hangings%2C%20no%20furnishings%20beyond%20the%20plain%20necessary.%20Square%20openings%2C%20flat%20lintels%2C%20straight%20streets.%20Hard%20daylight%2C%20nothing%20softened.%2C%20mild%20peril%2C%20no%20gore%2C%20wide%20establishing%20shot%2C%20atmospheric%2C%20no%20figures%20in%20the%20foreground%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=320&seed=16019&nologo=true",

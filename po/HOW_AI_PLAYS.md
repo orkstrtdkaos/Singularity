@@ -33,6 +33,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **When someone becomes an ally, or you gain coin or a place, open the character sheet's tabs** (Erik, 12-13: "did you check your character screens to see where you might want her to work for you?"). **⚒ Work** posts a job and puts people on it (Watch, Escort, Carry word, Seek, Work a place, Trade trip, Treat with). **⌂ Holdings** has the places you hold and who works them. **⚔ Bands** and **♜ Legion** have your forces. The **Purse** says what you can actually pay; check it before you promise money in a typed act.
 - **Fixing what the game got wrong goes through its own doors, in this order**, and only with Erik's word: **🔧 Repair character** on the sheet (data wrong since creation: origin, background, form, domains, crafts you never chose, ranks that drifted; every change logged and reversible), then **⚙ Author** (god-mode: xp, level, skill points, vitals, abilities, items, world arcs; logged). Neither can set the purse yet (12-13); until it can, say so and ask before touching a save by hand. A hand edit bumps `rev` and leaves an `authorEdits` line.
 - **Rest when you're low.** A Breather and Sleep are on the panel; Sleep closes the scene.
+- **In a fight, act through the panel:** pick a card (sense, then action), shape it in the box *inside* the panel, then Review and Execute. The box under the panel resolved a typed move in half a second as a plain strike, with no telling, for 21 health (Session 29, F182 / P60). Read the sizing card before you take a fight, check health between rounds, and know that Yield and Break away are real, honoured exits.
 - **Take quests** ("✦ quests to take up here").
 - **Voice the character, not the tester.** Vell is curious, careful and a little wry; Halvard is terse and justice-direct. Typed acts are in their voice.
 
@@ -49,6 +50,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Browser dialogs freeze the extension.** Before a click that may raise `confirm`/`prompt`, override them for that one click, then put them back.
 - **Read a long telling in slices** with JavaScript (`main.innerText`, from the act's text onward). Page-text reads get cut off.
 - **Time each turn**, click to full telling. It's playtest data.
+- **Never wait more than ~30 s inside one `javascript_tool` call.** The call is cut at 45 s and the tab reads as frozen; a turn that took 15 s then has no timing (Session 29). Wait in short calls, or poll and return.
 - **Reload** when the game says a tab is stale or another device has a newer copy. Then check the save's `rev` didn't go backwards.
 - Never use the in-game Feedback form or post to the family feed. Those are the family's.
 

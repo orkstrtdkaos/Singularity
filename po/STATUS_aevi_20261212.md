@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–22; last 2026-12-13 04:08 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–23; last 2026-12-13 05:16 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F145 · U52 · P50 after Session 22), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F148 · U52 · P52 after Session 23), raised in the same commit as the finding.
 
 ---
 
@@ -93,7 +93,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | CCODE-774 | One cast: an NPC two players met is one person; a lie broken is broken for the party | ⬜ Needs a beat. Leftover from before: Usnea Beard is in Vell's save as the NPC "Tamsin Oakhollow Ruhn", recruitable (F127 → P44) |
 | CCODE-774 | The strictest content rating while together | ◐ Session 17: in code (`tellingCeiling` → `partyCeiling`, app.js ~5528). The table is PG-13, PG-13 and R+ (Usnea); both rounds read PG-13. Not proved: no beat yet that would have gone past PG-13 |
 | 2.31.10 | A turn that didn't reach the party says so, and resends | ⬜ Not seen (needs a failed send) |
-| 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127). Session 22, the test character: five claims (`claim-1`…`claim-5`, basis "said"), each from a person's words; all stamped day 1, though the last was said on Day 2 by the header |
+| 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127). Session 22, the test character: five claims (`claim-1`…`claim-5`, basis "said"), each from a person's words; all stamped day 1, though the last was said on Day 2 by the header. Session 23: `claim-6` (an ordinary beat) has the right day and room; `claim-5` (a Plan that walked rooms and crossed midnight) has the turn's starting ones (F145 → P50) |
 | 2.32.0 S4 | The play column is the table; the dock is gone | ✅ Session 16, live 1288 px, and 390 / 768 px in an iframe: party block above the choices, nothing clipped, no sideways scroll, every control in it ≥ 24 px and named. A floating party panel still flashes over the character list while the game loads |
 | 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock's 5 energy: ✅ said since 2.32.1 (seen live 22:16) |
 | 2.32.0 S3 | One GM call per round; same shared text on every screen; private part only on its owner's; a failed call keeps the locks | ✅ Session 17, from the record (2.32.3): rounds 1 (22:36) and 2 (22:46) each one entry by the leader; the shared text is byte-identical in all three saves (1,928 and 572 characters); each save holds its own different private part (`only`). A failed call: not seen. Before: ❌ Erik, 22:21: take the others' turns. Vell locked, Halvard backed her up, Usnea chose, and **his lock never reached the table**: a hyphenated name ("Tuning-warden") throws in `engine/table.js` `factsOf` and fails every scene push (**F129, P0**). Fix on **PR #12**, left for CCode (Erik, 22:30). Also seen: three clocks at one table (F130), Halvard's choices from before Vell's beat (F131) |
@@ -113,6 +113,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #15) | F141: a linked name asks "where" for a place, "what" for a thing, "who" for a person | ✅ Session 21, live v2.32.6: 26 linked names on the play screen, each with the right word (Bedrock "where", Channel Pole "what", Ysolt "who") |
 | main (PR #16) | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px. ✅ **Live, Session 22**: both titles on v2.32.6 as served |
 | main (PR #17) | F144: Plan's goal and steps show their whole text; labels tied | ✅ Session 22, headless Chrome at 1264 and 390 px. Live once it reaches the site |
+| main (PR #18) | F146: every popover takes the keyboard (focus in and back; Escape closes it as a tap outside does) | ✅ Session 23, headless Chrome at 1264 and 390 px (a play-style chip and an ⓘ; tap-outside and "Got it" unchanged). Live once it reaches the site |
 
 ---
 
@@ -142,8 +143,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
-- **Vell's turns (Sessions 17–22, no turns; still round 3 at 03:49, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
-- **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card?
+- **Vell's turns (Sessions 17–23, no turns; still round 3 at 04:50, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card? Session 23, another case: "Press the clerk now, while he is rattled…" was offered with nothing on the card and rolled 96 vs **10**.
 - **U50 (Session 22): what should a plan step cost when the same act is offered unrolled?** "Ask Ysolt which way the yard-road ran" was a choice with "no roll — just do it" (0 energy); in Plan it rolled at 54 and cost 3. Proposed: a plan step of an unrolled kind is unrolled and free, and "no read" gets a title. The explaining half is CCode's whatever the answer.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
@@ -172,6 +173,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 **U51 (P3, Session 22): Plan's wall shows only the step that failed.** Step 1's success isn't on it, and "Accept the failure and press on with the rest" is offered on the last step. Where: the wall screen in `app.js` (gambit run). Show the steps so far; say "Accept the failure and finish" on the last step. Done when: the wall lists each step run so far with its roll.
 
 **F144 (Session 22)**: Plan's step boxes were one line, so a step was cut off; fixed on [PR #17](https://github.com/orkstrtdkaos/Singularity/pull/17) (text boxes that grow; labels tied). **Merged 04:06** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
+
+**F146 (Session 23)**: the popover surface (`#help-pop`, 27 openers) moved no focus and ignored Escape; fixed on [PR #18](https://github.com/orkstrtdkaos/Singularity/pull/18), **merged 05:14** (import_integrity, smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
+
+**F145 / P50 (P3, Session 23): a claim is stamped with the day and room from the start of its turn.** A Plan walks and can cross midnight in one turn, so its claims land a day and a room early. Where: `app.js` ~12964 `memCtx` (read before the turn's clock and room move), used by `applyFactUpdates` ~13023. Done when: a plan's claim carries the day and room it was said in. Details in the log's P50.
+
+**F147 / P51 (P3, Session 23): Play-style's "from where you came from".** `engine/playerprofile.js` `aptitudeStandingLine`: "part of where you came from — it does not fade"; and set the name line apart from the description in the card (`app.js` ~22077). Details in the log's P51.
 
 **F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
@@ -228,12 +235,12 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - **U43 (needs Erik; CCode agrees with the proposal and waits on him, with the ten minutes):** the leader's "Go on, they hold back" and "Let the GM play them" appear the instant the leader locks. Show each member's last activity and offer the skips after the timeout (the spec's 10 minutes is Erik's call).
 
 **Saves:**
-- **P41 / F113: skip the push when nothing changed.** ◐ 2.31.7: saves hold; the profile's skip forgets at each reload (Session 14). Idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.
+- **P41 / F113: skip the push when nothing changed.** ◐ 2.31.7: saves hold; the profile's skip forgets at each reload (Session 14). Session 23: saves skip; the profile still writes one empty commit per load (`c4c5a7c08`, `7db7768c9`). Before: idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.
 
 **Accessibility:**
 - ~~P29 / F60, P30 / F61 / F63~~ ✅ in code since 2.29.0 (CCODE-751), seen in Session 11. Still owed: a real screen reader, and the rest/aside lines aren't announced (`sayAloud` takes only tellings).
 - ~~P34 / F80~~ ✅ (Session 10). ~~F78~~ ✅ (Session 11, 0 texts below AA on the page).
-- **F3:** 39 of 99 play-screen controls are under 24 px (Session 13; 46 of 96 in Session 12). Left: the ✦ boosts (13×12), ⓘ (16×16), the party fold ▼ (19×18), the quest page's link chips (22–23 px tall). The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off. Session 17: the sheet's clickable function chips (`.fn-chip-click`, "✷ Break" 48×17, 9.5 px text) too.
+- **F3:** 54 of 131 play-screen controls are under 24 px (Session 23; 39 of 99 in Session 13). Left: the ✦ boosts (13×12), ⓘ (16×16), the party fold ▼ (19×18), the quest page's link chips (22–23 px tall). The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off. Session 17: the sheet's clickable function chips (`.fn-chip-click`, "✷ Break" 48×17, 9.5 px text) too.
 - **F89:** Plan's disabled "Run it" has no `title` or `aria-describedby` (the line under the buttons helps sighted players).
 
 **Journeys and the world:**

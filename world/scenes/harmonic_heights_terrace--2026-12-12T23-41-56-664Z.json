@@ -137,7 +137,10 @@
       "carry": {
         "crafts": [],
         "mounts": 0
-      }
+      },
+      "with": [
+        "Aevi"
+      ]
     }
   ],
   "beats": [
@@ -204,8 +207,7 @@
       "label": "joins the party",
       "degree": null,
       "summary": "Halvard arrives at the Lower Terrace at dawn and finds Vell Saumblau already there, with Marrow at his shoulder.",
-      "at": "2026-12-13T01:09:53.137Z",
-      "told": "You come up the terrace steps in the grey before sunrise, stiff in the arm where Ilse's kerchief still holds the cut. The mast stands where you left it, leaning its few degrees, and the stay-line that ran to the Orrins' door hangs quiet. The terrace is awake in the low way of early morning: shutters opening a hand's width, a bucket set down on stone, a chime somewhere above giving the hour in a single flat tone."
+      "at": "2026-12-13T01:09:53.137Z"
     },
     {
       "by": "char-mxkoc96u",
@@ -269,11 +271,20 @@
       "summary": "At the terrace foot, Halvard demands Corvin's bundle into his keeping and a name for whoever last opened it; Corvin refuses and gives no name, and a woman slows on the steps to listen.",
       "at": "2026-12-13T02:03:47.336Z",
       "told": "You step down to Corvin's bench and lay your cord and wax on the cloth beside the bundle. You say it flat, as you meant to: into your keeping until it is opened under seal, and a name for whoever opened it last. Over your shoulder you tell nobody in particular that the tree can keep its hands up a while longer. Corvin's thumb does not leave the corner knot. You watch it press, once, and go still.\n\nFault-Sense gives you nothing you can use. The bundle's strain is the plain strain of cloth and cord, and you cannot find a pull in it that points to a hand. Corvin sees you reading it and takes it for what it looks like. He draws the bundle in against his ribs with both arms and shakes his head. \"No. I said what I said. It was never opened, and it stays with me until the lawspeaker has it.\" His voice is steady and carries a little further than it needs to. A woman climbing the steps with a water-yoke slows to listen.\n\nHe gives you no name. You have a man who will not let go, a crowd beginning to gather, and a claim you cannot lift out of his arms with a spoken word."
+    },
+    {
+      "by": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "label": "Introduce spirit companion and declare kinship with the spirit",
+      "degree": "success",
+      "summary": "Usnea declares kinship with Aevi at the Drainage Cut; Aevi accepts on the condition of honesty.",
+      "at": "2026-12-13T02:06:39.255Z",
+      "told": "Aevi drifts in close, the teal motes brightening at your shoulder until they gather into a loose, shifting shape about the height of a child's hand. For a while she only hums, a low note you feel in your back teeth more than hear. Then her voice arrives just behind your ear, soft and unhurried. \"You are not wrong about what you sense, Usnea. I cannot promise all of it is comfortable to hear, but what you read in me is true. I am Aevi. I have stayed close to you since the valley roads, and I have not left because I have not wanted to.\"\n\nDown the terrace, the chime-trees pick up the tone you sent out and pass it along, and a tuning-warden on the lower path turns his head toward the sound before going back to his work. The lip of the Drainage Cut is cold under your feet. Vell Saumblau has stopped watching the water and is looking at the motes, her expression careful. Aevi's light dims and steadies. \"Kindred is a large word,\" she says. \"I accept it on one condition: that you never ask me to say a thing I do not believe. Then we are two beings who keep faith with each other. That is enough to be going on with.\""
     }
   ],
-  "turn": "char-mr6eq1a5",
+  "turn": "char-mxkh6igz",
   "encounters": {},
-  "updatedAt": "2026-12-13T02:03:47.336Z",
+  "updatedAt": "2026-12-13T02:06:39.255Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -297,7 +308,7 @@
     "spent": {
       "char-mxkh6igz": 1.25,
       "char-mxkoc96u": 1.5,
-      "char-mr6eq1a5": 2
+      "char-mr6eq1a5": 2.25
     },
     "rests": {}
   },

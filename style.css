@@ -550,7 +550,7 @@ input:focus, textarea:focus { outline: 1px solid var(--accent); }
 .codex-list { display: flex; flex-direction: column; gap: 6px; }
 .codex-item { text-align: left; background: var(--panel2); border: 1px solid var(--border); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
 .codex-item:hover { border-color: var(--accent); }
-.codex-kind { color: var(--accent2); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border); border-radius: 8px; padding: 0 6px; }
+.codex-kind { display: inline-block; color: var(--accent2); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; border: 1px solid var(--border); border-radius: 8px; padding: 0 6px; }
 .codex-title { font-family: var(--font); color: var(--accent); font-weight: normal; margin: 4px 0 10px; }
 .codex-fact { font-size: 13px; border-left: 2px solid var(--border); padding: 4px 10px; margin-bottom: 6px; color: var(--ink); }
 .fact-day { color: var(--ink-dim); font-size: .88em; margin-right: 2px; }   /* CCODE-754: the date stands back from the fact */

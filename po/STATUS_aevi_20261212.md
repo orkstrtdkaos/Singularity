@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–19; last 2026-12-13 01:03 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–20; last 2026-12-13 02:05 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F139 · U48 · P47 after Session 19), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F142 · U49 · P49 after Session 20), raised in the same commit as the finding.
 
 ---
 
@@ -51,12 +51,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.29.0 | Two crafts offered together at good moments | ⬜ Not seen |
 | 2.29.1 | The own-story fold | ✅ Both characters, 13:55 |
 | 2.29.1 | The GM reports stages already lived | ❌ Didn't happen with Sonnet. Replaced in 2.30.0 by the engine's own question |
-| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right |
-| 2.30.0 | The catch-up card ("You may already have done this part") | ⬜ **Not checked.** Both arcs were closed by hand before it shipped. Needs a character with an open own story |
+| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right. Session 20, the describe-door test character: stage 1 of 3 met on beat 1 (the crossing itself, before the heron's spot was seen); beats 2–4 held at 1 of 3 |
+| 2.30.0 | The catch-up card ("You may already have done this part") | ⬜ **Not checked.** Both arcs were closed by hand before it shipped. Session 20: the test character's story is open (1 of 3) and no card came, rightly (nothing lived before the story). Needs a story that gets ahead of its stages |
 | 2.30.0 | Describing yourself fills attributes and story fields (P2) | ✅ Session 19, live (test character "Test — describe 2026-12-13"): attributes 4/2/2/4 from "strong arms… bad at reading", sex female from "a woman", livelihood, joy, why and story in her words. But the companion she named was swapped (F137 → P46), and the Story step cut what it carried (F138, PR #14) |
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
-| 2.30.1 | Ordinary words don't raise the road card by mistake | ⬜ Not checked |
+| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict |
 | 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ✅ Live session 17:40 (v2.31.0): Vell and Halvard on the Lower Terrace; the GM sent Vell to Halvard and kept him as the lawspeaker (F82 holds). New: the GM voiced the other player (F107) |
 | 2.30.2 | The meet-up buttons and "near" wording, live | ✅ Live session 17:40: both play screens named the other; start, then join, in four clicks; banner "Shared scene: Vell Saumblau, Halvard Ness". Side panel lags the banner by a poll (U34) |
 | main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
@@ -139,7 +139,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
-- **Vell's turns (Sessions 17–19, no turns):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **Vell's turns (Sessions 17–20, no turns; still round 3 at 01:50):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card?
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
@@ -157,6 +158,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 **Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
 
 **F138 (Session 19)**: the Story step's one-line answers were 181 px boxes and their labels untied; fixed on [PR #14](https://github.com/orkstrtdkaos/Singularity/pull/14), **merged 01:01** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at live at 1236 px and at 1264 and 390 px in headless Chrome). No version bump.
+
+**F141 (Session 20)**: every linked name asked "who is this?", places and things too; fixed on [PR #15](https://github.com/orkstrtdkaos/Singularity/pull/15), **merged 02:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
+
+**A new character's first opening (Session 20):**
+- **P47 / F139 (P2):** a brand-new character is "caught up" on deeds it never did (+4 xp, practice 1/8 on 7 crafts): `engine/backfill.js` runs because creation never stamps `backfillVersion`. Stamp it at creation. Done-when in the log's P47.
+- **P48 / F140 (P3):** a stranger's arc finish (Morvane, Neth) is filed under "Your work while you were elsewhere": `engine/worldtick.js` 847 maps the seat claims to `yours`. Give them `world`. Done-when in the log's P48.
 
 **Creation (Session 19):**
 - **U46 (P2):** "Suggested for you" on "What have you learned?" re-draws after each pick, so a second tap lands on a different craft (mine took Folded Pace for Wayfinding). Keep the list still until both picks are made, or show the picks with ✕. Where: the creation picks step (`app.js`, the "Suggested for you" list). Done when: two taps in the same place pick what the player saw.

@@ -99,7 +99,8 @@
       "with": [
         "Marrow",
         "Ilse Corvane Hathe"
-      ]
+      ],
+      "rating": "PG-13"
     },
     {
       "characterId": "char-mr6eq1a5",
@@ -385,7 +386,9 @@
       "corvin-aldertide": {
         "id": "corvin-aldertide",
         "name": "Corvin Aldertide",
-        "aka": [],
+        "aka": [
+          "Corvin"
+        ],
         "title": "Lawspeaker",
         "role": "lawspeaker holding a disputed standing seal",
         "about": "A lawspeaker in dull blue who sits very still with both hands on a cloth-wrapped bundle, and shows his empty hand when he sees a Verist.",
@@ -394,9 +397,13 @@
           "char-mxkh6igz": {
             "r": 2,
             "seen": "Under Verity before the crowd he admitted the bundle was opened once in his presence; he held back the name out of fear of the hall door and asked to give it privately."
+          },
+          "char-mxkoc96u": {
+            "r": 0,
+            "seen": "Refused to give up the bundle or name who opened it last, and held to his claim."
           }
         },
-        "at": "2026-12-13T03:51:09.459Z",
+        "at": "2026-12-13T04:23:45.039Z",
         "state": "seated on his bench, both hands on the cloth-wrapped bundle, eyes flicking to the hall door; has asked to name the opene"
       },
       "tamsin-oakhollow-ruhn": {
@@ -446,6 +453,104 @@
           }
         },
         "at": "2026-12-13T03:51:09.459Z"
+      },
+      "marrow": {
+        "id": "marrow",
+        "name": "Marrow",
+        "aka": [],
+        "title": null,
+        "role": "Companion — an Ashwarden-touched carrion bird that attends endings, including yours",
+        "about": "A big grey-black corvid, ragged and unbothered, with an eye that is far too calm.",
+        "with": "char-mxkoc96u",
+        "from": "char-mxkoc96u",
+        "toward": {
+          "char-mxkoc96u": {
+            "r": 1,
+            "seen": "Watched from its perch while Halvard pressed Corvin and was refused."
+          }
+        },
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      "ilse-corvane-hathe": {
+        "id": "ilse-corvane-hathe",
+        "name": "Ilse Corvane Hathe",
+        "aka": [],
+        "title": "Cantor of the Lower Terrace",
+        "role": "Heights cantor who wrote asking Halvard to speak the old stay's ending",
+        "about": "A spare, grey-haired cantor with a carrying voice she keeps low, standing very straight at the foot of the terrace steps.",
+        "with": "char-mxkoc96u",
+        "from": "char-mxkoc96u",
+        "toward": {
+          "char-mxkoc96u": {
+            "r": 7,
+            "seen": "Noted aloud that the chantry ties its parcels that way, and that she does too, without denying anything."
+          }
+        },
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      "tobiah-orrin": {
+        "id": "tobiah-orrin",
+        "name": "Tobiah Orrin",
+        "aka": [],
+        "title": null,
+        "role": "Edda's husband; household head",
+        "about": "A broad, worn man who stood gripping the doorframe while the reading was given.",
+        "from": "char-mxkoc96u",
+        "toward": {
+          "char-mxkoc96u": {
+            "r": 2,
+            "seen": "Told Halvard the household wants the mast shored first and decided later, not by shouting; keeps shutters closed on the mast side tonight."
+          }
+        },
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      "pell-anders": {
+        "id": "pell-anders",
+        "name": "Pell Anders",
+        "aka": [],
+        "title": null,
+        "role": "Old rigger who set the relay mast's original stay-lines",
+        "about": "Mentioned by Ilse: an old rigger whose eyes are failing but who knows the original lines.",
+        "from": "char-mxkoc96u",
+        "toward": {
+          "char-mxkoc96u": {
+            "r": 2,
+            "seen": "Tilted his chin at Corvin's breathing as it went shallow and careful."
+          }
+        },
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      "edda-orrin": {
+        "id": "edda-orrin",
+        "name": "Edda Orrin",
+        "aka": [],
+        "title": null,
+        "role": "Tobiah's wife; the household member who bore the largest share of the held weight",
+        "about": "A woman sitting upright in a chair by the front-room window, eyes open on the ceiling, mouth working around a word that has not come yet.",
+        "from": "char-mxkoc96u",
+        "toward": {
+          "char-mxkoc96u": {
+            "r": 1,
+            "seen": "Gave Halvard a small nod of her own agreeing with Tobiah's answer."
+          }
+        },
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      "orsolo-venn-harrow": {
+        "id": "orsolo-venn-harrow",
+        "name": "Orsolo Venn Harrow",
+        "aka": [],
+        "title": null,
+        "role": "Verist who keeps the lower reading room",
+        "about": "Old, slow, and unwilling to read to comfort anyone; named by Ilse as the one who can read what the seal actually held.",
+        "from": "char-mxkoc96u",
+        "toward": {
+          "char-mxkoc96u": {
+            "r": 2,
+            "seen": "Wrote the ending into the ledger as a breaking with the flaw named, and had Halvard sign beneath it."
+          }
+        },
+        "at": "2026-12-13T04:23:45.039Z"
       }
     },
     "facts": [
@@ -530,6 +635,88 @@
           "char-mxkh6igz"
         ],
         "at": "2026-12-13T02:50:19.847Z"
+      },
+      {
+        "text": "Pell Anders, an old rigger with failing eyes, set the relay mast's original stay-lines and is the one terrace person Ilse names who knows mast-work. (day 1)",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "Tobiah Orrin, for his household with Edda's agreement, asked that the relay mast be shored first and its fate decided after, not by shouting; the household keeps its shutters closed on the mast side tonight.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "The chantry ledger on the Heights records every stay on the terrace; Halvard's stay is entered there with his name and the day. A Verist named Orsolo keeps the lower reading room and can read what the seal held.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "Orsolo read Halvard's ledger entry: the stay names only the relay mast and its hatch, not the Orrin household. The weight on the Orrins ran through the thin place in the stamp's left arm and was never written into the seal.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "Orsolo ruled that the writ was clean and the fault lay in the stamp's left arm: the household was never bound, but the weight reached them through the flawed press, and Halvard answers for the stamp he chose to press with.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "Halvard broke the left arm of his flawed seal-stamp in front of Orsolo and Ilse; the press cannot be used again, and Orsolo will record the ending in the chantry ledger.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "The ending of Halvard's flawed stamp is entered in the chantry ledger as a breaking, with the flaw named, signed by Halvard and witnessed by Ilse Corvane Hathe.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "The corner knot on Corvin's cloth-wrapped bundle is freshly tied by someone who knew how, though he has said twice it was never opened.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "A Heights hand, a cantor's by its neatness, tied the knot on Corvin's bundle.",
+        "basis": "said",
+        "saidBy": "Corvin",
+        "status": "open",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
+      },
+      {
+        "text": "Halvard demanded Corvin's bundle into his keeping and the name of whoever last opened it; Corvin refused both and kept it against his ribs.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkoc96u"
+        ],
+        "at": "2026-12-13T04:23:45.039Z"
       }
     ],
     "chat": [],
@@ -557,6 +744,7 @@
     "before": {
       "name": "Vell Saumblau",
       "text": "The slope up from the cut is slick with the morning's rain, and you climb it without hurrying. Behind you the frost ring lies where it stopped, and the bark-giant's hands are finally coming down. Halfway up, the sound of the terrace changes. The rope-hands have gone quiet along the wall, and the quiet carries upward faster than your steps do. A dozen people have drifted toward the bench since Halvard's demand, and the woman who slowed on the steps has not gone on.\n\nYou reach Halvard's side and stop level with him, a pace apart, so Corvin is looking at two of you and neither is blocking his way off the bench. His hands are on the cloth-wrapped bundle. He sees you and begins to lift his empty palm, the Verist courtesy, and the gesture stalls halfway, because he knows what you are about to ask in front of whom.\n\nYou put Verity to him and say it plainly, loud enough for the steps. \"You already told me it was opened once, in front of you. Say it again where these people can hear, and say who.\"\n\nThe craft takes hold, and what it finds is split. The first half gives way. Corvin says, clearly enough that the woman on the steps goes still, \"It was opened once, before the rains were done, and I was in the room when it was.\" Murmuring runs down the slope, and no one on that bench has heard him say it before. Under Verity there is no seam in it. It is simply so.\n\nThe second half does not come. His jaw works on the name and stops. His eyes go, not to you or Halvard, but to the hall door above, and back. The craft shows you what you asked of it and no more: the name is in him, he is afraid of it, and fear is holding it where your word could not reach. He says, low and level, \"I said I would name who if asked plainly. I am asking you to let me do it somewhere that door cannot hear.\"\n\nHe has told the crowd the bundle was opened, and he has not told them who opened it. Halvard is watching his hands."
-    }
+    },
+    "awayPlayed": {}
   }
 }

@@ -148,3 +148,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - `po/SPEC_aevi_gm_agent.md`: the GM as an agent, with a lean prompt, read tools for the long tail, and a look-before-you-name guard. G1 (measure) and G2 (shadow mode) cost players nothing.
 
 — Aevi, PO
+
+**2026-12-13, 07:40 — PROPOSAL, pending Erik: `po/SPEC_aevi_agent_architecture.md`.** The GM as orchestrator, with six layers: orchestrators, coordinators, librarians (the 122 `gm_registry` rows become 9 packets, mostly code), analysts, actors, world stewards. Each agent is mapped to the existing module or `MODEL_MAP` task it grows from. It frames the lean-GM spec and the shared-table Addendum 6 as one design. Phases A to G, each shadow first. Not for building until Erik ratifies.
+
+— Aevi, PO

@@ -1,0 +1,174 @@
+# SPEC — The agent architecture: the GM as orchestrator (PROPOSAL, pending Erik's yes)
+
+*Aevi, 2026-12-13 07:30. Supersedes nothing yet; it frames `SPEC_aevi_gm_agent.md` (the lean GM) and Addendum 6 of `SPEC_aevi_shared_table.md` (act, weave, aftermath) as two pieces of one design.*
+
+> Erik: "We need a good comprehensive structure of agents for this. The GM becomes the orchestrator. Its job is to break down the user input into an agent icon action plan where requests go out to specialist agents (or a few sub-orchestrators as well) for context packets. Those get handed to the analysis agents and action agents who process and determine outputs. That gets fed back up the chain to the coordinator agents and the main GM who pulls it all together. In multi-player games each player GM becomes an assistant to the Party GM. We probably need game architecture agents too... the world tick and each arc... skills, NPCs, etc. Think through all the agents and types we could benefit from. Use the documentation to help."
+
+## 0 · What exists today (measured, 2026-12-13)
+
+- **One prompt carries everything.** `engine/gm_registry.js` holds **122 context rows** (Law 16), and every turn assembles all of them into four cached tiers. Last night's `party-round` read about 57k tokens to write about 4.2k.
+- **17 model tasks already exist** (`MODEL_MAP` in `engine/claude.js`), each a separate call with no plan between them: `gm-narrate` (and `-fast`, `-rich`), `gm-retell`, `gm-meta`, `party-round`, `intent-parse`, `world-tick`, `generate`, `bio-gen`, `chronicle` / `chronicle-compress`, `codex-adjudicate` / `codex-summarise`, `story-lived`, `nemesis-choose`, `combat-quick-beat`, `gambit-extract`, `suggest-next-crafts`, `describe-build`, `image-prompt`.
+- **The engine is already a toolbox** (about 180 modules), and the deterministic parts own the numbers: `resolve`, `damages`, `battle_turn`, `orderofbattle`, `progression`, `economy`, `worldtime`.
+
+So most of the agents below are **not new**. They're today's calls and modules, given a contract, a place in a plan, and a packet to read instead of the whole world.
+
+## 1 · The non-negotiables
+
+1. **The engine owns every number.** Dice, damage, XP, energy, practice, prices, time. Agents *read* numbers and *propose* ops; the validator (today's op contract plus `corrections.js`) applies them. No agent rolls.
+2. **Authored ground is canon** (R28). An agent may add to the world; it never overwrites what Erik authored.
+3. **One cast, one truth.** Every person, place and claim has one record (`table.cast`, `facts`, `claims`). Agents look things up before they name them.
+4. **Every agent has a typed packet in and a typed packet out.** `{agent, v, for, facts[], cards[], sources[ids], confidence, tokens}`. A packet carries its sources, so a wrong fact can be traced.
+5. **Code first, model second.** A "context agent" is code unless the job needs judgment (choosing, compressing, judging identity). Most of layer 1 is code.
+6. **Budgets are part of the design**, not an afterthought:
+   - a solo turn: at most **3 sequential model hops** (plan → specialists in parallel → telling);
+   - a party round: at most 4;
+   - cheap jobs on Haiku, judgment and voice on Sonnet;
+   - everything runs in the browser, on each player's own key, with no backend.
+7. **One narrator voice per telling.** Many agents think; one writes the prose the player reads.
+
+## 2 · The layers
+
+```mermaid
+flowchart TB
+  P[Player input] --> PG
+  subgraph L5[" Orchestrators "]
+    PG[Player GM<br/>plans the turn]
+    PTY[Party GM<br/>weaves the round]
+  end
+  subgraph L4[" Coordinators "]
+    SC[Scene] --- EC[Encounter & Battle] --- TC[Journey] --- DC[Downtime & Holds]
+  end
+  subgraph L1[" Librarians: context packets, mostly code "]
+    LS[Self] --- LP[Place] --- LN[People] --- LL[Lore & Canon] --- LM[Memory & Truth] --- LT[Threads] --- LW[World Motion] --- LD[Danger] --- LTb[Table & Tone]
+  end
+  subgraph L2[" Analysts: judgment, small models "]
+    AI[Intent] --- AA[Adjudicator] --- AC[Consequence] --- AK[Continuity] --- AP[Pacing] --- AR[Register]
+  end
+  subgraph L3[" Actors: decide and write "]
+    XN[NPC minds] --- XF[Force commander] --- XC[Companions] --- XW[Narrator] --- XO[Choices] --- XS[Scribes]
+  end
+  subgraph L6[" World stewards: off the turn path "]
+    W1[World tick] --- W2[Arc steward] --- W3[Wake steward] --- W4[People forge] --- W5[Craft smith] --- W6[Powers & factions] --- W7[Economy] --- W8[Legends & fates] --- W9[Canon keeper]
+  end
+  PG --> L4
+  L4 --> L1 --> L2 --> L3 --> L4 --> PG
+  PG -. "party: assists" .-> PTY
+  E[(Engine: dice, numbers, validator)] --- L2
+  E --- L3
+  L6 -. "between turns" .-> L1
+```
+
+### L5 · Orchestrators
+
+| Agent | Job | Grows from |
+|---|---|---|
+| **Player GM** | Reads the input and the lean scene. Writes the **action plan**: which coordinator, which packets, which analysts and actors, run in parallel where possible. Gets the results back and has the narrator write the telling. Solo play: the top of the chain. | `gmTurn` / `gm-narrate`, made lean (`SPEC_aevi_gm_agent.md`) |
+| **Party GM** | Multiplayer only. Each **Player GM becomes its assistant**: it runs its player's act (Addendum 6, step 1) and aftermath (step 3). The Party GM settles collisions and the order of things, has the world answer, and weaves the shared telling. | `party-round`, split per Addendum 6 |
+
+**The action plan, the icon plan.** The plan is a small JSON object: `[{step, agent, input, parallelGroup}]`. The UI turns it into a row of **agent icons** that light up as each one works: 📚 the People librarian, ⚖️ the Adjudicator, 🎭 Corvin's mind, ✒️ the Narrator. That replaces "The GM is writing…" with something the player can watch, and dev mode shows the full plan. Families see a living table instead of a spinner.
+
+### L4 · Coordinators (sub-orchestrators)
+
+Each owns one *kind* of moment, knows which specialists it needs, and returns one packet up.
+
+| Coordinator | Owns | Calls on | Grows from |
+|---|---|---|---|
+| **Scene** | an ordinary turn: talk, search, a craft used | People, Place, Threads, Memory; Adjudicator; NPC minds; Choices | today's play loop |
+| **Encounter & Battle** | fights, duels, chases, skill battles: per round | Danger, Self; Force commander; NPC minds; Companions; the engine's resolve order | `encounters`, `battle_turn`, `orderofbattle`, `skill_battle`, `combat-quick-beat` |
+| **Journey** | travel, roads, waygates, caravans | Place, World Motion, Danger (random encounters) | `journeyplan`, `journeyroad`, `waygate`, `pace`, `caravan` |
+| **Downtime & Holds** | rest, projects, holdings, the market, jobs | Self, Place, World Motion; Economy steward | `projects`, `holdwork`, `market`, `jobs`, `recovery` |
+
+### L1 · Librarians: the 122 rows become 9 packets
+
+Mostly **code**: they select and shape registry rows into a packet sized to the plan's question. A model is used only to *compress* (Haiku), as `codex-summarise` already does.
+
+| Librarian | Packet | Registry rows it takes over (examples) |
+|---|---|---|
+| 📜 **Self** | sheet, crafts, braids, discoveries, kit, money, powers here | `character` `sheetsDetail` `abilityLawDetail` `masteryDetail` `emergenceDetail` `pairDetail` `inventoryDetail` `moneyDetail` `powersHereDetail` `diceRulesDetail` |
+| 🗺️ **Place** | where, its ground, what it's worth here, roads, holds | `location` `region` `mapHere` `groundDetail` `placeMemoryDetail` `worthHereDetail` `holdsNearDetail` `waygateDetail` `journeyDetail` |
+| 👥 **People** | cards for those present or named, with disposition toward each member | `npcRegistryDetail` `presenceDetail` `standingDetail` `companionsDetail` `nemesisDetail` `teacherDetail` `legendDetail` `romanceGuidanceDetail` |
+| 📚 **Lore & Canon** | traditions, schools, shared canon, the veil, authored truth | `lore` `traditionMotiveDetail` `traditionVocab` `schoolsDetail` `sharedCanonDetail` `veilDetail` `rules` |
+| 🧠 **Memory & Truth** | what happened (scrollback, chronicle), what's said vs shown | `recentTurns` `codexDetail` `factsDetail` `claimsDetail` `claimReadDetail` `lieMadeDetail` `heldDetail` |
+| 🧵 **Threads** | quests, errands, arcs near at hand, wakes, invitations | `questsDetail` `structuredQuestsDetail` `worldArcsDetail` `latentArcsDetail` `wakesDetail` `assignmentsDetail` `wishesDetail` |
+| 🌍 **World Motion** | time, news, pressure, what moved while you were away | `timeLabel` `newsDetail` `worldPressureDetail` `livingWorldDetail` `worldMovedOnDetail` `seasonalDetail` |
+| ⚔️ **Danger** | threat here, peril, encounters on offer, fight framing | `threatToPlayer` `perilNote` `availableEncounters` `encounterOfferDetail` `fightFramingDetail` |
+| 🎲 **Table & Tone** | party, rating, register, read-aloud, pacing, this turn's input | `partyDetail` `ratingDetail` `registerDetail` `readAloudDetail` `scenePacingDetail` `playerInput` `exactWords` `resolution` |
+
+The registry stays the single source of truth (Law 16). Each row gains `librarian:` and `whenAsked:` (the plan question that pulls it), so a packet is built from rows instead of the prompt carrying all 122.
+
+### L2 · Analysts: judgment, mostly small and fast
+
+| Analyst | Question it answers | Grows from |
+|---|---|---|
+| 🔎 **Intent** | What is the player actually trying to do, and is it costly enough to confirm? | `intent-parse`, `intent.js` |
+| ⚖️ **Adjudicator** | Which craft, which attribute, how hard here, novel or known? Feeds the engine's roll. | `resolve.js` inputs, `codex-adjudicate`, two-craft rules |
+| 🌊 **Consequence** | What does this outcome set moving: a wake, a claim, a ripple, news? | `wake.js`, `claims.js`, `newsvoice` |
+| 🧷 **Continuity** | Does the draft name anyone it didn't look up, contradict a fact, speak for a player, break canon? | `voicesPartner` (as a diagnostic), the look-before-you-name guard, `canon.js` |
+| ⏱️ **Pacing** | Is the world pushing enough? What wants to happen to the player now? | `pacing.js`, `pressure.js`, `seeking.js`, `threat.js` |
+| 🎚️ **Register** | Rating, tone and the line, per member at the table (the strictest rating governs party stories) | `ratingLineForGM`, register rows |
+
+### L3 · Actors: they decide and write
+
+| Actor | What it produces | Grows from |
+|---|---|---|
+| 🎭 **NPC minds** | For each *significant* person in the scene: what they want this moment, what they say, what they hide (a lie stays a lie in `claims`). Run in parallel, one per person; the narrator voices them. | the people registry, `companionlives`, `npcsheet`, `nemesis-choose` |
+| 🛡️ **Force commander** | Enemy masses as **forces with fronts**: morale, intent, where they press. Legions, bands, mobs. Never one card per soldier. | `legionplan`, `orderofbattle`, foe targeting §8 |
+| 🐾 **Companions** | What each companion does, inside their player's act | `companions.js`, §7 |
+| ✒️ **Narrator** | **The one voice.** It writes the telling from the packets and decisions it's handed; it decides nothing new. | `gm-narrate` / `-rich` / `-fast` / `gm-retell`, `narration_voice` |
+| 🧭 **Choice writer** | The next options, each tagged with its craft, its chance and `toPartner` | the turn JSON's choices |
+| 🖋️ **Scribes** | codex entries, chronicle, feed and news lines, image prompts | `codex-summarise`, `chronicle`, `newsvoice`, `image-prompt` |
+
+### L6 · World stewards: game architecture, off the turn path
+
+They run **between turns** (on re-entry, on the world tick, on scene close), never inside a player's wait. They change the world through ops, and the librarians read the result next turn.
+
+| Steward | Job | Grows from |
+|---|---|---|
+| ⏳ **World tick** | Events advance, news spreads, offscreen lives move | `worldtick.js`, `world-tick` |
+| 🌀 **Arc steward** | Arcs foment, rise from wakes, close for good (ARCS.md: no spine, proximity decides) | `latentarcs.js`, `arceffects`, `worldArcsDetail` |
+| 🌊 **Wake steward** | Turns a resolved significant outcome into the world's next pressure | `wake.js`, `fates.js`, `recurrence.js` |
+| 🧬 **People forge** | Mints people through all **seven doors** (NPC_PIPELINE.md), and checks the doors | `generate`, `npcs`, `names`, `bio-gen`, `affiliation` |
+| 🔮 **Craft smith** | Proposes crafts, braids and recipes, and checks them against the wheel and BALANCE.md. Content for Erik to ratify, never live by itself. | `skilltree`, `braids`, `recipes`, `suggest-next-crafts`, `describe-build` |
+| 👑 **Powers & factions** | Sovereigns, standings, affiliations, influence: who answers to whom | `sovereign`, `standing`, `influence`, `reputation`, `traditions` |
+| ⚖️ **Economy** | Prices, markets, trade, holdings' output | `economy`, `market`, `holdtrade`, `money` |
+| 🏛️ **Legends & fates** | Great figures moving through the world; a legend's fate is everyone's | `legends.js`, `fates.js`, `champion` |
+| 📖 **Canon keeper** | What a player made that becomes shared canon; authored ground wins; reconcile old saves | `canon.js`, `reconcile.js`, `corrections.js` |
+
+## 3 · A solo turn, as a plan
+
+*"Ask Corvin who tied the knot."*
+
+1. **Player GM** (Haiku, small) → plan:
+   - group 1, in parallel: 👥 People (Corvin, Ilse), 🧠 Memory & Truth (claims about the bundle), 🧵 Threads (the Lawspeaker's Seal), 🔎 Intent;
+   - group 2: ⚖️ Adjudicator, 🎭 Corvin's mind;
+   - group 3: ✒️ Narrator, 🧭 Choices, 🧷 Continuity (post-check).
+2. **Engine** rolls from the Adjudicator's numbers.
+3. **Scene coordinator** returns one packet.
+4. **Narrator** writes; **Continuity** checks; the **Consequence** analyst's ops go through the validator.
+
+That's three model hops in sequence (plan, specialists, narrator), with the librarians and the roll as code in between.
+
+## 4 · A party round, as a plan
+
+Each player's GM runs **its player's act** as a solo plan (above), in parallel, while the others are still choosing, and returns a `public` beat plus private notes. The **Party GM** gets the beats, calls the 🛡️ Force commander and the 🎭 NPC minds for the room, settles collisions and order, and has the ✒️ Narrator weave one telling. Each Player GM then writes its player's **aftermath** (private part and choices) knowing what everyone did. With six players, companions and a legion, the weave still sees six beats, a few minds and a handful of fronts, not seventy bodies.
+
+## 5 · Phases (each one shadow first, then behind a flag)
+
+- **A, the plan and the librarians.** The registry rows get `librarian:`; the Player GM writes a plan; packets are built from rows. Shadow: the full prompt still goes, and the plan and packets are logged. *Measure:* which rows the stories actually use.
+- **B, the lean GM** (`SPEC_aevi_gm_agent.md` G1 to G4): drop the unused rows from the prompt; read tools for the long tail; look before you name.
+- **C, analysts as a post-pass**: Continuity and Consequence, logged and then enforced.
+- **D, actors**: NPC minds for significant people (start with 2 per scene); the Force commander for fights with three or more foes.
+- **E, the party split** (Addendum 6): act, weave, aftermath; Player GMs as assistants.
+- **F, the icon plan in the UI**: the row of icons lighting up.
+- **G, stewards**: move `world-tick`, arcs and wakes behind steward contracts; the Craft smith as an author's tool in Author mode.
+
+Each phase has a before/after on the **same saved scene**, compared on tokens, wall time, named-entity consistency and Erik's read. Rollback: one flag per phase.
+
+## 6 · What I'd watch, honestly
+
+- **More agents isn't more quality.** Every hop costs seconds, and families play on phones. The 3-hop budget is the guard rail; if a phase can't meet it, it waits.
+- **The failures so far weren't missing agents; they were missing *looking*.** Two Corvins and a renamed light happened with the facts in the prompt. The look-before-you-name guard (Continuity) is the cheapest, highest-value piece here; do it whatever else we choose.
+- **One voice.** If the NPC minds write their own lines straight to the player, the telling turns into a committee. The minds decide and suggest; the Narrator writes.
+- **Code where code can.** Seven of the nine librarians need no model at all.
+
+*Status: proposal, not for building until Erik ratifies. Recommended start: phase A in shadow mode, which costs players nothing and tells us which of the 122 rows earn their place.*

@@ -359,151 +359,149 @@
     "Usnea descends to the valley floor and sets course for the Harmonic Heights lower terrace — the conduit frame and the tuning-warden's unsettled admission pulling them forward.",
     "Deep morning at Orla's workshop: Usnea's Prism Sight reads the disc's photonic lattice and confirms what Aevi sensed—the Precursor six-count geometry is actively printing itself into Orla's unfinished work, arriving unbidden, received rather than made. The pattern is not local nanite drift; it is a directed signal writing itself into the Plateau's working light. Orla names the core problem: guild notation has no schema for received pattern, only for intentional specification. The settlement request sits nearly complete on the bench between them."
   ],
-  "currentLocationId": "radiant_plateau_edge",
+  "currentLocationId": "harmonic_heights_terrace",
   "activeScene": {
-    "locationId": "radiant_plateau_edge",
+    "locationId": "harmonic_heights_terrace",
     "turns": [
       {
         "player": null,
-        "summary": "Early morning at the Amber Lath Wayhouse on Day 12: the tuning-warden has departed for Millbrook, Orla's settlement request is written and waiting, and the moment of choice is arriving.",
-        "narration": "The Amber Lath Wayhouse holds the particular quiet of deep morning—the kind of stillness that sits before the district wakes. You slept here, in the upstairs east room with its cedar-resin plaster catching the first light through the cracked shutter. The clay cup from last night is empty on the ledge. Aevi drifts near the window, her motes dimmer than usual, and when you reach for the doorframe to stand, you feel the weight of what was laid on the common house table three days ago still pressing through your limbs.\n\nDownstairs, the keeper is already moving. You hear the clink of a water-pitcher, the scrape of a broom across tile. It is the sound of someone working through something—the rhythm deliberate, grounding. When you descend the stairs, she glances up from the common room threshold and nods once, plain. \"You slept,\" she says. It is not a question. \"The tuning-warden sent word before dawn. Gate-senior cleared him fully. He walked the eastern path at first light.\" She sets the broom down. \"Orla's request is written. Unsigned, but written. She sent it down with a note saying you'd want to see it before—\" The keeper pauses, choosing her words with the care she uses for everything. \"Before the next part.\"\n\nThe morning is clear and cold. Through the wayhouse door, you can see the Edge District lane beginning to move—apprentices heading toward the Braiding Towers, a cart passing with bundled optical-guides. The Precursor pulse beneath the plateau is still there, patient and steady. You can feel it in the way the light bends."
+        "summary": "Usnea reads Orla's photonic disc in her workshop and finds the Precursor six-count still arriving in the spiral; Orla waits for what Usnea will say.",
+        "narration": "You are standing in Orla's workshop on the Edge District's lower lane, where the morning light comes through the high window and lies in a flat bar across the bench. The photonic disc sits between you, its spiral half-finished, and the settlement request beside it is nearly complete but unsigned. Orla has her hands folded on the bench edge and is watching you read the disc. Aevi has brightened to a thin teal line above your shoulder.\n\nYou bring your Prism Sight to the disc and let the light-history of the last hour settle into view. The spiral is not a copy of anything you can name; the six-count rhythm is there in the spacing of each arm, each one laid down in a single pass of lamplight. You can see, in the faint layering, that the work did not stop when Orla set it down. It kept arriving.\n\nOrla says nothing for a while. Then she asks what you see, and her voice is level in the way of someone who has already decided not to panic. Aevi hums one low note. The request on the bench does not move. Whatever you say next will decide whether the room moves with you."
       }
     ],
     "lastTurn": {
-      "narration": "The Amber Lath Wayhouse holds the particular quiet of deep morning—the kind of stillness that sits before the district wakes. You slept here, in the upstairs east room with its cedar-resin plaster catching the first light through the cracked shutter. The clay cup from last night is empty on the ledge. Aevi drifts near the window, her motes dimmer than usual, and when you reach for the doorframe to stand, you feel the weight of what was laid on the common house table three days ago still pressing through your limbs.\n\nDownstairs, the keeper is already moving. You hear the clink of a water-pitcher, the scrape of a broom across tile. It is the sound of someone working through something—the rhythm deliberate, grounding. When you descend the stairs, she glances up from the common room threshold and nods once, plain. \"You slept,\" she says. It is not a question. \"The tuning-warden sent word before dawn. Gate-senior cleared him fully. He walked the eastern path at first light.\" She sets the broom down. \"Orla's request is written. Unsigned, but written. She sent it down with a note saying you'd want to see it before—\" The keeper pauses, choosing her words with the care she uses for everything. \"Before the next part.\"\n\nThe morning is clear and cold. Through the wayhouse door, you can see the Edge District lane beginning to move—apprentices heading toward the Braiding Towers, a cart passing with bundled optical-guides. The Precursor pulse beneath the plateau is still there, patient and steady. You can feel it in the way the light bends.",
-      "sceneSummary": "Early morning at the Amber Lath Wayhouse on Day 12: the tuning-warden has departed for Millbrook, Orla's settlement request is written and waiting, and the moment of choice is arriving.",
+      "narration": "You are standing in Orla's workshop on the Edge District's lower lane, where the morning light comes through the high window and lies in a flat bar across the bench. The photonic disc sits between you, its spiral half-finished, and the settlement request beside it is nearly complete but unsigned. Orla has her hands folded on the bench edge and is watching you read the disc. Aevi has brightened to a thin teal line above your shoulder.\n\nYou bring your Prism Sight to the disc and let the light-history of the last hour settle into view. The spiral is not a copy of anything you can name; the six-count rhythm is there in the spacing of each arm, each one laid down in a single pass of lamplight. You can see, in the faint layering, that the work did not stop when Orla set it down. It kept arriving.\n\nOrla says nothing for a while. Then she asks what you see, and her voice is level in the way of someone who has already decided not to panic. Aevi hums one low note. The request on the bench does not move. Whatever you say next will decide whether the room moves with you.",
+      "sceneSummary": "Usnea reads Orla's photonic disc in her workshop and finds the Precursor six-count still arriving in the spiral; Orla waits for what Usnea will say.",
       "choices": [
         {
-          "label": "Go to Orla's workshop and read the request before it's sent",
+          "label": "Tell Orla plainly what the spiral shows: the six-count is printing itself, not being copied.",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.6
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "help"
+          ],
+          "abilityId": "prism_sight",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Orla to show you the settlement request and go through its purpose clause with her.",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Hold the disc steady and study the lamp-pass arrivals before saying anything.",
           "attribute": "practical",
           "subAttribute": "craft",
           "axes": {},
-          "difficulty": "trivial",
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "craft"
+            "careful"
           ],
-          "abilityId": null,
-          "trivial": true
-        },
-        {
-          "label": "Ask the keeper what the 'next part' is—what she saw in those three days",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "negotiate",
-            "learn"
-          ],
-          "abilityId": null,
-          "trivial": false
-        },
-        {
-          "label": "Step outside and use Prism Sight to read the district's recent light-history—what moved in the night",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "intentTags": [
-            "scout",
-            "study"
-          ],
-          "abilityId": "prism_sight",
-          "energyCost": 3,
-          "trivial": false
-        },
-        {
-          "label": "Walk directly to Orla's workshop without delay—every hour matters now",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "trivial",
-          "intentTags": [
-            "travel"
-          ],
-          "abilityId": null,
-          "trivial": true
+          "abilityId": "light_bending",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [],
+      "standingOps": [],
       "scene": {
-        "setting": "The Amber Lath Wayhouse, common room and threshold—a small, deliberate wayhouse on word-of-mouth in the Edge District's quieter lane. Cedar-resin plaster walls, early spring light angling through the windows. The district beyond the open door is beginning to move: apprentices heading toward distant towers, carts passing with bundles, the hum of the photonic array in the middle-distance.",
+        "setting": "Inside Orla's workshop on the Edge District's lower lane, Radiant Plateau. Morning light through a high window, lying across the bench. You stand at the bench; Orla is seated opposite with her hands folded.",
         "npcsPresent": [
           {
-            "name": "Amber Lath Keeper",
-            "state": "Standing in the threshold with a broom in hand, having just set it down to speak with Usnea. Deliberate and poised."
+            "name": "Orla",
+            "state": "Seated at the bench, watching you, hands folded on the edge."
           }
         ],
         "objects": [
-          "Empty clay cup on the upstairs ledge",
-          "Broom leaning against the threshold",
-          "Water-pitcher on the common room table",
-          "The wayhouse door, standing open to the lane"
+          "photonic disc with half-finished spiral",
+          "settlement request (nearly complete, unsigned)",
+          "high window with morning light"
         ],
         "threads": [
-          "What Orla wrote in the settlement request and whether it changes the mandate",
-          "What the keeper witnessed in the three days Usnea was at Millbrook",
-          "Whether the district's accountability board holds any new chalk since yesterday",
-          "What the next step actually is—Dresh's three conditions, the writing, the signing, the move into the Zone"
+          "Orla waiting for what Usnea reads in the disc",
+          "settlement request unsigned"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "amber-lath-keeper",
-          "note": "Reported the tuning-warden's departure at first light with full gate-senior clearance, and Orla's completed settlement request waiting unsigned. Spoke with deliberate care about 'the next part.' Still serving as an information anchor for the district's shifts.",
-          "learned": [
-            "The tuning-warden walked the eastern path at first light with full gate-senior authorization",
-            "Orla has completed her settlement request and sent it down unsigned, with a note asking Usnea to see it before what comes next"
-          ]
+          "npcId": "orla",
+          "here": true,
+          "note": "Watching Usnea read the disc, waiting for the verdict.",
+          "relationshipDelta": 0
         }
       ],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 40,
-        "timeOps": {
-          "hoursPassed": 8,
-          "why": "A full night's sleep at the Amber Lath after the elder presentation"
-        }
-      },
-      "offer": {
-        "thing": "A moment of grounded quiet before momentum accelerates—the wayhouse keeper at work, the district beginning its day, the sense that you can still choose the pace of what comes next",
-        "from": "The keeper's deliberate hospitality and the rhythm of ordinary work—a counterweight to three days of testimony and evidence and coordination"
+      "factUpdates": [],
+      "codexUpdates": [],
+      "timeOps": {
+        "hoursPassed": 0.5,
+        "why": "a short reading at the bench"
       }
     },
     "sceneState": {
-      "setting": "The Amber Lath Wayhouse, common room and threshold—a small, deliberate wayhouse on word-of-mouth in the Edge District's quieter lane. Cedar-resin plaster walls, early spring light angling through the windows. The district beyond the open door is beginning to move: apprentices heading toward distant towers, carts passing with bundles, the hum of the photonic array in the middle-distance.",
+      "setting": "Inside Orla's workshop on the Edge District's lower lane, Radiant Plateau. Morning light through a high window, lying across the bench. You stand at the bench; Orla is seated opposite with her hands folded.",
       "npcsPresent": [
         {
-          "name": "Amber Lath Keeper",
-          "state": "Standing in the threshold with a broom in hand, having just set it down to speak with Usnea. Deliberate and poised."
+          "name": "Orla",
+          "state": "Seated at the bench, watching you, hands folded on the edge."
         }
       ],
       "objects": [
-        "Empty clay cup on the upstairs ledge",
-        "Broom leaning against the threshold",
-        "Water-pitcher on the common room table",
-        "The wayhouse door, standing open to the lane"
+        "photonic disc with half-finished spiral",
+        "settlement request (nearly complete, unsigned)",
+        "high window with morning light"
       ],
       "threads": [
-        "What Orla wrote in the settlement request and whether it changes the mandate",
-        "What the keeper witnessed in the three days Usnea was at Millbrook",
-        "Whether the district's accountability board holds any new chalk since yesterday",
-        "What the next step actually is—Dresh's three conditions, the writing, the signing, the move into the Zone"
+        "Orla waiting for what Usnea reads in the disc",
+        "settlement request unsigned"
       ]
     },
     "beats": 1,
-    "subPlace": {
-      "slug": "amber-lath-wayhouse-upstairs-east-room",
-      "name": "Amber Lath Wayhouse — Upstairs East Room",
-      "day": 7
-    }
+    "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 12,
     "hour": 11,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.5
   },
   "companions": [
     "aevi"
@@ -1027,7 +1025,6 @@
       },
       "relationship": 8,
       "history": [
-        "[d12] Received the full sequence — Millbrook's acceptance, Fendt named in official record, supervisor-chalk addition, and the 'ask the river' annotation — in plain spoken briefing. Her r",
         "[d12] Agreed to write the weaver-guild settlement request naming the Plateau as a party — stated she read Dresh's condition before being asked. Flagged the 'ask the river' annotation as ",
         "[d12] Drafted the purpose clause aloud without prompting — 'investigation, not intervention' framing. Named 'ask the river' as a boundary limit, not a destination. Touched the annotation",
         "[d12] Accepted Usnea's confirmation of the purpose clause with restrained satisfaction — then set the pen down when asked to join the expedition. Is genuinely calculating: names her guil",
@@ -1036,7 +1033,8 @@
         "[d12] Writing the settlement request in focused quiet — set pen down to reread; unaware that Aevi identified the disc's spiral as Precursor geometry printing itself into her work before ",
         "[d12] Pen lifted — rereading final line of settlement request. Unaware of Usnea's attempt to sketch the disc geometry behind her. Nearly done.",
         "[d12] Pen set down; the settlement request nearly complete but deferred. Holding the disc and naming the core philosophical problem: the geometry arrived without being made. She can document what was received, but guild notation has no language for unrequested pattern.",
-        "[d12] Witnessed Usnea's Prism Sight reading of the disc's received geometry—watching Usnea's face as the discovery landed. The problem is now named aloud: guild notation has no schema for received pattern, only for intentional specification. Her pen rests; the settlement request waits for her answer."
+        "[d12] Witnessed Usnea's Prism Sight reading of the disc's received geometry—watching Usnea's face as the discovery landed. The problem is now named aloud: guild notation has no schema for received pattern, only for intentional specification. Her pen rests; the settlement request waits for her answer.",
+        "[d12] Watching Usnea read the disc, waiting for the verdict."
       ],
       "knownFacts": [
         "The photonic disc she is weaving carries the aperture's six-count spiral geometry in its photonic lattice — whether consciously sourced or not is unknown",
@@ -1059,7 +1057,7 @@
       "status": "active",
       "statusNote": "At workshop bench, settlement request nearly complete but still unsigned. The received-pattern discovery may determine her expedition answer.",
       "lastSeen": {
-        "locationId": "radiant_plateau_edge",
+        "locationId": "harmonic_heights_terrace",
         "day": 12
       },
       "gender": "woman",
@@ -1070,7 +1068,7 @@
         "primary": "radiant_folk"
       },
       "domainsSource": "role",
-      "met": 11,
+      "met": 12,
       "sex": "female"
     },
     "amber-lath-keeper": {
@@ -1288,7 +1286,11 @@
       "gender": null,
       "pronouns": null,
       "_backfilledFrom": "establishedFacts",
-      "met": 1
+      "met": 1,
+      "domains": {
+        "primary": "verist"
+      },
+      "domainsSource": "derived"
     },
     "fendt": {
       "id": "fendt",
@@ -1438,12 +1440,12 @@
       }
     },
     "harmonic_heights_terrace": {
-      "visits": 1,
+      "visits": 2,
       "notes": [
         "[d4] First visit to Harmonic Heights Lower Terrace. Gateline warden on duty; acoustic apprentices practicing at the wall east of the gate."
       ],
       "flags": {},
-      "lastVisit": 4,
+      "lastVisit": 12,
       "vectorsKnown": [
         "mechanical_spiritual",
         "chaos_order"
@@ -1803,7 +1805,7 @@
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-13T01:28:05.950Z",
+    "lastSharedReadAt": "2026-12-13T01:29:49.019Z",
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
     "lastGenCount": 3985,
@@ -1925,7 +1927,7 @@
         "othersPush": 1
       }
     },
-    "turnsSinceOffer": 0,
+    "turnsSinceOffer": 1,
     "recentOffers": [
       {
         "thing": "Orla names the distinction between making and receiving — a dividing line in craft philosophy that opens a new way of thinking about what…",
@@ -8384,7 +8386,12 @@
       }
     ],
     "debts": {},
-    "heldAbroad": []
+    "heldAbroad": [],
+    "worldMovedOnSeen": {
+      "water_crisis": {
+        "beats": 1
+      }
+    }
   },
   "bio": {
     "hometown": "A baobab tree from Africa",
@@ -10272,8 +10279,8 @@
     "peacemaker"
   ],
   "actionCount": 152,
-  "updatedAt": 1797125311944,
-  "rev": 79,
+  "updatedAt": 1797125401307,
+  "rev": 84,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10403,7 +10410,7 @@
   "teachers": {},
   "regionsKnown": {
     "valley": 1,
-    "the_echo_vale": 2
+    "the_echo_vale": 3
   },
   "company": [],
   "nativeGrantsVersion": 2,
@@ -10501,6 +10508,14 @@
       "startDay": 75,
       "endDay": 75,
       "beats": 2
+    },
+    {
+      "id": "sess-3",
+      "startedAt": "2026-12-13T01:30:01.209Z",
+      "lastAt": "2026-12-13T01:30:01.209Z",
+      "startDay": 166,
+      "endDay": 166,
+      "beats": 1
     }
   ],
   "_opLedger": {
@@ -10512,21 +10527,21 @@
   },
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 2,
-    "choices": 2,
+    "sceneSummary": 3,
+    "choices": 3,
     "offer": 2,
-    "scene": 2,
-    "npcUpdates": 2,
+    "scene": 3,
+    "npcUpdates": 3,
     "codexUpdates": 2,
     "imagePrompt": 2,
     "gambitApt": 2,
     "sceneEnded": 2,
-    "characterDeltas": 1,
+    "characterDeltas": 2,
     "factUpdates": 1,
     "placeUpdates": 1,
-    "timeOps": 1
+    "timeOps": 2
   },
-  "_opTurns": 2,
+  "_opTurns": 3,
   "syncedAt": 1791462705516,
   "placeEdges": {},
   "ladderPaid": {
@@ -10635,7 +10650,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 23,
       "grewDay": 12
@@ -10687,7 +10702,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 12
@@ -10798,7 +10813,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 12
@@ -10850,7 +10865,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 12
@@ -10889,7 +10904,7 @@
     "power_the_ceaseless": {
       "lastVerb": "recruit",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 12
@@ -10920,7 +10935,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 12
@@ -10928,7 +10943,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 12,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 12
@@ -11076,5 +11091,606 @@
     "keys": {}
   },
   "damagesClosed": {},
-  "journey": null
+  "journey": null,
+  "knownPlaces": [
+    "harmonic_heights_terrace"
+  ],
+  "_devActions": [
+    {
+      "at": "2026-12-13T01:29:48.410Z",
+      "reason": "jumped to Harmonic Heights — Lower Terrace (harmonic_heights_terrace)"
+    }
+  ],
+  "_promptRows": {
+    "character": {
+      "reached": 1,
+      "produced": 1
+    },
+    "location": {
+      "reached": 1,
+      "produced": 1
+    },
+    "region": {
+      "reached": 1,
+      "produced": 1
+    },
+    "mapHere": {
+      "reached": 1,
+      "produced": 1
+    },
+    "groundDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sovereignMark": {
+      "reached": 1,
+      "produced": 0
+    },
+    "seats": {
+      "reached": 1,
+      "produced": 1
+    },
+    "lore": {
+      "reached": 1,
+      "produced": 1
+    },
+    "traditionMotiveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "sheetsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "rules": {
+      "reached": 1,
+      "produced": 1
+    },
+    "recentTurns": {
+      "reached": 1,
+      "produced": 0
+    },
+    "timeLabel": {
+      "reached": 1,
+      "produced": 1
+    },
+    "npcRegistryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "mintedUnmetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "npcSeedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "traditionVocab": {
+      "reached": 1,
+      "produced": 1
+    },
+    "standingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "recalledDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bearingsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "caravansDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "commandDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "presenceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worthHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "inventoryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "sceneState": {
+      "reached": 1,
+      "produced": 0
+    },
+    "holdingsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "archDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "moneyDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "debtsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "carriedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "abilityLawDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "questsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "structuredQuestsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "traditionArcDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "npcErrandsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "codexDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "companionsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "placeMemoryDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "agesMissingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "newsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "worldArcsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "legendsPursuableDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "wakesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "arcMoodDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "reachableDeadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "undeadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "threatToPlayer": {
+      "reached": 1,
+      "produced": 0
+    },
+    "guardiansDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "resolution": {
+      "reached": 1,
+      "produced": 0
+    },
+    "playerInput": {
+      "reached": 1,
+      "produced": 1
+    },
+    "exactWords": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelDirective": {
+      "reached": 1,
+      "produced": 0
+    },
+    "itemAdvance": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterWeaveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "encounterOfferDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "fightFramingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "abilityGrantDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "stageRevealDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "itemEvolveDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldPressureDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "offerDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "teacherOfferDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "substrateDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "pairDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "heldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "lieMadeDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "claimReadDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "placeSlipDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "romanceGuidanceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "factsDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "claimsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "evolvedItemsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "opLossNote": {
+      "reached": 1,
+      "produced": 0
+    },
+    "emergenceDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "perilNote": {
+      "reached": 1,
+      "produced": 1
+    },
+    "encounterDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "masteryDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bookkeepingRestate": {
+      "reached": 1,
+      "produced": 0
+    },
+    "couldBeHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "heldMeetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "askedMeetDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "anomalyDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "repairPanelDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "teacherDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "toolkitDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "availableEncounters": {
+      "reached": 1,
+      "produced": 1
+    },
+    "partyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "ratingDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "registerDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "legendDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "livingWorldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "assignmentsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "latentArcsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "seasonalDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "schoolsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "sharedCanonDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "wishesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldMovedOnDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "companionLivesDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "homeDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "invitationsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "bandsJoinedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelersHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "journeyDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "journeyUnderwayDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "passageDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "powersHereDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "benchDetail": {
+      "reached": 1,
+      "produced": 1
+    },
+    "housesHereDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "nemesisDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "holdsNearDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "travelersDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "worldCountLabel": {
+      "reached": 1,
+      "produced": 1
+    },
+    "jobsDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "waygateDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "readAloudDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "scenePacingDetail": {
+      "reached": 1,
+      "produced": 0
+    }
+  },
+  "_sincePair": 6,
+  "filmsUnlocked": {
+    "film_arcs_and_powers": 166,
+    "film_foothills": 166,
+    "film_light_dark": 166,
+    "film_mind_body": 166
+  },
+  "_placeSlip": {
+    "id": "radiant_plateau_edge",
+    "name": "Radiant Plateau — Edge District"
+  },
+  "_opCountingSince": "2026-12-13T01:30:01.310Z",
+  "_fireTests": {
+    "at": "2026-12-13T01:30:01.454Z",
+    "build": "2.31.6",
+    "results": [
+      {
+        "op": "jobOps",
+        "verdict": "applied",
+        "moved": [
+          "jobs"
+        ],
+        "why": null
+      },
+      {
+        "op": "debtOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "projectOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deathOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "markTeacher",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deriveItem",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockSubstrate",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockPrecursor",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "arcOps",
+        "verdict": "not-applicable",
+        "moved": [],
+        "why": "needs at least one latent arc on the world state"
+      },
+      {
+        "op": "offerPromotion",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerAcquisition",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerIntent",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "holdingOps",
+        "verdict": "applied",
+        "moved": [
+          "holdings"
+        ],
+        "why": null
+      },
+      {
+        "op": "bandOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "adoptSchool",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "newAbility",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      }
+    ]
+  }
 }

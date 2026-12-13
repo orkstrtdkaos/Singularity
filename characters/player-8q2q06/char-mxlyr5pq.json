@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 1,
-  "xp": 35,
+  "xp": 47,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -97,19 +97,6 @@
       "pinned": true
     },
     {
-      "id": "writing_case",
-      "name": "Writing Case",
-      "kind": "tool",
-      "qty": 1,
-      "description": "Pens, ink, a small blade for trimming both, and a bound notebook whose first page is still empty.",
-      "bonusTags": [
-        "study",
-        "read",
-        "investigate"
-      ],
-      "consumable": false
-    },
-    {
       "id": "storm_glass",
       "name": "Storm-Glass",
       "kind": "tool",
@@ -124,305 +111,18 @@
   ],
   "deeds": [],
   "relationships": {},
-  "chronicle": [],
+  "chronicle": [
+    "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side."
+  ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
-  "activeScene": {
-    "locationId": "wellspring",
-    "turns": [
-      {
-        "player": null,
-        "summary": "Maren arrives through the waygate in the shallows below Wellspring's Tide Steps; the city feels her land, a Threnodist named Ilse asks what she is actually feeling, and an odd unclosed spiral glows in strange light on the landing.",
-        "at": "2026-12-13T14:53:53.762Z"
-      },
-      {
-        "player": "Answer Ilse honestly: you're frightened, and curious, and you don't know which is louder",
-        "summary": "Maren answered Ilse honestly, frightened and curious in equal measure, and Ilse welcomed the answer and invited her up the Tide Steps; the unclosed spiral on the landing drew Maren's eye.",
-        "at": "2026-12-13T14:54:33.708Z"
-      },
-      {
-        "player": "Read the spiral first: use Pattern-Sense to see what family of symbol it belongs to",
-        "summary": "Maren tried to read the unclosed spiral with Pattern-Sense and failed to place its family, copying it into her notebook instead; Ilse noted the symbol was weighing on her and offered again to guide her up the steps.",
-        "narration": "You hold your eyes on the spiral and reach for what shape it belongs to. It slides off you. The curve is simple enough, an unclosed whorl cut shallow into the stone, but the answer that should arrive does not. The wrong-angled light keeps pulling your eye to the gap where the line stops, and your thoughts go to the gap instead of the line. You get a sense of familiarity, nothing you could write down, and then it thins out like a word on the tip of your tongue.\n\nThe Writing Case is open on your knee before you remember opening it. You copy the whorl into the notebook's first page, the first thing written there, and your hand shakes on the last turn so the stroke comes out crooked. Above you Marrow makes one low sound in its throat and goes back to watching the slant of light, as if the light were the thing worth watching.\n\n\"Most people reach for the carving,\" Ilse says, and her wet eyes are on your page, not the stone. \"Nobody here has ever told me what family it belongs to. Whatever it is, it is leaning on you.\" She rises one step and holds her open hand out to you again. \"Come up. It will still be here, and so will whatever you felt when you couldn't name it.\"",
-        "degree": "failure",
-        "at": "2026-12-13T14:54:58.021Z"
-      },
-      {
-        "player": "Take Ilse's hand and climb with her toward the weeping halls",
-        "summary": "Maren took Ilse's hand and climbed the Tide Steps to the threshold of Wellspring's public halls, where Ilse wondered aloud whether the unclosed spiral was left open for someone to close.",
-        "narration": "Her hand is cold and wet and closes around yours without hurry, the grip of someone who has pulled a great many arrivals up out of the tide. The first step sends water out of the bowl worn into it and over your boots. You climb. The notebook stays open against your ribs, the crooked last turn of the spiral still drying, and you feel the city adjust to your weight the way a room adjusts to a new voice.\n\nIt grows louder with every step. A man's sobbing, wide and unembarrassed, carries from a gallery overhead, and under it a woman's laughter, cracked in the middle, and neither stops for the other. Your own breath catches. Ilse does not look back at you. \"Let it come up,\" she says. \"The steps are built for it. They hold what you don't.\" Behind you Marrow drops from its perch and lands two steps above, folding its wings with the air of something that has watched many people climb and will watch you.\n\nThe stair levels onto a terrace of pale stone where the tide-slick ends and the halls begin: a long arcade, its curved ceiling thrown back like a cupped hand, every sound inside it doubled and returned. Ilse slows at the threshold and, for the first time, looks at the notebook. \"Whoever carved that on the landing did not mean it to be finished,\" she says quietly. \"I have wondered, these years, whether it was left open for someone to close.\"",
-        "at": "2026-12-13T14:55:21.832Z"
-      },
-      {
-        "player": "Step into the arcade and let the hall's amplified grief reach you, using Numen-Sense to feel where the place is thin",
-        "summary": "Maren stepped into Wellspring's arcade and used Numen-Sense to read the place, finding a soundless thin spot at the far end where the light falls at the same wrong angle as the spiral.",
-        "narration": "You let go of Ilse's hand at the threshold and step in under the cupped ceiling. The sound arrives first, a man's wide sobbing from the gallery and a woman's cracked laughter below it, thrown back and doubled by the curved stone until it presses on your sternum. This is the city's own gift to you, and it is generous: you feel its volume without being flattened by it. You reach for what Numen-Sense gives you, the density of meaning in a place, and the amplification works like a lens. The whole arcade lies readable under your attention, thick where people have wept for years, worn smooth like the steps.\n\nThen you find the thin place. At the far end of the arcade, where the ceiling dips lowest and the echo has nothing to return, the sound drops out. It is not silence so much as a gap the size of a doorway. The weeping and the laughter bend around it and do not enter. And the light there falls at the same wrong angle as on the landing. Your eyes go to it and your thoughts go with them, the way they did with the spiral, but this time you are looking with the right sense, and the pull does not slide off. It feels like being listened to.\n\nBehind you, Ilse has stopped at the threshold and is watching your face. Two steps down, Marrow has gone very still, its calm eye on the far end of the hall. The Writing Case sits open against your ribs, the crooked spiral on its first page, and you feel how much more it would be worth with the gap written beside it.",
-        "degree": "success",
-        "at": "2026-12-13T16:51:18.404Z",
-        "day": 1
-      },
-      {
-        "player": "Walk the length of the arcade toward the soundless gap, through the weeping",
-        "summary": "Maren walked the length of Wellspring's arcade through the weeping crowd to the edge of the soundless gap at its far end, with Marrow following and halting short of it.",
-        "narration": "You walk. Ilse stays at the threshold, and the arcade closes around you, a long cupped passage with the weeping of the halls thrown back from the ceiling and doubled. A woman on a bench grips her own knees and cries without covering her face. Two men near a pillar laugh until one of them has to sit down on the floor. A girl no older than ten sings three flat notes over and over to herself. Nobody looks away from you and nobody stares. The sound lands in your chest each time you pass someone, and you let it, because it is easier than bracing against it.\n\nThe noise drops as you near the far end. The ceiling comes down low here, and the amplified grief thins behind you until you can hear your own boots on the stone. The gap is a doorway-sized stretch of arcade where nothing reaches. The light falls into it at the same wrong angle as on the spiral, slanting from a source the morning cannot supply. Marrow's talons click on the stone behind you, unhurried. The bird has followed you in and stopped three paces short of the quiet, and its calm eye is fixed on the gap.\n\nYou stop at the edge. The weeping at your back sounds far away now, like a room you have just left. The air in front of you has the metal taste you remember from the hillside.",
-        "at": "2026-12-13T16:51:44.768Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Marrow what it makes of the quiet",
-        "summary": "Maren asked Marrow what it made of the soundless gap; the bird said nothing in it was ending and nothing in it was living, and that it did not like a place it could not attend.",
-        "narration": "You turn your head toward the bird without taking your eyes fully off the gap. \"What do you make of this quiet?\" you ask, low, though low means nothing here. Behind you the arcade is still pouring itself into the stone, and the sound reaches you thinned and late.\n\nMarrow does not answer at once. Its eye stays on the doorway-sized dark, calm as ever, and you count several breaths before it gives you a single dry croak and a small dip of the head. It does not fluff, it does not shift toward you, and it does not hop one pace closer to the gap. Then it speaks, plain and unhurried: \"Nothing is ending in there.\" A pause, timed. \"And nothing is living in there. I do not like a place I cannot attend.\"\n\nYou let that settle. The metal taste is on your tongue again, thin and cold, and the notebook lies open against your ribs with the spiral drying on its first page. The light in the gap falls at the same wrong angle as the carving on the landing. Marrow's eye finally slides to you, then back to the quiet, as if to say it has told you all it will and the next move is yours.",
-        "at": "2026-12-13T16:52:03.164Z",
-        "day": 1
-      },
-      {
-        "player": "I walk back out of the quiet to Ilse at the threshold. \"I'm going to have to stand in that gap, and I'd rather not do it with only a bird who dislikes it. Would you come with me? Not into it. Just near enough that someone who knows these halls is watching.\"",
-        "summary": "Maren returned to Ilse and asked her to come near the soundless gap; Ilse refused, never having gone to the arcade's end and unable to feel toward it, but promised to keep watch from the threshold.",
-        "narration": "You turn your back on the gap and walk the length of the arcade again, and the weeping comes up around you as you go, the man's sobbing, the laughing men, the girl's three flat notes, each one landing in your chest a little sooner than the last. At the threshold Ilse is where you left her, tide-grey robe dark at the hem, hands open at her sides. You say it as you planned it: that you will have to stand in that gap, that you would rather not do it with only a bird who dislikes the place, and that you want someone who knows these halls near enough to watch.\n\nShe listens with her whole face, and for a moment you think she will come. Then her eyes slide past your shoulder to the far end of the arcade and stay there, and the open hands close slowly. \"I have walked these halls for eleven years,\" she says, \"and I have never once gone to the end of them. I thought it was only that nobody ever asked me to.\" She shakes her head, wet-eyed and unashamed of it. \"I can hold your hand to the steps and sit with you in anything the halls give. That place gives nothing. I can't feel my way toward it, and I won't pretend I can.\"\n\nShe doesn't leave you at it. She puts a warm palm flat against your upper arm, an old Threnodist habit, and says she will stay at this threshold and keep her eyes on the far end, and if you come out wrong, or don't come out, she will know. It isn't what you asked for. It is real, though, and a long way from nothing. Behind you the arcade pours its grief into the stone, and Marrow is still waiting on its three-paces-short stone with its eye on the dark.",
-        "degree": "failure",
-        "at": "2026-12-13T16:53:45.757Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Ilse what the halls say about the gap, and who has ever tried to enter it, and I ask Ilse Marenne Tideward to walk with me",
-        "summary": "Maren asked Ilse what the halls say about the soundless gap and who has tried to enter it; Ilse admitted the halls have no songs or stories about it, and refused to travel with Maren, promising only to watch from the threshold.",
-        "narration": "You ask her plainly what the halls say about the gap, and who has ever tried to go in. Ilse takes her time with it. Her wet eyes go down the arcade to the low ceiling and come back. \"The halls say very little,\" she says. \"It is the one place in Wellspring nobody has made a song about.\" She tells you what she does know: children are told to keep to the benches, grievers who wander that way are walked back before they reach it, and the old wardens keep their own counsel. If anyone has gone in, they did not come out and tell it in the halls, and nobody here has ever asked them to.\n\nYou ask if she will come with you, past the threshold, past the gap, wherever the door goes. She is quiet, and you watch her not reach for a comforting answer. \"No,\" she says. \"I would be lying if I said I could feel my way toward that place, and in eleven years I have not once lied to someone who came up those steps.\" She squeezes your arm once. \"I will not go where I cannot feel the floor. I will stand here and I will watch. That is what I have to give, and it is not nothing.\"\n\nBehind her the arcade keeps pouring itself into the stone: the woman on the bench, the laughter by the pillar, the girl's three flat notes. Far down the passage Marrow has not moved from its stone, eye fixed on the dark.",
-        "at": "2026-12-13T18:51:30.322Z",
-        "day": 1
-      },
-      {
-        "player": "Open the Writing Case and set the spiral beside the gap's wrong-angled light, reading them together with Pattern-Sense",
-        "summary": "Maren set the copied spiral against the soundless gap's wrong-angled light and read them together with Pattern-Sense, learning that the open spiral points at the gap and is a doorway left unfinished, though not what closes it.",
-        "narration": "You walk the arcade again, past the woman on the bench and the two men by the pillar, and stop at the lip of the gap beside Marrow. It does not move to make room. You open the Writing Case against your ribs and turn the notebook to its first page, the spiral you copied on the Tide Steps landing. You hold it up so the page takes the gap's light, the same slant that lay across the stone above the waygate, and you let your eyes go loose on the two of them together.\n\nThis time the reading does not fail. The spiral never closes, and it was never badly drawn. The open end points down the arcade at the gap. The slant of the light follows the same line the spiral's last curve is trying to take. Pattern-Sense gives you the family but not the name: this is one of the shapes a doorway makes of itself, an invitation left unfinished on purpose. The stone below the dipped ceiling is cut for it. The gap is where the spiral ends.\n\nYou also learn what the reading cannot tell you. The shape is meant to be closed by something, and you cannot tell from here whether that something is a person walking in, a word said inside, or a feeling you have not felt yet. Behind you, Ilse watches from the threshold, a small tide-grey figure with her hands open. Marrow's eye stays on the dark, and it says nothing.\n\n*✦ The Thin Door (1 of 3) — Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.*",
-        "degree": "success",
-        "at": "2026-12-13T18:52:54.531Z",
-        "day": 1
-      },
-      {
-        "player": "Read the gap itself with Numen-Sense now that you know what shape it is",
-        "summary": "Maren tried to read the soundless gap with Numen-Sense and failed. The hall's grief drowned the reading and left her only knowing the gap is not empty.",
-        "narration": "You stand at the lip of the gap with the notebook against your ribs and let Numen-Sense go out toward the doorway-sized stillness, trying to feel how thick the meaning lies in it. The reading will not take. The weeping from the arcade reaches you thin and late, a half-beat behind itself, and it keeps filling the place where the reading should be. You feel the hall's grief and nothing of the gap's. The metal taste sits on your tongue the whole time, and the wrong-angled light across the stone does not shift for your trying.\n\nWhat you get is the outline of the failure. The gap is not a quiet place the way a held breath is quiet. Your sense slides off it the way a hand slides off glass, and you are left knowing only that it is not empty and that the hall's feeling stops at its lip like water at a wall. You rub your thumb along the open end of the spiral in the notebook and gain nothing from that either. Marrow shifts its weight on the stone three paces back and says nothing, which at this point is a comment.\n\nAt the far threshold Ilse is a small grey shape, hands open, watching you the way she said she would. Whatever stands on the other side of this gap, you will not learn it by feeling at it from the edge. Something has to be done at the doorway itself, or by someone who answers it.",
-        "degree": "failure",
-        "at": "2026-12-13T18:53:26.600Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "A salt-coated man with a hooked blade confronts Maren at the lip of the soundless gap, demanding her notebook and what she took from the Tide Steps; Ilse watches from the distant threshold and Marrow goes rigid on its stone.",
-        "narration": "A boot scrapes stone behind you. You turn from the lip of the gap and find a man standing in the arcade's last stretch, close enough that the weeping behind him comes thin and late over his shoulders. Salt-stiff coat, split knuckles, a short hooked blade held low and loose in his right hand. He is not crying. In a hall built to make everyone feel everything, his face is flat and tight, and he is looking at your Writing Case, not at you.\n\n\"The book,\" he says. \"And whatever you took off the steps. Set them down and walk back to your bird.\" His eyes go once to the gap and slide away, the way yours slid off it. He does not want to stand this near it any more than Marrow does, and that is the only thing in him that reads as fear. He takes a step to the left, then back, circling to keep the gap behind you and the arcade open behind him.\n\nMarrow has gone rigid on its stone, eye fixed on the blade. Far down the arcade Ilse stands at the threshold with her open hands lifted, too far to reach you in time and not moving to try. The woman on the bench has stopped crying to watch. The man's weight shifts forward. He is giving you the length of one breath to answer, and the quiet at your back leaves you nowhere to go but past him.",
-        "at": "2026-12-13T18:55:57.050Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "Maren tried to read the salt-coated man's intent by watching his eyes and learned nothing; he noticed her looking and shifted his stance.",
-        "narration": "You hold his eyes and keep the hooked blade at the edge of your sight. Nothing comes off him that you can use. His face stays flat in a hall built to crack it open, and the arcade's weeping reaches you thin and late behind him, filling the place where a tell should be. You can't tell whether he wants the notebook, what's written in it, or only whatever you took from the Tide Steps.\n\nHe has seen you looking. His mouth tightens, and he shifts his weight to the left, a short step and back, the blade drifting a hand's width higher. His gaze drops once to the Writing Case under your arm and comes back up, quicker this time.",
-        "at": "2026-12-13T18:56:50.551Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "Maren read the salt-coated man's eyes and tried to put the soundless gap at her back, but he drove through her sidestep and cut her forearm, taking ground.",
-        "narration": "You hold his eyes, and they give you nothing. Behind him the weeping arrives thin and late, filling the place where a tell should be, and you cannot say whether it is the notebook he wants or what is written in it. You have the lip of the gap against your heels. You slide your weight sideways along the stone, hunting the line he will not cross, and the metal taste thickens on your tongue.\n\nHe reads the move and answers it. His blade comes up from low to a high, narrow guard, and he steps through your sidestep as if you had opened the door for him. The hooked edge drags across your forearm and the bite of it is bright and wet. Three points of health go out of you, and the Writing Case jolts against your ribs. He has taken a pace of ground. You are no longer where you meant to stand, and the gap is not behind you the way you wanted it.\n\nHe holds the new ground with the blade guarding his chest. His breath is short, and he still has not looked at the gap. His eyes go to the case, to your arm, and back to the case. Near the pillar the girl has gone quiet, and the two men have stopped laughing. At the far threshold Ilse's open hands tremble but do not close. Behind you Marrow's claws scrape once on its stone, a dry, timed sound.",
-        "at": "2026-12-13T18:58:54.727Z",
-        "day": 1
-      }
-    ],
-    "lastTurn": {
-      "narration": "You hold his eyes, and they give you nothing. Behind him the weeping arrives thin and late, filling the place where a tell should be, and you cannot say whether it is the notebook he wants or what is written in it. You have the lip of the gap against your heels. You slide your weight sideways along the stone, hunting the line he will not cross, and the metal taste thickens on your tongue.\n\nHe reads the move and answers it. His blade comes up from low to a high, narrow guard, and he steps through your sidestep as if you had opened the door for him. The hooked edge drags across your forearm and the bite of it is bright and wet. Three points of health go out of you, and the Writing Case jolts against your ribs. He has taken a pace of ground. You are no longer where you meant to stand, and the gap is not behind you the way you wanted it.\n\nHe holds the new ground with the blade guarding his chest. His breath is short, and he still has not looked at the gap. His eyes go to the case, to your arm, and back to the case. Near the pillar the girl has gone quiet, and the two men have stopped laughing. At the far threshold Ilse's open hands tremble but do not close. Behind you Marrow's claws scrape once on its stone, a dry, timed sound.",
-      "sceneSummary": "Maren read the salt-coated man's eyes and tried to put the soundless gap at her back, but he drove through her sidestep and cut her forearm, taking ground.",
-      "choices": [
-        {
-          "label": "Hold the Writing Case behind your body and turn so he must come past the gap's lip to reach you",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": 35,
-          "intentTags": [
-            "defend",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Use Pattern-Sense on how he moves, to find the family of fighter he is",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Offer him the notebook's first page, the copied spiral, and watch how he reacts",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": 30,
-          "intentTags": [
-            "negotiate",
-            "gamble"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Call to Ilse across the arcade to bring the hall's attention down on him",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "violence_peace": -0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "persuade",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": -3,
-        "energy": 0
-      },
-      "ledgerEvents": [],
-      "questUpdates": [],
-      "scene": {
-        "setting": "Indoors, at the lip of the soundless gap at the far end of Wellspring's public arcade; afternoon, early rains; the low ceiling dips overhead and the amplified weeping reaches you thin and late from far down the arcade; the salt-coated man has pushed you off your line and holds a pace of fresh ground, blade high in a narrow guard; Ilse watches from the distant threshold",
-        "npcsPresent": [
-          {
-            "name": "the salt-coated man",
-            "state": "holding ground he just took, hooked blade high and narrow, eyes flicking between you and the Writing Case, never toward the gap"
-          },
-          {
-            "name": "Marrow, the carrion bird",
-            "state": "rigid on its stone, claws scraped once, eye fixed on the blade"
-          },
-          {
-            "name": "Ilse, a Threnodist in a tide-grey robe",
-            "state": "at the arcade's far threshold, hands open and trembling, not moving closer"
-          },
-          {
-            "name": "the woman on the bench",
-            "state": "silent, watching"
-          },
-          {
-            "name": "the two men by the pillar",
-            "state": "both quiet now, one still on the floor"
-          },
-          {
-            "name": "the girl",
-            "state": "gone quiet, watching"
-          }
-        ],
-        "objects": [
-          "the soundless gap, doorway-sized, near you",
-          "the low-dipping ceiling above it",
-          "the Writing Case, under your arm, with the spiral on its first page",
-          "the wrong-angled light lying across the stone at the gap's lip",
-          "the stranger's short hooked blade"
-        ],
-        "threads": [
-          "the spiral's open end points at the gap and something must close it; you do not yet know what",
-          "the stranger wants the notebook and whatever you took from the Tide Steps; who sent him is unknown",
-          "your forearm is cut and bleeding",
-          "Ilse watches from the threshold but will not come",
-          "the metal taste is present here",
-          "the gap's own nature is still unread"
-        ]
-      },
-      "npcUpdates": [],
-      "timeOps": {
-        "hoursPassed": 0.1,
-        "why": "a few seconds of steel"
-      },
-      "sceneEnded": false
-    },
-    "sceneState": {
-      "setting": "Indoors, at the lip of the soundless gap at the far end of Wellspring's public arcade; afternoon, early rains; the low ceiling dips overhead and the amplified weeping reaches you thin and late from far down the arcade; the salt-coated man has pushed you off your line and holds a pace of fresh ground, blade high in a narrow guard; Ilse watches from the distant threshold",
-      "npcsPresent": [
-        {
-          "name": "the salt-coated man",
-          "state": "holding ground he just took, hooked blade high and narrow, eyes flicking between you and the Writing Case, never toward "
-        },
-        {
-          "name": "Marrow, the carrion bird",
-          "state": "rigid on its stone, claws scraped once, eye fixed on the blade"
-        },
-        {
-          "name": "Ilse, a Threnodist in a tide-grey robe",
-          "state": "at the arcade's far threshold, hands open and trembling, not moving closer"
-        },
-        {
-          "name": "the woman on the bench",
-          "state": "silent, watching"
-        },
-        {
-          "name": "the two men by the pillar",
-          "state": "both quiet now, one still on the floor"
-        },
-        {
-          "name": "the girl",
-          "state": "gone quiet, watching"
-        }
-      ],
-      "objects": [
-        "the soundless gap, doorway-sized, near you",
-        "the low-dipping ceiling above it",
-        "the Writing Case, under your arm, with the spiral on its first page",
-        "the wrong-angled light lying across the stone at the gap's lip",
-        "the stranger's short hooked blade"
-      ],
-      "threads": [
-        "the spiral's open end points at the gap and something must close it; you do not yet know what",
-        "the stranger wants the notebook and whatever you took from the Tide Steps; who sent him is unknown",
-        "your forearm is cut and bleeding",
-        "Ilse watches from the threshold but will not come",
-        "the metal taste is present here"
-      ]
-    },
-    "beats": 14,
-    "subPlace": {
-      "slug": "the-soundless-gap",
-      "name": "The Soundless Gap",
-      "day": 1
-    }
-  },
+  "activeScene": null,
   "clock": {
     "schemaVersion": 1,
     "day": 1,
     "hour": 15,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -584,14 +284,14 @@
         "s1"
       ],
       "progress": [
-        "In Wellspring's arcade, Maren's Numen-Sense found a soundless gap at the far end where the light falls at the same wrong angle as the spiral.",
         "Maren crossed Wellspring's arcade and stands at the edge of the soundless gap, close enough to read it.",
         "Marrow reads the soundless gap as neither ending nor living, a place it cannot attend.",
         "Ilse cannot go near the soundless gap but will keep watch from the arcade's threshold.",
         "Ilse says the halls have no song or story about the soundless gap and no one known to have entered it; she will watch from the threshold but will not go near it.",
         "The spiral's open end points at the soundless gap; the door is a doorway left unfinished on purpose, and the means of closing it is still unknown.",
         "↳ Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.",
-        "Maren tried to read the soundless gap directly with Numen-Sense and failed; the hall's grief drowned the reading, and she learned only that the gap is not empty and the hall's feeling stops at its lip."
+        "Maren tried to read the soundless gap directly with Numen-Sense and failed; the hall's grief drowned the reading, and she learned only that the gap is not empty and the hall's feeling stops at its lip.",
+        "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -1832,7 +1532,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 14
+    "turnsSinceOffer": 15
   },
   "domains": {
     "primary": "figurist",
@@ -2558,7 +2258,8 @@
           "[d1] Marrow, who attends endings, says nothing in the soundless gap is ending and nothing in it is living; it cannot attend the place and does not like that.",
           "[d1] Ilse, eleven years a Threnodist of the halls, has never walked to the arcade's far end and cannot feel toward the soundless gap.",
           "[d1] The halls of Wellspring have no song or story about the soundless gap; children are kept to the benches and wandering grievers are walked back before they reach it, and nobody is known to have entered and returned to tell of it.",
-          "[d1] A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's grief drowns the reading and the gap returns no feeling of its own, though it is not empty."
+          "[d1] A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's grief drowns the reading and the gap returns no feeling of its own, though it is not empty.",
+          "[d1] A salt-coated stranger who fears the soundless gap took Maren's Writing Case and the copied spiral at the gap's lip; someone sent him, and he was after whatever she took from the Tide Steps."
         ],
         "links": [
           "wellspring",
@@ -3330,8 +3031,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797188334727,
-  "rev": 44,
+  "updatedAt": 1797188385885,
+  "rev": 47,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3367,498 +3068,507 @@
       "day": 1,
       "subjectId": null,
       "at": "The Soundless Gap"
+    },
+    {
+      "id": "f2",
+      "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip of the soundless gap after she yielded to him; he wanted it and whatever she took from the Tide Steps, and he is afraid of the gap.",
+      "day": 1,
+      "subjectId": null,
+      "by": "the salt-coated man",
+      "to": "Writing Case",
+      "at": "with the salt-coated man, leaving up the arcade"
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 14
+    "the_feeling_coast": 15
   },
   "_promptRows": {
     "character": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "location": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "region": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "mapHere": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "groundDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "seats": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "lore": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "traditionMotiveDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "sheetsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "rules": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "recentTurns": {
-      "reached": 14,
-      "produced": 13
-    },
-    "timeLabel": {
-      "reached": 14,
+      "reached": 15,
       "produced": 14
     },
+    "timeLabel": {
+      "reached": 15,
+      "produced": 15
+    },
     "npcRegistryDetail": {
-      "reached": 14,
-      "produced": 13
+      "reached": 15,
+      "produced": 14
     },
     "mintedUnmetDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "standingDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "recalledDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "caravansDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "presenceDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "sceneState": {
-      "reached": 14,
-      "produced": 13
+      "reached": 15,
+      "produced": 14
     },
     "holdingsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "archDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "debtsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "questsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "structuredQuestsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "traditionArcDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "companionsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "placeMemoryDetail": {
-      "reached": 14,
-      "produced": 13
+      "reached": 15,
+      "produced": 14
     },
     "agesMissingDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "worldArcsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "legendsPursuableDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "reachableDeadDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "resolution": {
-      "reached": 14,
+      "reached": 15,
       "produced": 10
     },
     "playerInput": {
-      "reached": 14,
-      "produced": 4
+      "reached": 15,
+      "produced": 5
     },
     "exactWords": {
-      "reached": 14,
+      "reached": 15,
       "produced": 1
     },
     "travelDirective": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 1
     },
     "teacherOfferDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 4
     },
     "pairDetail": {
-      "reached": 14,
-      "produced": 11
+      "reached": 15,
+      "produced": 12
     },
     "heldDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 14,
-      "produced": 3
+      "reached": 15,
+      "produced": 4
     },
     "claimsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "perilNote": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 3
     },
     "masteryDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 14,
-      "produced": 13
+      "reached": 15,
+      "produced": 14
     },
     "heldMeetDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "teacherDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "availableEncounters": {
-      "reached": 14,
-      "produced": 11
+      "reached": 15,
+      "produced": 12
     },
     "partyDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "registerDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "legendDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "schoolsDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "sharedCanonDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "wishesDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "benchDetail": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "housesHereDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 14,
-      "produced": 14
+      "reached": 15,
+      "produced": 15
     },
     "jobsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 14,
-      "produced": 6
+      "reached": 15,
+      "produced": 7
     },
     "lastSceneDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 6,
-      "produced": 6
+      "reached": 7,
+      "produced": 7
     },
     "askAlongDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 1
     }
   },
@@ -3925,13 +3635,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T18:58:54.724Z",
+      "lastAt": "2026-12-13T18:59:45.880Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 14
+      "beats": 15
     }
   ],
-  "_sincePair": 19,
+  "_sincePair": 20,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -3939,25 +3649,115 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Take Ilse's hand and climb with her toward the weeping halls",
+      "summary": "Maren took Ilse's hand and climbed the Tide Steps to the threshold of Wellspring's public halls, where Ilse wondered aloud whether the unclosed spiral was left open for someone to close.",
+      "narration": "Her hand is cold and wet and closes around yours without hurry, the grip of someone who has pulled a great many arrivals up out of the tide. The first step sends water out of the bowl worn into it and over your boots. You climb. The notebook stays open against your ribs, the crooked last turn of the spiral still drying, and you feel the city adjust to your weight the way a room adjusts to a new voice.\n\nIt grows louder with every step. A man's sobbing, wide and unembarrassed, carries from a gallery overhead, and under it a woman's laughter, cracked in the middle, and neither stops for the other. Your own breath catches. Ilse does not look back at you. \"Let it come up,\" she says. \"The steps are built for it. They hold what you don't.\" Behind you Marrow drops from its perch and lands two steps above, folding its wings with the air of something that has watched many people climb and will watch you.\n\nThe stair levels onto a terrace of pale stone where the tide-slick ends and the halls begin: a long arcade, its curved ceiling thrown back like a cupped hand, every sound inside it doubled and returned. Ilse slows at the threshold and, for the first time, looks at the notebook. \"Whoever carved that on the landing did not mean it to be finished,\" she says quietly. \"I have wondered, these years, whether it was left open for someone to close.\"",
+      "at": "2026-12-13T14:55:21.832Z"
+    },
+    {
+      "player": "Step into the arcade and let the hall's amplified grief reach you, using Numen-Sense to feel where the place is thin",
+      "summary": "Maren stepped into Wellspring's arcade and used Numen-Sense to read the place, finding a soundless thin spot at the far end where the light falls at the same wrong angle as the spiral.",
+      "narration": "You let go of Ilse's hand at the threshold and step in under the cupped ceiling. The sound arrives first, a man's wide sobbing from the gallery and a woman's cracked laughter below it, thrown back and doubled by the curved stone until it presses on your sternum. This is the city's own gift to you, and it is generous: you feel its volume without being flattened by it. You reach for what Numen-Sense gives you, the density of meaning in a place, and the amplification works like a lens. The whole arcade lies readable under your attention, thick where people have wept for years, worn smooth like the steps.\n\nThen you find the thin place. At the far end of the arcade, where the ceiling dips lowest and the echo has nothing to return, the sound drops out. It is not silence so much as a gap the size of a doorway. The weeping and the laughter bend around it and do not enter. And the light there falls at the same wrong angle as on the landing. Your eyes go to it and your thoughts go with them, the way they did with the spiral, but this time you are looking with the right sense, and the pull does not slide off. It feels like being listened to.\n\nBehind you, Ilse has stopped at the threshold and is watching your face. Two steps down, Marrow has gone very still, its calm eye on the far end of the hall. The Writing Case sits open against your ribs, the crooked spiral on its first page, and you feel how much more it would be worth with the gap written beside it.",
+      "degree": "success",
+      "at": "2026-12-13T16:51:18.404Z",
+      "day": 1
+    },
+    {
+      "player": "Walk the length of the arcade toward the soundless gap, through the weeping",
+      "summary": "Maren walked the length of Wellspring's arcade through the weeping crowd to the edge of the soundless gap at its far end, with Marrow following and halting short of it.",
+      "narration": "You walk. Ilse stays at the threshold, and the arcade closes around you, a long cupped passage with the weeping of the halls thrown back from the ceiling and doubled. A woman on a bench grips her own knees and cries without covering her face. Two men near a pillar laugh until one of them has to sit down on the floor. A girl no older than ten sings three flat notes over and over to herself. Nobody looks away from you and nobody stares. The sound lands in your chest each time you pass someone, and you let it, because it is easier than bracing against it.\n\nThe noise drops as you near the far end. The ceiling comes down low here, and the amplified grief thins behind you until you can hear your own boots on the stone. The gap is a doorway-sized stretch of arcade where nothing reaches. The light falls into it at the same wrong angle as on the spiral, slanting from a source the morning cannot supply. Marrow's talons click on the stone behind you, unhurried. The bird has followed you in and stopped three paces short of the quiet, and its calm eye is fixed on the gap.\n\nYou stop at the edge. The weeping at your back sounds far away now, like a room you have just left. The air in front of you has the metal taste you remember from the hillside.",
+      "at": "2026-12-13T16:51:44.768Z",
+      "day": 1
+    },
+    {
+      "player": "Ask Marrow what it makes of the quiet",
+      "summary": "Maren asked Marrow what it made of the soundless gap; the bird said nothing in it was ending and nothing in it was living, and that it did not like a place it could not attend.",
+      "narration": "You turn your head toward the bird without taking your eyes fully off the gap. \"What do you make of this quiet?\" you ask, low, though low means nothing here. Behind you the arcade is still pouring itself into the stone, and the sound reaches you thinned and late.\n\nMarrow does not answer at once. Its eye stays on the doorway-sized dark, calm as ever, and you count several breaths before it gives you a single dry croak and a small dip of the head. It does not fluff, it does not shift toward you, and it does not hop one pace closer to the gap. Then it speaks, plain and unhurried: \"Nothing is ending in there.\" A pause, timed. \"And nothing is living in there. I do not like a place I cannot attend.\"\n\nYou let that settle. The metal taste is on your tongue again, thin and cold, and the notebook lies open against your ribs with the spiral drying on its first page. The light in the gap falls at the same wrong angle as the carving on the landing. Marrow's eye finally slides to you, then back to the quiet, as if to say it has told you all it will and the next move is yours.",
+      "at": "2026-12-13T16:52:03.164Z",
+      "day": 1
+    },
+    {
+      "player": "I walk back out of the quiet to Ilse at the threshold. \"I'm going to have to stand in that gap, and I'd rather not do it with only a bird who dislikes it. Would you come with me? Not into it. Just near enough that someone who knows these halls is watching.\"",
+      "summary": "Maren returned to Ilse and asked her to come near the soundless gap; Ilse refused, never having gone to the arcade's end and unable to feel toward it, but promised to keep watch from the threshold.",
+      "narration": "You turn your back on the gap and walk the length of the arcade again, and the weeping comes up around you as you go, the man's sobbing, the laughing men, the girl's three flat notes, each one landing in your chest a little sooner than the last. At the threshold Ilse is where you left her, tide-grey robe dark at the hem, hands open at her sides. You say it as you planned it: that you will have to stand in that gap, that you would rather not do it with only a bird who dislikes the place, and that you want someone who knows these halls near enough to watch.\n\nShe listens with her whole face, and for a moment you think she will come. Then her eyes slide past your shoulder to the far end of the arcade and stay there, and the open hands close slowly. \"I have walked these halls for eleven years,\" she says, \"and I have never once gone to the end of them. I thought it was only that nobody ever asked me to.\" She shakes her head, wet-eyed and unashamed of it. \"I can hold your hand to the steps and sit with you in anything the halls give. That place gives nothing. I can't feel my way toward it, and I won't pretend I can.\"\n\nShe doesn't leave you at it. She puts a warm palm flat against your upper arm, an old Threnodist habit, and says she will stay at this threshold and keep her eyes on the far end, and if you come out wrong, or don't come out, she will know. It isn't what you asked for. It is real, though, and a long way from nothing. Behind you the arcade pours its grief into the stone, and Marrow is still waiting on its three-paces-short stone with its eye on the dark.",
+      "degree": "failure",
+      "at": "2026-12-13T16:53:45.757Z",
+      "day": 1
+    },
+    {
+      "player": "Ask Ilse what the halls say about the gap, and who has ever tried to enter it, and I ask Ilse Marenne Tideward to walk with me",
+      "summary": "Maren asked Ilse what the halls say about the soundless gap and who has tried to enter it; Ilse admitted the halls have no songs or stories about it, and refused to travel with Maren, promising only to watch from the threshold.",
+      "narration": "You ask her plainly what the halls say about the gap, and who has ever tried to go in. Ilse takes her time with it. Her wet eyes go down the arcade to the low ceiling and come back. \"The halls say very little,\" she says. \"It is the one place in Wellspring nobody has made a song about.\" She tells you what she does know: children are told to keep to the benches, grievers who wander that way are walked back before they reach it, and the old wardens keep their own counsel. If anyone has gone in, they did not come out and tell it in the halls, and nobody here has ever asked them to.\n\nYou ask if she will come with you, past the threshold, past the gap, wherever the door goes. She is quiet, and you watch her not reach for a comforting answer. \"No,\" she says. \"I would be lying if I said I could feel my way toward that place, and in eleven years I have not once lied to someone who came up those steps.\" She squeezes your arm once. \"I will not go where I cannot feel the floor. I will stand here and I will watch. That is what I have to give, and it is not nothing.\"\n\nBehind her the arcade keeps pouring itself into the stone: the woman on the bench, the laughter by the pillar, the girl's three flat notes. Far down the passage Marrow has not moved from its stone, eye fixed on the dark.",
+      "at": "2026-12-13T18:51:30.322Z",
+      "day": 1
+    },
+    {
+      "player": "Open the Writing Case and set the spiral beside the gap's wrong-angled light, reading them together with Pattern-Sense",
+      "summary": "Maren set the copied spiral against the soundless gap's wrong-angled light and read them together with Pattern-Sense, learning that the open spiral points at the gap and is a doorway left unfinished, though not what closes it.",
+      "narration": "You walk the arcade again, past the woman on the bench and the two men by the pillar, and stop at the lip of the gap beside Marrow. It does not move to make room. You open the Writing Case against your ribs and turn the notebook to its first page, the spiral you copied on the Tide Steps landing. You hold it up so the page takes the gap's light, the same slant that lay across the stone above the waygate, and you let your eyes go loose on the two of them together.\n\nThis time the reading does not fail. The spiral never closes, and it was never badly drawn. The open end points down the arcade at the gap. The slant of the light follows the same line the spiral's last curve is trying to take. Pattern-Sense gives you the family but not the name: this is one of the shapes a doorway makes of itself, an invitation left unfinished on purpose. The stone below the dipped ceiling is cut for it. The gap is where the spiral ends.\n\nYou also learn what the reading cannot tell you. The shape is meant to be closed by something, and you cannot tell from here whether that something is a person walking in, a word said inside, or a feeling you have not felt yet. Behind you, Ilse watches from the threshold, a small tide-grey figure with her hands open. Marrow's eye stays on the dark, and it says nothing.\n\n*✦ The Thin Door (1 of 3) — Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.*",
+      "degree": "success",
+      "at": "2026-12-13T18:52:54.531Z",
+      "day": 1
+    },
+    {
+      "player": "Read the gap itself with Numen-Sense now that you know what shape it is",
+      "summary": "Maren tried to read the soundless gap with Numen-Sense and failed. The hall's grief drowned the reading and left her only knowing the gap is not empty.",
+      "narration": "You stand at the lip of the gap with the notebook against your ribs and let Numen-Sense go out toward the doorway-sized stillness, trying to feel how thick the meaning lies in it. The reading will not take. The weeping from the arcade reaches you thin and late, a half-beat behind itself, and it keeps filling the place where the reading should be. You feel the hall's grief and nothing of the gap's. The metal taste sits on your tongue the whole time, and the wrong-angled light across the stone does not shift for your trying.\n\nWhat you get is the outline of the failure. The gap is not a quiet place the way a held breath is quiet. Your sense slides off it the way a hand slides off glass, and you are left knowing only that it is not empty and that the hall's feeling stops at its lip like water at a wall. You rub your thumb along the open end of the spiral in the notebook and gain nothing from that either. Marrow shifts its weight on the stone three paces back and says nothing, which at this point is a comment.\n\nAt the far threshold Ilse is a small grey shape, hands open, watching you the way she said she would. Whatever stands on the other side of this gap, you will not learn it by feeling at it from the edge. Something has to be done at the doorway itself, or by someone who answers it.",
+      "degree": "failure",
+      "at": "2026-12-13T18:53:26.600Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "A salt-coated man with a hooked blade confronts Maren at the lip of the soundless gap, demanding her notebook and what she took from the Tide Steps; Ilse watches from the distant threshold and Marrow goes rigid on its stone.",
+      "narration": "A boot scrapes stone behind you. You turn from the lip of the gap and find a man standing in the arcade's last stretch, close enough that the weeping behind him comes thin and late over his shoulders. Salt-stiff coat, split knuckles, a short hooked blade held low and loose in his right hand. He is not crying. In a hall built to make everyone feel everything, his face is flat and tight, and he is looking at your Writing Case, not at you.\n\n\"The book,\" he says. \"And whatever you took off the steps. Set them down and walk back to your bird.\" His eyes go once to the gap and slide away, the way yours slid off it. He does not want to stand this near it any more than Marrow does, and that is the only thing in him that reads as fear. He takes a step to the left, then back, circling to keep the gap behind you and the arcade open behind him.\n\nMarrow has gone rigid on its stone, eye fixed on the blade. Far down the arcade Ilse stands at the threshold with her open hands lifted, too far to reach you in time and not moving to try. The woman on the bench has stopped crying to watch. The man's weight shifts forward. He is giving you the length of one breath to answer, and the quiet at your back leaves you nowhere to go but past him.",
+      "at": "2026-12-13T18:55:57.050Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "Maren tried to read the salt-coated man's intent by watching his eyes and learned nothing; he noticed her looking and shifted his stance.",
+      "narration": "You hold his eyes and keep the hooked blade at the edge of your sight. Nothing comes off him that you can use. His face stays flat in a hall built to crack it open, and the arcade's weeping reaches you thin and late behind him, filling the place where a tell should be. You can't tell whether he wants the notebook, what's written in it, or only whatever you took from the Tide Steps.\n\nHe has seen you looking. His mouth tightens, and he shifts his weight to the left, a short step and back, the blade drifting a hand's width higher. His gaze drops once to the Writing Case under your arm and comes back up, quicker this time.",
+      "at": "2026-12-13T18:56:50.551Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "Maren read the salt-coated man's eyes and tried to put the soundless gap at her back, but he drove through her sidestep and cut her forearm, taking ground.",
+      "narration": "You hold his eyes, and they give you nothing. Behind him the weeping arrives thin and late, filling the place where a tell should be, and you cannot say whether it is the notebook he wants or what is written in it. You have the lip of the gap against your heels. You slide your weight sideways along the stone, hunting the line he will not cross, and the metal taste thickens on your tongue.\n\nHe reads the move and answers it. His blade comes up from low to a high, narrow guard, and he steps through your sidestep as if you had opened the door for him. The hooked edge drags across your forearm and the bite of it is bright and wet. Three points of health go out of you, and the Writing Case jolts against your ribs. He has taken a pace of ground. You are no longer where you meant to stand, and the gap is not behind you the way you wanted it.\n\nHe holds the new ground with the blade guarding his chest. His breath is short, and he still has not looked at the gap. His eyes go to the case, to your arm, and back to the case. Near the pillar the girl has gone quiet, and the two men have stopped laughing. At the far threshold Ilse's open hands tremble but do not close. Behind you Marrow's claws scrape once on its stone, a dry, timed sound.",
+      "at": "2026-12-13T18:58:54.727Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
+      "narration": "You lower your hand and let the Writing Case slip from under your arm. It lands on the stone between you with a flat slap that the hall swallows, and you step back from it, then back again, until the lip of the gap is a cold presence at your heels. Your forearm is open and your breath comes short. Whatever you tried against his guard has run out of you, and you can feel how little is left.\n\nThe salt-coated man does not strike again. The hooked blade stays high and narrow while he crouches, one knee down, and drags the case toward him with his free hand. He does not open it. He weighs it in his palm and glances once at the gap, and his flat face tightens at the edges before he turns it away. \"Not the steps,\" he mutters. \"Not yet.\" Then he is on his feet and backing up the arcade, case under his coat, hook trailing, his boots loud on the stone in a place where nothing else has a voice of its own.\n\nBehind him the weeping goes on, thin and late. At the arcade's far threshold Ilse has not moved. Her open hands are shaking, and she has kept her word to the letter: she has watched. Marrow comes down off its stone in a clumsy hop and lands near your boot, eye on the blood running to your wrist. The metal taste is still in your mouth, and the spiral you copied is gone, carried off in the stranger's coat.\n\n*− Writing Case — taken from you.*",
+      "at": "2026-12-13T18:59:45.885Z",
+      "day": 1,
+      "over": "Wellspring"
+    }
+  ],
   "_opEmitted": {
-    "sceneSummary": 13,
-    "choices": 13,
-    "characterDeltas": 12,
-    "scene": 13,
+    "sceneSummary": 14,
+    "choices": 14,
+    "characterDeltas": 13,
+    "scene": 14,
     "npcUpdates": 8,
-    "codexUpdates": 7,
+    "codexUpdates": 8,
     "placeUpdates": 5,
-    "timeOps": 9,
-    "sceneEnded": 12,
-    "questUpdates": 8,
+    "timeOps": 10,
+    "sceneEnded": 13,
+    "questUpdates": 9,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 1,
-    "newEncounter": 1
+    "factUpdates": 2,
+    "newEncounter": 1,
+    "ledgerEvents": 1
   },
-  "_opTurns": 13,
+  "_opTurns": 14,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-13T18:51:30.405Z",
@@ -4094,7 +3894,7 @@
     }
   },
   "companionBonds": {
-    "marrow": 0.25
+    "marrow": 1.75
   },
   "bondLogFrom": 1,
   "bondLog": [
@@ -4105,6 +3905,14 @@
       "day": 1,
       "worldDay": 166,
       "actionCount": 1
+    },
+    {
+      "companionId": "marrow",
+      "kind": "encounter",
+      "delta": 1.5,
+      "day": 1,
+      "worldDay": 166,
+      "actionCount": 10
     }
   ],
   "abilityImages": {
@@ -4118,7 +3926,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 10,
+    "read": 11,
     "found": 0,
     "last": []
   },
@@ -4175,234 +3983,226 @@
       }
     }
   },
-  "activeEncounter": {
-    "defId": "re-re_raider_duel",
-    "state": {
-      "schemaVersion": 1,
-      "encounterId": "re-re_raider_duel",
-      "type": "duel",
-      "status": "active",
-      "round": 3,
-      "log": [
-        "r1: reveal vs reveal → momentum 0",
-        "r1: strike vs strike → momentum -3",
-        "r2: move vs shield → momentum -3"
-      ],
-      "opponentHealth": 6,
-      "opponentYieldAt": 2,
-      "opponentMaxHealth": 6,
-      "tactic": null,
-      "mode": "skill_battle",
-      "opponentSheet": {
-        "name": "the aggressor",
-        "attributes": {
-          "practical": 4,
-          "physical": 4,
-          "mental": 4,
-          "social": 4
+  "activeEncounter": null,
+  "_intentAsked": null,
+  "closedOn": {
+    "locationId": "wellspring",
+    "lastTurn": {
+      "narration": "You lower your hand and let the Writing Case slip from under your arm. It lands on the stone between you with a flat slap that the hall swallows, and you step back from it, then back again, until the lip of the gap is a cold presence at your heels. Your forearm is open and your breath comes short. Whatever you tried against his guard has run out of you, and you can feel how little is left.\n\nThe salt-coated man does not strike again. The hooked blade stays high and narrow while he crouches, one knee down, and drags the case toward him with his free hand. He does not open it. He weighs it in his palm and glances once at the gap, and his flat face tightens at the edges before he turns it away. \"Not the steps,\" he mutters. \"Not yet.\" Then he is on his feet and backing up the arcade, case under his coat, hook trailing, his boots loud on the stone in a place where nothing else has a voice of its own.\n\nBehind him the weeping goes on, thin and late. At the arcade's far threshold Ilse has not moved. Her open hands are shaking, and she has kept her word to the letter: she has watched. Marrow comes down off its stone in a clumsy hop and lands near your boot, eye on the blood running to your wrist. The metal taste is still in your mouth, and the spiral you copied is gone, carried off in the stranger's coat.\n\n*− Writing Case — taken from you.*",
+      "sceneSummary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
+      "choices": [
+        {
+          "label": "Follow the salt-coated man up the arcade and see where he takes the case",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "risky"
+          ],
+          "abilityId": "solved_route",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
-        "energy": 94,
-        "maxEnergy": 94,
-        "tacticTags": [
-          "press-in",
-          "circle",
-          "feint"
+        {
+          "label": "Cross to Ilse at the threshold and ask what she saw of him, and whether he is known in the halls",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Bind your forearm and let Marrow settle you before you decide anything",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "help"
+          ],
+          "abilityId": "physicians_tome",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Turn back to the soundless gap with the spiral still fresh in your head and try to draw it again from memory",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "inventoryRemove": [
+          "Writing Case"
         ],
-        "skills": [
+        "xp": 0
+      },
+      "ledgerEvents": [
+        {
+          "what": "Maren yielded her Writing Case, holding the copied unclosed spiral, to a salt-coated stranger at the soundless gap in Wellspring.",
+          "tags": [
+            "theft",
+            "yield"
+          ],
+          "visibility": "witnessed",
+          "spectrumDeltas": {},
+          "impactsLocal": false
+        }
+      ],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "the-thin-door",
+          "note": "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown."
+        }
+      ],
+      "scene": {
+        "setting": "Indoors, at the lip of the soundless gap at the far end of Wellspring's public arcade; afternoon, early rains; the low ceiling dips overhead and the amplified weeping reaches you thin and late from far down the arcade; the salt-coated man is backing away up the arcade with your Writing Case; Ilse watches from the distant threshold",
+        "npcsPresent": [
           {
-            "function": "strike",
-            "name": "a hard strike",
-            "tier": 3,
-            "attribute": "practical"
+            "name": "the salt-coated man",
+            "state": "retreating up the arcade with your Writing Case under his coat, hooked blade trailing"
           },
           {
-            "function": "shield",
-            "name": "a raised guard",
-            "tier": 3,
-            "attribute": "practical"
-          }
-        ],
-        "health": 6,
-        "soak": 1,
-        "soakLayers": [
+            "name": "Marrow, the carrion bird",
+            "state": "hopped down beside your boot, eye on your bleeding forearm"
+          },
           {
-            "rank": 1,
-            "value": 1
+            "name": "Ilse, a Threnodist in a tide-grey robe",
+            "state": "at the arcade's far threshold, hands open and shaking, still not moving closer"
+          },
+          {
+            "name": "the woman on the bench",
+            "state": "silent, watching"
+          },
+          {
+            "name": "the two men by the pillar",
+            "state": "quiet, one still on the floor"
+          },
+          {
+            "name": "the girl",
+            "state": "quiet, watching"
           }
         ],
-        "level": 23,
-        "synthesized": true
+        "objects": [
+          "the soundless gap, doorway-sized, at your back",
+          "the low-dipping ceiling above it",
+          "the wrong-angled light lying across the stone at the gap's lip",
+          "blood on your forearm and wrist"
+        ],
+        "threads": [
+          "the salt-coated man carries off the Writing Case with the spiral; who sent him is unknown",
+          "the spiral's open end points at the gap and something must close it; you do not yet know what",
+          "your forearm is cut and bleeding",
+          "Ilse watches from the threshold but will not come",
+          "the metal taste is present here"
+        ]
       },
-      "momentum": -3.5,
-      "opponentEnergy": 81,
-      "turn": {
-        "phase": "sense",
-        "sel": {
-          "sense": [],
-          "action": [],
-          "bonus": []
-        },
-        "text": {
-          "sense": "",
-          "action": "",
-          "bonus": ""
-        },
-        "setupBonus": 0,
-        "bonusEarned": false,
-        "foeBonusEarned": false,
-        "senseDone": false,
-        "senseLine": ""
-      },
-      "playerReads": 1,
-      "effects": [
+      "npcUpdates": [],
+      "factUpdates": [
         {
-          "kind": "guard",
-          "label": "guard up",
-          "value": 2,
-          "roundsLeft": 1,
-          "applies": "whenAttacked",
-          "side": "opponent",
-          "rank": 3,
-          "source": "a raised guard",
-          "from": "opponent"
+          "op": "add",
+          "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip of the soundless gap after she yielded to him; he wanted it and whatever she took from the Tide Steps, and he is afraid of the gap.",
+          "by": "the salt-coated man",
+          "to": "Writing Case",
+          "at": "with the salt-coated man, leaving up the arcade"
         }
       ],
-      "pressure": {
-        "player": 2,
-        "opponent": 0
-      },
-      "spent": {
-        "player": false,
-        "opponent": false
-      },
-      "lastOppFn": "shield",
-      "breakAt": {
-        "opponent": 9,
-        "player": 1
-      },
-      "foeReadTier": 1,
-      "theatres": [
+      "codexUpdates": [
         {
-          "scale": "individual",
-          "who": "the aggressor",
-          "why": null
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "A salt-coated stranger who fears the soundless gap took Maren's Writing Case and the copied spiral at the gap's lip; someone sent him, and he was after whatever she took from the Tide Steps.",
+          "links": [
+            "wellspring"
+          ]
         }
       ],
-      "yourScale": "party",
-      "overmatch": null,
-      "outweighed": null,
-      "lastOppReceipt": {
-        "roll": 54,
-        "chance": 51,
-        "degree": "partial",
-        "action": {
-          "attribute": "practical",
-          "abilityLevel": 3,
-          "label": "a raised guard",
-          "axes": {}
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short moment as the stranger withdraws"
+      },
+      "sceneEnded": true
+    },
+    "did": null,
+    "scene": {
+      "setting": "Indoors, at the lip of the soundless gap at the far end of Wellspring's public arcade; afternoon, early rains; the low ceiling dips overhead and the amplified weeping reaches you thin and late from far down the arcade; the salt-coated man is backing away up the arcade with your Writing Case; Ilse watches from the distant threshold",
+      "npcsPresent": [
+        {
+          "name": "the salt-coated man",
+          "state": "retreating up the arcade with your Writing Case under his coat, hooked blade trailing"
         },
-        "breakdown": {
-          "components": [
-            {
-              "label": "practical 4",
-              "value": 40
-            },
-            {
-              "label": "training",
-              "value": 0,
-              "zero": true
-            },
-            {
-              "label": "ability rank 3",
-              "value": 15
-            },
-            {
-              "label": "equipment",
-              "value": 0,
-              "zero": true
-            },
-            {
-              "label": "conserve",
-              "value": -8
-            },
-            {
-              "label": "momentum (you have the advantage)",
-              "value": 2
-            },
-            {
-              "label": "you have their measure",
-              "value": 2
-            }
-          ],
-          "total": 51,
-          "clampedFrom": null,
-          "base": "practical",
-          "opposed": null
+        {
+          "name": "Marrow, the carrion bird",
+          "state": "hopped down beside your boot, eye on your bleeding forearm"
         },
-        "critRoll": null,
-        "crit": {
-          "successChance": 14,
-          "failChance": 9,
-          "successComponents": [
-            {
-              "label": "base",
-              "value": 5
-            },
-            {
-              "label": "ability rank 3",
-              "value": 9
-            }
-          ],
-          "failComponents": [
-            {
-              "label": "base",
-              "value": 12
-            },
-            {
-              "label": "ability rank 3",
-              "value": -3
-            }
-          ],
-          "successClampedFrom": null,
-          "failClampedFrom": null
+        {
+          "name": "Ilse, a Threnodist in a tide-grey robe",
+          "state": "at the arcade's far threshold, hands open and shaking, still not moving closer"
         },
-        "rawChance": 51,
-        "margin": -3,
-        "matchup": 0,
-        "intensity": "conserve",
-        "tier": 3,
-        "function": "shield",
-        "name": "a raised guard",
-        "effectMods": [
-          {
-            "label": "you have their measure",
-            "value": 2
-          }
-        ],
-        "woven": null,
-        "targetChoice": {
-          "policy": "threat",
-          "why": "Maren Tollaway is doing it the most harm",
-          "target": {
-            "id": "char-mxlyr5pq",
-            "name": "Maren Tollaway",
-            "kind": "player",
-            "isPlayer": true,
-            "present": true,
-            "canAct": true,
-            "downed": null
-          }
+        {
+          "name": "the woman on the bench",
+          "state": "silent, watching"
+        },
+        {
+          "name": "the two men by the pillar",
+          "state": "quiet, one still on the floor"
+        },
+        {
+          "name": "the girl",
+          "state": "quiet, watching"
         }
-      },
-      "lastReadWasSense": false,
-      "senseTierEarned": null,
-      "senseResist": {
-        "value": 12,
-        "label": "their natural guardedness",
-        "from": "passive"
-      },
-      "transcript": [
-        "Round 1: you used I step back to the very lip of the gap and hold the Writing  — a strike at standard (failure); they used a hard strike (success). they gained ground, you took 21 damage. They drove you back — 1 of 1. they gained reeling."
+      ],
+      "objects": [
+        "the soundless gap, doorway-sized, at your back",
+        "the low-dipping ceiling above it",
+        "the wrong-angled light lying across the stone at the gap's lip",
+        "blood on your forearm and wrist"
+      ],
+      "threads": [
+        "the salt-coated man carries off the Writing Case with the spiral; who sent him is unknown",
+        "the spiral's open end points at the gap and something must close it; you do not yet know what",
+        "your forearm is cut and bleeding",
+        "Ilse watches from the threshold but will not come",
+        "the metal taste is present here"
       ]
     }
   }

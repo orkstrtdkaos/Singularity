@@ -132,7 +132,8 @@ import { noteWorldMovedOnShown } from "./engine/worldevents.js";
 import { holdsNear, holdNearLine, holdsAt } from "./engine/sharedholds.js";   // CCODE-383: a hold nearby is known · CCODE-731: and one standing here can be struck
 import { buyFromHold } from "./engine/holdtrade.js";   // CCODE-388: trading with another player's hold
 import { scopeLegacyMintedIds } from "./engine/fates.js";   // CCODE-384: the people the world makes are shared
-import { planJourney, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
+import { applyPassageOps, ridersOf } from "./engine/pace.js";   // CCODE-772: what carries you
+import { planJourney, wayWords, seaWayWords, roadsYouKnowLine, journeyLine, chosenWay, chooseWay, journeyArrivalPrompt, provisionsCarried, logJourneyOn, refreshJourneyOn, dropJourneyOn, completeJourneyOn, journeyCraftsOf } from "./engine/journeyplan.js";   // CCODE-387: a journey is agreed, readied, then walked
 import { ensureLegsOn, beginRoadOn, currentLeg, roadStandsAt, legEarnsGambit, energyAfterLeg, walkLegOn, spendRoadOn, legGambitFor, aroundLeg, noteLegGambitOn, stopRoadOn,
   roadLine, perilousLegsOf, noteRoadOn, endJourneyOn, roadOutcome, legFailurePrompt, roadRules, dangerWord as roadDangerWord } from "./engine/journeyroad.js";   // CCODE-390: the road, walked leg by leg
 import { travelersHere, travelersNear, NEARBY_WALK_DAYS, travelerHereLine, whereOf, ledgerPeopleFor, isSelfCard } from "./engine/travelers.js";   // CCODE-359: another traveler is here   // CCODE-354: the world moved on, counted by beats
@@ -164,7 +165,8 @@ import { hearHeld, notForTheWorld } from "./engine/held_world.js";   // CCODE-76
 import { notePerception, perceivedVectors, vectorSummary } from "./engine/vectors.js";
 import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: domain → tradition → tier → function family, each part collapsible
 import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
-import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf } from "./engine/party.js";
+import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
+import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { noteHeard, unheardOf, unheardBeat, partyBondOf } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
@@ -215,7 +217,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.5";
+const APP_VERSION = "2.31.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6390,7 +6392,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, scene);
+  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, freshenMember(scene, character, walkingWithMe()));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -6453,7 +6455,8 @@ async function lookForParty(none) {
 }
 
 async function joinPartyScene(sceneId, at = {}) {
-  const joined = await pushSceneWithMerge(sceneId, s => addMember(openPartyTime(s, at?.hours, at?.place), character));
+  const mine = walkingWithMe();
+  const joined = await pushSceneWithMerge(sceneId, s => freshenMember(addMember(openPartyTime(s, at?.hours, at?.place), character), character, mine));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
   if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }
   await meetParty(joined);
@@ -6639,7 +6642,7 @@ const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", 
 
 /** ⛔ THE PANEL. Scene mode above the rule, battle mode below it; the seam is absolute (§2). */
 /** Who is here and whose turn it is, for the side panel. */
-const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
+const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
 /** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
 function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
 let _ppDraft = "";   // AEVI 12-12: what is typed in the party box and not yet said
@@ -6754,7 +6757,9 @@ function renderPartyPanel() {
   const openBtn = el.querySelector("[data-pp-open]"); if (openBtn) openBtn.onclick = () => openSharedFight();
   for (const b of el.querySelectorAll("[data-pp-call]")) b.onclick = () => callStragglers(b.dataset.ppCall);
   // ⚑ AND THE PAGE GETS ITS HEIGHT BACK — whatever the panel covers, the page can still scroll to.
-  document.body.style.paddingBottom = window.innerWidth <= 600 ? `${el.getBoundingClientRect().height + 8}px` : "";
+  // ⛔ AEVI 12-12: AT EVERY WIDTH, not only phones — at 958 px the open panel sat on "Do it" and half the action box, and the
+  // page could not scroll past it, so a typed action could only be sent by folding the panel first (live, Vell's turn).
+  document.body.style.paddingBottom = `${el.getBoundingClientRect().height + 24}px`;
 }
 
 /** ⛔ §4a — ONE OPPONENT, ONE POOL. The pool's MAX is the opponent's own health; everything after is the ledger's. */
@@ -6905,11 +6910,21 @@ function arrivalOr(label) {
   return label === "acted" && iFollow() && !sharedScene.beats.some(b => b.by === character.id && !b.unheard && String(b.at) > since) ? "joins the party" : label;
 }
 
+/** CCODE-773: the characters other people are playing in this scene, for anything that must not speak for them. Alone, nobody. One the GM was asked to play in
+ *  a shared fight is the GM's until that round is over. */
+function partnersNow() {
+  if (!character?.sharedSceneId || !sharedScene) return [];
+  const played = sharedScene.encounter?.gmPlayed || {};
+  return partnersOf(sharedScene, character.id).filter(p => !played[p.id]);
+}
+/** CCODE-773: who walks with me, by name, as the others' games are told it. */
+const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
+
 /** CCODE-771: a write of the scene that carries my hours up with it, and the place when I lead. The report is taken now, not when the write lands. */
 function withMyHours(write) {
   countHours(character);
-  const rep = partyReport(character, partyPlaceNow());
-  return s => applyPartyReport(write(s), rep);
+  const rep = partyReport(character, partyPlaceNow()), mine = walkingWithMe();
+  return s => freshenMember(applyPartyReport(write(s), rep), character, mine);
 }
 
 function publishPartyBeat(label, degree, summary, told) {
@@ -11366,9 +11381,15 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   if (isDevMode()) env.tally = (character._promptRows = character._promptRows || {});
   const turnCtx354 = assembleGMContext("turn", env);
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
-  const result = await gmTurn(turnCtx354, { tier });
+  const partners773 = partnersNow();
+  const result = await gmTurn(turnCtx354, { tier, partners: partners773 });
   busy = false;
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
+  markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
+  if (result.voiced) {   // Aevi's F121: kept on the save, so a telling that spoke for someone can be read back
+    character._partnerVoiced = [...(character._partnerVoiced || []), { at: new Date().toISOString(), ...result.voiced }].slice(-12);
+    console.warn(`[party] the telling spoke for ${result.voiced.who.join(" and ")}${result.voiced.retried ? "; asked again" : ""}${result.voiced.cut.length ? "; cut" : ""}`);
+  }
   // ⛔ CCODE-436 — THE GM'S AXES ARE CLEANED HERE, ONCE, for every reader after: the button's chance, the preview, the action, the stored
   // beat. Its choices returned the schema's placeholder literally (`"axes": {"spectrumId": 0.4}`) and 13 of 16 saves drifted into it.
   // A drop is COUNTED where the intent parser's are, so the dev report can see the GM still doing it.
@@ -12633,6 +12654,14 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   applyStep("debtOps", () => {
     const rec = applyDebtOps(character, turn.debtOps || [], { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
     character._debtReceipts = rec.filter(r => r && r.ok === false);
+  });
+  // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
+  applyStep("passageOps", () => {
+    const said = applyPassageOps(character, turn.passageOps || [], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
+      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}) }).count });
+    if (!said.length) return;
+    character._stepAsides = [...(character._stepAsides || []), ...said].slice(-4);
+    replanHere();
   });
   const partyResult = applyStep("partyOps", () => applyPartyOps(character, turn.partyOps || [], { day: absoluteWorldDay(), ladder: CONTENT.rules.subAttributeLadder })) || { departed: [], proposed: [], notes: [] };
   if (partyResult.proposed?.length) character.pendingCompanyOffers = partyResult.proposed;
@@ -15183,6 +15212,13 @@ function mintWaygate({ id, gateId, name, description, connectsTo, connects, at, 
 // Erik: "you can agree to go on a journey and it logs it as a task... like a one step quest... that gives you time to stock up, collect
 // your people, organize the trip, then begin the journey." The plan and the road's costs are `engine/journeyplan.js`; these are the doors.
 
+/** ⛔ CCODE-772: who could carry them and what slows the roads — the people here, the players with them, the world's arcs — as every plan is made with. */
+function carriedBy772() {
+  const eco = CONTENT.rules?.economy || null;
+  return { slow: travelCostFactor(arcEffectsNow()), npcs: CONTENT.npcs || {}, party: character?.sharedSceneId ? sharedScene?.party || [] : [], companionIds: Object.keys(CONTENT.companions || {}),
+    priced: (v) => priceHere(v, hereRegionId(), eco).label };
+}
+
 /** The plan for a trip from where the character stands — null when the trip is a step rather than a journey. */
 function journeyPlanFor(destId, said = null) {
   try {
@@ -15190,6 +15226,7 @@ function journeyPlanFor(destId, said = null) {
     const nameOf = (id) => reg[id]?.name || CONTENT.npcs?.[id]?.name || null;
     return planJourney({ character, destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
       worldDay: absoluteWorldDay(), companyNames: [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => nameOf(m?.npcId)).filter(Boolean)],   // CCODE-762: Vell's card said "alone" with Quill beside her
+      ...carriedBy772(),
       said: said || (character.journey?.destId === destId ? character.journey.said : null) || null });   // CCODE-762: the word the player used for it
   } catch (err) { console.warn("[journey] plan skipped:", err?.message); return null; }
 }
@@ -15203,6 +15240,30 @@ function logJourney(plan) {
 /** The quest's line follows the plan: a way chosen, rations bought. */
 function refreshJourneyQuest() {
   refreshJourneyOn(character, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}), locations: CONTENT.locations });   // ✅ the plan takes the name once the place is heard of
+}
+
+/** ⛔ CCODE-772: what could carry them changed — a horse bought, an offer made — so a plan laid from here and not begun is laid again. */
+function replanHere() {
+  const j = character?.journey;
+  if (!j || j.underway || j.fromId !== character.currentLocationId) return;
+  const again = journeyPlanFor(j.destId);
+  if (!again) return;
+  const same = again.options.find(o => o.label === chosenWay(j)?.label);
+  if (same) chooseWay(again, same.key, CONTENT.rules);
+  logJourney(again);
+}
+
+/** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
+function buyMounts() {
+  const b = character?.journey?.buy;
+  if (!b?.count || character.journey.underway) return;
+  if ((character.inventory || []).length >= 30 && !character.inventory.some(it => it.name === "Riding horse")) { renderPlay(character.activeScene?.lastTurn || null, { aside: "You are carrying all you can. Put something down before you buy a horse." }); return; }
+  const paid = payAt(character, b.value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
+  if (!paid?.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `You have not bought ${b.count > 1 ? "the horses" : "the horse"}: ${paid?.why || "you cannot cover it"}.` }); return; }
+  addItem(character, { name: "Riding horse", kind: "misc", qty: b.count, description: "Yours. It carries one rider, about four times as far in a day as walking." }, CONTENT.items || {});
+  replanHere();
+  saveCharacter(character);
+  renderPlay(character.activeScene?.lastTurn || null, { aside: `You paid ${saidPaid(paid)}. ${b.count > 1 ? `${b.count} riding horses are` : "A riding horse is"} yours.` });
 }
 
 /** Agree to a journey: logged, shown, and nobody moves. False when the trip is a step. */
@@ -15244,10 +15305,9 @@ function roadNoteOpts() {
 }
 
 /** The traveller reaches a place on the road — the steps `travelTo` takes, with the road's own hours in place of a step's three. */
-function reachOnRoad(locId, roadHours, { halt = false } = {}) {
-  // SNG-273: a closing world makes the roads cost more — the same factor a step pays
-  const factor = travelCostFactor(arcEffectsNow());
-  const hours = Math.max(1, Math.round(roadHours * (factor?.mult || 1)));
+function reachOnRoad(locId, roadHours, { halt = false, plan = null } = {}) {
+  // SNG-273: a closing world makes the roads cost more. ✅ CCODE-772 (F118): the plan has it in its days, so it is not charged twice; a plan laid before that has no `slow`
+  const hours = Math.max(1, Math.round(roadHours * (plan && plan.slow === undefined ? travelCostFactor(arcEffectsNow()).mult : 1)));
   addKnownPlace(locId);
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day);
   character.currentLocationId = locId;
@@ -15287,8 +15347,15 @@ async function setOutOnJourney() {
     return;
   }
   ensureLegsOn(plan, { locations: CONTENT.locations, character, rules: CONTENT.rules, abilities: fullCatalog(), content: CONTENT });
-  const fresh671 = !plan.underway;
+  const fresh671 = !plan.underway, way772 = chosenWay(plan);
+  if (way772?.fee && !way772.paid) {   // ⛔ CCODE-772: a hired horse is paid for before it is ridden, in the money of the place
+    const paid = payAt(character, way772.fee, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
+    if (!paid?.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `You have not set out. ${way772.choice}: ${paid?.why || "you cannot cover it"}. You could earn it, ask somebody to carry you, or go another way.` }); return; }
+    way772.paid = saidPaid(paid);
+  }
   beginRoadOn(plan, { worldDay: absoluteWorldDay() });
+  if (fresh671 && way772?.paid) noteRoadOn(character, plan, `Paid ${way772.paid} for ${way772.carrier?.name || "the ride"}.`, roadNoteOpts());
+  if (fresh671 && way772?.carrier?.craftId && !way772.carrier.by) recordUse(character, [way772.carrier.craftId], { day: absoluteWorldDay() });   // a craft that carries a road is practised by it
   // ✅ AEVI's words (Erik's ruling 2): the passage is taken at the coastal end — said once, on the road's own record
   if (fresh671 && chosenWay(plan)?.kind === "water") noteRoadOn(character, plan, seaWayWords(CONTENT.rules).taken, roadNoteOpts());
   roadWalking = true;
@@ -15303,7 +15370,7 @@ async function walkRoad(plan) {
     if (!leg) { await arriveByRoad(plan); return; }
     if (legEarnsGambit(leg, CONTENT.rules)) {
       const g = legGambitFor(leg, roadCtx(leg.toId), { abilities: fullCatalog(), energy: energyAfterLeg(character, plan, { rules: CONTENT.rules, abilities: fullCatalog() }) });
-      g.around = aroundLeg(plan, leg, CONTENT.locations, { character, content: CONTENT, march: journeyCraftsOf(character, CONTENT.rules, fullCatalog()).march?.share || 0 });
+      g.around = aroundLeg(plan, leg, CONTENT.locations, { character, content: CONTENT, march: chosenWay(plan)?.march ?? (journeyCraftsOf(character, CONTENT.rules, fullCatalog()).march?.share || 0), slow: plan.slow?.mult || 1 });
       plan.underway.pending = g;
       noteRoadOn(character, plan, null, roadNoteOpts());
       saveCharacter(character);
@@ -15311,7 +15378,7 @@ async function walkRoad(plan) {
       return;
     }
     const out = walkLegOn(character, plan, { rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog() });
-    reachOnRoad(leg.toId, out.hours, { halt: out.arrived });
+    reachOnRoad(leg.toId, out.hours, { halt: out.arrived, plan });
     noteRoadOn(character, plan, `Reached ${leg.toName} — day ${plan.underway.countedDays} of the road.`, roadNoteOpts());
     if (out.arrived) { await arriveByRoad(plan); return; }
     saveCharacter(character);
@@ -15349,7 +15416,7 @@ async function takeDangerousLeg() {
   if (!g || !leg || g.legIndex !== leg.i || character.currentLocationId !== leg.fromId) { await setOutOnJourney(); return; }
   const out = walkLegOn(character, plan, { rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog() });
   u.inGambit = g;
-  reachOnRoad(leg.toId, out.hours, { halt: true });
+  reachOnRoad(leg.toId, out.hours, { halt: true, plan });
   noteRoadOn(character, plan, `Took the leg into ${leg.toName} — day ${u.countedDays} of the road.`, roadNoteOpts());
   saveCharacter(character);
   faceLegPlan();
@@ -15451,7 +15518,7 @@ async function goAroundDanger() {
   const plan = character?.journey, g = plan?.underway?.pending;
   if (!g?.around) return;
   const next = planJourney({ character, destId: plan.destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
-    worldDay: absoluteWorldDay(), route: { options: [g.around.option] }, companyNames: plan.company || [] });
+    worldDay: absoluteWorldDay(), route: { options: [g.around.option] }, companyNames: plan.company || [], ...carriedBy772() });
   if (!next) { renderPlay(character.activeScene?.lastTurn || null, { aside: `There is no way round ${g.toName} from here.` }); return; }
   logJourney(next);
   noteRoadOn(character, next, `Went around ${g.toName}.`, roadNoteOpts());
@@ -15484,9 +15551,7 @@ function legPlanHtml(g) {
 async function travelTo(locId, { cost } = {}) {
   if (busy) return;
   if (await leaderDecides(l => `The party goes where ${l} goes.`, `go to ${CONTENT.locations?.[locId]?.name || "another place"}`)) return;
-  // SNG-273: a closing world makes the ROADS cost more — a property of the world, not a tax on the traveller.
-  { const t = travelCostFactor(arcEffectsNow());
-    if (t.mult !== 1 && cost?.hours) cost = { ...cost, hours: Math.max(0.25, Math.round(cost.hours * t.mult * 4) / 4) }; }
+  // SNG-273: a closing world makes the ROADS cost more. ✅ CCODE-772: that is a journey's to count (`planJourney`'s `slow`); the only `cost` given here is a gate's, and a gate is no road
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day); // §2: returning to a grown place keeps it alive
   addKnownPlace(locId); // SNG-117: somewhere you've been is known
   character.currentLocationId = locId;
@@ -29717,8 +29782,9 @@ function renderPlay(turn, opts = {}) {
       <div class="jc-line">${esc(journeyLine(j, { carried: carried387 }))}</div>
       ${roadsYouKnowLine(j, CONTENT.rules) ? `<div class="jc-line hint">${esc(roadsYouKnowLine(j, CONTENT.rules))}</div>` : ""}
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
-      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}">${esc(o.choice ? `${o.choice} — ${o.days} days` : `${o.days} days ${o.label}`)}</button>`).join("")}</div>` : ""}
-      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> <button class="btn secondary" id="journey-cancel">Stay</button></div>
+      ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}">${esc(wayWords(o))}</button>`).join("")}</div>` : ""}
+      ${j.only?.length ? `<div class="jc-line hint">${esc(j.only.join(". "))}.</div>` : ""}
+      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy">Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
     </div>`;
   }
   main += newBuildBannerHtml();   // ⛔ CCODE-396: a newer build is out, and the reload is the player's to take
@@ -29789,6 +29855,7 @@ function renderPlay(turn, opts = {}) {
     }
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
+      const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${esc(c.toPartner.name)} answers on their own turn</span>` : "";   // CCODE-773
       const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
       const sp = spendOf(c);
       if (sp.crafts.length) {
@@ -29852,7 +29919,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}">${esc(c.label)}${abilityHtml}${senseHtml}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}">${esc(c.label)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -29867,7 +29934,7 @@ function renderPlay(turn, opts = {}) {
   // the same type, and nothing showed where theirs ended (Erik: "the catch up doesn't show you fully what has happened").
   if (opts.partyCatchup?.length || opts.partyWent?.length) {
     const blk = `<div class="party-catchup"><div class="sys-label">Since your last turn</div>${(opts.partyCatchup || []).map(b =>
-      `<div class="pc-beat"><div class="pc-who"><strong>${esc(b.name)}</strong> \u2014 ${esc(b.label)}${b.degree ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
+      `<div class="pc-beat"><div class="pc-who">${b.told ? `As <strong>${esc(shortName(b.name))}</strong>'s story told it` : `<strong>${esc(b.name)}</strong>`} \u2014 ${esc(b.label)}${b.degree && b.degree !== "auto" ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
         String(b.told || b.summary || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`).join("")}${opts.partyWent?.length ? `<div class="pc-beat"><p>${esc(opts.partyWent.join(" "))}</p></div>` : ""}</div>`;
     const at = main.indexOf('<div class="choices">');
     main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
@@ -30099,6 +30166,7 @@ function renderPlay(turn, opts = {}) {
   for (const mapBtn of app.querySelectorAll("#open-map, [data-open-map]")) mapBtn.onclick = () => { reseedRegionMap(); renderMap(); };   // ✅ ruling 2: an open reseeds the wrong regions' drawing
   const arriveBtn = document.getElementById("do-arrive"); if (arriveBtn) arriveBtn.onclick = () => arriveAtPending(); // SNG-122
   const journeyGo = document.getElementById("journey-go"); if (journeyGo) journeyGo.onclick = () => setOutOnJourney();   // CCODE-387
+  const journeyBuy = document.getElementById("journey-buy"); if (journeyBuy) journeyBuy.onclick = () => buyMounts();   // CCODE-772
   const journeyStay = document.getElementById("journey-cancel"); if (journeyStay) journeyStay.onclick = () => cancelJourney();
   // ⛔ CCODE-396: the reload is a button, and "not yet" is an answer — the tab keeps playing and the offer comes back on the next check
   const buildGo = document.getElementById("build-reload");
@@ -30171,7 +30239,7 @@ function renderPlay(turn, opts = {}) {
     retellBtn.disabled = true; retellBtn.textContent = "✦ Retelling…";
     try {
       const richer = await reNarrateRich(turn.narration, { ratingLine: ratingLineForGM() });
-      if (richer) {
+      if (richer && !voicesPartner(richer, partnersNow()).length) {   // CCODE-773: a fuller telling may not put words in another player's mouth either
         turn.narration = richer; turn._retold = true;
         if (character.activeScene && character.activeScene.lastTurn === turn) { try { saveCharacter(character); } catch { /* display-only enrich */ } }
         renderPlay(turn, opts);

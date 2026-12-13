@@ -85,6 +85,7 @@ import { combinationsAvailableFor } from "./skilltree.js";
 import { teachersForGM } from "./company.js";
 import { functionCoverage } from "./functions.js";
 import { partyBlockForGM } from "./party.js";
+import { partnersOf, partnerActionForGM } from "./partyvoice.js";   // CCODE-773
 import { partyTimeForGM } from "./partytime.js";
 import { narrativeRegister } from "./gm.js";
 import { livingWorldForGM } from "./generate.js";
@@ -97,6 +98,7 @@ import { powersHoldingForGM, housesForGM } from "./powers.js";
 import { benchForGM } from "./coliseum.js";
 import { holderOfGate, isLatticeGate, latticeGates } from "./gatehold.js";   // ✅ SNG-663 §2c: whose arch this is, and whether it is one of the Lattice's   // SNG-634 C5: who holds the ground you are standing on
 import { journeyForGM } from "./journeyplan.js";   // CCODE-387: a journey agreed and not yet walked
+import { passageForGM } from "./pace.js";   // CCODE-772: who has agreed to carry them
 import { journeyUnderwayForGM } from "./journeyroad.js";   // CCODE-390: a journey on the road, stopped part-way
 import { encounterReceiptForGM } from "./encounters.js";
 import { markForHere, markLinesFor, seatsForGM, seatClaims } from "./sovereign.js";   // ⛔ SNG-641 §2: one mark, its ordinary reading, and what the collecting supports
@@ -711,7 +713,8 @@ export const GM_CONTEXT = [
     build: (env) => env.app.activeEnc() ? null : env.app.listAvailableEncounters() },
   { key: "partyDetail", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats", "the party's one hour and place"],
     reachedBy: "shared scene join", spec: "§18", views: ["turn"],
-    build: (env) => [partyBlockForGM(env.sharedScene, env.character.id), partyTimeForGM(env.sharedScene, env.character.id)].filter(Boolean).join("\n\n") || null },   // CCODE-771: one hour, one place
+    build: (env) => [partyBlockForGM(env.sharedScene, env.character.id), partyTimeForGM(env.sharedScene, env.character.id),
+      partnerActionForGM(env.resolution?.action?.label || env.exactWords || env.playerInput, partnersOf(env.sharedScene, env.character.id))].filter(Boolean).join("\n\n") || null },   // CCODE-771: one hour, one place
   { key: "ratingDetail", builder: "app.ratingLineForGM (rating + bluntness)", carries: ["content ceiling + register"],
     reachedBy: "settings", spec: "§17", views: ["turn"],
     build: (env) => env.app.ratingLineForGM() },
@@ -788,6 +791,10 @@ export const GM_CONTEXT = [
   { key: "journeyUnderwayDetail", builder: "journeyroad.journeyUnderwayForGM (CCODE-390)", carries: ["a journey on the road and stopped part-way", "where it stands and why, and what is left of it"],
     reachedBy: "always (empty unless a journey is on the road)", spec: "CCODE-390", views: ["turn", "ask"],
     build: (env) => journeyUnderwayForGM(env.character, { rules: env.CONTENT?.rules || {} }) },
+  // ⛔ CCODE-772 (Erik: "getting a skill applied on you by someone") — who has agreed to carry them on the next road, so nobody forgets they said yes.
+  { key: "passageDetail", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how"],
+    reachedBy: "a passageOps lend (empty otherwise)", spec: "CCODE-772", views: ["turn", "ask"],
+    build: (env) => passageForGM(env.character) },
   { key: "powersHereDetail", builder: "powers.powersHoldingForGM (SNG-634 C5)", carries: ["a power whose reach covers this place", "what it can field and what it holds HERE", "whether this character has already taken it"],
     reachedBy: "always (empty at the 120 of 143 places nobody holds)", spec: "SNG-634", views: ["turn", "ask"],
     build: (env) => powersHoldingForGM(env.location?.id || env.character?.currentLocationId,

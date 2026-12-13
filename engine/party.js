@@ -13,6 +13,7 @@
 // silently lost with no conflict ever raised.)
 
 import { syncEnabled, fetchRepoJSON, pushMergedFile, ghList } from "./sync.js";
+import { travelGiftsOf } from "./pace.js";   // ⛔ CCODE-772: one player's craft or horse can carry the party
 import { smartClamp } from "./namematch.js"; // SNG-152: these strings cross into OTHER players' GM prompts — never sever mid-word
 
 const CAPS = { beats: 40, party: 6, told: 8 };
@@ -93,7 +94,15 @@ function presenceOf(c) {
 }
 
 function memberOf(c) {
-  return { characterId: c.id, name: c.name, playerKey: c.playerKey, joinedAt: new Date().toISOString(), presence: presenceOf(c) };
+  return { characterId: c.id, name: c.name, playerKey: c.playerKey, joinedAt: new Date().toISOString(), presence: presenceOf(c), carry: travelGiftsOf(c) };
+}
+
+/** CCODE-773 (Aevi's F122): WHO AND WHAT A MEMBER HAS WITH THEM NOW — their companions and allies by name, and what could carry the party. Written by their
+ *  own game with each beat, so an ally asked along after joining is seen by everyone's GM. Pure. */
+export function freshenMember(scene, character, withNames = []) {
+  if (!scene?.party?.some(m => m.characterId === character?.id)) return scene;
+  const names = [...new Set((withNames || []).map(n => smartClamp(String(n || "").trim(), 60)).filter(Boolean))].slice(0, 8);
+  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), with: names } : m)) };
 }
 
 export function addMember(scene, character) {
@@ -452,6 +461,7 @@ export function partyBlockForGM(scene, myCharacterId) {
     const enc = scene.encounters?.[m.characterId];
     return `- ${m.name} is HERE with the character (party member, another player). ` +
       (last ? `Their last action: ${last.label}${last.degree ? ` (${last.degree.replace("_", " ")})` : ""} — ${last.summary}` : "They just arrived.") +
+      (m.with?.length ? `\n  With ${m.name}, and here too: ${m.with.join(", ")}. They are ${m.name}'s people, and yours to play.` : "") +   // CCODE-773: an ally one GM had never heard of
       (enc ? `\n  ${m.name} is mid-encounter (witnessed, not joined): ${enc}` : "");
   });
   // ⛔ THE SHARED FIGHT, IF ONE IS OPEN. The pool is DERIVED here the way it is derived everywhere —

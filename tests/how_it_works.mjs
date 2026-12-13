@@ -2096,7 +2096,9 @@ console.log("\n── §171 · the repair note measures the state ──");
   check("§171: …and the fingerprint covers what the op families write — every family app.js applies is one this gate knows",
     fams171.length >= 16 && fams171.every(f => ["bandOps", "codexUpdates", "deathOps", "debtOps", "encounterOps", "exchangeOps", "factUpdates", "holdingOps", "mapOps", "newEncounter", "npcUpdates", "partyOps", "placeUpdates", "projectOps", "questUpdates", "questDeadlines", "refusalSignal", "relationshipDeltas", "strikeOps", "holdTrades",
       // ⚠️ CCODE-725 adds `affiliateSweep` (Aevi's F): the turn's last step, which writes `domains`/`people` onto registry entries that have none
-      "affiliateSweep"].includes(f)), fams171.join(","));
+      "affiliateSweep",
+      // ⚠️ CCODE-772 adds `passageOps`: who agreed to carry them, written to `character.passage`, which the fingerprint reads whole like any other field
+      "passageOps"].includes(f)), fams171.join(","));
 }
 
 /* ══════════ §172 — A BEAT'S BOOKKEEPING THAT DID NOT LAND IS RESTATED, NOT LOST (Erik 2026-09-12: "make sure I don't lose anything") ══════════ */
@@ -12802,7 +12804,7 @@ console.log("\n── §132 · the fight belongs to everyone, and the leader nev
   check("§132: ⚑ THE GM IS TOLD THE SAME NUMBER THE STRIKES SAY — one derivation, never two",
     /22 of 30 left/.test(P.partyBlockForGM(healed, "a") || ""), (P.partyBlockForGM(healed, "a") || "").slice(0, 0) || "");
   check("§132: ⛔ …and on a phone it starts FOLDED and gives the page its height back — a dock over the input is worse than none",
-    /if \(window\.innerWidth <= 600\) el\.dataset\.collapsed = "1";/.test(app) && /document\.body\.style\.paddingBottom = window\.innerWidth <= 600/.test(app)
+    /if \(window\.innerWidth <= 600\) el\.dataset\.collapsed = "1";/.test(app) && /document\.body\.style\.paddingBottom = `\$\{el\.getBoundingClientRect\(\)\.height \+ 24\}px`/.test(app)   /* AEVI 12-12: at every width now — the same harm at 958 px */
     && /el\.remove\(\); document\.body\.style\.paddingBottom = "";/.test(app));
   check("§132: ⚑ …and the panel is its own node, so a 20-second poll never wipes what someone is typing",
     /renderPartyPanel\(\);   \/\/ \u26d1 the panel is its own node/.test(app) || /renderPartyPanel\(\);/.test(app) && /document\.body\.appendChild\(el\)/.test(app));
@@ -15198,6 +15200,7 @@ console.log("\n── §198 · the profile's failure is the profile's, and the s
       return realFetch198(url, opts);
     };
     let r2;
+    prof198.touched198 = 41;   // CCODE-773: an unchanged profile is not put up twice, so this one has changed
     try { char198.rev = 41; r2 = await SY198.backupSaves(char198, prof198); } finally { globalThis.fetch = realFetch198; }
 
     // ⛑ THE SAVE WENT UP. That is the fact the old code destroyed, and the only one that matters to a player mid-session.
@@ -22033,7 +22036,7 @@ console.log("\n── §274 · the road, walked leg by leg: a perilous leg is a 
   // ── the doors
   const A274 = rd("app.js").replace(/\r\n/g, "\n");
   check("§274: ⛔ THE APP WALKS THE ROAD LEG BY LEG — a perilous leg waits with its plan; any other is walked, and the road asks what it held after each one, and stops where it did",
-    /if \(legEarnsGambit\(leg, CONTENT\.rules\)\) \{[\s\S]{0,400}plan\.underway\.pending = g;[\s\S]{0,500}return;/.test(A274)
+    /if \(legEarnsGambit\(leg, CONTENT\.rules\)\) \{[\s\S]{0,500}plan\.underway\.pending = g;[\s\S]{0,500}return;/.test(A274)
     && /const out = walkLegOn\(character, plan, \{ rules: CONTENT\.rules, catalog: CONTENT\.items \|\| \{\}, abilities: fullCatalog\(\) \}\);\n    reachOnRoad\(leg\.toId, out\.hours/.test(A274)
     && /if \(await maybeRandomEncounter\("onTravel", news\)\) \{[\s\S]{0,160}stopRoadOn\(plan, \{ atId: leg\.toId, atName: leg\.toName, why: "encounter"/.test(A274));
   check("§274: ⛔ …THE PERILOUS LEG'S PLAN RUNS ON THE GAMBIT'S OWN RESOLVER — fallback, adapt, or face it; the crafts used are practised and paid for; a broken step opens its scene",
@@ -24901,17 +24904,18 @@ console.log("\n── §311 · where the mounts are kept, you ride — a journey
   const ridden = plan(s311);
   const byLabel = (p) => Object.fromEntries((p?.options || []).map(o => [o.label, o]));
   const o0 = byLabel(on), o1 = byLabel(ridden);
-  const walked = Object.keys(o0).find(k => !/gate/.test(k)), gated = Object.keys(o0).find(k => /gate/.test(k));
-  check("§311: ⛔ set out from where you keep mounts and the WALKED days shrink by the mount's share — a stand-in third that the plan says it is riding",
-    !!walked && Math.abs(o1[walked].days - Math.round(o0[walked].days * (1 - 0.33) * 10) / 10) <= 0.2 && ridden?.mounted?.share === 0.33
-    && /riding from Stillwater's Trouble \(the long stable\)/.test(JP311.journeyLine(ridden)), JSON.stringify({ walked, before: o0[walked]?.days, after: o1[walked]?.days }));
+  const ride311 = (k) => k.replace(/^on foot/, "in the saddle");   // CCODE-772: a ridden road is not "on foot"
+  const walked = Object.keys(o0).find(k => !/gate/.test(k) && !/^in the saddle/.test(k)), gated = Object.keys(o0).find(k => /gate/.test(k));
+  check("§311: ⛔ set out from where you keep mounts and the WALKED days are a quarter of what they were (Erik 12-12: \"about 4x speed\"; a stand-in third until then), and the plan says it is riding",
+    !!walked && Math.abs(o1[ride311(walked)].days - o0[walked].days / 4) <= 0.2 && ridden?.options[0].carrier?.stable === true
+    && /riding from Stillwater's Trouble \(the long stable\)/.test(JP311.journeyLine(ridden)), JSON.stringify({ walked, before: o0[walked]?.days, after: o1[ride311(walked)]?.days }));
   check("§311: …a gate's own hours do not shrink — only the walk in and out does",
-    !gated || (o1[gated].days < o0[gated].days && o1[gated].days > o0[gated].days * (1 - 0.33) - 0.1));
+    !gated || (o1[gated].days < o0[gated].days && o1[gated].days > o0[gated].days / 4 - 0.1));
   const long = { ...s311, abilities: [...(s311.abilities || []), { abilityId: "long_road", level: 4 }] };
   const marched = plan(long);
   check("§311: ⛔ the better of a mount and a craft's march carries the pace, never both — a marcher faster than a horse walks, and says so",
-    (marched?.mounted == null) === (JP311.journeyCraftsOf(long, CT311.rules, CT311.abilities).march.share >= 0.33)
-    && Math.abs(byLabel(marched)[walked].days - Math.round(o0[walked].days * (1 - Math.max(0.33, JP311.journeyCraftsOf(long, CT311.rules, CT311.abilities).march.share)) * 10) / 10) <= 0.2);
+    JP311.journeyCraftsOf(long, CT311.rules, CT311.abilities).march.share < 0.75 && marched.options[0].carrier?.stable === true && !marched.crafts.march
+    && Math.abs(byLabel(marched)[ride311(walked)].days - o0[walked].days / 4) <= 0.2);
 
   const road = J311.jobRouteOf(s311, { locations: CT311.locations, rules: CT311.rules, abilityCatalog: CT311.abilities });
   const road0 = J311.jobRouteOf(JSON.parse(savedSave("player-s9z9u1/char-mrhs8286.json")), { locations: CT311.locations, rules: CT311.rules, abilityCatalog: CT311.abilities });
@@ -39243,6 +39247,8 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     check("§AEVI-PARTY: ⛔ a want once said leaves the box, and a half-typed one survives the poll (Erik, 12-12)",
       /value="\$\{esc\(_ppDraft\)\}"/.test(a) && /_ppDraft = ""; const i = document\.getElementById\("pp-intent"\)/.test(a) && !/value="\$\{esc\(mine\?\.text/.test(a));
   }
+  check("§AEVI-PARTY: ⛔ the page makes room under the party panel at every width, so it never covers 'Do it' (live, 958 px, 12-12)",
+    /document\.body\.style\.paddingBottom = `\$\{el\.getBoundingClientRect\(\)\.height \+ 24\}px`;/.test(a) && !/paddingBottom = window\.innerWidth <= 600/.test(a));
   check("§AEVI-PARTY: ⛔ the fold folds — the panel body's display:flex no longer beats [hidden] (▼ flipped to ▲ and nothing moved, live 12-12)",
     /\.party-panel \.pp-body\[hidden\]\s*\{\s*display:\s*none/.test(rd("style.css")) && /class="pp-body" \$\{collapsed \? "hidden" : ""\}/.test(a));
 }
@@ -39788,6 +39794,163 @@ console.log("\n── §459 · the party's one hour and one place, what joining 
     /if \(hours > FOLLOWER_HOURS && iFollow\(\)\) hours = FOLLOWER_HOURS;/.test(A) && /if \(moveRef && iFollow\(\)\) \{/.test(A));
   check("§459: every save of mine, whatever moved the clock, is where the party hears of it; and a beat carries it up", /if \(c === character\) keepPartyStep\(\);/.test(fn("function saveCharacter(")) && /withMyHours\(s => setEncounterState\(mergeBeat\(s, beat\)/.test(fn("function publishPartyBeat(")) && /countHours\(character\);[\s\S]*applyPartyReport\(write\(s\), rep\)/.test(fn("function withMyHours(")));
   check("§459: leaving the party leaves its clock behind, and the save field is declared", /delete character\.partyTime/.test(fn("async function leavePartyScene(")) && !!JSON.parse(rd("schemas/character.schema.json")).properties?.partyTime);
+}
+
+/* ═════ §460 — WHAT CARRIES YOU (CCODE-772) ═════ */
+// Erik 12-12: "we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other mechanized assist travel...
+// flying is a huge one but that skill is somewhat rare" — "i want the horses and beasts to be about 4x speed."
+console.log("\n── §460 · horses, crafts worked on you, flight, and a card that says what the road really takes (CCODE-772) ──");
+{
+  const P = await import("../engine/pace.js"), JP = await import("../engine/journeyplan.js"), JR = await import("../engine/journeyroad.js"), AF = await import("../engine/arceffects.js"), PT = await import("../engine/party.js");
+  const { loadContentHeadless: lch460 } = await import("./headless_content.mjs");
+  const C = await lch460();
+  const who = (o = {}) => ({ id: "h", name: "Halvard", level: 12, energy: 60, maxEnergy: 60, health: 20, maxHealth: 20, currentLocationId: "harmonic_heights_terrace", abilities: [], inventory: [], companions: ["marrow"], company: [], npcRegistry: {}, placeMemory: {}, ...o });
+  const plan = (c, o = {}) => JP.planJourney({ character: c, destId: "millbrook", content: C, locations: C.locations, rules: C.rules, catalog: C.items, abilities: C.abilities, npcs: C.npcs, companionIds: Object.keys(C.companions || {}), worldDay: 5, ...o });
+  const way = (p, kind) => p.options.find(o => o.kind === kind), hire = (p) => p.options.find(o => o.fee), near = (a, b, t = 0.15) => Math.abs(a - b) <= t, legs = (w) => w.legs.reduce((n, l) => n + l.days, 0);
+  const snap = { mult: 2.2, reasons: [{ arcName: "The Poles Pull", why: "the roads between poles are not roads any more" }] };
+  const foot = plan(who()), w0 = foot.options[0];
+
+  // ── the ride ──
+  const horse = { name: "Grey riding horse", qty: 1, kind: "misc" };
+  const rode = plan(who({ inventory: [horse] }));
+  check("§460: ⛔ a horse of your own takes a quarter of the walk (Erik: \"about 4x speed\"), leg by leg, and the card says you ride it",
+    P.PACE_DEFAULTS.ride === 4 && near(rode.options[0].days, w0.days / 4) && near(legs(rode.options[0]), legs(w0) / 4) && /in the saddle/.test(rode.options[0].label) && /riding your grey riding horse/.test(JP.journeyLine(rode)) && rode.rations.needed < foot.rations.needed / 3);
+  check("§460: what you ride is known by its name, and the tack, the toy and the voucher are not horses",
+    ["A grey mare", "Riding horse", "two mules", "a riding lizard"].every(n => P.isMount({ name: n })) && ["Horse blanket", "carved horse", "Saddle", "Horseshoe", "Mountain rope", "horse feed"].every(n => !P.isMount({ name: n })) && !P.isMount({ name: "Horse-headed mace", kind: "weapon" }));
+  const h1 = hire(foot);
+  check("§460: ⛔ where horses are kept they are hired, at a price on the button, for the quickest road — and the road on foot is still the one chosen until the player says",
+    h1 && near(h1.days, w0.days / 4) && /^Hire a horse for \d+ crystal$/.test(h1.choice) && h1.fee < P.PACE_DEFAULTS.hire.buy && foot.chosenKey === w0.key && foot.buy.value === 20 && /Hire a horse for \d+ crystal — [\d.]+ days/.test(JP.wayWords(h1)));
+  check("§460: …not in perilous country, not where nobody lives, and not to somebody who already rides",
+    !P.liveryAt({ tags: ["settlement"], dangerLevel: 3 }) && !P.liveryAt({ tags: ["ruin"] }) && P.liveryAt({ tags: ["market"] }) && !hire(rode) && !rode.buy);
+  const livery = Object.values(C.locations).filter(l => P.liveryAt(l, C.rules)).length;
+  check("§460: ⚑ between a third and two thirds of the world's places keep horses, so hiring is usual and not everywhere", livery > 60 && livery < 125, `${livery} of ${Object.keys(C.locations).length}`);
+
+  // ── everybody or nobody ──
+  const with1 = { company: [{ npcId: "pell" }], npcRegistry: { pell: { name: "Pell", abilities: [] } } };
+  const two = plan(who({ ...with1, inventory: [horse] }));
+  check("§460: ⛔ one horse does not carry two: the way is offered when it carries everybody, and hiring asks for the one that is lacking",
+    near(two.options[0].days, w0.days) && /^Hire a horse/.test(hire(two).choice) && two.buy.count === 1 && near(plan(who({ ...with1, inventory: [{ ...horse, qty: 2 }] })).options[0].days, w0.days / 4));
+  check("§460: a companion keeps up by itself — the raven, the hound and the motes need no horse", foot.riders === 1 && P.ridersOf(who({ company: [{ npcId: "marrow" }] }), { companionIds: ["marrow"] }).count === 1);
+
+  // ── crafts ──
+  const craft = (id, level, o = {}) => who({ abilities: [{ abilityId: id, level }], ...o });
+  const halved = plan(craft("shortened_road", 1, with1));
+  check("§460: ⛔ Shortened Road does what it says — \"roughly HALF the time … for you and those walking with you\" — paid in energy on the road, and no longer at rank 3",
+    near(halved.options[0].days, w0.days / 2) && halved.options[0].legs.every(l => l.toll > 0) && plan(craft("shortened_road", 3)).options[0].legs.every(l => !l.toll) && hire(halved));
+  check("§460: ⛔ the fastest carrier sets the pace and nothing multiplies: a horse under Shortened Road is a horse", near(plan(craft("shortened_road", 1, { inventory: [horse] })).options[0].days, w0.days / 4));
+  const flown = plan(craft("lucky_fall", 2), { slow: snap }), air = way(flown, "air");
+  const { walkingDays: wd460 } = await import("../engine/worldmap.js");
+  const crow = wd460(C.locations.harmonic_heights_terrace, C.locations.millbrook);
+  check("§460: ⛔ flight is the straight line at six times a walk, past what stands on the road, and the world's arcs do not slow it",
+    near(air.days, crow / 6) && air.path.length === 2 && !air.slowed && flown.options[0].slowed && /^Fly by Fae Wings$/.test(air.choice) && flown.chosenKey === flown.options[0].key);
+  const left = plan(craft("lucky_fall", 2, with1));
+  check("§460: ⛔ a craft that carries only its wielder is not a way for two, and the card says so instead of leaving somebody behind",
+    !way(left, "air") && /Fae Wings would carry only you, and there are 2 of you/.test(left.only.join()) && !!way(plan(craft("lucky_fall", 3, with1)), "air") && !way(plan(craft("lucky_fall", 1)), "air"));
+  check("§460: ⛔ Aevi's words on each craft are kept: Unlit Step and Stepped Span cross the air no faster than a walk, Lifted Word is no journey at rank 1, Carried Green grows wings at rank 3",
+    P.craftPace("unlit_step", 2).speed === 1 && P.craftPace("stepped_span", 2).speed === 1 && P.craftPace("lifted_word", 1) === null && P.craftPace("carried_green", 2).way === "road" && P.craftPace("carried_green", 3).way === "air");
+  check("§460: …and every craft in the table is a real one that travels", Object.keys(P.PACE_DEFAULTS.crafts).concat(P.PACE_DEFAULTS.guardian.id).every(id => !!C.abilities[id]), Object.keys(P.PACE_DEFAULTS.crafts).filter(id => !C.abilities[id]).join());
+  const door = craft("waygate", 1, { placeMemory: { millbrook: { visits: 1 } } });
+  check("§460: Waygate opens a way to a place you have stood in, in an hour and for its cost, and nowhere else",
+    way(plan(door), "open")?.legs[0].gate.hours === 1 && way(plan(door), "open").energy > 0 && !way(plan(craft("waygate", 1)), "open") && /about an hour/.test(JP.wayWords(way(plan(door), "open"))));
+  check("§460: Grown Guardian at rank 3 is the mount it promises, for the one whose companion it is", near(plan(craft("grown_guardian", 3)).options[0].days, w0.days / 4) && near(plan(craft("grown_guardian", 2)).options[0].days, w0.days));
+
+  // ── somebody else's ──
+  const pell = plan(who({ company: [{ npcId: "pell" }], npcRegistry: { pell: { name: "Pell", abilities: [{ abilityId: "shortened_road", level: 1 }] } } }));
+  check("§460: ⛔ a craft of somebody at your side carries you, by their name and at no cost to you", near(pell.options[0].days, w0.days / 2) && pell.options[0].legs.every(l => !l.toll) && /the road made shorter by Pell's Shortened Road/.test(JP.journeyLine(pell)));
+  const scene = PT.addMember(PT.newSharedScene("harmonic_heights_terrace", who(), "t"), { id: "v", name: "Vell Saumblau", abilities: [{ abilityId: "lucky_fall", level: 3 }, { abilityId: "direct_path", level: 1 }], inventory: [horse, { name: "Secret letter", qty: 1 }] });
+  const vell = scene.party.find(m => m.characterId === "v");
+  check("§460: ⛔ …and so does another player's: Vell's wings carry the party, and all her game tells the scene is which crafts carry and how many mounts",
+    JSON.stringify(vell.carry) === JSON.stringify({ crafts: [{ id: "lucky_fall", rank: 3 }], mounts: 1 }) && /^Fly by Vell Saumblau's Fae Wings$/.test(way(plan(who(), { party: scene.party }), "air")?.choice) && plan(who(), { party: scene.party }).riders === 2
+    && near(plan(who({ inventory: [horse] }), { party: scene.party }).options[0].days, w0.days / 4));
+
+  // ── an offer made in play ──
+  const opts = (c, o = {}) => ({ placeId: c.currentLocationId, day: 1, rules: C.rules, npcs: C.npcs, abilities: C.abilities, riders: 1, ...o });
+  const c1 = who(), s1 = P.applyPassageOps(c1, [{ op: "lend", by: "Cassa Redsail", how: "craft", abilityId: "lucky_fall" }], opts(c1));
+  check("§460: ⛔ somebody who agrees to carry you is a way on the card until you have gone", /Cassa Redsail will carry you/.test(s1[0]) && /^Fly by Cassa Redsail's Fae Wings$/.test(way(plan(c1), "air")?.choice) && /has agreed to carry them/.test(P.passageForGM(c1))
+    && !way(plan({ ...c1, currentLocationId: "the_crossing" }), "air"));
+  const c2 = who(), s2 = P.applyPassageOps(c2, [{ op: "lend", by: "Cassa Redsail", how: "craft", abilityId: "waygate" }, { op: "lend", by: "A carter", how: "craft", abilityId: "lucky_fall" }], opts(c2));
+  check("§460: ⛔ …never by a craft they do not have, whoever says so", s2.every(l => /does not have a craft/.test(l)) && !c2.passage && P.applyPassageOps(c2, [{ op: "lend", by: "Tolvess the Unhurried", how: "craft", abilityId: "lucky_fall" }], opts(c2)).some(l => /carries only the one who works it/.test(l)));
+  const c3 = who(); P.applyPassageOps(c3, [{ op: "lend", by: "The carter", how: "ride", speed: 40, days: 1 }], opts(c3));
+  check("§460: ⛔ how fast is the engine's and never the telling's, and an offer withdrawn is gone", c3.passage.carrier.speed === 4 && near(plan(c3).options[0].days, w0.days / 4) && /will not carry you/.test(P.applyPassageOps(c3, [{ op: "end" }], opts(c3))[0]) && c3.passage === null);
+
+  // ── the arcs, said ──
+  const fx = [{ kind: "travelCost", arcName: "What Wakes Beneath", mult: 1.6, why: "a" }, { kind: "travelCost", arcName: "The Poles Pull", mult: 2.2, why: "b" }, { kind: "npcMood" }];
+  check("§460: ⛔ the worst arc slows the roads and they no longer multiply (×3.52 was two of them; all six were ×16.5)", AF.travelCostFactor(fx).mult === 2.2 && AF.travelCostFactor(fx).reasons[0].arcName === "The Poles Pull" && AF.travelCostFactor([]).mult === 1);
+  const slowed = plan(who(), { slow: snap });
+  check("§460: ⛔ F118 — the card, the food and the legs all carry it, and the card says which arc and why (the card said 87 days and the clock moved 306)",
+    near(slowed.options[0].days, w0.days * 2.2, 0.3) && near(legs(slowed.options[0]), slowed.options[0].days) && slowed.rations.needed > foot.rations.needed * 2 && /The Poles Pull makes every road about 2\.2 times as long: the roads between poles/.test(JP.journeyLine(slowed)) && foot.slow === null && JP.slowLine(foot) === null);
+  const boat = plan(who(), { slow: snap, content: { ...C, seaLanes: ["harmonic_heights_terrace|millbrook"] } });
+  check("§460: …a boat is not a road", near(way(boat, "water").days, crow / 3) && !way(boat, "water").slowed && (JP.chooseWay(boat, way(boat, "water").key, C.rules), JP.slowLine(boat) === null));
+
+  // ── walking it ──
+  const c4 = who({ currentLocationId: "harmonic_heights_terrace" }), p4 = plan(c4); JP.chooseWay(p4, hire(p4).key, C.rules); c4.journey = p4; JR.beginRoadOn(p4, { worldDay: 5 });
+  const mid = { ...c4, currentLocationId: p4.options[0].path[1] };
+  const again = plan(mid);
+  check("§460: ⛔ a hired horse is still under you after a stop or a detour", p4.riding?.hired === true && near(again.options[0].days, plan({ ...mid, journey: null }).options[0].days / 4) && (JP.logJourneyOn(mid, again), again.riding?.hired === true));
+  const c5 = craft("shortened_road", 1), p5 = plan(c5); c5.journey = p5; JR.beginRoadOn(p5, { worldDay: 5 }); const spent = JR.walkLegOn(c5, p5, { rules: C.rules, catalog: C.items, abilities: C.abilities, rng: () => 0 });
+  const c6 = who(), p6 = plan(c6); c6.journey = p6; JR.beginRoadOn(p6, { worldDay: 5 }); JR.walkLegOn(c6, p6, { rules: C.rules, catalog: C.items, abilities: C.abilities, rng: () => 0 });
+  check("§460: a craft that carries you is paid for where the leg ends", !!spent && c6.energy - c5.energy === p5.options[0].legs[0].toll, `${c6.energy} / ${c5.energy}`);
+  const tale = JP.journeyArrivalPrompt(Object.assign(plan(craft("lifted_word", 2)), {}), { days: 10 }, {});
+  const pL = plan(craft("lifted_word", 2)); JP.chooseWay(pL, way(pL, "air").key, C.rules);
+  check("§460: the arrival is told how they came, and what that left behind", /They came carried through the air by Lifted Word, and /.test(JP.journeyArrivalPrompt(pL, { days: 10 }, {})) && /They came with the road made shorter by Pell's Shortened Road\./.test(JP.journeyArrivalPrompt(pell, { days: 10 }, {})) && /every settlement below saw them pass/.test(JP.journeyArrivalPrompt(pL, { days: 10 }, {})) && !/saw them pass/.test(tale));
+  const c7 = who({ passage: { by: "x", placeId: "q", carrier: { how: "ride" } } }); JP.completeJourneyOn(c7, { ...p6, underway: {} }); check("§460: and an offer is spent with the journey it was for", c7.passage === null);
+
+  // ── the doors ──
+  const A = rd("app.js"), fn = (s) => A.slice(A.indexOf(s), A.indexOf("\n}\n", A.indexOf(s)));
+  const set = fn("async function setOutOnJourney(");
+  check("§460: ⛔ a hired horse is paid for before the road begins, and a purse that cannot stays where it is", set.indexOf("payAt(character, way772.fee") > 0 && set.indexOf("payAt(character, way772.fee") < set.indexOf("beginRoadOn(plan") && /if \(!paid\?\.ok\) \{[^\n]*return; \}/.test(set));
+  check("§460: ⛔ what slows the road is charged once: a plan that has it in its days is walked at its days", /plan && plan\.slow === undefined \? travelCostFactor/.test(fn("function reachOnRoad(")) && (A.match(/reachOnRoad\(leg\.toId, out\.hours, \{[^}]*plan \}\)/g) || []).length === 2 && !/travelCostFactor/.test(fn("async function travelTo(")));
+  check("§460: every plan is laid with who could carry them, the one laid on the road too", (A.match(/\.\.\.carriedBy772\(\)/g) || []).length === 2);
+  check("§460: the GM has the operation, is told how fast is not its to say, and reads the offer back", /"passageOps": \[\{"op": "lend\|end"/.test(rd("engine/gm.js")) && /THE ENGINE SAYS HOW FAST/.test(rd("engine/gm.js")) && /applyStep\("passageOps"/.test(A) && /passageForGM\(env\.character\)/.test(rd("engine/gm_registry.js")));
+  check("§460: the save field is declared", !!JSON.parse(rd("schemas/character.schema.json")).properties.passage);
+}
+
+/* ═════ §461 — ANOTHER PERSON IS PLAYING THEM (CCODE-773; Aevi's F121, F122, F123, F124, U38, P41) ═════ */
+console.log("\n── §461 · a telling that speaks for another player is asked for again and then cut; whose people are whose; and an idle tab writes nothing (CCODE-773) ──");
+{
+  const V = await import("../engine/partyvoice.js"), P = await import("../engine/party.js"), GM = await import("../engine/gm.js"), S = await import("../engine/sync.js");
+  const scene = { sceneId: "s", createdBy: "v", party: [{ characterId: "h", name: "Halvard Ness", with: ["Marrow", "Ilse"] }, { characterId: "v", name: "Vell Saumblau" }], beats: [{ by: "v", name: "Vell Saumblau", label: "Ask the mast-keeper what was sealed", summary: "Vell asks the mast-keeper what was sealed under the stay.", at: "1" }], encounters: {} };
+  const them = V.partnersOf(scene, "h"), hits = (t) => V.voicesPartner(t, them).map(h => h.sentence);
+  // Aevi, live on 2.31.5, 12-12 19:10
+  const live = 'You come up the terrace steps in the grey before sunrise. "You came back up," Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed.';
+  check("§461: ⛔ the live telling is caught at both places it spoke for Vell", JSON.stringify(hits(live)) === JSON.stringify(['"You came back up," Vell says, and glances at the kerchief on your arm.', "Vell tells it short."]), JSON.stringify(hits(live)));
+  const bad = ["Vell nods.", '"No." Vell shakes her head.', "Vell, still damp from the cut, answers you.", "Vell tells you that the seal failed.", '"I saw it," says Vell Saumblau.', 'Vell turns. "I saw it," she says.', "Vell looks at the rain. She tells you about the reading room.", 'Vell: "I saw it."', "Vell’s answer comes slowly.", "“It broke,” Vell said. The wind moves.", "Ilse waits. Vell quietly agrees."];
+  check("§461: …a line, a report, a nod, a yes, in straight quotes or curly, by first name, whole name or \"she\"", bad.every(t => hits(t).length === 1), bad.filter(t => hits(t).length !== 1).join(" | "));
+  const good = ["Vell turns from the mast.", "Vell glances at the kerchief on your arm.", '"Vell says you saw it," Ilse tells you.', "You wait for Vell's answer.", 'Ilse looks past Vell. "No," she says.', "Vell is by the rail. Corvin comes up. He tells you about the reading room.", "Vell says nothing.", "You ask Vell what she saw.", '"What did you see?" Ilse asks Vell.', "Until Vell answers, the room holds its breath.", "What Vell told you still sits badly.", "Corvin nods at Vell.", 'Vell stands by the rail, and Corvin says, "Not opened."', 'Vell is here. Corvin folds his arms. "Not opened," he says.'];
+  check("§461: ⛔ …and nothing else: where they stand, what an NPC says to them or about them, and waiting on them, are the GM's to tell", good.every(t => !hits(t).length), good.filter(t => hits(t).length).join(" | "));
+  check("§461: what they themselves did on their own turn may be shown", !hits("Vell asks the mast-keeper what was sealed under the stay.").length && !V.voicesPartner(live, []).length);
+  const cut = V.withoutTheirVoice(live, them);
+  check("§461: ⛔ a cut telling ends where they would have spoken, and says it is their answer that is waited for", cut.narration === "You come up the terrace steps in the grey before sunrise.\n\nYou wait for Vell's answer." && !hits(cut.narration).length && V.withoutTheirVoice("Vell nods. The mast comes down.", them).narration.trim() === "The mast comes down.");
+
+  // ── the second ask ──
+  let asked = 0; const turn = () => ({ narration: live, choices: [], factUpdates: [{ op: "claim", text: "Vell said the stay fell at midnight", saidBy: "Vell" }, { op: "add", text: "The stay is down" }] });
+  const clean = await V.keepTheirVoice({ narration: "Corvin folds his arms.", choices: [] }, them, async () => { asked++; return null; });
+  const again = await V.keepTheirVoice(turn(), them, async (h) => { asked++; return { narration: "You greet Vell. Corvin looks up.", choices: [], asked: V.voicedRetry(h) }; });
+  const still = await V.keepTheirVoice(turn(), them, async () => { asked++; return turn(); }), broke = await V.keepTheirVoice(turn(), them, async () => { throw new Error("network"); });
+  check("§461: ⛔ a clean telling costs nothing; one that speaks for them is asked for once more with its own sentences quoted; and what still does, or cannot be asked, is cut",
+    clean.voiced === null && asked === 3 - 1 && again.turn.narration === "You greet Vell. Corvin looks up." && again.voiced.retried && !again.voiced.cut.length && /- "You came back up," Vell says/.test(again.turn.asked)
+    && still.voiced.cut.length === 2 && /You wait for Vell's answer\.$/.test(still.turn.narration) && broke.voiced.retried === false && /You wait for Vell's answer\.$/.test(broke.turn.narration), String(asked));
+  check("§461: …and what they are supposed to have said does not go in the ledger", still.turn.factUpdates.length === 1 && still.turn.factUpdates[0].text === "The stay is down");
+  check("§461: the turn itself runs it, only where somebody else is playing, and a fuller retelling is held to it too",
+    /const own = partners\.length \? await keepTheirVoice\(/.test(rd("engine/gm.js")) && /gmTurn\(turnCtx354, \{ tier, partners: partners773 \}\)/.test(rd("app.js")) && /if \(richer && !voicesPartner\(richer, partnersNow\(\)\)\.length\)/.test(rd("app.js")));
+
+  // ── the choice that invited it ──
+  const to = (l) => V.partnerAddressed(l, them)?.name || null;
+  check("§461: ⛔ a choice that asks, tells, shows or gives to another player's character is marked, and one only about them is not",
+    ["Greet Vell and ask what has been happening on the terrace since the stay came down.", "Show the list to Vell", "Offer Vell the kerchief", "Talk it over with Vell", "Show Corvin's list to Vell", "Turn to Vell and ask what she made of the seal"].every(l => to(l) === "Vell")
+    && ["Ask Corvin about Vell", "Walk over to Vell and ask Corvin for the list", "Tell Corvin that Vell saw the seal", "Step back, let Vell take the next question, and watch how Ilse answers", "Follow Vell down to the cut"].every(l => to(l) === null));
+  check("§461: …its card says who answers it, and the GM is told to leave the answer open", /answers on their own turn<\/span>/.test(rd("app.js")) && /THIS ACTION IS FOR VELL/.test(V.partnerActionForGM("Greet Vell", them)) && V.partnerActionForGM("Ask Corvin", them) === null && /partnerActionForGM\(env\.resolution\?\.action\?\.label/.test(rd("engine/gm_registry.js")));
+
+  // ── whose people are whose ──
+  check("§461: ⛔ F122 — every GM in the party is told who walks with each player, and that is kept current by their own beats", /With Halvard Ness, and here too: Marrow, Ilse\./.test(P.partyBlockForGM(scene, "v"))
+    && JSON.stringify(P.freshenMember(scene, { id: "v", name: "Vell Saumblau" }, ["Quill", "Quill", " "]).party[1].with) === '["Quill"]' && P.freshenMember(scene, { id: "zz" }, ["x"]) === scene && /freshenMember\(applyPartyReport\(write\(s\), rep\), character, mine\)/.test(rd("app.js")));
+  check("§461: F123, U38 — Catch up says whose story the \"you\" belongs to, and the party list names you", /As <strong>\$\{esc\(shortName\(b\.name\)\)\}<\/strong>'s story told it/.test(rd("app.js")) && /" \(you\)"/.test(rd("app.js")));
+
+  // ── an idle tab ──
+  let pushes = 0; const save = { id: "c", playerKey: "p", name: "C", clock: { day: 1 }, _rev: 3 };
+  const go = (remote) => S.pushCharacterGuarded(save, { fetch: async () => remote, push: async () => { pushes++; }, enabled: () => true });
+  const same = await go(JSON.parse(JSON.stringify(save))), moved = await go({ ...save, clock: { day: 0 } }), fresh = await go(null);
+  check("§461: ⛔ P41 — a save that would write the same bytes writes no commit (67 of 136 on 12-12 did); a changed one and a first one still do", same.ok && same.reason === "unchanged" && moved.ok && fresh.ok && pushes === 2, `${same.reason} ${moved.reason} ${fresh.reason} ${pushes}`);
 }
 
 /* ══════════ REPORT ══════════ */

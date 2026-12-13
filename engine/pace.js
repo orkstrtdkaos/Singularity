@@ -1,0 +1,206 @@
+// engine/pace.js — ⛔ CCODE-772: WHAT CARRIES YOU. How fast a road goes, and who or what makes it faster. Pure, except the op that records an offer.
+//
+// ✅ ERIK 2026-12-12: "we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other
+// mechanized assist travel... flying is a huge one but that skill is somewhat rare." And on the numbers: "i want the horses and beasts to be about 4x speed."
+//
+// ⚑ MEASURED FIRST: 40 crafts have the `travel` function and the journey plan counted one (Hard Mile). Shortened Road says "a journey takes roughly HALF
+// the time … works for you and those walking with you" and changed nothing. 11 crafts fly. Nothing sold, hired or lent a horse.
+//
+// ⛑ THE RULES:
+//   · ONE CARRIER SETS THE PACE, THE FASTEST, AND THEY NEVER MULTIPLY — the rule lever C already has for carts.
+//   · IT CARRIES EVERYBODY OR IT IS NOT A WAY. You, the people at your side and the players in your party count; a companion keeps up by itself. A craft that
+//     carries only its wielder says so on the card instead of leaving people behind.
+//   · IT DOES NOT MATTER WHOSE IT IS: yours, somebody at your side, another player's, or a person who has agreed to it in play (`passageOps`).
+//   · FLIGHT GOES STRAIGHT, over the danger, and the world's arcs do not slow it. Roads they slow (`slow`), and the card says by how much.
+// The table below is Aevi's own words on each craft turned into numbers (`mechanic.note`, `bounds`, `tree`): Unlit Step "legs cost normal days", Stepped Span
+// "DOES NOT GO FASTER THAN A WALK". `rules.journey.pace` overrides any of it.
+
+import { mountsAt } from "./holdings.js";
+import { activeCompany } from "./company.js";
+import { effectiveEnergyCost } from "./progression.js";
+
+export const ALL = 99;
+export const PACE_DEFAULTS = Object.freeze({
+  ride: 4,                     // ✅ ERIK 12-12: "horses and beasts … about 4x speed"
+  machine: 4,                  // a crewed or driven thing on the road keeps a horse's pace
+  fly: 6,                      // ⚠️ mine, shown to Erik as proposed; he changed only the riding
+  hire: {
+    base: 2, perDay: 0.25, most: 15,   // in crystal, for each rider: a short hire is a meal and a bed, and the longest is still less than owning one
+    buy: 20,
+    maxDanger: 2,              // nobody keeps a livery yard in perilous country
+    tags: ["settlement", "city", "town", "village", "market", "trade", "travel", "road", "waypoint", "outpost", "farming", "gate_yard"],
+  },
+  mountWords: ["horse", "horses", "pony", "ponies", "mule", "mules", "donkey", "mare", "gelding", "stallion", "steed", "mount", "riding beast", "riding lizard", "riding bird"],
+  notMountWords: ["blanket", "tack", "feed", "hair", "shoe", "shoes", "saddle", "bridle", "harness", "figurine", "carving", "carved", "toy", "statue", "token", "whistle", "meat", "hide",
+    "skull", "bone", "barding", "cart", "collar", "brush", "charm", "painting", "map", "deed", "voucher"],
+  // `from`: the rank it starts at · `way`: road | air | open · `others`: how many besides the one who works it · `toll`: what it costs the wielder, in casts a leg
+  crafts: {
+    shortened_road: [{ from: 1, way: "road", speed: 2, others: ALL, toll: 1 }, { from: 3, way: "road", speed: 2, others: ALL, toll: 0 }],   // "AND YOU STOP PAYING IT FORWARD"
+    spanwork: [{ from: 1, way: "road", speed: 4, others: 0, toll: 1 }, { from: 3, way: "road", speed: 4, others: ALL, toll: 1 }],             // "a day's march in an hour" for the one who walks it; a horse's pace, day on day
+    borrowed_hour: [{ from: 1, way: "road", speed: 4, others: 0, toll: 1, tell: "the fields and timber along the road are aged by what was drawn from them, and people there have noticed" },
+      { from: 2, way: "road", speed: 6, others: 0, toll: 1, tell: "whole stretches of country stand visibly aged by what was drawn from them, and people there have noticed" }],
+    carried_green: [{ from: 1, way: "road", speed: 2, others: 0, toll: 1 }, { from: 3, way: "air", speed: 6, others: 0, toll: 1 }],            // r2 "buys reach, not haste"
+    carrying_note: [{ from: 2, way: "air", speed: 6, others: 0, toll: 1, tell: "they were heard coming from a mile off" }],
+    light_borne: [{ from: 1, way: "air", speed: 6, others: 0, toll: 1, tell: "they shone the whole way and were seen for miles" }],
+    drawn_ascent: [{ from: 2, way: "air", speed: 6, others: 1, toll: 1 }, { from: 3, way: "air", speed: 6, others: ALL, toll: 1 }],
+    lucky_fall: [{ from: 2, way: "air", speed: 6, others: 0, toll: 1 }, { from: 3, way: "air", speed: 6, others: ALL, toll: 1 }],
+    lifted_word: [{ from: 2, way: "air", speed: 6, others: 0, toll: 1, tell: "every settlement below saw them pass, so whatever waits has had the whole approach to prepare" }],
+    borne_bargain: [{ from: 1, way: "air", speed: 6, others: 0, toll: 1, tell: "what bore them up has a price, named before they rose, and it remembers the trip" }],
+    unlit_step: [{ from: 2, way: "air", speed: 1, others: 0, toll: 1, tell: "nobody saw them go and nobody knows they have come" }],
+    stepped_span: [{ from: 2, way: "air", speed: 1, others: 0, toll: 1 }],
+    waygate: [{ from: 1, way: "open", others: 3, toll: 1, hours: 1 }],
+  },
+  guardian: { id: "grown_guardian", from: 3 },   // "Big enough and Sound enough to carry you — a mount"
+});
+
+/** The pace dials in force: authored `rules.journey.pace` over the defaults. Pure. */
+export function paceRules(rules = {}) {
+  const A = rules?.journey?.pace || {};
+  return { ...PACE_DEFAULTS, ...A, hire: { ...PACE_DEFAULTS.hire, ...(A.hire || {}) }, crafts: { ...PACE_DEFAULTS.crafts, ...(A.crafts || {}) } };
+}
+
+const norm = (s) => ` ${String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+/** Is this thing in the pack something you ride? By its name, as a ration is — and never the tack, the toy or the voucher. Pure. */
+export function isMount(it, rules = {}) {
+  if (!it) return false;
+  if (["weapon", "armor", "document", "consumable"].includes(String(it.kind || "").toLowerCase())) return false;
+  const R = paceRules(rules), n = norm(it.name);
+  return R.mountWords.some(w => n.includes(norm(w))) && !R.notMountWords.some(w => n.includes(norm(w)));
+}
+export function mountsOwned(character, rules = {}) {
+  const its = (character?.inventory || []).filter(it => isMount(it, rules));
+  return { count: its.reduce((n, it) => n + Math.max(1, Number(it.qty) || 1), 0), names: its.map(it => it.name) };
+}
+
+/** What a craft does for a road at this rank, or null when it does nothing for one. Pure. */
+export function craftPace(id, rank = 1, rules = {}) {
+  const steps = paceRules(rules).crafts[id];
+  if (!Array.isArray(steps)) return null;
+  return steps.filter(s => (Number(rank) || 1) >= s.from).sort((a, b) => b.from - a.from)[0] || null;
+}
+
+const heldBy = (list) => (Array.isArray(list) ? list : []).map(a => typeof a === "string" ? { id: a, rank: 1 }
+  : { id: a?.abilityId || a?.id || null, rank: Math.max(1, Number(a?.level ?? a?.rank) || 1) }).filter(a => a.id);
+
+/** What another player's game may know about how you travel: the crafts that carry, and how many mounts you have. No names, no prose. Pure. */
+export function travelGiftsOf(character, rules = {}) {
+  const R = paceRules(rules), held = heldBy(character?.abilities);
+  return { crafts: held.filter(a => R.crafts[a.id] || a.id === R.guardian.id).map(a => ({ id: a.id, rank: a.rank })), mounts: mountsOwned(character, rules).count };
+}
+
+/** Who travels: the people at your side and the players with you. A companion (the bird, the hound, the motes) keeps up and is not counted. Pure. */
+export function ridersOf(character, { party = [], companionIds = null } = {}) {
+  const kept = new Set([...(companionIds || []), ...(character?.companions || []).map(c => typeof c === "string" ? c : c?.id)]);
+  const people = activeCompany(character).filter(m => m.npcId && !kept.has(m.npcId));
+  const players = (party || []).filter(m => m?.characterId && m.characterId !== character?.id);
+  return { people, players, count: 1 + people.length + players.length };
+}
+
+/** ⛔ EVERYTHING THAT COULD CARRY THIS PARTY FROM HERE. → { riders, road, air, open, mountsShort, only }: the best road pace, the best flight, a door opened
+ *  straight there (each `{ how, way, speed, name, by, craftId, toll, tell }` or null), how many mounts are lacking, and `only` — crafts that would carry the
+ *  one who works them and leave the rest, in words. Pure. */
+export function carriersFor(character, { fromId = null, rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null } = {}) {
+  const R = paceRules(rules);
+  const who = ridersOf(character, { party, companionIds });
+  const reg = character?.npcRegistry || {};
+  const found = [], only = [];
+  const named = (id) => abilities?.[id]?.name || String(id).replace(/_/g, " ");
+  const consider = (list, by, { outside = false, mine = false } = {}) => {
+    for (const a of list) {
+      const s = craftPace(a.id, a.rank, rules);
+      if (!s) continue;
+      const others = outside ? who.count : who.count - 1;
+      if (s.others < others) { only.push(`${mine ? "" : `${by}'s `}${named(a.id)} would carry ${s.others ? `only ${s.others + (outside ? 0 : 1)}` : mine ? "only you" : "nobody else"}, and there are ${who.count} of you`); continue; }
+      const cost = mine && s.toll ? Math.round(effectiveEnergyCost(abilities?.[a.id], character, rules) * s.toll) : 0;
+      found.push({ how: "craft", way: s.way, speed: s.speed || 1, hours: s.hours || null, name: named(a.id), by: mine ? null : by, craftId: a.id, toll: cost, tell: s.tell || null });
+    }
+  };
+  consider(heldBy(character?.abilities), null, { mine: true });
+  for (const m of who.people) {
+    const p = reg[m.npcId] || {}, c = npcs?.[m.npcId] || {};
+    consider(heldBy(p.abilities?.length ? p.abilities : p.sheet?.abilities?.length ? p.sheet.abilities : c.abilities), p.name || c.name || m.name || "someone with you");
+  }
+  for (const m of who.players) consider(heldBy(m.carry?.crafts || m.presence?.abilities), String(m.name || "another player").split(",")[0]);
+
+  // ── the ride: one already under you on this journey, mounts you keep here, mounts you have, or one lent
+  const road = character?.journey?.underway ? character.journey.riding : null;
+  if (road) found.push({ ...road });
+  const lent = passageHere(character, fromId);
+  if (lent) found.push({ ...lent.carrier });
+  const kinds = rules?.economy?.holdFeatures?.kinds || null;
+  const kept = kinds ? mountsAt(character, fromId, { features: { kinds } }) : null;
+  if (kept) found.push({ how: "ride", way: "road", speed: R.ride, name: `from ${kept.hold.name || kept.hold.id} (${String(kept.feature.name || kept.feature.kind).split(" — ")[0]})`, stable: true });
+  const mine = mountsOwned(character, rules);
+  const guards = (list) => list.some(a => a.id === R.guardian.id && a.rank >= R.guardian.from) ? 1 : 0;
+  const grown = (character?.companions || []).length ? guards(heldBy(character?.abilities)) : 0;
+  const mounts = mine.count + grown + who.players.reduce((n, m) => n + (Number(m.carry?.mounts) || 0), 0);
+  if (mounts >= who.count) found.push({ how: "ride", way: "road", speed: R.ride, name: who.count > 1 ? "your own mounts" : mine.count ? `your ${String(mine.names[0]).replace(/^(a|an|the|your)\s+/i, "").replace(/^[A-Z](?=[a-z])/, ch => ch.toLowerCase())}` : "your grown guardian" });
+
+  const best = (way) => found.filter(f => f.way === way).sort((a, b) => b.speed - a.speed || a.toll - b.toll || 0)[0] || null;
+  return { riders: who.count, road: best("road"), air: best("air"), open: best("open"), mountsShort: Math.max(0, who.count - mounts), only };
+}
+
+/** Does this place hire out and sell horses? Where people live or pass through, and not in perilous country. Pure. */
+export function liveryAt(location, rules = {}) {
+  const H = paceRules(rules).hire;
+  return !!location && (Number(location.dangerLevel) || 0) <= H.maxDanger && (location.tags || []).some(t => H.tags.includes(t));
+}
+/** What hiring costs, in crystal, for this many riders over this many days in the saddle. Pure. */
+export function hireCost(riders, days, rules = {}) {
+  const H = paceRules(rules).hire;
+  return Math.max(1, Math.round(Math.max(1, riders) * Math.min(H.most, H.base + H.perDay * Math.max(0, Number(days) || 0))));
+}
+
+/** How the carrier reads on the card: "riding your grey mare", "carried through the air by Teva's Fae Wings". Pure. */
+export function carrierWords(c) {
+  if (!c) return null;
+  if (c.how === "ride") return `riding ${c.name}`;
+  if (c.how === "machine" || c.how === "fly") return `carried by ${c.by}`;
+  const whose = c.by ? `${c.by}'s ${c.name}` : c.name;
+  return c.way === "road" ? `the road made shorter by ${whose}` : c.way === "open" ? `the way opened by ${whose}` : c.speed > 1 ? `carried through the air by ${whose}` : `straight across by ${whose}`;
+}
+
+// ---------- A CARRIER LENT IN PLAY (`passageOps`) ----------
+/** The offer standing where the character is — or on the road it was made for. Null once they have gone somewhere else. Pure. */
+export function passageHere(character, fromId = null) {
+  const p = character?.passage;
+  if (!p?.carrier) return null;
+  return character?.journey?.underway || p.placeId === (fromId || character?.currentLocationId) ? p : null;
+}
+
+/** ⛔ SOMEONE AGREED TO CARRY THEM. The GM says who and how; how fast is the table's, never the GM's. A craft must be one this person really holds, at a rank
+ *  that takes passengers. Mutates `character.passage`. Returns the lines to show. */
+export function applyPassageOps(character, ops = [], { placeId = null, day = null, rules = {}, npcs = {}, abilities = {}, riders = 1 } = {}) {
+  const said = [], R = paceRules(rules);
+  for (const op of Array.isArray(ops) ? ops.slice(0, 3) : []) {
+    const kind = String(op?.op || "lend").toLowerCase();
+    if (kind === "end") { if (character.passage) { said.push(`${character.passage.by || "Your way there"} will not carry you after all.`); character.passage = null; } continue; }
+    if (kind !== "lend") continue;
+    const by = String(op.by || "").trim().slice(0, 60), how = String(op.how || "").toLowerCase();
+    if (!by) continue;
+    let carrier = null;
+    if (how === "craft") {
+      const reg = Object.entries(character.npcRegistry || {}), same = (n) => String(n || "").toLowerCase() === by.toLowerCase();
+      const id = reg.find(([, p]) => same(p?.name))?.[0] || Object.entries(npcs || {}).find(([, n]) => same(n?.name))?.[0] || null;
+      const list = heldBy([...(character.npcRegistry?.[id]?.abilities || []), ...(npcs?.[id]?.abilities || [])]).filter(a => a.id === op.abilityId);
+      const rank = list.reduce((m, a) => Math.max(m, a.rank), 0);
+      const s = rank ? craftPace(op.abilityId, rank, rules) : null;
+      const name = abilities?.[op.abilityId]?.name || "that craft";
+      if (!s) { said.push(`${by} does not have a craft that would carry you.`); continue; }
+      if (s.others < Math.max(1, riders)) { said.push(`${by}'s ${name} ${s.others ? `carries ${s.others}, and there are ${riders} of you` : "carries only the one who works it"}.`); continue; }
+      carrier = { how: "craft", way: s.way, speed: s.speed || 1, hours: s.hours || null, name, by, craftId: op.abilityId, toll: 0, tell: s.tell || null };
+    } else if (how === "ride") carrier = { how, way: "road", speed: R.ride, name: `what ${by} lent you`, by, toll: 0 };
+    else if (how === "machine") carrier = { how, way: "road", speed: R.machine, name: "a machine", by, toll: 0 };
+    else if (how === "fly") carrier = { how, way: "air", speed: R.fly, name: "flight", by, toll: 0 };
+    if (!carrier) continue;
+    character.passage = { by, placeId, day, carrier };
+    said.push(`${by} will carry you on your next journey from here: ${carrierWords(carrier)}.`);
+  }
+  return said;
+}
+
+/** What the GM is told: an offer standing, so the story does not forget who agreed. Null with none. Pure. */
+export function passageForGM(character) {
+  const p = passageHere(character);
+  return p && !character?.journey?.underway ? `- ${p.by} has agreed to carry them on their next journey from here (${carrierWords(p.carrier)}).` : null;
+}

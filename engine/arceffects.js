@@ -106,15 +106,18 @@ export function craftCostNote(baseCost, effects, ctx) {
   return { adjusted, delta, text: `${delta > 0 ? "+" : ""}${delta}, ${who}`, reasons };
 }
 
-/** Travel between places, same shape. */
+/** Travel between places, same shape — except that THE WORST ONE COUNTS AND THEY DO NOT MULTIPLY (CCODE-772, put to Erik 2026-12-12). Six arcs can slow the roads;
+ *  multiplied, two of them made ×3.52 of Halvard's every road and all six would make ×16.5, which no author wrote and no card said. */
 export function travelCostFactor(effects) {
   let mult = 1; const reasons = [];
   for (const e of effects || []) {
     if (e.kind !== "travelCost") continue;
     const m = Number(e.mult);
     if (!Number.isFinite(m) || m <= 0) continue;
-    mult *= m; reasons.push({ arcName: e.arcName, why: e.why || null });
+    reasons.push({ arcName: e.arcName, why: e.why || null, mult: m });
   }
+  reasons.sort((a, b) => b.mult - a.mult);
+  if (reasons.length) mult = reasons[0].mult;
   return { mult, reasons };
 }
 

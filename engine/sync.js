@@ -520,9 +520,16 @@ export async function pushCharacterGuarded(character, { fetch = fetchRepoJSON, p
   if (remote && resolveSaveConflict(character, remote).reason === "remote-newer") {
     return { ok: false, reason: "remote-newer", remote }; // guard fires: don't clobber a fresher remote
   }
+  // ⛔ CCODE-773 (Aevi's F113 → P41): THE SAME BYTES ARE NOT A SAVE. Idle tabs wrote 67 of 136 `save:` commits on 12-12 with no file changed, each a run of
+  // every check on main. The remote copy is already in hand here, so the comparison costs nothing.
+  if (remote && sameBody(remote, character)) return { ok: true, reason: "unchanged" };
   await push(path, character, `save: ${character.name}`);
   return { ok: true, reason: "pushed" };
 }
+/** Would writing `b` over `a` change the file? Compared as it would be written. Pure. */
+export function sameBody(a, b) { try { return JSON.stringify(a) === JSON.stringify(b); } catch { return false; } }
+/** The last profile this page put up, by player key. A page that has put nothing up yet writes once, as it always did. */
+const _profileUp = new Map();
 
 /** Best-effort character + profile backup. Character push goes through the stale-overwrite
  *  guard; a refusal (a fresher remote appeared mid-session) logs and never blocks play —
@@ -553,7 +560,11 @@ export async function backupSaves(character, profile) {
   }
   if (profile) {
     try {
-      await pushOwnedFile(`players/${profile.playerKey}/profile.json`, profile, `profile: ${profile.playerKey}`);
+      const body = JSON.stringify(profile);
+      if (_profileUp.get(profile.playerKey) !== body) {   // CCODE-773 (P41): 132 of 136 `profile:` commits on 12-12 changed nothing
+        await pushOwnedFile(`players/${profile.playerKey}/profile.json`, profile, `profile: ${profile.playerKey}`);
+        _profileUp.set(profile.playerKey, body);
+      }
     } catch (err) {
       console.warn("[sync] the profile failed (play continues):", err.message);
       // ⚠️ THE CHARACTER'S VERDICT SURVIVES THIS. A failed profile is worth saying out loud — it carries the character list —

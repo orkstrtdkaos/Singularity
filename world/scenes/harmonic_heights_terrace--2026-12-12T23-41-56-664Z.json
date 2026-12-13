@@ -44,7 +44,14 @@
           "numenwork"
         ],
         "inventory": []
-      }
+      },
+      "carry": {
+        "crafts": [],
+        "mounts": 0
+      },
+      "with": [
+        "Quill"
+      ]
     },
     {
       "characterId": "char-mxkoc96u",
@@ -81,6 +88,47 @@
           "clean_taking"
         ],
         "inventory": []
+      }
+    },
+    {
+      "characterId": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "playerKey": "player-s9z9u1",
+      "joinedAt": "2026-12-13T01:30:12.776Z",
+      "presence": {
+        "level": 5,
+        "attributes": {
+          "physical": 4,
+          "mental": 5,
+          "social": 4,
+          "practical": 3
+        },
+        "subAttributes": {
+          "strength": 4,
+          "agility": 4,
+          "reason": 5,
+          "insight": 4,
+          "presence": 4,
+          "rapport": 4,
+          "craft": 1,
+          "wits": 4
+        },
+        "health": 66,
+        "maxHealth": 66,
+        "abilities": [
+          "prism_sight",
+          "light_bending",
+          "hearthbinding",
+          "old_roads",
+          "motes_vigil",
+          "daybreak_mantle",
+          "radiant_lance"
+        ],
+        "inventory": []
+      },
+      "carry": {
+        "crafts": [],
+        "mounts": 0
       }
     }
   ],
@@ -141,11 +189,74 @@
       "degree": "auto",
       "summary": "Vell asked Quill what the Kept Hunger was made to hold; Quill read it as a vessel that kept one thing still, whose seal rotted and left its keeping running on nothing, and cannot say whether what it…",
       "at": "2026-12-13T00:19:48.824Z"
+    },
+    {
+      "by": "char-mxkoc96u",
+      "name": "Halvard Ness",
+      "label": "joins the party",
+      "degree": null,
+      "summary": "Halvard arrives at the Lower Terrace at dawn and finds Vell Saumblau already there, with Marrow at his shoulder.",
+      "at": "2026-12-13T01:09:53.137Z",
+      "told": "You come up the terrace steps in the grey before sunrise, stiff in the arm where Ilse's kerchief still holds the cut. The mast stands where you left it, leaning its few degrees, and the stay-line that ran to the Orrins' door hangs quiet. The terrace is awake in the low way of early morning: shutters opening a hand's width, a bucket set down on stone, a chime somewhere above giving the hour in a single flat tone."
+    },
+    {
+      "by": "char-mxkoc96u",
+      "name": "Halvard Ness",
+      "label": "Greet Vell and ask what has been happening on the terrace since the stay came down.",
+      "degree": "auto",
+      "summary": "At the head of the Lower Terrace steps at dawn, Halvard greets Vell Saumblau and hears the night's news; Marrow remarks that Corvin's bundle was retied, not left unopened.",
+      "at": "2026-12-13T01:10:22.124Z",
+      "told": "You reach the head of the steps and Vell turns from the mast. \"You came back up,\" Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed on the mast side all night and has not come out. Two Heights wardens walked the stay-line at first light and left it alone. And a man in a good coat has been standing at the foot of the steps since before the chime, a cloth bundle held against his ribs, saying nothing to anyone.\n\nYou look down the steps and find him. Corvin shifts the bundle when he feels your eyes, and his thumb goes straight back to the same corner knot. Marrow shifts on its perch and fixes its eye on him. \"Not opened,\" it says, in its door-hinge voice, flat and low. \"Retied.\" It says nothing more, and when you glance at it, it is only a bird again.\n\nVell lets that sit a moment, then says the lawspeaker's seat is yours to take or leave and the bundle is the thing everyone is waiting on. The mast leans over both of you, quiet, and the terrace steps are filling with early traffic."
+    },
+    {
+      "by": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "label": "joins the party",
+      "degree": null,
+      "summary": "You come down onto the Lower Terrace as the dawn chords start to build, the wardens drawing the city's first tone…",
+      "at": "2026-12-13T01:30:25.181Z",
+      "told": "You come down onto the Lower Terrace as the dawn chords start to build, the wardens drawing the city's first tone through the chime-trees, each hanging crystal answering the last until the cobbles hum up through your roots and into the soles of your feet. Nineteen hours on the road have left a fine grit of Plateau dust in your bark-seams, and Aevi, drifting dim and tight at your shoulder, has said nothing since the stair. She does not like this place's loudness. She likes the cut ahead of you less.\n\nThe Drainage Cut is a slot of old stone where the terrace sheds its water, and the morning light barely reaches the bottom of it. Vell Saumblau is there, standing at the lip with the stillness of someone who has already done the hard thing and is waiting to see what it cost. Beside the stonework a rotted seal lies slumped open, its binding gone soft as wet bread, and the air around it is unclenched in a way you can feel. Whatever reached up out of that cut is quiet now. Halvard Ness is nearby too, a lawspeaker's careful posture, a bundle of tied cord and wax near his hand.\n\nYou are tall and broad in the grey half-light, and you know how you look to the Harmonic, a Radiant-born thing walking their stone in your own warm bark-glow. A tuning-warden two steps up the terrace has already noticed, chord-staff angled, face carefully empty. Around you the street carries every footfall upward like a report. In this city even arriving is a statement, and everyone within earshot has just heard yours.\n\nAevi brightens by a single mote, her voice a thread behind your ear: the cut is still, she says, but it is the stillness after something, not the stillness of nothing. The meaning you have carried here, the hollow in all that tidy abundance, sits very quiet in you for a moment. Then Vell turns his head toward the sound of your arrival, and the morning waits to see what you will say."
+    },
+    {
+      "by": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "label": "Extend roots and branches toward the sun, let life vibrate in the city's tuned…",
+      "degree": "success",
+      "summary": "Usnea Beard broadcasts a broad tone through the Lower Terrace chime-trees and introduces themself to Vell Saumblau at the Drainage Cut.",
+      "at": "2026-12-13T01:36:01.196Z",
+      "told": "You stretch your roots through the cobbles of the Lower Terrace and lift your branches toward the thin dawn light that reaches the mouth of the Drainage Cut. The crystal chime-trees around you ring at a pitch you can feel in your bark, and you let your own sap-deep vibration rise to meet them. It is not a word. It is a low, wide tone that climbs through the stone and out across the terrace, and the nearest wardens look up as the hanging crystals take it and carry it on. Aevi goes still at your shoulder, then brightens a little, as if surprised the tone holds.\n\nYou turn your crown toward the lip of the Cut where Vell Saumblau stands. You let the tone settle into something shaped like a greeting and address them directly: \"Good morning. I am Usnea Beard, of the Radiant Plateau. I walk with a companion who sees things I miss, and I am glad to find you here.\" Your voice carries through the tuned air without strain, as the terrace was built to let it.\n\nVell is close enough that you can see the set of their shoulders relax slightly at the sound. The wardens nearest the chime-trees have stopped their work to listen, and one of them is already turning to fetch someone with a chord-staff."
+    },
+    {
+      "by": "char-mxkh6igz",
+      "name": "Vell Saumblau",
+      "label": "Vell answers the lawspeaker-figure, correcting his pronoun, warning him off…",
+      "degree": "success",
+      "summary": "Vell named herself to the bark-giant, corrected his pronoun, and had him keep his hands open. Verity found his account of hearing the Kept Hunger in the roots honestly held, though not proven true…",
+      "at": "2026-12-13T01:54:56.349Z",
+      "told": "You wait for the last of the chord to thin out before you speak; talking over a whole city seems rude. Then you give your name, correct the pronoun once, and tell him to keep his hands where you can see them. The bark-giant's hands are already up and open, and they stay there. The ring of frost around the slumped seal lies flat and white on the wet stone.\n\nVerity is already running while he answers. His words come out slow and apologetic, and nothing in them shifts. He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. You feel the craft close on that and find it sound: he believes every word, and that is all it can tell you. Whether the roots said it, or said it truly, is outside its reach.\n\nThe seedling-light has drifted off his knuckles toward you, a small green point hanging at the height of your collarbone. He turns his head after it without lowering his hands. \"Pip,\" he says, quietly. \"She sees what I miss. She isn't being rude. She's looking.\" The light dims and brightens a little, pulsing slowly, and stays between you and the seal. Behind you the terrace has started again. Rope creaks on the wall, and up the slope Corvin Aldertide has not moved from his bench."
+    },
+    {
+      "by": "char-mxkoc96u",
+      "name": "Halvard Ness",
+      "label": "wanted otherwise",
+      "degree": null,
+      "summary": "Halvard Ness had wanted to ask Corvin plainly who opened the bundle, and watch his hands when he answers, and the party did not.",
+      "at": "2026-12-13T01:54:58.114Z",
+      "unheard": true
+    },
+    {
+      "by": "char-mr6eq1a5",
+      "name": "Usnea Beard",
+      "label": "wanted otherwise",
+      "degree": null,
+      "summary": "Usnea Beard had wanted to life and community... perhaps a woman to ride my branches, and the party did not.",
+      "at": "2026-12-13T01:54:58.114Z",
+      "unheard": true
     }
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T00:21:05.366Z",
+  "updatedAt": "2026-12-13T01:54:58.114Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -157,7 +268,27 @@
     "char-mxkh6igz": {
       "text": "Get the bundle into the lawspeaker's keeping before anyone else touches it.",
       "at": "2026-12-12T23:55:35.650Z"
+    },
+    "char-mr6eq1a5": {
+      "text": "Life and community... perhaps a woman to ride my branches.",
+      "at": "2026-12-13T01:38:41.697Z"
     }
   },
-  "leader": "char-mxkh6igz"
+  "leader": "char-mxkh6igz",
+  "time": {
+    "start": 126.25,
+    "spent": {
+      "char-mxkh6igz": 1.25,
+      "char-mxkoc96u": 0.5,
+      "char-mr6eq1a5": 2
+    },
+    "rests": {}
+  },
+  "place": {
+    "locationId": "harmonic_heights_terrace",
+    "name": "Harmonic Heights — Lower Terrace",
+    "room": "The Drainage Cut",
+    "communityId": "echo_vale.harmonic_heights",
+    "settlementId": "harmonic_heights_terrace"
+  }
 }

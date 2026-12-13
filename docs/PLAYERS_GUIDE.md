@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-13 · v2.31.5 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-13 · v2.31.8 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.
@@ -74,6 +74,20 @@ Most players never sense, and most players never see the bonus. They are the sam
 | **what have I actually done** | the **chronicle**, and your **quest log** |
 | **what does the world know** | the **codex** — what has been established as true |
 | **what have I seen** | the **gallery** and the **library** |
+
+## Getting somewhere far, faster
+
+Walking is the slowest way to go anywhere. When you plan a journey, the card shows every way you have, each with its days.
+
+- **Ride.** A horse, or any beast you can ride, is about four times as fast as walking. In most towns you can hire one for the trip or buy one to keep,
+  right on the card. Everybody going needs their own.
+- **Be carried.** Some crafts shorten a road, and a few fly. It need not be your craft: a friend in your party, somebody at your side, or
+  somebody you talk into it can carry you. Some crafts carry only the one who works them, and the card tells you when that would leave somebody behind.
+- **Fly.** Six times as fast as walking, in a straight line, over whatever is on the road. Few people can do it. Ask around.
+- **Take a gate or a boat**, where there is one.
+
+You go at the pace of the fastest thing carrying you; they do not add up. When the world itself is making roads longer, the card says
+so and why, and its days already count it. The air and the water are not slowed.
 
 ## Things that interrupt you, and mean something
 
@@ -406,6 +420,9 @@ that does to you — where you would be, what hour it becomes, how many hours pa
 still say no. From then on hours pass once for all of you, whoever's turn used them. The leader decides when the party
 sleeps and where it goes; if you want either, say so and the party hears it. Your **day number stays your own**, because it
 counts your days on the road, so it will not match your friend's.
+
+**Nobody answers for you, and you don't answer for them.** Ask your friend's character something and the telling stops where the question reaches
+them; they answer on their own turn. The choice says so before you pick it.
 
 You can step into a fight someone else is in — one opponent, and everyone who has stepped in is swinging
 at the same one. What they have taken off it, you can see: the number in your narration is counted from every

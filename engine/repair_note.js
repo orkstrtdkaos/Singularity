@@ -13,7 +13,7 @@
 
 /** The collections applyTurn's op families write. Add a field here when a family gains one; §171 holds the list against app.js. */
 export const REPAIR_FIELDS = ["npcRegistry", "holdings", "quests", "facts", "establishedFacts", "codex", "bands", "party", "companions", "worldState",
-  "projects", "inventory", "crystal", "generated", "relationships", "status", "conditions", "activeEncounter", "debts"];
+  "projects", "inventory", "crystal", "generated", "relationships", "status", "conditions", "activeEncounter", "debts", "passage"];
 
 /** A stable serialization of the repairable state. Pure. */
 export function repairFingerprint(character) {

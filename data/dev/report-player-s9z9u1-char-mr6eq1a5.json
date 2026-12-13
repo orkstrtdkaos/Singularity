@@ -1,27 +1,18 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-10-08T12:52:09.090Z",
-  "build": "2.23.1",
-  "field": {
-    "where": "radiant_plateau_edge",
-    "lat": -65,
-    "lon": 49,
-    "density": 0.46,
-    "ordered": 0.5,
-    "wild": 0,
-    "anchor": null,
-    "inside": []
-  },
+  "at": "2026-12-13T01:59:20.756Z",
+  "build": "2.31.8",
+  "field": null,
   "character": {
     "id": "char-mr6eq1a5",
     "name": "Usnea Beard",
     "playerKey": "player-s9z9u1",
     "level": 5,
-    "rev": 65,
-    "day": 12,
-    "turns": 2,
-    "countingSince": null,
+    "rev": 92,
+    "day": 13,
+    "turns": 4,
+    "countingSince": "2026-12-13T01:30:01.310Z",
     "countsCoverWholeLife": false
   },
   "contract": {
@@ -32,19 +23,20 @@
   },
   "ops": {
     "emitted": {
-      "sceneSummary": 2,
-      "choices": 2,
+      "sceneSummary": 4,
+      "choices": 4,
       "offer": 2,
-      "scene": 2,
-      "npcUpdates": 2,
+      "scene": 3,
+      "npcUpdates": 3,
       "codexUpdates": 2,
       "imagePrompt": 2,
       "gambitApt": 2,
-      "sceneEnded": 2,
-      "characterDeltas": 1,
+      "sceneEnded": 3,
+      "characterDeltas": 2,
       "factUpdates": 1,
       "placeUpdates": 1,
-      "timeOps": 1
+      "timeOps": 2,
+      "_opNote": 1
     },
     "outcomes": {
       "offer": {
@@ -85,6 +77,7 @@
       "offerIntent",
       "offerPromotion",
       "partyOps",
+      "passageOps",
       "projectOps",
       "questUpdates",
       "stageOps",
@@ -94,9 +87,11 @@
       "unlockPrecursor",
       "unlockSubstrate"
     ],
-    "neverCount": 38,
-    "knownCount": 49,
-    "unknown": {},
+    "neverCount": 39,
+    "knownCount": 51,
+    "unknown": {
+      "timeAdvanceHours": 1
+    },
     "inProse": {},
     "emptyClaims": 0
   },
@@ -116,7 +111,7 @@
         "knownFacts": 13,
         "skillsObserved": 12,
         "deeds": 0,
-        "domains": 13,
+        "domains": 14,
         "inventory": 0
       }
     },
@@ -130,8 +125,586 @@
       }
     }
   },
-  "fireTests": null,
-  "promptRows": null,
+  "fireTests": {
+    "at": "2026-12-13T01:30:01.454Z",
+    "build": "2.31.6",
+    "results": [
+      {
+        "op": "jobOps",
+        "verdict": "applied",
+        "moved": [
+          "jobs"
+        ],
+        "why": null
+      },
+      {
+        "op": "debtOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "projectOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deathOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "markTeacher",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "deriveItem",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockSubstrate",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "unlockPrecursor",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "arcOps",
+        "verdict": "not-applicable",
+        "moved": [],
+        "why": "needs at least one latent arc on the world state"
+      },
+      {
+        "op": "offerPromotion",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerAcquisition",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "offerIntent",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "holdingOps",
+        "verdict": "applied",
+        "moved": [
+          "holdings"
+        ],
+        "why": null
+      },
+      {
+        "op": "bandOps",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "adoptSchool",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      },
+      {
+        "op": "newAbility",
+        "verdict": "no-op",
+        "moved": [],
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
+      }
+    ]
+  },
+  "promptRows": {
+    "character": {
+      "reached": 3,
+      "produced": 3
+    },
+    "location": {
+      "reached": 3,
+      "produced": 3
+    },
+    "region": {
+      "reached": 3,
+      "produced": 3
+    },
+    "mapHere": {
+      "reached": 3,
+      "produced": 3
+    },
+    "groundDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "sovereignMark": {
+      "reached": 3,
+      "produced": 0
+    },
+    "seats": {
+      "reached": 3,
+      "produced": 3
+    },
+    "lore": {
+      "reached": 3,
+      "produced": 3
+    },
+    "traditionMotiveDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "sheetsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "rules": {
+      "reached": 3,
+      "produced": 3
+    },
+    "recentTurns": {
+      "reached": 3,
+      "produced": 1
+    },
+    "timeLabel": {
+      "reached": 3,
+      "produced": 3
+    },
+    "npcRegistryDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "mintedUnmetDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "npcSeedDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "traditionVocab": {
+      "reached": 3,
+      "produced": 3
+    },
+    "standingDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "recalledDetail": {
+      "reached": 3,
+      "produced": 1
+    },
+    "bearingsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "caravansDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "commandDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "presenceDetail": {
+      "reached": 3,
+      "produced": 2
+    },
+    "worthHereDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "inventoryDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "sceneState": {
+      "reached": 3,
+      "produced": 0
+    },
+    "holdingsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "archDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "moneyDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "debtsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "carriedDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "abilityLawDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "questsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "structuredQuestsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "traditionArcDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "npcErrandsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "codexDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "companionsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "placeMemoryDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "agesMissingDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "newsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "worldArcsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "legendsPursuableDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "wakesDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "arcMoodDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "reachableDeadDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "undeadDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "threatToPlayer": {
+      "reached": 3,
+      "produced": 0
+    },
+    "guardiansDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "resolution": {
+      "reached": 3,
+      "produced": 1
+    },
+    "playerInput": {
+      "reached": 3,
+      "produced": 2
+    },
+    "exactWords": {
+      "reached": 3,
+      "produced": 1
+    },
+    "travelDirective": {
+      "reached": 3,
+      "produced": 0
+    },
+    "itemAdvance": {
+      "reached": 3,
+      "produced": 0
+    },
+    "encounterWeaveDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "encounterOfferDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "fightFramingDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "abilityGrantDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "stageRevealDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "itemEvolveDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "worldPressureDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "offerDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "teacherOfferDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "substrateDetail": {
+      "reached": 3,
+      "produced": 1
+    },
+    "pairDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "heldDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "lieMadeDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "claimReadDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "placeSlipDetail": {
+      "reached": 3,
+      "produced": 2
+    },
+    "romanceGuidanceDetail": {
+      "reached": 3,
+      "produced": 1
+    },
+    "factsDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "claimsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "evolvedItemsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "opLossNote": {
+      "reached": 3,
+      "produced": 1
+    },
+    "emergenceDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "perilNote": {
+      "reached": 3,
+      "produced": 3
+    },
+    "encounterDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "masteryDetail": {
+      "reached": 3,
+      "produced": 1
+    },
+    "bookkeepingRestate": {
+      "reached": 3,
+      "produced": 0
+    },
+    "couldBeHereDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "heldMeetDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "askedMeetDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "anomalyDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "repairPanelDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "teacherDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "toolkitDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "availableEncounters": {
+      "reached": 3,
+      "produced": 3
+    },
+    "partyDetail": {
+      "reached": 3,
+      "produced": 2
+    },
+    "ratingDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "registerDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "legendDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "livingWorldDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "assignmentsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "latentArcsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "seasonalDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "schoolsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "sharedCanonDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "wishesDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "worldMovedOnDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "companionLivesDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "homeDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "invitationsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "bandsJoinedDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "travelersHereDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "journeyDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "journeyUnderwayDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "passageDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "powersHereDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "benchDetail": {
+      "reached": 3,
+      "produced": 3
+    },
+    "housesHereDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "nemesisDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "holdsNearDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "travelersDetail": {
+      "reached": 3,
+      "produced": 1
+    },
+    "worldCountLabel": {
+      "reached": 3,
+      "produced": 3
+    },
+    "jobsDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "waygateDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "readAloudDetail": {
+      "reached": 3,
+      "produced": 0
+    },
+    "scenePacingDetail": {
+      "reached": 3,
+      "produced": 0
+    }
+  },
   "world": {
     "locations": 185,
     "abilities": 441,

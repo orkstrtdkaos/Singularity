@@ -338,7 +338,7 @@
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T04:35:09.227Z",
+  "updatedAt": "2026-12-13T04:36:30.622Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -403,11 +403,19 @@
         "toward": {
           "char-mxkh6igz": {
             "r": 0,
-            "seen": "Stopped hauling rope on the wall to listen to Corvin's admission."
+            "seen": "Watched the group go down the steps; her stillness helped keep the crowd back."
+          },
+          "char-mxkoc96u": {
+            "r": 0,
+            "seen": "No direct contact."
+          },
+          "char-mr6eq1a5": {
+            "r": 0,
+            "seen": "No direct contact."
           }
         },
-        "at": "2026-12-13T04:35:09.228Z",
-        "state": "on the terrace wall above, stopped hauling rope, listening"
+        "at": "2026-12-13T04:36:30.622Z",
+        "state": "stopped on the wall above, holding the crowd's attention by not moving"
       },
       "corvin-aldertide": {
         "id": "corvin-aldertide",
@@ -422,15 +430,19 @@
         "toward": {
           "char-mxkh6igz": {
             "r": 2,
-            "seen": "Under Verity before the crowd he admitted the bundle was opened once in his presence; he held back the name out of fear of the hall door and asked to give it privately."
+            "seen": "Followed her down the steps without being led; gave the name when asked out of earshot of the door. No warmth added — this was relief, not gratitude."
           },
           "char-mxkoc96u": {
             "r": 0,
-            "seen": "Refused to give up the bundle or name who opened it last, and held to his claim."
+            "seen": "Looked at Halvard when he said the name — as if Halvard was the one who already knew, or the one he most needed to believe he had told it."
+          },
+          "char-mr6eq1a5": {
+            "r": 0,
+            "seen": "Barely registered; was focused on Vell and Halvard."
           }
         },
-        "at": "2026-12-13T04:35:09.228Z",
-        "state": "seated on his bench, both hands on the cloth-wrapped bundle, eyes flicking to the hall door; has asked to name the opene"
+        "at": "2026-12-13T04:36:30.622Z",
+        "state": "standing on the steps below the bench, bundle in both hands, waiting"
       },
       "woman-on-the-steps": {
         "id": "woman-on-the-steps",
@@ -869,50 +881,446 @@
           "char-mxkh6igz"
         ],
         "at": "2026-12-13T04:35:09.228Z"
+      },
+      {
+        "text": "Corvin Aldertide named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done; she said it was a lawspeaker's matter and she was settling it properly, and she tied it back herself…",
+        "basis": "shown",
+        "at": "2026-12-13T04:36:30.622Z",
+        "knownTo": [
+          "char-mxkh6igz",
+          "char-mxkoc96u",
+          "char-mr6eq1a5"
+        ]
       }
     ],
     "chat": [],
-    "round": 1,
-    "locks": {
-      "char-mxkh6igz": {
-        "by": "char-mxkh6igz",
-        "name": "Vell Saumblau",
-        "label": "Agree to hear the name privately, and walk him out of earshot of the hall door",
-        "degree": "success",
-        "family": null,
-        "at": "2026-12-13T03:51:09.416Z",
-        "own": "## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: Agree to hear the name privately, and walk him out of earshot of the hall door\nResult: success (rolled 14 vs 92)\nNO CRAFT WAS USED: this was done by plain means. Narrate none of their crafts at work in it.\nENERGY (engine-applied): the 5 this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with \"energyWhy\" naming it.\nNOTHING AIDED THIS ROLL: no gear and no companion gave it weight. Credit none with the result.\n\n## TWO CRAFTS TOGETHER (allowed this turn; on most turns it is not)\nIf this moment genuinely invites two of their crafts at once, ONE of your choices may join them: \"comboAbilities\": [\"id\", \"id\"], \"abilityId\": null, and a label that says what the two do together that neither does alone. Pick the pair from the crafts they hold. If only one craft fits here, offer none: a forced pair is worse than no pair.\n\n## RIPE FOR MASTERY (rule 19B) — these owned rank-2 crafts are practiced enough and READY to master RIGHT NOW: Verity (verity). If THIS beat expresses one of THESE named crafts at its complete, decisive, scene-carrying form, you MUST emit \"markDefiningMoment\" with that abilityId (the id in parentheses) — a described breakthrough with no op leaves the player stuck at rank 2. Only a genuinely decisive beat; never a routine use.\n\n## ABILITY LAW (rule 2 — what powers can, cannot, and are not for at current rank)\n### Plain Seeing — rank 2 \"Held Clarity\" (3 energy — base 4, discounted by level+rank)\nCAN: Keep it up while you work through a place, or turn it on a person's account and see where the account and the world part company.\nCANNOT (at this rank): Sustained plain seeing is exhausting in a way that is not only energy. A Falsecraft worker can feel it running and will adjust.\nNOT FOR: Seeing what is HIDDEN (this strips distortion, it does not open locked boxes); the future; another person's interior; comfort.\nHARM: this craft HARMS NOTHING — it works through peace, making, or reading; NEVER invent a wound from it. If the foe cannot be turned this way, they run, borrow, or take up a weapon like anyone else\nROLLS: insight\n\n### Unbearable Word — rank 1 \"Said Thing\" (6 energy)\nCAN: Speak one true thing the target cannot bear, to their face. They lose the thread — the argument, the composure, the readiness, the lie they were maintaining. Nothing blocks it, because there is nothing to block — the word strikes past armour, guard and composure alike.\nCANNOT (at this rank): You must KNOW it to be true; a guess that misses makes you cruel and wrong. It is SAID — they must hear you. And you cannot unsay it: they will carry it, and they will remember who handed it over.\nNOT FOR: Lying (it only carries if it is…"
-      },
-      "char-mxkoc96u": {
-        "by": "char-mxkoc96u",
-        "name": "Halvard Ness",
-        "label": "Back Vell up",
-        "degree": null,
-        "family": null,
-        "at": "2026-12-13T04:24:13.449Z",
-        "how": "back",
-        "with": "char-mxkh6igz"
-      }
-    },
+    "round": 2,
+    "locks": {},
     "held": {},
-    "telling": {
-      "by": "char-mxkh6igz",
-      "at": "2026-12-13T04:35:09.227Z",
-      "round": 1,
-      "tries": 1
-    },
+    "telling": null,
     "failed": null,
     "events": [],
-    "rounds": [],
+    "rounds": [
+      {
+        "n": 1,
+        "at": "2026-12-13T04:36:30.622Z",
+        "by": "char-mxkh6igz",
+        "lead": "char-mxkh6igz",
+        "shared": "Vell nods once to Corvin and says, quietly enough that it is not a performance, 'Then come down.' She turns toward the steps without waiting to see if he follows — the gesture itself a form of courtesy, letting him stand rather than be led. Halvard moves to Corvin's left without a word, not blocking, just present, the way a man who has spoken endings at a dozen boundary disputes knows how to be useful: solid and unhurried. Usnea Beard drifts to the outer edge of the small movement, keeping the crowd's attention without meaning to, the breadth of them enough that the dozen terrace-folk read the whole thing as a closed matter rather than an invitation to follow.\n\nCorvin rises from the bench. His hands stay on the cloth-wrapped bundle as he stands, and he does not look at the hall door again — he has already decided not to, and not looking is an act he has to keep making. He comes down the wet steps between Vell and Halvard, and the woman who was stopped on the steps above moves aside without being asked.\n\nThey go far enough down that the hall door is a shape above them and no longer a sound. The terrace-folk stay on the slope; Hessa Dunmarrow has not moved from the wall, and her stillness holds the crowd's. When Corvin stops, his back is to the valley and the morning mist is behind him, and he looks considerably smaller than he did on the bench. He says the name the way a person says a thing they have been not-saying for weeks: without preamble, almost too flat to hear above the chime-line's low working tone.\n\n'Ilse Corvane Hathe. The Cantor of the Lower Terrace. She said it was a lawspeaker's matter and she was settling it properly.' He looks at Halvard when he says it — not Vell — the way a man looks at the person he thinks already knew. 'She tied it back herself, after. Said she'd done it before and would do it right.' His jaw closes. He is waiting to find out what it costs him that he said it.",
+        "summary": "Vell, Halvard, and Usnea walk Corvin down the steps out of the hall door's earshot; he names the opener of the bundle — Ilse Corvane Hathe, the Cantor of the Lower Terrace.",
+        "private": {
+          "char-mxkh6igz": "Verity is not running now — you used no craft this time, only your feet and your silence — but you heard it land the same way the craft does, the name arriving without the cushion of negotiation around it. Ilse Corvane Hathe. A cantor. Someone who ties parcels neatly and says she has done it before. You file the shape of it: whoever opened the bundle knew how to close it again, knew enough of the lawspeaker's protocol to do it right, and was comfortable calling it a lawspeaker's matter as if that placed the work in their hands by right.\n\nWhat you do not yet know is what they found when it was open, and what they put back — or didn't. The bundle is still in Corvin's hands. The seal's condition is the next question, and you are the one standing closest to it.",
+          "char-mxkoc96u": "He looked at you when he said it. Not at Vell. The name lands on you like a stone set down rather than thrown: Ilse Corvane Hathe, the Cantor of the Lower Terrace — the woman who is here with you, who noted aloud that the chantry ties its parcels that way and said she does too, who witnessed the ending of your flawed stamp not two hours ago. You have been in the same room as her all morning. So has the bundle.\n\nMarrow has not moved from wherever she settled above, but you feel her calm the way you always do — attentive, patient, unhurried. Whatever this costs Corvin to have said, it is not over.",
+          "char-mr6eq1a5": "The name means less to you than it means to the other two — a cantor is a Heights title, and you know the shape of the institution better than the face that holds this post. But you watched Halvard's stillness go very slightly different when it landed, the kind of stillness that is not calm but recognition, and that is information enough. The crowd on the slope has stayed back; your presence at the edge of this small group held the line without effort, and that is something you are good at without trying to be."
+        },
+        "choices": {
+          "char-mxkh6igz": [
+            {
+              "label": "Ask Corvin what was in the bundle when it was opened — and what was in it when she closed it",
+              "attribute": "social",
+              "subAttribute": "rapport",
+              "axes": {
+                "falsehood_truth": 0.4,
+                "concrete_abstract": -0.2
+              },
+              "difficulty": "normal",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "study",
+                "careful"
+              ],
+              "abilityId": null,
+              "spend": "standard",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Turn Plain Seeing on the cloth-wrapped bundle itself — read the account the wrapping holds",
+              "attribute": "mental",
+              "subAttribute": "insight",
+              "axes": {
+                "falsehood_truth": 0.5,
+                "concrete_abstract": -0.3
+              },
+              "difficulty": "normal",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "study"
+              ],
+              "abilityId": "the_plain_seeing",
+              "spend": "standard",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Ask Corvin what it is about the hall door that frightens him — not the name, the door itself",
+              "attribute": "social",
+              "subAttribute": "insight",
+              "axes": {
+                "falsehood_truth": 0.3,
+                "chaos_order": -0.2
+              },
+              "difficulty": "easy",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "study",
+                "careful"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Hand the bundle question to Halvard — Corvin looked at him anyway — and read the crowd above for who is carrying word toward the hall",
+              "attribute": "mental",
+              "subAttribute": "insight",
+              "axes": {
+                "falsehood_truth": 0.2,
+                "chaos_order": 0.2
+              },
+              "difficulty": "easy",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "scout",
+                "careful"
+              ],
+              "abilityId": "the_plain_seeing",
+              "spend": "conserve",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            }
+          ],
+          "char-mxkoc96u": [
+            {
+              "label": "Ask Corvin directly what the cantor said when she opened it, and what she was looking for",
+              "attribute": "social",
+              "subAttribute": "presence",
+              "axes": {
+                "falsehood_truth": 0.4,
+                "chaos_order": 0.1
+              },
+              "difficulty": "normal",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "study",
+                "careful"
+              ],
+              "abilityId": null,
+              "spend": "standard",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Use Fault Sense on Corvin's account of the opening — feel for the place where the story doesn't hold together",
+              "attribute": "mental",
+              "subAttribute": "insight",
+              "axes": {
+                "falsehood_truth": 0.5,
+                "destruction_creation": -0.3
+              },
+              "difficulty": "normal",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "study"
+              ],
+              "abilityId": "fault_sense",
+              "spend": "standard",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Say Ilse's name back to him quietly and wait — let him decide how much more he wants to give",
+              "attribute": "social",
+              "subAttribute": "rapport",
+              "axes": {
+                "emotional_logical": 0.3,
+                "chaos_order": 0.2
+              },
+              "difficulty": "easy",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "careful",
+                "negotiate"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "energyCost": null,
+              "trivial": true,
+              "encounterId": null,
+              "emergenceId": null
+            }
+          ],
+          "char-mr6eq1a5": [
+            {
+              "label": "Watch the crowd on the slope above — see if anyone is moving toward the hall door",
+              "attribute": "mental",
+              "subAttribute": "wits",
+              "axes": {
+                "chaos_order": 0.2
+              },
+              "difficulty": "easy",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "scout"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "energyCost": null,
+              "trivial": true,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Ask Corvin, in a level tone, whether the cantor knew the seal's holder",
+              "attribute": "social",
+              "subAttribute": "rapport",
+              "axes": {
+                "falsehood_truth": 0.2
+              },
+              "difficulty": "easy",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "study",
+                "careful"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "energyCost": null,
+              "trivial": false,
+              "encounterId": null,
+              "emergenceId": null
+            },
+            {
+              "label": "Step back up the slope a few paces — hold the crowd's eye, keep them from drifting down to listen",
+              "attribute": "social",
+              "subAttribute": "presence",
+              "axes": {
+                "chaos_order": 0.3,
+                "violence_peace": 0.2
+              },
+              "difficulty": "easy",
+              "opposedDifficulty": null,
+              "intentTags": [
+                "guard",
+                "careful"
+              ],
+              "abilityId": null,
+              "spend": "conserve",
+              "energyCost": null,
+              "trivial": true,
+              "encounterId": null,
+              "emergenceId": null
+            }
+          ]
+        },
+        "ops": {
+          "char-mxkh6igz": {
+            "characterDeltas": {
+              "health": 0,
+              "energy": 0,
+              "xp": 0
+            },
+            "questUpdates": [
+              {
+                "op": "progress",
+                "questId": "quest-the-lawspeakers-seal",
+                "note": "Corvin named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the one who opened the bundle — out of earshot of the hall door, before Vell and Halvard."
+              }
+            ],
+            "codexUpdates": [
+              {
+                "topic": "standing-seals",
+                "label": "Standing Seals",
+                "kind": "lore",
+                "fact": "Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
+                "links": [
+                  "quest-the-lawspeakers-seal",
+                  "harmonic-heights-terrace",
+                  "the-lawspeaker-of-the-lower-terrace"
+                ]
+              }
+            ]
+          },
+          "char-mxkoc96u": {
+            "characterDeltas": {
+              "health": 0,
+              "energy": 0,
+              "xp": 0
+            },
+            "codexUpdates": []
+          },
+          "char-mr6eq1a5": {
+            "characterDeltas": {
+              "health": 0,
+              "energy": 0
+            }
+          }
+        },
+        "world": {
+          "scene": {
+            "setting": "On the wet stone steps below the lawspeaker's bench, below the Warden Council's hall on the lower terrace of Harmonic Heights, morning after rain. Corvin stands with his back to the valley mist, the hall door now a distant shape above. The crowd remains on the slope.",
+            "npcsPresent": [
+              {
+                "name": "Corvin Aldertide",
+                "state": "standing on the steps below the bench, bundle still in both hands, waiting for what comes after the name"
+              },
+              {
+                "name": "Halvard Ness",
+                "state": "at Corvin's left, still, watching him"
+              },
+              {
+                "name": "Usnea Beard",
+                "state": "at the outer edge of the group, facing the slope"
+              },
+              {
+                "name": "Quill",
+                "state": "a step behind Vell, notebook half-drawn, listening"
+              },
+              {
+                "name": "Marrow",
+                "state": "settled above on the wall, watching"
+              },
+              {
+                "name": "Ilse Corvane Hathe",
+                "state": "not visible from here — above, somewhere on or near the terrace"
+              },
+              {
+                "name": "Hessa Dunmarrow",
+                "state": "stopped on the wall above, still listening"
+              },
+              {
+                "name": "the woman on the steps",
+                "state": "has moved aside, watching from above"
+              },
+              {
+                "name": "a dozen terrace-folk",
+                "state": "held on the slope by Hessa's stillness and Usnea's presence at the edge"
+              }
+            ],
+            "objects": [
+              "the cloth-wrapped bundle in Corvin's hands",
+              "the lawspeaker's bench above on the terrace",
+              "the hall door — visible as a shape above",
+              "the wet stone steps",
+              "the frost ring at the mouth of the drainage cut below"
+            ],
+            "threads": [
+              "What was in the bundle when Ilse opened it, and what was there when she closed it",
+              "What Corvin is afraid the hall door means — a listener, a watcher, or something else",
+              "Whether anyone on the slope is carrying word toward the hall",
+              "The fallen seal at the cut has not been read",
+              "Whether what the Kept Hunger held is gone or loose"
+            ]
+          },
+          "timeOps": {
+            "hoursPassed": 0.25,
+            "why": "a short walk down the steps and a name spoken — a few minutes at most"
+          }
+        },
+        "people": [
+          {
+            "op": "update",
+            "npcId": "the-lawspeaker-of-the-lower-terrace",
+            "name": "Corvin Aldertide",
+            "title": "Lawspeaker",
+            "role": "lawspeaker holding a disputed standing seal",
+            "here": true,
+            "state": "standing on the steps below the bench, bundle in both hands, waiting",
+            "toward": {
+              "Vell Saumblau": {
+                "delta": 0,
+                "note": "Followed her down the steps without being led; gave the name when asked out of earshot of the door. No warmth added — this was relief, not gratitude."
+              },
+              "Halvard Ness": {
+                "delta": 0,
+                "note": "Looked at Halvard when he said the name — as if Halvard was the one who already knew, or the one he most needed to believe he had told it."
+              },
+              "Usnea Beard": {
+                "delta": 0,
+                "note": "Barely registered; was focused on Vell and Halvard."
+              }
+            }
+          },
+          {
+            "op": "update",
+            "npcId": "rope-hauling-woman",
+            "name": "Hessa Dunmarrow",
+            "role": "terrace hand",
+            "here": true,
+            "state": "stopped on the wall above, holding the crowd's attention by not moving",
+            "toward": {
+              "Vell Saumblau": {
+                "delta": 0,
+                "note": "Watched the group go down the steps; her stillness helped keep the crowd back."
+              },
+              "Halvard Ness": {
+                "delta": 0,
+                "note": "No direct contact."
+              },
+              "Usnea Beard": {
+                "delta": 0,
+                "note": "No direct contact."
+              }
+            }
+          }
+        ],
+        "facts": [
+          {
+            "op": "add",
+            "text": "Corvin Aldertide named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done; she said it was a lawspeaker's matter and she was settling it properly, and she tied it back herself afterward.",
+            "knownTo": [
+              "Vell Saumblau",
+              "Halvard Ness",
+              "Usnea Beard"
+            ]
+          }
+        ],
+        "did": {
+          "char-mxkh6igz": {
+            "label": "Agree to hear the name privately, and walk him out of earshot of the hall door",
+            "degree": "success",
+            "at": "2026-12-13T03:51:09.416Z"
+          },
+          "char-mxkoc96u": {
+            "label": "Back Vell up",
+            "degree": null,
+            "at": "2026-12-13T04:24:13.449Z",
+            "how": "back",
+            "with": "char-mxkh6igz"
+          },
+          "char-mr6eq1a5": {
+            "label": "was away, and the GM played them",
+            "away": true,
+            "how": "back",
+            "with": "char-mxkh6igz"
+          }
+        },
+        "for": [
+          "char-mxkh6igz",
+          "char-mxkoc96u",
+          "char-mr6eq1a5"
+        ]
+      }
+    ],
     "took": {},
     "sheets": {
       "char-mxkh6igz": "Vell Saumblau — verist origin, archivist, level 6. Attributes: strength 2, agility 3, reason 5, insight 5, presence 4, rapport 5, craft 3, wits 4. Health 50/50, energy 101/149. Abilities: the_plain_seeing (rank 2), unbearable_word (rank 1), true_ground (rank 1), held_truth (rank 1), verity (rank 2), established_fact (rank 1), weight_of_truth (rank 1), scholars_margin (rank 2), standing_word (rank 1), direct_path (rank 1), honest_price (rank 1), numenwork (rank 1). Spectrum fingerprint: {\"falsehood_truth\":0.45704455376816727,\"emotional_logical\":-0.056313210342464344,\"concrete_abstract\":-0.019311786409446766,\"chaos_order\":0.13678608437499998,\"dark_light\":0.028312500000000004,\"mechanical_spiritual\":-0.010000000000000002,\"space_time\":0.025,\"violence_peace\":-0.0420625}\nCOMPANIONS (traveling with the character — present in this scene)\n### Quill [quill] — Companion — a disgraced Heights scholar chasing a question the cities won't ask\nGender: female, she/her\nAppearance: Thin, ink-stained, perpetually cold, wrapped in a coat with more pockets than sense — each holding a notebook, a lens, a pressed sample. Younger than the stoop suggests. Eyes that light up mid-sentence when an idea catches.\nPersona: Quill was expelled from the Radiant Plateau's scholar-houses for asking the wrong…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.); Scented Leaf Addressed to Vell (quest — A single clean sheet in a tall, square, hurried hand, folded in thirds and dosed with the sweet flower-going-over smell. It was slid down the side of the…\nACTIVE QUESTS\n- [quest-the-lawspeakers-seal] The Lawspeaker's Seal: A lawspeaker on the lower terrace of Harmonic Heights is asking for a Verist to read his seal. Vell has heard of it and means to go. (from a rumor from the Heights) | latest: Corvin admitted publicly that the bundle was opened once in his presence; he will name who only out of earshot of the hall door. | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other",
       "char-mxkoc96u": "Halvard Ness — unmaker origin, lawspeaker, level 4. Attributes: strength 3, agility 4, reason 4, insight 4, presence 4, rapport 4, craft 2, wits 4. Health 53/53, energy 122/131. Abilities: found_fault (rank 1), given_way (rank 1), fault_sense (rank 2), ended_burden (rank 1), palework (rank 1), ended_threat (rank 1), clean_taking (rank 1). Spectrum fingerprint: {\"destruction_creation\":-0.8582416718750002,\"concrete_abstract\":0.24905550566406248,\"death_life\":-0.055816558046875006,\"chaos_order\":0.1598688463125,\"emotional_logical\":-0.063138875,\"falsehood_truth\":0.19803437250534095,\"violence_peace\":-0.019500000000000003,\"dark_light\":-0.015,\"mechanical_spiritual\":0.075825}\nCOMPANIONS (traveling with the character — present in this scene)\n### Marrow [marrow] — Companion — an Ashwarden-touched carrion bird that attends endings, including yours\nGender: female, she/her\nAppearance: A big grey-black corvid, ragged and unbothered, with an eye that is far too calm. Sits where it can see the whole situation. Has been present at more deaths than anything else you have ever met and it has not made it cruel, only extremely unhurried.\nPersona: Marrow tends endings. It is not a harbinger and it…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.)\nACTIVE QUESTS\n- [what-the-water-remembers] What the Water Remembers: The near stakes: the river is dying, and Millbrook's guards and the Radiant leadership are one bad morning from open conflict over water neither side controls. The deep stakes: this is the first tremor of What Wakes Beneath — the facility is not just a machine but a dormant PRECURSOR presence stirring, and the Valley's poisoned water is the nearest and least of what its waking could mean. What you decide here decides whether it sleeps again…\nSTRUCTURED QUESTS (authored — honor the STAKES and the current stage; weave the routes this character's domains open.\nNEVER resolve a quest or hand out a branch, effect or XP yourself — the engine does that. But DO REPORT PROGRESS: when the character's actions this beat satisfy the CURRENT stage's condition, emit \"stageOps\" naming that stage id with one sentence of evidence. You are OBSERVING, not adjudicating — the engine decides whether it counts, and it may only ever be the CURRENT stage. Omitting this is how…"
     },
-    "before": {
-      "name": "Vell Saumblau",
-      "text": "The slope up from the cut is slick with the morning's rain, and you climb it without hurrying. Behind you the frost ring lies where it stopped, and the bark-giant's hands are finally coming down. Halfway up, the sound of the terrace changes. The rope-hands have gone quiet along the wall, and the quiet carries upward faster than your steps do. A dozen people have drifted toward the bench since Halvard's demand, and the woman who slowed on the steps has not gone on.\n\nYou reach Halvard's side and stop level with him, a pace apart, so Corvin is looking at two of you and neither is blocking his way off the bench. His hands are on the cloth-wrapped bundle. He sees you and begins to lift his empty palm, the Verist courtesy, and the gesture stalls halfway, because he knows what you are about to ask in front of whom.\n\nYou put Verity to him and say it plainly, loud enough for the steps. \"You already told me it was opened once, in front of you. Say it again where these people can hear, and say who.\"\n\nThe craft takes hold, and what it finds is split. The first half gives way. Corvin says, clearly enough that the woman on the steps goes still, \"It was opened once, before the rains were done, and I was in the room when it was.\" Murmuring runs down the slope, and no one on that bench has heard him say it before. Under Verity there is no seam in it. It is simply so.\n\nThe second half does not come. His jaw works on the name and stops. His eyes go, not to you or Halvard, but to the hall door above, and back. The craft shows you what you asked of it and no more: the name is in him, he is afraid of it, and fear is holding it where your word could not reach. He says, low and level, \"I said I would name who if asked plainly. I am asking you to let me do it somewhere that door cannot hear.\"\n\nHe has told the crowd the bundle was opened, and he has not told them who opened it. Halvard is watching his hands."
-    },
+    "before": null,
     "awayPlayed": {
       "char-mr6eq1a5": {
         "since": "2026-12-13T04:35:07.764Z",

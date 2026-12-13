@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F129 · U44 · P45.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F132 · U44 · P45.**
 
 **Session 16 — 2026-12-12, 21:49 to 22:20 CST · v2.32.0 → 2.32.2 (live) · Claude in Chrome, my own tab, 1288 px (390 and 768 px in an iframe); sandbox at 1264 and 390 px for the PR.** The first live round: Vell, leading a three-player table, **locked her choice** (agree to hear Corvin's name out of earshot; success 14 vs 92) in about a second; it reached origin at once and survived a reload. S2 ◐ and S4 ✅ on THE LIST; S3 (the telling) waits on Halvard and Usnea. "What they've told you" seen with a real claim. New: **U42** (the lock's 5 energy unsaid), **U43** (the leader can skip others the instant they've chosen; needs Erik), **F128** (one claim on record three times); P44 had spread to the shared table's cast. **CCode answered within the hour:** U42 in 2.32.1, F127/P44 and F128 in 2.32.1–2.32.2; all three ✅ live at 22:16 (Usnea once, under Party, no ＋; the claim is Usnea's; "1 claim" on the Codex list; F67's last "[d5]" gone). Regression: F5, F89, F3, F17 open. **[PR #11](https://github.com/orkstrtdkaos/Singularity/pull/11) merged** (22:15): the Codex alias line meets AA (F2's last text). Its U42 half was dropped in favour of CCode's. The notes are below, under "Session 16 notes".
 
@@ -90,6 +90,19 @@ Screens touched: the play screen with the new party block (live 1288 px; 390 and
 
 **Critique, by eye.** The party block is the best new screen in a while: one column, the state of the round in one sentence, the members as a list with plain tags, and the leader's calls set apart under a dashed rule. It reads the same at 390 px, with the call buttons wrapping two to a row. Two things would make it better: the calls sit at the same weight as "Wait for them" though two of the three hand away another player's turn (U43; `clarify`), and the greyed choices underneath still look pressable at a glance (opacity only; `polish`). Not checked: a real screen reader; keyboard order through the new block; the round being told and the private part (no telling happened).
 
+### After the run: Erik, 22:21, "You can take turns for the others"
+
+I took Halvard's turn under the player Klee and Usnea's under Erik, in one tab, one after the other (2.32.2, 1288 px).
+
+| Who | What I did | What I got | Time |
+|---|---|---|---|
+| Halvard | Opened Klee → Play | His own last telling (Corvin: "It was never opened"), **dated Day 2, midday**; Vell's reads Day 5 and Usnea's Day 13, at one table. A "While you were away" line carries Vell's beat (Corvin's admission). His choices are from before it: "Tell Corvin the knot is fresh", "Give Corvin the dawn and the quiet" (it's midday) | load 9 s |
+| Halvard | "Go with somebody" → **Back Vell up** (his want is to watch Corvin's hands as he names; Vell's private hearing gives him that) | "backs Vell up" on the table; "Vell has chosen, so it is too late to put a craft into it" explains why Join isn't offered. Energy unchanged | 2.6 s |
+| Usnea | Opened Erik → Play (Splarf's row: "It was waiting for the new version… Last sent up 5 hours ago"; not touched) | Day 13 header. "Everybody else has chosen. The round waits for you." | load 8 s |
+| Usnea | "Ask Aevi what she remembers of the roads before she found you" (his own thread: his light-companion) | "You chose: … Everybody has chosen." then **"That hasn't reached the party yet. It will be sent again in a moment."**, for over a minute; the console, every 7 s: `[party] scene push failed: Invalid regular expression: /(?<!\p{L})Tuning\-warden(?!\p{L})/u: Invalid escape`. Origin: round 1, two locks (Vell, Halvard); Usnea's save went up, his lock didn't | never told |
+
+**Stopped there**: the round can't be told until F129 is fixed. Fixed on **[PR #12](https://github.com/orkstrtdkaos/Singularity/pull/12)** (engine, so not merged; Erik, 22:30: leave it for CCode). When it's live, reloading Usnea's game should send his lock and tell round 1.
+
 ### After the PR: 2.32.1 and 2.32.2, live at 22:16
 
 | Finding | Seen | State |
@@ -102,6 +115,11 @@ Screens touched: the play screen with the new party block (live 1288 px; 390 and
 | 2.32.1 scroll-back | "↑ The story so far" is on the play screen | ◐ seen present, not scrolled |
 
 ### New findings (Session 16)
+
+- **F129 (P0), a hyphenated name stops the party.** Where: `engine/table.js` `factsOf` (line 101). It escapes each name word with a class that includes `-`; under the `u` flag `\-` is an invalid escape, so "Tuning-warden" (from Usnea's last telling) throws, and the throw fails every scene push. Repro: any shared scene whose names include a hyphen; a member's lock shows "That hasn't reached the party yet" forever. Fix (PR #12, waiting on CCode): drop `-` from the escape class; §462 check added, fails before, passes after. Done when: Usnea's lock reaches `table.locks` and round 1 is told.
+- **F130 (P1), three clocks at one table.** Vell's header reads Day 5, Halvard's Day 2, Usnea's Day 13, all "midday" at The Drainage Cut. CCODE-771 put one time on a shared scene for the part of day; the day number still comes from each save. The GM, the Codex dates and "while you were away" will disagree across the three. Engine (CCode; may need Erik on whose day wins: the leader's, as with place).
+- **F131 (P2), a member's choices come from before what the table has since lived.** Halvard's four choices were written for his own last beat (Corvin still denying, "the dawn"), though Vell's beat since then had Corvin admit it before the crowd; only a "While you were away" line says so. In a round, offer choices from the table's newest telling, or mark the old ones as from before. Engine/GM (CCode).
+
 
 - **U42 (P3), a party lock takes energy and doesn't say so.** Where: the play column's party block (`app.js` `tableStatusHTML`, the `rolled` hint). Vell locked a no-craft choice: "(success: 14 against 92)", and energy fell 106 → 101 with no line saying why. Solo play's receipt says "Energy −5: an action without a craft 5" (`energyLineHtml`). *Fix:* add the energy to the lock's hint, "(success: 14 against 92 · energy −5)", from `w.resolution.energyTaken`. Impeccable: `clarify`. Small; UI.
 - **U43 (P2, needs Erik), the leader can skip the others the instant they choose.** Where: the party block, leader only. "Go on, they hold back" and "Let the GM play them" appear for every member who hasn't chosen as soon as the leader locks, with nothing about how long they've been gone or whether their tab is open. A leader can hand a friend's character to the GM ten seconds into a round. *Proposed:* show each member's last activity ("here now" / "away 40 min"), and offer the two skip calls only after the spec's timeout (10 minutes, still Erik's call) or when the member's tab is closed; "Wait for them" stays. Impeccable: `clarify`, `harden`.

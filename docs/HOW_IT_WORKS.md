@@ -592,8 +592,9 @@ working papers; **this is the answer.**
 | 09-30 | ✅ **THE HOLD SHEET STAYS OPEN, AND EVERY JOB IS ONE LIST (CCODE-567)** | ⛔ Erik, in play, two things at once: *"whenever I click things in the holding manage screen it kicks me back out to the screen behind it"* and *"we can choose a name and have them work the holding, or guard it… then we also have the jobs list below. These should probably be one and the same. In addition, the expansion work should be on the list too."* ⛑ **THE FIRST WAS ONE MISSING ARGUMENT.** `renderHoldingsTab(manageId, tab)` takes the OPEN SHEET as its first parameter and `again()` called it bare, so every button inside the sheet re-rendered with the sheet shut — and the comment directly above it claimed the opposite in as many words (*"lands in the same state rather than bouncing the player"*), for as long as the sheet has existed. ⛑ **THE SECOND WAS REAL DUPLICATION, and the engine already agreed with him:** `workMods().watch` folds everyone at Guarding or Patrolling into the SAME watch the garrison feeds, so "post a guard" and the Guarding job were one mechanism wearing two controls. The keeper, the hands and the watch are now the first three rows of one list, the eight work kinds follow, and clearing ground is the last — each routing to the function its old button routed to (`appointKeeper`, `setCrew`, `setGarrison`, `assignWork`), so it is a surface change and §395 gates that it stays one. | `§395`, 7 checks: the sheet surviving a click and the ways OUT still closing it; the three roles as rows with the old picker and its three verbs GONE; the expansion row on the same list; both directions routing to the same engine calls; and **the eight things only the old surface carried, named one by one** | ⛔ **§106 CAUGHT THE HALF I HAD LEFT:** three handlers still bound to buttons that no longer render — *"a handler bound to a control nothing renders is a feature that left the screen."* And four gates (§74, §178, §179, §345) asserted the merged-away controls and went red together, which is the executable doc working; each re-pointed to what survives rather than deleted — §345's claim (*a card naming a problem must carry the verb for it*) is now satisfied by the list's FIRST ROW. ⚡ The scope scan caught `g` read out of scope in the new block before a click could, the second time in two days it has stopped a live crash in this pane |
 | 09-30 | ✅ **GUARDING IS THE WATCH (CCODE-568)** | ✅ **ERIK:** *"yes, merge guarding into the watch - proceed."* ⛑ They were one mechanism wearing two controls: `workMods().watch` folded everyone at the Guarding job into the SAME watch `holding.garrison` feeds, and the `guard` kind reached **nothing else** — a second door onto one room, which is what he saw on the card as "post a guard" beside "put someone to Guarding". ⚡ **MEASURED BEFORE TOUCHING IT:** both cost 3 a pass (`garrisonUpkeepPerHand` equals `wagePerHand`) and **zero person-assignments in the live saves sat on guard-work**, so the merge moves nobody and changes nobody's keep. Retired from `WORK_KINDS` and from Aevi's authored `holdWork.kinds` together, because a dead authored key reads as a live feature; `workMods().watch` now reads `patrol` alone. | `§330`, re-pointed and extended: the offered kinds are seven; and **GUARDING IS THE WATCH** asserted as the READER BOTH WAYS — patrol joins the watch, the garrison IS it, and putting somebody to "guard" is refused in words — rather than as a bare absence, which would fire the day Erik changes his mind. Step 92 moves anyone a save still holds at `work.guard` onto the watch, driven through the runner with the version moving | ⛔ **A RETIRED KIND STRANDS WHOEVER WAS ON IT** — not counted by the watch, not assignable, not rendered: a paid hand who does nothing on a screen that cannot show them. The migration was written for a population of ZERO, which is exactly when it is cheap. ⚠️ And re-pointing §330's fixture, I first put the band's hands in `tended.garrison` ALONE — a posted hand costs upkeep, so the "kept accounts are a tenth less" comparison started measuring the watch's wage bill instead. The garrison sits on BOTH fixtures now. ⬜ **PATROLLING IS IN THE SAME POSITION AND WAS LEFT ALONE:** it too reaches only the watch, and its own line promises eyes on the road that nothing implements — that goes to Erik as its own question rather than being answered in passing |
 | 12-12 | ✅ **SAID, SHOWN AND HELD — LIES AND MYSTERIES CAN BE PLAYED (CCODE-764 to 769, `po/SPEC_aevi_said_and_shown.md`)** | Erik: *"we need lies and mysteries!"*, from Klee's P27: "Dren Marr claims Vell left the leaf" was filed beside the real facts and the next telling built on it. ⛑ A ledger line is now **shown**, **said** or **held**, and it has its days. Erik's rulings the same afternoon: the truth of a claim is fixed when it is made; a lie reaches as far as its craft's power, rank and intensity say; plain labels in the Codex; and *"true claims need to be timestamped as well... truth and fictions can change through time and action."* Dry run over every real save: 4 of 347 lines were somebody's word filed as fact, all in Vell's. No save is changed; they are put right in play. | §9b, below | `how_it_works.mjs` §452–§457 |
+| 12-12 | ✅ **ONE TIME AND ONE PLACE ONCE STORIES MEET (CCODE-771, from Aevi's F109)** | Erik: *"We have to unify the time and place when people's stories meet. given that you can be on different clocks this probably needs to happen upon joining the other person's shared game and show you what tiem effects it would have on yours. after that, yes, use the leaders clock and location."* ⛔ Before it, two people in one scene kept two clocks and two places: Vell at dawn in the Drainage Cut, Halvard at night in a reading room, both told they were together. ⛑ Joining says first what it does to you; after it the hours pass once for everyone and the leader moves the party. | §9c, below | `how_it_works.mjs` §459, and a two-player trial in the page |
 
-**Last verified: 2026-12-13 · v2.31.2 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.31.5 · 432 crafts.**
 
 ---
 
@@ -2272,6 +2273,33 @@ Held back, a craft whose sheet calls it "a small untruth" reaches one step less,
 
 **In the Codex**, a person's page has what they have told you: "(claim) Marr says: …", "(claim, wasn't so)", "(lie, seen through)", and under what you told them, "(held true)". Nothing there is the GM's own knowledge.
 
+## 9c · ONE TIME AND ONE PLACE ONCE STORIES MEET
+
+✅ **Erik ruled 2026-12-12 (CCODE-771). `engine/partytime.js` holds the rule; `app.js` moves the clock and the place.**
+
+**Joining.** A box says what it would do before anything happens: your time and place now and what they become, the hours that pass,
+the work that comes home in them, and that the scene you are in ends. "Not now" changes nothing. An hour is found on the leader's clock by
+going **forward** to it, so joining somebody at dawn from late evening is nine hours; somebody **three hours or less behind you** sets you
+back by those instead, because the alternative is most of a day. Two people a day apart on the road do not lose a day by meeting.
+
+| What | Whose it is |
+|---|---|
+| the hour, and the hours that pass | the party's: whoever's turn used them, they pass once for everyone |
+| the place, and the room in it | the leader's |
+| a night's sleep, a breather, a road taken | the leader calls it; everyone gets its hours and its rest |
+| **the day number** | **your own.** "Day 5" is five days on your road (`SYSTEM_SPEC` §10), and two people never have to agree on it |
+
+**Following.** Sleep, travel and setting out are the leader's. Someone who follows is offered *"Tell the party you want to …"* instead, which is
+the want they could always state. Their own turn passes three hours at most and does not walk them out of the party; leaving is a button, and
+it leaves the clock where they lived it to.
+
+⛑ **How it is kept.** The scene holds an hour it started at and, for each person, the total of hours they have passed in it. A total only
+grows, so a report that arrives late, twice or out of order changes nothing. Each save remembers how far it has kept up, and takes up the rest
+the next time it looks. ⚠️ **The hours are read off the clock, never off the code that moved it**: a road, a rest, a job and a telling all move
+it, and the next thing that does will be counted without being told to.
+
+---
+
 ## 10 · KNOWN GAPS
 
 | | |
@@ -2460,7 +2488,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,155 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 30,374 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

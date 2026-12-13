@@ -1122,6 +1122,11 @@ img[data-lightbox] { cursor: zoom-in; }
 #codex-search { width: 100%; max-width: 460px; }
 .gb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 .gb-actions .btn { min-height: 40px; }
+.gb-meet { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; }   /* CCODE-771: your time and place now, and what joining makes them */
+.gb-meet dt { color: var(--ink-dim); }
+.gb-meet dd { margin: 0; }
+.gb-to { color: var(--ink-dim); }
+.gb-effects { margin: 0 0 10px; padding-left: 20px; line-height: 1.5; }
 .roster-del-icon:hover { opacity: 1; color: var(--danger); background: rgba(192,91,77,0.12); }
 .del-confirm-label { font-size: 12px; color: var(--ink-dim); }
 .btn.danger { border-color: var(--danger); color: var(--danger); }
@@ -1866,6 +1871,11 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .party-panel .pp-top strong { color: var(--accent); font-weight: normal; letter-spacing: .5px; }
 .party-panel .pp-fold { margin-left: auto; background: none; border: none; color: var(--ink-dim); cursor: pointer; font-size: 11px; padding: 2px 4px; }
 .party-panel .pp-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.party-panel .pp-body[hidden] { display: none; }
+.party-catchup { margin: 4px 0 18px; padding: 10px 14px; border-left: 2px solid var(--accent, #c9a14a); background: rgba(255,255,255,0.025); border-radius: 0 6px 6px 0; }
+.party-catchup .pc-beat + .pc-beat { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
+.party-catchup .pc-who { font-size: 13px; margin: 4px 0 6px; }
+.party-catchup p { margin: 0 0 8px; line-height: 1.55; }   /* the fold: display:flex above beats [hidden] on its own */
 .party-panel .pp-member { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .party-panel .pp-me .pp-name { color: var(--ink); }
 .party-panel .pp-name { color: var(--ink-dim); }

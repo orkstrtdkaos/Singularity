@@ -249,7 +249,7 @@ export function seasonOfWorldDay(worldDay, place = null) {
 }
 export function worldSeason(nowMs = Date.now(), epoch = getWorldEpoch(), place = null) { return seasonOfWorldDay(absoluteWorldDay(nowMs, epoch), place); }
 
-function phaseOf(hour) {
+export function phaseOf(hour) {
   if (hour < 5) return "deep night";
   if (hour < 8) return "dawn";
   if (hour < 12) return "morning";

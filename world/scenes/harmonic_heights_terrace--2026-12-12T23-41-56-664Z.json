@@ -45,6 +45,43 @@
         ],
         "inventory": []
       }
+    },
+    {
+      "characterId": "char-mxkoc96u",
+      "name": "Halvard Ness",
+      "playerKey": "player-io17dr",
+      "joinedAt": "2026-12-13T00:19:11.599Z",
+      "presence": {
+        "level": 4,
+        "attributes": {
+          "physical": 4,
+          "mental": 4,
+          "social": 4,
+          "practical": 3
+        },
+        "subAttributes": {
+          "strength": 3,
+          "agility": 4,
+          "reason": 4,
+          "insight": 4,
+          "presence": 4,
+          "rapport": 4,
+          "craft": 2,
+          "wits": 4
+        },
+        "health": 53,
+        "maxHealth": 53,
+        "abilities": [
+          "found_fault",
+          "given_way",
+          "fault_sense",
+          "ended_burden",
+          "palework",
+          "ended_threat",
+          "clean_taking"
+        ],
+        "inventory": []
+      }
     }
   ],
   "beats": [
@@ -96,11 +133,19 @@
       "degree": "success",
       "summary": "Vell took Halvard down to the drainage cut and spoke Unbearable Word to the Kept Hunger, stilling it and loosening its rotted seal.",
       "at": "2026-12-12T23:57:53.593Z"
+    },
+    {
+      "by": "char-mxkh6igz",
+      "name": "Vell Saumblau",
+      "label": "Ask Quill what the vessel was built to hold, now that it has stopped.",
+      "degree": "auto",
+      "summary": "Vell asked Quill what the Kept Hunger was made to hold; Quill read it as a vessel that kept one thing still, whose seal rotted and left its keeping running on nothing, and cannot say whether what it…",
+      "at": "2026-12-13T00:19:48.824Z"
     }
   ],
-  "turn": "char-mxkh6igz",
+  "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T00:11:11.943Z",
+  "updatedAt": "2026-12-13T00:21:05.366Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -114,5 +159,5 @@
       "at": "2026-12-12T23:55:35.650Z"
     }
   },
-  "leader": "char-mxkoc96u"
+  "leader": "char-mxkh6igz"
 }

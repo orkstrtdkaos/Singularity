@@ -165,6 +165,7 @@ import { notePerception, perceivedVectors, vectorSummary } from "./engine/vector
 import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: domain → tradition → tier → function family, each part collapsible
 import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf } from "./engine/party.js";
+import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { noteHeard, unheardOf, unheardBeat, partyBondOf } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
 import { noteCoUseAndRefresh, refreshEvolvingItems, evolvedItemsForGM, currentStage } from "./engine/evolution.js";
@@ -214,7 +215,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.2";
+const APP_VERSION = "2.31.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1118,6 +1119,7 @@ function saveCharacter(c, opts) {
   const r = persistCharacter(c, opts);
   _syncTarget = c || _syncTarget;
   queueSync();
+  if (c === character) keepPartyStep();   // CCODE-771: whatever moved my clock or my place, the party hears of it from here
   return r;
 }
 
@@ -6383,20 +6385,190 @@ function syncErrorMessage(prefix) {
 }
 
 async function startPartyScene() {
-  const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-  const scene = newSharedScene(character.currentLocationId, character, stamp);
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-"), here = partyPlaceNow();
+  const scene = openPartyTime(newSharedScene(character.currentLocationId, character, stamp), clockHours(character.clock), here);   // CCODE-771: the hour and the place are the leader's
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
   const pushed = await pushSceneWithMerge(scene.sceneId, s => s, scene);
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
+  markPartyTime(character, pushed);
   enterPartyScene(pushed);
 }
 
-async function joinPartyScene(sceneId) {
-  const joined = await pushSceneWithMerge(sceneId, s => addMember(s, character));
+/** ⛔ CCODE-771 · ONE TIME AND ONE PLACE (Erik 2026-12-12): what a shared scene is told of where I am. A place this game made up goes with its
+ *  record, because the others' games have never heard of it. */
+function partyPlaceNow() {
+  const id = character.currentLocationId, loc = CONTENT.locations?.[id] || null, made = character.generated?.location?.[id] || null;
+  return { locationId: id, name: loc?.name || made?.name || id, room: sceneSubPlace?.name || null, communityId: loc?.communityId || null,
+    settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null, record: made };
+}
+/** Somebody else leads the party I am in, so where it is and when it sleeps are theirs to say. */
+const iFollow = () => !!(sharedScene && character?.sharedSceneId && (sharedScene.party || []).length > 1 && leaderOf(sharedScene) !== character.id);
+
+/** The party's hour and place as they stand: from the scene, or, for a scene opened before it kept them, from the leader's own save. */
+async function meetingPoint(scene) {
+  const hours = partyHours(scene);
+  if (hours != null) return { hours, place: scene.place || null };
+  const lead = (scene.party || []).find(m => m.characterId === leaderOf(scene));
+  const c = lead?.playerKey ? await fetchRemoteCharacter(lead.playerKey, lead.characterId).catch(() => null) : null;
+  if (!c?.clock || !c.currentLocationId) return null;
+  const id = c.currentLocationId, made = c.generated?.location?.[id] || null, loc = CONTENT.locations?.[id] || null;
+  return { hours: clockHours(c.clock, { mode: "story" }), place: { locationId: id, name: loc?.name || made?.name || id, room: c.activeScene?.subPlace?.name || null,
+    communityId: loc?.communityId || null, settlementId: scene.settlementId || null, record: made } };
+}
+
+/** ⛔ THE QUESTION BEFORE TWO STORIES MEET: what joining does to your hour, your place and your people, said before the yes. Resolves to the
+ *  meeting point, or null for "not now". */
+async function askToMeet(scene, { joining = true } = {}) {
+  const leader = shortName(scene.party.find(m => m.characterId === leaderOf(scene))?.name) || "the leader";
+  const who = joining ? scene.party.map(m => m.name).join(", ") : leader;
+  const at = await meetingPoint(scene), here = partyPlaceNow();
+  const plan = at ? meetingPlan(character, { theirs: at.hours, place: at.place, here }) : null;
+  if (!plan?.changes) return (await askYes(`Join ${who} in their scene?`)) ? (at || {}) : null;
+  const inside = !!(at.place?.locationId === here.locationId && here.room && at.place.room);   // two rooms of one town: the town is said once
+  const spot = (p) => (inside ? p.room : placeWords(p)), when = (d) => `Day ${d.day}, ${d.phase}`;
+  const row = (name, from, to) => `<dt>${name}</dt><dd>${from === to ? esc(to) : `${esc(from)} <span class="gb-to" aria-hidden="true">→</span><span class="sr-only"> becomes </span> <strong>${esc(to)}</strong>`}</dd>`;
+  const yes = await new Promise(done => {
+    const d = gameBox(`<h3 id="gb-title">Join ${esc(who)}?</h3>
+      <p>When your stories meet, they share one time and one place. ${esc(leader)} leads, so they are ${esc(leader)}'s.</p>
+      <dl class="gb-meet">${row("Time", when(plan.from), when(plan.to))}${row("Place", spot(here), spot(at.place || here))}</dl>
+      <ul class="gb-effects">${meetingWords(plan, leader).map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+      <p class="hint" id="gb-hint">From then on time passes for all of you together, and the party goes and sleeps when ${esc(leader)} does.</p>
+      <div class="gb-actions"><button class="btn secondary" value="no">${joining ? "Not now" : "Leave the party"}</button><button class="btn" value="yes">Join ${esc(scene.party.length > 1 && joining ? "them" : shortName(who))}</button></div>`,
+    { onClose: (v) => done(v === "yes" ? true : v === "no" ? false : null) });
+    d.querySelector('[value="yes"]').focus();
+  });
+  return yes ? at : null;
+}
+
+/** Look for someone's open scene in this town, and ask. `none` is what to say when there is nobody's. */
+async function lookForParty(none) {
+  if (activeEnc()) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Not while this is still happening. Finish it first, then join them." }); return; }
+  const here = partyPlaceNow();
+  const scenes = await listScenesAt(character.currentLocationId, { communityId: here.communityId, settlementId: here.settlementId });   // CCODE-359
+  const open = scenes.find(sc => !sc.party.some(m => m.characterId === character.id));
+  if (open) { const at = await askToMeet(open); if (at) await joinPartyScene(open.sceneId, at); else renderPlay(character.activeScene?.lastTurn || null, {}); return; }
+  if (await askYes(none)) await startPartyScene(); else renderPlay(character.activeScene?.lastTurn || null, {});
+}
+
+async function joinPartyScene(sceneId, at = {}) {
+  const joined = await pushSceneWithMerge(sceneId, s => addMember(openPartyTime(s, at?.hours, at?.place), character));
   if (!joined) { alert(syncErrorMessage("Could not join the shared scene")); return; }
-  enterPartyScene(joined);
+  if (!joined.party.some(m => m.characterId === character.id)) { alert("That party is full."); return; }
+  await meetParty(joined);
+}
+
+/** ⛔ THE STORIES MEET: my clock runs to the party's hour, I stand where it stands, and the meeting is told if either had to move. */
+async function meetParty(scene) {
+  const leader = scene.party.find(m => m.characterId === leaderOf(scene))?.name || "the party";
+  let shift = 0, moved = false;
+  if (partyHours(scene) != null) {
+    shift = meetPartyTime(character, scene);
+    if (shift > 0) settleJobsNow();
+    if (leaderOf(scene) !== character.id && scene.place) moved = standWithLeader(scene.place);
+  }
+  if (!moved && Math.abs(shift) < 1) { enterPartyScene(scene); return; }
+  character.activeScene = null; sceneTurns = []; sceneState = null;
+  enterPartyScene(scene);
+  await startScene(`(${character.name} has just joined ${leader}, who is at ${placeWords(scene.place) || "this place"}. ${shift >= 1 ? `${hoursWords(shift)} have passed for ${character.name} since the last scene, and not in sleep.` : ""} It is ${partyPhase(scene)} now. Open with ${character.name} arriving and finding them there; the meeting itself takes a few minutes, not an hour. ${leader} is another person's character: write no words, thoughts or choices for them.)`);
+}
+
+/** Stand where the leader stands. Returns true when the leader has moved since I last did. */
+function standWithLeader(place) {
+  const id = place.locationId, m = character.partyTime || {};
+  if (!CONTENT.locations?.[id] && place.record) commitGeneratedLocation(id, { ...place.record, id, _mintedAs: "party", _gen: mintedLocationGen({ locationId: character.currentLocationId, day: readClock(character.clock).day, hint: "party" }) });
+  if (!CONTENT.locations?.[id]) return false;   // a place this game cannot hold: the GM is still told where the party is
+  const day = readClock(character.clock).day, went = character.currentLocationId !== id, room = place.room || null;
+  if (went) {
+    character.currentLocationId = id; sceneSubPlace = null; sceneState = null;
+    addKnownPlace(id); noteGeneratedAttention(id, "revisit", day); notePlaceVisit(character, id, day, CONTENT.locations[id]?.name);
+    try { notePerception(character, id, CONTENT.locations[id], { visited: true, usedAbilityIds: [] }, CONTENT.rules); } catch { /* perception is a convenience */ }
+    try { ensureLocationImage(id); } catch { /* art never blocks a move */ }
+  }
+  // the room is compared with the one last followed, because this game may know it by a name of its own
+  const turned = went || room !== (m.room ?? null);
+  if (turned || (sceneSubPlace?.name || null) !== (m.roomAs ?? null)) {   // a reload forgets the room I stand in: put back, and nothing to tell
+    if (room) { applyPlaceUpdates(character, id, [{ subPlace: { name: room, visited: true } }], { day, resolveLocationId, locations: CONTENT.locations }); sceneSubPlace = lastEnteredSubPlace(character, id); }
+    else sceneSubPlace = null;
+    if (character.partyTime) { character.partyTime.room = room; character.partyTime.roomAs = sceneSubPlace?.name || null; }
+    if (character.activeScene) character.activeScene.subPlace = sceneSubPlace;
+  }
+  return turned;
+}
+
+/** Take up what the party has done since I last looked: its hours, a rest the leader called, and where it has gone. Returns what to tell me. */
+function keepUpWithParty() {
+  if (!sharedScene || busy || activeEnc()) return [];   // a fight or a turn of my own is finished first; the next look takes it up
+  const ahead = partyAhead(character, sharedScene);
+  if (!ahead) return [];
+  const said = [], leader = partyNameOf(leaderOf(sharedScene));
+  if (ahead.hours || ahead.slept || ahead.breathers) {
+    const kind = ahead.slept ? "sleep" : ahead.breathers ? "breather" : null;
+    const got = kind ? restBody(kind).gained : "";
+    followHours(character, sharedScene);
+    settleJobsNow();
+    const now = readClock(character.clock).phase;
+    if (kind === "sleep") said.push(`The party has slept${got ? ` (${got})` : ""}. It is ${now}.`);
+    else if (kind) said.push(`The party took an hour off its feet${got ? ` (${got})` : ""}.`);
+    else if (ahead.hours >= 4) said.push(`${hoursWords(ahead.hours)} have passed. It is ${now}.`);
+  }
+  if (ahead.place && standWithLeader(ahead.place)) said.push(`You are with ${leader} at ${placeWords(ahead.place)}.`);
+  if (said.length) sceneTurns.push({ summary: said.join(" ") });
+  if (ahead.hours || said.length) saveCharacter(character);
+  return said;
+}
+
+/** A shared scene seen again, on load or on a look: keep up with it, or meet it if this save never did (a scene from before it kept time). */
+let _askedToMeet = null;
+async function settleIntoParty() {
+  if (!sharedScene || busy) return;
+  if (keepsPartyTime(character, sharedScene)) {
+    const said = keepUpWithParty();
+    if (said.length) { partyWent.push(...said); showPartyBanner(); }
+    return;
+  }
+  if (leaderOf(sharedScene) === character.id) {   // the leader's hour is the party's: the scene starts keeping it, or is brought on to it
+    const id = character.id, sceneId = sharedScene.sceneId, mine = clockHours(character.clock), here = partyPlaceNow();
+    const next = await pushSceneWithMerge(sceneId, sc => openPartyTime(sc, mine, here));
+    if (!next || character?.id !== id || character.sharedSceneId !== sceneId) return;
+    sharedScene = next;
+    if (partyHours(next) == null) return;
+    leadPartyTime(character, next);
+    saveCharacter(character);
+    return;
+  }
+  if (partyHours(sharedScene) == null || _askedToMeet === sharedScene.sceneId || activeEnc()) return;
+  _askedToMeet = sharedScene.sceneId;
+  const scene = sharedScene;
+  if (await askToMeet(scene, { joining: false })) await meetParty(scene); else await leavePartyScene();
+}
+
+/** ⛔ EVERY HOUR AND EVERY STEP, whatever took it, read off the clock and the place themselves. Called from the one writer of the save; a turn
+ *  carries the same report with its beat, so this only speaks for what is not a turn (a rest, a road, a job). */
+let _partyStepTimer = null, partyWent = [];
+function keepPartyStep() {
+  try {
+    if (!keepsPartyTime(character, sharedScene)) return;
+    countHours(character);
+    if (_partyStepTimer || !reportIsNews(sharedScene, partyReport(character, partyPlaceNow()))) return;
+    _partyStepTimer = setTimeout(() => {
+      _partyStepTimer = null;
+      if (busy) { keepPartyStep(); return; }   // a turn is being told, and its beat will carry this
+      if (!keepsPartyTime(character, sharedScene)) return;
+      const rep = partyReport(character, partyPlaceNow());
+      if (reportIsNews(sharedScene, rep)) partySceneOr(sc => applyPartyReport(sc, rep));
+    }, 4000);
+  } catch (err) { console.warn("[party] time:", err?.message); }   // never the reason a save fails
+}
+
+/** What only the leader can do, asked by someone who follows: they may say they want it, which the leader and the leader's GM hear.
+ *  Returns true when the door is not theirs. */
+async function leaderDecides(rule, want) {
+  if (!iFollow()) return false;
+  const lead = partyNameOf(leaderOf(sharedScene));
+  if (await askYes(`${rule(lead)}\n\nTell the party you want to ${want}?`, { yes: "Tell them", no: "Not now" })) partySceneOr(sc => stateIntent(sc, character.id, want));
+  return true;
 }
 
 /** ⛔ AEVI 12-12: WHAT THIS PLAYER HAS ACTUALLY SEEN, kept on the save — the newest beat time they have caught up to. `seenBeats`
@@ -6414,13 +6586,15 @@ function enterPartyScene(scene) {
   if (partyPoll) clearInterval(partyPoll);
   partyPoll = setInterval(pollPartyScene, 20000);
   renderPlay(character.activeScene?.lastTurn || null, { aside: `Shared scene: ${scene.party.map(m => m.name).join(", ")}. Turns rotate — act when it's yours.` });
+  renderPartyPanel();   // CCODE-771: the dock at once, not at the first look twenty seconds later
 }
 
 async function leavePartyScene() {
   const id = character.sharedSceneId;
   if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
   hidePartyBanner(true);
-  sharedScene = null; character.sharedSceneId = null; saveCharacter(character);
+  sharedScene = null; character.sharedSceneId = null; delete character.partyTime; partyWent = []; saveCharacter(character);
+  renderPartyPanel();   // ⛔ AEVI 12-12: with no scene this removes the dock — it stayed up, live buttons and all, after Halvard left
   if (id) pushSceneWithMerge(id, s => removeMember(s, character.id));
   renderPlay(character.activeScene?.lastTurn || null, { aside: "You part ways with the party — solo play resumes." });
 }
@@ -6442,6 +6616,7 @@ async function pollPartyScene() {
       showPartyBanner();
     }
   }
+  settleIntoParty();    // CCODE-771: the hours the others' turns took, and where the leader has gone
   renderPartyPanel();   // ⚑ the panel is its own node, so a poll may repaint it without touching the input or the beat
   if (sharedScene?.encounter && allLocked(sharedScene)) maybeAdvancePartyRound();   // the last lock may have been someone else's
   // an empty poll (no new beats) does NOTHING to the DOM — your text + scene stay put.
@@ -6467,6 +6642,7 @@ const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", 
 const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
 /** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
 function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
+let _ppDraft = "";   // AEVI 12-12: what is typed in the party box and not yet said
 function renderPartyPanel() {
   paintSideParty();
   let el = document.getElementById("party-panel");
@@ -6492,6 +6668,7 @@ function renderPartyPanel() {
   const held = heldRounds(sharedScene);
   const locked = !waiting.includes(me) && iFight;
   const collapsed = el.dataset.collapsed === "1";
+  const typing = document.activeElement?.id === "pp-intent";   // CCODE-771: the draft is kept in `_ppDraft`; this keeps the cursor in it
   const enc = activeEnc();
 
   const roster = [...(sharedScene.party || [])].map(m => {
@@ -6546,25 +6723,30 @@ function renderPartyPanel() {
   el.innerHTML = `
     <div class="pp-top">
       <strong>The party</strong>
-      <span class="hint">${esc(partyNameOf(lead))} leads</span>
+      <span class="hint">${esc(partyNameOf(lead))} leads${partyPhase(sharedScene) ? ` \u00b7 ${esc(partyPhase(sharedScene))}` : ""}</span>
       <button class="pp-fold" data-pp-fold="1" title="${collapsed ? "Open" : "Fold"} the party panel">${collapsed ? "\u25b2" : "\u25bc"}</button>
     </div>
     <div class="pp-body" ${collapsed ? "hidden" : ""}>
+      ${sharedScene.place ? `<div class="hint pp-where">All of you are at ${esc(placeWords(sharedScene.place))}.</div>` : ""}
       ${roster}
       ${!iLead && others.length ? `<button class="opt pp-mini" data-pp-take="1" title="Take the lead \u2014 a leader is never assigned by the engine">Take the lead</button>` : ""}
       <div class="pp-intent-row">
-        <input id="pp-intent" placeholder="What are you reaching for?" value="${esc(mine?.text || "")}" maxlength="120">
+        <input id="pp-intent" placeholder="${mine ? "Reaching for something else?" : "What are you reaching for?"}" value="${esc(_ppDraft)}" maxlength="120">
         <button class="opt pp-mini" data-pp-intent="1" title="State it \u2014 it costs nothing, blocks nobody, and you may change your mind">Say it</button>
       </div>
       ${fightBlock}
     </div>`;
 
+  if (typing) { const t = document.getElementById("pp-intent"); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
   el.querySelector("[data-pp-fold]").onclick = () => { el.dataset.collapsed = collapsed ? "0" : "1"; renderPartyPanel(); };
   const takeBtn = el.querySelector("[data-pp-take]"); if (takeBtn) takeBtn.onclick = () => partySceneOr(sc => setLeader(sc, me));
   for (const b of el.querySelectorAll("[data-pp-pass]")) b.onclick = () => partySceneOr(sc => setLeader(sc, b.dataset.ppPass));
+  // ⛔ AEVI 12-12 (Erik: "the party wants stays in the text entry after you say it") — once said, the want lives in the roster
+  // line above, so the box empties; a half-typed one survives the poll's redraw instead of being reset to the saved want.
+  const ppIn = document.getElementById("pp-intent"); if (ppIn) ppIn.oninput = () => { _ppDraft = ppIn.value; };
   el.querySelector("[data-pp-intent]").onclick = () => {
     const text = (document.getElementById("pp-intent")?.value || "").trim();
-    if (text) partySceneOr(sc => stateIntent(sc, me, text));
+    if (text) { _ppDraft = ""; const i = document.getElementById("pp-intent"); if (i) i.value = ""; partySceneOr(sc => stateIntent(sc, me, text)); }
   };
   const joinBtn = el.querySelector("[data-pp-join]"); if (joinBtn) joinBtn.onclick = () => partySceneOr(sc => joinFight(sc, me));
   const leaveBtn = el.querySelector("[data-pp-leave]"); if (leaveBtn) leaveBtn.onclick = () => partySceneOr(sc => leaveFight(sc, me));
@@ -6649,12 +6831,12 @@ function maybeAdvancePartyRound() {
 /** Non-destructive toast: another player has acted. Injected directly into the DOM,
  *  never through renderPlay, so the input box and current response are untouched. */
 function showPartyBanner() {
-  if (!pendingPartyBeats.length) return;
+  if (!pendingPartyBeats.length && !partyWent.length) return;
   let el = document.getElementById("party-banner");
   if (!el) { el = document.createElement("div"); el.id = "party-banner"; el.className = "party-banner"; document.body.appendChild(el); }
   const names = [...new Set(pendingPartyBeats.map(b => b.name))].join(", ");
   const yourTurn = sharedScene && isMyTurn(sharedScene, character.id);
-  el.innerHTML = `<span class="pb-dot"></span><span class="pb-text">${esc(names)} acted — ${pendingPartyBeats.length} update${pendingPartyBeats.length > 1 ? "s" : ""} ready${yourTurn ? " · your turn" : ""}</span><button class="pb-btn" id="pb-catchup">Catch up</button><button class="pb-x" id="pb-dismiss" title="Dismiss">×</button>`;
+  el.innerHTML = `<span class="pb-dot"></span><span class="pb-text">${pendingPartyBeats.length ? `${esc(names)} acted — ${pendingPartyBeats.length} update${pendingPartyBeats.length > 1 ? "s" : ""} ready` : esc(partyWent[partyWent.length - 1])}${yourTurn ? " · your turn" : ""}</span><button class="pb-btn" id="pb-catchup">Catch up</button><button class="pb-x" id="pb-dismiss" title="Dismiss">×</button>`;
   el.style.display = "flex";
   document.getElementById("pb-catchup").onclick = catchUpParty;
   document.getElementById("pb-dismiss").onclick = () => hidePartyBanner();
@@ -6663,19 +6845,22 @@ function showPartyBanner() {
 function hidePartyBanner(clear = false) {
   const el = document.getElementById("party-banner");
   if (el) el.style.display = "none";
-  if (clear) pendingPartyBeats = [];
+  if (clear) { pendingPartyBeats = []; partyWent = []; }
 }
 
 /** Fold the pending party beats into the view — the ONE place a party update re-renders,
  *  and it preserves whatever the player was typing. */
 function catchUpParty() {
-  const beats = pendingPartyBeats.slice();
-  pendingPartyBeats = [];
+  const beats = pendingPartyBeats.slice(), went = partyWent.slice();
+  pendingPartyBeats = []; partyWent = [];
   hidePartyBanner();
   markPartySeen(sharedScene); saveCharacter(character);   // AEVI 12-12: caught up is a fact about the player, so the save keeps it
   const draft = document.getElementById("freeform-input")?.value || "";
   renderPlay(character.activeScene?.lastTurn || null, {
-    aside: beats.map(b => `${b.name}: ${b.label}${b.degree ? ` (${b.degree.replace("_", " ")})` : ""} — ${b.summary}`).join("; ")
+    // AEVI 12-12: each partner beat whole — who, what they tried, how it went, then the telling itself (the summary when an
+    // older beat carries none). It was one clipped line per beat, joined by "; ", above your own telling.
+    partyCatchup: beats,
+    partyWent: went   // CCODE-771: what the party has done that was nobody's turn: a night, a road, a new place
   });
   if (draft) { const fi = document.getElementById("freeform-input"); if (fi) fi.value = draft; }
 }
@@ -6714,16 +6899,29 @@ function settleIntents(turn) {
 }
 
 /** Publish my beat to the shared scene (fire-and-forget; solo play never blocks). */
-function publishPartyBeat(label, degree, summary) {
+/** CCODE-771: what a turn with no words of its own is called in the party's record: somebody's first one is their arrival. */
+function arrivalOr(label) {
+  const since = sharedScene.party.find(m => m.characterId === character.id)?.joinedAt || "";
+  return label === "acted" && iFollow() && !sharedScene.beats.some(b => b.by === character.id && !b.unheard && String(b.at) > since) ? "joins the party" : label;
+}
+
+/** CCODE-771: a write of the scene that carries my hours up with it, and the place when I lead. The report is taken now, not when the write lands. */
+function withMyHours(write) {
+  countHours(character);
+  const rep = partyReport(character, partyPlaceNow());
+  return s => applyPartyReport(write(s), rep);
+}
+
+function publishPartyBeat(label, degree, summary, told) {
   if (!sharedScene || !character.sharedSceneId) return;
-  const beat = { by: character.id, name: character.name, label, degree, summary, at: new Date().toISOString() };
+  const beat = { by: character.id, name: character.name, label: arrivalOr(label), degree, summary, ...(told ? { told } : {}), at: new Date().toISOString() };
   const encReceipt = activeEnc() ? encounterReceiptForGM(activeEnc().state, activeEnc().def, null, null) : null;
-  pushSceneWithMerge(character.sharedSceneId, s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt))
+  pushSceneWithMerge(character.sharedSceneId, withMyHours(s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt)))
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
     // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
     // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
     .then(next => { if (next) { sharedScene = next; } })
-    .then(paintSideParty);   // CCODE-770 (U34): my turn has passed, so the side panel says whose it is now; what they did is still the poll's to show
+    .then(renderPartyPanel);   // CCODE-770 (U34): my turn has passed, so both panels say whose it is now, and the hour; what they did is still the poll's to show
 }
 
 /** World-tick choke point: run whenever the character (re)enters play or the
@@ -10832,7 +11030,9 @@ async function enterPlay() {
         // field has no mark, and then nothing is replayed (the old behaviour), so a long-running scene does not dump its history.
         const seen = character.partySeen?.sceneId === sc.sceneId ? String(character.partySeen.at || "") : null;
         if (seen !== null) pendingPartyBeats = sc.beats.filter(b => b.by !== character.id && !b.unheard && String(b.at || "") > seen);
+        else { markPartySeen(sc); saveCharacter(character); }   // a save from before the mark starts one here, so the NEXT reload keeps what it should
         seenBeats = sc.beats.length;
+        settleIntoParty();                        // CCODE-771
         renderPartyPanel();                       // the panel now, not at the first poll twenty seconds later
         if (pendingPartyBeats.length) showPartyBanner();
         if (!partyPoll) partyPoll = setInterval(pollPartyScene, 20000);
@@ -13032,7 +13232,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // against any more: the world's own time is a separate real-time count, not days, so the fiction's
   // days and the world's count can never drift into a disagreement to paper over. A sane floor of a
   // quarter-hour stays so a beat still ticks; there is no ceiling.
-  const hours = declared ? Math.max(0.25, declaredHours) : beatDefault;
+  let hours = declared ? Math.max(0.25, declaredHours) : beatDefault;
+  if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
   applyStep("questDeadlines", () => runQuestDeadlines(turn));   // ⛔ CCODE-459b: and a quest whose time is up ends on it
@@ -13148,7 +13349,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // (`{ location: { id, name } }`), and this handed that object onward untouched — where `String(ref)` turned
   // it into the literal text "[object Object]", minted it as a place, and SAVED it. Found in play by Erik on
   // the first real play-leg; three saves already carry the artefact.
-  const moveRef = locationRefToString(turn.moveTo && (turn.moveTo.location || turn.moveTo.id || turn.moveTo));
+  let moveRef = locationRefToString(turn.moveTo && (turn.moveTo.location || turn.moveTo.id || turn.moveTo));
+  // ⛔ CCODE-771: the party is where its leader is. A telling of someone who follows does not walk them out of it; leaving is a button of theirs.
+  if (moveRef && iFollow()) {
+    if (resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null }) !== character.currentLocationId) {
+      logOpOutcome("moveTo", "refused-party");
+      character._correctionAside = [character._correctionAside, `You are still with ${partyNameOf(leaderOf(sharedScene))} at ${CONTENT.locations[character.currentLocationId]?.name || "the same place"}. The party goes where ${partyNameOf(leaderOf(sharedScene))} goes; to go your own way, leave the party.`].filter(Boolean).join(" ");
+    }
+    moveRef = null;
+  }
   let refusedMove = false; // CCODE-158: set when an unearned relocation is offered instead of imposed
   if (moveRef) {
     // SNG-117: the header follows the fiction even to a place with no record yet — resolve it, or MINT it
@@ -13349,8 +13558,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
       console.warn(`[names] the narrator respelled ${nameFix.fixed.map(f => `"${f.was}" → "${f.now}" (${f.person})`).join(", ")}`);   // prose-cap-ok: a console diagnostic
     }
   }
+  if (iFollow() && sharedScene.place && keepsPartyTime(character, sharedScene)) standWithLeader(sharedScene.place);   // CCODE-771: and in the leader's room
   // party: publish this beat to the shared scene (fire-and-forget)
-  if (sharedScene && turn.sceneSummary) publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary);
+  if (sharedScene && turn.sceneSummary) publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration);
   // ⛔ SPEC_intent_heard_and_unheard — settled on the LEADER'S turn, because the leader's turn IS the party's decision.
   if (sharedScene && turn.sceneSummary) settleIntents(turn);
   // chronicle + scene persistence
@@ -14576,7 +14786,8 @@ function addKnownPlace(id) {
 // SNG-122: a clear travel expression in the player's own words — "head to / go to / travel to / set out
 // for / make my way to {place}". Captures the destination phrase in group 1. Deliberately narrow so a
 // non-travel line ("I go for his throat") doesn't match a place (no "to/for {place}" travel frame).
-const TRAVEL_PHRASE = /\b(?:head(?:ing)?|go(?:ing)?|travel(?:ing)?|journey(?:ing)?|set out|set off|make (?:my|our|your|his|her|their|the) way|depart(?:ing)?|leave|ride|walk|march|venture|return|head back)\s+(?:back\s+)?(?:to|for|toward|towards|over to|into)\s+(.{2,48}?)(?:\s*[.!?,;]|\s+(?:and|then|to)\b|$)/i;
+// CCODE-771: …and whoever leads says "lead the party to Cairnhold"; the place must still be a real one, so "bring the others to their senses" is no road.
+const TRAVEL_PHRASE = /\b(?:head(?:ing)?|go(?:ing)?|travel(?:ing)?|journey(?:ing)?|set out|set off|make (?:my|our|your|his|her|their|the) way|depart(?:ing)?|leave|ride|walk|march|venture|return|head back|(?:lead|take|bring|guide)(?:ing)? (?:us(?: all)?|everyone|everybody|(?:the|my|our) (?:party|others|company|band|group)))\s+(?:back\s+)?(?:to|for|toward|towards|over to|into)\s+(.{2,48}?)(?:\s*[.!?,;]|\s+(?:and|then|to)\b|$)/i;
 const NOT_A_PLACE = /^(?:there|here|him|her|them|it|me|us|you|home|back|inside|outside|out|away|on|onward|forward|work|bed|sleep|rest|ground|him\b)$/i;
 
 /** SNG-122: is this action a TRAVEL intent, and to where? Two signals with different trust:
@@ -15053,6 +15264,7 @@ function reachOnRoad(locId, roadHours, { halt = false } = {}) {
  *  from where they are, with what was walked kept (`logJourneyOn`). */
 async function setOutOnJourney() {
   if (busy || roadWalking) return;
+  if (await leaderDecides(l => `The party goes where ${l} goes.`, `set out for ${character?.journey?.destName || "the road"}`)) return;
   const plan = character?.journey;
   if (!plan || !CONTENT.locations[plan.destId]) return;
   if (activeEnc()) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Not while this is still happening — finish it, then take to the road." }); return; }
@@ -15271,6 +15483,7 @@ function legPlanHtml(g) {
 
 async function travelTo(locId, { cost } = {}) {
   if (busy) return;
+  if (await leaderDecides(l => `The party goes where ${l} goes.`, `go to ${CONTENT.locations?.[locId]?.name || "another place"}`)) return;
   // SNG-273: a closing world makes the ROADS cost more — a property of the world, not a tax on the traveller.
   { const t = travelCostFactor(arcEffectsNow());
     if (t.mult !== 1 && cost?.hours) cost = { ...cost, hours: Math.max(0.25, Math.round(cost.hours * t.mult * 4) / 4) }; }
@@ -15317,8 +15530,9 @@ function conditionAside(rested, kind) {
   return bits.length ? ` — ${bits.join("; ")}.` : "";
 }
 
-async function rest(kind = "sleep") {
-  if (busy) return;
+/** What a rest gives the body: energy by the pool, health, an infirmary's care, a seal lifted and the wounds a night clears. Used by whoever
+ *  rests, and by whoever is in the party when its leader calls the rest (CCODE-771). */
+function restBody(kind) {
   const rec = CONTENT.rules.recovery || {};
   const r = kind === "breather" ? (rec.breather || { energy: 10, health: 1, hours: 1 }) : (rec.sleep || { energy: 40, health: 3, hours: 8 });
   // SNG-105: energy restore scales with the pool (a night is always ~a third of maxEnergy); health/hours flat.
@@ -15330,24 +15544,32 @@ async function rest(kind = "sleep") {
   const infirmary = kind !== "breather" ? healingAt(character, character.currentLocationId, holdCfgNow()) : null;
   const infirmaryHealth = infirmary ? Math.max(0, Number(rec.infirmaryHealth ?? r.health) || 0) : 0;
   character.health = Math.min(character.maxHealth, character.health + r.health + infirmaryHealth);
+  // ✅ R35: a full night's rest lifts the seal a kill left (the_cut_thread's authored bound).
+  if (kind !== "breather") { if (character.craftSealedUntilRest) delete character.craftSealedUntilRest; }
+  // ⛔ A NIGHT CLEARS WHAT A NIGHT CAN, AND THE PLAYER IS TOLD WHAT IT COULD NOT. `persisted` is the whole
+  // point of the return shape: waking up still broken with no reason given is a mystery, not a rule.
+  // ⚠️ A BREATHER IS NOT A NIGHT, and the module says so — only `momentary` conditions lift there.
+  const rested = kind === "breather" ? clearOnRest(character, { kind: "breather" }) : clearOnRest(character, { kind: "sleep" });
+  const gained = [character.energy - e0 && `+${character.energy - e0} energy`, character.health - h0 && `+${character.health - h0} health`].filter(Boolean).join(", ");
+  return { r, infirmary, infirmaryHealth, rested, gained };
+}
+
+async function rest(kind = "sleep") {
+  if (busy) return;
+  if (await leaderDecides(l => kind === "breather" ? `The party stops when ${l} does.` : `The party sleeps when ${l} does.`, kind === "breather" ? "stop for an hour" : "sleep until morning")) return;
+  const { r, infirmary, infirmaryHealth, rested, gained } = restBody(kind);
+  countRest(character, kind === "breather" ? "breather" : "sleep");   // CCODE-771: the party rests with its leader
   if (kind === "breather") {
     advanceClock(character.clock, r.hours);
-    // ⚠️ A BREATHER IS NOT A NIGHT, and the module says so — only `momentary` conditions lift here.
-    const restedB = clearOnRest(character, { kind: "breather" });
     saveCharacter(character);
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `You take an hour off your feet. (${[character.energy - e0 && `+${character.energy - e0} energy`, character.health - h0 && `+${character.health - h0} health`].filter(Boolean).join(", ") || "you were already rested"})`
-      + conditionAside(restedB, "breather") });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You take an hour off your feet. (${gained || "you were already rested"})`
+      + conditionAside(rested, "breather") });
     return;
   }
   sceneTurns = [];
-  // ✅ R35: a full night's rest lifts the seal a kill left (the_cut_thread's authored bound).
-  if (character.craftSealedUntilRest) delete character.craftSealedUntilRest;
   sceneState = null; // hours pass — the old scene has dissolved
   const slept = nightHours(character.clock, r.hours);   // CCODE-757 (F71): a night ends in the light
   advanceClock(character.clock, slept);
-  // ⛔ A NIGHT CLEARS WHAT A NIGHT CAN, AND THE PLAYER IS TOLD WHAT IT COULD NOT. `persisted` is the whole
-  // point of the return shape: waking up still broken with no reason given is a mystery, not a rule.
-  const rested = clearOnRest(character, { kind: "sleep" });
   saveCharacter(character);
   const news = await maybeTick();
   if (await maybeRandomEncounter("onRest", news)) return; // the night was not quiet
@@ -21516,10 +21738,11 @@ function wireHoldingOffers() {
   // existed only to disambiguate them. The job list has one control per row, so there is nothing to disambiguate.
   // ✅ B6b: put out. She arrives with you if you are aboard (and the clock moves with her); otherwise she is at sea and the world
   // brings her in. A refusal is SAID — a control that silently does nothing is indistinguishable from a broken one.
-  for (const btn of app.querySelectorAll("[data-hold-sail]")) btn.onclick = () => {
+  for (const btn of app.querySelectorAll("[data-hold-sail]")) btn.onclick = async () => {
     const id = btn.dataset.holdSail; const sel = btn.parentElement?.querySelector(`select[data-hold-dest="${id}"]`);
     const h = (character.holdings || []).find(x => x.id === id); const to = sel?.value;
     if (!h || !to) return;
+    if (character.currentLocationId === h.locationId && await leaderDecides(l => `You are aboard, and the party goes where ${l} goes.`, `sail ${h.name} to ${CONTENT.locations?.[to]?.name || to}`)) return;
     const here = CONTENT.locations?.[h.locationId] || null;
     const r = sailHolding(character, h, to, { locations: CONTENT.locations, npcs: character.npcRegistry, cfg: CONTENT.rules?.economy?.carriage,
       routeDays: walkingDays(here, CONTENT.locations[to]), worldDay: absoluteWorldDay(), aboard: character.currentLocationId === h.locationId });
@@ -25287,10 +25510,11 @@ function renderJobsTab(selId = null) {
     dropJob(character, drop.dataset.jobDrop); _jobsUi.sel = null; saveCharacter(character); renderJobsTab();
   };
   const send = document.getElementById("job-send");
-  if (send && job) send.onclick = () => {
+  if (send && job) send.onclick = async () => {
     const pick = new Set((_jobsUi.pick[job.id] || []).map(String));
     const team = pool.filter(p => pick.has(String(p.id)) && !awayOnJob(character, p.id));
     if (!team.length) return;
+    if (team.some(p => p.isYou) && await leaderDecides(l => `You are in a party, and it goes where ${l} goes. Your people can do this one without you.`, `go and do “${job.label}”`)) return;
     const plan = planJob(job, team, ctx);
     const cost = jobCost(job);
     const jobReg2 = CONTENT.locations?.[job.where]?.regionId || null;
@@ -29638,6 +29862,16 @@ function renderPlay(turn, opts = {}) {
     // rules bind either way (onChoice/onFreeform route through duelRound/challengeStage/puzzleAttempt on an
     // active encounter). This is Erik's ask: obviously in an encounter, moves grouped in the gear, not clunky.
   }
+  // ⛔ AEVI 12-12 — WHAT THE PARTY DID SINCE YOUR LAST TURN goes AFTER your own telling and before your choices, under its own label:
+  // read top to bottom it is your turn, then theirs, then what you do now. As an italic aside it sat ABOVE your older telling in
+  // the same type, and nothing showed where theirs ended (Erik: "the catch up doesn't show you fully what has happened").
+  if (opts.partyCatchup?.length || opts.partyWent?.length) {
+    const blk = `<div class="party-catchup"><div class="sys-label">Since your last turn</div>${(opts.partyCatchup || []).map(b =>
+      `<div class="pc-beat"><div class="pc-who"><strong>${esc(b.name)}</strong> \u2014 ${esc(b.label)}${b.degree ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
+        String(b.told || b.summary || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`).join("")}${opts.partyWent?.length ? `<div class="pc-beat"><p>${esc(opts.partyWent.join(" "))}</p></div>` : ""}</div>`;
+    const at = main.indexOf('<div class="choices">');
+    main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
+  }
   main += `</div>`;
   if (turn || opts.error || opts.gmAside || opts.aside || (!busy && !opts.thinking)) {
     // SNG-031: surface the (fully-built) gambit system on genuinely plan-apt turns
@@ -29987,14 +30221,7 @@ function renderPlay(turn, opts = {}) {
     } else alert(r.why);
   };
   const findBtn = document.getElementById("party-find");
-  if (findBtn) findBtn.onclick = async () => {
-    findBtn.textContent = "Looking…";
-    const scenes = await listScenesAt(character.currentLocationId, { communityId: CONTENT.locations?.[character.currentLocationId]?.communityId || null, settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null });   // CCODE-359
-    const open = scenes.find(sc => !sc.party.some(m => m.characterId === character.id));
-    if (open && await askYes(`Join ${open.party.map(m => m.name).join(", ")} in their scene?`)) joinPartyScene(open.sceneId);
-    else if (await askYes("No party found here. Start a shared scene others can join?")) startPartyScene();
-    else renderPlay(character.activeScene?.lastTurn || null, {});
-  };
+  if (findBtn) findBtn.onclick = () => { findBtn.textContent = "Looking…"; lookForParty("No party found here. Start a shared scene others can join?"); };
   // ⛔ AEVI 12-12 (P34): "go meet them" / "plan the way" — the journey planner by the roads and gates this character knows, or a short walk.
   // ⛑ CCODE-763: a day or more is planned and waits; a short walk is asked about first, because walking it ends the scene here.
   document.querySelectorAll("[data-meet-loc]").forEach(b => b.onclick = async () => {
@@ -30005,15 +30232,7 @@ function renderPlay(turn, opts = {}) {
     if (await askYes(`Walk to ${to.name}? ${b.dataset.meetWho || "They"} was last seen there. The scene here ends.`)) await travelTo(loc);
   });
   const meetBtn = document.getElementById("traveler-meet");   // CCODE-359: the same door as the party button, from the line that says who is here
-  // ⚠️ NOT `click() ?? fallback`: `click()` returns undefined, so the fallback would ALSO run and search twice.
-  if (meetBtn) meetBtn.onclick = async () => {
-    const partyFind = document.getElementById("party-find");
-    if (partyFind) { partyFind.click(); return; }
-    const scenes = await listScenesAt(character.currentLocationId, { communityId: CONTENT.locations?.[character.currentLocationId]?.communityId || null, settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null });
-    const open = scenes.find(sc => !sc.party.some(m => m.characterId === character.id));
-    if (open && await askYes(`Join ${open.party.map(m => m.name).join(", ")} in their scene?`)) joinPartyScene(open.sceneId);
-    else if (await askYes("No shared scene is open here yet. Start one they can join?")) startPartyScene();
-  };
+  if (meetBtn) meetBtn.onclick = () => lookForParty("No shared scene is open here yet. Start one they can join?");
   const leaveBtn = document.getElementById("party-leave");
   if (leaveBtn) leaveBtn.onclick = () => leavePartyScene();
   // turn gate: not your turn → choices and Act wait (Ask GM stays open)

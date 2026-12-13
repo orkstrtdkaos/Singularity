@@ -2,7 +2,7 @@
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F107 · U34 · P41 after Session 11), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F113 · U35 · P41 after Session 12), raised in the same commit as the finding.
 
 ---
 
@@ -17,8 +17,11 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.30.0 | CCODE-758–760 | Stages already lived are asked about on a card; 107 crafts unlocked; endings report their pay |
 | 2.30.1 | CCODE-761, 762 | A planned road asks before it is walked; rooms are left behind; `tsc` 6 → 0 (P35) |
 | 2.30.2 | CCODE-763 + PR #3 | One Harmonic Heights (F83); the GM is told about other players nearby (F82); the meet-up is findable (P39, F76) |
+| 2.31.0 | CCODE-764–769 | Said, shown and held: claims, seeing through, lies that hold, the Codex's new sections (P27) |
+| 2.31.1 | CCODE-768 | A changed truth is kept with its days, and the right one ends |
+| 2.31.2 | CCODE-770 | The first live lie goes on record (F108); the GM doesn't voice another player (F107); the side panel keeps up with the banner (U34) |
 
-CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) already runs 2.30.2.
+CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
 
 ---
 
@@ -46,13 +49,16 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main 16:38 | PR #5, the opening globe's traveller lights | ⬜ Needs a new character (the lights come after the opening film) |
 | 2.29.0 | P29 / P30: the story said to a screen reader; landmarks | ✅ in code (CCODE-751): `#said` live region holds the newest telling; one `main`, one `nav`. No real screen reader yet |
 | 2.29.1 | F34, a moment picture on a crit | ❌ No picture on Vell's crit (turn 58). Not re-checked since |
-| 2.31.0 | Said: somebody's word is filed as "(claim) X says: …" | ❌ Live 17:40 (F108): Corvin's "never opened" was never filed. Session 12 read Vell's 17:47 save: 0 claims in 46 facts; Corvin's Codex page shows only "lawspeaker holding a disputed standing seal" |
+| 2.31.0 | Said: somebody's word is filed as "(claim) X says: …" | ❌ → answered in 2.31.2 (see below). Live 17:40 (F108): Corvin's "never opened" was never filed. Session 12 read Vell's 17:47 save: 0 claims in 46 facts; Corvin's Codex page shows only "lawspeaker holding a disputed standing seal" |
 | 2.31.0 | Seeing through: a truth craft turns a claim into "(lie, seen through)" | ◐ The telling sees through (Fault-Sense 8 vs 64, Verity 59 vs 67); the record doesn't, because there was no claim to expose. The admission went in as a shown fact and under the Codex's "Standing Seals", not Corvin's page (F108) |
 | 2.31.0 | Holding: Falsecraft / Made Truth makes a lie pass until it breaks | ⬜ Not checked. Neither Vell nor Halvard has a lie craft |
 | 2.31.0 | Codex: "What they've told you", "Lies you're holding up", "Heard, from nobody…" | ◐ Session 12, sandbox at 1264/390: with nothing filed, no section shows (right). Not yet seen with data from a real GM |
 | 2.31.0 | Shared: a people-scale lie heard as a claim in another player's game | ⬜ Not checked. Needs Falsecraft rank 3 or Necessary Fiction |
 | 2.31.1 | A changed truth is kept with both days (`change`) | ⬜ Not seen. No fact in Vell's save carries an end day yet |
 | 2.31.0 | CCode's note: a Codex entry with no heading | Seen, Session 12: the "two notebooks" lore entry (`label: ""`) is left out of every list and search; nothing is lost (The Missing Page holds the same fact) |
+| 2.31.2 | F108: a lie seen through is filed as "(lie, seen through)", and a new "he says…" as a claim | ⬜ Needs a live truth-craft turn. Corvin's two old lines stay plain facts by design |
+| 2.31.2 | F107: in a shared scene the GM writes no words or decisions for the other player | ⬜ Needs the next shared turn |
+| 2.31.2 | U34: the side panel says whose turn it is when the banner does | ⬜ Needs a shared scene |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
 ---
@@ -77,6 +83,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **The prices of the 107 crafts 2.30.0 unlocked.**
 - **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
 - **P26** (a cheaper model set for testing).
+- **F109: in a shared scene, whose clock and which room?** Vell read Day 5 dawn on the terrace and Halvard Day 1 evening in the reading room, side by side. CCode has asked Erik.
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
 
@@ -120,7 +127,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Accessibility:**
 - ~~P29 / F60, P30 / F61 / F63~~ ✅ in code since 2.29.0 (CCODE-751), seen in Session 11. Still owed: a real screen reader, and the rest/aside lines aren't announced (`sayAloud` takes only tellings).
 - ~~P34 / F80~~ ✅ (Session 10). ~~F78~~ ✅ (Session 11, 0 texts below AA on the page).
-- **F3:** 50 of 101 play-screen controls are under 24 px. The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off.
+- **F3:** 46 of 96 play-screen controls are under 24 px (Session 12; was 50 of 101). The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off.
 - **F89:** Plan's disabled "Run it" has no `title` or `aria-describedby` (the line under the buttons helps sighted players).
 
 **Journeys and the world:**
@@ -137,7 +144,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Smaller:**
 - F5 (Delete still sits 8 px from Play; re-measured Session 11)
 - F10, F49, F75, F89
-- ~~U4, U5, U19~~ ✅; U6, U8, U9, U12, U13, U25
+- ~~U4, U5, U19, U9, U13~~ ✅ (U9, U13 in Session 12); U6, U8, U12, U25
 - P5, P8, P13, P15, P16, P18 / F1, P20, P21, P22
 - P14: `docs/SKILLS.md` and `docs/APPARATUS.md` are stale
 
@@ -146,6 +153,14 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 ~~PR #4~~ merged 16:38 and ✅ seen on main in Session 11.
 
 ~~PR #8~~ **merged to main 17:15** (CI green: tsc, test): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Looked at at 1264 and 390 px. No version bump.
+
+**Draft [PR #9](https://github.com/orkstrtdkaos/Singularity/pull/9) (Session 12), ready to merge:** F110 (Look inside named a place the card says she hasn't heard of; the card and a cluster's chip now offer it only for known places), F111 ("Nothing authored… the reader is built and waiting on content" in plain words), F112 (the Codex/quest kind pill no longer spans the page). Looked at at 1264 and 390 px; smoke passes; how_it_works 4986 ok, 1 fail that main has too (§317). The hourly run's instructions say never merge, so it waits on Erik.
+
+**F110, leftover for CCode:** the region chip's ground line still names the holder of an unheard-of place ("The Castellany of the Echo Bridge"), and "Authored ground — N named sites" on the inside view is builder voice like F111.
+
+**CI is red on main** (`test` job, 2.31.2): §317 "every update says what it did" fails on 2.31.2's release notes. Found while testing PR #9.
+
+~~F107, F108, U34~~ shipped in 2.31.2 (18:06); live checks are rows in section 2.
 
 **Erik, 17:15: "Merge and push is the last step of the pipeline. Please remember."** Once tests, CI and the UI check pass, I merge my own PRs.
 

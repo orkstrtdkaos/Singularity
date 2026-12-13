@@ -15,7 +15,7 @@
 import { syncEnabled, fetchRepoJSON, pushMergedFile, ghList } from "./sync.js";
 import { smartClamp } from "./namematch.js"; // SNG-152: these strings cross into OTHER players' GM prompts — never sever mid-word
 
-const CAPS = { beats: 40, party: 6 };
+const CAPS = { beats: 40, party: 6, told: 8 };
 
 // BATCH-11 146b/c — scene lifecycle + open-scene index.
 // A scene is OPEN while it has members, isn't closed, and hasn't idled past TTL.
@@ -99,7 +99,12 @@ function memberOf(c) {
 export function addMember(scene, character) {
   if (scene.party.some(m => m.characterId === character.id)) return scene;
   if (scene.party.length >= CAPS.party) return scene;
-  return { ...scene, party: [...scene.party, memberOf(character)], updatedAt: new Date().toISOString() };
+  // ⛔ CCODE-771: COMING BACK DOES NOT HAND YOU THE LEAD. The live scene still named Halvard its leader from before he left, so joining Vell again would
+  // have made her hour and her place his, a moment after he was told they would be hers. A want from before you left is not one you have now.
+  const out = { ...scene, party: [...scene.party, memberOf(character)], updatedAt: new Date().toISOString() };
+  if (scene.leader && !scene.party.some(m => m.characterId === scene.leader)) delete out.leader;
+  if (scene.intents?.[character.id]) { const intents = { ...scene.intents }; delete intents[character.id]; out.intents = intents; }
+  return out;
 }
 
 export function removeMember(scene, characterId) {
@@ -107,6 +112,10 @@ export function removeMember(scene, characterId) {
   const turn = scene.turn === characterId ? (party[0]?.characterId ?? null) : scene.turn;
   const now = new Date().toISOString();
   const out = { ...scene, party, turn, updatedAt: now };
+  // ⛔ AEVI 12-12: WHO LEFT TAKES THEIR WANTS AND THEIR CROWN WITH THEM. Halvard left and the scene still named him leader and
+  // still told Vell's GM what he "wants"; a leader who is not here leads nobody, and a want with nobody wanting it is noise.
+  if (scene.intents?.[characterId]) { const intents = { ...scene.intents }; delete intents[characterId]; out.intents = intents; }
+  if (scene.leader === characterId) delete out.leader;
   if (!party.length) out.closedAt = now; // 146b: the last member leaving closes the scene
   return out;
 }
@@ -135,8 +144,16 @@ export function mergeBeat(scene, beat) {
     // clamped — but it silently dropped `unheard`, so an intent the party did not follow arrived in the log looking
     // like any other action and nothing downstream could tell them apart (SPEC_intent_heard_and_unheard §2).
     ...(beat.unheard ? { unheard: true } : {}),
-  }].slice(-CAPS.beats);
-  return { ...scene, beats, turn: nextTurn(scene, beat.by), updatedAt: beat.at };
+    // ⛔ AEVI 12-12 (Erik: "the catch up doesn't show you fully what has happened? it cuts off") — the 200-character summary is
+    // what the GM reads; the partner reads the TELLING. Display only: nothing that builds a prompt reads `told`. Only the newest
+    // CAPS.told beats keep it, so the file every member polls every 20 s stays small.
+    ...(beat.told ? { told: smartClamp(String(beat.told), 3000) } : {}),
+  }].slice(-CAPS.beats).map((b, i, all) => (b.told && i < all.length - CAPS.told) ? (({ told, ...rest }) => rest)(b) : b);
+  // ⛔ CCODE-771 — ONLY THE ONE WHOSE TURN IT IS PASSES THE TURN. What someone wanted and did not get is logged under THEIR name, and it moved the
+  // turn on from them: live, 12-12 23:56:33, Halvard's turn and Vell's unheard want were written half a second apart, and the turn was right only
+  // because the want landed first. A night the leader calls, or an arrival, is a beat too and takes nobody's turn either.
+  const turn = !beat.unheard && isMyTurn(scene, beat.by) ? nextTurn(scene, beat.by) : scene.turn;
+  return { ...scene, beats, turn, updatedAt: beat.at };
 }
 
 // ═══ THE SHARED POOL IS A LEDGER, NEVER A COUNTER (Aevi's ruling, 2026-09-05) ═══
@@ -272,7 +289,8 @@ export function stateIntent(scene, characterId, text, at = new Date().toISOStrin
 
 /** PURE. The intents, with names attached — the digest the GM narrates to the leader. */
 export function intentsOf(scene) {
-  return Object.entries(scene?.intents || {}).map(([by, v]) => ({
+  const here = new Set((scene?.party || []).map(m => m.characterId));   // AEVI 12-12: scenes written before removeMember cleaned up
+  return Object.entries(scene?.intents || {}).filter(([by]) => here.has(by)).map(([by, v]) => ({
     by, name: scene.party?.find(m => m.characterId === by)?.name || by, text: v?.text || "", at: v?.at || null,
   })).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 }

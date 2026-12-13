@@ -223,11 +223,182 @@
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "harmonic_heights_terrace",
+    "turns": [
+      {
+        "player": null,
+        "summary": "Deep in the night, Vell, Quill and Hessa Dunmarrow reach the edge of the lamplight on the lower terrace, where the loose, disagreeing voices of the choir begin.",
+        "narration": "Deep night on the lower terrace, and the Chime Line has gone quiet in the way a held breath is quiet. The wind-chimes the size of trees hang nearly still, and every footstep you take on the grown crystal carries upward in a small dry report. Behind you the signed leaf and its two witnesses are a bench away; ahead, the Terrace Edge falls off into dark, and somewhere out in it is the loose-voice choir Hessa agreed to walk you toward.\n\nHessa keeps a pace ahead with a coil of rope over one shoulder she has not put down, and she does not speak. Quill walks at your elbow with her coat pockets clinking softly, a notebook already half out of one of them. The air tastes faintly of cold stone. Out past the last lamp, a tone starts and does not finish: a low note, then the start of a second, then a third that does not agree with either. It does not sound like a choir. It sounds like several people each trying to remember the same song and each remembering a different one.\n\nHessa stops at the edge of the lamplight and lifts her chin toward the sound, then looks at you and says nothing about the coin. \"That's the Quiet Room's side,\" she says, low. \"Voices go loose there. I'll walk you to the door of it and not past.\"",
+        "at": "2026-12-13T16:34:00.480Z",
+        "day": 6
+      }
+    ],
+    "lastTurn": {
+      "narration": "Deep night on the lower terrace, and the Chime Line has gone quiet in the way a held breath is quiet. The wind-chimes the size of trees hang nearly still, and every footstep you take on the grown crystal carries upward in a small dry report. Behind you the signed leaf and its two witnesses are a bench away; ahead, the Terrace Edge falls off into dark, and somewhere out in it is the loose-voice choir Hessa agreed to walk you toward.\n\nHessa keeps a pace ahead with a coil of rope over one shoulder she has not put down, and she does not speak. Quill walks at your elbow with her coat pockets clinking softly, a notebook already half out of one of them. The air tastes faintly of cold stone. Out past the last lamp, a tone starts and does not finish: a low note, then the start of a second, then a third that does not agree with either. It does not sound like a choir. It sounds like several people each trying to remember the same song and each remembering a different one.\n\nHessa stops at the edge of the lamplight and lifts her chin toward the sound, then looks at you and says nothing about the coin. \"That's the Quiet Room's side,\" she says, low. \"Voices go loose there. I'll walk you to the door of it and not past.\"",
+      "sceneSummary": "Deep in the night, Vell, Quill and Hessa Dunmarrow reach the edge of the lamplight on the lower terrace, where the loose, disagreeing voices of the choir begin.",
+      "choices": [
+        {
+          "label": "Hold still at the edge of the light and listen to the three notes with Plain Seeing, to hear which of them is actually being sung",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Quill what she makes of the three notes that will not agree",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Hessa, plainly, what she has heard the voices say when they go loose here, and what she will not say",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Walk on toward the sound, one step ahead of Hessa, and see where the loose voices come from",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "risky"
+          ],
+          "abilityId": "thin_place_sense",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        }
+      ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "Vell has left the signed first leaf with Corvin and Ilse and is now walking out toward the loose-voice choir with Hessa and Quill, in the dark of the night."
+        }
+      ],
+      "scene": {
+        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the wind-chimes of the Chime Line hang nearly still, and a few loose, disagreeing tones drift in from the dark beyond, toward the Quiet Room.",
+        "npcsPresent": [
+          {
+            "name": "Hessa Dunmarrow",
+            "state": "standing a pace ahead with a coil of rope on one shoulder, looking toward the sound and waiting"
+          },
+          {
+            "name": "Quill",
+            "state": "at Vell's elbow, notebook half out of a pocket, listening hard"
+          }
+        ],
+        "objects": [
+          "the last lamp on its crystal post",
+          "the Chime Line's tree-sized chimes hanging nearly still",
+          "the dark drop of the Terrace Edge"
+        ],
+        "threads": [
+          "Hessa will walk Vell to the door of the loose-voice choir and not past it",
+          "Hessa is still owed her afternoon's coin in the morning",
+          "the signed leaf is with Corvin and Ilse"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Walked Vell out past the last lamp toward the loose-voice choir and stopped at its edge, repeating that she will go no further than the door.",
+          "learned": [
+            "Will walk Vell to the door of the Quiet Room's side and not past it"
+          ]
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Walking at Vell's elbow toward the loose voices, notebook ready."
+        }
+      ]
+    },
+    "sceneState": {
+      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the edge of the last lamplight beside the Terrace Edge; the wind-chimes of the Chime Line hang nearly still, and a few loose, disagreeing tones drift in from the dark beyond, toward the Quiet Room.",
+      "npcsPresent": [
+        {
+          "name": "Hessa Dunmarrow",
+          "state": "standing a pace ahead with a coil of rope on one shoulder, looking toward the sound and waiting"
+        },
+        {
+          "name": "Quill",
+          "state": "at Vell's elbow, notebook half out of a pocket, listening hard"
+        }
+      ],
+      "objects": [
+        "the last lamp on its crystal post",
+        "the Chime Line's tree-sized chimes hanging nearly still",
+        "the dark drop of the Terrace Edge"
+      ],
+      "threads": [
+        "Hessa will walk Vell to the door of the loose-voice choir and not past it",
+        "Hessa is still owed her afternoon's coin in the morning",
+        "the signed leaf is with Corvin and Ilse"
+      ]
+    },
+    "beats": 1,
+    "subPlace": null
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 1,
+    "hour": 2,
     "realAnchor": null,
     "part": 0.25
   },
@@ -437,14 +608,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Ilse accepts that a true account of the bundle must be written by a third hand and priced the work; the cracked third stone is still unseen by Vell.",
         "Vell has now seen the cracked third stone itself on Ilse's table; its crack spirals like the Kept Hunger's closing-ring, and the true account can be written from the thing.",
         "Vell has begun the true written account at Ilse's table, with Ilse reading each line back; the first leaf is a third full and the spiral comparison stands in it.",
         "The first leaf of the true account is finished and witnessed by Ilse Corvane Hathe, fixed under a Standing Word; Ilse wants Corvin to have it before the hall does.",
         "The first leaf is paid for and witnessed; Vell will take it to Corvin tonight with Ilse beside her, after settling with Hessa.",
         "Ilse's three crystals are counted and purse-sealed; the leaf is paid. Next is Hessa at the terrace wall, then Corvin with Ilse beside Vell.",
         "Vell has carried the signed first leaf up to Corvin's bench with Ilse beside her, having promised Hessa her coin aloud in the morning.",
-        "Vell put the signed first leaf into Corvin's hands with Ilse beside her; he is reading Ilse's witnessed name."
+        "Vell put the signed first leaf into Corvin's hands with Ilse beside her; he is reading Ilse's witnessed name.",
+        "Vell has left the signed first leaf with Corvin and Ilse and is now walking out toward the loose-voice choir with Hessa and Quill, in the dark of the night."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1165,7 +1336,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d5] Watched the group go down the steps; her stillness helped keep the crowd back.",
         "[d5] Still watching the shape of the thing below",
         "[d5] Gave Vell the smallest tilt of the chin toward the hall.",
         "[d5] Told Vell a woman in a grey cantor's stole entered the hall unannounced and the door was opened for her before she knocked.",
@@ -1174,17 +1344,18 @@
         "[d5] Said she would know the grey-stoled woman's face again and offered to watch the hall steps and say yes or no to a face, nothing more.",
         "[d5] Agreed fair coin to watch the hall steps and kitchen yard; her name stays out of it and she may stop whenever it exceeds watching.",
         "[d5] Vell told her aloud, at the crate, that her coin is owed and will be brought in the morning; she nodded and said she would be on the wall.",
-        "[d5] Vell asked her plainly to walk out to the loose-voice choir, owning the afternoon's debt and naming what she would not ask; Hessa agreed to the walking and no further."
+        "[d5] Vell asked her plainly to walk out to the loose-voice choir, owning the afternoon's debt and naming what she would not ask; Hessa agreed to the walking and no further.",
+        "[d6] Walked Vell out past the last lamp toward the loose-voice choir and stopped at its edge, repeating that she will go no further than the door."
       ],
       "knownFacts": [
-        "The woman in the grey stole came up the front steps as if wanting to be seen and not stopped",
         "Hauls for the terrace wardens, paid by the week regardless of what she says",
         "Asked no honest question about the grey-stoled woman for three days before Vell",
         "Would know the grey-stoled woman's face again: a mole under the left eye, a scuffed heel on the right boot",
         "Never saw the grey-stoled woman leave by the front steps",
         "Cannot leave the wall until the week's rope is paid out",
         "Agreed to be paid fair coin for an afternoon's watch, on stated terms, with her name kept out of it",
-        "Does not like places where voices go loose"
+        "Does not like places where voices go loose",
+        "Will walk Vell to the door of the Quiet Room's side and not past it"
       ],
       "skillsObserved": [
         "close observation of who enters the hall",
@@ -1201,9 +1372,9 @@
       "domainsSource": "derived",
       "lastSeen": {
         "locationId": "harmonic_heights_terrace",
-        "day": 5
+        "day": 6
       },
-      "met": 14
+      "met": 15
     },
     "the-lawspeaker-of-the-lower-terrace": {
       "id": "the-lawspeaker-of-the-lower-terrace",
@@ -1264,7 +1435,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d5] Walked the kitchen yard's edge with Vell; admitted she is less sure the wax is a cantor's than she sounded.",
         "[d5] Followed Vell into the Cantor's kitchen room, silent, holding the folded leaf.",
         "[d5] Asked whether the third stone's crack matched the Kept Hunger's; Ilse could not say.",
         "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
@@ -1273,7 +1443,8 @@
         "[d5] Held the sheet and said a fixed leaf cannot be quietly unsaid.",
         "[d5] Stayed quiet at Vell's shoulder through the settling of the pay.",
         "[d5] Stood quiet at Vell's shoulder through the counting, and let out a breath when the coin was done.",
-        "[d5] Followed Vell down from the bench and watched Hessa agree."
+        "[d5] Followed Vell down from the bench and watched Hessa agree.",
+        "[d6] Walking at Vell's elbow toward the loose voices, notebook ready."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1291,9 +1462,9 @@
       "domainsSource": "derived",
       "lastSeen": {
         "locationId": "harmonic_heights_terrace",
-        "day": 5
+        "day": 6
       },
-      "met": 12
+      "met": 13
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1595,7 +1766,7 @@
   },
   "worldState": {
     "schemaVersion": 1,
-    "lastTickDay": 5,
+    "lastTickDay": 6,
     "eventStages": {
       "water_crisis": {
         "stage": 2,
@@ -1815,7 +1986,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.32.9",
+    "updatesToldTo": "2.32.10",
     "pressureQueue": [
       {
         "source": "threat-attack",
@@ -2317,6 +2488,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.32.9 — 1 changed.",
         "loggedAt": "2026-12-13T15:51:51.111Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.32.10",
+        "worldDay": 166,
+        "text": "The game was updated to v2.32.10 — 4 fixed.",
+        "loggedAt": "2026-12-13T16:33:46.003Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -2349,7 +2528,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 3999,
+    "lastGenCount": 4000,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -2378,7 +2557,7 @@
         "unmaker.clearing"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T15:51:44.998Z",
+    "lastSharedReadAt": "2026-12-13T16:33:40.973Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -3228,7 +3407,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 99,
+    "turnsSinceOffer": 100,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6848,8 +7027,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "raid",
-      "lastVerbDay": 5,
+      "lastVerb": "tribute",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": null,
       "grownHeads": 23,
@@ -6860,24 +7039,24 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "fence",
-      "lastVerbDay": 5
+      "lastVerb": "smuggle",
+      "lastVerbDay": 6
     },
     "power_echo_bridge": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5
+      "lastVerb": "patrol",
+      "lastVerbDay": 6
     },
     "power_ender_host": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "feud",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "expand"
     },
@@ -6886,8 +7065,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "inform",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "expand",
       "grownHeads": 32,
@@ -6898,8 +7077,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "tax",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "expand",
       "grownHeads": 28,
@@ -6910,9 +7089,9 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5,
-      "wins": 1,
+      "lastVerb": "quest",
+      "lastVerbDay": 6,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -6922,8 +7101,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "crusade",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": null,
       "grownHeads": 28,
@@ -6938,8 +7117,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": "quest",
       "lossFrom": null,
@@ -6956,8 +7135,8 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "lastVerb": "crusade",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "lost": {
         "0": 30
       },
@@ -6973,16 +7152,16 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 5
+      "lastVerb": "patrol",
+      "lastVerbDay": 6
     },
     "power_cairnhold_wardens": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "tax",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": "quest",
       "grownHeads": 32,
@@ -6993,8 +7172,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 5,
+      "lastVerb": "crusade",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": null,
       "lossFrom": null,
@@ -7006,8 +7185,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "tax",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": "expand",
       "grownHeads": 52,
@@ -7018,8 +7197,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "tax",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
@@ -7030,8 +7209,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 5,
+      "lastVerb": "levy",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": "expand",
       "grownHeads": 44,
@@ -7042,8 +7221,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -7058,8 +7237,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "quest",
       "grownHeads": 24,
@@ -7070,8 +7249,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
@@ -7082,16 +7261,16 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5
+      "lastVerb": "patrol",
+      "lastVerbDay": 6
     },
     "power_keepers_of_the_told_ground": {
       "known": {
         "how": "home",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "quest",
       "grownHeads": 10,
@@ -7102,8 +7281,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "quest",
       "grownHeads": 30,
@@ -7114,8 +7293,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "expand",
       "grownHeads": 26,
@@ -7126,16 +7305,16 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "protect",
+      "lastVerbDay": 6
     },
     "power_the_ones_called": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": "quest",
       "grownHeads": 7,
@@ -7146,9 +7325,9 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5,
-      "wins": 1,
+      "lastVerb": "quest",
+      "lastVerbDay": 6,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -7158,8 +7337,8 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 1,
       "winHow": "recruit"
     },
@@ -7168,64 +7347,64 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "protect",
+      "lastVerbDay": 6
     },
     "power_greyspire": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "tax",
-      "lastVerbDay": 5
+      "lastVerb": "protect",
+      "lastVerbDay": 6
     },
     "power_deepmark": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "tax",
+      "lastVerbDay": 6
     },
     "power_undermere": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "protect",
+      "lastVerbDay": 6
     },
     "power_evenwood": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 5
+      "lastVerb": "protect",
+      "lastVerbDay": 6
     },
     "power_silverbough": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 5
+      "lastVerb": "inform",
+      "lastVerbDay": 6
     },
     "power_highmere": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "protect",
+      "lastVerbDay": 6
     },
     "power_windspire": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
@@ -7236,34 +7415,34 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5
+      "lastVerb": "inform",
+      "lastVerbDay": 6
     },
     "power_saltmarch": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "tax",
+      "lastVerbDay": 6
     },
     "power_greywater_kin": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5
+      "lastVerb": "inform",
+      "lastVerbDay": 6
     },
     "power_tidewrought": {
       "known": {
         "how": "home",
         "day": 0
       },
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
-      "wins": 0,
-      "winHow": "recruit",
+      "lastVerb": "expand",
+      "lastVerbDay": 6,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
     },
@@ -7272,36 +7451,36 @@
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5
+      "lastVerb": "inform",
+      "lastVerbDay": 6
     },
     "power_leviathan_road": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "patrol",
-      "lastVerbDay": 5
+      "lastVerb": "feud",
+      "lastVerbDay": 6
     },
     "power_hanging_weather": {
       "known": {
         "how": "renown",
         "day": 0
       },
-      "lastVerb": "protect",
-      "lastVerbDay": 5
+      "lastVerb": "patrol",
+      "lastVerbDay": 6
     },
     "power_switchback_tollmen": {
-      "lastVerb": "tribute",
-      "lastVerbDay": 5
+      "lastVerb": "toll",
+      "lastVerbDay": 6
     },
     "power_edge_riders": {
-      "lastVerb": "tribute",
-      "lastVerbDay": 5
+      "lastVerb": "extort",
+      "lastVerbDay": 6
     },
     "power_keelmouth_slip": {
-      "lastVerb": "protect",
-      "lastVerbDay": 5,
+      "lastVerb": "quest",
+      "lastVerbDay": 6,
       "wins": 0,
       "winHow": null,
       "lossFrom": null,
@@ -7309,8 +7488,8 @@
       "losses": 0
     },
     "power_firstsight_barony": {
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "feud",
+      "lastVerbDay": 6,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -7318,16 +7497,16 @@
         "0": 14
       },
       "shrankDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 5
     },
     "power_blaze_unshadowed": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
-      "wins": 0,
-      "winHow": null,
+      "lastVerb": "expand",
+      "lastVerbDay": 6,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
       "lossFrom": null,
@@ -7339,24 +7518,24 @@
       "shrankDay": 2
     },
     "power_flesh_temple": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
     },
     "power_vacated_custody": {
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "protect",
+      "lastVerbDay": 6,
       "wins": 1,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
     },
     "power_the_ceaseless": {
-      "lastVerb": "expand",
-      "lastVerbDay": 5,
+      "lastVerb": "recruit",
+      "lastVerbDay": 6,
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
@@ -7364,22 +7543,22 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 1,
-      "winHow": "expand",
+      "wins": 2,
+      "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
     },
     "power_long_choir": {
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
-      "wins": 0,
-      "winHow": "quest",
+      "lastVerb": "recruit",
+      "lastVerbDay": 6,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
     },
     "power_harvest_hand": {
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
@@ -7392,10 +7571,10 @@
       "lossFrom": null,
       "lossHow": null,
       "losses": 0,
-      "lastVerb": "recruit",
-      "lastVerbDay": 5,
+      "lastVerb": "expand",
+      "lastVerbDay": 6,
       "wins": 0,
-      "winHow": "recruit",
+      "winHow": null,
       "grownHeads": 16,
       "grewDay": 2,
       "lost": {
@@ -7404,36 +7583,36 @@
       "shrankDay": 3
     },
     "power_harborward": {
-      "lastVerb": "quest",
-      "lastVerbDay": 5,
+      "lastVerb": "patrol",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
     },
     "power_hand_of_the_open_figure": {
-      "lastVerb": "patrol",
-      "lastVerbDay": 5,
-      "wins": 1,
+      "lastVerb": "recruit",
+      "lastVerbDay": 6,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
     },
     "power_the_bloodless_hold": {
-      "lastVerb": "levy",
-      "lastVerbDay": 5,
-      "wins": 2,
+      "lastVerb": "expand",
+      "lastVerbDay": 6,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
     },
     "power_council_of_mavens": {
-      "lastVerb": "inform",
-      "lastVerbDay": 5
+      "lastVerb": "patrol",
+      "lastVerbDay": 6
     },
     "power_sunfold": {
-      "lastVerb": "protect",
-      "lastVerbDay": 5,
+      "lastVerb": "tax",
+      "lastVerbDay": 6,
       "wins": 2,
       "winHow": "recruit"
     }
@@ -7769,8 +7948,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797177618663,
-  "rev": 301,
+  "updatedAt": 1797179640480,
+  "rev": 304,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -7787,7 +7966,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 31
+    "the_echo_vale": 32
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -8111,7 +8290,7 @@
     "creature": {},
     "item": {}
   },
-  "_lastProjectDay": 5,
+  "_lastProjectDay": 6,
   "featureOffers": [],
   "jobs": {
     "board": [],
@@ -8153,10 +8332,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T16:00:18.656Z",
+      "lastAt": "2026-12-13T16:34:00.469Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 22
+      "beats": 23
     }
   ],
   "filmsUnlocked": {
@@ -8708,12 +8887,12 @@
   "_opEmitted": {
     "sceneSummary": 84,
     "choices": 83,
-    "questUpdates": 76,
+    "questUpdates": 77,
     "scene": 83,
-    "factUpdates": 56,
+    "factUpdates": 55,
     "codexUpdates": 67,
     "placeUpdates": 37,
-    "sceneEnded": 78,
+    "sceneEnded": 77,
     "generateRequest": 2,
     "characterDeltas": 67,
     "npcUpdates": 74,
@@ -9177,7 +9356,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 53,
+  "_sincePair": 54,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9297,481 +9476,481 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "location": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "region": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "mapHere": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "groundDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sovereignMark": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "seats": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "lore": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "traditionMotiveDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sheetsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 25
     },
     "rules": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "recentTurns": {
-      "reached": 27,
+      "reached": 28,
       "produced": 25
     },
     "timeLabel": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "npcRegistryDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "mintedUnmetDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "standingDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "recalledDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "caravansDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "presenceDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sceneState": {
-      "reached": 27,
+      "reached": 28,
       "produced": 25
     },
     "holdingsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "archDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "debtsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "questsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "structuredQuestsDetail": {
-      "reached": 27,
-      "produced": 3
+      "reached": 28,
+      "produced": 4
     },
     "traditionArcDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "companionsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "placeMemoryDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "agesMissingDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "newsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "worldArcsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "legendsPursuableDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "reachableDeadDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "resolution": {
-      "reached": 27,
+      "reached": 28,
       "produced": 27
     },
     "playerInput": {
-      "reached": 27,
-      "produced": 0
+      "reached": 28,
+      "produced": 1
     },
     "exactWords": {
-      "reached": 27,
+      "reached": 28,
       "produced": 10
     },
     "travelDirective": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 2
     },
     "encounterOfferDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 27,
-      "produced": 3
+      "reached": 28,
+      "produced": 4
     },
     "teacherOfferDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 15
     },
     "pairDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "heldDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 4
     },
     "placeSlipDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "claimsDetail": {
-      "reached": 27,
-      "produced": 26
+      "reached": 28,
+      "produced": 27
     },
     "evolvedItemsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "perilNote": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "bookkeepingRestate": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "heldMeetDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "repairPanelDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "teacherDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "availableEncounters": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "partyDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "registerDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "legendDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "assignmentsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "schoolsDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "sharedCanonDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "wishesDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "journeyDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "benchDetail": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "housesHereDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 27,
-      "produced": 27
+      "reached": 28,
+      "produced": 28
     },
     "jobsDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 27,
+      "reached": 28,
       "produced": 14
     },
     "passageDetail": {
-      "reached": 26,
+      "reached": 27,
       "produced": 0
     }
   },
   "_fireTests": {
-    "at": "2026-12-13T15:55:55.692Z",
-    "build": "2.32.9",
+    "at": "2026-12-13T16:34:00.660Z",
+    "build": "2.32.10",
     "results": [
       {
         "op": "jobOps",
@@ -9927,13 +10106,6 @@
   },
   "storyBefore": [
     {
-      "player": "Ask to come in and sit, and let Verity run under whatever she says",
-      "summary": "You ask it plainly, a visitor's question and not a demand: may you come in and sit? Verity comes up under the words…",
-      "narration": "You ask it plainly, a visitor's question and not a demand: may you come in and sit? Verity comes up under the words, quiet and level, and you listen to her answer the way you would read a column of figures.\n\nShe does not hesitate. \"Come in. Mind the step, it dips.\" The door swings wide on a narrow stone passage, the kettle ticking somewhere to the left, the air smelling of wet wool and old tea. Nothing in what she says gives against the true. She is glad of it, or tired enough to look glad: Corvin has been telling the terrace for days that a Verist would come, and she says she would sooner meet you at her own door than have you find her through someone else's mouth. That holds. It is the first sentence she has given you with nothing laid over it.\n\nQuill follows a half-step behind, folded leaf pressed flat against her coat, and she is not talking, which is its own report. The woman leads you into a small room off the passage: a table scrubbed pale, two stools and a bench, a lamp not yet lit, a kettle on a hook over banked coals. On the table sits a cloth-wrapped bundle, tied back with plain cord. She sets herself on the far stool with her back to the wall and her hands open on her knees, the way a person sits who means to be looked at. \"Ilse Corvane Hathe,\" she says, before you can ask. \"I'll save you the trouble of the second question. Yes, I opened it. Ask what you came to ask.\"",
-      "degree": "success",
-      "at": "2026-12-13T15:27:08.566Z"
-    },
-    {
       "player": "Ask her what was in the bundle when she opened it, and what she tied back in its place",
       "summary": "Under Verity, Ilse Corvane Hathe admitted she opened the bundle, found three seal-stones, one already cracked, and tied back two plus a river-pebble in the third's felt without telling anyone.",
       "narration": "You put it to her as a colleague would, and Verity comes up under the words. \"When you opened the bundle, what was in it? And what did you tie back in its place?\" Ilse does not look at the kettle or at Quill. She looks at her own open hands. \"Seal-stones,\" she says. \"Three of them, wrapped separately in grey felt, with the lawspeaker's bearing-slip folded between the second and third. I counted them against the slip on this table. All three were there.\"\n\nShe stops, and the answer bends. \"I tied back two.\" Under Verity it holds true, and you hear where it costs her. The third stone she took out because the closing-ring on it was already cracked when she lifted the felt, and she would not tie a cracked thing back into a sealed parcel and call the parcel whole. She wrapped a plain river-pebble in its felt to keep the weight right, and she told no one, not Corvin, not the hall. \"Settling it properly,\" she says, and for the first time her carrying voice drops below its careful level. \"That was my word for it. It is not what I did.\"\n\nQuill's pencil has stopped. She takes a half-step, as if to speak, and keeps it to a breath: \"Cracked the way the Kept Hunger's was?\" Ilse's eyes close briefly. \"I did not look at it long enough to say.\" Verity gives no answer on that. She may mean she did not look, or that she would rather not have looked.",
@@ -10017,7 +10189,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 14,
+    "read": 15,
     "found": 0,
     "last": []
   },
@@ -10031,5 +10203,6 @@
     "quest-what-the-water-remembers-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20tracker%20following%20a%20poisoned%20river%20upstream%20to%20a%20half-buried%20pre-Transition%20structure%20emerging%20from%20a%20hillside%2C%20wrongness%20in%20the%20water%2C%20survey-grid%20lights%20faint%20in%20the%20dusk.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=39268&nologo=true",
     "quest-the-choir-that-means-nothing": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20drifting%20region%20of%20pale%2C%20mouthless%20singing%20figures%20on%20a%20hillside%20%E2%80%94%20expression%20severed%20from%20all%20feeling%2C%20a%20hollow%20choir%20spreading%20like%20fog%2C%20their%20song%20visible%20as%20colourless%20ripples%20in%20the%20air.%20A%20Threnodist%20master%20at%20the%20edge%2C%20appalled.%20Epic%20scale%2C%20desaturated%2C%20uncanny.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=40937&nologo=true",
     "quest-the-choir-that-means-nothing-stage-s1": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20lone%20figure%20at%20the%20edge%20of%20a%20spreading%20fog%20of%20pale%20singing%20shapes%2C%20mapping%20its%20growth%2C%20the%20drift%20stretching%20to%20the%20horizon.%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=61999&nologo=true"
-  }
+  },
+  "_exchangeReceipts": []
 }

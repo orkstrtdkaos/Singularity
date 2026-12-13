@@ -101,7 +101,7 @@ I took Halvard's turn under the player Klee and Usnea's under Erik, in one tab, 
 | Usnea | Opened Erik → Play (Splarf's row: "It was waiting for the new version… Last sent up 5 hours ago"; not touched) | Day 13 header. "Everybody else has chosen. The round waits for you." | load 8 s |
 | Usnea | "Ask Aevi what she remembers of the roads before she found you" (his own thread: his light-companion) | "You chose: … Everybody has chosen." then **"That hasn't reached the party yet. It will be sent again in a moment."**, for over a minute; the console, every 7 s: `[party] scene push failed: Invalid regular expression: /(?<!\p{L})Tuning\-warden(?!\p{L})/u: Invalid escape`. Origin: round 1, two locks (Vell, Halvard); Usnea's save went up, his lock didn't | never told |
 
-**Stopped there**: the round can't be told until F129 is fixed. Fixed on **[PR #12](https://github.com/orkstrtdkaos/Singularity/pull/12)** (engine, so not merged; Erik, 22:30: leave it for CCode). When it's live, reloading Usnea's game should send his lock and tell round 1.
+**Stopped there**: the round can't be told until F129 is fixed. **22:40: PR #12 merged as v2.32.3.** Vell was saved at 22:36–22:37 from a game that wasn't mine, so I didn't reopen anyone on top of it; round 1 is for the next run or the live session. Fixed on **[PR #12](https://github.com/orkstrtdkaos/Singularity/pull/12)** (engine, so not merged; Erik, 22:30: leave it for CCode). When it's live, reloading Usnea's game should send his lock and tell round 1.
 
 ### After the PR: 2.32.1 and 2.32.2, live at 22:16
 

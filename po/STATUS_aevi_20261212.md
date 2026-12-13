@@ -95,6 +95,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock's 5 energy: ✅ said since 2.32.1 (seen live 22:16) |
 | 2.32.0 S3 | One GM call per round; same shared text on every screen; private part only on its owner's; a failed call keeps the locks | ❌ Erik, 22:21: take the others' turns. Vell locked, Halvard backed her up, Usnea chose, and **his lock never reached the table**: a hyphenated name ("Tuning-warden") throws in `engine/table.js` `factsOf` and fails every scene push (**F129, P0**). Fix on **PR #12**, left for CCode (Erik, 22:30). Also seen: three clocks at one table (F130), Halvard's choices from before Vell's beat (F131) |
 | 2.32.0 | The leader's calls: wait, go on without, let the GM play them | ◐ Seen, not pressed (each acts on another player's character). They appear the moment the leader locks (U43, needs Erik) |
+| 2.32.3 | F129: a hyphenated name no longer stops the party (PR #12) | ⬜ Shipped 22:40. Not yet seen live: Usnea's held lock reaching the table and round 1 being told. Vell's save was written at 22:36–22:37 by somebody else's open game, so I didn't reload on top of it |
 | 2.32.1 | F127 / P44: Usnea is one person in Vell's game | ✅ Session 16, live 22:16: Usnea under Party only, no ＋, the claim is Usnea's. ◐ The shared table's `table.cast` still holds `tamsin-oakhollow-ruhn` (22:18) |
 | 2.32.2 | F128: a claim once; the Codex list marks claims | ✅ Session 16, live: "4 facts · 1 claim" on the Kept Hunger, "(claim) Usnea Beard says…" |
 | 2.32.1 | CCode's S6 list: a joint act told as one; away kept modest; a cover that hurts; scroll-back after rounds at 390 px | ⬜ Needs the others at the table (S6). "↑ The story so far" is present (seen, not scrolled) |
@@ -132,7 +133,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ### B. Ready for CCode (no decision needed)
 
-**⚠️ P0 first: F129 / [PR #12](https://github.com/orkstrtdkaos/Singularity/pull/12).** A hyphenated name in a shared scene throws in `engine/table.js` `factsOf` (`\-` under the `u` flag) and every scene push fails; Usnea's lock for round 1 is stuck. The fix and a §462 check are on PR #12 (tests 5192 ok); Erik asked that CCode take it. Then: **F130** three clocks at one table (Day 5 / 2 / 13) and **F131** a member's choices written before the table's newest beat.
+~~**F129 / PR #12**~~ ✅ **merged 22:40 as v2.32.3** (a hyphenated name no longer stops the party). Usnea's round-1 lock should go up the next time his game loads; round 1's telling not yet seen. Still open: **F130** three clocks at one table (Day 5 / 2 / 13) and **F131** a member's choices written before the table's newest beat.
 
 **Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
 

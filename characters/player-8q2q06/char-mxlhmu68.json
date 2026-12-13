@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 57,
+  "xp": 62,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -134,41 +134,29 @@
         "narration": "You press, low and steady, under the arch: whose hand held the seal that day? Hale Ostrander's face closes like a shutter. The gauge at his belt clicks against the stone as he steps back, and he says the yard keeps no account of who touches a seal, only of whose name is cut under it. Then he looks past your shoulder, toward the causeway, and keeps looking. Whatever you were after, he is no longer weighing your question. He is weighing the dark behind you.\n\nBristle has gone stiff against your leg, the wire of his coat raised along the spine, a low sound working in his chest. Beside you Ysolt has stopped breathing loudly. The lit window at the far end of the court throws one yellow bar across the flagstones, and nothing moves in it. The clerk's voice drops to a whisper: you are not to ask that here, not tonight, and not with the gate open at your back.\n\nYou have pushed too hard and too soon. He will not answer, and he has stopped trusting the quiet between you. The wet cold off the river is coming through the arch, and the spoil you saw disturbed on the causeway is somewhere out in it.",
         "degree": "failure",
         "at": "2026-12-13T10:51:52.625Z"
+      },
+      {
+        "player": "Tell Hale you will not press again, and ask only what he saw come down the road tonight",
+        "summary": "You eased off the seal question and asked only what came down the road; Hale admitted a lightless, oddly loaded cart took the left-hand causeway fork after hours and never returned.",
+        "narration": "You hold up an open hand, palm out, and let the question go. \"No more about the seal,\" you say. \"I'll leave it. Just tell me what came down the road tonight.\" Hale Ostrander's shoulders come down a finger's width. His thumb stops worrying the gauge at his belt. He looks at the lit window, then at the dark under the arch, and when he speaks it is the low flat voice of a man reading figures aloud.\n\n\"A cart,\" he says. \"Two hours past the last bell, which the Weighmaster's carts do not run. No lantern on it. It went the left-hand fork toward the causeway and did not stop at the arch to be weighed.\" He swallows. \"Nobody weighs nothing, so I wrote nothing. But I heard the wheels, and the wheels were loaded wrong. Too light to be stone, too heavy to be empty.\"\n\nBristle has not eased, but the growl has thinned to a held breath, his nose working toward the causeway. Ysolt Brandreth shifts her weight beside you and says quietly that the left-hand cut is where the spoil was raked back over the slabs. Hale does not answer her, which is its own answer. He only adds, almost to himself, that the cart had not come back, and that he has been watching the road for it ever since.",
+        "degree": "success",
+        "at": "2026-12-13T10:52:28.427Z"
       }
     ],
     "lastTurn": {
-      "narration": "You press, low and steady, under the arch: whose hand held the seal that day? Hale Ostrander's face closes like a shutter. The gauge at his belt clicks against the stone as he steps back, and he says the yard keeps no account of who touches a seal, only of whose name is cut under it. Then he looks past your shoulder, toward the causeway, and keeps looking. Whatever you were after, he is no longer weighing your question. He is weighing the dark behind you.\n\nBristle has gone stiff against your leg, the wire of his coat raised along the spine, a low sound working in his chest. Beside you Ysolt has stopped breathing loudly. The lit window at the far end of the court throws one yellow bar across the flagstones, and nothing moves in it. The clerk's voice drops to a whisper: you are not to ask that here, not tonight, and not with the gate open at your back.\n\nYou have pushed too hard and too soon. He will not answer, and he has stopped trusting the quiet between you. The wet cold off the river is coming through the arch, and the spoil you saw disturbed on the causeway is somewhere out in it.",
-      "sceneSummary": "You pressed Hale Ostrander for the name behind the Registrar's seal; he shut down, afraid of something out on the causeway, and Bristle bristled at the dark behind you.",
+      "narration": "You hold up an open hand, palm out, and let the question go. \"No more about the seal,\" you say. \"I'll leave it. Just tell me what came down the road tonight.\" Hale Ostrander's shoulders come down a finger's width. His thumb stops worrying the gauge at his belt. He looks at the lit window, then at the dark under the arch, and when he speaks it is the low flat voice of a man reading figures aloud.\n\n\"A cart,\" he says. \"Two hours past the last bell, which the Weighmaster's carts do not run. No lantern on it. It went the left-hand fork toward the causeway and did not stop at the arch to be weighed.\" He swallows. \"Nobody weighs nothing, so I wrote nothing. But I heard the wheels, and the wheels were loaded wrong. Too light to be stone, too heavy to be empty.\"\n\nBristle has not eased, but the growl has thinned to a held breath, his nose working toward the causeway. Ysolt Brandreth shifts her weight beside you and says quietly that the left-hand cut is where the spoil was raked back over the slabs. Hale does not answer her, which is its own answer. He only adds, almost to himself, that the cart had not come back, and that he has been watching the road for it ever since.",
+      "sceneSummary": "You eased off the seal question and asked only what came down the road; Hale admitted a lightless, oddly loaded cart took the left-hand causeway fork after hours and never returned.",
       "choices": [
         {
-          "label": "Keep your voice down and step with Ysolt into the shadow of the arch to watch the causeway",
+          "label": "Ask Hale whether the cart carried a mark, a sound, or a smell you could follow",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful",
-            "hide"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Tell Hale you will not press again, and ask only what he saw come down the road tonight",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
+            "study",
             "persuade",
-            "comfort",
             "careful"
           ],
           "abilityId": null,
@@ -179,16 +167,16 @@
           "emergenceId": null
         },
         {
-          "label": "Let Bristle lead you quietly out along the causeway toward whatever he is growling at",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "sneak",
-            "risky"
+            "travel",
+            "careful"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -198,20 +186,39 @@
           "emergenceId": null
         },
         {
-          "label": "Take your leave of the yard and walk Ysolt back down toward the quay before the night closes in",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Set Bristle low at the arch and let him read whatever is waiting out on the causeway",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
+            "scout",
+            "guard",
             "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Hale to open the yard's receiving book so you can see whether any hand logged that cart",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null
         }
@@ -227,38 +234,24 @@
         {
           "op": "progress",
           "questId": "the-oar-kept-end-for-end",
-          "note": "You pressed the clerk too hard for the seal-holder's name and he shut down, frightened of whatever is out on the causeway."
+          "note": "Backed off the seal question and learned a lightless cart took the causeway's left-hand fork after hours and never came back."
         }
       ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "gate-yard-clerk",
-          "here": true,
-          "note": "Refused to name the seal-holder and grew visibly afraid, watching the causeway behind you.",
-          "relationshipDelta": -1
-        },
-        {
-          "op": "update",
-          "npcId": "ysolt-brandreth",
-          "here": true,
-          "note": "Went quiet and still beside you as the clerk shut down."
-        }
-      ],
+      "stageOps": [],
       "scene": {
         "setting": "Under the low arch of the Weighmaster's gate yard at Bedrock, deep night, the dressed-stone court behind you lit by a single yellow window and the wet cold of the river drifting in off the causeway.",
         "npcsPresent": [
           {
             "name": "Hale Ostrander",
-            "state": "backed away, one hand on his tolerance gauge, watching the dark beyond the arch and refusing to answer"
+            "state": "eased a little, speaking in a low flat voice, still watching the road beyond the arch"
           },
           {
             "name": "Ysolt Brandreth",
-            "state": "standing close beside you, silent and watchful"
+            "state": "standing close beside you, watchful, her attention on the left-hand causeway fork"
           },
           {
             "name": "Bristle",
-            "state": "rigid at your leg, hackles up, growling low toward the causeway"
+            "state": "stiff at your leg, growl thinned to a held breath, nose working toward the causeway"
           }
         ],
         "objects": [
@@ -268,14 +261,54 @@
           "the left-hand causeway fork beyond the arch"
         ],
         "threads": [
-          "Hale will not name who held the Registrar's seal",
-          "something out on the causeway has the clerk and Bristle on edge",
+          "a lightless, oddly loaded cart took the left-hand causeway fork and has not returned",
+          "Hale still has not named who held the Registrar's seal",
           "the raked spoil on the causeway was pulled back across the slabs behind you"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "gate-yard-clerk",
+          "here": true,
+          "note": "You stopped pressing about the seal and asked only what came down the road; he relaxed and told you about the lightless cart.",
+          "learned": [
+            "Saw and heard a lightless cart take the left-hand causeway fork after the last bell, loaded wrong, and has not seen it return"
+          ],
+          "relationshipDelta": 1
+        },
+        {
+          "op": "update",
+          "npcId": "ysolt-brandreth",
+          "here": true,
+          "note": "Pointed out that the left-hand cut is where the spoil was raked back over the slabs."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "claim",
+          "text": "A cart with no lantern came down the road two hours past the last bell, took the left-hand causeway fork without stopping at the arch to be weighed, and has not come back; its wheels ran loaded wrong, too light for stone and too heavy for empty.",
+          "saidBy": "gate-yard-clerk",
+          "truth": "true",
+          "speakerBelieves": "true"
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "bedrock",
+          "label": "Bedrock",
+          "kind": "place",
+          "entityId": "bedrock",
+          "fact": "Hale Ostrander says a lightless cart took the left-hand causeway fork after the last bell and has not returned (his word only).",
+          "links": [
+            "gate-yard-clerk",
+            "the-oar-kept-end-for-end"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a brief tense exchange under the arch"
+        "why": "a short, quiet exchange"
       },
       "sceneEnded": false
     },
@@ -284,15 +317,15 @@
       "npcsPresent": [
         {
           "name": "Hale Ostrander",
-          "state": "backed away, one hand on his tolerance gauge, watching the dark beyond the arch and refusing to answer"
+          "state": "eased a little, speaking in a low flat voice, still watching the road beyond the arch"
         },
         {
           "name": "Ysolt Brandreth",
-          "state": "standing close beside you, silent and watchful"
+          "state": "standing close beside you, watchful, her attention on the left-hand causeway fork"
         },
         {
           "name": "Bristle",
-          "state": "rigid at your leg, hackles up, growling low toward the causeway"
+          "state": "stiff at your leg, growl thinned to a held breath, nose working toward the causeway"
         }
       ],
       "objects": [
@@ -302,12 +335,12 @@
         "the left-hand causeway fork beyond the arch"
       ],
       "threads": [
-        "Hale will not name who held the Registrar's seal",
-        "something out on the causeway has the clerk and Bristle on edge",
+        "a lightless, oddly loaded cart took the left-hand causeway fork and has not returned",
+        "Hale still has not named who held the Registrar's seal",
         "the raked spoil on the causeway was pulled back across the slabs behind you"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -318,7 +351,8 @@
     "schemaVersion": 1,
     "day": 2,
     "hour": 2,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "bristle"
@@ -475,14 +509,14 @@
         "s1"
       ],
       "progress": [
-        "Pressing the wet spot at the dressed stone's foot, you found the old flood-cut packed with lime putty and faced over, with a deeper slot behind it. Ysolt says the Assize never fills a cut.",
         "The water at the slot's mouth would not read under the plumb-line; Ysolt says the filled cut was never meant to be read by anyone.",
         "Rested through the day at Weighgate quay; the water at the filled slot is pulling back in as the river rises.",
         "Ysolt says her posting came by runner after the autumn survey, sealed at the Weighmaster's gate yard; she cannot name the signer, and the dressed stone postdates her posting.",
         "You and Ysolt set out toward the Weighmaster's gate yard and lost the road in the dark; the old Weighgate milestone has been freshly dressed smooth.",
         "At the Weighmaster's gate yard the clerk admitted Ysolt's posting paper went out under the Warden-Registrar's hand on a day the Registrar was absent from the yard.",
         "Something has followed you to the gate yard, and the clerk is afraid of it. The seal's trail is no longer the only trail.",
-        "You pressed the clerk too hard for the seal-holder's name and he shut down, frightened of whatever is out on the causeway."
+        "You pressed the clerk too hard for the seal-holder's name and he shut down, frightened of whatever is out on the causeway.",
+        "Backed off the seal question and learned a lightless cart took the causeway's left-hand fork after hours and never came back."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T06:54:20.796Z",
@@ -507,7 +541,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] You offered to work beside her rather than question her. She let you take the plumb-line, called the marks to you, and then spoke to you directly about the freshly dressed stone.",
         "[d1] She watched you crumble the putty and said the Assize never fills a cut; she has set her rule down and is no longer measuring.",
         "[d1] Watched you fail to read the water at the slot and said the filled cut was never cut to be read.",
         "[d1] Waited out your rest at the quay and returned to the far pier alone to look at the slot again; she tells you the water is pulling back in.",
@@ -516,7 +549,8 @@
         "[d1] Put her receipt on the clerk's desk and stayed silent at your side after the clerk named the Registrar's office.",
         "[d2] Steadied you by the sleeve when your bearing failed, and moved herself between you and the arch.",
         "[d2] Steadied you, then read the arch and noticed the raked spoil had been pulled across the causeway behind you.",
-        "[d2] Went quiet and still beside you as the clerk shut down."
+        "[d2] Went quiet and still beside you as the clerk shut down.",
+        "[d2] Pointed out that the left-hand cut is where the spoil was raked back over the slabs."
       ],
       "knownFacts": [
         "She says the Assize cuts its marks to be read by anyone, and this filled cut was not cut to be read.",
@@ -544,7 +578,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 14,
+      "met": 15,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     },
     "gate-yard-clerk": {
@@ -556,16 +590,18 @@
         "locationId": "bedrock",
         "day": 1
       },
-      "relationship": -1,
+      "relationship": 0,
       "history": [
         "[d1] Refused to name the sealer, then admitted the paper went out under the Warden-Registrar's hand on a day the Registrar was absent.",
         "[d2] Watched you rather than the arch as your sense of direction slipped.",
         "[d2] Grew guarded and asked if you had brought someone with you.",
-        "[d2] Refused to name the seal-holder and grew visibly afraid, watching the causeway behind you."
+        "[d2] Refused to name the seal-holder and grew visibly afraid, watching the causeway behind you.",
+        "[d2] You stopped pressing about the seal and asked only what came down the road; he relaxed and told you about the lightless cart."
       ],
       "knownFacts": [
         "Knows more about who held the seal that day than he will say",
-        "He fears someone may have followed Ysolt to the yard."
+        "He fears someone may have followed Ysolt to the yard.",
+        "Saw and heard a lightless cart take the left-hand causeway fork after the last bell, loaded wrong, and has not seen it return"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -581,7 +617,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 4
+      "met": 5
     }
   },
   "placeMemory": {
@@ -1777,7 +1813,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 15
+    "turnsSinceOffer": 16
   },
   "domains": {
     "primary": "horizon",
@@ -2472,20 +2508,22 @@
           "[d1] The freshly dressed stone on the far pier is carefully faced but rushed along its foot, with fresh stone dust still in the angle of the old flood-cut.",
           "[d1] The old flood-cut beneath the freshly dressed stone on the far pier has been filled with lime putty and faced over, and a deeper slot runs back behind it. Ysolt says the Assize never fills a cut.",
           "[d1] Ysolt says wardens at Weighgate are posted by sealed paper sent from the Weighmaster's gate yard and logged in an Assize warden-ledger she cannot open for a stranger.",
-          "[d1] The Weighmaster's gate yard clerk says Ysolt's posting paper went out under the Warden-Registrar's hand on a day the Registrar was not in the yard. (Clerk's word only.)"
+          "[d1] The Weighmaster's gate yard clerk says Ysolt's posting paper went out under the Warden-Registrar's hand on a day the Registrar was not in the yard. (Clerk's word only.)",
+          "[d2] Hale Ostrander says a lightless cart took the left-hand causeway fork after the last bell and has not returned (his word only)."
         ],
         "links": [
           "the-oar-kept-end-for-end",
           "the-weighing-yard",
           "the-leaden-deep",
-          "ysolt-brandreth"
+          "ysolt-brandreth",
+          "gate-yard-clerk"
         ],
         "aliases": [
           "The Bedrock Assize"
         ],
         "createdDay": 1,
         "entityId": "bedrock",
-        "updatedDay": 1,
+        "updatedDay": 2,
         "summarisedAt": 0
       },
       "gate-yard-clerk": {
@@ -3056,20 +3094,20 @@
     }
   },
   "tendencies": {
-    "craft": 10.073677420533784,
-    "risky": 11.130458654209239,
-    "cautious": 5.8710236318944,
-    "cerebral": 6.79118649270846,
-    "social": 6.341691329840812,
-    "generous": 0.7962355085707052,
-    "strategic": 4.5902714260253905,
-    "ruthless": 1
+    "craft": 9.821835485020438,
+    "risky": 10.852197187854008,
+    "cautious": 6.72424804109704,
+    "cerebral": 6.6214068303907485,
+    "social": 8.183149046594792,
+    "generous": 0.7763296208564376,
+    "strategic": 4.475514640374755,
+    "ruthless": 0.975
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 13,
+  "actionCount": 14,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3284,8 +3322,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797159112625,
-  "rev": 43,
+  "updatedAt": 1797159148427,
+  "rev": 44,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3407,6 +3445,19 @@
       "by": "someone unseen",
       "to": "the left-hand causeway cut",
       "at": "the causeway outside the gate yard arch"
+    },
+    {
+      "id": "claim-6",
+      "text": "A cart with no lantern came down the road two hours past the last bell, took the left-hand causeway fork without stopping at the arch to be weighed, and has not come back; its wheels ran loaded wrong, too light for stone and too heavy for empty.",
+      "day": 2,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "gate-yard-clerk",
+      "saidByName": "Hale Ostrander",
+      "status": "open",
+      "truth": "true",
+      "speakerBelieves": true,
+      "at": "Weighmaster's gate yard, Bedrock"
     }
   ],
   "regionsKnown": {
@@ -3959,13 +4010,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T10:51:52.621Z",
+      "lastAt": "2026-12-13T10:52:28.422Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 15
+      "beats": 16
     }
   ],
-  "_sincePair": 20,
+  "_sincePair": 21,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -3974,13 +4025,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Show Ysolt your brother's oar and ask whether the masons marked the water the day of the spring crossing",
-      "summary": "You showed Ysolt your brother's oar and asked about the spring crossing; she deflected, saying the Assize ledgers keep the record and she cannot open them.",
-      "narration": "You lift your brother's oar out of the skiff, hold it flat across your forearms, and say to the back of Ysolt's apron that this was his, and you want to know whether the masons marked the water the day of the spring crossing. She goes on sighting down her plumb-line. Her answer comes after a long moment, to the pier: the Assize logs the river by stone and by the day's weight, not by who was on it, and she was not warden here in the spring. She says it flatly, the way you would give a draft figure.\n\nThen she does look at the oar, one glance at the grain and the worn grip, and away again. She tells you that a thing carried this long is a thing with a story, and a story is not a measurement. The record, if there is one, is in the Assize ledgers, and the ledgers are not hers to open for a ferrywoman who walks up with a stranger's oar. Beside you Bristle has gone quiet, nose lowered toward the carved mark, and the heron has not moved from its spot.\n\nYou are no closer to the day than when you landed. The rain keeps tapping the stone. Ysolt's rule clicks against the pier, her shoulders square and shut, and whatever she knows about the spring flood, she has not decided you have earned.",
-      "degree": "failure",
-      "at": "2026-12-13T07:52:05.754Z"
-    },
     {
       "player": "Offer to help her measure the flood-marks, working beside her rather than asking",
       "summary": "You worked beside Ysolt measuring the flood-marks; she noticed a freshly dressed stone above an old cut and stopped treating you as a stranger.",
@@ -4082,9 +4126,9 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 2,
-    "careful": 7,
+    "careful": 8,
     "study": 7,
-    "persuade": 5,
+    "persuade": 6,
     "risky": 2,
     "help": 1,
     "plan": 2,
@@ -4093,25 +4137,26 @@
     "scout": 2,
     "rapport": 1,
     "negotiate": 1,
-    "intimidate": 1
+    "intimidate": 1,
+    "comfort": 1
   },
   "_opEmitted": {
-    "choices": 12,
-    "sceneSummary": 12,
-    "scene": 12,
+    "choices": 13,
+    "sceneSummary": 13,
+    "scene": 13,
     "stageOps": 1,
-    "npcUpdates": 11,
-    "timeOps": 8,
-    "characterDeltas": 11,
-    "sceneEnded": 10,
-    "questUpdates": 9,
-    "factUpdates": 6,
+    "npcUpdates": 12,
+    "timeOps": 9,
+    "characterDeltas": 12,
+    "sceneEnded": 11,
+    "questUpdates": 10,
+    "factUpdates": 7,
     "placeUpdates": 4,
-    "codexUpdates": 5,
+    "codexUpdates": 6,
     "moveTo": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 12,
+  "_opTurns": 13,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

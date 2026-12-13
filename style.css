@@ -1892,6 +1892,13 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .party-panel .pp-head { color: var(--ink); margin-bottom: 4px; }
 .party-panel .pp-bar { height: 6px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin: 4px 0; }
 .party-panel .pp-bar-fill { height: 100%; background: var(--accent); transition: width .3s ease; }
+/* CCODE-774: the talk between players */
+.table-chat { border-top: 1px solid var(--border); padding-top: 8px; font-family: var(--font-ui); font-size: 12px; }
+.table-chat .tc-lines { max-height: 180px; overflow-y: auto; margin: 4px 0 8px; display: flex; flex-direction: column; gap: 6px; overscroll-behavior: contain; }
+.table-chat .tc-line { margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.table-chat .tc-who { color: var(--ink); font-weight: 600; }
+.table-chat .tc-me .tc-who { color: var(--accent); }
+.table-chat .tc-line .hint { font-size: 10px; margin: 0; }
 .party-panel .pp-straggler { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
 @media (max-width: 600px) { .party-panel { right: 0; left: 0; bottom: 0; width: auto; max-width: none; border-radius: 10px 10px 0 0; max-height: 50vh; } }
 @media (prefers-reduced-motion: reduce) { .party-panel .pp-bar-fill { transition: none; } }

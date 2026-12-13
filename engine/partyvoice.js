@@ -13,11 +13,14 @@ const ADV = "(?:,[^,.!?]{1,60},)?(?:\\s+[a-z]+ly)?\\s+(?:only\\s+|just\\s+|then\
 const POINTING = /\b(?:what|whatever|as|until|till|before|if|whether|unless|when|whenever|how|why|than|since|after|while|where|for|let|see|watch|hear)\s+$/i;
 const SILENT = /^[^.!?]{0,24}?\b(?:nothing|no word|not a word|no answer|no more)\b/i;
 
-/** The other players of a scene, as a telling may call them, with what each last did on their own turn. Pure. */
+/** The other players of a scene, as a telling may call them, with what each last did on their own turn — and whoever walks with them, who is theirs too
+ *  (Aevi's addendum 1b: one GM named another player's light and gave it lines). Somebody who walks with me as well is mine to hear. Pure. */
 export function partnersOf(scene, myId) {
-  return (scene?.party || []).filter(m => m.characterId !== myId && m.name).map(m => {
-    const last = [...(scene.beats || [])].reverse().find(b => b.by === m.characterId);
-    return { id: m.characterId, name: m.name, first: shortName(m.name) || m.name, did: last ? [last.label, last.summary, last.told].filter(Boolean).join(" ") : "" };
+  const party = scene?.party || [], mine = new Set((party.find(m => m.characterId === myId)?.with || []).map(n => String(n).toLowerCase()));
+  return party.filter(m => m.characterId !== myId && m.name).flatMap(m => {
+    const last = [...(scene.beats || [])].reverse().find(b => b.by === m.characterId), did = last ? [last.label, last.summary, last.told].filter(Boolean).join(" ") : "";
+    return [{ id: m.characterId, name: m.name, first: shortName(m.name) || m.name, did },
+      ...(m.with || []).filter(n => n && !mine.has(String(n).toLowerCase())).map(n => ({ id: m.characterId, name: n, first: shortName(n) || n, did, of: m.name }))];
   });
 }
 
@@ -89,6 +92,7 @@ export function withoutTheirVoice(narration, partners = []) {
 }
 
 const TO = "ask|asks|tell|tells|greet|greets|show|shows|give|gives|hand|hands|offer|offers|thank|thanks|warn|warns|invite|invites|explain|explains|apologi[sz]e|talk|speak|say|answer|compare|share|confide|agree|question|call";
+const toThem = (p) => ({ id: p.id, name: p.first, ...(p.of ? { of: shortName(p.of) || p.of } : {}) });
 /** Which partner an action is for, or null: their name after a word of asking, telling, showing or giving ("Greet Vell and ask…", "Show the list to Vell"). Pure. */
 export function partnerAddressed(label, partners = []) {
   const s = String(label || "");
@@ -96,11 +100,11 @@ export function partnerAddressed(label, partners = []) {
     const N = `(?:${[p.name, p.first].map(esc).join("|")})`;
     const to = new RegExp(`\\b(?:${TO})\\b([^.;!?]{0,60}?)\\b${N}\\b(?!['’]s)`, "gi");
     const then = new RegExp(`\\b(?:to|with|toward|towards|beside)\\s+${N}\\b(?!['’]s)[^.;!?]{0,30}?\\band\\s+(?:${TO})\\b(.{0,30})`, "i").exec(s);
-    if (then && !/^\s+(?:the |[A-Z])/.test(then[1].replace(new RegExp(`^\\s+${N}`), ""))) return { id: p.id, name: p.first };   // "Turn to Vell and ask what she made of it", not "…and ask Corvin"
+    if (then && !/^\s+(?:the |[A-Z])/.test(then[1].replace(new RegExp(`^\\s+${N}`), ""))) return toThem(p);   // "Turn to Vell and ask what she made of it", not "…and ask Corvin"
     for (const h of s.matchAll(to)) {
       const between = h[1];
       // "Ask Corvin about Vell" is for Corvin: another name in between takes it, unless the words lead back ("Show Corvin's list to Vell")
-      if (/\b(?:to|with)\s+$/i.test(between) || !/\b[A-Z][a-z]+/.test(between)) { if (!/\b(?:about|of|for|that|where|what|how|why|whether|if|behind|past|from)\s+$/i.test(between)) return { id: p.id, name: p.first }; }
+      if (/\b(?:to|with)\s+$/i.test(between) || !/\b[A-Z][a-z]+/.test(between)) { if (!/\b(?:about|of|for|that|where|what|how|why|whether|if|behind|past|from)\s+$/i.test(between)) return toThem(p); }
     }
   }
   return null;
@@ -114,7 +118,7 @@ export function markPartnerChoices(choices, partners = []) {
 /** What the GM is told on a turn whose action reaches for another player. Null when it does not. Pure. */
 export function partnerActionForGM(label, partners = []) {
   const p = partnerAddressed(label, partners);
-  return p ? `⛔ THIS ACTION IS FOR ${p.name.toUpperCase()}, WHOM ANOTHER PERSON IS PLAYING. Tell how it is said or done and how it reaches ${p.name}, and leave the answer open: no reply, no nod, no account, nothing ${p.name} knows or thinks. Then give the beat its body from what is yours — what the place and everybody else in it do in that moment — and offer choices that do not depend on what ${p.name} will say. ${p.name} answers on their own turn.` : null;
+  return p ? `⛔ THIS ACTION IS FOR ${p.name.toUpperCase()}, ${p.of ? `WHO CAME WITH ${p.of.toUpperCase()}, AND ANOTHER PERSON IS PLAYING THEM BOTH` : "WHOM ANOTHER PERSON IS PLAYING"}. Tell how it is said or done and how it reaches ${p.name}, and leave the answer open: no reply, no nod, no account, nothing ${p.name} knows or thinks. Then give the beat its body from what is yours — what the place and everybody else in it do in that moment — and offer choices that do not depend on what ${p.name} will say. ${p.name} answers on their own turn.` : null;
 }
 /** The second ask, with the GM's own sentences in front of it. Pure. */
 export function voicedRetry(hits) {

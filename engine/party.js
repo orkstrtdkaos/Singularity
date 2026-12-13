@@ -94,15 +94,18 @@ function presenceOf(c) {
 }
 
 function memberOf(c) {
-  return { characterId: c.id, name: c.name, playerKey: c.playerKey, joinedAt: new Date().toISOString(), presence: presenceOf(c), carry: travelGiftsOf(c) };
+  return { characterId: c.id, name: c.name, playerKey: c.playerKey, joinedAt: new Date().toISOString(), presence: presenceOf(c), carry: travelGiftsOf(c), ...seenAs(c) };
 }
+
+/** CCODE-774 (Aevi's F125): how somebody is spoken of and what they look like, from their own save. The GMs of the others had a name and guessed from it. */
+const seenAs = (c) => ({ pronouns: c?.pronouns || null, look: smartClamp(String(c?.form || "").replace(/\s+/g, " ").trim(), 170) || null });
 
 /** CCODE-773 (Aevi's F122): WHO AND WHAT A MEMBER HAS WITH THEM NOW — their companions and allies by name, and what could carry the party. Written by their
  *  own game with each beat, so an ally asked along after joining is seen by everyone's GM. Pure. */
 export function freshenMember(scene, character, withNames = []) {
   if (!scene?.party?.some(m => m.characterId === character?.id)) return scene;
   const names = [...new Set((withNames || []).map(n => smartClamp(String(n || "").trim(), 60)).filter(Boolean))].slice(0, 8);
-  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), with: names } : m)) };
+  return { ...scene, party: scene.party.map(m => (m.characterId === character.id ? { ...m, presence: presenceOf(character), carry: travelGiftsOf(character), ...seenAs(character), with: names } : m)) };
 }
 
 export function addMember(scene, character) {
@@ -459,9 +462,10 @@ export function partyBlockForGM(scene, myCharacterId) {
   const lines = others.map(m => {
     const last = [...scene.beats].reverse().find(b => b.by === m.characterId);
     const enc = scene.encounters?.[m.characterId];
-    return `- ${m.name} is HERE with the character (party member, another player). ` +
+    const seen = [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";   // Aevi's F125
+    return `- ${m.name} (${seen}) is HERE with the character (party member, another player). ` +
       (last ? `Their last action: ${last.label}${last.degree ? ` (${last.degree.replace("_", " ")})` : ""} — ${last.summary}` : "They just arrived.") +
-      (m.with?.length ? `\n  With ${m.name}, and here too: ${m.with.join(", ")}. They are ${m.name}'s people, and yours to play.` : "") +   // CCODE-773: an ally one GM had never heard of
+      (m.with?.length ? `\n  With ${m.name}, and here too: ${m.with.join(", ")}. They are ${m.name}'s too: show them there, and leave what they say and do to ${m.name}'s own turn.` : "") +   // CCODE-773: an ally one GM had never heard of
       (enc ? `\n  ${m.name} is mid-encounter (witnessed, not joined): ${enc}` : "");
   });
   // ⛔ THE SHARED FIGHT, IF ONE IS OPEN. The pool is DERIVED here the way it is derived everywhere —
@@ -579,7 +583,7 @@ let _lastSceneError = null;
 /** The reason the last shared-scene push failed (e.g. "GH_PUT_403"), or null. */
 export function lastSceneError() { return _lastSceneError; }
 
-export async function pushSceneWithMerge(sceneId, mutate, seedScene = null) {
+export async function pushSceneWithMerge(sceneId, mutate, seedScene = null, { index = true } = {}) {
   if (!syncEnabled()) { _lastSceneError = "sync not configured"; return null; }
   // Outer loop covers TRANSIENT failures (timeouts, 5xx). SHA conflicts are
   // handled INSIDE pushMergedFile, which re-reads + re-merges per attempt.
@@ -592,11 +596,12 @@ export async function pushSceneWithMerge(sceneId, mutate, seedScene = null) {
         const base = remote || seedScene;
         if (!base) return null;               // no scene and no seed — nothing to write
         merged = mutate(base);                // recomputed against the FRESH remote every attempt
+        if (remote && (merged === remote || JSON.stringify(merged) === JSON.stringify(remote))) { index = false; return null; }   // CCODE-774: nothing to say is no commit
         return merged;
       }, `scene: ${sceneId}`);
       if (!merged) { _lastSceneError = "no scene and no seed"; return null; }
       _lastSceneError = null;
-      updateOpenIndex(merged); // 146c: fire-and-forget — the beat never waits on the index
+      if (index) updateOpenIndex(merged); // 146c: fire-and-forget — the beat never waits on the index (a line of chat moves nothing in it)
       return merged;
     } catch (err) {
       if (attempt === 1) { _lastSceneError = err.message; console.warn("[party] scene push failed:", err.message); return null; }

@@ -13,7 +13,7 @@
     "level"
   ],
   "properties": {
-    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what was still waiting behind Catch up instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" } } },
+    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what was still waiting behind Catch up instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" }, "chat": { "type": "string", "description": "CCODE-774: the newest line of the table chat this player has read." } } },
     "passage": { "type": ["object", "null"], "description": "CCODE-772: who agreed to carry this character on their next journey from a place, and how: { by, placeId, day, carrier: { how: ride|machine|fly|craft, way: road|air|open, speed, name, by, craftId, toll, tell } }. Gone when the journey ends." },
     "partyTime": { "type": "object", "description": "CCODE-771: in a shared scene, what has passed for this character since they joined and how much of the others' time they have already lived, so an hour passes once for everyone whoever's turn took it. `own` is their clock at the last look, in hours.", "properties": { "sceneId": { "type": "string" }, "own": { "type": "number" }, "spent": { "type": "number" }, "others": { "type": "number" }, "rests": { "type": "object" }, "room": { "type": ["string", "null"] }, "roomAs": { "type": ["string", "null"] } } },
     "worldRevision": {

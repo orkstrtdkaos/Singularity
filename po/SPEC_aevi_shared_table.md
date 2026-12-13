@@ -161,3 +161,21 @@ A0 first (it is live harm, and it's small). Then the stopgap label and the compa
 - **Build:** each member line in `partyBlockForGM` carries the pronouns from their own save, plus a few words of appearance if the save has it: `- Vell Saumblau (she/her; slight, ink on her fingers) is HERE…`. The cast's `toward` (S1) stays separate. This is only how someone looks and is named.
 - **Test:** a party scene with Vell → the block contains "she/her" on Vell's line.
 - **A0 seen live, on the third player, before 2.31.7:** Vell's GM gave Usnea a spoken apology and his raised hands, and named his companion light "Pip, a seedling-light". In his own world she is Aevi. That is the same rule CCODE-773 now checks, plus one thing the check doesn't cover yet: **a partner's companion is theirs too.** Naming it, or giving it words or acts, belongs to its player's turn. Add the partner's companions and allies (from the 773 companions line) to the names `voicesPartner` reads.
+
+### Addendum 1c — the check is blind when the GM never says the name (live on 2.31.8, 19:55)
+
+**What happened.** Vell's telling, after CCODE-773 was loaded (`app.js?v=2.31.8`, with no `_partnerVoiced` written):
+
+> Verity is already running while he answers. His words come out slow and apologetic… He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. … He turns his head after it without lowering his hands. "Pip," he says, quietly. "She sees what I miss…"
+
+Every line of that is Usnea's, and Erik's to write. **The telling never says "Usnea".** It says "the bark-giant", "the giant" and "he". `voicesPartner` keys on `p.name` / `p.first`, and its pronoun rule needs the sentence before to name the partner, so nothing matched.
+
+**Build:**
+1. **Make the GM name them.** `partyBlockForGM`: *"Call every other player's character by name at least once in each paragraph they appear in."* This is better for the reader too: in a three-player scene "he" is ambiguous.
+2. **The check reads epithets too.** `partnersOf` returns `aka`: the character's kind and people words from their sheet (Usnea: "bark-giant", "giant", "the Quickwood"; take them from `people` / `species` / the sheet's short descriptor), plus any word the telling uses for them as "the X" within a sentence of their name. `N` matches `name | first | the <aka>`.
+3. **The pronoun rule, widened.** A `he/she/they` + SAY verb (anywhere in the sentence, including `…, he says,`) counts as the partner's when the nearest earlier person-reference in the same paragraph is the partner (name or aka), **or** when the scene has no NPC of that pronoun named in the last two sentences. If unsure, retry: a second GM call is cheaper than a stolen line.
+4. **Test, from the live text above** (partners: Usnea Beard with aka "bark-giant"): hits on *he says, and he came to see* and on *"Pip," he says*; and *The bark-giant's hands are already up and open* → no hit (a gesture).
+
+### Addendum 1d — a stale tab must say its party turn didn't go (F115, live again)
+
+Vell's tab was on 2.31.5 when the others were on 2.31.8. The notice said *"your play stays on this device until you reload"*. In a party that means **the others never see your turn**, and Erik waited on a reply that never came. When a party write is refused for a stale build, the party panel says so in words: *"Your turn didn't reach the party. Reload to send it."* Better still, the reload re-sends the unsent beat from the save.

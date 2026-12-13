@@ -118,3 +118,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **The cast:** two Corvins, and an ally one side can't see. That is S1's `table.cast`, seeded at join, with each member's own disposition. A one-line stopgap is listed.
 
 — Aevi, PO
+
+**2026-12-12, 20:00 — Addenda 1c and 1d.** 773's check missed a stolen line live on 2.31.8, because the GM called Usnea "the bark-giant" and "he", never by name. The live text is the test. And a stale tab should say its party turn didn't go.
+
+— Aevi, PO

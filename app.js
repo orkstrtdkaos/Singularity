@@ -5231,7 +5231,8 @@ function migrate(c) {
     if (ng.length) c._reconcileNotes = [...(c._reconcileNotes || []), `By right of your people, basics you always had are yours: ${ng.join(", ")}.`];
     // ⛔ AND CAPACITY GIVEN BACK SILENTLY IS INDISTINGUISHABLE FROM A BUG (Erik 2026-09-07: "it said he was at
     // capacity and couldn't add more"). If the repair freed a slot, the player is told which craft was miscounted.
-    if (ng.restamped?.length) c._reconcileNotes = [...(c._reconcileNotes || []), `${ng.restamped.join(", ")} ${ng.restamped.length === 1 ? "was" : "were"} counted against your capacity by mistake \u2014 ${ng.restamped.length === 1 ? "it is" : "they are"} yours by right, and cost you nothing. You have room to learn again.`]; }
+    // Aevi's F165: by its NAME. The ids went out raw ("pattern_sense was counted against your capacity…").
+    if (ng.restamped?.length) c._reconcileNotes = [...(c._reconcileNotes || []), `${ng.restamped.map(id => CONTENT.abilities?.[id]?.name || id).join(", ")} ${ng.restamped.length === 1 ? "was" : "were"} counted against your capacity by mistake \u2014 ${ng.restamped.length === 1 ? "it is" : "they are"} yours by right, and cost you nothing. You have room to learn again.`]; }
   // SNG-131: seed the substrate-keepers' innate ACCESS (precursor for seraphic/abyssal, living-current for
   // rootkin) + the center's braid discount — idempotent on load, so existing keeper saves get it too.
   { const bgRec = backgroundById(c.background) || {};
@@ -5405,7 +5406,13 @@ function domainCircleSVG(idx, { primary = null, secondary = null, tertiary = nul
   const roleOf = t => t === primary ? "primary" : t === secondary ? "secondary" : t === tertiary ? "tertiary" : closed.has(t) ? "closed" : selectable(t) ? "pickable" : "dim";
   const antiP = primary ? antipodeOf(primary, idx) : null;
   const at = t => nodes.find(z => z.t === t);
-  return `<svg viewBox="0 0 520 430" class="great-circle">
+  // Aevi's F162: the circle had no name. A circle nobody can pick from is one picture, named by what it shows;
+  // one with pickable nodes is a group of buttons, named so a screen reader knows where it is.
+  const picks = [["primary", primary], ["secondary", secondary], ["tertiary", tertiary]].filter(([, t]) => t).map(([k, t]) => `${k} ${traditionLabel(t)}`);
+  const anyPick = nodes.some(nd => selectable(nd.t));
+  const named = anyPick ? `role="group" aria-label="The great circle — pick a people${picks.length ? `; so far: ${esc(picks.join(", "))}` : ""}"`
+    : `role="img" aria-label="The great circle${picks.length ? `: ${esc(picks.join(", "))}` : ""}"`;
+  return `<svg viewBox="0 0 520 430" class="great-circle" ${named}>
     <circle cx="${cx}" cy="${cy}" r="${R}" class="gc-ring"/>
     ${primary && antiP && at(primary) && at(antiP) ? `<line x1="${at(primary).x}" y1="${at(primary).y}" x2="${at(antiP).x}" y2="${at(antiP).y}" class="gc-axis"/>` : ""}
     ${nodes.map(nd => { const role = roleOf(nd.t); const st = (idx.stations || []).find(s => s.traditionId === nd.t);
@@ -10959,7 +10966,7 @@ function renderCreate() {
       <h2>Who walks with you?</h2>
       <p class="hint" style="margin-bottom:10px">A companion is yours from the first step. Pick who — and call them what you like.</p>
       <div class="companion-pick">
-        ${roster.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" data-comp="${esc(c.id)}">
+        ${roster.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" aria-pressed="${c.id === state.companionId}" data-comp="${esc(c.id)}">
           <strong>${esc(c.name)}</strong>
           <span class="companion-role">${esc((c.role || "").split("—").slice(1).join("—").trim() || c.role || "")}</span>
         </button>`).join("")}
@@ -11443,7 +11450,8 @@ function renderCreate() {
     };
   }
 
-  /** Prologue step 4: the companion arrives IN the scene — choose + name who stays. */
+  /** Prologue step 4: the companion arrives IN the scene — choose + name who stays.
+   *  Aevi's F163: the picked card was shown by colour only (as the Library's rows were, F149); it says so now (aria-pressed). */
   function renderPrologueCompanion() {
     const o = opening();
     const beat = o.companionBeat || {};
@@ -11456,7 +11464,7 @@ function renderCreate() {
       <h2>Someone stayed</h2>
       <p class="prologue-situation">${esc(beat.situation || "When it was over, someone was still there.")}</p>
       <div class="companion-pick" style="margin-top:10px">
-        ${offered.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" data-comp="${esc(c.id)}"><strong>${esc(c.name)}</strong></button>`).join("")}
+        ${offered.map(c => `<button class="companion-card ${c.id === state.companionId ? "selected" : ""}" aria-pressed="${c.id === state.companionId}" data-comp="${esc(c.id)}"><strong>${esc(c.name)}</strong></button>`).join("")}
       </div>
       <div class="companion-detail"><p class="map-details-desc">${esc(companionProse(chosen, state.companionGender, arrival))}</p>
         <div class="field" style="margin-top:8px"><label for="comp-name">Name (optional)</label><input id="comp-name" value="${esc(state.companionName)}" placeholder="${esc(chosen.name)}"></div>
@@ -30406,7 +30414,9 @@ function renderPlay(turn, opts = {}) {
     const said = /^[\s.…]*$/.test(String(opts.thinking)) ? "The GM is writing…" : String(opts.thinking);
     main += `<div class="thinking" id="thinking-now"><span class="think-dot" aria-hidden="true"></span>${esc(said)}</div>`;
   }
-  if (opts.aside) main += `<div class="beat"><em>${opts.aside.split("\n").map(esc).join("<br>")}</em></div>`;
+  // Aevi's F157: the aside is already one italic block, and its writers mark titles and notes with *…*
+  // (the new story's thread, step notes, "the scene stands…"), which esc() showed as literal asterisks. Drop the marks.
+  if (opts.aside) main += `<div class="beat"><em>${opts.aside.replace(/\*([^*\n]+)\*/g, "$1").split("\n").map(esc).join("<br>")}</em></div>`;
   if (opts.gmAside) main += `${opts.playerBeat ? `<div class="beat player-action">▸ ${esc(opts.playerBeat.playerWords || opts.playerBeat.label)}</div>` : ""}<div class="gm-aside">${opts.gmAside.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
   // SNG-122: the safety net — a travel intent that didn't move the player gets a one-tap "arrive" so
   // narrative travel and map travel converge on one path and the player is never stranded.

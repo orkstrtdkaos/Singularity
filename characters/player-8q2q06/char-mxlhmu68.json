@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 85,
+  "xp": 87,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -57,11 +57,12 @@
   ],
   "alignment": {
     "chaos_order": 0.010000000000000002,
-    "concrete_abstract": -0.029249999999999998
+    "concrete_abstract": -0.029249999999999998,
+    "violence_peace": -0.015
   },
   "attunement": 1,
   "maxHealth": 51,
-  "health": 51,
+  "health": 48,
   "maxEnergy": 100,
   "energy": 46,
   "inventory": [
@@ -191,22 +192,30 @@
         "narration": "You work the flat of your knife under the lid's edge and lean. The nails hold. The wood bows, then the blade skids on wet pine and your knuckles bark against the slats. The crate rocks in the straw and the iron bar inside slams the planks, a loud flat clang that carries down the causeway like a struck pan.\n\nYou got a thumb's width of dark gap and nothing out of it. Whatever is rolling in there rolls back out of reach. Ysolt's grip on your sleeve goes tight enough to hurt. Bristle's growl cuts off mid-breath, and you feel the hound go rigid against your knee.\n\nThe answering knock does not come at its slow count. It stops. For three held breaths there is only river sound and the drip off the oilcloth. Then a single rap sounds from down the causeway, close enough now that you can hear it come off stone rather than wood.",
         "degree": "failure",
         "at": "2026-12-13T13:51:20.556Z"
+      },
+      {
+        "player": "Spend a burst of stride to put the crate behind you and meet whatever is coming head on",
+        "summary": "You burst forward from the opened crate to meet what was knocking, slipped on the dragged spoil and went down, leaving yourself exposed and the answering sound silent in the dark.",
+        "narration": "You throw yourself off the crate and into the dark, and the stride goes wrong from the first step. The reach you meant to close never comes. Your lead foot lands on the wet slab, slides on the putty-slick of the dragged spoil, and the whole run folds under you. You catch yourself on one hand, knee cracking against the kerb, and the causeway rings up through your wrist.\n\nBehind you the iron bar in the crate gives a dull clank from your own jolt. Ahead there is nothing to meet, and that is worse. The single rap that came close has stopped. You have gone forward with all your weight into a gap in the dark where nothing stands, and you are down on the slabs with your head low, a long breath from the crate and the knocking it was built to answer.\n\nYsolt's boots scrape as she comes to your shoulder, brass rule gripped like a club, and her free hand finds your collar and hauls. Bristle has not followed you out. The hound is back at the crate, stiff-legged and silent, nose pointed down the causeway where the dark is thickest. You pick yourself up slowly. Your knee burns, and the river sound on the right seems to have drawn nearer. Whatever knocked is not far, and it has heard you fall.",
+        "degree": "failure",
+        "at": "2026-12-13T13:51:44.754Z"
       }
     ],
     "lastTurn": {
-      "narration": "You work the flat of your knife under the lid's edge and lean. The nails hold. The wood bows, then the blade skids on wet pine and your knuckles bark against the slats. The crate rocks in the straw and the iron bar inside slams the planks, a loud flat clang that carries down the causeway like a struck pan.\n\nYou got a thumb's width of dark gap and nothing out of it. Whatever is rolling in there rolls back out of reach. Ysolt's grip on your sleeve goes tight enough to hurt. Bristle's growl cuts off mid-breath, and you feel the hound go rigid against your knee.\n\nThe answering knock does not come at its slow count. It stops. For three held breaths there is only river sound and the drip off the oilcloth. Then a single rap sounds from down the causeway, close enough now that you can hear it come off stone rather than wood.",
-      "sceneSummary": "You failed to pry the crate lid; the iron bar rang out, the answering knock fell silent, and then one rap came from close down the causeway.",
+      "narration": "You throw yourself off the crate and into the dark, and the stride goes wrong from the first step. The reach you meant to close never comes. Your lead foot lands on the wet slab, slides on the putty-slick of the dragged spoil, and the whole run folds under you. You catch yourself on one hand, knee cracking against the kerb, and the causeway rings up through your wrist.\n\nBehind you the iron bar in the crate gives a dull clank from your own jolt. Ahead there is nothing to meet, and that is worse. The single rap that came close has stopped. You have gone forward with all your weight into a gap in the dark where nothing stands, and you are down on the slabs with your head low, a long breath from the crate and the knocking it was built to answer.\n\nYsolt's boots scrape as she comes to your shoulder, brass rule gripped like a club, and her free hand finds your collar and hauls. Bristle has not followed you out. The hound is back at the crate, stiff-legged and silent, nose pointed down the causeway where the dark is thickest. You pick yourself up slowly. Your knee burns, and the river sound on the right seems to have drawn nearer. Whatever knocked is not far, and it has heard you fall.",
+      "sceneSummary": "You burst forward from the opened crate to meet what was knocking, slipped on the dragged spoil and went down, leaving yourself exposed and the answering sound silent in the dark.",
       "choices": [
         {
-          "label": "Back away from the crate with Ysolt and Bristle and hold the dark between you and the knocking",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Stay low on the kerb and listen for where the knock comes from",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "careful",
-            "defend"
+            "study",
+            "scout"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -216,14 +225,34 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Ysolt what she knows of crates that knock, and who would send one down this fork",
+          "label": "Fall back to the crate and set your back against it beside Bristle",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "defend",
+            "guard",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Call out to Ysolt and ask what she can see of the causeway ahead",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study"
+            "help",
+            "persuade"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -233,37 +262,18 @@
           "emergenceId": null
         },
         {
-          "label": "Drive the knife under the lid again, harder, and tear it up",
-          "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "risky",
-            "attack"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Spend a burst of stride to put the crate behind you and meet whatever is coming head on",
+          "label": "Back away toward the gate-yard arch and let whoever knocked come to you",
           "attribute": "physical",
           "subAttribute": "agility",
-          "axes": {
-            "violence_peace": -0.3
-          },
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "attack",
-            "risky"
+            "travel",
+            "careful",
+            "hide"
           ],
-          "abilityId": "long_reach",
+          "abilityId": "road_ahead",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -273,42 +283,35 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0
+        "health": -3,
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "The opened crate rang when you tried the lid; the answering knock went quiet and then came once, closer."
-        }
-      ],
+      "questUpdates": [],
       "stageOps": [],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You crouch on the dragged strip of spoil between two dressed kerbs, the opened crate at your knee with its lid sprung a thumb's width, wet slabs underfoot, the river close and unseen on the right.",
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You are down on one knee on the wet slabs a few strides past the opened crate, the dragged strip of spoil behind you, the river close and unseen on the right.",
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "gripping your sleeve hard, brass rule in her other hand, staring down the causeway"
+            "state": "at your shoulder, one hand hauling at your collar, brass rule held ready, staring down the causeway"
           },
           {
             "name": "Bristle",
-            "state": "rigid and silent against your knee, nose pointed down the causeway"
+            "state": "rigid and silent beside the crate, nose pointed down the causeway"
           }
         ],
         "objects": [
           "the opened oilcloth wrapping and slack drover's cord",
-          "a pale wooden crate with its lid sprung a thumb's width",
-          "an iron bar wired inside the lid that rings against the slats",
-          "a small weight rolling loose in the straw",
+          "a pale wooden crate with its lid sprung a thumb's width, iron bar ringing inside",
           "the dragged strip of spoil, high in the middle",
           "the open drop to the river on the right",
-          "the single rap, now close down the causeway"
+          "the dark stretch of causeway ahead where the rap came from"
         ],
         "threads": [
           "the crate was built to knock, and whoever sent it wanted it answered",
-          "the answering knock has stopped its slow count and come once, close",
+          "the answering knock fell silent after the single close rap and has not come again",
           "a lightless cart took this fork and has not returned",
           "what is rolling loose inside the crate is not yet seen"
         ]
@@ -318,45 +321,41 @@
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Held your sleeve harder when the bar clanged and the answer fell silent.",
-          "relationshipDelta": 0
+          "note": "She hauled you up by the collar after your stumble and now stands at your shoulder, rule raised, watching the dark."
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a few minutes at the crate"
-      },
+      "factUpdates": [],
+      "placeUpdates": [],
+      "codexUpdates": [],
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You crouch on the dragged strip of spoil between two dressed kerbs, the opened crate at your knee with its lid sprung a thumb's width, wet slabs underfoot, the river close and unseen on the right.",
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You are down on one knee on the wet slabs a few strides past the opened crate, the dragged strip of spoil behind you, the river close and unseen on the right.",
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "gripping your sleeve hard, brass rule in her other hand, staring down the causeway"
+          "state": "at your shoulder, one hand hauling at your collar, brass rule held ready, staring down the causeway"
         },
         {
           "name": "Bristle",
-          "state": "rigid and silent against your knee, nose pointed down the causeway"
+          "state": "rigid and silent beside the crate, nose pointed down the causeway"
         }
       ],
       "objects": [
         "the opened oilcloth wrapping and slack drover's cord",
-        "a pale wooden crate with its lid sprung a thumb's width",
-        "an iron bar wired inside the lid that rings against the slats",
-        "a small weight rolling loose in the straw",
+        "a pale wooden crate with its lid sprung a thumb's width, iron bar ringing inside",
         "the dragged strip of spoil, high in the middle",
         "the open drop to the river on the right",
-        "the single rap, now close down the causeway"
+        "the dark stretch of causeway ahead where the rap came from"
       ],
       "threads": [
         "the crate was built to knock, and whoever sent it wanted it answered",
-        "the answering knock has stopped its slow count and come once, close",
+        "the answering knock fell silent after the single close rap and has not come again",
         "a lightless cart took this fork and has not returned",
         "what is rolling loose inside the crate is not yet seen"
       ]
     },
-    "beats": 9,
+    "beats": 10,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -366,7 +365,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 4,
+    "hour": 5,
     "realAnchor": null
   },
   "companions": [
@@ -556,7 +555,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d2] Steadied you, then read the arch and noticed the raked spoil had been pulled across the causeway behind you.",
         "[d2] Went quiet and still beside you as the clerk shut down.",
         "[d2] Pointed out that the left-hand cut is where the spoil was raked back over the slabs.",
         "[d2] Caught you from the drop when your bearing failed and found the spoil dragged flat in a wheel-wide strip.",
@@ -565,7 +563,8 @@
         "[d2] She pulled you back half a step when the knocking answered your call, her hand tight on your sleeve.",
         "[d2] Held your sleeve hard as you read the wrapped shape; she is waiting on you to decide whether to open it or pull back.",
         "[d2] Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to knock.",
-        "[d2] Held your sleeve harder when the bar clanged and the answer fell silent."
+        "[d2] Held your sleeve harder when the bar clanged and the answer fell silent.",
+        "[d2] She hauled you up by the collar after your stumble and now stands at your shoulder, rule raised, watching the dark."
       ],
       "knownFacts": [
         "She cannot open the Assize's warden-ledger for a stranger.",
@@ -594,7 +593,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 22,
+      "met": 23,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     },
     "gate-yard-clerk": {
@@ -1863,7 +1862,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 23
+    "turnsSinceOffer": 24
   },
   "domains": {
     "primary": "horizon",
@@ -3167,20 +3166,21 @@
     }
   },
   "tendencies": {
-    "craft": 8.226686834990716,
-    "risky": 12.823289203907581,
-    "cautious": 7.491241932855471,
-    "cerebral": 9.375347588902153,
-    "social": 7.780996224783338,
-    "generous": 1.5539350548392046,
-    "strategic": 4.607721740388368,
-    "ruthless": 0.8166518036622618
+    "craft": 8.021019664115947,
+    "risky": 13.502706973809891,
+    "cautious": 7.303960884534083,
+    "cerebral": 9.1409638991796,
+    "social": 7.5864713191637545,
+    "generous": 1.5150866784682244,
+    "strategic": 4.492528696878659,
+    "ruthless": 0.7962355085707052,
+    "physical": 1
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 21,
+  "actionCount": 22,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3395,8 +3395,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797169880556,
-  "rev": 60,
+  "updatedAt": 1797169904754,
+  "rev": 61,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4119,13 +4119,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T13:51:20.547Z",
+      "lastAt": "2026-12-13T13:51:44.751Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 23
+      "beats": 24
     }
   ],
-  "_sincePair": 28,
+  "_sincePair": 29,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -4134,13 +4134,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "GAMBIT — learn who pressed the Assize seal on Ysolt's posting paper by reaching the gate yard clerk",
-      "summary": "You and Ysolt reached the Weighmaster's gate yard. After a rough start the clerk admitted her posting paper went out under the Warden-Registrar's hand on a day the Registrar was absent, and no further.",
-      "narration": "You ask Ysolt which fork the yard-road takes. She stands over the dressed-off stone a long moment, lantern low, then points her brass rule down the left-hand cut, where the causeway slabs run true and the quarry spoil has been raked back. \"The Weighmaster's carts keep that one clear,\" she says. You follow it with Bristle at your heel, the lantern throwing your shadows long across wet stone.\n\nThe gate yard is a squat dressed-stone court behind a low arch, one lit window at its far end. A clerk sits behind it, ink-stained to the knuckle, a tolerance gauge hung at his belt and a ledger open under a shuttered lamp. He does not look up at once. Ysolt gives her name and her post, and you ask your question plainly: who pressed the seal on her posting paper. He answers the way the Assize answers everything, with a rule: a seal is the Assize's, and the hand that presses it is not the Assize's to name to a stranger.\n\nThen the road goes against you for a moment. Your first words are wrong for the room, too blunt, and he shuts the ledger over his thumb. Ysolt cuts in, quieter than you would have been, and puts her own receipt on the desk. You try again from the other side, asking nothing of the Assize, only what the yard itself did that autumn. His thumb comes out of the ledger. \"The paper went out under the Warden-Registrar's hand,\" he says, tight and reluctant, \"on a day the Registrar was not in the yard.\" He will say nothing further, and his eyes go to the arch behind you.\n\nYou have a name for the office, and no name for the person. Ysolt has gone very still beside you, the lantern steady in her fist. Bristle is staring at the arch, ears flat.",
-      "degree": "completed_rough",
-      "at": "2026-12-13T09:54:37.093Z"
-    },
     {
       "player": "Turn to see what Bristle is watching under the arch",
       "summary": "You turned to see what Bristle watched under the arch; your Way-Sense slipped badly and left you giddy and disoriented, while Ysolt steadied you and the clerk watched you instead of the arch.",
@@ -4192,7 +4185,7 @@
     "careful": 10,
     "study": 11,
     "persuade": 7,
-    "risky": 6,
+    "risky": 7,
     "help": 2,
     "plan": 2,
     "prepare": 1,
@@ -4201,17 +4194,18 @@
     "rapport": 1,
     "negotiate": 1,
     "intimidate": 1,
-    "comfort": 1
+    "comfort": 1,
+    "attack": 1
   },
   "_opEmitted": {
-    "choices": 17,
-    "sceneSummary": 17,
-    "scene": 17,
+    "choices": 18,
+    "sceneSummary": 18,
+    "scene": 18,
     "stageOps": 1,
-    "npcUpdates": 16,
+    "npcUpdates": 17,
     "timeOps": 13,
-    "characterDeltas": 14,
-    "sceneEnded": 14,
+    "characterDeltas": 15,
+    "sceneEnded": 15,
     "questUpdates": 13,
     "factUpdates": 8,
     "placeUpdates": 5,
@@ -4219,7 +4213,7 @@
     "moveTo": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 17,
+  "_opTurns": 18,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

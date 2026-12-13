@@ -3337,8 +3337,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797195119822,
-  "rev": 59,
+  "updatedAt": 1797195127169,
+  "rev": 60,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4289,7 +4289,9 @@
       "type": "duel",
       "status": "active",
       "round": 1,
-      "log": [],
+      "log": [
+        "r1: idle vs reveal → momentum 0"
+      ],
       "opponentHealth": 6,
       "opponentYieldAt": 2,
       "opponentMaxHealth": 6,
@@ -4336,9 +4338,9 @@
         "synthesized": true
       },
       "momentum": 0,
-      "opponentEnergy": 94,
+      "opponentEnergy": 89,
       "turn": {
-        "phase": "sense",
+        "phase": "action",
         "sel": {
           "sense": [],
           "action": [],
@@ -4352,8 +4354,126 @@
         "setupBonus": 0,
         "bonusEarned": false,
         "foeBonusEarned": false,
-        "senseDone": false,
-        "senseLine": ""
+        "senseDone": true,
+        "senseLine": "You did not look."
+      },
+      "effects": [],
+      "pressure": {
+        "player": 0,
+        "opponent": 0
+      },
+      "spent": {
+        "player": false,
+        "opponent": false
+      },
+      "lastOppFn": "reveal",
+      "breakAt": {
+        "opponent": 10,
+        "player": null
+      },
+      "foeReadTier": 0,
+      "theatres": [
+        {
+          "scale": "individual",
+          "who": "the aggressor",
+          "why": null
+        }
+      ],
+      "yourScale": "party",
+      "overmatch": null,
+      "outweighed": null,
+      "lastOppReceipt": {
+        "roll": 95,
+        "chance": 45,
+        "degree": "failure",
+        "action": {
+          "attribute": "mental",
+          "abilityLevel": 1,
+          "label": "sizes you up",
+          "axes": {}
+        },
+        "breakdown": {
+          "components": [
+            {
+              "label": "mental 4",
+              "value": 40
+            },
+            {
+              "label": "training",
+              "value": 0,
+              "zero": true
+            },
+            {
+              "label": "ability rank 1",
+              "value": 5
+            },
+            {
+              "label": "equipment",
+              "value": 0,
+              "zero": true
+            }
+          ],
+          "total": 45,
+          "clampedFrom": null,
+          "base": "mental",
+          "opposed": null
+        },
+        "critRoll": 53,
+        "crit": {
+          "successChance": 8,
+          "failChance": 11,
+          "successComponents": [
+            {
+              "label": "base",
+              "value": 5
+            },
+            {
+              "label": "ability rank 1",
+              "value": 3
+            }
+          ],
+          "failComponents": [
+            {
+              "label": "base",
+              "value": 12
+            },
+            {
+              "label": "ability rank 1",
+              "value": -1
+            }
+          ],
+          "successClampedFrom": null,
+          "failClampedFrom": null
+        },
+        "rawChance": 45,
+        "margin": -50,
+        "matchup": 0,
+        "intensity": "standard",
+        "tier": 1,
+        "function": "reveal",
+        "name": "sizes you up",
+        "effectMods": [],
+        "woven": null,
+        "targetChoice": {
+          "policy": "threat",
+          "why": "Maren Tollaway is doing it the most harm",
+          "target": {
+            "id": "char-mxlyr5pq",
+            "name": "Maren Tollaway",
+            "kind": "player",
+            "isPlayer": true,
+            "present": true,
+            "canAct": true,
+            "downed": null
+          }
+        }
+      },
+      "lastReadWasSense": true,
+      "senseTierEarned": 0,
+      "senseResist": {
+        "value": 12,
+        "label": "their natural guardedness",
+        "from": "passive"
       }
     }
   },

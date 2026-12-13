@@ -1692,28 +1692,6 @@
     "news": [
       {
         "day": 12,
-        "worldDay": 100,
-        "text": "Tuning-warden (gateline): The tuning-warden re-calibrated the third gate anchor on the Lower Terrace line after a half-step drift she'd been logging for days — the hum is cleaner now, but she's noted the drift has been recurring faster each cycle.",
-        "tier": "ambient",
-        "section": "world",
-        "figureId": "gateline-warden"
-      },
-      {
-        "day": 12,
-        "worldDay": 166,
-        "text": "The Gralloch Crown is stronger than it was — 23 more under it.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 12,
-        "worldDay": 166,
-        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
-        "tier": "event",
-        "section": "world"
-      },
-      {
-        "day": 12,
         "worldDay": 165,
         "text": "This reaches your area — Vell stilled the Kept Hunger at the drainage cut with a spoken truth; its rotted seal fell loose and it stopped reaching for the living (near harmonic heights terrace)",
         "tier": "event",
@@ -1881,13 +1859,35 @@
         "section": "elsewhere",
         "regionId": "valley",
         "communityId": "valley.the_kindly_rest"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "Word reaches you: Before a gathered crowd on the lower terrace, Corvin Aldertide admitted under Verity that the disputed standing seal bundle was opened once before the rains were done, in his presence. (near harmonic heights terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "locationId": "harmonic_heights_terrace"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-13T01:50:15.106Z",
+    "lastSharedReadAt": "2026-12-13T04:24:30.070Z",
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "lastGenCount": 3985,
+    "lastGenCount": 3988,
     "wantProgress": {
       "holloway": {
         "progress": 0,
@@ -7377,6 +7377,9 @@
       ],
       "char-mxkh6igz::2026-12-12T23:46:50.704Z": [
         "echo_vale.thornwake_glade"
+      ],
+      "char-mxkh6igz::2026-12-13T02:09:25.344Z": [
+        "echo_vale.old_switchback"
       ]
     },
     "unavenged": {
@@ -7971,7 +7974,7 @@
     "retrievalTried": {
       "the_farwalker": 99
     },
-    "updatesToldTo": "2.31.8",
+    "updatesToldTo": "2.32.2",
     "newsLog": [
       {
         "day": 12,
@@ -8490,6 +8493,39 @@
         "worldDay": 166,
         "text": "The game was updated to v2.31.8 — 4 fixed.",
         "loggedAt": "2026-12-13T01:50:20.904Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T04:24:37.070Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T04:24:37.070Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "Word reaches you: Before a gathered crowd on the lower terrace, Corvin Aldertide admitted under Verity that the disputed standing seal bundle was opened once before the rains were done, in his presence. (near harmonic heights terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-13T04:24:37.070Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.32.2",
+        "worldDay": 166,
+        "text": "The game was updated to v2.32.2 — 9 new, 9 fixed, 3 changed.",
+        "loggedAt": "2026-12-13T04:24:37.070Z"
       }
     ],
     "debts": {},
@@ -10371,7 +10407,7 @@
   "sharedSceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
   "forkChoices": {},
   "customEncounters": {},
-  "reconcileVersion": 98,
+  "reconcileVersion": 99,
   "tendencies": {
     "generous": 20.72460678836631,
     "social": 28.669262509075736,
@@ -10394,8 +10430,8 @@
     "peacemaker"
   ],
   "actionCount": 154,
-  "updatedAt": 1797127853982,
-  "rev": 97,
+  "updatedAt": 1797135877070,
+  "rev": 99,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10770,7 +10806,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 23,
       "grewDay": 12
@@ -10798,7 +10834,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -10808,7 +10844,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_harmonic_heights": {
@@ -10818,7 +10854,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_millbrook_council": {
@@ -10847,8 +10883,8 @@
         "0": 28
       },
       "shrankDay": 12,
-      "wins": 0,
-      "winHow": null
+      "wins": 1,
+      "winHow": "quest"
     },
     "power_grovehome_moot": {
       "known": {
@@ -10870,9 +10906,13 @@
       },
       "lastVerb": "crusade",
       "lastVerbDay": 13,
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 30
+      },
+      "shrankDay": 13
     },
     "power_pressureholt_schedule": {
       "known": {
@@ -10901,7 +10941,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_grand_lattice": {
@@ -10919,7 +10959,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_seraphic_orders": {
@@ -10929,7 +10969,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_deepwood_moot": {
@@ -10939,9 +10979,13 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 13,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 8
+      },
+      "shrankDay": 13
     },
     "power_keepers_of_the_slow_hour": {
       "known": {
@@ -10950,7 +10994,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_wayhouse_compact": {
@@ -10960,7 +11004,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 12
@@ -10980,7 +11024,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_court_of_the_turned_coat": {
@@ -10990,7 +11034,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_stillhold_calm": {
@@ -11008,7 +11052,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_table_of_kept_terms": {
@@ -11050,7 +11094,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_vacated_custody": {
@@ -11066,12 +11110,16 @@
       "grewDay": 12,
       "lossFrom": "power_scaffold_court",
       "lossHow": "crusade",
-      "losses": 1
+      "losses": 1,
+      "lost": {
+        "0": 22
+      },
+      "shrankDay": 13
     },
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_harvest_hand": {
@@ -11090,13 +11138,13 @@
     "power_the_scouring": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_hand_of_the_open_figure": {
@@ -11110,7 +11158,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 12
@@ -11118,7 +11166,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_council_of_mavens": {
@@ -11176,7 +11224,7 @@
     "power_tidewrought": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_drowned_crown": {
@@ -11190,7 +11238,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_hanging_weather": {
@@ -11873,7 +11921,8 @@
   },
   "partySeen": {
     "sceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
-    "at": "2026-12-13T02:09:26.956Z"
+    "at": "2026-12-13T02:09:26.956Z",
+    "chat": ""
   },
   "opLossLog": [
     {

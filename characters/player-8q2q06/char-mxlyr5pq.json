@@ -56,7 +56,7 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.025,
+    "emotional_logical": -0.03875,
     "falsehood_truth": 0.015,
     "concrete_abstract": 0.015
   },
@@ -64,7 +64,7 @@
   "maxHealth": 38,
   "health": 38,
   "maxEnergy": 108,
-  "energy": 106,
+  "energy": 104,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -147,58 +147,24 @@
         "narration": "You hold your eyes on the spiral and reach for what shape it belongs to. It slides off you. The curve is simple enough, an unclosed whorl cut shallow into the stone, but the answer that should arrive does not. The wrong-angled light keeps pulling your eye to the gap where the line stops, and your thoughts go to the gap instead of the line. You get a sense of familiarity, nothing you could write down, and then it thins out like a word on the tip of your tongue.\n\nThe Writing Case is open on your knee before you remember opening it. You copy the whorl into the notebook's first page, the first thing written there, and your hand shakes on the last turn so the stroke comes out crooked. Above you Marrow makes one low sound in its throat and goes back to watching the slant of light, as if the light were the thing worth watching.\n\n\"Most people reach for the carving,\" Ilse says, and her wet eyes are on your page, not the stone. \"Nobody here has ever told me what family it belongs to. Whatever it is, it is leaning on you.\" She rises one step and holds her open hand out to you again. \"Come up. It will still be here, and so will whatever you felt when you couldn't name it.\"",
         "degree": "failure",
         "at": "2026-12-13T14:54:58.021Z"
+      },
+      {
+        "player": "Take Ilse's hand and climb with her toward the weeping halls",
+        "summary": "Maren took Ilse's hand and climbed the Tide Steps to the threshold of Wellspring's public halls, where Ilse wondered aloud whether the unclosed spiral was left open for someone to close.",
+        "narration": "Her hand is cold and wet and closes around yours without hurry, the grip of someone who has pulled a great many arrivals up out of the tide. The first step sends water out of the bowl worn into it and over your boots. You climb. The notebook stays open against your ribs, the crooked last turn of the spiral still drying, and you feel the city adjust to your weight the way a room adjusts to a new voice.\n\nIt grows louder with every step. A man's sobbing, wide and unembarrassed, carries from a gallery overhead, and under it a woman's laughter, cracked in the middle, and neither stops for the other. Your own breath catches. Ilse does not look back at you. \"Let it come up,\" she says. \"The steps are built for it. They hold what you don't.\" Behind you Marrow drops from its perch and lands two steps above, folding its wings with the air of something that has watched many people climb and will watch you.\n\nThe stair levels onto a terrace of pale stone where the tide-slick ends and the halls begin: a long arcade, its curved ceiling thrown back like a cupped hand, every sound inside it doubled and returned. Ilse slows at the threshold and, for the first time, looks at the notebook. \"Whoever carved that on the landing did not mean it to be finished,\" she says quietly. \"I have wondered, these years, whether it was left open for someone to close.\"",
+        "at": "2026-12-13T14:55:21.832Z"
       }
     ],
     "lastTurn": {
-      "narration": "You hold your eyes on the spiral and reach for what shape it belongs to. It slides off you. The curve is simple enough, an unclosed whorl cut shallow into the stone, but the answer that should arrive does not. The wrong-angled light keeps pulling your eye to the gap where the line stops, and your thoughts go to the gap instead of the line. You get a sense of familiarity, nothing you could write down, and then it thins out like a word on the tip of your tongue.\n\nThe Writing Case is open on your knee before you remember opening it. You copy the whorl into the notebook's first page, the first thing written there, and your hand shakes on the last turn so the stroke comes out crooked. Above you Marrow makes one low sound in its throat and goes back to watching the slant of light, as if the light were the thing worth watching.\n\n\"Most people reach for the carving,\" Ilse says, and her wet eyes are on your page, not the stone. \"Nobody here has ever told me what family it belongs to. Whatever it is, it is leaning on you.\" She rises one step and holds her open hand out to you again. \"Come up. It will still be here, and so will whatever you felt when you couldn't name it.\"",
-      "sceneSummary": "Maren tried to read the unclosed spiral with Pattern-Sense and failed to place its family, copying it into her notebook instead; Ilse noted the symbol was weighing on her and offered again to guide her up the steps.",
+      "narration": "Her hand is cold and wet and closes around yours without hurry, the grip of someone who has pulled a great many arrivals up out of the tide. The first step sends water out of the bowl worn into it and over your boots. You climb. The notebook stays open against your ribs, the crooked last turn of the spiral still drying, and you feel the city adjust to your weight the way a room adjusts to a new voice.\n\nIt grows louder with every step. A man's sobbing, wide and unembarrassed, carries from a gallery overhead, and under it a woman's laughter, cracked in the middle, and neither stops for the other. Your own breath catches. Ilse does not look back at you. \"Let it come up,\" she says. \"The steps are built for it. They hold what you don't.\" Behind you Marrow drops from its perch and lands two steps above, folding its wings with the air of something that has watched many people climb and will watch you.\n\nThe stair levels onto a terrace of pale stone where the tide-slick ends and the halls begin: a long arcade, its curved ceiling thrown back like a cupped hand, every sound inside it doubled and returned. Ilse slows at the threshold and, for the first time, looks at the notebook. \"Whoever carved that on the landing did not mean it to be finished,\" she says quietly. \"I have wondered, these years, whether it was left open for someone to close.\"",
+      "sceneSummary": "Maren took Ilse's hand and climbed the Tide Steps to the threshold of Wellspring's public halls, where Ilse wondered aloud whether the unclosed spiral was left open for someone to close.",
       "choices": [
         {
-          "label": "Take Ilse's hand and climb with her toward the weeping halls",
+          "label": "Ask Ilse what she thinks the spiral is waiting for, and who she imagines closing it",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "emotional_logical": -0.3
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Stay on the landing and let Numen-Sense feel how thin the place is around the spiral",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "concrete_abstract": 0.3
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "numen_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Ilse plainly whether anyone in Wellspring has seen this symbol before",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.2
+            "emotional_logical": -0.2
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -209,25 +175,45 @@
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Step into the arcade and let the hall's amplified grief reach you, using Numen-Sense to feel where the place is thin",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "numen_sense",
+          "spend": "standard",
+          "energyCost": 3,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Crouch by the spiral and trace its line with your finger, looking for where it was meant to close",
+          "label": "Study your copy of the spiral against the arcade's curved ceiling, looking for anything that echoes the open line",
           "attribute": "mental",
-          "subAttribute": "wits",
+          "subAttribute": "reason",
           "axes": {
             "concrete_abstract": 0.2
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "risky"
+            "scout"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -237,39 +223,39 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
-        "xp": 0
+        "energy": -2,
+        "energyWhy": "the climb, and the open weight of the city's feeling pressing on her the whole way up"
       },
-      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren tried to read the spiral's family with Pattern-Sense and could not place it, though she copied it into her notebook and Ilse noted it was weighing on her."
+          "note": "Maren climbed the Tide Steps with Ilse to the halls, and Ilse suggested the spiral was left unclosed for someone to close."
         }
       ],
       "scene": {
-        "setting": "Outdoors on the lower Tide Steps of Wellspring, on the landing just above the shallows where the waygate arrives; morning, early rains, low light slanting at an angle the sun does not account for; public grieving audible from above",
+        "setting": "Outdoors on the pale stone terrace at the top of the Tide Steps, at the threshold of Wellspring's public halls; morning, early rains, low slanted light; the arcade ahead echoes with public weeping and laughter",
         "npcsPresent": [
           {
             "name": "Ilse, a Threnodist in a tide-grey robe",
-            "state": "standing one step above Maren, open palm held out, watching Maren's notebook page"
+            "state": "standing at the arcade threshold beside Maren, looking at the notebook, her hand still loosely holding Maren's"
           },
           {
             "name": "Marrow",
-            "state": "perched on a step above, silent, watching the slanted light"
+            "state": "perched two steps below the terrace edge, silent, watching"
           }
         ],
         "objects": [
-          "the Tide Steps, worn into shallow bowls",
-          "an unclosed spiral carved into the stone of the landing",
-          "the Writing Case, open on Maren's knee with the spiral copied onto its first page",
-          "the waygate in the shallows behind"
+          "the pale stone terrace",
+          "the arcade with its cupped, echoing ceiling",
+          "the Writing Case, open against Maren's ribs, the spiral copied on its first page",
+          "the Tide Steps falling away behind, wet and bowled"
         ],
         "threads": [
-          "Ilse has offered again to guide Maren up the steps",
-          "the spiral's family is still unread and seems to resist being read",
-          "Ilse says the symbol is leaning on Maren"
+          "Ilse wonders whether the spiral was left open for someone to close",
+          "the spiral's family is still unread",
+          "the halls ahead are full of public grief",
+          "a city's attention has settled on Maren"
         ]
       },
       "npcUpdates": [
@@ -277,58 +263,45 @@
           "op": "update",
           "npcId": "ilse-threnodist-wellspring",
           "here": true,
-          "note": "Watched Maren fail to place the spiral, noted the symbol was weighing on her, and offered again to guide her up the steps.",
+          "note": "Led Maren up the Tide Steps to the halls' threshold; wondered aloud whether the unclosed spiral was left open for someone to close.",
           "learned": [
-            "Believes the spiral leans on those who study it",
-            "Has never heard anyone name the family the spiral belongs to"
-          ]
+            "wonders whether the unclosed spiral was left open for someone to close",
+            "leads arrivals up the steps by the hand, without hurry"
+          ],
+          "relationshipDelta": 1
         }
       ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "entityId": "the-thin-door",
-          "fact": "The unclosed spiral on the Tide Steps landing resisted a Pattern-Sense reading; its family is unknown and it seems to pull the eye to the gap in the line. Copied into Maren's notebook.",
-          "links": [
-            "wellspring",
-            "ilse-threnodist-wellspring"
-          ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Maren copied the unclosed spiral from the Tide Steps landing into her notebook; her reading of it failed."
-        }
-      ],
-      "sceneEnded": false
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "the climb up the Tide Steps"
+      }
     },
     "sceneState": {
-      "setting": "Outdoors on the lower Tide Steps of Wellspring, on the landing just above the shallows where the waygate arrives; morning, early rains, low light slanting at an angle the sun does not account for; public grieving audible from above",
+      "setting": "Outdoors on the pale stone terrace at the top of the Tide Steps, at the threshold of Wellspring's public halls; morning, early rains, low slanted light; the arcade ahead echoes with public weeping and laughter",
       "npcsPresent": [
         {
           "name": "Ilse, a Threnodist in a tide-grey robe",
-          "state": "standing one step above Maren, open palm held out, watching Maren's notebook page"
+          "state": "standing at the arcade threshold beside Maren, looking at the notebook, her hand still loosely holding Maren's"
         },
         {
           "name": "Marrow",
-          "state": "perched on a step above, silent, watching the slanted light"
+          "state": "perched two steps below the terrace edge, silent, watching"
         }
       ],
       "objects": [
-        "the Tide Steps, worn into shallow bowls",
-        "an unclosed spiral carved into the stone of the landing",
-        "the Writing Case, open on Maren's knee with the spiral copied onto its first pag",
-        "the waygate in the shallows behind"
+        "the pale stone terrace",
+        "the arcade with its cupped, echoing ceiling",
+        "the Writing Case, open against Maren's ribs, the spiral copied on its first page",
+        "the Tide Steps falling away behind, wet and bowled"
       ],
       "threads": [
-        "Ilse has offered again to guide Maren up the steps",
-        "the spiral's family is still unread and seems to resist being read",
-        "Ilse says the symbol is leaning on Maren"
+        "Ilse wonders whether the spiral was left open for someone to close",
+        "the spiral's family is still unread",
+        "the halls ahead are full of public grief",
+        "a city's attention has settled on Maren"
       ]
     },
-    "beats": 3,
+    "beats": 4,
     "subPlace": {
       "slug": "the-tide-steps",
       "name": "The Tide Steps",
@@ -340,7 +313,7 @@
     "day": 1,
     "hour": 9,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "marrow"
@@ -500,7 +473,8 @@
       "stageIndex": 0,
       "completedStages": [],
       "progress": [
-        "Maren tried to read the spiral's family with Pattern-Sense and could not place it, though she copied it into her notebook and Ilse noted it was weighing on her."
+        "Maren tried to read the spiral's family with Pattern-Sense and could not place it, though she copied it into her notebook and Ilse noted it was weighing on her.",
+        "Maren climbed the Tide Steps with Ilse to the halls, and Ilse suggested the spiral was left unclosed for someone to close."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -519,18 +493,21 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d1] Met at the foot of the Tide Steps; asked what Maren was actually feeling and would not accept 'fine'.",
         "[d1] Maren answered honestly: frightened, curious, unable to tell which is louder. Ilse accepted it and noted Maren saw the spiral before the people.",
-        "[d1] Watched Maren fail to place the spiral, noted the symbol was weighing on her, and offered again to guide her up the steps."
+        "[d1] Watched Maren fail to place the spiral, noted the symbol was weighing on her, and offered again to guide her up the steps.",
+        "[d1] Led Maren up the Tide Steps to the halls' threshold; wondered aloud whether the unclosed spiral was left open for someone to close."
       ],
       "knownFacts": [
         "greets arrivals at the Tide Steps",
         "does not accept 'fine' as an answer",
         "notices what arrivals notice first, and treats an honest answer as the real arrival",
         "Believes the spiral leans on those who study it",
-        "Has never heard anyone name the family the spiral belongs to"
+        "Has never heard anyone name the family the spiral belongs to",
+        "wonders whether the unclosed spiral was left open for someone to close",
+        "leads arrivals up the steps by the hand, without hurry"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -546,7 +523,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 3
+      "met": 4
     }
   },
   "placeMemory": {
@@ -1586,7 +1563,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 3
+    "turnsSinceOffer": 4
   },
   "domains": {
     "primary": "figurist",
@@ -2789,17 +2766,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 13.358125,
-    "risky": 12.358125,
-    "social": 0.975,
-    "cautious": 0.975,
-    "strategic": 1
+    "cerebral": 13.024171874999999,
+    "risky": 12.049171874999999,
+    "social": 0.9506249999999999,
+    "cautious": 1.950625,
+    "strategic": 0.975
   },
   "aptitudes": [
     "scholar",
     "daredevil"
   ],
-  "actionCount": 2,
+  "actionCount": 3,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3011,8 +2988,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797173698021,
-  "rev": 8,
+  "updatedAt": 1797173721832,
+  "rev": 9,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3043,479 +3020,479 @@
   "_pinsInitialized": true,
   "establishedFacts": [],
   "regionsKnown": {
-    "the_feeling_coast": 3
+    "the_feeling_coast": 4
   },
   "_promptRows": {
     "character": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "location": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "region": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "mapHere": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "groundDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "seats": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "lore": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "traditionMotiveDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "sheetsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "rules": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "recentTurns": {
-      "reached": 3,
-      "produced": 2
-    },
-    "timeLabel": {
-      "reached": 3,
+      "reached": 4,
       "produced": 3
     },
+    "timeLabel": {
+      "reached": 4,
+      "produced": 4
+    },
     "npcRegistryDetail": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "mintedUnmetDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "standingDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "recalledDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "caravansDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "presenceDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "sceneState": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "holdingsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "archDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "debtsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "questsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "structuredQuestsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "traditionArcDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "companionsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "placeMemoryDetail": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "agesMissingDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "worldArcsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "legendsPursuableDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "reachableDeadDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "resolution": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "playerInput": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "exactWords": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "teacherOfferDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "pairDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "heldDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "claimsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "perilNote": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 3,
-      "produced": 2
+      "reached": 4,
+      "produced": 3
     },
     "heldMeetDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "teacherDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "availableEncounters": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "partyDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "registerDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "legendDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "schoolsDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "sharedCanonDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "wishesDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "benchDetail": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "housesHereDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 3,
-      "produced": 3
+      "reached": 4,
+      "produced": 4
     },
     "jobsDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
@@ -3582,13 +3559,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T14:54:58.017Z",
+      "lastAt": "2026-12-13T14:55:21.828Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 3
+      "beats": 4
     }
   ],
-  "_sincePair": 8,
+  "_sincePair": 9,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -3598,18 +3575,18 @@
   "_pendingArrival": null,
   "storyBefore": [],
   "_opEmitted": {
-    "sceneSummary": 3,
-    "choices": 3,
-    "characterDeltas": 3,
-    "scene": 3,
-    "npcUpdates": 3,
+    "sceneSummary": 4,
+    "choices": 4,
+    "characterDeltas": 4,
+    "scene": 4,
+    "npcUpdates": 4,
     "codexUpdates": 2,
     "placeUpdates": 2,
-    "timeOps": 2,
+    "timeOps": 3,
     "sceneEnded": 3,
-    "questUpdates": 1
+    "questUpdates": 2
   },
-  "_opTurns": 3,
+  "_opTurns": 4,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-13T14:53:53.881Z",
@@ -3719,9 +3696,10 @@
   },
   "skillUses": {
     "persuade": 1,
-    "careful": 1,
+    "careful": 2,
     "study": 1,
-    "scout": 1
+    "scout": 1,
+    "travel": 1
   },
   "practice": {
     "schemaVersion": 1,

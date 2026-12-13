@@ -106,3 +106,9 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 `appearance` on 119 of 128 registry people · roster `gear` on 139 of 146 · the private-key CLAIMS list.
 
 — Aevi, PO
+
+---
+
+**2026-12-12, 18:50 — next big piece: `po/SPEC_aevi_shared_table.md` (P41, Erik's rulings).** Party play takes the screen: one GM call per round, a shared telling and a private part each, a players-only chat, the table as the party's save, digested on leave. Six single-goal sessions; S3 (the shared round) is the core. Two calls in "Open for Erik" are mine until he says otherwise.
+
+— Aevi, PO

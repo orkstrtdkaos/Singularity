@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F113 · U35 · P41.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F116 · U38 · P42.**
 
 **Session 13 — in progress, started 2026-12-12 18:49 CST (hourly run).** Live play saved Vell (18:28) and Halvard (18:40), so no turns this run; sandbox only.
 
@@ -1176,3 +1176,18 @@ Both characters on Harmonic Heights' Lower Terrace. Each play screen said so: "�
 - **F108, more evidence (hourly run, Session 12, from Vell's save at 17:47).** Vell's save has 0 claims in 46 facts. The Verity turn filed its result four ways, none of them a claim: a shown fact ("…His earlier claim that it was never opened was false"), a Codex fact under the topic **Standing Seals** (not on Corvin's page), a line in his `npcRegistry` `knownFacts`, and a ledger row ("broke Corvin Aldertide's claim…"). So Corvin's own Codex page, the one 2.31.0 built "What they've told you" for, still reads only "lawspeaker holding a disputed standing seal". The GM even wrote the word "claim" twice without sending one. His new statement ("he says he did not open it himself") went in the same way, as part of a shown fact, so the next lie is already unfiled.
 - **Seen working:** the catch-up banner ("Vell Saumblau acted — 1 update ready · your turn") and the party dock. My own scripts missed the banner; Erik had to ask whether I saw it. The panel's "Waiting for…" line lags the banner by a poll, which is what fooled me. Small (U34): the side panel should update when the banner does.
 
+
+## Party play, tested as features (2026-12-12, 18:00–18:40, v2.31.3 → v2.31.4)
+
+Erik: "Don't play normally. You need to use and test the features." And at 18:23: "you get tunnel vision… check the full image before going to what you were looking to do next." He was right: I read the page with scripts for the one thing I wanted and missed a pending **Let it travel / Keep it local** decision on Vell's screen and the **Here, and might come if asked** lists (＋ to recruit) on both. Neither is touched yet.
+
+**Works (checked live, two tabs):** rejoin after leaving · a reload with no catch-up keeps the partner's turn behind the banner (the 2.31.2/2.31.3 fix, live) · Pass the lead reaches the other tab in one poll, no confirm box · the dock goes on leave (2.31.3).
+
+- **F113 — one shared scene, two stories.** Read whole, the two screens disagree: Halvard in the *Lower Reading Room*, day 1 night, facing "Corvin" (neutral); Vell at *The Drainage Cut*, day 5 dawn, with "Corvin Aldertide, Lawspeaker" (friendly). Each GM tells its own room, and the partner stands silent in it. The 200-character beat line is the only bridge. Takes in F109 (the two clocks). → **P41.**
+- **F114 — a stale build fails party writes silently.** Earlier today, a tab on 2.31.0 against 2.31.1: Say it cleared the box, and the only sign was a console warning. The dock should say the want didn't go out. Open.
+- **F115 — a pre-2.31.3 leader mark comes back on rejoin.** Halvard left before the leave fix, so the record kept him as leader; rejoining made him leader again. Harmless now (2.31.3 clears it on leave); noted.
+- **U35 — the fold didn't fold.** `.pp-body` had `display:flex`, which beat `[hidden]`; the arrow flipped and nothing moved. **Fixed, 2.31.4.**
+- **U36 — Catch up cut off** (Erik, 18:21). It showed the GM's one-line summary capped at 200 characters, in italics, *above* your own older telling. **Fixed, 2.31.4:** the beat carries the telling (display only; the GM still reads the summary), shown whole under "Since your last turn", after your telling and before your choices. UI-checked at 1264 and 390 px.
+- **U37 — the want stayed in the box after Say it** (Erik, 18:21). **Fixed, 2.31.4:** the box empties (the roster line shows the want), and a half-typed one survives the 20-second redraw.
+- **P41 — the shared table.** Erik, 18:39–18:47: party play takes the main screen; one GM call per round takes everyone's choices and tells one shared outcome plus a private part per player; table chat stays between players; choosing an action is the normal way; a shared party save is summarised into each personal save on leave. → `po/SPEC_aevi_shared_table.md`.
+- **Battle mode untested** — no encounter is offered at Harmonic Heights (calm), and Vell's Unbearable Word ended the Kept Hunger as story. Needs a dangerous place.

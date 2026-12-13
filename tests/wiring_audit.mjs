@@ -81,6 +81,10 @@ const gmCalls = [...appSrc.matchAll(/gm(?:Turn|Ask)\(/g)].length;
 // context to a variable — which the turn needs, to know which rows actually reached the GM — read as "hand-listed". The claim
 // is that the ctx COMES FROM the registry: inline, or through a `const` bound directly to `assembleGMContext(`.
 const assembledVars = new Set([...appSrc.matchAll(/const (\w+) = assembleGMContext\(/g)].map(m => m[1]));
+// ⚠️ CCODE-793: and a COPY of one, kept from before the turn changed the story (the trial tells the same turn twice). Still the registry's: every key a copy sets over it must be a row.
+for (const [, name, from, over] of appSrc.matchAll(/const (\w+) = [^;\n]*\{ \.\.\.(\w+), ((?:\w+: null, )*)\.\.\.structuredClone\(/g)) {
+  if (assembledVars.has(from) && [...over.matchAll(/(\w+): null/g)].every(k => provided.has(k[1]))) assembledVars.add(name);
+}
 const assembled = [...appSrc.matchAll(/gm(?:Turn|Ask)\((assembleGMContext\(|(\w+)[,)])/g)]
   .filter(m => m[1].startsWith("assembleGMContext(") || assembledVars.has(m[2])).length;
 check(`all ${gmCalls} play-loop gmTurn/gmAsk call sites assemble via the registry`, gmCalls > 0 && gmCalls === assembled,

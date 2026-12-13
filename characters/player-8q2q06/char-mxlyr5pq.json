@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 1,
-  "xp": 26,
+  "xp": 28,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -57,7 +57,7 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.0518125,
+    "emotional_logical": -0.029221874999999994,
     "falsehood_truth": 0.015,
     "concrete_abstract": 0.015
   },
@@ -65,7 +65,7 @@
   "maxHealth": 38,
   "health": 38,
   "maxEnergy": 108,
-  "energy": 101,
+  "energy": 96,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -176,57 +176,29 @@
         "narration": "You turn your head toward the bird without taking your eyes fully off the gap. \"What do you make of this quiet?\" you ask, low, though low means nothing here. Behind you the arcade is still pouring itself into the stone, and the sound reaches you thinned and late.\n\nMarrow does not answer at once. Its eye stays on the doorway-sized dark, calm as ever, and you count several breaths before it gives you a single dry croak and a small dip of the head. It does not fluff, it does not shift toward you, and it does not hop one pace closer to the gap. Then it speaks, plain and unhurried: \"Nothing is ending in there.\" A pause, timed. \"And nothing is living in there. I do not like a place I cannot attend.\"\n\nYou let that settle. The metal taste is on your tongue again, thin and cold, and the notebook lies open against your ribs with the spiral drying on its first page. The light in the gap falls at the same wrong angle as the carving on the landing. Marrow's eye finally slides to you, then back to the quiet, as if to say it has told you all it will and the next move is yours.",
         "at": "2026-12-13T16:52:03.164Z",
         "day": 1
+      },
+      {
+        "player": "I walk back out of the quiet to Ilse at the threshold. \"I'm going to have to stand in that gap, and I'd rather not do it with only a bird who dislikes it. Would you come with me? Not into it. Just near enough that someone who knows these halls is watching.\"",
+        "summary": "Maren returned to Ilse and asked her to come near the soundless gap; Ilse refused, never having gone to the arcade's end and unable to feel toward it, but promised to keep watch from the threshold.",
+        "narration": "You turn your back on the gap and walk the length of the arcade again, and the weeping comes up around you as you go, the man's sobbing, the laughing men, the girl's three flat notes, each one landing in your chest a little sooner than the last. At the threshold Ilse is where you left her, tide-grey robe dark at the hem, hands open at her sides. You say it as you planned it: that you will have to stand in that gap, that you would rather not do it with only a bird who dislikes the place, and that you want someone who knows these halls near enough to watch.\n\nShe listens with her whole face, and for a moment you think she will come. Then her eyes slide past your shoulder to the far end of the arcade and stay there, and the open hands close slowly. \"I have walked these halls for eleven years,\" she says, \"and I have never once gone to the end of them. I thought it was only that nobody ever asked me to.\" She shakes her head, wet-eyed and unashamed of it. \"I can hold your hand to the steps and sit with you in anything the halls give. That place gives nothing. I can't feel my way toward it, and I won't pretend I can.\"\n\nShe doesn't leave you at it. She puts a warm palm flat against your upper arm, an old Threnodist habit, and says she will stay at this threshold and keep her eyes on the far end, and if you come out wrong, or don't come out, she will know. It isn't what you asked for. It is real, though, and a long way from nothing. Behind you the arcade pours its grief into the stone, and Marrow is still waiting on its three-paces-short stone with its eye on the dark.",
+        "degree": "failure",
+        "at": "2026-12-13T16:53:45.757Z",
+        "day": 1
       }
     ],
     "lastTurn": {
-      "narration": "You turn your head toward the bird without taking your eyes fully off the gap. \"What do you make of this quiet?\" you ask, low, though low means nothing here. Behind you the arcade is still pouring itself into the stone, and the sound reaches you thinned and late.\n\nMarrow does not answer at once. Its eye stays on the doorway-sized dark, calm as ever, and you count several breaths before it gives you a single dry croak and a small dip of the head. It does not fluff, it does not shift toward you, and it does not hop one pace closer to the gap. Then it speaks, plain and unhurried: \"Nothing is ending in there.\" A pause, timed. \"And nothing is living in there. I do not like a place I cannot attend.\"\n\nYou let that settle. The metal taste is on your tongue again, thin and cold, and the notebook lies open against your ribs with the spiral drying on its first page. The light in the gap falls at the same wrong angle as the carving on the landing. Marrow's eye finally slides to you, then back to the quiet, as if to say it has told you all it will and the next move is yours.",
-      "sceneSummary": "Maren asked Marrow what it made of the soundless gap; the bird said nothing in it was ending and nothing in it was living, and that it did not like a place it could not attend.",
+      "narration": "You turn your back on the gap and walk the length of the arcade again, and the weeping comes up around you as you go, the man's sobbing, the laughing men, the girl's three flat notes, each one landing in your chest a little sooner than the last. At the threshold Ilse is where you left her, tide-grey robe dark at the hem, hands open at her sides. You say it as you planned it: that you will have to stand in that gap, that you would rather not do it with only a bird who dislikes the place, and that you want someone who knows these halls near enough to watch.\n\nShe listens with her whole face, and for a moment you think she will come. Then her eyes slide past your shoulder to the far end of the arcade and stay there, and the open hands close slowly. \"I have walked these halls for eleven years,\" she says, \"and I have never once gone to the end of them. I thought it was only that nobody ever asked me to.\" She shakes her head, wet-eyed and unashamed of it. \"I can hold your hand to the steps and sit with you in anything the halls give. That place gives nothing. I can't feel my way toward it, and I won't pretend I can.\"\n\nShe doesn't leave you at it. She puts a warm palm flat against your upper arm, an old Threnodist habit, and says she will stay at this threshold and keep her eyes on the far end, and if you come out wrong, or don't come out, she will know. It isn't what you asked for. It is real, though, and a long way from nothing. Behind you the arcade pours its grief into the stone, and Marrow is still waiting on its three-paces-short stone with its eye on the dark.",
+      "sceneSummary": "Maren returned to Ilse and asked her to come near the soundless gap; Ilse refused, never having gone to the arcade's end and unable to feel toward it, but promised to keep watch from the threshold.",
       "choices": [
         {
-          "label": "Use Numen-Sense to read how thin the place is at its edge",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "numen_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Use Pattern-Sense on the gap itself, not the spiral, to see what it is an instance of",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "scout"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Marrow whether it means the place has no end, or only that it cannot see one",
+          "label": "Thank Ilse for the watch and walk back to the gap alone",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
+            "travel",
             "careful"
           ],
           "abilityId": null,
@@ -237,17 +209,37 @@
           "emergenceId": null
         },
         {
-          "label": "Step into the soundless gap",
-          "attribute": "physical",
-          "subAttribute": "agility",
+          "label": "Ask Ilse what the halls say about the gap, and who has ever tried to enter it",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Open the Writing Case and compare the spiral to the gap's wrong light with Pattern-Sense before going in",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.3
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "risky",
-            "scout"
+            "study",
+            "careful"
           ],
-          "abilityId": null,
+          "abilityId": "pattern_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -266,20 +258,46 @@
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Marrow reads the soundless gap as neither ending nor living, a place it cannot attend."
+          "note": "Ilse cannot go near the soundless gap but will keep watch from the arcade's threshold."
         }
       ],
-      "stageOps": [],
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "ilse-threnodist-wellspring",
+          "here": true,
+          "note": "Declined to accompany Maren to the gap, admitting she has never walked to the arcade's far end in eleven years; offered to keep watch from the threshold.",
+          "learned": [
+            "has walked the halls eleven years and never gone to the far end of the arcade",
+            "cannot feel her way toward the soundless gap and will not pretend to"
+          ],
+          "relationshipDelta": 1
+        }
+      ],
+      "factUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Ilse, eleven years a Threnodist of the halls, has never walked to the arcade's far end and cannot feel toward the soundless gap.",
+          "links": [
+            "wellspring",
+            "ilse-threnodist-wellspring"
+          ]
+        }
+      ],
+      "placeUpdates": [],
       "scene": {
-        "setting": "Indoors, at the far end of Wellspring's public arcade; morning, early rains; the cupped ceiling dips low and the amplified weeping falls away behind you; in front of you a doorway-sized soundless gap lit at a wrong angle",
+        "setting": "Indoors, at the threshold of Wellspring's public arcade; morning, early rains; the cupped ceiling throws the amplified weeping back and doubles it; the soundless gap lies far down the arcade behind you",
         "npcsPresent": [
           {
             "name": "Ilse, a Threnodist in a tide-grey robe",
-            "state": "standing at the arcade's threshold, far behind you, watching"
+            "state": "standing at the arcade's threshold with a hand on your arm, eyes on the far end"
           },
           {
             "name": "Marrow",
-            "state": "perched on the stone three paces short of the gap, eye fixed on it, having just spoken"
+            "state": "perched on the stone three paces short of the gap, far down the arcade, eye fixed on it"
           },
           {
             "name": "the woman on the bench",
@@ -295,47 +313,30 @@
           }
         ],
         "objects": [
-          "the soundless gap",
-          "the low-dipping ceiling",
-          "the Writing Case, open against your ribs with the spiral on its first page",
-          "the gallery far behind, where a man sobs"
+          "the soundless gap far down the arcade",
+          "the low-dipping ceiling at its far end",
+          "the Writing Case, open against your ribs with the spiral on its first page"
         ],
         "threads": [
+          "you must stand in the gap yourself",
+          "Ilse will watch from the threshold",
           "the gap shares its wrong-angled light with the spiral",
           "the spiral's family is still unread",
-          "Marrow will not cross into the quiet",
-          "Ilse wonders whether the spiral was left open for someone to close"
+          "Marrow will not cross into the quiet"
         ]
-      },
-      "npcUpdates": [],
-      "factUpdates": [],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "Marrow, who attends endings, says nothing in the soundless gap is ending and nothing in it is living; it cannot attend the place and does not like that.",
-          "links": [
-            "wellspring"
-          ]
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quick word with Marrow"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Indoors, at the far end of Wellspring's public arcade; morning, early rains; the cupped ceiling dips low and the amplified weeping falls away behind you; in front of you a doorway-sized soundless gap lit at a wrong angle",
+      "setting": "Indoors, at the threshold of Wellspring's public arcade; morning, early rains; the cupped ceiling throws the amplified weeping back and doubles it; the soundless gap lies far down the arcade behind you",
       "npcsPresent": [
         {
           "name": "Ilse, a Threnodist in a tide-grey robe",
-          "state": "standing at the arcade's threshold, far behind you, watching"
+          "state": "standing at the arcade's threshold with a hand on your arm, eyes on the far end"
         },
         {
           "name": "Marrow",
-          "state": "perched on the stone three paces short of the gap, eye fixed on it, having just spoken"
+          "state": "perched on the stone three paces short of the gap, far down the arcade, eye fixed on it"
         },
         {
           "name": "the woman on the bench",
@@ -351,19 +352,19 @@
         }
       ],
       "objects": [
-        "the soundless gap",
-        "the low-dipping ceiling",
-        "the Writing Case, open against your ribs with the spiral on its first page",
-        "the gallery far behind, where a man sobs"
+        "the soundless gap far down the arcade",
+        "the low-dipping ceiling at its far end",
+        "the Writing Case, open against your ribs with the spiral on its first page"
       ],
       "threads": [
+        "you must stand in the gap yourself",
+        "Ilse will watch from the threshold",
         "the gap shares its wrong-angled light with the spiral",
         "the spiral's family is still unread",
-        "Marrow will not cross into the quiet",
-        "Ilse wonders whether the spiral was left open for someone to close"
+        "Marrow will not cross into the quiet"
       ]
     },
-    "beats": 7,
+    "beats": 8,
     "subPlace": {
       "slug": "the-soundless-gap",
       "name": "The Soundless Gap",
@@ -373,7 +374,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null,
     "part": 0.5
   },
@@ -539,7 +540,8 @@
         "Maren climbed the Tide Steps with Ilse to the halls, and Ilse suggested the spiral was left unclosed for someone to close.",
         "In Wellspring's arcade, Maren's Numen-Sense found a soundless gap at the far end where the light falls at the same wrong angle as the spiral.",
         "Maren crossed Wellspring's arcade and stands at the edge of the soundless gap, close enough to read it.",
-        "Marrow reads the soundless gap as neither ending nor living, a place it cannot attend."
+        "Marrow reads the soundless gap as neither ending nor living, a place it cannot attend.",
+        "Ilse cannot go near the soundless gap but will keep watch from the arcade's threshold."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -558,24 +560,25 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "relationship": 2,
+      "relationship": 3,
       "history": [
         "[d1] Met at the foot of the Tide Steps; asked what Maren was actually feeling and would not accept 'fine'.",
         "[d1] Maren answered honestly: frightened, curious, unable to tell which is louder. Ilse accepted it and noted Maren saw the spiral before the people.",
         "[d1] Watched Maren fail to place the spiral, noted the symbol was weighing on her, and offered again to guide her up the steps.",
         "[d1] Led Maren up the Tide Steps to the halls' threshold; wondered aloud whether the unclosed spiral was left open for someone to close.",
         "[d1] Watched Maren step into the arcade and read it with Numen-Sense; stopped at the threshold to see what she would find.",
-        "[d1] Stayed at the arcade's threshold while Maren walked to the far end."
+        "[d1] Stayed at the arcade's threshold while Maren walked to the far end.",
+        "[d1] Declined to accompany Maren to the gap, admitting she has never walked to the arcade's far end in eleven years; offered to keep watch from the threshold."
       ],
       "knownFacts": [
-        "greets arrivals at the Tide Steps",
-        "does not accept 'fine' as an answer",
         "notices what arrivals notice first, and treats an honest answer as the real arrival",
         "Believes the spiral leans on those who study it",
         "Has never heard anyone name the family the spiral belongs to",
         "wonders whether the unclosed spiral was left open for someone to close",
         "leads arrivals up the steps by the hand, without hurry",
-        "noticed Maren's attention going to the far end of the arcade"
+        "noticed Maren's attention going to the far end of the arcade",
+        "has walked the halls eleven years and never gone to the far end of the arcade",
+        "cannot feel her way toward the soundless gap and will not pretend to"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -591,7 +594,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 6
+      "met": 7
     }
   },
   "placeMemory": {
@@ -1759,7 +1762,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 7
+    "turnsSinceOffer": 8
   },
   "domains": {
     "primary": "figurist",
@@ -2482,7 +2485,8 @@
           "[d1] The unclosed spiral on the Tide Steps landing resisted a Pattern-Sense reading; its family is unknown and it seems to pull the eye to the gap in the line. Copied into Maren's notebook.",
           "[d1] The arcade of Wellspring's halls has a soundless gap at its far end, a doorway-sized place where the amplified grief does not enter, lit at the same wrong angle as the spiral on the landing.",
           "[d1] At the near edge of the arcade's soundless gap the amplified grief falls away completely, and the air carries the same metal taste Maren noticed on the hillside.",
-          "[d1] Marrow, who attends endings, says nothing in the soundless gap is ending and nothing in it is living; it cannot attend the place and does not like that."
+          "[d1] Marrow, who attends endings, says nothing in the soundless gap is ending and nothing in it is living; it cannot attend the place and does not like that.",
+          "[d1] Ilse, eleven years a Threnodist of the halls, has never walked to the arcade's far end and cannot feel toward the soundless gap."
         ],
         "links": [
           "wellspring",
@@ -3013,17 +3017,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.022200803955077,
-    "risky": 11.167887913330077,
-    "social": 0.8810956933593749,
-    "cautious": 4.733580068359375,
-    "strategic": 1.8786878906249997
+    "cerebral": 13.6716457838562,
+    "risky": 10.888690715496825,
+    "social": 2.8590683010253906,
+    "cautious": 4.615240566650391,
+    "strategic": 1.8317206933593748,
+    "generous": 1
   },
   "aptitudes": [
     "scholar",
     "daredevil"
   ],
-  "actionCount": 6,
+  "actionCount": 7,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3245,8 +3250,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797180723164,
-  "rev": 21,
+  "updatedAt": 1797180825757,
+  "rev": 22,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3277,479 +3282,479 @@
   "_pinsInitialized": true,
   "establishedFacts": [],
   "regionsKnown": {
-    "the_feeling_coast": 7
+    "the_feeling_coast": 8
   },
   "_promptRows": {
     "character": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "location": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "region": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "mapHere": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "groundDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "seats": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "lore": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "traditionMotiveDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "sheetsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "rules": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "recentTurns": {
-      "reached": 7,
-      "produced": 6
-    },
-    "timeLabel": {
-      "reached": 7,
+      "reached": 8,
       "produced": 7
     },
+    "timeLabel": {
+      "reached": 8,
+      "produced": 8
+    },
     "npcRegistryDetail": {
-      "reached": 7,
-      "produced": 6
+      "reached": 8,
+      "produced": 7
     },
     "mintedUnmetDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "standingDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "recalledDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "caravansDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "presenceDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "sceneState": {
-      "reached": 7,
-      "produced": 6
+      "reached": 8,
+      "produced": 7
     },
     "holdingsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "archDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "debtsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "questsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "structuredQuestsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "traditionArcDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "companionsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "placeMemoryDetail": {
-      "reached": 7,
-      "produced": 6
+      "reached": 8,
+      "produced": 7
     },
     "agesMissingDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "worldArcsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "legendsPursuableDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "reachableDeadDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "resolution": {
-      "reached": 7,
-      "produced": 6
+      "reached": 8,
+      "produced": 7
     },
     "playerInput": {
-      "reached": 7,
+      "reached": 8,
       "produced": 1
     },
     "exactWords": {
-      "reached": 7,
-      "produced": 0
+      "reached": 8,
+      "produced": 1
     },
     "travelDirective": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 1
     },
     "teacherOfferDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 2
     },
     "pairDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "heldDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "claimsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "perilNote": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 7,
-      "produced": 6
+      "reached": 8,
+      "produced": 7
     },
     "heldMeetDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "teacherDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "availableEncounters": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "partyDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "registerDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "legendDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "schoolsDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "sharedCanonDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "wishesDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "benchDetail": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "housesHereDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 7,
-      "produced": 7
+      "reached": 8,
+      "produced": 8
     },
     "jobsDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 7,
+      "reached": 8,
       "produced": 0
     }
   },
@@ -3816,13 +3821,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T16:52:03.161Z",
+      "lastAt": "2026-12-13T16:53:45.753Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 7
+      "beats": 8
     }
   ],
-  "_sincePair": 12,
+  "_sincePair": 13,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -3832,18 +3837,18 @@
   "_pendingArrival": null,
   "storyBefore": [],
   "_opEmitted": {
-    "sceneSummary": 7,
-    "choices": 7,
-    "characterDeltas": 7,
-    "scene": 7,
-    "npcUpdates": 6,
-    "codexUpdates": 5,
+    "sceneSummary": 8,
+    "choices": 8,
+    "characterDeltas": 8,
+    "scene": 8,
+    "npcUpdates": 7,
+    "codexUpdates": 6,
     "placeUpdates": 4,
     "timeOps": 6,
-    "sceneEnded": 6,
-    "questUpdates": 5
+    "sceneEnded": 7,
+    "questUpdates": 6
   },
-  "_opTurns": 7,
+  "_opTurns": 8,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-13T16:51:18.487Z",
@@ -3952,11 +3957,13 @@
     ]
   },
   "skillUses": {
-    "persuade": 1,
+    "persuade": 2,
     "careful": 5,
     "study": 3,
     "scout": 2,
-    "travel": 1
+    "travel": 1,
+    "help": 1,
+    "rapport": 1
   },
   "practice": {
     "schemaVersion": 1,
@@ -4001,7 +4008,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 3,
+    "read": 4,
     "found": 0,
     "last": []
   },

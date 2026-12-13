@@ -32,6 +32,7 @@ import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscover
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
+import { whoIsAddressed, askMind, mindForGM, noteMind, notePair, noteBetter } from "./engine/npcmind.js"; // CCODE-793: a trial: the person spoken to is asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
 import { syncReasonWords } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
@@ -221,7 +222,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.0";
+const APP_VERSION = "2.33.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4497,6 +4498,10 @@ function renderMachine() {
       <button class="btn secondary" id="mach-wt-toggle">${wtHaiku ? "Haiku (trying it) — switch to Sonnet" : "Sonnet (default) — switch to Haiku"}</button>
       <span class="hint">the offscreen "while you were away" tick — structured, never read as prose. ${wtHaiku ? "Currently <strong>Haiku</strong>." : "Currently <strong>Sonnet</strong>."} Per-browser; reversible.</span>
     </div>
+    <div class="mach-lever"><span class="mach-label">A mind for one person (trial)</span>
+      <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
+      <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. It is <strong>one more call for each such turn</strong>, on the key this browser plays with, and a few seconds more. The page then shows what they wanted, and can tell the same turn without it. Per-browser; off by default.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}</span>
+    </div>
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4654,6 +4659,8 @@ function renderMachine() {
     catch { combatCopy.textContent = "Copy failed — expand a round and select it"; }
   };
   // SNG-242: world-tick model switch + A/B
+  const mindTgl = document.getElementById("mach-mind-toggle");
+  if (mindTgl) mindTgl.onclick = () => { try { if (mindOn()) localStorage.removeItem("singularity.npcMind"); else localStorage.setItem("singularity.npcMind", "1"); } catch { /* ignore */ } renderMachine(); };
   const wtTgl = document.getElementById("mach-wt-toggle");
   if (wtTgl) wtTgl.onclick = () => { try { const cur = localStorage.getItem("singularity.worldTickModel") === "haiku"; localStorage.setItem("singularity.worldTickModel", cur ? "sonnet" : "haiku"); } catch { /* ignore */ } renderMachine(); };
   const wtAb = document.getElementById("mach-wt-ab");
@@ -12232,9 +12239,10 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   hearHeld(character, { regionId: hereNow()?.regionId || null, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), placeName: hereNow()?.name || null });   // CCODE-769: what people here have been made to believe
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
+  const minded = mindOn() && !activeEnc() && !travelDirective && !(tableOn() && !solo) ? await mindOfWhoIsHere({ resolution, words: exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "" }) : null;   // CCODE-793
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { npcMindDetail: minded ? mindForGM(minded.person, minded.mind) : null, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -12250,13 +12258,56 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
   // ⛔ CCODE-776: with the party at one table a choice is not told by itself. It locks, and the round is told when everybody has chosen.
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
+  const before793 = minded?.mind ? { ...turnCtx354, npcMindDetail: null, ...structuredClone({ character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null }) } : null;   // the side by side tells the turn from where it stood, not from after it
   const result = await gmTurn(turnCtx354, { tier });
   busy = false;
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
+  if (minded?.mind) _mindTold = { ...minded, ctx: before793, tier, told: result.turn?.narration || "" };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;
+}
+
+/* ── CCODE-793 · A MIND FOR ONE PERSON, A TRIAL (Aevi's agent architecture, layer 3) ──
+ * Off unless a developer turns it on in this browser (Machine, Model & cost). One more small call before a turn in which somebody who matters is spoken to; `npcmind.js` says what they
+ * are told and the GM tells the turn as ever. The page shows the mind under the telling, with a button that tells the SAME turn without it, so the two can be read side by side. */
+let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
+const mindOn = () => { try { return isDevMode() && localStorage.getItem("singularity.npcMind") === "1"; } catch { return false; } };
+async function mindOfWhoIsHere({ resolution = null, words = "" }) {
+  try {
+    const drives = CONTENT.npcInteriority?.npcs || {}, last = [...sceneTurns].reverse().find(t => t?.narration)?.narration || "";
+    const person = whoIsAddressed(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
+    if (!person) return null;
+    const r = await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
+      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: sceneTurns });
+    character._mindTrial = noteMind(character._mindTrial, r);
+    if (r.error) console.warn(`[mind] ${person.name}: ${r.error}. The turn is told without it.`);
+    return { ...r, person };
+  } catch (err) { console.warn("[mind] not asked:", err?.message || err); return null; }   // a trial never costs a beat
+}
+function mindHTML(narration) {
+  const m = _mindTold; if (!m || !mindOn() || m.told !== (narration || "")) return "";
+  const row = (label, text) => (text ? `<div><strong>${label}:</strong> ${esc(text)}</div>` : ""), pick = (w, label) => `<button class="dev-fire" data-mind-better="${w}" ${m.pair?.better === w ? "disabled" : ""}>${label}</button>`;
+  return `<div class="dev-panel" id="mind-trial"><div class="dev-title">🎭 What ${esc(m.who)} wanted (trial, dev only)</div>
+    ${row("Wants", m.mind.wants)}${row("Feels", m.mind.feels)}${row("Would", m.mind.does)}${row("Might say", m.mind.says)}${row("Keeps back", m.mind.hides)}
+    <div class="dev-hint">It took ${(m.ms / 1000).toFixed(1)} seconds, read ${m.read} tokens and wrote ${m.wrote}.</div>
+    ${m.pair ? `<div class="dev-title">The same turn without it</div><div class="mind-without">${esc(m.pair.full)}</div><div class="dev-hint">Nothing in it happened. Which reads better?</div><div class="dev-btns">${pick("with", "The one above, with the mind")}${pick("without", "This one, without")}${pick("same", "No difference")}</div>`
+      : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : "Tell the same turn without it"}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
+}
+function paintMind() { const el = document.getElementById("mind-trial"); if (el && _mindTold) { el.outerHTML = mindHTML(_mindTold.told); wireMind(); } }
+function wireMind() {
+  const el = document.getElementById("mind-trial"), m = _mindTold; if (!el || !m) return;
+  const other = el.querySelector("[data-mind-other]"), { ctx: before793 } = m;
+  if (other) other.onclick = async () => {
+    const mine = character; m.asking = true; m.failed = null; paintMind();
+    const r = await gmTurn(before793, { tier: m.tier }).catch(err => ({ ok: false, error: err?.message }));
+    m.asking = false;
+    if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(character._mindTrial, { who: m.who, mind: m.mind, withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
+    else m.failed = r.error || "the reply came back empty";
+    paintMind();
+  };
+  for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => { if (noteBetter(character._mindTrial, m.pair, b.dataset.mindBetter)) { saveCharacter(character); paintMind(); } };
 }
 
 /** A telling that came back, lived: its ops applied, its people met, its picture made. A turn of my own comes through here, and so does my part of a round. */
@@ -30929,6 +30980,7 @@ function renderPlay(turn, opts = {}) {
       <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`;
   }
   if (slots) main += `<div id="table-chat-slot"></div>`;
+  main += mindHTML(turn?.narration);   // CCODE-793: nothing at all unless the trial is on
   if (isDev()) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${
@@ -31002,6 +31054,7 @@ function renderPlay(turn, opts = {}) {
   }
   for (const btn of app.querySelectorAll("[data-travel]")) btn.onclick = () => travelTo(btn.dataset.travel);
   for (const btn of app.querySelectorAll("[data-fire]")) btn.onclick = () => { if (!busy) fireEncounter(btn.dataset.fire, { dev: true }); };
+  wireMind();
   for (const btn of app.querySelectorAll("[data-fire-aggro]")) btn.onclick = () => { if (!busy) fireEncounter(btn.dataset.fireAggro, { dev: true, aggressor: true }); };
   for (const btn of app.querySelectorAll("[data-join]")) btn.onclick = async () => {
     if (busy) return;

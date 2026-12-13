@@ -127,7 +127,11 @@ export function removeMember(scene, characterId) {
   // ⛔ AEVI 12-12: WHO LEFT TAKES THEIR WANTS AND THEIR CROWN WITH THEM. Halvard left and the scene still named him leader and
   // still told Vell's GM what he "wants"; a leader who is not here leads nobody, and a want with nobody wanting it is noise.
   if (scene.intents?.[characterId]) { const intents = { ...scene.intents }; delete intents[characterId]; out.intents = intents; }
-  if (scene.leader === characterId) delete out.leader;
+  if (scene.leader === characterId) {
+    delete out.leader;
+    const away = scene.table?.awayPlayed || {}, up = party.find(m => !away[m.characterId]);
+    if (up && party.some(m => away[m.characterId])) out.leader = up.characterId;   // nor left to them by whoever goes
+  }
   if (!party.length) out.closedAt = now; // 146b: the last member leaving closes the scene
   return out;
 }
@@ -277,7 +281,7 @@ export function closeSharedEncounter(scene, at = new Date().toISOString()) {
 export function setLeader(scene, characterId, at = new Date().toISOString()) {
   if (!scene || !characterId) return scene;
   if (!scene.party?.some(m => m.characterId === characterId)) return scene;
-  if (scene.leader === characterId) return scene;
+  if (scene.leader === characterId || scene.table?.awayPlayed?.[characterId]) return scene;   // the hour and the road are not given to somebody who is away (Aevi's U45)
   return { ...scene, leader: characterId, updatedAt: at };
 }
 

@@ -173,6 +173,11 @@ const CLAIMS = [
     re: claimRe("Last verified: [\\d-]+ · v[\\d.]+ · \\d+ crafts\\."),
     to: keepWrap(() => `Last verified: ${today} · v${version} · ${counts.authored} crafts.`) },
 
+  // ⛑ CCODE-785: §12.1 says how long `app.js` is, and each of us kept a script of our own to set it after every change. One place now.
+  { file: "docs/HOW_IT_WORKS.md", name: "how-it-works · lines in app.js",
+    re: /`app\.js`, [\d,]+ lines/,
+    to: () => `\`app.js\`, ${(readFileSync(join(root, "app.js"), "utf8").split("\n").length - 1).toLocaleString("en-US")} lines` },
+
   // ⛔ LOADED, and `people` CARRIED THROUGH UNTOUCHED — see the header. A player counts what they can reach,
   // which includes the martial floor; the number I cannot derive is preserved rather than invented.
   { file: "docs/PLAYERS_GUIDE.md", name: "player's guide · crafts (LOADED) · places · companions",

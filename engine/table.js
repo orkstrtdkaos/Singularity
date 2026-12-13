@@ -20,7 +20,7 @@ const nameOf = (scene, id) => members(scene).find(m => m.characterId === id)?.na
 /** The table of a scene, whole, whatever an older scene file is missing, and with whatever a newer game put there. Pure. */
 export function tableOf(scene) {
   const t = scene?.table || {};
-  return { ...t, v: 1, cast: t.cast || {}, facts: arr(t.facts), chat: arr(t.chat), round: Math.max(1, num(t.round)), locks: t.locks || {}, held: t.held || {}, telling: t.telling || null, failed: t.failed || null, events: arr(t.events), rounds: arr(t.rounds), took: t.took || {}, sheets: t.sheets || {}, awayPlayed: t.awayPlayed || {} };
+  return { ...t, v: 1, cast: t.cast || {}, facts: arr(t.facts), chat: arr(t.chat), round: Math.max(1, num(t.round)), locks: t.locks || {}, held: t.held || {}, telling: t.telling || null, failed: t.failed || null, events: arr(t.events), rounds: arr(t.rounds), took: t.took || {}, sheets: t.sheets || {}, awayPlayed: t.awayPlayed || {}, here: t.here || {} };
 }
 const withTable = (scene, patch, at = null) => ({ ...scene, table: { ...tableOf(scene), ...patch }, ...(at && String(at) > String(scene.updatedAt || "") ? { updatedAt: at } : {}) });
 
@@ -127,8 +127,8 @@ export function unseat(scene, characterId) {
   if (!scene?.table) return scene;
   const t = tableOf(scene), cast = {}, drop = (o) => { const n = { ...o }; delete n[characterId]; return n; };
   for (const c of Object.values(t.cast)) if (c.with !== characterId) cast[c.id] = { ...c, toward: drop(c.toward || {}) };
-  return withTable(scene, { cast, locks: drop(t.locks), held: drop(t.held), took: drop(t.took), sheets: drop(t.sheets), awayPlayed: drop(t.awayPlayed), ...(t.telling?.by === characterId ? { telling: null } : {}),
-    ...(members(scene).filter(m => m.characterId !== characterId).length < 2 ? { locks: {}, held: {}, events: [], telling: null, failed: null, awayPlayed: {} } : {}) });   // one player is not a table, and what they had chosen there is theirs to choose again
+  return withTable(scene, { cast, locks: drop(t.locks), held: drop(t.held), took: drop(t.took), sheets: drop(t.sheets), awayPlayed: drop(t.awayPlayed), here: drop(t.here), ...(t.telling?.by === characterId ? { telling: null } : {}),
+    ...(members(scene).filter(m => m.characterId !== characterId).length < 2 ? { locks: {}, held: {}, events: [], telling: null, failed: null, awayPlayed: {}, passed: null } : {}) });   // one player is not a table, and what they had chosen there is theirs to choose again
 }
 
 const feel = (r) => (r >= 6 ? "trusts them" : r >= 2 ? "warm" : r <= -6 ? "an enemy" : r <= -2 ? "cold" : "neither warm nor cold");
@@ -194,14 +194,36 @@ export function playAway(scene, characterId, { by, at }) {
   const t = tableOf(scene), here = members(scene).filter(m => m.characterId !== characterId && !t.awayPlayed[m.characterId]);
   if (!isMember(scene, characterId) || t.awayPlayed[characterId] || !here.length) return scene;
   const next = withTable(scene, { awayPlayed: { ...t.awayPlayed, [characterId]: { since: at, by } } }, at);
-  return leaderOf(scene) === characterId ? setLeader(next, (here.find(m => t.locks[m.characterId] && !t.locks[m.characterId].called) || here[0]).characterId, at) : next;
+  if (leaderOf(scene) !== characterId) return next;
+  const first = here.map(m => t.locks[m.characterId]).filter(l => l && !l.called).sort((a, b) => String(a.at).localeCompare(String(b.at)))[0], to = first?.by || here[0].characterId;   // whoever chose first this round, or else has been here longest
+  return setLeader(withTable(next, { passed: { from: characterId, to } }), to, at);
 }
-export function backFromAway(scene, characterId) { const { [characterId]: was, ...awayPlayed } = tableOf(scene).awayPlayed; return was ? withTable(scene, { awayPlayed }) : scene; }
-/** ⛔ The LAST one everybody else is waiting on, when that has gone on longer than this, or nobody. Two who have not chosen are the leader's to decide about: one player opening
- *  the game must not hand a whole party to the GM. It counts from when the last of the others was settled, and the leader's "wait for them" starts it again. Pure. */
+/** Back, and playing. It does not bring the lead back with it (CCODE-771). Pure. */
+export function backFromAway(scene, characterId, at = null) { const t = tableOf(scene), { [characterId]: was, ...awayPlayed } = t.awayPlayed; return was ? withTable(scene, { awayPlayed, ...(at ? { here: { ...t.here, [characterId]: at } } : {}) }, at) : scene; }
+/** "I'm still here": the round goes on waiting for them, from now. Pure. */
+export function stillHere(scene, characterId, at) {
+  const t = tableOf(scene);
+  return !isMember(scene, characterId) || t.awayPlayed[characterId] || String(t.here[characterId] || "") >= String(at) ? scene : withTable(scene, { here: { ...t.here, [characterId]: at } }, at);
+}
+/** When the table last had a sign of this member: a choice, a line in the chat (that there was one, never what it said), a want, or "I'm still here". Pure. */
+export function heardFrom(scene, characterId) {
+  const t = tableOf(scene);
+  return [t.locks[characterId]?.at, t.here[characterId], scene?.intents?.[characterId]?.at, ...t.chat.filter(c => c.by === characterId).map(c => c.at)].filter(Boolean).map(String).sort().pop() || "";
+}
+/** How many minutes the round has waited on somebody who has not chosen; null when it is not waiting on them, or when nobody has chosen yet, because a table
+ *  nobody is at is asleep and not stalled. It counts from the last choice made, and starts again at any sign of them and at the leader's "wait for them". Pure. */
+export function waitedOn(scene, characterId, at) {
+  const t = tableOf(scene), locks = Object.values(t.locks);
+  if (!waitingOn(scene).includes(characterId) || !locks.some(l => !l.called)) return null;
+  const since = [...locks.map(l => l.at), ...Object.values(t.awayPlayed).map(a => a.since), t.heldAt, heardFrom(scene, characterId)].filter(Boolean).map(String).sort().pop();
+  return Math.max(0, (Date.parse(at) - Date.parse(since)) / 60000);
+}
+/** ⛔ ERIK, 2026-12-13: "I'm ok with the away timer and if the leader is away it will switch to an active player." EVERYBODY the round still waits on, once it has waited this
+ *  long on each of them, or nobody. (Until CCODE-786 it was only ever the last one missing, so two who had gone to bed held the third all evening.) While any of them is
+ *  about, the round is theirs to finish choosing in and nobody is taken. Pure. */
 export function overdue(scene, { at, minutes }) {
-  const t = tableOf(scene), locks = Object.values(t.locks), who = waitingOn(scene), since = [...locks.map(l => l.at), ...Object.values(t.awayPlayed).map(a => a.since), t.heldAt || ""].sort().pop();
-  return num(minutes) > 0 && who.length === 1 && locks.some(l => !l.called) && !t.telling && !t.failed && Date.parse(at) - Date.parse(since) >= num(minutes) * 60000 ? who : [];
+  const t = tableOf(scene), who = waitingOn(scene);
+  return num(minutes) > 0 && !t.telling && !t.failed && who.every(id => (waitedOn(scene, id, at) ?? -1) >= num(minutes)) ? who : [];
 }
 /** Whose act the GM's hand takes them into this round: the leader's, when the leader has one of their own; otherwise whoever chose one first. Pure. */
 export function followedBy(scene) {
@@ -289,8 +311,8 @@ export function resolveRound(scene, { round, by, at, result, told = null }) {
     if (found.ids.length === 2) { did[id].found = { ...found, with: nameOf(scene, j.by) }; did[j.by].found = { ...found, with: nameOf(scene, id) }; }
   }
   for (const [id, n] of Object.entries(result.took || {})) if (did[id]) did[id].took = n;
-  const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, for: members(scene).map(m => m.characterId) };
-  return trimRounds(withTable(castRound(scene, result, at), { round: round + 1, locks: kept, held: {}, telling: null, failed: null, before: null, events: t.events.filter(e => !was.events.includes(e.at)), rounds: [...t.rounds, row] }, at));
+  const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, ...(t.passed && leaderOf(scene) === t.passed.to && isMember(scene, t.passed.from) ? { passed: { ...t.passed, away: !!t.awayPlayed[t.passed.from] } } : {}), for: members(scene).map(m => m.characterId) };
+  return trimRounds(withTable(castRound(scene, result, at), { round: round + 1, locks: kept, held: {}, telling: null, failed: null, before: null, passed: null, events: t.events.filter(e => !was.events.includes(e.at)), rounds: [...t.rounds, row] }, at));
 }
 /** What each has taken into their own save need not be kept for them. The telling itself stays, and the newest round whole, for whoever opens the page next. Pure. */
 function trimRounds(scene) {

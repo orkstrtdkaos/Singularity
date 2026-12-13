@@ -1,5 +1,6 @@
 // Node smoke test for the pure engine modules (no browser needed).
 // Run: node tests/smoke.mjs
+import "./lib/remember_reads.mjs";   // first: a file is read from the disk once (CCODE-785)
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";

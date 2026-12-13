@@ -107,6 +107,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     // for opposite fixes: a sharper directive, or a repair.
     contract: { axesDropped, axesDroppedN: axesDropped.length,
       handoverRefused, handoverRefusedN: handoverRefused.length },
+    // CCODE-788: names the GM used without having been shown them, out of how many tellings read. A log, and nothing acts on it.
+    names: c._namesTold || null,
     ops: {
       emitted, outcomes, never,
       neverCount: never.length,

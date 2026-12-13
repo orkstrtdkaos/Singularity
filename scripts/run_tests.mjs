@@ -13,6 +13,9 @@
 //
 // So: run all of them, always. Report a table. Exit 1 if ANY failed, naming every one.
 import { spawnSync, spawn } from "node:child_process";
+import { mkdtempSync, writeFileSync as writeOut, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join as joinPath } from "node:path";
 
 const SUITES = [
   ["import_integrity", "node", ["tests/import_integrity.mjs"]],
@@ -95,8 +98,14 @@ const results = [];
 // the 31 suites ran ONE AFTER ANOTHER, so five minutes was their sum. They run in a pool now — bounded by the slowest suite, not the
 // total — and the report is printed in SUITES order once every one has finished, so nothing about what is checked, or how it reads,
 // changes. RUN_TESTS_SERIAL=1 restores the old loop (kept verbatim below) for a flaky-in-parallel suspicion; RUN_TESTS_JOBS=n sets the pool.
-const runOne = ([name, cmd, args]) => new Promise((resolve) => {
-  const t0 = Date.now(); let out = "", done = false;
+// ⛔ CCODE-785 — A SUITE THAT READS OTHER SUITES' REPORTS IS HANDED THEM. The ledger ran smoke, content_ci and wiring_audit again, two minutes of
+// work the pool had just done on the same tree. It now waits for those three and reads what they printed, from a folder that exists for this
+// run only. ⚠️ It waits for them to FINISH, red or green; whether one finished at all is still the ledger's own question.
+const READS = { verification_ledger: ["smoke", "content_ci", "wiring_audit"] };
+const handover = mkdtempSync(joinPath(tmpdir(), "suites-"));
+process.on("exit", () => { try { rmSync(handover, { recursive: true, force: true }); } catch { /* the system clears its own temp folder */ } });
+const runOne = ([name, cmd, args], env = {}) => new Promise((resolve) => {
+  const t0 = Date.now(); let out = "", said = "", done = false;
   const finish = (status, err) => {
     if (done) return; done = true;
     if (err) out += "\n" + String(err);
@@ -110,11 +119,12 @@ const runOne = ([name, cmd, args]) => new Promise((resolve) => {
     // ⚠️ THE MARKER IS NODE'S OWN STACK FRAME, not a missing report line: several suites legitimately never print
     // a total, so their absence proves nothing, while `    at …:12:34` only appears when something threw uncaught.
     const crashed = !ok && /^\s+at .+:\d+:\d+\)?\s*$/m.test(out);
-    resolve({ name, ok, fails, lineCount, crashed, ms: Date.now() - t0, out });
+    resolve({ name, ok, fails, lineCount, crashed, ms: Date.now() - t0, out, said });
   };
   let p;
-  try { p = spawn(cmd, args, { shell: false, windowsHide: true }); } catch (err) { return finish(1, err); }
-  p.stdout.on("data", (d) => { out += d; }); p.stderr.on("data", (d) => { out += d; });
+  try { p = spawn(cmd, args, { shell: false, windowsHide: true, env: { ...process.env, ...env } }); } catch (err) { return finish(1, err); }
+  p.stdout.setEncoding("utf8"); p.stderr.setEncoding("utf8");   // a letter split between two chunks is one letter
+  p.stdout.on("data", (d) => { out += d; said += d; }); p.stderr.on("data", (d) => { out += d; });
   p.on("error", (err) => finish(1, err));
   p.on("close", (status) => finish(status ?? 1));
 });
@@ -124,7 +134,14 @@ if (!serial) {
   const tAll = Date.now();
   const pooled = new Array(run.length);
   let cursor = 0;
-  await Promise.all(Array.from({ length: jobs }, async () => { while (cursor < run.length) { const i = cursor++; pooled[i] = await runOne(run[i]); } }));
+  const finished = new Map(run.map(([name]) => { let tell; const p = new Promise(r => { tell = r; }); return [name, { p, tell }]; }));
+  const handed = async ([name]) => {   // what it reads is ahead of it in SUITES, so already started, and the wait ends
+    const reads = READS[name] || [], at = (n) => run.findIndex(s => s[0] === n);
+    if (!reads.length || !reads.every(n => at(n) >= 0 && at(n) < at(name))) return {};   // one of them isn't in this run: the suite does its own running
+    for (const n of reads) writeOut(joinPath(handover, `${n}.txt`), (await finished.get(n).p).said);
+    return { SUITE_OUTPUT_DIR: handover };
+  };
+  await Promise.all(Array.from({ length: jobs }, async () => { while (cursor < run.length) { const i = cursor++; const env = await handed(run[i]); pooled[i] = await runOne(run[i], env); finished.get(run[i][0]).tell(pooled[i]); } }));
   results.push(...pooled);
   for (const { name, ok, fails, lineCount, crashed, ms } of results) {
     // ⛔ SAID FIRST AND SAID PLAINLY: everything after the throw was never asked, so the count beside it is a floor

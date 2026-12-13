@@ -671,6 +671,9 @@ export function buildTiers(ctx) { // registry:internal
   };
 }
 
+/** What the GM had in front of it about THIS story, for `namesNotShown` (CCODE-788). Not the rules: the people in their examples are nobody's. Pure. */
+const shownTo = (t) => [t.world, t.scene, t.state, t.player].join("\n");
+
 /** SNG-081: render scene history as an actual DIALOGUE — the player's own words kept VERBATIM (they
  *  are short and load-bearing: a promise, a name, a flirtation, a threat), only the GM's prose
  *  clamped. Before this the GM's "history" was a monologue of its own narration and the player's
@@ -961,7 +964,7 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
     raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
     const turn = parseLooseJSON(raw);
     if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
-    return { ok: true, turn };
+    return { ok: true, turn, shown: shownTo(t) };
   } catch (err) {
     console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);
     // SNG-009 Fix 1 — never silently drop ops:
@@ -985,7 +988,7 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
       ], retryOpts);
       const retryTurn = parseLooseJSON(retryRaw);
       if (String(retryTurn.narration || "").trim() && Array.isArray(retryTurn.choices)) {
-        return { ok: true, turn: retryTurn, retried: true };
+        return { ok: true, turn: retryTurn, retried: true, shown: shownTo(t) };
       }
     } catch (err2) {
       console.warn("[gmTurn] retry also failed:", err2.message);
@@ -1043,7 +1046,7 @@ export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {})
     console.warn("[gmRound] asked again: the shared telling was told to one of them");
     try { result = read(await send([{ role: "user", content: ask }, { role: "assistant", content: String(raw) }, { role: "user", content: again }])); } catch { /* the first telling stands */ }
   }
-  return { result, calls };
+  return { result, calls, shown: `${shownTo(t)}\n${ask}` };
 }
 
 /** SNG-242 §5c: the STATE-SAFE "tell it again, richer" retell. Re-renders the PROSE of a COMMITTED beat at the

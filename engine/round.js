@@ -158,6 +158,11 @@ export const roundRetry = (result) => (saysYou(result.shared) ? `"shared" is rea
 
 /** Does the party's name for somebody say more than this player's own? They have all just read it. Pure. */
 export const fullerName = (known, name) => { const had = normName(known?.name).split(" ").filter(Boolean), has = normName(name).split(" ").filter(Boolean); return !!known && (has.length > had.length && had.every(w => has.includes(w)) || (!!known.nameUnknown && has.join() !== had.join())); };
+/** Who leads, said once under the telling of the round it changed in: the lead went to somebody who was there. Not the GM's to say, and not in what the GM is shown. Pure. */
+export function leadLine(row, nameOf = (id) => id) {
+  const p = row?.passed; if (!p) return "";
+  return p.away ? `${nameOf(p.to)} is leading while ${nameOf(p.from)} is away.` : `${nameOf(p.to)} leads now: ${nameOf(p.from)} was away.`;
+}
 /** ⛔ ONE ROUND AS ONE PLAYER'S TURN, for the same door a turn of their own goes through. The hour, the road and a new fight are the leader's to carry, once: the
  *  others are brought along by `partytime.js`. `known(name)` is who somebody is in this player's own story: `{ id, name }`, or null. Pure. */
 export function turnOfRound(row, characterId, { leads = false, nameOfMe = "", known = () => null } = {}) {

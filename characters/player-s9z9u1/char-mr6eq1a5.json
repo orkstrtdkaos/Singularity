@@ -1803,32 +1803,6 @@
     "news": [
       {
         "day": 12,
-        "worldDay": 164,
-        "text": "Seraphine the Unbending Witness broke The Scouring Hand — a stranger, and now an enemy. The Scouring Hand is out of the reckoning while the wound holds.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "the_unbending_witness",
-        "loserId": "the_scouring_hand",
-        "outcome": "wounded",
-        "locationId": "the_unblinking_stone",
-        "placedBy": "winnerId"
-      },
-      {
-        "day": 12,
-        "worldDay": 166,
-        "text": "The Hollow King of the Wild Half turned The Two Who Are One back. The Two learned something, which is worse for everyone else.",
-        "tier": "event",
-        "section": "world",
-        "kind": "clash",
-        "winnerId": "the_hollow_king",
-        "loserId": "the_two_who_are_one",
-        "outcome": "stopped",
-        "locationId": "the_maw",
-        "placedBy": "winnerId"
-      },
-      {
-        "day": 12,
         "worldDay": 166,
         "text": "Sel Who Broke the Warding came openly for Maren Ossitide, Who Buried the Drowned Year at Greypool, a betrayer of the Seraphic Orders, lattice-bright and a fraction too slow and they fought to nothing. Both are claiming it and neither is convincing.",
         "tier": "event",
@@ -1984,13 +1958,28 @@
         "text": "The Harmonic Council is stronger than it was — 28 more under it.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "The Glass Assembly is stronger than it was — 28 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "Word reaches you: Vell read the fallen seal at the drainage cut and found one notch cut later by a trained hand, with parcel-wax in the groove (near harmonic heights terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "locationId": "harmonic_heights_terrace"
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-13T04:42:13.803Z",
+    "lastSharedReadAt": "2026-12-13T14:59:00.295Z",
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "lastGenCount": 3988,
+    "lastGenCount": 3998,
     "wantProgress": {
       "holloway": {
         "progress": 0,
@@ -7483,6 +7472,9 @@
       ],
       "char-mxkh6igz::2026-12-13T02:09:25.344Z": [
         "echo_vale.old_switchback"
+      ],
+      "char-mxkh6igz::2026-12-13T14:57:24.300Z": [
+        "echo_vale.radiant_plateau"
       ]
     },
     "unavenged": {
@@ -8077,7 +8069,7 @@
     "retrievalTried": {
       "the_farwalker": 99
     },
-    "updatesToldTo": "2.32.3",
+    "updatesToldTo": "2.32.6",
     "newsLog": [
       {
         "day": 12,
@@ -8653,6 +8645,31 @@
         "worldDay": 166,
         "text": "The game was updated to v2.32.3 — 1 fixed.",
         "loggedAt": "2026-12-13T04:42:18.702Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "The Glass Assembly is stronger than it was — 28 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T14:59:06.034Z"
+      },
+      {
+        "day": 13,
+        "worldDay": 166,
+        "text": "Word reaches you: Vell read the fallen seal at the drainage cut and found one notch cut later by a trained hand, with parcel-wax in the groove (near harmonic heights terrace)",
+        "tier": "event",
+        "section": "elsewhere",
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-13T14:59:06.034Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.32.6",
+        "worldDay": 166,
+        "text": "The game was updated to v2.32.6 — 3 fixed, 3 changed.",
+        "loggedAt": "2026-12-13T14:59:06.034Z"
       }
     ],
     "debts": {},
@@ -10621,8 +10638,8 @@
     "peacemaker"
   ],
   "actionCount": 154,
-  "updatedAt": 1797137227809,
-  "rev": 134,
+  "updatedAt": 1797173946034,
+  "rev": 136,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -10999,7 +11016,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 23,
       "grewDay": 12
@@ -11027,7 +11044,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -11037,8 +11054,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 13
     },
@@ -11049,8 +11066,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 13
     },
@@ -11080,8 +11097,10 @@
         "0": 28
       },
       "shrankDay": 12,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 28,
+      "grewDay": 13
     },
     "power_grovehome_moot": {
       "known": {
@@ -11103,9 +11122,9 @@
       },
       "lastVerb": "crusade",
       "lastVerbDay": 13,
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 30
       },
@@ -11138,8 +11157,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 13
     },
@@ -11158,8 +11177,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 13
     },
@@ -11170,8 +11189,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 13
     },
@@ -11182,9 +11201,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 13,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
@@ -11197,8 +11216,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 13
     },
@@ -11209,7 +11228,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 12
@@ -11229,8 +11248,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 13
     },
@@ -11241,8 +11260,8 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 13
     },
@@ -11261,8 +11280,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 13
     },
@@ -11305,8 +11324,8 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 13
     },
@@ -11332,8 +11351,8 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 13
     },
@@ -11353,16 +11372,16 @@
     "power_the_scouring": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 13
     },
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 13
     },
@@ -11377,7 +11396,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 12
@@ -11385,8 +11404,8 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 13
     },
@@ -11445,8 +11464,8 @@
     "power_tidewrought": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 13
     },
@@ -11461,7 +11480,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 13,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_hanging_weather": {

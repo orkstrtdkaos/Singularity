@@ -347,6 +347,20 @@
               }
             }
           }
+        },
+        "here": {
+          "type": "object",
+          "description": "CCODE-786: when each member last said they are still here, or was at their page while the round waited on them.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "passed": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "CCODE-786: the lead went from somebody away to somebody who was there. Said once under the next telling, and then it goes."
         }
       }
     }

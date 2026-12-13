@@ -182,3 +182,37 @@ export function namesToAvoid(characters = [], limit = 24) {
  *  ⚠️ IT LIVES HERE because `npcs.js` imports `quests.js`, so the id-matching rule cannot live in either of them
  *  without a cycle — and writing it out twice is two definitions of one rule, which drift. Pure. */
 export const canonNpcId = (x) => String(x || "").toLowerCase().replace(/_/g, "-");
+
+// ═══ LOOK BEFORE YOU NAME (CCODE-788; Aevi's `po/SPEC_aevi_gm_agent.md`, "one guard") ═══
+// ⛔ LIVE, 12-12: two Corvins, met a day apart, because the second telling needed a name and nobody had shown it the first. A name the GM was not shown is a guess, and nothing in the
+// game noticed one. This only READS: what was told, against what the GM had in front of it. What is done about it is for later, once the log says how often it is right.
+const CAPPED = /\p{Lu}[\p{L}'’-]*\p{L}(?:[ ]\p{Lu}[\p{L}'’-]*\p{L})*/gu;
+const bare = (w) => w.replace(/['’]s?$/u, "");
+/** The names in a piece of prose: capitalised words, and runs of them, that are not only a sentence beginning. `shown` helps tell the two apart: a word it writes small is a word. Pure. */
+export function namesTold(text, shown = "") {
+  const s = String(text || "").replace(/[“”]/g, '"'), small = new Set((String(shown) + " " + s).match(/(?<![\p{L}'’-])\p{Ll}[\p{L}'’-]+/gu) || []), out = new Map();
+  for (const m of s.matchAll(CAPPED)) {
+    const before = s.slice(0, m.index), opens = /(?:^|[.!?…:;—*\n"'‘’(\[]|\p{Pd})\s*$/u.test(before);
+    let words = m[0].split(" ").map(bare).filter(Boolean);
+    while (words.length && (ALIAS_HONORIFIC.has(words[0].toLowerCase()) || (opens && words.length === m[0].split(" ").length && small.has(words[0].toLowerCase())))) words = words.slice(1);
+    const name = words.join(" ");
+    if (name.length < 3 || /^\p{Lu}+$/u.test(name.replace(/[ '’-]/g, ""))) continue;   // a shout is not a name
+    if (words.length === 1 && (small.has(name.toLowerCase()) || opens && !new RegExp(`[\\p{L},] ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u").test(s))) continue;
+    if (!out.has(name)) out.set(name, { opens, words: s.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).replace(/\s+/g, " ").trim() });
+  }
+  return [...out].map(([name, x]) => ({ name, ...x }));
+}
+const holds = (long, short) => normName(long).length >= normName(short).length && namesMatch(long, short);
+/** ⛔ The names a telling used that the GM had not been shown. `shown` is everything that was put in front of it but the rules, `people` the names of everybody on record, `record` every
+ *  other name there is. `why`: "not shown" (on record, and the GM did not have it), "fuller" (a longer name for somebody on record), "another" (somebody on record has that given name and is called
+ *  something else), or "no record". `like` is who. Pure. */
+export function namesNotShown(text, { shown = "", people = [], record = [] } = {}) {
+  const had = ` ${normName(shown)} `, inShown = (n) => had.includes(` ${normName(n)} `), capped = new Set((String(shown).match(/\p{Lu}[\p{L}'’-]*\p{L}/gu) || []).flatMap(w => [bare(w), ...w.split("-").map(bare)]));
+  const given = (n) => givenNamePastTitle(n), seen = (w) => capped.has(w) || (w.includes("-") && w.split("-").filter(p => /^\p{Lu}/u.test(p)).every(p => capped.has(p)));   // "Zone-facing" is the Zone
+  const told = namesTold(text, shown).filter(({ name, opens }) => { const w = name.split(" "); return !inShown(name) && !w.every(seen) && !(opens && w.length > 1 && w.slice(1).every(seen)); });   // "Beside Corvin" is Corvin
+  return told.filter(({ name }) => !told.some(o => o.name !== name && o.name.split(" ").includes(name))).map(({ name, words }) => {
+    if ([...people, ...record].some(n => holds(n, name))) return { name, words, why: "not shown" };
+    const short = people.find(n => holds(name, n)), like = short || (given(name) && name.includes(" ") ? people.find(n => given(n) === given(name)) : null);
+    return like ? { name, words, why: short ? "fuller" : "another", like } : { name, words, why: "no record" };
+  });
+}

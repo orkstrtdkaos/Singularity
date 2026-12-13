@@ -39200,6 +39200,26 @@ console.log("\n── §AEVI-GLOBE · the opening globe lights each other travel
     /locs\[tr\?\.where\?\.locationId \|\| tr\?\.locationId\]/.test(fn) && !/locs\[tr\?\.where \|\|/.test(fn));
 }
 
+console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up on, and an unheard intent reads as a sentence ──");
+{
+  const PB = await import("../engine/partybond.js");
+  const b = PB.unheardBeat({ by: "v", name: "Vell Saumblau", text: "Get the bundle into the lawspeaker's keeping before anyone else touches it." });
+  check("§AEVI-PARTY: an intent typed as a sentence reads as one — no 'to Get', no '., and' (live, 12-12)",
+    b.summary === "Vell Saumblau had wanted to get the bundle into the lawspeaker's keeping before anyone else touches it, and the party did not.", b.summary);
+  check("§AEVI-PARTY: …and a name or 'I' at the start keeps its capital", /had wanted to Corvin's word/.test(PB.unheardBeat({ by: "x", name: "X", text: "Corvin's word checked." }).summary)
+    && /had wanted to I/.test(PB.unheardBeat({ by: "x", name: "X", text: "I go first." }).summary));
+  const a = rd("app.js"), L0 = a.indexOf("if (character.sharedSceneId && syncEnabled()) {"), load = a.slice(L0, a.indexOf("const news = await maybeTick();", L0));
+  check("§AEVI-PARTY: ⛔ the load path brings back unseen beats from the save's mark and draws the panel at once (Halvard lost Vell's Verity turn to a reload)",
+    /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));
+  const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("function publishPartyBeat(") + 900), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
+  check("§AEVI-PARTY: ⛔ a write that brings a partner's beat back with it leaves it for the poll to show, instead of counting it seen",
+    !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} \}\)/.test(pub));
+  check("§AEVI-PARTY: caught up is kept on the save — on entering, and on Catch up",
+    /function markPartySeen/.test(a) && /markPartySeen\(scene\)/.test(a) && /markPartySeen\(sharedScene\); saveCharacter\(character\)/.test(a));
+  const sch = JSON.parse(rd("schemas/character.schema.json"));
+  check("§AEVI-PARTY: the save field is declared", !!sch.properties?.partySeen);
+}
+
 /* ═════ §451 — ONE HARMONIC HEIGHTS, AND THE OTHER PLAYERS NEAR IT (CCODE-763; with Aevi's §AEVI-P34) ═════ */
 // Vell and Halvard were each looking for the other on one terrace. She stood at a made-up copy of it, and her GM made up a lawspeaker in his place.
 console.log("\n── §451 · a name written as an id, the copy folded in, and who is a short walk away (CCODE-763) ──");

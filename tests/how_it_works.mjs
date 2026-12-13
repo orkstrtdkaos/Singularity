@@ -40577,6 +40577,73 @@ console.log("\n── §476 · the party can spread out: each group plays its ow
   check("§476: the cap is the rules' own number, and the module's stands where they have none", JSON.parse(rd("content/packs/core/rules/party.json")).strandHours === X.STRANDS.hours && /rules\?\.party\?\.strandHours/.test(A));
 }
 
+// ─────────────────────────────────────────────────────────────────────────────────────────────────
+// §477 — A MIND FOR ONE PERSON, AS A TRIAL (CCODE-793). Aevi's agent architecture, layer 3: before a turn is told, the person spoken to is asked what they want. Off unless a developer turns it on. What these hold:
+// nobody is asked unless they matter and are addressed; they are told nothing they could not know; what they keep back reaches the GM marked as kept back; and whatever goes wrong, the turn is told.
+// ─────────────────────────────────────────────────────────────────────────────────────────────────
+{
+  const M = await import("../engine/npcmind.js"), { buildTiers } = await import("../engine/gm.js"), { GM_CONTEXT } = await import("../engine/gm_registry.js"), { buildDevReport } = await import("../engine/devreport.js");
+  const person = (id, name, o = {}) => ({ id, name, role: "keeper", description: `${name} keeps the place.`, met: 4, relationship: 0, history: [], knownFacts: [], skillsObserved: [], status: "active", ...o });
+  const who = () => ({ id: "vell", name: "Vell Saumblau", establishedFacts: [], npcRegistry: {
+    "corvin-aldertide": person("corvin-aldertide", "Corvin Aldertide", { title: "Lawspeaker", knownFacts: ["The bundle came to the keeping on a wet night."], history: ["Vell asked who had opened the bundle."] }),
+    "old-maren": person("old-maren", "Old Maren"), "maren-holt": person("maren-holt", "Maren Holt"), "stall-boy": person("stall-boy", "Pell", { met: 1 }), "halvard": person("halvard", "Halvard Ness") } });
+  const ask = (c, o) => M.whoIsAddressed(c, { here: ["Corvin Aldertide", "Pell"], ...o })?.name || null;
+
+  // who is asked
+  check("§477: the person the player's words name is asked, by any part of their name nobody else here shares", ask(who(), { words: "I ask Corvin who tied the knot." }) === "Corvin Aldertide" && ask(who(), { words: "\"Aldertide,\" I say, \"sit down.\"" }) === "Corvin Aldertide");
+  check("§477: ⛔ with nobody addressed there is no call: two people here, and words for neither", ask(who(), { words: "I look at the shelves.", last: "Corvin Aldertide watches you." }) === null);
+  check("§477: …the only person here is being spoken to, if the last telling was with them", M.whoIsAddressed(who(), { here: ["Corvin"], words: "I sit down.", last: "Corvin waits." })?.id === "corvin-aldertide" && M.whoIsAddressed(who(), { here: ["Corvin"], words: "I sit down.", last: "The rain goes on." }) === null);
+  check("§477: somebody met once has no mind of their own yet, and speaking to them asks nobody else", ask(who(), { words: "I ask Pell for a pear." }) === null && M.whoIsAddressed(who(), { here: ["Pell"], words: "Pell, a pear." }) === null);
+  check("§477: …unless the story has made something of them", (() => { const c = who(); c.npcRegistry["stall-boy"].bondType = "kin"; return ask(c, { words: "I ask Pell for a pear." }) === "Pell" && M.matters({ met: 0 }, { wants: ["out"] }) && !M.matters({ met: 9, status: "dead" }) && !M.matters({ met: 9, heardOf: true }); })());
+  check("§477: ⛔ another player's character, or whoever travels with one, is never given a mind", M.whoIsAddressed(who(), { here: ["Halvard Ness"], words: "Halvard, look.", last: "Halvard nods.", not: ["Halvard Ness"] }) === null);
+  check("§477: a name two people here share picks neither on its own; the whole name does", M.whoIsAddressed(who(), { here: ["Old Maren", "Maren Holt"], words: "I ask Maren." }) === null && M.whoIsAddressed(who(), { here: ["Old Maren", "Maren Holt"], words: "I ask Maren Holt." })?.id === "maren-holt");
+  check("§477: …and nobody who isn't in the scene is asked", M.whoIsAddressed(who(), { here: ["Pell"], words: "I wonder what Corvin Aldertide would say." }) === null);
+
+  // what they are told
+  const c = who(), attrs = { physical: 2, mental: 2, social: 2, practical: 2 }, cor = c.npcRegistry["corvin-aldertide"];
+  c.establishedFacts = [
+    { id: "fact-1", text: "The seal was broken by the QUORLBRASS woman.", basis: "shown" },
+    { id: "claim-1", basis: "said", saidBy: "corvin-aldertide", text: "The bundle was never opened.", truth: "false", speakerBelieves: false, status: "open" },
+    { id: "claim-2", basis: "said", saidBy: "corvin-aldertide", text: "Nobody came by the lower door.", truth: "false", status: "open" },
+    { id: "claim-3", basis: "said", saidBy: "old-maren", text: "Corvin drinks, says the ZITHERMOTH ledger.", truth: "true", status: "open" },
+    { id: "held-1", basis: "held", status: "open", heldBy: ["Corvin Aldertide"], text: "Vell carries the mayor's writ." },
+    { id: "held-2", basis: "held", status: "open", heldBy: ["Old Maren"], text: "Vell is a PLOVERGLASS trader." } ];
+  c.codex = { topics: { x: { name: "x", learned: ["The GRAVELWINE is under the mill."] } } };
+  c.meanwhile = [{ told: "Usnea read the SALTHERON page." }];
+  const turns = [{ narration: "The THRUMWICK door was shut, and no one was there.", player: "I try the door." }, { narration: "Corvin sets down the lamp. \"Well?\"", player: "I go in.", only: "You notice the OXBLOOM ring on his hand." }, { summary: "An hour passes.", quiet: true }];
+  const told = M.mindAsk(c, cor, { words: "I ask him who tied the knot.", degree: "failure", turns, place: "the Wind Court", when: "dusk" }), all = `${told.system}\n${told.user}`;
+  check("§477: they have their own record: who they are, what they lived through, what has passed, and what they were told", /Lawspeaker/.test(all) && /wet night/.test(all) && /who had opened the bundle/.test(all) && /Vell carries the mayor's writ/.test(all) && /the Wind Court, dusk/.test(all));
+  check("§477: ⛔ they know their own lie for a lie", /"The bundle was never opened\." \(You know that isn't so\.\)/.test(all));
+  check("§477: ⛔ …and the GM's own verdict is not passed on as theirs: a claim that may be an honest mistake comes with none", /"Nobody came by the lower door\."(?! \()/.test(all));
+  check("§477: ⛔ nothing they could not know is in it: a fact they weren't there for, another's word, another's belief, the Codex, a beat without them, what was told to the player alone, a friend's story", !/QUORLBRASS|ZITHERMOTH|PLOVERGLASS|GRAVELWINE|THRUMWICK|OXBLOOM|SALTHERON/.test(all), (all.match(/QUORLBRASS|ZITHERMOTH|PLOVERGLASS|GRAVELWINE|THRUMWICK|OXBLOOM|SALTHERON/g) || []).join());
+  check("§477: the roll is already made, and they are told how it goes", /How that goes: it doesn't work\./.test(all) && !/How that goes/.test(M.mindAsk(c, cor, { words: "I sit." }).user) && ["crit_success", "success", "partial", "failure", "crit_failure"].every(d => /How that goes: \w/.test(M.mindAsk(c, cor, { words: "x", degree: d }).user)));
+  const big = who(), b0 = big.npcRegistry["corvin-aldertide"]; Object.assign(b0, { description: "d ".repeat(4000), history: Array(60).fill("h ".repeat(600)), knownFacts: Array(60).fill("k ".repeat(600)), statusNote: "s ".repeat(900) }); big.establishedFacts = Array.from({ length: 50 }, (_, i) => ({ basis: "said", saidBy: b0.id, text: `t${i} `.repeat(200), status: "open" }));
+  const size = JSON.stringify(M.mindAsk(big, b0, { words: "w ".repeat(3000), ratingLine: "r ".repeat(2000), turns: Array(40).fill({ narration: `Corvin ${"n ".repeat(4000)}`, player: "p ".repeat(900) }) })).length;
+  check("§477: the ask stays small whatever the save holds", size < 16000, `${size}`);
+
+  // what comes back, and what the GM is handed
+  const mind = M.readMind('```json\n{"wants":"to keep the seal out of it","feels":"cornered","does":"looks at the lamp","says":"\\"Ask Ilse.\\"","hides":"he cut the cord himself"}\n```'), row = M.mindForGM(cor, mind);
+  check("§477: the GM is handed what they want, would do and might say, and what they keep back is marked as that", /- wants: to keep the seal out of it/.test(row) && /- might say: "Ask Ilse\."/.test(row) && /- keeps back: he cut the cord himself ⛔ NEVER state this/.test(row) && /decides nothing for the character/.test(row), row);
+  check("§477: an answer with nothing in it is no mind, and \"nothing\" is nothing kept back", M.readMind({ feels: "well" }) === null && M.readMind({ wants: "tea", hides: "Nothing." }).hides === "" && !/keeps back/.test(M.mindForGM(cor, M.readMind({ wants: "tea", hides: "none" }))) && M.mindForGM(cor, null) === null);
+  const regRow = GM_CONTEXT.find(r => r.key === "npcMindDetail"), ctx = { character: { ...who(), attributes: attrs, abilities: [], level: 1, health: 10, energy: 10 }, location: { name: "x" }, region: {}, rules: {}, recentTurns: [], playerInput: "hello" };
+  const off = buildTiers({ ...ctx }), on = buildTiers({ ...ctx, npcMindDetail: row });
+  check("§477: ⛔ with none, a turn is sent as it was; with one, only the part after the last cache point is different", regRow?.build({}) === null && regRow.views.join() === "turn" && buildTiers({ ...ctx, npcMindDetail: null }).player === off.player && ["rules", "world", "scene", "state"].every(k => on[k] === off[k]) && on.player.includes("he cut the cord himself") && !/MIND OF SOMEBODY/.test(Object.values(off).join()));
+
+  // nothing it does can cost a turn
+  const good = async (_, o) => { o.onMeta({ model: "m", usage: { input_tokens: 900, cache_read_input_tokens: 100, output_tokens: 80 } }); return '{"wants":"a","does":"b"}'; };
+  const r1 = await M.askMind(c, cor, { words: "x" }, { call: good }), r2 = await M.askMind(c, cor, {}, { call: async () => { throw new Error("API_400: no such task"); } }), r3 = await M.askMind(c, cor, {}, { call: () => new Promise(() => {}), wait: 20 }), r4 = await M.askMind(c, cor, {}, { call: async () => "I would rather not." });
+  check("§477: it is one call, under its own name, and says what it read and wrote", r1.mind.wants === "a" && r1.read === 1000 && r1.wrote === 80 && r1.who === "Corvin Aldertide");
+  check("§477: ⛔ refused, slow, or unreadable: the turn goes on without it, and the reason is kept", !r2.mind && /API_400/.test(r2.error) && !r3.mind && /no answer/.test(r3.error) && !r4.mind && !!r4.error);
+  let log = null; for (const r of [r1, r2, r1]) log = M.noteMind(log, r, "2026-12-13T12:00:00Z"); for (let i = 0; i < 12; i++) M.noteMind(log, r1);
+  const pair = M.notePair(log, { who: "Corvin", mind, withIt: "A".repeat(4000), without: "B" }); M.noteBetter(log, pair, "with"); M.noteBetter(log, pair, "same");
+  check("§477: the trial keeps its own count, bounded, and a changed answer is counted once", log.asked === 15 && log.failed === 1 && log.last.length === 10 && pair.with.length <= 1510 && JSON.stringify(log.better) === '{"with":0,"without":0,"same":1}' && !M.noteBetter(log, pair, "x") && (() => { for (let i = 0; i < 5; i++) M.notePair(log, { withIt: "a", without: "b" }); return log.pairs.length === 3; })());
+  check("§477: the dev report carries it", buildDevReport({ _mindTrial: log }).minds.asked === 15 && buildDevReport({}).minds === null);
+
+  const A = readFileSync(join(root, "app.js"), "utf8");
+  check("§477: ⛔ off unless a developer turned it on in this browser, and never in a fight, on the road, or in a party's round", /const mindOn = \(\) => \{ try \{ return isDevMode\(\) && localStorage\.getItem\("singularity\.npcMind"\) === "1"/.test(A) && /mindOn\(\) && !activeEnc\(\) && !travelDirective && !\(tableOn\(\) && !solo\) \? await mindOfWhoIsHere/.test(A) && (A.match(/askMind\(/g) || []).length === 1);
+  check("§477: ⛔ the same turn told without it changes nothing: its telling is shown and filed, and no op of it is applied", (() => { const w = A.slice(A.indexOf("function wireMind()"), A.indexOf("/** A telling that came back, lived")); return /\{ ctx: before793 \} = m;/.test(w) && /gmTurn\(before793,/.test(w) && !/landTurn|applyTurn|runGM|renderPlay/.test(w); })() && /\{ \.\.\.turnCtx354, npcMindDetail: null, \.\.\.structuredClone\(\{ character: turnCtx354\.character/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

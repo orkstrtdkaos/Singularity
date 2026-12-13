@@ -109,6 +109,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
       handoverRefused, handoverRefusedN: handoverRefused.length },
     // CCODE-788: names the GM used without having been shown them, out of how many tellings read. A log, and nothing acts on it.
     names: c._namesTold || null,
+    // CCODE-793: the trial of a mind for one person: how often, how long, what it read and wrote, and the turns told both ways.
+    minds: c._mindTrial || null,
     ops: {
       emitted, outcomes, never,
       neverCount: never.length,

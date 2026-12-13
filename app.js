@@ -1548,7 +1548,9 @@ function tieLabels(root) {
     const label = f.querySelector("label:not([for])"), controls = [...f.querySelectorAll("input:not([type=hidden]), select, textarea")].filter(c => !c.closest("label"));
     if (!label || label.querySelector("input, select, textarea")) continue;
     label.id = label.id || `lab-${++_fieldN}`;
-    if (controls.length) { const c = controls[0]; c.id = c.id || `${label.id}-for`; label.htmlFor = c.id; for (const more of controls.slice(1)) if (!more.labels?.length && !more.getAttribute("aria-label")) more.setAttribute("aria-labelledby", label.id); }
+    if (controls.length) { const c = controls[0]; c.id = c.id || `${label.id}-for`; label.htmlFor = c.id;
+      // Aevi's F150: a second box under one label is named by the label AND its own words, or Settings' repo and token boxes both read "Shared world sync…".
+      for (const [i, more] of controls.slice(1).entries()) if (!more.labels?.length && !more.getAttribute("aria-labelledby")) { const own = more.getAttribute("aria-label") || more.placeholder || ""; more.id = more.id || `${label.id}-${i + 2}`; if (own) more.setAttribute("aria-label", own); more.setAttribute("aria-labelledby", own ? `${label.id} ${more.id}` : label.id); } }
     else if (f.querySelector("button")) { f.setAttribute("role", "group"); f.setAttribute("aria-labelledby", label.id); }
   }
   for (const c of root.querySelectorAll("input[placeholder]:not([type=hidden]), textarea[placeholder]")) if (!c.labels?.length && !c.getAttribute("aria-label")) c.setAttribute("aria-label", c.placeholder);
@@ -4797,7 +4799,7 @@ function renderSettings(note = "") {
     <div class="field"><label>Shared world sync (optional — GitHub)</label>
       <input id="set-owner" value="${esc(sc.owner)}" placeholder="GitHub owner (e.g. orkstrtdkaos)" style="margin-bottom:6px">
       <input id="set-repo" value="${esc(sc.repo)}" placeholder="Repo (e.g. Singularity)" style="margin-bottom:6px">
-      <input id="set-pat" type="password" value="${esc(getOwnSyncPat())}" placeholder="${sc.pat && !getOwnSyncPat() ? "Not needed — family saves sync" : "GitHub PAT with contents:write"}">
+      <input id="set-pat" type="password" aria-label="GitHub token" value="${esc(getOwnSyncPat())}" placeholder="${sc.pat && !getOwnSyncPat() ? "Not needed — family saves sync" : "GitHub PAT with contents:write"}">
       <div class="hint">${sc.pat && !getOwnSyncPat() ? "You're signed in as family, so your character and profile back up to the shared world automatically. Leave this empty." : "When set, your character, player profile, and world events back up to the shared repo. Leave empty for local-only play."}</div>
       <button class="btn secondary" id="set-synctest" style="margin-top:6px">Test the connection</button>
       <div id="set-syncresult" class="hint" style="margin-top:6px"></div></div>

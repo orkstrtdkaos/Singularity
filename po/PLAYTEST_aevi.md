@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F121 · U38 · P43.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F125 · U39 · P43.**
 
 **Session 13 — 2026-12-12, 18:49 to 19:12 CST · v2.31.2 → 2.31.5 (main) · no turns (both tabs of the live party were still open, saving at 18:28 and 18:40); Vell's 18:19 save in a sandboxed local copy at 1264, 768 and 390 px.** From the shared scene on origin: F107 held on the one beat played after its fix (no words or choices for Halvard; his body still written for him); F108 still has no live test. New rows on THE LIST for 2.31.3–2.31.5, which shipped during the run. First presses of the Quest Log's "This is done" and "Let it go". Regression: U12 fixed; F67, F16, P36, F112 (on main) open; F3 better (39 of 99). New: **F113** (idle tabs write empty save commits → P41), **F117** (done pays 25 xp unsaid), **F118** (a road takes longer than its card says; CCode's "F113", renumbered), **F119**, **F120**. Fixed on draft **[PR #10](https://github.com/orkstrtdkaos/Singularity/pull/10)**: F117 (copy), F119, F120's label. **PR #9** brought up to date with main (it had a conflict). The notes are below, under "Session 13 notes".
 
@@ -1266,3 +1266,15 @@ Erik: "Don't play normally. You need to use and test the features." And at 18:23
 - **U37 — the want stayed in the box after Say it** (Erik, 18:21). **Fixed, 2.31.4:** the box empties (the roster line shows the want), and a half-typed one survives the 20-second redraw.
 - **P42 — the shared table.** Erik, 18:39–18:47: party play takes the main screen; one GM call per round takes everyone's choices and tells one shared outcome plus a private part per player; table chat stays between players; choosing an action is the normal way; a shared party save is summarised into each personal save on leave. → `po/SPEC_aevi_shared_table.md`.
 - **Battle mode untested** — no encounter is offered at Harmonic Heights (calm), and Vell's Unbearable Word ended the Kept Hunger as story. Needs a dangerous place.
+
+## CCode's 2.31.5 (one time, one place), tried live (2026-12-12, 19:10–19:25)
+
+Both tabs reloaded onto 2.31.5; each whole screen read before acting (Erik, 18:23).
+
+**Works:** the join box is clear (Day 1 night → Day 2 dawn, nine hours, no sleep, the open scene ends, your day count stays yours). After joining, both headers say dawn; the room became Vell's (*The Drainage Cut*) on both screens; the docks agree Vell leads, so the old leader mark did not come back. The arrival reads as an arrival ("You come up the terrace steps in the grey before sunrise…") and leaves Vell alone. Catch up (2.31.4) delivered both of Halvard's turns whole, 1,693 characters. Vell's **Let it travel** went out ("Word of it travels — the world will hear"). **Asking Ilse to travel with you** worked at once: she is Halvard's ally now.
+
+- **F121 — the GM still speaks for the other player.** Halvard's second turn: *"You came back up," Vell says… Vell tells it short*, and then gives Vell a whole account of a night she never played. CCode's watch item 2 (2.31.2's "only you speak for your character") does not hold on a greet. Open, for CCode.
+- **F122 — still two Corvins, and now an ally one side can't see.** In Halvard's story Corvin is still saying "Not opened" (in Vell's, Verity broke that lie hours ago, and he is "Corvin Aldertide, Lawspeaker"). Ilse is Halvard's ally; Vell's GM has never heard of her. Time and place are one now; **the people are not.** That is the cast half of P42 (`table.cast`).
+- **F123 — the partner's telling is in their "you".** Catch up shows Halvard's turn as written for him: on Vell's screen, "You come up the terrace steps…" is Halvard. The label helps; a shared telling has to be third person (P42 says so).
+- **F124 — the join box moved under the click.** It rose about 28 px as the page settled after load, so a click aimed at Join Vell missed. Minor.
+- **U38 — the party list reads as if Vell were "you".** The side panel shows "Vell Saumblau · turn", then "you" on its own line. Name the row "Halvard Ness (you)", as the dock already does.

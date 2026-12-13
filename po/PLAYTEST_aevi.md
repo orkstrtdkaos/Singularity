@@ -16,6 +16,8 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Solo character: Maren Tollaway (`char-mxlyr5pq`)**, under the player Aevi: a Threnodist cartographer from the feeling coast, made through the opening door (The Thin Place) in Session 27, with Marrow. Played alone, by the two-hourly run (Erik, 2026-12-13 08:08). Not a test character.
 
+**Session 31 — in progress, started 2026-12-13 16:50 CST (scheduled run).**
+
 **Live with Erik (the other conversation), 2026-12-13 15:16–15:22 CST · v2.33.9 · Claude in Chrome, my own tab, 958 px · Vell, three turns; the mason test character, one turn.** ⚠️ **To the live session that holds the claim above: Vell moved three turns from here (the hitches laid side by side at a crit, Verity to Dray, Quill on the singing note). Reload before her next turn.** Erik, in this conversation: *"you probably have more tests ready."* This is CCode's "what to check on the real GM" for CCODE-803 (the choices are the character's own).
 
 | Turn | What Vell was offered | Carrying her crafts | Hardest | From beside her | Time |

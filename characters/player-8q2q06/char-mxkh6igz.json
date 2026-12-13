@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 8,
-  "xp": 703,
+  "xp": 708,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -88,8 +88,8 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.43633372092784867,
-    "emotional_logical": -0.07032267233407408,
+    "falsehood_truth": 0.4345170348814562,
+    "emotional_logical": -0.05680653871737037,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13994678015624998,
     "dark_light": 0.028312500000000004,
@@ -102,7 +102,7 @@
   "maxHealth": 60,
   "health": 60,
   "maxEnergy": 159,
-  "energy": 159,
+  "energy": 156,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -222,13 +222,164 @@
   ],
   "currentLocationId": "harmonic_heights_terrace",
   "startingLocation": "the_unblinking_stone",
-  "activeScene": null,
+  "activeScene": {
+    "locationId": "harmonic_heights_terrace",
+    "turns": [
+      {
+        "player": "Before the leaf leaves this table I ask Ilse, plainly, for the first leaf's pay as she offered it: three crystals, counted out now. I use Known Price to hear whether that's still the number she means. Then I tell her I'll carry the leaf to Corvin tonight with her beside me, but first I'm going up to the wall to pay Hessa what I owe her.",
+        "summary": "At Ilse's table, Vell asked for the first leaf's three crystals, and Ilse paid in full without haggling. Vell then said she would carry the leaf to Corvin that night with Ilse beside her, after first going up to the wall to pay Hessa.",
+        "narration": "You lay the question on the scrubbed table the way you would lay down a weight: three crystals, counted out now, before the leaf moves. Known Price lets you read what she will accept before she says it, and what you read is steady. Ilse does not flinch at the number, and she does not shave it. Her mouth tightens once, a woman reminded of her own offer, and then she is already moving.",
+        "degree": "success",
+        "at": "2026-12-13T15:40:37.323Z"
+      }
+    ],
+    "lastTurn": {
+      "narration": "You lay the question on the scrubbed table the way you would lay down a weight: three crystals, counted out now, before the leaf moves. Known Price lets you read what she will accept before she says it, and what you read is steady. Ilse does not flinch at the number, and she does not shave it. Her mouth tightens once, a woman reminded of her own offer, and then she is already moving.",
+      "sceneSummary": "At Ilse's table, Vell asked for the first leaf's three crystals, and Ilse paid in full without haggling. Vell then said she would carry the leaf to Corvin that night with Ilse beside her, after first going up to the wall to pay Hessa.",
+      "choices": [
+        {
+          "label": "Go up to the wall and pay Hessa her coin, then come back for Ilse",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "very easy",
+          "intentTags": [
+            "help",
+            "travel"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true
+        },
+        {
+          "label": "Ask Ilse to come with you to the wall, and settle Hessa's coin in front of her",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "easy",
+          "intentTags": [
+            "negotiate",
+            "lead"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": false
+        },
+        {
+          "label": "Before you go, ask Quill to read the first leaf once more for any line the hall could pick at",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "easy",
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true
+        }
+      ],
+      "scene": {
+        "setting": "The Cantor's small kitchen room behind the Warden Council's hall on the lower terrace of Harmonic Heights, at night: a scrubbed table, a hooked kettle over banked coals, a bread crock on the shelf by the side door. Warm lamplight inside, cold wet slate in the yard beyond.",
+        "npcsPresent": [
+          {
+            "name": "Ilse Corvane Hathe",
+            "state": "on her feet at the shelf, having just counted out the first leaf's pay"
+          },
+          {
+            "name": "Quill",
+            "state": "at Vell's shoulder, watching the leaf"
+          }
+        ],
+        "objects": [
+          "the first leaf of the true account, witnessed and fixed under a Standing Word",
+          "the cracked third seal-stone wrapped in a tea-cloth in the bread crock",
+          "three crystals counted onto the table"
+        ],
+        "threads": [
+          "Vell means to pay Hessa Dunmarrow at the terrace wall before anything else",
+          "the first leaf is to reach Corvin Aldertide before the hall does, with Ilse beside Vell",
+          "the grey-stoled woman's identity is settled; what the cracked stone means is not"
+        ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "ilse-corvane-hathe",
+          "here": true,
+          "note": "Vell asked for the first leaf's three crystals and Ilse paid in full, without haggling, then agreed to go with the leaf to Corvin.",
+          "relationshipDelta": 1
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Stayed quiet at Vell's shoulder through the settling of the pay."
+        }
+      ],
+      "exchangeOps": [
+        {
+          "op": "receive",
+          "amount": 3,
+          "currency": "crystal",
+          "with": "ilse-corvane-hathe",
+          "origin": "paid"
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Ilse Corvane Hathe paid Vell three crystals for the first leaf of the true account, counted out in her kitchen room; Vell will carry the leaf to Corvin Aldertide that night with Ilse beside her, after paying Hessa Dunmarrow at the terrace wall.",
+          "by": "Ilse Corvane Hathe",
+          "to": "Vell Saumblau",
+          "at": "the Cantor's kitchen room, behind the Warden Council's hall"
+        }
+      ],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "The first leaf is paid for and witnessed; Vell will take it to Corvin tonight with Ilse beside her, after settling with Hessa."
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short settling of the pay at the table"
+      }
+    },
+    "sceneState": {
+      "setting": "The Cantor's small kitchen room behind the Warden Council's hall on the lower terrace of Harmonic Heights, at night: a scrubbed table, a hooked kettle over banked coals, a bread crock on the shelf by the side door. Warm lamplight inside, cold wet slate in the yard beyond.",
+      "npcsPresent": [
+        {
+          "name": "Ilse Corvane Hathe",
+          "state": "on her feet at the shelf, having just counted out the first leaf's pay"
+        },
+        {
+          "name": "Quill",
+          "state": "at Vell's shoulder, watching the leaf"
+        }
+      ],
+      "objects": [
+        "the first leaf of the true account, witnessed and fixed under a Standing Word",
+        "the cracked third seal-stone wrapped in a tea-cloth in the bread crock",
+        "three crystals counted onto the table"
+      ],
+      "threads": [
+        "Vell means to pay Hessa Dunmarrow at the terrace wall before anything else",
+        "the first leaf is to reach Corvin Aldertide before the hall does, with Ilse beside Vell",
+        "the grey-stoled woman's identity is settled; what the cracked stone means is not"
+      ]
+    },
+    "beats": 1,
+    "subPlace": null
+  },
   "clock": {
     "schemaVersion": 1,
     "day": 5,
     "hour": 22,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -436,14 +587,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Vell knocked at the Cantor's side door; a woman matching Hessa's description (mole under the left eye, grey stole) answered and expected her.",
         "Ilse Corvane Hathe confirmed herself as the grey-stoled woman at the Cantor's side door and admitted she opened the bundle; Vell now sits with her under Verity.",
         "Ilse confirmed the bundle held three seal-stones; one was already cracked, she removed it and tied back a river-pebble in its felt. The cracked stone's whereabouts and who sanctioned her opening are still unknown.",
         "Ilse says the cracked third stone is in her bread crock, seen by no one else, and that its crack spirals like the Kept Hunger's closing-ring.",
         "Ilse accepts that a true account of the bundle must be written by a third hand and priced the work; the cracked third stone is still unseen by Vell.",
         "Vell has now seen the cracked third stone itself on Ilse's table; its crack spirals like the Kept Hunger's closing-ring, and the true account can be written from the thing.",
         "Vell has begun the true written account at Ilse's table, with Ilse reading each line back; the first leaf is a third full and the spiral comparison stands in it.",
-        "The first leaf of the true account is finished and witnessed by Ilse Corvane Hathe, fixed under a Standing Word; Ilse wants Corvin to have it before the hall does."
+        "The first leaf of the true account is finished and witnessed by Ilse Corvane Hathe, fixed under a Standing Word; Ilse wants Corvin to have it before the hall does.",
+        "The first leaf is paid for and witnessed; Vell will take it to Corvin tonight with Ilse beside her, after settling with Hessa."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -862,7 +1013,8 @@
         "[d5] Heard Ilse say the third stone's crack spirals like the Kept Hunger's closing-ring; made a small sound and bit it off.",
         "[d5] Said low and without a footnote that three leaves would need the stone seen for the third.",
         "[d5] Came to Vell's shoulder when the stone was unwrapped and went quiet at the spiral crack.",
-        "[d5] Held the sheet and said a fixed leaf cannot be quietly unsaid."
+        "[d5] Held the sheet and said a fixed leaf cannot be quietly unsaid.",
+        "[d5] Stayed quiet at Vell's shoulder through the settling of the pay."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -882,7 +1034,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 9
+      "met": 10
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -980,7 +1132,7 @@
         "locationId": null,
         "day": 5
       },
-      "relationship": 5,
+      "relationship": 6,
       "history": [
         "[d5] Sex recorded as female, from the gender on the record.",
         "[d5] Opened the Cantor's side door to Vell's knock and said Corvin had been saying a Verist would come; has not yet said whether she is the woman Hessa saw.",
@@ -990,7 +1142,8 @@
         "[d5] Priced the work of a true written account: the hall's petty box pays three small crystals a leaf, four on the hall's own paper, but would not pay this account; she will pay the first leaf herself and thinks Corvin would cover the rest.",
         "[d5] Took the cracked third stone from her bread crock and laid it unwrapped on the table for Vell to see; forbade her to pick it up.",
         "[d5] Read each line of the first leaf back as Vell set it down and confirmed all three; let the Kept Hunger comparison stand in the record.",
-        "[d5] Wrote her own name to the first leaf as witness; wants Corvin to have the leaf before the hall does."
+        "[d5] Wrote her own name to the first leaf as witness; wants Corvin to have the leaf before the hall does.",
+        "[d5] Vell asked for the first leaf's three crystals and Ilse paid in full, without haggling, then agreed to go with the leaf to Corvin."
       ],
       "knownFacts": [
         "Opened the bundle and counted three seal-stones against the bearing-slip",
@@ -1012,7 +1165,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 9,
+      "met": 10,
       "domains": {
         "primary": "verist"
       },
@@ -2808,7 +2961,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 94,
+    "turnsSinceOffer": 95,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7019,17 +7172,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 25.74700636546721,
-    "patient": 1.627497649647621,
-    "craft": 2.0942305970437816,
-    "generous": 2.1497323227826843,
-    "cautious": 20.857577509572483,
-    "strategic": 8.043986750307708,
-    "social": 23.98156946478917,
-    "risky": 4.015298961266964,
-    "carousing": 0.15358243952130535,
-    "ruthless": 1.8617300292244972,
-    "physical": 1.2069209611171314
+    "cerebral": 25.10333120633053,
+    "patient": 1.5868102084064304,
+    "craft": 2.041874832117687,
+    "generous": 2.0959890147131173,
+    "cautious": 20.33613807183317,
+    "strategic": 7.842887081550015,
+    "social": 25.38203022816944,
+    "risky": 3.91491648723529,
+    "carousing": 0.1497428785332727,
+    "ruthless": 1.8151867784938847,
+    "physical": 1.176747937089203
   },
   "aptitudes": [
     "strategist",
@@ -7040,7 +7193,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 85,
+  "actionCount": 86,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7317,15 +7470,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797176249859,
-  "rev": 286,
+  "updatedAt": 1797176437323,
+  "rev": 287,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 26
+    "the_echo_vale": 27
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7691,10 +7844,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T15:36:20.435Z",
+      "lastAt": "2026-12-13T15:40:37.317Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 17
+      "beats": 18
     }
   ],
   "filmsUnlocked": {
@@ -8211,24 +8364,33 @@
       "by": "Ilse Corvane Hathe",
       "to": "the first leaf of the true account",
       "at": "the Cantor's kitchen room"
+    },
+    {
+      "id": "f69",
+      "text": "Ilse Corvane Hathe paid Vell three crystals for the first leaf of the true account, counted out in her kitchen room; Vell will carry the leaf to Corvin Aldertide that night with Ilse beside her, after paying Hessa Dunmarrow at the terrace wall.",
+      "day": 5,
+      "subjectId": null,
+      "by": "Ilse Corvane Hathe",
+      "to": "Vell Saumblau",
+      "at": "the Cantor's kitchen room, behind the Warden Council's hall"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 80,
-    "choices": 79,
-    "questUpdates": 73,
-    "scene": 79,
-    "factUpdates": 53,
+    "sceneSummary": 81,
+    "choices": 80,
+    "questUpdates": 74,
+    "scene": 80,
+    "factUpdates": 54,
     "codexUpdates": 67,
     "placeUpdates": 37,
     "sceneEnded": 75,
     "generateRequest": 2,
     "characterDeltas": 65,
-    "npcUpdates": 70,
-    "timeOps": 64,
+    "npcUpdates": 71,
+    "timeOps": 65,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -8236,9 +8398,10 @@
     "newEncounter": 1,
     "onlyYou": 2,
     "_round": 2,
-    "_leads": 2
+    "_leads": 2,
+    "exchangeOps": 1
   },
-  "_opTurns": 80,
+  "_opTurns": 81,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8260,7 +8423,8 @@
       "unbearable_word": 2,
       "standing_word": 7,
       "direct_path": 2,
-      "honest_price": 2
+      "honest_price": 2,
+      "known_price": 1
     },
     "coActivations": {
       "true_ground+verity": 0,
@@ -8285,7 +8449,8 @@
       "unbearable_word": 165,
       "standing_word": 166,
       "direct_path": 165,
-      "honest_price": 166
+      "honest_price": 166,
+      "known_price": 166
     }
   },
   "teachers": {},
@@ -8565,19 +8730,19 @@
     "scout": 11,
     "investigate": 30,
     "analyze": 10,
-    "persuade": 40,
+    "persuade": 41,
     "plan": 10,
     "risky": 11,
     "discipline": 2,
     "gamble": 1,
-    "travel": 12,
+    "travel": 13,
     "prepare": 2,
     "rapport": 2,
     "give": 2,
     "comfort": 1,
     "threaten": 4,
-    "finesse": 2,
-    "negotiate": 6,
+    "finesse": 3,
+    "negotiate": 7,
     "attack": 1,
     "force": 1
   },
@@ -8685,7 +8850,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 48,
+  "_sincePair": 49,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -8805,475 +8970,475 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "location": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "region": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "mapHere": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "groundDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sovereignMark": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "seats": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "lore": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "traditionMotiveDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sheetsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 21
     },
     "rules": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "recentTurns": {
-      "reached": 22,
+      "reached": 23,
       "produced": 21
     },
     "timeLabel": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "npcRegistryDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "mintedUnmetDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "standingDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "recalledDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "caravansDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "presenceDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sceneState": {
-      "reached": 22,
+      "reached": 23,
       "produced": 21
     },
     "holdingsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "archDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "debtsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "questsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "structuredQuestsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "companionsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "placeMemoryDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "agesMissingDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "newsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "worldArcsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "legendsPursuableDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "reachableDeadDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "resolution": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "playerInput": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "exactWords": {
-      "reached": 22,
-      "produced": 6
+      "reached": 23,
+      "produced": 7
     },
     "travelDirective": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 22,
-      "produced": 2
+      "reached": 23,
+      "produced": 3
     },
     "teacherOfferDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 12
     },
     "pairDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "heldDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 3
     },
     "placeSlipDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "claimsDetail": {
-      "reached": 22,
-      "produced": 21
+      "reached": 23,
+      "produced": 22
     },
     "evolvedItemsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "perilNote": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "bookkeepingRestate": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "heldMeetDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "repairPanelDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "teacherDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "availableEncounters": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "partyDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "registerDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "legendDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "assignmentsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "schoolsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sharedCanonDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "wishesDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "journeyDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "benchDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "housesHereDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "jobsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 22,
-      "produced": 13
+      "reached": 23,
+      "produced": 14
     },
     "passageDetail": {
-      "reached": 21,
+      "reached": 22,
       "produced": 0
     }
   },
@@ -9435,13 +9600,6 @@
   },
   "storyBefore": [
     {
-      "player": "Ask Hessa if she'd know the grey-stoled woman's face again, and where she might be found",
-      "summary": "Hessa said she would know the grey-stoled woman's face again but cannot say where she went; she offered to watch the hall steps and confirm a face, nothing more.",
-      "narration": "Hessa lets the rope lie slack and looks past you at the hall's front door, then back. \"Her face, yes. I was close enough to see a mole under the left eye and a scuffed heel on the right boot. I'd know it again.\" She works her thumb along the frayed strand. \"Where she's found is a different question. She went in the front and I never saw her come out. The Cantor's side door lets onto the kitchen yard, and a woman who wanted to leave unwatched would use it.\"\n\nShe tips her chin toward the steps. \"If you want her face, sit where I sit and watch who leaves before the lamps are lit. I can't leave the wall until the week's rope is paid out, but I'll look at whoever comes down those steps, and I'll tell you yes or no. Nothing more than that.\"\n\nQuill's pencil scratches once beside you. \"A mole and a heel,\" she murmurs. \"That's more than the bundle gave us.\" Across the flags the dozen terrace folk have gone quiet, and Corvin sits very still at his bench, both hands on the cloth.",
-      "degree": "success",
-      "at": "2026-12-13T15:08:15.049Z"
-    },
-    {
       "player": "I use Honest Price to make Hessa a plain offer: fair coin for her afternoon. She sits where she sits and tells me yes or no on whoever comes down the steps or out the kitchen yard before the lamps are lit, and nothing more. I name the terms out loud so we both hold them: her name stays out of anything I write or say, and she can stop the moment it turns into more than watching.",
       "summary": "Vell struck a plain bargain with Hessa Dunmarrow: fair coin for an afternoon's watch on the hall steps and kitchen yard, a yes or no on a face and nothing more, her name kept out of it.",
       "narration": "You name it the way you'd read a total aloud: coin for her afternoon, fair coin, hers whether or not anyone comes down those steps. She watches the steps and the kitchen yard, and says yes or no to a face, nothing more. Her name stays out of anything you write or say, and she can set the watch down the moment it turns into more than watching. Quill's pencil scratches once behind you, taking the terms down.\n\nHessa lets the rope lie against the wall and takes her time. Then she nods, slowly, the nod of someone who has been offered a price with nothing hidden under it. \"Fair,\" she says. \"Most who ask me for things don't say what they're not asking for.\" She names the sum she'd call fair for an afternoon's sitting, and it is close to what you'd have said yourself. You agree, and the Honest Price holds on it: no softening, no corner left for either of you to find later.\n\nShe drags an upturned crate to where the wall gives her both the front steps and the mouth of the kitchen yard, and sits with the slack rope across her knees. \"Mole, left eye. Scuffed right heel,\" she says, mostly to herself, and then goes still the way a dock cat goes still. Across the flags the dozen terrace folk have drifted back to their own business. Corvin sits with both hands on his bundle. The hall's front door stays shut.",
@@ -9520,7 +9678,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 9,
+    "read": 10,
     "found": 0,
     "last": []
   },

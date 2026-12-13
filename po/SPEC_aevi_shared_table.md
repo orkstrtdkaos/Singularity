@@ -378,3 +378,72 @@ The cost is spread across the players' own keys. Wall time is about one weave pl
 ### 4b · Live evidence for the timeout (2026-12-13, 08:08)
 
 The table sat on round 3 from 22:47 on 12-12 to past 07:00 on 12-13, waiting on two members who had gone to bed. Nine hourly playtest runs in a row found Vell unable to play, and correctly refused to lock her in alone. Overnight is the ordinary case for a family table, not an edge case: **some away-player timeout is needed**. Whether it's 10 minutes is still U43, Erik's call. The playtest now has a solo character, so it no longer stalls on this.
+
+---
+
+## Addendum 7 — PROPOSAL, pending Erik's yes: split up, stay a party (Erik, 2026-12-13 08:26)
+
+> "Side quest party mode... limited autonomy to explore and act in an area without waiting on anyone who isn't in the same exact area. This allows players to break up while staying in the same party and do separate fights and challenges while everyone gets to read about their friends' adventures. They can even go help out if needed."
+
+**Why it's right.** A table only has to wait for the people standing in the same spot. It's also the natural answer to Addendum 6's six-player problem: a big party mostly plays as two or three small groups of two, and the full weave is only for when everyone's together.
+
+### 7a · Strands
+
+- A party has one or more **strands**. A strand is the members standing in the **same exact place**: the same `locationId` **and** `room` (`partytime.js` already tells these apart in `meetingPlan`).
+- Each strand runs its **own rounds**, its own lock, its own telling and its own away timer (4c). A strand of one plays ordinary solo turns.
+- Members of the **same party** are still a party across strands: the bond (`partybond.js`), the party name, the shared record, followers who belong to the party, and the overall leader stay.
+- **Each strand has a lead** for its own calls: the party leader if they're in it, otherwise by 4c's rule (earliest locked, else longest in the party).
+
+### 7b · How far apart: "limited autonomy in an area"
+
+- A strand may go anywhere **inside the party's area**: the same settlement, or the same location and its places one step away (`connections`). That covers exploring, fights, challenges, talking, crafting and resting.
+- **Leaving the area** (a journey, a waygate, another region) is a party decision, so the party regroups first, or the member leaves the party. The game says so plainly: "Your party is spread around Harmonic Heights. Gather them first, or go on alone and leave the party."
+- So separate stories stay near enough that going to help means walking minutes, not days.
+
+### 7c · Time: strands drift, and catch up when they meet
+
+- Each strand keeps its own clock while apart, using the per-member `spent` totals `partytime.js` already has.
+- When strands **meet** (someone walks into another strand's place), the clocks reconcile by the existing `meetingPlan` rule: the earlier one catches up, the time passes for them, and they're told in one line ("An hour passes for you"). The two strands become one.
+- A strand can't run more than **a few hours** ahead of the party's slowest strand (a soft cap, 6 hours to start). Past that, its next choice says "The others are still in the middle of things" and offers a wait, a rest or going to them. Nobody gets to have a week of adventures while a friend is mid-fight in the same afternoon.
+
+### 7d · Reading about your friends: "Meanwhile"
+
+- Every strand's telling goes into each other member's scrollback as a **Meanwhile** entry: one plain line (who, where, what happened) with the full telling open to read. That's Addendum 1's shared feed, and the Herald from the architecture spec §8 writes the line.
+- Meanwhile entries never interrupt your own turn. They sit in the scrollback above your next telling, marked by strand.
+- **Salience** (architecture spec §7c): a friend in real trouble (badly hurt, losing a fight, captured, a call for help) **intrudes**. It shows as a banner at the top of your screen, not just a scrollback line, so you can decide to go.
+
+### 7e · Going to help
+
+- **"Go to <name>"** is a choice whenever a party member is in another strand inside the area. It's a real move: travel time on the clock (from `connections`), an arrival beat, and you join their strand at their **next** round. You don't drop into the middle of a round already locked.
+- On arrival, Addendum 3 applies at once: you can **back up**, **join with a craft** or **cover** whoever you came for.
+- **A call for help** is an act any member can make ("Call the others"). It costs a turn, needs a way to reach them (shouting distance, a signal, a craft that carries word), and sends an intruding Meanwhile to every other strand. Whether anyone comes is each player's choice.
+- An away member (Addendum 4) doesn't go to help on their own; their GM-played self stays with their strand.
+
+### 7f · What's shared and what isn't
+
+- **Shared:** the party's record of what happened, discoveries made together (Addendum 3), the party's followers' loyalty, and the bond.
+- **Each strand's own:** its scene, its cast, its claims (`claims.js`; what was said to *you* stays yours until you tell the others), and its loot until it's handed over.
+- **Telling each other** is in-fiction. Meeting up, a Meanwhile you've read, or a message craft lets you know what happened. Reading a friend's Meanwhile as a *player* doesn't make your character know it. The GM keeps that line the way it keeps "said vs shown".
+
+### 7g · Build, in order
+
+1. Strands keyed by place and room; rounds wait only on members in the same strand (the change is to who a round waits for).
+2. Meanwhile entries in the scrollback (reuses `SPEC_aevi_story_scrollback.md`).
+3. Go to them, with arrival at their next round.
+4. The area limit and the regroup message.
+5. The clock cap and call for help.
+
+**Tests:**
+- two members in different rooms each lock and get their own telling without waiting;
+- a member walking in merges strands and reconciles clocks;
+- a strand at the 6-hour cap gets the "still in the middle of things" choice;
+- leaving the area while split asks to regroup;
+- a friend losing a fight shows as a banner in the other strand;
+- a Meanwhile read as a player doesn't enter the character's known facts.
+
+**Measure (S6):** story per player per hour, split vs together. My guess, to be proved wrong: split play makes **more** story per player. Together makes the bigger moments.
+
+**Open for Erik:**
+- the size of "the area" (settlement or one step);
+- the 6-hour clock cap;
+- whether a call for help should need a craft or just a turn.

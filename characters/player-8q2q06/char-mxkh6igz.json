@@ -1570,7 +1570,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.32.8",
+    "updatesToldTo": "2.32.9",
     "pressureQueue": [
       {
         "source": "threat-attack",
@@ -2064,6 +2064,14 @@
         "worldDay": 166,
         "text": "The game was updated to v2.32.8 — 2 fixed.",
         "loggedAt": "2026-12-13T15:27:56.218Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.32.9",
+        "worldDay": 166,
+        "text": "The game was updated to v2.32.9 — 1 changed.",
+        "loggedAt": "2026-12-13T15:51:51.111Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -2125,7 +2133,7 @@
         "unmaker.clearing"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T15:27:48.034Z",
+    "lastSharedReadAt": "2026-12-13T15:51:44.998Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -6379,10 +6387,6 @@
         "label": "Standing Seals",
         "kind": "lore",
         "facts": [
-          "[d5] Corvin Aldertide has now said before a gathered crowd that the disputed bundle was opened once in his presence. The opener's name is the missing piece, and he fears the hall door more than the question.",
-          "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
-          "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted.",
-          "[d5] Hessa Dunmarrow can recognise the grey-stoled woman by sight (a mole under the left eye, a scuffed right heel) but did not see her leave the hall; the Cantor's own side door opens onto the kitchen yard.",
           "[d5] One set of narrow prints with a scuffed right heel leads from the kitchen yard to the Cantor's side door, and none lead back out; the grey-stoled woman may not have left by that door.",
           "[d5] The wax lifted from the later notch proves only rope-twine parcel-wax with one hair of twine; Quill concedes she overread it as a cantor's tying from two examples.",
           "[d5] The grey-stoled woman is Ilse Corvane Hathe, Cantor of the Lower Terrace; she admitted opening the bundle and received Vell and Quill in her own kitchen room.",
@@ -6404,13 +6408,17 @@
         "aliases": [],
         "createdDay": 3,
         "updatedDay": 5,
-        "summary": "A lawspeaker's standing seal is, according to Quill, a spoken form fixed to a physical mark, with the mark serving only as a receipt, and a disputed seal would require a Verist to test whether the word still holds. Corvin Aldertide holds a disputed standing seal and has said the bundle was opened once in his presence before the rains were done, though he earlier denied this on his bench; he names Ilse Corvane Hathe, Cantor of the Lower Terrace, as the opener, and insists the reading happen in the open rather than in the Warden Council's hall. Ilse Corvane Hathe reportedly admitted opening the bundle, calling it a lawspeaker's matter she was settling properly, and she received Vell and…",
+        "summary": "A lawspeaker's standing seal is, according to Quill, a spoken form fixed to a physical mark, with the mark serving only as a receipt, and a disputed one would call for a Verist to test whether the word still holds. Lawspeaker Corvin Aldertide holds a disputed standing seal, has publicly said its bundle was opened once in his presence before the rains were done, and has named Ilse Corvane Hathe, Cantor of the Lower Terrace, as the opener; she admits opening it and says she was settling a lawspeaker's matter and replaced a cracked third seal-stone with a river-pebble. Hessa Dunmarrow cannot swear the grey-stoled woman at the hall was Ilse, though her description matches, and the prints…",
         "summarisedAt": 8,
         "summaryDay": 5,
         "archive": [
           "[d3] Quill says a lawspeaker's standing seal is not a mere mark: it is a spoken form fixed to a physical mark, and the mark is only the receipt. A disputed one would call for a Verist to hear whether the word under it still holds true.",
           "[d3] The lawspeaker Corvin Aldertide holds a disputed standing seal and will not name its owner until it is read in the open, not within the Warden Council's hall.",
-          "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks."
+          "[d5] Corvin Aldertide's disputed seal bundle was opened once before the rains were done. He was present, and has denied it on his bench for weeks.",
+          "[d5] Corvin Aldertide has now said before a gathered crowd that the disputed bundle was opened once in his presence. The opener's name is the missing piece, and he fears the hall door more than the question.",
+          "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
+          "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted.",
+          "[d5] Hessa Dunmarrow can recognise the grey-stoled woman by sight (a mole under the left eye, a scuffed right heel) but did not see her leave the hall; the Cantor's own side door opens onto the kitchen yard."
         ]
       },
       "plainyard-keeper": {
@@ -6597,7 +6605,7 @@
       },
       "lastVerb": "raid",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 0,
       "winHow": null,
       "grownHeads": 23,
       "grewDay": 2
@@ -6625,7 +6633,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -6635,7 +6643,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -6647,7 +6655,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -6687,7 +6695,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "lossFrom": null,
       "lossHow": null,
@@ -6730,7 +6738,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 32,
       "grewDay": 5
@@ -6755,7 +6763,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 52,
       "grewDay": 5
@@ -6767,7 +6775,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -6807,7 +6815,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -6819,7 +6827,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -6839,7 +6847,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -6851,7 +6859,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -6863,7 +6871,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -6883,7 +6891,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -6907,7 +6915,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -6973,7 +6981,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -7009,7 +7017,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -7065,7 +7073,7 @@
         "0": 14
       },
       "shrankDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 5
@@ -7088,7 +7096,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -7096,7 +7104,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 5,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -7119,7 +7127,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -7127,7 +7135,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1,
@@ -7141,7 +7149,7 @@
       "losses": 0,
       "lastVerb": "recruit",
       "lastVerbDay": 5,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 2,
@@ -7153,7 +7161,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 5,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -7484,8 +7492,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797176489404,
-  "rev": 288,
+  "updatedAt": 1797177111111,
+  "rev": 291,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -8393,18 +8401,18 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 82,
-    "choices": 81,
-    "questUpdates": 75,
-    "scene": 81,
+    "sceneSummary": 81,
+    "choices": 80,
+    "questUpdates": 74,
+    "scene": 80,
     "factUpdates": 54,
     "codexUpdates": 67,
     "placeUpdates": 37,
-    "sceneEnded": 76,
+    "sceneEnded": 75,
     "generateRequest": 2,
-    "characterDeltas": 66,
-    "npcUpdates": 72,
-    "timeOps": 66,
+    "characterDeltas": 65,
+    "npcUpdates": 71,
+    "timeOps": 65,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -8415,7 +8423,7 @@
     "_leads": 2,
     "exchangeOps": 1
   },
-  "_opTurns": 82,
+  "_opTurns": 81,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,

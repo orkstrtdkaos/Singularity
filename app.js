@@ -27800,12 +27800,12 @@ function renderGambitBuilder(status = "") {
   chrome(`<div class="screen">
     <h2>Plan a Gambit ${infoDot("gambit.what")}</h2>
     <p class="hint" style="margin-bottom:12px">Declare a sequence of moves. Assess it to read your odds (as far as your experience allows), then run it. A failed step forces a decision: fallback, adapt, press on, or abandon. Adaptation points available: <strong>${adaptationPointsFor(profile, CONTENT.rules)}</strong>.</p>
-    <div class="field"><label>Goal</label><input id="g-goal" value="${esc(g.goal)}" placeholder="e.g. get the falsified purity logs out of the array office" style="width:100%; box-sizing:border-box"></div>
+    <div class="field"><label for="g-goal">Goal</label><textarea id="g-goal" rows="2" placeholder="e.g. get the falsified purity logs out of the array office" style="width:100%; box-sizing:border-box; field-sizing:content; resize:vertical">${esc(g.goal)}</textarea></div>
     ${g.steps.map((s, i) => `
       <div class="field gambit-step">
-        <label>Step ${i + 1}${g.assessed?.steps[i] ? ` — <span class="g-chance">${g.assessed.steps[i].sense.text ? esc(g.assessed.steps[i].sense.text) : "no read"}</span>${g.assessed.weakIndex === i ? ` <span class="g-weak">⚠ weakest link</span>` : ""}` : ""}${stepEnergy ? ` <span class="g-energy">· ${stepEnergy[i]} energy</span>` : ""}</label>
-        <input class="g-step" data-i="${i}" value="${esc(s.text)}" placeholder="what you'll do" style="width:100%; box-sizing:border-box">
-        <input class="g-fallback" data-i="${i}" value="${esc(s.fallback)}" placeholder="fallback if it goes wrong (optional)" style="width:100%; box-sizing:border-box; margin-top:4px; opacity:.8">
+        <label for="g-step-${i}">Step ${i + 1}${g.assessed?.steps[i] ? ` — <span class="g-chance">${g.assessed.steps[i].sense.text ? esc(g.assessed.steps[i].sense.text) : "no read"}</span>${g.assessed.weakIndex === i ? ` <span class="g-weak">⚠ weakest link</span>` : ""}` : ""}${stepEnergy ? ` <span class="g-energy">· ${stepEnergy[i]} energy</span>` : ""}</label>
+        <textarea class="g-step" id="g-step-${i}" data-i="${i}" rows="2" placeholder="what you'll do" style="width:100%; box-sizing:border-box; field-sizing:content; resize:vertical">${esc(s.text)}</textarea>
+        <textarea class="g-fallback" data-i="${i}" aria-label="Step ${i + 1}: fallback if it goes wrong" rows="1" placeholder="fallback if it goes wrong (optional)" style="width:100%; box-sizing:border-box; margin-top:4px; opacity:.8; field-sizing:content; resize:vertical">${esc(s.fallback)}</textarea>
         <div style="margin-top:4px; display:flex; gap:6px; flex-wrap:wrap">
           ${i > 0 ? `<button class="opt g-up" data-i="${i}" title="Move this step earlier">▲ up</button>` : ""}
           ${i < g.steps.length - 1 ? `<button class="opt g-down" data-i="${i}" title="Move this step later">▼ down</button>` : ""}

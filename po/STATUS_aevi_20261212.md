@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48, 18:49, 19:49 and 20:49 hourly runs, Sessions 11–15)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48, 18:49, 19:49, 20:49 and 21:49 hourly runs, Sessions 11–16)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F128 · U42 · P45 after Session 15), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F128 · U44 · P45 after Session 16), raised in the same commit as the finding.
 
 ---
 
@@ -29,6 +29,7 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.31.9 | live session | A want the party passed over reads as it was written |
 | CCODE-774 | shared table S1 | One cast for the party (one Corvin), a table chat the GM never sees, the strictest content rating |
 | 2.31.10 | CCODE-775 | The party voice check follows "he" and "the giant"; a turn that didn't go says so and can be resent |
+| 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
 
@@ -61,7 +62,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.0 | Said: somebody's word is filed as "(claim) X says: …" | ❌ → answered in 2.31.2 (see below). Live 17:40 (F108): Corvin's "never opened" was never filed. Session 12 read Vell's 17:47 save: 0 claims in 46 facts; Corvin's Codex page shows only "lawspeaker holding a disputed standing seal" |
 | 2.31.0 | Seeing through: a truth craft turns a claim into "(lie, seen through)" | ◐ The telling sees through (Fault-Sense 8 vs 64, Verity 59 vs 67); the record doesn't, because there was no claim to expose. The admission went in as a shown fact and under the Codex's "Standing Seals", not Corvin's page (F108) |
 | 2.31.0 | Holding: Falsecraft / Made Truth makes a lie pass until it breaks | ⬜ Not checked. Neither Vell nor Halvard has a lie craft |
-| 2.31.0 | Codex: "What they've told you", "Lies you're holding up", "Heard, from nobody…" | ◐ Session 12, sandbox at 1264/390: with nothing filed, no section shows (right). Not yet seen with data from a real GM |
+| 2.31.0 | Codex: "What they've told you", "Lies you're holding up", "Heard, from nobody…" | ◐ "What they've told you" ✅ live, Session 16, with `claim-1` and "Verity: they believe it" (under the wrong name, F127). The other two still have no data |
 | 2.31.0 | Shared: a people-scale lie heard as a claim in another player's game | ⬜ Not checked. Needs Falsecraft rank 3 or Necessary Fiction |
 | 2.31.1 | A changed truth is kept with both days (`change`) | ⬜ Not seen. No fact in Vell's save carries an end day yet |
 | 2.31.0 | CCode's note: a Codex entry with no heading | Seen, Session 12: the "two notebooks" lore entry (`label: ""`) is left out of every list and search; nothing is lost (The Missing Page holds the same fact) |
@@ -71,7 +72,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.5 | The first join asks about the scene open now (hour read from Vell's save) | ✅ Live session 19:10: the join box reads Day 1 night → Day 2 dawn, nine hours, no sleep |
 | 2.31.5 | The arrival reads as an arrival, and the GM leaves the other player's character alone in it | ◐ Live 19:10: the arrival reads as one and leaves Vell alone; Halvard's next turn spoke for her (F121 → 2.31.7) |
 | 2.31.5 | Both headers show the same part of the day after each turn | ✅ Live 19:10: both say dawn, and the room is Vell's on both |
-| 2.31.2 | U34: the side panel says whose turn it is when the banner does | ◐ Session 15, live: Company says "Halvard Ness · turn / Waiting for Halvard Ness"; the open party panel says only "Vell Saumblau leads", and the greyed choices say nothing (U41) |
+| 2.31.2 | U34: the side panel says whose turn it is when the banner does | ✅ Superseded by 2.32.0 (no turns). Session 16, live: the column and Company agree ("choosing…" / "has chosen"), and the column says "Choose what you do. The round is told once everybody has." U41 closed by it |
 | 2.31.6 | The card's days, food and clock agree, and the arc is named (F118) | ✅ Session 14, sandbox: card 192.1 days ("The Poles Pull makes every road about 2.2 times as long"), set out on foot, arrived Day 197 from Day 5 |
 | 2.31.6 | Hire or buy a horse on the card; prices | ◐ Session 14, sandbox: "Hire a horse for 14 crystal — 48 days" and "Buy… 20" (arithmetic right); with 0 crystal, refused only at Set out, in good words (U40). Quill isn't counted as a rider (F126 → P43) |
 | 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ⬜ Need a model and a town (and a flyer) |
@@ -88,6 +89,11 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | CCODE-774 | The strictest content rating while together | ⬜ Not checked |
 | 2.31.10 | A turn that didn't reach the party says so, and resends | ⬜ Not seen (needs a failed send) |
 | 2.31.0 | Said, with a real model: a claim on record | ✅ Session 15, from Vell's 19:53 save: `claim-1` ("came to see what it keeps, not to take"), basis said, read by Verity as *believes*. Filed under the wrong name (F127) |
+| 2.32.0 S4 | The play column is the table; the dock is gone | ✅ Session 16, live 1288 px, and 390 / 768 px in an iframe: party block above the choices, nothing clipped, no sideways scroll, every control in it ≥ 24 px and named. A floating party panel still flashes over the character list while the game loads |
+| 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock doesn't say its 5 energy (U42) |
+| 2.32.0 S3 | One GM call per round; same shared text on every screen; private part only on its owner's; a failed call keeps the locks | ⬜ Vell's lock is in (round 1); waiting on Halvard and Usnea. Needs the other players (S6, live session) |
+| 2.32.0 | The leader's calls: wait, go on without, let the GM play them | ◐ Seen, not pressed (each acts on another player's character). They appear the moment the leader locks (U43, needs Erik) |
+| 2.32.0 S5 | Leaving takes the table's people and facts home; one Corvin in the registry | ⬜ Not tried: leaving would end Erik's three-player table |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
 ---
@@ -162,7 +168,10 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 **Party (Session 15):**
 - **P44 / F127:** Usnea Beard is saved in Vell's game as the NPC "Tamsin Oakhollow Ruhn" (`the-bark-giant`), offered with ＋ to recruit, and her first real claim is filed under that name. Fold party members out of the NPC registry; never offer ＋ for a player. Done-when in the log's P44.
-- **U41:** when it's another player's turn the choices go grey with no reason on the play column, the party panel says "Vell Saumblau leads", and the text box and Act stay live. Say whose turn it is above the choices and in the panel header (may need Erik: can a typed action queue?).
+- ~~**U41**~~ ✅ answered by 2.32.0 (no turns; the column says what it waits for).
+- **P44 has spread (Session 16):** the shared table's `table.cast` now holds `tamsin-oakhollow-ruhn`, so every GM at the table hears Usnea as an NPC.
+- **U42:** a party lock takes its energy (5 for a plain action) and says only the roll. Add "· energy −5" to the lock's hint from `resolution.energyTaken`. Small, UI.
+- **U43 (needs Erik):** the leader's "Go on, they hold back" and "Let the GM play them" appear the instant the leader locks. Show each member's last activity and offer the skips after the timeout (the spec's 10 minutes is Erik's call).
 
 **Saves:**
 - **P41 / F113: skip the push when nothing changed.** ◐ 2.31.7: saves hold; the profile's skip forgets at each reload (Session 14). Idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.

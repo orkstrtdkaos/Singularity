@@ -762,6 +762,20 @@
         "text": "The Gralloch Crown is stronger than it was — 23 more under it.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 166,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 166,
+        "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
@@ -788,7 +802,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3994,
+    "lastGenCount": 3995,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -826,7 +840,7 @@
         "echo_vale.thornwake_glade"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T10:50:54.487Z",
+    "lastSharedReadAt": "2026-12-13T11:50:19.473Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1698,7 +1712,7 @@
           "encounterId": "beast_rust_choir_gnats",
           "name": "rust-choir gnats"
         },
-        "addedDay": 1,
+        "addedDay": 2,
         "locationId": "bedrock"
       },
       {
@@ -1806,6 +1820,22 @@
         "tier": "event",
         "section": "world",
         "loggedAt": "2026-12-13T09:58:33.563Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 166,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T10:54:53.771Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 166,
+        "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T10:54:53.771Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -2524,7 +2554,9 @@
         "createdDay": 1,
         "entityId": "bedrock",
         "updatedDay": 2,
-        "summarisedAt": 0
+        "summarisedAt": 8,
+        "summary": "Bedrock is a masons' court that weighs everything and judges by weight, and it is believed never to have been shown wrong. The Weighgate quay bears its tolerances cut into stone, with a plank reading BY WEIGHT, BY LEAVE, and the masons measure the pier flood-marks each rains. The Cornerstone sits at the head of the court.",
+        "summaryDay": 2
       },
       "gate-yard-clerk": {
         "id": "gate-yard-clerk",
@@ -2619,8 +2651,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 1,
+      "winHow": "quest",
+      "grownHeads": 4,
+      "grewDay": 2
     },
     "power_glass_assembly": {
       "known": {
@@ -2718,7 +2752,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -2810,7 +2844,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -2822,8 +2856,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 1,
+      "winHow": "quest",
+      "grownHeads": 5,
+      "grewDay": 2
     },
     "power_anvilhall": {
       "known": {
@@ -2832,7 +2868,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -2898,8 +2934,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 1,
+      "winHow": "recruit",
+      "grownHeads": 22,
+      "grewDay": 2
     },
     "power_coral_court": {
       "known": {
@@ -2932,7 +2970,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -2998,7 +3036,11 @@
       "grewDay": 1,
       "lossFrom": "power_glass_assembly",
       "lossHow": "feud",
-      "losses": 1
+      "losses": 1,
+      "lost": {
+        "0": 14
+      },
+      "shrankDay": 2
     },
     "power_flesh_temple": {
       "lastVerb": "protect",
@@ -3011,8 +3053,10 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 1,
+      "winHow": "expand",
+      "grownHeads": 6,
+      "grewDay": 2
     },
     "power_the_ceaseless": {
       "lastVerb": "expand",
@@ -3024,13 +3068,15 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 1,
+      "winHow": "expand",
+      "grownHeads": 22,
+      "grewDay": 2
     },
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3049,8 +3095,10 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 1,
+      "winHow": "expand",
+      "grownHeads": 16,
+      "grewDay": 2
     },
     "power_harborward": {
       "lastVerb": "patrol",
@@ -3063,8 +3111,10 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 1,
+      "winHow": "recruit",
+      "grownHeads": 12,
+      "grewDay": 2
     },
     "power_the_bloodless_hold": {
       "lastVerb": "levy",
@@ -3322,8 +3372,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797159148427,
-  "rev": 44,
+  "updatedAt": 1797162624548,
+  "rev": 49,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4141,22 +4191,22 @@
     "comfort": 1
   },
   "_opEmitted": {
-    "choices": 13,
-    "sceneSummary": 13,
-    "scene": 13,
+    "choices": 12,
+    "sceneSummary": 12,
+    "scene": 12,
     "stageOps": 1,
-    "npcUpdates": 12,
-    "timeOps": 9,
-    "characterDeltas": 12,
-    "sceneEnded": 11,
-    "questUpdates": 10,
-    "factUpdates": 7,
+    "npcUpdates": 11,
+    "timeOps": 8,
+    "characterDeltas": 11,
+    "sceneEnded": 10,
+    "questUpdates": 9,
+    "factUpdates": 6,
     "placeUpdates": 4,
-    "codexUpdates": 6,
+    "codexUpdates": 5,
     "moveTo": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 13,
+  "_opTurns": 12,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

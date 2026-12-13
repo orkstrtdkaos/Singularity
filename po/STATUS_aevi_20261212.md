@@ -104,7 +104,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P26** (a cheaper model set for testing).
 - ~~**F109: in a shared scene, whose clock and which room?**~~ Erik ruled; built in 2.31.5 (CCODE-771): join asks, then the leader's clock and place. Checks in section 2.
 - ~~**F118 (CCODE-771 calls it "F113"): a road takes far longer than its card says.**~~ ✅ 2.31.6 (CCODE-772): the card says the longer time and names the arc; only the worst arc counts. Still Erik's: **should an arc stand at one stage for everybody?** Card and Quest Log say 87 days to Millbrook; the clock moved 306 (arcs slow roads ×1.6 for Vell, ×3.52 for Halvard, and only the clock knows). Should the card say the longer time, and should the arcs stand at one stage for everybody?
-- **F117: should a player's own "This is done" pay?** Today it pays 25 xp on any GM-made quest, open or not. PR #10 makes the question say so.
+- **F117: should a player's own "This is done" pay?** Today it pays 25 xp on any GM-made quest, open or not. The question says so since PR #10 (merged 20:40).
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
@@ -187,9 +187,9 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 ~~PR #8~~ **merged to main 17:15** (CI green: tsc, test): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Looked at at 1264 and 390 px. No version bump.
 
-**Draft [PR #9](https://github.com/orkstrtdkaos/Singularity/pull/9) (Session 12), ready to merge once refreshed: at 2.31.8 it conflicts again on `docs/HOW_IT_WORKS.md`'s `app.js` line count (Session 14)** (brought up to date with 2.31.5 in Session 13; the only conflict was the `app.js` line count): F110 (Look inside named a place the card says she hasn't heard of; the card and a cluster's chip now offer it only for known places), F111 ("Nothing authored… the reader is built and waiting on content" in plain words), F112 (the Codex/quest kind pill no longer spans the page). Looked at at 1264 and 390 px; smoke passes; how_it_works 4986 ok, 1 fail that main has too (§317). The hourly run's instructions say never merge, so it waits on Erik.
+~~PR #9~~ **merged to main 20:50 (Erik, 20:35: "make it so they get incorporated")**: F110 (Look inside only for places she knows of), F111 (the inside view in plain words), F112 (the kind pill fits). Brought up to date with 2.31.10 + PR #10 first (the `app.js` line count, 30,528); smoke and how_it_works 5107 ok on the merged tree; CI green (tsc, test); the map card looked at again at 1264 and 390 px. No version bump.
 
-**Draft [PR #10](https://github.com/orkstrtdkaos/Singularity/pull/10) (Session 13), ready to merge (merges cleanly into 2.31.8, Session 14):** "This is done" says it pays 25 xp (F117); the play screen counts a let-go quest as "failed or let go" and hides "· 0 failed" (F119); the party want box has a name (F120). Looked at at 1264 and 390 px; smoke passes; how_it_works 5029 ok.
+~~PR #10~~ **merged to main 20:40**: "This is done" says it pays 25 xp (F117); a let-go quest is "failed or let go", and "· 0 failed" is hidden (F119); the party want box has a name (F120). Smoke and how_it_works 5107 ok on main + #10; CI green. No version bump.
 
 **F110, leftover for CCode:** the region chip's ground line still names the holder of an unheard-of place ("The Castellany of the Echo Bridge"), and "Authored ground — N named sites" on the inside view is builder voice like F111.
 
@@ -197,7 +197,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 ~~F107, F108, U34~~ shipped in 2.31.2 (18:06); live checks are rows in section 2.
 
-**Erik, 17:15: "Merge and push is the last step of the pipeline. Please remember."** Once tests, CI and the UI check pass, I merge my own PRs.
+**Erik, 17:15: "Merge and push is the last step of the pipeline. Please remember."** Once tests, CI and the UI check pass, I merge my own PRs. **20:35: the hourly run now does this itself**: its instructions (scheduled task "Singularity playtest", updated 20:47) carry every open `aevi/playtest-*` PR to main first thing each run (up to date with main, tests, UI check, green CI, merge), and stop and notify Erik if any step fails.
 
 ### C. Mine (Aevi)
 

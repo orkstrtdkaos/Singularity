@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–20; last 2026-12-13 02:05 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–21; last 2026-12-13 03:10 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F142 · U49 · P49 after Session 20), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F143 · U50 · P49 after Session 21), raised in the same commit as the finding.
 
 ---
 
@@ -46,17 +46,17 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3) |
+| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5" |
 | 2.29.0 | The GM keeps who did what | ⬜ Not checked on purpose |
 | 2.29.0 | Two crafts offered together at good moments | ⬜ Not seen |
 | 2.29.1 | The own-story fold | ✅ Both characters, 13:55 |
 | 2.29.1 | The GM reports stages already lived | ❌ Didn't happen with Sonnet. Replaced in 2.30.0 by the engine's own question |
-| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right. Session 20, the describe-door test character: stage 1 of 3 met on beat 1 (the crossing itself, before the heron's spot was seen); beats 2–4 held at 1 of 3 |
+| 2.29.1 | Pace: a closing choice by beat 4, the world moves at 8 | ◐ A closing choice appeared at Halvard's beat 5. Both arcs were then resolved by hand, so no verdict on whether 8 is right. Session 20, the describe-door test character: stage 1 of 3 met on beat 1 (the crossing itself, before the heron's spot was seen); beats 2–4 held at 1 of 3. Session 21: still 1 of 3 after seven beats, though beat 6 found the heron's spot (a putty-filled slot); no closing choice yet |
 | 2.30.0 | The catch-up card ("You may already have done this part") | ⬜ **Not checked.** Both arcs were closed by hand before it shipped. Session 20: the test character's story is open (1 of 3) and no card came, rightly (nothing lived before the story). Needs a story that gets ahead of its stages |
 | 2.30.0 | Describing yourself fills attributes and story fields (P2) | ✅ Session 19, live (test character "Test — describe 2026-12-13"): attributes 4/2/2/4 from "strong arms… bad at reading", sex female from "a woman", livelihood, joy, why and story in her words. But the companion she named was swapped (F137 → P46), and the Story step cut what it carried (F138, PR #14) |
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
-| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict |
+| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict. Session 21: three more beats ("the far pier", "walk the plank over"), still none. Seven beats, one town |
 | 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ✅ Live session 17:40 (v2.31.0): Vell and Halvard on the Lower Terrace; the GM sent Vell to Halvard and kept him as the lawspeaker (F82 holds). New: the GM voiced the other player (F107) |
 | 2.30.2 | The meet-up buttons and "near" wording, live | ✅ Live session 17:40: both play screens named the other; start, then join, in four clicks; banner "Shared scene: Vell Saumblau, Halvard Ness". Side panel lags the banner by a poll (U34) |
 | main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
@@ -110,6 +110,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.6 | F135: a round that goes to another spot moves every member's header | ⬜ Needs a told round that changes spot. In the prompt (`engine/round.js` 108) |
 | 2.32.4 | F130 live: "Your day N" in the header, no day in the party block | ✅ Session 18, live: "Your day 5, midday (mid-spring)"; "The party · midday · The Drainage Cut…" |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
+| main (PR #15) | F141: a linked name asks "where" for a place, "what" for a thing, "who" for a person | ✅ Session 21, live v2.32.6: 26 linked names on the play screen, each with the right word (Bedrock "where", Channel Pole "what", Ysolt "who") |
+| PR #16 | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px (titles present, layout unchanged). Live once it reaches the site |
 
 ---
 
@@ -139,7 +141,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
-- **Vell's turns (Sessions 17–20, no turns; still round 3 at 01:50):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **Vell's turns (Sessions 17–21, no turns; still round 3 at 02:49, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
 - **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card?
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
@@ -160,6 +162,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 **F138 (Session 19)**: the Story step's one-line answers were 181 px boxes and their labels untied; fixed on [PR #14](https://github.com/orkstrtdkaos/Singularity/pull/14), **merged 01:01** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at live at 1236 px and at 1264 and 390 px in headless Chrome). No version bump.
 
 **F141 (Session 20)**: every linked name asked "who is this?", places and things too; fixed on [PR #15](https://github.com/orkstrtdkaos/Singularity/pull/15), **merged 02:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
+
+**U49 (P3, Session 21): a two-part offered choice is told for its first half only.** "…look at the chisel-lines and what the heron is watching" got the chisel-lines; "pole across and see what the heron is standing over" got the crossing; both dropped halves were the story's own hook. Where: the GM turn prompt for the chosen act. Proposed: tell both clauses, or have the choice-writer offer one act per choice. Done when: across ten compound choices, every telling answers both halves.
+
+**F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only).
 
 **A new character's first opening (Session 20):**
 - **P47 / F139 (P2):** a brand-new character is "caught up" on deeds it never did (+4 xp, practice 1/8 on 7 crafts): `engine/backfill.js` runs because creation never stamps `backfillVersion`. Stamp it at creation. Done-when in the log's P47.
@@ -238,7 +244,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Library:** ~~U12~~ ✅ (Session 13), but the Player's Guide still says "listed in SKILLS.md", a file a player can't open.
 
 **Smaller:**
-- F5 (Delete still sits 8 px from Play; re-measured Session 11)
+- F5 (Delete still sits 8 px from Play; Session 21 at 390 px: under Play in a row with a long name, 8 px beside it in the next)
 - F10, F49, F75, F89
 - ~~U4, U5, U19, U9, U13, U12, U25, U8~~ ✅ (U9, U13 in Session 12; U12, U25 in Session 13; U8 in Session 17: a raise takes two taps, "2 → 3?"); U6 (not reproduced in Session 17: Vell's kit has no gap left to repeat)
 - P5, P8, P13, P15, P16, P18 / F1, P20, P21, P22

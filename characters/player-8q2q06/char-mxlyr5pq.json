@@ -63,9 +63,9 @@
   },
   "attunement": 1,
   "maxHealth": 38,
-  "health": 38,
+  "health": 17,
   "maxEnergy": 108,
-  "energy": 91,
+  "energy": 75,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -3318,8 +3318,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797188210551,
-  "rev": 38,
+  "updatedAt": 1797188236848,
+  "rev": 39,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -4169,9 +4169,10 @@
       "encounterId": "re-re_raider_duel",
       "type": "duel",
       "status": "active",
-      "round": 1,
+      "round": 2,
       "log": [
-        "r1: reveal vs reveal → momentum 0"
+        "r1: reveal vs reveal → momentum 0",
+        "r1: strike vs strike → momentum -3"
       ],
       "opponentHealth": 6,
       "opponentYieldAt": 2,
@@ -4218,8 +4219,8 @@
         "level": 23,
         "synthesized": true
       },
-      "momentum": 0,
-      "opponentEnergy": 89,
+      "momentum": -3.5,
+      "opponentEnergy": 84,
       "turn": {
         "phase": "action",
         "sel": {
@@ -4247,23 +4248,34 @@
           "kind": "insight",
           "label": "you have their measure",
           "value": 2,
-          "roundsLeft": 2,
+          "roundsLeft": 1,
           "applies": "always",
           "side": "opponent",
           "rank": 1,
           "source": "sizes you up",
           "from": "opponent"
+        },
+        {
+          "kind": "reeling",
+          "label": "reeling",
+          "value": -2,
+          "roundsLeft": 1,
+          "applies": "whenAttacked",
+          "side": "player",
+          "rank": 3,
+          "source": "a hard strike",
+          "from": "opponent"
         }
       ],
       "pressure": {
-        "player": 0,
+        "player": 1,
         "opponent": 0
       },
       "spent": {
         "player": false,
         "opponent": false
       },
-      "lastOppFn": "reveal",
+      "lastOppFn": "strike",
       "breakAt": {
         "opponent": 10,
         "player": 1
@@ -4371,7 +4383,10 @@
         "value": 12,
         "label": "their natural guardedness",
         "from": "passive"
-      }
+      },
+      "transcript": [
+        "Round 1: you used I step back to the very lip of the gap and hold the Writing  — a strike at standard (failure); they used a hard strike (success). they gained ground, you took 21 damage. They drove you back — 1 of 1. they gained reeling."
+      ]
     }
   }
 }

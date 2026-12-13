@@ -736,7 +736,7 @@ All four are **conditions of the mind**, on a player's character or an NPC alike
 - **Your own crafts count without being cast.** RESIST and WARD crafts of the mind (True Ground, Anchored Self, a Stillhold's peace) add to that roll by rank. A Verist is hard to command for a reason.
 - **Someone beside you can break it**: a RESTORE or REVEAL craft aimed at you (Verity, Numenwork: "steady a soul in crisis by presence alone"), or simply naming what's happening where you can hear it, which gives your next roll an edge. Another reason not to travel alone.
 - **It ends by its envelope** (this scene, a day, until broken), like a held lie (`lieEnvelope`), and through `conditions.js` like any condition.
-- **A rail:** however strong the craft, a player's character is Commanded or Ridden for **at most three turns running** before a roll at a large edge. Nobody loses an evening.
+- **How long it can hold is on the craft** (Erik, 15:09: "skill dependent"). Each craft's skill info says how many turns running it can hold someone before the roll comes at a large edge: a hedge-charm, one; a capstone, many. There's always such a number, so nobody loses an evening, but there's no one number for every craft.
 
 ### 15c · The Canon and the views
 
@@ -748,17 +748,30 @@ All four are **conditions of the mind**, on a player's character or an NPC alike
 
 A player's COMMAND or BIND craft does this **to NPCs**: the commanded person's mind is asked for an answer that satisfies the command, and it will look for the same three ways to obey. Taken against their will it's a **trespass** like an unasked reading (§10): they may notice, their disposition falls by the craft's weight, and it goes on your standing with their people.
 
-### 15e · What a command can't do (floors and Erik's own rulings)
+### 15e · Where the line is (rewritten on Erik's rulings, 2026-12-13 15:09)
 
-- **Never intimacy.** No command, sway or rider compels romance or anything sexual, on a player's character or an NPC, at any rating. Those stay the person's own, always. The rating floors already run on every prompt; this is the same wall, said out loud for this feature. (Mine, and also a floor.)
-- **Never past the player's rating line.** What they're made to do or watch is dialled by their own profile, as the canon lens already does.
-- **Big decisions stay theirs** (Erik, 12-12 20:20: what a player established and their big decisions stay their own). A command that asks for something that can't be taken back — killing an ally, giving away a holding, breaking a vow, their own death — is **never one of the three**. Being ordered to triggers the roll at a large edge instead, and the three choices are ways of *not quite* doing it.
-- **The screen is never a cage.** Ask the GM, Feedback, the sheet and leaving the game all still work. Only the character's act is taken.
-- **Player on player** (one player's craft on another player's character): **off unless the table turns it on**, and never Ridden. Erik's call below.
+> "On the never intimacy part... I think there is definitely a line and we should mark it clearly... but I wouldn't want to be too black and white. Mostly we should let the rating setting rule it. Remember this is a game where you can play evil characters and kill and do horrendous things, and the monsters do that too. I'm not sure about the never something that can't be taken back... that's why opposed rolls exist and why some villains are so scary."
+
+My first version put up two walls of my own ("never intimacy", "never an act that can't be taken back"). Both were wider than the game's line and wider than mine. The game already has the right shape (`playerprofile.js`, `ratingLineForGM`): **a rating per player that governs the register, and two floors that no rating moves.** This feature uses that and adds nothing stricter.
+
+**The rating rules.**
+- What a muddled, swayed, commanded or ridden character is made to do, and how it's told, is governed by the **rating of the player it's happening to**: violence, cruelty, dread and intimacy alike. A monster that enthralls, a villain who makes you want him, a command to do something terrible: all in the game where the rating has room for it.
+- **At a table the strictest rating present governs**, as it already does for party stories. A craft of the mind never raises anybody's ceiling.
+
+**The line, marked.** Three things, and only these:
+1. **The two floors the game already has, rating-independent:** no prohibited content; a minor is never in romantic or sexual content, at any intensity. A profile marked as a minor is capped where it's capped today. Nothing in §15 touches either.
+2. **Intimacy under compulsion is told, not shown.** It can be part of the story where the rating allows. The telling carries what it is: the dread, the wrongness, what it costs and what follows. The act itself happens off the page, at every rating. *(This one is partly a floor I work under, not only a preference: I don't write that explicitly, and I won't write a rule telling the GM to. I'd choose it anyway.)*
+3. **The screen is never a cage** (Erik: agreed). Ask the GM, Feedback, the sheet and leaving the game always work. Only the character's act is taken.
+
+**Acts that can't be taken back are decided by the dice.** A command to kill an ally, break a vow or give away a hold **can** be one of the three. It triggers an **opposed roll for that act**, apart from the turn's roll: the commander's craft against the character's own will, with an edge for what they'd be destroying (a bond's depth, a vow's weight, a companion's years). A weak charm fails against a deep bond. A great villain may not. That's what makes one frightening.
+- If the roll is lost, it happens, and the Canon holds it with the command as its `cause` (§15c): *she did it, under his name.* Standing, justice and grief all read that.
+- "Can't be taken back" is also not quite true here. Widdershins exists (§12g).
+
+**Players.** One player's craft on another player's character is **on** (Erik: "on until we figure out what edges it needs"). The first edge is already in the rules above: the strictest rating at the table governs, and the opposed roll applies. Others get logged as they're found.
 
 ### 15f · Where the detail lives
 
-As with the Canon (§12g): on the craft and on the creature, in the skill info, filled in by the skills specialists. `mechanic.mind = { does: "muddle" | "sway" | "command" | "ride", feeling?, reach, lasts }` and, for the wards, `mechanic.mind = { resists: true }`. A bestiary entry carries the same field. The engine reads only that.
+As with the Canon (§12g): on the craft and on the creature, in the skill info, filled in by the skills specialists. `mechanic.mind = { does: "muddle" | "sway" | "command" | "ride", feeling?, reach, lasts, holds }` (`holds`: turns running before the roll at an edge) and, for the wards, `mechanic.mind = { resists: true }`. A bestiary entry carries the same field. The engine reads only that.
 
 ### 15g · Build
 
@@ -767,18 +780,19 @@ It needs §14's choice row (the list has to be the character's before it can be 
 **Tests:**
 - Commanded: the turn has exactly three choices, the box is absent, and a typed act can't be submitted by any route;
 - each of the three satisfies the command, and one is marked as the twist;
-- the turn-start roll is shown, and three turns running forces the roll at an edge;
+- the turn-start roll is shown, and after the craft's own `holds` turns running the roll comes at an edge;
 - a ward of the mind raises the roll by its rank without being cast;
-- a command to do something that can't be taken back never appears as a choice;
-- no choice under any depth carries intimacy, at any rating;
+- a command to do something that can't be taken back appears only with its opposed roll, and the edge grows with the bond or vow at stake; if lost, the canon entry carries the command as cause;
+- what a controlled character is made to do never exceeds the rating of the player it happens to, nor the strictest rating at the table;
+- compelled intimacy never appears as on-page content at any rating; the telling cuts away;
+- the two floors hold at every depth (a minor is never in romantic or sexual content; nothing prohibited);
 - on a crit the banner is absent and the tell line is present;
 - a commanded NPC's answer satisfies the command, and the canon has the entry with its cause;
 - Ask the GM and Feedback work at every depth;
-- with the table's setting off, one player's craft can't change another player's choices.
+- one player's craft on another player's character works, under the strictest rating present and the opposed roll.
 
-**Erik's calls, with the default the build uses until he says otherwise:**
-1. Player on player. *Default: off unless the table turns it on; never Ridden.*
-2. On a crit, the commanded player isn't told (only the tell line). *Default: yes.*
-3. The three-turn rail. *Default: three.*
-4. For a profile rated for young players, Commanded softens to Swayed. *Default: yes.*
-
+**Erik's calls, ruled 2026-12-13 15:09:**
+1. Player on player: **"On until we figure out what edges it needs."**
+2. On a crit, the commanded player isn't told: **"Yes."**
+3. The ceiling on turns: **"Skill dependent."** It's `holds` on each craft.
+4. Softening for young players: **"I don't think this game will be for younger players... the ratings settings are preferences. No."** No softening by rating. (The existing floor for a profile marked as a minor is not a preference and is untouched.)

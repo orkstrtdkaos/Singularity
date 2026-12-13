@@ -111,6 +111,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     names: c._namesTold || null,
     // CCODE-793: the trial of a mind for one person: how often, how long, what it read and wrote, and the turns told both ways.
     minds: c._mindTrial || null,
+    // CCODE-795: what play has written on people's sheets, by rule, newest last.
+    sheets: (c.sheetChanges || []).slice(-30),
     ops: {
       emitted, outcomes, never,
       neverCount: never.length,

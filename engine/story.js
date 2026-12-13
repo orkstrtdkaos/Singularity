@@ -66,6 +66,8 @@ export function storyColumn({ meanwhile = [], ...args }, { tidy = STORY.tidy, ba
   const { above, since } = storyRows(args), all = back ? [...above, ...since] : [...since];
   // CCODE-792: what the rest of the party did while it was elsewhere stands where it happened in my own story, under the day my story had got to
   for (const m of arr(meanwhile)) { const i = all.findIndex(r => r.at && String(r.at) > String(m.at)), to = i < 0 ? all.length : i; all.splice(to, 0, { ...m, day: all[to - 1]?.day ?? all[to]?.day ?? m.day }); }
+  // CCODE-795 (Aevi's F174): a telling from before they kept their day can be no earlier than Day 1, so under a Day 1 it is Day 1
+  for (let i = all.length - 1, next = null; i >= 0; i--) { if (all[i].day) next = all[i].day; else if (next === 1) all[i] = { ...all[i], day: 1 }; }
   const told = all.findIndex(wordsOf), from = told >= 0 ? told : all.length - since.length;
   const days = [], rows = all.slice(from).reverse();
   for (const r of rows) { const day = r.day ?? null, last = days[days.length - 1]; if (last?.day === day) last.rows.push(r); else days.push({ day, rows: [r] }); }

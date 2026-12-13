@@ -13,6 +13,7 @@ const ADULT_YEARS = 18;   // SNG-556 (Erik 2026-09-13): "adult is 18" — the on
 import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone MUST write the codex — direct, never injected
 import { recordDeed, renownHeardAt } from "./reputation.js";   // CCODE-85: an NPC keeps a record the same way the player does
 import { personName, mintedWants, nameOf } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
+import { drivesOf } from "./npcgrown.js";
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
 import { pinFact } from "./facts.js";      // ✅ 2026-09-12: SNG-334's kin-fact pin was called here and never imported — Maren's reveal threw on it
 
@@ -496,7 +497,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       // said why — "a reader with no writer, the fourth door again". Both halves are closed now: the detector sees
       // a role in the name field, and the pools make a real name available the moment it does.
       let n0CompletedWith = null;
-      const first = personName({ proposed: prettifyNpcName(String(u.name || id)), role: u.role, max: 60,
+      const first = personName({ proposed: prettifyNpcName(String(u.name || id)), role: u.role, max: 60, tradition: ctx.homeTradition || null,   // CCODE-795: from the people of the place, not the eight names everybody shares
         pools: ctx.rules?.mintedNames || null, taken: Object.values(reg).map(x => x?.trueName || x?.name).filter(Boolean),
         nameNotYetLearned: true });
       // ⛔ SNG-638 N2 — AND WHAT THE NAMER REPORTS IS READ. `personName` now says when it completed a
@@ -613,7 +614,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
     // SNG-431 §1: the same namer on the fill-in-a-blank path. A second writer spelling its own rule is how
     // the create path and the update path drift apart.
     if (u.name && !n.name) {
-      const late = personName({ proposed: String(u.name), role: u.role || n.role, max: 60,
+      const late = personName({ proposed: String(u.name), role: u.role || n.role, max: 60, tradition: ctx.homeTradition || null,
         pools: ctx.rules?.mintedNames || null, taken: Object.values(reg).map(x => x?.trueName || x?.name).filter(Boolean),
         nameNotYetLearned: true });
       n.name = late.name;
@@ -1244,7 +1245,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
   // SNG-233 §2b: a key NPC's DRIVES (authored interiority, keyed by npc id) OR interiority captured on the
   // save (§2c). Rendered FROM here so an important person voices their own wants — not agreeable furniture.
   const interNpcs = interiority?.npcs || {};
-  const driveOf = n => interNpcs[n.id] || (n.interiority && Object.keys(n.interiority).length ? n.interiority : null);
+  const driveOf = n => drivesOf(interNpcs[n.id], n);   // CCODE-795: with what grew in play
   let anyDriven = false;
   const block = pick.map(n => {
     // People actually present in the scene get the full budget; the rest are context, not cast.

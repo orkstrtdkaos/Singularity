@@ -186,6 +186,28 @@ export const canonNpcId = (x) => String(x || "").toLowerCase().replace(/_/g, "-"
 // ═══ LOOK BEFORE YOU NAME (CCODE-788; Aevi's `po/SPEC_aevi_gm_agent.md`, "one guard") ═══
 // ⛔ LIVE, 12-12: two Corvins, met a day apart, because the second telling needed a name and nobody had shown it the first. A name the GM was not shown is a guess, and nothing in the
 // game noticed one. This only READS: what was told, against what the GM had in front of it. What is done about it is for later, once the log says how often it is right.
+/** ⛔ CCODE-795 (Aevi's F176: Corv, in a story that already has Corvin) — TWO NAMES A READER WOULD MIX UP. The same first three letters and at most two letters apart, or one is the
+ *  beginning of the other. `people` are whole names; returns the one it is too like, or null. The same name is not "like" it: that is a different question, and `namesMatch` answers it. Pure. */
+export function tooLike(name, people = []) {
+  const a = givenNamePastTitle(name);
+  if (a.length < 3) return null;
+  const apart = (x, y) => { let row = [...Array(y.length + 1).keys()]; for (let i = 1; i <= x.length; i++) { const next = [i]; for (let j = 1; j <= y.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1)); row = next; } return row[y.length]; };
+  return people.find(p => { const b = givenNamePastTitle(p); if (b.length < 3 || a === b || a.slice(0, 3) !== b.slice(0, 3)) return false; return apart(a, b) <= 2 || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a))); }) || null;
+}
+
+/** Somebody whose first name this would make a family name of: "Dray Pell", in a world that has a Pell (Erik, 12-13). Null when nobody's. Pure. */
+export function asFamily(name, people = []) {
+  const last = normName(name).split(" ").slice(1);
+  return last.length ? people.find(p => { const g = givenNamePastTitle(p); return g.length > 2 && last.includes(g) && !normName(name).startsWith(g); }) || null : null;
+}
+
+/** What the people of this story are called, for whoever has to name a new one: given names only, the ones met most first. Pure. */
+export function namesTaken(character, others = [], limit = 60) {
+  const met = Object.values(character?.npcRegistry || {}).filter(n => n?.name && !n.nameUnknown).sort((a, b) => (Number(b.met) || 0) - (Number(a.met) || 0)).map(n => n.name);
+  const all = [character?.name, ...others, ...met].map(n => [givenNamePastTitle(n), n]).filter(([g]) => g.length > 2);
+  return [...new Set(all.map(([g]) => g[0].toUpperCase() + g.slice(1)))].slice(0, limit);
+}
+
 const CAPPED = /\p{Lu}[\p{L}'’-]*\p{L}(?:[ ]\p{Lu}[\p{L}'’-]*\p{L})*/gu;
 const bare = (w) => w.replace(/['’]s?$/u, "");
 /** The names in a piece of prose: capitalised words, and runs of them, that are not only a sentence beginning. `shown` helps tell the two apart: a word it writes small is a word. Pure. */
@@ -196,7 +218,7 @@ export function namesTold(text, shown = "") {
     let words = m[0].split(" ").map(bare).filter(Boolean);
     while (words.length && (ALIAS_HONORIFIC.has(words[0].toLowerCase()) || (opens && words.length === m[0].split(" ").length && small.has(words[0].toLowerCase())))) words = words.slice(1);
     const name = words.join(" ");
-    if (name.length < 3 || /^\p{Lu}+$/u.test(name.replace(/[ '’-]/g, ""))) continue;   // a shout is not a name
+    if (name.length < 3 || /^I['’]/.test(name) || /^\p{Lu}+$/u.test(name.replace(/[ '’-]/g, ""))) continue;   // a shout is not a name
     if (words.length === 1 && (small.has(name.toLowerCase()) || opens && !new RegExp(`[\\p{L},] ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "u").test(s))) continue;
     if (!out.has(name)) out.set(name, { opens, words: s.slice(Math.max(0, m.index - 40), m.index + m[0].length + 40).replace(/\s+/g, " ").trim() });
   }
@@ -205,7 +227,7 @@ export function namesTold(text, shown = "") {
 const holds = (long, short) => normName(long).length >= normName(short).length && namesMatch(long, short);
 /** ⛔ The names a telling used that the GM had not been shown. `shown` is everything that was put in front of it but the rules, `people` the names of everybody on record, `record` every
  *  other name there is. `why`: "not shown" (on record, and the GM did not have it), "fuller" (a longer name for somebody on record), "another" (somebody on record has that given name and is called
- *  something else), or "no record". `like` is who. Pure. */
+ *  something else), "near" (nobody's name, and too like somebody's), or "no record". `like` is who. Pure. */
 export function namesNotShown(text, { shown = "", people = [], record = [] } = {}) {
   const had = ` ${normName(shown)} `, inShown = (n) => had.includes(` ${normName(n)} `), capped = new Set((String(shown).match(/\p{Lu}[\p{L}'’-]*\p{L}/gu) || []).flatMap(w => [bare(w), ...w.split("-").map(bare)]));
   const given = (n) => givenNamePastTitle(n), seen = (w) => capped.has(w) || (w.includes("-") && w.split("-").filter(p => /^\p{Lu}/u.test(p)).every(p => capped.has(p)));   // "Zone-facing" is the Zone
@@ -213,6 +235,7 @@ export function namesNotShown(text, { shown = "", people = [], record = [] } = {
   return told.filter(({ name }) => !told.some(o => o.name !== name && o.name.split(" ").includes(name))).map(({ name, words }) => {
     if ([...people, ...record].some(n => holds(n, name))) return { name, words, why: "not shown" };
     const short = people.find(n => holds(name, n)), like = short || (given(name) && name.includes(" ") ? people.find(n => given(n) === given(name)) : null);
-    return like ? { name, words, why: short ? "fuller" : "another", like } : { name, words, why: "no record" };
+    const near = like ? null : tooLike(name, people) || asFamily(name, people);
+    return like ? { name, words, why: short ? "fuller" : "another", like } : near ? { name, words, why: "near", like: near } : { name, words, why: "no record" };
   });
 }

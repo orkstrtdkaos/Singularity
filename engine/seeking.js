@@ -17,14 +17,16 @@
 // a bare acquaintance could build pressure, the world would become a stream of interruptions and the
 // authored people would be lost in it. NO WANT, NO SEEKING.
 
+import { liveGrown } from "./npcgrown.js";
+
 const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
 
 /** The wants an NPC actually has — authored interiority first, then anything captured in play. */
 export function wantsOf(npcId, interiority = null, entry = null) {
   const authored = interiority?.npcs?.[npcId]?.wants;
-  if (Array.isArray(authored) && authored.length) return authored;
-  const captured = entry?.interiority?.wants;
-  return Array.isArray(captured) && captured.length ? captured : null;
+  const captured = entry?.interiority?.wants, grown = liveGrown(entry, "wants").map(l => l.text);   // CCODE-795: and the ones that grew in play
+  const all = [...(Array.isArray(authored) && authored.length ? authored : Array.isArray(captured) ? captured : []), ...grown];
+  return all.length ? all : null;
 }
 
 /** ⛔ HOW LONG THIS PERSON WILL WAIT. Strong feeling is impatient in EITHER direction, so the band is read

@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.33.3",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Your portrait looks like you",
+          "summary": "A new portrait now uses the whole of how you said you look. Before, it could leave that out, and draw your waterskin instead."
+        },
+        {
+          "kind": "fix",
+          "title": "New people get names of their own",
+          "summary": "The GM is told which names your story already has, so somebody new isn't called almost the same as somebody you know."
+        },
+        {
+          "kind": "fix",
+          "title": "What you did stays on the page",
+          "summary": "The line that says what you did, and how it rolled, no longer disappears when the page is drawn again."
+        },
+        {
+          "kind": "internal",
+          "title": "People's sheets grow by themselves",
+          "summary": "In developer play, the people a turn touches are asked what they want before it is told. What the telling bears out goes on their sheet by itself, and fades when it no longer matters."
+        }
+      ]
+    },
+    {
       "version": "2.33.2",
       "date": "2026-12-13",
       "entries": [

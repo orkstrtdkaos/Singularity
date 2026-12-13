@@ -185,7 +185,7 @@ export function looksLikeRole(name, role = "") {
 
 /** ⛔ A NAME THAT LONG IS A SENTENCE (Aevi). Applies to what the ENGINE mints — authored names are
  *  authorship, and three of them are longer on purpose. */
-import { givenNamePastTitle } from "./namematch.js";   // ⛑ SNG-638: ONE definition of "their given name", never a second
+import { givenNamePastTitle, tooLike, asFamily } from "./namematch.js";   // ⛑ SNG-638: ONE definition of "their given name", never a second
 
 export const MINTED_NAME_MAX = 40;
 
@@ -326,7 +326,7 @@ export function mintedName({ tradition = null, originKind = "_default", pools = 
     return w.length > 1 ? pairKey(givenNamePastTitle(n), w[w.length - 1]) : null;
   }).filter(Boolean));
   const fits = (s) => s.length <= MINTED_NAME_MAX && !used.has(s.toLowerCase());
-  const freshGiven = (first) => !takenGiven.has(String(first || "").toLowerCase());
+  const freshGiven = (first) => !takenGiven.has(String(first || "").toLowerCase()) && !tooLike(first, taken || []);   // CCODE-795: and nobody a reader would mix up with somebody (Corv, Corvin)
   const unpaired = (first, second) => !takenPairs.has(pairKey(first, second));
   const key = ORIGIN_KIND_ALIAS[originKind] || originKind || "";
   const salt = String(key).length;
@@ -390,6 +390,22 @@ export function mintedName({ tradition = null, originKind = "_default", pools = 
     }
   }
   return null;   // genuinely exhausted
+}
+
+/** CCODE-795 (Aevi's §9, "name them") — NAMES READY FOR SOMEBODY NEW, from the pools of the people of this country, that nobody in the story has and nobody would mix up with one they have. Whoever tells the
+ *  story is handed these before they need one, because a name already read can't be taken back. `known` are whole names, `from` is where in the pool to begin (so it isn't the same three every time). A
+ *  people's dozen runs out in a long story; the common pool is next, and then there are fewer. Returns `[{ given, family, name }]`. Pure. */
+export function offerNames({ pools = null, tradition = null, known = [], n = 3, from = 0 } = {}) {
+  const out = [], has = new Set(known.map(x => givenNamePastTitle(x)).filter(Boolean));
+  for (const people of [...new Set([tradition, null])]) {
+    const givens = poolFor(pools, "given", people), families = poolFor(pools, "family", people);
+    for (let i = 0; i < givens.length && out.length < n; i++) {
+      const given = givens[(from + i) % givens.length].text, family = families.map((_, j) => families[(from + i * 5 + j) % families.length].text).find(f => !asFamily(`${given} ${f}`, known)) || null;
+      if (has.has(given.toLowerCase()) || given === family || out.some(o => o.given === given) || tooLike(given, [...known, ...out.map(o => o.given)])) continue;
+      out.push({ given, family, name: [given, family].filter(Boolean).join(" ") });
+    }
+  }
+  return out;
 }
 
 /** ⛔ SNG-638 N2 — A FAMILY NAME TO TELL TWO PEOPLE OF THE SAME NAME APART. Draws from the same surname

@@ -32,7 +32,7 @@
 // a key gm.js consumes that no row provides can never land — that is the exact
 // failure §23 exists to stop (challengeTypes: 45 values, read by nothing).
 
-import { smartClamp } from "./namematch.js";   // prose is clamped, never sliced (rawProseCaps)
+import { smartClamp, namesTaken } from "./namematch.js";   // prose is clamped, never sliced (rawProseCaps)
 import { commandSlots, canRaiseBand } from "./melee.js";   // the three scales of company
 import { rosterForGM } from "./fellowship.js";   // SNG-541: the GM is told the roster, derived, instead of a stored count
 import { armorySaid, armoryTable } from "./armory.js";   // CCODE-445: a hold's armory, and what its forge is making
@@ -92,7 +92,8 @@ import { strandsForGM } from "./strands.js";   // CCODE-792
 import { narrativeRegister } from "./gm.js";
 import { livingWorldForGM } from "./generate.js";
 import { standingForGM } from "./standing.js"; // BATCH-12 §3
-import { renderNamesDeep } from "./names.js"; // SNG-182
+import { renderNamesDeep, offerNames } from "./names.js"; // SNG-182
+import { regionHomeTradition } from "./affiliation.js";
 import { worldCount, worldCountLabel, positionedPlace, absoluteWorldDay } from "./worldtime.js";
 import { holdsNearForGM, holdsAt } from "./sharedholds.js";
 import { nemesisForGM } from "./nemesis.js";   // ⛔ SNG-648: who the antagonist IS — `pacing.js` never had one to point at   // CCODE-383: a hold nearby is known
@@ -615,9 +616,16 @@ export const GM_CONTEXT = [
   { key: "substrateDetail", builder: "app pendingSubstrateNote (SNG-090)", carries: ["lattice density here"],
     reachedBy: "always (location)", spec: "§6", views: ["turn"],
     build: (env) => env.ephemera?.substrateDetail ?? null },
-  { key: "npcMindDetail", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the one person spoken to wants in this moment, would do and say, and keeps back"],
-    reachedBy: "a trial, off unless a developer turns it on (Machine, Model & cost): somebody who matters is spoken to in an ordinary scene", spec: "CCODE-793", views: ["turn"],
+  { key: "npcMindDetail", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the people the act is towards want in this moment, fear, would do and say, and keep back"],
+    reachedBy: "developer play, unless it is switched off (Machine, Model & cost): somebody who matters is spoken to in an ordinary scene", spec: "CCODE-793, 795", views: ["turn"],
     build: (env) => env.ephemera?.npcMindDetail ?? null },
+  { key: "namesTakenDetail", builder: "namematch.namesTaken + names.offerNames", carries: ["the given names this story already has, so a newcomer isn't called something a reader would mix up with one", "three names from this country's own pools that nobody here has"],
+    reachedBy: "always, once anybody has been met", spec: "CCODE-795 (Aevi's F176)", views: ["turn"],
+    build: (env) => {
+      const l = namesTaken(env.character, activeCompanions(env.character, env.CONTENT?.companions).map(c => c?.name)); if (l.length < 2) return null;
+      const free = namesFreeHere(env.character, env.location, env.CONTENT);
+      return `${l.join(", ")}${free.length ? `\nFREE, and the way the people of this country are named: ${free.map(f => f.name).join(", ")}.` : ""}`;
+    } },
   { key: "pairDetail", builder: "twocraft.PAIR_PROMPT when one is due (app.js)", carries: ["offer a choice that uses two of their crafts together"],
     reachedBy: "a turn that is due one", spec: "CCODE-746", views: ["turn"],
     build: (env) => env.ephemera?.pairDetail ?? null },
@@ -942,6 +950,14 @@ export function assembleGMContext(view, env) {
  *  anywhere, with the id to meet them by. The registry's own matcher (`findExistingNpc`, the one the meet path uses) decides
  *  who is already known, so the block and the meet path cannot disagree; a record re-homed under a met id (`_mergedFrom`) is
  *  known too. Newest mint first; capped. Pure. §174. */
+/** CCODE-795 — the names ready for somebody new where they stand: the pools of the people of that country, past everybody this story has and everybody the world was written with. One answer for the telling, for a mind and for a person made on
+ *  request, so a name is offered and never coined (Aevi's §9). Pure. */
+export function namesFreeHere(character, location, CONTENT, { n = 3 } = {}) {
+  const reg = Object.values(character?.npcRegistry || {});
+  return offerNames({ pools: CONTENT?.rules?.mintedNames || null, n, from: reg.reduce((s, x) => s + (Number(x?.met) || 0), 0),
+    tradition: regionHomeTradition(location?.regionId || null, CONTENT?.traditionIndex || null, CONTENT?.regions || null, CONTENT?.substrateModel?.regionHomeTradition || null),
+    known: [character?.name, ...reg.flatMap(x => [x?.name, x?.trueName]), ...activeCompanions(character, CONTENT?.companions).map(c => c?.name), ...Object.values(CONTENT?.npcs || {}).map(p => p?.name)].filter(Boolean) });
+}
 export function mintedUnmetForGM(character, { max = 16 } = {}) {
   const gen = character?.generated?.npc;
   if (!gen || typeof gen !== "object") return null;

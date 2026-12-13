@@ -688,17 +688,24 @@ export function itemProvenancePhrase(item = {}) {
 /** The player character's body in a word for a picture: how they asked to be spoken of, else the sex set at creation, else nothing said. */
 export const bodyWord = (c = {}) => ({ "she/her": "female", "he/him": "male", "they/them": "androgynous" })[c.pronouns] || (c.sex === "female" || c.sex === "male" ? c.sex : "");
 
+/** How they look, whole, as they or somebody wrote it. */
+const wholeLook = (c) => smartClamp(String(c.appearance || c.form || c.lineage || "a person").trim(), 480).replace(/[.\s]+$/, "");
+
 /** The descriptive core of a character portrait: player-authored FORM/APPEARANCE leads (or a per-image
- *  override), then origin/culture + provenance-named gear + arc, and an OPT-IN companion in frame.
+ *  override, with the form after it), then origin/culture + provenance-named gear + arc, and an OPT-IN companion in frame.
  *  opts: { appearanceOverride (one-off, not persisted), withCompanion: { name, appearance } }. */
 export function characterPromptSeed(character = {}, opts = {}) {
-  const lead = String(opts.appearanceOverride || character.appearance || formOf(character)).slice(0, 220);
-  const bits = [`${lead}, full-body character portrait`];
+  // ⛔ CCODE-795 (Aevi's F177): Vell was drawn in an olive tunic. Words for one picture ("at her desk by lamplight") took the PLACE of how she looks, so her blue coat never reached it; and a
+  // look longer than 220 letters was cut in the middle of a word. What is asked for this once leads, and how they look comes straight after it, whole.
+  const look = wholeLook(character), once = opts.appearanceOverride ? smartClamp(String(opts.appearanceOverride), 220) : "";
+  const bits = [`${once || look}, full-body character portrait`];
+  if (once && look !== "a person") bits.push(`the person: ${look}`);
   if (character.name) bits.push(`named ${character.name}`);
   const body = bodyWord(character); if (body) bits.push(body);   // CCODE-756 (P21): nobody had said, so every portrait guessed
   if (character.origin) bits.push(`of the ${String(character.origin).replace(/[-_]/g, " ")}`);
   if (character.background) bits.push(String(character.background).replace(/[-_]/g, " "));
-  const gear = (character.inventory || []).map(itemProvenancePhrase).filter(Boolean).slice(0, 3);
+  // a waterskin is not who somebody is: once they have said how they look, only a thing with a name or a history of its own is drawn with them
+  const gear = (character.inventory || []).filter(i => look === "a person" || i?.customName || i?.provenance || i?.evoStageName).map(itemProvenancePhrase).filter(Boolean).slice(0, 3);
   if (gear.length) bits.push(`carrying ${gear.join(", ")}`);
   // SNG-136 P1: fold in the LIVED record — level-band, the latest major deed, the current arc stage — so a
   // regen shows who they've BECOME, not who they were at creation. Bounded to a few evocative clauses
@@ -706,12 +713,11 @@ export function characterPromptSeed(character = {}, opts = {}) {
   const lvl = Number(character.level) || 1;
   if (lvl >= 5) bits.push(lvl >= 12 ? "long-marked by a hard road, the years written on them" : lvl >= 8 ? "seasoned, bearing the marks of what they've done" : "no longer untested");
   const topDeed = (character.deeds || []).filter(d => d?.description && Math.abs(d.weight | 0) >= 2).sort((a, b) => Math.abs(b.weight | 0) - Math.abs(a.weight | 0))[0];
-  if (topDeed) bits.push(String(topDeed.description).slice(0, 90));
+  if (topDeed) bits.push(smartClamp(String(topDeed.description), 90));
   const pa = character.personalArc; const taken = pa && (character.quests || []).find(q => q.arcId === pa.arcId);
   const stage = taken && pa.stages ? pa.stages[taken.stageIndex] : null;
-  if (stage?.objective) bits.push(`amid ${String(stage.objective).slice(0, 60)}`);
-  const arc = character.bio?.motivation || character.currentAim;
-  if (arc && !topDeed) bits.push(String(arc).slice(0, 120)); // seed motivation only until real deeds accrue
+  if (stage?.objective) bits.push(`amid ${smartClamp(String(stage.objective), 60)}`);
+  // (what drives them used to be added here until they had deeds. Nobody can draw "she doesn't know what she wrote on it", and it was cut in the middle of a word. CCODE-795)
   const co = opts.withCompanion;
   if (co?.name) bits.push(`alongside ${co.name}${co.appearance ? `, ${String(co.appearance).slice(0, 140)}` : ""}`);
   return bits.join(", ");

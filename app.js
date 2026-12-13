@@ -15,7 +15,7 @@ import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, 
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
-import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
+import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
 import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
@@ -32,7 +32,8 @@ import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscover
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
-import { whoIsAddressed, askMind, mindForGM, noteMind, notePair, noteBetter } from "./engine/npcmind.js"; // CCODE-793: a trial: the person spoken to is asked what they want before the turn is told
+import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
+import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind, saidOf } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
 import { syncReasonWords } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
@@ -113,7 +114,7 @@ import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkill
 import { toolkitForGM } from "./engine/toolkit.js";
 import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
-import { assembleGMContext } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
+import { assembleGMContext, namesFreeHere } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
@@ -222,7 +223,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.2";
+const APP_VERSION = "2.33.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -672,7 +673,7 @@ function linkifyKnown(root) {
     });
   } catch { return; }
   if (!index.length) return;
-  const SKIP = new Set(["BUTTON", "A", "INPUT", "TEXTAREA", "SCRIPT", "STYLE", "SELECT", "OPTION"]);
+  const SKIP = new Set(["BUTTON", "A", "INPUT", "TEXTAREA", "SCRIPT", "STYLE", "SELECT", "OPTION", "SUMMARY"]);   // F175: a row that opens is a button already; the names in it are links once it is open
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: (n) => {
       if (!n.nodeValue || n.nodeValue.length < 3) return NodeFilter.FILTER_REJECT;
@@ -4498,10 +4499,10 @@ function renderMachine() {
       <button class="btn secondary" id="mach-wt-toggle">${wtHaiku ? "Haiku (trying it) — switch to Sonnet" : "Sonnet (default) — switch to Haiku"}</button>
       <span class="hint">the offscreen "while you were away" tick — structured, never read as prose. ${wtHaiku ? "Currently <strong>Haiku</strong>." : "Currently <strong>Sonnet</strong>."} Per-browser; reversible.</span>
     </div>
-    <div class="mach-lever"><span class="mach-label">A mind for one person (trial)</span>
+    <div class="mach-lever"><span class="mach-label">Minds for the people you speak to (trial)</span>
       <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
-      <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. It is <strong>one more call for each such turn</strong>, on the key this browser plays with, and a few seconds more. The page then shows what they wanted, and can tell the same turn without it. Per-browser; off by default.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}</span>
-    </div>
+      <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. It is <strong>one more call for each of them, four people at most</strong>, on the key this browser plays with, and a few seconds more. The page then shows what they wanted, and can tell the same turn without it. On in developer play until you switch it off here; <code>?mind=0</code> in the address leaves it off for one visit.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}</span>
+    </div>${mindRecordHTML()}
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4660,7 +4661,7 @@ function renderMachine() {
   };
   // SNG-242: world-tick model switch + A/B
   const mindTgl = document.getElementById("mach-mind-toggle");
-  if (mindTgl) mindTgl.onclick = () => { try { if (mindOn()) localStorage.removeItem("singularity.npcMind"); else localStorage.setItem("singularity.npcMind", "1"); } catch { /* ignore */ } renderMachine(); };
+  if (mindTgl) mindTgl.onclick = () => { try { localStorage.setItem("singularity.npcMind", mindOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const wtTgl = document.getElementById("mach-wt-toggle");
   if (wtTgl) wtTgl.onclick = () => { try { const cur = localStorage.getItem("singularity.worldTickModel") === "haiku"; localStorage.setItem("singularity.worldTickModel", cur ? "sonnet" : "haiku"); } catch { /* ignore */ } renderMachine(); };
   const wtAb = document.getElementById("mach-wt-ab");
@@ -6236,6 +6237,7 @@ async function handleGenerateRequests(turn) {
       // recur and Mara appears in FOUR saves — invisible to any per-character check.
       avoidNames: namesToAvoid(allCharactersOnDevice(), 24),
       namingAesthetic: namingAestheticHere(),
+      nameOffers: type === "npc" ? namesFreeHere(character, location, CONTENT).map(n => n.name) : [],   // CCODE-795: a name from the pools, past everybody this story has
     };   // (`validRegions`, SNG-166 §1, rides in `mintWorld`)
     // SNG-035/046-L3: born-WITH-image is now IN the generate path (deps.imageFor) so the record
     // arrives with its picture regardless of caller — the app just injects the art builder.
@@ -7254,7 +7256,7 @@ function storyRowHtml(r, open = false) {
 function storyColumnHtml(now, { telling = false } = {}) {
   const dials = storyDials(), col = storyColumn({ before: character.storyBefore, turns: sceneTurns, now, meanwhile: character.meanwhile }, dials), open = new Set(col.days.flatMap(d => d.rows).filter(r => wordsOf(r) && !r.by).slice(0, Math.max(dials.open, telling ? 1 : 0)));
   if (!col.count) return "";
-  const many = col.days.length > 1, name = (d) => (d.day ? `Day ${d.day}` : "Earlier"), key = (d) => `day|${d.day}`;
+  const many = col.days.length > 1, name = (d) => (d.day ? `Day ${d.day}` : "Before the days were kept"), key = (d) => `day|${d.day}`;
   const days = col.days.map(d => {
     const rows = d.rows.map(r => storyRowHtml(r, open.has(r))).join("");
     return d.folded ? `<details class="st-day" data-story-row="${esc(key(d))}"${_storyFolds.get(key(d)) ? " open" : ""}><summary>${name(d)} — ${d.beats === 1 ? "one beat" : `${d.beats} beats`}</summary>${rows}</details>` : `${many ? `<div class="st-dayhead">${name(d)}</div>` : ""}${rows}`;
@@ -12255,10 +12257,10 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   hearHeld(character, { regionId: hereNow()?.regionId || null, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), placeName: hereNow()?.name || null });   // CCODE-769: what people here have been made to believe
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
-  const minded = mindOn() && !activeEnc() && !travelDirective && !(tableOn() && !solo) ? await mindOfWhoIsHere({ resolution, words: exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "" }) : null;   // CCODE-793
+  const minded = mindOn() && !activeEnc() && !travelDirective && !(tableOn() && !solo) ? await mindsOfWhoIsHere({ resolution, words: exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "" }) : null;   // CCODE-793
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { npcMindDetail: minded ? mindForGM(minded.person, minded.mind) : null, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { npcMindDetail: minded ? mindsForGM(minded) : null, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -12274,42 +12276,70 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
   // ⛔ CCODE-776: with the party at one table a choice is not told by itself. It locks, and the round is told when everybody has chosen.
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
-  const before793 = minded?.mind ? { ...turnCtx354, npcMindDetail: null, ...structuredClone({ character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null }) } : null;   // the side by side tells the turn from where it stood, not from after it
+  const before793 = minded ? { ...turnCtx354, npcMindDetail: null, ...structuredClone({ character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null }) } : null;   // the side by side tells the turn from where it stood, not from after it
   const result = await gmTurn(turnCtx354, { tier });
   busy = false;
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
-  if (minded?.mind) _mindTold = { ...minded, ctx: before793, tier, told: result.turn?.narration || "" };
+  if (minded) _mindTold = { minds: minded, ctx: before793, tier, told: result.turn?.narration || "" };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
-  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); } finally { _landing = was776; }
+  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded, result.turn); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;
 }
 
-/* ── CCODE-793 · A MIND FOR ONE PERSON, A TRIAL (Aevi's agent architecture, layer 3) ──
- * Off unless a developer turns it on in this browser (Machine, Model & cost). One more small call before a turn in which somebody who matters is spoken to; `npcmind.js` says what they
- * are told and the GM tells the turn as ever. The page shows the mind under the telling, with a button that tells the SAME turn without it, so the two can be read side by side. */
+/* ── CCODE-793, 795 · A MIND FOR THE PEOPLE SPOKEN TO (Aevi's agent architecture, layer 3) ──
+ * Developer play only, and a developer can switch it off in this browser (Machine, Model & cost) or leave it off for one visit (`?mind=0`). One small call for each of them, asked together before
+ * the turn is told; `npcmind.js` says what they are told, and the GM tells the turn as ever. The page shows the minds under the telling, with a button that tells the SAME turn without them, so the
+ * two can be read side by side. Their sheets grow by rule (`npcgrown.js`; Erik: "I can't give a sayso, the system we built must"), every line is logged, and any of them can be taken off again. */
 let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
-const mindOn = () => { try { return isDevMode() && localStorage.getItem("singularity.npcMind") === "1"; } catch { return false; } };
-async function mindOfWhoIsHere({ resolution = null, words = "" }) {
+const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
+/** The waiting line says what it is waiting on, when that is not the GM. */
+function waitingSays(text) { const el = document.getElementById("thinking-now"); if (el) { const dot = el.querySelector(".think-dot"); el.textContent = text; if (dot) el.prepend(dot); } }
+async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
   try {
     const drives = CONTENT.npcInteriority?.npcs || {}, last = [...sceneTurns].reverse().find(t => t?.narration)?.narration || "";
-    const person = whoIsAddressed(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
-    if (!person) return null;
-    const r = await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
-      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: sceneTurns });
-    character._mindTrial = noteMind(character._mindTrial, r);
-    if (r.error) console.warn(`[mind] ${person.name}: ${r.error}. The turn is told without it.`);
-    return { ...r, person };
+    const people = whoseMinds(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
+    if (!people.length) return null;
+    waitingSays(`${people.map(p => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${people.length > 1 ? "are" : "is"} weighing it…`);
+    const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
+    const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
+    const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
+      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: sceneTurns, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), rung: mindRung(person) })) })));
+    for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
+    const back = asked.filter(r => r.mind);
+    return back.length ? back : null;
   } catch (err) { console.warn("[mind] not asked:", err?.message || err); return null; }   // a trial never costs a beat
+  finally { waitingSays("The GM is writing…"); }
 }
+/** Their standing: what their own sheet says they are, or what they have come to be in this story. */
+const mindRung = (p) => rungOf(p, { tier: CONTENT.npcs?.[p.id]?.tier || null, withYou: activeCompanions(character, CONTENT.companions).some(c => c?.name === p.name) });
+/** The turn is lived: each of them remembers what they wanted, and their sheet grows from what the telling bore out. */
+function mindsRemember(minds, turn) {
+  try {
+    for (const m of minds) {
+      const entry = character.npcRegistry?.[m.person.id] || Object.values(character.npcRegistry || {}).find(n => n?.id === m.person.id), day = absoluteWorldDay();
+      m.grew = rememberMind(entry, m.mind, { said: saidOf(turn, m.person), day, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null });
+      m.wrongs = saidOf(turn, m.person).wrong; logSheet(character, entry, m.grew, { day });
+    }
+    saveCharacter(character); paintMind();
+  } catch (err) { console.warn("[mind] not kept:", err?.message || err); }
+}
+const GREW = { wants: "Wants", fears: "Fears", refuses: "Won't have", hides: "Keeps back" }, BORNE = { shown: "the telling showed it", twice: "they have said so twice" };
+/** What grew on somebody's sheet, as rows: what their mind has now, and under it in a lighter hand what was replaced, has faded, or was taken off. */
+function grownRows(rec) {
+  const row = (g, now) => `<div class="mind-grown${now ? "" : " past"}"><span><strong>${GREW[g.kind]}:</strong> ${esc(g.text)} <span class="hint">(${BORNE[g.why] || "kept"}${g.day != null ? `, day ${g.day}` : ""}${g.state ? `; ${g.state}` : ""})</span></span>${g.over ? "" : `<button class="dev-fire" data-grown="${esc(g.id)}" data-grown-of="${esc(rec.id)}" data-on="${g.off ? "1" : "0"}">${g.off ? "Put it back" : "Take it off"}</button>`}</div>`;
+  const all = growthOf(rec, { day: absoluteWorldDay(), rung: mindRung(rec) });
+  return all.filter(g => !g.state).map(g => row(g, true)).join("") + all.filter(g => g.state).map(g => row(g, false)).join("");
+}
+const votes = (attr, better) => [["with", "With the mind"], ["without", "Without it"], ["same", "No difference"]].map(([w, label]) => `<button class="dev-fire" ${attr} data-mind-better="${w}" ${better === w ? "disabled" : ""}>${label}</button>`).join("");
 function mindHTML(narration) {
   const m = _mindTold; if (!m || !mindOn() || m.told !== (narration || "")) return "";
-  const row = (label, text) => (text ? `<div><strong>${label}:</strong> ${esc(text)}</div>` : ""), pick = (w, label) => `<button class="dev-fire" data-mind-better="${w}" ${m.pair?.better === w ? "disabled" : ""}>${label}</button>`;
-  return `<div class="dev-panel" id="mind-trial"><div class="dev-title">🎭 What ${esc(m.who)} wanted (trial, dev only)</div>
-    ${row("Wants", m.mind.wants)}${row("Feels", m.mind.feels)}${row("Would", m.mind.does)}${row("Might say", m.mind.says)}${row("Keeps back", m.mind.hides)}
-    <div class="dev-hint">It took ${(m.ms / 1000).toFixed(1)} seconds, read ${m.read} tokens and wrote ${m.wrote}.</div>
-    ${m.pair ? `<div class="dev-title">The same turn without it</div><div class="mind-without">${esc(m.pair.full)}</div><div class="dev-hint">Nothing in it happened. Which reads better?</div><div class="dev-btns">${pick("with", "The one above, with the mind")}${pick("without", "This one, without")}${pick("same", "No difference")}</div>`
-      : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : "Tell the same turn without it"}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
+  const row = (label, text) => (text ? `<div><strong>${label}:</strong> ${esc(text)}</div>` : "");
+  return `<div class="dev-panel" id="mind-trial">${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
+    ${row("Wants", x.mind.wants)}${row("In place of", x.mind.instead)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Won't have", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
+    <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${BORNE[g.why]}${g.was ? `, in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">Nothing new went on their sheet${x.wrongs?.length ? ": the telling went against it" : ""}.</div>` : ""}`).join("")}
+    ${m.pair ? `<div class="dev-title">The same turn without ${m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better)}</div><div class="mind-without">${esc(m.pair.full)}</div>`
+      : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${m.minds.length > 1 ? "them" : "it"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
 }
 function paintMind() { const el = document.getElementById("mind-trial"); if (el && _mindTold) { el.outerHTML = mindHTML(_mindTold.told); wireMind(); } }
 function wireMind() {
@@ -12319,12 +12349,26 @@ function wireMind() {
     const mine = character; m.asking = true; m.failed = null; paintMind();
     const r = await gmTurn(before793, { tier: m.tier }).catch(err => ({ ok: false, error: err?.message }));
     m.asking = false;
-    if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(character._mindTrial, { who: m.who, mind: m.mind, withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
+    if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(character._mindTrial, { who: m.minds.map(x => x.who).join(" and "), mind: m.minds.length > 1 ? m.minds.map(x => ({ who: x.who, ...x.mind })) : m.minds[0].mind, withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
     else m.failed = r.error || "the reply came back empty";
     paintMind();
   };
   for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => { if (noteBetter(character._mindTrial, m.pair, b.dataset.mindBetter)) { saveCharacter(character); paintMind(); } };
 }
+/** Machine's part of it: what changed on people's sheets, and the pairs nobody has judged. A reload loses the panel under the telling; these stay. */
+function mindRecordHTML() {
+  if (!character) return "";
+  const changes = [...(character.sheetChanges || [])].reverse(), open = (character._mindTrial?.pairs || []).map((p, i) => ({ p, i })).filter(x => !x.p.better);
+  return (changes.length ? `<details class="mind-waiting"><summary>What play has written on people's sheets (${changes.length})</summary>${changes.slice(0, 30).map(c => `<div class="mind-grown"><span><strong>${esc(c.who || c.npcId)}</strong>, day ${c.day ?? "?"}: ${c.op === "off" ? "taken off" : c.op === "on" ? "put back" : c.op} ${GREW[c.kind]?.toLowerCase() || ""}: ${esc(c.text)}${c.was ? ` <span class="hint">in place of: ${esc(c.was)}</span>` : ""}${BORNE[c.why] ? ` <span class="hint">(${BORNE[c.why]})</span>` : ""}</span></div>`).join("")}<div class="hint">Nobody has to approve these. To take one off, open that person's card.</div></details>` : "")
+    + open.map(({ p, i }) => `<details class="mind-waiting"><summary>Told both ways, not judged yet: ${esc(p.who)}</summary><div class="dev-btns">${votes(`data-mind-pair="${i}"`, null)}</div><div class="mach-label">With the mind</div><div class="mind-without">${esc(p.with)}</div><div class="mach-label">Without it</div><div class="mind-without">${esc(p.without)}</div></details>`).join("");
+}
+document.addEventListener("click", (e) => {   // one ear for all of these, wherever a page shows them
+  const b = e.target.closest?.("[data-grown], [data-mind-pair]"); if (!b || !character) return;
+  if (b.dataset.mindPair != null) { const t = character._mindTrial; if (noteBetter(t, t?.pairs?.[Number(b.dataset.mindPair)], b.dataset.mindBetter)) { saveCharacter(character); b.closest("details").innerHTML = `<summary>Thank you. It is counted.</summary>`; } return; }
+  const rec = character.npcRegistry?.[b.dataset.grownOf], on = b.dataset.on === "1", line = setGrown(rec, b.dataset.grown, on); if (!line) return;
+  logSheet(character, rec, [{ kind: line.kind, op: on ? "on" : "off", id: line.id, text: line.text }], { day: absoluteWorldDay() }); saveCharacter(character);
+  const box = b.closest("[data-grown-box]"); if (box) box.innerHTML = grownRows(rec);
+});
 
 /** A telling that came back, lived: its ops applied, its people met, its picture made. A turn of my own comes through here, and so does my part of a round. */
 /** ⛔ CCODE-788 — A NAME THE GM WAS NOT SHOWN IS A GUESS, and it is written down here (Aevi's guard, in its first form: nothing is asked again and nothing is changed). A name this
@@ -13352,7 +13396,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     }
   }
   // people & places remember (typed ops, clamped)
-  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc,   // CCODE-385: a change to a person is stamped with the world's day
+  const memCtx = { locationId: location.id, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), entities: codexEntities(), rules: CONTENT.rules, affiliate: affiliateNpc, homeTradition: regionHomeTradition(location.regionId || null, CONTENT.traditionIndex, CONTENT.regions, CONTENT.substrateModel?.regionHomeTradition),   // CCODE-795: somebody met here is named the way the people here are · CCODE-385: a change to a person is stamped with the world's day
     placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     npcs: CONTENT.npcs || {},   // ⛔ CCODE-421: a person met or revealed under an authored person's name is that person — one id
@@ -27894,6 +27938,15 @@ function wordHtml(rec) {
  *  ⛑ SO THE MARKUP LIVES IN ONE FUNCTION AND BOTH SURFACES CALL IT. A second copy would have drifted the moment
  *  either was touched, and the reveal ORDER is the design: it must not be allowed to differ by screen. */
 function personSheetHtml(rec) {
+  const grown = rec && isDevMode() ? personGrownHtml(rec) : "";
+  return personSheetOnly(rec) + grown;
+}
+/** CCODE-795: what grew in play, on their own page. ⛔ Developer play only: what somebody keeps back is not the player's to read. */
+function personGrownHtml(rec) {
+  const rows = rec.grown ? grownRows(rec) : "";
+  return rows ? `<div class="dev-panel"><div class="dev-title">What grew in play (dev only)</div><div data-grown-box>${rows}</div></div>` : "";
+}
+function personSheetOnly(rec) {
   if (!rec) return "";
   const s = playerSheetFor(rec, { cfg: CONTENT.rules?.npcStanding || {}, day: absoluteWorldDay(), npcs: CONTENT.npcs || null });
   if (!s) return "";
@@ -30095,10 +30148,13 @@ let _lastRoll = null;
 let _storyShown = null, _storyFight = false;   // the first words of the telling the page last opened at, and whether that page was a fight's
 /** CCODE-791 (Aevi's F170): the beat that ended a scene. `activeScene` is gone by then, and every "← Back" draws what is in it, so a look at the sheet blanked the page. */
 let _lastPage = null;
+let _beatShown = null;   // the act and the roll of the telling on the page
 function renderPlay(turn, opts = {}) {
   if (character.activeScene) _lastPage = null;
   else if (turn) _lastPage = { turn, who: character.id, at: character.currentLocationId };
   else if (!opts.thinking && !opts.error && _lastPage?.who === character.id && _lastPage.at === character.currentLocationId) turn = _lastPage.turn;
+  // F173: the page is drawn again for many reasons (a new version is out, a horse is bought). What was done, and how it rolled, stays above its telling.
+  if (turn?.narration && !opts.thinking && !opts.gmAside) { if (opts.playerBeat) _beatShown = { told: turn.narration, beat: opts.playerBeat }; else if (_beatShown?.told === turn.narration) opts = { ...opts, playerBeat: _beatShown.beat }; }
   bannerFrom("events");   // CCODE-355: the story so far rides above the scene
   // SNG-252b §2b (Erik: "move the narration to a good place INSIDE the encounter… I'm lost with everything
   // it's showing"). The scene prose rendered as a separate block BELOW the whole ribbon, so the thing you are

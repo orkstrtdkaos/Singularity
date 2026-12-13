@@ -1050,8 +1050,8 @@ ALSO ASKED — THE PROSE ONLY YOU CAN WRITE. Never invent a level, a tier, a sta
     context.hint ? `WHAT'S NEEDED: ${context.hint}` : `A new ${type} for this place.`,
     context.why ? `WHY: ${context.why}` : "",
     `WHERE: ${loc.name || "the valley"}${loc.regionId ? ` (${loc.regionId})` : ""}`,
-    type === "npc" && (context.avoidNames?.length || context.namingAesthetic)
-      ? `NAMING — ${context.avoidNames?.length ? `these given names are ALREADY IN PLAY on this device and must NOT be reused: ${context.avoidNames.join(", ")}. ` : ""}${context.namingAesthetic ? `This people's grain: ${context.namingAesthetic}. Let the NAME carry that grain — a people's names should sound like the country that made them, not like a fantasy default.` : ""}`
+    type === "npc" && (context.avoidNames?.length || context.namingAesthetic || context.nameOffers?.length)
+      ? `NAMING — ${context.avoidNames?.length ? `these given names are ALREADY IN PLAY on this device and must NOT be reused: ${context.avoidNames.join(", ")}. ` : ""}${context.namingAesthetic ? `This people's grain: ${context.namingAesthetic}. Let the NAME carry that grain — a people's names should sound like the country that made them, not like a fantasy default.` : ""}${context.nameOffers?.length ? ` READY TO USE, and nobody in this story has one like them: ${context.nameOffers.join(", ")}. Take one of these, unless what is needed already names the person.` : ""}`
       : "",
     type === "location" && context.validRegions?.size
       ? `VALID regionId VALUES — pick the one this place actually belongs to, which is NOT necessarily the one above: ${[...context.validRegions].join(", ")}. Anything else is discarded and the place is left unaddressed.`

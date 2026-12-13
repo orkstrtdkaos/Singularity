@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F136 · U45 · P45.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F137 · U46 · P45.**
 
 **Session 18 — in progress, started 2026-12-12 23:50 CST (05:50 UTC).**
 
@@ -37,6 +37,24 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 18 notes, written as I go (hourly run, 23:50 CST, v2.32.6 live, Claude in Chrome at 1288 px)
+
+**Before anything.** No open PRs. Last saves on origin 22:48 (an hour before), so nobody is playing; CCode shipped 2.32.5 (CCODE-783: F132 joining, F133 the thin telling, U44) and 2.32.6 (CCODE-784: F135, a round moves the room) after Session 17. The live site says v2.32.6.
+
+**a. Work in progress, live.**
+- **F130 / 2.32.4, "Your day N":** ✅ live. Vell's header: "Your day 5, midday (mid-spring)"; the party block names no day ("The party · midday · The Drainage Cut…").
+- **F132 / 2.32.5, joining:** ◐ seen, not pressed. "Go with somebody, or hold back" opens on one line of plain explanation, then per member: "Back Halvard up", "Cover Halvard", a craft picker (all 12 of Vell's crafts with their energy, labelled) and "Join Halvard with it", then "Hold, and watch". Halvard hasn't chosen, so the "late join" line ("Vell has put Verity into this with you") has nothing to show yet. At 390 px (iframe) the row wraps to four short lines, the picker beside its Join button, nothing clipped, no sideways scroll; every control 30 px tall.
+- **F133, U44, F135 (2.32.5–2.32.6):** ⬜ need a told round. In code they're in the round prompt (`engine/round.js` 58: an away member's private part is "you"; 108: a move to another spot within the place goes in `placeUpdates.subPlace`).
+- **The table now:** round 3 open; Vell (leader) and Halvard "choosing…", Usnea "away, the GM plays them".
+
+**b. No turns, on purpose.** Locking Vell's choice would leave Halvard the last one missing; `overdue()` (engine/table.js 202) then lets any open game of a locked member hand him to the GM after `awayMinutes`, and this run (or the next one, opening Vell) would do it. That's another player's character, so the round waits for the live session.
+
+**c. Not yet touched: the keyboard through the new party block.** From the line "Choose what you do…", Tab goes: the "Go with somebody" summary → Back Halvard up → Cover Halvard → the craft picker → Join → Hold, and watch → "Wants, the lead…" → the want box → Say it → the pass-the-lead buttons → the choice cards. The order follows the page, and the focus ring is the browser's own (a white `auto` outline, visible on the dark buttons). One thing found in it:
+- **U45 (P2): the lead can be passed to a player the GM is playing.** "Pass the lead to Usnea" is offered while Usnea is "away, the GM plays them". `playAway()` says the leader carries "the hour and the road" and hands the lead on when the leader goes away, so passing it *to* an away member undoes that. Where: `app.js` ~7441 (`sharedScene.party.filter(m => m.characterId !== me)`). Fix: leave out members in `t.awayPlayed`, or let `setLeader` refuse them. → CCode (party behaviour, not a quick fix of mine).
+
+**Seen in passing.**
+- **F136 (P3): a linked name splits from its "'s".** Vell's private part reads "Corvin" at the end of one line and "'s hands are tighter…" at the start of the next. Every name in a telling becomes a `.whois` button (`app.js` `linkNames` ~676); a button is an inline block, so the line may break between it and the "'s" glued to it. Seen at 1288 px. Fix: keep the button and the punctuation stuck to it in one `white-space: nowrap` span. (Impeccable: `typeset`.)
 
 ## Session 17 notes, written as I go (hourly run, 22:50 CST, v2.32.3 on main)
 

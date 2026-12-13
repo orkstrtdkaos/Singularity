@@ -2,7 +2,7 @@
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F136 · U45 · P45 after Session 17), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F137 · U46 · P45 after Session 18), raised in the same commit as the finding.
 
 ---
 
@@ -32,6 +32,8 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.32.1 | CCODE-777, 778 | Go with somebody (back up, join, cover, hold); played while you're away (the timeout plays only the last one missing); the story scrolls back; another player is no longer also a stranger (F127/P44); the lock says its energy (U42) |
 | 2.32.2 | CCODE-779 | A claim is on record once (F128); the Codex list marks claims |
 | 2.32.4 | CCODE-780–782 | A choice always travels (`withExtras`); in a party the header says "Your day N" and a shared telling names no day number (F130); old choices say whose (F131); a late choice is said and its energy returned; no save left behind when switching characters |
+| 2.32.5 | CCODE-783 | A craft can join an act already chosen (F132); the shared telling carries every act (F133); an away part says "you" (U44) |
+| 2.32.6 | CCODE-784 | A party's round can move the room: the leader's game enters `placeUpdates.subPlace` and the others' headers follow (F135) |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -100,8 +102,13 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.1 | F127 / P44: Usnea is one person in Vell's game | ✅ Session 16, live 22:16: Usnea under Party only, no ＋, the claim is Usnea's. ✅ Session 17: `table.cast` no longer holds `tamsin-oakhollow-ruhn` (22:47); the name lives on as Usnea's `aka`, and no save's registry holds a Tamsin |
 | 2.32.2 | F128: a claim once; the Codex list marks claims | ✅ Session 16, live: "4 facts · 1 claim" on the Kept Hunger, "(claim) Usnea Beard says…" |
 | 2.32.1 | CCode's S6 list: a joint act told as one; away kept modest; a cover that hurts; scroll-back after rounds at 390 px | ◐ Session 17, from the record: joint act ✅ (round 1: Vell's walk with Halvard's back-up told as one movement); away kept modest ✅ (Usnea, both rounds: no words, the edge of the group). But the away player's round-2 private part says "Usnea feels…" where every other is "you" (U44). A cover that hurts ⬜. Scroll-back at 390 px ✅ (sandbox, Vell's 22:47 save on 2.32.3): "↑ The story so far" lands on round 1, headed by her choice "(success)", no sideways scroll; the round's "Only you see this" block reads well at 1264, 768 and 390 |
-| 2.32.0 / 2.32.4 | F130: one clock for the table | ◐ Session 17, the saves at 22:47: Day 5 / Day 2 / Day 13, all at hour 12. **By design** (CCODE-781): the hour is the party's, the day each one's own; 2.32.4's header says "Your day N" and a shared telling names no day. ⬜ Not seen: my sandbox didn't load the shared scene. One day for a party is Erik's call (A) |
+| 2.32.0 / 2.32.4 | F130: one clock for the table | ◐ (header ✅ live, Session 18; see the 2.32.4 row below) Session 17, the saves at 22:47: Day 5 / Day 2 / Day 13, all at hour 12. **By design** (CCODE-781): the hour is the party's, the day each one's own; 2.32.4's header says "Your day N" and a shared telling names no day. ⬜ Not seen: my sandbox didn't load the shared scene. One day for a party is Erik's call (A) |
 | 2.32.0 S5 | Leaving takes the table's people and facts home; one Corvin in the registry | ⬜ Not tried: leaving would end Erik's three-player table |
+| 2.32.5 | F132: a craft joins an act already chosen; "Vell has put Verity into this with you", with the new odds; an act with no craft can be backed up, not joined | ◐ Session 18, live 1288 px and 390 px (iframe): "Go with somebody" shows Back / Cover / a labelled craft picker / "Join Halvard with it" / "Hold, and watch", tidy at both widths. Not pressed: Halvard hasn't chosen, and joining him acts at a table the live session runs |
+| 2.32.5 | F133: the shared telling carries every act (helpers and the away included), with a reading craft in it | ⬜ Needs a told round. In the prompt (`engine/round.js`), not yet seen from a model |
+| 2.32.5 | U44: an away member's private part says "you" | ⬜ Needs a told round with somebody away. In the prompt (`engine/round.js` 58) |
+| 2.32.6 | F135: a round that goes to another spot moves every member's header | ⬜ Needs a told round that changes spot. In the prompt (`engine/round.js` 108) |
+| 2.32.4 | F130 live: "Your day N" in the header, no day in the party block | ✅ Session 18, live: "Your day 5, midday (mid-spring)"; "The party · midday · The Drainage Cut…" |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
 ---

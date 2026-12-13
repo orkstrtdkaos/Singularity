@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–23; last 2026-12-13 05:16 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–24; last 2026-12-13 06:12 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F148 · U52 · P52 after Session 23), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F150 · U52 · P52 after Session 24), raised in the same commit as the finding.
 
 ---
 
@@ -46,7 +46,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 | Release | What CCode asked us to check | Status |
 |---|---|---|
-| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5". Session 22: "✦ Way-Sense · 3 energy" charged standard 3, "· conserve, 2 energy" charged conserve 2 |
+| 2.29.0 | Choices name the right craft and charge it | ✅ Seen live, 13:30 (Palework charged exactly 3). Again Session 21: "✦ Rivercraft · 5 energy" charged "Rivercraft, standard 5". Session 22: "✦ Way-Sense · 3 energy" charged standard 3, "· conserve, 2 energy" charged conserve 2. Session 24: Way-Sense standard 3 and "✦ Road Ahead · 3 energy" charged 3, both right |
 | 2.29.0 | The GM keeps who did what | ⬜ Not checked on purpose |
 | 2.29.0 | Two crafts offered together at good moments | ⬜ Not seen |
 | 2.29.1 | The own-story fold | ✅ Both characters, 13:55 |
@@ -56,7 +56,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.30.0 | Describing yourself fills attributes and story fields (P2) | ✅ Session 19, live (test character "Test — describe 2026-12-13"): attributes 4/2/2/4 from "strong arms… bad at reading", sex female from "a woman", livelihood, joy, why and story in her words. But the companion she named was swapped (F137 → P46), and the Story step cut what it carried (F138, PR #14) |
 | 2.30.0 | An ending's receipt reports what it pays | ⬜ Not checked |
 | 2.30.1 | The road card catches the GM offering a departure (was F77, now F96) | ⬜ Not checked on purpose |
-| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict. Session 21: three more beats ("the far pier", "walk the plank over"), still none. Seven beats, one town. Session 22: two beats walked the road from the quay to the gate yard, which is in Bedrock: no card, and the room moved to "Weighmaster's gate yard" ✅. Nine beats |
+| 2.30.1 | Ordinary words don't raise the road card by mistake | ◐ Session 20, live: four beats of "pole across", "the far pier", "the spring crossing", "cross the river" at Bedrock: no road card. One town; not a verdict. Session 21: three more beats ("the far pier", "walk the plank over"), still none. Seven beats, one town. Session 22: two beats walked the road from the quay to the gate yard, which is in Bedrock: no card, and the room moved to "Weighmaster's gate yard" ✅. Nine beats. Session 24: two beats down the causeway: no card (twelve beats, one town), but the room didn't follow this time (F48) |
 | 2.30.2 | Two players in one town: does the GM point one to the other, and leave the lawspeaker role alone? | ✅ Live session 17:40 (v2.31.0): Vell and Halvard on the Lower Terrace; the GM sent Vell to Halvard and kept him as the lawspeaker (F82 holds). New: the GM voiced the other player (F107) |
 | 2.30.2 | The meet-up buttons and "near" wording, live | ✅ Live session 17:40: both play screens named the other; start, then join, in four clicks; banner "Shared scene: Vell Saumblau, Halvard Ness". Side panel lags the banner by a poll (U34) |
 | main 16:38 | PR #4 (wheel count, "What you did", Plan wording, quest date, crow flight, meet door) | ✅ Session 11, local copy of main: Verists 11/13, The Cut Page's ending shows, Plan says "Couldn't reach the GM…", "started on 12/12/2026", "as the crow flies; the road may be longer", door 245×24 |
@@ -112,8 +112,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 | main (PR #15) | F141: a linked name asks "where" for a place, "what" for a thing, "who" for a person | ✅ Session 21, live v2.32.6: 26 linked names on the play screen, each with the right word (Bedrock "where", Channel Pole "what", Ysolt "who") |
 | main (PR #16) | F142: Breather and Sleep say what they do to the open scene | ✅ Session 21, headless Chrome at 1264 and 390 px. ✅ **Live, Session 22**: both titles on v2.32.6 as served |
-| main (PR #17) | F144: Plan's goal and steps show their whole text; labels tied | ✅ Session 22, headless Chrome at 1264 and 390 px. Live once it reaches the site |
-| main (PR #18) | F146: every popover takes the keyboard (focus in and back; Escape closes it as a tap outside does) | ✅ Session 23, headless Chrome at 1264 and 390 px (a play-style chip and an ⓘ; tap-outside and "Got it" unchanged). Live once it reaches the site |
+| main (PR #17) | F144: Plan's goal and steps show their whole text; labels tied | ✅ Session 22, headless Chrome at 1264 and 390 px. ✅ **Live, Session 24**: textareas tied to "GOAL" / "STEP 1"; a two-line step grows 37 → 75 px; the GM-filled step shows whole |
+| main (PR #18) | F146: every popover takes the keyboard (focus in and back; Escape closes it as a tap outside does) | ✅ Session 23, headless Chrome at 1264 and 390 px (a play-style chip and an ⓘ; tap-outside and "Got it" unchanged). ✅ **Live, Session 24**: the Energy ⓘ puts focus in the card; a real Escape closes it and focus returns to the ⓘ |
+| main (PR #19) | F148, F149, F89: Settings boxes fit their words, the ratio box has its own line and name; the Library says which section is open; Plan's disabled Run it says why | ✅ Session 24, headless Chrome at 1264 and 390 px. Live once it reaches the site |
 
 ---
 
@@ -143,8 +144,8 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
 - **Family site:** promote 2.28.6 to 2.30.2 when he's ready.
-- **Vell's turns (Sessions 17–23, no turns; still round 3 at 04:50, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
-- **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card? Session 23, another case: "Press the clerk now, while he is rattled…" was offered with nothing on the card and rolled 96 vs **10**.
+- **Vell's turns (Sessions 17–24, no turns; still round 3 at 05:48, scene file unchanged since 22:47):** the table has sat on round 3 since 22:47, waiting on Vell (leader) and Halvard. Locking Vell leaves Halvard the last one missing, and the timeout then hands him to the GM, so the hourly run plays nothing. Either the live session plays round 3, or Erik says the run may lock Vell and let the timeout play Halvard.
+- **U48 (Session 20, with P6 / P17): an offered plain question rolled at a hidden 5%** (presence 2 +20, "hard" −15; crit failure 14%, so a botch was likelier than a yes), for 5 energy, on the heart of the character's story; a new character's sense tier is 0, so the card says nothing. Should a GM-offered question with no craft roll "hard", and should tier 0 get one honest word on the card? Session 23, another case: "Press the clerk now, while he is rattled…" was offered with nothing on the card and rolled 96 vs **10**. Session 24: "Ask Ysolt to read the dragged spoil" (asking her own companion to look) rolled at a hidden **35%**; the tuning panel shows no odds either.
 - **U50 (Session 22): what should a plan step cost when the same act is offered unrolled?** "Ask Ysolt which way the yard-road ran" was a choice with "no roll — just do it" (0 energy); in Plan it rolled at 54 and cost 3. Proposed: a plan step of an unrolled kind is unrolled and free, and "no read" gets a title. The explaining half is CCode's whatever the answer.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
@@ -179,6 +180,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 **F145 / P50 (P3, Session 23): a claim is stamped with the day and room from the start of its turn.** A Plan walks and can cross midnight in one turn, so its claims land a day and a room early. Where: `app.js` ~12964 `memCtx` (read before the turn's clock and room move), used by `applyFactUpdates` ~13023. Done when: a plan's claim carries the day and room it was said in. Details in the log's P50.
 
 **F147 / P51 (P3, Session 23): Play-style's "from where you came from".** `engine/playerprofile.js` `aptitudeStandingLine`: "part of where you came from — it does not fade"; and set the name line apart from the description in the card (`app.js` ~22077). Details in the log's P51.
+
+**F148, F149, F89 (Session 24)**: Settings' key and token boxes cut their family placeholders and the ratio box wrapped its unit (F148); the Library showed the open section by colour only (F149); Plan's disabled Run it said nothing (F89). Fixed on [PR #19](https://github.com/orkstrtdkaos/Singularity/pull/19), **merged 06:11** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
+
+**U12 leftover (P3, copy, a tested doc):** `docs/PLAYERS_GUIDE.md` line 14 still points the player at `SKILLS.md`, a file they can't open. Point it at the Library's "Powers & Crafts" and adjust how_it_works §PG if it pins the line. Done when: the guide names a place in the game.
+
+**F48 (P2, still open, Session 24):** two beats walked the test character down the causeway and the header stayed "Weighmaster's gate yard". The room moves only when the GM sends a move. Done when: a telling that walks the character somewhere new moves the header.
 
 **F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
@@ -241,7 +248,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - ~~P29 / F60, P30 / F61 / F63~~ ✅ in code since 2.29.0 (CCODE-751), seen in Session 11. Still owed: a real screen reader, and the rest/aside lines aren't announced (`sayAloud` takes only tellings).
 - ~~P34 / F80~~ ✅ (Session 10). ~~F78~~ ✅ (Session 11, 0 texts below AA on the page).
 - **F3:** 54 of 131 play-screen controls are under 24 px (Session 23; 39 of 99 in Session 13). Left: the ✦ boosts (13×12), ⓘ (16×16), the party fold ▼ (19×18), the quest page's link chips (22–23 px tall). The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off. Session 17: the sheet's clickable function chips (`.fn-chip-click`, "✷ Break" 48×17, 9.5 px text) too.
-- **F89:** Plan's disabled "Run it" has no `title` or `aria-describedby` (the line under the buttons helps sighted players).
+- ~~**F89**~~ fixed on PR #19 (Session 24): a disabled Run it says "Assess the plan first…".
 
 **Journeys and the world:**
 - **P36 / F85:** a journey quest to where she already stands.

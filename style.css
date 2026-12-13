@@ -1676,6 +1676,7 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .sb-review { border: 1px dashed var(--accent, #c9a227); border-radius: 6px; background: color-mix(in srgb, var(--accent, #c9a227) 7%, var(--panel2)); padding: 9px 11px; margin-bottom: 8px; }
 .sb-review-title { font-family: var(--font); font-size: 13px; color: var(--accent, #c9a227); letter-spacing: 1px; margin-bottom: 5px; }
 .sb-review-line { font-family: var(--font-ui); font-size: 12px; line-height: 1.55; text-transform: capitalize; }
+.sb-review-line .hint { text-transform: none; } /* F185 (Aevi, S29): the player's own words keep their case */
 .sb-review-line.dim { color: var(--ink-dim); text-transform: none; }
 /* CCODE-46 — priced moves, finisher tags, and the generic attribute senses. */
 .sb-odds { display: inline-block; font-family: var(--font-ui); font-size: 10px; padding: 1px 6px; border-radius: 8px; border: 1px solid var(--border); color: var(--ink-dim); margin-top: 3px; margin-right: 4px; cursor: help; }

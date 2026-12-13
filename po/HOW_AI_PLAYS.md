@@ -30,6 +30,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 - **Want something.** Each character has a want (the party block shows it). Pick acts that move it, and say what the character is after in typed acts when the choices don't fit.
 - **Use your crafts.** A choice with a craft (✦ and an energy cost) practices it; plain acts don't. Prefer the craft when the odds are fair.
 - **Gather people.** Ask the ones who help you to travel with you (＋ beside "Here, and might come if asked"). Followers matter more as the game goes on.
+- **When someone becomes an ally, or you gain coin or a place, open the character sheet's tabs** (Erik, 12-13: "did you check your character screens to see where you might want her to work for you?"). **⚒ Work** posts a job and puts people on it (Watch, Escort, Carry word, Seek, Work a place, Trade trip, Treat with). **⌂ Holdings** has the places you hold and who works them. **⚔ Bands** and **♜ Legion** have your forces. The **Purse** says what you can actually pay; check it before you promise money in a typed act.
 - **Rest when you're low.** A Breather and Sleep are on the panel; Sleep closes the scene.
 - **Take quests** ("✦ quests to take up here").
 - **Voice the character, not the tester.** Vell is curious, careful and a little wry; Halvard is terse and justice-direct. Typed acts are in their voice.

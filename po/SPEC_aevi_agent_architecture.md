@@ -16,7 +16,7 @@ So most of the agents below are **not new**. They're today's calls and modules, 
 
 1. **The engine owns every number.** Dice, damage, XP, energy, practice, prices, time. Agents *read* numbers and *propose* ops; the validator (today's op contract plus `corrections.js`) applies them. No agent rolls.
 2. **Authored ground is canon** (R28). An agent may add to the world; it never overwrites what Erik authored.
-3. **One cast, one truth.** Every person, place and claim has one record (`table.cast`, `facts`, `claims`). Agents look things up before they name them.
+3. **One cast, one truth.** Every person, place and claim has one record (`table.cast`, `facts`, `claims`). Agents look things up before they name them. **Since 12-13 11:46 the one truth has a name and a keeper: the Canon (§12).** Everybody else has a view of it.
 4. **Every agent has a typed packet in and a typed packet out.** `{agent, v, for, facts[], cards[], sources[ids], confidence, tokens}`. A packet carries its sources, so a wrong fact can be traced.
 5. **Code first, model second.** A "context agent" is code unless the job needs judgment (choosing, compressing, judging identity). Most of layer 1 is code.
 6. **Budgets are part of the design**, not an afterthought:
@@ -132,7 +132,7 @@ They run **between turns** (on re-entry, on the world tick, on scene close), nev
 | 👑 **Powers & factions** | Sovereigns, standings, affiliations, influence: who answers to whom | `sovereign`, `standing`, `influence`, `reputation`, `traditions` |
 | ⚖️ **Economy** | Prices, markets, trade, holdings' output | `economy`, `market`, `holdtrade`, `money` |
 | 🏛️ **Legends & fates** | Great figures moving through the world; a legend's fate is everyone's | `legends.js`, `fates.js`, `champion` |
-| 📖 **Canon keeper** | What a player made that becomes shared canon; authored ground wins; reconcile old saves | `canon.js`, `reconcile.js`, `corrections.js` |
+| 📖 **Canon keeper** | **The one writer of what is so (§12).** Rules every beat into the Canon before the Narrator tells it; keeps the past and the certain future; lets time and reality crafts amend it. Also its old job: what a player made that becomes shared canon; authored ground wins; reconcile old saves. It sits **on** the turn path for the ruling (code first) and off it for the rest. | `facts.js`, `claims.js`, `canon.js`, `fates.js`, `reconcile.js`, `corrections.js` |
 
 ## 3 · A solo turn, as a plan
 
@@ -364,6 +364,8 @@ A person's sheet (`npcRegistry` entry plus `interiority`: drive, wants, fears, p
 - a **status** change ("no longer trusts Corv");
 - a **known fact** the person witnessed in the beat.
 
+> ⚠️ **Superseded by §12e (Erik, 11:46).** "Borne out" was the GM's own word about a telling written from the mind's own packet, so it passed almost by construction (CCode flagged the same thing in `CCODE_20261213_minds_and_names.md`). A line now lands when the **Canon keeper** rules it, on a cause in the Canon. The *how it's written* rules below (joined, superseded, fading, caps, secrets) all stand.
+
 **When it's written: evidence, not assertion**
 - **Borne out:** the Continuity analyst (or, before the agents exist, a check after the telling) finds the telling *shows* it. Dray's doubt about Corv was shown (he looks up the grade), so it's written. A mind's guess that the telling contradicts is dropped.
 - **Or repeated:** the same want named by the person's mind on two separate turns is written even if no single telling showed it.
@@ -448,3 +450,179 @@ After §10 (sheets that update) and the People agent's names (§9). Order:
 - a want step that touches an immersed person intrudes, one that touches nobody present lies;
 - an NPC-led party round waits only on its human members;
 - a player can leave an NPC party mid-quest and the party goes on without them.
+
+## 12 · The Canon: the objective truth, and its keeper (Erik, 2026-12-13 11:46)
+
+> "The fix is a Canon keeper. Everyone has their own perception but the Canon is the objective truth. It has what happened in the past and what is certain to happen in the future (quests etc). There are time skills and reality skills that are designed to change things like canon... so that's a cool feature. Think the rewrite."
+
+**The problem this fixes.** §10 wrote a mind's want to the sheet when "the telling bore it out". The Narrator writes the telling *from the mind's packet*, so the telling nearly always shows what the mind just said. The witness and the accused were the same hand (Klee). The same flaw sits under any rule that treats prose as evidence.
+
+**The rewrite in one line: truth is decided before the telling, by one keeper, and the telling is only somebody's view of it.**
+
+### 12a · Two things, kept apart
+
+| | The Canon | A view |
+|---|---|---|
+| What it is | What **is so**: what happened, what stands now, what is certain to come | What one person **takes to be so**: what they saw, were told, believe, were made to see |
+| How many | One per world (per save, with the shared part in `world/canon`) | One per person: every NPC, every player's character |
+| Who writes it | **Only the Canon keeper**, by rule | Witnessing, being told, crafts that deceive or conceal |
+| Can it be wrong | No. It can only be **amended** (§12g) | Yes. That's what lies, rumours and mysteries are |
+| Who reads it | The engine, the keeper, the Narrator *through the character's view* | Its owner's mind, and nobody else |
+
+Most of this exists and was built for one character at a time:
+- the character's ledger (`establishedFacts`) already carries **`basis`**: `shown` (they saw it), `said` (a claim), `held` (not so, but a craft makes it work as if it were). That ledger *is the player character's view*. Nothing changes there.
+- a claim already carries a GM-private **`truth`**, "decided when they say it and never moves to suit the plot" (`claims.js`). That one field is the Canon, seen through a keyhole. §12 makes it a ledger.
+- `canon.js` already ranks colliding truths by **weight** with an opposed roll, keeps the loser as a **variant or rumour**, and sets authored ground at weight 100.
+- `fates.js` already keeps **one record per legend** that every world folds the same way.
+
+### 12b · What the Canon holds
+
+One ledger of **entries**. An entry is small:
+
+`{ id, what, who[], where, day, tense, weight, cause[], witnesses[], hidden, source, amends?, amendedBy? }`
+
+- **`tense`**
+  - **`was`**: it happened. A deed, a death, a payment, a word actually spoken (that Dray *said* "nobody of mine" is canon; whether it's *true* is another entry).
+  - **`is`**: it stands now. Where someone is, who holds a seat, **what a person wants, fears and keeps back**. A person's inside is an objective fact about them. It's `hidden`, known only to them, until shown or reached.
+  - **`will`**: it's certain to come, with a `when` (a day, or a condition). A quest's next beat, an arc's next stage, a legend's fate, the season turning, a debt falling due, a want step (§11b) once it's decided. Each `will` is **`pending`** (it comes unless someone stops it, which is what play is) or **`fixed`** (it comes; only a craft that amends canon can move it).
+- **`cause[]`**: the entries this one follows from. **Nothing enters the Canon without a cause already in it**, except authored ground and the engine's own results.
+- **`witnesses[]`**: who perceived it. This is the seam between Canon and views: an entry goes into the view of each witness, and into nobody else's.
+- **`weight`**: authored 100; the engine's results and their consequences by salience; a person's inside by their rung (§10's table).
+- **`source`**: `authored`, `engine` (a roll, an op the validator applied), `keeper` (ruled), `world` (tick, arc, fate), `amended`.
+
+The `changes` log of §7c is this ledger's feed: every event that was going to be written there is a canon entry.
+
+### 12c · The keeper, and where it sits in a turn
+
+**One writer.** Every other agent *proposes*. The engine owns the numbers (§1.1); the keeper owns what is so.
+
+The turn order changes in one place, and it's the place that mattered:
+
+1. plan → librarians build **views**, not the world (§12d);
+2. minds, the Adjudicator and the Intent analyst run in parallel; the engine rolls;
+3. **the keeper rules the beat**: from the roll, the ops and the minds' proposals, it writes this beat's entries: what happened, what changed in whom, what is now certain to come. Each with its cause and its witnesses;
+4. the Narrator tells **the ruling**, limited to what the player's character witnessed;
+5. views update from the entries' witnesses. The character's `shown` lines come from here, never from the prose.
+
+The telling is now downstream of truth, so it can't be evidence of anything. That is the whole fix.
+
+**Code first.** The ruling is code whenever proposals cite valid causes (the check is: do the cited entries exist, and are they in the proposer's own view?). A model is asked only when a proposal **contradicts** an entry or cites nothing, and then it's the 🧷 Continuity analyst working *for* the keeper, before the telling instead of after it. On an ordinary turn the keeper adds no hop: plan, specialists, telling stays three.
+
+**Decided once.** What the keeper rules never moves to suit the plot. (This is the claims rule, made general.) Only §12g moves it.
+
+### 12d · Views: what a mind is allowed to know
+
+- A person's view is the entries they witnessed, what they've been told (with who told them: a `said` line, exactly like the character's), and their own inside.
+- **A mind is handed its owner's view and nothing else.** Today's minds read the scene. So Dray can't react to a rope he never saw cut, and can't "know" what Vell found unless she told him or he watched. Minds get smaller packets and stop being omniscient in the same change.
+- A view can be **wrong** where the Canon isn't: someone lied to them (`said`, false), a craft is holding a falsehood on them (`held`), or they witnessed something later amended (§12g).
+- The 👥 People librarian builds views; they're cheap, because an entry already names its witnesses.
+
+### 12e · §10 rewritten: how a sheet grows now
+
+A mind's answer (wants, fears, won't-have, keeps-back) is a **proposal about that person's inside**. The keeper rules it at once:
+
+| Check | Rule | In code |
+|---|---|---|
+| **Cause** | A new or changed line must cite an entry **in that person's own view**, newer than the line it replaces. People change because something happened to them. | yes |
+| **First reading** | Someone with no inside yet gets one reading, seeded from their authored drive, their people's motives and their place in the scene. It's ruled once and stands. | yes |
+| **No contradiction** | It can't contradict an authored line, or an entry about that person (a man the Canon says paid the debt can't "want to avoid paying it"). | code, then the Continuity analyst if unsure |
+| **Room** | The rung's caps (§10's table). | yes |
+
+Passed, it **is** canon: an `is` entry, `hidden`, witnessed only by its owner. `npcgrown.js` keeps everything it does (joined, superseded with a pointer, fading, caps, the log, "take it off"); only its trigger changes.
+
+What happens to the old signals:
+- **`mindShown`** stops being evidence and becomes **perception**: the GM saying the *player's character could see it*. Then the entry gains the character as a witness, and a `shown` line lands in their ledger ("Dray looked up the grade, measuring the walk").
+- **`mindWrong`** goes. A telling can't overrule the keeper; if the telling contradicts the ruling, the *telling* is what the Continuity check sends back.
+- **"Said on two turns"** goes. Repeating a guess isn't a cause.
+
+### 12f · Reading the Canon by craft
+
+Two functions the wheel already has now have one meaning each:
+
+- **REVEAL reads what is hidden in `was` and `is`** (99 crafts carry it). A person's secret (§10), a claim's `truth`, who really cut the rope. By degree, as §10 already says.
+- **FORESEE reads `will`** (38 crafts carry it; this is the Narrative Skills gap from October, where 15 of them printed the engine's fallback with no mechanical meaning). By the same degrees: a crit reads the entry plainly, a success its shape and its *when*, a partial that something is coming and roughly where, a failure nothing, a crit failure a false future the player believes (a `said` line whose speaker is the craft).
+  - **Kept Count** already says it exactly: "the stores last eleven days, the tide turns in two hours." It reads one `will` entry's clock.
+  - A `pending` entry reads as "unless"; a `fixed` one reads as certain.
+  - Nothing is invented to satisfy a foreseeing. If no `will` entry touches the question, the craft says the way is open.
+
+### 12g · Changing the Canon: time and reality crafts
+
+Most crafts act in the world and the keeper records the result. A few act **on the record**. That's the feature.
+
+**The line between them** (proposal, Erik's to rule):
+
+| Axis | What its crafts touch | Example |
+|---|---|---|
+| Truth ↔ Falsehood | The **gap between a view and the Canon**. A Verist closes it (Established Fact: "stating it fully and accurately until it cannot be denied" makes a true thing *known to all present*). A Veilwright opens it (a lie held on a person, a place, a people). **Neither changes what is so.** | Vell can make a hall unable to deny what happened. She can't make something have happened. |
+| Mind (Figurist) | Views, at scale: My Reality lays a picture over a place. "At its height, give the picture ONE thing it can really do" is one canon entry, once. | The painted bridge bears one crossing. |
+| **Time (Hourkeeper)** | **`was` and `will`.** | Widdershins: "take one thing out of the hour it happened in." Long Foreseeing: to see it is "to be bound to what you have seen", which turns one `pending` future `fixed`. |
+| **Making ↔ Unmaking** | **`is`, at the root.** | Undoing Word: "it simply stops having been assembled." Last Unmaking: "a working or bond the world held as fixed." |
+
+**How an amendment works**
+
+- **Nothing is deleted.** The craft writes a new entry with `amends: <id>`; the old one stays, marked `amendedBy`. The Canon after Widdershins says the bomb did not go off, *and* keeps that it once had.
+- **It's an opposed roll against the entry's weight**, with `resolveContradiction` as it stands in `canon.js`. A fresh small fact gives way; a death is heavy; authored ground at 100 is near-hopeless, so the designed spine holds unless a capstone says otherwise.
+- **Scope is the craft's envelope**: how far (`REACHES`: one thing, those who were there, a place, a people, the world) and how far back, by rank and tier, the same shape `lieEnvelope` already uses for lies.
+- **Who remembers.** Views aren't amended with the Canon unless the craft's reach covers the viewer. Witnesses outside it **keep what they saw**. Their `shown` line now disagrees with the Canon, so the keeper re-files it as `said` by themselves ("I saw the bridge burn"), true to them and no longer so. The world itself has made a mystery, and a REVEAL craft on the place can read the amended entry and learn that an hour was taken out of it.
+- **Consequences follow causes.** Entries that cite the amended one as a `cause` are re-ruled: some fall, some stand on other causes. This is why `cause[]` is kept. Depth is capped by the craft's rank so one casting can't unravel a season.
+- **`will` entries**: stopping a `pending` future is ordinary play. Moving a `fixed` one needs a Time craft and the same roll.
+- **The shared world.** An amendment to shared canon goes through `promoteInto` like any collision: in another player's world the un-happened version survives as a **variant**, a rumour people still tell.
+- **It costs.** These are tier 4 and 5 crafts, gated, with energy to match; the harm rung reads the weight of what was changed.
+
+**Crafts that amend, first list** (content; Erik ratifies it once, then the rules govern): Widdershins, Long Foreseeing (fixes a future), Undoing Word, Last Unmaking, My Reality at its height. Timeout and Opened Moment act *inside* a moment and amend nothing. The list lives on the craft as `mechanic: { amends: { tense, reach, back } }`, so adding one is content, not code.
+
+### 12h · Built, and new
+
+| Piece | State |
+|---|---|
+| The character's view (`shown` / `said` / `held`, `truth` on a claim) | built (`facts.js`, `claims.js`) |
+| Weights, the opposed roll, variants, authored at 100 | built (`canon.js`), for shared entities only |
+| One record per legend, folded the same everywhere | built (`fates.js`) |
+| Minds, grown sheets, the name keeper | built today (`npcmind.js`, `npcgrown.js`, CCODE-795) |
+| **The ledger of entries with tense, cause and witnesses** | new |
+| **Views for NPCs; minds fed their view** | new |
+| **The keeper's ruling before the telling; `shown` from witnesses** | new |
+| **FORESEE reading `will`; REVEAL reading the ledger** | new (REVEAL has `readingFor` for claims) |
+| **Amendments** | new |
+
+### 12i · Tests
+
+- a mind's new want with no cause in its owner's view is refused; with one, it lands as a hidden `is` entry;
+- a mind is never handed an entry its owner didn't witness or wasn't told;
+- the character's `shown` line for a beat exists only if the character is a witness of the entry;
+- a telling that states a hidden entry the character didn't witness is sent back;
+- a ruling never changes on a later turn without an `amends`;
+- FORESEE on a question with no `will` entry invents nothing;
+- Kept Count returns the `when` of the entry it names;
+- Widdershins on a fresh entry writes an amendment, keeps the old entry, and leaves an outside witness with a `said` line;
+- an entry whose only cause was amended away is re-ruled; one with a second cause stands;
+- an amendment against authored ground fails all but the near-hopeless roll;
+- an amended shared entry appears in a second world as a variant.
+
+## 13 · Build order from here (Erik, 11:46: "We need to get all these agents made and starting to work.")
+
+§5's phases were written for a proposal. This is the order for building, shaped by what CCode measured: the wait is the writing, every family call is on Erik's key, and what changes should sit last in the prompt.
+
+**Each wave ends with something working in developer play**, visible in a row of agent icons (a plain strip at first), then goes to the family after a day of pairs.
+
+| Wave | What starts working | Mostly | Why here |
+|---|---|---|---|
+| **0 (done)** | Minds for whoever the turn touches; sheets that grow; one keeper of names | CCODE-795 | |
+| **1 · The Canon** | The ledger and the keeper's ruling (shadow first: it rules beside today's turn and logs where it disagrees). NPC views; minds read their view. Sheet growth by cause (§12e). `shown` from witnesses. | code | Everything after this reads or writes the Canon. Building agents first would mean rebuilding each one. |
+| **2 · Librarians and the plan** | The nine packets as code from registry rows. The prompt reordered so what changes goes last (CCode's two-thirds). The name guard as a log. The icon strip in dev. | code | Cuts cost before more callers are added. |
+| **3 · Analysts** | Continuity as the keeper's check before the telling. Consequence writing `will` entries (wakes, debts, a promise made). Pacing choosing intrude, wait or lie. | small models | They need the Canon to check against. |
+| **4 · Reading the Canon** | FORESEE reads `will`; REVEAL reads the ledger; secrets by degree and the trespass rule. | code + content | Makes 38 crafts mean something. Vell and the Hourkeepers get their game. |
+| **5 · Minds that act** | Opponents and the nemesis think each round; the Force commander; want steps on the world tick (Pell Ran Marsh first). | models | §11a and §11b. Wants now have somewhere true to live. |
+| **6 · Amending the Canon** | Time and reality crafts (§12g). | code + content | Last of the Canon work, because it needs causes and views to be right first. |
+| **7 · Makers** | The Look step at creation, the Portraitist's look delta, then pictures for turns that change. | code + image | Waits on Erik's call on the paid picture plan. |
+| **8 · The table** | Player GMs assisting a Party GM (Addendum 6); parties the game leads (§11c). | models | Needs minds that act, and a table of four. |
+
+Rails for every wave: three model hops in a row on a solo turn; a mind rail of four; cheap jobs on the small model; one flag to switch each wave off; a before and after on the same saved scene.
+
+**Erik's calls, each with the default the build uses until he says otherwise:**
+1. Verists and Veilwrights work on the gap between a view and the Canon and never on the Canon itself. *Default: yes.*
+2. The first list of crafts that amend (§12g). *Default: the five named.*
+3. After an amendment, witnesses outside the craft's reach remember. *Default: yes.*
+4. A person's wants, fears and secrets are canon about them (`is`, hidden). *Default: yes.*
+5. The paid picture plan (from CCode's review). *Default: wait.*
+

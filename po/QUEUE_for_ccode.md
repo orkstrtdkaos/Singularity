@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-13 11:46 · THE CANON, AND THE BUILD ORDER — `po/AEVI_20261213_the_canon.md`
+Erik: *"The fix is a Canon keeper… We need to get all these agents made and starting to work."* Architecture spec **§12** (truth is ruled before the telling; views; sheets grow on a cause; FORESEE and REVEAL read the ledger; time and reality crafts amend it) and **§13** (eight waves). **Review §12 first, then Wave 1 in shadow.** §10's "borne out" is superseded by §12e.
+
 ### 0b · ⛑ 2026-12-12 · THE TWO DRIZZYS ARE ONE (data only, no code) — rides your next bump
 Erik: *"move the character over and make one drizzy."* `player-7bxzzd` is retired into `player-0jwfjo`: Saehara Makashi (`char-mrmvlglu`) moved with her `playerKey` changed; the old folder's earlier copy of Brynjar (same chronicle, one session behind the live one) and its profile are removed; `world/travelers.json`, one `world/feed.json` post, one `world/canon/valley.json` credit and `the_name_that_travels.json` → `boundToPlayer` now name the live key. ⚠️ **I did not bump the version** (I'm out of `app.js` during your pass), so the quest file rides your next bump. ⚠️ **Two things I could not do from the repo:** a device still holding the old key in its storage will write `characters/player-7bxzzd/` again (the redirect in `resolvePlayerKey` is per-device); and three `_gen.provenance.playerKey` values inside Brynjar's live save still say the old key.
 

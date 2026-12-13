@@ -275,22 +275,29 @@
         "narration": "You thank her plainly, by name. \"Hessa. That's three names I'd have spent a morning finding on my own.\" She shrugs the rope coil higher and gives you a small, dry nod, the nod of someone paid fairly and glad not to be asked for more. \"Go and sleep,\" she says. \"Dray's crew starts at first grey, so you'll want to be on the wall before then.\" She turns toward her crate at the edge of the light, and her footsteps carry up the terrace behind her, each one a little late.\n\nYou and Quill walk back toward the lamps. The crystal posts throw their steady glow across the stone, and the dark with its one wavering voice falls away behind you. Quill matches your pace, her notebook half out of her pocket. \"I'd still like to hear it again in daylight,\" she murmurs, \"with the sun on the crystal. Echoes sit differently then.\" She is quiet for a few steps, then adds, softer, \"I'm glad you turned us back. I wouldn't have.\"\n\nBy the time you reach the first lamp the voice has thinned to a thread, nearly lost under the hum of the Chime Line. You have the three names written, a ride to ask after, and a few hours of dark to sleep through. Whatever is singing out there will still be singing at first grey.",
         "at": "2026-12-13T16:51:16.559Z",
         "day": 6
+      },
+      {
+        "player": "Before you sleep, write the day into both notebooks, the day's book and the one for gaps, so the morning has something to read you back",
+        "summary": "Vell wrote the day into both notebooks, the day's book and the book for gaps, with Hessa's three names recorded, then prepared to sleep before first grey.",
+        "narration": "The lamp on its crystal post is steady enough to write by. You sit on the lowest terrace step with the day's blue book on your knee and set the lines down in order: Corvin's admission before the crowd, the cracked third stone in Ilse's bread crock, the wax now folded in a leaf, the grey stole at the front door, the coin counted into Hessa's palm. Quill sits a step below you, close enough that the notebook she is not writing in rests against your boot. She does not read over your shoulder. She watches the dark where the thin voice went, and says nothing.\n\nThe second book comes next, the one for gaps. You hold the pen over it a moment, then write plainly: no gap today. You went to the edge, you turned back, you know why you turned. Under that you copy the names Hessa gave you, Dray Pell's crew, Ostrey with the grey mule, and last, in smaller letters, the Tuck brothers, with a line through nothing, only a note that they talk. You blot both pages and close them. In the morning you will read yourself back and find every hour accounted for.\n\nYou tuck the books into your coat and the terrace answers with a long, low note from somewhere above, the Chime Line shifting in air too faint to feel. Quill glances up at it, then at you. \"First grey is not far,\" she says quietly. \"The wall will be cold.\" She does not argue the point further. Somewhere behind you, at the edge of the light, a crate scrapes once as Hessa settles in for her own sleep, and the thin voice in the dark has gone quiet at last.",
+        "at": "2026-12-13T16:51:50.651Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You thank her plainly, by name. \"Hessa. That's three names I'd have spent a morning finding on my own.\" She shrugs the rope coil higher and gives you a small, dry nod, the nod of someone paid fairly and glad not to be asked for more. \"Go and sleep,\" she says. \"Dray's crew starts at first grey, so you'll want to be on the wall before then.\" She turns toward her crate at the edge of the light, and her footsteps carry up the terrace behind her, each one a little late.\n\nYou and Quill walk back toward the lamps. The crystal posts throw their steady glow across the stone, and the dark with its one wavering voice falls away behind you. Quill matches your pace, her notebook half out of her pocket. \"I'd still like to hear it again in daylight,\" she murmurs, \"with the sun on the crystal. Echoes sit differently then.\" She is quiet for a few steps, then adds, softer, \"I'm glad you turned us back. I wouldn't have.\"\n\nBy the time you reach the first lamp the voice has thinned to a thread, nearly lost under the hum of the Chime Line. You have the three names written, a ride to ask after, and a few hours of dark to sleep through. Whatever is singing out there will still be singing at first grey.",
-      "sceneSummary": "Vell thanked Hessa for the names and walked back with Quill toward the lamps to sleep, planning to find a ride down at first grey.",
+      "narration": "The lamp on its crystal post is steady enough to write by. You sit on the lowest terrace step with the day's blue book on your knee and set the lines down in order: Corvin's admission before the crowd, the cracked third stone in Ilse's bread crock, the wax now folded in a leaf, the grey stole at the front door, the coin counted into Hessa's palm. Quill sits a step below you, close enough that the notebook she is not writing in rests against your boot. She does not read over your shoulder. She watches the dark where the thin voice went, and says nothing.\n\nThe second book comes next, the one for gaps. You hold the pen over it a moment, then write plainly: no gap today. You went to the edge, you turned back, you know why you turned. Under that you copy the names Hessa gave you, Dray Pell's crew, Ostrey with the grey mule, and last, in smaller letters, the Tuck brothers, with a line through nothing, only a note that they talk. You blot both pages and close them. In the morning you will read yourself back and find every hour accounted for.\n\nYou tuck the books into your coat and the terrace answers with a long, low note from somewhere above, the Chime Line shifting in air too faint to feel. Quill glances up at it, then at you. \"First grey is not far,\" she says quietly. \"The wall will be cold.\" She does not argue the point further. Somewhere behind you, at the edge of the light, a crate scrapes once as Hessa settles in for her own sleep, and the thin voice in the dark has gone quiet at last.",
+      "sceneSummary": "Vell wrote the day into both notebooks, the day's book and the book for gaps, with Hessa's three names recorded, then prepared to sleep before first grey.",
       "choices": [
         {
-          "label": "Find a bench or doorway under the lamplight, bar yourself in as best you can, and sleep until first grey",
+          "label": "Find a sheltered spot out of the wind near the lamp, bar yourself in with Quill keeping the first watch, and sleep till first grey",
           "attribute": "practical",
-          "subAttribute": "wits",
+          "subAttribute": "craft",
           "axes": {},
           "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
             "careful",
-            "sustain"
+            "guard"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -300,33 +307,14 @@
           "emergenceId": null
         },
         {
-          "label": "Before you sleep, write the day into both notebooks, the day's book and the one for gaps, so the morning has something to read you back",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Ask Quill what she actually thinks the single voice is, now that you're out of earshot of it",
+          "label": "Ask Quill, quietly, what she makes of the thin voice now that you are away from it and the notes have settled",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "persuade"
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -336,18 +324,18 @@
           "emergenceId": null
         },
         {
-          "label": "Let Thin-Place Sense open for a breath toward the dark behind you, to feel whether the choir's ground is truly wrong or only strange",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Go back to the Cantor's lamp-lit side of the hall and check whether Corvin and Ilse still have the signed leaf safe before you sleep",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "careful"
+            "careful",
+            "guard"
           ],
-          "abilityId": "thin_place_sense",
-          "spend": "conserve",
+          "abilityId": null,
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -355,85 +343,76 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
-      "ledgerEvents": [],
-      "questUpdates": [],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "rope-hauling-woman",
-          "here": true,
-          "note": "Thanked by name for the names; told Vell to sleep and be on the wall before first grey, then went back toward her crate.",
-          "relationshipDelta": 1
-        },
-        {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "Said she would still like to hear the choir in daylight, and that she is glad Vell turned them back."
-        }
-      ],
-      "factUpdates": [],
-      "placeUpdates": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0
+      },
       "scene": {
-        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the first lamp on its crystal post as the party walks back in from the Terrace Edge; the Chime Line hangs nearly still and one thin voice is a thread in the dark behind them.",
+        "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, on the lowest terrace step beside the first lamp on its crystal post; the Chime Line hangs nearly still above and the thin voice is silent in the dark.",
         "npcsPresent": [
           {
-            "name": "Hessa Dunmarrow",
-            "state": "walking back toward her crate at the edge of the light with the rope coil on her shoulder, paid"
+            "name": "Quill",
+            "state": "sitting a step below Vell, notebook closed against her boot, watching the dark where the voice went"
           },
           {
-            "name": "Quill",
-            "state": "at Vell's elbow, notebook half out of her pocket, quiet"
+            "name": "Hessa Dunmarrow",
+            "state": "settling to sleep on her crate at the far edge of the light, rope coil beside her, paid"
           }
         ],
         "objects": [
           "the first lamp on its crystal post",
           "the Chime Line's tree-sized chimes hanging nearly still",
-          "Vell's blue second notebook, open to the three names"
+          "Vell's blue day-book, closed",
+          "Vell's second book for gaps, closed with today's entry",
+          "a leaf of cantor's wax folded in Vell's coat"
         ],
         "threads": [
-          "one thin voice is still singing out in the dark",
-          "the party is going to sleep; at first grey Vell will find a ride down to the valley floor before approaching the choir",
-          "Dray Pell's crew leaves at first grey from the upper wall",
-          "the signed leaf is with Corvin and Ilse"
+          "at first grey Vell will find Dray Pell's upper-wall crew or the carter Ostrey for a ride down to the valley floor",
+          "the choir's thin wavering voice has gone quiet but is still out there",
+          "the signed leaf is with Corvin Aldertide and Ilse Corvane Hathe",
+          "the cracked third seal-stone sits in Ilse's bread crock"
         ]
+      },
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a quarter-hour at the step writing both books"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, at the first lamp on its crystal post as the party walks back in from the Terrace Edge; the Chime Line hangs nearly still and one thin voice is a thread in the dark behind them.",
+      "setting": "Outdoors on the Lower Terrace of Harmonic Heights, deep night, on the lowest terrace step beside the first lamp on its crystal post; the Chime Line hangs nearly still above and the thin voice is silent in the dark.",
       "npcsPresent": [
         {
-          "name": "Hessa Dunmarrow",
-          "state": "walking back toward her crate at the edge of the light with the rope coil on her shoulder, paid"
+          "name": "Quill",
+          "state": "sitting a step below Vell, notebook closed against her boot, watching the dark where the voice went"
         },
         {
-          "name": "Quill",
-          "state": "at Vell's elbow, notebook half out of her pocket, quiet"
+          "name": "Hessa Dunmarrow",
+          "state": "settling to sleep on her crate at the far edge of the light, rope coil beside her, paid"
         }
       ],
       "objects": [
         "the first lamp on its crystal post",
         "the Chime Line's tree-sized chimes hanging nearly still",
-        "Vell's blue second notebook, open to the three names"
+        "Vell's blue day-book, closed",
+        "Vell's second book for gaps, closed with today's entry",
+        "a leaf of cantor's wax folded in Vell's coat"
       ],
       "threads": [
-        "one thin voice is still singing out in the dark",
-        "the party is going to sleep; at first grey Vell will find a ride down to the valley floor before approaching the choir",
-        "Dray Pell's crew leaves at first grey from the upper wall",
-        "the signed leaf is with Corvin and Ilse"
+        "at first grey Vell will find Dray Pell's upper-wall crew or the carter Ostrey for a ride down to the valley floor",
+        "the choir's thin wavering voice has gone quiet but is still out there",
+        "the signed leaf is with Corvin Aldertide and Ilse Corvane Hathe",
+        "the cracked third seal-stone sits in Ilse's bread crock"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 4,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 5,
+    "realAnchor": null
   },
   "companions": [
     "quill"
@@ -3503,7 +3482,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 104,
+    "turnsSinceOffer": 105,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7740,17 +7719,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 21.427540082580972,
-    "patient": 1.2958714187648008,
-    "craft": 1.6675007645014874,
-    "generous": 6.256795094331519,
-    "cautious": 21.11215879877187,
-    "strategic": 7.379907881067272,
-    "social": 25.250820542079392,
-    "risky": 3.1971236104878265,
-    "carousing": 0.12228779183977612,
-    "ruthless": 1.4823755566409218,
-    "physical": 0.9609933252797437
+    "cerebral": 20.891851580516448,
+    "patient": 1.2634746332956808,
+    "craft": 1.6258132453889502,
+    "generous": 6.100375216973231,
+    "cautious": 21.58435482880257,
+    "strategic": 8.19541018404059,
+    "social": 24.619550028527406,
+    "risky": 3.1171955202256307,
+    "carousing": 0.11923059704378171,
+    "ruthless": 1.4453161677248987,
+    "physical": 0.93696849214775
   },
   "aptitudes": [
     "silver_tongue",
@@ -7760,7 +7739,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 94,
+  "actionCount": 95,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8079,8 +8058,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797180676559,
-  "rev": 313,
+  "updatedAt": 1797180710651,
+  "rev": 314,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8097,7 +8076,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 36
+    "the_echo_vale": 37
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -8463,10 +8442,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T16:51:16.554Z",
+      "lastAt": "2026-12-13T16:51:50.646Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 27
+      "beats": 28
     }
   ],
   "filmsUnlocked": {
@@ -9035,18 +9014,18 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 88,
-    "choices": 87,
+    "sceneSummary": 89,
+    "choices": 88,
     "questUpdates": 78,
-    "scene": 87,
+    "scene": 88,
     "factUpdates": 58,
     "codexUpdates": 67,
     "placeUpdates": 37,
-    "sceneEnded": 80,
+    "sceneEnded": 81,
     "generateRequest": 2,
-    "characterDeltas": 69,
+    "characterDeltas": 70,
     "npcUpdates": 78,
-    "timeOps": 69,
+    "timeOps": 70,
     "_engineClosedScene": 4,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -9057,7 +9036,7 @@
     "_leads": 2,
     "exchangeOps": 2
   },
-  "_opTurns": 88,
+  "_opTurns": 89,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -9390,12 +9369,12 @@
     "craft": 3,
     "study": 34,
     "help": 7,
-    "careful": 56,
+    "careful": 57,
     "scout": 11,
     "investigate": 30,
     "analyze": 10,
     "persuade": 45,
-    "plan": 11,
+    "plan": 12,
     "risky": 11,
     "discipline": 2,
     "gamble": 1,
@@ -9514,7 +9493,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 58,
+  "_sincePair": 59,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -9653,475 +9632,475 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "location": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "region": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "mapHere": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "groundDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "sovereignMark": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "seats": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "lore": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "traditionMotiveDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "sheetsDetail": {
-      "reached": 32,
-      "produced": 29
+      "reached": 33,
+      "produced": 30
     },
     "rules": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "recentTurns": {
-      "reached": 32,
-      "produced": 29
+      "reached": 33,
+      "produced": 30
     },
     "timeLabel": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "npcRegistryDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "mintedUnmetDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "standingDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "recalledDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "caravansDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "presenceDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "sceneState": {
-      "reached": 32,
-      "produced": 29
+      "reached": 33,
+      "produced": 30
     },
     "holdingsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "archDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "debtsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "questsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "structuredQuestsDetail": {
-      "reached": 32,
-      "produced": 8
+      "reached": 33,
+      "produced": 9
     },
     "traditionArcDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "companionsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "placeMemoryDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "agesMissingDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "newsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "worldArcsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "legendsPursuableDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "reachableDeadDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "resolution": {
-      "reached": 32,
-      "produced": 31
+      "reached": 33,
+      "produced": 32
     },
     "playerInput": {
-      "reached": 32,
+      "reached": 33,
       "produced": 1
     },
     "exactWords": {
-      "reached": 32,
+      "reached": 33,
       "produced": 11
     },
     "travelDirective": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 2
     },
     "encounterOfferDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 32,
-      "produced": 6
+      "reached": 33,
+      "produced": 7
     },
     "teacherOfferDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 16
     },
     "pairDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "heldDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 4
     },
     "placeSlipDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "claimsDetail": {
-      "reached": 32,
-      "produced": 31
+      "reached": 33,
+      "produced": 32
     },
     "evolvedItemsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "perilNote": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "bookkeepingRestate": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "heldMeetDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "repairPanelDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "teacherDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "availableEncounters": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "partyDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "registerDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "legendDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "assignmentsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "schoolsDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "sharedCanonDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "wishesDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "journeyDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "benchDetail": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "housesHereDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 32,
-      "produced": 32
+      "reached": 33,
+      "produced": 33
     },
     "jobsDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 32,
+      "reached": 33,
       "produced": 14
     },
     "passageDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     }
   },
@@ -10283,12 +10262,6 @@
   },
   "storyBefore": [
     {
-      "player": "Tell Ilse you will begin the first leaf here at her table, and ask her to read each line back as you set it down",
-      "summary": "At Ilse's table Vell began the first leaf of the bundle's true account, setting down the three stones, the river-pebble and the spiral-cracked third while Ilse read each line back and confirmed it, leaving the Kept Hunger comparison in.",
-      "narration": "You say it plainly: you will begin the first leaf here, at her table, and you want her to read each line back as you set it down. A true account is only true if the one it's about has heard it. Ilse does not argue. She slides the stone's tea-cloth a hand's width to one side, careful not to let the grey touch the wood, and pulls the stool square to the table.\n\nQuill unfolds a clean sheet from her coat and smooths it flat under your hand. You uncap the blue ink, and the first line goes down slowly, in the copyist's hand you would use for the hall: three seal-stones, wrapped each in grey felt, the lawspeaker's bearing-slip between the second and the third. Ilse reads it back with her finger a little above the page, not touching. \"Yes,\" she says. The second line is the two stones tied back and the river-pebble in the third's felt. She reads it twice, and her voice does not shake, but it gets quieter on the word pebble. \"Yes. That is what I did.\" Verity hums under the table like a held note and finds nothing in it to correct.\n\nThe third line is the one you slow for. You write that the third stone is cracked in a spiral, hairline at the rim and a fingernail wide at the centre, and you set the stone's measure beside it from looking, not from her telling. Ilse reads it back and stops at the end. \"You have put that it is like the Kept Hunger's ring,\" she says. \"I said that. I did not say I would see it written.\" Her hand lies flat beside the cloth. \"Leave it. It is what is on the table.\" Outside, the grey light has gone to the colour of slate, and the kettle on its hook has stopped ticking. The first leaf is a third full.",
-      "at": "2026-12-13T15:35:47.700Z"
-    },
-    {
       "player": "Finish the first leaf and ask Ilse to set her name to it as witness",
       "summary": "Vell finished the first leaf of the bundle's true account at Ilse's table and Ilse wrote her name to it as witness; the account is now fixed and Ilse wants Corvin to have it before the hall does.",
       "narration": "You finish the line you were on, the last of the first leaf, and blot it. Ilse reads it back with her finger held above the page, and then, before you can ask, she reaches across the unwrapped cloth for the pen. \"Where?\" she says.\n\nYou tell her to write it under the final line, her name and her office and the day, and to write it herself. A witness who only nods has witnessed nothing you can point to later. She writes slowly, in a cantor's upright hand, Ilse Corvane Hathe, Cantor of the Lower Terrace, and the Standing Word comes up under the pen like a floorboard settling. The ink dries and the leaf stays as written. Quill lets out her breath at your shoulder. \"That's fixed,\" she says, low. \"Nobody can quietly unsay that one.\"\n\nIlse sets the pen down square to the page and looks at her own name for a while. The unlit lamp, the cooling kettle and the stone on its cloth are all as they were, but she holds herself differently, as someone does who has stopped carrying a thing alone. \"Corvin should have the first leaf,\" she says. \"Not the hall. Corvin. He has been saying never for a season and I let him.\"\n\n*You feel it settle into you — a new steadiness. (Level 8: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
@@ -10338,7 +10311,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 19,
+    "read": 20,
     "found": 2,
     "last": [
       {

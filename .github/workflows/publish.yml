@@ -1,0 +1,66 @@
+# CCODE-801 — PUBLISH THE GAME TO orkstrtdkaos.github.io, AND FINISH WHAT WAS STARTED.
+# GitHub's own "deploy from a branch" begins again on every push to main, and cancels the one that was running. A publish
+# takes about six minutes and a game being played pushes a save every minute or so: on 2026-12-13, 65 of 99 were cancelled,
+# and an update could wait until everybody stopped playing.
+# ⛔ `cancel-in-progress: false` IS THE WHOLE POINT. One runs to its end; the newest of those waiting goes next.
+# ⚠️ It does nothing until the repository publishes from here: Settings → Pages → Source → "GitHub Actions".
+#    To go back: the same setting → "Deploy from a branch" → main, / (root).
+# (The family's own address is a different host with its own deploys: see wrangler.toml.)
+name: publish
+
+on:
+  push:
+    branches: [main]
+    # What no page reads off the site: saves and dev reports go through GitHub's API, and po/ is notes between builders.
+    # They still go up with the next publish. §485 fails if a page starts to read one of these.
+    paths-ignore:
+      - 'characters/**'
+      - 'data/dev/**'
+      - 'po/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    outputs:
+      from: ${{ steps.ask.outputs.from }}
+    steps:
+      # Only a plain "legacy" stops it. If GitHub doesn't answer, publish anyway and let that fail where somebody can see it.
+      - id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          from=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type || true)
+          echo "from=$from" >> "$GITHUB_OUTPUT"
+          echo "The site is published from: ${from:-no answer} (legacy = the branch, workflow = here)"
+
+  publish:
+    needs: source
+    if: needs.source.outputs.from != 'legacy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.again.outputs.page_url || steps.first.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      # The whole folder, as the branch published it. There is no build step.
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: '.'
+      - id: first
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub gives up on a publish after ten minutes, and now and then one fails on its own. Once more, then it's red.
+      - id: again
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v5

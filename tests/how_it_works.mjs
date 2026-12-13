@@ -41063,6 +41063,22 @@ console.log("\n── §484 · a person's sheet changes by a cause, and a first 
   check("§484: how long each telling was is kept with the pair, and the page shows what was written, why, or why not", pair.words.with === 3 && pair.words.without === 5 && /const whyGrew = \(g\) => \(g\.because \? `because: \$\{g\.because\}`/.test(A) && /it wasn't written: \$\{esc\(x\.refused\)\}/.test(A) && /today: readClock\(character\.clock\)\.day, rung: mindRung\(person\)/.test(A) && /g\.old \? "Keep it"/.test(A));
 }
 
+/* ═════ §485 — AN UPDATE THAT HAS STARTED TO PUBLISH FINISHES (CCODE-801; Erik, 2026-12-13) ═════ */
+// GitHub's own publishing starts again on every push and cancels the one that was running: 65 of 99 in one day, each time a save went up.
+console.log("\n── §485 · publishing finishes, and skips only what no page reads (CCODE-801) ──");
+{
+  const Y = rd(".github/workflows/publish.yml"), body = Y.split("\n").filter(l => !/^\s*#/.test(l)).join("\n");
+  check("§485: ⛔ a publish that has started is never cancelled by the next one", /concurrency:\n\s+group: \S+\n\s+cancel-in-progress: false/.test(body) && !/cancel-in-progress: true/.test(body));
+  check("§485: it stands aside while the site is published from the branch, and only for that", /if: needs\.source\.outputs\.from != 'legacy'/.test(body) && /pages: write/.test(body) && /id-token: write/.test(body));
+  const skipped = [...body.matchAll(/- '([^']+)\/\*\*'/g)].map(m => m[1] + "/"), { LIBRARY_INDEX } = await import("../engine/library.js");
+  const paths = []; (function walk(x) { if (!x || typeof x !== "object") return; if (typeof x.path === "string") paths.push(x.path); Object.values(x).forEach(walk); })(LIBRARY_INDEX);
+  const code = ["app.js", ...readdirSync(join(root, "engine")).filter(f => f.endsWith(".js")).map(f => `engine/${f}`)].map(rd).join("\n");
+  paths.push(...[...code.matchAll(/\b(?:fetch|fetchJSON|fetchText|libFetch)\(\s*["'`]([^"'`]+)/g)].map(m => m[1]), ...[...rd("read.html").matchAll(/data-d="([^"]+)"/g)].map(m => m[1]));
+  const lost = (skip) => paths.filter(p => skip.some(s => p.replace(/^\.?\//, "").startsWith(s)));
+  check("§485: ⛔ what it doesn't publish for, no page reads off the site", skipped.length === 3 && paths.length > 30 && !lost(skipped).length, `${paths.length} read; ${lost(skipped).join(", ")}`);
+  check("§485: …and the same look finds it when a page does: the Library's books, the players' names, the shared world", lost(["docs/"]).length > 0 && lost(["players/"]).length > 0 && lost(["world/"]).length > 0);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

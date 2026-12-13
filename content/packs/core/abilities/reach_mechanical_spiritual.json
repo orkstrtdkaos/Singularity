@@ -499,7 +499,12 @@
      "_nameWas": "The Unshaken",
      "gainAxes": [
       "targets"
-     ]
+     ],
+     "mechanic": {
+      "mind": {
+       "resists": true
+      }
+     }
     }
    ],
    "powerSystem": "metaphysical",
@@ -1938,7 +1943,10 @@
    ],
    "mechanic": {
     "magnitude": 3,
-    "duration": 24
+    "duration": 24,
+    "mind": {
+     "resists": true
+    }
    },
    "rankDeltas": [
     {

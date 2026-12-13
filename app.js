@@ -35,7 +35,7 @@ import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat
 import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
-import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
@@ -146,7 +146,8 @@ import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, 
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit } from "./engine/combatants.js";
-import { derivedLevel, authoredFor } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
+import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
+import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
 import { STANCE_NAMES, FIGHT_FAMILIES, FAMILY_WORDS, FAMILY_LANDS, stanceTable, stanceOf, allocateTurn, allyChoice, partyRound } from "./engine/orderofbattle.js";   // CCODE-448: the order of battle
@@ -226,7 +227,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.10";
+const APP_VERSION = "2.33.11";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6773,7 +6774,7 @@ function changeStrands(was = null, { quiet = false } = {}) {
   if (!quiet && onPlayScreen() && !busy) redrawPlay(undefined, said ? { aside: said } : {}); else renderPartyPanel();
   if (tableOn()) tableTurn();
 }
-const notNow = () => (busy ? "One moment." : activeEnc() ? "Not while this is still happening. Finish it first." : tableOn() && (myLock() || hasLocked(sharedScene, character.id) || beingTold(sharedScene)) ? "You have chosen for this round. Go when it has been told." : null);
+const notNow = () => (busy ? "One moment." : isCommanded(character) ? cantBecause(character) : activeEnc() ? "Not while this is still happening. Finish it first." : tableOn() && (myLock() || hasLocked(sharedScene, character.id) || beingTold(sharedScene)) ? "You have chosen for this round. Go when it has been told." : null);
 /** ⛔ I GO MY OWN WAY, AND STAY IN THE PARTY: a scene of my own opens there, unless one of the party is there already. */
 async function goOff(where) {
   const no = notNow(), to = typeof where === "string" ? spotNamed(where) : where; if (no || !to) { if (no) redrawPlay(undefined, { aside: no }); return; }
@@ -7502,7 +7503,7 @@ function withMyPart(write) {
 async function lockForTable(ctx, { resolution = null, label = null, words = null, jobs = [], invitation = null, together = null, taken = 0 }) {
   const tiers = tierParts(ctx), act = resolution?.action || {}, ab = fullCatalog()[act.abilityId || (act.comboAbilities || [])[0]], said = act.label || label || words || "acts", roll = rollForTable(resolution), j = resolution?.joined;
   character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, jobs, invitation, ...(taken ? { taken } : {}),
-    lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, sheet: sheetPart(tiers), ...(together || { own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }) }), ...(roll ? { roll } : {}), ...(!together && ab ? { uses: { id: ab.id, name: ab.name } } : {}), ...(j ? { joined: { by: j.by, craft: j.craft, mine: j.mine, fresh: j.fresh } } : {}) } };
+    lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, sheet: sheetPart(tiers), ...(together || { own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }) }), ...(roll ? { roll } : {}), ...(!together && ab ? { uses: { id: ab.id, name: ab.name, level: (character.abilities || []).find(a => a.abilityId === ab.id)?.level || 1 } } : {}), ...(j ? { joined: { by: j.by, craft: j.craft, mine: j.mine, fresh: j.fresh } } : {}) } };
   if (!together) character.opLossPending = false;   // this lock carries the reminder
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
   saveCharacter(character);
@@ -7523,7 +7524,7 @@ function rollForTable(r) {
 const craftsToJoin = () => (character.abilities || []).map(a => { const ab = fullCatalog()[a.abilityId], c = ab && critFor(ab, { cfg: CONTENT.craftMechanics, cap: CONTENT.rules?.crit?.perCraftCap });
   return ab ? { id: ab.id, name: ab.name, level: a.level || 1, cost: effectiveEnergyCost(ab, character, CONTENT.rules), ...(c ? { crit: c } : {}), ...(ab.wildVariance || ab.powerSystem === "wild_current" ? { wild: true } : {}) } : null; }).filter(Boolean);
 async function goWith(how, id = null, craftId = null) {
-  const wait = busy ? "One moment." : tableHolds(); if (wait || !tableOn() || activeEnc()) { redrawPlay(undefined, wait ? { aside: wait } : {}); return; }
+  const wait = busy ? "One moment." : tableHolds() || cantBecause(character); if (wait || !tableOn() || activeEnc()) { redrawPlay(undefined, wait ? { aside: wait } : {}); return; }
   const who = id ? shortName(partyNameOf(id)) || partyNameOf(id) : "", mine = how === "join" ? craftsToJoin().find(c => c.id === craftId) : null; if (how === "join" && !mine) return;
   const ground = mine ? substrateForAction({ abilityId: mine.id }, hereNow()) : null;
   const no = !mine ? null : ground?.off ? `The lattice is too thin here for ${mine.name}.` : character.energy < mine.cost ? `${mine.name} takes ${mine.cost} energy, and you have ${character.energy}. Rest first, or back them up without a craft.` : null;
@@ -7669,6 +7670,7 @@ async function landRound(row) {
   turn.narration += SEAM;
   const notes777 = withTheOthers(row, mine);
   claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null;
+  turn._rolledBy = Object.entries(row.did || {}).filter(([id, d]) => id !== me && d?.used?.id).map(([id, d]) => { const m = (sharedScene?.party || []).find(x => x.characterId === id); return { id, name: partyNameOf(id), level: m?.level || 1, craft: d.used.id, rank: d.used.level || 1, won: d.degree === "success" || d.degree === "crit_success" }; });   // CCODE-808: a craft of the mind one of us turns on another is theirs only if they rolled it here and won
   character.tableSeat = { ...seat, took: row.n, said: [...(seat.said || []), row.summary].slice(-40) };   // before anything else can fail: a round is never lived twice
   await landTurn({ ok: true, turn }, { resolution: mine?.resolution || null, exactWords: mine?.words || null, playerInput: mine ? mine.lock.label : null, jobs: mine?.jobs || [], invitation: mine?.invitation || null });
   const [told, notes = ""] = String(turn.narration).split(SEAM);
@@ -12119,8 +12121,8 @@ function leanChoices(choices, { again = false, ways = choiceWays() } = {}) {
 const leanPickHtml = () => { const l = leaningOf(character), row = (what, name, opts, cur) => `<div class="lean-row"><span class="lean-name">${name}</span><span class="ob-stance" role="group" aria-label="${name}">${opts.map(([k, n, say]) => `<button type="button" class="${k === cur ? "on" : ""}" data-lean="${what}:${k}" aria-pressed="${k === cur}" title="${esc(say)}">${esc(n)}</button>`).join("")}</span></div>`;
   return `<div class="lean-pick">${row("lead", "Lead with", Object.entries(LEADS).map(([k, v]) => [k, v.name, v.say]), l.lead)}${row("stance", "Stance", STANCE_NAMES.map(s => [s, s[0].toUpperCase() + s.slice(1), STANCE_SAYS[s]]), l.stance)}
     <p class="hint">How your choices lean. ${esc(LEADS[l.lead].say[0].toUpperCase() + LEADS[l.lead].say.slice(1))}; ${esc(STANCE_SAYS[l.stance])}. Nothing is ever taken off the list, and you can always type your own. Your companions start a fight in this stance too, unless you’ve given them their own.</p></div>`; };
-const leanChipsHtml = () => { const l = leaningOf(character), next = (k, all) => all[(all.indexOf(k) + 1) % all.length], lead = next(l.lead, Object.keys(LEADS)), st = next(l.stance, STANCE_NAMES);
-  return `<div class="lean-chips"><button type="button" class="lean-chip${l.lead === "mix" ? "" : " on"}" data-lean="lead:${lead}" title="What your choices lead with. Tap for ${esc(LEADS[lead].name.toLowerCase())}.">Lead with: ${esc(LEADS[l.lead].name.toLowerCase())}</button><button type="button" class="lean-chip${l.stance === "balanced" ? "" : " on"}" data-lean="stance:${st}" title="How bold your choices lean. Tap for ${st}.">Stance: ${l.stance}</button></div>`; };
+const leanChipsHtml = () => { const l = leaningNow(character), next = (k, all) => all[(all.indexOf(k) + 1) % all.length], lead = next(l.lead, Object.keys(LEADS)), st = next(l.stance, STANCE_NAMES);
+  return `<div class="lean-chips"><button type="button" class="lean-chip${l.lead === "mix" ? "" : " on"}" data-lean="lead:${lead}" title="What your choices lead with. Tap for ${esc(LEADS[lead].name.toLowerCase())}.">Lead with: ${esc(LEADS[l.lead].name.toLowerCase())}</button>${l.swayed ? `<span class="lean-chip on" title="Your own setting comes back when it lets go.">Stance: ${l.stance}, and not by your choice</span>` : `<button type="button" class="lean-chip${l.stance === "balanced" ? "" : " on"}" data-lean="stance:${st}" title="How bold your choices lean. Tap for ${st}.">Stance: ${l.stance}</button>`}</div>`; };
 /** What this character would think with, HERE: each craft's chance is the one its card shows (`craftChanceHere`). Null if it can't be worked out; the turn goes on without it. */
 function choiceWays() {
   try {
@@ -12306,13 +12308,14 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
   _mindMissed = [];
+  const mindHeldDetail = mindsAtStart({ resolution, acting: !!(resolution || label || exactWords), said: [encounterWeaveDetail, encounterOfferDetail, sceneState?.setting, character.activeScene?.lastTurn?.narration].filter(Boolean).join(" ") });   // CCODE-808: before anybody is asked anything
   // CCODE-793, 798: the people here and the Canon keeper are asked at the same time, so the two take no longer than the slower of them
   const helped = !activeEnc() && !travelDirective && !(tableOn() && !solo), saidNow = helped ? withAsk(exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "", resolution ? askingNow(character, character.currentLocationId) : null) : "";
   const keeping = helped && keeperOn() ? truthsForThis({ resolution, words: saidNow || smartClamp(playerInput || "", 300) }) : null;
   const minded = helped && mindOn() ? await mindsOfWhoIsHere({ resolution, words: saidNow }) : null, kept = await keeping, truthsDetail = kept ? truthsForGM(kept.truths, { over: kept.over }) : null; waitingSays("The GM is writing…");
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { mindHeldDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -12340,6 +12343,107 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;
+}
+
+/* ── CCODE-808 · A MIND THAT ISN'T ITS OWN (Aevi's agent architecture, §15) ──
+   engine/mindheld.js rolls, holds and writes the prompt; this hands it who is here and what they can do, and shows what came of it. `character._mindTurn` is this turn's dice: made once, however
+   often the GM has to be asked, and gone when the turn is lived. */
+const mindFight = () => activeEnc()?.state?.mode === "skill_battle";   // a fight on the panel has its own moves, and its crafts their own effects there
+const mindYou = () => ({ level: character.level || 1, insight: character.subAttributes?.insight || character.attributes?.mental || 1, crafts: character.abilities || [] });
+/** Somebody else, as the die needs them: how strong they are, and the crafts they are known to hold. */
+function mindPerson(entry) {
+  const sheet = { ...(CONTENT.npcs?.[entry?.id] || {}), ...(entry || {}) }, rank = id => Number((sheet.abilities || []).find(a => (a?.abilityId || a) === id)?.level) || 1;
+  return { level: personSheetFor(sheet, { day: absoluteWorldDay(), cfg: CONTENT.rules?.npcStanding || {} }).level || 1, crafts: personCrafts(sheet, fullCatalog()).crafts.map(c => ({ abilityId: c.id, level: rank(c.id) })), authored: !!CONTENT.npcs?.[entry?.id] };
+}
+const mindCtx = () => ({ you: mindYou(), people: mindPerson, rules: CONTENT.rules, catalog: fullCatalog(), day: readClock(character.clock).day /* the day every other fact of theirs carries */, scene: character.currentLocationId || null, place: hereNow()?.name || null,
+  dead: id => ["dead"].includes(character.npcRegistry?.[id]?.status), log: m => console.warn(`[mind] ${m}`) });
+/** What somebody can do to a mind, the deepest first. */
+const mindCraftsOf = (crafts) => crafts.map(a => { const c = fullCatalog()[a.abilityId || a.id], m = c && mindOf(c, a.level || 1); return m ? { craftId: c.id, craft: c.name, tier: Number(c.tier) || 1, mind: m } : null; }).filter(Boolean).sort((a, b) => ["muddle", "sway", "command"].indexOf(b.mind.does) - ["muddle", "sway", "command"].indexOf(a.mind.does));
+const mindCreature = (c) => ({ id: c.id, name: `the ${c.name}`.replace(/^the the /i, "the "), level: CONTENT.rules?.mind?.creatureLevel?.[c.tier] ?? MIND_RULES.creatureLevel[c.tier] ?? 5, tier: CONTENT.rules?.mind?.creatureTier?.[c.tier] ?? MIND_RULES.creatureTier[c.tier] ?? 2, craft: "", mind: mindOf(c) });
+/** ⛔ WHO THE GM SAYS DID IT, AND WHETHER THEY CAN. `rolled`: what the other players used in the round that carried it. Somebody the story made up can have a craft named for them when their level would let them hold it; a person
+ *  with a sheet of their own has what is on it. */
+function mindSource(by, craft, rolled = []) {
+  if (by && (namesMatch(by, character.name) || by === character.id)) return { self: true };
+  const named = (c) => craft && (c.craftId === craft || String(c.craft).toLowerCase() === String(craft).toLowerCase()), mate = rolled.find(m => m.id === by || namesMatch(m.name, by));
+  if (mate) { const own = mate.won ? mindCraftsOf([{ abilityId: mate.craft, level: mate.rank }])[0] : null; return { id: mate.id, name: mate.name, level: mate.level || 1, player: true, ...(own || { mind: null }) }; }
+  const all = [...Object.values(character.npcRegistry || {}), ...Object.values(CONTENT.npcs || {})].filter(n => n?.name), person = by ? all.find(n => n.id === by) || all.find(n => namesMatch(n.name, by)) : null;
+  if (person) {
+    const p = mindPerson(person), can = mindCraftsOf(p.crafts), loose = !p.authored && craft ? Object.values(fullCatalog()).find(c => c.id === craft || String(c.name).toLowerCase() === String(craft).toLowerCase()) : null;
+    const own = can.find(named) || can[0] || (loose && (Number(loose.tier) || 1) <= topTierFromBands(p.level, CONTENT.rules?.leveling?.tierUnlockBands) ? mindCraftsOf([{ abilityId: loose.id, level: 1 }])[0] : null);
+    return { id: person.id, name: shortName(person.name) || person.name, level: p.level, ...(own || { mind: null }) };
+  }
+  const words = String(by || "").toLowerCase().replace(/[_-]+/g, " ").replace(/^(?:the|a|an) /, "").trim(), beast = words ? (CONTENT.bestiary?.roster || []).find(b => b.id === by || String(b.name).toLowerCase().replace(/^(?:the|a|an) /, "") === words) : null;
+  return beast ? mindCreature(beast) : null;
+}
+/** Who is here and could: the people in the scene, and any creature the telling or the road has just brought. */
+function mindsThatCould(said = "") {
+  const here = (sceneState?.npcsPresent || []).map(n => character.npcRegistry?.[n?.id] || CONTENT.npcs?.[n?.id] || Object.values(character.npcRegistry || {}).find(p => p?.name === n?.name)).filter(p => p?.id && !activeCompanions(character, CONTENT.companions).some(c => c.id === p.id));
+  const people = here.flatMap(p => mindCraftsOf(mindPerson(p).crafts).slice(0, 2).map(c => ({ id: p.id, name: p.name, craft: c.craft, craftId: c.craftId, does: c.mind.does, feeling: c.mind.feeling }))), text = ` ${String(said).toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+  const beasts = (CONTENT.bestiary?.roster || []).filter(b => b.mind && text.includes(` ${String(b.name).toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]+/g, " ").trim()}`)).map(b => ({ id: b.id, name: b.name, craft: "what it is", craftId: "", does: b.mind.does, feeling: b.mind.feeling }));
+  return [...people, ...beasts].slice(0, 4);
+}
+/** ⛔ THE START OF A TURN: what was done under a command is put on its record, whoever is held rolls, and the GM is told how it went. `acting` is false when the player did nothing (a scene opens): then nobody rolls. */
+function mindsAtStart({ resolution = null, acting = true, said = "" } = {}) {
+  try {
+    const t = character._mindTurn = character._mindTurn || {}, hold = mindHold(character), label = resolution?.action?.label;
+    if (acting && !t.rolled) { if (hold?.depth === "commanded" && label && !t.undone) doneUnder(character, hold, label, { day: readClock(character.clock).day }); Object.assign(t, mindsAtTurnStart(character, mindCtx()), { rolled: true }); }
+    t.made = mindFight() ? null : mindMade(character, { resolution, catalog: fullCatalog() });
+    return mindsHeldForGM(character, { turn: t, made: t.made, can: mindFight() ? [] : mindsThatCould(said), undone: t.undone || null, players: tableOn() ? partnersNow().map(p => p.name) : [] });
+  } catch (err) { console.warn("[mind] not rolled:", err?.message || err); return null; }   // it never costs a beat
+}
+/** ⛔ AND WHEN IT IS LIVED: what the GM sent is judged and rolled, the list on the page is what the hold leaves, and a craft turned on somebody's mind costs what it costs. Changes `turn` and `character`. */
+function mindsLand(turn) {
+  const t = character._mindTurn || {}, rolled = turn._rolledBy || []; delete character._mindTurn; delete turn._rolledBy;
+  const r = applyMindOps(character, turn.mindOps || [], { ...mindCtx(), sources: (by, craft) => mindSource(by, craft, rolled), made: t.made, inFight: mindFight() });
+  if (t.you) turn._strain = t.you; if (t.act) turn._act = t.act; if (r.you) turn._reach = r.you;
+  // ⛔ a command that came with no list of its own has none: the usual one was written for a mind still its own, and nothing on it obeys
+  const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
+  choicesHeld(character, turn);
+  for (const x of r.trespass) {
+    const person = character.npcRegistry?.[x.id]; if (!person || !x.noticed) continue;
+    person.relationship = Math.max(-10, Math.min(10, (Number(person.relationship) || 0) - x.weight));
+    const people = [person.tradition, person.traditionId, CONTENT.npcs?.[x.id]?.tradition].find(p => p && CONTENT.traditionIndex?.byId?.[p]), did = { muddle: "clouded their mind", sway: "put a feeling into them that wasn’t theirs", command: "made them do it" }[x.does];
+    if (people) applyStandingOps(character, [{ people, delta: -Math.min(3, x.weight), why: `${x.craft} used on ${person.name}’s mind, against their will` }], { rules: CONTENT.rules, knownPeople: new Set(Object.keys(CONTENT.traditionIndex.byId)), day: absoluteWorldDay() });
+    character._stepAsides = [...(character._stepAsides || []), `${person.name} felt it: you ${did}. They won’t forget whose it was${people ? `, and neither will the ${traditionLabel(people)}` : ""}`].slice(-4);
+  }
+}
+/** ⛔ WHAT A MIND THAT ISN'T THEIRS MAKES OF AN ACT, before anything else about it. True when that is the end of it. Under a command only what obeys is an act at all; one that can't be taken back has its own roll; and going against a feeling takes one first. */
+function mindStops(choice) {
+  const h = mindHold(character); if (!h || !choice) return false;
+  const turn = character.activeScene?.lastTurn || null, over = () => { saveCharacter(character); redrawPlay(turn); return true; };
+  if (h.depth === "commanded") {
+    if (!choice.obeys && !(activeEnc() && choice.encounterAction)) { redrawPlay(turn, { aside: cantBecause(character) }); return true; }
+    if (!choice.undoes || choice.mindRolled) return false;   // a question asked about it in between ("how far does this go?") doesn't roll it again
+    const who = choice.undoesWho ? character.npcRegistry?.[choice.undoesWho] || CONTENT.companions?.[choice.undoesWho] || null : null, mate = who && CONTENT.companions?.[who.id] ? bondOf(character, who.id, CONTENT.rules, CONTENT.companions[who.id].stages)?.bond : null;
+    const r = tryToRefuse(character, choice, { ...mindCtx(), bond: mate ?? who?.relationship ?? 0, withName: who?.name ? shortName(who.name) || who.name : "", vow: /\b(?:vow|oath|sworn|promise|pledge)/i.test(choice.undoes) });
+    if (!r.kept) { choice.mindRolled = true; character._mindTurn = { ...(character._mindTurn || {}), undone: `${choice.label} (${choice.undoes})`, act: r }; return false; }
+    if (turn) {
+      turn._act = r; const left = (turn.choices || []).filter(c => c.label !== choice.label).map(({ obeys, how, undoes, undoesWho, ...c }) => c), mk = (label, sub, tags) => ({ label, attribute: "mental", subAttribute: sub, axes: {}, difficulty: "normal", intentTags: tags, abilityId: null });
+      turn.choices = left.length ? left : [mk("Step back from it, and get your breath", "insight", ["wait"]), mk(`Turn on ${h.by}, while you can`, "insight", ["confront"])];
+    }
+    return over();
+  }
+  if (h.depth !== "swayed" || choice.mindRolled || !goesAgainst(character, choice, mindBold(choice))) return false;
+  const r = tryAgainst(character, mindCtx()); if (r.kept) { choice.mindRolled = true; character._mindTurn = { ...(character._mindTurn || {}), act: r }; return false; }
+  if (turn) turn._act = r; return over();
+}
+/** Under a command nobody sets out, lies down or carries out a plan of their own either. True when they were stopped, and told. */
+const mindStays = () => { const no = cantBecause(character); if (no) renderPlay(character.activeScene?.lastTurn || null, { aside: no }); return !!no; };
+/** How bold a choice is, as the list itself weighs it. */
+const mindBold = (c) => boldness(c, [c.abilityId, ...(c.comboAbilities || [])].filter(Boolean).flatMap(id => familiesOfAbility(fullCatalog()[id], FN_INDEX) || []), obTable());
+/** A roll of it, on the page: what it was, the die, and every part of the chance. Nothing for one they have no way of knowing about. */
+const mindRollHtml = (r) => { const says = rollSays(r); return says ? `<div class="roll-receipt mind-roll">${esc(says)}${r.roll != null ? ` — d100: ${r.roll} vs <span class="roll-chance" data-breakdown="${attrJson({ ...r.breakdown, roll: r.roll })}" tabindex="0" role="button" title="Why this number?">${r.chance} <span class="why-num">why?</span></span>` : ""}</div>` : ""; };
+/** Whose will it is, above the choices. */
+const mindBannerHtml = () => { const b = holdBanner(character); return b ? `<div class="mind-hold mind-${b.depth}" role="status"><strong>${esc(b.title)}</strong>${b.words ? ` <q>${esc(b.words.replace(/^“|”$/g, ""))}</q>` : ""}<span>${esc(b.text)}</span></div>` : ""; };
+/** What a choice has on its button because of it. */
+const mindTagHtml = (c) => { const h = mindHold(character); if (!h) return "";
+  if (h.depth === "commanded" && h.told !== false) return `${c.how ? `<span class="idea-from">${esc(WAYS[c.how] || "")}</span>` : ""}${c.undoes ? `<span class="sense">Can’t be taken back (${esc(c.undoes)}): a roll first, your own will against it</span>` : ""}`;
+  return h.depth === "swayed" && goesAgainst(character, c, mindBold(c)) ? `<span class="idea-from">Against the ${esc(h.feeling)}${h.tried ? ": you have tried that this turn" : ": a roll first"}</span>` : ""; };
+/** 🔧 Dev only: the real thing, from something that isn't there. */
+function mindTry(does) {
+  const turn = character.activeScene?.lastTurn; if (!isDev() || busy || !turn || mindFight()) return;
+  const r = applyMindOps(character, [{ op: "hold", target: "you", by: "the test", does, words: "Go back the way you came, and tell nobody", feeling: "fear" }], { ...mindCtx(), sources: () => ({ id: "dev-test", name: "the test", level: character.level || 1, craft: "", tier: 2, mind: { does, feeling: "fear", lasts: 1, holds: 2 } }) });
+  if (r.you) turn._reach = r.you; if (r.choices && isCommanded(character)) turn.choices = []; choicesHeld(character, turn); saveCharacter(character); redrawPlay(turn);
 }
 
 /* ── CCODE-793, 795 · A MIND FOR THE PEOPLE SPOKEN TO (Aevi's agent architecture, layer 3) ──
@@ -12470,10 +12574,10 @@ function noteNamesTold(texts, shown, ops = {}) {
 }
 async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) {
   const partners773 = partnersNow();
-  const ways = choiceWays();
-  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); noteChoices(character, result.turn?.choices, ways, cleanFrom(result.turn?.choices, besideMe())); } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
+  const ways = choiceWays(), held808 = mindHold(character);   // CCODE-808: a list written under somebody else's will isn't counted as theirs, and under a command it isn't theirs to order
+  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); { const whose = cleanFrom(result.turn?.choices, besideMe()); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
-  try { leanChoices(result.turn?.choices, { ways }); } catch (err) { console.warn("[choices] not put in order:", err?.message || err); }   // CCODE-807
+  try { if (held808?.depth !== "commanded") leanChoices(result.turn?.choices, { ways }); } catch (err) { console.warn("[choices] not put in order:", err?.message || err); }   // CCODE-807
   // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
   if (partners773.length && !result.turn._round) { const said = voicesPartner(result.turn?.narration, partners773); if (said.length) character._partnerVoiced = [...(character._partnerVoiced || []), { at: new Date().toISOString(), who: [...new Set(said.map(h => h.who))], sentences: said.map(h => h.sentence).slice(0, 4) }].slice(-12); }
   if (result.shown) noteNamesTold([result.turn?.narration, result.turn?.onlyYou], result.shown, result.turn);   // CCODE-788
@@ -13548,6 +13652,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
   const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
   applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
+  if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
   // ⛔ SNG-358 — THE ENGINE WAS BUILT AND UNREACHABLE. `testOnlyExports` caught it: holdings.js exported a
@@ -15094,6 +15199,7 @@ async function onChoice(choice) {
   { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776
   // SNG-145: while an intent gate stands, the gate IS the choice — answer it first.
   if (character._pendingIntent) { showAsked(); return; }
+  if (mindStops(choice)) return;   // CCODE-808
   lastPlayerAction = choice?.label || choice?.exactWords || null; // SNG-066: for feedback forensics
   // SNG-230 §6a (behavior): FLEE a fight → enter a CHASE (not a teleport — the chase IS the break-away, with its
   // own frame/stages/freefield); a caught chained chase (abandon) → drop back into the FIGHT. Intercepted BEFORE
@@ -15600,6 +15706,7 @@ async function onFreeform(text) {
   if (busy || _reading || !text.trim()) return;
   { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776: and what was typed stays in the box
   if (character._pendingIntent) { showAsked(); return; } // SNG-145; and what was typed stays in the box
+  { const no = cantBecause(character); if (no) { redrawPlay(undefined, { aside: no }); return; } }   // CCODE-808: under a command nothing typed is an act, by whichever door it comes
   // SNG-246 BUG1: in a SKILL BATTLE a typed move never goes freeform→parseIntent→onChoice→duelRound (that would corrupt
   // the momentum state and double-spend energy). ⛔ CCODE-799 (Aevi's F182): nor is it a strike unless it says so. It was
   // swung as one at once, untold, whatever the words were. It is read for what it does and takes its place in the turn.
@@ -16497,7 +16604,7 @@ function reachOnRoad(locId, roadHours, { halt = false, plan = null } = {}) {
 /** ⛔ SETTING OUT — and TAKING UP THE ROAD AGAIN. The road is walked from where it stands; a traveller who has moved since is shown the road
  *  from where they are, with what was walked kept (`logJourneyOn`). */
 async function setOutOnJourney() {
-  if (busy || roadWalking) return;
+  if (busy || roadWalking || mindStays()) return;
   if (await leaderDecides(l => `The party goes where ${l} goes.`, `set out for ${character?.journey?.destName || "the road"}`, character?.journey?.destId)) return;
   const plan = character?.journey;
   if (!plan || !CONTENT.locations[plan.destId]) return;
@@ -16585,7 +16692,7 @@ async function arriveByRoad(plan) {
 /** ⛔ TAKE THE PERILOUS LEG (SNG-333): the leg is walked, and its plan is run where it ends — step by step, on the resolver a declared gambit
  *  runs on. The plan is kept on the road until it is done, so a closed tab comes back to it rather than past it. */
 async function takeDangerousLeg() {
-  if (busy || roadWalking) return;
+  if (busy || roadWalking || mindStays()) return;
   const plan = character?.journey, u = plan?.underway, g = u?.pending, leg = currentLeg(plan);
   if (!g || !leg || g.legIndex !== leg.i || character.currentLocationId !== leg.fromId) { await setOutOnJourney(); return; }
   const out = walkLegOn(character, plan, { rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog() });
@@ -16688,7 +16795,7 @@ async function finishLegPlan(plan, g, run, failed) {
 
 /** ⛔ GO AROUND the perilous place — the road from here that does not pass through it; what was walked stays walked. */
 async function goAroundDanger() {
-  if (busy || roadWalking) return;
+  if (busy || roadWalking || mindStays()) return;
   const plan = character?.journey, g = plan?.underway?.pending;
   if (!g?.around) return;
   const next = planJourney({ character, destId: plan.destId, content: CONTENT, locations: liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }), rules: CONTENT.rules, catalog: CONTENT.items || {}, abilities: fullCatalog(),
@@ -16723,7 +16830,7 @@ function legPlanHtml(g) {
 }
 
 async function travelTo(locId, { cost } = {}) {
-  if (busy) return;
+  if (busy || mindStays()) return;
   if (await leaderDecides(l => `The party goes where ${l} goes.`, `go to ${CONTENT.locations?.[locId]?.name || "another place"}`, locId)) return;
   // SNG-273: a closing world makes the ROADS cost more. ✅ CCODE-772: that is a journey's to count (`planJourney`'s `slow`); the only `cost` given here is a gate's, and a gate is no road
   noteGeneratedAttention(locId, "revisit", readClock(character.clock).day); // §2: returning to a grown place keeps it alive
@@ -16794,7 +16901,7 @@ function restBody(kind) {
 }
 
 async function rest(kind = "sleep") {
-  if (busy) return;
+  if (busy || mindStays()) return;
   if (await leaderDecides(l => kind === "breather" ? `The party stops when ${l} does.` : `The party sleeps when ${l} does.`, kind === "breather" ? "stop for an hour" : "sleep until morning")) return;
   const { r, infirmary, infirmaryHealth, rested, gained } = restBody(kind);
   countRest(character, kind === "breather" ? "breather" : "sleep");   // CCODE-771: the party rests with its leader
@@ -24639,11 +24746,11 @@ function renderCharacterScreen() {
         ${(character._exchangeReceipts || []).filter(r => r.settled).map(r => `<p class="hint" style="margin-top:4px">${esc(r.said || `Paid ${r.paid} ${r.currency}`)}${r.bargain?.ok ? ` — bargained down from ${r.bargain.price}` : ""}.</p>`).join("")}</div>`;
     })()}
     ${(() => {
-      const { all, needMending } = activeConditions(character);
+      const needMending = activeConditions(character).needMending.filter(c => c.kind !== "mind"), all = activeConditions(character).all.filter(c => c.kind !== "mind" || c.told !== false).map(c => c.kind !== "mind" ? c : { ...c, name: c.depth === "commanded" ? `Under ${c.by}’s word` : c.depth === "swayed" ? `Full of ${c.feeling} that isn’t yours` : "Your head is full of fog", mind: true });   // CCODE-808: what they don't know of isn't on their sheet
       if (!all.length) return "";
       const mend = new Set(needMending.map(c => c.id));
       return `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">What you are carrying</h3>
-        <div class="opt-row">${all.map(c => `<span class="opt" style="cursor:default${mend.has(c.id) ? ";border-color:var(--danger)" : ""}" title="${mend.has(c.id) ? "A night will not lift this — it has to be healed." : "A full night's rest will lift this."}">${esc(c.name || c.id)}${mend.has(c.id) ? " — needs mending" : ""}</span>`).join("")}</div>
+        <div class="opt-row">${all.map(c => `<span class="opt" style="cursor:default${mend.has(c.id) ? ";border-color:var(--danger)" : ""}" title="${c.mind ? `It came from ${esc(c.by)}. You strain against it every turn.` : mend.has(c.id) ? "A night will not lift this — it has to be healed." : "A full night's rest will lift this."}">${esc(c.name || c.id)}${mend.has(c.id) ? " — needs mending" : ""}</span>`).join("")}</div>
         ${needMending.length ? `<p class="hint" style="margin-top:6px">${needMending.length} of these will not lift with rest. Find a mend.</p>` : ""}</div>`;
     })()}
     ${(() => {
@@ -25534,6 +25641,7 @@ function questResolveCtx() {
 }
 
 async function resolveQuestOutcome(questId, outcomeId, { onDone } = {}) {
+  if (mindStays()) return;   // CCODE-808
   const q = myQuests().find(x => x.id === questId);
   const o = q && (q.outcomes || []).find(x => x.id === outcomeId);
   if (!q || !o) return;
@@ -28558,6 +28666,7 @@ async function autofillGambitFromConversation(announce = true) {
  *  no draft yet, auto-fill from the conversation (Design Law 1: extracted, then editable). Otherwise
  *  open blank / resume the existing draft. */
 function openGambitBuilder() {
+  if (mindStays()) return;
   if (gambitDraft || !hasPlanDiscussion()) { renderGambitBuilder(); return; }
   gambitDraft = { goal: "", steps: [{ text: "", fallback: "" }], assessed: null };
   renderGambitBuilder("Reading your conversation for the plan…");
@@ -28565,6 +28674,7 @@ function openGambitBuilder() {
 }
 
 async function runGambit() {
+  if (mindStays()) return;   // CCODE-808
   const g = gambitDraft;
   const ctx = gambitCtx();
   const run = { receipts: [], tries: [], adaptLeft: adaptationPointsFor(profile, CONTENT.rules), fallbackUsed: {} , abandoned: false };
@@ -31075,7 +31185,9 @@ function renderPlay(turn, opts = {}) {
     // ⭐ in CCODE-06, putting the control next to the plumbing instead of next to the thing it acts on.
     // SNG-252b §2b: the ribbon may already have claimed this beat — when an encounter is live the SCENE
     // leads the ribbon. Rendered here only when it did not, so the prose appears exactly once.
+    main += mindRollHtml(turn._strain);   // CCODE-808: rolled before it was told
     if (!beatPlacedInRibbon) main += beatHtml;
+    main += mindRollHtml(turn._reach) + mindRollHtml(turn._act);
     if (turn.momentArt) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
     // SNG-168 §2: post THIS turn to the family feed — the value is the CHOOSING (a moment you loved), never
     // automatic. Only when family-sync is on (a shared feed needs the shared repo). Not canon — a scrapbook post.
@@ -31109,7 +31221,9 @@ function renderPlay(turn, opts = {}) {
       if (c.emergenceId && !validEmergenceId(character, CONTENT.emergence, CONTENT.rules, c.emergenceId)) c.emergenceId = null;
     }
     _joinDrawn = joinKey();
-    if ((turn.choices || []).length > 1) main += leanChipsHtml();   // CCODE-807
+    const mind808 = mindHold(character); main += mindBannerHtml();   // CCODE-808: whose will it is
+    if (mind808?.depth === "commanded" && !activeEnc() && !(turn.choices || []).some(c => c?.obeys)) { turn.choices = []; choicesHeld(character, turn); }   // a list from before it took hold has nothing on it they could do
+    if ((turn.choices || []).length > 1 && mind808?.depth !== "commanded") main += leanChipsHtml();   // CCODE-807
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
       const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${atTable ? `for ${esc(c.toPartner.name)}` : `${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn`}</span>` : "";   // CCODE-773; at the table they take it in the same telling
@@ -31148,11 +31262,11 @@ function renderPlay(turn, opts = {}) {
         // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.
         const chance = successChance({ character, action, location, rules, aptitudeMods: modsWith(mods, jointOf(c)), skillBonus: skillBonus(character, action.tags, rules).bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) });   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
           // CCODE-746: and how hard it will be spent
-        const sense = senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
+        const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
         // ways it lands, drawn from the same rounded chance the words give (`sensedOdds`); below it, nothing more than the words.
-        const sensed = sensedOdds(chance, sense.tier, { crit: critProfile({ rules, action, character, aptitudeMods: mods }), partialBand: rules.d100?.partialBand });
+        const sensed = mind808?.depth === "muddled" ? null : sensedOdds(chance, sense.tier, { crit: critProfile({ rules, action, character, aptitudeMods: mods }), partialBand: rules.d100?.partialBand });
         if (sensed) senseHtml += oddsBarHtml(sensed, { wide: true });
       }
       // SNG-015 Part B: fast tap = auto intensity + default ability; ⚙ expand-to-tune
@@ -31176,7 +31290,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${ideaHtml(c)}${mindTagHtml(c)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -31197,7 +31311,8 @@ function renderPlay(turn, opts = {}) {
   main += `</div>`;
   if (turn || opts.error || opts.gmAside || opts.aside || (!busy && !opts.thinking)) {
     // SNG-031: surface the (fully-built) gambit system on genuinely plan-apt turns
-    const apt = !askMode && isGambitApt(turn) && !gambitHintDismissed && gambitHintCooldown <= 0;
+    const shut = !askMode && cantBecause(character);   // CCODE-808: nothing to type in but the question to the GM, which always works
+    const apt = !askMode && !shut && isGambitApt(turn) && !gambitHintDismissed && gambitHintCooldown <= 0;
     if (apt) {
       main += `<div class="gambit-hint"><span>This looks like a job for a plan.</span>
         <button class="opt" id="gambit-hint-go">⚙ Plan a Gambit</button>
@@ -31211,12 +31326,12 @@ function renderPlay(turn, opts = {}) {
     // outside its one border. Erik's ask was the whole encounter in one container, and for a fight or a
     // standoff the skill-battle panel IS the action choices; leaving it here would have left the commonest
     // kinds exactly as split as before.
-    main += `${askAlongHTML()}<div class="freeform">
+    main += `${shut ? "" : askAlongHTML()}<div class="freeform${shut ? " mind-shut" : ""}">
       <div class="mode-chips">
         <button id="mode-act" class="mode-chip ${askMode ? "" : "active"}" title="Act in the scene">Act</button>
         <button id="mode-ask" class="mode-chip ${askMode ? "active" : ""}" title="Ask the GM out-of-character — context, rules, what your character would know. Never advances the story.">Ask GM</button>
       </div>
-      <input id="freeform-input" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : askingNow(character, character.currentLocationId) && !character.askingAlong.sent ? "Add what you do, or only ask…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
+      ${shut ? `<p class="mind-tell">${esc(mindHold(character)?.told === false ? NOTHING_ELSE : "There is nothing else you can do.")}</p></div>` : `<input id="freeform-input" aria-label="${askMode ? "Ask the GM" : "Your action"}" placeholder="${activeEnc() && !askMode ? "Describe your move — the encounter's rules bind it…" : askMode ? "Ask the GM anything — context, rules, what you'd know…" : askingNow(character, character.currentLocationId) && !character.askingAlong.sent ? "Add what you do, or only ask…" : "Or do something else — describe it…"}" ${busy ? "disabled" : ""}>
       <button id="freeform-go" ${busy ? "disabled" : ""}>${askMode ? "Ask" : "Do it"}</button>
       ${activeEnc() && activeEnc().state?.mode !== "skill_battle" ? `<button id="moves-open" class="mode-toggle ${movesOpen ? "apt" : ""}" title="Encounter moves — grouped by family (ward / sense / strike …) + the ways out. Rules enforced." ${busy ? "disabled" : ""}>⚙ Moves</button>` : ""}
       ${/* ⛔ CCODE-493 (ERIK, 2026-09-25): "you can remove the 'Rich' button from this bar. the Retell with more
@@ -31224,7 +31339,7 @@ function renderPlay(turn, opts = {}) {
             door to it. `✦ Tell it again, richer` does the same job AFTER the beat, where you can see whether the
             telling was worth spending more on; this one asked you to bet BEFORE you had read anything. The
             default still lives in Settings, and `_richNextTurn` stays wired for it. */""}
-      <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`;
+      <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`}`;
   }
   if (slots) main += `<div id="table-chat-slot"></div>`;
   main += mindHTML(turn?.narration, turn);   // CCODE-793: nothing at all unless the trial is on
@@ -31232,7 +31347,7 @@ function renderPlay(turn, opts = {}) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${
       flavors.map(f => `<button class="dev-fire" data-fire="${f}">${f}</button>`).join("")
-    }<button class="dev-fire" data-fire-aggro="fight" title="SNG-246: fire a fight as the AGGRESSOR — the engage button reads 'Press the attack', not 'stand and meet it'">⚔ attack (you start it)</button></div><div class="dev-hint">Fires the flavor here (danger gate bypassed for testing). Fight/chase/dangerous show a decline/flee choice before anything starts. <b>⚔ attack</b> frames YOU as the aggressor. Each combat round now writes a receipt + machine-tab log (🔬 Machine → Combat rounds → Copy).</div></div>`;
+    }<button class="dev-fire" data-fire-aggro="fight" title="SNG-246: fire a fight as the AGGRESSOR — the engage button reads 'Press the attack', not 'stand and meet it'">⚔ attack (you start it)</button>${["muddle", "sway", "command"].map(d => `<button class="dev-fire" data-mindtry="${d}" title="Something reaches for your mind, and the die is thrown. Tap again if you keep it.">🌀 ${d}</button>`).join("")}</div><div class="dev-hint">Fires the flavor here (danger gate bypassed for testing). Fight/chase/dangerous show a decline/flee choice before anything starts. <b>⚔ attack</b> frames YOU as the aggressor. Each combat round now writes a receipt + machine-tab log (🔬 Machine → Combat rounds → Copy).</div></div>`;
   }
   const wasOpen = onPlayScreen(), reading = wasOpen ? storyPlace() : null;
   main += `<section class="story-col" id="story-so-far" aria-label="The story so far">${storyColumnHtml(turn?.narration || null, { telling: !!opts.thinking })}</section></div>`;
@@ -31311,6 +31426,7 @@ function renderPlay(turn, opts = {}) {
   for (const btn of app.querySelectorAll("[data-travel]")) btn.onclick = () => travelTo(btn.dataset.travel);
   for (const btn of app.querySelectorAll("[data-fire]")) btn.onclick = () => { if (!busy) fireEncounter(btn.dataset.fire, { dev: true }); };
   wireMind();
+  for (const btn of app.querySelectorAll("[data-mindtry]")) btn.onclick = () => mindTry(btn.dataset.mindtry);
   for (const btn of app.querySelectorAll("[data-fire-aggro]")) btn.onclick = () => { if (!busy) fireEncounter(btn.dataset.fireAggro, { dev: true, aggressor: true }); };
   for (const btn of app.querySelectorAll("[data-join]")) btn.onclick = async () => {
     if (busy) return;

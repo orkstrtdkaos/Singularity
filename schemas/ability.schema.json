@@ -223,6 +223,61 @@
       "string"
      ]
     },
+    "mind": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "CCODE-808 (Aevi's architecture, §15f): what this does to somebody's mind, and the only thing engine/mindheld.js reads. Either `does`, with `reach`, `lasts` and `holds`, or `resists`. A craft without it can't sway or command anybody, whatever a telling says.",
+     "properties": {
+      "does": {
+       "type": "string",
+       "enum": [
+        "muddle",
+        "sway",
+        "command"
+       ]
+      },
+      "feeling": {
+       "type": "string",
+       "enum": [
+        "fear",
+        "rage",
+        "longing",
+        "awe",
+        "grief",
+        "calm"
+       ],
+       "description": "For a sway: what it fills them with."
+      },
+      "reach": {
+       "type": "string",
+       "enum": [
+        "one person",
+        "those who were there",
+        "a place",
+        "a people",
+        "the world"
+       ]
+      },
+      "lasts": {
+       "type": "string",
+       "enum": [
+        "this scene",
+        "a day",
+        "some days",
+        "until it's broken"
+       ]
+      },
+      "holds": {
+       "type": "integer",
+       "minimum": 1,
+       "description": "How many turns running it can hold somebody before their roll comes at an edge that grows (Erik: 'skill dependent'). A hedge-charm, one; a capstone, many."
+      },
+      "resists": {
+       "type": "boolean",
+       "description": "A ward: its holder keeps their own mind better, by its rank, without casting it."
+      }
+     }
+    },
     "wardTypes": {
      "type": "array"
     },
@@ -478,6 +533,61 @@
          "number",
          "string"
         ]
+       },
+       "mind": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "The same, from this rank on.",
+        "properties": {
+         "does": {
+          "type": "string",
+          "enum": [
+           "muddle",
+           "sway",
+           "command"
+          ]
+         },
+         "feeling": {
+          "type": "string",
+          "enum": [
+           "fear",
+           "rage",
+           "longing",
+           "awe",
+           "grief",
+           "calm"
+          ],
+          "description": "For a sway: what it fills them with."
+         },
+         "reach": {
+          "type": "string",
+          "enum": [
+           "one person",
+           "those who were there",
+           "a place",
+           "a people",
+           "the world"
+          ]
+         },
+         "lasts": {
+          "type": "string",
+          "enum": [
+           "this scene",
+           "a day",
+           "some days",
+           "until it's broken"
+          ]
+         },
+         "holds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "How many turns running it can hold somebody before their roll comes at an edge that grows (Erik: 'skill dependent'). A hedge-charm, one; a capstone, many."
+         },
+         "resists": {
+          "type": "boolean",
+          "description": "A ward: its holder keeps their own mind better, by its rank, without casting it."
+         }
+        }
        },
        "wardTypes": {
         "type": "array"

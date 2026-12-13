@@ -39,7 +39,7 @@ file is replaced.**
 
 | bucket | n | means |
 |---|---|---|
-| ✅ **READ** | **102** | a play-path file names it outside a comment |
+| ✅ **READ** | **103** | a play-path file names it outside a comment |
 | ⛔ **DARK** | **14** | **no literal reader anywhere** — see the four lies below |
 | ⚠️ **CI-ONLY** | **2** | the only consumer is a test. **That is a real consumer for correctness and not one for play** |
 | ⚠️ **COLLISION** | **0** | the name is live, but on a *different owner* |
@@ -660,6 +660,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `delta` | 511 | `rankDeltas`×511 | ✅ READ | `arceffects.js`, `companions.js`, `economy.js` |
 | `from` | 511 | `rankDeltas`×511 | ✅ READ | `affiliation.js`, `armory.js`, `art.js` |
 | `kind` | 489 | `rankDeltas`×489 | ✅ READ | `arceffects.js`, `armory.js`, `art.js` |
+| `mechanic` | 437 | `root`×425 `tree`×12 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `powerSystem` | 434 | `root`×432 `tree`×2 | ✅ READ | `art.js`, `backfill.js`, `braids.js` |
 | `id` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `affinities.js`, `arceffects.js` |
 | `tier` | 432 | `root`×432 | ✅ READ | `backfill.js`, `battle_turn.js`, `borncontract.js` |
@@ -674,7 +675,6 @@ contribute to authored dice without recreating the double-scaling bug.
 | `plainly` | 432 | `root`×432 | ✅ READ | `fight_words.js`, `generate.js`, `gm.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
-| `mechanic` | 425 | `root`×425 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |
 | `energyCost` | 414 | `root`×414 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `levelReq` | 408 | `root`×408 | ✅ READ | `backfill.js`, `braids.js`, `company.js` |
@@ -707,6 +707,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `stage` | 27 | `tree`×27 | ✅ READ | `arceffects.js`, `art.js`, `authormode.js` |
 | `subAttribute` | 27 | `root`×27 | ✅ READ | `affinities.js`, `battle_turn.js`, `choosing.js` |
 | `push` | 26 | `mechanic`×26 | ✅ READ | `affinities.js`, `arceffects.js`, `armory.js` |
+| `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `battle_turn.js`, `cityplan.js`, `claude.js` |
 | `backlash` | 23 | `root`×23 | ✅ READ | `gm.js`, `app.js` |
 | `conserveSuppresses` | 23 | `root`×23 | ✅ READ | `app.js` |
 | `traditionV2` | 21 | `root`×21 | ⛔ DARK | — |

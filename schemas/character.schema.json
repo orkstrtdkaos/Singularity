@@ -64,6 +64,11 @@
       "enum": ["she/her", "he/him", "they/them"],
       "description": "How the player asked for their character to be spoken of (Character screen, Appearance). The narration and the portraits read it; romance reads `sex`, which is a separate answer. Absent means not said. CCODE-756, 2026-12-12."
     },
+    "conditions": {
+      "type": "array",
+      "description": "What they are carrying that a round doesn't end (engine/conditions.js): `{id, kind, by, magnitude?, persistUntilHealed?, sinceDay}`. One of them can be of the mind (`id` and `kind` \"mind\"), and then it also carries what a person's `held` does. CCODE-808: what has hold of the character's mind (engine/mindheld.js): `depth` muddled, swayed or commanded; `by`, `byId`, `craft` and its `tier` and `level`; `words` of a command, `feeling` of a sway, `untrue` of a muddle; `holds` (how many turns running before the roll comes at an edge) and `turns` so far; `lasts`, `until` (a day) or `scene` (the place it doesn't reach past); `told` (false: they don't know it is anybody's doing); `fact` (the line in the ledger that says so).",
+      "items": { "type": "object" }
+    },
     "establishedFacts": {
       "type": "array",
       "description": "The ledger (engine/facts.js, engine/claims.js): what the story has shown, what people have said, and what a craft makes pass for true. Never trimmed. A line with no `basis` is `shown`, which is every line written before 2026-12-12. Declared with CCODE-764 to 769.",
@@ -77,6 +82,8 @@
           "subjectId": { "type": ["string", "null"] },
           "by": { "type": "string" }, "to": { "type": "string" }, "at": { "type": "string" },
           "pinned": { "type": "boolean" },
+          "will": { "type": "boolean", "description": "CCODE-808: this line says that one person had another under a command. `under` is what was done while it held, each with its day, and `undoes` what that destroyed for good: the command is its cause. `unknown`: the one it happened to doesn't know." },
+          "under": { "type": "array", "items": { "type": "object" } }, "unknown": { "type": "boolean" },
           "status": { "type": "string", "enum": ["open", "confirmed", "refuted", "exposed", "faded", "true_now"], "description": "For a claim or a held lie: what has come of it. `faded`: the craft stopped carrying it. `true_now`: the character made it so." },
           "saidBy": { "type": ["string", "null"], "description": "Who claimed it: a registry id, `you` for the character, or a slug for somebody with no record." },
           "saidByName": { "type": "string" },

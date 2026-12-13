@@ -100,7 +100,14 @@
    "mechanic": {
     "magnitude": 5,
     "duration": 6,
-    "scope": 2
+    "scope": 2,
+    "mind": {
+     "does": "sway",
+     "feeling": "longing",
+     "reach": "one person",
+     "lasts": "this scene",
+     "holds": 2
+    }
    },
    "rankDeltas": [
     {
@@ -1117,7 +1124,14 @@
     "magnitude": 6,
     "duration": 4,
     "variance": 4,
-    "damageType": "appetite"
+    "damageType": "appetite",
+    "mind": {
+     "does": "sway",
+     "feeling": "fear",
+     "reach": "one person",
+     "lasts": "this scene",
+     "holds": 2
+    }
    },
    "rankDeltas": [
     {
@@ -2051,7 +2065,14 @@
     "magnitude": 7,
     "duration": 720,
     "scope": 2,
-    "note": "T-IV, incapacitating"
+    "note": "T-IV, incapacitating",
+    "mind": {
+     "does": "sway",
+     "feeling": "longing",
+     "reach": "one person",
+     "lasts": "until it's broken",
+     "holds": 5
+    }
    },
    "rankDeltas": [
     {
@@ -2514,7 +2535,15 @@
      "_functionsWas": [
       "reveal",
       "bind"
-     ]
+     ],
+     "mechanic": {
+      "mind": {
+       "does": "command",
+       "reach": "one person",
+       "lasts": "this scene",
+       "holds": 2
+      }
+     }
     },
     {
      "rank": 2,
@@ -2530,7 +2559,15 @@
      "_nameWas": "The Held Lever",
      "gainAxes": [
       "range"
-     ]
+     ],
+     "mechanic": {
+      "mind": {
+       "does": "command",
+       "reach": "one person",
+       "lasts": "a day",
+       "holds": 3
+      }
+     }
     },
     {
      "rank": 3,
@@ -2544,7 +2581,15 @@
      "gains": "deepen",
      "harmRung": "incapacitating",
      "_nameWas": "The Long Lever",
-     "gainAxes": []
+     "gainAxes": [],
+     "mechanic": {
+      "mind": {
+       "does": "command",
+       "reach": "one person",
+       "lasts": "some days",
+       "holds": 4
+      }
+     }
     }
    ],
    "challengeTypes": [
@@ -4723,7 +4768,14 @@
      "failure": "A child laughs, and the moment does not recover."
     },
     "note": "hobble. ⛔ ERIK 2026-08-30 NAMED IT: 'I LIKE THE TRUE FORM SKILL — MAJESTY.' ⚠️ `feeling`, INTRINSIC, and `requiresSelf` — awe needs somebody home. ✅ AND ERIK'S FRAMING IS WHAT MAKES IT MORE THAN AWE: 'THEY INVESTED THEIR NANOTECH INTO DISPLAYS.' **THE TERROR IS A PURCHASED EFFECT** — a Seraph revealing what they are is showing you what a congregation paid for, and it works. ⛔ The aesthetic was authored and no craft delivered it: 'unbearable choral certainty', 'golden blood, fire in marble brightly lit halls'.",
-    "requiresSelf": true
+    "requiresSelf": true,
+    "mind": {
+     "does": "sway",
+     "feeling": "awe",
+     "reach": "those who were there",
+     "lasts": "this scene",
+     "holds": 2
+    }
    },
    "tree": [
     {

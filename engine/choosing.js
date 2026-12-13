@@ -9,6 +9,7 @@
 // ⛔ The list is what they'd think of, never what they may do: anything typed resolves as it always has.
 
 import { smartClamp } from "./namematch.js";
+import { swayStance } from "./mindheld.js"; // CCODE-808
 import { stanceTable, stanceOf } from "./orderofbattle.js";   // one stance, in and out of a fight
 
 const arr = x => (Array.isArray(x) ? x.filter(Boolean) : []);
@@ -29,7 +30,7 @@ export function strongest(subs) {
 
 /** What this character would think with. `crafts`: the ones they hold, each with the `chance` it has here (null where that can't be told). `beside`: who is with them and could have an idea. Pure. */
 export function waysOfThinking(character, { background = null, crafts = [], missing = [], beside = [], day = null, kind = null, hard = -15 } = {}) {
-  const bio = character?.bio && typeof character.bio === "object" ? character.bio : {}, lean = leaningOf(character), fresh = freshFrom(crafts, character, { day, kind }), tired = tiredLead(character);
+  const bio = character?.bio && typeof character.bio === "object" ? character.bio : {}, lean = leaningNow(character), fresh = freshFrom(crafts, character, { day, kind }), tired = tiredLead(character);
   return {
     lean, fresh, braid: lean.lead === "new" ? untriedPair(crafts, fresh, character) : null, tired: tired ? { id: tired, name: arr(crafts).find(c => c.id === tired)?.name || tired } : null,
     name: character?.name || "the character", ...strongest(character?.subAttributes),
@@ -76,6 +77,8 @@ export const LEADS = { best: { name: "My best", say: "what you’re strongest at
 export const STANCE_SAYS = { cautious: "looking, guarding and mending come before striking", balanced: "no stance is favoured", aggressive: "striking, breaking and pressing come first" };
 /** The two settings, whatever the save holds. Pure. */
 export const leaningOf = character => ({ lead: Object.hasOwn(LEADS, character?.lean?.lead || "") ? character.lean.lead : "mix", stance: stanceOf(character?.lean?.stance) });
+/** The same, for the list itself: a feeling that isn't theirs sets the stance while it has them (CCODE-808), and their own setting waits. Pure. */
+export const leaningNow = character => { const l = leaningOf(character), st = swayStance(character); return st ? { ...l, stance: st, swayed: true } : l; };
 /** A craft that has led this many turns running steps back a place, whatever the settings. */
 export const LED_RUN = 3;
 export const tiredLead = (character) => { const last = (Array.isArray(character?._choiceLed) ? character._choiceLed : []).slice(-LED_RUN); return last.length === LED_RUN && last[0] && last.every(x => x === last[0]) ? last[0] : null; };

@@ -58,6 +58,7 @@ import { isMinorProfile } from "./playerprofile.js";
 import { inventoryForGM } from "./inventory.js";
 import { companionsForGM, activeCompanions } from "./companions.js";
 import { waysForGM } from "./choosing.js";   // CCODE-803
+import { isCommanded } from "./mindheld.js";   // CCODE-808
 import { questsForGM, structuredQuestsForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
 import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wiring: legends pursuable as teachers; SNG-591: the rung a meeting happens across
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
@@ -630,7 +631,10 @@ export const GM_CONTEXT = [
     build: (env) => env.ephemera?.truthsDetail ?? (env.asked ? truthsForGM(pickTruths(env.character, { words: env.asked, locationId: env.character?.currentLocationId, placeName: id => env.CONTENT?.locations?.[id]?.name || id }), { secrets: false }) : null) },
   { key: "choiceWaysDetail", builder: "choosing.waysOfThinking → waysForGM", carries: ["what the character is best and worst at", "the crafts most likely to land here", "what their days are made of and what moves them", "what they have no craft for", "who is beside them and could have an idea"],
     reachedBy: "always, outside a fight on the panel", spec: "CCODE-803 (Aevi's architecture §14)", views: ["turn"],
-    build: (env) => env.app.activeEnc?.()?.state?.mode === "skill_battle" ? null : waysForGM(env.app.choiceWays?.() || null) },
+    build: (env) => env.app.activeEnc?.()?.state?.mode === "skill_battle" || isCommanded(env.character) /* under a command the list isn't theirs, nor an idea of somebody beside them */ ? null : waysForGM(env.app.choiceWays?.() || null) },
+  { key: "mindHeldDetail", builder: "mindheld.mindsAtTurnStart → mindsHeldForGM (app.js)", carries: ["that the character is muddled, swayed or commanded: by whom, with what words, and how this turn's roll against it went", "the same for anybody else in the story", "what the choices must be while it lasts", "who here could do it, and that the telling stops before the die", "that a won craft of the player's can do it to somebody"],
+    reachedBy: "somebody is held, or somebody here could do it, or the player won a craft that does", spec: "CCODE-808 (Aevi's architecture §15)", views: ["turn"],
+    build: (env) => env.ephemera?.mindHeldDetail ?? null },
   { key: "npcMindDetail", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the people the act is towards want in this moment, fear, would do and say, and keep back"],
     reachedBy: "developer play, unless it is switched off (Machine, Model & cost): somebody who matters is spoken to in an ordinary scene", spec: "CCODE-793, 795", views: ["turn"],
     build: (env) => env.ephemera?.npcMindDetail ?? null },

@@ -1427,7 +1427,16 @@
       "targets": 1
      },
      "grants": "Let it show. One living thing looks at you and understands exactly what it is standing in front of, and its own ending arrives early on the back of that. It is badly weakened — hands unsteady, judgement narrowed — and whatever clever thing it was doing, it Stops: the flank, the feint, the held formation abandoned for a wild swing or a run. You do not choose which.",
-     "cannot": "The peaceful shrug this off at this rank — an old soldier, a Rootkin who has planted their tree — and look at you with something close to pity. And there is nothing to break in a foe who had committed to nothing."
+     "cannot": "The peaceful shrug this off at this rank — an old soldier, a Rootkin who has planted their tree — and look at you with something close to pity. And there is nothing to break in a foe who had committed to nothing.",
+     "mechanic": {
+      "mind": {
+       "does": "sway",
+       "feeling": "fear",
+       "reach": "one person",
+       "lasts": "this scene",
+       "holds": 1
+      }
+     }
     },
     {
      "rank": 2,
@@ -1450,7 +1459,16 @@
       "targets": 6
      },
      "grants": "Everyone who can see you sees it. A line, a crowd, a watch-house — formations come apart, conversations stop mid-word, and every committed line in the place is dropped at once. The carrion birds arrive during this, and everyone notices them arrive.",
-     "cannot": "A frightened crowd is a stampede, and a stampede does not check who is in its way. Including you. You still do not choose how any of them act."
+     "cannot": "A frightened crowd is a stampede, and a stampede does not check who is in its way. Including you. You still do not choose how any of them act.",
+     "mechanic": {
+      "mind": {
+       "does": "sway",
+       "feeling": "fear",
+       "reach": "one person",
+       "lasts": "this scene",
+       "holds": 2
+      }
+     }
     },
     {
      "rank": 3,
@@ -1474,7 +1492,16 @@
       "targets": 1
      },
      "grants": "It Stops being a display and becomes Knowledge. One living thing knows its ending with your own professional clarity and cannot un-know it — and here the peaceful are reached, because you are no longer showing them death. You are showing them dying badly, dying unattended, dying with the thing unfinished. You have seen all three and they can tell. What comes back is rarely aimed: the terrified turn on whoever is nearest, and nearest is often a friend.",
-     "cannot": "You Still do not choose — not the reaction, and not who they turn on. Some of them will thank you. Some of them will never be right again. You will not be able to tell in advance which."
+     "cannot": "You Still do not choose — not the reaction, and not who they turn on. Some of them will thank you. Some of them will never be right again. You will not be able to tell in advance which.",
+     "mechanic": {
+      "mind": {
+       "does": "sway",
+       "feeling": "fear",
+       "reach": "one person",
+       "lasts": "a day",
+       "holds": 3
+      }
+     }
     }
    ],
    "gated": "learned",

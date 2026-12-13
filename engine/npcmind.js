@@ -16,6 +16,7 @@ import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp, namesTold, tooLike } from "./namematch.js";
 import { temperOf } from "./npcs.js";
 import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted } from "./npcgrown.js";
+import { heldForMind } from "./mindheld.js"; // CCODE-808
 
 export const MIND = { met: 2, beats: 3, wait: 15000, words: 220, most: 4 };
 
@@ -89,6 +90,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     `YOU: ${person.name}${person.title ? `, ${person.title}` : ""}${person.role ? `. ${smartClamp(person.role, 120)}` : ""}${person.pronouns ? ` (${person.pronouns})` : ""}. ${smartClamp(person.description || "", 400)}`,
     person.trueName && person.nameUnknown ? `Your real name is ${person.trueName}. ${you} doesn't know it.` : null,
     temper ? `Your temper: ${temper}.` : null,
+    heldForMind(person),   // CCODE-808: somebody else's will, before any of their own
     d.driveSummary ? `What drives you: ${smartClamp(d.driveSummary, 300)}` : null,
     list("What you want in life:", d.wants, 3 + much.wants), list("What you fear:", d.fears, 3 + much.fears), list("You push back when:", d.pushesBackWhen, 3), list("What you refuse, whoever asks it:", d.refuses, much.refuses), list(`What you keep to yourself, and ${you} doesn't know:`, d.keepsBack, 3 + much.hides),
     rung === "legend" ? list("What you wanted once, and don't any more:", onceWanted(person), 3) : null,

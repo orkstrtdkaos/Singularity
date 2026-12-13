@@ -60,6 +60,10 @@
       "type": "object",
       "description": "88% — `{locationId, day}` of the most recent meeting."
     },
+    "held": {
+      "type": "object",
+      "description": "CCODE-808: what has hold of their mind (engine/mindheld.js): `depth` muddled, swayed or commanded; `by`, `byId`, `craft` and its `tier` and `level`; `words` of a command, `feeling` of a sway, `untrue` of a muddle; `holds` (how many turns running before the roll comes at an edge) and `turns` so far; `lasts`, `until` (a day) or `scene` (the place it doesn't reach past); `told` (false: they don't know it is anybody's doing); `fact` (the line in the ledger that says so). Absent when nothing has."
+    },
     "statusNote": {
       "type": "string",
       "description": "80% — their CURRENT situation in one line, fed to the GM every turn so it is remembered rather than scrolling away."

@@ -303,7 +303,13 @@
     "arc_manifestation_storm"
    ],
    "clean": "A birth that went wrong and never became anyone. Ending it is the stemming 'Present at the Birth' offers — grief for a wonder, not a death.",
-   "aggressorKind": "hazard"
+   "aggressorKind": "hazard",
+   "mind": {
+    "does": "muddle",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 4
+   }
   },
   {
    "schemaVersion": 1,
@@ -570,6 +576,12 @@
    "aggressorKind": "beast",
    "affinity": {
     "psychic": "resist"
+   },
+   "mind": {
+    "does": "command",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 3
    }
   },
   {
@@ -614,7 +626,14 @@
     "MOVE (don't root in place)"
    ],
    "clean": "Growth is not always good. This one grows to eat. Burning it back is the garden's mercy.",
-   "aggressorKind": "beast"
+   "aggressorKind": "beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "longing",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 3
+   }
   },
   {
    "schemaVersion": 1,
@@ -816,7 +835,13 @@
    "clean": "No one is there to kill. It is the Storm's own centre — ending it is calming weather, and the grief is for everything it could have made.",
    "aggressorKind": "hazard",
    "unique": true,
-   "_why": "Mythic, and unique in the world: the Storm arc's own heart, met as an ending rather than a roll on a road. The world's biggest version of the Unmoored Choir (epic)."
+   "_why": "Mythic, and unique in the world: the Storm arc's own heart, met as an ending rather than a roll on a road. The world's biggest version of the Unmoored Choir (epic).",
+   "mind": {
+    "does": "muddle",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 4
+   }
   },
   {
    "schemaVersion": 1,
@@ -871,7 +896,14 @@
    "storyRule": "The Ashwarden children's rule: a light that will not let you catch up is not going home. Walk away from it and it forgets you.",
    "clean": "Nothing to kill. Snuff the light and there is only swamp gas and the sound of frogs.",
    "aggressorKind": "hazard",
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "longing",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 2
+   }
   },
   {
    "schemaVersion": 1,
@@ -1296,7 +1328,14 @@
    "storyRule": "The Bargainers' first lesson: say no three times, aloud. A mite that hears three refusals falls off dead.",
    "clean": "Temptations with wings. There is no one in them, only the offer.",
    "aggressorKind": "hazard",
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "longing",
+    "reach": "one person",
+    "lasts": "this scene",
+    "holds": 1
+   }
   },
   {
    "schemaVersion": 1,
@@ -1327,7 +1366,14 @@
    "storyRule": "They will not cross running water; every abyssal story agrees on that.",
    "clean": "A debt-collector's dogs from a story about unpaid debts. Ended, they leave a smell of sulphur and a lighter road.",
    "aggressorKind": "beast",
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "fear",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 1
+   }
   },
   {
    "schemaVersion": 1,
@@ -1697,7 +1743,13 @@
    "storyRule": "The Verist rule: ask it to say something false. It cannot. It can only repeat what it has heard.",
    "clean": "The story of the stranger with a friend's face, made real and empty. Ended, it has no face at all.",
    "aggressorKind": "assassin",
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "muddle",
+    "reach": "one person",
+    "lasts": "this scene",
+    "holds": 2
+   }
   },
   {
    "schemaVersion": 1,
@@ -1790,7 +1842,14 @@
    "readsAlsoFrom": [
     "arc_the_water"
    ],
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "longing",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 3
+   }
   },
   {
    "schemaVersion": 1,
@@ -1820,7 +1879,14 @@
    "storyRule": "Leave something for them and they fight each other over it instead of you. Every Threnodist on that road carries a loaf to throw.",
    "clean": "Grief given wings in a sad people's songs. Driven off, the cliff is only a cliff.",
    "aggressorKind": "beast",
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "grief",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 1
+   }
   },
   {
    "schemaVersion": 1,
@@ -1849,7 +1915,13 @@
    "storyRule": "Turn your coat inside out, the Veilwrights say. The glamour holds only on what faces it.",
    "clean": "A trickster story with a fox's body. Caught, it is only a fox, and rather embarrassed.",
    "aggressorKind": "hazard",
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "muddle",
+    "reach": "those who were there",
+    "lasts": "this scene",
+    "holds": 2
+   }
   },
   {
    "schemaVersion": 1,
@@ -2369,7 +2441,14 @@
    "readsAlsoFrom": [
     "arc_the_water"
    ],
-   "class": "storied_beast"
+   "class": "storied_beast",
+   "mind": {
+    "does": "sway",
+    "feeling": "longing",
+    "reach": "one person",
+    "lasts": "this scene",
+    "holds": 2
+   }
   },
   {
    "schemaVersion": 1,

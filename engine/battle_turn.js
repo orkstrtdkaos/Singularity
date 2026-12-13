@@ -186,7 +186,7 @@ export function applyRoundToCharacter(character, rr, decl, { catalog = {}, rules
   // honoured its other half. A heal that LANDS on this character (the round's `healing`, player side, amount above zero — an inverted
   // mending that burns a vulnerable subject is not a heal) clears the conditions a night would not touch, and only those.
   if (rr.healing && rr.healing.side === "player" && Number(rr.healing.amount) > 0) {
-    const mendable = activeConditions(character).needMending.map(c => c.id);
+    const mendable = activeConditions(character).needMending.filter(c => c.kind !== "mind").map(c => c.id);   // CCODE-808: a closed wound frees nobody's mind
     if (mendable.length) { const { cleared } = clearOnHeal(character, mendable); if (cleared.length) beats.push(`mended: ${cleared.map(c => c.name || c.id).join(", ")}`); }
   }
   if (rr.imposed && !rr.imposed.refused) {

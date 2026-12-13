@@ -1472,6 +1472,61 @@
    }
   }
  },
+ "mind": {
+  "_note": "CCODE-808 · A mind that isn't its own (Aevi's agent architecture, §15; Erik's rulings of 2026-12-13, 15:09 and 15:14). Read by engine/mindheld.js. Everything here is a part of ONE chance, in points of a hundred: how likely somebody is to keep their own mind. It starts from insight on the same ladder every roll uses (`theirBase` for somebody whose insight nobody has written down), and the rest is added to it. Which crafts and creatures can do it at all, to what depth, and for how many turns is NOT here: it is the `mind` field on each of them.",
+  "depth": {
+   "muddle": 10,
+   "sway": 0,
+   "command": -10
+  },
+  "perTier": 4,
+  "_perTier": "taken off for each tier of the craft above the first",
+  "perLevel": 2,
+  "_perLevel": "for each level they stand above whoever reaches for them, and off for each below; never more than `levelCap` either way",
+  "levelCap": 20,
+  "perWard": 8,
+  "_perWard": "for each rank of a craft that keeps the holder's own mind their own (`mechanic.mind.resists`), without its being cast; all of them together never more than `wardCap`",
+  "wardCap": 32,
+  "help": 15,
+  "_help": "somebody beside them steadies them, or says aloud what is being done: once, on the next roll",
+  "over": 30,
+  "_over": "for each turn past the craft's own `holds`. It grows, so however strong the craft, it is over within a few turns of its own number",
+  "crit": 5,
+  "_crit": "a roll this low frees them altogether, where any other that is won only loosens it by one step",
+  "unseen": 5,
+  "_unseen": "a roll among this many of the highest, when it takes hold, and they don't know it is anybody's doing (Erik: \"Yes.\")",
+  "bond": 4,
+  "_bond": "against an act that can't be taken back: for each point of what the one it would be lost with is to them (0 to 10), never more than `bondCap`",
+  "bondCap": 40,
+  "vow": 20,
+  "against": 10,
+  "_against": "added when somebody who is only swayed tries to do one thing against the feeling, once a turn",
+  "theirBase": 45,
+  "weight": {
+   "muddle": 1,
+   "sway": 2,
+   "command": 3
+  },
+  "_weight": "what a player's craft on an unwilling mind takes off how that person stands with them, and off their standing with that person's people; one more from tier 4 up. Nothing when the craft landed on a crit: they didn't feel it",
+  "creatureLevel": {
+   "riffraff": 1,
+   "notable": 5,
+   "leader": 10,
+   "heroic": 16,
+   "epic": 22,
+   "legendary": 28,
+   "mythic": 35
+  },
+  "creatureTier": {
+   "riffraff": 1,
+   "notable": 2,
+   "leader": 3,
+   "heroic": 4,
+   "epic": 5,
+   "legendary": 5,
+   "mythic": 5
+  }
+ },
  "death": {
   "retrieval": {
    "byDepth": [

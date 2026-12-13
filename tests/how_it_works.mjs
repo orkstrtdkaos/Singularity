@@ -2100,7 +2100,8 @@ console.log("\n── §171 · the repair note measures the state ──");
       "affiliateSweep",
       "askAlong",   // CCODE-797: what the person who was asked along said, done; only ever after a turn, never from a question
       // ⚠️ CCODE-772 adds `passageOps`: who agreed to carry them, written to `character.passage`, which the fingerprint reads whole like any other field
-      "passageOps"].includes(f)), fams171.join(","));
+      "passageOps",
+      "mindOps"].includes(f)), fams171.join(","));   // CCODE-808: and a mind taken or freed, never from a question
 }
 
 /* ══════════ §172 — A BEAT'S BOOKKEEPING THAT DID NOT LAND IS RESTATED, NOT LOST (Erik 2026-09-12: "make sure I don't lose anything") ══════════ */
@@ -38764,7 +38765,7 @@ console.log("\n── §437 · the craft you pick, how hard, and what it costs �
   check("§437: ⛔ TWO-CRAFT CHOICES TURN UP NOW AND THEN, NEVER TWICE RUNNING, however keen the GM is (Erik on P23: 1–2 in 10)", stood.length === 10 && stood.every((t, i) => !i || t - stood[i - 1] >= 6), stood.join());
   const strangers = { choices: [{ comboAbilities: ["a", "not_theirs"] }, { comboAbilities: ["a", "a"] }, null] }, d = { ...char };
   check("§437: …never with a craft they don't hold, nor in a contest, nor for someone with one craft", T.settlePairs(strangers, d) === 0 && strangers.choices[0].abilityId === "a" && !T.pairInvited({ ...char, activeEncounter: {} }) && !T.pairInvited({ ...char, abilities: [{ abilityId: "a" }] }) && T.pairInvited(char));
-  check("§437: …and the GM hears of it only on a turn that is due one", /TWO CRAFTS TOGETHER/.test(told(res(), { pairDetail: T.PAIR_PROMPT })) && !/TWO CRAFTS TOGETHER/.test(told(res())) && /pairDetail: pairInvited\(character\) \? PAIR_PROMPT : null/.test(app));
+  check("§437: …and the GM hears of it only on a turn that is due one", /TWO CRAFTS TOGETHER/.test(told(res(), { pairDetail: T.PAIR_PROMPT })) && !/TWO CRAFTS TOGETHER/.test(told(res())) && /pairDetail: !isCommanded\(character\) && pairInvited\(character\) \? PAIR_PROMPT : null/.test(app));
 }
 
 /* ═════ §438 — A COMPANION IS WHO THE PLAYER SAYS, ON THE CARD, IN THE PORTRAIT AND IN THE TELLING (CCODE-747) ═════ */
@@ -41277,8 +41278,177 @@ console.log("\n── §492 · what your choices lead with, and how bold they ar
   const { buildFunctionIndex } = await import("../engine/functions.js"), { loadContentHeadless } = await import("./headless_content.mjs"), content = await loadContentHeadless(), rules = content.rules, fnIndex = buildFunctionIndex(content.functionVocabulary), seer = { id: "s", short: "Seer", level: 20, sheet: { attributes: { physical: 6, mental: 6, social: 6, practical: 6 }, subAttributes: {} }, skills: [{ id: "sight", name: "Far Sight", function: "reveal", attribute: "mental", rank: 2, tier: 1 }, { id: "cut", name: "Cut", function: "strike", attribute: "physical", rank: 2, tier: 1 }] };
   const round = (stance, orders = {}) => OB.partyRound([seer], { orders, stance, forward: ["s"], rules, fnIndex, opposed: 5, rng: () => 0.5 }).forward[0]?.craft;
   check("§492: ⛔ the stance is how the companions start the next fight, until one is given their own", round("cautious") === "Far Sight" && round("aggressive") === "Cut" && round("aggressive", { s: { stance: "cautious" } }) === "Far Sight" && (APP.match(/stance: leaningOf\(character\)\.stance/g) || []).length === 2 && /stanceOf\(o\.stance \|\| leaningOf\(character\)\.stance\)/.test(APP), [round("cautious"), round("aggressive"), round("aggressive", { s: { stance: "cautious" } })].join());
-  check("§492: both settings are whole in the Play-style section and one tap each above the choices", /sec-title">Play-style<\/span><\/summary><div class="sec-body">\$\{leanPickHtml\(\)\}/.test(APP) && /length > 1\) main \+= leanChipsHtml\(\)/.test(APP) && /\.lean-chip \{[^}]*min-height: 26px/.test(rd("style.css")));
+  check("§492: both settings are whole in the Play-style section and one tap each above the choices", /sec-title">Play-style<\/span><\/summary><div class="sec-body">\$\{leanPickHtml\(\)\}/.test(APP) && /length > 1 && mind808\?\.depth !== "commanded"\) main \+= leanChipsHtml\(\)/.test(APP) && /\.lean-chip \{[^}]*min-height: 26px/.test(rd("style.css")));
   check("§492: …and are declared on the save", rj("schemas/character.schema.json").properties.lean.properties.lead.enum.join() === Object.keys(C.LEADS).join() && rj("schemas/character.schema.json").properties.lean.properties.stance.enum.join() === OB.STANCE_NAMES.join());
+}
+
+/* ═════ §493 — A MIND THAT ISN'T ITS OWN (CCODE-808) ═════ */
+{
+console.log("\n── §493 · a mind can be clouded, swayed or commanded, and the engine rolls for it (CCODE-808) ──");
+  const M = await import("../engine/mindheld.js"), CO = await import("../engine/conditions.js"), CH = await import("../engine/choosing.js"), FA = await import("../engine/facts.js"), NM = await import("../engine/npcmind.js"), GM = await import("../engine/gm.js"), AJV = (await import("ajv/dist/2020.js").catch(() => null))?.default || null;
+  const APP = rd("app.js"), CSS = rd("style.css"), rules = { ...rj("content/packs/core/rules/resolution.json"), subAttributeLadder: rj("content/packs/core/rules/sub_attribute_ladder.json") }, catalog = {};
+  for (const f of readdirSync(join(root, "content/packs/core/abilities")).filter(f => f.endsWith(".json"))) { const d = rj(`content/packs/core/abilities/${f}`); for (const a of (Array.isArray(d) ? d : d.abilities || d.items || [])) if (a?.id) catalog[a.id] = a; }
+  const roster = rj("content/packs/valley/bestiary.json").roster, die = (...xs) => { const q = [...xs]; return () => ((q.length > 1 ? q.shift() : q[0]) - 1) / 100 + 0.001; };
+  const who = (over = {}) => ({ id: "char-tam", name: "Tam Rill", level: 8, subAttributes: { insight: 5 }, abilities: [], conditions: [], establishedFacts: [], npcRegistry: { aske: { id: "aske", name: "Aske Verrel", level: 12, relationship: 1 }, corv: { id: "corv", name: "Corv", relationship: 9 }, dren: { id: "dren", name: "Dren Marr", level: 4, relationship: 3 } }, ...over });
+  const you = c => ({ level: c.level, insight: c.subAttributes.insight, crafts: c.abilities }), NAMES = M.mindOf(catalog.names_of_power, 2);
+  const aske = { id: "aske", name: "Aske", level: 12, craft: "Names of Power", tier: 5, mind: NAMES }, ctx = (c, rng, more = {}) => ({ you: you(c), people: n => ({ level: n.level || 1, crafts: [] }), sources: by => (/aske/i.test(by || "") ? aske : null), rules, catalog, day: 40, scene: "cut", place: "Orrin's Cut", rng, ...more });
+  const three = [{ label: "Hand him the ledger", how: "letter" }, { label: "Hand it over a page at a time", how: "grudging" }, { label: "Hand him the ledger, and say aloud what is in it", how: "twist" }];
+  const order = { op: "hold", target: "you", by: "aske", craft: "names_of_power", does: "command", words: "Give me the ledger.", choices: three };
+  const taken = (over, rng = die(90)) => { const c = who(over), r = M.applyMindOps(c, [order], ctx(c, rng)); return { c, r, h: M.mindHold(c) }; };
+
+  // ── the field, on crafts and creatures ──
+  const doers = Object.values(catalog).filter(a => [1, 2, 3].some(r => M.mindOf(a, r))), wards = Object.values(catalog).filter(a => M.wardsMind(a, 3));
+  check("§493: crafts of every depth carry the field, and so do wards and creatures", ["muddle", "sway", "command"].every(d => doers.some(a => [1, 2, 3].some(r => M.mindOf(a, r)?.does === d)) && roster.some(b => M.mindOf(b)?.does === d)) && wards.length >= 5, `${doers.length} crafts, ${wards.length} wards, ${roster.filter(b => b.mind).length} creatures`);
+  check("§493: ⛔ how long it can hold is the craft's own to say, and grows with rank (Erik: \"skill dependent\")", M.mindOf(catalog.names_of_power, 1).holds < M.mindOf(catalog.names_of_power, 2).holds && M.mindOf(catalog.names_of_power, 2).holds < M.mindOf(catalog.names_of_power, 3).holds && doers.every(a => [1, 2, 3].every(r => !M.mindOf(a, r) || M.mindOf(a, r).holds >= 1)));
+  check("§493: …a craft that only steadies people isn't one of them: talking somebody down is no trespass", ["calm_word", "harmonic_voice", "steady_hands", "quiet_the_room", "answering"].every(id => catalog[id] && !M.mindOf(catalog[id], 3)));
+  check("§493: the schemas know the field, for crafts and for creatures", !!rj("schemas/ability.schema.json").properties.mechanic.properties.mind && !!rj("schemas/creature.schema.json").properties.mind && !!rj("schemas/person.schema.json").properties.held && !!rj("schemas/character.schema.json").properties.conditions);
+  if (AJV) { const v = new AJV({ strict: false }).compile(rj("schemas/creature.schema.json").properties.mind), bad = roster.filter(b => b.mind && !v(b.mind)); check("§493: …and every creature's is valid", !bad.length, bad.map(b => b.id).join()); }
+
+  // ── it reaches for them ──
+  const a = taken(), kept = taken({}, die(1));
+  check("§493: ⛔ the engine decides whether it takes hold, and the roll is there to be shown", a.h?.depth === "commanded" && a.r.you.roll === 90 && a.r.you.chance < 90 && a.r.you.breakdown.components.length >= 4 && /reaches into your mind: you are held/.test(M.rollSays(a.r.you)) && !M.mindHold(kept.c) && /you keep it your own/.test(M.rollSays(kept.r.you)));
+  check("§493: …the parts of the chance add up to it", a.r.you.breakdown.components.reduce((t, p) => t + p.value, 0) === (a.r.you.breakdown.clampedFrom ?? a.r.you.breakdown.total));
+  check("§493: ⛔ kept, the list stays as it was; taken, it is the one that obeys", kept.r.choices === null && JSON.stringify(a.r.choices) === JSON.stringify(three));
+  const nobody = who(), notes = [], weak = M.applyMindOps(nobody, [{ ...order, by: "a man at the bar" }], ctx(nobody, die(90), { log: m => notes.push(m) }));
+  check("§493: ⛔ somebody with no such craft can't command anybody: it clouds them for a turn, and no more", M.mindHold(nobody)?.depth === "muddled" && M.mindHold(nobody).holds === 1 && notes.some(n => /can't command/.test(n)) && weak.you.does === "muddle");
+  const mum = who(); M.applyMindOps(mum, [{ ...order, words: "" }], ctx(mum, die(90)));
+  check("§493: …and a command with no words in it is none", !M.mindHold(mum));
+  const ward = { abilities: [{ abilityId: "true_ground", level: 3 }] }, plainC = M.ownMindChance(you(who()), { does: "command", craft: "x", tier: 5, level: 12 }, { rules, catalog }), wardC = M.ownMindChance(you(who(ward)), { does: "command", craft: "x", tier: 5, level: 12 }, { rules, catalog }), ward1 = M.ownMindChance(you(who({ abilities: [{ abilityId: "true_ground", level: 1 }] })), { does: "command", craft: "x", tier: 5, level: 12 }, { rules, catalog });
+  const sum = c => c.parts.reduce((t, p) => t + p.value, 0);
+  check("§493: ⛔ a ward of the mind counts by its rank without being cast, and the roll says so", sum(wardC) - sum(plainC) === 3 * rules.mind.perWard && sum(ward1) - sum(plainC) === rules.mind.perWard && wardC.parts.some(p => /True Ground \(rank 3, always on\)/.test(p.label)), JSON.stringify(wardC.parts));
+  check("§493: …and somebody much stronger is harder to keep out", sum(M.ownMindChance(you(who()), { does: "command", tier: 5, level: 30 }, { rules, catalog })) < sum(plainC));
+
+  // ── commanded ──
+  const turn = { choices: [{ label: "Run for the door", encounterId: "x" }, ...three, { label: "Ask Corv what he thinks", from: { id: "corv", name: "Corv" } }] }; M.choicesHeld(a.c, turn);
+  check("§493: ⛔ commanded, there are exactly three choices: to the letter, grudgingly, and with a twist", turn.choices.length === 3 && turn.choices.map(c => c.how).join() === "letter,grudging,twist" && turn.choices.every(c => c.obeys) && turn.choices[0].label === three[0].label);
+  const again = taken(); const a2 = M.applyMindOps(again.c, [{ op: "hold", target: "you", by: "aske", does: "command", words: "Now burn it." }], ctx(again.c, die(1)));
+  check("§493: the same voice gives another order with no new roll, and both are on the record", M.mindHold(again.c).words === "Now burn it" && a2.you === null && again.c.establishedFacts.length === 1 && /Give me the ledger.*and then “Now burn it”/.test(again.c.establishedFacts[0].text) && !/WHO HERE CAN REACH/.test(M.mindsHeldForGM(again.c, { can: [{ id: "aske", name: "Aske", craft: "x", does: "command" }] })));
+  const thin = { choices: [{ label: "Give it to him" }] }, none = { choices: [] }; M.choicesHeld(a.c, thin); M.choicesHeld(a.c, none);
+  check("§493: …three even when the GM sent one, or none, and they still say the command", thin.choices.length === 3 && thin.choices[0].label === "Give it to him" && none.choices.length === 3 && none.choices[0].label.includes("Give me the ledger") && none.choices.every(c => c.label && c.attribute && c.subAttribute));
+  const bare = who(), br = M.applyMindOps(bare, [{ ...order, choices: undefined }], ctx(bare, die(90)));
+  check("§493: ⛔ …a command that brought no list of its own doesn't take the one written for a free mind", Array.isArray(br.choices) && !br.choices.length && /if \(theirs\.length \|\| \(r\.choices && isCommanded\(character\)\)\)/.test(APP));
+  check("§493: ⛔ …and a page whose list is from before it took hold is given one, or there would be nothing on it they could do", /!activeEnc\(\) && !\(turn\.choices \|\| \[\]\)\.some\(c => c\?\.obeys\)\) \{ turn\.choices = \[\]; choicesHeld\(character, turn\); \}/.test(APP));
+  const beast = who(); M.applyMindOps(beast, [{ ...order, by: "kelpie" }], ctx(beast, die(90), { sources: () => ({ ...aske, id: "kelpie", name: "the kelpie" }) }));
+  check("§493: a creature's name begins its line with a capital", /^The kelpie’s word/.test(M.holdBanner(beast).title) && /^The kelpie’s word/.test(M.cantBecause(beast)));
+  check("§493: …none of them is a companion's idea, a fight to run into, or another player's to answer", turn.choices.every(c => !c.from && !c.encounterId && !c.toPartner));
+  check("§493: ⛔ and nothing else is an act: the reason is told", /Aske’s word has hold of you/.test(M.cantBecause(a.c)) && M.isCommanded(a.c) && M.cantBecause(who()) === null);
+  const doors = ["async function onFreeform", "const notNow =", "async function goWith", "async function setOutOnJourney", "async function takeDangerousLeg", "async function goAroundDanger", "async function travelTo", "async function rest(", "function openGambitBuilder", "async function runGambit"].filter(d => !/cantBecause\(character\)|mindStays\(\)/.test(APP.slice(APP.indexOf(d), APP.indexOf(d) + 900)));
+  check("§493: ⛔ by no route: typing, the road, a bed, a plan, going with somebody or off alone all ask first", !doors.length && /if \(mindStops\(choice\)\) return;/.test(APP) && /if \(!choice\.obeys && !\(activeEnc\(\) && choice\.encounterAction\)\)/.test(APP), doors.join(" | "));
+  check("§493: …nor by deciding a quest, and a question asked in between doesn't throw the same die twice", /async function resolveQuestOutcome\([^\n]*\n\s+if \(mindStays\(\)\) return;/.test(APP) && /!choice\.undoes \|\| choice\.mindRolled/.test(APP) && (APP.match(/choice\.mindRolled = true/g) || []).length === 2);
+  const ff = APP.indexOf("{ const no = cantBecause(character); if (no) { redrawPlay(undefined, { aside: no }); return; } }"), sb = APP.indexOf('if (activeEnc()?.state?.mode === "skill_battle") { await onFightWords(text.trim()); return; }');
+  check("§493: …typed words are stopped before a fight can read them too", ff > 0 && sb > ff);
+  check("§493: ⛔ the box is gone, and asking the GM is not: the one is shut only outside that mode", /const shut = !askMode && cantBecause\(character\)/.test(APP) && /\$\{shut \? `<p class="mind-tell">/.test(APP) && APP.indexOf('id="mode-ask"') < APP.indexOf('class="mind-tell"') && /\.mind-tell \{/.test(CSS));
+  check("§493: ⛔ Ask the GM can neither hold a mind nor free one", GM.ASK_FORBIDDEN.includes("mindOps") && GM.SALVAGEABLE_OPS.includes("mindOps") && /if \(!ask\) applyStep\("mindOps"/.test(APP));
+  check("§493: the banner says whose will it is, and the command in its words", M.holdBanner(a.c).title === "Aske’s word has hold of you" && /Give me the ledger/.test(M.holdBanner(a.c).words));
+
+  // ── a crit, and they don't know it ──
+  const u = taken({}, die(99));
+  check("§493: ⛔ when it lands that well they aren't told (Erik: \"Yes.\"): no banner, no roll, only the tell", u.h.told === false && M.holdBanner(u.c) === null && M.rollSays(u.r.you) === null && M.cantBecause(u.c) === "Nothing else comes to mind." && /NOTHING_ELSE : "There is nothing else you can do\."/.test(APP));
+  check("§493: …the buttons don't give it away, nor does the sheet", /h\.depth === "commanded" && h\.told !== false/.test(APP) && /filter\(c => c\.kind !== "mind" \|\| c\.told !== false\)/.test(APP));
+  const unk = { choices: [] }; M.choicesHeld(u.c, unk);
+  check("§493: ⛔ …and a list the engine had to write itself doesn't either", unk.choices.length === 3 && !/told|obey|command|ledger/i.test(unk.choices.map(c => c.label).join()));
+  check("§493: …the GM knows, and is told to keep it", /THEY DON'T KNOW IT IS SOMEBODY ELSE'S DOING/.test(M.mindsHeldForGM(u.c)) && !/THEY DON'T KNOW/.test(M.mindsHeldForGM(a.c)));
+
+  // ── the roll at the start of a turn ──
+  const s1 = taken(), t1 = M.mindsAtTurnStart(s1.c, ctx(s1.c, die(95)));
+  check("§493: ⛔ every turn begins with a roll against it, and it is shown: \"it holds\"", t1.you.kind === "strain" && t1.you.kept === false && M.mindHold(s1.c).depth === "commanded" && /You strain against Names of Power: it holds/.test(M.rollSays(t1.you)));
+  const s2 = taken({ subAttributes: { insight: 12 } }, die(99, 90)), was2 = M.mindHold(s2.c); was2.told = true; const t2 = M.mindsAtTurnStart(s2.c, ctx(s2.c, die(20))), d2 = M.mindHold(s2.c)?.depth, t3 = M.mindsAtTurnStart(s2.c, ctx(s2.c, die(20))), t4 = M.mindsAtTurnStart(s2.c, ctx(s2.c, die(20)));
+  check("§493: …kept, it loosens by one step at a time, down to nothing", t2.you.was === "commanded" && d2 === "swayed" && t3.you.now === "muddled" && t4.you.now === null && !M.mindHold(s2.c), [t2.you.now, t3.you.now, t4.you.now].join());
+  const s3 = taken(), t5 = M.mindsAtTurnStart(s3.c, ctx(s3.c, die(1)));
+  check("§493: …and the best roll frees them at once", t5.you.crit && !M.mindHold(s3.c) && /you are free/.test(M.rollSays(t5.you)));
+  const s4 = taken(), chances = []; for (let i = 0; i < 7; i++) { const t = M.mindsAtTurnStart(s4.c, ctx(s4.c, die(100))); if (t.you?.chance != null) chances.push(t.you.chance); }
+  check("§493: ⛔ past the craft's own number of turns the roll comes at an edge, and it grows: nobody is held for an evening", chances[NAMES.holds - 1] === chances[0] && chances[NAMES.holds] > chances[0] && chances[NAMES.holds + 1] > chances[NAMES.holds] && chances.at(-1) >= 90, chances.join());
+  const s5 = taken(); M.applyMindOps(s5.c, [{ op: "help", target: "you", by: "Corv" }], ctx(s5.c)); const t6 = M.mindsAtTurnStart(s5.c, ctx(s5.c, die(100))), t7 = M.mindsAtTurnStart(s5.c, ctx(s5.c, die(100)));
+  check("§493: somebody beside them who names it gives the next roll an edge, and only the next", t6.you.breakdown.components.some(p => p.label === "Corv beside you" && p.value === rules.mind.help) && !t7.you.breakdown.components.some(p => /beside you$/.test(p.label) && /Corv/.test(p.label)));
+
+  // ── how it ends ──
+  const away = taken(); const e1 = M.mindsAtTurnStart(away.c, { ...ctx(away.c, die(100)), scene: "elsewhere" });
+  check("§493: it ends by its own reach: a scene's hold doesn't follow them out of the place", e1.you.kind === "end" && !M.mindHold(away.c) && /no longer holds you/.test(M.rollSays(e1.you)));
+  const dead = taken(); check("§493: …and with whoever did it", M.mindsAtTurnStart(dead.c, { ...ctx(dead.c, die(100)), dead: id => id === "aske" }).you.how === "Aske is dead");
+  const slept = taken(); CO.clearOnRest(slept.c, { kind: "breather" }); const b1 = !!M.mindHold(slept.c); CO.clearOnRest(slept.c, { kind: "sleep" }); M.mindsAtTurnStart(slept.c, ctx(slept.c, die(50)));
+  check("§493: …a night takes it off as it does any condition, an hour doesn't, and the record is closed", b1 && !M.mindHold(slept.c) && !!slept.c.establishedFacts[0].ended);
+  check("§493: ⛔ a wound mended in a fight frees nobody's mind", /needMending\.filter\(c => c\.kind !== "mind"\)/.test(rd("engine/battle_turn.js")));
+
+  // ── the record ──
+  const f = a.c.establishedFacts[0];
+  check("§493: ⛔ that one has another under a command is written down: who, whom, by what, the words", a.c.establishedFacts.length === 1 && f.will && f.by === "Aske" && f.to === "Tam Rill" && f.text.includes("Names of Power") && f.text.includes("Give me the ledger") && f.day === 40);
+  M.doneUnder(a.c, a.h, "Handed over the ledger", { day: 40 }); const told1 = FA.factsForGM(a.c); M.mindsAtTurnStart(a.c, ctx(a.c, die(1))); const told2 = FA.factsForGM(a.c);
+  check("§493: …and what was done under it, with the command as its cause, while it lasts and after", /Done under it, and not by their own will: day 40, Handed over the ledger/.test(told1) && /NO LONGER SO[^]*Done under it, and not by their own will/.test(told2));
+  check("§493: …one they don't know of says that to the GM, until it lets go", /Tam Rill doesn't know it/.test(FA.factsForGM(u.c)) && (M.mindsAtTurnStart(u.c, ctx(u.c, die(1))), !/doesn't know it/.test(FA.factsForGM(u.c))));
+  const fright = who(); M.applyMindOps(fright, [{ op: "hold", target: "you", by: "aske", does: "sway", feeling: "fear" }], ctx(fright, die(90)));
+  check("§493: …a fright is not: nobody has to answer for it later", M.mindHold(fright).depth === "swayed" && !fright.establishedFacts.length);
+
+  // ── what can't be taken back ──
+  const kill = { label: "Put the knife in Corv", undoes: "Corv’s life", undoesWho: "corv", obeys: true, how: "letter" };
+  const r0 = taken(), r9 = taken(), x0 = M.tryToRefuse(r0.c, kill, ctx(r0.c, die(40), { bond: 0 })), x9 = M.tryToRefuse(r9.c, kill, ctx(r9.c, die(40), { bond: 9, withName: "Corv" })), rv = taken(), xv = M.tryToRefuse(rv.c, kill, ctx(rv.c, die(99), { bond: 9, vow: true }));
+  check("§493: ⛔ an act that can't be taken back has a roll of its own, and the edge grows with the bond, and with a vow", x9.chance - x0.chance >= 25 && xv.chance > x9.chance && x9.breakdown.components.some(p => p.label === "what Corv is to you" && p.value === 36), `${x0.chance} ${x9.chance} ${xv.chance}`);
+  check("§493: …kept, it isn't done, and the hold is a step looser", x9.kept && M.mindHold(r9.c).depth === "swayed" && !(r9.c.establishedFacts[0].under || []).length && M.rollSays(x9) === "You will not do it, and the hold on you slips");
+  check("§493: ⛔ …lost, it is done, and the record says by whose will", !x0.kept && M.mindHold(r0.c).depth === "commanded" && r0.c.establishedFacts[0].under[0].undoes === "Corv’s life" && M.rollSays(x0) === "You try not to, and it is done" && /COULDN'T STOP THEMSELVES/.test(M.mindsHeldForGM(r0.c, { undone: "x" })));
+  check("§493: …and an ordinary way of obeying has none", M.tryToRefuse(r0.c, three[0], ctx(r0.c, die(1))) === null);
+
+  const rf = taken(), xf = M.tryToRefuse(rf.c, kill, ctx(rf.c, die(1)));
+  check("§493: …and the best roll there is frees them, and says so", !M.mindHold(rf.c) && M.rollSays(xf) === "You will not do it, and you are free" && !!rf.c.establishedFacts[0].ended);
+  check("§493: the record carries the same day as every other fact of theirs", /day: readClock\(character\.clock\)\.day \/\* the day every other fact/.test(APP) && !/doneUnder\([^)]*absoluteWorldDay/.test(APP));
+
+  // ── swayed ──
+  const way = { strong: [["strength", 14]], weak: [], best: [], lean: CH.leaningNow(fright) };
+  check("§493: ⛔ swayed, the stance is the feeling's and not theirs, and their own setting is kept for after", CH.leaningNow({ ...fright, lean: { stance: "aggressive" } }).stance === "cautious" && CH.leaningOf({ ...fright, lean: { stance: "aggressive" } }).stance === "aggressive" && way.lean.swayed && /const l = leaningNow\(character\), next =/.test(APP));
+  const raging = who(); M.applyMindOps(raging, [{ op: "hold", target: "you", by: "aske", does: "sway", feeling: "rage" }], ctx(raging, die(90)));
+  check("§493: …fear is cautious and rage is aggressive", CH.leaningNow(raging).stance === "aggressive");
+  check("§493: ⛔ the bold thing is against fear, the careful one against rage, and whatever the GM marked against either", M.goesAgainst(fright, {}, 1) && !M.goesAgainst(fright, {}, -1) && M.goesAgainst(raging, {}, -1) && !M.goesAgainst(raging, {}, 1) && M.goesAgainst(fright, { against: true }, 0) && !M.goesAgainst(who(), { against: true }, 1));
+  const g1 = M.tryAgainst(fright, ctx(fright, die(100))), g2 = M.tryAgainst(fright, ctx(fright, die(1))); M.mindsAtTurnStart(fright, ctx(fright, die(100))); const g3 = M.tryAgainst(fright, ctx(fright, die(2)));
+  check("§493: …it takes a roll first, once a turn", !g1.kept && /can’t$/.test(M.rollSays(g1)) && g2.already && !g2.kept && g3.kept && !g3.already);
+  check("§493: …and typing still works", M.cantBecause(fright) === null);
+
+  // ── muddled ──
+  const fog = who(); M.applyMindOps(fog, [{ op: "hold", target: "you", by: "a blow to the head", does: "muddle", untrue: "that Corv left an hour ago" }], ctx(fog, die(90)));
+  check("§493: ⛔ muddled, no choice says how hard it is, in words or in the bar", M.mindHold(fog).depth === "muddled" && /mind808\?\.depth === "muddled" \? \{ text: "You can’t tell how hard this is" \}/.test(APP) && /const sensed = mind808\?\.depth === "muddled" \? null/.test(APP));
+  check("§493: …one choice rests on something that isn't so, and the player is never told which", /One of them, and only one, rests on something that isn't so/.test(M.mindsHeldForGM(fog)) && /that Corv left an hour ago/.test(M.mindsHeldForGM(fog)) && !/c\.untrue/.test(APP));
+  const lists = { choices: [{ label: "a", how: "twist", undoes: "x", against: true }] }; M.choicesHeld(fog, lists);
+  check("§493: …and a mark that belongs to another depth is taken off", !("how" in lists.choices[0]) && !("undoes" in lists.choices[0]) && !("against" in lists.choices[0]));
+
+  // ── the player's own crafts, on others ──
+  const lord = who({ abilities: [{ abilityId: "names_of_power", level: 2 }] }), won = d => M.mindMade(lord, { resolution: { degree: d, action: { abilityId: "names_of_power" } }, catalog });
+  check("§493: ⛔ only a craft they won can do it", won("success").won && won("crit_success").crit && !won("partial").won && M.mindMade(lord, { resolution: { degree: "success", action: { abilityId: "calm_word" } }, catalog }) === null && (M.applyMindOps(lord, [{ op: "hold", target: "dren", by: "you", does: "command", words: "Open the gate" }], ctx(lord, die(1), { made: won("partial") })), !lord.npcRegistry.dren.held));
+  const cast = M.applyMindOps(lord, [{ op: "hold", target: "Dren", by: "you", does: "command", words: "Open the gate" }], ctx(lord, die(1), { made: won("success") }));
+  check("§493: ⛔ a person they command is held, it is on the record, and it was a trespass", lord.npcRegistry.dren.held.depth === "commanded" && lord.establishedFacts[0].to === "Dren Marr" && cast.trespass[0].noticed && cast.trespass[0].weight === rules.mind.weight.command + 1 && /person\.relationship = Math\.max\(-10/.test(APP) && /applyStandingOps\(character, \[\{ people, delta: -Math\.min\(3, x\.weight\)/.test(APP));
+  const soft = who({ abilities: lord.abilities }), cast2 = M.applyMindOps(soft, [{ op: "hold", target: "dren", by: "you", does: "command", words: "Open the gate" }], ctx(soft, die(1), { made: won("crit_success") }));
+  check("§493: …unless it landed so well they never felt it", cast2.trespass[0].noticed === false && soft.npcRegistry.dren.held.told === false);
+  const asked = NM.mindAsk(lord, lord.npcRegistry.dren, { words: "Open it" });
+  check("§493: ⛔ their own mind is told it can't refuse, and that how it obeys is its own", /YOU ARE UNDER A COMMAND: "Open the gate"/.test(asked.user) && /to the letter, grudgingly and slowly, or by the words and not by what was meant/.test(asked.user));
+  const line = M.mindsHeldForGM(lord, {}); M.applyMindOps(lord, [{ op: "did", target: "dren", what: "Opened the gate and looked away" }], ctx(lord));
+  check("§493: …the GM is told too, and what they do under it goes on the record", /Dren Marr \[dren\] is under Tam Rill's command/.test(line) && lord.establishedFacts[0].under[0].what === "Opened the gate and looked away");
+  const loose = M.mindsAtTurnStart(lord, ctx(lord, die(1)));
+  check("§493: …and they strain against it like anybody: free, they remember", loose.others[0].now === null && !lord.npcRegistry.dren.held && /has their own mind back/.test(M.mindsHeldForGM(lord, { turn: loose })));
+  const giant = who({ abilities: lord.abilities }); giant.npcRegistry.aske.level = 30; M.applyMindOps(giant, [{ op: "hold", target: "aske", by: "you", does: "command", words: "Kneel" }], ctx(giant, die(1), { made: won("success") }));
+  check("§493: …and somebody far above them is only shaken by what would have commanded a lesser one", giant.npcRegistry.aske.held.depth === "swayed");
+
+  // ── one player's, on another's ──
+  const mate = { id: "char-ro", name: "Ro", level: 9, player: true, craft: "Names of Power", tier: 5, mind: NAMES }, vic = who(), pv = M.applyMindOps(vic, [{ ...order, by: "Ro" }], ctx(vic, die(90), { sources: () => mate }));
+  check("§493: ⛔ one player's craft works on another's character (Erik: \"On…\"), rolled by the one it happens to", M.mindHold(vic).player && pv.you.by === "Ro" && /turn\._rolledBy = Object\.entries\(row\.did/.test(APP) && /used: l\.uses/.test(rd("engine/table.js")));
+  const RO = await import("../engine/round.js"), scene = { party: [{ characterId: "char-ro", name: "Ro Vance" }, { characterId: "char-tam", name: "Tam Rill" }], leader: "char-ro", beats: [], table: { round: 1, rounds: [], awayPlayed: {}, locks: { "char-ro": { by: "char-ro", name: "Ro Vance", label: "Say Tam's true name" }, "char-tam": { by: "char-tam", name: "Tam Rill", label: "Wait" } } } };
+  const told2r = RO.readRound({ shared: "Ro says a name nobody at the table has heard before, and the lamps seem to lean toward Tam.", choices: { "Ro Vance": [{ label: "Wait" }], "Tam Rill": [{ label: "Laugh it off" }] }, ops: { "Tam Rill": { mindOps: [{ ...order, by: "Ro Vance" }] } } }, scene), tamTurn = RO.turnOfRound({ ...told2r, n: 1, for: ["char-ro", "char-tam"] }, "char-tam", { nameOfMe: "Tam Rill" }), roTurn = RO.turnOfRound({ ...told2r, n: 1, for: ["char-ro", "char-tam"] }, "char-ro", { leads: true, nameOfMe: "Ro Vance" });
+  const tam = who(), tr = M.applyMindOps(tam, tamTurn.mindOps, ctx(tam, die(90), { sources: () => mate })); tamTurn.choices = tr.choices; M.choicesHeld(tam, tamTurn);
+  check("§493: ⛔ told as a round at one table, it reaches the one it was aimed at, and nobody else", tamTurn.mindOps?.length === 1 && !roTurn.mindOps && M.mindHold(tam).by === "Ro" && tamTurn.choices.length === 3 && tamTurn.choices.every(c => c.obeys));
+  check("§493: …and each player's own block goes into what the round is told from", RO.ownPart({ player: ["## A MIND THAT ISN'T ITS OWN (x)\nheld", "## CURRENT TIME\nnoon"], scene: [], world: [] }) === "## A MIND THAT ISN'T ITS OWN (x)\nheld");
+  check("§493: …the one who does it is told whose ops it goes in, and the round keeps the three", /the op goes under THEIR name/.test(M.mindsHeldForGM(lord, { made: won("success"), players: ["Vell"] })) && /Somebody whose mind isn't their own has the list that what stands under their name asks for/.test(rd("engine/round.js")));
+
+  // ── what the GM is told ──
+  const can = [{ id: "aske", name: "Aske Verrel", craft: "Names of Power", craftId: "names_of_power", does: "command" }], all = M.mindsHeldForGM(who(), { can });
+  check("§493: ⛔ the telling stops at the brink: the GM never says it took hold", /STOP THERE/.test(all) && /rolled after your telling/.test(all) && M.mindsHeldForGM(who()) === null);
+  check("§493: ⛔ the rating rules it as it rules everything; compelled intimacy is never on the page; the two floors don't move", [all, M.mindsHeldForGM(u.c, { can }), M.mindsHeldForGM(fog), M.mindsHeldForGM(raging)].every(t => /within the CONTENT CEILING above/.test(t) && /never on the page, at any rating/.test(t) && /cuts away/.test(t) && /the two floors it names don't move/.test(t)));
+  check("§493: …and the rating line above it is the strictest at a table", /const tellingCeiling|function tellingCeiling\(\) \{ return character\?\.sharedSceneId && sharedScene \? partyCeiling/.test(APP));
+  const REG = (await import("../engine/gm_registry.js")).GM_CONTEXT_BLOCKS || Object.values(await import("../engine/gm_registry.js")).find(v => Array.isArray(v) && v.some(b => b?.key === "choiceWaysDetail")), waysRow = REG.find(b => b.key === "choiceWaysDetail"), env = c => ({ character: c, app: { activeEnc: () => null, choiceWays: () => { throw new Error("asked for"); } } });
+  let askedWays = false; try { waysRow.build(env(who())); } catch { askedWays = true; }
+  check("§493: ⛔ under a command the GM isn't also asked for what they would think of, nor for a companion's idea", askedWays && waysRow.build(env(a.c.conditions.length ? a.c : taken().c)) === null && /pairDetail: !isCommanded\(character\) && pairInvited/.test(APP));
+  const sys = GM.tierParts({ character: who(), location: { id: "cut", name: "Orrin's Cut" }, mindHeldDetail: all, choiceWaysDetail: "ways", rules, time: {} });
+  check("§493: it stands after how they think, because it overrules it", sys.player.findIndex(b => b.startsWith("## A MIND THAT ISN'T ITS OWN")) > sys.player.findIndex(b => b.startsWith("## HOW THEY THINK")) && sys.player.some(b => b.startsWith("## A MIND THAT")));
+  const fight = who(), q = M.applyMindOps(fight, [order], ctx(fight, die(99), { inFight: true }));
+  check("§493: in a fight on the panel nothing takes hold: the moves there are its own", !q.you && !M.mindHold(fight));
+
+  // ── the dice are thrown once ──
+  check("§493: ⛔ a turn's roll is made once, however often the GM has to be asked", /if \(acting && !t\.rolled\)/.test(APP) && /\{ rolled: true \}/.test(APP) && /delete character\._mindTurn/.test(APP));
+  check("§493: a list written under somebody else's will isn't counted as what they would think of", /if \(!held808\) noteChoices\(/.test(APP) && /if \(held808\?\.depth !== "commanded"\) leanChoices\(/.test(APP));
 }
 
 /* ══════════ REPORT ══════════ */

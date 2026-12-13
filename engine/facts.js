@@ -5,6 +5,7 @@
 // Engine-owned: the GM emits typed factUpdates ops; the engine clamps and stores.
 
 import { smartClamp } from "./namematch.js"; // SNG-152
+import { underLine } from "./mindheld.js"; // CCODE-808
 import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing, wordsWithin, fileWordWithin } from "./claims.js"; // CCODE-764
 
 const CAP = 40, PAST_TOLD = 8;
@@ -130,11 +131,11 @@ export function factsTold(character, budget = CAP) {
  *  this turn" as separate claims. */
 export function factsForGM(character, budget = CAP) {
   const facts = shownFacts(character), told = factsTold(character, budget);   // CCODE-764: a claim, and a lie made to hold, have their own blocks (claims.js)
-  const past = told.past.map(f => `- ${f.text} (so from day ${f.day ?? "?"} to day ${f.ended.day ?? "?"}${f.ended.how ? `: ${f.ended.how}` : ""})`);
+  const past = told.past.map(f => `- ${f.text} (so from day ${f.day ?? "?"} to day ${f.ended.day ?? "?"}${f.ended.how ? `: ${f.ended.how}` : ""})${underLine(f)}`);
   if (!facts.length && !past.length) return null;
   const shown = told.now;
   const hidden = facts.length - shown.length;
-  const line = f => { const how = (f.saidBy ? [`${f.saidByName || "somebody"} said so, and it was shown${f.settledDay != null ? ` on day ${f.settledDay}` : ""}${f.how ? `: ${f.how}` : ""}`] : [f.by && `done by ${f.by}`, f.to && `to ${f.to}`, f.at && `at ${f.at}`]).filter(Boolean).join(", "), open = f.cameOut && `it was hidden, and came out${f.cameOut.day != null ? ` on day ${f.cameOut.day}` : ""}${f.cameOut.how ? `: ${f.cameOut.how}` : ""}`; return `- ${f.text}${how ? ` [${how}]` : ""}${f.was && f.day != null ? ` (since day ${f.day}${f.how ? `: ${f.how.replace(/[.\s]+$/, "")}` : ""}${f.was.text ? `. Before that${f.was.day != null ? `, from day ${f.was.day}` : ""}: ${f.was.text.replace(/[.\s]+$/, "")}` : `. Before that it was only said (${f.was.lie})`})` : f.day != null ? ` (day ${f.day})` : ""}${f.hidden ? ` [HIDDEN with ${f.hidden.craft}: only the character, and whoever they have told, can know this. A search comes away empty, even one by somebody who knows it is there. If a truth craft beats it or somebody tells, send "collapse" with these words]` : open ? ` [${open}]` : ""}`; };
+  const line = f => { const how = (f.saidBy ? [`${f.saidByName || "somebody"} said so, and it was shown${f.settledDay != null ? ` on day ${f.settledDay}` : ""}${f.how ? `: ${f.how}` : ""}`] : [f.by && `done by ${f.by}`, f.to && `to ${f.to}`, f.at && `at ${f.at}`]).filter(Boolean).join(", "), open = f.cameOut && `it was hidden, and came out${f.cameOut.day != null ? ` on day ${f.cameOut.day}` : ""}${f.cameOut.how ? `: ${f.cameOut.how}` : ""}`; return `- ${f.text}${how ? ` [${how}]` : ""}${f.was && f.day != null ? ` (since day ${f.day}${f.how ? `: ${f.how.replace(/[.\s]+$/, "")}` : ""}${f.was.text ? `. Before that${f.was.day != null ? `, from day ${f.was.day}` : ""}: ${f.was.text.replace(/[.\s]+$/, "")}` : `. Before that it was only said (${f.was.lie})`})` : f.day != null ? ` (day ${f.day})` : ""}${f.hidden ? ` [HIDDEN with ${f.hidden.craft}: only the character, and whoever they have told, can know this. A search comes away empty, even one by somebody who knows it is there. If a truth craft beats it or somebody tells, send "collapse" with these words]` : open ? ` [${open}]` : ""}${underLine(f)}`; };
   return shown.map(line).join("\n") + (hidden > 0
     ? `\n- (…and ${hidden} more you established earlier — still true; ask if it matters)` : "")
     + (past.length ? `${shown.length ? "\n" : ""}NO LONGER SO (it was, on those days: people remember it, and somebody who hasn't heard may still act on it)\n${past.join("\n")}` : "");

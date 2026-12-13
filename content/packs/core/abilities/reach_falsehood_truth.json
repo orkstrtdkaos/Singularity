@@ -444,7 +444,15 @@
      "harmRung": "incapacitating",
      "_nameWas": "The Wrong Read",
      "gainAxes": [],
-     "_cannotWas": "Anything rank 2 adds — hold the false reality long enough that they OPERATE inside it — not one wrong step but a sequence of correct decisions made against a picture you supplied; IT NEEDS A FRAME THEY WOULD PLAUSIBLY ACCEPT."
+     "_cannotWas": "Anything rank 2 adds — hold the false reality long enough that they OPERATE inside it — not one wrong step but a sequence of correct decisions made against a picture you supplied; IT NEEDS A FRAME THEY WOULD PLAUSIBLY ACCEPT.",
+     "mechanic": {
+      "mind": {
+       "does": "muddle",
+       "reach": "one person",
+       "lasts": "this scene",
+       "holds": 2
+      }
+     }
     },
     {
      "rank": 2,
@@ -483,7 +491,15 @@
      ],
      "_nameWas": "The Indistinguishable",
      "gainAxes": [],
-     "_cannotWas": "Nothing further; this is the craft's ceiling; IT NEEDS A FRAME THEY WOULD PLAUSIBLY ACCEPT; and it still costs what it costs: they acted CORRECTLY BY THEIR LIGHTS."
+     "_cannotWas": "Nothing further; this is the craft's ceiling; IT NEEDS A FRAME THEY WOULD PLAUSIBLY ACCEPT; and it still costs what it costs: they acted CORRECTLY BY THEIR LIGHTS.",
+     "mechanic": {
+      "mind": {
+       "does": "muddle",
+       "reach": "one person",
+       "lasts": "a day",
+       "holds": 3
+      }
+     }
     }
    ],
    "nativeOrCombination": "native",
@@ -1299,7 +1315,10 @@
      "deception",
      "abstraction",
      "truth"
-    ]
+    ],
+    "mind": {
+     "resists": true
+    }
    },
    "rankDeltas": [
     {
@@ -1829,7 +1848,10 @@
    ],
    "mechanic": {
     "magnitude": 3,
-    "duration": 24
+    "duration": 24,
+    "mind": {
+     "resists": true
+    }
    },
    "rankDeltas": [
     {
@@ -2023,7 +2045,13 @@
    "mechanic": {
     "magnitude": 9,
     "duration": 24,
-    "scope": 4
+    "scope": 4,
+    "mind": {
+     "does": "muddle",
+     "reach": "those who were there",
+     "lasts": "some days",
+     "holds": 6
+    }
    },
    "rankDeltas": [
     {

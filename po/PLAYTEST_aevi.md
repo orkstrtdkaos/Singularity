@@ -10,9 +10,9 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F135 · U45 · P45.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F136 · U45 · P45.**
 
-**Session 17 — in progress, started 2026-12-12 22:50 CST (hourly run).** Live play is on (Vell, Halvard, Usnea saved 22:47–22:49), so no turns and no saves this run: local copy only.
+**Session 17 — 2026-12-12, 22:50 to 23:10 CST · v2.32.3 → 2.32.4 (main) · no turns (live play: Vell, Halvard and Usnea saved 22:47–22:49); origin read-only, and Vell's 22:47 save in a sandboxed local copy at 1264, 768 and 390 px.** No open PRs. From the record: **S3 ✅** (one telling per round, byte-identical in all three saves, a different private part in each), joint act and away-modest ✅, the old Tamsin copy gone from the table ✅. F129 half-held: Usnea's held lock never reached the table (**F134**), and CCode's 2.32.4, landing mid-run, answers it (the timeout came first; the game now says so) and makes F130 by design ("Your day N"). In the sandbox: the round reads well at all three widths, and **scroll-back at 390 px ✅**. New: **F135** (a round never moves the room), **U44** (the away player's private part in the third person). Regression: U8 fixed, U6 not reproduced, P38 still open (False Stance offered to a Verist). The notes are below, under "Session 17 notes".
 
 **Session 16 — 2026-12-12, 21:49 to 22:20 CST · v2.32.0 → 2.32.2 (live) · Claude in Chrome, my own tab, 1288 px (390 and 768 px in an iframe); sandbox at 1264 and 390 px for the PR.** The first live round: Vell, leading a three-player table, **locked her choice** (agree to hear Corvin's name out of earshot; success 14 vs 92) in about a second; it reached origin at once and survived a reload. S2 ◐ and S4 ✅ on THE LIST; S3 (the telling) waits on Halvard and Usnea. "What they've told you" seen with a real claim. New: **U42** (the lock's 5 energy unsaid), **U43** (the leader can skip others the instant they've chosen; needs Erik), **F128** (one claim on record three times); P44 had spread to the shared table's cast. **CCode answered within the hour:** U42 in 2.32.1, F127/P44 and F128 in 2.32.1–2.32.2; all three ✅ live at 22:16 (Usnea once, under Party, no ＋; the claim is Usnea's; "1 claim" on the Codex list; F67's last "[d5]" gone). Regression: F5, F89, F3, F17 open. **[PR #11](https://github.com/orkstrtdkaos/Singularity/pull/11) merged** (22:15): the Codex alias line meets AA (F2's last text). Its U42 half was dropped in favour of CCode's. The notes are below, under "Session 16 notes".
 
@@ -50,8 +50,37 @@ Live play was on (Vell, Halvard and Usnea saved 22:47–22:49; the live session 
 - **Strictest rating: ◐**, in code (`tellingCeiling`), both rounds read PG-13 at a PG-13 / PG-13 / R+ table; nothing yet tested the ceiling.
 - **F121 and the 2.31.10 voice check:** superseded by 2.32.0 (Erik's ruling), so closed on THE LIST rather than left ⬜.
 
-- **F134 (P1) — a lock held while scene pushes failed never reached the table after they were fixed.** Details and done-when on THE LIST, section B.
+- **F134 (P1) — a lock held while scene pushes failed never reached the table after they were fixed.** → Answered in 2.32.4 (CCODE-780), which landed during this run: the timeout came before the choice; opening Usnea's game now says so and returns the energy, and `withExtras` keeps a table fault from taking a choice with it. Left: see it on his screen.
+- **F130 → by design** (CCODE-781): the hour is the party's, the day each one's own; 2.32.4's header says "Your day N". One day for a party is Erik's call.
 - **U44 (P3) — the away player's private part speaks of him as "Usnea"**, where every other one says "you".
+
+### b. Vell's turns
+
+None: the live session was playing her (saves 22:36–22:47). Vell's story, from the record: Corvin named **Ilse Corvane Hathe, the Cantor**, as the one who opened the bundle and tied it back; Halvard's Fault-Sense found the gap ("settling it properly" and "tying it back" are two claims, and only the second is shown); Vell reached level 7. Her private part points her at the fallen seal thirty paces behind.
+
+### c. Not yet touched: the scroll-back after rounds, at 390 px (sandbox)
+
+A local copy at 2.32.3, Vell's 22:47 save seeded, every outside host refused (the art service and, from Level Up, the model). The page opens on round 2: the shared telling, then a bordered **"Only you see this"** block with her private part and the level-up line. **"↑ The story so far"** at 390 px lands on round 1, headed by her own choice, "▾ Agree to hear the name privately… (success)", and reads cleanly; no sideways scroll at 390, 768 or 1264. The private block outweighs the shared telling on screen in round 2 (923 against 572 characters), which is F133 seen from the reader's side.
+
+- **F135 (P2) — a shared round never moves the room.** The header says "The Drainage Cut"; round 2's own setting is "the wet stone steps below the lawspeaker's bench… the mouth of the drainage cut is thirty paces behind". A round's result carries `ops: {}` and `world: {scene, timeOps}`, and the room only moves through a solo turn's `moveTo` (`app.js` ~13939). → THE LIST, B, for CCode.
+
+### d. Regression
+
+- **U8 ✅** (2.32.3): an attribute "+" now arms on the first tap ("Strength ●●○○ 2 → 3?", the effect spelled out) and spends on the second.
+- **U6:** not reproduced. Vell's kit "already touches all 8 function families", so there is no gap to repeat.
+- **P38 / F91 still open:** Level Up's four picks for Vell are Steady Hands, False Stance, Loose-Limbed and Thin-Place Sense, all 3-point somatic or rootkin, each tagged only "✦ suits how you play". **False Stance is Deceive and Conceal, offered to a Verist.** Added to P38 on THE LIST.
+- **F3:** at 390 px, 67 of 153 controls are under 24 px, most of them inline name links in the story (exempt as inline text). Not exempt: the sheet's clickable function chips, 48×17 with 9.5 px text. Added to F3.
+
+### e. Interface review (Impeccable's audit and critique, applied by eye)
+
+> **Degraded review.** By eye and an in-page script in headless Chrome on a sandboxed local copy, not Impeccable's own scripts, and not in Erik's Chrome (live play was on). The shared scene didn't load in the sandbox (GitHub reads refused, not served), so the party block, "Your day N" and the lock line weren't seen. Not checked: a real screen reader, keyboard order, motion, art.
+
+Screens: the play screen after a round (1264, 768, 390) and Level Up (1264).
+- Contrast: no real failure. The script's 34 hits were its own error (translucent chip backgrounds read as opaque, a closed `<details>`, the dev-only panel); recomputed by hand the coral "✷ Break" chip on its 14% tint is well above 4.5:1.
+- Sizes: smallest text 9.5 px (the function chips), nine sizes from 9.5 to 20 px on one screen (F17, open; `typeset`).
+- Labels: none missing among visible controls. Overflow: none at any width.
+- Critique: the private block is the strongest object on the screen, bordered and tinted, while the shared telling above it is plain and, in round 2, shorter. Readers will take the private part as the story (F133's fix should make the shared part carry the act; `layout`, then `clarify`).
+- Level Up: "✦ suits how you play" under every pick says nothing a player can weigh (`clarify`; part of P38).
 
 ## Session 16 notes, written as I go (hourly run, 21:49 CST, v2.32.0 live, Claude in Chrome at 1288 px)
 
@@ -1381,7 +1410,7 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 
 ## Not yet touched (so I know what I haven't seen)
 
-The party's **table chat** was seen in Session 15 but nothing sent; the **round** locked (Session 16) but never told; **going with somebody**, **away**, and the **scroll-back** (2.32.1) not yet used; a message to a real partner is still untested · Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9, no craft taken) · Plan **assessed and run** with a model (opened in Session 9) · Play-style after a turn (the Codex was read after turns, with a claim in it, in Session 16) · "Mark this stage met" on a structured quest (seen, not pressed, Session 13) · the Map **Set out** with a model telling the legs (Set out, a perilous leg and an arrival pressed in the sandbox, Session 14) · a horse **bought or hired with crystal**, a flyer, a road craft (2.31.6) · rest: **Sleep** (a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
+The party's **table chat** was seen in Session 15 but nothing sent; rounds told and read from the record and in the sandbox (Session 17); **going with somebody** pressed by the live session, **away** seen played by the GM, the **scroll-back** used at 390 px in the sandbox (Session 17), a **cover** not yet; a message to a real partner is still untested · Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9, no craft taken) · Plan **assessed and run** with a model (opened in Session 9) · Play-style after a turn (the Codex was read after turns, with a claim in it, in Session 16) · "Mark this stage met" on a structured quest (seen, not pressed, Session 13) · the Map **Set out** with a model telling the legs (Set out, a perilous leg and an arrival pressed in the sandbox, Session 14) · a horse **bought or hired with crystal**, a flyer, a road craft (2.31.6) · rest: **Sleep** (a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
 a hold · a party **in a fight or on the road** (a shared scene started, joined and played live at 17:40) · read-aloud **with sound** (toggles in Session 9) · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
 and measured in Session 6) · the play screen at 390 px with a live turn (measured read-only at 2.28.7 in Session 7) · the 2.30.0 "You may already have done this part of it" card (needs a model) · the describe door carrying attributes, story and sex (P2, built in 2.30.0).
 

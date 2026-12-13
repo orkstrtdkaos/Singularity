@@ -2,7 +2,7 @@
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F135 · U45 · P45 after Session 17), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F136 · U45 · P45 after Session 17), raised in the same commit as the finding.
 
 ---
 
@@ -31,6 +31,7 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.31.10 | CCODE-775 | The party voice check follows "he" and "the giant"; a turn that didn't go says so and can be resent |
 | 2.32.1 | CCODE-777, 778 | Go with somebody (back up, join, cover, hold); played while you're away (the timeout plays only the last one missing); the story scrolls back; another player is no longer also a stranger (F127/P44); the lock says its energy (U42) |
 | 2.32.2 | CCODE-779 | A claim is on record once (F128); the Codex list marks claims |
+| 2.32.4 | CCODE-780–782 | A choice always travels (`withExtras`); in a party the header says "Your day N" and a shared telling names no day number (F130); old choices say whose (F131); a late choice is said and its energy returned; no save left behind when switching characters |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -95,11 +96,11 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.32.0 S2 | A choice locks; status agrees; a reload keeps the lock | ◐ Session 16, live, one tab: locked in ~1 s, on origin within a second, survives a reload, no second energy charge. "Status agrees on both" needs the others' tabs (live session). The lock's 5 energy: ✅ said since 2.32.1 (seen live 22:16) |
 | 2.32.0 S3 | One GM call per round; same shared text on every screen; private part only on its owner's; a failed call keeps the locks | ✅ Session 17, from the record (2.32.3): rounds 1 (22:36) and 2 (22:46) each one entry by the leader; the shared text is byte-identical in all three saves (1,928 and 572 characters); each save holds its own different private part (`only`). A failed call: not seen. Before: ❌ Erik, 22:21: take the others' turns. Vell locked, Halvard backed her up, Usnea chose, and **his lock never reached the table**: a hyphenated name ("Tuning-warden") throws in `engine/table.js` `factsOf` and fails every scene push (**F129, P0**). Fix on **PR #12**, left for CCode (Erik, 22:30). Also seen: three clocks at one table (F130), Halvard's choices from before Vell's beat (F131) |
 | 2.32.0 | The leader's calls: wait, go on without, let the GM play them | ◐ Seen, not pressed (each acts on another player's character). They appear the moment the leader locks (U43, needs Erik) |
-| 2.32.3 | F129: a hyphenated name no longer stops the party (PR #12) | ◐ Session 17, from origin: scene pushes go through again (22:35 on: 2 rounds told, every save and scene write landed). But **Usnea's held lock never reached the table**: no scene version from 22:15 on holds a lock of his; round 1 records him "away, and the GM played them" (timeout, 22:35:07). Lost, not resent: **F134**. Shipped 22:40. Not yet seen live: Usnea's held lock reaching the table and round 1 being told. Vell's save was written at 22:36–22:37 by somebody else's open game, so I didn't reload on top of it |
+| 2.32.3 | F129: a hyphenated name no longer stops the party (PR #12) | ◐ Session 17, from origin: scene pushes go through again (22:35 on: 2 rounds told, every save and scene write landed). But **Usnea's held lock never reached the table**: no scene version from 22:15 on holds a lock of his; round 1 records him "away, and the GM played them" (timeout, 22:35:07). Lost, not resent (**F134**). CCode, 2.32.4: it "came too late": the timeout ran first; opening Usnea's game now says so and returns the energy, and a table fault can no longer take a choice with it. ⬜ To see live on Usnea's screen Shipped 22:40. Not yet seen live: Usnea's held lock reaching the table and round 1 being told. Vell's save was written at 22:36–22:37 by somebody else's open game, so I didn't reload on top of it |
 | 2.32.1 | F127 / P44: Usnea is one person in Vell's game | ✅ Session 16, live 22:16: Usnea under Party only, no ＋, the claim is Usnea's. ✅ Session 17: `table.cast` no longer holds `tamsin-oakhollow-ruhn` (22:47); the name lives on as Usnea's `aka`, and no save's registry holds a Tamsin |
 | 2.32.2 | F128: a claim once; the Codex list marks claims | ✅ Session 16, live: "4 facts · 1 claim" on the Kept Hunger, "(claim) Usnea Beard says…" |
-| 2.32.1 | CCode's S6 list: a joint act told as one; away kept modest; a cover that hurts; scroll-back after rounds at 390 px | ◐ Session 17, from the record: joint act ✅ (round 1: Vell's walk with Halvard's back-up told as one movement); away kept modest ✅ (Usnea, both rounds: no words, the edge of the group). But the away player's round-2 private part says "Usnea feels…" where every other is "you" (U44). A cover that hurts ⬜; scroll-back at 390 px ⬜ (needs a browser) |
-| 2.32.0 | F130: one clock for the table | ❌ Session 17, the three saves at 22:47: Day 5 / Day 2 / Day 13, all at hour 12. The hour agrees; the day doesn't. `scene.time.spent` 2.75 / 1.5 / 2.25 |
+| 2.32.1 | CCode's S6 list: a joint act told as one; away kept modest; a cover that hurts; scroll-back after rounds at 390 px | ◐ Session 17, from the record: joint act ✅ (round 1: Vell's walk with Halvard's back-up told as one movement); away kept modest ✅ (Usnea, both rounds: no words, the edge of the group). But the away player's round-2 private part says "Usnea feels…" where every other is "you" (U44). A cover that hurts ⬜. Scroll-back at 390 px ✅ (sandbox, Vell's 22:47 save on 2.32.3): "↑ The story so far" lands on round 1, headed by her choice "(success)", no sideways scroll; the round's "Only you see this" block reads well at 1264, 768 and 390 |
+| 2.32.0 / 2.32.4 | F130: one clock for the table | ◐ Session 17, the saves at 22:47: Day 5 / Day 2 / Day 13, all at hour 12. **By design** (CCODE-781): the hour is the party's, the day each one's own; 2.32.4's header says "Your day N" and a shared telling names no day. ⬜ Not seen: my sandbox didn't load the shared scene. One day for a party is Erik's call (A) |
 | 2.32.0 S5 | Leaving takes the table's people and facts home; one Corvin in the registry | ⬜ Not tried: leaving would end Erik's three-player table |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
@@ -136,7 +137,9 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 ~~**F129 / PR #12**~~ ✅ **merged 22:40 as v2.32.3** (a hyphenated name no longer stops the party). Usnea's round-1 lock should go up the next time his game loads; round 1's telling not yet seen. Still open: **F130** three clocks at one table (Day 5 / 2 / 13) and **F131** a member's choices written before the table's newest beat.
 
-**F134 (P1, Session 17): a lock held while scene pushes were failing never reached the table once they worked.** Usnea chose before 22:21; F129 stopped every scene push; 2.32.3 fixed the pushes at 22:40, but no scene version from 22:15 on holds his lock, and round 1 (22:36) has him played by the GM on the timeout. Where: `engine/table.js` (`held`) and the lock path in `app.js`. Reproduce: lock while the scene push fails (e.g. an `engine/table.js` throw), fix the push, reload the member's game; the lock should go up. Proposed: a member's game keeps its unsent lock and resends it on load and on the next successful push, before the timeout can mark them away; if the round has already been told, say so to that player instead of silently dropping it. Done when: a lock made during a failed push appears in `table.locks` after the next good push, and the round's `did` shows the player's own choice, not "was away".
+~~**F134 (P1, Session 17): a held lock lost after F129's fix.**~~ Answered in 2.32.4 (CCODE-780): the timeout had already played Usnea; his game now says so and returns the energy, and `withExtras` keeps a table fault from taking a choice. Left: see it on Usnea's screen.
+
+**F135 (P2, Session 17): a shared round never moves the room.** The header says "The Drainage Cut" while the table has walked down to the steps below the lawspeaker's bench (round 2's own setting). Where: `engine/table.js` round result (`ops: {}`, `world` carries only `scene` and `timeOps`) and the room move at `app.js` ~13939 (`applyPlaceUpdates` … `subPlace`), which only a solo turn's `moveTo` reaches; `scene.place.room` is the leader's room from before the party. Reproduce: Vell's 22:47 save, play screen. Proposed: let a round's GM reply carry a room move and apply it to `scene.place.room` and each member's `activeScene.subPlace`. Done when: after a round that changes rooms, every member's header names the new room.
 
 **U44 (P3, Session 17): the away player's private part in round 2 is in the third person** ("Usnea feels the deep vibration…") where every other private part, his own round 1 included, is "you". The prompt for an away member's private part should ask for second person like the rest. Where: the round telling's away block (`engine/table.js` / the GM prompt for `awayPlayed`). Done when: an away member's `only` text addresses them as "you".
 
@@ -166,7 +169,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 
 **Level Up and crafts** (today's live findings, one root):
-- **P38 / F90 / F91 / U32:** the suggester argues gaps the character's own people already fill, speaks engine, and serves the same picks after a strip. It should look at the home people first.
+- **P38 / F90 / F91 / U32:** the suggester argues gaps the character's own people already fill, speaks engine, and serves the same picks after a strip. It should look at the home people first. Session 17 (2.32.3): Vell's four picks are all 3-point somatic or rootkin crafts, one of them **False Stance (Deceive, Conceal) for a Verist**, each tagged only "✦ suits how you play", while her own people's crafts stay unlearned.
 - **F94:** the plain list shows Learn buttons the gate would refuse (Whole Truth, with no teacher and too few points).
 - **F93:** Repair pre-ticks a fix nobody asked for ("Scholar's Margin rank 2 → 1"), so one Apply lowers a rank.
 - **U26:** nothing flags unspent points after a level-up.
@@ -192,7 +195,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Accessibility:**
 - ~~P29 / F60, P30 / F61 / F63~~ ✅ in code since 2.29.0 (CCODE-751), seen in Session 11. Still owed: a real screen reader, and the rest/aside lines aren't announced (`sayAloud` takes only tellings).
 - ~~P34 / F80~~ ✅ (Session 10). ~~F78~~ ✅ (Session 11, 0 texts below AA on the page).
-- **F3:** 39 of 99 play-screen controls are under 24 px (Session 13; 46 of 96 in Session 12). Left: the ✦ boosts (13×12), ⓘ (16×16), the party fold ▼ (19×18), the quest page's link chips (22–23 px tall). The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off.
+- **F3:** 39 of 99 play-screen controls are under 24 px (Session 13; 46 of 96 in Session 12). Left: the ✦ boosts (13×12), ⓘ (16×16), the party fold ▼ (19×18), the quest page's link chips (22–23 px tall). The Company panel's → / ✎ / ✕ / ＋ are 17 px tall; one `min-height: 24px` on `.company-action` takes six off. Session 17: the sheet's clickable function chips (`.fn-chip-click`, "✷ Break" 48×17, 9.5 px text) too.
 - **F89:** Plan's disabled "Run it" has no `title` or `aria-describedby` (the line under the buttons helps sighted players).
 
 **Journeys and the world:**
@@ -213,7 +216,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Smaller:**
 - F5 (Delete still sits 8 px from Play; re-measured Session 11)
 - F10, F49, F75, F89
-- ~~U4, U5, U19, U9, U13, U12, U25~~ ✅ (U9, U13 in Session 12; U12, U25 in Session 13); U6, U8
+- ~~U4, U5, U19, U9, U13, U12, U25, U8~~ ✅ (U9, U13 in Session 12; U12, U25 in Session 13; U8 in Session 17: a raise takes two taps, "2 → 3?"); U6 (not reproduced in Session 17: Vell's kit has no gap left to repeat)
 - P5, P8, P13, P15, P16, P18 / F1, P20, P21, P22
 - P14: `docs/SKILLS.md` and `docs/APPARATUS.md` are stale
 

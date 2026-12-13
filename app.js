@@ -677,8 +677,11 @@ function linkifyKnown(root) {
       b.dataset.whois = best.e.id; b.dataset.whoiskind = best.e.kind;
       b.title = "who is this?";
       b.textContent = best.e.name;
-      frag.appendChild(b);
       cursor = best.at + best.e.name.length;
+      // F136: a button is an inline block, so a line could break between "Corvin" and the "'s" glued to it. Keep what is glued to the name on its line.
+      const glue = /^(?:['’]s?)?[.,;:!?)\]"”’…]*/.exec(text.slice(cursor))[0];
+      if (glue) { const keep = document.createElement("span"); keep.style.whiteSpace = "nowrap"; keep.append(b, glue); frag.appendChild(keep); cursor += glue.length; }
+      else frag.appendChild(b);
       linked = true;
     }
     if (!linked) continue;

@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–19; last 2026-12-13 01:35 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the hourly runs, Sessions 11–19; last 2026-12-13 01:03 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -156,7 +156,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **Personal-story pay, Erik's ruling (15:53): an ending pays its written value, uncapped by the 60.** CCode's 2.30.0 note says every ending is capped at 60 and personal stories are written with 40 to 120. Lift the cap for `tier: "personal"` endings only. Test: Vell's Copy ending was written for 100 and paid 60.
 
-**F138 (Session 19)**: the Story step's one-line answers were 181 px boxes and their labels untied; fixed on [PR #14](https://github.com/orkstrtdkaos/Singularity/pull/14), **merged 01:37** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at live at 1236 px and at 1264 and 390 px in headless Chrome). No version bump.
+**F138 (Session 19)**: the Story step's one-line answers were 181 px boxes and their labels untied; fixed on [PR #14](https://github.com/orkstrtdkaos/Singularity/pull/14), **merged 01:01** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at live at 1236 px and at 1264 and 390 px in headless Chrome). No version bump.
 
 **Creation (Session 19):**
 - **U46 (P2):** "Suggested for you" on "What have you learned?" re-draws after each pick, so a second tap lands on a different craft (mine took Folded Pace for Wayfinding). Keep the list still until both picks are made, or show the picks with ✕. Where: the creation picks step (`app.js`, the "Suggested for you" list). Done when: two taps in the same place pick what the player saw.

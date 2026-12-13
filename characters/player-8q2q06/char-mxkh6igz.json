@@ -5302,11 +5302,11 @@
     "reason": 5,
     "insight": 6,
     "presence": 4,
-    "rapport": 5,
+    "rapport": 6,
     "craft": 3,
     "wits": 4
   },
-  "pendingSubPoints": 1,
+  "pendingSubPoints": 0,
   "skillPoints": 3,
   "discoveries": [],
   "codex": {
@@ -7313,8 +7313,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797176180534,
-  "rev": 283,
+  "updatedAt": 1797176235604,
+  "rev": 285,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
@@ -8611,37 +8611,37 @@
   "conditions": [],
   "_intentAsked": null,
   "_suggestCache": {
-    "level": 7,
+    "level": 8,
     "picks": [
       {
-        "abilityId": "known_price",
-        "why": "This character already leans on Verity, Standing Word, and Weight of Truth to hold social ground through truth — Known Price extends that into negotiation by finding what the other side will *actually* accept, which is exactly the move a cerebral, cautious silver-tongue makes before committing to any deal. It deepens their social signature without asking them to bluff.",
-        "fit": "strength"
-      },
-      {
         "abilityId": "quiet_the_room",
-        "why": "Cerebral and cautious: they read situations (Plain Seeing r2, Verity r2) but own nothing that stops a situation from going loud before they can use that reading — Quiet the Room ends fear, rage, or panic as a condition and costs only 1pt, filling the gap between 'I see what's happening' and 'I can do something about it right now'.",
+        "why": "You read every room and choose your words with surgical precision — but when fear or rage breaks loose, your whole toolkit goes dark; Quiet the Room gives your orator-sage the one move that resets the board before the conversation is lost, and at 1pt it's the cheapest possible purchase of that function.",
         "fit": "gap"
       },
       {
-        "abilityId": "unbroken_thread",
-        "why": "Scholar's Margin r2 and a scholar/sage aptitude fingerprint say sustained intellectual work is core to who this character is — Unbroken Thread lets them keep that work (a translation, a watch, a wound being tended) going through fear and pain, which is exactly what a stalwart, long-game thinker needs when circumstances try to interrupt the plan. School-fit is syl_plain, a different method than their verist training, but the character already trains cogitant by unaided means, so a second lateral method is not unprecedented.",
+        "abilityId": "known_price",
+        "why": "You have silver_tongue and long_game aptitudes and you're already running Honest Price — this deepens the same negotiation signature by letting you read what the other side will *actually* accept before you commit, turning your social strength into a closing move rather than an opening one.",
         "fit": "synergy"
       },
       {
-        "abilityId": "echo_memory",
-        "why": "Plain Seeing and Verity are their two most-used crafts — both are about reading truth from what is present. Echo Memory pulls recent sounds (voices, footsteps, what was said) back out of a quiet place, which is the natural extension of their investigative, cerebral style into the temporal dimension: truth from what was, not just what is.",
+        "abilityId": "motes_vigil",
+        "why": "You're cautious (20+) but have zero protective perimeter in your kit — when you work or rest, you're blind to approach; Aevi's living watch closes the gap between your high situational awareness in conversation and your complete vulnerability when attention is elsewhere.",
         "fit": "gap"
+      },
+      {
+        "abilityId": "mind_read_folk",
+        "why": "Plain Seeing and Verity are your most-used crafts by a wide margin — you are already a reader of truth and surface; Cold-Read adds micro-signal inference beneath the verist layer, giving your cerebral play-style a second perceptive register that costs only 1pt and never overlaps with what you already have.",
+        "fit": "synergy"
       }
     ],
-    "note": "No aspirations declared, so the shape this level is entirely character-driven: Known Price and Quiet the Room are the sharpest fits — one deepens their social-truth signature, one closes the gap between reading a situation and controlling it."
+    "note": "With 3 skill points, you could take one 3pt pick, three 1pt picks, or a 2pt+1pt pair — the two 1pt options here (Quiet the Room, Cold-Read) are both strong and together still leave a point for later or pair cleanly with one of the others."
   },
   "ladderPaid": {
     "reason": 5,
-    "rapport": 5,
+    "rapport": 6,
     "craft": 3
   },
-  "companyCapacity": 9,
+  "companyCapacity": 12,
   "equipmentBonusCap": 2,
   "corrections": [
     {

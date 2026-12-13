@@ -214,7 +214,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.2";
+const APP_VERSION = "2.31.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6421,6 +6421,7 @@ async function leavePartyScene() {
   if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
   hidePartyBanner(true);
   sharedScene = null; character.sharedSceneId = null; saveCharacter(character);
+  renderPartyPanel();   // ⛔ AEVI 12-12: with no scene this removes the dock — it stayed up, live buttons and all, after Halvard left
   if (id) pushSceneWithMerge(id, s => removeMember(s, character.id));
   renderPlay(character.activeScene?.lastTurn || null, { aside: "You part ways with the party — solo play resumes." });
 }
@@ -10832,6 +10833,7 @@ async function enterPlay() {
         // field has no mark, and then nothing is replayed (the old behaviour), so a long-running scene does not dump its history.
         const seen = character.partySeen?.sceneId === sc.sceneId ? String(character.partySeen.at || "") : null;
         if (seen !== null) pendingPartyBeats = sc.beats.filter(b => b.by !== character.id && !b.unheard && String(b.at || "") > seen);
+        else { markPartySeen(sc); saveCharacter(character); }   // a save from before the mark starts one here, so the NEXT reload keeps what it should
         seenBeats = sc.beats.length;
         renderPartyPanel();                       // the panel now, not at the first poll twenty seconds later
         if (pendingPartyBeats.length) showPartyBanner();

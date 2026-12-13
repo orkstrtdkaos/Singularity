@@ -107,6 +107,10 @@ export function removeMember(scene, characterId) {
   const turn = scene.turn === characterId ? (party[0]?.characterId ?? null) : scene.turn;
   const now = new Date().toISOString();
   const out = { ...scene, party, turn, updatedAt: now };
+  // ⛔ AEVI 12-12: WHO LEFT TAKES THEIR WANTS AND THEIR CROWN WITH THEM. Halvard left and the scene still named him leader and
+  // still told Vell's GM what he "wants"; a leader who is not here leads nobody, and a want with nobody wanting it is noise.
+  if (scene.intents?.[characterId]) { const intents = { ...scene.intents }; delete intents[characterId]; out.intents = intents; }
+  if (scene.leader === characterId) delete out.leader;
   if (!party.length) out.closedAt = now; // 146b: the last member leaving closes the scene
   return out;
 }
@@ -272,7 +276,8 @@ export function stateIntent(scene, characterId, text, at = new Date().toISOStrin
 
 /** PURE. The intents, with names attached — the digest the GM narrates to the leader. */
 export function intentsOf(scene) {
-  return Object.entries(scene?.intents || {}).map(([by, v]) => ({
+  const here = new Set((scene?.party || []).map(m => m.characterId));   // AEVI 12-12: scenes written before removeMember cleaned up
+  return Object.entries(scene?.intents || {}).filter(([by]) => here.has(by)).map(([by, v]) => ({
     by, name: scene.party?.find(m => m.characterId === by)?.name || by, text: v?.text || "", at: v?.at || null,
   })).sort((a, b) => String(a.at).localeCompare(String(b.at)));
 }

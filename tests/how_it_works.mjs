@@ -39218,6 +39218,16 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     /function markPartySeen/.test(a) && /markPartySeen\(scene\)/.test(a) && /markPartySeen\(sharedScene\); saveCharacter\(character\)/.test(a));
   const sch = JSON.parse(rd("schemas/character.schema.json"));
   check("§AEVI-PARTY: the save field is declared", !!sch.properties?.partySeen);
+  const PT = await import("../engine/party.js");
+  const sc0 = { sceneId: "s", createdBy: "v", leader: "h", turn: "h", beats: [], party: [{ characterId: "v", name: "Vell" }, { characterId: "h", name: "Halvard" }],
+    intents: { v: { text: "the bundle", at: "1" }, h: { text: "ask Corvin", at: "2" } } };
+  const gone = PT.removeMember(sc0, "h");
+  check("§AEVI-PARTY: ⛔ whoever leaves takes their want and their crown — the scene no longer names Halvard leader or tells anyone what he wants (live, 12-12)",
+    !gone.leader && !gone.intents.h && !!gone.intents.v && PT.leaderOf(gone) === "v" && gone.turn === "v");
+  check("§AEVI-PARTY: …and a scene written before that still hides a departed member's want from the GM",
+    PT.intentsOf({ ...sc0, party: [sc0.party[0]] }).map(i => i.by).join() === "v");
+  check("§AEVI-PARTY: leaving removes the dock, and a save with no mark starts one on load",
+    /saveCharacter\(character\);\n  renderPartyPanel\(\);/.test(a) && /else \{ markPartySeen\(sc\); saveCharacter\(character\); \}/.test(a));
 }
 
 /* ═════ §451 — ONE HARMONIC HEIGHTS, AND THE OTHER PLAYERS NEAR IT (CCODE-763; with Aevi's §AEVI-P34) ═════ */

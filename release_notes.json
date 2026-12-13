@@ -13,14 +13,24 @@
     "change": "a rule or a number that moved",
     "internal": "work a player never meets — recorded, never shown"
   },
-  "next": [
-    {
-      "kind": "fix",
-      "title": "A party keeps your turn",
-      "summary": "In a shared scene, reloading the game no longer skips what your party did while you were away: it waits behind Catch up. A turn that lands at the same moment as yours is shown instead of lost. (In since 2.31.2.)"
-    }
-  ],
+  "next": [],
   "releases": [
+    {
+      "version": "2.31.3",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A party keeps your turn",
+          "summary": "In a shared scene, reloading the game no longer skips what your party did while you were away: it waits behind Catch up, and a turn that lands at the same moment as yours is shown instead of lost."
+        },
+        {
+          "kind": "fix",
+          "title": "Leaving a party leaves cleanly",
+          "summary": "When you leave a shared scene, the party panel goes with you, and the others are no longer told what you wanted or that you lead them."
+        }
+      ]
+    },
     {
       "version": "2.31.2",
       "date": "2026-12-12",

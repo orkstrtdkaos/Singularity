@@ -40332,6 +40332,11 @@ console.log("\n── §470 · whoever chose first does not shut the door: a cra
   check("§470: the page offers it as long as it is open, says when it is not, and the one who chose sees whose craft came in", /const open = !l \|\| \(!l\.how && l\.uses\?\.id && !jointOn\(sharedScene, id\)\)/.test(VA) && !/too late to put a craft/.test(VA) && /jointOn\(sharedScene, me\)\?\.by === b\.id \? `has put/.test(VA));
   check("§470: …and the pair counts toward what may ripen for both of them", /if \(did\.joinedWith\) \{ recordTogether\(character, did\.joinedTo, did\.joinedWith\);/.test(VA));
   check("§470: ⛔ F133 — the shared telling is the story: every act shown in it, and a craft that reads has a side everybody sees", /`shared` SHOWS EVERY ONE OF THEM ACTING/.test(m) && /A CRAFT THAT READS OR KNOWS has two sides/.test(m) && /longer than any one private part/.test(m) && !/so it goes here and not into `shared`/.test(m));
+  {
+    const room = { subPlace: { name: "The steps below the hall", parent: "harmonic_heights_terrace", visited: true } }, read = RD.readRound({ shared: "They go down the wet steps together until the hall door is a shape above them.", summary: "Down the steps.", choices: { "Vell Saumblau": [{ label: "Ask" }] }, world: { placeUpdates: [room, { note: "The bench is empty." }] }, ops: { "Halvard Ness": { placeUpdates: [{ note: "A cord left on the rail." }, room] } } }, base), row = { n: 1, by: V, ...read };
+    const lead = RD.turnOfRound(row, V, { leads: true }).placeUpdates, other = RD.turnOfRound(row, H).placeUpdates;
+    check("§470: ⛔ F135 — a round that walks the party to another spot moves the room: the leader enters it, the others follow the leader, and nobody is moved alone", lead.length === 2 && lead[0].subPlace.name === "The steps below the hall" && JSON.stringify(other) === JSON.stringify([{ note: "The bench is empty." }, { note: "A cord left on the rail." }]) && /another spot WITHIN the place/.test(m), JSON.stringify([lead, other]));
+  }
   check("§470: ⛔ U44 — somebody who is away is still \"you\" in their own part", /Their `private` part is written to them as "you"/.test(RD.roundMessage(T.playAway(one, U, { by: "leader", at: at(4) }), { teller: V })));
 }
 

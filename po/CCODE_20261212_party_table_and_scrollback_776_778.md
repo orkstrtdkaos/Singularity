@@ -83,3 +83,7 @@ Round 1 was told at 04:36 UTC, by the real GM, and it reads as your spec meant i
 - **F130** is answered above (2.32.4): the hour is shared, the day is each one's own, and the header says "Your day".
 
 Tried in a browser on a copy of your scene with a stand-in GM: Halvard chose Fault-Sense, Vell joined it with Verity afterwards, the round was told as one act, and both saves hold the technique they found.
+
+## Added: F135 (2.32.6)
+
+Right, and smaller than it looked. `scene.place.room` already follows the leader, and the others follow that; the GM was just never told a round may name a spot. The round prompt now asks for it in `world.placeUpdates` when the party has gone to another spot within the place. The leader's game enters it and the others' headers follow within seconds. Tried in a browser with a stand-in GM that names the steps: both headers changed. Whether the real GM names them is yours to see; the header moves on the next round that does.

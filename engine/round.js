@@ -105,7 +105,7 @@ ${inOrder.map(part).join("\n\n")}
 - \`private\`: for each, second person ("you"), 0 to 3 short paragraphs of what only they perceive or learn: what their craft read, what was said to them alone, what they carry and what it does, what this means to a quest of theirs, how it sits with them. What a craft told one of them is theirs to share or keep: the reading is here, and the reading of it, as others saw it, in \`shared\`. Never repeat the shared telling. An empty string when there is nothing.
 - \`choices\`: 3 or 4 for each, as that character, with their own crafts. At least one that does not wait on another player's character.
 - \`ops\`: for each, what changes for that character alone: characterDeltas, itemUpdates, questUpdates, stageOps, codexUpdates, deeds, ledgerEvents, partyOps, exchangeOps and every other op of the reply format above, in the same shapes. Not the ones that are \`world\`, \`people\` or \`facts\` here.
-- \`world\`: what is the same for all of them: scene, timeOps, moveTo, newEncounter, intentsHeard, sceneEnded. One hour and one place: the party goes nowhere unless ${name(lead)} chose to go.
+- \`world\`: what is the same for all of them: scene, timeOps, moveTo, placeUpdates, newEncounter, intentsHeard, sceneEnded. One hour and one place: the party goes nowhere unless ${name(lead)} chose to go. When this round has taken them to another spot WITHIN the place (down the steps, into the hall, out of earshot), say so once in placeUpdates, {"subPlace": {"name": "what they would call the spot", "parent": "the place it is in", "visited": true}}, using the name it has already if it has one: the header above their story reads it.
 - \`people\`: everybody else who mattered in this round, ONE entry each, by the name in the record above, in the shape of npcUpdates, with \`toward\` in place of relationshipDelta and note: they may warm to one of the party and cool to another.
 - \`facts\`: in the shape of factUpdates, with \`knownTo\`: who heard or saw it. Leave knownTo out when all of them did.
 
@@ -115,7 +115,7 @@ ${inOrder.map(part).join("\n\n")}
 }
 
 // ═══ READING IT ═══
-const WORLD = ["scene", "timeOps", "moveTo", "newEncounter", "intentsHeard", "sceneEnded"], NOT_THEIRS = [...WORLD, "narration", "sceneSummary", "choices", "npcUpdates", "factUpdates", "relationshipDeltas", "intentsHeard", "timeAdvanceHours"];
+const WORLD = ["scene", "timeOps", "moveTo", "placeUpdates", "newEncounter", "intentsHeard", "sceneEnded"], NOT_THEIRS = [...WORLD.filter(k => k !== "placeUpdates"), "narration", "sceneSummary", "choices", "npcUpdates", "factUpdates", "relationshipDeltas", "intentsHeard", "timeAdvanceHours"];
 /** A map the GM keyed by name, as one keyed by id. A first name is enough; a name that is nobody's is dropped. Pure. */
 export function byMember(map, scene) {
   const out = {};
@@ -166,6 +166,9 @@ export function turnOfRound(row, characterId, { leads = false, nameOfMe = "", kn
   const people = arr(row.people).map(p => { const { toward, state, ...rest } = p, me = mine(toward), k = known(p.name), id = k?.id, n = me && typeof me === "object" ? me : { delta: me };
     return { ...rest, op: id ? "update" : "meet", ...(id ? { npcId: id } : {}), ...(id && fullerName(k, p.name) ? { revealName: p.name } : {}), ...(Number.isFinite(Number(n.delta)) && Number(n.delta) ? { relationshipDelta: Number(n.delta) } : {}), ...(n.note ? { note: String(n.note) } : {}) }; });
   const facts = arr(row.facts).filter(f => !arr(f.knownTo).length || f.knownTo.some(k => k === characterId || (nameOfMe && namesMatch(nameOfMe, String(k))))).map(f => { const { knownTo, id, ...rest } = f, by = rest.saidBy ? idOf(rest.saidBy) : null, own = id && (arr(knownTo).length === 1 || (!arr(knownTo).length && row.by === characterId)); return { ...rest, ...(own ? { id } : {}), ...(by ? { saidBy: by } : {}) }; });   // an id is a number in one player's own book: in another's it is some other claim
-  return { narration: row.shared, onlyYou: row.private?.[characterId] || "", sceneSummary: row.summary, choices: arr(row.choices?.[characterId]), ...obj(row.ops?.[characterId]), ...(people.length ? { npcUpdates: people } : {}), ...(facts.length ? { factUpdates: facts } : {}),
+  const own = obj(row.ops?.[characterId]);
+  // ⛔ CCODE-784 (Aevi's F135): a round walked the party down the steps and the header stayed in the cut. The room is the leader's to enter, and everybody follows it (`standWithLeader`); one of the others must not be moved alone.
+  const places = [...arr(w.placeUpdates), ...arr(own.placeUpdates)].map(p => { if (leads || !p?.subPlace) return p; const { subPlace, ...rest } = p; return Object.keys(rest).length ? rest : null; }).filter(p => p && typeof p === "object");
+  return { narration: row.shared, onlyYou: row.private?.[characterId] || "", sceneSummary: row.summary, choices: arr(row.choices?.[characterId]), ...own, placeUpdates: places, ...(people.length ? { npcUpdates: people } : {}), ...(facts.length ? { factUpdates: facts } : {}),
     ...(w.scene ? { scene: structuredClone(w.scene) } : {}), ...(w.sceneEnded ? { sceneEnded: true } : {}), ...(leads ? Object.fromEntries(["timeOps", "moveTo", "newEncounter", "intentsHeard"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) : {}), _round: row.n, ...(leads ? { _leads: true } : {}) };
 }

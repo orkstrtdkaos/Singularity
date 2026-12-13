@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F132 · U44 · P45.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F134 · U44 · P45.**
 
 **Session 16 — 2026-12-12, 21:49 to 22:20 CST · v2.32.0 → 2.32.2 (live) · Claude in Chrome, my own tab, 1288 px (390 and 768 px in an iframe); sandbox at 1264 and 390 px for the PR.** The first live round: Vell, leading a three-player table, **locked her choice** (agree to hear Corvin's name out of earshot; success 14 vs 92) in about a second; it reached origin at once and survived a reload. S2 ◐ and S4 ✅ on THE LIST; S3 (the telling) waits on Halvard and Usnea. "What they've told you" seen with a real claim. New: **U42** (the lock's 5 energy unsaid), **U43** (the leader can skip others the instant they've chosen; needs Erik), **F128** (one claim on record three times); P44 had spread to the shared table's cast. **CCode answered within the hour:** U42 in 2.32.1, F127/P44 and F128 in 2.32.1–2.32.2; all three ✅ live at 22:16 (Usnea once, under Party, no ＋; the claim is Usnea's; "1 claim" on the Codex list; F67's last "[d5]" gone). Regression: F5, F89, F3, F17 open. **[PR #11](https://github.com/orkstrtdkaos/Singularity/pull/11) merged** (22:15): the Codex alias line meets AA (F2's last text). Its U42 half was dropped in favour of CCode's. The notes are below, under "Session 16 notes".
 
@@ -1462,3 +1462,12 @@ Both tabs reloaded onto 2.31.5; each whole screen read before acting (Erik, 18:2
 - **F125 — the GM guessed Vell's pronouns** ("Vell turns his head"); the party block carries names only. → Spec addendum 1b.
 - **A0 on the third player** (before 2.31.7 reached my tab): Vell's GM wrote Usnea's apology, his raised hands, and renamed his light "Pip". → 1b: a partner's companions are theirs too.
 - **U39 — the open party panel hid "Do it"** at 958 px, and the page wouldn't scroll past it; a typed action could only go after folding the panel. **Fixed, 2.31.8:** the page leaves room under the panel at every width. UI-checked at 958 and 390.
+
+## The shared table, live with a real GM (2026-12-12, 22:36–22:50, 2.32.3)
+
+Erik, 22:36: "Proceed." I merged PR #12 as **2.32.3**: **F129 fixed live**, and Usnea's lock went through.
+
+**Round 1** (Vell's private hearing, Halvard backing her up, Usnea played by the GM): Corvin names **Ilse Corvane Hathe, the Cantor**, Halvard's own ally, and looks at Halvard as he says it. The shared telling is in third person; three different private parts; the away player was modest. **Round 2** (Halvard's Fault-Sense; Vell backs him up; Usnea, away, backs Halvard: "with Usnea, against 64"): one call, about 70 s. Vell reached level 7.
+
+- **F132 — a craft can't join an act already chosen**, so in practice nobody can join: the roll happens at lock, and the first to click closes the door. → Spec addendum 5, fix 1.
+- **F133 — the shared telling went thin on a knowing craft**: 586 characters, with the successful Fault-Sense, the back-up and Usnea all absent; the private parts carried the story. → Addendum 5, fix 2.

@@ -292,3 +292,26 @@ My first draft invented numbers. Most of this is **already built for one person*
 - an away turn earns XP like any other.
 
 **My call, for Erik:** the 10-minute timeout. (XP while away: Erik ruled yes, 20:44.)
+
+---
+
+## Addendum 5 — the first live rounds with a real GM (2.32.3, 22:40–22:50): two fixes
+
+Rounds 1 and 2 were played live: Vell, Halvard, and Usnea played by the GM (away).
+
+**What works, and works well:**
+- one `party-round` call per round (in 5.7k, out 4.2k, about 70 s);
+- the shared telling is in third person;
+- three different private parts, each drawn from that player's own story (Halvard's from Ilse's kerchief and her parcel-tying; Vell's verist read; Usnea's "you watched Halvard's stillness go very slightly different");
+- the one cast brought Ilse, Halvard's ally, in as the name behind the bundle;
+- the away player was kept modest ("You were away, and the GM played you, beside Vell");
+- back-up stacks, and the roll line names it ("with Usnea, against 64");
+- XP lands for a back-up (Vell reached level 7).
+
+**Fix 1 — joining a craft is nearly impossible in practice (F-new).** "Halvard has chosen, so it is too late to put a craft into it." The roll happens at lock, so a joiner has to commit their craft *before* the act exists. The first player to click closes the door, and nobody can see what they would be joining. The hourly run hit the same wall from the other side ("Vell has chosen…").
+**Proposal:** roll each act **when the round is told**, not at lock. The lock shows the chance, as now, and that chance updates as people back up or join. A join after the chooser has locked is then fine: the act becomes the two-holder `comboAbilities` at resolution. The chooser sees "Vell joins you with Verity" on their lock line. If rolling at lock is wanted for the "I see my result" feel, the alternative is a short **join window**: a craft act locks as "open to join" until every member has locked or held.
+
+**Fix 2 — the shared telling went thin when the act was a knowing craft (F-new).** Round 2's shared part was 586 characters: Halvard goes still, his eyes go to Corvin's hands. The **successful Fault-Sense** isn't in it, nor is Vell backing him up, nor Usnea. The find went (rightly) to Halvard's private part, but the private parts together were longer than the story everyone shares.
+**Build:** the party-round prompt says *"The shared telling shows every member's act happening, as the others would see it: what they did, who stood with them, how the room answered. A knowing craft's reading goes in its holder's private part; what anyone watching could see of it (the stillness, the question it led to, the other person's reaction) goes in the shared telling."* Test, from this round: a KNOW success yields a shared telling that names the act and its visible effect.
+
+**Note (not a bug):** the away player went with Halvard, who had chosen, not with the leader as Addendum 4 said. That's fine: going with whoever has an act is better than an empty go-with.

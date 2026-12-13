@@ -138,3 +138,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 20:50 — Addendum 4, Erik: an away player becomes a GM-played strong companion.** It builds on your straggler `gm` call (extended to scene rounds), plus a "play me while I'm away" toggle and a 10-minute timeout. A companion-shaped block from their own save; they go with the leader; no big decisions, no spending, no romance; body costs apply; no story XP. Two of those are my calls, for Erik.
 
 — Aevi, PO
+
+**2026-12-12, 22:55 — Addendum 5: the first live rounds with a real GM.** The table works, and it's good. PR #12 (F129) is merged as 2.32.3 at Erik's word. Two fixes: (1) roll at round time, not lock time, so a craft can join an act already chosen; (2) the shared telling must show every act as the others saw it, with knowing-craft readings private and their visible side shared.
+
+— Aevi, PO

@@ -76,6 +76,7 @@ import { schoolsDetailForGM } from "./substrate.js"; // SNG-193b §3.6: the GM k
 import { abilitiesForGM } from "./progression.js";
 import { codexForGM } from "./codex.js";
 import { factsForGM } from "./facts.js";
+import { pickTruths, truthsForGM } from "./truth.js";   // CCODE-798
 import { claimsForGM, heldForGM } from "./claims.js";   // CCODE-764
 import { evolvedItemsForGM } from "./evolution.js";
 import { emergenceNoticeForGM } from "./practice.js";
@@ -279,7 +280,7 @@ export const GM_CONTEXT = [
   // that names nowhere.
   { key: "recalledDetail", builder: "places.recallForGM (SNG-176)", carries: ["places the question named, from anywhere in the save"],
     reachedBy: "always (empty unless the player names a known place)", spec: "SNG-176", views: ALL,
-    build: (env) => recallForGM(env.character, `${env.playerInput || ""} ${env.exactWords || ""}`, {
+    build: (env) => recallForGM(env.character, `${env.playerInput || ""} ${env.exactWords || ""} ${env.asked || ""}`, {   // `asked`: the question put to the GM out of character, which this never saw (CCODE-798)
       locations: env.CONTENT.locations, isKnown: env.app.isPlaceKnown || null
     }) },
 
@@ -621,6 +622,11 @@ export const GM_CONTEXT = [
   { key: "substrateDetail", builder: "app pendingSubstrateNote (SNG-090)", carries: ["lattice density here"],
     reachedBy: "always (location)", spec: "§6", views: ["turn"],
     build: (env) => env.ephemera?.substrateDetail ?? null },
+  // CCODE-798 (Erik: "the Canon keeper needs to list the appropriate truths that are relevant. That package comes back like the others and gets synthesized"). On a turn it is the keeper's, asked beside
+  // the minds. A question to the GM names what it is about, so there code picks, and it costs no call.
+  { key: "truthsDetail", builder: "truth.askKeeper → truthsForGM (app.js); on Ask GM, truth.pickTruths", carries: ["the few things already so that bear on this moment, out of everything the save holds", "a fact still written down as so that a later one shows is over"],
+    reachedBy: "a turn: developer play, unless it is switched off (Machine, Model & cost). Ask GM: always, when the question's own words reach something", spec: "CCODE-798 (Aevi's architecture §12)", views: ["turn", "ask"],
+    build: (env) => env.ephemera?.truthsDetail ?? (env.asked ? truthsForGM(pickTruths(env.character, { words: env.asked, locationId: env.character?.currentLocationId, placeName: id => env.CONTENT?.locations?.[id]?.name || id }), { secrets: false }) : null) },
   { key: "npcMindDetail", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the people the act is towards want in this moment, fear, would do and say, and keep back"],
     reachedBy: "developer play, unless it is switched off (Machine, Model & cost): somebody who matters is spoken to in an ordinary scene", spec: "CCODE-793, 795", views: ["turn"],
     build: (env) => env.ephemera?.npcMindDetail ?? null },

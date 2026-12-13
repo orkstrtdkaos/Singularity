@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.33.6",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The GM remembers more when you ask",
+          "summary": "When you ask the GM a question, it now looks through your character's whole story for the answer. Before, it only had the newer part, so it could be wrong about something from the first days."
+        },
+        {
+          "kind": "internal",
+          "title": "The Canon keeper, on trial",
+          "summary": "In developer play, a small helper reads everything already true in your story before each turn and hands the GM the few things that matter to it. The page shows you the list."
+        }
+      ]
+    },
+    {
       "version": "2.33.5",
       "date": "2026-12-13",
       "entries": [

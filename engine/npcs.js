@@ -14,6 +14,7 @@ import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone 
 import { recordDeed, renownHeardAt } from "./reputation.js";   // CCODE-85: an NPC keeps a record the same way the player does
 import { personName, mintedWants, nameOf } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
 import { drivesOf } from "./npcgrown.js";
+import { TOLD } from "./truth.js";   // CCODE-798: how much of a person's record the GM is sent, said once, so the Canon keeper knows what is left out
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
 import { pinFact } from "./facts.js";      // ✅ 2026-09-12: SNG-334's kin-fact pin was called here and never imported — Maren's reveal threw on it
 
@@ -1253,8 +1254,8 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
     const wide = inScene(n);
     const desc = n.description ? smartClamp(n.description, wide ? 400 : 220) : "";
     const note = n.statusNote ? smartClamp(n.statusNote, wide ? 240 : 140) : "";
-    const hist = n.history.slice(wide ? -4 : -2).map(h => smartClamp(h, wide ? 240 : 160));
-    const facts = n.knownFacts.slice(wide ? -6 : -3).map(f => smartClamp(f, 160));
+    const hist = n.history.slice(-TOLD.moments[wide ? "here" : "away"]).map(h => smartClamp(h, wide ? 240 : 160));
+    const facts = n.knownFacts.slice(-TOLD.facts[wide ? "here" : "away"]).map(f => smartClamp(f, 160));
     const d = driveOf(n);
     // ✅ CCODE-736: their temper, from the four dials, for someone in the scene
     const temper = wide ? temperOf(people?.[n.id]?.personality || n.personality || null, { words: rules?.npcStanding?.dialWords || null }) : "";

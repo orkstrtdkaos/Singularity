@@ -570,10 +570,14 @@ function privately(character, f) {
   return (f.speakerBelieves ? `FALSE. ${who} believes it: an honest mistake, not a lie.` : `FALSE.`) + since(f);
 }
 
+/** CCODE-798: which of them the GM is told, so the Canon keeper (truth.js) knows what is left out. Pure. */
+export function claimsTold(character) {
+  const all = claimsOf(character).filter(f => f.saidBy !== "you");
+  return [...all.filter(f => f.status === "open").slice(-OPEN_TOLD), ...all.filter(f => f.status !== "open").slice(-SETTLED_TOLD)];
+}
 /** The claims, as the GM reads them. `secrets: false` is Ask GM, where the player is the one listening. Null when there are none. */
 export function claimsForGM(character, { secrets = true } = {}) {
-  const all = claimsOf(character).filter(f => f.saidBy !== "you"), open = all.filter(f => f.status === "open"), done = all.filter(f => f.status !== "open");
-  const told = [...open.slice(-OPEN_TOLD), ...done.slice(-SETTLED_TOLD)], left = all.length - told.length, notes = secrets ? character?._factNotes || [] : [];
+  const told = claimsTold(character), left = claimsOf(character).filter(f => f.saidBy !== "you").length - told.length, notes = secrets ? character?._factNotes || [] : [];
   if (!told.length && !notes.length) return null;
   const line = f => {
     const who = speakerName(character, f);

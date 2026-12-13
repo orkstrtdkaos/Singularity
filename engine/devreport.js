@@ -111,6 +111,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     names: c._namesTold || null,
     // CCODE-793: the trial of a mind for one person: how often, how long, what it read and wrote, and the turns told both ways.
     minds: c._mindTrial || null,
+    // CCODE-798: the Canon keeper's: how often, how long, what it read and wrote, how many truths it handed over and how many of those no other block would have told the GM, and its last few lists.
+    keeper: c._keeperTrial || null,
     // CCODE-795: what play has written on people's sheets, by rule, newest last.
     sheets: (c.sheetChanges || []).slice(-30),
     ops: {

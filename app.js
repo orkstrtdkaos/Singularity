@@ -33,6 +33,7 @@ import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, merg
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
+import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind, saidOf } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
@@ -223,7 +224,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.5";
+const APP_VERSION = "2.33.6";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4503,6 +4504,10 @@ function renderMachine() {
       <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. It is <strong>one more call for each of them, four people at most</strong>, on the key this browser plays with, and a few seconds more. The page then shows what they wanted, and can tell the same turn without it. On in developer play until you switch it off here; <code>?mind=0</code> in the address leaves it off for one visit.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}</span>
     </div>${mindRecordHTML()}
+    <div class="mach-lever"><span class="mach-label">The Canon keeper (trial)</span>
+      <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
+      <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
+    </div>
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4661,6 +4666,8 @@ function renderMachine() {
   };
   // SNG-242: world-tick model switch + A/B
   const mindTgl = document.getElementById("mach-mind-toggle");
+  const keepTgl = document.getElementById("mach-keeper-toggle");
+  if (keepTgl) keepTgl.onclick = () => { try { localStorage.setItem("singularity.canonKeeper", keeperOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   if (mindTgl) mindTgl.onclick = () => { try { localStorage.setItem("singularity.npcMind", mindOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const wtTgl = document.getElementById("mach-wt-toggle");
   if (wtTgl) wtTgl.onclick = () => { try { const cur = localStorage.getItem("singularity.worldTickModel") === "haiku"; localStorage.setItem("singularity.worldTickModel", cur ? "sonnet" : "haiku"); } catch { /* ignore */ } renderMachine(); };
@@ -12263,10 +12270,13 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
   _mindMissed = [];
-  const minded = mindOn() && !activeEnc() && !travelDirective && !(tableOn() && !solo) ? await mindsOfWhoIsHere({ resolution, words: withAsk(exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "", resolution ? askingNow(character, character.currentLocationId) : null) }) : null;   // CCODE-793
+  // CCODE-793, 798: the people here and the Canon keeper are asked at the same time, so the two take no longer than the slower of them
+  const helped = !activeEnc() && !travelDirective && !(tableOn() && !solo), saidNow = helped ? withAsk(exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "", resolution ? askingNow(character, character.currentLocationId) : null) : "";
+  const keeping = helped && keeperOn() ? truthsForThis({ resolution, words: saidNow || smartClamp(playerInput || "", 300) }) : null;
+  const minded = helped && mindOn() ? await mindsOfWhoIsHere({ resolution, words: saidNow }) : null, kept = await keeping, truthsDetail = kept ? truthsForGM(kept.truths, { over: kept.over }) : null; waitingSays("The GM is writing…");
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
-    ephemera: { npcMindDetail: minded ? mindsForGM(minded) : null, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -12283,12 +12293,13 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
   // ⛔ CCODE-776: with the party at one table a choice is not told by itself. It locks, and the round is told when everybody has chosen.
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
-  const before793 = minded ? { ...turnCtx354, npcMindDetail: null, ...structuredClone({ character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null }) } : null;   // the side by side tells the turn from where it stood, not from after it
+  const asWas = { character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null };
+  const before793 = minded ? { ...turnCtx354, npcMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
   const result = await gmTurn(turnCtx354, { tier });
   busy = false;
   if (!result.ok && character.askingAlong) delete character.askingAlong.sent;   // CCODE-797: nobody has heard it yet
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
-  if (minded || _mindMissed.length) _mindTold = { minds: minded || [], missed: _mindMissed, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
+  if (minded || _mindMissed.length || kept) _mindTold = { minds: minded || [], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded, result.turn); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
@@ -12302,6 +12313,27 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
 let _mindTold = null;   // the last turn told with a mind, for the side by side: never saved
 let _mindMissed = [];   // who was asked for this turn and gave no answer, so the page can say so
 const mindOn = () => { try { const now = new URLSearchParams(location.search).get("mind"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.npcMind") !== "0"); } catch { return false; } };
+/* ── CCODE-798 · THE CANON KEEPER ── Developer play too, with its own switch (Machine, Model & cost, or `?keeper=0`). `truth.js` reads the whole record and makes the short list; one small, cheap call points at
+ * the ones that bear on this moment; the GM is handed them in the record's own words and tells the turn from them and from the minds. With it off a turn is sent exactly as it was. */
+const keeperOn = () => { try { const now = new URLSearchParams(location.search).get("keeper"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.canonKeeper") !== "0"); } catch { return false; } };
+async function truthsForThis({ resolution = null, words = "" }) {
+  try {
+    waitingSays("Looking up what is already so…");
+    const told = scenesSoFar(character.storyBefore, sceneTurns), last = [...told].reverse().find(t => t?.narration)?.narration || "";
+    const r = await askKeeper(character, { words, degree: resolution?.degree || null, target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", here: [...new Set([...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean))],
+      threads: sceneState?.threads || [], objects: (sceneState?.objects || []).map(String), place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), last, locationId: character.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
+    if (r.asked) character._keeperTrial = noteKeeper(character._keeperTrial, r);
+    if (r.error) console.warn(`[keeper] ${r.error}. Code picked the list for this turn.`);
+    return r;
+  } catch (err) { console.warn("[keeper] not asked:", err?.message || err); return null; }   // a trial never costs a beat
+}
+/** What it handed over, for the panel under the telling. One the GM alone may know is counted and not shown. */
+function keptHTML(k) {
+  if (!k) return "";
+  const secret = k.truths.filter(t => t.secret).length, how = k.asked ? `${k.error ? `It gave no answer (${esc(k.error)}), so the game picked these itself.` : `Picked from ${k.of}.`} It took ${(k.ms / 1000).toFixed(1)} seconds, read ${k.read} tokens and wrote ${k.wrote}.` : "The record is short, so the game picked these itself.";
+  return `<div class="dev-title">📜 What the Canon keeper handed the GM (trial, dev only)</div>${k.truths.filter(t => !t.secret).map(t => `<div>• ${esc(t.text)}${t.tense === "was" ? ` <span class="hint">(no longer so)</span>` : ""}${t.told ? "" : ` <span class="hint">(the GM would not have been told)</span>`}</div>`).join("")}${
+    secret ? `<div class="dev-hint">And ${secret} that only the GM may know.</div>` : ""}${(k.over || []).map(x => `<div>• Looks over: ${esc(x.old.text)} <span class="hint">(because: ${esc(x.by.text)})</span></div>`).join("")}${k.truths.length ? "" : `<div class="dev-hint">Nothing in the record bore on this.</div>`}<div class="dev-hint">${how}</div>`;
+}
 /** The waiting line says what it is waiting on, when that is not the GM. */
 function waitingSays(text) { const el = document.getElementById("thinking-now"); if (el) { const dot = el.querySelector(".think-dot"); el.textContent = text; if (dot) el.prepend(dot); } }
 async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
@@ -12318,7 +12350,6 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     const back = asked.filter(r => r.mind); _mindMissed = asked.filter(r => !r.mind).map(r => ({ who: r.who, error: r.error || "no answer" }));
     return back.length ? back : null;
   } catch (err) { console.warn("[mind] not asked:", err?.message || err); return null; }   // a trial never costs a beat
-  finally { waitingSays("The GM is writing…"); }
 }
 /** Their standing: what their own sheet says they are, or what they have come to be in this story. */
 const mindRung = (p) => rungOf(p, { tier: CONTENT.npcs?.[p.id]?.tier || null, withYou: activeCompanions(character, CONTENT.companions).some(c => c?.name === p.name) });
@@ -12340,20 +12371,22 @@ function grownRows(rec) {
   const all = growthOf(rec, { day: absoluteWorldDay(), rung: mindRung(rec) });
   return all.filter(g => !g.state).map(g => row(g, true)).join("") + all.filter(g => g.state).map(g => row(g, false)).join("");
 }
-const votes = (attr, better) => [["with", "With the mind"], ["without", "Without it"], ["same", "No difference"]].map(([w, label]) => `<button class="dev-fire" ${attr} data-mind-better="${w}" ${better === w ? "disabled" : ""}>${label}</button>`).join("");
+const votes = (attr, better, label1 = "With the mind") => [["with", label1], ["without", "Without it"], ["same", "No difference"]].map(([w, label]) => `<button class="dev-fire" ${attr} data-mind-better="${w}" ${better === w ? "disabled" : ""}>${label}</button>`).join("");
 function mindHTML(narration, turn = null) {
   // ⛔ CCODE-797 (Aevi's F179): the same turn, not the same text. The game writes its own notices under a telling ("Verity is fluent now"), and on every turn that had one the panel was gone.
-  const m = _mindTold; if (!m || !mindOn() || (turn !== m.turn && !isTelling({ narration: m.told }, narration))) return "";
+  const m = _mindTold; if (!m || !(mindOn() || m.kept) || (turn !== m.turn && !isTelling({ narration: m.told }, narration))) return "";
   const row = (label, text) => (text ? `<div><strong>${label}:</strong> ${esc(text)}</div>` : "");
   const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
-  if (!m.minds.length) return `<div class="dev-panel" id="mind-trial">${missed}</div>`;
-  return `<div class="dev-panel" id="mind-trial">${missed}${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
+  if (!m.minds.length && !m.ctx) return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}</div>`;
+  return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
     ${row("Wants", x.mind.wants)}${row("In place of", x.mind.instead)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Won't have", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
     <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${BORNE[g.why]}${g.was ? `, in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">Nothing new went on their sheet${x.wrongs?.length ? ": the telling went against it" : ""}.</div>` : ""}`).join("")}
-    ${m.pair ? `<div class="dev-title">The same turn without ${m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better)}</div><div class="mind-without">${esc(m.pair.full)}</div>`
-      : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${m.minds.length > 1 ? "them" : "it"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
+    ${m.pair ? `<div class="dev-title">The same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, m.minds.length ? undefined : "With the list")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
+      : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "their minds" : "that mind"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
 }
 function paintMind() { const el = document.getElementById("mind-trial"); if (el && _mindTold) { el.outerHTML = mindHTML(_mindTold.told, _mindTold.turn); wireMind(); } }
+/** Whose trial a turn told both ways belongs to: the minds', or, on a turn nobody was asked about, the keeper's. */
+const trialOf = (m) => (m.minds.length ? character._mindTrial : (character._keeperTrial = character._keeperTrial || noteKeeper(null, m.kept)));
 function wireMind() {
   const el = document.getElementById("mind-trial"), m = _mindTold; if (!el || !m) return;
   const other = el.querySelector("[data-mind-other]"), { ctx: before793 } = m;
@@ -12361,11 +12394,11 @@ function wireMind() {
     const mine = character; m.asking = true; m.failed = null; paintMind();
     const r = await gmTurn(before793, { tier: m.tier }).catch(err => ({ ok: false, error: err?.message }));
     m.asking = false;
-    if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(character._mindTrial, { who: m.minds.map(x => x.who).join(" and "), mind: m.minds.length > 1 ? m.minds.map(x => ({ who: x.who, ...x.mind })) : m.minds[0].mind, withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
+    if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(trialOf(m), { who: m.minds.map(x => x.who).join(" and ") || "the Canon keeper", mind: m.minds.length > 1 ? m.minds.map(x => ({ who: x.who, ...x.mind })) : m.minds[0]?.mind || m.kept.truths.map(t => smartClamp(t.text, 160)), withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
     else m.failed = r.error || "the reply came back empty";
     paintMind();
   };
-  for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => { if (noteBetter(character._mindTrial, m.pair, b.dataset.mindBetter)) { saveCharacter(character); paintMind(); } };
+  for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => { if (noteBetter(trialOf(m), m.pair, b.dataset.mindBetter)) { saveCharacter(character); paintMind(); } };
 }
 /** Machine's part of it: what changed on people's sheets, and the pairs nobody has judged. A reload loses the panel under the telling; these stay. */
 function mindRecordHTML() {
@@ -16734,7 +16767,7 @@ async function onAsk(text) {
   const lastTurn = character.activeScene?.lastTurn || null;
   renderPlay(lastTurn, { playerBeat: { label: "[to the GM] " + text }, thinking: "The GM leans back…" });
   // BATCH-11 §23: assembled from the registry's "ask" view (same rows, no turn ephemera).
-  const result = await gmAsk(assembleGMContext("ask", gmEnv()), text);
+  const result = await gmAsk(assembleGMContext("ask", gmEnv({ asked: text })), text);   // CCODE-798: the rows that look something up by name are told what was asked
   // ⛔ THE ASK CHANNEL CAN REPAIR NOW (Erik 2026-09-05: "it's THE way to talk to the GM to fix things"). Its
   // prompt used to say repair requests were welcome AND that it could not make them, so the GM correctly
   // refused and sent the player to a panel. ⚑ THE OPS GO THROUGH `applyTurn` — the same applier a beat uses,

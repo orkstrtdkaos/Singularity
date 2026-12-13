@@ -108,6 +108,13 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
   return notes;
 }
 
+/** CCODE-798: which facts the GM is sent every turn, so the Canon keeper (truth.js) knows what it leaves out. `past` is what was so and ended with nothing said to have taken its place (the ones something did replace are told
+ *  on the line that replaced them). Pure. */
+export function factsTold(character, budget = CAP) {
+  const facts = shownFacts(character), pinned = facts.filter(f => f?.pinned), rest = facts.filter(f => !f?.pinned), room = Math.max(0, budget - pinned.length);
+  return { now: [...pinned, ...(room ? rest.slice(-room) : [])], past: (character?.establishedFacts || []).filter(f => basisOf(f) === "shown" && f.ended && !f.ended.now).slice(-PAST_TOLD) };
+}
+
 /** SNG-334 — THE VIEW, WHICH IS WHERE THE CAP BELONGS.
  *
  *  The store never forgets; this decides what is worth the prompt's room THIS TURN. Two rules, in order:
@@ -122,14 +129,10 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
  *  a GM comes to believe the ledger is short. Naming the remainder keeps "what is true" and "what I was told
  *  this turn" as separate claims. */
 export function factsForGM(character, budget = CAP) {
-  const facts = shownFacts(character);   // CCODE-764: a claim, and a lie made to hold, have their own blocks (claims.js)
-  // what was so, and ended with nothing said to have taken its place (the ones something did replace are told on the line that replaced them)
-  const past = (character.establishedFacts || []).filter(f => basisOf(f) === "shown" && f.ended && !f.ended.now).slice(-PAST_TOLD).map(f => `- ${f.text} (so from day ${f.day ?? "?"} to day ${f.ended.day ?? "?"}${f.ended.how ? `: ${f.ended.how}` : ""})`);
+  const facts = shownFacts(character), told = factsTold(character, budget);   // CCODE-764: a claim, and a lie made to hold, have their own blocks (claims.js)
+  const past = told.past.map(f => `- ${f.text} (so from day ${f.day ?? "?"} to day ${f.ended.day ?? "?"}${f.ended.how ? `: ${f.ended.how}` : ""})`);
   if (!facts.length && !past.length) return null;
-  const pinned = facts.filter(f => f?.pinned);
-  const rest = facts.filter(f => !f?.pinned);
-  const room = Math.max(0, budget - pinned.length);
-  const shown = [...pinned, ...rest.slice(-room)];
+  const shown = told.now;
   const hidden = facts.length - shown.length;
   const line = f => { const how = (f.saidBy ? [`${f.saidByName || "somebody"} said so, and it was shown${f.settledDay != null ? ` on day ${f.settledDay}` : ""}${f.how ? `: ${f.how}` : ""}`] : [f.by && `done by ${f.by}`, f.to && `to ${f.to}`, f.at && `at ${f.at}`]).filter(Boolean).join(", "), open = f.cameOut && `it was hidden, and came out${f.cameOut.day != null ? ` on day ${f.cameOut.day}` : ""}${f.cameOut.how ? `: ${f.cameOut.how}` : ""}`; return `- ${f.text}${how ? ` [${how}]` : ""}${f.was && f.day != null ? ` (since day ${f.day}${f.how ? `: ${f.how.replace(/[.\s]+$/, "")}` : ""}${f.was.text ? `. Before that${f.was.day != null ? `, from day ${f.was.day}` : ""}: ${f.was.text.replace(/[.\s]+$/, "")}` : `. Before that it was only said (${f.was.lie})`})` : f.day != null ? ` (day ${f.day})` : ""}${f.hidden ? ` [HIDDEN with ${f.hidden.craft}: only the character, and whoever they have told, can know this. A search comes away empty, even one by somebody who knows it is there. If a truth craft beats it or somebody tells, send "collapse" with these words]` : open ? ` [${open}]` : ""}`; };
   return shown.map(line).join("\n") + (hidden > 0

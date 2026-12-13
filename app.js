@@ -217,7 +217,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.7";
+const APP_VERSION = "2.31.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6757,7 +6757,9 @@ function renderPartyPanel() {
   const openBtn = el.querySelector("[data-pp-open]"); if (openBtn) openBtn.onclick = () => openSharedFight();
   for (const b of el.querySelectorAll("[data-pp-call]")) b.onclick = () => callStragglers(b.dataset.ppCall);
   // ⚑ AND THE PAGE GETS ITS HEIGHT BACK — whatever the panel covers, the page can still scroll to.
-  document.body.style.paddingBottom = window.innerWidth <= 600 ? `${el.getBoundingClientRect().height + 8}px` : "";
+  // ⛔ AEVI 12-12: AT EVERY WIDTH, not only phones — at 958 px the open panel sat on "Do it" and half the action box, and the
+  // page could not scroll past it, so a typed action could only be sent by folding the panel first (live, Vell's turn).
+  document.body.style.paddingBottom = `${el.getBoundingClientRect().height + 24}px`;
 }
 
 /** ⛔ §4a — ONE OPPONENT, ONE POOL. The pool's MAX is the opponent's own health; everything after is the ledger's. */

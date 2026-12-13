@@ -12804,7 +12804,7 @@ console.log("\n── §132 · the fight belongs to everyone, and the leader nev
   check("§132: ⚑ THE GM IS TOLD THE SAME NUMBER THE STRIKES SAY — one derivation, never two",
     /22 of 30 left/.test(P.partyBlockForGM(healed, "a") || ""), (P.partyBlockForGM(healed, "a") || "").slice(0, 0) || "");
   check("§132: ⛔ …and on a phone it starts FOLDED and gives the page its height back — a dock over the input is worse than none",
-    /if \(window\.innerWidth <= 600\) el\.dataset\.collapsed = "1";/.test(app) && /document\.body\.style\.paddingBottom = window\.innerWidth <= 600/.test(app)
+    /if \(window\.innerWidth <= 600\) el\.dataset\.collapsed = "1";/.test(app) && /document\.body\.style\.paddingBottom = `\$\{el\.getBoundingClientRect\(\)\.height \+ 24\}px`/.test(app)   /* AEVI 12-12: at every width now — the same harm at 958 px */
     && /el\.remove\(\); document\.body\.style\.paddingBottom = "";/.test(app));
   check("§132: ⚑ …and the panel is its own node, so a 20-second poll never wipes what someone is typing",
     /renderPartyPanel\(\);   \/\/ \u26d1 the panel is its own node/.test(app) || /renderPartyPanel\(\);/.test(app) && /document\.body\.appendChild\(el\)/.test(app));
@@ -39247,6 +39247,8 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     check("§AEVI-PARTY: ⛔ a want once said leaves the box, and a half-typed one survives the poll (Erik, 12-12)",
       /value="\$\{esc\(_ppDraft\)\}"/.test(a) && /_ppDraft = ""; const i = document\.getElementById\("pp-intent"\)/.test(a) && !/value="\$\{esc\(mine\?\.text/.test(a));
   }
+  check("§AEVI-PARTY: ⛔ the page makes room under the party panel at every width, so it never covers 'Do it' (live, 958 px, 12-12)",
+    /document\.body\.style\.paddingBottom = `\$\{el\.getBoundingClientRect\(\)\.height \+ 24\}px`;/.test(a) && !/paddingBottom = window\.innerWidth <= 600/.test(a));
   check("§AEVI-PARTY: ⛔ the fold folds — the panel body's display:flex no longer beats [hidden] (▼ flipped to ▲ and nothing moved, live 12-12)",
     /\.party-panel \.pp-body\[hidden\]\s*\{\s*display:\s*none/.test(rd("style.css")) && /class="pp-body" \$\{collapsed \? "hidden" : ""\}/.test(a));
 }

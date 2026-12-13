@@ -596,7 +596,7 @@ working papers; **this is the answer.**
 | 12-12 | ✅ **WHAT CARRIES YOU: HORSES, CRAFTS WORKED ON YOU, FLIGHT (CCODE-772)** | Erik: *"we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other mechanized assist travel... flying is a huge one but that skill is somewhat rare"*, and *"i want the horses and beasts to be about 4x speed."* ⛔ Before it, 27 crafts spoke of travel and none moved a journey; a horse in the pack did nothing; and two story arcs multiplied made every road of Halvard's 3.52 times as long on the clock while the card gave the unslowed days (Aevi's F118). ⛑ The fastest carrier that takes everybody sets the pace, hiring and buying are on the card, and the card's days are the clock's. | §9d, below | `how_it_works.mjs` §460, and a trial in the page: hired, bought, flown |
 | 12-12 | ✅ **ANOTHER PERSON IS PLAYING THEM (CCODE-773, from Aevi's F121)** | Live on 2.31.5 Halvard greeted Vell, and his GM answered for Vell: *"You came back up," Vell says… Vell tells it short*, and a night's report nobody had played. ⛔ The party block already forbade it in so many words; the GM broke it on the case it names, because its own offered choice could not finish without an answer. ⛑ `engine/partyvoice.js` reads every telling in a shared scene: one that speaks for another player is asked for once more with its own sentences quoted, and if it still does it is cut there and ends on the wait. A choice put to a partner says who answers it. Each player's companions and allies are named to every GM (F122). ⛑ And a save or profile that would write the same bytes writes no commit (P41): 67 of 136 and 132 of 136 did on 12-12. | §9c, below | `how_it_works.mjs` §461, and the check run over every party telling in the two live saves: 2 of 12 caught, both the live one |
 
-**Last verified: 2026-12-13 · v2.31.7 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.31.8 · 432 crafts.**
 
 ---
 
@@ -2520,7 +2520,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 30,438 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 30,440 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

@@ -214,7 +214,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.1";
+const APP_VERSION = "2.31.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6399,9 +6399,16 @@ async function joinPartyScene(sceneId) {
   enterPartyScene(joined);
 }
 
+/** ⛔ AEVI 12-12: WHAT THIS PLAYER HAS ACTUALLY SEEN, kept on the save — the newest beat time they have caught up to. `seenBeats`
+ *  lives only in the tab, and the load path set it to every beat in the scene, so a reload swallowed whatever was still waiting
+ *  behind the Catch up banner (Halvard lost Vell's Verity turn that way). The tab may forget; the save remembers. */
+const lastBeatAt = (sc) => (sc?.beats || []).reduce((m, b) => (String(b?.at || "") > m ? String(b.at) : m), "");
+function markPartySeen(sc) { if (sc?.sceneId) character.partySeen = { sceneId: sc.sceneId, at: lastBeatAt(sc) }; }
+
 function enterPartyScene(scene) {
   sharedScene = scene;
   seenBeats = scene.beats.length;
+  markPartySeen(scene);
   character.sharedSceneId = scene.sceneId;
   saveCharacter(character);
   if (partyPoll) clearInterval(partyPoll);
@@ -6456,7 +6463,12 @@ function partyNameOf(id) { return sharedScene?.party?.find(m => m.characterId ==
 const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", RESTORE: "mending" };
 
 /** ⛔ THE PANEL. Scene mode above the rule, battle mode below it; the seam is absolute (§2). */
+/** Who is here and whose turn it is, for the side panel. */
+const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
+/** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
+function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
 function renderPartyPanel() {
+  paintSideParty();
   let el = document.getElementById("party-panel");
   if (!sharedScene || !character?.sharedSceneId) { if (el) { el.remove(); document.body.style.paddingBottom = ""; } return; }
   if (!el) {
@@ -6660,6 +6672,7 @@ function catchUpParty() {
   const beats = pendingPartyBeats.slice();
   pendingPartyBeats = [];
   hidePartyBanner();
+  markPartySeen(sharedScene); saveCharacter(character);   // AEVI 12-12: caught up is a fact about the player, so the save keeps it
   const draft = document.getElementById("freeform-input")?.value || "";
   renderPlay(character.activeScene?.lastTurn || null, {
     aside: beats.map(b => `${b.name}: ${b.label}${b.degree ? ` (${b.degree.replace("_", " ")})` : ""} — ${b.summary}`).join("; ")
@@ -6692,7 +6705,7 @@ function settleIntents(turn) {
     pushSceneWithMerge(character.sharedSceneId, sc => unheard.reduce((acc, i) => {
       const b = unheardBeat(i);
       return b ? mergeBeat(acc, b) : acc;
-    }, sc)).then(next => { if (next) { sharedScene = next; seenBeats = next.beats.length; renderPartyPanel(); } });
+    }, sc)).then(next => { if (next) { sharedScene = next; renderPartyPanel(); } });   // ⛔ AEVI 12-12: `seenBeats` is the poll's to move (see publishPartyBeat)
   }
   if (nudges.length) {
     const said = nudges.map(n => `${n.name} (${n.from} \u2192 ${n.to})`).join(", ");
@@ -6706,7 +6719,11 @@ function publishPartyBeat(label, degree, summary) {
   const beat = { by: character.id, name: character.name, label, degree, summary, at: new Date().toISOString() };
   const encReceipt = activeEnc() ? encounterReceiptForGM(activeEnc().state, activeEnc().def, null, null) : null;
   pushSceneWithMerge(character.sharedSceneId, s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt))
-    .then(next => { if (next) { sharedScene = next; seenBeats = next.beats.length; } });
+    // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
+    // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
+    // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
+    .then(next => { if (next) { sharedScene = next; } })
+    .then(paintSideParty);   // CCODE-770 (U34): my turn has passed, so the side panel says whose it is now; what they did is still the poll's to show
 }
 
 /** World-tick choke point: run whenever the character (re)enters play or the
@@ -10809,7 +10826,17 @@ async function enterPlay() {
   ensureBondPortraits(character);    // SNG-136: retro backfill — an already-devoted bond (Pell) gets its portrait once
   if (character.sharedSceneId && syncEnabled()) {
     fetchScene(character.sharedSceneId).then(sc => {
-      if (sc && sc.party.some(m => m.characterId === character.id)) { sharedScene = sc; seenBeats = sc.beats.length; if (!partyPoll) partyPoll = setInterval(pollPartyScene, 20000); }
+      if (sc && sc.party.some(m => m.characterId === character.id)) {
+        sharedScene = sc;
+        // ⛔ AEVI 12-12: beats the player never caught up on come back as the banner, not into the void. A save from before this
+        // field has no mark, and then nothing is replayed (the old behaviour), so a long-running scene does not dump its history.
+        const seen = character.partySeen?.sceneId === sc.sceneId ? String(character.partySeen.at || "") : null;
+        if (seen !== null) pendingPartyBeats = sc.beats.filter(b => b.by !== character.id && !b.unheard && String(b.at || "") > seen);
+        seenBeats = sc.beats.length;
+        renderPartyPanel();                       // the panel now, not at the first poll twenty seconds later
+        if (pendingPartyBeats.length) showPartyBanner();
+        if (!partyPoll) partyPoll = setInterval(pollPartyScene, 20000);
+      }
       else { character.sharedSceneId = null; saveCharacter(character); }
     });
   }
@@ -28942,7 +28969,7 @@ function renderPlay(turn, opts = {}) {
         .filter(p => !inRoster(p.id) && !isMyCompanion(p) && isRecruitable(character.npcRegistry?.[p.id]));
       if (!partyOn && !comps.length && !roster.length && !recruitable.length) return ""; // truly solo → the section disappears
       const count = (sharedScene?.party?.length || 0) + comps.length + roster.length;
-      const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
+      const partyBody = partyOn ? `<div class="company-group"><div class="sys-label">Party</div>${sharedScene ? `<div id="side-party">${sidePartyHTML()}</div><button class="opt" id="party-leave" style="display:block; width:100%; margin-top:4px">Leave shared scene</button>` : `<button class="opt" id="party-find" style="display:block; width:100%">Find or start a party here</button>${(() => {
         // ⛔ AEVI 12-12 (P34): where the other players' characters are, so meeting one is a choice and not a guess.
         const all = otherTravelersNear();
         if (!all.length) return "";

@@ -39200,6 +39200,26 @@ console.log("\n── §AEVI-GLOBE · the opening globe lights each other travel
     /locs\[tr\?\.where\?\.locationId \|\| tr\?\.locationId\]/.test(fn) && !/locs\[tr\?\.where \|\|/.test(fn));
 }
 
+console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up on, and an unheard intent reads as a sentence ──");
+{
+  const PB = await import("../engine/partybond.js");
+  const b = PB.unheardBeat({ by: "v", name: "Vell Saumblau", text: "Get the bundle into the lawspeaker's keeping before anyone else touches it." });
+  check("§AEVI-PARTY: an intent typed as a sentence reads as one — no 'to Get', no '., and' (live, 12-12)",
+    b.summary === "Vell Saumblau had wanted to get the bundle into the lawspeaker's keeping before anyone else touches it, and the party did not.", b.summary);
+  check("§AEVI-PARTY: …and a name or 'I' at the start keeps its capital", /had wanted to Corvin's word/.test(PB.unheardBeat({ by: "x", name: "X", text: "Corvin's word checked." }).summary)
+    && /had wanted to I/.test(PB.unheardBeat({ by: "x", name: "X", text: "I go first." }).summary));
+  const a = rd("app.js"), L0 = a.indexOf("if (character.sharedSceneId && syncEnabled()) {"), load = a.slice(L0, a.indexOf("const news = await maybeTick();", L0));
+  check("§AEVI-PARTY: ⛔ the load path brings back unseen beats from the save's mark and draws the panel at once (Halvard lost Vell's Verity turn to a reload)",
+    /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));
+  const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("function publishPartyBeat(") + 900), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
+  check("§AEVI-PARTY: ⛔ a write that brings a partner's beat back with it leaves it for the poll to show, instead of counting it seen",
+    !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} \}\)/.test(pub));
+  check("§AEVI-PARTY: caught up is kept on the save — on entering, and on Catch up",
+    /function markPartySeen/.test(a) && /markPartySeen\(scene\)/.test(a) && /markPartySeen\(sharedScene\); saveCharacter\(character\)/.test(a));
+  const sch = JSON.parse(rd("schemas/character.schema.json"));
+  check("§AEVI-PARTY: the save field is declared", !!sch.properties?.partySeen);
+}
+
 /* ═════ §451 — ONE HARMONIC HEIGHTS, AND THE OTHER PLAYERS NEAR IT (CCODE-763; with Aevi's §AEVI-P34) ═════ */
 // Vell and Halvard were each looking for the other on one terrace. She stood at a made-up copy of it, and her GM made up a lawspeaker in his place.
 console.log("\n── §451 · a name written as an id, the copy folded in, and who is a short walk away (CCODE-763) ──");
@@ -39575,6 +39595,57 @@ console.log("\n── §457 · a lie a people believes is believed in everybody'
   const g = mk("char-g", "Vell", []); g.establishedFacts = [{ id: "claim-1", text: "The registrar sold the seal to a Harrow broker.", basis: "said", saidBy: "dren-marr", saidByName: "Dren Marr", status: "open", day: 2 }, { id: "f2", text: "The relief rider is hidden in the cellar under the mill.", day: 3, hidden: { craft: "Harbor", day: 3 } }, { id: "f3", text: "The bridge at the ford has been rebuilt in stone.", day: 3 }];
   check("§457: ⛔ THE PUBLIC LEDGER IS WHAT HAPPENED — not what Marr claims, however it is worded, and not what a craft is hiding; a deed goes as it always did", ["Dren Marr claims the registrar sold the seal to a broker.", "The registrar sold the seal to a Harrow broker.", "The relief rider is hidden in the cellar under the mill."].every(w => H.notForTheWorld(g, w)) && ["The bridge at the ford has been rebuilt in stone.", "Vell confronted Dren Marr in the registry hall with his finished margin column."].every(w => !H.notForTheWorld(g, w))
     && /rows = rows\.filter\(r => !notForTheWorld\(character, r\?\.what\)\)/.test(app) && /await syncHeld\(\{ character,/.test(app) && /hearHeld\(character, \{ regionId: hereNow\(\)/.test(app));
+}
+
+/* ═════ §458 — THE FIRST LIVE LIE (CCODE-770: Aevi's F107, F108) ═════ */
+{ const X = await import("../engine/facts.js"), K = await import("../engine/claims.js"), P = await import("../engine/party.js");
+  const id = "the-lawspeaker-of-the-lower-terrace", folk = () => ({ id: "char-v", name: "Vell Saumblau", abilities: [{ abilityId: "verity", level: 1 }], npcRegistry: { [id]: { name: "Corvin Aldertide" }, hessa: { name: "Hessa Dunmarrow" } }, establishedFacts: [] });
+  const verity = { verity: { name: "Verity", tree: [{ rank: 1, grants: "Strip a deception bare.", cannot: "" }] } };
+  const roll = (c, degree = "success") => K.readingFor(c, { resolution: { degree, action: { label: "Confront Corvin with Verity: demand he repeat that the bundle was never opened", abilityId: "verity", attribute: "social" } }, catalog: verity, sceneNames: ["Corvin Aldertide"], words: "" });
+  // ⛔ the op as the real GM sent it, 2026-12-12 17:46, word for word
+  const live = { op: "add", text: "Corvin Aldertide, under Verity, admitted the cloth-wrapped seal bundle was opened once before the rains were done, in his presence; he says he did not open it himself. His earlier claim that it was never opened was false.", subjectId: id, by: "Vell Saumblau", to: "the cloth-wrapped bundle", at: "the lawspeaker's bench" };
+  const v = folk(); X.applyFactUpdates(v, [live], { day: 5, reading: roll(v) });
+  const said = v.establishedFacts.find(f => f.saidBy === id);
+  check("§458: ⛔ A LIE A CRAFT BROKE GOES ON RECORD AS ONE, when the GM wrote only the truth that replaced it", said?.text === "The cloth-wrapped bundle was never opened." && said.status === "exposed" && said.truth === "false" && said.readBy?.craft === "Verity" && said.speakerBelieves === false, JSON.stringify(v.establishedFacts));
+  const next = v.establishedFacts.filter(f => f.saidBy === id)[1];
+  check("§458: ⛔ …AND SO DOES WHAT HE SAID NEXT, open, so the next lie isn't lost", next?.text === "He did not open the cloth-wrapped bundle himself." && next.status === "open" && !next.truth, JSON.stringify(next));
+  check("§458: …and what is so instead is kept beside it", K.shownFacts(v).length === 1 && /opened once/.test(K.shownFacts(v)[0].text));
+  check("§458: …so his Codex page says (lie, seen through)", K.wordOf(v, id).said.map(s => s.label).join("|") === "claim|lie, seen through" && /Verity/.test(K.wordOf(v, id).said[1].note), JSON.stringify(K.wordOf(v, id)));
+  X.applyFactUpdates(v, [live], { day: 5 });
+  check("§458: …once, however often it is sent", v.establishedFacts.length === 3, JSON.stringify(v.establishedFacts.map(f => f.text)));
+  const n = folk(); X.applyFactUpdates(n, [live], { day: 5 });
+  check("§458: ⛔ without a craft that sees through people it was SHOWN false, not seen through", n.establishedFacts.find(f => f.saidBy === id)?.status === "refuted");
+  const o = folk(), other = { ...roll(o), people: ["Hessa Dunmarrow"], ids: [], reach: {} }; X.applyFactUpdates(o, [live], { day: 5, reading: other });
+  check("§458: …nor is it, when the craft was turned on somebody else", o.establishedFacts.find(f => f.saidBy === id)?.status === "refuted");
+  // the other one: an eye for stress found the knot, and that is a clue and no verdict
+  const h = { id: "char-h", name: "Halvard Ness", npcRegistry: { corvin: { name: "Corvin" } }, establishedFacts: [] };
+  const knot = { op: "add", text: "The corner knot on Corvin's cloth-wrapped bundle is freshly tied by someone who knew how, though he has said twice it was never opened.", subjectId: "corvin", by: "Halvard Ness", to: "Corvin's bundle", at: "foot of the Lower Terrace steps" };
+  X.applyFactUpdates(h, [knot], { day: 1 });
+  const word = h.establishedFacts.find(f => f.saidBy === "corvin");
+  check("§458: ⛔ A CLUE THAT GOES AGAINST WHAT SOMEBODY SAID FILES WHAT THEY SAID, and leaves it open", word?.text === "Corvin's bundle was never opened." && word.status === "open" && !word.truth && K.shownFacts(h).length === 1, JSON.stringify(h.establishedFacts));
+  X.applyFactUpdates(h, [{ ...knot, text: "The knot on Corvin's bundle is fresh, though he has said twice it was never opened." }], { day: 1 });
+  check("§458: …and the clue told again is still a clue, never refused as his word", !(h._factNotes || []).length, JSON.stringify(h._factNotes));
+  // plain facts with those words in them are left alone
+  const plainly = ["The claim that the mill is Harrow's was filed at the registry on the second day.", "Hessa hauls rope, though she has said goodbye to the terrace.", "Vell told Corvin the truth, though she had said nothing before.", "The door was barred, though it was never locked.", "Hessa hauled the rope; she said nothing about the mast."];
+  const q = folk(); X.applyFactUpdates(q, plainly.map(text => ({ op: "add", text, subjectId: "hessa" })), { day: 2 });
+  check("§458: …and a plain fact stays one fact", q.establishedFacts.length === 5 && q.establishedFacts.every(f => !f.saidBy), JSON.stringify(q.establishedFacts.map(f => [f.saidBy, f.text])));
+  const self = folk(); X.applyFactUpdates(self, [{ op: "add", text: "The courier saw the cut page, though Vell has said it was never out of her hands.", subjectId: "hessa" }], { day: 2 });
+  check("§458: …and the character's own word is not filed as somebody's claim", self.establishedFacts.length === 1);
+  // the GM may also send "expose" with nothing on file
+  const e = folk(); X.applyFactUpdates(e, [{ op: "expose", text: "The bundle was never opened.", saidBy: "Corvin Aldertide", how: "his hand went to the knot" }], { day: 5, reading: roll(e) });
+  check("§458: an expose for something never filed files it, when it says whose word it was", e.establishedFacts[0]?.status === "exposed" && e.establishedFacts[0].saidBy === id && e.establishedFacts[0].how === "his hand went to the knot", JSON.stringify(e.establishedFacts));
+  const e2 = folk(); X.applyFactUpdates(e2, [{ op: "expose", text: "The bundle was opened once.", how: "he said so" }], { day: 5, reading: roll(e2) });
+  check("§458: ⛔ …and not when it doesn't, because that may be the truth and not the lie; the GM is told what to send", !e2.establishedFacts.length && /"saidBy"/.test((e2._factNotes || []).join()), JSON.stringify(e2._factNotes));
+  const e3 = folk(); X.applyFactUpdates(e3, [{ op: "expose", text: "The bundle was never opened.", saidBy: id }], { day: 5 });
+  check("§458: …and never without the craft", !e3.establishedFacts.length);
+  // what the GM is told
+  const told = K.readingForGM(folk(), roll(folk())), gmsrc = readFileSync(join(root, "engine/gm.js"), "utf8");
+  check("§458: the craft's own instruction shows both lines to send, with the name filled in", /PUT THE LIE ON RECORD/.test(told) && /"op":"claim","saidBy":"Corvin Aldertide"/.test(told) && /"op":"expose"/.test(told), told);
+  check("§458: …and a failed roll says none of it", !/PUT THE LIE/.test(K.readingForGM(folk(), roll(folk(), "failure")) || ""));
+  check("§458: the rule says when to file a claim, and that a clue and a claim are two lines", /THE FIRST TIME THEY SAY IT/.test(gmsrc) && /TWO LINES, NEVER ONE/.test(gmsrc));
+  // F107
+  const sc = { party: [{ characterId: "char-v", name: "Vell Saumblau" }, { characterId: "char-h", name: "Halvard Ness" }], beats: [], encounters: {} }, block = P.partyBlockForGM(sc, "char-v");
+  check("§458: ⛔ THE OTHER PLAYER'S CHARACTER SPEAKS FOR THEMSELVES: no words, no thoughts, no choices, no answer", /Halvard Ness/.test(block) && /Another person is playing Halvard Ness/.test(block) && /Write no words for them/.test(block) && /on their own turn/.test(block), block);
 }
 
 /* ══════════ REPORT ══════════ */

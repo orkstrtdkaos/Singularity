@@ -71,7 +71,8 @@ export function unheardBeat(intent, at = new Date().toISOString()) {
     name: intent.name || intent.by,
     label: "wanted otherwise",
     degree: null,
-    summary: `${intent.name || intent.by} had wanted to ${String(intent.text || "").replace(/^(to|that)\s+/i, "")}, and the party did not.`,
+    // ⛔ AEVI 12-12: an intent is typed as a sentence ("Get the bundle into… touches it."), so it read "had wanted to Get … it., and".
+    summary: `${intent.name || intent.by} had wanted to ${String(intent.text || "").trim().replace(/^(to|that)\s+/i, "").replace(/[.!?;:,\s]+$/, "").replace(/^\p{Lu}(?=\p{Ll}+[\s,])/u, c => c.toLowerCase())}, and the party did not.`,
     at,
     unheard: true,
   };

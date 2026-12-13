@@ -5,7 +5,7 @@
 // Engine-owned: the GM emits typed factUpdates ops; the engine clamps and stores.
 
 import { smartClamp } from "./namematch.js"; // SNG-152
-import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing } from "./claims.js"; // CCODE-764
+import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing, wordsWithin, fileWordWithin } from "./claims.js"; // CCODE-764
 
 const CAP = 40, PAST_TOLD = 8;
 
@@ -70,7 +70,8 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     if (!text) continue;
     const norm = text.toLowerCase();
     if (character.establishedFacts.some(f => basisOf(f) === "shown" && !f.ended && f.text.toLowerCase() === norm)) continue;   // so again, after it had ended, is a new line with its own day
-    const word = claimRepeated(character, text);
+    const within = ctx.ask ? null : wordsWithin(u, character);   // CCODE-770: "…though he has said it was never opened" is a fact, and his word
+    const word = claimRepeated(character, within ? within.rest : text);
     if (word && (basisOf(word) === "held" || word.saidBy === "you")) { took({ refused: `"${smartClamp(text, 90)}" is a lie of the character's (${word.id}), and it isn't recorded as true however many believe it. If something the character DID has made it so, send "change" with that id and "how".` }); continue; }
     if (word && word.status !== "open") { took({ refused: `"${smartClamp(text, 90)}" is what ${word.saidByName || "somebody"} said (${word.id}), and ${word.status === "refuted" || word.truth === "false" ? "it has been shown NOT to be so. If something done since has made it so, send \"change\" with that id and \"how\"" : "they didn't believe it. If a beat has shown it is so all the same, send \"confirm\" with that id"}. It isn't recorded as true.` }); continue; }
     if (word) { took({ refused: `"${smartClamp(text, 90)}" is only what ${word.saidByName || "somebody"} says (${word.id}). It isn't recorded as true. If a beat showed it, send "confirm" with that id; if a beat showed otherwise, "refute".` }); continue; }
@@ -84,6 +85,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
       ...Object.fromEntries([["by", u.by], ["to", u.to], ["at", u.at || ctx.placeName]].filter(([, v]) => v && typeof v === "string" && v.trim()).map(([k, v]) => [k, smartClamp(v.trim(), 80)]))
     });
     notes.push(`established: ${text}`);
+    for (const w of within?.found || []) took(fileWordWithin(character, w, within.rest, ctx));
   }
   // the craft was won and the telling was told what it showed: the record does not depend on the GM remembering to say so
   if (ctx.reading && !before.some(([f, status, read]) => f.status !== status || f.read !== read) && !made.some(id => character.establishedFacts.find(f => f.id === id)?.readBy)) took(settleReading(character, ctx.reading, ctx));

@@ -13,6 +13,7 @@
     "level"
   ],
   "properties": {
+    "partySeen": { "type": "object", "description": "Aevi 12-12: in a shared scene, the newest beat time this player has caught up to, so a reload brings back what was still waiting behind Catch up instead of skipping it.", "properties": { "sceneId": { "type": "string" }, "at": { "type": "string" } } },
     "worldRevision": {
       "type": "integer",
       "minimum": 0,

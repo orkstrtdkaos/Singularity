@@ -13,8 +13,40 @@
     "change": "a rule or a number that moved",
     "internal": "work a player never meets — recorded, never shown"
   },
-  "next": [],
+  "next": [
+    {
+      "kind": "fix",
+      "title": "A party keeps your turn",
+      "summary": "In a shared scene, reloading the game no longer skips what your party did while you were away: it waits behind Catch up. A turn that lands at the same moment as yours is shown instead of lost. (In since 2.31.2.)"
+    }
+  ],
   "releases": [
+    {
+      "version": "2.31.2",
+      "date": "2026-12-12",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Lies go on record",
+          "summary": "When you catch somebody in a lie, their Codex page now shows what they said and that you saw through it. What they say next is kept as their word too."
+        },
+        {
+          "kind": "fix",
+          "title": "Only you speak for your character",
+          "summary": "In a shared scene, the storyteller is now told to leave the other player's words and choices to them."
+        },
+        {
+          "kind": "fix",
+          "title": "Whose turn it is",
+          "summary": "In a shared scene, the side panel now says it's your turn at the same moment the banner does."
+        },
+        {
+          "kind": "fix",
+          "title": "Their turn waits for you",
+          "summary": "In a shared scene, if you reload before catching up, the other player's turn is still waiting for you."
+        }
+      ]
+    },
     {
       "version": "2.31.1",
       "date": "2026-12-12",

@@ -273,3 +273,54 @@ Makers come **after phase B** (the lean GM). Most of the code exists, so the wor
 - a Passing journey mints at most one establishing image per region;
 - a party round mints one shared picture;
 - every maker prompt still passes the floors.
+
+### 8e · The basic look at character creation (Erik, 07:56)
+
+> "We should probably add the basic look to character creation."
+
+**Today:** creation has one optional line, *Form / appearance*, where blank means an ordinary person. A fuller step, `renderFormStep()` (SNG-059, "What do they look like?"), is defined in `app.js` and **called from nowhere**. It's an orphan. So most characters start with no look at all, and every later picture of them has to guess.
+
+**Proposed:** a short **Look** step right after origin, quick to fill in and skippable:
+- **Form** (the existing line; it still leads, so a treefolk or a construct renders true);
+- **Build and height**; **skin, fur, bark or scale**; **hair**; **eyes**; **age as seen**; **one mark** (a scar, a tattoo, a missing finger); **what they usually wear**;
+- each is a short field with a few tappable suggestions drawn from the chosen origin's tradition, plus "let the valley suggest".
+
+Then a **first portrait**, drawn right there, with *draw again* and *keep*. *Keep* pins it as the likeness (`toggleKeep`). The fields become the character's **Look card** (§8a), the one source for every later picture of them. Save shape: `character.look = { form, build, skin, hair, eyes, age, mark, wear }`. Old saves with only `form` read as `{ form }`.
+
+### 8f · A picture for most turns (Erik, 07:56)
+
+> "If it's economical, I'd like to add an image for most turns... not the just talking ones if it slows things down, but visuals that show your specific situation would really amp up the engagement and value."
+
+**It's economical.** Measured against Cloudflare's published Workers AI rates:
+
+| Piece | Cost per picture |
+|---|---|
+| `flux-1-schnell`, 1024×320 banner (2 tiles), 4 steps | 2×4.80 + 4×9.60 = **48 neurons ≈ $0.0005** |
+| `flux-2-klein-4b` with one reference (the kept likeness), 2 output tiles | about **75 neurons ≈ $0.0008** |
+| Haiku composer (`image-prompt`, budget 300) | a fraction of a cent |
+| for scale: one `gm-narrate` turn | far more than all of the above |
+
+The account's free allowance is 10,000 neurons a day, roughly **130 to 200 turn pictures a day free**; past that, cents. The busiest day so far was 126 pictures.
+
+**It doesn't slow the turn**, because the picture is drawn **after the telling is on screen**. The Scene painter starts when the plan is known (the turn's subjects and setting don't wait for the prose), composes in parallel with the narration, and the picture fades in above the telling when it lands. If it fails, the turn just has no picture.
+
+**Which turns get one: a visual delta, not a turn count.** The Scene painter asks whether the situation *looks* different from the last picture:
+- **yes:** a new place, someone new arrives or leaves, a fight starts or turns, an outcome lands hard (a crit, a fall, a win), something is made, found or broken, the light or weather turns;
+- **no:** talking where nothing changed. That turn shows **the speaker's portrait** instead, which is already cached and costs nothing.
+
+**"Your specific situation":** the picture shows **your character**, from the Look card and kept likeness as a reference (the worker already takes references, CCODE-456), doing **this turn's act** in **this place** with **these people**. That's what makes it yours and not a postcard of the location.
+
+**Party:** one shared picture per round, of the weave's salient beat, with every member drawn from their own Look card.
+
+**Kept and found:** each turn picture is a scrollback entry's image, and goes into the gallery under *moments*. The Curator caps it, and keeps what you starred.
+
+**A setting**, beside the existing art mode: *Pictures: every turn that changes / big moments only / off*. Default: every turn that changes.
+
+**Phase:** §8e first, since the turn pictures need the Look card. Then §8f behind the setting, shadow first: log the decisions it would make for a day, to check the yes/no split and the daily count against the free allowance.
+
+**Tests:**
+- a dialogue turn with no visual delta mints nothing and shows the cached speaker portrait;
+- a new arrival mints one picture;
+- the picture never delays the telling (assert the telling renders before the image request resolves);
+- the floors pass on every prompt;
+- a kept likeness is passed as a reference.

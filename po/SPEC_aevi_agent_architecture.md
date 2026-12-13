@@ -326,3 +326,27 @@ The account's free allowance is 10,000 neurons a day, roughly **130 to 200 turn 
 - the picture never delays the telling (assert the telling renders before the image request resolves);
 - the floors pass on every prompt;
 - a kept likeness is passed as a reference.
+
+
+## 9 · The People agent keeps the names (Erik, 2026-12-13 11:19)
+
+> "The agents will determine who needs to think that round.. and on the names.. we have a naming convention to limit these duplicates... Marengo used to show up a lot too. And I'm seeing others. Have code check that intent and make the people agent the keeper of the name list when someone new is needed or someone needs to be checked against who it might be that actually already exists."
+
+**Who thinks is the plan's call, not a fixed number.** The Player GM's plan (§3) names the minds that run this round from §7b's rule (addressed, affected, or dirty). The one-mind trial's "the one spoken to" is the first case of that, not a cap.
+
+**One keeper of names.** Today a name can be coined by the GM's prose, by a mind (the trial's "Corv", next to Corvin Aldertide), by `generate`, or by a bio. The convention exists (SNG-639's pools of given/middle/family names per people, checked against the 662 name words already in the world; `namesToAvoid`, `usedGivenNames`, `namesMatch` in `namematch.js`) but nothing makes every new name go through it. Repeat offenders seen in play: the nine Marens, Marengo, Corv/Corvin.
+
+The 👥 People librarian and 🧬 People forge become **the keeper of the name list**, with two jobs and no exceptions:
+
+1. **"Who is this?"** Before anyone new is introduced, the plan asks the People agent whether the person the fiction needs **already exists**: someone known, met, minted-but-unmet, or a shared-canon figure who fits (role, place, people). It answers with the existing person when there is one. That's the "check against who it might be" Erik asks for, and SNG-664 §2.1's *known before new*, made one door.
+2. **"Name them."** When someone new is truly needed, the People agent mints the name **from the pools** for that person's people, and refuses any name that is a near-match to a known person (same opening syllable and edit distance ≤ 2, or the same given name as anyone met), or on the avoid list. Minds and the narrator **ask for** a name; they never coin one.
+
+**The guard behind it.** The look-before-you-name guard (`_unlookedNames`, GM agent spec) logs any capitalised name in a telling that's on no record, so a name that slipped past the keeper is caught and counted. Start by **logging** (shadow), then make it a correction once the counts show what slips.
+
+**For CCode first:** check the intent against what's built. Does every minting path (`generate`, `bio-gen`, the GM's `npcUpdates meet`, a mind's *Might say*) draw from the pools and check near-matches today? Report which don't, then route them through one `nameFor(person, ctx)` and one `whoIsThis(need, ctx)`, owned by the People agent.
+
+**Tests:**
+- a mind's suggested name that near-matches a known person is replaced before the telling;
+- a need for "a haul boss's lead man" returns an existing crew member if one is known;
+- a new name never repeats a given name met on that save;
+- a count of unrecorded names per 100 tellings, before and after.

@@ -53,3 +53,13 @@ Tried with two and three players in the page, on copies of the live saves, with 
 
 - At 390 px a **fight** spills to 481 px wide: the rows of small craft buttons do not wrap. It was so before this.
 - There is no `STATE.md` in this repo; your spec mentions one.
+
+## Added: F128 (2.32.2)
+
+A claim is on record once. The two lines on the Kept Hunger's page are read back to Usnea's claim: it stands once under "What's been said about it", marked (claim), with the two lines folded under it, and its label follows if it is confirmed or falls. The GM and the summary read them as Usnea's word. Nothing in Vell's save is rewritten, and it works on what is already there.
+
+- I didn't drop anything in the same turn, as you proposed. A line can hold a clue as well as the claim, and a wrong match would have lost it.
+- The Codex list says "1 claim" on whoever said one and on whatever it is about: your note for P32.
+- What another player told you has its own heading. After F127 it would have stood under "Heard, from nobody you know by name".
+- The person's own record (`knownFacts`) can still repeat a claim. The GM is now told not to.
+- F67's last line is gone too: "Day 5 [d5] The Kept Hunger broke off" was the one hidden among the six.

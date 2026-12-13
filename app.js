@@ -114,7 +114,7 @@ import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDe
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
-import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, isNearStep, placeSlip, takesTheRoad, leftTheRoom, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
+import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
 import { routeBetween, routeLine, twoWayRoads, roadDays } from "./engine/journey.js";   // ✅ J1: a road leg is the road's own length
 import { planJob, suggestTeam, jobPoolOf, jobRouteOf, jobCost, jobWages, jobEffects, sayEffects, settleDueJobs, degreeWord, jobOpposition, mainNeedOf, jobCraftsOf, bestCraftFor, OUTCOMES as JOB_OUTCOMES, errandOdds, detachForJob, jobPersonFor, workCraftsOf, workDayChance, workHeads, bandTeamOf, sendBandOnMission, bandMissionParty } from "./engine/jobs.js";   // CCODE-420 · CCODE-428 · CCODE-431
@@ -220,7 +220,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.32.7";
+const APP_VERSION = "2.32.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -14593,11 +14593,19 @@ function coliseumStrip() {
     `<div class="col-picks">${bout.theirs.map(s => `<button class="btn secondary col-pick" data-colpick="${esc(s.family)}" title="${s.from === "practice" ? "One of the things they actually practise — you are claiming you can beat them at it." : "Their WILD column — a family they may never have trained. You are saying they are hollow outside their specialty."}">${esc(s.family)}</button>`).join("")}</div></div>`;
 }
 
+/** ⛔ CCODE-789 — A QUESTION THAT HOLDS THE CHOICES IS BROUGHT TO WHERE THE PLAYER IS LOOKING, every time something is held by it. */
+function showAsked() {
+  if (!document.getElementById("intent-card")) redrawPlay();
+  const el = document.getElementById("intent-card"); if (!el) return;
+  el.scrollIntoView({ block: "center" });   // §238: a waiting state, and only ever in answer to the player's own press
+  el.classList.remove("look"); void el.offsetWidth; el.classList.add("look");
+  el.querySelector("[data-intentopt]")?.focus({ preventScroll: true });
+}
 async function onChoice(choice) {
   if (busy) return;
   { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776
   // SNG-145: while an intent gate stands, the gate IS the choice — answer it first.
-  if (character._pendingIntent) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Answer the moment of intent first — it's waiting on you." }); return; }
+  if (character._pendingIntent) { showAsked(); return; }
   lastPlayerAction = choice?.label || choice?.exactWords || null; // SNG-066: for feedback forensics
   // SNG-230 §6a (behavior): FLEE a fight → enter a CHASE (not a teleport — the chase IS the break-away, with its
   // own frame/stages/freefield); a caught chained chase (abandon) → drop back into the FIGHT. Intercepted BEFORE
@@ -14821,7 +14829,8 @@ async function onChoice(choice) {
     if (gate) {
       character._pendingIntent = { ...gate, resume: { choice } };
       saveCharacter(character); // reload-safe: the card reappears; nothing has committed
-      renderPlay(character.activeScene?.lastTurn || null, {});
+      redrawPlay();
+      showAsked();
       return;
     }
   }
@@ -15101,7 +15110,7 @@ async function onChoice(choice) {
 async function onFreeform(text) {
   if (busy || _reading || !text.trim()) return;
   { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776: and what was typed stays in the box
-  if (character._pendingIntent) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Answer the moment of intent first — it's waiting on you." }); return; } // SNG-145
+  if (character._pendingIntent) { showAsked(); return; } // SNG-145; and what was typed stays in the box
   // SNG-246 BUG1: in a SKILL BATTLE, a typed move is declared through sbDeclare — the skill-battle round driver —
   // never the freeform→parseIntent→onChoice→duelRound path (that would corrupt the momentum state, double-spend
   // energy, and needs the model). A craft the character owns, named in the text, is declared as that craft; else a
@@ -15509,7 +15518,7 @@ function travelIntentOf(action) {
   }
   // (2) a GUESS from tag/phrase — must resolve to a real place to be trusted as a destination
   const tags = [...(action.intentTags || []), ...(action.tags || [])].map(t => String(t).toLowerCase());
-  const text = `${action.label || ""} ${action.exactWords || ""}`;
+  const text = [action.label, action.exactWords].filter(Boolean).map(ownMoves).join(". ");   // CCODE-789: not what somebody else was seen to do
   const m = text.match(TRAVEL_PHRASE);
   let cand = m ? m[1].trim().replace(/\s+/g, " ") : null;
   if ((!cand || NOT_A_PLACE.test(cand.replace(/^the\s+/i, "").trim())) && tags.includes("travel")) {
@@ -15519,8 +15528,10 @@ function travelIntentOf(action) {
     if (!cand) return null;   // named a place, but not one around here — not a departure on a guess
   }
   if (!cand) return null;
-  const destId = resolveLocationId(cand, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null });
+  const all = CONTENT.locations || {}, hereLoc = all[character?.currentLocationId] || null, knows = (id) => isPlaceKnown(character, id, all), regionOf = (l) => l?.regionId || l?.region || null;
+  const destId = resolveLocationId(cand, Object.fromEntries(Object.entries(all).filter(([id]) => knows(id))), { here: hereLoc }) || resolveLocationId(cand, all, { here: hereLoc });   // a place they know before one they do not
   if (!destId) return null; // a guessed phrase that isn't a real place is NOT a travel intent (no over-move)
+  if (!guessHolds(cand, all[destId], { known: knows(destId), near: !!regionOf(hereLoc) && regionOf(all[destId]) === regionOf(hereLoc) })) return null;   // ⛔ CCODE-789: "the hall" is not the Hall of Mirrors
   return { ref: cand, name: CONTENT.locations[destId].name, destId, guessed: true };
 }
 
@@ -30402,15 +30413,14 @@ function renderPlay(turn, opts = {}) {
   // SNG-145: a pending INTENT GATE renders as an inline choice card — the act is in escrow and
   // nothing commits until answered. Reload-safe (persisted on character); other inputs decline
   // politely while it stands. The default (gentle) option is marked.
-  if (character?._pendingIntent) {
-    const g = character._pendingIntent;
-    main += `<div class="intent-card" style="border:1px solid var(--accent,#c9a227);border-radius:8px;padding:12px;margin:8px 0">
-      <div style="font-weight:600;margin-bottom:4px">⚖ A moment of intent</div>
-      <div>${esc(g.act)}</div>${g.cost ? `<div class="hint" style="margin-top:4px">${esc(g.cost)}</div>` : ""}
-      <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">${g.options.map(o =>
-        `<button class="btn${o.id === g.default ? " secondary" : ""}" data-intentopt="${esc(o.id)}">${esc(o.label)}${o.id === g.default ? " ·" : ""}</button>`).join("")}
-      </div></div>`;
-  }
+  // ⛔ CCODE-789 (Aevi's F160): it is put in further down, directly above the choices it holds. Up here it was off the screen from them.
+  const asked = character?._pendingIntent ? `<div class="intent-card asked" id="intent-card" role="group" aria-labelledby="intent-asked">
+      <div class="intent-head" id="intent-asked">⚖ Before you go on</div>
+      ${character._pendingIntent.resume?.choice?.label ? `<div class="hint">You chose: ${esc(character._pendingIntent.resume.choice.playerWords || character._pendingIntent.resume.choice.label)}</div>` : ""}
+      <div>${esc(character._pendingIntent.act)}</div>${character._pendingIntent.cost ? `<div class="hint">${esc(character._pendingIntent.cost)}</div>` : ""}
+      <div class="intent-answers">${character._pendingIntent.options.map(o =>
+        `<button class="btn${o.id === character._pendingIntent.default ? " secondary" : ""}" data-intentopt="${esc(o.id)}">${esc(o.label)}${o.id === character._pendingIntent.default ? " ·" : ""}</button>`).join("")}
+      </div></div>` : "";
   // SNG-145 trigger 3: a world-scale consequence that would reach ANOTHER player waits for confirm.
   if (character?._pendingLedger?.length) {
     const ev = character._pendingLedger[0];
@@ -30583,7 +30593,7 @@ function renderPlay(turn, opts = {}) {
           (setSays ? `<div class="${set.key === "surge" ? "tune-warn" : "hint"}">${set.key === "surge" ? "⚡ " : ""}${esc(setSays)}.</div>` : "") +
           `<button class="tune-commit" data-tunecommit="${i}">Do it — ${set.crafts.length ? `${set.crafts.map(x => esc(x.name)).join(" + ")}, ${set.key}` : "no craft"}, ${set.energy} energy</button></div>`;
       }
-      return `<div class="choice-wrap"><button class="choice" data-choice="${i}">${esc(c.label)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
+      return `<div class="choice-wrap"><button class="choice" data-choice="${i}"${asked ? ' aria-disabled="true"' : ""}>${esc(c.label)}${abilityHtml}${senseHtml}${askedOf}</button>${gear}${panel}</div>`;
     }).join("")}</div>`;
     } // end skill-battle choice suppression (SNG-246)
     // SNG-236 UX: the encounter's action buttons (flee/yield/attempt/stage/unlock/walk-away) NO LONGER render
@@ -30603,6 +30613,7 @@ function renderPlay(turn, opts = {}) {
     const blk = `<div class="story-since" id="story-since">${storySinceHtml(story778.since)}</div>`, at = main.indexOf(atTable ? '<div id="table-status">' : '<div class="choices">');
     main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
   }
+  if (asked) { const at = main.lastIndexOf('<div class="choices">'); main = turn && at >= 0 ? `${main.slice(0, at)}${asked}<div class="choices waiting">${main.slice(at + '<div class="choices">'.length)}` : main + asked; }   // CCODE-789
   main += `</div>`;
   if (turn || opts.error || opts.gmAside || opts.aside || (!busy && !opts.thinking)) {
     // SNG-031: surface the (fully-built) gambit system on genuinely plan-apt turns

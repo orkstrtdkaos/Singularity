@@ -2722,3 +2722,12 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .band-hands > summary:focus-visible { outline: 2px solid var(--accent, #e8c14a); outline-offset: 2px; }
 /* AEVI S23 (F146): the popover card takes focus when it opens, so the keyboard is in it; the card itself needs no ring */
 #help-pop [role=dialog][tabindex="-1"]:focus { outline: none; }
+
+/* ═════ CCODE-789 (Aevi's F160) · A QUESTION THAT HOLDS THE CHOICES, RIGHT ABOVE THEM ═════ */
+.intent-card.asked { display: grid; gap: 6px; border: 1px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 16px 0 0; background: var(--panel2); font-family: var(--font-ui); font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.intent-head { font-weight: 600; }
+.intent-answers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.choices.waiting .choice, .choices.waiting .tune-toggle { opacity: .5; }
+@keyframes intent-look { 0%, 100% { box-shadow: none; } 35% { box-shadow: 0 0 0 3px var(--accent); } }
+.intent-card.look { animation: intent-look .9s ease-out 1; }
+@media (prefers-reduced-motion: reduce) { .intent-card.look { animation: none; box-shadow: 0 0 0 2px var(--accent); } }

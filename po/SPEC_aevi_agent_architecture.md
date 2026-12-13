@@ -373,8 +373,22 @@ A person's sheet (`npcRegistry` entry plus `interiority`: drive, wants, fears, p
 - **Joined, never overwritten.** Authored lines (Erik's, Aevi's) stay as they are and are marked `authored`. Play-grown lines sit beside them, marked `grown` with the turn, day and save they came from.
 - **Superseded, not deleted.** A grown want that changes ("wants the bundle kept" → "wants the bundle opened in front of the hall") keeps the old line as `superseded` with a pointer, so a person's history is readable.
 - **Fading.** A grown line with no renewal fades after a set span (start: 30 world days, or ten turns that person thinks in without it) and drops out of the mind's view, though it stays in the record. Authored lines never fade.
-- **Caps.** At most 3 wants, 3 fears and 3 push-backs live at once per person; the oldest grown one yields first.
-- **Secrets stay secret.** A kept-back line is marked so no telling states it, only shows it (the trial's rule, made permanent), and so no other person's mind is ever handed it.
+- **Caps grow with the person (Erik, 11:24: "the cap per person might need a gradient as a new npc becomes a legend... the amount of detail should increase").** Detail follows weight. The rungs are the ones `legends.js` already uses (`LEGEND_TIER_WEIGHT`: riffraff · notable · leader · heroic · epic · legendary · mythic), plus a person's weight in this save (met count, bond, quests):
+
+  | Rung | Live wants / fears / push-backs | Secrets | Known facts kept | Fade span |
+  |---|---|---|---|---|
+  | passing (met once, riffraff) | 1 / 1 / 0 | 1 | 3 | 10 world days |
+  | known (met twice+, notable) | 2 / 2 / 1 | 2 | 6 | 30 |
+  | significant (bond, quest, leader) | 3 / 3 / 2 | 3 | 10 | 60 |
+  | companion or heroic | 4 / 4 / 3 | 4 | 16 | 120 |
+  | epic, legendary, mythic | 6 / 5 / 4, plus a **history** of past wants | 6 | 24 | never: superseded only |
+
+  Rising a rung keeps everything and opens room; falling (forgotten, long unseen) shrinks only what the mind is shown, never the record. A legend's sheet reads like a life; a passer-by's like a glance.
+- **Secrets are kept, and they can be reached (Erik, 11:24: "certain skills are designed to access people's secrets, with or without permission").** A kept-back line is marked so no telling states it *on its own*, and no other person's mind is handed it. But it isn't a wall:
+  - **Crafts can reach it.** A craft whose functions include REVEAL aimed at a person (Verity, Plain Seeing on someone, Whole Truth, a mind-reading or dream-walking craft, a Truthwarden's power) can bring a secret into the telling, **by degree**: crit, the secret plainly; success, the secret, or its shape if it's deep; partial, that there *is* something kept back and roughly what it touches; failure, nothing; crit failure, a false reading the player believes, which goes on record as a claim, not a fact.
+  - **With or without permission.** Asked and given is a confidence: the person's disposition holds or warms. Taken against their will is a **trespass**: the person may notice (a contested roll on their own Insight or wards), their disposition drops by the craft's weight, and the act goes on the character's standing with that person's people (a Verist reading a Veilwright unasked is a story). A WARD or CONCEAL craft on the person resists by its rank.
+  - **Once reached, it's known.** A revealed secret moves from the person's `secrets` into the character's codex or claims (with its source and how it was taken), and the person's sheet marks it `known to <character>`, so their mind knows it's out.
+  - **Depth.** A secret has a depth (1 to 3, set by rung and by what it would cost them). A craft's rank must meet the depth to get more than its shape. That's how a legend's deepest secret stays earned.
 - **Who it belongs to.** Sheets are per save until a person enters shared canon; then the Canon keeper (§2, L6) folds grown lines into the shared sheet with the same evidence rule, across saves.
 
 **Seen and undoable:** every write goes to a per-character `sheetChanges` log (who, which line, why, from which turn). The person's card shows grown lines in a lighter hand. Author mode can revert any of them. Nobody has to approve, and anybody can see.
@@ -385,7 +399,9 @@ A person's sheet (`npcRegistry` entry plus `interiority`: drive, wants, fears, p
 - the same want twice lands without a showing;
 - an authored line is never changed;
 - a superseded line keeps its pointer;
-- a kept-back line never appears in any telling's text, or in another person's mind input;
+- a kept-back line never appears in a telling unless a REVEAL craft reached it this turn, and never in another person's mind input;
+- a REVEAL craft taken without permission and noticed drops the person's disposition and is logged as a trespass;
+- a legend keeps six live wants and a history; a passer-by keeps one;
 - a stale grown line leaves the mind's view after the fade span.
 
 **Phase:** right after the one-mind trial goes default-on for dev. It's small: the mind's output is already structured (`wants`, `feels`, `keepsBack`), and the check after the telling is one string comparison plus one small model judgement on the turns that matter.

@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 1,
-  "xp": 2,
+  "xp": 18,
   "attributes": {
     "physical": 3,
     "mental": 3,
@@ -24,7 +24,8 @@
   "abilities": [
     {
       "abilityId": "pattern_sense",
-      "level": 1
+      "level": 1,
+      "native": true
     },
     {
       "abilityId": "numen_sense",
@@ -615,10 +616,31 @@
         "text": "Across the valley, What Wakes Beneath moved forward to Awake: The engine of the imagined world has turned over. Whether it was met, sealed, or unleashed is now the shape of the world to come.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "yours"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.32.6",
+    "updatesToldTo": "2.32.7",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -629,10 +651,19 @@
         "actor": "char-mrum8y4d"
       }
     },
-    "seatPress": {},
-    "seatsSaid": [],
+    "seatPress": {
+      "Life / Death": {
+        "by": "morvane_the_harvest",
+        "target": "neth_the_stayed",
+        "since": 166,
+        "why": "Neth, Who Has Buried More Than She Has Known is still in the way"
+      }
+    },
+    "seatsSaid": [
+      "Life / Death|morvane_the_harvest|presses"
+    ],
     "debts": {},
-    "lastGenCount": 3998,
+    "lastGenCount": 3999,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -668,9 +699,15 @@
       ],
       "char-mxkh6igz::2026-12-13T02:09:25.344Z": [
         "echo_vale.greywater_stilts"
+      ],
+      "char-mxkh6igz::2026-12-13T14:57:24.300Z": [
+        "valley.radiant_plateau_edge"
+      ],
+      "char-mxkh6igz::2026-12-13T15:08:47.055Z": [
+        "valley.radiant_plateau_edge"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T14:53:31.313Z",
+    "lastSharedReadAt": "2026-12-13T15:13:22.526Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1556,6 +1593,38 @@
         "tier": "event",
         "section": "world",
         "loggedAt": "2026-12-13T14:53:37.285Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "Morvane of the Harvest Hand has finished what they started — and found Neth, Who Has Buried More Than She Has Known standing where they meant to arrive. Neither of them is going anywhere.",
+        "tier": "event",
+        "section": "yours",
+        "loggedAt": "2026-12-13T15:13:28.858Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Court of the Unfinished Plan has lost people it will not get back — 30 of them, to its feud with The Ceaseless.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T15:13:28.858Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 166,
+        "text": "The Deepwood Standing Moot has lost people it will not get back — 8 of them, to its feud with The Grovehome Moot.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-13T15:13:28.858Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.32.7",
+        "worldDay": 166,
+        "text": "The game was updated to v2.32.7 — 2 changed.",
+        "loggedAt": "2026-12-13T15:13:28.858Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -2328,7 +2397,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2338,7 +2407,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_harmonic_heights": {
@@ -2348,7 +2417,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_millbrook_council": {
@@ -2366,7 +2435,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_grovehome_moot": {
@@ -2387,11 +2456,15 @@
         "how": "renown",
         "day": 0
       },
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "crusade",
-      "lastVerbDay": 1
+      "lastVerbDay": 1,
+      "lost": {
+        "0": 30
+      },
+      "shrankDay": 1
     },
     "power_pressureholt_schedule": {
       "known": {
@@ -2432,7 +2505,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_seraphic_orders": {
@@ -2442,7 +2515,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_deepwood_moot": {
@@ -2452,9 +2525,13 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 8
+      },
+      "shrankDay": 1
     },
     "power_keepers_of_the_slow_hour": {
       "known": {
@@ -2463,7 +2540,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_wayhouse_compact": {
@@ -2473,7 +2550,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_bedrock_assize": {
@@ -2491,7 +2568,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_court_of_the_turned_coat": {
@@ -2501,7 +2578,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_stillhold_calm": {
@@ -2519,7 +2596,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_table_of_kept_terms": {
@@ -2633,7 +2710,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_drowned_crown": {
@@ -2680,20 +2757,24 @@
     "power_firstsight_barony": {
       "lastVerb": "feud",
       "lastVerbDay": 1,
-      "lossFrom": "power_keelmouth_slip",
-      "lossHow": "feud",
-      "losses": 1
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
+      "lost": {
+        "0": 14
+      },
+      "shrankDay": 1
     },
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand"
     },
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_vacated_custody": {
@@ -2714,13 +2795,13 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_the_scouring": {
@@ -2735,7 +2816,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_hand_of_the_open_figure": {
@@ -2745,13 +2826,13 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest"
     },
     "power_council_of_mavens": {
@@ -2761,7 +2842,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
@@ -2825,7 +2906,7 @@
       "text": "Your birth and training are known: figurist +4, cogitant +2, numinous +1, mason -1."
     }
   ],
-  "nativeGrantsVersion": 1,
+  "nativeGrantsVersion": 2,
   "reconcileVersion": 99,
   "purse": {
     "crystal": 0,
@@ -2998,8 +3079,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797173734664,
-  "rev": 10,
+  "updatedAt": 1797174808860,
+  "rev": 14,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3714,7 +3795,13 @@
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "pattern_sense": 1
+      "pattern_sense": 4,
+      "numen_sense": 4,
+      "order_sense": 4,
+      "formcraft": 4,
+      "physicians_tome": 4,
+      "named_exclusion": 4,
+      "solved_route": 4
     },
     "coActivations": {},
     "aspirations": [],
@@ -3738,5 +3825,11 @@
   ],
   "abilityImages": {
     "answered_motion": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/Answered%20Motion%3A%20Meet%20a%20committed%20movement%20and%20finish%20it%20wrong%20%E2%80%94%20an%20elbow%20past%20its%20travel%2C%20a%20knee%20folded%20inward%2C%20a%20wrist%20that%20will%20not%20close%20on%20a%20weapon%20again%20today.%20Real%20breakage%20at%20contact%20range%2C%20and%20the%20Somatics'%20first%20offense%3A%20not%20force%20but%20ANSWER.%20%E2%80%94%20rendered%20in%20the%20aesthetic%20of%20the%20somatic%20tradition%3A%20warm%20skin-tones%2C%20sweat-sheen%2C%20earth%3B%20breath%2C%20sinew%2C%20bare%20movement%2C%20no%20tools%3B%20warm%20side-light%20modelling%20muscle%20and%20motion%3B%20the%20body%20as%20the%20only%20instrument%20%E2%80%94%20kinetic%2C%20present%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20warm%20skin-tones%2C%20sweat-sheen%2C%20earth%2C%20warm%20side-light%20modelling%20muscle%20and%20motion%2C%20the%20body%20as%20the%20only%20instrument?width=1024&height=512&seed=92747&nologo=true"
-  }
+  },
+  "itemReclaimVersion": 1,
+  "nameRepairVersion": 1,
+  "customAbilities": {},
+  "teachers": {},
+  "forkChoices": {},
+  "backfillVersion": 1
 }

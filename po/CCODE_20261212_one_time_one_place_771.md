@@ -31,13 +31,20 @@ Two players in the page, on copies of Vell's and Halvard's saves, with a stand-i
 2. Whether the arrival reads as an arrival, and whether the GM leaves the other player's character alone in it.
 3. Whether both headers show the same part of the day after each turn.
 
-## One for Erik, not touched
+## F113: a road takes far longer than its card says (not touched, Erik is deciding)
 
-**F113: a road takes far longer than its card says.** In the trial the card said 86.8 days to Millbrook and the quest log said 87, but the clock moved 306. The world arcs slow the roads, and the clock multiplies by that while the card and the log leave it out.
+In the trial the card said 86.8 days to Millbrook and the quest log said 87, but the clock moved 306. It was there before this change. In a party it now moves everybody's clock.
 
-| Save, as it stands today | Arcs slowing its roads | Clock against the card |
-|---|---|---|
-| Vell | What Wakes Beneath | ×1.6 |
-| Halvard | What Wakes Beneath, The Poles Pull | ×3.52 |
+- **Where it comes from.** Six world arcs have a `travelCost` at some of their stages (`greater_arcs.json`). `reachOnRoad` multiplies the road's hours by all the active ones together. The card, the rations and the log leave it out.
+- **Today it is ×3.52 for Vell and for Halvard**: The Poles Pull at stage 4 (×2.2) and What Wakes Beneath at stage 4 (×1.6). With all six at their worst it would be ×16.5.
+- **Players did not push The Poles Pull at all.** The legends did, offstage, in each save's own running of the world. Their sum is well past the top stage, so the arc is stuck there.
+- **It falls on every road.** Your SNG-273 worked example had it on particular ways (`the_grey_road`, `shortfold`, `the_root_road`), and The Snap's own words are "the roads *between poles*".
 
-The arcs' stages are kept in each save, so the same road takes a different time depending on who leads. It was there before this change, but in a party it now moves everybody's clock. Two questions for Erik: should the card say the longer time or the clock keep the shorter one, and should the arcs stand at one stage for everybody?
+## Faster travel (Erik asked 12-12; nothing built yet, this is what was measured)
+
+His words: *"we need to make faster travel available. That's horses or other beasts, getting a skill applied on you by someone, or other mechanized assist travel... flying is a huge one but that skill is somewhat rare."* It belongs with your P39.
+
+- 40 crafts have the `travel` function. **The journey plan counts one of them**, Hard Mile. Shortened Road says "roughly half the time" for the whole party and changes nothing.
+- 11 crafts are flight, all level 4 or 5, and 18 of the 155 authored people know one. None of them changes a journey.
+- A stable takes a third off a walk, only when setting out from a hold of your own that has one. No hold in any save has one. Erik's table for carts says a stable is 2×, so the two disagree.
+- There is no way to buy or hire a horse, to ride a beast (Grown Guardian rank 3 promises one), or to be carried by somebody else's craft.

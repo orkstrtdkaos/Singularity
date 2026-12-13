@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–27; last 2026-12-13 09:25 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–28; last 2026-12-13 11:08 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F166 · U53 · P58 after Session 27), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F176 · U53 · P59 after Session 28), raised in the same commit as the finding.
 
 ---
 
@@ -34,6 +34,12 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.32.4 | CCODE-780–782 | A choice always travels (`withExtras`); in a party the header says "Your day N" and a shared telling names no day number (F130); old choices say whose (F131); a late choice is said and its energy returned; no save left behind when switching characters |
 | 2.32.5 | CCODE-783 | A craft can join an act already chosen (F132); the shared telling carries every act (F133); an away part says "you" (U44) |
 | 2.32.6 | CCODE-784 | A party's round can move the room: the leader's game enters `placeUpdates.subPlace` and the others' headers follow (F135) |
+| 2.32.7 | CCODE-786–788 | The away timer for everybody missing; "I'm still here"; names the GM wasn't shown are logged |
+| 2.32.8 | CCODE-789 | No journey from a guess that doesn't name the place; the moment of intent sits above the greyed choices (F160) |
+| 2.32.9 | — | The story so far sits under the choices, newest first (Erik's layout note, 09:00) |
+| 2.32.10 | CCODE-791 | Money paid in the story reaches the purse (F169); a spoken debt is recorded; Back keeps the beat (F170); Learn shows its lock (F168) |
+| 2.33.0 | CCODE-792 | Split up, stay a party (addendum 7): groups by place, Meanwhile, going to a friend, the area, the clock cap and the call for help |
+| 2.33.1 | CCODE-793 | One NPC mind, as a trial that is off (Machine → Model & cost); the hourly runs leave it off |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -118,9 +124,17 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #20) | F150, F5: a second box under one label is named by the label and its own words (Settings' repo, token); Delete is 28×28 and 14 px from Play | ✅ Session 25, headless Chrome at 1264 and 390 px (accessible names read back). ✅ **Live, Session 26**: the served `app.js`/`style.css` carry both; 🗑 28×28, 14 px from Play, "Delete <name>"; the three sync boxes named "GitHub owner…", "Repo…", "GitHub token", each with the group label |
 | main (PR #21) | F152, F155, F156: a craft picked on the wheel says its card is below and links to it; the wheel opened from the play screen comes back to the play screen; "1 entry" under the sheet's Lately | ✅ Session 26, headless Chrome at 1264 and 390 px (the link brings the card into view under the Back bar; Back lands on the telling and its choices; the button reads "— 1 entry"). ✅ **Live, Session 27** (v2.32.6 as served): "Answered Motion: its card is below the wheel ↓" with the card present; the wheel opened from the play screen came back to it |
 | 2.32.7 | CCODE-786: the away timer for everybody missing; "I'm still here"; a touch or key counts; the lead goes to whoever chose first, else the longest in the party | ⬜ Needs a party round. Not tried by the scheduled run: Vell's table is the live session's from 08:50 |
-| 2.32.7 | CCODE-788: names the GM wasn't shown, logged in the dev report under `names` | ⬜ To read in a dev report written on 2.32.7 (Maren's next one) |
-| 2.32.8 | CCODE-789 (the live session's F160): no journey from a guess that doesn't name the place; the question sits above the choices, which grey while it waits | ⬜ Not seen. Session 27's three beats raised no question |
+| 2.32.7 | CCODE-788: names the GM wasn't shown, logged in the dev report under `names` | ✅ Session 28: Maren's save counts them, `_namesTold {read: 3, found: 0}` after three tellings on 2.33.0. The last dev report on origin (09:13, 2.32.7) predates it and says `names: null` |
+| 2.32.8 | CCODE-789 (the live session's F160): no journey from a guess that doesn't name the place; the question sits above the choices, which grey while it waits | ⬜ Not seen. Session 27's three beats and Session 28's four raised no question |
 | main (PR #22) | F157, F162, F163, F165: asides without `*…*`; the great circle named; the picked companion says so; the capacity note names the craft | ✅ Session 27, headless Chrome at 1264 and 390 px on the tree merged with v2.32.8 (the aside, "Pattern-Sense was counted…", `aria-pressed` on the pick alone, the circle's role and name read back). **Merged 09:21** (smoke, how_it_works 5242 ok, CI green). No version bump. Live once it reaches the site |
+| 2.32.9 | The story so far under the choices, newest first | ✅ Session 28, live at 958 px: after the choices, grouped by day, each row a fold. Same Day 1 under "Day 1" and "Earlier" (F174); name buttons inside the row summaries (F175) |
+| 2.32.10 | F169: money paid in the story reaches the purse, and says "Received …" | ⬜ Needs a paying beat. Maren holds 13.33 scrip and moved none in four beats |
+| 2.32.10 | A promise to pay said aloud is recorded as a debt (CCode: "please try it with Hessa again") | ⬜ Vell's (the live session's); a scheduled run can try it on Maren when a price comes up |
+| 2.32.10 | F170: Back from the sheet restores the beat and its choices | ◐ Session 28: Back returned to the beat with its four choices; CCode's case (a beat that also ended the scene) not yet seen |
+| 2.32.10 | F168: a gated craft shows its lock on the plain list before Learn | ⬜ Needs skill points (Maren has none until level 2) |
+| 2.33.0 | CCode's four: a typed choice that takes you away alone; going back to somebody; alone, absent players kept out; a friend's Meanwhile not known in your scene | ⬜ Needs a party. Maren plays alone; Vell's table is the live session's |
+| 2.33.1 | One NPC mind (trial, off by default) | — Not for the scheduled run (CCode: leave it off unless Erik says) |
+| main (PR #23) | F171: a typed act shows the words typed, not the parser's label | ✅ Session 28: headless Chrome at 1264 and 390 px with the site's CSS, and the line live at 958 px. **Merged 11:04** (smoke, how_it_works 5325 ok on the tree merged with v2.33.1; CI green). No version bump. Live once it reaches the site |
 
 ---
 
@@ -156,6 +170,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U50 (Session 22): what should a plan step cost when the same act is offered unrolled?** "Ask Ysolt which way the yard-road ran" was a choice with "no roll — just do it" (0 energy); in Plan it rolled at 54 and cost 3. Proposed: a plan step of an unrolled kind is unrolled and free, and "no read" gets a title. The explaining half is CCode's whatever the answer.
 - **P57 / F159 (Session 27): the opening door starts a character over capacity** ("3 of 2 learned crafts"; the next load repairs it with a note). Should the opening grant three counted crafts at level 1? Details in the log's P57.
 - **Design, from the opening door's audit (Session 27):** the great circle is unreadable at 390 px (labels about 4 px) and the background is a 40-item select. Both `adapt`/`onboard` work, not small fixes.
+- **P58 / F172 (Session 28): the ＋ recruits someone who just said no in the story.** Ilse refused Maren in the telling and is still one tap from joining. Ask in a beat, or take a refusal off the list for a while? Details in the log's P58.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
@@ -210,12 +225,20 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 
 **F154 / P54 (P3, Session 26): one craft card, two different locks.** Skydancer says "your tertiary tops out at Tier II" at its head and "outside your domains" at its foot, the second being `learnAbility`'s fallback `why` (`engine/progression.js` 868/876). Return the band's reason, or drop the foot lock when the head names the domain gate. Done when: a tier-capped tertiary craft shows one reason. Details in the log's P54.
 
-**F48 (P2, still open, Session 24):** two beats walked the test character down the causeway and the header stayed "Weighmaster's gate yard". The room moves only when the GM sends a move. Done when: a telling that walks the character somewhere new moves the header.
+**F171 (Session 28)**: a typed act showed the parser's label ("…accompany the player to the gap, staying…") instead of the words typed. Fixed on [PR #23](https://github.com/orkstrtdkaos/Singularity/pull/23), **merged 11:04** (smoke and how_it_works 5325 ok on the tree merged with v2.33.1; CI green; looked at at 1264 and 390 px in headless Chrome and at 958 px live). No version bump.
+
+**F173 (P3, Session 28): the stale-version notice re-renders the play screen without the act line and roll receipt.** Seen when 2.33.1 arrived mid-scene. Done when: the notice appears and the beat's act line and roll stay (F170's family).
+
+**F174 (P3, Session 28): the story so far files one day under "Day 1" and "Earlier".** Done when: one day's beats sit under one heading, or "Earlier" says what it means.
+
+**F175 (P3, a11y, Session 28): name buttons inside the story-so-far `<summary>`.** Done when: a row's summary is plain text and names link only inside the opened row.
+
+**F48 (P2, Session 24; better in Session 28: two walking beats moved the header, the third, back to a threshold, didn't):** two beats walked the test character down the causeway and the header stayed "Weighmaster's gate yard". The room moves only when the GM sends a move. Done when: a telling that walks the character somewhere new moves the header.
 
 **F142 (Session 21)**: Sleep closes the open scene and nothing said so; Breather keeps it and didn't say that either. Fixed on [PR #16](https://github.com/orkstrtdkaos/Singularity/pull/16) (titles only), **merged 03:05** (smoke and how_it_works 5212 ok on the merged tree; CI green; looked at at 1264 and 390 px in headless Chrome). No version bump.
 
 **A new character's first opening (Session 20):**
-- **P47 / F139 (P2):** a brand-new character is "caught up" on deeds it never did (+4 xp, practice 1/8 on 7 crafts): `engine/backfill.js` runs because creation never stamps `backfillVersion`. Stamp it at creation. Done-when in the log's P47.
+- **P47 / F139 (P2):** a brand-new character is "caught up" on deeds it never did (+4 xp, practice 1/8 on 7 crafts; Session 28: Maren reads practice 4/8 on all seven crafts, two never used): `engine/backfill.js` runs because creation never stamps `backfillVersion`. Stamp it at creation. Done-when in the log's P47.
 - **P48 / F140 (P3):** a stranger's arc finish (Morvane, Neth) is filed under "Your work while you were elsewhere": `engine/worldtick.js` 847 maps the seat claims to `yours`. Give them `world`. Done-when in the log's P48.
 
 **Creation (Session 19):**

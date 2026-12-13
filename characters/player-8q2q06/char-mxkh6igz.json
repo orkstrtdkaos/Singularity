@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 6,
-  "xp": 582,
+  "xp": 590,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -80,20 +80,20 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.4465867631780247,
+    "falsehood_truth": 0.44425742501912346,
     "emotional_logical": -0.04875074772890984,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.13678608437499998,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
     "space_time": 0.025,
-    "violence_peace": -0.03375
+    "violence_peace": -0.0420625
   },
   "attunement": 6,
   "maxHealth": 50,
   "health": 50,
   "maxEnergy": 149,
-  "energy": 116,
+  "energy": 111,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -248,18 +248,23 @@
       },
       {
         "summary": "Usnea Beard: Usnea Beard broadcasts a broad tone through the Lower Terrace chime-trees and introduces themself to Vell Saumblau at the Drainage Cut."
+      },
+      {
+        "player": "Vell lets the tone finish before she answers; it seems rude to talk over a whole city. \"Vell Saumblau. Verist, of the archive. And it's 'her.' The light in the cut is poor, so I'll let it pass once.\" She tips her head at the slumped seal. \"If you came for the thing down here, it's quiet now. If you came for the bundle, keep your hands where I can see them.\" Then, quieter, to the small light at his shoulder: \"And your companion who sees what you miss. What does she see in me?\"",
+        "summary": "Vell named herself to the bark-giant, corrected his pronoun, and had him keep his hands open. Verity found his account of hearing the Kept Hunger in the roots honestly held, though not proven true. His seedling-light Pip drifted toward her.",
+        "narration": "You wait for the last of the chord to thin out before you speak; talking over a whole city seems rude. Then you give your name, correct the pronoun once, and tell him to keep his hands where you can see them. The bark-giant's hands are already up and open, and they stay there. The ring of frost around the slumped seal lies flat and white on the wet stone.\n\nVerity is already running while he answers. His words come out slow and apologetic, and nothing in them shifts. He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. You feel the craft close on that and find it sound: he believes every word, and that is all it can tell you. Whether the roots said it, or said it truly, is outside its reach.\n\nThe seedling-light has drifted off his knuckles toward you, a small green point hanging at the height of your collarbone. He turns his head after it without lowering his hands. \"Pip,\" he says, quietly. \"She sees what I miss. She isn't being rude. She's looking.\" The light dims and brightens a little, pulsing slowly, and stays between you and the seal. Behind you the terrace has started again. Rope creaks on the wall, and up the slope Corvin Aldertide has not moved from his bench."
       }
     ],
     "lastTurn": {
-      "narration": "Your voice carries up the cut without effort. The bark-giant stops mid-stride and goes still, and the grey light off the wet stone shows him better than before: shoulders like a split trunk, moss in the seams of his coat, hands the size of shovel blades. He hears 'her' and does not argue it. His head dips, slow as a branch in a low wind, and a rough, apologetic rumble comes out of him. \"Her. Yes. Mind the light. I keep my eyes on the shape, and the shape was wrong.\"\n\nThen he does as you asked. Both hands come up open, bark-backed knuckles to the sky, and he holds them there. You see nothing in them. At his shoulder the small light stirs at your question. It slides out from behind his collar, a hand-span of pale green glow with a flutter at its edges, hovers a moment as if deciding, then drifts down to rest on the back of one raised hand. \"Pip,\" the giant says. \"A seedling-light. She keeps the dark off me.\" The glow ticks once, brightens, and holds steady.\n\nHe does not look at the bundle on the bench up the slope. His eyes go to the fallen seal on the wet stone, then to the Kept Hunger standing with its back turned, and the rumble comes again, lower. \"I heard that vessel whisper in the roots three nights back. I came to see what it keeps. I did not come to take.\" Behind you Quill has gone quiet, notebook half-drawn from her coat, and Halvard has not moved his hand from the kerchief on his forearm. The cut is still, the frost ring is still, and the giant is waiting to be told whether he may lower his hands.",
-      "sceneSummary": "Vell named herself to the bark-giant, corrected his pronoun, and had him show his hands; he complied, named his seedling-light Pip, and said he came to learn what the vessel kept, not to take it.",
+      "narration": "You wait for the last of the chord to thin out before you speak; talking over a whole city seems rude. Then you give your name, correct the pronoun once, and tell him to keep his hands where you can see them. The bark-giant's hands are already up and open, and they stay there. The ring of frost around the slumped seal lies flat and white on the wet stone.\n\nVerity is already running while he answers. His words come out slow and apologetic, and nothing in them shifts. He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. You feel the craft close on that and find it sound: he believes every word, and that is all it can tell you. Whether the roots said it, or said it truly, is outside its reach.\n\nThe seedling-light has drifted off his knuckles toward you, a small green point hanging at the height of your collarbone. He turns his head after it without lowering his hands. \"Pip,\" he says, quietly. \"She sees what I miss. She isn't being rude. She's looking.\" The light dims and brightens a little, pulsing slowly, and stays between you and the seal. Behind you the terrace has started again. Rope creaks on the wall, and up the slope Corvin Aldertide has not moved from his bench.",
+      "sceneSummary": "Vell named herself to the bark-giant, corrected his pronoun, and had him keep his hands open. Verity found his account of hearing the Kept Hunger in the roots honestly held, though not proven true. His seedling-light Pip drifted toward her.",
       "choices": [
         {
-          "label": "Tell him he may lower his hands, and ask what the roots told him about what the vessel kept.",
+          "label": "Tell him he may lower his hands, then ask what exactly the roots said three nights ago",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "violence_peace": 0.3
           },
           "difficulty": "easy",
           "opposedDifficulty": null,
@@ -275,17 +280,35 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Quill whether she has ever read of a seedling-light, and whether the giant's account fits what she knows.",
+          "label": "Crouch at the cut and read the fallen seal on the wet stone",
           "attribute": "mental",
-          "subAttribute": "reason",
+          "subAttribute": "insight",
           "axes": {
-            "emotional_logical": 0.2
+            "falsehood_truth": 0.3
           },
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
+          ],
+          "abilityId": "the_plain_seeing",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Quill whether a keeping-vessel's seal would answer to a giant of the Quickwood",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "help"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -295,39 +318,19 @@
           "emergenceId": null
         },
         {
-          "label": "Put Verity to him and ask plainly whether he has touched the bundle on Corvin's bench.",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Climb back up to Corvin's bench and put the bundle to him plainly: who opened it",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "falsehood_truth": 0.5
+            "falsehood_truth": 0.4
           },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "study"
+            "persuade",
+            "threaten"
           ],
           "abilityId": "verity",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Pick up the fallen seal from the wet stone and read what is left of its closing-ring in front of him.",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {
-            "concrete_abstract": -0.1
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "risky"
-          ],
-          "abilityId": "the_plain_seeing",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -337,34 +340,42 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "xp": 3
       },
       "ledgerEvents": [],
-      "questUpdates": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "A bark-giant at the cut says the vessel whispered in the roots three nights before it rose. Verity finds he believes it, nothing more."
+        }
+      ],
       "scene": {
-        "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and a frost ring that has stopped spreading. The terrace wall and the Warden Council's hall are above and behind.",
+        "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, morning, early rains. Wet stone, a frost ring that has stopped spreading. The terrace wall and the Warden Council's hall are above and behind.",
         "npcsPresent": [
           {
             "name": "Halvard Ness",
-            "state": "standing at Vell's shoulder, silent, one hand on the kerchief at his forearm, watching the giant"
+            "state": "standing at Vell's shoulder, silent, watching the giant"
           },
           {
             "name": "Quill",
             "state": "standing beside Vell, notebook half-drawn, watching the giant and the light"
           },
           {
-            "name": "the bark-giant",
-            "state": "standing a few paces off with both bark-backed hands raised open, waiting to be told he may lower them"
+            "name": "Tamsin Oakhollow Ruhn, the bark-giant",
+            "state": "standing a few paces off with both hands raised open, not yet told he may lower them"
           },
           {
             "name": "Pip",
-            "state": "a small green seedling-light resting on the back of the giant's raised hand"
+            "state": "a small green seedling-light hanging at Vell's collarbone height, between her and the fallen seal"
           },
           {
             "name": "the Kept Hunger",
             "state": "motionless at the cut's mouth, back turned, its errand gone out of it"
+          },
+          {
+            "name": "Usnea Beard",
+            "state": "nearby, having sounded a broad tone through the chime-trees"
           },
           {
             "name": "Corvin Aldertide",
@@ -385,109 +396,67 @@
           "Whether what the vessel held is gone or loose",
           "Corvin will name who opened the bundle if asked plainly",
           "The fallen seal has not been read",
-          "The bark-giant says he came to learn what the vessel keeps, and has not yet been told he may lower his hands",
+          "The bark-giant has not yet been told he may lower his hands",
           "Halvard has not yet said what he thinks of what he saw"
         ]
       },
       "npcUpdates": [
         {
-          "op": "meet",
+          "op": "update",
           "npcId": "the-bark-giant",
           "here": true,
-          "name": "Tamsin Oakhollow Ruhn",
-          "title": "",
-          "role": "bark-giant wanderer who came to the cut to learn what the Kept Hunger keeps",
-          "age": 60,
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "description": "A broad bark-skinned giant with moss in the seams of his coat and shovel-sized hands, soft-voiced and apologetic.",
-          "note": "Corrected by Vell on her pronoun, showed his hands when asked, and named his seedling-light Pip. Says he came to see what the vessel keeps and not to take.",
+          "note": "Kept his hands up and answered honestly; Pip drifted toward Vell at his word.",
           "learned": [
-            "Heard the Kept Hunger whisper in the roots three nights ago",
-            "Came to see what it keeps, not to take it"
+            "Believes the vessel whispered in the roots three nights before it rose"
           ],
-          "skillsObserved": [],
-          "relationshipDelta": 0,
-          "status": "active",
-          "statusNote": "standing at the mouth of the drainage cut with his hands raised, waiting to be told he may lower them"
-        },
-        {
-          "op": "meet",
-          "npcId": "pip-the-seedling-light",
-          "here": true,
-          "name": "Pip",
-          "title": "",
-          "role": "seedling-light that keeps the dark off the bark-giant",
-          "age": 3,
-          "sex": "none",
-          "gender": "unknown",
-          "pronouns": "she/her",
-          "description": "A hand-span of pale green glow with a flutter at its edges, resting on the back of the giant's hand.",
-          "note": "Drifted out from the giant's collar when Vell asked who his bright friend was, and settled on his raised hand.",
-          "learned": [],
-          "skillsObserved": [],
-          "relationshipDelta": 0,
-          "status": "active",
-          "statusNote": "resting on the giant's hand, glowing steady"
+          "relationshipDelta": 1
         }
       ],
-      "factUpdates": [
-        {
-          "op": "claim",
-          "text": "The bark-giant says he heard the Kept Hunger whisper in the roots three nights ago and came to see what it keeps, not to take anything.",
-          "saidBy": "the-bark-giant",
-          "truth": "open",
-          "speakerBelieves": "true"
-        }
-      ],
+      "factUpdates": [],
       "codexUpdates": [
         {
           "topic": "the-kept-hunger",
           "label": "The Kept Hunger",
           "kind": "lore",
-          "fact": "A bark-giant says the vessel whispered in the roots three nights before it came up onto the terrace. This is his word, and not yet confirmed.",
+          "fact": "The bark-giant sincerely believes the vessel whispered in the roots three nights before it rose. Verity can show only that he believes it, not that it is true.",
           "links": [
-            "harmonic-heights-terrace",
-            "the-bark-giant"
+            "the-bark-giant",
+            "harmonic-heights-terrace"
           ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "A bark-giant wanderer arrived at the drainage cut at dawn, drawn by what he says he heard in the roots, and was made to show his hands before he spoke.",
-          "subPlace": {
-            "name": "The Drainage Cut",
-            "parent": "harmonic_heights_terrace",
-            "note": "A dry drainage cut below the lower terrace where the Kept Hunger came up and was stilled.",
-            "visited": true
-          }
-        }
-      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short exchange at the cut"
+      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and a frost ring that has stopped spreading. The terrace wall and the Warden Council's hall are above and behind.",
+      "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, morning, early rains. Wet stone, a frost ring that has stopped spreading. The terrace wall and the Warden Council's hall are above and behind.",
       "npcsPresent": [
         {
           "name": "Halvard Ness",
-          "state": "standing at Vell's shoulder, silent, one hand on the kerchief at his forearm, watching the giant"
+          "state": "standing at Vell's shoulder, silent, watching the giant"
         },
         {
           "name": "Quill",
           "state": "standing beside Vell, notebook half-drawn, watching the giant and the light"
         },
         {
-          "name": "the bark-giant",
-          "state": "standing a few paces off with both bark-backed hands raised open, waiting to be told he may lower them"
+          "name": "Tamsin Oakhollow Ruhn, the bark-giant",
+          "state": "standing a few paces off with both hands raised open, not yet told he may lower them"
         },
         {
           "name": "Pip",
-          "state": "a small green seedling-light resting on the back of the giant's raised hand"
+          "state": "a small green seedling-light hanging at Vell's collarbone height, between her and the fallen seal"
         },
         {
           "name": "the Kept Hunger",
           "state": "motionless at the cut's mouth, back turned, its errand gone out of it"
+        },
+        {
+          "name": "Usnea Beard",
+          "state": "nearby, having sounded a broad tone through the chime-trees"
         },
         {
           "name": "Corvin Aldertide",
@@ -508,11 +477,11 @@
         "Whether what the vessel held is gone or loose",
         "Corvin will name who opened the bundle if asked plainly",
         "The fallen seal has not been read",
-        "The bark-giant says he came to learn what the vessel keeps, and has not yet been told he may lower his hands",
+        "The bark-giant has not yet been told he may lower his hands",
         "Halvard has not yet said what he thinks of what he saw"
       ]
     },
-    "beats": 7,
+    "beats": 8,
     "subPlace": {
       "slug": "the-drainage-cut",
       "name": "The Drainage Cut",
@@ -522,9 +491,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 9,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 10,
+    "realAnchor": null
   },
   "companions": [
     "quill"
@@ -738,7 +706,8 @@
         "Vell reached the lower terrace, asked openly, and found the lawspeaker waiting on the bench outside the Warden Council's hall with the seal wrapped on his knees.",
         "Vell reached the bench and learned the lawspeaker's name, Corvin Aldertide; he holds a disputed standing seal and will only have it read in the open.",
         "Vell showed Halvard Ness the cut page and the seal's impression; he read it as Unmaker pattern, fixed wrong, and left the word beneath it to a Verist.",
-        "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who."
+        "Verity broke Corvin's 'never opened'; he admits the bundle was opened once in his presence and offers to name who.",
+        "A bark-giant at the cut says the vessel whispered in the roots three nights before it rose. Verity finds he believes it, nothing more."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1124,13 +1093,15 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
-        "[d5] Corrected by Vell on her pronoun, showed his hands when asked, and named his seedling-light Pip. Says he came to see what the vessel keeps and not to take."
+        "[d5] Corrected by Vell on her pronoun, showed his hands when asked, and named his seedling-light Pip. Says he came to see what the vessel keeps and not to take.",
+        "[d5] Kept his hands up and answered honestly; Pip drifted toward Vell at his word."
       ],
       "knownFacts": [
         "Heard the Kept Hunger whisper in the roots three nights ago",
-        "Came to see what it keeps, not to take it"
+        "Came to see what it keeps, not to take it",
+        "Believes the vessel whispered in the roots three nights before it rose"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1147,7 +1118,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 5
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
@@ -2858,7 +2829,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 73,
+    "turnsSinceOffer": 74,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6359,7 +6330,8 @@
           "[d5] [d5] The Kept Hunger broke off from Vell and Quill without a chase and turned back toward the drainage cut, as though it had lost its errand; its frost ring on the stone did not spread.",
           "[d5] A spoken true word, one it could not bear, stilled the vessel and loosened its rotted seal. It stopped reaching for the living and stood where it was.",
           "[d5] Quill reads it as a keeping-vessel, one of the Ashwardens' arms-around-something works, not a weapon: it reached for the terrace because it was trying to keep what was nearest after its seal rotted. Whether its original charge is gone or loose is unknown.",
-          "[d5] A bark-giant says the vessel whispered in the roots three nights before it came up onto the terrace. This is his word, and not yet confirmed."
+          "[d5] A bark-giant says the vessel whispered in the roots three nights before it came up onto the terrace. This is his word, and not yet confirmed.",
+          "[d5] The bark-giant sincerely believes the vessel whispered in the roots three nights before it rose. Verity can show only that he believes it, not that it is true."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -6985,17 +6957,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 31.065856332485108,
-    "patient": 2.700399731177453,
-    "craft": 0.19783148213754234,
-    "generous": 0.9906840651741051,
-    "cautious": 17.847623043070634,
-    "strategic": 9.666254017717025,
-    "social": 15.705104446204388,
-    "risky": 4.220621171041059,
-    "carousing": 0.2548292333858097,
-    "ruthless": 3.089046101867698,
-    "physical": 0.9506249999999999
+    "cerebral": 31.28920992417298,
+    "patient": 2.6328897378980165,
+    "craft": 0.19288569508410378,
+    "generous": 0.9659169635447524,
+    "cautious": 18.401432466993867,
+    "strategic": 9.4245976672741,
+    "social": 16.312476835049278,
+    "risky": 4.115105641765033,
+    "carousing": 0.24845850255116445,
+    "ruthless": 3.0118199493210054,
+    "physical": 0.9268593749999999
   },
   "aptitudes": [
     "strategist",
@@ -7005,7 +6977,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 65,
+  "actionCount": 66,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7265,15 +7237,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797126775854,
-  "rev": 206,
+  "updatedAt": 1797126896350,
+  "rev": 207,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 5
+    "the_echo_vale": 6
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7630,10 +7602,10 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-12T23:43:21.551Z",
-      "lastAt": "2026-12-13T01:33:11.054Z",
+      "lastAt": "2026-12-13T01:54:56.337Z",
       "startDay": 165,
       "endDay": 166,
-      "beats": 5
+      "beats": 6
     }
   ],
   "filmsUnlocked": {
@@ -7966,32 +7938,37 @@
       "status": "open",
       "truth": "open",
       "speakerBelieves": true,
-      "at": "The Drainage Cut, Harmonic Heights — Lower Terrace"
+      "at": "The Drainage Cut, Harmonic Heights — Lower Terrace",
+      "readBy": {
+        "craft": "Verity",
+        "day": 5
+      },
+      "read": "believes"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 62,
-    "choices": 61,
-    "questUpdates": 55,
-    "scene": 61,
+    "sceneSummary": 63,
+    "choices": 62,
+    "questUpdates": 56,
+    "scene": 62,
     "factUpdates": 38,
-    "codexUpdates": 52,
+    "codexUpdates": 53,
     "placeUpdates": 30,
-    "sceneEnded": 60,
+    "sceneEnded": 61,
     "generateRequest": 2,
-    "characterDeltas": 49,
-    "npcUpdates": 52,
-    "timeOps": 52,
+    "characterDeltas": 50,
+    "npcUpdates": 53,
+    "timeOps": 53,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
     "moveTo": 7,
     "newEncounter": 1
   },
-  "_opTurns": 62,
+  "_opTurns": 63,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8004,7 +7981,7 @@
     "schemaVersion": 1,
     "uses": {
       "the_plain_seeing": 11,
-      "verity": 19,
+      "verity": 20,
       "established_fact": 1,
       "weight_of_truth": 5,
       "true_ground": 1,
@@ -8028,7 +8005,7 @@
     "aspirations": [],
     "lastUsed": {
       "the_plain_seeing": 165,
-      "verity": 165,
+      "verity": 166,
       "established_fact": 165,
       "weight_of_truth": 165,
       "true_ground": 165,
@@ -8272,11 +8249,11 @@
     "craft": 1,
     "study": 28,
     "help": 2,
-    "careful": 38,
+    "careful": 39,
     "scout": 9,
-    "investigate": 26,
+    "investigate": 27,
     "analyze": 10,
-    "persuade": 27,
+    "persuade": 28,
     "plan": 9,
     "risky": 9,
     "discipline": 2,
@@ -8395,7 +8372,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 27,
+  "_sincePair": 28,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -8514,484 +8491,488 @@
   },
   "partyTime": {
     "sceneId": "harmonic_heights_terrace--2026-12-12T23-41-56-664Z",
-    "own": 129.75,
-    "spent": 1,
+    "own": 130,
+    "spent": 1.25,
     "others": 2.5,
     "rests": {}
   },
   "_promptRows": {
     "character": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "location": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "region": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "mapHere": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "groundDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "sovereignMark": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "seats": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "lore": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "traditionMotiveDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "sheetsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "rules": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "recentTurns": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "timeLabel": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "npcRegistryDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "mintedUnmetDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "standingDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "recalledDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "bearingsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "caravansDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "presenceDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "sceneState": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "holdingsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "archDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "debtsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "questsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "structuredQuestsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "companionsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "placeMemoryDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "agesMissingDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "newsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "worldArcsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "legendsPursuableDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "reachableDeadDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "resolution": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "playerInput": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "exactWords": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "travelDirective": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "encounterOfferDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "teacherOfferDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 1,
-      "produced": 0
-    },
-    "pairDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 1
     },
+    "pairDetail": {
+      "reached": 2,
+      "produced": 2
+    },
     "heldDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 1,
-      "produced": 0
+      "reached": 2,
+      "produced": 1
     },
     "placeSlipDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "claimsDetail": {
-      "reached": 1,
-      "produced": 0
+      "reached": 2,
+      "produced": 1
     },
     "evolvedItemsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "perilNote": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "bookkeepingRestate": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "heldMeetDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "repairPanelDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "teacherDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "availableEncounters": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "partyDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "ratingDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "registerDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "legendDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "assignmentsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "schoolsDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "sharedCanonDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "wishesDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "journeyDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "benchDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "housesHereDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "worldCountLabel": {
-      "reached": 1,
-      "produced": 1
+      "reached": 2,
+      "produced": 2
     },
     "jobsDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     },
     "scenePacingDetail": {
+      "reached": 2,
+      "produced": 0
+    },
+    "passageDetail": {
       "reached": 1,
       "produced": 0
     }
   },
   "_fireTests": {
-    "at": "2026-12-13T01:33:12.134Z",
-    "build": "2.31.5",
+    "at": "2026-12-13T01:54:56.517Z",
+    "build": "2.31.8",
     "results": [
       {
         "op": "jobOps",

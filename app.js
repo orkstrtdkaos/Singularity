@@ -6468,6 +6468,7 @@ const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", 
 const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${m.characterId === character.id ? "you" : esc(m.name)}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
 /** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
 function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
+let _ppDraft = "";   // AEVI 12-12: what is typed in the party box and not yet said
 function renderPartyPanel() {
   paintSideParty();
   let el = document.getElementById("party-panel");
@@ -6554,7 +6555,7 @@ function renderPartyPanel() {
       ${roster}
       ${!iLead && others.length ? `<button class="opt pp-mini" data-pp-take="1" title="Take the lead \u2014 a leader is never assigned by the engine">Take the lead</button>` : ""}
       <div class="pp-intent-row">
-        <input id="pp-intent" placeholder="What are you reaching for?" value="${esc(mine?.text || "")}" maxlength="120">
+        <input id="pp-intent" placeholder="${mine ? "Reaching for something else?" : "What are you reaching for?"}" value="${esc(_ppDraft)}" maxlength="120">
         <button class="opt pp-mini" data-pp-intent="1" title="State it \u2014 it costs nothing, blocks nobody, and you may change your mind">Say it</button>
       </div>
       ${fightBlock}
@@ -6563,9 +6564,12 @@ function renderPartyPanel() {
   el.querySelector("[data-pp-fold]").onclick = () => { el.dataset.collapsed = collapsed ? "0" : "1"; renderPartyPanel(); };
   const takeBtn = el.querySelector("[data-pp-take]"); if (takeBtn) takeBtn.onclick = () => partySceneOr(sc => setLeader(sc, me));
   for (const b of el.querySelectorAll("[data-pp-pass]")) b.onclick = () => partySceneOr(sc => setLeader(sc, b.dataset.ppPass));
+  // ⛔ AEVI 12-12 (Erik: "the party wants stays in the text entry after you say it") — once said, the want lives in the roster
+  // line above, so the box empties; a half-typed one survives the poll's redraw instead of being reset to the saved want.
+  const ppIn = document.getElementById("pp-intent"); if (ppIn) ppIn.oninput = () => { _ppDraft = ppIn.value; };
   el.querySelector("[data-pp-intent]").onclick = () => {
     const text = (document.getElementById("pp-intent")?.value || "").trim();
-    if (text) partySceneOr(sc => stateIntent(sc, me, text));
+    if (text) { _ppDraft = ""; const i = document.getElementById("pp-intent"); if (i) i.value = ""; partySceneOr(sc => stateIntent(sc, me, text)); }
   };
   const joinBtn = el.querySelector("[data-pp-join]"); if (joinBtn) joinBtn.onclick = () => partySceneOr(sc => joinFight(sc, me));
   const leaveBtn = el.querySelector("[data-pp-leave]"); if (leaveBtn) leaveBtn.onclick = () => partySceneOr(sc => leaveFight(sc, me));
@@ -6676,7 +6680,9 @@ function catchUpParty() {
   markPartySeen(sharedScene); saveCharacter(character);   // AEVI 12-12: caught up is a fact about the player, so the save keeps it
   const draft = document.getElementById("freeform-input")?.value || "";
   renderPlay(character.activeScene?.lastTurn || null, {
-    aside: beats.map(b => `${b.name}: ${b.label}${b.degree ? ` (${b.degree.replace("_", " ")})` : ""} — ${b.summary}`).join("; ")
+    // AEVI 12-12: each partner beat whole — who, what they tried, how it went, then the telling itself (the summary when an
+    // older beat carries none). It was one clipped line per beat, joined by "; ", above your own telling.
+    partyCatchup: beats
   });
   if (draft) { const fi = document.getElementById("freeform-input"); if (fi) fi.value = draft; }
 }
@@ -6715,9 +6721,9 @@ function settleIntents(turn) {
 }
 
 /** Publish my beat to the shared scene (fire-and-forget; solo play never blocks). */
-function publishPartyBeat(label, degree, summary) {
+function publishPartyBeat(label, degree, summary, told) {
   if (!sharedScene || !character.sharedSceneId) return;
-  const beat = { by: character.id, name: character.name, label, degree, summary, at: new Date().toISOString() };
+  const beat = { by: character.id, name: character.name, label, degree, summary, ...(told ? { told } : {}), at: new Date().toISOString() };
   const encReceipt = activeEnc() ? encounterReceiptForGM(activeEnc().state, activeEnc().def, null, null) : null;
   pushSceneWithMerge(character.sharedSceneId, s => setEncounterState(mergeBeat(s, beat), character.id, encReceipt))
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
@@ -13352,7 +13358,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     }
   }
   // party: publish this beat to the shared scene (fire-and-forget)
-  if (sharedScene && turn.sceneSummary) publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary);
+  if (sharedScene && turn.sceneSummary) publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration);
   // ⛔ SPEC_intent_heard_and_unheard — settled on the LEADER'S turn, because the leader's turn IS the party's decision.
   if (sharedScene && turn.sceneSummary) settleIntents(turn);
   // chronicle + scene persistence
@@ -29637,6 +29643,16 @@ function renderPlay(turn, opts = {}) {
     // integrated top strip above. The player still describes any move in the free-type field; the encounter
     // rules bind either way (onChoice/onFreeform route through duelRound/challengeStage/puzzleAttempt on an
     // active encounter). This is Erik's ask: obviously in an encounter, moves grouped in the gear, not clunky.
+  }
+  // ⛔ AEVI 12-12 — WHAT THE PARTY DID SINCE YOUR LAST TURN goes AFTER your own telling and before your choices, under its own label:
+  // read top to bottom it is your turn, then theirs, then what you do now. As an italic aside it sat ABOVE your older telling in
+  // the same type, and nothing showed where theirs ended (Erik: "the catch up doesn't show you fully what has happened").
+  if (opts.partyCatchup?.length) {
+    const blk = `<div class="party-catchup"><div class="sys-label">Since your last turn</div>${opts.partyCatchup.map(b =>
+      `<div class="pc-beat"><div class="pc-who"><strong>${esc(b.name)}</strong> \u2014 ${esc(b.label)}${b.degree ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
+        String(b.told || b.summary || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`).join("")}</div>`;
+    const at = main.indexOf('<div class="choices">');
+    main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
   }
   main += `</div>`;
   if (turn || opts.error || opts.gmAside || opts.aside || (!busy && !opts.thinking)) {

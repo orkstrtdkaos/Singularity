@@ -39211,7 +39211,7 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
   const a = rd("app.js"), L0 = a.indexOf("if (character.sharedSceneId && syncEnabled()) {"), load = a.slice(L0, a.indexOf("const news = await maybeTick();", L0));
   check("§AEVI-PARTY: ⛔ the load path brings back unseen beats from the save's mark and draws the panel at once (Halvard lost Vell's Verity turn to a reload)",
     /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));
-  const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("function publishPartyBeat(") + 900), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
+  const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("function publishPartyBeat(") + 1400), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
   check("§AEVI-PARTY: ⛔ a write that brings a partner's beat back with it leaves it for the poll to show, instead of counting it seen",
     !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} \}\)/.test(pub));
   check("§AEVI-PARTY: caught up is kept on the save — on entering, and on Catch up",
@@ -39228,6 +39228,19 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     PT.intentsOf({ ...sc0, party: [sc0.party[0]] }).map(i => i.by).join() === "v");
   check("§AEVI-PARTY: leaving removes the dock, and a save with no mark starts one on load",
     /saveCharacter\(character\);\n  renderPartyPanel\(\);/.test(a) && /else \{ markPartySeen\(sc\); saveCharacter\(character\); \}/.test(a));
+  {
+    const mk = n => ({ by: "v", name: "Vell", label: "acted", summary: "s".repeat(400), told: `telling ${n} ` + "x".repeat(2500), at: `2026-12-12T00:00:${String(n).padStart(2, "0")}Z` });
+    let sc = { sceneId: "s", party: [{ characterId: "v" }, { characterId: "h" }], beats: [], turn: "v" };
+    for (let n = 0; n < 10; n++) sc = PT.mergeBeat(sc, mk(n));
+    const last = sc.beats[sc.beats.length - 1];
+    check("§AEVI-PARTY: ⛔ a beat carries the whole telling for the partner, the GM's summary stays short, and only the newest 8 keep it (Erik: 'the catch up … cuts off', 12-12)",
+      last.told.startsWith("telling 9") && last.told.length > 2000 && last.summary.length <= 201 && sc.beats.filter(b => b.told).length === 8 && !sc.beats[0].told);
+    check("§AEVI-PARTY: …Catch up shows the telling, and the turn publishes it", /String\(b\.told \|\| b\.summary \|\| ""\)/.test(a) && /partyCatchup: beats/.test(a) && /main\.indexOf\('<div class="choices">'\)/.test(a) && /turn\.sceneSummary, turn\.narration\)/.test(a));
+    check("§AEVI-PARTY: ⛔ a want once said leaves the box, and a half-typed one survives the poll (Erik, 12-12)",
+      /value="\$\{esc\(_ppDraft\)\}"/.test(a) && /_ppDraft = ""; const i = document\.getElementById\("pp-intent"\)/.test(a) && !/value="\$\{esc\(mine\?\.text/.test(a));
+  }
+  check("§AEVI-PARTY: ⛔ the fold folds — the panel body's display:flex no longer beats [hidden] (▼ flipped to ▲ and nothing moved, live 12-12)",
+    /\.party-panel \.pp-body\[hidden\]\s*\{\s*display:\s*none/.test(rd("style.css")) && /class="pp-body" \$\{collapsed \? "hidden" : ""\}/.test(a));
 }
 
 /* ═════ §451 — ONE HARMONIC HEIGHTS, AND THE OTHER PLAYERS NEAR IT (CCODE-763; with Aevi's §AEVI-P34) ═════ */

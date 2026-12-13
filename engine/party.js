@@ -15,7 +15,7 @@
 import { syncEnabled, fetchRepoJSON, pushMergedFile, ghList } from "./sync.js";
 import { smartClamp } from "./namematch.js"; // SNG-152: these strings cross into OTHER players' GM prompts — never sever mid-word
 
-const CAPS = { beats: 40, party: 6 };
+const CAPS = { beats: 40, party: 6, told: 8 };
 
 // BATCH-11 146b/c — scene lifecycle + open-scene index.
 // A scene is OPEN while it has members, isn't closed, and hasn't idled past TTL.
@@ -139,7 +139,11 @@ export function mergeBeat(scene, beat) {
     // clamped — but it silently dropped `unheard`, so an intent the party did not follow arrived in the log looking
     // like any other action and nothing downstream could tell them apart (SPEC_intent_heard_and_unheard §2).
     ...(beat.unheard ? { unheard: true } : {}),
-  }].slice(-CAPS.beats);
+    // ⛔ AEVI 12-12 (Erik: "the catch up doesn't show you fully what has happened? it cuts off") — the 200-character summary is
+    // what the GM reads; the partner reads the TELLING. Display only: nothing that builds a prompt reads `told`. Only the newest
+    // CAPS.told beats keep it, so the file every member polls every 20 s stays small.
+    ...(beat.told ? { told: smartClamp(String(beat.told), 3000) } : {}),
+  }].slice(-CAPS.beats).map((b, i, all) => (b.told && i < all.length - CAPS.told) ? (({ told, ...rest }) => rest)(b) : b);
   return { ...scene, beats, turn: nextTurn(scene, beat.by), updatedAt: beat.at };
 }
 

@@ -1866,6 +1866,11 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .party-panel .pp-top strong { color: var(--accent); font-weight: normal; letter-spacing: .5px; }
 .party-panel .pp-fold { margin-left: auto; background: none; border: none; color: var(--ink-dim); cursor: pointer; font-size: 11px; padding: 2px 4px; }
 .party-panel .pp-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.party-panel .pp-body[hidden] { display: none; }
+.party-catchup { margin: 4px 0 18px; padding: 10px 14px; border-left: 2px solid var(--accent, #c9a14a); background: rgba(255,255,255,0.025); border-radius: 0 6px 6px 0; }
+.party-catchup .pc-beat + .pc-beat { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
+.party-catchup .pc-who { font-size: 13px; margin: 4px 0 6px; }
+.party-catchup p { margin: 0 0 8px; line-height: 1.55; }   /* the fold: display:flex above beats [hidden] on its own */
 .party-panel .pp-member { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .party-panel .pp-me .pp-name { color: var(--ink); }
 .party-panel .pp-name { color: var(--ink-dim); }

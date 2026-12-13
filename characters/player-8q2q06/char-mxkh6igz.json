@@ -1824,7 +1824,7 @@
     },
     "corv-lead-man": {
       "id": "corv-lead-man",
-      "name": "Corv Dray",
+      "name": "Corv Ivar Quarrie",
       "role": "Dray Pell's lead man",
       "description": "A lean hauler with a coil over one shoulder and a hand resting on the line, walking just ahead of you.",
       "firstMet": {
@@ -1833,7 +1833,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d6] Vell told him plainly she would set his word in her book and test the felt and the cut before any name reached a hall; he eased and said Dray would not thank him for talking.",
         "[d6] Held Vell's eye and gave her the figure he saw at the bend: a thin man, grey coat, hood down, at the outer edge, a stranger to him.",
         "[d6] Watched Vell write his account of the thin man in her second book and heard it would go nowhere until the felt and cut were tested.",
         "[d6] Gave the thin man's bearing once Vell repeated her condition; kept the face unplaced.",
@@ -1842,7 +1841,8 @@
         "[d6] Watched the two cuts compared and said nothing.",
         "[d6] Heard Dray name him as alone at the bend and has not yet answered.",
         "[d6] Watched the retied tuck and said nothing.",
-        "[d6] Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare."
+        "[d6] Tied the hitch his own way when asked, right-over-left, steady, and laid it open on his palm for Vell to compare.",
+        "[d6] You know this person's name now: Corv Ivar Quarrie (was \"Corv Dray\")"
       ],
       "knownFacts": [
         "Says he has cut rope on this grade a hundred times and never left an end lying",
@@ -2038,7 +2038,11 @@
         "day": 166,
         "rel": 6,
         "note": ""
-      }
+      },
+      "aliases": [
+        "Corv Dray"
+      ],
+      "nameRevealed": true
     },
     "broad-tuck-brother": {
       "id": "broad-tuck-brother",
@@ -8546,8 +8550,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797194244217,
-  "rev": 369,
+  "updatedAt": 1797194686768,
+  "rev": 370,
   "invitationsSeen": {},
   "holdings": [],
   "company": [

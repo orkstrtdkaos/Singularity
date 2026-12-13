@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 62,
+  "xp": 64,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -62,7 +62,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 100,
-  "energy": 80,
+  "energy": 77,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -141,14 +141,21 @@
         "narration": "You hold up an open hand, palm out, and let the question go. \"No more about the seal,\" you say. \"I'll leave it. Just tell me what came down the road tonight.\" Hale Ostrander's shoulders come down a finger's width. His thumb stops worrying the gauge at his belt. He looks at the lit window, then at the dark under the arch, and when he speaks it is the low flat voice of a man reading figures aloud.\n\n\"A cart,\" he says. \"Two hours past the last bell, which the Weighmaster's carts do not run. No lantern on it. It went the left-hand fork toward the causeway and did not stop at the arch to be weighed.\" He swallows. \"Nobody weighs nothing, so I wrote nothing. But I heard the wheels, and the wheels were loaded wrong. Too light to be stone, too heavy to be empty.\"\n\nBristle has not eased, but the growl has thinned to a held breath, his nose working toward the causeway. Ysolt Brandreth shifts her weight beside you and says quietly that the left-hand cut is where the spoil was raked back over the slabs. Hale does not answer her, which is its own answer. He only adds, almost to himself, that the cart had not come back, and that he has been watching the road for it ever since.",
         "degree": "success",
         "at": "2026-12-13T10:52:28.427Z"
+      },
+      {
+        "player": "Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil",
+        "summary": "You led Ysolt and Bristle onto the left-hand causeway fork, lost your bearing, and were caught from the drop by Ysolt; she found the spoil dragged flat in a wheel-wide strip, and a knock sounded further down.",
+        "narration": "You step out from under the arch with Ysolt at your shoulder and Bristle pressed to your knee, and turn onto the left-hand fork. The cobbles give way to dressed slabs, wet and slick, and the river smell comes up cold off the water. You reach for your bearing and it does not come. The causeway runs ahead of you in the dark, but where it ought to be a line, it is only slab after slab with no edge to hold, and after a dozen paces you cannot say whether you are still bearing left or have drifted toward the drop.\n\nYour boot comes down on a slab that slopes where you thought it was flat. Ysolt catches your sleeve before you go over the rim, hard enough to wrench your shoulder, and holds you there while the water slaps below. \"Stop,\" she says, low. \"You are walking us off it.\" Bristle has dropped his nose to the stone and is casting back and forth, no longer leading, only trying to find the way you came.\n\nThen Ysolt crouches and puts two fingers to the slabs ahead. The raked spoil is there, close enough to touch, but it is not lying the way a rake leaves it. It has been dragged flat in a broad strip, the width of wheels, and pulled over something. From somewhere further down the causeway, beyond where you can see, comes one small sound: a single dry knock, like a wheel-rim meeting stone, and then nothing.",
+        "degree": "failure",
+        "at": "2026-12-13T11:52:09.666Z"
       }
     ],
     "lastTurn": {
-      "narration": "You hold up an open hand, palm out, and let the question go. \"No more about the seal,\" you say. \"I'll leave it. Just tell me what came down the road tonight.\" Hale Ostrander's shoulders come down a finger's width. His thumb stops worrying the gauge at his belt. He looks at the lit window, then at the dark under the arch, and when he speaks it is the low flat voice of a man reading figures aloud.\n\n\"A cart,\" he says. \"Two hours past the last bell, which the Weighmaster's carts do not run. No lantern on it. It went the left-hand fork toward the causeway and did not stop at the arch to be weighed.\" He swallows. \"Nobody weighs nothing, so I wrote nothing. But I heard the wheels, and the wheels were loaded wrong. Too light to be stone, too heavy to be empty.\"\n\nBristle has not eased, but the growl has thinned to a held breath, his nose working toward the causeway. Ysolt Brandreth shifts her weight beside you and says quietly that the left-hand cut is where the spoil was raked back over the slabs. Hale does not answer her, which is its own answer. He only adds, almost to himself, that the cart had not come back, and that he has been watching the road for it ever since.",
-      "sceneSummary": "You eased off the seal question and asked only what came down the road; Hale admitted a lightless, oddly loaded cart took the left-hand causeway fork after hours and never returned.",
+      "narration": "You step out from under the arch with Ysolt at your shoulder and Bristle pressed to your knee, and turn onto the left-hand fork. The cobbles give way to dressed slabs, wet and slick, and the river smell comes up cold off the water. You reach for your bearing and it does not come. The causeway runs ahead of you in the dark, but where it ought to be a line, it is only slab after slab with no edge to hold, and after a dozen paces you cannot say whether you are still bearing left or have drifted toward the drop.\n\nYour boot comes down on a slab that slopes where you thought it was flat. Ysolt catches your sleeve before you go over the rim, hard enough to wrench your shoulder, and holds you there while the water slaps below. \"Stop,\" she says, low. \"You are walking us off it.\" Bristle has dropped his nose to the stone and is casting back and forth, no longer leading, only trying to find the way you came.\n\nThen Ysolt crouches and puts two fingers to the slabs ahead. The raked spoil is there, close enough to touch, but it is not lying the way a rake leaves it. It has been dragged flat in a broad strip, the width of wheels, and pulled over something. From somewhere further down the causeway, beyond where you can see, comes one small sound: a single dry knock, like a wheel-rim meeting stone, and then nothing.",
+      "sceneSummary": "You led Ysolt and Bristle onto the left-hand causeway fork, lost your bearing, and were caught from the drop by Ysolt; she found the spoil dragged flat in a wheel-wide strip, and a knock sounded further down.",
       "choices": [
         {
-          "label": "Ask Hale whether the cart carried a mark, a sound, or a smell you could follow",
+          "label": "Hold where you are and have Ysolt read the dragged strip for what lies under it",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -156,7 +163,6 @@
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "persuade",
             "careful"
           ],
           "abilityId": null,
@@ -167,7 +173,7 @@
           "emergenceId": null
         },
         {
-          "label": "Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil",
+          "label": "Let Bristle go ahead on scent while you keep a hand on Ysolt's sleeve",
           "attribute": "practical",
           "subAttribute": "wits",
           "axes": {},
@@ -175,26 +181,6 @@
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "travel",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Set Bristle low at the arch and let him read whatever is waiting out on the causeway",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "guard",
             "careful"
           ],
           "abilityId": null,
@@ -205,20 +191,37 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Hale to open the yard's receiving book so you can see whether any hand logged that cart",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Push on toward the knocking, trusting your feet over the lost bearing",
+          "attribute": "physical",
+          "subAttribute": "agility",
           "axes": {},
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "study"
+            "risky",
+            "travel"
           ],
-          "abilityId": null,
+          "abilityId": "road_ahead",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Back off to the arch and wait out the dark with Hale before going further",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
@@ -230,117 +233,95 @@
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-oar-kept-end-for-end",
-          "note": "Backed off the seal question and learned a lightless cart took the causeway's left-hand fork after hours and never came back."
-        }
-      ],
-      "stageOps": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "Under the low arch of the Weighmaster's gate yard at Bedrock, deep night, the dressed-stone court behind you lit by a single yellow window and the wet cold of the river drifting in off the causeway.",
+        "setting": "On the left-hand causeway fork just beyond the Weighmaster's gate yard arch at Bedrock, deep night, wet dressed slabs underfoot, the river running cold and close below the open edge.",
         "npcsPresent": [
           {
-            "name": "Hale Ostrander",
-            "state": "eased a little, speaking in a low flat voice, still watching the road beyond the arch"
-          },
-          {
             "name": "Ysolt Brandreth",
-            "state": "standing close beside you, watchful, her attention on the left-hand causeway fork"
+            "state": "crouched beside you with two fingers on the dragged spoil, one hand still near your sleeve"
           },
           {
             "name": "Bristle",
-            "state": "stiff at your leg, growl thinned to a held breath, nose working toward the causeway"
+            "state": "nose to the slabs, casting back and forth, unsure of the way"
+          },
+          {
+            "name": "Hale Ostrander",
+            "state": "left behind under the arch, out of sight in the dark"
           }
         ],
         "objects": [
-          "the low arch",
-          "the clerk's lit window at the far end of the court",
-          "the tolerance gauge at Hale's belt",
-          "the left-hand causeway fork beyond the arch"
+          "the dragged wheel-wide strip of spoil on the slabs",
+          "the open drop to the river at the causeway's edge",
+          "the faint line of the arch behind you"
         ],
         "threads": [
-          "a lightless, oddly loaded cart took the left-hand causeway fork and has not returned",
-          "Hale still has not named who held the Registrar's seal",
-          "the raked spoil on the causeway was pulled back across the slabs behind you"
+          "a dry knock like a wheel-rim on stone came from further down the causeway",
+          "the spoil was dragged flat over something",
+          "a lightless cart took this fork and has not returned"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "gate-yard-clerk",
+          "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "You stopped pressing about the seal and asked only what came down the road; he relaxed and told you about the lightless cart.",
+          "note": "Caught you from the drop when your bearing failed and found the spoil dragged flat in a wheel-wide strip.",
           "learned": [
-            "Saw and heard a lightless cart take the left-hand causeway fork after the last bell, loaded wrong, and has not seen it return"
+            "The spoil on the causeway was dragged flat in a wheel-wide strip and pulled over something."
           ],
-          "relationshipDelta": 1
+          "relationshipDelta": 0
         },
         {
           "op": "update",
-          "npcId": "ysolt-brandreth",
-          "here": true,
-          "note": "Pointed out that the left-hand cut is where the spoil was raked back over the slabs."
+          "npcId": "gate-yard-clerk",
+          "here": false,
+          "note": "Stayed behind under the arch as you took the causeway fork."
         }
       ],
       "factUpdates": [
         {
-          "op": "claim",
-          "text": "A cart with no lantern came down the road two hours past the last bell, took the left-hand causeway fork without stopping at the arch to be weighed, and has not come back; its wheels ran loaded wrong, too light for stone and too heavy for empty.",
-          "saidBy": "gate-yard-clerk",
-          "truth": "true",
-          "speakerBelieves": "true"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "bedrock",
-          "label": "Bedrock",
-          "kind": "place",
-          "entityId": "bedrock",
-          "fact": "Hale Ostrander says a lightless cart took the left-hand causeway fork after the last bell and has not returned (his word only).",
-          "links": [
-            "gate-yard-clerk",
-            "the-oar-kept-end-for-end"
-          ]
+          "op": "add",
+          "text": "On the left-hand causeway fork the raked spoil has been dragged flat in a broad wheel-wide strip over the slabs, pulled across something.",
+          "by": "someone unseen",
+          "to": "the raked spoil on the left-hand causeway fork",
+          "at": "the left-hand causeway fork beyond the gate yard arch"
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short, quiet exchange"
+        "why": "a short walk out along the causeway fork"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Under the low arch of the Weighmaster's gate yard at Bedrock, deep night, the dressed-stone court behind you lit by a single yellow window and the wet cold of the river drifting in off the causeway.",
+      "setting": "On the left-hand causeway fork just beyond the Weighmaster's gate yard arch at Bedrock, deep night, wet dressed slabs underfoot, the river running cold and close below the open edge.",
       "npcsPresent": [
         {
-          "name": "Hale Ostrander",
-          "state": "eased a little, speaking in a low flat voice, still watching the road beyond the arch"
-        },
-        {
           "name": "Ysolt Brandreth",
-          "state": "standing close beside you, watchful, her attention on the left-hand causeway fork"
+          "state": "crouched beside you with two fingers on the dragged spoil, one hand still near your sleeve"
         },
         {
           "name": "Bristle",
-          "state": "stiff at your leg, growl thinned to a held breath, nose working toward the causeway"
+          "state": "nose to the slabs, casting back and forth, unsure of the way"
+        },
+        {
+          "name": "Hale Ostrander",
+          "state": "left behind under the arch, out of sight in the dark"
         }
       ],
       "objects": [
-        "the low arch",
-        "the clerk's lit window at the far end of the court",
-        "the tolerance gauge at Hale's belt",
-        "the left-hand causeway fork beyond the arch"
+        "the dragged wheel-wide strip of spoil on the slabs",
+        "the open drop to the river at the causeway's edge",
+        "the faint line of the arch behind you"
       ],
       "threads": [
-        "a lightless, oddly loaded cart took the left-hand causeway fork and has not returned",
-        "Hale still has not named who held the Registrar's seal",
-        "the raked spoil on the causeway was pulled back across the slabs behind you"
+        "a dry knock like a wheel-rim on stone came from further down the causeway",
+        "the spoil was dragged flat over something",
+        "a lightless cart took this fork and has not returned"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -352,7 +333,7 @@
     "day": 2,
     "hour": 2,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "bristle"
@@ -541,7 +522,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d1] She watched you crumble the putty and said the Assize never fills a cut; she has set her rule down and is no longer measuring.",
         "[d1] Watched you fail to read the water at the slot and said the filled cut was never cut to be read.",
         "[d1] Waited out your rest at the quay and returned to the far pier alone to look at the slot again; she tells you the water is pulling back in.",
         "[d1] Answered plainly that her posting came by runner after the autumn survey, sealed at the gate yard, signer unseen; admitted the dressed stone leaves her either careless or kept in the dark.",
@@ -550,17 +530,18 @@
         "[d2] Steadied you by the sleeve when your bearing failed, and moved herself between you and the arch.",
         "[d2] Steadied you, then read the arch and noticed the raked spoil had been pulled across the causeway behind you.",
         "[d2] Went quiet and still beside you as the clerk shut down.",
-        "[d2] Pointed out that the left-hand cut is where the spoil was raked back over the slabs."
+        "[d2] Pointed out that the left-hand cut is where the spoil was raked back over the slabs.",
+        "[d2] Caught you from the drop when your bearing failed and found the spoil dragged flat in a wheel-wide strip."
       ],
       "knownFacts": [
-        "She says the Assize cuts its marks to be read by anyone, and this filled cut was not cut to be read.",
         "She looked at the slot while you slept and saw the water pulling back into it as the river rose",
         "Her posting came by runner after the autumn survey, sealed from the Weighmaster's gate yard.",
         "She never saw who pressed the seal and signed only the receipt.",
         "She cannot open the Assize's warden-ledger for a stranger.",
         "She did not know the Weighgate milestone had been dressed off.",
         "Learned the paper that posted her went out under the Warden-Registrar's hand on a day the Registrar was not in the yard",
-        "She noticed the left-hand cut's raked spoil had been disturbed since you came through."
+        "She noticed the left-hand cut's raked spoil had been disturbed since you came through.",
+        "The spoil on the causeway was dragged flat in a wheel-wide strip and pulled over something."
       ],
       "skillsObserved": [
         "flood-mark surveying with plumb-line and brass rule"
@@ -578,7 +559,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 15,
+      "met": 16,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     },
     "gate-yard-clerk": {
@@ -596,7 +577,8 @@
         "[d2] Watched you rather than the arch as your sense of direction slipped.",
         "[d2] Grew guarded and asked if you had brought someone with you.",
         "[d2] Refused to name the seal-holder and grew visibly afraid, watching the causeway behind you.",
-        "[d2] You stopped pressing about the seal and asked only what came down the road; he relaxed and told you about the lightless cart."
+        "[d2] You stopped pressing about the seal and asked only what came down the road; he relaxed and told you about the lightless cart.",
+        "[d2] Stayed behind under the arch as you took the causeway fork."
       ],
       "knownFacts": [
         "Knows more about who held the seal that day than he will say",
@@ -1843,7 +1825,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 16
+    "turnsSinceOffer": 17
   },
   "domains": {
     "primary": "horizon",
@@ -3144,20 +3126,20 @@
     }
   },
   "tendencies": {
-    "craft": 9.821835485020438,
-    "risky": 10.852197187854008,
-    "cautious": 6.72424804109704,
-    "cerebral": 6.6214068303907485,
-    "social": 8.183149046594792,
-    "generous": 0.7763296208564376,
-    "strategic": 4.475514640374755,
-    "ruthless": 0.975
+    "craft": 9.576289597894927,
+    "risky": 10.580892258157657,
+    "cautious": 7.556141840069613,
+    "cerebral": 6.455871659630979,
+    "social": 7.978570320429922,
+    "generous": 0.7569213803350267,
+    "strategic": 5.363626774365386,
+    "ruthless": 0.9506249999999999
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 14,
+  "actionCount": 15,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3372,8 +3354,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797162624548,
-  "rev": 49,
+  "updatedAt": 1797162729666,
+  "rev": 50,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3508,482 +3490,491 @@
       "truth": "true",
       "speakerBelieves": true,
       "at": "Weighmaster's gate yard, Bedrock"
+    },
+    {
+      "id": "f11",
+      "text": "On the left-hand causeway fork the raked spoil has been dragged flat in a broad wheel-wide strip over the slabs, pulled across something.",
+      "day": 2,
+      "subjectId": null,
+      "by": "someone unseen",
+      "to": "the raked spoil on the left-hand causeway fork",
+      "at": "the left-hand causeway fork beyond the gate yard arch"
     }
   ],
   "regionsKnown": {
-    "the_given_land": 16
+    "the_given_land": 17
   },
   "_promptRows": {
     "character": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "location": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "region": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "mapHere": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "groundDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "seats": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "lore": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "traditionMotiveDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "sheetsDetail": {
-      "reached": 16,
-      "produced": 13
+      "reached": 17,
+      "produced": 14
     },
     "rules": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "recentTurns": {
-      "reached": 16,
-      "produced": 13
+      "reached": 17,
+      "produced": 14
     },
     "timeLabel": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "npcRegistryDetail": {
-      "reached": 16,
-      "produced": 15
+      "reached": 17,
+      "produced": 16
     },
     "mintedUnmetDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "standingDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "recalledDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 2
     },
     "bearingsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "caravansDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "presenceDetail": {
-      "reached": 16,
-      "produced": 4
+      "reached": 17,
+      "produced": 5
     },
     "worthHereDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "sceneState": {
-      "reached": 16,
-      "produced": 13
+      "reached": 17,
+      "produced": 14
     },
     "holdingsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "archDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "debtsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "questsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "structuredQuestsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "traditionArcDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "companionsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "placeMemoryDetail": {
-      "reached": 16,
-      "produced": 15
+      "reached": 17,
+      "produced": 16
     },
     "agesMissingDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "worldArcsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "legendsPursuableDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "reachableDeadDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "resolution": {
-      "reached": 16,
-      "produced": 14
+      "reached": 17,
+      "produced": 15
     },
     "playerInput": {
-      "reached": 16,
+      "reached": 17,
       "produced": 2
     },
     "exactWords": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 5
     },
     "teacherOfferDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 16,
-      "produced": 5
+      "reached": 17,
+      "produced": 6
     },
     "pairDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "heldDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 16,
-      "produced": 11
-    },
-    "claimsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 12
     },
+    "claimsDetail": {
+      "reached": 17,
+      "produced": 13
+    },
     "evolvedItemsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "perilNote": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 16,
-      "produced": 15
+      "reached": 17,
+      "produced": 16
     },
     "heldMeetDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "teacherDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "availableEncounters": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "partyDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "registerDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "legendDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "schoolsDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "sharedCanonDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "wishesDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "benchDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "housesHereDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "jobsDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 7
     }
   },
@@ -4060,13 +4051,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T10:52:28.422Z",
+      "lastAt": "2026-12-13T11:52:09.655Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 16
+      "beats": 17
     }
   ],
-  "_sincePair": 21,
+  "_sincePair": 22,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -4075,13 +4066,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Offer to help her measure the flood-marks, working beside her rather than asking",
-      "summary": "You worked beside Ysolt measuring the flood-marks; she noticed a freshly dressed stone above an old cut and stopped treating you as a stranger.",
-      "narration": "You set the oar down across the skiff's gunwale, wedge it so the current can't take it, and kneel on the block beside her. You don't ask her anything. You say you've read marks in worse water than this, and you reach for the loose end of her plumb-line.\n\nShe lets you take it. For the first two stones she gives you numbers in a flat voice, the line held to the pier's face while she sets the brass rule against each cut. You call the waterline against the groove and she writes nothing down, the figures simply going into her. On the third she stops mid-count, looks at where the river actually stands, and then at you. The first mark you read stands a finger above last year's. The one beneath it is a different matter: the cut is old and square, but the stone just above it has been dressed fresh, the chisel-lines still pale and sharp. She tells you that was not here at the autumn survey, and she says it to you, not to the pier.\n\nThe heron has not moved. Its head is still lowered toward the same wet spot at the foot of the dressed stone, and Bristle has come up the steps to stand a pace behind your knee, nose working at the fresh-cut edge. Ysolt sets the rule down, the first time her hands have stopped, and says that if you want to see what is on the far side of that stone, she will not be the one to stop you looking.",
-      "degree": "crit_success",
-      "at": "2026-12-13T07:54:34.276Z"
-    },
     {
       "player": "Kneel at the dressed stone and look closely at the fresh chisel-lines and what the heron is watching beneath them",
       "summary": "Kneeling at the freshly dressed stone, you read the rushed chisel-work at its foot and the wet spot the heron guards.",
@@ -4157,7 +4141,7 @@
     "uses": {
       "rivercraft": 3,
       "folded_pace": 1,
-      "way_sense": 5,
+      "way_sense": 6,
       "road_ahead": 1,
       "spanwork": 1,
       "land_knowledge": 2,
@@ -4175,8 +4159,8 @@
   "forkChoices": {},
   "backfillVersion": 1,
   "skillUses": {
-    "travel": 2,
-    "careful": 8,
+    "travel": 3,
+    "careful": 9,
     "study": 7,
     "persuade": 6,
     "risky": 2,
@@ -4184,29 +4168,29 @@
     "plan": 2,
     "prepare": 1,
     "investigate": 1,
-    "scout": 2,
+    "scout": 3,
     "rapport": 1,
     "negotiate": 1,
     "intimidate": 1,
     "comfort": 1
   },
   "_opEmitted": {
-    "choices": 12,
-    "sceneSummary": 12,
-    "scene": 12,
+    "choices": 13,
+    "sceneSummary": 13,
+    "scene": 13,
     "stageOps": 1,
-    "npcUpdates": 11,
-    "timeOps": 8,
-    "characterDeltas": 11,
-    "sceneEnded": 10,
+    "npcUpdates": 12,
+    "timeOps": 9,
+    "characterDeltas": 12,
+    "sceneEnded": 11,
     "questUpdates": 9,
-    "factUpdates": 6,
+    "factUpdates": 7,
     "placeUpdates": 4,
     "codexUpdates": 5,
     "moveTo": 1,
     "_engineClosedScene": 1
   },
-  "_opTurns": 12,
+  "_opTurns": 13,
   "_opCountingSince": "2026-12-13T07:51:11.740Z",
   "_fireTests": {
     "at": "2026-12-13T07:51:11.816Z",

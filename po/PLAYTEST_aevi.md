@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F144 · U52 · P50.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F145 · U52 · P50.**
 
 **Session 22 — in progress, started 2026-12-13 03:49 CST (09:49 UTC).**
 
@@ -77,6 +77,23 @@ Her story still stands at stage 2 of 3 (the card's stage left open by my "Not ye
 - **U50 (P2, for CCode; needs Erik on the price): the same act costs differently in a plan.** "Ask Ysolt which way the yard-road ran" was offered as a choice with "no roll — just do it" (0 energy); in Plan it was rolled at 54 and charged 3. And "no read" is unexplained (the ⓘ on the heading doesn't cover it). Proposed: a plan step that matches an unrolled kind of act (a plain question to a friendly person) is unrolled and free; "no read" gets a title ("You can't judge these odds yet: your senses are untrained"). Where: Plan's assess (`gambit` in `app.js`). Impeccable: `clarify`.
 - **U51 (P3): the wall screen shows only the step that failed.** Step 1's success isn't on it, and "press on with the rest" is offered on the last step, where there is no rest. Show the steps so far, and say "Accept the failure and finish" on the last one. Impeccable: `clarify`.
 - **How I timed it:** my first timer was a waiting loop inside the page, which froze the page's script runner for 45 s (the telling came during it). Since then: a page observer and short waits.
+
+**d. Regression (live 2.32.6), on rows not re-checked in Sessions 19–21.**
+- **U28 ✅ answered:** the sheet now says "at capacity; points bank until your next level", which is what the banked points are for.
+- **U40 still open, and sharper:** the journey card to The Leaden Deep offers "Buy a horse to keep, **66.67** Given Land scrip" while she holds **13.33**; nothing on the card says she can't pay, and the price shows two decimals. Buy still sits after Set out (Hire wasn't offered: Spanwork beats a horse here). "Stay" leaves cleanly ("You stay. The road to The Leaden Deep will keep.") and takes the journey back out of the quest log.
+- **U47 open:** "2 points to spend" on the sheet still has no word on what they are.
+- **P38 open:** the sheet's "Aspire toward…" list leads with **False Stance** (Somatics) for a mason ferrywoman, again.
+- **2.31.0, said:** ✅ with a real model again: five claims on her record (`claim-1`…`claim-5`, basis "said"), the newest the clerk's "under the Warden-Registrar's hand". All stamped day 1, though claim-5 was said on Day 2 by the header.
+- **F94:** not checkable on this character (no skill points, so no Level Up list).
+- **Seen in passing:** the story page writes the premise and two of the endings in the third person ("Her brother drowned…", "her brother's last pull") and the stages in the second; the heron of the premise is still Bristle the hound in play (P46).
+
+**e. Interface review (Impeccable `audit` + `critique`).**
+
+⚠️ DEGRADED: single-context (hourly run; Impeccable's guidance read and applied by hand, its detector and scripts not run; no screen reader, touch, zoom or reduced-motion test). Screens: the play screen with the catch-up card (1236 px), Plan (1288 px live, 390 px in an iframe of the live site, 1264 and 390 px in headless Chrome for PR #17), the journey card (1236 px), the Quest Log's story page (1236 px). Not checked: 768 px this run, the wall screen's sizes, the map at 390.
+- **Audit, Plan:** 12 controls; contrast ✅ (no text under AA); 4 font sizes (11–21), smallest 11 px; only the two ⓘ are under 24 px (16×16, F3); every box named; no sideways scroll at 390 (375 = 375). **The catch-up card:** two full-width 696×50 answers, both named by their text, contrast ✅.
+- **F144 (P3, `adapt` / `layout`): Plan's step boxes are one line, so a step is cut off** ("Follow the left-hand fork Ysolt identifies to…" at 390 px; "…the seal on Yso" at 1288). A plan is read back before it is spent. Also: the Goal and Step labels weren't tied to their boxes. **Fixed on [PR #17](https://github.com/orkstrtdkaos/Singularity/pull/17):** text boxes that grow to their content, labels tied, each fallback named.
+- **Critique.** Plan is the strongest thing I touched this run: the fill from the conversation, a GM who reads the plan, a wall that asks what to do, and one telling that keeps every roll honest. Its weak joins are the numbers a player doesn't see until too late (a 13% step on a plan that said "no read", U50) and the wall's thin memory (U51). The catch-up card arrives at a good moment and asks a fair question, but speaks in the judge's voice (F143). The journey card is the old U40: it offers a purchase she can't make.
+- Nielsen, for these screens: visibility of system status 2 (U50, U51), match with the real world 3, user control 3 (the wall's choices; Stay), consistency 2 (one act, two prices, U50), error prevention 2 (U40), recognition 3 (F144 fixed on the PR), flexibility 3, minimalism 3, error recovery 3, help 2 ("no read").
 
 ## Session 21 notes, written as I go (hourly run, 02:49 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 

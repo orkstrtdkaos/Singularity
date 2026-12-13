@@ -167,8 +167,8 @@ export function lockAction(scene, characterId, lock, { round, at }) {
   const t = tableOf(scene), had = t.locks[characterId];
   if (!isMember(scene, characterId) || round !== t.round || (had && !(had.called === "fight" && !lock?.called)) || !late(t, at)) return scene;
   const row = { by: characterId, name: nameOf(scene, characterId), label: said(lock?.label, 160), degree: lock?.degree || null, family: lock?.family || null, at, ...(lock?.called ? { called: lock.called } : {}),
-    ...(lock?.words ? { words: said(lock.words, 600) } : {}), ...(lock?.own ? { own: smartClamp(String(lock.own), TABLE_CAPS.own) } : {}), ...(lock?.roll ? { roll: lock.roll } : {}), ...(lock?.joined ? { joined: lock.joined } : {}),
-    ...(HOWS.includes(lock?.how) && (lock.how === "hold" || (lock.with !== characterId && isMember(scene, lock.with))) ? { how: lock.how, ...(lock.how === "hold" ? {} : { with: lock.with }), ...(lock.how === "join" && lock.craft?.id ? { craft: lock.craft } : {}) } : {}) };
+    ...(lock?.words ? { words: said(lock.words, 600) } : {}), ...(lock?.own ? { own: smartClamp(String(lock.own), TABLE_CAPS.own) } : {}), ...(lock?.roll ? { roll: lock.roll } : {}), ...(lock?.joined ? { joined: lock.joined } : {}), ...(lock?.uses?.id ? { uses: lock.uses } : {}),
+    ...(HOWS.includes(lock?.how) && (lock.how === "hold" || (lock.with !== characterId && isMember(scene, lock.with))) ? { how: lock.how, ...(lock.how === "hold" ? {} : { with: lock.with }), ...(lock.how === "join" && lock.craft?.id ? { craft: lock.craft, die: num(lock.die), known: num(lock.known) } : {}) } : {}) };
   const { [characterId]: _, ...away } = t.awayPlayed;   // choosing for yourself is being back
   return withTable(scene, { locks: { ...t.locks, [characterId]: row }, failed: null, ...(lock?.called ? {} : { awayPlayed: away }), ...(lock?.sheet ? { sheets: { ...t.sheets, [characterId]: smartClamp(String(lock.sheet), TABLE_CAPS.sheet) } } : {}) }, at);
 }
@@ -222,14 +222,25 @@ export function besides(scene, characterId) {
     return how && { id: m.characterId, name: m.name, how, fits: arr(m.does).some(f => wants.has(String(f).toUpperCase())), ...(l?.craft ? { craft: l.craft } : {}) };
   }).filter(Boolean);
 }
+/** ⛔ WHOSE CRAFT IS IN THIS ACT WITH THEIRS (CCODE-783; Aevi's F132). Joined before they chose, it was in the roll. Chosen first, the act stays open until the round is told:
+ *  the first craft put into it is part of it, and a pair the two have found before counts as it would have. ⛔ Whether a NEW pair finds something is the JOINER'S die, thrown as
+ *  they join and not shown: a strong success already on the table must not be a reason to ask for a craft. One craft an act; an act with none has nothing to join. Pure. */
+export function jointOn(scene, characterId) {
+  const locks = tableOf(scene).locks, l = locks[characterId];
+  if (l?.joined) return { ...l.joined, late: false };
+  if (!l?.uses?.id || l.called || l.how) return null;
+  const j = Object.values(locks).filter(x => x.how === "join" && x.with === characterId && x.craft?.id && x.craft.id !== l.uses.id).sort((a, b) => String(a.at).localeCompare(String(b.at)))[0];
+  return j ? { by: j.by, name: j.name, craft: j.craft, mine: l.uses, fresh: !num(j.known), late: true, die: num(j.die), known: num(j.known) } : null;
+}
 /** ⛔ WHAT THE OTHERS DO TO A ROLL ALREADY MADE: the same die, read against a better chance. It can only help, and a critical stands as it fell. Null when nobody is
- *  with them or nothing was rolled. A craft that came too late to be part of the act is a pair of hands like any other. Pure. */
+ *  with them or nothing was rolled. Whoever joins after the roll is a pair of hands as well: the roll did not have them in it. Pure. */
 export function helpOn(scene, characterId) {
   const l = tableOf(scene).locks[characterId], r = l?.roll, by = r ? besides(scene, characterId) : [];
   if (!by.length) return null;
-  const hands = by.filter(b => b.fits && b.how !== "cover" && b.id !== l.joined?.by), plus = Math.min(Math.max(0, num(r.room)), num(r.per) * hands.length), solo = num(r.solo);
-  const chance = Math.max(num(r.lo), Math.min(num(r.hi), num(r.raw) + plus + solo)), degree = !["partial", "failure"].includes(l.degree) ? l.degree : r.d <= chance ? "success" : r.d <= chance + num(r.band) ? "partial" : l.degree;
-  return { by: by.map(b => ({ name: b.name, how: b.how })), hands: hands.map(b => b.name), plus, solo, chance, degree, was: l.degree };
+  const hands = by.filter(b => b.fits && b.how !== "cover" && b.id !== l.joined?.by), plus = Math.min(Math.max(0, num(r.room)), num(r.per) * hands.length), solo = num(r.solo), j = jointOn(scene, characterId), pair = j?.late ? j.known : 0;
+  const chance = Math.max(num(r.lo), Math.min(num(r.hi), num(r.raw) + plus + solo + pair)), read = !["partial", "failure"].includes(l.degree) ? l.degree : r.d <= chance ? "success" : r.d <= chance + num(r.band) ? "partial" : l.degree;
+  const found = !!(j?.late && j.fresh && ["success", "crit_success"].includes(read) && j.die > 0 && j.die <= num(r.crit)), degree = found ? "crit_success" : read;
+  return { by: by.map(b => ({ name: b.name, how: b.how })), hands: hands.map(b => b.name), plus, solo, chance, degree, was: l.degree, ...(pair ? { pair } : {}), ...(found ? { found } : {}) };
 }
 /** Something that happens to the party and is nobody's choice. `now` is a thing the whole table needs told at once (somebody arrives, the road ends, the night is
  *  over); without it, it waits for the next round. Pure. */
@@ -268,14 +279,14 @@ export function resolveRound(scene, { round, by, at, result, told = null }) {
   const t = tableOf(scene);
   if (round !== t.round || !result?.shared) return scene;
   const was = told || { locks: Object.fromEntries(Object.entries(t.locks).map(([id, l]) => [id, l.at])), events: t.events.map(e => e.at) };
-  const kept = Object.fromEntries(Object.entries(t.locks).filter(([id, l]) => was.locks[id] !== l.at)), did = {};
-  for (const [id, l] of Object.entries(t.locks)) if (!kept[id]) { const h = helpOn(scene, id); did[id] = { label: l.label, degree: h?.degree || l.degree || null, at: l.at, ...(l.called ? { called: l.called } : {}), ...(l.how ? { how: l.how, with: l.with || null } : {}), ...(l.joined ? { joined: l.joined.by, joinedTo: l.joined.mine?.id, ...(l.joined.fresh ? { fresh: true } : {}) } : {}), ...(h ? { helped: h } : {}) }; }
+  const kept = Object.fromEntries(Object.entries(t.locks).filter(([id, l]) => was.locks[id] !== l.at)), did = {}, joints = {};
+  for (const [id, l] of Object.entries(t.locks)) if (!kept[id]) { const h = helpOn(scene, id), j = jointOn(scene, id); joints[id] = j; did[id] = { label: l.label, degree: h?.degree || l.degree || null, at: l.at, ...(l.called ? { called: l.called } : {}), ...(l.how ? { how: l.how, with: l.with || null } : {}), ...(j ? { joined: j.by, joinedTo: j.mine?.id, ...(j.fresh ? { fresh: true } : {}), ...(j.late ? { joinedWith: j.craft.id } : {}) } : {}), ...(h ? { helped: h } : {}) }; }
   for (const id of Object.keys(t.awayPlayed)) if (!did[id] && !kept[id] && isMember(scene, id)) did[id] = { label: "was away, and the GM played them", away: true, how: "back", with: followedBy(scene) };
   const ops = { ...(result.ops || {}) };
-  for (const [id, l] of Object.entries(t.locks)) if (did[id] && l.joined && ops[id]?.discovery !== undefined) { const { discovery, ...rest } = ops[id]; ops[id] = rest; }   // a pair's find is both of theirs, and neither one's craft
-  for (const [id, l] of Object.entries(t.locks)) if (did[id] && l.joined?.fresh && did[id].degree === "crit_success" && did[l.joined.by]) {
-    const d = result.ops?.[id]?.discovery || {}, found = { name: said(d.name, 60) || said(`${l.joined.mine?.name || "One craft"} with ${l.joined.craft?.name || "another"}`, 60), description: said(d.description, 300), ids: [l.joined.mine?.id, l.joined.craft?.id].filter(Boolean), names: [l.joined.mine?.name, l.joined.craft?.name].filter(Boolean) };
-    if (found.ids.length === 2) { did[id].found = { ...found, with: nameOf(scene, l.joined.by) }; did[l.joined.by].found = { ...found, with: nameOf(scene, id) }; }
+  for (const [id, l] of Object.entries(t.locks)) if (did[id] && joints[id] && ops[id]?.discovery !== undefined) { const { discovery, ...rest } = ops[id]; ops[id] = rest; }   // a pair's find is both of theirs, and neither one's craft
+  for (const [id, j] of Object.entries(joints)) if (j?.fresh && (j.late ? did[id].helped?.found : did[id].degree === "crit_success") && did[j.by]) {
+    const d = result.ops?.[id]?.discovery || {}, found = { name: said(d.name, 60) || said(`${j.mine?.name || "One craft"} with ${j.craft?.name || "another"}`, 60), description: said(d.description, 300), ids: [j.mine?.id, j.craft?.id].filter(Boolean), names: [j.mine?.name, j.craft?.name].filter(Boolean) };
+    if (found.ids.length === 2) { did[id].found = { ...found, with: nameOf(scene, j.by) }; did[j.by].found = { ...found, with: nameOf(scene, id) }; }
   }
   for (const [id, n] of Object.entries(result.took || {})) if (did[id]) did[id].took = n;
   const row = { n: round, at, by, lead: leaderOf(scene), shared: result.shared, summary: result.summary || "", private: result.private || {}, choices: result.choices || {}, ops, world: result.world || {}, people: arr(result.people), facts: arr(result.facts), did, for: members(scene).map(m => m.characterId) };

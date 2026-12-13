@@ -168,7 +168,7 @@ import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
 import { ownPart, sheetPart, turnOfRound } from "./engine/round.js";   // CCODE-776
-import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, overdue, besides, helpOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
+import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable, playAway, backFromAway, overdue, besides, helpOn, jointOn, followedBy, withExtras } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { STORY, ownRow, partnerRow, wentRow, keepWords, keepBefore, closeStory, storyRows, unreadLine, isTelling, wordsOf, offeredBefore } from "./engine/story.js";   // CCODE-778: the story scrolls back
 import { noteHeard, unheardOf, unheardBeat, partyBondOf, playerCalled, foldPlayer, foldPlayers, withoutPlayers, seatKnownAs } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
@@ -220,7 +220,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.32.4";
+const APP_VERSION = "2.32.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7177,7 +7177,7 @@ function withMyPart(write) {
 async function lockForTable(ctx, { resolution = null, label = null, words = null, jobs = [], invitation = null, together = null, taken = 0 }) {
   const tiers = tierParts(ctx), act = resolution?.action || {}, ab = fullCatalog()[act.abilityId || (act.comboAbilities || [])[0]], said = act.label || label || words || "acts", roll = rollForTable(resolution), j = resolution?.joined;
   character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, jobs, invitation, ...(taken ? { taken } : {}),
-    lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, sheet: sheetPart(tiers), ...(together || { own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }) }), ...(roll ? { roll } : {}), ...(j ? { joined: { by: j.by, craft: j.craft, mine: j.mine, fresh: j.fresh } } : {}) } };
+    lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, sheet: sheetPart(tiers), ...(together || { own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }) }), ...(roll ? { roll } : {}), ...(!together && ab ? { uses: { id: ab.id, name: ab.name } } : {}), ...(j ? { joined: { by: j.by, craft: j.craft, mine: j.mine, fresh: j.fresh } } : {}) } };
   if (!together) character.opLossPending = false;   // this lock carries the reminder
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
   saveCharacter(character);
@@ -7191,7 +7191,7 @@ function rollForTable(r) {
   const tags = (r.action?.intentTags || []).map(x => String(x).toLowerCase()), crafts = [r.action?.abilityId, ...(r.action?.comboAbilities || [])].map(id => fullCatalog()[id]).filter(Boolean);
   const families = [...new Set([...crafts.flatMap(ab => familiesOfAbility(ab, FN_INDEX)), ...tags.map(x => FN_INDEX.verbToFamily[x]), r.action?.attribute === "social" ? "INFLUENCE" : null].filter(Boolean))];
   if (!families.length) families.push({ mental: "KNOW", physical: "MOVE" }[r.action?.attribute] || "SHAPE");   // plain work, and no word in it that says which
-  return { d: r.roll, raw: b.clampedFrom ?? b.total, lo: d.floorChance, hi: d.ceilingChance, band: d.partialBand, ...r.helpRoom, solo: -(b.components.find(c => c.label.startsWith("acting alone"))?.value || 0), tags, families };
+  return { d: r.roll, raw: b.clampedFrom ?? b.total, lo: d.floorChance, hi: d.ceilingChance, band: d.partialBand, crit: r.crit?.successChance || 0, ...r.helpRoom, solo: -(b.components.find(c => c.label.startsWith("acting alone"))?.value || 0), tags, families };
 }
 /** ⛔ CCODE-777 (Erik: "we want the ability to take turns, but also to intentionally go with someone else - that allows for blocking and for joint skills"): no act of my
  *  own this round. Beside somebody in theirs, a craft of mine in theirs, between them and harm, or watching. A craft is paid for now and given back if it isn't used. */
@@ -7205,10 +7205,10 @@ async function goWith(how, id = null, craftId = null) {
   if (no) { redrawPlay(undefined, { aside: no }); return; }
   const had = character.energy;
   if (mine) character.energy = applyEnergyCost(character, mine.cost, CONTENT.rules);
-  const { cost, ...put } = mine || {};
+  const { cost, ...put } = mine || {}, into = mine ? tableOf(sharedScene).locks[id]?.uses?.id : null;   // CCODE-783: already chosen, and still open to a craft
   claimReading = null; lieMaking = null;
   await lockForTable(assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} })),
-    { label: { back: `Back ${who} up`, join: `Join ${who} with ${mine?.name}`, cover: `Cover ${who}`, hold: "Hold, and watch" }[how], together: { how, ...(id ? { with: id } : {}), ...(mine ? { craft: put } : {}) }, taken: had - character.energy });
+    { label: { back: `Back ${who} up`, join: `Join ${who} with ${mine?.name}`, cover: `Cover ${who}`, hold: "Hold, and watch" }[how], together: { how, ...(id ? { with: id } : {}), ...(mine ? { craft: put, die: 1 + Math.floor(Math.random() * 100), known: into && knownDiscovery(character, [mine.id, into], "", { together: true }) ? CONTENT.rules.novel?.discoveryBonus ?? 10 : 0 } : {}) }, taken: had - character.energy });
 }
 /** The GM plays me until I choose for myself again, or I say I am back. */
 async function stepAway(away) {
@@ -7346,11 +7346,12 @@ function withTheOthers(row, mine) {
   if (!did) return notes;
   if (r && h) {
     const b = r.breakdown, names = h.by.map(x => shortName(x.name) || x.name).join(" and ");
-    if (b) { if (h.plus) b.components.push({ label: `${h.hands.map(n => shortName(n) || n).join(" and ")} with you`, value: h.plus }); if (h.solo) b.components.push({ label: "not acting alone after all", value: h.solo }); const raw = b.components.reduce((n, c) => n + c.value, 0); b.total = h.chance; b.clampedFrom = Math.round(raw) !== h.chance ? Math.round(raw) : null; }
+    if (b) { if (h.plus) b.components.push({ label: `${h.hands.map(n => shortName(n) || n).join(" and ")} with you`, value: h.plus }); if (h.solo) b.components.push({ label: "not acting alone after all", value: h.solo }); if (h.pair) b.components.push({ label: "a joining you two have found before", value: h.pair }); const raw = b.components.reduce((n, c) => n + c.value, 0); b.total = h.chance; b.clampedFrom = Math.round(raw) !== h.chance ? Math.round(raw) : null; }
     if (h.degree !== r.degree) notes.push(`With ${names} beside you, what would have been a ${r.degree.replace("_", " ")} was a ${h.degree.replace("_", " ")}.`);
     r.chance = h.chance; r.degree = h.degree;
   }
   const act = did.with && did.how !== "hold" ? row.did?.[did.with] : null, xp = CONTENT.rules.xp || {}, joined = mine?.lock.craft && act?.joined === me ? mine.lock.craft : null;
+  if (did.joinedWith) { recordTogether(character, did.joinedTo, did.joinedWith); if (did.fresh && xp[r?.degree]) character.xp += xp.novelBonus ?? 0; }   // a craft that came into my act after I chose it
   if (did.away) notes.push(`You were away, and the GM played you${did.with ? `, beside ${short(did.with)}` : ""}.`);
   if (act?.degree && act.degree !== "auto") character.xp += (xp[act.degree] ?? 0) + (joined && act.fresh ? xp.novelBonus ?? 0 : 0);   // what their act teaches, it teaches whoever was in it
   if (joined) {
@@ -7421,12 +7422,13 @@ function tableStatusHTML() {
       <button class="opt pp-mini" data-tt-call="wait" data-tt-who="${esc(id)}">Wait for them</button>
       <button class="opt pp-mini" data-tt-call="guard" data-tt-who="${esc(id)}">Go on, they hold back</button>
       <button class="opt pp-mini" data-tt-call="gm" data-tt-who="${esc(id)}">Let the GM play them</button></div>`).join("") : "";
-  const withMe = besides(sharedScene, me).filter(b => !away[b.id]).map(b => `${esc(shortName(b.name) || b.name)} ${b.how === "join" ? (w ? (r?.joined?.by === b.id ? `has put ${esc(b.craft.name)} into this with you` : "is with you in this") : `will put ${esc(b.craft.name)} into what you do next. Do it with a craft of your own and it is one act by you both${joinOffer()?.by === b.id ? "" : ", after the first who offered"}`) : b.how === "cover" ? "stands between you and harm" : "backs you up"}.`).join(" ");
+  const withMe = besides(sharedScene, me).filter(b => !away[b.id]).map(b => `${esc(shortName(b.name) || b.name)} ${b.how === "join" ? (w || there ? (jointOn(sharedScene, me)?.by === b.id ? `has put ${esc(b.craft.name)} into this with you` : "is with you in this") : `will put ${esc(b.craft.name)} into what you do next. Do it with a craft of your own and it is one act by you both${joinOffer()?.by === b.id ? "" : ", after the first who offered"}`) : b.how === "cover" ? "stands between you and harm" : "backs you up"}.`).join(" ");
   const free = others.concat(Object.keys(t.locks)).filter((id, i, a) => id !== me && a.indexOf(id) === i && !t.locks[id]?.called && t.locks[id]?.with !== me), crafts = !w && !there && !telling ? craftsToJoin() : [];
   const goes = !w && !there && !telling ? `<details class="ts-more ts-with"${_tableWith ? " open" : ""}><summary>Go with somebody, or hold back</summary>
       <p class="hint">Instead of an act of your own: your help counts on their roll, a craft of yours goes into theirs, or what would hurt them meets you first.</p>
-      ${free.map(id => { const l = t.locks[id], n = esc(short(id)); return `<div class="ts-call"><strong class="ts-name">${n}</strong>${l?.how ? "" : `<button class="opt pp-mini" data-tt-with="back" data-tt-who="${esc(id)}">Back ${n} up</button>`}<button class="opt pp-mini" data-tt-with="cover" data-tt-who="${esc(id)}">Cover ${n}</button>
-        ${!l && crafts.length ? `<span class="ts-join"><select aria-label="The craft you put into what ${n} does">${crafts.map(c => `<option value="${esc(c.id)}"${c.id === _joinCraft ? " selected" : ""}>${esc(c.name)} (${c.cost} energy)</option>`).join("")}</select><button class="opt pp-mini" data-tt-with="join" data-tt-who="${esc(id)}">Join ${n} with it</button></span>` : l && !l.how ? `<span class="hint">${n} has chosen, so it is too late to put a craft into it.</span>` : ""}</div>`; }).join("")}
+      ${free.map(id => { const l = t.locks[id], n = esc(short(id)); const open = !l || (!l.how && l.uses?.id && !jointOn(sharedScene, id)), put = open ? crafts.filter(c => c.id !== l?.uses?.id) : [];   // CCODE-783: an act with a craft in it can be joined until the round is told
+        return `<div class="ts-call"><strong class="ts-name">${n}</strong>${l?.how ? "" : `<button class="opt pp-mini" data-tt-with="back" data-tt-who="${esc(id)}">Back ${n} up</button>`}<button class="opt pp-mini" data-tt-with="cover" data-tt-who="${esc(id)}">Cover ${n}</button>
+        ${put.length ? `<span class="ts-join"><select aria-label="The craft you put into what ${n} does">${put.map(c => `<option value="${esc(c.id)}"${c.id === _joinCraft ? " selected" : ""}>${esc(c.name)} (${c.cost} energy)</option>`).join("")}</select><button class="opt pp-mini" data-tt-with="join" data-tt-who="${esc(id)}">Join ${n} with it</button></span>` : l && !l.how ? `<span class="hint">${jointOn(sharedScene, id) ? `Somebody's craft is in what ${n} chose already.` : `What ${n} chose has no craft in it to join.`}</span>` : ""}</div>`; }).join("")}
       <div class="ts-call"><button class="opt pp-mini" data-tt-with="hold">Hold, and watch</button></div>
     </details>` : "";
   return `<section class="table-status" aria-label="The party">

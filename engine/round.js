@@ -4,7 +4,7 @@
 //
 // ⛔ THE GM IS TOLD IT THROUGH ONE PLAYER'S GAME. Whoever tells the round has their own quests, claims and history in the prompt, and the others must not read them.
 // So what each player's own game knows about their action travels in their lock, and the message says whose the rest is.
-import { tableOf, tellingOrder, tableForGM, besides, helpOn, followedBy } from "./table.js";
+import { tableOf, tellingOrder, tableForGM, besides, helpOn, jointOn, followedBy } from "./table.js";
 import { leaderOf, intentsOf, THEIRS } from "./party.js";
 import { partyPhase } from "./partytime.js";
 import { smartClamp, namesMatch, normName } from "./namematch.js";
@@ -42,9 +42,9 @@ const WITH = {
 };
 /** What the others did to this one's roll, said once and as the last word on it. Pure. */
 function togetherLine(scene, id) {
-  const l = tableOf(scene).locks[id], h = helpOn(scene, id), by = besides(scene, id), lines = [], upper = (d) => String(d || "").replace("_", " ").toUpperCase();
-  if (l?.joined) lines.push(`TOGETHER: ${l.name} and ${by.find(b => b.id === l.joined.by)?.name || "another"}, in one act: ${l.joined.mine?.name || "their craft"} joined by ${l.joined.craft?.name}. One roll, the one above. Tell it as one thing done by two people.${l.joined.fresh && l.degree === "crit_success" ? ` They have found something neither could do alone: name it in "discovery" under ${l.name}'s ops. It belongs to both of them, and only together.` : ""}`);
-  const others = by.filter(b => b.id !== l?.joined?.by).map(b => b.name);
+  const l = tableOf(scene).locks[id], h = helpOn(scene, id), j = jointOn(scene, id), by = besides(scene, id), lines = [], upper = (d) => String(d || "").replace("_", " ").toUpperCase();
+  if (j) lines.push(`TOGETHER: ${l.name} and ${by.find(b => b.id === j.by)?.name || "another"}, in one act: ${j.mine?.name || "their craft"} joined by ${j.craft?.name}. One roll, the one above. Tell it as one thing done by two people, and let both crafts be seen in it.${j.fresh && (j.late ? h?.found : l.degree === "crit_success") ? ` They have found something neither could do alone: name it in "discovery" under ${l.name}'s ops. It belongs to both of them, and only together.` : ""}`);
+  const others = by.filter(b => b.id !== j?.by).map(b => b.name);
   if (others.length) lines.push(`${others.join(" and ")} ${others.length > 1 ? "are" : "is"} with ${l.name} in this.${h && h.degree !== h.was ? ` ⛔ THEIR HELP TURNED IT: the chance is ${h.chance}, so what would have been a ${upper(h.was)} is a ${upper(h.degree)}. Tell the ${upper(h.degree)}, and let it be seen who turned it.` : " Let it be seen."}`);
   else if (h && h.degree !== h.was) lines.push(`⛔ NOT ALONE, and it turned it: the chance is ${h.chance}, so what would have been a ${upper(h.was)} is a ${upper(h.degree)}. Tell the ${upper(h.degree)}.`);
   return lines.length ? `\n${lines.join("\n")}` : "";
@@ -55,6 +55,7 @@ function awayPart(scene, m, sheet, wants) {
   return `### ${n} — IS AWAY, AND YOU PLAY THEM
 ${sheet}${n} is with the party and their player is away: play ${first(n)} like a strong companion, who follows the party's lead, helps with their own crafts, and stays entirely themselves.${arr(m.does).length && m.does.length < 6 ? ` What they bring: ${m.does.join(", ").toLowerCase()}.` : ""}${want ? ` They have said they want: ${String(want.text).replace(/[.\s]+$/, "")}.` : ""}${did.length ? `\nWhat they last did: ${did.join(". ")}.` : ""}
 ${o ? `In this round they go with ${o} and back ${o} up.` : "In this round they keep with the others."}
+Their \`private\` part is written to them as "you", like everybody's: their player reads it on coming back.
 ⛔ NEVER FOR THEM: a big decision, a promise, a yes or no that changes their story; a name or a thing about them told otherwise than their player has told it; their money spent, their things given or lost, a craft learned or let go; a step in love; leaving the party. Their choices are written for their player to come back to.`;
 }
 
@@ -79,7 +80,7 @@ export function roundMessage(scene, { teller, time = "" } = {}) {
     if (!l) return `### ${m.name} — HAS NOT CHOSEN YET\nShow them there, taking in what happens, and start nothing for them.`;
     if (l.called) return `### ${m.name} — ${l.label}\n${CALLED[l.called]?.(m.name) || ""}`;
     if (l.how === "hold") return `### ${m.name} — holds, and watches\n${sheet}${m.name} starts nothing this round. Show them there, and give them what somebody sees who is only watching.`;
-    if (l.how) return `### ${m.name} — goes with ${name(l.with)}\n${sheet}${WITH[l.how === "join" && t.locks[l.with]?.joined?.by !== m.characterId ? "back" : l.how](m.name, name(l.with), l.craft?.name)}`;
+    if (l.how) return `### ${m.name} — goes with ${name(l.with)}\n${sheet}${WITH[l.how === "join" && jointOn(scene, l.with)?.by !== m.characterId ? "back" : l.how](m.name, name(l.with), l.craft?.name)}`;
     return `### ${m.name} — ${l.label}\n${sheet}${l.own ? under(l.own) : `${m.name} does this: ${l.label}${l.degree ? ` (${l.degree})` : ""}`}${togetherLine(scene, m.characterId)}`;
   };
   const inOrder = [...locks.map(l => who.find(m => m.characterId === l.by)).filter(Boolean), ...who.filter(m => !t.locks[m.characterId])];
@@ -97,9 +98,11 @@ The dice are already rolled; tell each outcome as it is given. Where it matters 
 ${inOrder.map(part).join("\n\n")}
 
 ## HOW TO TELL IT
-- \`shared\`: 3 to 6 short paragraphs, THIRD PERSON and present tense, every one of them by name (${who.map(m => m.name.split(" ")[0]).join(", ")}). "You" is not in it anywhere. Name a player's character in every paragraph they appear in; never only "he", "she" or what they are. No day by its number: each of them counts their own. One stretch of time, one place, and what each of them does changes what the others meet.
+- \`shared\` IS the story of this round, and longer than any one private part: 3 to 6 short paragraphs, THIRD PERSON and present tense, every one of them by name (${who.map(m => m.name.split(" ")[0]).join(", ")}). "You" is not in it anywhere. Name a player's character in every paragraph they appear in; never only "he", "she" or what they are. No day by its number: each of them counts their own. One stretch of time, one place, and what each of them does changes what the others meet.
+- \`shared\` SHOWS EVERY ONE OF THEM ACTING, as the others would see it: what they did, who stood with them in it, and how the people and the place answered. Nobody's act is left to a private part, whoever is away and whoever only helps included.
+- A CRAFT THAT READS OR KNOWS has two sides. What it told its holder goes in their private part. What anybody there could see of it goes in \`shared\`, and there is always something: that they stopped to read, the stillness or the look, the question it led them to, how the one being read took it, and that it went well or badly for them.
 - Tell what every one of them chose, AND how they all take what the others do. ${THEIRS.replace("their own turn", "the choice they make next")}
-- \`private\`: for each, second person ("you"), 0 to 3 short paragraphs of what only they perceive or learn: what their craft read, what was said to them alone, what they carry and what it does, what this means to a quest of theirs, how it sits with them. What a craft told one of them is theirs to share or keep, so it goes here and not into \`shared\`. Never repeat the shared telling. An empty string when there is nothing.
+- \`private\`: for each, second person ("you"), 0 to 3 short paragraphs of what only they perceive or learn: what their craft read, what was said to them alone, what they carry and what it does, what this means to a quest of theirs, how it sits with them. What a craft told one of them is theirs to share or keep: the reading is here, and the reading of it, as others saw it, in \`shared\`. Never repeat the shared telling. An empty string when there is nothing.
 - \`choices\`: 3 or 4 for each, as that character, with their own crafts. At least one that does not wait on another player's character.
 - \`ops\`: for each, what changes for that character alone: characterDeltas, itemUpdates, questUpdates, stageOps, codexUpdates, deeds, ledgerEvents, partyOps, exchangeOps and every other op of the reply format above, in the same shapes. Not the ones that are \`world\`, \`people\` or \`facts\` here.
 - \`world\`: what is the same for all of them: scene, timeOps, moveTo, newEncounter, intentsHeard, sceneEnded. One hour and one place: the party goes nowhere unless ${name(lead)} chose to go.

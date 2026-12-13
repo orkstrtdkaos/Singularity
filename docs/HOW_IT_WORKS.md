@@ -605,8 +605,9 @@ working papers; **this is the answer.**
 | 12-12 | ✅ **ONE NAME STOPPED A WHOLE PARTY (CCODE-780, Aevi's F129 and PR #12)** | Usnea's choice never reached the table: "It will be sent again in a moment", for ever. A hyphenated name in the story ("Tuning-warden") made a pattern the browser refuses, and every write of the scene carries the player's people and facts | Aevi's fix: a hyphen is never escaped under the `u` flag. And what a story brings to the table is extra (`withExtras`, `engine/table.js`): if it fails, the choice goes without it and the console says so | §462 |
 | 12-12 | ✅ **WHOSE DAY, AND CHOICES FROM BEFORE (CCODE-781, Aevi's F130 and F131)** | Three headers at one table read Day 5, Day 2 and Day 13. The hour is the party's and the day is each one's own (§9c), and the page did not say so. And a party that began before there was a round had choices older than what the others had done since | In a party the header says "Your day 13", and its popup that the hour is the party's; no day is named by number in a telling everybody reads. Choices older than another player's telling say whose (`offeredBefore`, `engine/story.js`). A choice made on another screen is said as made | §469 |
 | 12-12 | ✅ **OPENING SOMEBODY ELSE NO LONGER DROPS A SAVE (CCODE-782)** | Halvard's choice was on the table and not on Halvard's save. An upload waits up to a minute, there was one queue for one character, and opening another inside that minute dropped the first. On any other device they were the older copy until played here again | Whoever is left goes up by themselves, straight away (`_syncOwed`, `sendOwed`, `app.js`) | §190 |
+| 12-12 | ✅ **A CRAFT INTO AN ACT ALREADY CHOSEN, AND A TELLING WITH EVERYBODY IN IT (CCODE-783, Aevi's F132, F133, U44)** | The first live rounds. A craft could only be joined to an act before the act was chosen, so whoever clicked first shut the door. And the second round's shared telling left out the craft that read, the one who backed it up and the one who was away | An act with a craft in it stays open until the round is told (`jointOn`, `engine/table.js`): the same die, a pair found before counts, and a new pair finds something on the JOINER's die, so a strong success already rolled is no reason to ask for a craft. The round prompt asks for every act in `shared`, gives a reading craft a side everybody sees, and says "you" to somebody who is away | §470 |
 
-**Last verified: 2026-12-13 · v2.32.4 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.32.5 · 432 crafts.**
 
 ---
 
@@ -2600,7 +2601,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 31,043 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 31,045 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

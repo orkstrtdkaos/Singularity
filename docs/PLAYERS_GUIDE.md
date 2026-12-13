@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-13 · v2.32.4 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-13 · v2.32.5 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.
@@ -416,12 +416,12 @@ what. When all of you have, the story is told once, to everybody. Under it there
 **Or go with somebody.** Instead of an act of your own you can:
 
 - **Back them up.** You lend a hand. If one of your crafts is of use in what they do, their chances are better, and they are not acting alone.
-- **Join them with a craft.** Two crafts, two people, one roll: theirs. It is harder while the pair is new to you. A strong success and you
+- **Join them with a craft.** Two crafts, two people, one roll: theirs. Joined before they choose, a pair that is new to you makes it harder; joined after, it never does. A strong success and you
   have found a technique the two of you can do together from then on.
 - **Cover them.** What would hurt them hurts you instead.
 - **Hold, and watch.**
 
-Join before they choose: a craft that comes too late counts as a helping hand, and its energy comes back.
+You can join before they choose or after, right up until the round is told. One craft goes into an act; if there is no place for yours, it counts as a helping hand and its energy comes back.
 
 **Stepping away?** Say so with *Play me while I'm away*, and the GM plays your character beside the others like a trusted companion. If you go
 quiet, the leader can do it for you, or it happens by itself once you are the only one missing and ten minutes have gone by. Nobody makes a big decision for you,

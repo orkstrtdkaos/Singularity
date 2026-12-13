@@ -40165,7 +40165,7 @@ console.log("\n── §465 · back somebody up, put a craft into what they do, 
   check("§465: …the pair counts toward what may ripen, on each sheet, and a craft with itself is no pair", Object.values(rec.practice.coActivations).join() === "1");
   check("§465: ⛔ the roll, its odds on the button, its crits and whether it is new all ask the same question about somebody's craft", /const nv = noveltyOf\(choice\), joint = jointOf\(choice\);/.test(VA) && (VA.match(/modsWith\(mods, joint/g) || []).length >= 2 && /function noveltyOf\(choice\)[\s\S]{0,700}jointOf\(choice\)/.test(VA) && /function choiceCritTerms\(choice, joint = jointOf\(choice\)\)/.test(VA));
   const late = lock(one, H, { label: "Join Vell", how: "join", with: V, craft: { id: "fault_sense", name: "Fault-Sense" } }, 2);
-  check("§465: ⛔ a craft that came after the act was chosen is told as help, and its energy goes back", /Halvard Ness goes with Vell Saumblau and backs Vell Saumblau up/.test(RD.roundMessage(lock(late, U, { label: "x", how: "hold" }, 3), { teller: V })) && T.helpOn(late, V).plus === 5 && /else if \(mine\?\.lock\.craft\) \{ const back = giveBack\(mine\.taken\);/.test(VA));
+  check("§465: ⛔ a craft put into an act that has none of its own is told as help, and its energy goes back", /Halvard Ness goes with Vell Saumblau and backs Vell Saumblau up/.test(RD.roundMessage(lock(late, U, { label: "x", how: "hold" }, 3), { teller: V })) && T.helpOn(late, V).plus === 5 && /else if \(mine\?\.lock\.craft\) \{ const back = giveBack\(mine\.taken\);/.test(VA));
 
   // ── standing in front of somebody; holding ──
   const cover = lock(lock(one, H, { label: "Cover Vell", how: "cover", with: V }, 2), U, { label: "Hold, and watch", how: "hold" }, 3);
@@ -40303,6 +40303,36 @@ console.log("\n── §469 · a party shares the hour and each keeps their own 
   check("§469: ⛔ beside other players the header says the day is your own and the hour the party's; alone it reads as it always has", /time\.label\.replace\(\/\^Day \/, "Your day "\)\) : time\.label|replace\(\/\^Day \/, "Your day "\) : time\.label/.test(VA) && /The hour is the party's\. The day is your own count/.test(VA));
   const ask = R.roundMessage({ sceneId: "s", leader: "v", party: [{ characterId: "v", name: "Vell Saumblau" }, { characterId: "u", name: "Usnea Beard" }], beats: [], table: { locks: { v: { by: "v", name: "Vell Saumblau", label: "Ask" }, u: { by: "u", name: "Usnea Beard", label: "Sit" } } } }, { teller: "v" });
   check("§469: …and a telling that everybody reads names no day by its number", /No day by its number: each of them counts their own\./.test(ask));
+}
+
+/* ═════ §470 — A CRAFT INTO AN ACT ALREADY CHOSEN, AND A TELLING WITH EVERYBODY IN IT (CCODE-783; Aevi's F132, F133 and U44) ═════ */
+console.log("\n── §470 · whoever chose first does not shut the door: a craft can join until the round is told; and the shared telling shows every act, what a craft read included (CCODE-783) ──");
+{
+  const T = await import("../engine/table.js"), RD = await import("../engine/round.js"), VA = rd("app.js");
+  const at = (s) => new Date(1.9e12 + s * 1000).toISOString(), V = "v", H = "h", U = "u", lock = (s, id, l, n) => T.lockAction(s, id, l, { round: 1, at: at(n) });
+  const base = { sceneId: "s", createdBy: V, leader: V, beats: [], party: [{ characterId: V, name: "Vell Saumblau", does: ["KNOW"] }, { characterId: H, name: "Halvard Ness", does: ["PROTECT", "KNOW"] }, { characterId: U, name: "Usnea Beard", does: ["RESTORE"] }], table: {} };
+  const roll = { d: 62, raw: 54, lo: 5, hi: 95, band: 15, per: 5, room: 10, solo: 4, crit: 8, tags: ["knowledge"], families: ["KNOW"] };
+  const act = { label: "Read Corvin's account", degree: "partial", family: "KNOW", own: "## RESOLUTION\nResult: partial", roll, uses: { id: "fault_sense", name: "Fault-Sense" } };
+  const join = (x = {}) => ({ label: "Join Halvard with Verity", how: "join", with: H, craft: { id: "verity", name: "Verity" }, die: 50, known: 0, ...x }), hold = { label: "x", how: "hold" };
+  const one = lock(base, H, act, 1), late = lock(lock(one, V, join(), 2), U, hold, 3), h = T.helpOn(late, H), J = T.jointOn(late, H);
+  check("§470: ⛔ F132 — a craft put into an act already chosen is part of that act, under the name of whoever chose it, and the die is not thrown again", J.by === V && J.mine.id === "fault_sense" && J.craft.id === "verity" && J.late && T.tableOf(late).locks.h.roll.d === 62 && h.plus === 5 && h.solo === 4 && h.chance === 63 && h.degree === "success", JSON.stringify(h));
+  const m = RD.roundMessage(late, { teller: V });
+  check("§470: …and it is told as one act by two people, once", (m.match(/TOGETHER: Halvard Ness and Vell Saumblau, in one act: Fault-Sense joined by Verity\. One roll/g) || []).length === 1 && /Vell Saumblau puts Verity into what Halvard Ness does\. It is ONE act by two people/.test(m) && /what would have been a PARTIAL is a SUCCESS/.test(m));
+  const known = T.helpOn(lock(one, V, join({ known: 10 }), 2), H);
+  check("§470: …a joining the two have found before is worth what it was worth when it was found", known.pair === 10 && known.chance === 73 && T.jointOn(lock(one, V, join({ known: 10 }), 2), H).fresh === false);
+  const tell = (s, ops = {}) => T.tableOf(T.resolveRound(T.claimTelling(s, { by: V, at: at(9), round: 1 }), { round: 1, by: V, at: at(10), result: { shared: "It is done.", ops }, told: { locks: Object.fromEntries(Object.entries(T.tableOf(s).locks).map(([k, l]) => [k, l.at])), events: [] } })).rounds[0];
+  const lucky = lock(lock(one, V, join({ die: 8 }), 2), U, hold, 3), F = tell(lucky, { h: { discovery: { name: "The Cracked Word", description: "where a lie will break" } } });
+  check("§470: ⛔ a new pair finds something on the joiner's own die: then it is a strong success, found by both, and told as one", F.did.h.degree === "crit_success" && F.did.h.found?.name === "The Cracked Word" && F.did.v.found?.with === "Halvard Ness" && F.ops.h.discovery === undefined && F.did.h.joined === V && F.did.h.joinedWith === "verity" && /name it in "discovery" under Halvard Ness's ops/.test(RD.roundMessage(lucky, { teller: V })));
+  const strong = lock(base, H, { ...act, degree: "crit_success" }, 1), miss = lock(lock(lock(base, H, { ...act, roll: { ...roll, d: 95 } , degree: "failure" }, 1), V, join({ die: 1 }), 2), U, hold, 3);
+  check("§470: ⛔ a strong success already on the table is no reason to ask for a craft: without the joiner's die nothing new is found, and a failure finds nothing", !tell(lock(lock(strong, V, join(), 2), U, hold, 3)).did.h.found && !tell(miss).did.h.found && tell(miss).did.h.degree === "failure");
+  const second = lock(lock(one, V, join(), 2), U, join({ craft: { id: "mend", name: "Mend" } }), 3), plain = lock(lock(base, H, { ...act, uses: undefined }, 1), V, join(), 2), same = lock(one, V, join({ craft: { id: "fault_sense", name: "Fault-Sense" } }), 2);
+  check("§470: one craft goes in, the first; an act with no craft in it, or the same craft twice, is no joining, and then it is help and the energy goes back", T.jointOn(second, H).by === V && /Usnea Beard goes with Halvard Ness and backs Halvard Ness up/.test(RD.roundMessage(second, { teller: V })) && !tell(second).did.u.found && T.jointOn(plain, H) === null && T.jointOn(same, H) === null && T.helpOn(plain, H).plus === 5);
+  const early = lock(lock(base, V, join(), 1), H, { ...act, joined: { by: V, craft: { id: "verity", name: "Verity" }, mine: act.uses, fresh: true } }, 2);
+  check("§470: ⛔ joined before the roll it is as it was: in the roll, and not counted again", T.jointOn(early, H).late === false && T.helpOn(early, H).plus === 0 && tell(lock(early, U, hold, 3)).did.h.joinedWith === undefined);
+  check("§470: the page offers it as long as it is open, says when it is not, and the one who chose sees whose craft came in", /const open = !l \|\| \(!l\.how && l\.uses\?\.id && !jointOn\(sharedScene, id\)\)/.test(VA) && !/too late to put a craft/.test(VA) && /jointOn\(sharedScene, me\)\?\.by === b\.id \? `has put/.test(VA));
+  check("§470: …and the pair counts toward what may ripen for both of them", /if \(did\.joinedWith\) \{ recordTogether\(character, did\.joinedTo, did\.joinedWith\);/.test(VA));
+  check("§470: ⛔ F133 — the shared telling is the story: every act shown in it, and a craft that reads has a side everybody sees", /`shared` SHOWS EVERY ONE OF THEM ACTING/.test(m) && /A CRAFT THAT READS OR KNOWS has two sides/.test(m) && /longer than any one private part/.test(m) && !/so it goes here and not into `shared`/.test(m));
+  check("§470: ⛔ U44 — somebody who is away is still \"you\" in their own part", /Their `private` part is written to them as "you"/.test(RD.roundMessage(T.playAway(one, U, { by: "leader", at: at(4) }), { teller: V })));
 }
 
 /* ══════════ REPORT ══════════ */

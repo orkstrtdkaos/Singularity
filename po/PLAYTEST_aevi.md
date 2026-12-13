@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F110 · U35 · P41.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F112 · U35 · P41.**
 
 **Session 12 — in progress, started 2026-12-12 17:48 CST (hourly run).** No turns: live play saved Vell and Halvard at 17:47.
 
@@ -25,6 +25,25 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 12 notes, written as I go (hourly run, 17:48 CST, v2.31.1, sandbox)
+
+### c. First looks: the Map's "Plan the journey" and "Look inside", pressed (from "Not yet touched"), sandbox only
+
+A local copy of main (v2.31.1) in headless Chrome at 1264 px, Vell's save from 17:47 loaded into it, GitHub reads answered from my clone, every write swallowed, every other host refused. Nothing reached a save or a model.
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Map → The Echo Vale | Opened the Map | The region map, "7 places in this region… Gold ring: you are here." | 2.5 s | Fine. |
+| 2 | Region map | Clicked a "?" place east of Harmonic Heights | Card: "Somewhere you have not heard of · safe… No one has told you of this place. The roads reach it; what it is, you will learn by going." "Plan the journey (about 87 days)", "about 60 days (about 935 miles) as the crow flies", "⌂ Look inside". | <1 s | The card keeps the secret, and says the two distances apart (F105 holds). |
+| 3 | The card | **Plan the journey** | Back on the play screen: "The journey to a place you have not heard of, spinward from here is in your quest log — about 87 days. Ready yourself, then set out." The travel card: 87.3 days on foot by way of The Sunken Choir, 44 rations short, 85 nights in the open, the worst leg named (perilous), and a second route around it (87.7 days, by Millbrook). "Set out…" and "Stay". | 2.1 s | **Good.** Every number a player needs before a long road, and it asks rather than walks (2.30.1 holds). |
+| 4 | Card for where she stands (Lower Terrace) | Looked for Look inside | No Look inside on your own place; "Places within: The Warden Council's hall" instead. The hint above the map still says "Click a place, then 'Look inside'". | — | Small: the ⌂ on the play screen does it. Not logged. |
+| 5 | The "?" card | **Look inside** | The location tier opens with the place's real name three times: the heading "Echo River Crossing", the crumb "⌂ Echo River Crossing", and "ECHO RIVER CROSSING" painted on the map, plus its sites (The Echo, The Bridgehead) and road exits to Archive Hollow, Millbrook and Greywater. (F110) | 2.5 s | The card said she will learn what it is by going; one more click tells her. |
+| 6 | Inside view, side panel | Read it | "⌂ This building's own: Nothing authored. A place can carry its own wells and sinks inside its walls… and none of the 143 places does yet — the reader is built and waiting on content." The subtitle: "Authored ground — 6 named sites." (F111) The field panel's sentence says "lattice 0.57 · ordered nanite 0.05", its bars say 0.64 and 0.00, and the chips above say 68% and 18% (U3, wider). | — | Builder's notes on a player's screen. |
+
+- **F110 (P2), "Look inside" names a place the card says you haven't heard of.** Region map → a "?" place → the card (rightly) says "Somewhere you have not heard of… what it is, you will learn by going", then its own **⌂ Look inside** opens the location tier with the real name in the heading, the crumb and on the map, and its sites and road exits. Cause: `renderMapLocation` and `mapTierBar` use `CONTENT.locations[id].name` with no `isPlaceKnown` check; the place card is the only one that checks. *Fix (small, on the branch):* the card offers Look inside only for a place you know of; the inside view itself stays as it is for known places. `/impeccable harden`.
+- **F111 (P3), the inside view speaks builder.** "Nothing authored… none of the 143 places does yet — the reader is built and waiting on content." and "Authored ground — 6 named sites." *Fix (copy, on the branch):* "Nothing within its walls moves the ground here." `/impeccable clarify`. ("Authored ground" stays for now; it sits beside "Ground laid out…" and wants one decision about both. Noted under F111.)
+- **U3, wider:** one inside view, three numbers for one field: the sentence (lattice 0.57), the bar (0.64) and the chip (68%).
 
 ## Session 11 — 2026-12-12, 16:49 to 17:08 CST · v2.30.2 plus PRs #4–#7 (main at 4d70b17) · review and regression from a local copy (1264, 768 and 390 px)
 

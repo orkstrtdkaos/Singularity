@@ -203,3 +203,29 @@ Vell's tab was on 2.31.5 when the others were on 2.31.8. The notice said *"your 
 - **Addendum 1c's widening is withdrawn**: no epithets, no pronoun rule. Keep the `toPartner` tag on choices ("Vell answers on her own turn"); it's honest about whose decision it is, and costs nothing.
 - **Unchanged and still needed:** 1b (pronouns and a few words of appearance in the party block), S1's one cast, and 1d (a stale tab says its party turn didn't go). Those are facts, not control.
 - **For S3 (the shared round):** the shared telling narrates every member's locked action *and* everyone's reactions. Each private part may give a member's inner read. The table chat is still players-only.
+
+---
+
+## Addendum 3 — go with someone (Erik, 20:27): blocking and joint crafts
+
+> "We want the ability to take turns, but also to intentionally go with someone else - that allows for blocking and for joint skills."
+
+Tonight it happened by accident. Halvard demanded the name; on the next turn Vell put Verity to the same man, and Corvin broke on the first half where neither alone had. Make it a choice.
+
+**In the round (S2's lock), a member locks one of three things:**
+1. **Their own action**, as now: a choice or typed words, rolled on their own client.
+2. **Go with someone**: "Go with Vell", picked from the party, plus *how*:
+   - **Back them up.** No craft of your own: your presence, your standing, your hands. Their roll gets your help (my call: +1 step on the degree ladder if your relevant attribute is 3 or more; no roll for you).
+   - **Join with a craft.** You choose one of your crafts to put on the same target. **Both roll; the joint result is the better degree, and if both succeed it rises one step.** Both pay energy. Both crafts' functions apply (Verity's Reveal plus Fault-Sense's Foresee on one man is a read neither gives alone), and both get practice.
+   - **Cover them.** You put yourself between them and what's coming. A PROTECT craft if you have one, else your body. Whatever lands on them this round lands on you first (in battle mode this is the existing PROTECT-first order, now aimed at a named person).
+3. **Hold**: wait and watch. You can still be covered or backed up.
+
+**The GM's input** gets each joint as one unit: *"Halvard and Vell, together, on Corvin: Halvard's demand (Palework, partial) and Vell's Verity (success), joint: success+."* The shared telling tells it as one act by two people, not two acts in a row.
+
+**Taking turns still works.** A party that doesn't use "go with" plays as now, each on their own action; the round simply resolves them together.
+
+**Joint crafts the content can mark** (later, not needed for the first cut): a craft may declare `joins: ["Reveal"]` or name a partner craft that gives a named effect when the two land together (e.g. *Verity + Fault-Sense: "the lie and the hand that tied it"*). Without a mark, any two crafts can join under the rule above.
+
+**Session:** this is part of **S2** (the lock carries `with: characterId` and `how: back|join|cover`, plus the craft for `join`) and **S3** (resolution and the GM line). Tests: a joint of two successes rises a step; a joint of success and failure is a success; cover moves a hit onto the coverer; a hold can be covered.
+
+**My calls, for Erik to overrule:** the +1 step for backing up; "better degree, then up one if both succeed" for joining; both pay energy.

@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48 and 18:49 hourly runs, Sessions 11–13)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the 17:08, 17:48, 18:49 and 19:49 hourly runs, Sessions 11–14)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F121 · U38 · P43 after Session 13), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F127 · U41 · P44 after Session 14), raised in the same commit as the finding.
 
 ---
 
@@ -23,6 +23,9 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.31.3 | live session | Leaving a party leaves cleanly; a reload keeps the partner's turn behind Catch up |
 | 2.31.4 | live session | Catch up shows the whole turn; the want leaves the box; the party panel folds (U35–U37) |
 | 2.31.5 | CCODE-771 | One time and one place when stories meet: joining asks first, then the leader's clock and place (Erik's ruling on F109) |
+| 2.31.6 | CCODE-772 | What carries you: horses (4×), flight, road crafts; hire or buy on the card; the card's days are the clock's (F118) |
+| 2.31.7 | CCODE-773 | Nobody speaks for the other player (F121, A0); whose people are whose (F122); "(you)" (U38); the join box holds still (F124); same bytes write nothing (P41) |
+| 2.31.8 | live session | The open party panel no longer hides "Do it" (U39) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
 
@@ -62,10 +65,19 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.31.2 | F108: a lie seen through is filed as "(lie, seen through)", and a new "he says…" as a claim | ⬜ Needs a live truth-craft turn. Session 13: none since 2.31.2; 0 "(claim)" or "(lie" facts in Vell's 18:19 save. Corvin's two old lines stay plain facts by design |
 | 2.31.2 | F107: in a shared scene the GM writes no words or decisions for the other player | ◐ Session 13, from origin: held on the one beat played after it (Vell, 18:19, on 2.31.3): no line or choice for Halvard. The GM still writes his body ("his hand has gone to the kerchief… without his noticing"). One beat; keep watching |
 | 2.31.3–2.31.4 | A reload keeps the partner's turn; leaving leaves cleanly; Catch up whole; the want leaves the box; the fold folds | ✅ mostly, live session 18:00–18:40 (two tabs): see the log's "Party play, tested as features". F115, F116 open |
-| 2.31.5 | The first join asks about the scene open now (hour read from Vell's save) | ⬜ Needs the next meeting (live session) |
-| 2.31.5 | The arrival reads as an arrival, and the GM leaves the other player's character alone in it | ⬜ Needs the next meeting |
-| 2.31.5 | Both headers show the same part of the day after each turn | ⬜ Needs the next meeting |
+| 2.31.5 | The first join asks about the scene open now (hour read from Vell's save) | ✅ Live session 19:10: the join box reads Day 1 night → Day 2 dawn, nine hours, no sleep |
+| 2.31.5 | The arrival reads as an arrival, and the GM leaves the other player's character alone in it | ◐ Live 19:10: the arrival reads as one and leaves Vell alone; Halvard's next turn spoke for her (F121 → 2.31.7) |
+| 2.31.5 | Both headers show the same part of the day after each turn | ✅ Live 19:10: both say dawn, and the room is Vell's on both |
 | 2.31.2 | U34: the side panel says whose turn it is when the banner does | ⬜ Needs a shared scene |
+| 2.31.6 | The card's days, food and clock agree, and the arc is named (F118) | ✅ Session 14, sandbox: card 192.1 days ("The Poles Pull makes every road about 2.2 times as long"), set out on foot, arrived Day 197 from Day 5 |
+| 2.31.6 | Hire or buy a horse on the card; prices | ◐ Session 14, sandbox: "Hire a horse for 14 crystal — 48 days" and "Buy… 20" (arithmetic right); with 0 crystal, refused only at Set out, in good words (U40). Quill isn't counted as a rider (F126 → P43) |
+| 2.31.6 | Ask in town for a horse; a flyer carries you; an ally and one horse (CCode's three "worth trying live") | ⬜ Need a model and a town (and a flyer) |
+| 2.31.6 | CCode's reading of which crafts fly or carry (`PACE_DEFAULTS.crafts`) | ⬜ Mine to read (section C) |
+| 2.31.7 | F121: a telling that speaks for the partner is asked again, or cut at "You wait for Vell's answer." How often it asks again; whether a cut one still reads | ⬜ Needs a shared scene with a model (live session is in one) |
+| 2.31.7 | F122 interim: each GM hears the others' companions and allies | ⬜ Needs a shared scene |
+| 2.31.7 | U38 "(you)", F124 the join box holds still | ⬜ Needs a shared scene |
+| 2.31.7 | P41: the same bytes write nothing | ◐ Session 14, origin after 19:46: 5 of 5 saves changed a file; 2 profile commits (19:51, 19:53) didn't, just after reloads: the profile memo starts empty in each tab (added to P41) |
+| 2.31.8 | U39: the open party panel leaves "Do it" reachable | ✅ Live session, 958 and 390 px |
 | — | Vell's new crafts, Honest Price and Numenwork | ⬜ Not used in play yet |
 
 ---
@@ -91,7 +103,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P39: players meeting on purpose.** A "Meet up with…" door, plus travel crafts and guides in the journey plan. The findable half shipped in 2.30.2.
 - **P26** (a cheaper model set for testing).
 - ~~**F109: in a shared scene, whose clock and which room?**~~ Erik ruled; built in 2.31.5 (CCODE-771): join asks, then the leader's clock and place. Checks in section 2.
-- **F118 (CCODE-771 calls it "F113"): a road takes far longer than its card says.** Card and Quest Log say 87 days to Millbrook; the clock moved 306 (arcs slow roads ×1.6 for Vell, ×3.52 for Halvard, and only the clock knows). Should the card say the longer time, and should the arcs stand at one stage for everybody?
+- ~~**F118 (CCODE-771 calls it "F113"): a road takes far longer than its card says.**~~ ✅ 2.31.6 (CCODE-772): the card says the longer time and names the arc; only the worst arc counts. Still Erik's: **should an arc stand at one stage for everybody?** Card and Quest Log say 87 days to Millbrook; the clock moved 306 (arcs slow roads ×1.6 for Vell, ×3.52 for Halvard, and only the clock knows). Should the card say the longer time, and should the arcs stand at one stage for everybody?
 - **F117: should a player's own "This is done" pay?** Today it pays 25 xp on any GM-made quest, open or not. PR #10 makes the question say so.
 - **P42, the shared table** (live session's spec, `po/SPEC_aevi_shared_table.md`, Erik's rulings 18:39–18:47).
 - **Design and balance, his and mine together:** U1 (busy play screen), F17 (font sizes), P3 (wait for the first scene), P6 (starting odds), P17 (expert actions rolled as reckless), P19 (family feed placeholders).
@@ -134,8 +146,12 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - **U30 / P37 / F87:** the wheel can't be read on a phone, and its List view can't be read at all.
 - **U31:** Author mode's skill-point edit takes no reason.
 
+**Journeys, 2.31.6 (Session 14):**
+- **P43 / F126:** Quill, a person, isn't counted as a rider (`engine/pace.js` `ridersOf`), so the horse is priced and timed for Vell alone. Count companions unless their content says they keep up on their own.
+- **U40:** the horse buttons don't say she can't pay until Set out refuses; Hire and Buy sit either side of Set out; the arc's reason is the seventh clause of one line. UI, in the travel card.
+
 **Saves:**
-- **P41 / F113: skip the push when nothing changed.** Idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.
+- **P41 / F113: skip the push when nothing changed.** ◐ 2.31.7: saves hold; the profile's skip forgets at each reload (Session 14). Idle tabs wrote 20 empty `save:`/`profile:` commits in 19 minutes (since noon: 67 of 136 saves, 132 of 136 profiles changed nothing), each a CI run on main. `engine/sync.js` `pushCharacterGuarded` already holds the remote; compare and skip. Done-when in the log's P41.
 
 **Accessibility:**
 - ~~P29 / F60, P30 / F61 / F63~~ ✅ in code since 2.29.0 (CCODE-751), seen in Session 11. Still owed: a real screen reader, and the rest/aside lines aren't announced (`sayAloud` takes only tellings).
@@ -171,9 +187,9 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 
 ~~PR #8~~ **merged to main 17:15** (CI green: tsc, test): the Map card's "on foot" → "as the crow flies" (F105), and a Breather names only what it gave (U33). Looked at at 1264 and 390 px. No version bump.
 
-**Draft [PR #9](https://github.com/orkstrtdkaos/Singularity/pull/9) (Session 12), ready to merge** (brought up to date with 2.31.5 in Session 13; the only conflict was the `app.js` line count): F110 (Look inside named a place the card says she hasn't heard of; the card and a cluster's chip now offer it only for known places), F111 ("Nothing authored… the reader is built and waiting on content" in plain words), F112 (the Codex/quest kind pill no longer spans the page). Looked at at 1264 and 390 px; smoke passes; how_it_works 4986 ok, 1 fail that main has too (§317). The hourly run's instructions say never merge, so it waits on Erik.
+**Draft [PR #9](https://github.com/orkstrtdkaos/Singularity/pull/9) (Session 12), ready to merge once refreshed: at 2.31.8 it conflicts again on `docs/HOW_IT_WORKS.md`'s `app.js` line count (Session 14)** (brought up to date with 2.31.5 in Session 13; the only conflict was the `app.js` line count): F110 (Look inside named a place the card says she hasn't heard of; the card and a cluster's chip now offer it only for known places), F111 ("Nothing authored… the reader is built and waiting on content" in plain words), F112 (the Codex/quest kind pill no longer spans the page). Looked at at 1264 and 390 px; smoke passes; how_it_works 4986 ok, 1 fail that main has too (§317). The hourly run's instructions say never merge, so it waits on Erik.
 
-**Draft [PR #10](https://github.com/orkstrtdkaos/Singularity/pull/10) (Session 13), ready to merge:** "This is done" says it pays 25 xp (F117); the play screen counts a let-go quest as "failed or let go" and hides "· 0 failed" (F119); the party want box has a name (F120). Looked at at 1264 and 390 px; smoke passes; how_it_works 5029 ok.
+**Draft [PR #10](https://github.com/orkstrtdkaos/Singularity/pull/10) (Session 13), ready to merge (merges cleanly into 2.31.8, Session 14):** "This is done" says it pays 25 xp (F117); the play screen counts a let-go quest as "failed or let go" and hides "· 0 failed" (F119); the party want box has a name (F120). Looked at at 1264 and 390 px; smoke passes; how_it_works 5029 ok.
 
 **F110, leftover for CCode:** the region chip's ground line still names the holder of an unheard-of place ("The Castellany of the Echo Bridge"), and "Authored ground — N named sites" on the inside view is builder voice like F111.
 
@@ -186,6 +202,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 ### C. Mine (Aevi)
 
 - `intensity` text for `keening` and `public_grief` (each has one word where the other 430 crafts have conserve and surge lines).
+- Read CCode's table of which crafts fly, carry or speed a road (`engine/pace.js` `PACE_DEFAULTS.crafts`, his note `po/CCODE_20261212_what_carries_you_772.md`) and answer which of Far Step, Rising Step, Green Road, Root Road, Shortfold, Thin Step should carry a journey.
 - Find out whether Scholar's Margin's rank or its practice count is the wrong one (F93), before anyone applies that repair.
 - Bring `po/QUEUE_for_ccode.md` up to date, or retire it in favour of this file.
 - Keep one numbering line in the playtest log, and get the hourly run to follow it.

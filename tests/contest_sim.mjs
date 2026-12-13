@@ -104,9 +104,12 @@ console.log("CONTEST SIM — distributional truth about the round engine\n");
     broke.every(r => r.verdict === (r.pressureEvent.side === "opponent" ? "player" : "opponent")),
     "the receipt credited the exchange to the side that was overwhelmed");
   // ⬜ AND THE LINE SAYS SO IN WORDS. A verdict the player cannot see is the same failure one level down.
-  check(`…and the line NAMES the tick and counts it toward the break`,
-    broke.every(r => /\u26a1/.test(r.line) && /\d+ of \d+|that is \d+ of \d+/.test(r.line)),
-    broke.find(r => !/\u26a1/.test(r.line))?.line || "");
+  // CCODE-799 (Aevi's F185): counted only where there is a break to count toward. In a fight the player has none (health is their exit, CCODE-39), and
+  // "that is 2 of 1: you break" was printed over fights that went on.
+  const counted = r => /\d+ of \d+/.test(r.line), limit = r => r.pressureEvent.breakAt != null;
+  check(`…and the line NAMES the tick, and counts it toward the break for the side that has one (${broke.filter(limit).length} counted, ${broke.filter(r => !limit(r)).length} with no break to reach)`,
+    broke.every(r => /\u26a1/.test(r.line) && counted(r) === limit(r)) && broke.some(limit) && broke.every(r => limit(r) === (r.pressureEvent.side === "opponent")),
+    broke.find(r => !/\u26a1/.test(r.line) || counted(r) !== limit(r))?.line || "");
 
   // Both directions must occur, or the verdict is stuck on one answer.
   const wins = all.filter(r => r.verdict === "player").length, losses = all.filter(r => r.verdict === "opponent").length;

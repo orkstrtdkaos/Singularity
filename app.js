@@ -33,6 +33,7 @@ import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, merg
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
+import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind, saidOf } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -51,7 +52,7 @@ import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/lib
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
 import { sourcesHere, meaningDensity } from "./engine/substrate.js";   // ✅ Erik 2026-10-04: the map’s meaning register reads the SAME function the metaphysical ceiling does   // ⛔ Erik 2026-09-12: the four sources and how well each answers HERE
 import { groundForDecl, groundTag, substrateVerdict, locationDensity, carriedSubstrate, carriedSubstrateSources, schoolForTradition, defaultSchoolsForDomains, setCharacterSchool, commonGroundFor, groundAsPlace, groundHere, groundCardFor, naniteAt, bandFactor, peoplePresentAt } from "./engine/substrate.js"; // SNG-090 + BATCH-13 + SNG-193b + SNG-192 §6b
-import { sceneImage, itemImage, critPicturePrompt, artworkStyle, getArtMode, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
+import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, artworkStyle, getArtMode, setArtMode, imagesEnabled, ensureImage, aestheticFor, regenPromptFor, onImageMinted, onComposedLookup, swapImageUrl, forgetImageUrl, bustedURL, isBustedURL, mintAction, IMAGE_MIN_BYTES, regenerateImage, acceptImage, isGeneratedImage, toggleKeep, likenessClause, houseStyleFor, sanitizeImagePrompt, imageURLFor, isMinorSubject, ensureGallery, addGalleryImage, deleteGalleryImage, npcPromptSeed, galleryCategory, imageFileName, imageExtFor, lookFor, serviceRefusal, refusedSaid} from "./engine/art.js"; // SNG-401: draw it again without destroying the one they have
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
@@ -224,7 +225,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.6";
+const APP_VERSION = "2.33.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12099,8 +12100,13 @@ function gmEnv(extra = {}) {
   };
 }
 
-async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = false, label = null }) {
+/** ⛔ CCODE-799 (Aevi's F183 / P61) — IN A FIGHT THE ENGINE OWNS HEALTH AND ENERGY. Every blow is off the sheet before the turn is told, and the telling took it off again ("three points of health go out of
+ *  you") on top. `settled`: "all" in a fight on the panel, for its tellings and its ending; "losses" where an older kind of encounter already took its price (what they eat or drink there is still the GM's). */
+const SHEET_SETTLED = "(THE SHEET IS ALREADY SETTLED: every wound and all the energy in this have been taken off it. Leave health and energy out of characterDeltas. Tell a wound by what it does to the body, never as a number of points.)";
+const settledHere = () => activeEnc()?.state?.mode === "skill_battle" ? "all" : activeEnc() ? "losses" : false;
+async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = false, label = null, settled = settledHere() }) {
   busy = true;
+  if (settled === "all" && playerInput) playerInput = `${playerInput}\n${SHEET_SETTLED}`;
   const under776 = tableOn() && !activeEnc() ? character.activeScene?.lastTurn || null : null;   // CCODE-776: the round on the page, for a telling of my own beside it
   // SNG-075: an encounter the narrative-time roll turned up last beat is WOVEN into this turn.
   const weave = pendingWeave; pendingWeave = null;
@@ -12301,7 +12307,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
   if (minded || _mindMissed.length || kept) _mindTold = { minds: minded || [], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
-  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded, result.turn); } finally { _landing = was776; }
+  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded, result.turn); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
   return result;
 }
@@ -12430,7 +12436,7 @@ function noteNamesTold(texts, shown, ops = {}) {
     character._namesTold = { ...log, read: log.read + 1, found: log.found + found.length, last: [...log.last, ...found.map(n => ({ at: new Date().toISOString(), ...n }))].slice(-30) };
   } catch (err) { console.warn("[names] not read:", err?.message || err); }   // a log never costs a beat
 }
-async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false } = {}) {
+async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) {
   const partners773 = partnersNow();
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
   // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
@@ -12494,7 +12500,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
     }
   }
   try {
-    applyTurn(result.turn, resolution, playerWords);
+    applyTurn(result.turn, resolution, playerWords, { settled });
     // SNG-231 §2 (resilience): applyStep ISOLATED each op-group, so applyTurn completed even if one threw — the
     // turn stood AND every OTHER op (crucially newEncounter, so a duel starts) landed. Surface which group(s) were
     // lost, named, so it's diagnosable and the GM restates them next beat — without the old abort-cascade.
@@ -12608,12 +12614,13 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   // SNG-035: MOMENT ART — the GM flagged this beat worth a picture. Build it through the floors,
   // attach to the turn for render, drop it in the gallery. Clamped ~1/scene; art-off = no-op.
   // CCODE-755 (F34): a critical success always earns its picture; the GM's own words for it are used when it wrote some
-  if (!result.turn.imagePrompt && resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
+  if (result.turn.imagePrompt) result.turn.imagePrompt = artworkStyle(result.turn.imageMedium) ? result.turn.imagePrompt : momentPicturePrompt(result.turn.imagePrompt, character);   // CCODE-799: with their own look in it. A thing they made is of what they drew
+  else if (resolution?.degree === "crit_success" && imagesEnabled() && sceneArtCount < 1) {
     result.turn.imagePrompt = critPicturePrompt(character, { place: hereNow(), summary: result.turn.sceneSummary, did: resolution.action?.label }) || undefined;
   }
   if (result.turn.imagePrompt && imagesEnabled() && sceneArtCount < 1) {
     try {
-      const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt).slice(0, 300) };
+      const moment = { id: `moment-${character.id}-${Date.now().toString(36)}`, prompt: String(result.turn.imagePrompt) };
       // ⛔ CCODE-357: a picture the character MADE is drawn in its own medium, and kept as their artwork.
       const medium357 = artworkStyle(result.turn.imageMedium) ? String(result.turn.imageMedium) : null;
       const url = ensureImage(moment, "moment", { ratingLevel: viewerRatingLevel(), isMinor: false, field: "image", promptOpts: medium357 ? { medium: medium357 } : {} });
@@ -13242,7 +13249,7 @@ function applyStep(label, fn) {
     return undefined;
   }
 }
-function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
+function applyTurn(turn, resolution, playerWords = null, { ask = false, settled = false } = {}) {
   _applyPhase = "start";
   character._applyFailures = null; // SNG-231 §2: fresh per-turn; applyStep appends isolated op-group failures here
   // CCODE-07: NEVER let a stranded currentLocationId throw. A place promoted from a sub-place, or a
@@ -13267,6 +13274,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // deltas from the GM (bounded trust: clamp everything)
   _applyPhase = "characterDeltas";
   const d = turn.characterDeltas || {};
+  if (settled) for (const k of ["health", "energy"]) if (d[k] && (settled === "all" || d[k] < 0)) { console.info(`[turn] the GM moved ${k} by ${d[k]} in a fight the engine had already settled — not taken`); delete d[k]; }   // CCODE-799
   if (d.health) character.health = Math.max(0, Math.min(character.maxHealth, character.health + clampInt(d.health, -20, 15)));
   // ⛔ CCODE-746 (Aevi's F20): A CRAFT THAT SAID "2 ENERGY" TOOK SIX. The engine took its two and the GM, never told, took four more for the same act —
   // on most turns, on two models. It is told now; and a charge on an action already paid for, with no cause of its own named, is not taken.
@@ -15548,7 +15556,7 @@ async function onChoice(choice) {
     }
   }
   renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, resolution } });
-  const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null, itemAdvance: itemsAdvanced, solo: !!enc });   // CCODE-776: the last blow of a fight of my own is not a choice at the table
+  const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null, itemAdvance: itemsAdvanced, solo: !!enc, settled: enc ? settledHere() || "losses" : false });   // CCODE-776: the last blow of a fight of my own is not a choice at the table
   if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, resolution }, degraded: result.degraded, itemsAdvanced });
 }
 
@@ -15556,17 +15564,10 @@ async function onFreeform(text) {
   if (busy || _reading || !text.trim()) return;
   { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776: and what was typed stays in the box
   if (character._pendingIntent) { showAsked(); return; } // SNG-145; and what was typed stays in the box
-  // SNG-246 BUG1: in a SKILL BATTLE, a typed move is declared through sbDeclare — the skill-battle round driver —
-  // never the freeform→parseIntent→onChoice→duelRound path (that would corrupt the momentum state, double-spend
-  // energy, and needs the model). A craft the character owns, named in the text, is declared as that craft; else a
-  // plain strike. The structured panel carries the full move set; this just keeps the free field open + API-free.
-  const sbEnc = activeEnc();
-  if (sbEnc?.state?.mode === "skill_battle") {
-    const t = text.toLowerCase();
-    const sk = playerBattleSkills().find(s => s.name && t.includes(String(s.name).toLowerCase())) || { id: "_strike", function: "strike", tier: 1, attribute: "physical", name: text.slice(0, 60) };
-    sbDeclare(sk, { intensity: sbIntensity });
-    return;
-  }
+  // SNG-246 BUG1: in a SKILL BATTLE a typed move never goes freeform→parseIntent→onChoice→duelRound (that would corrupt
+  // the momentum state and double-spend energy). ⛔ CCODE-799 (Aevi's F182): nor is it a strike unless it says so. It was
+  // swung as one at once, untold, whatever the words were. It is read for what it does and takes its place in the turn.
+  if (activeEnc()?.state?.mode === "skill_battle") { await onFightWords(text.trim()); return; }
   lastPlayerText = text;
   renderPlay(null, { thinking: "Reading your intent…", playerBeat: { label: text } });
   const location = CONTENT.locations[character.currentLocationId];
@@ -15606,6 +15607,29 @@ async function onFreeform(text) {
     travelTo: intent.travelTo || null, // SNG-122: the parsed destination rides through to the action
     exactWords: text
   });
+}
+
+/** ⛔ CCODE-799 (Aevi's F182 / P60) — A MOVE TYPED IN A FIGHT IS READ FOR WHAT IT DOES, then goes through the turn the way a card does: it is picked on the panel, shown on the review, and told. In a fight
+ *  shared with other players it locks, as their moves do. Words nobody can place stay in the action's own box for the player to choose a move for. */
+async function onFightWords(text) {
+  if (sbBusy) return;
+  const at = character.activeEncounter, shared = !!sharedScene && (sharedScene.encounter?.fighting || []).includes(character.id), page = () => character.activeScene?.lastTurn || null;
+  if (shared && !unlockedFighters(sharedScene).includes(character.id)) { renderPlay(page(), { aside: "Your move is in. The round goes on when everybody has chosen." }); return; }
+  const skills = playerBattleSkills();
+  _reading = true; sbSetBusy(true, "Reading your move…"); renderSkillBattle(sbLastRound);
+  const { move } = await readFightWords(text, movesToReadFrom(skills, { catalog: fullCatalog() }), { foe: activeEnc()?.def?.opponent?.name || sbLex().other, you: character.name }).finally(() => { _reading = false; sbSetBusy(false); });
+  const turn = sbTurn(); if (!turn || character.activeEncounter?.defId !== at?.defId) return;
+  if (move?.exit) { renderPlay(page(), { aside: `That sounds like ${move.exit === "leave" ? "leaving the fight" : "giving up the fight"}. If you mean it, press ${move.name} below the moves. If you don't, say it another way.` }); return; }
+  const words = smartClamp(text, SB_WORDS);
+  if (shared) { const s = move ? (move.plain ? plainMove(move.plain) : skills[move.at]) : plainMove("strike"); sbDeclare({ ...s, name: `${s.name}: ${smartClamp(text, 60)}` }, { intensity: sbIntensity }); return; }
+  const step = turn.phase === "bonus" ? "bonus" : turn.phase === "sense" && move && !move.plain && SB_READS().includes(move.fn) ? "sense" : "action";
+  turn.text[step] = words;
+  if (!move) { turn.sel[step] = []; turn.phase = step; saveCharacter(character); renderPlay(page(), { aside: "I couldn't tell which kind of move that is. Your words are kept in the box below the moves: pick the move they go with." }); return; }
+  if (move.plain && !(turn.typed || []).includes(move.plain)) turn.typed = [...(turn.typed || []), move.plain];   // it joins the panel's list for this turn, after the rest, so nothing picked already shifts
+  turn.sel[step] = [move.plain ? playerBattleSkills().findIndex(s => s.id === `_plain_${move.plain}`) : move.at];
+  turn.byWords = step;
+  if (step !== "sense") turn.phase = step === "action" && turn.bonusEarned ? "bonus" : "review";
+  saveCharacter(character); renderSkillBattle(sbLastRound);
 }
 
 /** Historical name for the encounter test panel gate — resolves to the single SNG-074 model. */
@@ -28761,8 +28785,11 @@ let sbLastPlayerFn = null;        // the last function the player showed — the
  *  fallbacks that always work (a plain strike, a raised guard) so a caster stripped of the lattice still fights. */
 function playerBattleSkills() {
   // ✅ 2026-09-05: the menu is `battleSkillsForCharacter` — the harness builds the same list from the same character.
-  return battleSkillsForCharacter(character, { catalog: fullCatalog(), rules: CONTENT.rules, sb: CONTENT.skillBattle?.engine });
+  // CCODE-799: and whatever plain move their own words were read as this turn, last, so no place on the list shifts
+  return [...battleSkillsForCharacter(character, { catalog: fullCatalog(), rules: CONTENT.rules, sb: CONTENT.skillBattle?.engine }), ...(character.activeEncounter?.state?.turn?.typed || []).map(plainMove).filter(Boolean)];
 }
+const SB_WORDS = 600;   // how much of a player's own words one step keeps
+const SB_READS = () => CONTENT.skillBattle?.engine?.senseStep?.senseFunctions || ["reveal", "foresee", "track"];
 
 // SNG-246 BUG1: the skill battle no longer takes over a SEPARATE screen — it renders IN the play surface (the
 // SNG-230 frame strip on top carries the kind/momentum-meter/win/exits; these controls live in the option area).
@@ -28908,11 +28935,11 @@ function sbFightBeat(rr, decl, beforeMom, scouting) {
   const { verdict } = roundVerdict(beforeMom, rr.state?.momentum, { pressureEvent: rr.pressureEvent || null });
   const who = verdict === "player" ? "you gained" : verdict === "opponent" ? "they gained" : "neither gained";
   const drove = rr.pressureEvent
-    ? ` ${rr.pressureEvent.side === "opponent" ? "You drove them back" : "They drove you back"} — ${rr.pressureEvent.pressure} of ${rr.pressureEvent.breakAt}.`
+    ? ` ${rr.pressureEvent.side === "opponent" ? "You drove them back" : "They drove you back"}${rr.pressureEvent.breakAt == null ? "" : ` — ${rr.pressureEvent.pressure} of ${rr.pressureEvent.breakAt}`}.`
     : "";
   const hurt = (rr.deltas?.health || 0) < 0 ? `, you took ${Math.abs(rr.deltas.health)} damage` : "";
-  const stuck = (rr.landed || []).map(f => `${f.from === "player" ? "you" : "they"} gained ${f.label}`).join("; ");
-  const mine = scouting ? `you read them (${deg})` : `you used ${decl.name} — a ${decl.function} at ${decl.intensity} (${deg})`;
+  const stuck = (rr.landed || []).map(f => `on ${f.side === "player" ? "you" : "them"} now: ${f.label}`).join("; ");   // CCODE-799: whose it is, not whose doing: "you gained swayed" was said of a foe the player had swayed, to the GM too
+  const mine = scouting ? `you read them (${deg})` : decl.plain ? `you made a plain move of your own, no craft in it — a ${decl.function} at ${decl.intensity} (${deg})` : `you used ${decl.name} — a ${decl.function} at ${decl.intensity} (${deg})`;
   return `Round ${rr.state?.round ? rr.state.round - 1 : "?"}: ${mine}; they used ${rr.oppDecl?.name || rr.oppDecl?.function || "a strike"} (${(rr.opponent?.degree || "").replace("_", " ")}). ${who} ground${hurt}.${drove}${stuck ? ` ${stuck}.` : ""}`;
 }
 
@@ -28963,7 +28990,7 @@ function sbLogRound(enc, decl, rr, beforeMom, scouting, receipt = sbLastRoundRec
     // CCODE-35: the effects in play — what modified THIS roll (each side's named contestMods) and what the
     // round left standing. This is the part that makes a "why did that roll land?" question answerable.
     effectsApplied: { you: (p?.effectMods || []).map(m => `${m.label} ${m.value >= 0 ? "+" : ""}${m.value}`), them: (o?.effectMods || []).map(m => `${m.label} ${m.value >= 0 ? "+" : ""}${m.value}`) },
-    effectsLanded: (rr.landed || []).map(f => `${f.from === "player" ? "you" : "them"}: ${f.label} ${f.value >= 0 ? "+" : ""}${f.value} × ${f.roundsLeft}r`),
+    effectsLanded: (rr.landed || []).map(f => `on ${f.side === "player" ? "you" : "them"}: ${f.label} ${f.value >= 0 ? "+" : ""}${f.value} × ${f.roundsLeft}r`),
     effectsStanding: (rr.state?.effects || []).map(f => `${f.side === "player" ? "you" : "them"}: ${f.label} ${f.value >= 0 ? "+" : ""}${f.value} (${f.roundsLeft}r, ${f.applies})`),
     receipt: receipt || null
   });
@@ -29014,7 +29041,7 @@ function sbStepTracker(turn) {
 function sbReviewCard(turn, skills) {
   const line = (k) => {
     const picked = (turn.sel[k] || []).map(i => skills[i]).filter(Boolean);
-    if (!picked.length) return `<div class="sb-review-line dim">${esc(k)} — <em>skipped</em></div>`;
+    if (!picked.length) return `<div class="sb-review-line dim">${esc(k)} — <em>skipped</em>${k === "sense" && !turn.senseDone ? ` <span class="hint">You act without looking first, so they get their read of you. Edit goes back to it.</span>` : ""}</div>`;
     const names = picked.map(x => esc(x.name)).join(" \u22c8 ");
     const txt = turn.text[k] ? ` <span class="hint">“${esc(turn.text[k])}”</span>` : "";
     return `<div class="sb-review-line"><strong>${esc(k)}</strong> — ${names}${picked.length > 1 ? ' <span class="sb-braid-note">braided</span>' : ""}${txt}</div>`;
@@ -29024,7 +29051,7 @@ function sbReviewCard(turn, skills) {
     ${line("sense")}${turn.senseLine ? `<div class="sb-review-line dim">${esc(turn.senseLine)}</div>` : ""}
     ${line("action")}
     ${turn.bonusEarned ? line("bonus") : ""}
-    <div class="hint" style="margin-top:5px">Execute resolves the action${turn.bonusEarned ? " and bonus" : ""} and the GM narrates the whole turn. The sense step is already locked.</div>
+    <div class="hint" style="margin-top:5px">${turn.byWords ? "This is the move your words were read as. If it isn't what you meant, Edit and pick another. " : ""}Execute resolves the action${turn.bonusEarned ? " and bonus" : ""} and the GM narrates the whole turn.${turn.senseDone ? " The sense step is already locked." : ""}</div>
   </div>`;
 }
 
@@ -29130,7 +29157,7 @@ function skillBattlePanel() {
   // CCODE-46 (Erik): "During the sense action, you shouldn't be able to use clearly attacks during the sense round
   // — it should only allow skills that can sense." The SENSE step shows only sense-capable crafts + the generic
   // attribute reads; every other step shows the full set.
-  const senseFns = CONTENT.skillBattle?.engine?.senseStep?.senseFunctions || ["reveal", "foresee", "track"];
+  const senseFns = SB_READS();
   // CCODE-78 (Erik): "we may want to add the wards as an option to the sense step... that way they have a
   // chance of taking effect for that round and the next." A ward is not an attack, so this KEEPS the rule
   // above rather than bending it. The engine charges for it: guard here and you earn no read (setup bonus 0,
@@ -29146,7 +29173,7 @@ function skillBattlePanel() {
   const kindMoves = CONTENT.skillBattle?.engine?.kinds?.[kindNow]?.moveFunctions || null;
   const stepSkills = turn.phase === "sense"
     ? skills.filter(x => senseFns.includes(x.function) || guardFns.includes(x.function))
-    : (kindMoves ? skills.filter(x => x.itemMove || kindMoves.includes(x.function)) : skills);
+    : (kindMoves ? skills.filter(x => x.itemMove || x.plain || kindMoves.includes(x.function)) : skills);
   // CCODE-46: PRICE each move — an estimated chance to win the exchange, with the confidence itself fogged.
   // Reading them buys precision; holding a counter-craft to what they are doing buys it too.
   const priceOf = sbPriceMove(skills, fog, st, sb);
@@ -29187,7 +29214,8 @@ function skillBattlePanel() {
       const finTag = fin?.can
         ? `<span class="sb-fin" title="FINISHING POTENTIAL${fin.why === "innate" ? " — this craft can kill, so it has carried this from the start" : " — earned by reaching tier " + (s.tier || 1)}. Declare it as your ACTION and a decisive swing can end the fight in one beat.${fo ? "\n\nChance to END it outright: " + fo.pct + "%\n· " + fo.reasons.join("\n· ") : ""}${foKnown ? "" : "\n\n(Read them to see the number.)"}">\u26a1 finisher${foKnown ? ` \u00b7 ${fo.pct}% to end it` : ""}</span>`
         : (fin && fin.why === "needs-tier" ? `<span class="sb-fin dim" title="Not yet a finisher — this craft gains finishing potential at tier ${fin.needTier}.">\u26a1 at T${fin.needTier}</span>` : "");
-      const oddsTag = (odds ? `<span class="sb-odds sb-odds-${odds.show}" title="${esc(odds.tip)}">${esc(odds.label)}</span>` : "") + sbGroundChip(odds?.ground);
+      // CCODE-799 (Aevi): what is drunk always goes down, whoever wins the exchange, so it is not priced as a long shot
+      const oddsTag = (s.itemMove?.mode === "drink" ? `<span class="sb-odds sb-odds-exact" title="You get what it gives whoever wins this exchange. They still act while you drink.">always works</span>` : odds ? `<span class="sb-odds sb-odds-${odds.show}" title="${esc(odds.tip)}">${esc(odds.label)}</span>` : "") + sbGroundChip(odds?.ground);
       // CCODE-78: on the SENSE step a guard is offered alongside the reads, and the TRADE has to be visible
       // BEFORE the pick, not discovered after it. An unpriced choice between "read them" and "raise a shield"
       // reads as strictly-better-defence; priced, it is the actual decision Erik described.
@@ -29251,10 +29279,13 @@ function skillBattlePanel() {
           // ⛔ SOLE IS THE INTERESTING HALF: a capability held by exactly one standing person is one
           // casualty from leaving the group entirely, and that is a decision, not a statistic.
           try {
-            const cap = groupCapability(canPick);
+            // CCODE-799 (Aevi's F184): you are in your own line with what your crafts do. It counted you as somebody who only strikes, and said nobody else could mend or read beside a Physician's Tome
+            const mine = [...new Set(skills.filter(s => !String(s.id).startsWith("_")).map(s => FN_INDEX?.verbToFamily?.[s.function]).filter(Boolean))];
+            const inLine = canPick.map(a => a.isPlayer ? { ...a, contributions: [...new Set([...(a.contributions || []), ...mine])] } : a);
+            const cap = groupCapability(inLine, { given: true });
             if (!cap.coverage.length) return "";
             const soleOf = (fam) => {
-              const who = canPick.find(a => (a.contributions || []).includes(fam));
+              const who = inLine.find(a => (a.contributions || []).includes(fam));
               return who ? String(who.name).split(" ")[0] : null;
             };
             const bits = cap.coverage.sort().map(fam => cap.sole.includes(fam)
@@ -29268,7 +29299,7 @@ function skillBattlePanel() {
                 // member of a group whose loss costs them most”, and that is this. ⚠️ IT PAIRS WITH THE
                 // GUARD PICK DIRECTLY: the panel now tells you who to stand in front of, one row above the
                 // control that lets you do it.
-                const lb = loadBearing(canPick);
+                const lb = loadBearing(inLine, { given: true });
                 return lb ? `<div class="hint">⚠️ <strong>${esc(String(lb.name).split(" ")[0])}</strong> is load-bearing — ${esc(lb.why)}</div>` : "";
               })()}
             </div>`;
@@ -29361,13 +29392,13 @@ function skillBattlePanel() {
     <div class="sb-opponent">${esc(def.opponent?.name || sbLex().other)}${fog?.label ? ` — <span class="hint">${esc(fog.label)}</span>` : ""}${oppTired ? ` <span class="cost">(${oppTired})</span>` : ""}${(() => {
       // ⛔ CCODE-493 — the second of the three sites that retyped the flat dial; see `sbBreakAt`.
       const brk = sbBreakAt("opponent") ?? (CONTENT.skillBattle?.engine?.momentum?.pressure?.breakAtPressure ?? 2);
-      const brkMine = sbBreakAt("player") ?? brk;
+      const brkMine = sbBreakAt("player");   // CCODE-799: null in a fight, where being driven back never ends it for you: your health does
       const mine = st.pressure?.player || 0, theirs = st.pressure?.opponent || 0;
       if (!mine && !theirs) return "";
       return ` <span class="sb-pressure" title="THIS is how the fight ends. Drive them back ${brk} times and they break — the momentum bar does not end anything, it only moves your rolls. The number falls as the fight runs long: a drawn-out fight wears a side down, so a threshold you could not reach in round two can be reachable by round eight.">`
         + (theirs ? `driven back ${theirs} of ${brk}` : "")
         + (theirs && mine ? " · " : "")
-        + (mine ? `you ${mine} of ${brkMine}` : "") + `</span>`;
+        + (mine ? (brkMine == null ? `you, ${mine === 1 ? "once" : mine === 2 ? "twice" : `${mine} times`}` : `you ${mine} of ${brkMine}`) : "") + `</span>`;
     })()}</div>
     ${(() => { // CCODE-35: what's STANDING right now — a raised guard, an insight, a bind laid on them. Each
       // chip carries the exact signed value + rounds left, because that number is really in the next roll.
@@ -29437,7 +29468,7 @@ function skillBattlePanel() {
             HAPPENED. This markup wrapped them in "gathering to", which is the future. A past verb, a past
             margin band and a future frame, in one sentence.
             ⛑ SO IT IS TWO BLOCKS NOW, each labelled with the tense it actually holds. */""}
-      <div class="sb-fog-line"><span class="sb-fog-when">last round</span> ${esc(oppShort)} ${fog.revealed.intent ? `<strong>${esc(SB_VERB[fog.revealed.intent] || fog.revealed.intent)}</strong>` : "moved"}${fog.revealed.skill && fog.revealed.skill !== fog.revealed.intent ? ` with ${esc(fog.revealed.skill)}` : ""}${fog.revealed.intensity ? ` <span class="hint">(${esc(fog.revealed.intensity)})</span>` : ""}${fog.revealed.band ? ` — ${esc(fog.revealed.band)}` : ""}${fog.revealed.outcome ? `, and ${esc(fog.revealed.outcome)}` : ""}${fog.revealed.breakdown ? ` <button class="data-link" data-breakdown='${attrJson({ ...fog.revealed.breakdown, who: { side: "opponent", name: oppShort } })}'>see that roll's math</button>` : ""}</div>
+      <div class="sb-fog-line"><span class="sb-fog-when">last round</span> ${esc(oppShort)} ${fog.revealed.intent ? `chose to <strong>${esc(SB_VERB[fog.revealed.intent] || fog.revealed.intent)}</strong>` : "moved"}${fog.revealed.skill && fog.revealed.skill !== fog.revealed.intent ? ` with ${esc(fog.revealed.skill)}` : ""}${fog.revealed.intensity ? ` <span class="hint">(${esc(fog.revealed.intensity)})</span>` : ""}${fog.revealed.band ? ` — ${esc(fog.revealed.band)}` : ""}${fog.revealed.outcome ? `, and ${esc(fog.revealed.outcome)}` : ""}${fog.revealed.breakdown ? ` <button class="data-link" data-breakdown='${attrJson({ ...fog.revealed.breakdown, who: { side: "opponent", name: oppShort } })}'>see that roll's math</button>` : ""}</div>
       ${(() => {
         // ⛔ ERIK: "I like their 'see their math' button idea, but it is generic right now... It should show
         // you what their NEXT move is and what things are effecting it — perhaps even suggesting a counter
@@ -29551,6 +29582,7 @@ const SB_DOES = {
   track: "follows THEM — they can't break your line",
   heal: "mends YOU — not them", mend: "mends YOU — not them", restore: "restores YOU — recovers what the fight took",
   empower: "strengthens YOU for the beats after this one", sustain: "holds YOU — pays the attrition war down",
+  persuade: "works on THEM — talks them toward letting it go",
   move: "repositions YOU", travel: "moves YOU — ground, not blood", open: "opens a way — an exit or an angle",
   make: "shapes the ground between you", transform: "reshapes the terms of the fight", summon: "calls something in on your side"
 };
@@ -29577,7 +29609,7 @@ function wireSkillBattlePanel() {
   // remember per-step shaping text as it is typed (it rides into that step's GM narration)
   const ti = document.getElementById("sb-step-text");
   // clamp at a word boundary — it is the player's own prose, so never cut them mid-word
-  if (ti) ti.oninput = () => { turn.text[turn.phase] = smartClamp(ti.value, 300); };
+  if (ti) ti.oninput = () => { turn.text[turn.phase] = smartClamp(ti.value, SB_WORDS); };
   // ⛔ CCODE-493 (ERIK, 2026-09-25): "There's no way to hit enter on a custom action." There was not — this
   // box had `oninput` and nothing else, so the only way out of it was to find the button with the mouse. The
   // play-surface freeform input has had an Enter handler the whole time, which is why the gap was invisible
@@ -29601,7 +29633,7 @@ function wireSkillBattlePanel() {
   for (const d of app.querySelectorAll("details.sb-detail")) d.ontoggle = () => { sbDetailOpen = d.open; };
   const proceed = document.getElementById("sb-proceed");
   if (proceed) proceed.onclick = () => {
-    if (ti) turn.text[turn.phase] = smartClamp(ti.value, 300); // clamp at a word boundary — it is the player's own prose
+    if (ti) turn.text[turn.phase] = smartClamp(ti.value, SB_WORDS); // clamp at a word boundary — it is the player's own prose
     if (turn.phase === "sense") { sbResolveSense(); return; }
     if (turn.phase === "action") { turn.phase = turn.bonusEarned ? "bonus" : "review"; }
     else if (turn.phase === "bonus") { turn.phase = "review"; }
@@ -29609,7 +29641,7 @@ function wireSkillBattlePanel() {
   };
   const exec = document.getElementById("sb-execute"); if (exec) exec.onclick = () => sbExecuteTurn();
   // Edit goes back to ACTION — never to sense, which the GM has already narrated ("you can't edit back to it").
-  const ed = document.getElementById("sb-edit"); if (ed) ed.onclick = () => { turn.phase = "action"; saveCharacter(character); renderSkillBattle(sbLastRound); };
+  const ed = document.getElementById("sb-edit"); if (ed) ed.onclick = () => { turn.phase = turn.senseDone ? "action" : "sense"; delete turn.byWords; saveCharacter(character); renderSkillBattle(sbLastRound); };   // CCODE-799: a typed move can reach the review with the look still untaken
   // ⛔ CCODE-276 — THE SWAP. Erik: "you just swap them out with someone else." Clicking a name toggles who
   // is forward this round; the pick lives on the ENCOUNTER STATE so it persists between rounds rather than
   // resetting every time the panel redraws.
@@ -29719,7 +29751,7 @@ function sbFoeReadsWhileYouSkip(enc, turn, sb, steps) {
       day: absoluteWorldDay(), catalog: fullCatalog(), party: seatParty(), ground: sbGround() });
     const t = sbTurn();
     t.senseDone = true; t.setupBonus = played.turn.setupBonus || 0; t.bonusEarned = false; t.foeBonusEarned = !!played.turn.foeBonusEarned;
-    t.sel = turn.sel; t.text = turn.text; t.phase = "action";
+    t.sel = turn.sel; t.text = turn.text; t.typed = turn.typed; t.byWords = turn.byWords; t.phase = "action";
     t.senseLine = `You did not look.${t.setupBonus < 0 ? ` They read you first (${t.setupBonus} to your action).` : ""}${t.foeBonusEarned ? " They read you well enough to take a bonus action." : ""}`;
   } catch (e) { console.warn("[sense] the foe's read on a skipped step failed", e); turn.phase = "action"; }
   saveCharacter(character); renderSkillBattle(sbLastRound); return;
@@ -29745,7 +29777,7 @@ async function sbResolveSense() {
   const rr = played.rr;
   const t = sbTurn();
   t.senseDone = true; t.setupBonus = played.turn.setupBonus || 0; t.bonusEarned = !!played.turn.bonusEarned; t.foeBonusEarned = !!played.turn.foeBonusEarned;
-  t.sel = turn.sel; t.text = turn.text;
+  t.sel = turn.sel; t.text = turn.text; t.typed = turn.typed; t.byWords = turn.byWords;
   t.readPayoff = sbReadPayoff(rr.player?.degree, character.activeEncounter.state.opponentSheet, character.activeEncounter.state, enc.def);
   t.senseLine = `You read with ${decl.name}${decl.woven ? ` \u22c8 ${decl.woven.name}` : ""} \u2014 ${(rr.player?.degree || "").replace("_", " ")}. ${t.setupBonus > 0 ? `You have the read (+${t.setupBonus} to your action).` : t.setupBonus < 0 ? `They read you better (${t.setupBonus} to your action).` : "Neither of you learns much."}${t.bonusEarned ? " The opening is there \u2014 you have earned a BONUS action." : ""} ${t.readPayoff}`;
   t.phase = "action";
@@ -29807,8 +29839,9 @@ function sbOpenGuards(enc, decl) {
 }
 
 async function sbExecuteTurn() {
-  const enc = activeEnc(); if (!enc || sbBusy) return;
-  const turn = sbTurn(), sb = CONTENT.skillBattle.engine, steps = CONTENT.intensity.steps;
+  if (!activeEnc() || sbBusy) return;
+  if (!sbTurn().senseDone) sbFoeReadsWhileYouSkip(activeEnc(), sbTurn(), CONTENT.skillBattle.engine, CONTENT.intensity.steps);   // CCODE-799: a typed move went straight to the review, and not looking costs what it always costs
+  const enc = activeEnc(), turn = sbTurn(), sb = CONTENT.skillBattle.engine, steps = CONTENT.intensity.steps;
   const skills = window._sbSkills || playerBattleSkills();
   const aDecl = sbDeclFromSel(turn.sel.action, skills, sbIntensity);
   if (!aDecl) { turn.phase = "action"; saveCharacter(character); renderSkillBattle(sbLastRound); return; }
@@ -29840,6 +29873,7 @@ async function sbExecuteTurn() {
   if (Array.isArray(enc.state.protections) && enc.state.protections.length) {
     enc.state.protections = tickProtections(enc.state.protections);
   }
+  const lines = [];   // CCODE-799: every exchange of this turn, in order. The receipt kept only the last, so a blow taken before the foe's bonus action went off the bar with no line saying why
   const applyRR = (r, d, label) => {
     const beforeMom = character.activeEncounter?.state?.momentum ?? enc.state?.momentum ?? 0;
     // ✅ 2026-09-05: the apply is the engine's (`applyRoundToCharacter`) — health, energy, the seal, an imposed condition,
@@ -29852,8 +29886,10 @@ async function sbExecuteTurn() {
     character.activeEncounter.state.lastOppReceipt = r.opponent || null;
     character.activeEncounter.state.lastReadWasSense = false;
     character.activeEncounter.state.senseTierEarned = null;   // CCODE-51: a read is SPENT when the turn resolves
-    sbLastRoundReceipt = sbRoundReceipt(r, d, beforeMom, false);
-    sbLogRound(enc, d, r, beforeMom, false);
+    const line = sbRoundReceipt(r, d, beforeMom, false);
+    lines.push(lines.length ? `${label}: ${line}` : line);
+    sbLastRoundReceipt = lines.join("  →  ");
+    sbLogRound(enc, d, r, beforeMom, false, line);
     beats.push(`${label}: ${sbFightBeat(r, d, beforeMom, false)}`);
   };
   applyRR(rr, aDecl, "Action");
@@ -30134,7 +30170,7 @@ async function sbEndInner(rr) {
   // without one — so a failed narration became an unhandled rejection and everything after it was skipped. The fight
   // is already over and saved by now; the worst this can cost is prose, and it says so.
   try {
-    const result = await runGMOrTimeout({ resolution: null, playerInput: ask });
+    const result = await runGMOrTimeout({ resolution: null, playerInput: ask, settled: "all" });   // the encounter is closed by now, so it is said
     if (result) renderPlay(result.turn, { aside: reason }); // keep the mechanical WHY visible alongside the GM's prose
     else renderPlay(character.activeScene?.lastTurn || null, { aside: reason });
   } catch (err) {

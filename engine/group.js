@@ -46,6 +46,9 @@ const STRUCTURE_COHESION = Object.freeze({
   scratch: 0.65,    // strangers in the same fight
 });
 
+/** What one member brings. `given` (CCODE-799, Aevi's F184) takes the list the caller already worked out for them, crafts and all; a record read again here knows no more of the player than that they can swing. */
+const bringsOf = (m, opts) => (opts.given && Array.isArray(m.contributions) ? m.contributions : contributionsOf(m.record || m, opts));
+
 /**
  * The live capability of a group, and what it has lost.
  *
@@ -84,7 +87,7 @@ export function groupCapability(members = [], opts = {}) {
       continue;
     }
 
-    const fams = contributionsOf(m.record || m, opts);
+    const fams = bringsOf(m, opts);
     for (const f of fams) bump(everDepth, f);
     if (isDowned(m)) {
       down++;
@@ -212,7 +215,7 @@ export function loadBearing(members = [], opts = {}) {
   const standing = (members || []).filter(m => m && m.present !== false && !isDowned(m));
   let best = null;
   for (const m of standing) {
-    const fams = contributionsOf(m.record || m, opts);
+    const fams = bringsOf(m, opts);
     const holds = fams.filter(f => cap.sole.includes(f));
     if (!holds.length) continue;
     if (!best || holds.length > best.holds.length

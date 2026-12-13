@@ -24,7 +24,7 @@ export const SB_VERB = {
   strike: "strike", break: "shatter", hinder: "hamper", shield: "guard", ward: "ward", resist: "brace",
   reveal: "read", foresee: "foresee", track: "track", conceal: "slip aside", deceive: "feint",
   command: "command", bind: "bind", move: "reposition", travel: "reposition", open: "open a way",
-  heal: "steady", mend: "mend", restore: "restore", empower: "empower", make: "conjure",
+  persuade: "talk", heal: "steady", mend: "mend", restore: "restore", empower: "empower", make: "conjure",
   transform: "reshape", summon: "call", sustain: "hold"
 };
 
@@ -41,6 +41,9 @@ export const SB_DEFENSIVE = new Set(["shield", "ward", "resist", "conceal", "dec
  *  pressing, which the fight kind calls a blow. This is SNG-588's defect one axis over: that one adapted the
  *  clause to the FRAME and left the verb alone. */
 export const SB_SENSING = new Set(["reveal", "foresee", "track"]);
+
+/** The verbs that are a blow. Everything else that presses in does it with a word, a trick, a working or a change of ground. */
+export const SB_BLOWS = new Set(["strike", "break"]);
 
 /** Which of the three ways a verb MEETS the other one. Data, like the verbs themselves. */
 function clauseRole(fn) { return SB_SENSING.has(fn) ? "sense" : SB_DEFENSIVE.has(fn) ? "def" : "press"; }
@@ -106,7 +109,9 @@ export const SB_CLAUSES = {
     bothPress: "the blows meet and both scatter", bothWait: "you both circle, testing",
     youRead: "you read it coming", youReadGuard: "you take their measure while they cover up",
     theyRead: "they read you as you come on", theyReadGuard: "you cover up while they take your measure",
-    bothRead: "you each take the other's measure" },
+    bothRead: "you each take the other's measure",
+    // CCODE-799: a word, a trick or a change of ground is no blow, so it isn't turned aside like one
+    theyHoldOff: "they give you nothing for it", bothPressOn: "neither of you gives the other room" },
   // ⚠️ NOBODY HAS DRAWN. A standoff is won by bending them, so nothing here may break, land or turn a blade.
   standoff: { youHold: "you give no ground", theyHold: "they do not budge",
     bothPress: "you press past each other, and neither bends", bothWait: "you both wait, and the silence works",
@@ -145,9 +150,11 @@ export function interactionClause(playerVerb, opponentVerb, { kind = "fight", cl
   // ⛑ AN UNKNOWN KIND FALLS TO THE FIGHT SET, never to nothing — a missing clause would print "undefined"
   // into a player's receipt, which is worse than the wrong metaphor. The same rule now covers an unknown
   // COMBO: a kind that authors no read-clauses borrows the fight's rather than printing a blank.
-  const set = { ...SB_CLAUSES.fight, ...(SB_CLAUSES[kind] || {}), ...(clauses || {}) };
+  const own = { ...(SB_CLAUSES[kind] || {}), ...(clauses || {}) }, set = { ...SB_CLAUSES.fight, ...own };
   const key = CLAUSE_KEY[`${clauseRole(playerVerb)}_${clauseRole(opponentVerb)}`] || "bothPress";
-  return `they ${oPhrase} — ${set[key] || SB_CLAUSES.fight[key] || set.bothPress}`;
+  const pressing = fn => clauseRole(fn) === "press" && !SB_BLOWS.has(fn);
+  const soft = key === "theyHold" && pressing(playerVerb) ? "theyHoldOff" : key === "bothPress" && (pressing(playerVerb) || pressing(opponentVerb)) ? "bothPressOn" : null;
+  return `they ${oPhrase} — ${(soft && (own[soft] || (own[key] ? null : set[soft]))) || set[key] || SB_CLAUSES.fight[key] || set.bothPress}`;
 }
 
 /** Build the whole receipt line. Everything the app knows is INJECTED (`meterWord`, `meterMax`), so this
@@ -167,7 +174,7 @@ export function receiptLine({ rr, playerDecl, beforeMom, scouting = false, meter
   const prox = after >= meterMax * 0.7 ? " · they're nearly done" : after <= -meterMax * 0.7 ? " · you're nearly overcome" : "";
   // CCODE-35: name what STUCK. An effect that lands silently is the same failure as a round that resolves
   // silently — the player has to see the thing their move left standing.
-  const fxBit = (rr?.landed || []).map(f => ` · ${f.from === "player" ? "you gain" : "they gain"} ${f.label} ${f.value >= 0 ? "+" : ""}${f.value} for ${f.roundsLeft} round${f.roundsLeft === 1 ? "" : "s"}`).join("");
+  const fxBit = (rr?.landed || []).map(f => ` · on ${f.side === "player" ? "you" : "them"}: ${f.label} ${f.value >= 0 ? "+" : ""}${f.value} for ${f.roundsLeft} round${f.roundsLeft === 1 ? "" : "s"}`).join("");
   // ⛔ CCODE-493 — AND THE METER STRING LIED THE SAME WAY THE VERDICT DID. On a break it printed the reset
   // value as the round's end — "momentum 4→4" — when the meter had gone to 10 and been PUT BACK. Now the
   // line shows where it actually got to, then says plainly that it resets, which is the rule (CCODE-38: being
@@ -186,10 +193,11 @@ export function receiptLine({ rr, playerDecl, beforeMom, scouting = false, meter
   // many it takes to break them. Erik read "driven back: ◆◆ 2/2" in the header and fought on for five more
   // rounds, because that header was retyping a flat dial the engine stopped using (see `breakThresholdFor`).
   const tick = SB_TICK[kind] || SB_TICK.fight;
-  const broke = pe && Number.isFinite(Number(pe.breakAt)) && Number(pe.pressure) >= Number(pe.breakAt);
+  const counts = pe?.breakAt != null && Number.isFinite(Number(pe.breakAt));   // null: this side does not break by being driven back (CCODE-799)
+  const broke = counts && Number(pe.pressure) >= Number(pe.breakAt);
   const breakBit = pe
     ? ` · ⚡ ${pe.side === "opponent" ? tick.them : tick.you}`
-      + (Number.isFinite(Number(pe.breakAt))
+      + (counts
           ? (broke ? ` — that is ${pe.pressure} of ${pe.breakAt}: ${pe.side === "opponent" ? "they break" : "you break"}`
                    : ` — ${pe.pressure} of ${pe.breakAt} before ${pe.side === "opponent" ? "they" : "you"} break`)
           : "")
@@ -200,5 +208,5 @@ export function receiptLine({ rr, playerDecl, beforeMom, scouting = false, meter
   // ⛔ SNG-588 — AND THE ICON WAS A BLADE ON A STANDOFF TOO. `frameKinds` authors one per kind (🗣 for a
   // standoff) and this printed ⚔ over a confrontation where nobody has drawn — the same half-adapted sentence
   // as the clause beside it, in a single character.
-  return `${icon || "⚔"} You ${SB_VERB[pVerb] || pVerb} with ${playerDecl?.name}${wov} · ${interactionClause(pVerb, oVerb, { kind, clauses })} · ${gainPhrase(verdict)} ·${meter}${breakBit}${enBit}${hpBit}${prox}${fxBit}`;
+  return `${icon || "⚔"} You ${SB_VERB[pVerb] || pVerb}${playerDecl?.plain ? "" : ` with ${playerDecl?.name}`}${wov} · ${interactionClause(pVerb, oVerb, { kind, clauses })} · ${gainPhrase(verdict)} ·${meter}${breakBit}${enBit}${hpBit}${prox}${fxBit}`;
 }

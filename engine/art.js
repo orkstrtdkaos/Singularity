@@ -673,6 +673,16 @@ export function critPicturePrompt(character = {}, { place = null, summary = "", 
   return smartClamp(`${look}. The moment: ${smartClamp(what, 150)}${where}`, 300);
 }
 
+/** ⛔ CCODE-799 (Aevi's F181 / P59): a moment the GM asks to have drawn, with the player's character looking like themself. Its prompt said "a lone figure", so the picture was of nobody. The GM writes [YOU] where
+ *  they stand, and their look goes in there; where it forgot, their own name or a nameless lone figure is them. A picture with neither is of somewhere or somebody else, and is left as it was. Pure. */
+export function momentPicturePrompt(prompt, character = {}) {
+  const said = String(prompt || "").replace(/\s+/g, " ").trim(), first = String(character.name || "").split(/\s+/)[0];
+  const look = smartClamp([bodyWord(character), character.appearance || formOf(character)].filter(Boolean).join(", "), 110);
+  const me = [/\[YOU\]/i, first.length > 2 ? new RegExp(`\\b${first.replace(/[^\p{L}'-]/gu, "")}\\b(?!['’]s)`, "u") : null, /\b(?:a|the) (?:lone|single|solitary|small) (?:figure|person|traveller|traveler|silhouette)\b/i].find(re => re?.test(said));
+  if (!me) return smartClamp(said, 300);
+  return smartClamp(said.replace(me, look ? `one person (${look})` : "one person").replace(/\[YOU\]/gi, "them"), 380);
+}
+
 /** SNG-110: name a piece of gear in a portrait WITH ITS PROVENANCE — a player-named item reads as
  *  theirs, a grown/evolved item names its earned stage — so "the spear you forged and named" shows up
  *  as YOURS, not a generic "spear". The attention-makes-real thesis at the portrait layer. */
@@ -799,7 +809,7 @@ export function assembleImagePrompt(kind, subject = {}, ctx = {}) {
       : (tradName ? ` — rendered in the aesthetic of the ${tradName} tradition` : "");
     return `${subject.name || "a craft"}: ${desc}${style}`;
   }
-  if (kind === "moment") return String(subject.prompt || subject).slice(0, 300);
+  if (kind === "moment") return String(subject.prompt || subject).slice(0, 380);
   // CCODE-31: a beast/creature — its bestiary `look` IS the prompt (a hazard, not a person: no bond, no name-face).
   if (kind === "beast") return `a dangerous creature, ${subject.name || "a beast"}: ${String(subject.look || subject.description || subject.flavor || "").slice(0, 300)} — dark fantasy creature art, ominous, no text`; // prose-cap-ok: an image PROMPT, not displayed prose (matches the sibling ability/location/moment prompt caps)
   return String(subject.name || subject || "");

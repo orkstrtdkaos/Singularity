@@ -997,6 +997,8 @@ export function breakThresholdFor({ sb, kind = "fight", side = "opponent", level
   const mom = sb?.momentum || {};
   const kcfg = (sb?.kinds || {})[kind] || {};
   const pcfg = { ...(mom.pressure || {}), ...(kcfg.pressure || {}) };
+  // CCODE-799 (Aevi's F185): in a fight the player never breaks this way, health is what ends it for them, and the receipt was saying "that is 2 of 1: you break" over a fight that went on
+  if (side === "player") return Number.isFinite(pcfg.playerBreaksAtPressure) ? pcfg.playerBreaksAtPressure : null;
   const base = (() => {
     const kindFlat = Number((kcfg.pressure || {}).breakAtPressure);
     if (Number.isFinite(kindFlat)) return kindFlat;

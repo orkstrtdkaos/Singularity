@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.33.7",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Your own words in a fight",
+          "summary": "When you type a move in a fight, the game now works out what kind of move it is: a strike, a bluff, stepping back, talking. You see it before it happens and can change it. Before, almost anything you typed was treated as a strike."
+        },
+        {
+          "kind": "fix",
+          "title": "Wounds are counted once",
+          "summary": "In a fight, a blow could come off your health twice: once when it landed, and again when the GM described it. Now it comes off once."
+        },
+        {
+          "kind": "fix",
+          "title": "Clearer fight reports",
+          "summary": "The line after each round says who an effect is on, and shows both exchanges when there are two. It no longer says you break when you don't. Your own crafts count in what your line covers, and the move buttons fit a phone."
+        },
+        {
+          "kind": "fix",
+          "title": "Pictures of you look like you",
+          "summary": "When the GM has a moment drawn, the person in the picture now has your character's look."
+        }
+      ]
+    },
+    {
       "version": "2.33.6",
       "date": "2026-12-13",
       "entries": [

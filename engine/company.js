@@ -502,7 +502,14 @@ export function askAlongForGM(character, at = null) {
   const me = character.name || "the character", who = character.npcRegistry[a.npcId], sworn = [who.bondType, who.kin, who.bondStage].includes("sworn");
   return `${a.alone ? `${me} asks` : `As they do this, ${me} also asks`} ${a.name} (npcId "${a.npcId}") to travel with them: a plain question, said aloud. Nothing was rolled for it.${sworn ? ` ${a.name} is sworn to ${me}.` : ""}
 ${a.name} ANSWERS IN THIS TELLING, in words of their own, out of who they are: what they want and fear, what they would be leaving, how things stand with ${me}, and what they have already said in this story. If they turned it down a moment ago they still mean it, unless something has changed. Yes, no, and "not until..." are all good answers.
-Then record it with exactly one op. A yes: "partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}, and the engine seats them at once, so don't tell the player to confirm it. A no or a not yet: {"op":"decline","npcId":"${a.npcId}","why":"their reason, in a few words"}. If they truly can't be asked just now, show that, and send neither.`;
+Then record it with exactly one op. A yes: "partyOps" {"op":"join","npcId":"${a.npcId}","why":"..."}, and the engine seats them at once, so don't tell the player to confirm it. A no or a not yet: {"op":"decline","npcId":"${a.npcId}","why":"their reason, in one short sentence about them"}. If they truly can't be asked just now, show that, and send neither.`;
+}
+/** A reason the GM noted down, as a sentence about them: one with nobody in it ("Cannot feel her way there", Aevi's F180) is given them. Pure. */
+export function asSentence(why, name) {
+  const w = String(why || "").trim().replace(/^because\s+/i, "").replace(/[.\s]+$/, ""); if (!w) return "";
+  const who = /^(?:the|a|an)\s/i.test(name) ? name : String(name).split(/\s+/)[0];
+  const said = /^(?:can(?:no|')t|cannot|will|won't|would|wouldn't|has|hasn't|had|is|isn't|was|does|doesn't|did|didn't|must|needs|wants|fears|feels|refuses|believes|thinks|knows|owes|prefers|trusts)\b/i.test(w) ? `${who} ${w[0].toLowerCase()}${w.slice(1)}` : w;
+  return `${said[0].toUpperCase()}${said.slice(1)}${/[!?"”]$/.test(said) ? "" : "."}`;
 }
 /** The beat is told: what they said is done. `out` is what `applyPartyOps` made of the turn. A yes needs no second yes from the player, who asked. Changes `character` and `out`; returns the answer and the line that says it. */
 export function answerAlong(character, out, { day = null, ladder = null, sheet = null } = {}) {
@@ -517,6 +524,6 @@ export function answerAlong(character, out, { day = null, ladder = null, sheet =
     delete character.npcRegistry[a.npcId].wontCome;
     return { answer: "yes", npcId: a.npcId, line: `${name} walks with you now${r.placed === "line" ? `, in the line. You can bring ${r.places} forward, and closeness is what earns a named place` : ""}.` };
   }
-  if (no) return { answer: "no", npcId: a.npcId, line: `${name} won't come with you for now${no.why ? `: ${no.why.replace(/[.\s]+$/, "")}` : ""}.` };
+  if (no) return { answer: "no", npcId: a.npcId, line: `${name} won't come with you for now.${no.why ? ` ${asSentence(no.why, name)}` : ""}` };
   return { answer: null, npcId: a.npcId, line: `${name} didn't say yes or no. You can ask again.` };
 }

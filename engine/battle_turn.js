@@ -125,6 +125,7 @@ export function declFromSelection(sel, skills, intensity, { character, sb = null
   const wield = wieldBonusFor(character, d.function, sb?.items || {});
   if (wield) d.wield = wield;
   if (lead.itemMove) { d.itemMove = lead.itemMove; d.name = lead.name; }
+  if (lead.plain || lead.fallback) d.plain = true;   // CCODE-799: a plain thing anybody can do, so no line says it was done "with" a craft ("You strike with A plain strike")
   return d;
 }
 

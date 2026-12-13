@@ -5534,7 +5534,7 @@ await (async () => {
   // its `catch`. The invariant is CONTAINMENT — the call is inside the try, the recovery is inside the
   // catch — and containment does not have a length.
   const tryBlock155 = (() => {
-    const call = appSrc155.indexOf("applyTurn(result.turn, resolution, playerWords)");
+    const call = appSrc155.indexOf("applyTurn(result.turn, resolution, playerWords, { settled })");
     if (call < 0) return "";
     const open = appSrc155.lastIndexOf("try {", call);
     if (open < 0) return "";
@@ -5555,7 +5555,7 @@ await (async () => {
     return appSrc155.slice(open, i + 1);
   })();
   check("CCODE-07: applyTurn is wrapped so a throw cannot discard the rendered narration",
-    tryBlock155.includes("applyTurn(result.turn, resolution, playerWords)") && /\}\s*catch \(err\) \{/.test(tryBlock155));
+    tryBlock155.includes("applyTurn(result.turn, resolution, playerWords, { settled })") && /\}\s*catch \(err\) \{/.test(tryBlock155));
   check("CCODE-07: the catch persists activeScene.lastTurn so continuity survives a partial apply",
     /_applyFailed = true/.test(tryBlock155)
     && /character\.activeScene = \{ locationId: character\.currentLocationId, turns: sceneTurns, lastTurn: result\.turn/.test(tryBlock155.slice(tryBlock155.indexOf("catch (err)"))));
@@ -12700,7 +12700,7 @@ await (async () => {
     !/sbFightBeat\(r, d, 0, false\)/.test(appM) && /sbFightBeat\(r, d, beforeMom, false\)/.test(appM),
     "both steps report as even, so the Action and the Bonus read the same in the prose");
   check("ERIK-BUG: the machine log uses the same before-value, not the stale pre-TURN enc.state (wrong for the bonus step)",
-    !/sbLogRound\(enc, d, r, enc\.state\.momentum \?\? 0, false\)/.test(appM) && /sbLogRound\(enc, d, r, beforeMom, false\)/.test(appM));
+    !/sbLogRound\(enc, d, r, enc\.state\.momentum \?\? 0, false\)/.test(appM) && /sbLogRound\(enc, d, r, beforeMom, false, line\)/.test(appM));
   check("ERIK-BUG: before-momentum is captured BEFORE activeEncounter is overwritten with the new state",
     (() => { const i = appM.indexOf("const beforeMom = character.activeEncounter?.state?.momentum");
       // §71: the write-through is inside applyRoundToCharacter now — the apply call is the write
@@ -12708,7 +12708,7 @@ await (async () => {
       return i > 0 && j > i; })(),
     "captured after the write, it would read the new state and be pinned to 0 all over again");
   check("ERIK-BUG: all three reporters share ONE before-value, so receipt / log / beat cannot disagree",
-    (appM.match(/, beforeMom, false\)/g) || []).length === 3);
+    (appM.match(/, beforeMom, false(?:, line)?\)/g) || []).length === 3);
 }
 
 // ---------- SNG-253 (engine half): the opponent's move vocabulary can be KIND-NATIVE ----------

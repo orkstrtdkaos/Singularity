@@ -16,6 +16,27 @@
   "next": [],
   "releases": [
     {
+      "version": "2.31.4",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Catch up shows the whole turn",
+          "summary": "In a shared scene, Catch up now shows everything the other player's turn told, under \"Since your last turn\", just above your own choices. It used to show one cut-off line."
+        },
+        {
+          "kind": "fix",
+          "title": "What you want, said once",
+          "summary": "In the party panel, what you are reaching for leaves the box once you say it, and something half-typed stays put while the panel refreshes."
+        },
+        {
+          "kind": "fix",
+          "title": "The party panel folds",
+          "summary": "The arrow on the party panel now folds it out of the way."
+        }
+      ]
+    },
+    {
       "version": "2.31.3",
       "date": "2026-12-13",
       "entries": [

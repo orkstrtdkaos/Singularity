@@ -1,0 +1,5 @@
+{
+ "schemaVersion": 1,
+ "_doc": "Party play. `sharedTable`: while two or more players share a scene, everybody's choice locks and one GM call tells the round to all of them (CCODE-776, engine/table.js and engine/round.js). false goes back to taking turns, each with a telling of their own. `heardBond` (engine/partybond.js) is the bond a heard want is worth; left out, the module's own number stands.",
+ "sharedTable": true
+}

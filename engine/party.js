@@ -454,6 +454,9 @@ export function setEncounterState(scene, characterId, receipt) {
   return { ...scene, encounters };
 }
 
+/** ⛔ The one line about the others, in every prompt that has them in it. */
+export const THEIRS = "Narrate the other players' characters freely: their reactions, gestures and short lines. Two things stay their player's. What they have established: never rename what they have named, and keep who somebody is as they have told it. And their big decisions: handing something over, an oath, a yes or no that changes their story, falling for someone. Bring such a moment right up to them, and leave it there for their own turn.";
+
 /** Party block for the GM: who else is here, what they last did, any encounter they're in. */
 export function partyBlockForGM(scene, myCharacterId) {
   if (!scene) return null;
@@ -465,7 +468,7 @@ export function partyBlockForGM(scene, myCharacterId) {
     const seen = [m.pronouns, m.look?.replace(/[.\s]+$/, "")].filter(Boolean).join("; ") || "nobody has said how they are spoken of: use their name, and no she or he";   // Aevi's F125
     return `- ${m.name} (${seen}) is HERE with the character (party member, another player). ` +
       (last ? `Their last action: ${last.label}${last.degree ? ` (${last.degree.replace("_", " ")})` : ""} — ${last.summary}` : "They just arrived.") +
-      (m.with?.length ? `\n  With ${m.name}, and here too: ${m.with.join(", ")}. They are ${m.name}'s too: show them there, and leave what they say and do to ${m.name}'s own turn.` : "") +   // CCODE-773: an ally one GM had never heard of
+      (m.with?.length ? `\n  With ${m.name}, and here too: ${m.with.join(", ")}. Those are their names; give them no others.` : "") +   // CCODE-773: an ally one GM had never heard of
       (enc ? `\n  ${m.name} is mid-encounter (witnessed, not joined): ${enc}` : "");
   });
   // ⛔ THE SHARED FIGHT, IF ONE IS OPEN. The pool is DERIVED here the way it is derived everywhere —
@@ -499,7 +502,7 @@ export function partyBlockForGM(scene, myCharacterId) {
       + (pool.down ? " IT IS DOWN." : "")
     : "";
   const recent = scene.beats.slice(-4).map(b => `[${b.name}] ${b.summary}`).join("\n");
-  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. Call each of them by name in every paragraph they appear in, never only "he", "she" or what they are ("the giant", "the lawspeaker"). Write no words for them, quoted or reported, and no thoughts, feelings, judgement or decision; don't have them agree, refuse, take, read or explain anything. What you may show: that they are there and where they stand, and what their own last action above already did. When the character speaks to one of them, shows them something or asks them something, tell it as far as it reaches them and stop there: they answer on their own turn. Everybody else in the scene is yours, and may speak to them.`;
+  return `${lines.join("\n")}${intentLine}${heldLine}${sharedLine}\n\nRecent party beats (all members, oldest first):\n${recent}\n⛔ ${others.map(m => `Another person is playing ${m.name}`).join(", and ")}. ${THEIRS}`;
 }
 
 // ---------- transport (thin; every failure degrades to solo play) ----------

@@ -2,7 +2,7 @@
 // Code owns the rules and the dice; the model owns the words. The GM receives
 // resolution RESULTS (already rolled) and narrates them — it never decides outcomes.
 
-import { keepTheirVoice, voicedRetry } from "./partyvoice.js";   // CCODE-773
+import { roundMessage, readRound, roundRetry } from "./round.js";   // CCODE-776   // CCODE-773
 import { swapPronouns } from "./pronouns.js";
 import { callClaude, callClaudeJSON, parseLooseJSON, roomToAskAgain } from "./claude.js";
 import { settleSuggestedDomains, kinSecondaryOptions } from "./traditions.js";   // CCODE-742: the describe door's picks, held to the ring
@@ -526,7 +526,7 @@ ${agesMissingDetail}`);
   }
   if (readAloudDetail) scene.push(`## READ ALOUD (SNG-155 — a prose constraint)\n${readAloudDetail}`);
   if (scenePacingDetail) scene.push(`## SCENE PACING (CCODE-03)\n${scenePacingDetail}`);
-  if (partyDetail) scene.push(`## PARTY — other PLAYERS' characters in this shared scene (each is played by another person, who speaks and decides for them: you never do)\n${partyDetail}`);
+  if (partyDetail) scene.push(`## PARTY — other PLAYERS' characters in this shared scene (each is played by another person)\n${partyDetail}`);
   if (companionsDetail) scene.push(`## COMPANIONS (traveling with the character — present in this scene)\n${companionsDetail}`);
   if (inventoryDetail) scene.push(`## INVENTORY (usable in scenes — reference items by their exact names)\n${inventoryDetail}`);
   if (evolvedItemsDetail) scene.push(`## LIVING GEAR (evolving items the character carries — honor the current stage's character; never advance a stage yourself, the engine gates it)\n${evolvedItemsDetail}`);
@@ -937,9 +937,7 @@ export function emptyClaim(turn) {
 
 const PROSE_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG in the Valley of Echoes. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state provided. Reply with PROSE ONLY — no JSON, no lists, no headers.`;
 
-/** ⛔ CCODE-773 (Aevi's F121): in a shared scene `partners` are the characters other people are playing, and a telling that speaks for one is asked for
- *  once more and then cut (`partyvoice.keepTheirVoice`). Alone, the list is empty and nothing is read. */
-export async function gmTurn(ctx, { tier = "standard", partners = [], people = null, action = "" } = {}) {
+export async function gmTurn(ctx, { tier = "standard" } = {}) {
   const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
@@ -962,9 +960,7 @@ export async function gmTurn(ctx, { tier = "standard", partners = [], people = n
     raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
     const turn = parseLooseJSON(raw);
     if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
-    const own = partners.length ? await keepTheirVoice(turn, partners, async hits => parseLooseJSON(await callClaude([
-      { role: "user", content: userContent }, { role: "assistant", content: String(raw) }, { role: "user", content: voicedRetry(hits) }], gmOpts)), { people, action }) : { turn, voiced: null };
-    return { ok: true, turn: own.turn, ...(own.voiced ? { voiced: own.voiced } : {}) };
+    return { ok: true, turn };
   } catch (err) {
     console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);
     // SNG-009 Fix 1 — never silently drop ops:
@@ -1019,6 +1015,34 @@ export async function gmTurn(ctx, { tier = "standard", partners = [], people = n
       return { ok: false, error: err3.message };
     }
   }
+}
+
+/** ⛔ CCODE-776 · ONE GM CALL FOR A WHOLE ROUND. `ctx` is the teller's own game (place, people, rules), and `roundMessage` says whose that is and what everybody does.
+ *  It is asked a second time only for a reply that cannot be read, or one told to "you" where everybody reads it. Throws when there is no telling to be had: the
+ *  choices stand, and the table says so. Returns `{ result, calls }`. */
+export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {}) {
+  const t = buildTiers({ ...ctx, partyDetail: null }), ask = roundMessage(scene, opts);   // the party block is for a telling that has one reader
+  const systemBlocks = [{ text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") }, { text: t.world }, { text: t.scene }, { text: t.state }].filter(b => b.text && b.text.trim());
+  let calls = 0, meta = null;
+  const send = async (messages, task = "party-round", more = {}) => { calls++; return call(messages, { task, systemBlocks, cacheKey: "singularity-runtime", ...more, onMeta: m => { meta = m; } }); };
+  const read = (raw) => readRound(parseLooseJSON(raw), scene);
+  let raw = "", result = null;
+  try { raw = await send([{ role: "user", content: ask }]); result = read(raw); }
+  catch (err) {
+    console.warn(`[gmRound] ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars)`);
+    const cutOff = meta?.stop_reason === "max_tokens", room = roomToAskAgain(meta);
+    if (cutOff && !room) throw new Error("the telling was cut off before it ended");
+    // under the older name too: a door that has never heard of "party-round" still knows the other
+    raw = await send(!String(raw).trim() || cutOff ? [{ role: "user", content: `${ask}\n\n(Reply with the single JSON object only, complete: begin with { and end with }.)` }]
+      : [{ role: "user", content: ask }, { role: "assistant", content: String(raw).slice(0, 4000) }, { role: "user", content: "Your reply could not be read. Emit the SAME round again as one complete valid JSON object only, in the form asked for." }], "gm-narrate-rich", cutOff ? { maxTokens: room } : {});   // prose-cap-ok: the model's own broken reply, shown back to it
+    result = read(raw);
+  }
+  const again = calls < 2 ? roundRetry(result) : null;
+  if (again) {
+    console.warn("[gmRound] asked again: the shared telling was told to one of them");
+    try { result = read(await send([{ role: "user", content: ask }, { role: "assistant", content: String(raw) }, { role: "user", content: again }])); } catch { /* the first telling stands */ }
+  }
+  return { result, calls };
 }
 
 /** SNG-242 §5c: the STATE-SAFE "tell it again, richer" retell. Re-renders the PROSE of a COMMITTED beat at the

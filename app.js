@@ -12,7 +12,7 @@ import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
 import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
-import { gmTurn, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
+import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
@@ -167,7 +167,8 @@ import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: dom
 import { tierPrice, isCrossClass, isPrecursorArt, tierOf, classColor, classLabel, gateFor, meetsLearnGate, meetsRank3Gate, breadthUsed, breadthCap, atCapacity, skillGraphModel, skillPointCost, learnPointCost, forkPending, forkPaths, chosenFork, setFork, rankExpression, abilityTier } from "./engine/skilltree.js";
 import { newSharedScene, addMember, removeMember, isMyTurn, mergeBeat, setEncounterState, partyBlockForGM, fetchScene, listScenesAt, pushSceneWithMerge, scenePath, lastSceneError, setLeader, leaderOf, stateIntent, intentsOf, stragglerCall, STRAGGLER_CHOICES, heldRounds, openSharedEncounter, closeSharedEncounter, sharedPool, mergeStrike, RESOLVE_ORDER, lockDeclaration, allLocked, unlockedFighters, resolveOrder, advanceRound, joinFight, leaveFight, fightersOf, freshenMember } from "./engine/party.js";
 import { partnersOf, partnerAddressed, markPartnerChoices, voicesPartner } from "./engine/partyvoice.js";   // CCODE-773: another person is playing them
-import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
+import { ownPart, sheetPart, turnOfRound } from "./engine/round.js";   // CCODE-776
+import { rateMember, partyCeiling, tableOf, peopleOf, seatPeople, factsOf, seatFacts, unseat, postChat, chatSince, TABLE_CAPS, lockAction, hasLocked, waitingOn, backFromFight, callStraggler, postEvent, openTable, beingTold, needsTelling, claimTelling, isTeller, resolveRound, failRound, askAgain, roundsToTake, tookRound, lastRound, digestTable } from "./engine/table.js";   // CCODE-774: while a party is together the scene file holds what it shares
 import { openPartyTime, partyHours, partyPhase, meetingPlan, meetingWords, meetPartyTime, markPartyTime, leadPartyTime, keepsPartyTime, countHours, countRest, partyReport, applyPartyReport, reportIsNews, partyAhead, followHours, placeWords, shortName, hoursWords, clockHours, FOLLOWER_HOURS } from "./engine/partytime.js";   // CCODE-771: one time and one place once stories meet
 import { noteHeard, unheardOf, unheardBeat, partyBondOf } from "./engine/partybond.js";   // SPEC_intent_heard_and_unheard: heard is a nudge, unheard is a thread
 import { scaledEnergy, effectMod, spendFor, shouldBacklash, intensityOptions } from "./engine/intensity.js";
@@ -218,7 +219,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.10";
+const APP_VERSION = "2.32.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6394,7 +6395,7 @@ async function startPartyScene() {
   // ⛔ CCODE-359: the scene carries its TOWN, so a traveler anywhere in it can find it — not only one standing on the same spot.
   scene.communityId = CONTENT.locations?.[character.currentLocationId]?.communityId || null;
   scene.settlementId = whereOf(character, CONTENT.locations || {})?.settlementId || null;   // CCODE-367: the town, by walking distance
-  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, seatMine()(freshenMember(scene, character, walkingWithMe())));
+  const pushed = await pushSceneWithMerge(scene.sceneId, s => s, openTable(seatMine()(freshenMember(scene, character, walkingWithMe())), character.id, character.activeScene?.lastTurn?.narration));
   if (!pushed) { alert(syncErrorMessage("Could not create the shared scene")); return; }
   markPartyTime(character, pushed);
   enterPartyScene(pushed);
@@ -6473,10 +6474,14 @@ async function meetParty(scene) {
     if (shift > 0) settleJobsNow();
     if (leaderOf(scene) !== character.id && scene.place) moved = standWithLeader(scene.place);
   }
-  if (!moved && Math.abs(shift) < 1) { enterPartyScene(scene); return; }
+  if (!moved && Math.abs(shift) < 1) {
+    enterPartyScene(scene);
+    if (tableOn()) await startScene(`(${character.name} has just joined ${leader}, and was already close by. Open with the two of them meeting here. It takes a few minutes, not an hour.)`);   // CCODE-776: somebody sitting down is told to everybody
+    return;
+  }
   character.activeScene = null; sceneTurns = []; sceneState = null;
   enterPartyScene(scene);
-  await startScene(`(${character.name} has just joined ${leader}, who is at ${placeWords(scene.place) || "this place"}. ${shift >= 1 ? `${hoursWords(shift)} have passed for ${character.name} since the last scene, and not in sleep.` : ""} It is ${partyPhase(scene)} now. Open with ${character.name} arriving and finding them there; the meeting itself takes a few minutes, not an hour. ${leader} is another person's character: write no words, thoughts or choices for them.)`);
+  await startScene(`(${character.name} has just joined ${leader}, who is at ${placeWords(scene.place) || "this place"}. ${shift >= 1 ? `${hoursWords(shift)} have passed for ${character.name} since the last scene, and not in sleep.` : ""} It is ${partyPhase(scene)} now. Open with ${character.name} arriving and finding them there; the meeting itself takes a few minutes, not an hour. Another person is playing ${leader}.)`);
 }
 
 /** Stand where the leader stands. Returns true when the leader has moved since I last did. */
@@ -6530,7 +6535,7 @@ async function settleIntoParty() {
   if (!sharedScene || busy) return;
   if (keepsPartyTime(character, sharedScene)) {
     const said = keepUpWithParty();
-    if (said.length) { partyWent.push(...said); showPartyBanner(); }
+    if (said.length) { partyWent.push(...said); if (!tableOn()) showPartyBanner(); else if (!needsTelling(sharedScene) && !roundsToTake(sharedScene, character.id, tookSoFar()).length && onPlayScreen()) redrawPlay(undefined, { partyWent: partyWent.splice(0) }); }   // at the table it goes with the next telling, or by itself when there is none coming
     return;
   }
   if (leaderOf(sharedScene) === character.id) {   // the leader's hour is the party's: the scene starts keeping it, or is brought on to it
@@ -6570,7 +6575,7 @@ function keepPartyStep() {
 /** What only the leader can do, asked by someone who follows: they may say they want it, which the leader and the leader's GM hear.
  *  Returns true when the door is not theirs. */
 async function leaderDecides(rule, want) {
-  if (!iFollow()) return false;
+  if (!iFollow()) { const wait = tableHolds(); if (wait) redrawPlay(undefined, { aside: wait }); return !!wait; }   // CCODE-776: what I have chosen is told first
   const lead = partyNameOf(leaderOf(sharedScene));
   if (await askYes(`${rule(lead)}\n\nTell the party you want to ${want}?`, { yes: "Tell them", no: "Not now" })) partySceneOr(sc => stateIntent(sc, character.id, want));
   return true;
@@ -6587,44 +6592,58 @@ function enterPartyScene(scene) {
   seenBeats = scene.beats.length;
   markPartySeen(scene);
   character.sharedSceneId = scene.sceneId;
+  character.tableSeat = { sceneId: scene.sceneId, took: tableOf(scene).round - 1, said: [] };   // CCODE-776: what was told before I came is not mine to live
   saveCharacter(character);
-  if (partyPoll) clearInterval(partyPoll);
-  partyPoll = setInterval(pollPartyScene, 20000);
-  renderPlay(character.activeScene?.lastTurn || null, { aside: `Shared scene: ${scene.party.map(m => m.name).join(", ")}. Turns rotate — act when it's yours.` });
+  watchParty();
+  renderPlay(character.activeScene?.lastTurn || null, { aside: `Shared scene: ${scene.party.map(m => m.name).join(", ")}. ${!CONTENT.rules?.party?.sharedTable ? "Turns rotate — act when it's yours." : scene.party.length > 1 ? "Everybody chooses, and the story is told to all of you at once." : "When somebody joins you, the story is told to both of you at once."}` });
   renderPartyPanel();   // CCODE-771: the dock at once, not at the first look twenty seconds later
 }
 
+/** CCODE-776: a look every twenty seconds, or every seven while something is on its way. */
+function watchParty() { if (partyPoll) clearInterval(partyPoll); _lastLook = Date.now(); partyPoll = setInterval(pollPartyScene, 7000); }
 async function leavePartyScene() {
-  const id = character.sharedSceneId;
+  if (_telling) { redrawPlay(undefined, { aside: "The round is being told. Leave once it is here." }); return; }
+  const id = character.sharedSceneId, missed = roundMissed(NEVER_TOLD);
+  if (CONTENT.rules?.party?.sharedTable) takeTableHome();
   if (partyPoll) { clearInterval(partyPoll); partyPoll = null; }
   hidePartyBanner(true);
   sharedScene = null; character.sharedSceneId = null; delete character.partyTime; partyWent = []; saveCharacter(character);
   renderPartyPanel();   // ⛔ AEVI 12-12: with no scene this removes the dock — it stayed up, live buttons and all, after Halvard left
   if (id) { const me = character.id; pushSceneWithMerge(id, s => removeMember(unseat(s, me), me)); }
-  renderPlay(character.activeScene?.lastTurn || null, { aside: "You part ways with the party — solo play resumes." });
+  renderPlay(character.activeScene?.lastTurn || null, { aside: ["You part ways with the party — solo play resumes.", missed].filter(Boolean).join(" ") });
 }
 
 async function pollPartyScene() {
-  if (!character?.sharedSceneId || busy) return;
-  const remote = await fetchScene(character.sharedSceneId);
-  if (!remote) return;
+  if (!character?.sharedSceneId || (busy && !_telling)) return;
+  if (Date.now() - _lastLook < 19000 && !(tableOn() && (myLock() || mySays().length || needsTelling(sharedScene) || beingTold(sharedScene)))) return;
+  _lastLook = Date.now();
+  const me = character, remote = await fetchScene(character.sharedSceneId);
+  if (!remote || character !== me || remote.sceneId !== me.sharedSceneId) return;
   const hadNew = remote.beats.length > seenBeats;
-  const newBeats = remote.beats.slice(seenBeats).filter(b => b.by !== character.id);
+  const newBeats = remote.beats.slice(seenBeats).filter(b => b.by !== character.id), was = tableOn() ? sharedScene.party : null;
   sharedScene = remote;
   if (hadNew) {
     seenBeats = remote.beats.length;
-    for (const b of newBeats) sceneTurns.push({ summary: `${b.name}: ${b.summary}` });
-    if (newBeats.length) {
+    if (tableOn()) markPartySeen(remote);   // CCODE-776: what the others do is told in the round
+    else for (const b of newBeats) sceneTurns.push({ summary: `${b.name}: ${b.summary}` });
+    if (newBeats.length && !tableOn()) {
       // NON-DESTRUCTIVE: never re-render from a poll (it would wipe the input + current
       // beat). Stash the new beats and show a catch-up banner the player folds in when ready.
       pendingPartyBeats.push(...newBeats);
       showPartyBanner();
     }
   }
+  if (!!was !== tableOn()) {   // CCODE-776: somebody came, or the last of them went, and the page is another page
+    const others = (was || remote.party).filter(m => m.characterId !== me.id).map(m => m.name).join(" and "), missed = was && roundMissed(NEVER_TOLD);
+    if (was) { delete me.tableSay; saveCharacter(me); }
+    if (onPlayScreen() && !busy && !activeEnc()) redrawPlay(undefined, { aside: was ? `${others} has left, and the story is yours alone again. ${missed || ""}`.trim() : `${others} has joined you. From here on everybody chooses, and the story is told to all of you at once.` });
+  }
   if (character.partyUnsent) sendUnsent();   // CCODE-775
   settleIntoParty();    // CCODE-771: the hours the others' turns took, and where the leader has gone
   renderPartyPanel();   // ⚑ the panel is its own node, so a poll may repaint it without touching the input or the beat
   if (sharedScene?.encounter && allLocked(sharedScene)) maybeAdvancePartyRound();   // the last lock may have been someone else's
+  if (tableOn() && activeEnc() && !hasLocked(sharedScene, me.id) && !beingTold(sharedScene)) writeTable(withMyPart(s => s));   // nobody waits for somebody who is fighting
+  if (mySays().length || (myLock() && !myLock().in)) sendToTable(); else tableTurn();
   // an empty poll (no new beats) does NOTHING to the DOM — your text + scene stay put.
 }
 
@@ -6645,7 +6664,7 @@ const RESOLVE_ORDER_WORDS = { PROTECT: "wards", KNOW: "reading", HARM: "blows", 
 
 /** ⛔ THE PANEL. Scene mode above the rule, battle mode below it; the seam is absolute (§2). */
 /** Who is here and whose turn it is, for the side panel. */
-const sidePartyHTML = () => `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
+const sidePartyHTML = () => tableOn() ? `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${hasLocked(sharedScene, m.characterId) || (m.characterId === character.id && myLock()) ? `<span class="rep-band trusted">has chosen</span>` : ""}</div>`).join("")}<div class="hint">${esc(tableHolds() || "Choose when you are ready.")}</div>` : `${sharedScene.party.map(m => `<div class="known-npc"><span class="npc-name">${esc(m.name)}${m.characterId === character.id ? " (you)" : ""}</span>${sharedScene.turn === m.characterId ? `<span class="rep-band trusted">turn</span>` : ""}</div>`).join("")}<div class="hint">${isMyTurn(sharedScene, character.id) ? "Your turn — act." : "Waiting for " + esc(sharedScene.party.find(m => m.characterId === sharedScene.turn)?.name || "…")}</div>`;
 /** CCODE-770 (Aevi's U34): whose turn it is, when the banner says so and not a beat later. */
 function paintSideParty() { const side = document.getElementById("side-party"); if (side && sharedScene) side.innerHTML = sidePartyHTML(); }
 let _ppDraft = "";   // AEVI 12-12: what is typed in the party box and not yet said
@@ -6686,50 +6705,29 @@ async function sendChat() {
   else { _chatNote = "That didn't go through. It's back in the box to send again."; _chatDraft = _chatDraft || text; const t = tableOf(sharedScene); sharedScene = { ...sharedScene, table: { ...t, chat: t.chat.filter(c => !(c.by === line.by && c.at === line.at)) } }; }
   renderPartyPanel();
 }
-function renderPartyPanel() {
-  paintSideParty();
-  let el = document.getElementById("party-panel");
-  if (!sharedScene || !character?.sharedSceneId) { if (el) { el.remove(); document.body.style.paddingBottom = ""; } return; }
-  if (!el) {
-    el = document.createElement("div"); el.id = "party-panel"; el.className = "party-panel";
-    // ⛔ ON A PHONE IT IS A BOTTOM SHEET, so it starts FOLDED — a dock that covers the input you type into is worse
-    // than no dock. The bar still says who leads; one tap opens the rest.
-    if (window.innerWidth <= 600) el.dataset.collapsed = "1";
-    document.body.appendChild(el);
-  }
+/** The party's buttons, wherever they are drawn. */
+function wirePartyButtons(el) {
   const me = character.id;
-  const lead = leaderOf(sharedScene);
-  const iLead = lead === me;
-  const others = (sharedScene.party || []).filter(m => m.characterId !== me);
-  const wants = intentsOf(sharedScene);
-  const mine = wants.find(i => i.by === me);
-  const pool = sharedPool(sharedScene);
-  const fighters = fightersOf(sharedScene);
-  const iFight = (sharedScene.encounter?.fighting || []).includes(me);
-  const round = Number(sharedScene.encounter?.round) || 1;
-  const waiting = unlockedFighters(sharedScene);
-  const held = heldRounds(sharedScene);
-  const locked = !waiting.includes(me) && iFight;
-  const collapsed = el.dataset.collapsed === "1";
-  const typing = ["pp-intent", "tc-text"].includes(document.activeElement?.id) && document.activeElement, where = typing ? { id: typing.id, at: typing.selectionStart } : null;   // CCODE-771: the drafts are kept; this keeps the cursor in them
-  const unread = collapsed ? chatNew() : 0;
-  const enc = activeEnc();
-
-  const roster = [...(sharedScene.party || [])].map(m => {
-    const isLead = m.characterId === lead;
-    const on = (sharedScene.encounter?.fighting || []).includes(m.characterId);
-    const lk = on && !unlockedFighters(sharedScene).includes(m.characterId);
-    const wnt = wants.find(i => i.by === m.characterId);
-    return `<div class="pp-member${m.characterId === me ? " pp-me" : ""}">
-      <span class="pp-name">${isLead ? "<span class='pp-crown' title='Leads here'>\u265b</span> " : ""}${esc(m.name)}${m.characterId === me ? " <span class='hint'>(you)</span>" : ""}</span>
-      ${on ? `<span class="pp-tag${lk ? " pp-locked" : " pp-waiting"}">${lk ? "locked in" : "choosing\u2026"}</span>` : ""}
-      ${held[m.characterId] ? `<span class="hint">held \u00d7${held[m.characterId]}</span>` : ""}
-      ${wnt ? `<div class="pp-intent">wants: ${esc(wnt.text)}</div>` : ""}
-      ${(() => { const b = partyBondOf(character, m.characterId); return b.score > 0 ? `<span class="hint" title="They have been listened to, and it counts between your characters">\u2661 ${b.score}</span>` : ""; })()}
-      ${iLead && !isLead ? `<button class="opt pp-mini" data-pp-pass="${esc(m.characterId)}" title="Hand them the lead">Pass the lead</button>` : ""}
-    </div>`;
-  }).join("");
-
+  const again = el.querySelector("[data-pp-reload]"); if (again) again.onclick = () => reloadForNewBuild({ deployed: _buildOffer });
+  const takeBtn = el.querySelector("[data-pp-take]"); if (takeBtn) takeBtn.onclick = () => partySceneOr(sc => setLeader(sc, me));
+  for (const b of el.querySelectorAll("[data-pp-pass]")) b.onclick = () => partySceneOr(sc => setLeader(sc, b.dataset.ppPass));
+  // ⛔ AEVI 12-12 (Erik: "the party wants stays in the text entry after you say it") — once said, the want lives in the roster
+  // line above, so the box empties; a half-typed one survives the poll's redraw instead of being reset to the saved want.
+  const ppIn = document.getElementById("pp-intent"); if (ppIn) ppIn.oninput = () => { _ppDraft = ppIn.value; };
+  el.querySelector("[data-pp-intent]").onclick = () => {
+    const text = (document.getElementById("pp-intent")?.value || "").trim();
+    if (text) { _ppDraft = ""; const i = document.getElementById("pp-intent"); if (i) i.value = ""; partySceneOr(sc => stateIntent(sc, me, text)); }
+  };
+  const joinBtn = el.querySelector("[data-pp-join]"); if (joinBtn) joinBtn.onclick = () => partySceneOr(sc => joinFight(sc, me));
+  const leaveBtn = el.querySelector("[data-pp-leave]"); if (leaveBtn) leaveBtn.onclick = () => partySceneOr(sc => leaveFight(sc, me));
+  const closeBtn = el.querySelector("[data-pp-close]"); if (closeBtn) closeBtn.onclick = () => partySceneOr(sc => closeSharedEncounter(sc));
+  const openBtn = el.querySelector("[data-pp-open]"); if (openBtn) openBtn.onclick = () => openSharedFight();
+  for (const b of el.querySelectorAll("[data-pp-call]")) b.onclick = () => callStragglers(b.dataset.ppCall);
+}
+/** The fight the party shares, or the offer to share mine. */
+function partyFightHTML() {
+  const me = character.id, iLead = leaderOf(sharedScene) === me, pool = sharedPool(sharedScene), fighters = fightersOf(sharedScene), iFight = (sharedScene.encounter?.fighting || []).includes(me), round = Number(sharedScene.encounter?.round) || 1;
+  const waiting = unlockedFighters(sharedScene), locked = !waiting.includes(me) && iFight, enc = activeEnc();
   // ⛔ §5b — THE LEADER DECIDES WHETHER THE PARTY MOVES WITHOUT SOMEONE, never what they do.
   const stragglers = iLead && pool && waiting.filter(id => id !== me);
   const stragglerBlock = stragglers && stragglers.length ? `
@@ -6742,7 +6740,7 @@ function renderPartyPanel() {
       </div>
     </div>` : "";
 
-  const fightBlock = pool ? `
+  return pool ? `
     <div class="pp-fight">
       <div class="pp-head">\u2694 ${esc(sharedScene.encounter.name)} \u00b7 round ${round}</div>
       <div class="pp-bar"><div class="pp-bar-fill" style="width:${Math.round(100 * pool.remaining / Math.max(1, pool.max))}%"></div></div>
@@ -6763,6 +6761,46 @@ function renderPartyPanel() {
       <div class="hint">You are in a fight of your own.</div>
       <button class="opt pp-mini" data-pp-open="1" title="Open it to the party \u2014 one opponent, one pool, everyone declaring at once">Fight this together</button>
     </div>` : "");
+}
+function renderPartyPanel() {
+  paintSideParty();
+  if (tableOn() && !activeEnc() && paintTable()) { document.getElementById("party-panel")?.remove(); document.body.style.paddingBottom = ""; return; }   // CCODE-776: at the table the page is the party's
+  let el = document.getElementById("party-panel");
+  if (!sharedScene || !character?.sharedSceneId) { if (el) { el.remove(); document.body.style.paddingBottom = ""; } return; }
+  if (!el) {
+    el = document.createElement("div"); el.id = "party-panel"; el.className = "party-panel";
+    // ⛔ ON A PHONE IT IS A BOTTOM SHEET, so it starts FOLDED — a dock that covers the input you type into is worse
+    // than no dock. The bar still says who leads; one tap opens the rest.
+    if (window.innerWidth <= 600) el.dataset.collapsed = "1";
+    document.body.appendChild(el);
+  }
+  const me = character.id;
+  const lead = leaderOf(sharedScene);
+  const iLead = lead === me;
+  const others = (sharedScene.party || []).filter(m => m.characterId !== me);
+  const wants = intentsOf(sharedScene);
+  const mine = wants.find(i => i.by === me);
+  const held = heldRounds(sharedScene);
+  const collapsed = el.dataset.collapsed === "1";
+  const typing = ["pp-intent", "tc-text"].includes(document.activeElement?.id) && document.activeElement, where = typing ? { id: typing.id, at: typing.selectionStart } : null;   // CCODE-771: the drafts are kept; this keeps the cursor in them
+  const unread = collapsed ? chatNew() : 0;
+
+  const roster = [...(sharedScene.party || [])].map(m => {
+    const isLead = m.characterId === lead;
+    const on = (sharedScene.encounter?.fighting || []).includes(m.characterId);
+    const lk = on && !unlockedFighters(sharedScene).includes(m.characterId);
+    const wnt = wants.find(i => i.by === m.characterId);
+    return `<div class="pp-member${m.characterId === me ? " pp-me" : ""}">
+      <span class="pp-name">${isLead ? "<span class='pp-crown' title='Leads here'>\u265b</span> " : ""}${esc(m.name)}${m.characterId === me ? " <span class='hint'>(you)</span>" : ""}</span>
+      ${on ? `<span class="pp-tag${lk ? " pp-locked" : " pp-waiting"}">${lk ? "locked in" : "choosing\u2026"}</span>` : ""}
+      ${held[m.characterId] ? `<span class="hint">held \u00d7${held[m.characterId]}</span>` : ""}
+      ${wnt ? `<div class="pp-intent">wants: ${esc(wnt.text)}</div>` : ""}
+      ${(() => { const b = partyBondOf(character, m.characterId); return b.score > 0 ? `<span class="hint" title="They have been listened to, and it counts between your characters">\u2661 ${b.score}</span>` : ""; })()}
+      ${iLead && !isLead ? `<button class="opt pp-mini" data-pp-pass="${esc(m.characterId)}" title="Hand them the lead">Pass the lead</button>` : ""}
+    </div>`;
+  }).join("");
+
+  const fightBlock = partyFightHTML();
 
   el.innerHTML = `
     <div class="pp-top">
@@ -6785,23 +6823,9 @@ function renderPartyPanel() {
     </div>`;
 
   if (!collapsed) wireChat(el);
-  const again = el.querySelector("[data-pp-reload]"); if (again) again.onclick = () => reloadForNewBuild({ deployed: _buildOffer });
   if (where) { const t = document.getElementById(where.id); if (t) { t.focus({ preventScroll: true }); const i = Math.min(where.at ?? t.value.length, t.value.length); t.setSelectionRange(i, i); } }
   el.querySelector("[data-pp-fold]").onclick = () => { el.dataset.collapsed = collapsed ? "0" : "1"; renderPartyPanel(); };
-  const takeBtn = el.querySelector("[data-pp-take]"); if (takeBtn) takeBtn.onclick = () => partySceneOr(sc => setLeader(sc, me));
-  for (const b of el.querySelectorAll("[data-pp-pass]")) b.onclick = () => partySceneOr(sc => setLeader(sc, b.dataset.ppPass));
-  // ⛔ AEVI 12-12 (Erik: "the party wants stays in the text entry after you say it") — once said, the want lives in the roster
-  // line above, so the box empties; a half-typed one survives the poll's redraw instead of being reset to the saved want.
-  const ppIn = document.getElementById("pp-intent"); if (ppIn) ppIn.oninput = () => { _ppDraft = ppIn.value; };
-  el.querySelector("[data-pp-intent]").onclick = () => {
-    const text = (document.getElementById("pp-intent")?.value || "").trim();
-    if (text) { _ppDraft = ""; const i = document.getElementById("pp-intent"); if (i) i.value = ""; partySceneOr(sc => stateIntent(sc, me, text)); }
-  };
-  const joinBtn = el.querySelector("[data-pp-join]"); if (joinBtn) joinBtn.onclick = () => partySceneOr(sc => joinFight(sc, me));
-  const leaveBtn = el.querySelector("[data-pp-leave]"); if (leaveBtn) leaveBtn.onclick = () => partySceneOr(sc => leaveFight(sc, me));
-  const closeBtn = el.querySelector("[data-pp-close]"); if (closeBtn) closeBtn.onclick = () => partySceneOr(sc => closeSharedEncounter(sc));
-  const openBtn = el.querySelector("[data-pp-open]"); if (openBtn) openBtn.onclick = () => openSharedFight();
-  for (const b of el.querySelectorAll("[data-pp-call]")) b.onclick = () => callStragglers(b.dataset.ppCall);
+  wirePartyButtons(el);
   // ⚑ AND THE PAGE GETS ITS HEIGHT BACK — whatever the panel covers, the page can still scroll to.
   // ⛔ AEVI 12-12: AT EVERY WIDTH, not only phones — at 958 px the open panel sat on "Do it" and half the action box, and the
   // page could not scroll past it, so a typed action could only be sent by folding the panel first (live, Vell's turn).
@@ -6886,7 +6910,7 @@ function showPartyBanner() {
   let el = document.getElementById("party-banner");
   if (!el) { el = document.createElement("div"); el.id = "party-banner"; el.className = "party-banner"; document.body.appendChild(el); }
   const names = [...new Set(pendingPartyBeats.map(b => b.name))].join(", ");
-  const yourTurn = sharedScene && isMyTurn(sharedScene, character.id);
+  const yourTurn = sharedScene && !tableOn() && isMyTurn(sharedScene, character.id);
   el.innerHTML = `<span class="pb-dot"></span><span class="pb-text">${pendingPartyBeats.length ? `${esc(names)} acted — ${pendingPartyBeats.length} update${pendingPartyBeats.length > 1 ? "s" : ""} ready` : esc(partyWent[partyWent.length - 1])}${yourTurn ? " · your turn" : ""}</span><button class="pb-btn" id="pb-catchup">Catch up</button><button class="pb-x" id="pb-dismiss" title="Dismiss">×</button>`;
   el.style.display = "flex";
   document.getElementById("pb-catchup").onclick = catchUpParty;
@@ -6963,13 +6987,6 @@ function partnersNow() {
   const played = sharedScene.encounter?.gmPlayed || {};
   return partnersOf(sharedScene, character.id).filter(p => !played[p.id]);
 }
-/** CCODE-775 (Aevi's addendum 1c): everybody in a telling who is the GM's to voice, so that "he" can be told from another player's character. */
-function peopleHere() {
-  const reg = Object.values(character.npcRegistry || {});
-  return [...reg.map(n => ({ name: n.name, aka: n.aliases || [], pro: n.pronouns })), ...(sceneState?.npcsPresent || []).map(n => (typeof n === "string" ? { name: n } : { name: n?.name, pro: n?.pronouns })),
-    ...Object.values(CONTENT.npcs || {}).filter(n => n?.name && n.homeLocation === character.currentLocationId).map(n => ({ name: n.name, pro: n.pronouns })),
-    ...walkingWithMe().map(name => ({ name }))].filter(n => n.name);
-}
 /** CCODE-773: who walks with me, by name, as the others' games are told it. */
 const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
 
@@ -7022,6 +7039,268 @@ function sendUnsent() {
 }
 const unsentHTML = () => (character?.partyUnsent && character.partyUnsent.sceneId === character.sharedSceneId ? `<div class="pp-unsent" role="status"><strong>Your turn didn't reach the party.</strong> ${character.partyUnsent.why === "stale"
   ? `A new version of the game is out. Reload to send it. <button class="opt pp-mini" data-pp-reload="1">Reload now</button>` : "It will be sent again in a moment."}</div>` : "");
+
+/* ═══ THE SHARED TABLE: ONE ROUND, ONE TELLING (CCODE-776; Aevi's `po/SPEC_aevi_shared_table.md`, S2 to S5) ═══
+ * ⛔ ERIK: "a shared screen represents a shared story… take everyone's decisions in, then narrate the simultaneous outcome and the additional parts that each person
+ * gets on their own screens." Everybody chooses the usual way and the choice LOCKS; when all have, one client asks the GM for all of them, and every page tells the
+ * same thing with its own part under it. `engine/table.js` keeps the round, `engine/round.js` says it to the GM and reads it back, and each client lives its own part
+ * through the door a turn of its own goes through (`landTurn`). `rules/party.json` `sharedTable: false` goes back to taking turns. */
+let _telling = false, _landing = false, _reading = false, _sendingTable = false, _tableMore = false, _chatOpen = null, _lastLook = 0;
+const tableOn = () => !!(CONTENT?.rules?.party?.sharedTable && character?.sharedSceneId && sharedScene?.party?.length > 1 && sharedScene.party.some(m => m.characterId === character.id));
+const mineAt = (w) => (w && w.sceneId === character?.sharedSceneId ? w : null);
+const myLock = () => mineAt(character.tableLock), mySays = () => mineAt(character.tableSay)?.list || [];
+const tookSoFar = () => Number(mineAt(character.tableSeat)?.took) || 0;
+const onPlayScreen = () => !!document.querySelector(".play .transcript");
+/** Why I can't choose just now, in words, or null. A fight of my own goes by its own rules. */
+function tableHolds() {
+  if (!tableOn() || activeEnc()) return null;
+  if (_telling || beingTold(sharedScene)) return "The round is being told. It will be here in a moment.";
+  if (myLock()) return "You have chosen. The round is told when everybody has.";
+  const l = tableOf(sharedScene).locks[character.id];
+  return l && l.called !== "fight" ? "The party is going on without your choice this round. The next one is yours again." : null;
+}
+/** The page again as it stands, with whatever is half-typed kept where it was. */
+function redrawPlay(turn = character.activeScene?.lastTurn || null, opts = {}) {
+  const ff = document.getElementById("freeform-input"), text = ff?.value || "", on = !!ff && document.activeElement === ff, at = ff?.selectionStart;
+  renderPlay(turn, opts);
+  const now = document.getElementById("freeform-input");
+  if (!now || now.value) return;
+  now.value = text;
+  if (on && !now.disabled) { now.focus({ preventScroll: true }); now.setSelectionRange(at ?? text.length, at ?? text.length); }
+}
+/** A write of the scene for the table: kept out of the list of open scenes, and forgotten if I have left or changed character meanwhile. */
+async function writeTable(fn) {
+  const me = character, id = me?.sharedSceneId; if (!id) return null;
+  const next = await pushSceneWithMerge(id, fn, null, { index: false });
+  if (next && character === me && me.sharedSceneId === id) sharedScene = next;
+  return next;
+}
+/** …with what is mine in it: my hours, my people, whether I am in a fight of my own, and, from the leader, where the story stood before there was a round. */
+function withMyPart(write) {
+  const me = character.id, enc = activeEnc(), receipt = enc ? encounterReceiptForGM(enc.state, enc.def, null, null) : null, at = new Date().toISOString(), stood = character.activeScene?.lastTurn;
+  return withMyHours(s => {
+    let next = setEncounterState(write(s), me, receipt);
+    if (stood?.narration && !stood._round) next = openTable(next, me, stood.narration);
+    return enc ? lockAction(next, me, { called: "fight", label: "is in a fight of their own" }, { round: tableOf(next).round, at }) : backFromFight(next, me, at);
+  });
+}
+
+/** ⛔ MY CHOICE, LOCKED: what I do, what was rolled for it, and what my own game has to tell the GM about it. It is on the save before it is in the scene, so a reload
+ *  or a dead line loses neither the choice nor the roll. */
+async function lockForTable(ctx, { resolution = null, label = null, words = null, jobs = [], invitation = null }) {
+  const tiers = tierParts(ctx), act = resolution?.action || {}, ab = fullCatalog()[act.abilityId || (act.comboAbilities || [])[0]], said = act.label || label || words || "acts";
+  character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, jobs, invitation,
+    lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }), sheet: sheetPart(tiers) } };
+  character.opLossPending = false;   // this lock carries the reminder
+  if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
+  saveCharacter(character);
+  busy = false;
+  if (onPlayScreen()) { redrawPlay(); try { document.getElementById("table-status")?.scrollIntoView({ block: "center", behavior: "smooth" }); } catch { /* it is on the page */ } }
+  await sendToTable();
+}
+/** Something that happened to me that is nobody's choice, for the next round to know of; `now` is for what the whole party has to be told at once. */
+function sayAtTable(text, { now = false } = {}) {
+  character.tableSay = { sceneId: character.sharedSceneId, list: [...mySays(), { text: smartClamp(String(text), 1600), at: new Date().toISOString(), ...(now ? { now: true } : {}) }].slice(-6) };
+  return sendToTable();
+}
+/** What I have for the table goes up, as often as it takes: my choice, and what I had to say. */
+async function sendToTable() {
+  const me = character, w = myLock(), says = mySays();
+  if (_fireTestDry || _sendingTable || (!says.length && (!w || w.in))) return;
+  _sendingTable = true;
+  try {
+    const next = await writeTable(withMyPart(sc => { const s = says.reduce((a, e) => postEvent(a, { by: me.id, text: e.text, at: e.at, now: e.now }), sc); return w ? lockAction(s, me.id, w.lock, { round: w.round, at: w.at }) : s; }));
+    if (character !== me) return;
+    if (!next) { const why = /GH_STALE_BUILD/.test(lastSceneError() || "") ? "stale" : "failed"; if (w) w.why = why; else if (me.tableSay) me.tableSay.why = why; saveCharacter(me); return; }
+    const left = mySays().filter(e => !says.some(x => x.at === e.at));
+    if (left.length) me.tableSay = { sceneId: me.sharedSceneId, list: left }; else delete me.tableSay;
+    if (w) { delete w.why; w.in = tableOf(next).locks[me.id]?.at === w.at; }
+    saveCharacter(me);
+  } finally { _sendingTable = false; if (character === me) renderPartyPanel(); }
+  if (mySays().length || (!w && myLock() && !myLock().in)) return sendToTable();   // said or chosen while this was going up
+  tableTurn();
+}
+const NEVER_TOLD = (said) => `Your last choice ("${said}") was never told`;
+/** The round went on without my choice: nothing was told of it, so nothing is paid for it. */
+function roundMissed(how = (said) => `The party went on before your choice was in ("${said}")`) {
+  const w = myLock(); if (!w) return null;
+  delete character.tableLock;
+  const back = Math.min(Number(w.resolution?.energyTaken) || 0, character.maxEnergy - character.energy);
+  if (back > 0) character.energy += back;
+  return `${how(w.lock.label)}${back > 0 ? `, so its ${back} energy is yours again` : ""}.`;
+}
+
+/** What the table needs next, whoever it needs it from: the rounds I have not lived yet, and then the telling of one that is ready. Every client asks this after every
+ *  write and every look; the scene file decides who does it. */
+async function tableTurn() {
+  if (busy || _telling || _landing || _reading || !character?.sharedSceneId || !sharedScene) return;
+  if (!tableOn() && (myLock() || mySays().length)) {   // the others left before it could be told
+    const missed = roundMissed(NEVER_TOLD); delete character.tableSay; saveCharacter(character);
+    if (missed && onPlayScreen() && !activeEnc()) redrawPlay(undefined, { aside: missed });
+  }
+  if (await landRounds()) return tableTurn();
+  if (tableOn() && !activeEnc() && keepsPartyTime(character, sharedScene) && needsTelling(sharedScene) && !beingTold(sharedScene)) await tellTheRound();
+}
+/** ⛔ ONE CLIENT ASKS FOR THE ROUND. The claim, the telling and its landing are each a compare-and-swap on the scene file, so two who try make one call between them. */
+async function tellTheRound() {
+  const me = character, round = tableOf(sharedScene).round, at = new Date().toISOString();
+  _telling = true; busy = true;
+  let next = null;
+  try {
+    const claimed = await writeTable(withMyPart(sc => claimTelling(sc, { by: me.id, at, round })));
+    if (character !== me || !claimed || !isTeller(claimed, { by: me.id, at, round })) return;
+    if (onPlayScreen()) redrawPlay(); else renderPartyPanel();
+    const t = tableOf(claimed), told = { locks: Object.fromEntries(Object.entries(t.locks).map(([id, l]) => [id, l.at])), events: t.events.map(e => e.at) };
+    let result = null, why = "";
+    try {
+      const env = gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} });
+      ({ result } = await gmRound({ ...assembleGMContext("turn", env), recentTurns: [] }, claimed, { teller: me.id, time: `it is ${partyPhase(claimed) || env.time.phase} at ${placeWords(claimed.place) || env.location?.name || "this place"}` }));
+    } catch (err) { why = err?.message || "no answer"; console.warn("[table] the round was not told:", why); }
+    if (character !== me) return;
+    const done = new Date().toISOString();
+    for (let i = 0; i < 3 && !next && character === me; i++) {   // a telling that has been paid for is worth three tries at putting it down
+      if (i) await new Promise(r => setTimeout(r, 2500 * i));
+      next = await writeTable(sc => (result ? resolveRound(sc, { round, by: me.id, at: done, result, told }) : failRound(sc, { round, by: me.id, at, why })));
+    }
+  } finally {
+    _telling = false; busy = false;
+    if (character === me && character.sharedSceneId) { if (onPlayScreen()) redrawPlay(); else renderPartyPanel(); }
+  }
+  if (next && character === me) await landRounds();
+}
+
+/** Who somebody in a round is in my own story: under the name the party uses, or any of the names it knows them by. */
+function whoInMyStory(name) {
+  const reg = Object.values(character.npcRegistry || {}).filter(n => n?.name), low = (s) => String(s || "").trim().toLowerCase(), one = Object.values(tableOf(sharedScene).cast).find(c => [c.name, ...(c.aka || [])].some(x => low(x) === low(name)));
+  const names = [name, ...(one ? [one.name, ...(one.aka || [])] : [])].map(low), by = reg.filter(n => [n.name, n.trueName, ...(n.aliases || [])].some(x => x && names.includes(low(x))));
+  if (by.length) return by[0];
+  const near = reg.filter(n => names.some(x => namesMatch(n.name, x)));
+  return near.length === 1 ? near[0] : null;
+}
+/** ⛔ EVERY ROUND I HAVE NOT LIVED, oldest first, through my own save: once, whoever told it and however often I look. True when there was one. */
+async function landRounds() {
+  if (_landing || _telling || _reading || busy || !character?.sharedSceneId || !sharedScene || activeEnc()) return false;
+  const me = character, rows = roundsToTake(sharedScene, me.id, tookSoFar()), upTo = tableOf(sharedScene).round - 1;
+  if (!rows.length) {
+    if (upTo > tookSoFar()) { me.tableSeat = { ...(mineAt(me.tableSeat) || { sceneId: me.sharedSceneId, said: [] }), took: upTo }; saveCharacter(me); }   // rounds from before I sat down, or gone from the file
+    return false;
+  }
+  _landing = true; busy = true;
+  const stood = me.activeScene?.lastTurn?._mine || null;   // told to me alone since I last chose: how my own fight ended
+  let turn = null, shown = {};
+  try { for (const row of rows) { ({ turn, shown } = await landRound(row)); if (character !== me) return false; }
+    if (stood) { turn.onlyYou = [turn.onlyYou, stood].filter(Boolean).join("\n\n"); saveCharacter(character); } }
+  finally { _landing = false; busy = false; }
+  writeTable(withMyPart(sc => tookRound(sc, me.id, rows[rows.length - 1].n))).then(() => { if (character === me) { renderPartyPanel(); tableTurn(); } });
+  const went = partyWent.splice(0);
+  if (onPlayScreen()) redrawPlay(turn, { ...shown, ...(went.length ? { partyWent: went } : {}) });
+  else { partyWent.push(...went, "The round has been told."); showPartyBanner(); }
+  return true;
+}
+const SEAM = "\u2063";   // where the telling everybody reads ends and the notes on my own sheet begin
+async function landRound(row) {
+  const me = character.id, w = myLock(), mine = w && row.did?.[me]?.at === w.at ? w : null, missed = w && !mine && w.round <= row.n ? roundMissed() : null;
+  if (mine) delete character.tableLock;
+  const turn = turnOfRound(row, me, { leads: row.lead === me, nameOfMe: character.name, known: whoInMyStory }), seat = mineAt(character.tableSeat) || { sceneId: character.sharedSceneId, said: [] };
+  turn.narration += SEAM;
+  claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null;
+  character.tableSeat = { ...seat, took: row.n, said: [...(seat.said || []), row.summary].slice(-40) };   // before anything else can fail: a round is never lived twice
+  await landTurn({ ok: true, turn }, { resolution: mine?.resolution || null, exactWords: mine?.words || null, playerInput: mine ? mine.lock.label : null, jobs: mine?.jobs || [], invitation: mine?.invitation || null });
+  const [told, notes = ""] = String(turn.narration).split(SEAM);
+  turn.narration = told.trim();
+  turn.onlyYou = [turn.onlyYou, notes.trim()].filter(Boolean).join("\n\n");
+  const last = sceneTurns[sceneTurns.length - 1];
+  if (last?.summary === turn.sceneSummary) last.narration = [turn.narration, turn.onlyYou ? `(Only ${character.name} saw this: ${turn.onlyYou})` : ""].filter(Boolean).join("\n\n");
+  if (turn.sceneEnded) character.tableSeat.said = [];   // it is in the chronicle already
+  saveCharacter(character);
+  return { turn, shown: { ...(mine ? { playerBeat: { label: mine.lock.label, playerWords: mine.words, ...(mine.resolution?.degree && mine.resolution.degree !== "auto" ? { resolution: mine.resolution } : {}) } } : {}), ...(missed ? { aside: `${missed} Choose from where things stand now.` } : {}) } };
+}
+/** A telling of my own while the party's round stands on the page (a craft come ripe, somebody joining me): it goes under the round, and leaves it where it is. */
+function underTheRound(turn, round) {
+  Object.assign(turn, { onlyYou: [round.onlyYou, turn.narration].filter(Boolean).join("\n\n"), narration: round.narration, choices: round.choices, _round: round._round });
+}
+/** ⛔ A SCENE OPENS FOR THE PARTY, not for one of them: an arrival, a morning, the end of a road. It is put to the table, and told to everybody at once. */
+async function openAtTable(prompt, news, aside) {
+  if (!prompt && await landRounds()) return;
+  const last = !prompt ? lastRound(sharedScene) : null;
+  if (last) {   // nothing new has happened: the party's scene is the one already told
+    const { narration, onlyYou, choices } = turnOfRound(last, character.id, { nameOfMe: character.name });
+    redrawPlay({ narration, onlyYou, choices, sceneSummary: last.summary, _round: last.n }, { newsFlash: news, aside }); return;
+  }
+  redrawPlay(character.activeScene?.lastTurn || null, { newsFlash: news, aside });
+  await sayAtTable(`(Told by ${character.name}'s game: "the character" is ${character.name}${leaderOf(sharedScene) === character.id ? ", and the party is with them" : ""}.) ${prompt || "Set the scene where they are now, and what is happening there."}`, { now: true });
+}
+
+/** ⛔ S5 · WHAT GOES HOME when I leave. Each round has put its own changes in my save already; this is what no one round says: the people I only met at this table, the
+ *  whole name of somebody I knew by half of one, what was shown or said there, and one line for the chronicle. It works from the save alone when the scene is gone. */
+function takeTableHome() {
+  const seat = mineAt(character.tableSeat), others = (sharedScene?.party || []).filter(m => m.characterId !== character.id).map(m => m.name);
+  if (sharedScene && seat) {
+    const reg = Object.values(character.npcRegistry || {}).filter(n => n?.name), d = digestTable(sharedScene, character.id, { people: reg.map(n => ({ id: n.id, name: n.name, title: n.title, aka: [...(n.aliases || []), n.trueName].filter(Boolean) })), facts: (character.establishedFacts || []).map(f => f?.text).filter(Boolean) });
+    const day = readClock(character.clock).day, loc = CONTENT.locations?.[character.currentLocationId] || null;
+    for (let i = 0; i < d.people.length; i += 5) applyNpcUpdates(character, d.people.slice(i, i + 5).map(p => ({ op: p.id ? "update" : "meet", npcId: p.id || p.name, name: p.name, ...(p.fuller ? { revealName: p.name } : {}), ...(p.title ? { title: p.title } : {}), ...(p.role && !p.id ? { role: p.role } : {}), ...(p.about && !p.id ? { description: p.about } : {}), ...(p.r ? { relationshipDelta: p.r } : {}), ...(p.seen && !p.id ? { note: p.seen } : {}) })), { day, npcs: CONTENT.npcs || {}, powers: CONTENT.powers || [] });
+    if (d.facts.length) applyFactUpdates(character, d.facts.flatMap(f => (f.basis !== "said" ? [{ op: "add", text: f.text }] : [{ op: "claim", text: f.text, saidBy: (f.saidBy && whoInMyStory(f.saidBy)?.id) || f.saidBy || undefined, truth: "open" }, ...({ confirmed: [{ op: "confirm", text: f.text }], refuted: [{ op: "refute", text: f.text }], exposed: [{ op: "expose", text: f.text }] }[f.status] || [])])), { day, locationId: character.currentLocationId, regionId: loc?.regionId || null });
+  }
+  if (seat?.said?.length) (character.chronicle = character.chronicle || []).push(smartClamp(`${others.length ? `With ${others.join(" and ")}. ` : ""}${seat.said.join(" ")}`, 900));
+  delete character.tableSeat; delete character.tableSay;
+}
+
+/** Who the party is waiting for, what I have chosen, and what the leader may do about it. The column IS the party here, so there is no dock. */
+function tableStatusHTML() {
+  const t = tableOf(sharedScene), me = character.id, lead = leaderOf(sharedScene), iLead = lead === me, waiting = waitingOn(sharedScene), w = myLock(), telling = _telling || beingTold(sharedScene), wants = intentsOf(sharedScene);
+  const CALLED = { guard: "holding back this round", gm: "played by the GM this round", fight: "in a fight of their own" };
+  const who = sharedScene.party.map(m => {
+    const id = m.characterId, had = t.locks[id], l = id === me && w ? w.lock : had?.called === "fight" && id === me ? null : had, want = wants.find(i => i.by === id), bond = partyBondOf(character, id);
+    return `<li class="ts-who"><span class="ts-name">${id === lead ? "<span class='pp-crown' aria-hidden='true'>\u265b</span> " : ""}${esc(m.name)}${id === me ? " (you)" : ""}${id === lead ? "<span class='sr-only'> leads</span>" : ""}</span>
+      <span class="pp-tag ${l ? "pp-locked" : "pp-waiting"}">${l?.called ? CALLED[l.called] : l ? "has chosen" : telling ? "waiting" : "choosing\u2026"}</span>${t.held[id] ? ` <span class="hint">waited for ${t.held[id]}\u00d7</span>` : ""}${bond.score > 0 ? ` <span class="hint" title="They have been listened to, and it counts between your characters">\u2661 ${bond.score}</span>` : ""}
+      ${want ? `<div class="pp-intent">wants: ${esc(want.text)}</div>` : ""}</li>`;
+  }).join("");
+  const r = w?.resolution, rolled = r?.roll != null && r.degree ? ` <span class="hint">(${esc(String(r.degree).replace("_", " "))}: ${r.roll} against ${r.chance})</span>` : "", others = waiting.filter(id => id !== me), names = (ids) => ids.map(id => shortName(partyNameOf(id)) || partyNameOf(id)).join(" and ");
+  const unsent = w?.why || mineAt(character.tableSay)?.why;
+  const line = t.failed && !telling ? `<div class="ts-failed"><strong>The GM could not tell this round.</strong> Everybody's choices stand. <button class="opt pp-mini" data-tt-again="1">Try again</button></div>`
+    : telling ? `<div class="thinking ts-telling"><span class="think-dot" aria-hidden="true"></span>The round is being told\u2026</div>`
+    : w ? `<p class="ts-mine">You chose: <strong>${esc(w.lock.label)}</strong>${rolled}. ${others.length ? `Waiting for ${esc(names(others))}.` : "Everybody has chosen."}</p>`
+    : `<p class="ts-mine">${others.length ? "Choose what you do. The round is told once everybody has." : `Everybody else has chosen. The round waits for you.`}</p>`;
+  const calls = iLead && w && !telling && others.length ? others.map(id => `<div class="ts-call"><span class="hint">${esc(partyNameOf(id))} has not chosen:</span>
+      <button class="opt pp-mini" data-tt-call="wait" data-tt-who="${esc(id)}">Wait for them</button>
+      <button class="opt pp-mini" data-tt-call="guard" data-tt-who="${esc(id)}">Go on, they hold back</button>
+      <button class="opt pp-mini" data-tt-call="gm" data-tt-who="${esc(id)}">Let the GM play them</button></div>`).join("") : "";
+  return `<section class="table-status" aria-label="The party">
+    <div class="ts-top"><strong>The party</strong><span class="hint">${[partyPhase(sharedScene), placeWords(sharedScene.place)].filter(Boolean).map(x => ` \u00b7 ${esc(x)}`).join("")}</span></div>
+    <ul>${who}</ul>
+    <div role="status">${line}${unsent ? `<div class="pp-unsent"><strong>That hasn't reached the party yet.</strong> ${unsent === "stale" ? `A new version of the game is out. Reload to send it. <button class="opt pp-mini" data-pp-reload="1">Reload now</button>` : "It will be sent again in a moment."}</div>` : unsentHTML()}</div>
+    ${calls}${partyFightHTML()}
+    <details class="ts-more"${_tableMore ? " open" : ""}><summary>Wants and the lead</summary>
+      <div class="pp-intent-row"><input id="pp-intent" aria-label="Tell the party what you want" placeholder="Tell the party what you want" value="${esc(_ppDraft)}" maxlength="120"><button class="opt pp-mini" data-pp-intent="1">Say it</button></div>
+      <div class="opt-row">${iLead ? sharedScene.party.filter(m => m.characterId !== me).map(m => `<button class="opt pp-mini" data-pp-pass="${esc(m.characterId)}">Pass the lead to ${esc(shortName(m.name) || m.name)}</button>`).join("") : `<button class="opt pp-mini" data-pp-take="1">Take the lead</button>`}</div>
+    </details>
+  </section>`;
+}
+/** The table's two places on the page, drawn again by themselves: a look at the scene never touches what is being read or typed. */
+function paintTable() {
+  const slot = document.getElementById("table-status"), chat = document.getElementById("table-chat-slot"); if (!slot || !chat) return false;
+  if (_chatOpen === null) _chatOpen = window.innerWidth > 600;
+  const focus = ["pp-intent", "tc-text"].includes(document.activeElement?.id) && document.activeElement, where = focus ? { id: focus.id, at: focus.selectionStart } : null, fresh = _chatOpen ? 0 : chatNew();
+  slot.innerHTML = tableStatusHTML();
+  chat.innerHTML = `<details class="tc-fold"${_chatOpen ? " open" : ""}><summary>Table chat${fresh ? ` <span class="pp-tag pp-waiting">${fresh} new</span>` : ""}</summary>${chatHTML()}</details>`;
+  wirePartyButtons(slot);
+  for (const b of slot.querySelectorAll("[data-tt-call]")) b.onclick = () => callAtTable(b.dataset.ttWho, b.dataset.ttCall);
+  const again = slot.querySelector("[data-tt-again]"); if (again) again.onclick = () => { again.disabled = true; const n = tableOf(sharedScene).round; writeTable(sc => askAgain(sc, { round: n })).then(() => { renderPartyPanel(); tableTurn(); }); };
+  slot.querySelector(".ts-more").ontoggle = (e) => { _tableMore = e.target.open; };
+  chat.querySelector("details").ontoggle = (e) => { if (_chatOpen === e.target.open) return; _chatOpen = e.target.open; renderPartyPanel(); };
+  if (_chatOpen) wireChat(chat);
+  if (where) { const el = document.getElementById(where.id); if (el) { el.focus({ preventScroll: true }); const i = Math.min(where.at ?? el.value.length, el.value.length); el.setSelectionRange(i, i); } }
+  const held = !!tableHolds(), go = document.getElementById("freeform-go");
+  for (const b of document.querySelectorAll(".play [data-choice], .play [data-tunecommit], #gambit-open")) b.disabled = held || busy;
+  if (go && !askMode) go.disabled = held || busy;
+  return true;
+}
+/** The leader's call on somebody who has not chosen: whether the party goes on, never what they do. */
+async function callAtTable(id, choice) {
+  const round = tableOf(sharedScene).round, at = new Date().toISOString(), me = character.id;
+  await writeTable(sc => callStraggler(sc, me, id, choice, { round, at }));
+  renderPartyPanel(); tableTurn();
+}
 
 /** World-tick choke point: run whenever the character (re)enters play or the
  *  clock jumps. Returns fresh news to show the player once. */
@@ -11121,8 +11400,9 @@ async function enterPlay() {
   pruneEmptyGalleryTiles(character); // SNG-136: drop any failed-gen blank tiles
   noteArtifactMarks(character);       // ⛔ SNG-642 §5 (C16): an artifact in your hands IS its mark, caught up on load
   ensureBondPortraits(character);    // SNG-136: retro backfill — an already-devoted bond (Pell) gets its portrait once
+  let met776 = null;
   if (character.sharedSceneId && syncEnabled()) {
-    fetchScene(character.sharedSceneId).then(sc => {
+    met776 = fetchScene(character.sharedSceneId).then(sc => {
       if (sc && sc.party.some(m => m.characterId === character.id)) {
         sharedScene = sc;
         // ⛔ AEVI 12-12: beats the player never caught up on come back as the banner, not into the void. A save from before this
@@ -11135,8 +11415,10 @@ async function enterPlay() {
         _chatSeen = String(character.partySeen?.chat || "");
         renderPartyPanel();                       // the panel now, not at the first poll twenty seconds later
         if (sc.party.find(m => m.characterId === character.id)?.rating !== ratingCeiling(profile) || !Object.values(tableOf(sc).cast).some(c => c.toward?.[character.id])) partySceneOr(seatMine());   // CCODE-774: a party that met before it had a table
+        if (tableOn()) { pendingPartyBeats = []; markPartySeen(sc); if (onPlayScreen() && !busy) redrawPlay(); sendToTable(); }   // CCODE-776: the page becomes the table, with whatever was told while I was away
+        tableTurn();
         if (pendingPartyBeats.length) showPartyBanner();
-        if (!partyPoll) partyPoll = setInterval(pollPartyScene, 20000);
+        watchParty();
       }
       else { character.sharedSceneId = null; saveCharacter(character); }
     });
@@ -11176,13 +11458,16 @@ async function enterPlay() {
     sceneSubPlace = character.activeScene.subPlace || null;
     renderPlay(character.activeScene.lastTurn, { resumed: true, newsFlash: news, aside: backfillAside });
   } else {
-    startScene(undefined, news, backfillAside);
+    if (met776) await raceTimeout(met776, 9000, "GH_TIMEOUT").catch(() => null);   // CCODE-776: whether a scene opens for me alone is the party's to say
+    if (!busy) startScene(undefined, news, backfillAside);
   }
   // SNG-098 C: a skill-battle in progress resumes into the contest panel (never stranded mid-fight on reload).
   if (character.activeEncounter?.state?.mode === "skill_battle") renderSkillBattle();
 }
 
-async function startScene(prompt = "(Scene opening — set the scene where the character currently is and present the situation.)", news = [], aside = null) {
+async function startScene(prompt = null, news = [], aside = null) {
+  if (tableOn() && !activeEnc()) return openAtTable(prompt, news, aside);
+  prompt = prompt || "(Scene opening — set the scene where the character currently is and present the situation.)";
   gambitHintDismissed = false; // SNG-031: a new scene may be plan-apt again
   sceneGenCount = 0;           // SNG-BATCH-9: fresh generation budget each scene
   sceneArtCount = 0;           // SNG-035: fresh moment-art budget each scene
@@ -11282,8 +11567,9 @@ function gmEnv(extra = {}) {
   };
 }
 
-async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
+async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = false, label = null }) {
   busy = true;
+  const under776 = tableOn() && !activeEnc() ? character.activeScene?.lastTurn || null : null;   // CCODE-776: the round on the page, for a telling of my own beside it
   // SNG-075: an encounter the narrative-time roll turned up last beat is WOVEN into this turn.
   const weave = pendingWeave; pendingWeave = null;
   // SNG-237 Fix B: the ENGINE has judged texture-vs-challenge (weave.decisive; OQ2 — the GM must not re-derive
@@ -11467,15 +11753,23 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   if (isDevMode()) env.tally = (character._promptRows = character._promptRows || {});
   const turnCtx354 = assembleGMContext("turn", env);
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
-  const partners773 = partnersNow();
-  const result = await gmTurn(turnCtx354, { tier, partners: partners773, people: partners773.length ? peopleHere() : null, action: [resolution?.action?.label, exactWords].filter(Boolean).join(" ") });
+  // ⛔ CCODE-776: with the party at one table a choice is not told by itself. It locks, and the round is told when everybody has chosen.
+  if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
+  const result = await gmTurn(turnCtx354, { tier });
   busy = false;
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
+  const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
+  try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, movedOn: !!turnCtx354.worldMovedOnDetail }); } finally { _landing = was776; }
+  if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
+  return result;
+}
+
+/** A telling that came back, lived: its ops applied, its people met, its picture made. A turn of my own comes through here, and so does my part of a round. */
+async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false } = {}) {
+  const partners773 = partnersNow();
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
-  if (result.voiced) {   // Aevi's F121: kept on the save, so a telling that spoke for someone can be read back
-    character._partnerVoiced = [...(character._partnerVoiced || []), { at: new Date().toISOString(), ...result.voiced }].slice(-12);
-    console.warn(`[party] the telling spoke for ${result.voiced.who.join(" and ")}${result.voiced.retried ? "; asked again" : ""}${result.voiced.cut.length ? "; cut" : ""}`);
-  }
+  // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
+  if (partners773.length && !result.turn._round) { const said = voicesPartner(result.turn?.narration, partners773); if (said.length) character._partnerVoiced = [...(character._partnerVoiced || []), { at: new Date().toISOString(), who: [...new Set(said.map(h => h.who))], sentences: said.map(h => h.sentence).slice(0, 4) }].slice(-12); }
   // ⛔ CCODE-436 — THE GM'S AXES ARE CLEANED HERE, ONCE, for every reader after: the button's chance, the preview, the action, the stored
   // beat. Its choices returned the schema's placeholder literally (`"axes": {"spectrumId": 0.4}`) and 13 of 16 saves drifted into it.
   // A drop is COUNTED where the intent parser's are, so the dev report can see the GM still doing it.
@@ -11491,11 +11785,11 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
       ...drops436.map(d => ({ at: new Date().toISOString(), key: d.key, value: d.value, why: d.why, from: d.from }))].slice(-20);
   } catch { /* cleaning never blocks a beat the player waited for */ }
   // ⛔ CCODE-410: the beat that carried the invitation came back — NOW it has been said, once, and leaves the queue.
-  if (invitation410) { try { invitationSaid(character.worldState, invitation410.subjectId, readClock(character.clock).day); } catch { /* bookkeeping never blocks a beat */ } }
+  if (invitation) { try { invitationSaid(character.worldState, invitation, readClock(character.clock).day); } catch { /* bookkeeping never blocks a beat */ } }
   // ⛔ CCODE-420: a job's result is TOLD once the beat that carried it came back — never when it was merely queued
-  if (jobsTold420.length) { try { markJobsTold(character, jobsTold420); } catch { /* bookkeeping never blocks a beat */ } }
+  if (jobs?.length) { try { markJobsTold(character, jobs); } catch { /* bookkeeping never blocks a beat */ } }
   // ⛔ CCODE-354: a beat on which "the world moved on" actually REACHED the GM is a beat counted — three, then it rests.
-  if (turnCtx354.worldMovedOnDetail) { try { noteWorldMovedOnShown(character); } catch { /* a count, never a blocker */ } }
+  if (movedOn) { try { noteWorldMovedOnShown(character); } catch { /* a count, never a blocker */ } }
   // SNG-009: track op loss so the next turn's GM restates missed updates
   if (result.opsLost) { character.opLossPending = true; character.opLossLog = [...(character.opLossLog || []), { at: new Date().toISOString() }].slice(-3); }
   else character.opLossPending = false;
@@ -11671,7 +11965,6 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   }
   // SNG-197 p2: a co-activation that ripened this turn earns a braid — authored, minted, given its moment.
   await maybeMintBraids(result.turn);
-  return result;
 }
 
 // ---------- SNG-197 part 2: the braid is a MOMENT ----------
@@ -13348,6 +13641,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // days and the world's count can never drift into a disagreement to paper over. A sane floor of a
   // quarter-hour stays so a beat still ticks; there is no ceiling.
   let hours = declared ? Math.max(0.25, declaredHours) : beatDefault;
+  if (turn._round && !turn._leads) hours = 0;   // CCODE-776: a round's hours are the leader's to count, once; the party's clock brings them here
   if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
@@ -13646,9 +13940,10 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     }
   }
   // SNG-075: the valley is alive in narrative play too — maybe turn something up (woven next turn)
-  maybeNarrativeEncounter(turn, resolution);
+  const road776 = !tableOn() || (turn._round && turn._leads);   // CCODE-776: what the road turns up, it turns up for the party, and the leader brings it
+  if (road776) maybeNarrativeEncounter(turn, resolution);
   // SNG-080: the world must PUSH — if nothing has happened for a while, make it happen (woven next turn)
-  maybeWorldPressure(turn, resolution);
+  if (road776) maybeWorldPressure(turn, resolution);
   if (gambitHintCooldown > 0) gambitHintCooldown--; // SNG-077: tick down the gambit-hint quiet period
   // SNG-190 §5 / SNG-189 §1: sceneSummary becomes the ONLY durable record of a scene, but the model
   // sometimes returns an OBJECT that still parses — pushed raw into the chronicle (below) it rendered
@@ -13675,9 +13970,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   }
   if (iFollow() && sharedScene.place && keepsPartyTime(character, sharedScene)) standWithLeader(sharedScene.place);   // CCODE-771: and in the leader's room
   // party: publish this beat to the shared scene (fire-and-forget)
-  if (sharedScene && turn.sceneSummary) publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration);
+  if (sharedScene && turn.sceneSummary && !turn._round) { if (tableOn()) sayAtTable(`${character.name}: ${turn.sceneSummary}`); else publishPartyBeat(resolution?.action?.label || "acted", resolution?.degree ?? null, turn.sceneSummary, turn.narration); }
   // ⛔ SPEC_intent_heard_and_unheard — settled on the LEADER'S turn, because the leader's turn IS the party's decision.
-  if (sharedScene && turn.sceneSummary) settleIntents(turn);
+  if (sharedScene && turn.sceneSummary && (turn._round || !tableOn())) settleIntents(turn);
   // chronicle + scene persistence
   if (turn.sceneSummary) {
     sceneTurns.push({ player: playerWords || null, summary: turn.sceneSummary, narration: turn.narration || "" }); // SNG-081: keep the player's half
@@ -13695,7 +13990,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // ⛔ NEVER MID-ACTION: an open encounter is a hanging question, and cutting a scene there would strand
   // the player mid-swing. In that case the pressure simply persists into the next beat.
   const hardClose = CONTENT.rules?.scene?.hardCloseBeats ?? 14;
-  if (!turn.sceneEnded && sceneBeats >= hardClose && !activeEnc() && turn.sceneSummary) {
+  if (!turn.sceneEnded && sceneBeats >= hardClose && !activeEnc() && turn.sceneSummary && !turn._round) {   // CCODE-776: a party's scene is closed for all of them or not at all
     turn.sceneEnded = true;
     character.chronicle.push(turn.sceneSummary);
     sceneTurns = []; sceneState = null; sceneSubPlace = null; character._intentAsked = null;
@@ -14042,6 +14337,7 @@ function coliseumStrip() {
 
 async function onChoice(choice) {
   if (busy) return;
+  { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776
   // SNG-145: while an intent gate stands, the gate IS the choice — answer it first.
   if (character._pendingIntent) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Answer the moment of intent first — it's waiting on you." }); return; }
   lastPlayerAction = choice?.label || choice?.exactWords || null; // SNG-066: for feedback forensics
@@ -14535,12 +14831,13 @@ async function onChoice(choice) {
     }
   }
   renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, resolution } });
-  const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null, itemAdvance: itemsAdvanced });
+  const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null, itemAdvance: itemsAdvanced, solo: !!enc });   // CCODE-776: the last blow of a fight of my own is not a choice at the table
   if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, resolution }, degraded: result.degraded, itemsAdvanced });
 }
 
 async function onFreeform(text) {
-  if (busy || !text.trim()) return;
+  if (busy || _reading || !text.trim()) return;
+  { const wait = tableHolds(); if (wait) { redrawPlay(undefined, { aside: wait }); return; } }   // CCODE-776: and what was typed stays in the box
   if (character._pendingIntent) { renderPlay(character.activeScene?.lastTurn || null, { aside: "Answer the moment of intent first — it's waiting on you." }); return; } // SNG-145
   // SNG-246 BUG1: in a SKILL BATTLE, a typed move is declared through sbDeclare — the skill-battle round driver —
   // never the freeform→parseIntent→onChoice→duelRound path (that would corrupt the momentum state, double-spend
@@ -14559,7 +14856,8 @@ async function onFreeform(text) {
   // ⛔ SNG-547 O5: the twelve authored spectrum ids, so a misspelled key is REJECTED rather than stored as an axis nothing reads.
   // ⚠️ THE LOADED DOC IS THE WHOLE FILE, not the array — `CONTENT.spectrums.spectrums` is the list, and reading the envelope hands
   // the whitelist zero ids, which silently turns the check off. Measured before wiring it rather than after.
-  const intent = await parseIntent(text, character, location, fullCatalog(), { spectrumIds: (CONTENT.spectrums?.spectrums || []).map(s => s && s.id).filter(Boolean) });
+  _reading = true;   // CCODE-776: a round that comes back meanwhile waits until this has been read
+  const intent = await parseIntent(text, character, location, fullCatalog(), { spectrumIds: (CONTENT.spectrums?.spectrums || []).map(s => s && s.id).filter(Boolean) }).finally(() => { _reading = false; });
   // ⛔ SNG-547 O5 — "AND COUNT A DROPPED AXIS IN THE TASK TELEMETRY." The validation was built and its RESULT
   // had no reader: `axesDropped` was computed, returned, and consumed by nothing.
   //
@@ -14661,6 +14959,7 @@ async function fireEncounter(entryOrFlavor, { dev = false, news = [], aggressor 
     } catch { /* a read is a grace, never a blocker on the offer */ }
   }
   if (character.activeScene) { character.activeScene.lastTurn = offerTurn; saveCharacter(character); }
+  if (tableOn() && offer.narration) sayAtTable(`What has come upon ${character.name} just now, read by ${character.name} alone so far: ${offer.narration}`);   // CCODE-776: the others hear of it in the next telling
   renderPlay(offerTurn, { newsFlash: news, playerBeat: dev ? { label: `🔧 test encounter: ${entry.flavor} (${entry.id})` } : null });
   return true;
 }
@@ -15050,7 +15349,7 @@ async function answerIntent(optionId) {
   // GM-raised gate: no escrowed act — the confirmed intent returns as a synthetic beat.
   saveCharacter(character);
   renderPlay(null, { thinking: "…", playerBeat: { label } });
-  const result = await runGM({ resolution: null, playerInput: `(${intentNoteFor(g, optionId)} Continue the scene from the player's confirmed choice.)` });
+  const result = await runGM({ resolution: null, label, playerInput: `(${intentNoteFor(g, optionId)} Continue the scene from the player's confirmed choice.)` });
   if (result) renderPlay(result.turn, { playerBeat: { label }, degraded: result.degraded });
 }
 
@@ -15079,6 +15378,10 @@ async function answerLedger(send) {
 async function endSceneNow() {
   if (busy || !character) return;
   if (!sceneTurns.length) { renderPlay(character.activeScene?.lastTurn || null, { aside: "There's no scene open yet — take an action first." }); return; }
+  if (tableOn()) {   // CCODE-776: the party's scene ends for all of them, when the leader says
+    if (!await leaderDecides(l => `The scene is everybody's, and it ends when ${l} says so.`, "bring this scene to a close")) startScene(`(The party brings this scene to a close. Tell one short closing moment that lets what is happening finish naturally; nobody is moved and nothing unresolved is forced shut. Set "sceneEnded": true in "world", and make "summary" a summing-up of the whole scene.)`);
+    return;
+  }
   const beats = sceneTurns.length;
   renderPlay(null, { thinking: "Drawing the scene to a close…" });
   const result = await runGM({ resolution: null, playerInput:
@@ -29160,8 +29463,9 @@ function renderPlay(turn, opts = {}) {
     ? `<button class="beat-speak" id="do-speak" title="Read this beat aloud. Narration only — choices and costs are not spoken.">${_speaking ? "⏸ Stop" : "▶ Read aloud"}</button>`
     : "";
   const beatHtml = (turn && turn.narration)
-    ? `<div class="beat" id="beat-now">${beatSpeakCtl}${turn.narration.split(/\n\n+/).map(renderProseHtml).join("")}</div>`
+    ? `<div class="beat" id="beat-now">${beatSpeakCtl}${turn.narration.split(/\n\n+/).map(renderProseHtml).join("")}</div>${turn.onlyYou ? `<section class="only-you" aria-label="Only you see this"><div class="sys-label">Only you see this</div>${turn.onlyYou.split(/\n\n+/).map(renderProseHtml).join("")}</section>` : ""}`
     : "";
+  const atTable = tableOn() && !activeEnc();   // CCODE-776 (S4): the column is the party's: the telling, my part, who has chosen, my choices, the talk
   let beatPlacedInRibbon = false;   // set when the ribbon takes it, so it can never render twice
 
   // SNG-088B / SNG-091: the GM sketched a plan this turn — open the builder pre-filled instead of the
@@ -29913,7 +30217,7 @@ function renderPlay(turn, opts = {}) {
     if (syncEnabled() && turn.narration) main += `<div class="turn-post"><button class="opt" id="post-to-feed" title="Share this moment with the family — it appears in their feed, lensed to their rating. Not canon: it never changes anyone's game.">📮 Post to feed</button></div>`;
     // SNG-242 §5c: re-tell THIS beat beautifully — same events, richer prose. State-safe (reads the committed
     // outcome, never re-rolls). Shown when there's real narration + a key (not on a degraded/opless beat).
-    if (getApiKey() && turn.narration && !opts.degraded && !turn._retold) main += `<div class="turn-retell"><button class="opt" id="retell-rich" title="Re-tell this beat beautifully — the same events, a fuller telling. It never changes what happened.">✦ Tell it again, richer</button></div>`;
+    if (getApiKey() && turn.narration && !opts.degraded && !turn._retold && !turn._round) main += `<div class="turn-retell"><button class="opt" id="retell-rich" title="Re-tell this beat beautifully — the same events, a fuller telling. It never changes what happened.">✦ Tell it again, richer</button></div>`;
     if (opts.degraded) main += `<div class="degraded-note">(${esc(turn._opNote || "The GM's structured reply failed — plain narration mode this turn.")})</div>`;
     // CCODE-44: the pre-fight READ — how hard, and why. Sits directly above stand-and-fight / back-away, because
     // it exists to make that choice a decision rather than a coin flip.
@@ -29941,7 +30245,7 @@ function renderPlay(turn, opts = {}) {
     }
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
-      const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn</span>` : "";   // CCODE-773
+      const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${atTable ? `for ${esc(c.toPartner.name)}` : `${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn`}</span>` : "";   // CCODE-773; at the table they take it in the same telling
       const action = { label: c.label, attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
       const sp = spendOf(c);
       if (sp.crafts.length) {
@@ -30015,6 +30319,7 @@ function renderPlay(turn, opts = {}) {
     // rules bind either way (onChoice/onFreeform route through duelRound/challengeStage/puzzleAttempt on an
     // active encounter). This is Erik's ask: obviously in an encounter, moves grouped in the gear, not clunky.
   }
+  if (atTable) { const at = main.lastIndexOf('<div class="choices">'), slot = `<div id="table-status"></div>`; main = turn && at >= 0 ? main.slice(0, at) + slot + main.slice(at) : main + slot; }
   // ⛔ AEVI 12-12 — WHAT THE PARTY DID SINCE YOUR LAST TURN goes AFTER your own telling and before your choices, under its own label:
   // read top to bottom it is your turn, then theirs, then what you do now. As an italic aside it sat ABOVE your older telling in
   // the same type, and nothing showed where theirs ended (Erik: "the catch up doesn't show you fully what has happened").
@@ -30022,7 +30327,7 @@ function renderPlay(turn, opts = {}) {
     const blk = `<div class="party-catchup"><div class="sys-label">Since your last turn</div>${(opts.partyCatchup || []).map(b =>
       `<div class="pc-beat"><div class="pc-who">${b.told ? `As <strong>${esc(shortName(b.name))}</strong>'s story told it` : `<strong>${esc(b.name)}</strong>`} \u2014 ${esc(b.label)}${b.degree && b.degree !== "auto" ? ` <span class="hint">(${esc(String(b.degree).replace("_", " "))})</span>` : ""}</div>${
         String(b.told || b.summary || "").split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`).join("")}${opts.partyWent?.length ? `<div class="pc-beat"><p>${esc(opts.partyWent.join(" "))}</p></div>` : ""}</div>`;
-    const at = main.indexOf('<div class="choices">');
+    const at = main.indexOf(atTable ? '<div id="table-status">' : '<div class="choices">');
     main = at >= 0 ? main.slice(0, at) + blk + main.slice(at) : main + blk;
   }
   main += `</div>`;
@@ -30057,6 +30362,7 @@ function renderPlay(turn, opts = {}) {
             default still lives in Settings, and `_richNextTurn` stays wired for it. */""}
       <button id="gambit-open" class="mode-toggle ${apt ? "apt" : ""}" title="Plan a multi-step gambit" ${busy ? "disabled" : ""}>⚙ Plan</button></div>`;
   }
+  if (atTable) main += `<div id="table-chat-slot"></div>`;
   if (isDev()) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${
@@ -30079,7 +30385,7 @@ function renderPlay(turn, opts = {}) {
   {
     const told = app.querySelector("#beat-now"), mine = app.querySelector(".beat.player-action"), aside = app.querySelector(".gm-aside");
     if (opts.thinking) sayAloud("The story is being told.");
-    else sayAloud(opts.gmAside ? aside?.textContent : told && [...told.querySelectorAll("p")].map(p => p.textContent).join(" "));
+    else sayAloud(opts.gmAside ? aside?.textContent : told && [...app.querySelectorAll("#beat-now p, .only-you p")].map(p => p.textContent).join(" "));
     if (!opts.thinking && opts.playerBeat && document.activeElement === document.body) { const at = mine || told; if (at) { at.tabIndex = -1; at.focus({ preventScroll: true }); } }
   }
   if (opts.thinking) {
@@ -30325,7 +30631,7 @@ function renderPlay(turn, opts = {}) {
     retellBtn.disabled = true; retellBtn.textContent = "✦ Retelling…";
     try {
       const richer = await reNarrateRich(turn.narration, { ratingLine: ratingLineForGM(tellingCeiling()) });
-      if (richer && !voicesPartner(richer, partnersNow(), { people: peopleHere() }).length) {   // CCODE-773: a fuller telling may not put words in another player's mouth either
+      if (richer) {
         turn.narration = richer; turn._retold = true;
         if (character.activeScene && character.activeScene.lastTurn === turn) { try { saveCharacter(character); } catch { /* display-only enrich */ } }
         renderPlay(turn, opts);
@@ -30390,7 +30696,8 @@ function renderPlay(turn, opts = {}) {
   const leaveBtn = document.getElementById("party-leave");
   if (leaveBtn) leaveBtn.onclick = () => leavePartyScene();
   // turn gate: not your turn → choices and Act wait (Ask GM stays open)
-  if (sharedScene && !isMyTurn(sharedScene, character.id)) {
+  if (atTable) renderPartyPanel();
+  else if (sharedScene && !tableOn() && !isMyTurn(sharedScene, character.id)) {
     for (const b of app.querySelectorAll("[data-choice], [data-encact], #gambit-open")) b.disabled = true;
     const goBtn = document.getElementById("freeform-go");
     if (goBtn && !askMode) goBtn.disabled = true;
@@ -30417,7 +30724,7 @@ function renderPlay(turn, opts = {}) {
   const ghX = document.getElementById("gambit-hint-x");
   if (ghX) ghX.onclick = () => { gambitHintDismissed = true; gambitHintCooldown = 4; renderPlay(turn, opts); }; // SNG-077: dismissal sticks + a cooldown
   const retry = document.getElementById("retry");
-  if (retry) retry.onclick = () => startScene("(Retry the previous beat — pick up smoothly from where the story last stood.)");
+  if (retry) retry.onclick = () => tableOn() && !activeEnc() ? redrawPlay() : startScene("(Retry the previous beat — pick up smoothly from where the story last stood.)");
 }
 
 // ---------- utils ----------

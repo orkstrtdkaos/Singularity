@@ -666,6 +666,7 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
       }
     }
     if (u.description && !n.description) n.description = smartClamp(String(u.description), 600); // SNG-152
+    if (u.title && !n.title) n.title = smartClamp(String(u.title), 80);   // CCODE-776: an office learned later is learned (SNG-638 N5 kept it only from the first meeting)
     if (u.gender && !n.gender) n.gender = String(u.gender).slice(0, 40);       // SNG-143: fill it the first time the GM records it
     if (u.pronouns && !n.pronouns) n.pronouns = String(u.pronouns).slice(0, 40);
     if (u.revealName) {

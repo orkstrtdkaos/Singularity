@@ -260,6 +260,55 @@
               }
             }
           }
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "locks": {
+          "type": "object",
+          "description": "This round's choices, by member: what they do and what was rolled for it."
+        },
+        "held": {
+          "type": "object"
+        },
+        "telling": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Who is asking the GM for this round, and since when."
+        },
+        "failed": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 6,
+          "description": "What has happened that is nobody's choice: an arrival, a night, the end of a fight. `now` is one the party has to be told at once."
+        },
+        "rounds": {
+          "type": "array",
+          "maxItems": 8,
+          "description": "The last rounds told."
+        },
+        "took": {
+          "type": "object",
+          "description": "The last round each member has taken into their own save."
+        },
+        "before": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "Where the leader's story stood when the party came together. The first round is told from there, and it goes when that round lands."
+        },
+        "sheets": {
+          "type": "object",
+          "description": "What each player's game says the GM needs of their sheet, sent with their choice."
         }
       }
     }

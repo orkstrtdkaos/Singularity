@@ -1892,6 +1892,36 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .party-panel .pp-head { color: var(--ink); margin-bottom: 4px; }
 .party-panel .pp-bar { height: 6px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin: 4px 0; }
 .party-panel .pp-bar-fill { height: 100%; background: var(--accent); transition: width .3s ease; }
+/* CCODE-776: the shared table. The column is the party's: the telling, my part of it, who has chosen, my choices, the talk. */
+.only-you { margin: 0 0 18px; padding: 10px 14px; border-left: 3px solid var(--accent2); background: var(--panel2); border-radius: 0 8px 8px 0; }
+.only-you p { margin: 0 0 10px; }
+.only-you p:last-child { margin-bottom: 0; }
+.table-status { margin: 18px 0 4px; padding: 10px 14px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; font-family: var(--font-ui); font-size: 13px; }
+.table-status .ts-top strong { color: var(--accent); font-weight: normal; letter-spacing: .5px; }
+.table-status ul { list-style: none; margin: 6px 0 4px; padding: 0; }
+.table-status .ts-who { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 5px 0; border-top: 1px solid var(--border); }
+.table-status .ts-name { flex: 1 1 130px; color: var(--ink); }
+.table-status .pp-crown { color: var(--accent); }
+.table-status .pp-intent { width: 100%; color: var(--ink-dim); font-style: italic; }
+.table-status .pp-tag, .tc-fold .pp-tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+.table-status .pp-locked { color: var(--accent2); border-color: currentColor; }
+.table-status .pp-waiting, .tc-fold .pp-waiting { color: var(--warn, #e0b25a); border-color: currentColor; }
+.table-status .ts-mine { margin: 8px 0 0; line-height: 1.5; }
+.table-status .ts-failed { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--danger, #c0392b); line-height: 1.6; }
+.table-status .ts-telling { margin: 8px 0 0; }
+.table-status .ts-call { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.table-status .ts-call .hint { flex: 1 1 100%; margin: 0; }
+.table-status .pp-mini { font-size: 12px; padding: 6px 10px; }
+.table-status .ts-more, .tc-fold { margin-top: 10px; }
+.table-status summary, .tc-fold > summary { cursor: pointer; color: var(--ink-dim); padding: 4px 0; }
+.table-status .pp-intent-row { display: flex; gap: 6px; margin: 6px 0; }
+.table-status .pp-intent-row input { flex: 1 1 auto; min-width: 0; font-size: 13px; padding: 6px 8px; }
+.table-status .pp-fight { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+.table-status .pp-head { color: var(--ink); margin-bottom: 4px; }
+.table-status .pp-bar { height: 6px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin: 4px 0; }
+.table-status .pp-bar-fill { height: 100%; background: var(--accent); }
+.tc-fold { padding: 6px 14px 10px; border: 1px solid var(--border); border-radius: 10px; font-family: var(--font-ui); font-size: 13px; }
+.tc-fold .table-chat { border-top: 0; padding-top: 0; font-size: 13px; }
 /* CCODE-774: the talk between players */
 .table-chat { border-top: 1px solid var(--border); padding-top: 8px; font-family: var(--font-ui); font-size: 12px; }
 .table-chat .tc-lines { max-height: 180px; overflow-y: auto; margin: 4px 0 8px; display: flex; flex-direction: column; gap: 6px; overscroll-behavior: contain; }

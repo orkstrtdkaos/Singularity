@@ -52,7 +52,9 @@
       "with": [
         "Quill"
       ],
-      "rating": "PG-13"
+      "rating": "PG-13",
+      "pronouns": null,
+      "look": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high cheekbones and a gentle, wry mouth. Clear grey-blue eyes with a steady…"
     },
     {
       "characterId": "char-mxkoc96u",
@@ -309,7 +311,7 @@
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T02:09:25.335Z",
+  "updatedAt": "2026-12-13T03:51:09.416Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -361,7 +363,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T02:50:19.847Z"
+        "at": "2026-12-13T03:51:09.459Z"
       },
       "hessa-dunmarrow": {
         "id": "hessa-dunmarrow",
@@ -377,7 +379,8 @@
             "seen": "Stopped hauling rope on the wall to listen to Corvin's admission."
           }
         },
-        "at": "2026-12-13T02:50:19.847Z"
+        "at": "2026-12-13T03:51:09.459Z",
+        "state": "on the terrace wall above, stopped hauling rope, listening"
       },
       "corvin-aldertide": {
         "id": "corvin-aldertide",
@@ -393,7 +396,8 @@
             "seen": "Under Verity before the crowd he admitted the bundle was opened once in his presence; he held back the name out of fear of the hall door and asked to give it privately."
           }
         },
-        "at": "2026-12-13T02:50:19.847Z"
+        "at": "2026-12-13T03:51:09.459Z",
+        "state": "seated on his bench, both hands on the cloth-wrapped bundle, eyes flicking to the hall door; has asked to name the opene"
       },
       "tamsin-oakhollow-ruhn": {
         "id": "tamsin-oakhollow-ruhn",
@@ -409,7 +413,39 @@
             "seen": "Kept his hands up and answered honestly; Pip drifted toward Vell at his word."
           }
         },
-        "at": "2026-12-13T02:50:19.847Z"
+        "at": "2026-12-13T03:51:09.459Z"
+      },
+      "woman-on-the-steps": {
+        "id": "woman-on-the-steps",
+        "name": "the woman on the steps",
+        "aka": [],
+        "title": null,
+        "role": null,
+        "about": null,
+        "state": "stopped to listen, has not moved on",
+        "from": "char-mxkh6igz",
+        "toward": {
+          "char-mxkh6igz": {
+            "r": 0
+          }
+        },
+        "at": "2026-12-13T03:51:09.459Z"
+      },
+      "dozen-terrace-folk": {
+        "id": "dozen-terrace-folk",
+        "name": "a dozen terrace-folk",
+        "aka": [],
+        "title": null,
+        "role": null,
+        "about": null,
+        "state": "gathered along the slope, murmuring",
+        "from": "char-mxkh6igz",
+        "toward": {
+          "char-mxkh6igz": {
+            "r": 0
+          }
+        },
+        "at": "2026-12-13T03:51:09.459Z"
       }
     },
     "facts": [
@@ -496,6 +532,31 @@
         "at": "2026-12-13T02:50:19.847Z"
       }
     ],
-    "chat": []
+    "chat": [],
+    "round": 1,
+    "locks": {
+      "char-mxkh6igz": {
+        "by": "char-mxkh6igz",
+        "name": "Vell Saumblau",
+        "label": "Agree to hear the name privately, and walk him out of earshot of the hall door",
+        "degree": "success",
+        "family": null,
+        "at": "2026-12-13T03:51:09.416Z",
+        "own": "## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: Agree to hear the name privately, and walk him out of earshot of the hall door\nResult: success (rolled 14 vs 92)\nNO CRAFT WAS USED: this was done by plain means. Narrate none of their crafts at work in it.\nENERGY (engine-applied): the 5 this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with \"energyWhy\" naming it.\nNOTHING AIDED THIS ROLL: no gear and no companion gave it weight. Credit none with the result.\n\n## TWO CRAFTS TOGETHER (allowed this turn; on most turns it is not)\nIf this moment genuinely invites two of their crafts at once, ONE of your choices may join them: \"comboAbilities\": [\"id\", \"id\"], \"abilityId\": null, and a label that says what the two do together that neither does alone. Pick the pair from the crafts they hold. If only one craft fits here, offer none: a forced pair is worse than no pair.\n\n## RIPE FOR MASTERY (rule 19B) — these owned rank-2 crafts are practiced enough and READY to master RIGHT NOW: Verity (verity). If THIS beat expresses one of THESE named crafts at its complete, decisive, scene-carrying form, you MUST emit \"markDefiningMoment\" with that abilityId (the id in parentheses) — a described breakthrough with no op leaves the player stuck at rank 2. Only a genuinely decisive beat; never a routine use.\n\n## ABILITY LAW (rule 2 — what powers can, cannot, and are not for at current rank)\n### Plain Seeing — rank 2 \"Held Clarity\" (3 energy — base 4, discounted by level+rank)\nCAN: Keep it up while you work through a place, or turn it on a person's account and see where the account and the world part company.\nCANNOT (at this rank): Sustained plain seeing is exhausting in a way that is not only energy. A Falsecraft worker can feel it running and will adjust.\nNOT FOR: Seeing what is HIDDEN (this strips distortion, it does not open locked boxes); the future; another person's interior; comfort.\nHARM: this craft HARMS NOTHING — it works through peace, making, or reading; NEVER invent a wound from it. If the foe cannot be turned this way, they run, borrow, or take up a weapon like anyone else\nROLLS: insight\n\n### Unbearable Word — rank 1 \"Said Thing\" (6 energy)\nCAN: Speak one true thing the target cannot bear, to their face. They lose the thread — the argument, the composure, the readiness, the lie they were maintaining. Nothing blocks it, because there is nothing to block — the word strikes past armour, guard and composure alike.\nCANNOT (at this rank): You must KNOW it to be true; a guess that misses makes you cruel and wrong. It is SAID — they must hear you. And you cannot unsay it: they will carry it, and they will remember who handed it over.\nNOT FOR: Lying (it only carries if it is…"
+      }
+    },
+    "held": {},
+    "telling": null,
+    "failed": null,
+    "events": [],
+    "rounds": [],
+    "took": {},
+    "sheets": {
+      "char-mxkh6igz": "Vell Saumblau — verist origin, archivist, level 6. Attributes: strength 2, agility 3, reason 5, insight 5, presence 4, rapport 5, craft 3, wits 4. Health 50/50, energy 101/149. Abilities: the_plain_seeing (rank 2), unbearable_word (rank 1), true_ground (rank 1), held_truth (rank 1), verity (rank 2), established_fact (rank 1), weight_of_truth (rank 1), scholars_margin (rank 2), standing_word (rank 1), direct_path (rank 1), honest_price (rank 1), numenwork (rank 1). Spectrum fingerprint: {\"falsehood_truth\":0.45704455376816727,\"emotional_logical\":-0.056313210342464344,\"concrete_abstract\":-0.019311786409446766,\"chaos_order\":0.13678608437499998,\"dark_light\":0.028312500000000004,\"mechanical_spiritual\":-0.010000000000000002,\"space_time\":0.025,\"violence_peace\":-0.0420625}\nCOMPANIONS (traveling with the character — present in this scene)\n### Quill [quill] — Companion — a disgraced Heights scholar chasing a question the cities won't ask\nGender: female, she/her\nAppearance: Thin, ink-stained, perpetually cold, wrapped in a coat with more pockets than sense — each holding a notebook, a lens, a pressed sample. Younger than the stoop suggests. Eyes that light up mid-sentence when an idea catches.\nPersona: Quill was expelled from the Radiant Plateau's scholar-houses for asking the wrong…\nINVENTORY (usable in scenes — reference items by their exact names)\nTraveler's Pack (tool — A worn canvas pack with good straps — bedroll, flint, mess kit, fifty small comforts of the road.); Waterskin (consumable, consumable — Boiled and refilled at the last clean spring. Worth more every week the river runs gray.); Scented Leaf Addressed to Vell (quest — A single clean sheet in a tall, square, hurried hand, folded in thirds and dosed with the sweet flower-going-over smell. It was slid down the side of the…\nACTIVE QUESTS\n- [quest-the-lawspeakers-seal] The Lawspeaker's Seal: A lawspeaker on the lower terrace of Harmonic Heights is asking for a Verist to read his seal. Vell has heard of it and means to go. (from a rumor from the Heights) | latest: Corvin admitted publicly that the bundle was opened once in his presence; he will name who only out of earshot of the hall door. | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other"
+    },
+    "before": {
+      "name": "Vell Saumblau",
+      "text": "The slope up from the cut is slick with the morning's rain, and you climb it without hurrying. Behind you the frost ring lies where it stopped, and the bark-giant's hands are finally coming down. Halfway up, the sound of the terrace changes. The rope-hands have gone quiet along the wall, and the quiet carries upward faster than your steps do. A dozen people have drifted toward the bench since Halvard's demand, and the woman who slowed on the steps has not gone on.\n\nYou reach Halvard's side and stop level with him, a pace apart, so Corvin is looking at two of you and neither is blocking his way off the bench. His hands are on the cloth-wrapped bundle. He sees you and begins to lift his empty palm, the Verist courtesy, and the gesture stalls halfway, because he knows what you are about to ask in front of whom.\n\nYou put Verity to him and say it plainly, loud enough for the steps. \"You already told me it was opened once, in front of you. Say it again where these people can hear, and say who.\"\n\nThe craft takes hold, and what it finds is split. The first half gives way. Corvin says, clearly enough that the woman on the steps goes still, \"It was opened once, before the rains were done, and I was in the room when it was.\" Murmuring runs down the slope, and no one on that bench has heard him say it before. Under Verity there is no seam in it. It is simply so.\n\nThe second half does not come. His jaw works on the name and stops. His eyes go, not to you or Halvard, but to the hall door above, and back. The craft shows you what you asked of it and no more: the name is in him, he is afraid of it, and fear is holding it where your word could not reach. He says, low and level, \"I said I would name who if asked plainly. I am asking you to let me do it somewhere that door cannot hear.\"\n\nHe has told the crowd the bundle was opened, and he has not told them who opened it. Halvard is watching his hands."
+    }
   }
 }

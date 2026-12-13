@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 1,
-  "xp": 69,
+  "xp": 72,
   "attributes": {
     "physical": 3,
     "mental": 4,
@@ -161,29 +161,58 @@
         "narration": "Your knees go before you decide anything. The pillar scrapes up your back as you slide, and the stone takes you at the base of it, one hand pressed to your ribs where the warm is soaking through the cloth, the other open on the floor in plain sight. \"Enough,\" you say, and it comes out as a wet breath. \"It's yours. Take it.\"\n\nHe doesn't gloat. His eyes go once to the gap beside your shoulder and then back to you, and the hooked blade stays low and ready until he is sure you are not getting up. He shifts the Writing Case higher under his arm. \"Stay down,\" he says, quick and flat, and he is already backing, three paces, four, his heel scuffing the dry salt he tracked in. He does not turn his back on the gap until the pillars hide it from him. Then his footsteps go up the arcade at a fast walk, toward the daylight and the east stair, and the hall's weeping closes over the sound.\n\nMarrow comes down off the stone at your ankles and settles against your hip, wings folded, saying nothing. Its calm eye is on your ribs. Across the floor, Ilse has not moved from the front of the benches, hands open, face wet. The woman on the bench, the two men by the pillar and the girl all watch you and no one speaks. At your back the gap is still cold and soundless. The case is gone with the spiral in it, and so is the afternoon's light, gone amber and low along the arcade floor. Evening is coming in.",
         "at": "2026-12-13T20:54:15.055Z",
         "day": 1
+      },
+      {
+        "player": "Use Physician's Tome to name what is really wrong under the bleeding before you move",
+        "summary": "Maren used Physician's Tome on her wounds and found a cracked rib under the bleeding, but could not yet treat it.",
+        "narration": "You press two fingers under the strip of hem on your forearm and the first fault is the plain one: the cloth has gone stiff and the edge is cutting back into the cut every time you flex. You loosen it a finger's width and the dark seep slows. Then you turn to the one that matters. The hook caught you across the ribs, and when you draw a breath and hold it, the pain does not sit where the blood is. It sits a hand's width lower, sharp on the in-breath, a rib cracked and riding wrong against the one beside it. That is what has been stealing your wind, not the cut.",
+        "degree": "partial",
+        "at": "2026-12-13T20:54:36.606Z",
+        "day": 1
       }
     ],
     "lastTurn": {
-      "narration": "Your knees go before you decide anything. The pillar scrapes up your back as you slide, and the stone takes you at the base of it, one hand pressed to your ribs where the warm is soaking through the cloth, the other open on the floor in plain sight. \"Enough,\" you say, and it comes out as a wet breath. \"It's yours. Take it.\"\n\nHe doesn't gloat. His eyes go once to the gap beside your shoulder and then back to you, and the hooked blade stays low and ready until he is sure you are not getting up. He shifts the Writing Case higher under his arm. \"Stay down,\" he says, quick and flat, and he is already backing, three paces, four, his heel scuffing the dry salt he tracked in. He does not turn his back on the gap until the pillars hide it from him. Then his footsteps go up the arcade at a fast walk, toward the daylight and the east stair, and the hall's weeping closes over the sound.\n\nMarrow comes down off the stone at your ankles and settles against your hip, wings folded, saying nothing. Its calm eye is on your ribs. Across the floor, Ilse has not moved from the front of the benches, hands open, face wet. The woman on the bench, the two men by the pillar and the girl all watch you and no one speaks. At your back the gap is still cold and soundless. The case is gone with the spiral in it, and so is the afternoon's light, gone amber and low along the arcade floor. Evening is coming in.",
-      "sceneSummary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
+      "narration": "You press two fingers under the strip of hem on your forearm and the first fault is the plain one: the cloth has gone stiff and the edge is cutting back into the cut every time you flex. You loosen it a finger's width and the dark seep slows. Then you turn to the one that matters. The hook caught you across the ribs, and when you draw a breath and hold it, the pain does not sit where the blood is. It sits a hand's width lower, sharp on the in-breath, a rib cracked and riding wrong against the one beside it. That is what has been stealing your wind, not the cut.",
+      "sceneSummary": "Maren used Physician's Tome on her wounds and found a cracked rib under the bleeding, but could not yet treat it.",
       "choices": [
         {
-          "label": "Bind the rib wound with what's left of your hem and let Marrow keep you steady",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Ask Ilse to hold the cloth against your ribs while you breathe out and set the rib",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "sustain"
+            "help",
+            "careful"
           ],
           "abilityId": null,
           "spend": "standard",
-          "trivial": false
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Call Ilse over and ask her to take you to Motet Tidewell at the Brine Stair",
+          "label": "Take the weight off your side with Marrow's help, and bind the ribs yourself, slowly",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "craft",
+            "careful"
+          ],
+          "abilityId": "physicians_tome",
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Ask Ilse how to reach Motet Tidewell at the Brine Stair, and whether she can walk you there",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
@@ -191,61 +220,45 @@
           "opposedDifficulty": null,
           "intentTags": [
             "travel",
-            "help"
+            "negotiate"
           ],
           "abilityId": null,
           "spend": "standard",
-          "trivial": true
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         },
         {
-          "label": "Use Physician's Tome to name what is really wrong under the bleeding before you move",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Rest against the pillar a while longer, breathing shallow, and let your strength come back",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
             "careful",
-            "study"
+            "endure"
           ],
-          "abilityId": "physicians_tome",
-          "spend": "standard",
-          "trivial": false
-        },
-        {
-          "label": "Sit a moment and let Numen-Sense settle on the gap's lip, now that no one is watching your reading",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "numen_sense",
+          "abilityId": null,
           "spend": "conserve",
-          "trivial": false
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
+        "health": 0,
+        "energy": 0,
         "xp": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "the-thin-door",
-          "title": "The Thin Door",
-          "summary": "",
-          "giver": "",
-          "note": "Maren yielded; the salt-coated man took the Writing Case with the copied spiral and left up the arcade toward the east stair.",
-          "xpReward": 0
-        }
-      ],
+      "questUpdates": [],
+      "standingOps": [],
       "scene": {
-        "setting": "Wellspring's public arcade, at the far end beside the soundless gap where the ceiling dips low. Evening is coming on; the light lies amber and low along the floor at the same wrong angle as on the Tide Steps landing, and the hall's weeping is loud but distant. Maren sits against a pillar with her back to the gap, wounded across the ribs.",
+        "setting": "Wellspring's public arcade, at the far end beside the soundless gap where the ceiling dips low. Evening is coming on; amber light lies low along the floor at the same wrong angle as on the Tide Steps landing, and the hall's weeping is loud but distant. Maren sits against a pillar with her back to the gap, wounded across the ribs, forearm rebound.",
         "npcsPresent": [
           {
             "name": "Marrow",
@@ -271,32 +284,34 @@
         "objects": [
           "the soundless gap, a cold presence at your back",
           "Waterskin, lighter now",
-          "the strip of hem on your forearm, dark with blood",
+          "the strip of hem on your forearm, loosened a finger's width",
           "dry salt tracked across the stone"
         ],
         "threads": [
           "the salt-coated man has gone up the arcade toward the east stair with the Writing Case and the copied spiral",
           "Motet Tidewell at the Brine Stair may know his coat",
           "what the metal taste and the gap are",
-          "his fear of the gap"
+          "his fear of the gap",
+          "a cracked rib that wants setting"
         ]
       },
-      "npcUpdates": [
+      "npcUpdates": [],
+      "factUpdates": [
         {
-          "op": "update",
-          "npcId": "ilse-threnodist-wellspring",
-          "here": true,
-          "note": "watched Maren yield from the benches and has not stepped in",
-          "relationshipDelta": 0
+          "op": "add",
+          "text": "Maren's wounds: the forearm cut is shallow and the hem binding had been cutting into it; the hook across the ribs left a cracked rib riding against its neighbour, which is what has been stealing her breath.",
+          "by": "Maren",
+          "to": "Maren's ribs and forearm",
+          "at": "The Soundless Gap"
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short, brutal exchange and the man's departure"
+        "why": "a few minutes to examine and ease the binding"
       }
     },
     "sceneState": {
-      "setting": "Wellspring's public arcade, at the far end beside the soundless gap where the ceiling dips low. Evening is coming on; the light lies amber and low along the floor at the same wrong angle as on the Tide Steps landing, and the hall's weeping is loud but distant. Maren sits against a pillar with her back to the gap, wounded across the ribs.",
+      "setting": "Wellspring's public arcade, at the far end beside the soundless gap where the ceiling dips low. Evening is coming on; amber light lies low along the floor at the same wrong angle as on the Tide Steps landing, and the hall's weeping is loud but distant. Maren sits against a pillar with her back to the gap, wounded across the ribs, forearm rebound.",
       "npcsPresent": [
         {
           "name": "Marrow",
@@ -322,17 +337,18 @@
       "objects": [
         "the soundless gap, a cold presence at your back",
         "Waterskin, lighter now",
-        "the strip of hem on your forearm, dark with blood",
+        "the strip of hem on your forearm, loosened a finger's width",
         "dry salt tracked across the stone"
       ],
       "threads": [
         "the salt-coated man has gone up the arcade toward the east stair with the Writing Case and the copied spiral",
         "Motet Tidewell at the Brine Stair may know her coat",
         "what the metal taste and the gap are",
-        "his fear of the gap"
+        "his fear of the gap",
+        "a cracked rib that wants setting"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "the-soundless-gap",
       "name": "The Soundless Gap",
@@ -344,7 +360,7 @@
     "day": 1,
     "hour": 18,
     "realAnchor": null,
-    "part": 0.5
+    "part": 0.75
   },
   "companions": [
     "marrow"
@@ -1805,7 +1821,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 21
+    "turnsSinceOffer": 22
   },
   "domains": {
     "primary": "figurist",
@@ -3081,18 +3097,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.827200486915553,
-    "risky": 9.593978495746462,
-    "social": 4.422800657678777,
-    "cautious": 6.918952962093141,
-    "strategic": 2.613921214356193,
-    "generous": 1.8560956933593749
+    "cerebral": 15.456520474742664,
+    "risky": 9.3541290333528,
+    "social": 4.312230641236807,
+    "cautious": 7.745979138040813,
+    "strategic": 2.5485731839972883,
+    "generous": 1.8096933010253904
   },
   "aptitudes": [
     "scholar",
     "daredevil"
   ],
-  "actionCount": 12,
+  "actionCount": 13,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3330,8 +3346,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797195255055,
-  "rev": 72,
+  "updatedAt": 1797195276606,
+  "rev": 73,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3376,6 +3392,15 @@
       "by": "the salt-coated man",
       "to": "Writing Case",
       "at": "with the salt-coated man, leaving up the arcade"
+    },
+    {
+      "id": "f3",
+      "text": "Maren's wounds: the forearm cut is shallow and the hem binding had been cutting into it; the hook across the ribs left a cracked rib riding against its neighbour, which is what has been stealing her breath.",
+      "day": 1,
+      "subjectId": null,
+      "by": "Maren",
+      "to": "Maren's ribs and forearm",
+      "at": "The Soundless Gap"
     }
   ],
   "regionsKnown": {
@@ -3938,13 +3963,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T20:54:15.050Z",
+      "lastAt": "2026-12-13T20:54:36.602Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 21
+      "beats": 22
     }
   ],
-  "_sincePair": 26,
+  "_sincePair": 27,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -3953,14 +3978,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Open the Writing Case and set the spiral beside the gap's wrong-angled light, reading them together with Pattern-Sense",
-      "summary": "Maren set the copied spiral against the soundless gap's wrong-angled light and read them together with Pattern-Sense, learning that the open spiral points at the gap and is a doorway left unfinished, though not what closes it.",
-      "narration": "You walk the arcade again, past the woman on the bench and the two men by the pillar, and stop at the lip of the gap beside Marrow. It does not move to make room. You open the Writing Case against your ribs and turn the notebook to its first page, the spiral you copied on the Tide Steps landing. You hold it up so the page takes the gap's light, the same slant that lay across the stone above the waygate, and you let your eyes go loose on the two of them together.\n\nThis time the reading does not fail. The spiral never closes, and it was never badly drawn. The open end points down the arcade at the gap. The slant of the light follows the same line the spiral's last curve is trying to take. Pattern-Sense gives you the family but not the name: this is one of the shapes a doorway makes of itself, an invitation left unfinished on purpose. The stone below the dipped ceiling is cut for it. The gap is where the spiral ends.\n\nYou also learn what the reading cannot tell you. The shape is meant to be closed by something, and you cannot tell from here whether that something is a person walking in, a word said inside, or a feeling you have not felt yet. Behind you, Ilse watches from the threshold, a small tide-grey figure with her hands open. Marrow's eye stays on the dark, and it says nothing.\n\n*✦ The Thin Door (1 of 3) — Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.*",
-      "degree": "success",
-      "at": "2026-12-13T18:52:54.531Z",
-      "day": 1
-    },
     {
       "player": "Read the gap itself with Numen-Sense now that you know what shape it is",
       "summary": "Maren tried to read the soundless gap with Numen-Sense and failed. The hall's grief drowned the reading and left her only knowing the gap is not empty.",
@@ -4000,23 +4017,23 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 19,
-    "choices": 19,
-    "characterDeltas": 15,
-    "scene": 19,
+    "sceneSummary": 20,
+    "choices": 20,
+    "characterDeltas": 16,
+    "scene": 20,
     "npcUpdates": 13,
     "codexUpdates": 8,
     "placeUpdates": 6,
-    "timeOps": 13,
+    "timeOps": 14,
     "sceneEnded": 17,
     "questUpdates": 11,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 1,
+    "factUpdates": 2,
     "newEncounter": 2
   },
-  "_opTurns": 19,
+  "_opTurns": 20,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-13T20:50:36.803Z",
@@ -4127,8 +4144,8 @@
   },
   "skillUses": {
     "persuade": 4,
-    "careful": 8,
-    "study": 6,
+    "careful": 9,
+    "study": 7,
     "scout": 3,
     "travel": 1,
     "help": 2,
@@ -4195,7 +4212,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 17,
+    "read": 18,
     "found": 1,
     "last": [
       {

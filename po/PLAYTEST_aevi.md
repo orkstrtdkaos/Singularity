@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F139 · U47 · P47.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F139 · U48 · P47.**
 
 **Session 19 — in progress, started 2026-12-13 00:49 CST (06:49 UTC).**
 
@@ -54,6 +54,20 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 - Attributes step: −/+ 26×26, each named ("More physical, now 4") ✅.
 - **U46 (P2): "Suggested for you" reorders under the pointer.** I tapped Rivercraft, then where Wayfinding had been: the list had re-drawn (five new suggestions) and the second tap took **Folded Pace**. No word that it changed, and no undo but finding it again on the wheel. Fix: keep the list still until both picks are made (mark picked rows ✓ in place), or put the picks in a "Your picks" line with ✕. (Impeccable: `harden`.) The new list also offered **False Stance** to a ferrywoman (P38 again).
 - **F138 (P2): the story step's one-line answers are 181 px boxes in a 590 px card,** so what the describe door carried is cut after ~25 characters ("She lost her brother to th…", 161 characters in the box), and their labels weren't tied to them (`<label>` with no `for`). **Fixed on PR** (below): full width, labels tied.
+- **Begin in Bedrock:** the opening film zooms down to Bedrock ("The Given Land, 133 days outward from the Crossing"); the first scene puts **the grey heron on the lowest step of the quay** ("it does not startle when your hull knocks the stone"). So the heron lives in her story, carried from the Story step, just not as the companion (F137 stands, softer). PR #5's traveller lights: ◐ the film went straight to her own place; I saw no other travellers' lights in the frames I caught.
+- **U47 (P3): the sheet offers "2 points to spend" on a character made one minute earlier,** whose attribute step ended "Points left: 0". The creation step speaks four groups (Physical, Mental, Social, Practical); the sheet six attributes (Strength… Rapport) with eight "+" buttons. Nothing says the two are a starting allowance. Fix: one line on the sheet or the last creation step ("2 more to place once you're in"). (Impeccable: `onboard`.)
+
+**d. Regression (live 2.32.6).**
+- **F5** open: Delete sits 9 px right of Play on the character list (Play ends at 893, 🗑 starts at 902) and is 22×23.
+- **F3** open: 50 of 106 play-screen controls under 24 px on the fresh character (the eight attribute "+" 18×18 again, ✦ 13×12, ⓘ 16×16, ⌂ 22×19, the place chips 19–22 px tall).
+- **F17** open: 11 font sizes (9.5 to 24; 13.33 is a browser default on one control).
+- **F2 / F78** holding: the only sub-AA texts are dev-only (DEV badge, "Test encounters").
+- **P38** still open: False Stance offered at creation to a ferrywoman (U46).
+- Not re-checked: F89 (Plan not opened), F104 (no save change since Session 18).
+
+**e. Interface review (Impeccable `audit` + `critique`, by eye and by script).** ⚠️ Degraded run: Impeccable's guidance read and applied by hand; its scripts weren't run; no screen reader, touch, zoom or reduced-motion test. Screens: the character list, Begin, Describe yourself and its proposal, the attribute step, "What have you learned?", the companion step, the Story step, the first play screen, all at 1236–1288 px; the player picker at 390 and 768 in iframes (no sideways scroll). **Not checked at 390/768: the creation steps and the fresh play screen** (the iframes opened on the picker, and I didn't walk them through).
+- Audit: labels ✅ on Describe (both bound) and attributes (each −/+ named); ❌ on the Story step (F138, fixed). Contrast ✅ for players. Targets: creation controls 26–37 px ✅; the play screen's are F3's.
+- Critique: the describe door is the best first five minutes in the game: it reads what you wrote back to you, in your own terms, with what it costs. Its weak joins: a 30-second wait with one unchanging line (P3 in the backlog already); the companion silently swapped (F137); a suggestion list that moves under the finger (U46); and the Story step hiding what it carried (F138).
 
 ## Session 18 notes, written as I go (hourly run, 23:50 CST, v2.32.6 live, Claude in Chrome at 1288 px)
 

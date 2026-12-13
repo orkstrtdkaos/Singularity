@@ -77,6 +77,26 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 - **F151 (P2, rating; for CCode, `engine/feed.js`):** a softened entry still prints the poster's scene line, which is GM prose written at the poster's rating. Silas Weir's World-day 25 stub: "The wolverine's flesh has been eased away; the skeletal frame of Logana stands at the base of the downed tree…". `feedForViewer` (feed.js 72) blanks `narration`, `image` and `caption` on "adapt" but keeps `location`, which `buildFeedPost` fills from `turn.scene.setting` (feed.js 33). The file's own promise is "a post never leaks content above the reader's rating". Fix: on "adapt", drop `location` too (or keep a place name only). → **P52**.
 - Measured: 10 controls, 0 texts below AA, 5 font sizes (12–21 px), the only small control the version link (43×21), no sideways scroll. Nothing to press but Back: a reader with nothing to read.
 
+**d. Regression** (live 2.32.6; rows not re-checked in Sessions 22–24).
+- **F5** open live, unchanged: at 390 px (iframe) the 🗑 is 22×23, under Play in the test character's row and 8 px beside it in Vell's. **Fixed on [PR #20](https://github.com/orkstrtdkaos/Singularity/pull/20)** (28×28, 14 px from Play).
+- **U3** ◐: each chip's card now names both figures ("runs at 34% of its strength… the substrate… stands at 27%"), which reads. But turn 19 said "your craft ran at 83%", a figure no chip shows.
+- **F37** not seen: no "aided by" line on any of the three turns.
+- **F48** open: three more beats out on the causeway, the header still "Weighmaster's gate yard".
+- **F3:** 51 of 127 play-screen controls under 24 px (54/131 in Session 23); the same culprits (✦ 13×12, ⓘ 16×16, attribute + 18×18, linked names in text). **F17:** 11 font sizes on the play screen, smallest 9.5 px.
+- **F4 / P19** open: the feed is 7 of 7 placeholders (section c).
+
+**e. Interface review (Impeccable `audit` + `critique`).**
+
+⚠️ DEGRADED: single-context (hourly run; Impeccable's guidance read and applied by hand, its detector and scripts not run; no screen reader, touch, zoom or reduced-motion test). Screens: the play screen through three turns, Settings, the Library, Plan and the family feed (live, 1236 px); the player picker at 390 and 768 px and the character list at 390 px (iframes); the character list and Settings at 1264 and 390 px in headless Chrome on PR #20's tree. Not checked: the feed and play screen at 390 (a second open game of the same character in an iframe could write over its save).
+- **Audit:** play screen: 127 controls, 51 under 24 px, 11 sizes (9.5–21 px), the only texts below AA are dev-only (DEV badge 4.33, test-encounter panel 4.16–4.37), no unnamed control, no sideways scroll. Feed: 10 controls, contrast ✅, 5 sizes, no overflow. Player picker at 390 and 768: 9 controls, 7–8 sizes, smallest 10 px (the version link, 34×18), no overflow. Settings' names: F150.
+- **Critique.**
+  - The play screen's best news this run is small: from turn 19 the choices say how they feel ("this feels doable", "a prickle of doubt"). For a player who can't see odds, that is the first honest signal on the card. It should be there on every rolled choice, the plain ones included (U48).
+  - The feed is a Read-mode screen with nothing to read: seven identical stubs, each with the poster's scene line above it (F151). Either hide what's above the rating and say how many, or show the softened telling.
+  - Three beats, three different shapes of result (a failure that cost position, a partial that named its limits, a success that turned the mystery), each 12–16 s from click to full telling. The pacing is right.
+- **Nielsen, for these screens:** 3 on most; 2 on visibility of system status (hidden odds, U48; the room not following the walk, F48) and on aesthetic and minimalist design for the feed (seven identical rows).
+
+**New findings (Session 25).** F150 (P3, PR #20), F151 (P2 → P52, CCode's).
+
 ## Session 24 notes, written as I go (hourly run, 05:48 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 
 **Before anything.** No open PRs; nothing new from CCode (newest handoff still 776–778); no save under `characters/` in the last 30 minutes but my own runs'. Vell's table unchanged on origin (`updatedAt` 04:47 UTC, round 3, intents from 23:55 and 01:38): eighth run without a turn for Vell, same reason as Sessions 18–23. Turns go to the describe-door test character again.

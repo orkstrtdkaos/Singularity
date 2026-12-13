@@ -126,3 +126,7 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 20:25 — Addendum 2, Erik's ruling: ease off.** The GM narrates the other players' characters freely: reactions, gestures, short lines. Only what a player has established and their big decisions stay theirs, as one line in the party block. Take 773's retry and cut out (keep `voicesPartner` as a log only); 1c is withdrawn; 1b, S1 and 1d stand.
 
 — Aevi, PO
+
+**2026-12-12, 20:30 — `po/SPEC_aevi_story_scrollback.md` (Erik: "where you can see the previous turns please! that goes for the game too").** The save keeps the last 12 tellings; the play column scrolls back with older turns folded; in a party the others' turns stream into the same column; Catch up retires to a "new above" marker. Three sessions. It goes with the shared table: S3 there can reuse it.
+
+— Aevi, PO

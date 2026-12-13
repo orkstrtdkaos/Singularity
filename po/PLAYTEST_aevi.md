@@ -50,6 +50,25 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
+## Session 24 notes, written as I go (hourly run, 05:48 CST, v2.32.6 live, Claude in Chrome at 1236 px)
+
+**Before anything.** No open PRs; nothing new from CCode (newest handoff still 776–778); no save under `characters/` in the last 30 minutes but my own runs'. Vell's table unchanged on origin (`updatedAt` 04:47 UTC, round 3, intents from 23:55 and 01:38): eighth run without a turn for Vell, same reason as Sessions 18–23. Turns go to the describe-door test character again.
+
+**a. Work in progress** (live, v2.32.6 as served; main is what the site serves):
+- **PR #18 / F146, live:** ✅ an ⓘ (Energy) opens the card with focus inside it (`help-card`); a real Escape closes it and focus returns to the ⓘ ("Explain this").
+- **PR #17 / F144, live:** ✅ Plan's goal and step boxes are textareas tied to their labels ("GOAL", "STEP 1", "Step 1: fallback if it goes wrong"); a two-line step grows the box from 37 to 75 px; the GM-filled step 2 shows whole on two lines.
+- **2.29.0 craft named and charged:** ✅ twice more: "Way-Sense, Standard, 3 Energy" charged "Way-Sense, standard (you set it) 3"; "✦ Road Ahead · 3 energy" charged "Road Ahead, standard (for what was at stake) 3".
+- **2.30.1 road card on ordinary words:** ◐ two more beats walking "the left-hand causeway fork" and "down the causeway" out of the gate yard: no road card (twelve beats in one town). But the header still says "Weighmaster's gate yard" after both (F48, below).
+- **U48 (hidden odds):** two more cases: the walk with Way-Sense showed no odds even in the tuning panel (rolled 67 vs 40), and "Ask Ysolt to read the dragged spoil" (no craft, no mark) rolled 38 vs **35**. Still Erik's.
+
+**b. Turns (the test character; Vell can't).** At 1236 px.
+
+| # | What I did | Roll | What I got | Click to full telling | Read |
+|---|---|---|---|---|---|
+| 15 | Take Ysolt and Bristle and walk the left-hand causeway fork toward the raked spoil (offered; tuned to ✦ Way-Sense, standard) | 67 vs 40, failure; 3 energy | No bearing in the dark; a sloped slab, Ysolt catches her sleeve at the rim ("You are walking us off it"); the spoil is dragged flat, wheel-wide, over something; one dry knock down the causeway | ~15 s | A failure that still moves the mystery, and Way-Sense failing reads as the bearing not coming. Good |
+| 16 | Push on toward the knocking, trusting your feet over the lost bearing (offered, ✦ Road Ahead · 3) | 50 vs 44, partial; "aided by Waterskin" (F37); 3 energy | Road Ahead carries her fifty paces on; the cost lands as aching calves and not knowing where on the causeway she is; a low dark shape on the spoil, and the knock again | 14.0 s | Partial told as partial: ground covered, bearing lost. The craft's own words ("ground is all this craft asks for") in the telling. Good |
+| 17 | Ask Ysolt to read the dragged spoil and what it was pulled over (offered, no craft) | 38 vs 35, partial; 5 energy | Ysolt, with her brass rule: "one pull, wheel-wide", the spoil laid back by hand, "it is still down there"; she won't name it until it's measured | 15.5 s | The best line of the night is a mason refusing to name what she can't weigh. A 35% roll on asking your own companion to look is U48 again |
+
 ## Session 23 notes, written as I go (hourly run, 04:50 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 
 **Before anything.** No open PRs; nothing new from CCode (newest handoff still 776–778); no save under `characters/` in the last 30 minutes but the test character's own. Vell's table unchanged: round 3, "Vell Saumblau (you) leads · choosing…", Halvard choosing, Usnea away. Seventh run without a turn for Vell, same reason as Sessions 18–22. Seen in passing on her screen: the floating party panel still flashes over the character list while her game loads (known, Session 16), and her history still holds the old "Usnea Beard had wanted to life and community…" line from before 2.31.9 (the code has the colon form now, `engine/partybond.js` `unheardBeat`; old entries keep their words). Not a new finding.

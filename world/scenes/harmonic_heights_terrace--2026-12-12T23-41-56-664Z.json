@@ -54,7 +54,17 @@
       ],
       "rating": "PG-13",
       "pronouns": null,
-      "look": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high cheekbones and a gentle, wry mouth. Clear grey-blue eyes with a steady…"
+      "look": "A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high cheekbones and a gentle, wry mouth. Clear grey-blue eyes with a steady…",
+      "does": [
+        "KNOW",
+        "HARM",
+        "PROTECT",
+        "SUSTAIN",
+        "INFLUENCE",
+        "RESTORE",
+        "SHAPE",
+        "MOVE"
+      ]
     },
     {
       "characterId": "char-mxkoc96u",
@@ -157,7 +167,10 @@
       "with": [
         "Aevi"
       ],
-      "rating": "R+"
+      "rating": "R+",
+      "aka": [
+        "Tamsin Oakhollow Ruhn"
+      ]
     }
   ],
   "beats": [
@@ -325,7 +338,7 @@
   ],
   "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T04:35:07.764Z",
+  "updatedAt": "2026-12-13T04:35:09.227Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -377,7 +390,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T03:51:09.459Z"
+        "at": "2026-12-13T04:35:09.228Z"
       },
       "hessa-dunmarrow": {
         "id": "hessa-dunmarrow",
@@ -393,7 +406,7 @@
             "seen": "Stopped hauling rope on the wall to listen to Corvin's admission."
           }
         },
-        "at": "2026-12-13T03:51:09.459Z",
+        "at": "2026-12-13T04:35:09.228Z",
         "state": "on the terrace wall above, stopped hauling rope, listening"
       },
       "corvin-aldertide": {
@@ -416,24 +429,8 @@
             "seen": "Refused to give up the bundle or name who opened it last, and held to his claim."
           }
         },
-        "at": "2026-12-13T04:24:13.484Z",
+        "at": "2026-12-13T04:35:09.228Z",
         "state": "seated on his bench, both hands on the cloth-wrapped bundle, eyes flicking to the hall door; has asked to name the opene"
-      },
-      "tamsin-oakhollow-ruhn": {
-        "id": "tamsin-oakhollow-ruhn",
-        "name": "Tamsin Oakhollow Ruhn",
-        "aka": [],
-        "title": null,
-        "role": "bark-giant wanderer who came to the cut to learn what the Kept Hunger keeps",
-        "about": "A broad bark-skinned giant with moss in the seams of his coat and shovel-sized hands, soft-voiced and apologetic.",
-        "from": "char-mxkh6igz",
-        "toward": {
-          "char-mxkh6igz": {
-            "r": 1,
-            "seen": "Kept his hands up and answered honestly; Pip drifted toward Vell at his word."
-          }
-        },
-        "at": "2026-12-13T03:51:09.459Z"
       },
       "woman-on-the-steps": {
         "id": "woman-on-the-steps",
@@ -449,7 +446,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T03:51:09.459Z"
+        "at": "2026-12-13T04:35:09.228Z"
       },
       "dozen-terrace-folk": {
         "id": "dozen-terrace-folk",
@@ -465,7 +462,7 @@
             "r": 0
           }
         },
-        "at": "2026-12-13T03:51:09.459Z"
+        "at": "2026-12-13T04:35:09.228Z"
       },
       "marrow": {
         "id": "marrow",
@@ -688,7 +685,7 @@
       {
         "text": "He heard the Kept Hunger whisper in the roots three nights ago and came to see what it keeps, not to take anything.",
         "basis": "said",
-        "saidBy": "Tamsin Oakhollow Ruhn",
+        "saidBy": "Usnea Beard",
         "status": "open",
         "knownTo": [
           "char-mxkh6igz"
@@ -864,6 +861,14 @@
           "char-mr6eq1a5"
         ],
         "at": "2026-12-13T04:24:29.850Z"
+      },
+      {
+        "text": "Vell gave Quill the whole scented leaf without Verity and told her she trusted her; Quill said it is not her hand, and admitted she cannot explain her own nine days of silence about the first cut.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mxkh6igz"
+        ],
+        "at": "2026-12-13T04:35:09.228Z"
       }
     ],
     "chat": [],
@@ -890,7 +895,12 @@
       }
     },
     "held": {},
-    "telling": null,
+    "telling": {
+      "by": "char-mxkh6igz",
+      "at": "2026-12-13T04:35:09.227Z",
+      "round": 1,
+      "tries": 1
+    },
     "failed": null,
     "events": [],
     "rounds": [],

@@ -5230,7 +5230,8 @@ function migrate(c) {
     if (ng.length) c._reconcileNotes = [...(c._reconcileNotes || []), `By right of your people, basics you always had are yours: ${ng.join(", ")}.`];
     // ⛔ AND CAPACITY GIVEN BACK SILENTLY IS INDISTINGUISHABLE FROM A BUG (Erik 2026-09-07: "it said he was at
     // capacity and couldn't add more"). If the repair freed a slot, the player is told which craft was miscounted.
-    if (ng.restamped?.length) c._reconcileNotes = [...(c._reconcileNotes || []), `${ng.restamped.join(", ")} ${ng.restamped.length === 1 ? "was" : "were"} counted against your capacity by mistake \u2014 ${ng.restamped.length === 1 ? "it is" : "they are"} yours by right, and cost you nothing. You have room to learn again.`]; }
+    // Aevi's F163: by its NAME. The ids went out raw ("pattern_sense was counted against your capacity…").
+    if (ng.restamped?.length) c._reconcileNotes = [...(c._reconcileNotes || []), `${ng.restamped.map(id => CONTENT.abilities?.[id]?.name || id).join(", ")} ${ng.restamped.length === 1 ? "was" : "were"} counted against your capacity by mistake \u2014 ${ng.restamped.length === 1 ? "it is" : "they are"} yours by right, and cost you nothing. You have room to learn again.`]; }
   // SNG-131: seed the substrate-keepers' innate ACCESS (precursor for seraphic/abyssal, living-current for
   // rootkin) + the center's braid discount — idempotent on load, so existing keeper saves get it too.
   { const bgRec = backgroundById(c.background) || {};

@@ -99,3 +99,58 @@ The floating dock goes, because the column *is* the party. Solo play is unchange
 
 - **Turn order inside a round.** All actions are simultaneous, but the GM must still decide who acts first when it matters (a shove before a question). My call: the battle resolve order (PROTECT → KNOW → HARM → RESTORE), with everything else after, in lock order.
 - **A solo step while in a party** (checking your inventory, a craft on yourself) costs no round and never waits on the others. My call: anything that touches the scene's world locks; anything that only touches yourself doesn't.
+
+---
+
+## Addendum 1 — live on 2.31.5 (CCode's one time, one place), 2026-12-12 19:10–19:25
+
+CCODE-771 already built the time and place half: `engine/partytime.js`, the join box, the leader's clock and place. **S1 builds on it** and does not make a second clock. What is still split is **the people**, the **voice**, and the **"you"**. Findings are F121–F124 and U38 in `PLAYTEST_aevi.md`.
+
+### A0 — the GM speaks for the other player (F121). Do this NOW: it is live in every party turn and does not wait for the table
+
+**What happened.** Halvard's offered choice was *"Greet Vell and ask what has been happening on the terrace since the stay came down."* His GM wrote:
+
+> "You came back up," Vell says, and glances at the kerchief on your arm. You ask what the terrace has done since the stay came down. Vell tells it short. Tobiah Orrin has kept his shutters closed…
+
+and then a whole night's report in Vell's mouth, none of which Vell played.
+
+**Why a better sentence won't fix it.** `partyBlockForGM` already says, word for word: *"Write no words for them, quoted or reported… When the character speaks to one of them… tell it as far as it reaches them and stop there: they answer on their own turn."* The GM broke it on the exact case it names, and **the GM's own choice invited it**: a greeting-and-question to a party member cannot finish without their answer.
+
+**Build:**
+
+1. **Choices.** A choice whose action is addressed to a party member (their name, plus ask, tell, greet, show or give) gets the tag `{ toPartner: characterId }`. Its card says *"they answer on their own turn"* under the label, as "no roll — just do it" does now. The GM is told the same about that choice when it is taken.
+2. **A check after the telling, deterministic, in `engine/`.** `voicesPartner(narration, partnerNames)` returns the offending sentences. Patterns, by each partner's name and first name:
+   - a quote followed by `NAME says / said / asks / answers / replies / tells / murmurs`;
+   - `NAME says / tells / answers / agrees / refuses / explains / decides / nods / laughs / admits`;
+   - `NAME tells it`, `NAME's answer`;
+   - reported speech: `NAME tells you that / says that`.
+   
+   Gestures without words or decisions ("Vell turns from the mast", "glances at the kerchief") are allowed: the rule permits "where they stand".
+3. **On a hit:** one retry with the offending sentences quoted back to the GM ("these speak for Vell; Vell answers on her own turn"). If the retry still hits, **cut** the telling at the first offending sentence and end it with *"…and waits for Vell's answer."* Log `partner_voiced` (character, partner, sentence, retried, cut) for the audit, as `analysis_write_failed` does.
+4. **Test, from the live text:** the quoted paragraph above → hits on `"You came back up," Vell says` and `Vell tells it short`; and `Vell turns from the mast` → no hit.
+
+### Cast — two Corvins, and an ally one side can't see (F122) → S1 and S5
+
+- **What happened.** In Halvard's story, Corvin still says the bundle was "not opened". In Vell's story Verity broke that lie hours ago, and he is "Corvin Aldertide, Lawspeaker", friendly. Halvard asked Ilse to travel with him and she is his ally now, but Vell's GM has never heard of her.
+- **S1 adds `table.cast`, seeded at join:**
+  - People in both saves are matched by `namesMatch` plus the alias rule, so "Corvin" and "Corvin Aldertide" are one person.
+  - The **leader's** record is the cast record: name, title, what is true of them.
+  - Each member keeps their **own disposition** toward them (`cast[id].toward[characterId]`), because Corvin can like Vell and distrust Halvard.
+  - A said-and-shown fact on either side becomes a `table.facts` entry both GMs read. The exposed "never opened" is then exposed for the whole party.
+- **Companions, allies and followers travel with their member:** each is in `table.cast` with `with: characterId`, so every GM at the table knows Ilse walked in with Halvard. On leave (S5), they leave with their member.
+- **Until S3 ships:** `partyBlockForGM` lists each member's companions and allies by name ("Halvard has Marrow and Ilse with him"). It's one line, and it stops the unseen-ally problem at once.
+
+### The partner's "you" (F123) → S3, plus a stopgap now
+
+- Catch up shows the partner's telling as written for them. On Vell's screen, "You come up the terrace steps…" is Halvard.
+- S3's `shared` is third person; that is the fix.
+- **Stopgap now:** the Catch up label reads *"As Halvard's story told it"* in place of "Halvard Ness — …", so the "you" is clearly his.
+
+### Small, with A0
+
+- **F124:** the join box rose about 28 px as the page settled after load, so a click aimed at Join missed. Open the box after the scene renders, or pin it.
+- **U38:** the side panel's party list reads "Vell Saumblau · turn", then "you" on its own line, as if Vell were "you". Name the row "Halvard Ness (you)", as the dock does.
+
+### Order
+
+A0 first (it is live harm, and it's small). Then the stopgap label and the companions line. Then S1 with the cast above.

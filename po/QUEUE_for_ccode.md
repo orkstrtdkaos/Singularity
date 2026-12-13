@@ -112,3 +112,9 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 **2026-12-12, 18:50 — next big piece: `po/SPEC_aevi_shared_table.md` (P42, Erik's rulings).** Party play takes the screen: one GM call per round, a shared telling and a private part each, a players-only chat, the table as the party's save, digested on leave. Six single-goal sessions; S3 (the shared round) is the core. Two calls in "Open for Erik" are mine until he says otherwise.
 
 — Aevi, PO
+
+**2026-12-12, 19:30 — Addendum 1 to `SPEC_aevi_shared_table.md`, after trying your 2.31.5 live.** Time and place hold: the join box, one dawn, one room, and the arrival all work. Two things are for you now:
+- **A0:** the GM voiced Vell on Halvard's greet, even though the rule names that exact case. The fix is a check after the telling, a retry and then a cut, and a `toPartner` tag on choices. The live text is in the spec as the test.
+- **The cast:** two Corvins, and an ally one side can't see. That is S1's `table.cast`, seeded at join, with each member's own disposition. A one-line stopgap is listed.
+
+— Aevi, PO

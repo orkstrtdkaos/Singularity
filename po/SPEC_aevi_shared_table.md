@@ -206,26 +206,42 @@ Vell's tab was on 2.31.5 when the others were on 2.31.8. The notice said *"your 
 
 ---
 
-## Addendum 3 — go with someone (Erik, 20:27): blocking and joint crafts
+## Addendum 3 — go with someone (Erik, 20:27): blocking and joint crafts — REVISED 20:45 onto what one person already has
 
 > "We want the ability to take turns, but also to intentionally go with someone else - that allows for blocking and for joint skills."
+> And at 20:30: "read about how the skills work and the fusions and discoveries for one person first... that will indicate how much of the mechanics are already built."
 
-Tonight it happened by accident. Halvard demanded the name; on the next turn Vell put Verity to the same man, and Corvin broke on the first half where neither alone had. Make it a choice.
+My first draft invented numbers. Most of this is **already built for one person**; going with someone is the same machinery with the two halves held by two people.
 
-**In the round (S2's lock), a member locks one of three things:**
-1. **Their own action**, as now: a choice or typed words, rolled on their own client.
-2. **Go with someone**: "Go with Vell", picked from the party, plus *how*:
-   - **Back them up.** No craft of your own: your presence, your standing, your hands. Their roll gets your help (my call: +1 step on the degree ladder if your relevant attribute is 3 or more; no roll for you).
-   - **Join with a craft.** You choose one of your crafts to put on the same target. **Both roll; the joint result is the better degree, and if both succeed it rises one step.** Both pay energy. Both crafts' functions apply (Verity's Reveal plus Fault-Sense's Foresee on one man is a read neither gives alone), and both get practice.
-   - **Cover them.** You put yourself between them and what's coming. A PROTECT craft if you have one, else your body. Whatever lands on them this round lands on you first (in battle mode this is the existing PROTECT-first order, now aimed at a named person).
-3. **Hold**: wait and watch. You can still be covered or backed up.
+**What exists (read 20:35–20:45):**
 
-**The GM's input** gets each joint as one unit: *"Halvard and Vell, together, on Corvin: Halvard's demand (Palework, partial) and Vell's Verity (success), joint: success+."* The shared telling tells it as one act by two people, not two acts in a row.
+| Mechanic | Where | What it does now |
+|---|---|---|
+| Two crafts in one action | `comboAbilities`, `engine/twocraft.js` (CCODE-746) | one roll; counts as a novel use: `novel.difficultySurcharge` (−15), a wider crit-fail band, extra XP |
+| A discovery | `progression.js` `recordDiscovery` / `knownDiscovery` | a crit success on a new pair mints a technique kept on the save; next time it is `discoveryBonus` (+10) and no longer novel |
+| A pair's crit | `resolve.js` (CCODE-76) | the **strongest** contributing craft's crit per side, never the sum |
+| Combination recipes | `rules/combination_recipes.json`, `emergence_recipes.json` | two crafts from different domains braid into a third effect; found by use, a reading, or a teacher; owning both is the gate |
+| Help | `companions.js` `companionBonus` | +5 per helper whose `assistTags` fit the action's tags, capped at 10 (13 at a grown bond); a named "helps" line on the roll |
+| Acting alone | `resolution.json` `soloPenalty` (−4) | lifted when the action is tagged help, aid, protect, support, rally or assist |
+| PROTECT at party scale | HOW_IT_WORKS §7b | **read by nothing**: "being the party's restorer is worse than being a bystander" |
 
-**Taking turns still works.** A party that doesn't use "go with" plays as now, each on their own action; the round simply resolves them together.
+**So, in the round (S2's lock), a member locks one of:**
+1. **Their own action**, as now.
+2. **Go with someone**, plus how:
+   - **Back them up.** No craft of your own. You count as a **helper on their roll through `companionBonus`'s channel**: +5 if your contribution families (`contributionsOf`) fit their action's tags, within the same cap as companions, named on the roll ("Halvard helps"). It also lifts their `soloPenalty`. No roll of your own.
+   - **Join with a craft.** It is a **two-holder `comboAbilities`**: one action, one roll, made by the member whose action it is (their attribute), with your craft as the second. Everything else is the existing pair rules: the novel surcharge and wider crit-fail unless the pair is a known discovery; the strongest crit per side; each pays their own craft's energy; both get practice. **A crit success mints the discovery on both saves** (same `discoveryKey`), so next time either of them joining that pair with the other has the +10. The co-activation also feeds both members' emergence ledgers. A *braid* still needs one person owning both crafts: a party joint is a technique, not a braid.
+   - **Cover them.** Battle: the existing PROTECT-first resolve order, aimed at a named member, so a hit on them lands on you first. Scene: the covered member's action may carry `protect` among its tags for `soloPenalty`, and harm the telling aims at them is aimed at you. This is the **first party-scale reader of PROTECT**, the gap §7b names.
+3. **Hold**: wait and watch; you can still be covered or backed up.
 
-**Joint crafts the content can mark** (later, not needed for the first cut): a craft may declare `joins: ["Reveal"]` or name a partner craft that gives a named effect when the two land together (e.g. *Verity + Fault-Sense: "the lie and the hand that tied it"*). Without a mark, any two crafts can join under the rule above.
+**The GM's input** gets a joint as one unit, using the existing NOVEL USE line in `gm.js` ("combining: verity + fault_sense") with both names: *"Vell and Halvard, together, on Corvin: Verity joined by Fault-Sense."* The shared telling tells it as one act by two people.
 
-**Session:** this is part of **S2** (the lock carries `with: characterId` and `how: back|join|cover`, plus the craft for `join`) and **S3** (resolution and the GM line). Tests: a joint of two successes rises a step; a joint of success and failure is a success; cover moves a hit onto the coverer; a hold can be covered.
+**Tonight, with this built:** Halvard's demand (Palework) on Corvin and Vell's Verity would have been one joint action: one roll, novel surcharge, and on a crit a technique both of them keep. Tonight it happened as two turns, and it still broke him.
 
-**My calls, for Erik to overrule:** the +1 step for backing up; "better degree, then up one if both succeed" for joining; both pay energy.
+**Session:** in S2 (the lock carries `with: characterId`, `how: back|join|cover`, and the craft for `join`) and S3 (resolution through `resolveAction` with `comboAbilities` and `helps` filled from the party). Tests:
+- a joint rolls once, with the surcharge;
+- a crit mints the same discovery on both saves, and the next joint by the same two has the bonus;
+- back-up adds +5 within the companion cap and lifts the solo penalty;
+- a cover moves a hit;
+- a hold can be covered.
+
+**No new numbers.** Every value above is an existing rule's.

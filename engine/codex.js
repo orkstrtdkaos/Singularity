@@ -7,6 +7,7 @@
 
 import { slugify } from "./quests.js";
 import { normName, namesMatch, smartClamp, givenName } from "./namematch.js"; // SNG-152 · CCODE-400: a mystery named after somebody
+import { claimsBehind, asTheirWord } from "./claims.js"; // CCODE-779: a line that only repeats what somebody claimed
 export { namesMatch }; // back-compat: callers/tests import namesMatch from codex.js
 
 const KINDS = ["mystery", "faction", "lore", "event", "person", "place"];
@@ -157,7 +158,7 @@ function returnBorrowedNames(codex, { all = false } = {}) {
 /** PURE. CCODE-754 (F67) — a fact is stored as "[d2] text", the shape every reader expects; a person reads "Day 2". `day` is null where it would
  *  say nothing: an unknown day, or the day 0 that marks what the whole world knows. */
 export function factParts(f) {
-  const m = /^\[d(\d+|\?)\]\s*/.exec(String(f ?? ""));
+  const m = /^\[d(\d+|\?)\]\s*(?:\[d(?:\d+|\?)\]\s*)*/.exec(String(f ?? ""));   // the GM has written the day itself, so some were stored with it twice (F67)
   return m ? { day: Number(m[1]) > 0 ? Number(m[1]) : null, text: String(f).slice(m[0].length) } : { day: null, text: String(f ?? "") };
 }
 
@@ -406,7 +407,7 @@ export function applyCodexUpdates(character, updates = [], ctx = {}) {
       recordAlias(t, raw);
     }
     if (u.fact) {
-      const fact = `[d${ctx.day ?? "?"}] ${smartClamp(String(u.fact), 300)}`; // SNG-152: the reported mid-word cut ("…specification and understo")
+      const fact = `[d${ctx.day ?? "?"}] ${smartClamp(String(u.fact).replace(/^(?:\[d(?:\d+|\?)\]\s*)+/, ""), 300)}`; // SNG-152: the reported mid-word cut ("…specification and understo")
       const isDup = t.facts.some(f => f.slice(f.indexOf("]") + 2) === fact.slice(fact.indexOf("]") + 2));
       if (!isDup) { t.facts = [...t.facts, fact]; retireOverCap(t); }   // the wall keeps its foundation in the archive
     }
@@ -912,7 +913,7 @@ export function topicsNeedingSummary(character, opts = {}) {
  *  of the record, not a continuation of it. PURE. */
 export function buildSummaryPrompt(character, ids = []) {
   const topics = character?.codex?.topics || {};
-  const bare = (f) => String(f).replace(/^\[d\d+\]\s*/, "");
+  const behind = claimsBehind(character), bare = (f) => { const c = behind(f), line = String(f).replace(/^\[d\d+\]\s*/, ""); return c ? asTheirWord(character, c, line) : line; };
   const rows = ids.map((id, i) => {
     const t = topics[id];
     if (!t) return `${i + 1}. (missing)`;
@@ -923,7 +924,7 @@ export function buildSummaryPrompt(character, ids = []) {
   return [
     "You are compressing a character's codex — what they KNOW about each subject below — into a summary a player will read.",
     "For each numbered subject, write 2 to 4 sentences in present tense that a reader could take as the whole of what is known.",
-    "⛔ RULES: state only what the facts state — no new claims, no speculation, no softening. Keep every name. If the facts contradict each other, say so in one clause rather than choosing.",
+    "⛔ RULES: state only what the facts state — no new claims, no speculation, no softening. Keep every name. A fact marked as somebody's word only is written as what they say, never as so. If the facts contradict each other, say so in one clause rather than choosing.",
     "The facts remain on record beneath the summary as evidence; your job is the reading, not the archive.",
     "Reply with JSON only: {\"summaries\": [{\"n\": 1, \"summary\": \"...\"}, ...]} — one entry per number, in order.",
     "",
@@ -993,12 +994,13 @@ export function codexForGM(character, { locationId = null, questTitles = [], pla
   //
   // ⚠️ THE MERGE QUEUE WAS NEVER THE BUG. It is the symptom of an allocation that never happened, and no
   // amount of judging pairs downstream repairs a writer that mints a new subject per sentence.
+  const behind = claimsBehind(character), as = (f) => { const c = behind(f); return c ? asTheirWord(character, c, f) : f; };
   return pick.map(t =>
     // ⚑ SPEC_codex Q3 — FEED THE SUMMARY, NOT THE FACTS. A summarised topic hands the GM its reading plus
     // only the facts newer than that reading; an unsummarised one still hands the last three.
     `- [${t.id}] ${t.label} (${t.kind}): ${t.summary
-      ? `${t.summary}${(t.facts || []).length > (Number(t.summarisedAt) || 0) ? " | since: " + t.facts.slice(Number(t.summarisedAt) || 0).slice(-2).join(" | ") : ""}`
-      : (t.facts.slice(-3).join(" | ") || "known of, little learned")}` +
+      ? `${t.summary}${(t.facts || []).length > (Number(t.summarisedAt) || 0) ? " | since: " + t.facts.slice(Number(t.summarisedAt) || 0).slice(-2).map(as).join(" | ") : ""}`
+      : (t.facts.slice(-3).map(as).join(" | ") || "known of, little learned")}` +
     (t.links.length ? ` [linked: ${t.links.join(", ")}]` : "")
   ).join("\n");
 }

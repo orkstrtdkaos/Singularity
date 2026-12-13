@@ -75,6 +75,21 @@ Codex opened in 1.5 s. People, Places, Factions, Lore; search works on a name. T
 | F17 font sizes | 9 sizes on the play screen (9.5 to 24 px); 9.5 px is the smallest | Open (was 11) |
 | U41 whose turn | Gone with turns in 2.32.0 | ✅ |
 
+### e. Interface review (Impeccable lens: audit + critique by eye)
+
+⚠️ DEGRADED: single-context (scheduled run: Impeccable's scripts not run, no isolated sub-agents; measured with my own in-page script and looked at by eye).
+
+Screens touched: the play screen with the new party block (live 1288 px; 390 and 768 px in an iframe in my tab), the Codex list and a person's page (live 1288; sandbox 1264 and 390), the character list (live).
+
+| Screen | Text below AA | Controls < 24 px | Unlabelled | Font sizes | Sideways scroll |
+|---|---|---|---|---|---|
+| Play, party block only | 0 | 0 of 11 (all 29–31 px tall) | 0 | — | none at 390 / 768 / 1288 |
+| Play, whole screen | 3, all in the dev-only test-encounters box (4.16–4.37:1) | 50 (✦ boosts 13×12, ⓘ 16×16, Company ＋ 17 px: F3) | 0 | 9 (9.5–24 px: F17) | none |
+| Codex list | 1: "· also: Harmonic Heights", 3.78:1 (**fixed on PR #11**) | 64, mostly inline links in facts (exempt) and topic chips 19–20 px tall (F3) | 0 | 6 (10.6–21) | none |
+| Character list | 0 | 2: "switch" 37×16, 🗑 22×23 (F5) | 0 | 4 | none |
+
+**Critique, by eye.** The party block is the best new screen in a while: one column, the state of the round in one sentence, the members as a list with plain tags, and the leader's calls set apart under a dashed rule. It reads the same at 390 px, with the call buttons wrapping two to a row. Two things would make it better: the calls sit at the same weight as "Wait for them" though two of the three hand away another player's turn (U43; `clarify`), and the greyed choices underneath still look pressable at a glance (opacity only; `polish`). Not checked: a real screen reader; keyboard order through the new block; the round being told and the private part (no telling happened).
+
 ### New findings (Session 16)
 
 - **U42 (P3), a party lock takes energy and doesn't say so.** Where: the play column's party block (`app.js` `tableStatusHTML`, the `rolled` hint). Vell locked a no-craft choice: "(success: 14 against 92)", and energy fell 106 → 101 with no line saying why. Solo play's receipt says "Energy −5: an action without a craft 5" (`energyLineHtml`). *Fix:* add the energy to the lock's hint, "(success: 14 against 92 · energy −5)", from `w.resolution.energyTaken`. Impeccable: `clarify`. Small; UI.

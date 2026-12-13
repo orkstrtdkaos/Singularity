@@ -24,13 +24,18 @@ const words = (s, min = 4) => new Set(plain(s).split(" ").filter(w => w.length >
 /** WHAT a line denies ("never returned", "didn't see"), so a claim that Vell left and never returned is not taken for one that she never left. */
 const denied = s => [...plain(String(s || "").replace(/n['’]t\b/gi, " not ")).matchAll(/\b(?:not|never|no|nobody|nothing|neither|without)\b(?: (\p{L}+))?/gu)].map(m => m[1] || m[0]).sort().join(" ");
 
+/** Everybody who can have said something to the character: the people they have met, and the other players they have sat down with (CCODE-777 took those out of the
+ *  registry, and their word has to go on being theirs). */
+const folk = character => ({ ...Object.fromEntries(Object.entries(character?.partyBonds || {}).filter(([, b]) => b?.name).map(([id, b]) => [id, { name: b.name, aliases: [...(b.aka || []), ...(b.was || []).map(w => w?.id)] }])), ...(character?.npcRegistry || {}) });
+const nameOf = (character, id) => character?.npcRegistry?.[id]?.name || character?.partyBonds?.[id]?.name || null;
+
 /** Who is speaking, by id, by any name they go by, or by one word of a name only one person has. The character answers to
  *  "you". Somebody the registry does not know keeps the words the GM used: a rumour has no face. Pure. */
 export function whoSaid(character, said, { known = false } = {}) {
   const raw = String(said || "").trim(), want = plain(raw);
   if (!want) return null;
   if (["you", "the player", "player", "the character", "self", plain(character?.id)].includes(want) || want === plain(character?.name) || plain(character?.name).split(" ").includes(want)) return { id: "you", name: character?.name || "you", self: true };
-  const reg = Object.entries(character?.npcRegistry || {});
+  const reg = Object.entries(folk(character));
   const called = ([id, n]) => [id, n?.name, n?.trueName, ...(n?.aliases || []), ...(n?.formerIds || [])].map(plain).filter(Boolean);
   const hit = reg.find(([id]) => id === raw) || reg.find(e => called(e).includes(want));
   const part = hit ? [] : reg.filter(e => !want.includes(" ") && called(e).some(x => x.split(" ").includes(want)));
@@ -42,7 +47,7 @@ export function whoSaid(character, said, { known = false } = {}) {
 /** "Marr says", and "the people of Harrow say". */
 export const says = who => (/^(?:all |the )*(?:people|folk)\b/i.test(who || "") ? "say" : "says");
 /** Their name as it stands today: a stranger who said something may have given a name since. */
-export const speakerName = (character, f) => (f?.saidBy === "you" ? character?.name || "you" : character?.npcRegistry?.[f?.saidBy]?.name || f?.saidByName || "Somebody");
+export const speakerName = (character, f) => (f?.saidBy === "you" ? character?.name || "you" : nameOf(character, f?.saidBy) || f?.saidByName || "Somebody");
 
 /** "Dren Marr claims Vell left the leaf…" → the person and the claim. Only a person already met, only a plain verb of saying,
  *  and never an act done in words ("admits", "promises", "told her to go"). ⚠️ "Claims" and its like also take a THING ("claims
@@ -495,19 +500,57 @@ const heldRow = (f, who) => ({ id: f.id, who, text: f.text, day: f.day ?? null, 
  *  (2026-12-12, 16:48). ⛔ NOTHING HERE IS THE GM'S: a claim no beat has settled reads "(claim)" whether or not it is a lie, and one a craft
  *  only half read says which half. Newest first. Pure. */
 export function wordOf(character, npcId) {
-  const name = character?.npcRegistry?.[npcId]?.name, all = (character?.establishedFacts || []).filter(Boolean), on = (f, did) => (f.settledDay != null ? `${did} on day ${f.settledDay}` : null), craft = f => f.readBy?.craft || null;
-  const said = all.filter(f => f.saidBy === npcId).map(f => {
-    const row = (state, label, ...note) => ({ id: f.id, who: `${name || f.saidByName || "They"} ${state === "open" ? says(name || f.saidByName) : "said"}`, text: f.text, day: f.day ?? null, at: f.at || null, state, label, note: [...note, f.changed && `${f.changed.so ? "so since" : "no longer so since"} day ${f.changed.day}: ${f.changed.how}`, !f.changed && f.ended && `no longer so since day ${f.ended.day}: ${f.ended.how}`].filter(Boolean).join(" · ") || null });
-    if (f.status === "confirmed") return row("so", "claim, and it was so", on(f, "shown"), f.how);
-    if (f.status === "refuted") return row("not", "claim, wasn't so", on(f, "shown"), f.how);
-    if (f.status === "exposed") return f.readBy?.person ? row("lie", "lie, seen through", craft(f), on(f, "seen"), f.how, "what is so instead, you don't know") : f.speakerBelieves === true ? row("not", "claim, wasn't so", "they believed it", craft(f), on(f, "seen"), f.how) : row("lie", "lie, seen through", craft(f), on(f, "seen"), f.how);
-    return row("open", "claim", f.read === "believes" && craft(f) && `${craft(f)}: they believe it`);
-  });
+  const name = nameOf(character, npcId), all = (character?.establishedFacts || []).filter(Boolean);
+  const said = all.filter(f => f.saidBy === npcId).map(f => claimRow(character, f));
   const told = all.filter(f => (basisOf(f) === "held" || f.saidBy === "you") && name && (f.heldBy || []).some(h => plain(h) === plain(name))).map(f => heldRow(f, "You told them"));
   return { said: said.reverse(), told: told.reverse() };
 }
+/** One claim as the Codex prints it. */
+function claimRow(character, f) {
+  const name = nameOf(character, f.saidBy), on = (f, did) => (f.settledDay != null ? `${did} on day ${f.settledDay}` : null), craft = f => f.readBy?.craft || null;
+  const row = (state, label, ...note) => ({ id: f.id, who: `${name || f.saidByName || "They"} ${state === "open" ? says(name || f.saidByName) : "said"}`, text: f.text, day: f.day ?? null, at: f.at || null, state, label, note: [...note, f.changed && `${f.changed.so ? "so since" : "no longer so since"} day ${f.changed.day}: ${f.changed.how}`, !f.changed && f.ended && `no longer so since day ${f.ended.day}: ${f.ended.how}`].filter(Boolean).join(" · ") || null });
+  if (f.status === "confirmed") return row("so", "claim, and it was so", on(f, "shown"), f.how);
+  if (f.status === "refuted") return row("not", "claim, wasn't so", on(f, "shown"), f.how);
+  if (f.status === "exposed") return f.readBy?.person ? row("lie", "lie, seen through", craft(f), on(f, "seen"), f.how, "what is so instead, you don't know") : f.speakerBelieves === true ? row("not", "claim, wasn't so", "they believed it", craft(f), on(f, "seen"), f.how) : row("lie", "lie, seen through", craft(f), on(f, "seen"), f.how);
+  return row("open", "claim", f.read === "believes" && craft(f) && `${craft(f)}: they believe it`);
+}
+
+/* ── a claim written down a second time, as something learned (CCODE-779, Aevi's F128) ── */
+
+const SAYS = /^\s*(?:an? |the )?([^.!?;:,]{2,70}?)(?: [\p{L}]+ly)? (?:says|said|tells|told|claims|claimed|insists|insisted|maintains|swears|swore|believes|believed|thinks|thought|is (?:sure|certain|convinced)|was (?:sure|certain|convinced))\b(?: that)? (.+)$/iu;
+const stems = s => new Set([...words(s)].map(w => w.slice(0, 5)));
+/** ⛔ The first live claim went in three times: once as Usnea's word, and twice on the Codex page of the thing it was about, as if it had been learned ("A bark-giant says the
+ *  vessel whispered…", "The bark-giant sincerely believes…"). Those lines would have stood whatever became of the claim. They are READ here, never rewritten: hand it a line of the
+ *  Codex and it answers with the claim the line only says over again, or null. A line that names the speaker needs half its first sentence to be theirs; one that names
+ *  nobody has to be the same thing (sameThing), and is let alone once the claim was shown to be so. Made once for many lines. Pure. */
+export function claimsBehind(character) {
+  const made = claimsOf(character).filter(f => f.saidBy !== "you").map(f => ({ f, stems: stems(f.text), words: words(f.text), no: denied(f.text) }));
+  if (!made.length) return () => null;
+  return (line) => {
+    const text = String(line || "").replace(/^(?:\[d(?:\d+|\?)\]\s*)+/, ""), m = SAYS.exec((/^.*?[.!?](?=\s|$)/su.exec(text) || [text])[0]);
+    if (m) {
+      const who = whoSaid(character, m[1], { known: true }) || whoSaid(character, `the ${m[1]}`, { known: true }), body = stems(m[2]), no = denied(m[2]);
+      const hit = who && made.find(c => { const n = [...body].filter(w => c.stems.has(w)).length; return c.f.saidBy === who.id && n >= 3 && n / Math.min(body.size, c.stems.size) >= 0.5 && (!no || no === c.no); });
+      if (hit) return hit.f;
+    }
+    const own = words(text), near = c => { const [a, b] = own.size <= c.words.size ? [own, c.words] : [c.words, own]; let n = 0; for (const w of a) if (b.has(w)) n++; return n / a.size > 0.8; };   // the cheap half of sameThing first: a big codex is some hundreds of lines
+    return made.find(c => c.f.status !== "confirmed" && !c.f.changed?.so && near(c) && sameThing(c.f.text, text))?.f || null;
+  };
+}
+/** A Codex entry, divided: what has been learned, and what has only been said, each claim once with the lines that repeated it. `by` is the person the
+ *  entry is about, whose own word has a place of its own on their page. Pure. */
+export function learnedAndSaid(character, topic, behind = claimsBehind(character)) {
+  const learned = [], said = new Map(), add = (f, line) => { const r = said.get(f.id) || said.set(f.id, { ...claimRow(character, f), open: f.status === "open", lines: [] }).get(f.id); if (line) r.lines.push(line); };
+  for (const line of topic?.facts || []) { const f = behind(line); if (f) add(f, line); else learned.push(line); }
+  for (const f of claimsOf(character)) if (f.subjectId && f.subjectId === topic?.id && f.saidBy !== topic.id && f.saidBy !== "you") add(f);
+  return { learned, said: [...said.values()] };
+}
+/** The same line as the GM and the one who writes the summary read it: whose word it is, and what has come of it. Pure. */
+export const asTheirWord = (character, f, line) => `${line} (${speakerName(character, f)}'s word only, ${f.id}: ${({ open: "nothing has shown it", confirmed: "and it was so" })[f.status] || "and it wasn't so"})`;
+/** What the people who play beside the character have told them. Pure. */
+export const partyWords = character => claimsOf(character).filter(f => !character?.npcRegistry?.[f.saidBy] && character?.partyBonds?.[f.saidBy]).reverse().map(f => claimRow(character, f));
 /** What has been said by nobody the character knows by name: talk in a hall, a voice through a door. Pure. */
-export const loneWords = character => claimsOf(character).filter(f => f.saidBy !== "you" && !character?.npcRegistry?.[f.saidBy]).reverse()
+export const loneWords = character => claimsOf(character).filter(f => f.saidBy !== "you" && !nameOf(character, f.saidBy)).reverse()
   .map(f => ({ id: f.id, who: `${cap(f.saidByName || "Somebody")} ${f.status === "open" ? says(f.saidByName) : "said"}`, text: f.text, day: f.day ?? null, at: f.at || null, state: f.status === "open" ? "open" : "not", label: f.status === "open" ? "claim" : "claim, wasn't so", note: [f.status !== "open" && f.settledDay != null && `shown on day ${f.settledDay}`, f.status !== "open" && f.how, f.changed && `${f.changed.so ? "so since" : "no longer so since"} day ${f.changed.day}: ${f.changed.how}`].filter(Boolean).join(" · ") || null }));
 /** The lies a craft of theirs is holding up, wherever they reach. Pure. */
 export const heldWords = character => heldFacts(character).filter(f => f.status === "open").reverse().map(f => heldRow(f, f.heldBy?.length ? `${cap(f.heldBy.join(", "))} believe${f.heldBy.length === 1 && says(f.heldBy[0]) === "says" ? "s" : ""}` : "They believe"));

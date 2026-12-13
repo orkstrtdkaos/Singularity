@@ -39502,7 +39502,7 @@ console.log("\n── §455 · what they've told you ──");
   check("§455: what she told HIM is there too, with what carried it and what would break it", t.length === 2 && t[1].label === "held true" && t[1].note === "Falsecraft · until it's broken · breaks if he asks the registry" && t[0].label === "your word, not so" && t.every(x => x.who === "You told them") && K.heldWords(c).length === 1 && K.heldWords(c)[0].who === "Dren Marr believes", JSON.stringify(t));
   X.applyFactUpdates(c, [{ op: "claim", text: "The mast was cut on purpose.", saidBy: "talk on the terrace", truth: "open" }], { day: 5 });
   check("§455: talk with no name to it has a place of its own, and is not laid at anybody's door", K.loneWords(c).length === 1 && K.loneWords(c)[0].who === "Talk on the terrace says" && K.wordOf(c, "dren-marr").said.length === 5);
-  check("§455: both doors show it — the Codex page and the popup — escaped, above the sheet; a person who has said nothing has no empty heading", (app.match(/wordHtml\(/g) || []).length === 3 && /wordHtml\(rec\) \+ personSheetHtml\(rec\)/.test(app) && /esc\(playerText\(w\.text\)\)/.test(app) && K.wordOf(c, "nobody").said.length === 0 && /rows\.length \? `/.test(app));
+  check("§455: both doors show it — the Codex page and the popup — escaped, above the sheet; a person who has said nothing has no empty heading", (app.match(/wordHtml\(/g) || []).length === 3 && /wordHtml\(rec \|\| [^\n]{0,80}\) \+ personSheetHtml\(rec\)/.test(app) && /esc\(playerText\(w\.text\)\)/.test(app) && K.wordOf(c, "nobody").said.length === 0 && /rows\.length \? `/.test(app));
 }
 
 /* ═════ §456 — TRUE FROM THIS DAY, UNTIL THAT ONE (CCODE-768) ═════ */
@@ -40241,6 +40241,36 @@ console.log("\n── §467 · every telling stands above the one on the page, t
   check("§467: one line turns it off, and how much it keeps and opens is in the same place", dial.scrollback === true && dial.keep === 12 && dial.open === 3 && /"rules\/play\.json"/.test(rd("content/packs/core/manifest.json")) && /loadRule\("play", null\)/.test(rd("engine/state.js")) && /back: CONTENT\.rules\?\.play\?\.scrollback !== false/.test(VA) && /if \(!storyDials\(\)\.back \|\| !rows\.length\) return "";/.test(VA));
   check("§467: the save's fields are declared", ["storyBefore", "partyBonds", "activeScene"].every(k => !!rj("schemas/character.schema.json").properties[k]) && !!rj("schemas/character.schema.json").properties.activeScene.properties?.turns);
   check("§467: the page is named for what it is with the story above it, so it comes back to where it was read", /if \(\/\^\\s\*<div class="layout\[ "\]\/\.test\(s\)\) return "play";/.test(VA));
+}
+
+/* ═════ §468 — A CLAIM IS ON RECORD ONCE (CCODE-779; Aevi's F128) ═════ */
+console.log("\n── §468 · what somebody only said is one claim, wherever the Codex repeats it, and its label follows what comes of it (CCODE-779) ──");
+{
+  const K = await import("../engine/claims.js"), C = await import("../engine/codex.js"), VA = rd("app.js"), gm = rd("engine/gm.js");
+  const LINES = ["[d5] A spoken true word stilled the vessel and loosened its rotted seal.",
+    "[d5] A bark-giant says the vessel whispered in the roots three nights before it came up onto the terrace. This is his word, and not yet confirmed.",
+    "[d5] The bark-giant sincerely believes the vessel whispered in the roots three nights before it rose. Verity can show only that he believes it, not that it is true."];
+  const mk = (over = {}) => ({ id: "v", name: "Vell", npcRegistry: { "the-bark-giant": { id: "the-bark-giant", name: "Tamsin Oakhollow Ruhn" }, marr: { id: "marr", name: "Dren Marr" } },
+    establishedFacts: [{ id: "claim-1", basis: "said", status: "open", saidBy: "the-bark-giant", saidByName: "Tamsin Oakhollow Ruhn", day: 5, read: "believes", readBy: { craft: "Verity" },
+      text: "He heard the Kept Hunger whisper in the roots three nights ago and came to see what it keeps, not to take anything." }],
+    codex: { topics: { "the-kept-hunger": { id: "the-kept-hunger", label: "The Kept Hunger", kind: "lore", facts: [...LINES], links: [], aliases: [], updatedDay: 5 } } }, ...over });
+  const v = mk(), topic = v.codex.topics["the-kept-hunger"], r = K.learnedAndSaid(v, topic);
+  check("§468: ⛔ the live case: two lines that only repeat a claim leave what was learned, and the claim stands once, with both lines under it", r.learned.length === 1 && r.learned[0] === LINES[0] && r.said.length === 1 && r.said[0].label === "claim" && r.said[0].lines.length === 2, JSON.stringify(r).slice(0, 300));
+  check("§468: ⛔ …nothing is rewritten in the save", JSON.stringify(topic.facts) === JSON.stringify(LINES));
+  v.establishedFacts[0].status = "refuted"; v.establishedFacts[0].how = "The roots were dead.";
+  const after = K.learnedAndSaid(v, topic).said[0];
+  check("§468: ⛔ …and when the claim falls, the same entry says so, for every line of it", after.label === "claim, wasn't so" && after.note.includes("The roots were dead.") && after.lines.length === 2);
+  const open = mk(), told = C.codexForGM(open, { playerInput: "the kept hunger" }), asked = C.buildSummaryPrompt(open, ["the-kept-hunger"]);
+  check("§468: ⛔ the GM and the writer of the summary read those lines as somebody's word", (told.match(/Ruhn's word only, claim-1: nothing has shown it/g) || []).length === 2 && (asked.match(/word only, claim-1/g) || []).length === 2 && /written as what they say, never as so/.test(asked));
+  const b = K.claimsBehind(open);
+  check("§468: ⛔ another thing the same person says, the opposite, or the same from somebody else is left as it was written", !b("[d5] The bark-giant says the lanterns go out at dusk on the lower terrace.") && !b("[d5] The bark-giant says the vessel never whispered in the roots three nights ago.") && !b("[d5] Dren Marr says the vessel whispered in the roots three nights ago."));
+  check("§468: …a line that names nobody has to be the same thing, and stands as learned once it was shown to be so", b("[d5] The Kept Hunger whispered... no.") === null && (() => { const c = mk({ establishedFacts: [{ id: "claim-1", basis: "said", status: "open", saidBy: "marr", text: "The registry stove was lit before dawn by somebody with a key." }] }), line = "[d2] The registry stove was lit before dawn by somebody with a key.", was = K.claimsBehind(c)(line)?.id; c.establishedFacts[0].status = "confirmed"; return was === "claim-1" && !K.claimsBehind(c)(line); })());
+  check("§468: …with no claims on record nothing is looked for", K.claimsBehind({ establishedFacts: [] })("anything") === null);
+  const f = mk({ npcRegistry: {}, partyBonds: { "char-u": { name: "Usnea Beard", aka: ["Tamsin Oakhollow Ruhn"], was: [{ id: "the-bark-giant" }] } } }); f.establishedFacts[0].saidBy = "char-u";
+  check("§468: ⛔ what another player told them is that player's: by name, wherever it is repeated, and never \"nobody you know by name\"", K.partyWords(f)[0]?.who === "Usnea Beard says" && !K.loneWords(f).length && K.wordOf(f, "char-u").said.length === 1 && K.learnedAndSaid(f, f.codex.topics["the-kept-hunger"]).said[0]?.lines.length === 2 && K.whoSaid(f, "Usnea")?.id === "char-u");
+  check("§468: the Codex shows it, and its list says where the claims are", /What's been said about it/.test(VA) && /learnedAndSaid\(character, open\)/.test(VA) && /`\$\{c\} claim\$\{c === 1/.test(VA) && /"What the party has told you", partyWords/.test(VA));
+  check("§468: a day is said once, however the line was stored (F67)", JSON.stringify(C.factParts("[d5] [d5] The Kept Hunger broke off.")) === '{"day":5,"text":"The Kept Hunger broke off."}' && C.factParts("[d2] A page was cut.").text === "A page was cut." && (() => { const c = { id: "q", codex: { topics: {} } }; C.applyCodexUpdates(c, [{ topic: "the-cut", label: "The Cut", kind: "lore", fact: "[d5] It is dry." }], { day: 5 }); return Object.values(c.codex.topics)[0].facts[0] === "[d5] It is dry."; })());
+  check("§468: the GM is told the claim is the record", /The claim IS the record of it: never write it a second time/.test(gm));
 }
 
 /* ══════════ REPORT ══════════ */

@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.32.2",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A claim is written down once",
+          "summary": "When somebody tells you something nobody has shown, the Codex keeps it in one place, as their word. It used to turn up again as something you had learned, and would have stayed there even after it proved false."
+        },
+        {
+          "kind": "change",
+          "title": "Find what people have claimed",
+          "summary": "The Codex list now says which people and things have claims on their page, and what your party has told you has its own heading."
+        }
+      ]
+    },
+    {
       "version": "2.32.1",
       "date": "2026-12-13",
       "entries": [

@@ -160,7 +160,7 @@ import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
 import { needsBackfill, runBackfill, summaryLines } from "./engine/backfill.js";
 import { ensureFacts, applyFactUpdates, factsForGM } from "./engine/facts.js";
-import { readingFor, readingForGM, makingFor, makingForGM, wordOf, loneWords, heldWords } from "./engine/claims.js";   // CCODE-764
+import { readingFor, readingForGM, makingFor, makingForGM, wordOf, loneWords, heldWords, partyWords, claimsBehind, learnedAndSaid } from "./engine/claims.js";   // CCODE-764
 import { hearHeld, notForTheWorld } from "./engine/held_world.js";   // CCODE-769
 import { notePerception, perceivedVectors, vectorSummary } from "./engine/vectors.js";
 import { craftTree } from "./engine/skilltree.js";   // ⛔ Erik 2026-09-12: domain → tradition → tier → function family, each part collapsible
@@ -220,7 +220,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.32.1";
+const APP_VERSION = "2.32.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -27545,11 +27545,13 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
         })() : `
         ${(() => { // ⛔ SPEC_codex §3a — THE SUMMARY IS THE READING; THE FACTS ARE THE APPARATUS. Erik: "the known
           // facts should collapse to a details section that isn't really meant to be read by a player."
-          const r = topicReading(open);
-          const facts = r.evidence.length ? r.evidence.map(f => `<div class="codex-fact">${datedHtml(f)}</div>`).join("") : "<div class='insight'>known of, little learned yet</div>";
-          if (!r.summary) return facts;
+          const r = topicReading(open), { learned, said } = learnedAndSaid(character, open);
+          const facts = learned.length ? learned.map(f => `<div class="codex-fact">${datedHtml(f)}</div>`).join("") : "<div class='insight'>known of, little learned yet</div>";
+          // CCODE-779 (F128): what was only SAID of it stands apart, once, and says what has come of it since; how it was written down is under it
+          const heard = said.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What's been said about it <span class="hint" style="text-transform:none">— their word, until something shows it</span></h3>${said.map(w => wordRow(w) + (w.lines.length ? `<details class="codex-details"><summary class="hint">as you wrote it down</summary>${w.lines.map(f => `<div class="codex-fact">${datedHtml(f)}</div>`).join("")}</details>` : "")).join("")}</div>` : "";
+          if (!r.summary) return facts + heard;
           return `<p class="codex-summary">${esc(r.summary)}</p>
-          <details class="codex-details"><summary class="hint">Details — ${r.evidence.length} fact${r.evidence.length === 1 ? "" : "s"} on record${r.archived ? `, ${r.archived} older in the archive` : ""}</summary>${facts}</details>`;
+          <details class="codex-details"><summary class="hint">Details — ${learned.length} fact${learned.length === 1 ? "" : "s"} on record${r.archived ? `, ${r.archived} older in the archive` : ""}</summary>${facts}</details>${heard}`;
         })()}
         ${(() => {
           // ⛑ SNG-570/571 (Erik) — "a tidy version of [a sheet] for any NPC… revealed over time, based on what the PC
@@ -27570,7 +27572,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
           // stays because a topic the player RENAMED is exactly the case the id cannot answer.
           const rec = character.npcRegistry?.[open.id]
             || Object.values(character.npcRegistry || {}).find(n => n && namesMatch(n.name, open.label));
-          return wordHtml(rec) + personSheetHtml(rec);
+          return wordHtml(rec || (character.partyBonds?.[open.id] ? { id: open.id } : null)) + personSheetHtml(rec);
         })()}
         ${open.links.length ? `<div class="codex-links">linked: ${open.links.map(l => {
           const t = character.codex.topics[l];
@@ -27602,7 +27604,10 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
           // SNG-019: group by kind — primary entities first, facts nested under their node
           const KIND_ORDER = ["person", "place", "faction", "event", "mystery", "lore"];
           const KIND_LABEL = { person: "People", place: "Places", faction: "Factions", event: "Events", mystery: "Mysteries", lore: "Lore" };
-          const byKind = {};
+          const byKind = {}, behind = claimsBehind(character), parts = new Map(results.map(t => [t.id, learnedAndSaid(character, t, behind)]));
+          // CCODE-779: a claim can be found from the list, on whoever said it and on whatever it is about
+          const claims = t => new Set([...parts.get(t.id).said.filter(w => w.open).map(w => w.id), ...(character.establishedFacts || []).filter(f => f?.basis === "said" && f.status === "open" && f.saidBy === (character.npcRegistry?.[t.id] || character.partyBonds?.[t.id] ? t.id : t.entityId || t.id)).map(f => f.id)]).size;
+          const count = t => { const n = parts.get(t.id).learned.length, c = claims(t); return [(n || !c) && `${n} fact${n === 1 ? "" : "s"}`, c && `${c} claim${c === 1 ? "" : "s"}`].filter(Boolean).join(" · "); };
           for (const t of results) (byKind[t.kind] = byKind[t.kind] || []).push(t);
           return KIND_ORDER.filter(k => byKind[k]?.length).map(k => `
             <div class="codex-group"><div class="codex-group-title">${KIND_LABEL[k]}</div>
@@ -27615,9 +27620,9 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
                        "1 fact" made a crown you have only heard named look like one you had investigated.
                        ⚠️ It drops away the moment play adds anything of its own, because then you no longer
                        merely know OF them. */""}
-                  <span class="hint">${t.reference && t.facts.length <= 1 ? "by reputation" : `${t.facts.length} fact${t.facts.length === 1 ? "" : "s"}`}</span>
+                  <span class="hint">${t.reference && t.facts.length <= 1 && !claims(t) ? "by reputation" : count(t)}</span>
                 </button>
-                ${t.facts.slice(-3).map(f => `<div class="codex-fact nested">${datedHtml(f)}</div>`).join("")}
+                ${parts.get(t.id).learned.slice(-3).map(f => `<div class="codex-fact nested">${datedHtml(f)}</div>`).join("")}
                 ${t.links.length ? `<div class="codex-links nested">${t.links.slice(0, 5).map(l => {
                   const lt = character.codex.topics[l];
                   return lt ? `<button class="codex-link" data-topic="${esc(l)}">${esc(lt.label)}</button>` : "";
@@ -27626,7 +27631,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
         })() : (q
           ? `<div class='insight'>No entries match “${esc(query)}” — you may not know of it yet.</div>`  /* SNG-199 §6: an empty RESULT is not an empty CODEX */
           : "<div class='insight'>Nothing cataloged yet — knowledge accumulates as you learn things that matter.</div>")}
-        ${[["Lies you're holding up", heldWords], ["Heard, from nobody you know by name", loneWords]].map(([title, of]) => { const rows = of(character).filter(w => !q || `${w.who} ${w.text}`.toLowerCase().includes(q)); return rows.length ? `<div class="codex-group"><div class="codex-group-title">${title}</div>${rows.slice(0, 12).map(wordRow).join("")}</div>` : ""; }).join("")}
+        ${[["Lies you're holding up", heldWords], ["What the party has told you", partyWords], ["Heard, from nobody you know by name", loneWords]].map(([title, of]) => { const rows = of(character).filter(w => !q || `${w.who} ${w.text}`.toLowerCase().includes(q)); return rows.length ? `<div class="codex-group"><div class="codex-group-title">${title}</div>${rows.slice(0, 12).map(wordRow).join("")}</div>` : ""; }).join("")}
       </div>`}
     <button class="btn secondary" id="codex-back" style="margin-top:12px">Back to the valley</button>
   </div>`, { part: open ? open.id : "" });

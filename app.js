@@ -218,7 +218,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.31.9";
+const APP_VERSION = "2.31.10";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6621,6 +6621,7 @@ async function pollPartyScene() {
       showPartyBanner();
     }
   }
+  if (character.partyUnsent) sendUnsent();   // CCODE-775
   settleIntoParty();    // CCODE-771: the hours the others' turns took, and where the leader has gone
   renderPartyPanel();   // ⚑ the panel is its own node, so a poll may repaint it without touching the input or the beat
   if (sharedScene?.encounter && allLocked(sharedScene)) maybeAdvancePartyRound();   // the last lock may have been someone else's
@@ -6770,6 +6771,7 @@ function renderPartyPanel() {
       ${unread ? `<span class="pp-tag pp-waiting">${unread} new</span>` : ""}
       <button class="pp-fold" data-pp-fold="1" title="${collapsed ? "Open" : "Fold"} the party panel">${collapsed ? "\u25b2" : "\u25bc"}</button>
     </div>
+    ${unsentHTML()}
     <div class="pp-body" ${collapsed ? "hidden" : ""}>
       ${sharedScene.place ? `<div class="hint pp-where">All of you are at ${esc(placeWords(sharedScene.place))}.</div>` : ""}
       ${roster}
@@ -6783,6 +6785,7 @@ function renderPartyPanel() {
     </div>`;
 
   if (!collapsed) wireChat(el);
+  const again = el.querySelector("[data-pp-reload]"); if (again) again.onclick = () => reloadForNewBuild({ deployed: _buildOffer });
   if (where) { const t = document.getElementById(where.id); if (t) { t.focus({ preventScroll: true }); const i = Math.min(where.at ?? t.value.length, t.value.length); t.setSelectionRange(i, i); } }
   el.querySelector("[data-pp-fold]").onclick = () => { el.dataset.collapsed = collapsed ? "0" : "1"; renderPartyPanel(); };
   const takeBtn = el.querySelector("[data-pp-take]"); if (takeBtn) takeBtn.onclick = () => partySceneOr(sc => setLeader(sc, me));
@@ -6960,6 +6963,13 @@ function partnersNow() {
   const played = sharedScene.encounter?.gmPlayed || {};
   return partnersOf(sharedScene, character.id).filter(p => !played[p.id]);
 }
+/** CCODE-775 (Aevi's addendum 1c): everybody in a telling who is the GM's to voice, so that "he" can be told from another player's character. */
+function peopleHere() {
+  const reg = Object.values(character.npcRegistry || {});
+  return [...reg.map(n => ({ name: n.name, aka: n.aliases || [], pro: n.pronouns })), ...(sceneState?.npcsPresent || []).map(n => (typeof n === "string" ? { name: n } : { name: n?.name, pro: n?.pronouns })),
+    ...Object.values(CONTENT.npcs || {}).filter(n => n?.name && n.homeLocation === character.currentLocationId).map(n => ({ name: n.name, pro: n.pronouns })),
+    ...walkingWithMe().map(name => ({ name }))].filter(n => n.name);
+}
 /** CCODE-773: who walks with me, by name, as the others' games are told it. */
 const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
 
@@ -6990,9 +7000,28 @@ function publishPartyBeat(label, degree, summary, told) {
     // ⛔ AEVI 12-12: A WRITE CAN BRING A PARTNER'S BEAT BACK WITH IT — the merge re-reads the remote, so their turn that landed a moment
     // earlier is inside `next`. This used to set `seenBeats` to its length and skip that turn for good. Leave it to the poll, which
     // already drops my own beats and banners the rest (and keeps this turn path off the party's pending list).
-    .then(next => { if (next) { sharedScene = next; } })
+    .then(next => { if (next) { sharedScene = next; } else keepUnsent(beat); })
     .then(renderPartyPanel);   // CCODE-770 (U34): my turn has passed, so both panels say whose it is now, and the hour; what they did is still the poll's to show
 }
+
+/** ⛔ CCODE-775 (Aevi's addendum 1d): A TURN THAT DID NOT REACH THE PARTY SAYS SO, and waits on the save until it has. A tab on an old build may not write, so
+ *  the others waited for an answer nobody had sent. `mergeBeat` knows a beat it has, so one that did land and was not heard of is not told twice. */
+function keepUnsent(beat) {
+  const id = character.sharedSceneId; if (!id) return;
+  const had = character.partyUnsent?.sceneId === id ? character.partyUnsent.beats : [];
+  character.partyUnsent = { sceneId: id, beats: [...had.filter(b => b.at !== beat.at), beat].slice(-6), why: /GH_STALE_BUILD/.test(lastSceneError() || "") ? "stale" : "failed" };
+  saveCharacter(character);
+}
+function sendUnsent() {
+  const w = character?.partyUnsent; if (!w || !sharedScene || w.sceneId !== character.sharedSceneId) return Promise.resolve();
+  const me = character;
+  return pushSceneWithMerge(w.sceneId, withMyHours(s => (s.party.some(m => m.characterId === me.id) ? w.beats.reduce((a, b) => mergeBeat(a, b), s) : s))).then(next => {
+    if (!next || character !== me) return;
+    delete me.partyUnsent; saveCharacter(me); sharedScene = next; renderPartyPanel();
+  });
+}
+const unsentHTML = () => (character?.partyUnsent && character.partyUnsent.sceneId === character.sharedSceneId ? `<div class="pp-unsent" role="status"><strong>Your turn didn't reach the party.</strong> ${character.partyUnsent.why === "stale"
+  ? `A new version of the game is out. Reload to send it. <button class="opt pp-mini" data-pp-reload="1">Reload now</button>` : "It will be sent again in a moment."}</div>` : "");
 
 /** World-tick choke point: run whenever the character (re)enters play or the
  *  clock jumps. Returns fresh news to show the player once. */
@@ -11439,7 +11468,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance }) {
   const turnCtx354 = assembleGMContext("turn", env);
   const jobsTold420 = turnCtx354.jobsDetail ? untoldJobs(character).map(e => e.id) : [];   // CCODE-420: what this beat carries
   const partners773 = partnersNow();
-  const result = await gmTurn(turnCtx354, { tier, partners: partners773 });
+  const result = await gmTurn(turnCtx354, { tier, partners: partners773, people: partners773.length ? peopleHere() : null, action: [resolution?.action?.label, exactWords].filter(Boolean).join(" ") });
   busy = false;
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
@@ -30294,7 +30323,7 @@ function renderPlay(turn, opts = {}) {
     retellBtn.disabled = true; retellBtn.textContent = "✦ Retelling…";
     try {
       const richer = await reNarrateRich(turn.narration, { ratingLine: ratingLineForGM(tellingCeiling()) });
-      if (richer && !voicesPartner(richer, partnersNow()).length) {   // CCODE-773: a fuller telling may not put words in another player's mouth either
+      if (richer && !voicesPartner(richer, partnersNow(), { people: peopleHere() }).length) {   // CCODE-773: a fuller telling may not put words in another player's mouth either
         turn.narration = richer; turn._retold = true;
         if (character.activeScene && character.activeScene.lastTurn === turn) { try { saveCharacter(character); } catch { /* display-only enrich */ } }
         renderPlay(turn, opts);

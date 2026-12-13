@@ -39221,7 +39221,7 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
     /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));
   const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("\n}", a.indexOf("function publishPartyBeat("))), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
   check("§AEVI-PARTY: ⛔ a write that brings a partner's beat back with it leaves it for the poll to show, instead of counting it seen",
-    !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} \}\)/.test(pub));
+    !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} else keepUnsent\(beat\); \}\)/.test(pub));
   check("§AEVI-PARTY: caught up is kept on the save — on entering, and on Catch up",
     /function markPartySeen/.test(a) && /markPartySeen\(scene\)/.test(a) && /markPartySeen\(sharedScene\); saveCharacter\(character\)/.test(a));
   const sch = JSON.parse(rd("schemas/character.schema.json"));
@@ -39932,7 +39932,7 @@ console.log("\n── §461 · a telling that speaks for another player is asked
     && still.voiced.cut.length === 2 && /You wait for Vell's answer\.$/.test(still.turn.narration) && broke.voiced.retried === false && /You wait for Vell's answer\.$/.test(broke.turn.narration), String(asked));
   check("§461: …and what they are supposed to have said does not go in the ledger", still.turn.factUpdates.length === 1 && still.turn.factUpdates[0].text === "The stay is down");
   check("§461: the turn itself runs it, only where somebody else is playing, and a fuller retelling is held to it too",
-    /const own = partners\.length \? await keepTheirVoice\(/.test(rd("engine/gm.js")) && /gmTurn\(turnCtx354, \{ tier, partners: partners773 \}\)/.test(rd("app.js")) && /if \(richer && !voicesPartner\(richer, partnersNow\(\)\)\.length\)/.test(rd("app.js")));
+    /const own = partners\.length \? await keepTheirVoice\(/.test(rd("engine/gm.js")) && /gmTurn\(turnCtx354, \{ tier, partners: partners773, people: /.test(rd("app.js")) && /if \(richer && !voicesPartner\(richer, partnersNow\(\), \{ people: peopleHere\(\) \}\)\.length\)/.test(rd("app.js")));
 
   // ── the choice that invited it ──
   const to = (l) => V.partnerAddressed(l, them)?.name || null;
@@ -40017,6 +40017,54 @@ console.log("\n── §462 · S1: one Corvin, whoever met them; what one story 
   check("§462: ⛔ a write that changes nothing is no commit, and a line of chat does not rewrite the list of open scenes", /JSON\.stringify\(merged\) === JSON\.stringify\(remote\)\)\) \{ index = false; return null; \}/.test(rd("engine/party.js")) && /postChat\(sc, line\), null, \{ index: false \}/.test(A));
   const sch = JSON.parse(rd("schemas/shared_scene.schema.json")).properties.table.properties;
   check("§462: the table's fields are declared", Object.keys(T.tableOf({})).every(k => sch[k]), Object.keys(T.tableOf({})).filter(k => !sch[k]).join(", "));
+}
+
+/* ═════ §463 — WHO "HE" IS (CCODE-775; Aevi's addenda 1c and 1d) ═════ */
+console.log("\n── §463 · a telling that never says the other player's name is still caught speaking for them; and a turn that did not go says so and goes later (CCODE-775) ──");
+{
+  const V = await import("../engine/partyvoice.js"), P = await import("../engine/party.js");
+  const scene = { sceneId: "s", createdBy: "v", party: [{ characterId: "v", name: "Vell Saumblau", pronouns: "she/her" }, { characterId: "h", name: "Halvard Ness" }, { characterId: "u", name: "Usnea Beard", look: "A bark-giant, slow and wide" }], beats: [{ by: "h", at: "1", label: "x" }, { by: "u", at: "2", label: "y" }] };
+  const them = V.partnersOf(scene, "v"), bare = them.map(p => ({ ...p, aka: undefined })), people = [{ name: "Corvin Aldertide", pro: "he/him" }, { name: "Ilse Corvane Hathe", pro: "she/her" }];
+  const hits = (t, ps = them, o = { people }) => V.voicesPartner(t, ps, o);
+  // Aevi, live on 2.31.8, 12-12 19:55: Vell's telling, in which "Usnea" is never said
+  const live = `Then you give your name, correct the pronoun once, and tell him to keep his hands where you can see them. The bark-giant's hands are already up and open, and they stay there. The ring of frost around the slumped seal lies flat and white on the wet stone.
+
+Verity is already running while he answers. His words come out slow and apologetic, and nothing in them shifts. He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. You feel the craft close on that and find it sound: he believes every word, and that is all it can tell you.
+
+The seedling-light has drifted off his knuckles toward you, a small green point hanging at the height of your collarbone. He turns his head after it without lowering his hands. "Pip," he says, quietly. "She sees what I miss." Rope creaks on the wall, and up the slope Corvin Aldertide has not moved from his bench.`;
+  const got = hits(live);
+  check("§463: ⛔ the live telling is caught at each line it gave Usnea, and his open hands are left alone", got.length === 3 && got.every(h => h.who === "Usnea" && h.sure) && /^His words come out/.test(got[0].sentence) && /he says, and he came to see/.test(got[1].sentence) && /^"Pip," he says/.test(got[2].sentence), JSON.stringify(got.map(h => h.sentence)));
+  const blind = hits(live, bare);
+  check("§463: …and when nothing on their sheet says \"giant\", as that night, it is still asked about: of the two nobody named, whoever acted last", blind.length === 3 && blind.every(h => h.who === "Usnea" && !h.sure) && /speak for Usnea or Halvard, whom another person/.test(V.voicedRetry(blind)) && /say who by name in that sentence/.test(V.voicedRetry(blind)), JSON.stringify(blind));
+
+  // ── its siblings: the same line by name, by kind and by "he"; the tag before, after and in the middle; and a report with no verb of saying ──
+  const says = [(w) => `${w[0].toUpperCase() + w.slice(1)} says, "I came to see what it keeps."`, (w) => `"I came to see what it keeps," ${w} says.`, (w) => `The roots were whispering three nights ago, ${w} says, and that was reason enough.`, (w) => `"I came," ${w} says, quietly. "I only came to see."`];
+  const noVerb = ["His answer is that the roots were whispering.", "His words come out slow and apologetic."], before = { name: "Usnea Beard has not moved from the lip of the cut.", kind: "The bark-giant's hands are already up and open.", none: "The frost around the seal lies flat and white." };
+  const rows = Object.entries(before).flatMap(([k, o]) => [...(k === "name" ? ["he", "Usnea", "Usnea Beard", "the bark-giant"] : ["he", "the bark-giant"]).flatMap(w => says.map(f => `${o} ${f(w)}`)), ...noVerb.map(h => `${o} ${h}`)]);
+  const missed = rows.filter(t => hits(t).length !== 1 || hits(t)[0].who !== "Usnea");
+  check(`§463: ⛔ every sibling of those lines is caught (${rows.length})`, rows.length === 38 && !missed.length, missed.join(" | "));
+  const npc = ["Corvin Aldertide gets up from his bench.", "A tuning-warden comes two steps down.", "The bark-giant has not moved. Corvin gets up from his bench."].flatMap(o => [...says.map(f => `${o} ${f("he")}`), ...noVerb.map(h => `${o} ${h}`)]);
+  const taken = npc.filter(t => hits(t).length);
+  check(`§463: ⛔ …and the same lines from somebody who is the GM's are left alone (${npc.length})`, !taken.length, taken.join(" | "));
+  const good = ["The bark-giant's hands are already up and open, and they stay there.", "He turns his head after it without lowering his hands.", "Usnea Beard is by the cut. Ilse comes up the steps. \"It is cold,\" she says.", "\"The bark-giant says you saw it,\" Ilse tells you.", "You wait for his answer.", "You wait while he answers."];
+  check("§463: …as are a gesture, somebody quoting them, and waiting on them", good.every(t => !hits(t).length), good.filter(t => hits(t).length).join(" | "));
+  const slow = "He takes his time over it. \"It was retied,\" he says.";
+  check("§463: \"he\" may be whoever the player spoke to, or somebody the telling itself brought in", !hits(slow, them, { people, action: "Ask Corvin who opened the bundle" }).length && hits(slow, them, { people, action: "Press on" }).every(h => !h.sure)
+    && (await V.keepTheirVoice({ narration: "Sorrel steps out of the arch. \"Halt,\" she says.", choices: [], npcUpdates: [{ op: "meet", name: "Sorrel", pronouns: "she/her" }] }, them, async () => { throw new Error("asked"); }, { people })).voiced === null);
+
+  // ── what is done about it ──
+  const turn = () => ({ narration: live, choices: [] }), guess = { narration: `The frost lies white. ${says[1]("he")}`, choices: [] };
+  const kept = await V.keepTheirVoice({ ...guess }, bare, async () => { throw new Error("network"); }, { people }), twice = await V.keepTheirVoice({ ...guess }, bare, async () => ({ ...guess }), { people }), sure = await V.keepTheirVoice(turn(), them, async () => { throw new Error("network"); }, { people });
+  check("§463: ⛔ what may be theirs is asked about once; told to name the speaker and still not naming one, it is cut; and where it could not be asked, only what is certainly theirs is", kept.turn.narration === guess.narration && !kept.voiced.cut.length && /You wait for Usnea's answer\.$/.test(twice.turn.narration) && /You wait for Usnea's answer\.$/.test(sure.turn.narration) && !/he says/.test(sure.turn.narration));
+  check("§463: what a sheet calls somebody is what a telling may call them; \"a woman in her thirties\" is nobody's name", JSON.stringify([V.kindOf("A tree folk humanoid.  baobab tree in appearance."), V.kindOf("a tall gnome with copper spectacles"), V.kindOf("A woman in her early thirties, slight"), V.kindOf("")]) === '[["tree folk"],["tall gnome","gnome"],[],[]]');
+  check("§463: every GM is told to call the other players' characters by name, and the turn's check is told who else is here", /Call each of them by name in every paragraph they appear in, never only "he", "she" or what they are/.test(P.partyBlockForGM(scene, "v")) && /people: partners773\.length \? peopleHere\(\) : null, action: /.test(rd("app.js")) && /keepTheirVoice\(turn, partners, async hits => [\s\S]{0,400}\{ people, action \}\)/.test(rd("engine/gm.js")));
+
+  // ── a turn that did not go (Aevi's F115 again) ──
+  const ap = rd("app.js");
+  check("§463: ⛔ 1d — a turn the party never got is kept on the save and said in the party panel, with the reload that sends it, and it goes up on the next look", /if \(next\) \{ sharedScene = next; \} else keepUnsent\(beat\);/.test(ap) && /Your turn didn't reach the party\.<\/strong> \$\{character\.partyUnsent\.why === "stale"/.test(ap)
+    && /if \(character\.partyUnsent\) sendUnsent\(\);/.test(ap) && /\$\{unsentHTML\(\)\}\s*<div class="pp-body"/.test(ap));
+  const b = { by: "h", name: "Halvard Ness", label: "Ask", summary: "s", at: "9" }, once = P.mergeBeat(scene, b);
+  check("§463: …and one that had landed after all is not told twice", P.mergeBeat(once, b) === once && once.beats.length === 3);
 }
 
 /* ══════════ REPORT ══════════ */

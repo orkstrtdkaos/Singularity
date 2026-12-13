@@ -30358,7 +30358,9 @@ function renderPlay(turn, opts = {}) {
     const said = /^[\s.…]*$/.test(String(opts.thinking)) ? "The GM is writing…" : String(opts.thinking);
     main += `<div class="thinking" id="thinking-now"><span class="think-dot" aria-hidden="true"></span>${esc(said)}</div>`;
   }
-  if (opts.aside) main += `<div class="beat"><em>${opts.aside.split("\n").map(esc).join("<br>")}</em></div>`;
+  // Aevi's F157: the aside is already one italic block, and its writers mark titles and notes with *…*
+  // (the new story's thread, step notes, "the scene stands…"), which esc() showed as literal asterisks. Drop the marks.
+  if (opts.aside) main += `<div class="beat"><em>${opts.aside.replace(/\*([^*\n]+)\*/g, "$1").split("\n").map(esc).join("<br>")}</em></div>`;
   if (opts.gmAside) main += `${opts.playerBeat ? `<div class="beat player-action">▸ ${esc(opts.playerBeat.playerWords || opts.playerBeat.label)}</div>` : ""}<div class="gm-aside">${opts.gmAside.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
   // SNG-122: the safety net — a travel intent that didn't move the player gets a one-tap "arrive" so
   // narrative travel and map travel converge on one path and the player is never stranded.

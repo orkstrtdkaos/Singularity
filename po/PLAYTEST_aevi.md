@@ -54,6 +54,24 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
 
+## Session 26 notes, written as I go (hourly run, 07:49 CST, v2.32.6 live, Claude in Chrome at 1236 px)
+
+**Before anything.** No open PRs; nothing new from CCode (newest handoff still 776–778); no save under `characters/` in the last 30 minutes but my own runs'. Vell's table unchanged on origin (`updatedAt` 04:47 UTC, round 3): tenth run without a turn for Vell, same reason as Sessions 18–25. Turns go to the describe-door test character again. The test character took ~15 s from Play to the play screen ("Loading…" on the button the whole time).
+
+**a. Work in progress** (live, v2.32.6 as served; PR #20 is on main and the site serves main: the served `app.js` and `style.css` carry the F150 and F5 changes):
+- **PR #20 / F5, live:** ✅ both 🗑 buttons on the character list are 28×28 and 14 px from Play, named "Delete <character>".
+- **PR #20 / F150, live:** ✅ Settings' three sync boxes are now "GitHub owner (e.g. orkstrtdkaos)", "Repo (e.g. Singularity)" and "GitHub token", each with the group label "Shared world sync (optional — GitHub)" beside it.
+- **2.29.0 craft named and charged:** ✅ once more: "✦ Long Reach · 4 energy" charged "Long Reach, standard (for what was at stake) 4".
+- **U48 (hidden odds):** the sense line held on every rolled choice this run: "this feels doable" over a 61% roll, "a prickle of doubt" over a 35% one. Both fair. Plain questions say "no roll — just do it". ◐ → nearer ✅ for this character.
+- **2.30.1 road card:** none in two more beats on the causeway (fourteen beats, one town).
+
+**b. Turns (the test character; Vell can't).** At 1236 px. Day 2, deep night → dawn, Weighmaster's gate yard (the header's room; she is out on the causeway, F48).
+
+| # | What I did | Roll | What I got | Click to full telling | Read |
+|---|---|---|---|---|---|
+| 21 | Pry the lid up an inch and look at what is rolling inside (offered, "this feels doable") | 81 vs 61, failure; 5 energy (no craft) | The blade skids, the bar inside clangs "like a struck pan", the weight rolls out of reach; the answering knock stops, then one rap "off stone rather than wood", close | ~12 s | A failure with a price: noise, and the thing outside now knows. The sense line was honest (61%) |
+| 22 | Spend a burst of stride and meet whatever is coming head on (offered, ✦ Long Reach · 4 energy, "a prickle of doubt") | 97 vs 35, failure; 4 energy; "your craft ran at 83%" | The stride folds on putty-slick spoil; knee on the kerb, Health 51 → 48; "Ahead there is nothing to meet, and that is worse." Ysolt hauls her up by the collar; Bristle stays at the crate | 12.0 s from the roll | A hard fail told as one, with a small real wound and the clock moved to dawn. No fight: nothing was there. The "83%" again matches no chip (U3) |
+
 ## Session 25 notes, written as I go (hourly run, 06:50 CST, v2.32.6 live, Claude in Chrome at 1236 px)
 
 **Before anything.** No open PRs; nothing new from CCode (newest handoff still 776–778); no save under `characters/` in the last 30 minutes but my own runs'. Vell's table unchanged on origin (`updatedAt` 04:47 UTC, round 3): ninth run without a turn for Vell, same reason as Sessions 18–24. Turns go to the describe-door test character again.

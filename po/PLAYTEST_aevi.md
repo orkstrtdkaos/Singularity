@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F118 · U38 · P43.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F121 · U38 · P43.**
 
 **Session 13 — in progress, started 2026-12-12 18:49 CST (hourly run).** Live play saved Vell (18:28) and Halvard (18:40), so no turns this run; sandbox only.
 
@@ -64,6 +64,43 @@ A local copy of main (v2.31.4) in headless Chrome at 1264 px, Vell's 18:19 save,
 | 5 | Heard of → Take it on (What the Water Remembers) | Pressed | It joins her quests as a structured quest with stages; its page offers "Mark this stage met", never "This is done" ("This isn't finished yet. Play it…"). | 1.5 s | Good: a big quest can't be called done by hand. |
 
 - **F117 (P3), "This is done" pays 25 xp the question never mentions.** Quest Log → a GM-made active quest → This is done → It is done: +25 xp, said only afterwards. The player's own word pays the same as a finished thread, including on a quest still plainly open (the Seal's name is still unasked). *Fix (copy, on the branch):* the question says what it pays. **Needs Erik:** should a player's own "done" pay at all, or pay less than the story's own close? (`app.js` ~23898, `xpReward: 25`.) `/impeccable clarify`.
+
+### a, continued: 2.31.5 (CCODE-771, 18:54) arrived during this run
+
+CCode built Erik's ruling on F109: joining asks first and shows what time it costs; after that, the leader's clock and place. Its three asks are new rows on THE LIST (they need a shared scene, so the live session's). **Numbering:** the handoff calls a new finding "F113: a road takes far longer than its card says", but F113 was already the empty-save finding (above). The log gives CCode's road finding **F118**:
+
+- **F118 (P1, needs Erik; was "F113" in `po/CCODE_20261212_one_time_one_place_771.md`), a road takes far longer than its card says.** The travel card and the Quest Log say 86.8 / 87 days to Millbrook; the clock moved 306. World arcs slow the roads, and the clock multiplies by that while the card and the log leave it out: ×1.6 for Vell (What Wakes Beneath), ×3.52 for Halvard. In a party it now moves everybody's clock. Session 12 saw the same card promise "about 87 days" from the Map. CCode's two questions for Erik: should the card say the longer time (or the clock keep the shorter), and should the arcs stand at one stage for everybody? `/impeccable clarify` (the card), the rest is rules.
+
+### d. Regression (sandbox, main at 2.31.5, Vell's 18:19 save, 1264 px unless said)
+
+Chosen from open findings a player can see that weren't re-checked in Sessions 10–12.
+
+| Finding | Now | How I know |
+|---|---|---|
+| F67, a fact with its day twice | **Still open:** the Codex's Kept Hunger page reads "Day 5 [d5] The Kept Hunger broke off from Vell and Quill…". The save holds `"[d5] [d5] …"`; the render strips one prefix, not two. | Codex → The Kept Hunger. |
+| U12, the Player's Guide opened on build notes | **Fixed (mostly):** it opens "Singularity — The Arcs of Exesa · a player's guide. What it is like to play…", with no status block or blank links. One builder line is left: "Every craft… is listed in SKILLS.md", a file a player can't open. | Library → A Player's Guide. |
+| U25, "End this scene (1 beats)" | **Fixed in code:** `beat${n === 1 ? "" : "s"}` (app.js ~29286). Not on screen this run (the shared scene hides it). | Code. |
+| F16, two clocks | **Still open:** the header reads "Day 5, dawn (mid-spring) · ⧗ 3984". 2.31.5 keeps "Day N" personal by design and says so to the GM; the ⧗ count still has no words on screen (its tooltip explains it). | Play screen. |
+| P36 / F85, two "Journey to Harmonic Heights" | **Still open:** both under Completed, the second still showing its unwalked plan ("1 ration… set out when you are ready"). | Quest Log. |
+| F112, the kind pill spans the page | **Still open on main** ("ACTIVE" runs the full width of the quest page); fixed on PR #9, which isn't merged. | Quest page, 1264 and 768 px. |
+| F3, controls under 24 px | **Better again:** 39 of 99 on the play screen (S12: 46 of 96). The ✦ boosts (13×12), ⓘ (16×16) and the party fold ▼ (19×18) remain. | Script. |
+| F2, sub-AA text | **0 player-facing** on the play screen, Quest Log and quest page. The only sub-AA text is developer-only (the DEV badge, "Test encounters (dev only)"), which the family site doesn't show. | Script. |
+
+### e. Interface review (Impeccable lens): the play screen, the Quest Log, a quest page and its two question boxes, with the 2.31.4 party panel
+
+⚠️ DEGRADED: single-context (scheduled run, no reviewer agent, and the Impeccable detector did not run. I applied its audit and critique playbooks by eye, plus an in-page script on a local copy of main at 2.31.5 with Vell's save loaded, measuring contrast, targets, fonts, labels and sideways overflow at 1264, 768 and 390 px.) Developer tools were on (localhost), so their items were left out of the counts. **Not checked:** a real screen reader, keyboard order, touch, performance, theming tokens, the party panel in a live shared scene (its catch-up and want flows are the live session's), and anything after a live turn.
+
+| Screen | Width | Overflow | Controls < 24 px | Font sizes (smallest) | Sub-AA text (players) | Unlabeled |
+|---|---|---|---|---|---|---|
+| Play | 1264 / 768 / 390 | 0 / 0 / 0 | 39 of 99 / 39 of 101 / 39 of 98 | 10 (9.5 px) / 10 / 9 | 0 | the party want box |
+| Quest Log | 1264 / 390 | 0 / 0 | 7 of 27 / 7 of 24 | 8 (10 px) | 0 | the party want box at 1264 |
+| A quest page + its box | 1264 / 768 / 390 | 0 | 9 (the link chips, 22–23 px tall) | 8–9 (10 px) | 0 | the party want box at 1264/768 |
+
+What works: the question boxes are in the game's own voice, named by their words, and sit well at 390 px; "The story so far" is the clearest page in the game for picking a thread back up; no sideways scroll anywhere.
+
+- **F119 (P3), a quest you let go is counted as failed on the play screen.** Let it go promises "Nothing is lost", and the Quest Log files it under "Failed, or let go"; the play screen's button then reads "📜 Quest Log — 3 done · 1 failed". *Fix (copy, on the branch):* the button says "failed or let go", and leaves the count out when it is 0. `/impeccable clarify`.
+- **F120 (P2), the open party panel covers the end of a page at 768 px, and its want box has no name.** At 768 the panel (fixed, 300×270, bottom right) sits over the last two "story so far" lines and the spoiler hint on a quest page, and the page has no room to scroll them clear. At 1264 it fits beside the column. Separately, `#pp-intent` ("Reaching for something else?") has only a placeholder, no label. *Fix:* give the page bottom padding the height of the open panel whenever the two overlap (or open it folded below ~1000 px); `aria-label` on the box. The panel is the live session's ground this evening (`aevi/party-fold-20261212`), so the layout half is theirs; the label is on my branch. `/impeccable adapt`, `/impeccable harden`.
+- **F117 again, seen at 390:** the question fits and reads well, and still doesn't say it pays 25 xp.
 
 ## Session 12 notes, written as I go (hourly run, 17:48 CST, v2.31.1, sandbox)
 

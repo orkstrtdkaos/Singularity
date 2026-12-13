@@ -14410,7 +14410,7 @@ console.log("\n── §190 · the push rides on the save, a failure says so, an
     && !/\bpersistCharacter\(/.test(A190.replace(/const r = persistCharacter\(c, opts\);/, "")),
     `${saveCalls} save sites`);
   check("§190: …and the local write happens FIRST and is never made to wait on the network — a save that did not happen must never be reported as one that did",
-    /const r = persistCharacter\(c, opts\);[\s\S]{0,120}queueSync\(\);[\s\S]{0,40}return r;/.test(A190));
+    /const r = persistCharacter\(c, opts\);[\s\S]{0,120}queueSync\(\);\s*\n(?:\s*if \(c === character\) keepPartyStep\(\);[^\n]*\n)?\s*return r;/.test(A190));   // CCODE-771: the party is told after the write, never before it
   check("§190: ⛔ the push is DEBOUNCED and flushed when the page hides — 176 call sites must not be 176 PUTs, and closing a tab is when the last change has to leave",
     // ⚠️ SNG-559: these two pinned the WHOLE one-liner of each hide-handler, so both broke the moment the dev report
     // started flushing beside the save on the same events — a gate failing over a line it does not own. What it owns
@@ -20625,7 +20625,10 @@ console.log("\n── §255 · near news stands out, and a community is not a to
   const P255 = rd("engine/party.js").replace(/\r\n/g, "\n");
   check("§255: ⛔ a shared scene carries its settlement and is found by it — an index entry written before keeps its community",
     /scene\.settlementId = whereOf\(character, CONTENT\.locations \|\| \{\}\)\?\.settlementId \|\| null;/.test(A255)
-    && (A255.match(/settlementId: whereOf\(character, CONTENT\.locations \|\| \{\}\)\?\.settlementId \|\| null \}\)/g) || []).length === 2
+    // (CCODE-771: both doors go through `lookForParty` now, and it asks with the same whereOf)
+    && /settlementId: whereOf\(character, CONTENT\.locations \|\| \{\}\)\?\.settlementId \|\| null, record: made \};/.test(A255)
+    && /const here = partyPlaceNow\(\);\n  const scenes = await listScenesAt\(character\.currentLocationId, \{ communityId: here\.communityId, settlementId: here\.settlementId \}\);/.test(A255)
+    && (A255.match(/\blistScenesAt\(character/g) || []).length === 1 && (A255.match(/\blookForParty\(/g) || []).length === 3
     && /\(settlementId && e\.settlementId && e\.settlementId === settlementId\)\s*\|\| \(communityId && !e\.settlementId && e\.communityId === communityId\)/.test(P255));
 
   /* ---- 4 · ⛔ THE SCREEN ---- */
@@ -24515,6 +24518,7 @@ console.log("\n── §306 · the fire tests, sealed — every door applyTurn c
     _reportingLegs: "autoVerifyLeg returns first while a fire test runs",
     CONTENT: "mintTransitLocation returns first while a fire test runs",
     // ⛑ CCODE-725: the turn's affiliate sweep calls `affiliateNpc` directly now (it reached the turn only as a callback before)
+    _partyStepTimer: "tells the party of a step that was not a turn, and it is set from saveCharacter after its dry return, so a fire test never reaches it (CCODE-771)",
     _livedAsking: "asked on a timer after the beat, and the timer is not set while a fire test runs (CCODE-760)",
     _peopleVocab: "a memo of the people vocabulary, built from CONTENT.npcs alone — nothing of the character is in it",
   };
@@ -39211,7 +39215,7 @@ console.log("\n── §AEVI-PARTY · a reload keeps what you had not caught up 
   const a = rd("app.js"), L0 = a.indexOf("if (character.sharedSceneId && syncEnabled()) {"), load = a.slice(L0, a.indexOf("const news = await maybeTick();", L0));
   check("§AEVI-PARTY: ⛔ the load path brings back unseen beats from the save's mark and draws the panel at once (Halvard lost Vell's Verity turn to a reload)",
     /character\.partySeen\?\.sceneId === sc\.sceneId/.test(load) && /pendingPartyBeats = sc\.beats\.filter/.test(load) && /renderPartyPanel\(\);/.test(load) && /showPartyBanner\(\)/.test(load));
-  const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("function publishPartyBeat(") + 1400), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
+  const pub = a.slice(a.indexOf("function publishPartyBeat("), a.indexOf("\n}", a.indexOf("function publishPartyBeat("))), settle = a.slice(a.indexOf("function settleIntents("), a.indexOf("function publishPartyBeat("));
   check("§AEVI-PARTY: ⛔ a write that brings a partner's beat back with it leaves it for the poll to show, instead of counting it seen",
     !/seenBeats = next\.beats\.length/.test(pub + settle) && /\.then\(next => \{ if \(next\) \{ sharedScene = next; \} \}\)/.test(pub));
   check("§AEVI-PARTY: caught up is kept on the save — on entering, and on Catch up",
@@ -39669,6 +39673,121 @@ console.log("\n── §457 · a lie a people believes is believed in everybody'
   // F107
   const sc = { party: [{ characterId: "char-v", name: "Vell Saumblau" }, { characterId: "char-h", name: "Halvard Ness" }], beats: [], encounters: {} }, block = P.partyBlockForGM(sc, "char-v");
   check("§458: ⛔ THE OTHER PLAYER'S CHARACTER SPEAKS FOR THEMSELVES: no words, no thoughts, no choices, no answer", /Halvard Ness/.test(block) && /Another person is playing Halvard Ness/.test(block) && /Write no words for them/.test(block) && /on their own turn/.test(block), block);
+}
+
+/* ═════ §459 — ONE TIME AND ONE PLACE ONCE STORIES MEET (CCODE-771; Aevi's F109) ═════ */
+// Erik, 2026-12-12: "We have to unify the time and place when people's stories meet… show you what time effects it would have on yours. after that, yes, use the leaders clock and location."
+console.log("\n── §459 · the party's one hour and one place, what joining does to you, and whose turn it is (CCODE-771) ──");
+{
+  if (typeof globalThis.localStorage === "undefined") { const m = new Map(); globalThis.localStorage = { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) }; }
+  const T = await import("../engine/partytime.js"), P = await import("../engine/party.js"), W = await import("../engine/worldtime.js");
+  const story = { mode: "story", ratio: 3 };
+  const clock = (day, hour, part) => ({ schemaVersion: 1, day, hour, realAnchor: null, ...(part ? { part } : {}) });
+  const mk = (id, name, c, loc, room) => ({ id, name, clock: c, loc, room, currentLocationId: loc, energy: 10, level: 1 });
+  const place = (c) => ({ locationId: c.loc, name: c.loc === "harmonic_heights_terrace" ? "Harmonic Heights" : c.loc, room: c.room });
+  // the live pair, as their saves stood: Vell at dawn on her fifth day, Halvard late on his first
+  const vell = mk("v", "Vell", clock(5, 6), "harmonic_heights_terrace", "The Drainage Cut"), hal = mk("h", "Halvard", clock(1, 21, 0.5), "harmonic_heights_terrace", "Lower Reading Room");
+  let remote = T.openPartyTime(P.newSharedScene(hal.loc, hal, "t0"), T.clockHours(hal.clock, story), place(hal));
+  T.markPartyTime(hal, remote);
+  const plan = T.meetingPlan(vell, { theirs: T.partyHours(remote), place: remote.place, here: place(vell) });
+  check("§459: ⛔ what joining does is known before it is done: Vell's dawn runs on to Halvard's night, her day stays her own, and she is told she moves",
+    plan.shift === 15.5 && plan.from.phase === "dawn" && plan.to.phase === "night" && plan.from.day === 5 && plan.to.day === 5 && plan.moves && vell.clock.hour === 6, JSON.stringify(plan));
+  const said = T.meetingWords(plan, "Halvard");
+  check("§459: …in plain lines: the hours, that they are not slept, that her scene ends, and that her day count is hers",
+    /^16 hours pass for you\. You don't sleep in that time\.$/.test(said[0]) && said.includes("The scene you are in now ends.") && /^Your day number stays your own: .* match Halvard's\.$/.test(said.at(-1)), JSON.stringify(said));
+  const withJob = { ...vell, clock: clock(5, 6), jobs: { out: [{ backAtHours: 5 * 24 + 12, job: { label: "Clear the well" } }, { backAtHours: 7 * 24, job: { label: "Walk the bounds" } }, { backAtHours: 5 * 24 + 2, job: { label: "Already due" } }] } };
+  check("§459: …and whose job finishes in those hours, and no other", T.meetingPlan(withJob, { theirs: 45.5 }).home.join() === "Clear the well");
+  remote = P.addMember(remote, vell); T.meetPartyTime(vell, remote);
+  const hourOf = (c) => T.clockHours(c.clock, story) % 24;
+  check("§459: ⛔ after joining the two clocks read one hour", hourOf(vell) === hourOf(hal) && vell.clock.day === 5 && hal.clock.day === 1, JSON.stringify([vell.clock, hal.clock]));
+
+  // ── an evening of play, with the writes late, doubled and out of order ──
+  const pass = (c, h) => { W.advanceClock(c.clock, h, story); T.countHours(c, story); return T.partyReport(c, place(c)); };
+  const r1 = pass(hal, 1), r2 = pass(hal, 0.5);          // Halvard acts twice before either write lands
+  const r3 = pass(vell, 2);
+  for (const r of [r2, r3, r1, r2, r3]) remote = T.applyPartyReport(remote, r);   // the second lands first, the first lands last, and two arrive twice
+  T.followHours(vell, remote); T.followHours(hal, remote); T.followHours(vell, remote);
+  check("§459: ⛔ an hour passes once for everyone, whoever's turn took it, and a write that lands late, twice or out of order changes nothing",
+    hourOf(vell) === hourOf(hal) && T.partyHours(remote) === 45.5 + 3.5 && T.clockHours(hal.clock, story) === 45.5 + 3.5 && hourOf(hal) === T.partyHours(remote) % 24,
+    JSON.stringify([vell.clock, hal.clock, T.partyHours(remote)]));
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; let drift = 0, queue = [];
+  for (let i = 0; i < 400; i++) {
+    const c = rnd() < 0.5 ? vell : hal;
+    if (rnd() < 0.6) queue.push(pass(c, [0.25, 0.5, 1, 2, 3][Math.floor(rnd() * 5)]));
+    if (queue.length && rnd() < 0.7) { const r = queue.splice(Math.floor(rnd() * queue.length), 1)[0]; remote = T.applyPartyReport(remote, r); if (rnd() < 0.2) remote = T.applyPartyReport(remote, r); }
+    if (rnd() < 0.5) T.followHours(rnd() < 0.5 ? vell : hal, remote);
+  }
+  for (const r of queue) remote = T.applyPartyReport(remote, r);
+  T.followHours(vell, remote); T.followHours(hal, remote);
+  drift = Math.abs(hourOf(vell) - hourOf(hal));
+  check("§459: …held over four hundred random steps of the same", drift < 0.05 || drift > 23.95, `drift ${drift} ${JSON.stringify([vell.clock, hal.clock])}`);
+
+  // ── the leader's: the place and the rest ──
+  hal.loc = "cairnhold"; hal.room = null; vell.loc = "millbrook";
+  remote = T.applyPartyReport(T.applyPartyReport(remote, T.partyReport(hal, place(hal))), T.partyReport(vell, place(vell)));
+  check("§459: ⛔ the place is the leader's: where Halvard goes the scene goes, and it is found there; where Vell's telling wanders it does not",
+    remote.place.locationId === "cairnhold" && remote.locationId === "cairnhold" && T.partyAhead(vell, remote).place?.locationId === "cairnhold" && T.partyAhead(hal, remote).place === null);
+  T.countRest(hal, "sleep");
+  remote = T.applyPartyReport(T.applyPartyReport(remote, pass(hal, 8)), { ...pass(vell, 0.25), rests: { sleep: 5 } });
+  const ahead = T.partyAhead(vell, remote);
+  check("§459: ⛔ a night is the leader's to call, and everyone has slept it, once", ahead.slept === 1 && ahead.hours === 8 && remote.time.rests.sleep === 1, JSON.stringify(ahead));
+  T.followHours(vell, remote);
+  check("§459: …", T.partyAhead(vell, remote).slept === 0 && T.partyAhead(vell, remote).hours === 0);
+  remote = P.setLeader(remote, "v");
+  remote = T.applyPartyReport(remote, T.partyReport(vell, place(vell)));
+  check("§459: the lead passes, and the place is hers to say from then on", remote.place.locationId === "millbrook" && T.partyAhead(hal, remote).place?.locationId === "millbrook");
+  check("§459: a report that says nothing new is not worth a write, and one that does is", !T.reportIsNews(remote, T.partyReport(vell, place(vell))) && T.reportIsNews(remote, pass(vell, 1)) && !T.reportIsNews(remote, null));
+
+  // ── the edges ──
+  check("§459: ⛔ an hour or two ahead of the party is set back, not run on for a day; never to before the first day began; and further ahead runs forward",
+    T.hoursToMeet(clock(5, 18), 41) === -1 && T.hoursToMeet(clock(5, 20), 41) === -3 && T.hoursToMeet(clock(5, 21), 41) === 20 && T.hoursToMeet(clock(1, 1), 47) === 22 && T.hoursToMeet(clock(3, 17), 41) === 0);
+  check("§459: …and nobody who is already at the party's hour and place is asked about anything", !T.meetingPlan(hal, { theirs: T.clockHours(hal.clock, story), place: place(hal), here: place(hal) }).changes);
+  const made = { id: "gen-the-cut", name: "The Cut", regionId: "valley", appearance: "a".repeat(900), worldPos: { colatitude: 20, longitude: 3 }, _gen: { attentionHistory: [1, 2] }, map: { x: 1, y: 2 } };
+  const told = T.partyReport(hal, { locationId: made.id, name: made.name, record: made }).place.record;
+  check("§459: a place this game made up goes with the scene, with its look and its ground and none of its history", told.name === "The Cut" && told.worldPos && told.appearance.length <= 601 && !told._gen && !told.map);
+  check("§459: a scene from before it kept time says so, and nothing is taken from it", T.partyHours({ sceneId: "x", party: [] }) === null && T.partyAhead(vell, { sceneId: "x", party: [] }) === null && T.applyPartyReport({ sceneId: "x", party: [] }, { sceneId: "x", id: "v", spent: 1, rests: {} }).time === undefined);
+  const lead = (c, sc) => { const x = { id: "v", clock: c }; const m = T.leadPartyTime(x, sc); return [x.clock.day, x.clock.hour, m.spent, m.others]; };
+  const open1 = { ...T.openPartyTime({ sceneId: "s", createdBy: "v", party: [{ characterId: "v" }, { characterId: "h" }] }, 126) }; open1.time.spent = { h: 1 };
+  check("§459: ⛔ a leader whose game finds the scene already an hour on lives that hour, and is not taken for twenty-three ahead (found in the page: the party was charged a day)",
+    JSON.stringify(lead(clock(5, 6), open1)) === "[5,7,0,1]" && JSON.stringify(lead(clock(5, 9), open1)) === "[5,9,2,1]" && JSON.stringify(lead(clock(5, 7), open1)) === "[5,7,0,1]", JSON.stringify(lead(clock(5, 6), open1)));
+  const real = { mode: "real", ratio: 3 }, rc = { id: "r", clock: clock(2, 4), partyTime: { sceneId: "s", own: 52, spent: 0, others: 0, rests: {} } };
+  rc.clock.realAnchor = { atMs: Date.now() - 7200000, day: 2, hour: 4 };
+  check("§459: a player on real time does not drag the party's clock along while they are away", T.countHours(rc, real) === 0 && rc.partyTime.spent === 0);
+
+  // ── the GM of each ──
+  const gmV = T.partyTimeForGM(remote, "v"), gmH = T.partyTimeForGM(remote, "h");
+  check("§459: ⛔ each GM is told the one hour and the one place, that day numbers are nobody's calendar, and whose it is to move the party or let it sleep",
+    [gmV, gmH].every(g => /ONE TIME AND ONE PLACE\. Vell leads/.test(g) && g.includes(`${T.partyPhase(remote)}, at The Drainage Cut, millbrook`) && /never compare two of them/.test(g))
+    && /Where Vell goes, the party goes/.test(gmV) && /Halvard does not lead\. Do not move Halvard/.test(gmH) && T.partyTimeForGM({ ...remote, party: remote.party.slice(0, 1) }, "v") === null);
+  check("§459: …in the one block that says who is here", /partyTimeForGM\(env\.sharedScene, env\.character\.id\)/.test(rd("engine/gm_registry.js")));
+
+  // ── whose turn it is ──
+  const two = { sceneId: "s", createdBy: "h", leader: "h", turn: "h", beats: [], party: [{ characterId: "h", name: "Halvard" }, { characterId: "v", name: "Vell" }] };
+  const want = { by: "v", at: "2", name: "Vell", label: "wanted otherwise", unheard: true }, act = { by: "h", at: "1", name: "Halvard", label: "asks" };
+  check("§459: ⛔ a want the party did not follow is logged and moves nobody's turn on, whichever of the two writes lands first (live, 12-12 23:56:33)",
+    P.mergeBeat(P.mergeBeat(two, act), want).turn === "v" && P.mergeBeat(P.mergeBeat(two, want), act).turn === "v" && P.mergeBeat(two, want).beats.length === 1);
+  const three = { ...two, party: [...two.party, { characterId: "k", name: "Kess" }], turn: "v" };
+  check("§459: …and an arrival, or a night the leader calls out of turn, takes nobody's turn", P.mergeBeat(three, { by: "k", at: "3", label: "joined" }).turn === "v" && P.mergeBeat(three, act).turn === "v" && P.mergeBeat(three, { ...act, by: "v" }).turn === "k");
+
+  const left = { ...two, leader: "h", party: [two.party[1]], createdBy: "v", turn: "v", intents: { h: { text: "ask Corvin", at: "1" }, v: { text: "the bundle", at: "2" } } };
+  const back = P.addMember(left, { id: "h", name: "Halvard" });
+  check("§459: ⛔ coming back to a party does not hand you the lead you had before you left, nor what you wanted then (the live scene still named Halvard)",
+    P.leaderOf(back) === "v" && !back.intents.h && !!back.intents.v && P.leaderOf(P.addMember({ ...two }, { id: "k", name: "Kess" })) === "h");
+  check("§459: a name is said short, and whole where the first word is no name", T.shortName("Vell Saumblau") === "Vell" && T.shortName("The Grey Ferryman") === "The Grey Ferryman" && T.shortName("") === "");
+  check("§459: a long road is told in days (the page said 7339 hours)", T.hoursWords(1) === "an hour" && T.hoursWords(23) === "23 hours" && T.hoursWords(87 * 24) === "87 days");
+
+  // ── the doors ──
+  const A = rd("app.js"), fn = (s) => A.slice(A.indexOf(s), A.indexOf("\n}\n", A.indexOf(s)));
+  check("§459: ⛔ both buttons go through one question, which says it all before the yes, and only a yes joins",
+    /const at = await askToMeet\(open\); if \(at\) await joinPartyScene\(open\.sceneId, at\);/.test(fn("async function lookForParty(")) && (A.match(/lookForParty\("/g) || []).length === 2 && (A.match(/joinPartyScene\(/g) || []).length === 2
+    && /meetingWords\(plan, leader\)/.test(fn("async function askToMeet(")));
+  check("§459: ⛔ the doors that move the party or pass a night ask whose they are, before anything is spent",
+    [["async function travelTo(", "noteGeneratedAttention"], ["async function setOutOnJourney(", "beginRoadOn"], ["async function rest(", "restBody"]].every(([f, spent]) => { const s = fn(f); return s.includes("await leaderDecides(") && s.indexOf("await leaderDecides(") < s.indexOf(spent); })
+    && /team\.some\(p => p\.isYou\) && await leaderDecides/.test(A) && /=== h\.locationId && await leaderDecides/.test(A));
+  check("§459: ⛔ a telling of someone who follows neither walks them out of the party nor passes a night",
+    /if \(hours > FOLLOWER_HOURS && iFollow\(\)\) hours = FOLLOWER_HOURS;/.test(A) && /if \(moveRef && iFollow\(\)\) \{/.test(A));
+  check("§459: every save of mine, whatever moved the clock, is where the party hears of it; and a beat carries it up", /if \(c === character\) keepPartyStep\(\);/.test(fn("function saveCharacter(")) && /withMyHours\(s => setEncounterState\(mergeBeat\(s, beat\)/.test(fn("function publishPartyBeat(")) && /countHours\(character\);[\s\S]*applyPartyReport\(write\(s\), rep\)/.test(fn("function withMyHours(")));
+  check("§459: leaving the party leaves its clock behind, and the save field is declared", /delete character\.partyTime/.test(fn("async function leavePartyScene(")) && !!JSON.parse(rd("schemas/character.schema.json")).properties?.partyTime);
 }
 
 /* ══════════ REPORT ══════════ */

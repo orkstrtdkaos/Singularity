@@ -16,6 +16,37 @@
   "next": [],
   "releases": [
     {
+      "version": "2.31.5",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "One time and one place when stories meet",
+          "summary": "Joining somebody's scene first shows you what it does to you: where you would be, what hour it becomes, how many hours pass and what finishes in them. Say no and nothing changes. Once you have joined, hours pass once for everybody in the party, and the place, the sleep and the road are the leader's. Your day number stays your own."
+        },
+        {
+          "kind": "change",
+          "title": "Those who follow ask",
+          "summary": "If somebody else leads your party, Sleep and travel offer to tell the party you want it, and the leader hears it. A turn of yours no longer walks you away from the others; to go your own way, leave the party."
+        },
+        {
+          "kind": "fix",
+          "title": "A wish that was passed over no longer takes your turn",
+          "summary": "In a shared scene, a note that the party had not done what you wanted could count as your turn and skip you."
+        },
+        {
+          "kind": "fix",
+          "title": "Coming back does not hand you the lead",
+          "summary": "If you led a party, left it and joined again, you no longer become its leader by walking in."
+        },
+        {
+          "kind": "fix",
+          "title": "Leading the party somewhere counts as setting out",
+          "summary": "Writing that you lead, take or bring the party to a place now offers the journey, as going there yourself does."
+        }
+      ]
+    },
+    {
       "version": "2.31.4",
       "date": "2026-12-13",
       "entries": [

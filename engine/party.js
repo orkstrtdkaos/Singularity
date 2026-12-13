@@ -99,7 +99,12 @@ function memberOf(c) {
 export function addMember(scene, character) {
   if (scene.party.some(m => m.characterId === character.id)) return scene;
   if (scene.party.length >= CAPS.party) return scene;
-  return { ...scene, party: [...scene.party, memberOf(character)], updatedAt: new Date().toISOString() };
+  // ⛔ CCODE-771: COMING BACK DOES NOT HAND YOU THE LEAD. The live scene still named Halvard its leader from before he left, so joining Vell again would
+  // have made her hour and her place his, a moment after he was told they would be hers. A want from before you left is not one you have now.
+  const out = { ...scene, party: [...scene.party, memberOf(character)], updatedAt: new Date().toISOString() };
+  if (scene.leader && !scene.party.some(m => m.characterId === scene.leader)) delete out.leader;
+  if (scene.intents?.[character.id]) { const intents = { ...scene.intents }; delete intents[character.id]; out.intents = intents; }
+  return out;
 }
 
 export function removeMember(scene, characterId) {
@@ -144,7 +149,11 @@ export function mergeBeat(scene, beat) {
     // CAPS.told beats keep it, so the file every member polls every 20 s stays small.
     ...(beat.told ? { told: smartClamp(String(beat.told), 3000) } : {}),
   }].slice(-CAPS.beats).map((b, i, all) => (b.told && i < all.length - CAPS.told) ? (({ told, ...rest }) => rest)(b) : b);
-  return { ...scene, beats, turn: nextTurn(scene, beat.by), updatedAt: beat.at };
+  // ⛔ CCODE-771 — ONLY THE ONE WHOSE TURN IT IS PASSES THE TURN. What someone wanted and did not get is logged under THEIR name, and it moved the
+  // turn on from them: live, 12-12 23:56:33, Halvard's turn and Vell's unheard want were written half a second apart, and the turn was right only
+  // because the want landed first. A night the leader calls, or an arrival, is a beat too and takes nobody's turn either.
+  const turn = !beat.unheard && isMyTurn(scene, beat.by) ? nextTurn(scene, beat.by) : scene.turn;
+  return { ...scene, beats, turn, updatedAt: beat.at };
 }
 
 // ═══ THE SHARED POOL IS A LEDGER, NEVER A COUNTER (Aevi's ruling, 2026-09-05) ═══

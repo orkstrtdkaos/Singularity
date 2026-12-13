@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-13 · v2.31.4 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-13 · v2.31.5 · 441 crafts · 183 places · 209 people · 9 companions.
 
 Every craft in the game, by domain and sect, is listed in [`SKILLS.md`](SKILLS.md) — what each
 one costs, what it does, and what its three ranks give you.
@@ -400,6 +400,12 @@ the same record. A scene holds up to six.
 The leader decides where you go and what the party tries. Everyone else says what they *want* — "I'm keeping an
 eye on the woman by the fire" — and the GM tells the leader what their people are reaching for before they
 choose. You can change what you want at any time. **The leader never chooses your action.**
+
+**When your stories meet, they share one time and one place: the leader's.** Before you join, the game shows you what
+that does to you — where you would be, what hour it becomes, how many hours pass and what finishes in them — and you can
+still say no. From then on hours pass once for all of you, whoever's turn used them. The leader decides when the party
+sleeps and where it goes; if you want either, say so and the party hears it. Your **day number stays your own**, because it
+counts your days on the road, so it will not match your friend's.
 
 You can step into a fight someone else is in — one opponent, and everyone who has stepped in is swinging
 at the same one. What they have taken off it, you can see: the number in your narration is counted from every

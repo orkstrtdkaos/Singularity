@@ -1122,6 +1122,11 @@ img[data-lightbox] { cursor: zoom-in; }
 #codex-search { width: 100%; max-width: 460px; }
 .gb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; margin-top: 14px; }
 .gb-actions .btn { min-height: 40px; }
+.gb-meet { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 12px; }   /* CCODE-771: your time and place now, and what joining makes them */
+.gb-meet dt { color: var(--ink-dim); }
+.gb-meet dd { margin: 0; }
+.gb-to { color: var(--ink-dim); }
+.gb-effects { margin: 0 0 10px; padding-left: 20px; line-height: 1.5; }
 .roster-del-icon:hover { opacity: 1; color: var(--danger); background: rgba(192,91,77,0.12); }
 .del-confirm-label { font-size: 12px; color: var(--ink-dim); }
 .btn.danger { border-color: var(--danger); color: var(--danger); }

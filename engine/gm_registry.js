@@ -85,6 +85,7 @@ import { combinationsAvailableFor } from "./skilltree.js";
 import { teachersForGM } from "./company.js";
 import { functionCoverage } from "./functions.js";
 import { partyBlockForGM } from "./party.js";
+import { partyTimeForGM } from "./partytime.js";
 import { narrativeRegister } from "./gm.js";
 import { livingWorldForGM } from "./generate.js";
 import { standingForGM } from "./standing.js"; // BATCH-12 §3
@@ -708,9 +709,9 @@ export const GM_CONTEXT = [
   { key: "availableEncounters", builder: "app.listAvailableEncounters", carries: ["encounters the GM may fire"],
     reachedBy: "GM offer + decline path", spec: "§15", views: ["turn"],
     build: (env) => env.app.activeEnc() ? null : env.app.listAvailableEncounters() },
-  { key: "partyDetail", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats"],
+  { key: "partyDetail", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats", "the party's one hour and place"],
     reachedBy: "shared scene join", spec: "§18", views: ["turn"],
-    build: (env) => partyBlockForGM(env.sharedScene, env.character.id) },
+    build: (env) => [partyBlockForGM(env.sharedScene, env.character.id), partyTimeForGM(env.sharedScene, env.character.id)].filter(Boolean).join("\n\n") || null },   // CCODE-771: one hour, one place
   { key: "ratingDetail", builder: "app.ratingLineForGM (rating + bluntness)", carries: ["content ceiling + register"],
     reachedBy: "settings", spec: "§17", views: ["turn"],
     build: (env) => env.app.ratingLineForGM() },

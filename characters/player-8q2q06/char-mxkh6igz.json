@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 9,
-  "xp": 806,
+  "xp": 814,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -106,7 +106,7 @@
   "maxHealth": 65,
   "health": 65,
   "maxEnergy": 164,
-  "energy": 159,
+  "energy": 156,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -298,42 +298,34 @@
         "degree": "success",
         "at": "2026-12-13T18:09:38.783Z",
         "day": 6
+      },
+      {
+        "player": "Turn Plain Seeing on the road verge at the bend before the sledges reach it",
+        "summary": "Vell turned Plain Seeing on the verge at the lower switchback's bend and found the ground bore out Corv Dray's thin man: a single still print at the outer lip, no pacing marks.",
+        "narration": "You slow your breath and let Plain Seeing settle over the verge at the bend, the way you would hold a lamp to a page you already suspect. The haul creaks on behind you. Corv's story goes under the lamp beside the ground: the outer edge of the bend, a man stood there, a man watched the sledges. The ground agrees. Along the outermost lip, where the grown-stone shoulders off toward the drop, the damp dust carries a shallow, narrow-toed print, set down and not shifted, the weight put on one spot and kept there. The marks beside it lead nowhere. Whoever stood here didn't pace, didn't kick the verge, didn't shuffle in the cold. A man who watched without moving is exactly what Corv said, and you tell him so, plainly: the verge holds the stillness he described.\n\n\"That's no guess,\" you say. \"The ground backs your account.\" Corv breathes out through his nose and nods once, his hand easing on the line. Ahead, Dray Pell leans into the curve without turning, and the lead sledge begins to drop its speed for the bend. Below it, close now, the thin flat singing note comes up again, with the dry scrape of a sandal keeping time to it. It sounds a good deal nearer than the last time, and it is not coming from the road above.\n\nQuill has her lens out of her pocket and is murmuring the print's shape to herself. Hessa has stopped looking at you and is looking down the grade, her sleeves pulled over her hands. The third sledge, the one with the cut rope's fresh tail, will reach the narrow place in a few breaths.",
+        "degree": "success",
+        "at": "2026-12-13T18:10:05.839Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "\"Tell me his face again,\" you say, \"while it's fresh, before we reach the bend.\" Corv glances at the second book in your coat, the way a man checks a lock he has just been told is shut. \"It stays in there,\" he says. \"You said.\" You say it back to him in the same words: the book, nowhere else, nothing to any hall until the felt and the cut have been tested. His grip eases on the rope.\n\n\"Narrow man,\" he says. \"Narrow through the shoulders, the coat hanging off him like a hook. He stood still while everything else on that grade was moving, and he wasn't cold and he wasn't waiting. His eyes were on the sledges going down, not on the road.\" He shakes his head. \"I couldn't place the face. I'd know the stillness again.\" Quill's finger tightens on her lens, and she murmurs the description under her breath as though filing it.\n\nThe evening light has gone long and amber across the grown-stone, and the lead sledge slows for the next curve. The singing from below the bend is very near now, thin and flat, with the sandal-scrape keeping time to it. Hessa steps closer to your shoulder and says nothing. Dray Pell still has his back to you, easing the line into the turn.",
-      "sceneSummary": "Corv Dray, with Vell's condition repeated, described the thin man in the grey coat: narrow-shouldered, utterly still, watching the sledges rather than the road, face unplaced. The haul nears the next bend and the singing.",
+      "narration": "You slow your breath and let Plain Seeing settle over the verge at the bend, the way you would hold a lamp to a page you already suspect. The haul creaks on behind you. Corv's story goes under the lamp beside the ground: the outer edge of the bend, a man stood there, a man watched the sledges. The ground agrees. Along the outermost lip, where the grown-stone shoulders off toward the drop, the damp dust carries a shallow, narrow-toed print, set down and not shifted, the weight put on one spot and kept there. The marks beside it lead nowhere. Whoever stood here didn't pace, didn't kick the verge, didn't shuffle in the cold. A man who watched without moving is exactly what Corv said, and you tell him so, plainly: the verge holds the stillness he described.\n\n\"That's no guess,\" you say. \"The ground backs your account.\" Corv breathes out through his nose and nods once, his hand easing on the line. Ahead, Dray Pell leans into the curve without turning, and the lead sledge begins to drop its speed for the bend. Below it, close now, the thin flat singing note comes up again, with the dry scrape of a sandal keeping time to it. It sounds a good deal nearer than the last time, and it is not coming from the road above.\n\nQuill has her lens out of her pocket and is murmuring the print's shape to herself. Hessa has stopped looking at you and is looking down the grade, her sleeves pulled over her hands. The third sledge, the one with the cut rope's fresh tail, will reach the narrow place in a few breaths.",
+      "sceneSummary": "Vell turned Plain Seeing on the verge at the lower switchback's bend and found the ground bore out Corv Dray's thin man: a single still print at the outer lip, no pacing marks.",
       "choices": [
         {
-          "label": "Write the stillness down in your second book, and mark the bend as you come to it",
+          "label": "Hold the haul at the bend's mouth and look at the sawn rope-end beside the print, before the sledges cross it",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go ahead of the sledge to the bend on foot and look for the singer",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "risky"
-          ],
-          "abilityId": null,
+          "abilityId": "the_plain_seeing",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -341,13 +333,14 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Hessa whether the singer's note is one she knows from the terrace",
+          "label": "Ask Hessa whether the singer below is the one who walks with a sandal-scrape, and whether she knows the voice",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
+            "scout",
             "persuade"
           ],
           "abilityId": null,
@@ -358,9 +351,9 @@
           "emergenceId": null
         },
         {
-          "label": "Turn Plain Seeing on the road verge at the bend before the sledges reach it",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Step off the sledge line to the outer lip and match your own foot to the print, to see how long he stood",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
@@ -368,59 +361,76 @@
             "scout",
             "careful"
           ],
-          "abilityId": "the_plain_seeing",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Take the haul round the bend as it is and keep your eyes on the grade below, where the singing is coming from",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "xp": 3
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Corv gave Vell the thin man's bearing: narrow-shouldered, unnaturally still, watching the sledges, face unplaced."
+          "note": "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "Outdoors on the lower switchback grade of the Lower Terrace, evening in mid-spring, long amber light on grey grown-stone, the valley floor falling away in terraced steps below, the haul of roped sledges slowing for the next curve.",
+        "setting": "Outdoors on the lower switchback grade of the Lower Terrace, evening in mid-spring, long amber light on grey grown-stone, the roped sledges slowing as they come up on the next curve, the thin singing note close below.",
         "npcsPresent": [
           {
             "name": "Dray Pell",
-            "state": "riding the lead sledge with his back to you, easing the line into the curve"
+            "state": "riding the lead sledge with his back to you, easing the line into the bend"
           },
           {
             "name": "Corv Dray",
-            "state": "walking beside you with a hand on the haul rope, eased now that his account is given"
+            "state": "walking beside you with a hand on the haul rope, eased now that the ground has backed him"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "a step behind you, hands in her sleeves, listening toward the singing"
+            "state": "a step behind you, hands in her sleeves, watching down the grade"
           },
           {
             "name": "Quill",
-            "state": "on your other side, finger around the lens in her pocket, murmuring the description"
+            "state": "at your side with her lens out, murmuring the shape of the print"
           }
         ],
         "objects": [
+          "the single narrow-toed print at the outer lip of the bend",
           "the third sledge's pale new hemp rope with a fresh cut at its tail",
           "the line of roped sledges",
           "Vell's second book, back in her coat",
-          "a thin flat singing note and a sandal-scrape close below the next bend"
+          "the sawn rope-end and grey felt at the bend's inner side",
+          "a thin flat singing note and a sandal-scrape close below"
         ],
         "threads": [
-          "a narrow, utterly still man in a grey coat watched the sledges from the outer edge of the bend at grey-dark; nobody knows who he is",
+          "the still print at the outer lip backs Corv's account of the thin man in the grey coat; his face and name are still unplaced",
           "the singing note from below the next bend is very near now",
-          "the sawn rope-end and grey felt left at the slowing bend still need testing",
+          "the sawn rope-end and grey felt still need testing against each other",
           "Hessa's afternoon coin is still owed for the morning"
         ]
       },
@@ -429,57 +439,105 @@
           "op": "update",
           "npcId": "corv-lead-man",
           "here": true,
-          "note": "Gave the thin man's bearing once Vell repeated her condition; kept the face unplaced.",
-          "learned": [
-            "The thin man stood perfectly still while everything else on the grade moved, and watched the sledges rather than the road"
-          ],
-          "mindShown": [
-            "wants",
-            "fears",
-            "refuses"
+          "note": "Heard Vell say the ground backed his account of the thin man; eased on the line.",
+          "relationshipDelta": 1
+        },
+        {
+          "op": "update",
+          "npcId": "dray-pell",
+          "here": true,
+          "note": "Riding the lead sledge, easing into the bend, still unaware of what Corv has told Vell."
+        },
+        {
+          "op": "update",
+          "npcId": "rope-hauling-woman",
+          "here": true,
+          "note": "Watching down the grade toward the singing, hands drawn into her sleeves."
+        },
+        {
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Studied the print's shape with her lens and murmured it aloud."
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "expose",
+          "id": "claim-7",
+          "how": "Plain Seeing on the verge found one narrow-toed print at the outer lip, undisturbed, no pacing marks, as a man standing perfectly still would leave."
+        },
+        {
+          "op": "add",
+          "text": "At the outer lip of the lower switchback's bend, a single narrow-toed print lies undisturbed in the damp dust, with no pacing marks around it, the mark of someone who stood still there.",
+          "by": "unknown",
+          "to": "the verge of the lower switchback",
+          "at": "outer lip of the lower switchback's bend, Harmonic Heights Lower Terrace"
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges.",
+          "subPlace": {
+            "name": "The Lower Switchback",
+            "parent": "harmonic_heights_terrace",
+            "note": "The slowing bend of the grade; a sawn rope-end and grey felt lie at its inner side, a single still print at its outer lip.",
+            "visited": true
+          }
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "quest-the-lawspeakers-seal",
+          "label": "The Lawspeaker's Seal",
+          "kind": "lore",
+          "fact": "The verge at the lower switchback's bend carries one narrow-toed print at the outer lip with no pacing marks, supporting the report of a thin man standing still there at grey-dark.",
+          "links": [
+            "harmonic-heights-terrace",
+            "corv-lead-man"
           ]
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a few minutes of walking and talk down the grade"
-      },
-      "sceneEnded": false
+      "imagePrompt": "A single narrow-toed footprint pressed into damp grey dust at the outer lip of a grown-stone mountain switchback in amber evening light, the line of roped haul sledges slowing for the curve behind, a valley falling away in terraces below",
+      "sceneEnded": false,
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20single%20narrow-toed%20footprint%20pressed%20into%20damp%20grey%20dust%20at%20the%20outer%20lip%20of%20a%20grown-stone%20mountain%20switchback%20in%20amber%20evening%20light%2C%20the%20line%20of%20roped%20haul%20sledges%20slowing%20for%20the%20curve%20behind%2C%20a%20valley%20falling%20away%20in%20terraces%20below%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=18527&nologo=true"
     },
     "sceneState": {
-      "setting": "Outdoors on the lower switchback grade of the Lower Terrace, evening in mid-spring, long amber light on grey grown-stone, the valley floor falling away in terraced steps below, the haul of roped sledges slowing for the next curve.",
+      "setting": "Outdoors on the lower switchback grade of the Lower Terrace, evening in mid-spring, long amber light on grey grown-stone, the roped sledges slowing as they come up on the next curve, the thin singing note close below.",
       "npcsPresent": [
         {
           "name": "Dray Pell",
-          "state": "riding the lead sledge with his back to you, easing the line into the curve"
+          "state": "riding the lead sledge with his back to you, easing the line into the bend"
         },
         {
           "name": "Corv Dray",
-          "state": "walking beside you with a hand on the haul rope, eased now that his account is given"
+          "state": "walking beside you with a hand on the haul rope, eased now that the ground has backed him"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "a step behind you, hands in her sleeves, listening toward the singing"
+          "state": "a step behind you, hands in her sleeves, watching down the grade"
         },
         {
           "name": "Quill",
-          "state": "on your other side, finger around the lens in her pocket, murmuring the description"
+          "state": "at your side with her lens out, murmuring the shape of the print"
         }
       ],
       "objects": [
+        "the single narrow-toed print at the outer lip of the bend",
         "the third sledge's pale new hemp rope with a fresh cut at its tail",
         "the line of roped sledges",
         "Vell's second book, back in her coat",
-        "a thin flat singing note and a sandal-scrape close below the next bend"
+        "the sawn rope-end and grey felt at the bend's inner side",
+        "a thin flat singing note and a sandal-scrape close below"
       ],
       "threads": [
-        "a narrow, utterly still man in a grey coat watched the sledges from the outer edge of the bend at grey-dark; nobody knows who he is",
+        "the still print at the outer lip backs Corv's account of the thin man in the grey coat; his face and name are still unplaced",
         "the singing note from below the next bend is very near now",
-        "the sawn rope-end and grey felt left at the slowing bend still need testing",
+        "the sawn rope-end and grey felt still need testing against each other",
         "Hessa's afternoon coin is still owed for the morning"
       ]
     },
-    "beats": 7,
+    "beats": 8,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -489,7 +547,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 6,
-    "hour": 18,
+    "hour": 19,
     "realAnchor": null,
     "part": 0.25
   },
@@ -699,14 +757,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Halted the haul at the lower switchback and examined the sawn rope-end and grey felt up close; Dray Pell says his crew did not leave either.",
         "Dray Pell names his lead man Corv as the last of his crew to touch the lower switchback before the haul, at grey-dark, after the sent crew.",
         "Rides the grade behind Dray Pell's crew, with Corv, the last to touch the sawn bend, walking just ahead.",
         "Corv, last to touch the lower switchback, says he would have burned a cut rope-end rather than leave it.",
         "Corv, who touched the lower switchback at grey-dark, has been told his word will be tested against the felt and the cut before any name goes near a hall; he has not yet named who he saw.",
         "Corv named the figure he saw at the lower switchback at grey-dark: a thin man in a grey coat, hood down, at the outer edge of the bend, unknown to him.",
         "Vell recorded Corv's account of the thin man in her second book and held it back from any hall until the felt and cut are tested.",
-        "Corv gave Vell the thin man's bearing: narrow-shouldered, unnaturally still, watching the sledges, face unplaced."
+        "Corv gave Vell the thin man's bearing: narrow-shouldered, unnaturally still, watching the sledges, face unplaced.",
+        "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1414,7 +1472,6 @@
       },
       "relationship": 9,
       "history": [
-        "[d6] Went still beside Vell at the edge of the light, her head turned toward the single voice, uneasy.",
         "[d6] Vell paid her afternoon's coin aloud at the lamp's edge and turned the party back from the choir; she offered to ask the hauling crews for a ride in the morning.",
         "[d6] Named Dray Pell's upper-wall crew and the carter Ostrey for a ride, and warned off the Tuck brothers.",
         "[d6] Thanked by name for the names; told Vell to sleep and be on the wall before first grey, then went back toward her crate.",
@@ -1423,7 +1480,8 @@
         "[d6] Thanked again by Vell; returned to her crate with a coil of rope.",
         "[d6] walks beside you down the grade, listening toward the singing",
         "[d6] Walks a step behind Vell and gives a short approving breath at her plain answer to Corv.",
-        "[d6] Heard the name given and breathed out slowly."
+        "[d6] Heard the name given and breathed out slowly.",
+        "[d6] Watching down the grade toward the singing, hands drawn into her sleeves."
       ],
       "knownFacts": [
         "Never saw the grey-stoled woman leave by the front steps",
@@ -1452,7 +1510,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 24,
+      "met": 25,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
       "_portraitTier": "devoted"
     },
@@ -1515,7 +1573,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d6] Whispered her reading of the three notes to Vell: two terrace echoes and one sung voice that wavers where a throat would tire.",
         "[d6] Relieved to turn back; wants to hear the choir again in daylight, when the sun is on the crystal.",
         "[d6] Said she would still like to hear the choir in daylight, and that she is glad Vell turned them back.",
         "[d6] Kept the first watch through the night, hummed low to signal nothing had changed, and woke Vell at no point because nothing came close.",
@@ -1524,7 +1581,8 @@
         "[d6] Followed Vell's look to the bend and reached for her lens without a word.",
         "[d6] Climbed down behind Vell and watched the felt without comment.",
         "[d6] walks at your side, hand on her lens",
-        "[d6] Repeated the description under her breath and put her lens aside."
+        "[d6] Repeated the description under her breath and put her lens aside.",
+        "[d6] Studied the print's shape with her lens and murmured it aloud."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1545,7 +1603,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 23
+      "met": 24
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1695,7 +1753,6 @@
       },
       "relationship": 1,
       "history": [
-        "[d6] Named by Hessa as a crew leader she trusts; Vell has not met him.",
         "[d6] Agreed to carry Vell and Quill down on the lead sledge for a named crystal price, payable at the bottom.",
         "[d6] Reported fresh unclaimed drag-marks on the lower switchback and advised Vell to ride low and keep her book shut.",
         "[d6] Stood by while Vell read the grade; kept to his count along the ropes.",
@@ -1704,7 +1761,8 @@
         "[d6] Told Vell the sent crew ran the grade before his and that his lead man Corv touched the bend at grey-dark; then fell silent, looking up the grade.",
         "[d6] leads the haul down the grade on the lead sledge, not looking back at you",
         "[d6] Rides the lead sledge, back turned, while Vell and Corv talk behind him.",
-        "[d6] Riding the lead sledge, back turned, unaware of what Corv has just told Vell."
+        "[d6] Riding the lead sledge, back turned, unaware of what Corv has just told Vell.",
+        "[d6] Riding the lead sledge, easing into the bend, still unaware of what Corv has told Vell."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
@@ -1731,7 +1789,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 9
+      "met": 10
     },
     "ostrey-carter": {
       "id": "ostrey-carter",
@@ -1768,7 +1826,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "relationship": 4,
+      "relationship": 5,
       "history": [
         "[d6] walks beside the second sledge and does not look back",
         "[d6] Deflected the question of the cut but said he would have burned a cut rope-end, never left it lying; glanced toward the singing.",
@@ -1776,7 +1834,8 @@
         "[d6] Vell told him plainly she would set his word in her book and test the felt and the cut before any name reached a hall; he eased and said Dray would not thank him for talking.",
         "[d6] Held Vell's eye and gave her the figure he saw at the bend: a thin man, grey coat, hood down, at the outer edge, a stranger to him.",
         "[d6] Watched Vell write his account of the thin man in her second book and heard it would go nowhere until the felt and cut were tested.",
-        "[d6] Gave the thin man's bearing once Vell repeated her condition; kept the face unplaced."
+        "[d6] Gave the thin man's bearing once Vell repeated her condition; kept the face unplaced.",
+        "[d6] Heard Vell say the ground backed his account of the thin man; eased on the line."
       ],
       "knownFacts": [
         "Says he has cut rope on this grade a hundred times and never left an end lying",
@@ -1799,7 +1858,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 7,
+      "met": 8,
       "grown": {
         "wants": [
           {
@@ -2041,7 +2100,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d5] The wax in the later notch of the Kept Hunger's fallen seal has been lifted; the notch lies bare.",
         "[d5] The Warden Council's hall has a side door used by the Cantor and a front door that opened for the grey-stoled woman before she knocked.",
         "[d5] The Cantor's side door of the Warden Council's hall lets onto the kitchen yard.",
         "[d5] The kitchen yard behind the Warden Council's hall is wet slate with a rain-barrel, split kindling, and the Cantor's worn-step side door; one set of scuffed-heel prints leads to the door and none lead away.",
@@ -2052,7 +2110,8 @@
         "[d6] Fresh unclaimed drag-marks of a sledge's width run down the lower switchback ahead of the first haul, with damp stone dust on the verge.",
         "[d6] Fresh drag-marks on the lower switchback were read as the work of a practiced crew: the runners ride the crown of each bend and avoid the loose verge.",
         "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow.",
-        "[d6] The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found."
+        "[d6] The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found.",
+        "[d6] A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges."
       ],
       "flags": {},
       "subPlaces": {
@@ -2102,7 +2161,7 @@
           "day": 6,
           "lastSeen": 6,
           "visited": true,
-          "note": "The slowing bend of the grade below the upper wall, where a sawn rope-end and a scrap of grey felt were laid in the damp dust."
+          "note": "The slowing bend of the grade; a sawn rope-end and grey felt lie at its inner side, a single still print at its outer lip."
         }
       },
       "lastVisit": 5,
@@ -3704,7 +3763,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 120,
+    "turnsSinceOffer": 121,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7360,7 +7419,8 @@
         "label": "The Lawspeaker's Seal",
         "kind": "lore",
         "facts": [
-          "[d6] Corv Dray, Dray Pell's lead man, says a thin man in a grey coat, hood down, stood at the outer edge of the lower switchback's bend at grey-dark and watched the sledges pass; Corv did not know him."
+          "[d6] Corv Dray, Dray Pell's lead man, says a thin man in a grey coat, hood down, stood at the outer edge of the lower switchback's bend at grey-dark and watched the sledges pass; Corv did not know him.",
+          "[d6] The verge at the lower switchback's bend carries one narrow-toed print at the outer lip with no pacing marks, supporting the report of a thin man standing still there at grey-dark."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -7970,17 +8030,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 17.408210278091925,
-    "patient": 0.8864028562661932,
-    "craft": 1.1406050161126744,
-    "generous": 4.279777269857639,
-    "cautious": 25.528624952876267,
-    "strategic": 8.099472130561423,
-    "social": 25.125931157915943,
-    "risky": 2.186898683878489,
-    "carousing": 0.08364737921034202,
-    "ruthless": 1.013975544516726,
-    "physical": 0.6573393131802049
+    "cerebral": 16.973005021139628,
+    "patient": 0.8642427848595383,
+    "craft": 1.1120898907098575,
+    "generous": 4.172782838111198,
+    "cautious": 25.89040932905436,
+    "strategic": 8.896985327297386,
+    "social": 24.497782878968042,
+    "risky": 2.1322262167815267,
+    "carousing": 0.08155619473008346,
+    "ruthless": 0.9886261559038079,
+    "physical": 0.6409058303506997
   },
   "aptitudes": [
     "silver_tongue",
@@ -7990,7 +8050,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 109,
+  "actionCount": 110,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8047,6 +8107,14 @@
   "nativeGrantsVersion": 2,
   "reconcileVersion": 100,
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "A single narrow-toed footprint pressed into damp grey dust at the outer lip of a grown-stone mountain switchback in amber evening light, the line of roped haul sledges slowing for the curve behind, a ",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20single%20narrow-toed%20footprint%20pressed%20into%20damp%20grey%20dust%20at%20the%20outer%20lip%20of%20a%20grown-stone%20mountain%20switchback%20in%20amber%20evening%20light%2C%20the%20line%20of%20roped%20haul%20sledges%20slowing%20for%20the%20curve%20behind%2C%20a%20valley%20falling%20away%20in%20terraces%20below%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=18527&nologo=true",
+      "caption": "Vell turned Plain Seeing on the verge at the lower switchback's bend and found the ground ",
+      "worldDay": 166,
+      "at": "2026-12-13T18:10:05.844Z"
+    },
     {
       "kind": "portrait",
       "prompt": "A weathered woman hauling rope along the terrace wall, unbothered by a grey coat., character portrait, named Hessa Dunmarrow, woman, terrace hand",
@@ -8309,8 +8377,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797185378791,
-  "rev": 348,
+  "updatedAt": 1797185405844,
+  "rev": 350,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8327,7 +8395,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 52
+    "the_echo_vale": 53
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -8693,10 +8761,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T18:09:38.769Z",
+      "lastAt": "2026-12-13T18:10:05.829Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 43
+      "beats": 44
     }
   ],
   "filmsUnlocked": {
@@ -9354,13 +9422,19 @@
       "text": "A thin man in a grey coat, hood down, stood at the outer edge of the lower switchback's bend at grey-dark, watching the sledges pass; Corv did not know him off this grade.",
       "day": 6,
       "subjectId": null,
-      "basis": "said",
+      "basis": "shown",
       "saidBy": "corv-lead-man",
       "saidByName": "Corv Dray",
-      "status": "open",
+      "status": "confirmed",
       "truth": "true",
       "speakerBelieves": true,
-      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace"
+      "at": "The Lower Switchback, Harmonic Heights — Lower Terrace",
+      "readBy": {
+        "craft": "Plain Seeing",
+        "day": 6
+      },
+      "settledDay": 6,
+      "how": "Plain Seeing on the verge found one narrow-toed print at the outer lip, undisturbed, no pacing marks, as a man standing perfectly still would leave."
     },
     {
       "id": "f84",
@@ -9370,23 +9444,32 @@
       "by": "Vell Saumblau",
       "to": "Corv Dray's account",
       "at": "the lower switchback grade, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f85",
+      "text": "At the outer lip of the lower switchback's bend, a single narrow-toed print lies undisturbed in the damp dust, with no pacing marks around it, the mark of someone who stood still there.",
+      "day": 6,
+      "subjectId": null,
+      "by": "unknown",
+      "to": "the verge of the lower switchback",
+      "at": "outer lip of the lower switchback's bend, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 101,
-    "choices": 100,
-    "questUpdates": 87,
-    "scene": 100,
-    "factUpdates": 64,
-    "codexUpdates": 69,
-    "placeUpdates": 40,
-    "sceneEnded": 91,
+    "sceneSummary": 102,
+    "choices": 101,
+    "questUpdates": 88,
+    "scene": 101,
+    "factUpdates": 65,
+    "codexUpdates": 70,
+    "placeUpdates": 41,
+    "sceneEnded": 92,
     "generateRequest": 2,
-    "characterDeltas": 81,
-    "npcUpdates": 89,
+    "characterDeltas": 82,
+    "npcUpdates": 90,
     "timeOps": 81,
     "_engineClosedScene": 5,
     "ledgerEvents": 5,
@@ -9396,9 +9479,10 @@
     "onlyYou": 2,
     "_round": 2,
     "_leads": 2,
-    "exchangeOps": 2
+    "exchangeOps": 2,
+    "imagePrompt": 1
   },
-  "_opTurns": 101,
+  "_opTurns": 102,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -9410,7 +9494,7 @@
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "the_plain_seeing": 17,
+      "the_plain_seeing": 18,
       "verity": 25,
       "established_fact": 1,
       "weight_of_truth": 5,
@@ -9747,8 +9831,8 @@
     "craft": 3,
     "study": 37,
     "help": 7,
-    "careful": 68,
-    "scout": 14,
+    "careful": 69,
+    "scout": 15,
     "investigate": 30,
     "analyze": 10,
     "persuade": 53,
@@ -9889,7 +9973,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 74,
+  "_sincePair": 75,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10028,487 +10112,487 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "location": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "region": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "mapHere": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "groundDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "sovereignMark": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "seats": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "lore": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "traditionMotiveDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "sheetsDetail": {
-      "reached": 48,
-      "produced": 44
+      "reached": 49,
+      "produced": 45
     },
     "rules": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "recentTurns": {
-      "reached": 48,
-      "produced": 44
+      "reached": 49,
+      "produced": 45
     },
     "timeLabel": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "npcRegistryDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "mintedUnmetDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "standingDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "recalledDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "caravansDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "presenceDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "sceneState": {
-      "reached": 48,
-      "produced": 44
+      "reached": 49,
+      "produced": 45
     },
     "holdingsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "archDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "debtsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "questsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "structuredQuestsDetail": {
-      "reached": 48,
-      "produced": 24
+      "reached": 49,
+      "produced": 25
     },
     "traditionArcDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "companionsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "placeMemoryDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "agesMissingDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "newsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "worldArcsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "legendsPursuableDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "reachableDeadDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "resolution": {
-      "reached": 48,
-      "produced": 46
+      "reached": 49,
+      "produced": 47
     },
     "playerInput": {
-      "reached": 48,
+      "reached": 49,
       "produced": 2
     },
     "exactWords": {
-      "reached": 48,
+      "reached": 49,
       "produced": 11
     },
     "travelDirective": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 3
     },
     "encounterOfferDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 11
     },
     "teacherOfferDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 48,
-      "produced": 19
+      "reached": 49,
+      "produced": 20
     },
     "pairDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "heldDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 48,
-      "produced": 4
+      "reached": 49,
+      "produced": 5
     },
     "placeSlipDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "claimsDetail": {
-      "reached": 48,
-      "produced": 47
+      "reached": 49,
+      "produced": 48
     },
     "evolvedItemsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "perilNote": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "bookkeepingRestate": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "heldMeetDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "repairPanelDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "teacherDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "availableEncounters": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "partyDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "registerDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "legendDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "assignmentsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "schoolsDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "sharedCanonDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "wishesDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "journeyDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "benchDetail": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "housesHereDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 48,
-      "produced": 48
+      "reached": 49,
+      "produced": 49
     },
     "jobsDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 20
     },
     "passageDetail": {
-      "reached": 47,
+      "reached": 48,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 5
     },
     "namesTakenDetail": {
-      "reached": 5,
-      "produced": 5
+      "reached": 6,
+      "produced": 6
     },
     "lastSceneDetail": {
-      "reached": 1,
+      "reached": 2,
       "produced": 0
     }
   },
@@ -10670,14 +10754,6 @@
   },
   "storyBefore": [
     {
-      "player": "Look down the grade through Plain Seeing before you ride and read what the drag-marks actually say",
-      "summary": "Vell read the drag-marks on the grade through Plain Seeing and found they were laid by a practiced crew carrying a load, one that avoided the loose edges and the lower switchback's verge.",
-      "narration": "You stand at the wall's lip with the lead sledge at your hip and let Plain Seeing settle over the grade below. The grey has gone to flat white light, so there is nothing to soften what you read. The drag-marks are two runners wide and cut deep on the downhill side, which means a load, not an empty sledge. But the runners ride too clean. Where a crew's sledge scores the verge on every bend, these skip the bends and keep to the crown of each turn, as if the hands on the ropes had walked this switchback many times and knew its camber.",
-      "degree": "success",
-      "at": "2026-12-13T16:59:48.703Z",
-      "day": 6
-    },
-    {
       "player": "Settle onto the third sledge, book shut, and let the crew take you down",
       "summary": "Vell took her place on the third sledge and the haul down the grade began.",
       "narration": "You climb onto the third sledge and sit with your back against the grown-stone block, the day-book shut in your lap and the second book under it. Quill squeezes in beside you with her coat bunched up around her ears. Dray Pell walks the line once more, tapping each rope, then lifts a hand. The haulers lean into the straps. The sledge jerks, the runners grind on the wall-stone, and the Chime Line slides backward overhead as the load tips toward the grade.\n\nThe first bend takes the whole crew's weight. Dray calls the count low and flat, and the ropes go taut and slack in time with it. You keep your hands off them as promised. Below you the switchback opens up, and the damp stone dust shows dark along the verge where someone ran a load ahead of you. Your runners stay to the crown of the turn, the same line those marks took.\n\nQuill says nothing. She watches the lower bend come up, her thumb pressed hard against the spine of her notebook, and does not open it. The sledge runs steady. It is mid-afternoon, and the grade will go on for hours yet.",
@@ -10712,7 +10788,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 35,
+    "read": 36,
     "found": 3,
     "last": [
       {

@@ -10,7 +10,7 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F117 · U38 · P43.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F118 · U38 · P43.**
 
 **Session 13 — in progress, started 2026-12-12 18:49 CST (hourly run).** Live play saved Vell (18:28) and Halvard (18:40), so no turns this run; sandbox only.
 
@@ -42,10 +42,28 @@ Read from origin: the shared scene file (`world/scenes/harmonic_heights_terrace-
 | 2.31.2, F108: a seen-through lie is filed "(lie, seen through)"; a new "he says…" as a claim | **⬜ Still no test.** No truth craft was used after 2.31.2. Corvin's Verity beat (17:46) predates it and is kept as a plain fact by design. 0 facts in Vell's save start "(claim)" or "(lie". | grep of Vell's save at 18:19. |
 | 2.31.2, U34: the side panel says whose turn it is with the banner | ⬜ Needs a screen; the live session's. | — |
 | 2.31.3 / 2.31.4 (new rows): a party keeps your turn on reload; leaving leaves cleanly; Catch up shows the whole turn; the want leaves the box; the panel folds | ⬜ Added. The live session's own fixes (`aevi/party-fold-20261212`), checked best in a shared scene with both tabs. | `release_notes.json`. |
-| F109, whose clock and which room | **Wider.** In the same beat, Vell's telling has Corvin sitting on his bench under "the brightening sky" and Halvard's has him standing "at the foot of the steps" in "the dusk" with lamplight. Two GMs, two stagings of one man. Added to F109 (still with Erik). | Both saves' 17:45–17:46 turns. |
+| F109, whose clock and which room | **Wider.** In the same beat, Vell's telling has Corvin sitting on his bench under "the brightening sky" and Halvard's has him standing "at the foot of the steps" in "the dusk" with lamplight. Two GMs, two stagings of one man: one more instance of the live session's F114 ("one shared scene, two stories", → P42, the shared table). | Both saves' 17:45–17:46 turns. |
 | PR #9 (Session 12: F110, F111, F112) | **Not on main; now conflicts with main** (2.31.3 and 2.31.4 changed `app.js` and `docs/HOW_IT_WORKS.md`'s line count). Brought up to date in section 5 below. | `gh api …/pulls/9`: mergeable false, dirty. |
 
 - **F113 (P2), every save is pushed even when nothing changed, so idle tabs write empty commits.** From 18:21 to 18:40 the two open tabs wrote 20 `save:` and `profile:` commits (about one every 15 s at 18:22) with **no file changed**; since noon on 12-12, 67 of 136 `save:` commits and 132 of 136 `profile:` commits changed nothing. Each one is a write against the API budget and a CI run on main (the "intermittent on main" reds were all on save commits). Cause: `saveCharacter` queues a push on every local save, and `pushCharacterGuarded` (`engine/sync.js` ~505) PUTs whatever it has, even though it has just read the remote copy; GitHub makes a commit for an unchanged file. **Sync module, so CCode's: P41.** `/impeccable optimize`.
+
+### b. Vell's story (read, not played)
+
+No turns (see the top of this section). Where she stands, from her save at 18:19: at the drainage cut below the Lower Terrace, the Kept Hunger stilled by her Unbearable Word, its rotted seal on the stone, and Quill's read of it ("made to keep one thing still… what it was holding is either gone or loose"). Halvard is beside her and silent. Corvin admitted under Verity that the bundle was opened once, and offered to name who. Her screen still holds an unanswered **Let it travel / Keep it local** (the Kept Hunger's stilling would reach another player's world). The three offered choices are good ones: read the fallen seal, ask Halvard, go back to Corvin for the name. As a player I'd go back to Corvin; the name is the thread the whole quest has been pulling. That turn is the live session's to take.
+
+### c. First look: "This is done" and "Let it go", pressed (from "Not yet touched"), sandbox only
+
+A local copy of main (v2.31.4) in headless Chrome at 1264 px, Vell's 18:19 save, GitHub reads answered from my clone, writes swallowed, other hosts refused. Developer tools show on localhost (🧪 Legs, 🔬 Machine, ⚙ Author); the family site doesn't show them. Nothing reached a save.
+
+| # | Where | What I did | What I got | Time | Read |
+|---|---|---|---|---|---|
+| 1 | Play → 📜 Quest Log | Opened it | "Heard of here, and far off (2)", "Active (1)", "Resolved (1)", "Completed (2)" (the two "Journey to Harmonic Heights" of P36 still both there). | 1.3 s | Clear groups. |
+| 2 | The Lawspeaker's Seal | Opened the quest | Its page: the opening line still says "A lawspeaker… is asking for a Verist to read his seal. Vell has heard of it and means to go." (she's there, and Halvard has said Corvin isn't a lawspeaker: P40). "The story so far" in seven lines. Ask the GM for guidance · **This is done** · **Let it go** · Back. | 1.1 s | The story-so-far list is the best thing on the page. The opening line has gone stale. |
+| 3 | Let it go | Pressed, then **Keep it** | An in-page box: "Let go of "The Lawspeaker's Seal"? Nothing is lost: what happened stays in your log." Keep it / Let it go. Named by its words (`aria-labelledby`), focus on **Let it go**. | <1 s | Honest and calm. Focus on the yes is fine here, since nothing is lost. |
+| 4 | This is done | Pressed, then **It is done** | "Mark "The Lawspeaker's Seal" done? Use this when the story has finished it and the log has not noticed." It is done / Not yet. Then back to the play screen with "The Lawspeaker's Seal is done (+25 xp)." Vell 577 → 602 xp; the Quest Log reads "4 done"; the quest's last line is "You called this done." | 2.0 s | It works, and it pays, but the question never says so (F117). |
+| 5 | Heard of → Take it on (What the Water Remembers) | Pressed | It joins her quests as a structured quest with stages; its page offers "Mark this stage met", never "This is done" ("This isn't finished yet. Play it…"). | 1.5 s | Good: a big quest can't be called done by hand. |
+
+- **F117 (P3), "This is done" pays 25 xp the question never mentions.** Quest Log → a GM-made active quest → This is done → It is done: +25 xp, said only afterwards. The player's own word pays the same as a finished thread, including on a quest still plainly open (the Seal's name is still unasked). *Fix (copy, on the branch):* the question says what it pays. **Needs Erik:** should a player's own "done" pay at all, or pay less than the story's own close? (`app.js` ~23898, `xpReward: 25`.) `/impeccable clarify`.
 
 ## Session 12 notes, written as I go (hourly run, 17:48 CST, v2.31.1, sandbox)
 

@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 9,
-  "xp": 814,
+  "xp": 829,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -92,7 +92,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3984660142932406,
+    "falsehood_truth": 0.39354271357857856,
     "emotional_logical": -0.04042950613280541,
     "concrete_abstract": -0.019311786409446766,
     "chaos_order": 0.1605519690910156,
@@ -306,77 +306,87 @@
         "degree": "success",
         "at": "2026-12-13T18:10:05.839Z",
         "day": 6
+      },
+      {
+        "player": "Hold the haul at the bend's mouth and look at the sawn rope-end beside the print, before the sledges cross it",
+        "summary": "At the bend's mouth Vell found the sawn rope-end by the print and saw the cut in the third sledge's own lashing, which broke Dray Pell's claim.",
+        "narration": "You lift a hand and call the haul to a stop, and the lead sledge shudders, the ropes going slack behind it. Dray Pell turns on the runners. Corv has already raised a fist to hold the line back. \"Hold,\" he says, and then, low, to you: \"That end. Is it burned or sawn?\"\n\nYou crouch at the bend's mouth with Quill at your shoulder, her lens already up, and let Plain Seeing settle over the rope-end the way you would hold a page to the lamp. It is sawn, one drawn pass, the strands dragged out of true at the edge and still pale, no singe on any of them. It does not rest where a fall of rope would put it. It lies a hand's width from the narrow-toed print, close enough that someone standing there could have reached it. Quill breathes: \"Dust's lifted on the near side. Something came across here and was set down.\"\n\nThen the thing you came to test comes apart in your hands. Dray told you his crew neither cuts rope nor carries felt on a haul. You look past the end to the third sledge, where the load is bound with new hemp, pale as the cut, and a bright fresh slice runs through the lashing at its tail. A clean blade's work, made on this crew's own line. The claim does not hold, and from the set of his shoulders on the lead sledge, Dray knows you can see it.",
+        "degree": "success",
+        "at": "2026-12-13T18:10:39.150Z",
+        "day": 6
       }
     ],
     "lastTurn": {
-      "narration": "You slow your breath and let Plain Seeing settle over the verge at the bend, the way you would hold a lamp to a page you already suspect. The haul creaks on behind you. Corv's story goes under the lamp beside the ground: the outer edge of the bend, a man stood there, a man watched the sledges. The ground agrees. Along the outermost lip, where the grown-stone shoulders off toward the drop, the damp dust carries a shallow, narrow-toed print, set down and not shifted, the weight put on one spot and kept there. The marks beside it lead nowhere. Whoever stood here didn't pace, didn't kick the verge, didn't shuffle in the cold. A man who watched without moving is exactly what Corv said, and you tell him so, plainly: the verge holds the stillness he described.\n\n\"That's no guess,\" you say. \"The ground backs your account.\" Corv breathes out through his nose and nods once, his hand easing on the line. Ahead, Dray Pell leans into the curve without turning, and the lead sledge begins to drop its speed for the bend. Below it, close now, the thin flat singing note comes up again, with the dry scrape of a sandal keeping time to it. It sounds a good deal nearer than the last time, and it is not coming from the road above.\n\nQuill has her lens out of her pocket and is murmuring the print's shape to herself. Hessa has stopped looking at you and is looking down the grade, her sleeves pulled over her hands. The third sledge, the one with the cut rope's fresh tail, will reach the narrow place in a few breaths.",
-      "sceneSummary": "Vell turned Plain Seeing on the verge at the lower switchback's bend and found the ground bore out Corv Dray's thin man: a single still print at the outer lip, no pacing marks.",
+      "narration": "You lift a hand and call the haul to a stop, and the lead sledge shudders, the ropes going slack behind it. Dray Pell turns on the runners. Corv has already raised a fist to hold the line back. \"Hold,\" he says, and then, low, to you: \"That end. Is it burned or sawn?\"\n\nYou crouch at the bend's mouth with Quill at your shoulder, her lens already up, and let Plain Seeing settle over the rope-end the way you would hold a page to the lamp. It is sawn, one drawn pass, the strands dragged out of true at the edge and still pale, no singe on any of them. It does not rest where a fall of rope would put it. It lies a hand's width from the narrow-toed print, close enough that someone standing there could have reached it. Quill breathes: \"Dust's lifted on the near side. Something came across here and was set down.\"\n\nThen the thing you came to test comes apart in your hands. Dray told you his crew neither cuts rope nor carries felt on a haul. You look past the end to the third sledge, where the load is bound with new hemp, pale as the cut, and a bright fresh slice runs through the lashing at its tail. A clean blade's work, made on this crew's own line. The claim does not hold, and from the set of his shoulders on the lead sledge, Dray knows you can see it.",
+      "sceneSummary": "At the bend's mouth Vell found the sawn rope-end by the print and saw the cut in the third sledge's own lashing, which broke Dray Pell's claim.",
       "choices": [
         {
-          "label": "Hold the haul at the bend's mouth and look at the sawn rope-end beside the print, before the sledges cross it",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Say to Dray, plainly, that his lashing was cut and ask why he said otherwise",
+          "attribute": "social",
+          "subAttribute": "presence",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.4
           },
           "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Compare the sawn end against the fresh cut on the third sledge before you say anything",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
             "careful"
           ],
           "abilityId": "the_plain_seeing",
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Ask Hessa whether the singer below is the one who walks with a sandal-scrape, and whether she knows the voice",
+          "label": "Ask Corv quietly whether Dray was near the third sledge's tail at grey-dark",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "persuade"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Step off the sledge line to the outer lip and match your own foot to the print, to see how long he stood",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
+            "persuade",
             "careful"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Take the haul round the bend as it is and keep your eyes on the grade below, where the singing is coming from",
+          "label": "Wait at the bend and listen for the singer closing from below",
           "attribute": "mental",
-          "subAttribute": "wits",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
+            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -389,101 +399,109 @@
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 3
+        "xp": 10
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed."
+          "note": "At the bend's mouth, the sawn rope-end lay beside the still print, and the third sledge's lashing showed a fresh blade cut, contradicting Dray Pell's claim that his crew does not cut rope."
         }
       ],
+      "stageOps": [],
       "scene": {
-        "setting": "Outdoors on the lower switchback grade of the Lower Terrace, evening in mid-spring, long amber light on grey grown-stone, the roped sledges slowing as they come up on the next curve, the thin singing note close below.",
+        "setting": "Outdoors at the mouth of the lower switchback bend on the Lower Terrace grade, evening in mid-spring, long amber light on grey grown-stone, the haul halted behind you, a thin singing note close below.",
         "npcsPresent": [
           {
             "name": "Dray Pell",
-            "state": "riding the lead sledge with his back to you, easing the line into the bend"
+            "state": "on the lead sledge, turned to look back, jaw set, knowing the lashing has been seen"
           },
           {
             "name": "Corv Dray",
-            "state": "walking beside you with a hand on the haul rope, eased now that the ground has backed him"
+            "state": "beside you, fist lowered, eyes on the sawn end and then on Dray"
           },
           {
             "name": "Hessa Dunmarrow",
-            "state": "a step behind you, hands in her sleeves, watching down the grade"
+            "state": "a step behind you, hands in her sleeves, watching Dray"
           },
           {
             "name": "Quill",
-            "state": "at your side with her lens out, murmuring the shape of the print"
+            "state": "crouched beside you, lens on the lifted dust"
           }
         ],
         "objects": [
-          "the single narrow-toed print at the outer lip of the bend",
-          "the third sledge's pale new hemp rope with a fresh cut at its tail",
-          "the line of roped sledges",
-          "Vell's second book, back in her coat",
-          "the sawn rope-end and grey felt at the bend's inner side",
-          "a thin flat singing note and a sandal-scrape close below"
+          "the sawn rope-end, a hand's width from the print",
+          "the narrow-toed print at the outer lip",
+          "the third sledge's fresh-cut hemp lashing",
+          "the halted line of roped sledges",
+          "Vell's second book, in her coat",
+          "the grey felt scrap at the bend's inner side"
         ],
         "threads": [
-          "the still print at the outer lip backs Corv's account of the thin man in the grey coat; his face and name are still unplaced",
-          "the singing note from below the next bend is very near now",
-          "the sawn rope-end and grey felt still need testing against each other",
-          "Hessa's afternoon coin is still owed for the morning"
+          "Dray's claim that his crew does not cut rope is shown false by his own lashing",
+          "the sawn end and the fresh cut have not yet been compared",
+          "the thin man in the grey coat is still unplaced",
+          "the singing note from below the bend is near now",
+          "Hessa's afternoon coin is still owed in the morning"
         ]
       },
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "corv-lead-man",
+          "npcId": "dray-pell",
           "here": true,
-          "note": "Heard Vell say the ground backed his account of the thin man; eased on the line.",
-          "relationshipDelta": 1
+          "note": "Held at the bend; Vell saw the fresh cut on his own third-sledge lashing, which contradicts what he said about his crew.",
+          "learned": [
+            "Knows Vell has seen the cut in his lashing"
+          ],
+          "relationshipDelta": -1,
+          "mindShown": [
+            "fears"
+          ]
         },
         {
           "op": "update",
-          "npcId": "dray-pell",
+          "npcId": "corv-lead-man",
           "here": true,
-          "note": "Riding the lead sledge, easing into the bend, still unaware of what Corv has told Vell."
+          "note": "Stopped the line at Vell's word and asked whether the end was burned or sawn.",
+          "mindShown": [
+            "wants",
+            "fears"
+          ]
         },
         {
           "op": "update",
           "npcId": "rope-hauling-woman",
           "here": true,
-          "note": "Watching down the grade toward the singing, hands drawn into her sleeves."
+          "note": "Watched Dray as the lashing was seen."
         },
         {
           "op": "update",
           "npcId": "quill",
           "here": true,
-          "note": "Studied the print's shape with her lens and murmured it aloud."
+          "note": "Read the lifted dust beside the sawn end with her lens and helped Vell hold the bend."
         }
       ],
       "factUpdates": [
         {
+          "op": "claim",
+          "saidBy": "dray-pell",
+          "text": "His crew neither cuts rope nor carries felt on a haul.",
+          "truth": false,
+          "speakerBelieves": false
+        },
+        {
           "op": "expose",
-          "id": "claim-7",
-          "how": "Plain Seeing on the verge found one narrow-toed print at the outer lip, undisturbed, no pacing marks, as a man standing perfectly still would leave."
+          "text": "His crew neither cuts rope nor carries felt on a haul.",
+          "how": "The third sledge's own new hemp lashing carries a fresh clean blade cut at its tail, beside the sawn end by the print."
         },
         {
           "op": "add",
-          "text": "At the outer lip of the lower switchback's bend, a single narrow-toed print lies undisturbed in the damp dust, with no pacing marks around it, the mark of someone who stood still there.",
+          "text": "The sawn rope-end lies a hand's width from the narrow-toed print at the bend's mouth, and the third sledge's new hemp lashing has a fresh clean cut at its tail.",
           "by": "unknown",
-          "to": "the verge of the lower switchback",
-          "at": "outer lip of the lower switchback's bend, Harmonic Heights Lower Terrace"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges.",
-          "subPlace": {
-            "name": "The Lower Switchback",
-            "parent": "harmonic_heights_terrace",
-            "note": "The slowing bend of the grade; a sawn rope-end and grey felt lie at its inner side, a single still print at its outer lip.",
-            "visited": true
-          }
+          "to": "the rope-end and the third sledge's lashing",
+          "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
         }
       ],
       "codexUpdates": [
@@ -491,53 +509,56 @@
           "topic": "quest-the-lawspeakers-seal",
           "label": "The Lawspeaker's Seal",
           "kind": "lore",
-          "fact": "The verge at the lower switchback's bend carries one narrow-toed print at the outer lip with no pacing marks, supporting the report of a thin man standing still there at grey-dark.",
+          "fact": "The sawn rope-end by the still print and the fresh cut on the third sledge's own lashing put a blade on Dray Pell's crew's line, against his word that his crew does not cut rope.",
           "links": [
             "harmonic-heights-terrace",
-            "corv-lead-man"
+            "dray-pell"
           ]
         }
       ],
-      "imagePrompt": "A single narrow-toed footprint pressed into damp grey dust at the outer lip of a grown-stone mountain switchback in amber evening light, the line of roped haul sledges slowing for the curve behind, a valley falling away in terraces below",
-      "sceneEnded": false,
-      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20single%20narrow-toed%20footprint%20pressed%20into%20damp%20grey%20dust%20at%20the%20outer%20lip%20of%20a%20grown-stone%20mountain%20switchback%20in%20amber%20evening%20light%2C%20the%20line%20of%20roped%20haul%20sledges%20slowing%20for%20the%20curve%20behind%2C%20a%20valley%20falling%20away%20in%20terraces%20below%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=18527&nologo=true"
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a short halt at the bend to look"
+      },
+      "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors on the lower switchback grade of the Lower Terrace, evening in mid-spring, long amber light on grey grown-stone, the roped sledges slowing as they come up on the next curve, the thin singing note close below.",
+      "setting": "Outdoors at the mouth of the lower switchback bend on the Lower Terrace grade, evening in mid-spring, long amber light on grey grown-stone, the haul halted behind you, a thin singing note close below.",
       "npcsPresent": [
         {
           "name": "Dray Pell",
-          "state": "riding the lead sledge with his back to you, easing the line into the bend"
+          "state": "on the lead sledge, turned to look back, jaw set, knowing the lashing has been seen"
         },
         {
           "name": "Corv Dray",
-          "state": "walking beside you with a hand on the haul rope, eased now that the ground has backed him"
+          "state": "beside you, fist lowered, eyes on the sawn end and then on Dray"
         },
         {
           "name": "Hessa Dunmarrow",
-          "state": "a step behind you, hands in her sleeves, watching down the grade"
+          "state": "a step behind you, hands in her sleeves, watching Dray"
         },
         {
           "name": "Quill",
-          "state": "at your side with her lens out, murmuring the shape of the print"
+          "state": "crouched beside you, lens on the lifted dust"
         }
       ],
       "objects": [
-        "the single narrow-toed print at the outer lip of the bend",
-        "the third sledge's pale new hemp rope with a fresh cut at its tail",
-        "the line of roped sledges",
-        "Vell's second book, back in her coat",
-        "the sawn rope-end and grey felt at the bend's inner side",
-        "a thin flat singing note and a sandal-scrape close below"
+        "the sawn rope-end, a hand's width from the print",
+        "the narrow-toed print at the outer lip",
+        "the third sledge's fresh-cut hemp lashing",
+        "the halted line of roped sledges",
+        "Vell's second book, in her coat",
+        "the grey felt scrap at the bend's inner side"
       ],
       "threads": [
-        "the still print at the outer lip backs Corv's account of the thin man in the grey coat; his face and name are still unplaced",
-        "the singing note from below the next bend is very near now",
-        "the sawn rope-end and grey felt still need testing against each other",
-        "Hessa's afternoon coin is still owed for the morning"
+        "Dray's claim that his crew does not cut rope is shown false by his own lashing",
+        "the sawn end and the fresh cut have not yet been compared",
+        "the thin man in the grey coat is still unplaced",
+        "the singing note from below the bend is near now",
+        "Hessa's afternoon coin is still owed in the morning"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "the-lower-switchback",
       "name": "The Lower Switchback",
@@ -549,7 +570,7 @@
     "day": 6,
     "hour": 19,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -757,14 +778,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "Dray Pell names his lead man Corv as the last of his crew to touch the lower switchback before the haul, at grey-dark, after the sent crew.",
         "Rides the grade behind Dray Pell's crew, with Corv, the last to touch the sawn bend, walking just ahead.",
         "Corv, last to touch the lower switchback, says he would have burned a cut rope-end rather than leave it.",
         "Corv, who touched the lower switchback at grey-dark, has been told his word will be tested against the felt and the cut before any name goes near a hall; he has not yet named who he saw.",
         "Corv named the figure he saw at the lower switchback at grey-dark: a thin man in a grey coat, hood down, at the outer edge of the bend, unknown to him.",
         "Vell recorded Corv's account of the thin man in her second book and held it back from any hall until the felt and cut are tested.",
         "Corv gave Vell the thin man's bearing: narrow-shouldered, unnaturally still, watching the sledges, face unplaced.",
-        "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed."
+        "The verge at the lower switchback bore out Corv's thin still man: a single narrow-toed print at the outer lip, undisturbed.",
+        "At the bend's mouth, the sawn rope-end lay beside the still print, and the third sledge's lashing showed a fresh blade cut, contradicting Dray Pell's claim that his crew does not cut rope."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -1472,7 +1493,6 @@
       },
       "relationship": 9,
       "history": [
-        "[d6] Vell paid her afternoon's coin aloud at the lamp's edge and turned the party back from the choir; she offered to ask the hauling crews for a ride in the morning.",
         "[d6] Named Dray Pell's upper-wall crew and the carter Ostrey for a ride, and warned off the Tuck brothers.",
         "[d6] Thanked by name for the names; told Vell to sleep and be on the wall before first grey, then went back toward her crate.",
         "[d6] Slept at her crate at the edge of the light and was up coiling rope before first grey, watching the wall.",
@@ -1481,7 +1501,8 @@
         "[d6] walks beside you down the grade, listening toward the singing",
         "[d6] Walks a step behind Vell and gives a short approving breath at her plain answer to Corv.",
         "[d6] Heard the name given and breathed out slowly.",
-        "[d6] Watching down the grade toward the singing, hands drawn into her sleeves."
+        "[d6] Watching down the grade toward the singing, hands drawn into her sleeves.",
+        "[d6] Watched Dray as the lashing was seen."
       ],
       "knownFacts": [
         "Never saw the grey-stoled woman leave by the front steps",
@@ -1510,7 +1531,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 25,
+      "met": 26,
       "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20weathered%20woman%20hauling%20rope%20along%20the%20terrace%20wall%2C%20unbothered%20by%20a%20grey%20coat.%2C%20character%20portrait%2C%20named%20Hessa%20Dunmarrow%2C%20woman%2C%20terrace%20hand%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=25080&nologo=true",
       "_portraitTier": "devoted"
     },
@@ -1573,7 +1594,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d6] Relieved to turn back; wants to hear the choir again in daylight, when the sun is on the crystal.",
         "[d6] Said she would still like to hear the choir in daylight, and that she is glad Vell turned them back.",
         "[d6] Kept the first watch through the night, hummed low to signal nothing had changed, and woke Vell at no point because nothing came close.",
         "[d6] Read the drag-marks as someone wanting to be early down the grade.",
@@ -1582,7 +1602,8 @@
         "[d6] Climbed down behind Vell and watched the felt without comment.",
         "[d6] walks at your side, hand on her lens",
         "[d6] Repeated the description under her breath and put her lens aside.",
-        "[d6] Studied the print's shape with her lens and murmured it aloud."
+        "[d6] Studied the print's shape with her lens and murmured it aloud.",
+        "[d6] Read the lifted dust beside the sawn end with her lens and helped Vell hold the bend."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1603,7 +1624,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 24
+      "met": 25
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -1751,9 +1772,8 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "relationship": 1,
+      "relationship": 0,
       "history": [
-        "[d6] Agreed to carry Vell and Quill down on the lead sledge for a named crystal price, payable at the bottom.",
         "[d6] Reported fresh unclaimed drag-marks on the lower switchback and advised Vell to ride low and keep her book shut.",
         "[d6] Stood by while Vell read the grade; kept to his count along the ropes.",
         "[d6] Kept his count and his eyes on the ropes; did not see the rope-end or the felt.",
@@ -1762,13 +1782,15 @@
         "[d6] leads the haul down the grade on the lead sledge, not looking back at you",
         "[d6] Rides the lead sledge, back turned, while Vell and Corv talk behind him.",
         "[d6] Riding the lead sledge, back turned, unaware of what Corv has just told Vell.",
-        "[d6] Riding the lead sledge, easing into the bend, still unaware of what Corv has told Vell."
+        "[d6] Riding the lead sledge, easing into the bend, still unaware of what Corv has told Vell.",
+        "[d6] Held at the bend; Vell saw the fresh cut on his own third-sledge lashing, which contradicts what he said about his crew."
       ],
       "knownFacts": [
         "Leads the upper-wall hauling crew that carries grown-stone down before first grey",
         "Noticed damp stone dust on the lower switchback verge before the first crew ran",
         "His crew does not cut rope and carries no felt on a haul",
-        "His lead man is named Corv and touched the lower switchback at grey-dark"
+        "His lead man is named Corv and touched the lower switchback at grey-dark",
+        "Knows Vell has seen the cut in his lashing"
       ],
       "skillsObserved": [
         "rope and load judgment",
@@ -1789,7 +1811,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 10
+      "met": 11
     },
     "ostrey-carter": {
       "id": "ostrey-carter",
@@ -1835,7 +1857,8 @@
         "[d6] Held Vell's eye and gave her the figure he saw at the bend: a thin man, grey coat, hood down, at the outer edge, a stranger to him.",
         "[d6] Watched Vell write his account of the thin man in her second book and heard it would go nowhere until the felt and cut were tested.",
         "[d6] Gave the thin man's bearing once Vell repeated her condition; kept the face unplaced.",
-        "[d6] Heard Vell say the ground backed his account of the thin man; eased on the line."
+        "[d6] Heard Vell say the ground backed his account of the thin man; eased on the line.",
+        "[d6] Stopped the line at Vell's word and asked whether the end was burned or sawn."
       ],
       "knownFacts": [
         "Says he has cut rope on this grade a hundred times and never left an end lying",
@@ -1858,7 +1881,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 6
       },
-      "met": 8,
+      "met": 9,
       "grown": {
         "wants": [
           {
@@ -1866,7 +1889,7 @@
             "text": "to know who Vell Saumblau is protecting or hunting before I hand anything over",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "shown"
           },
@@ -1875,7 +1898,7 @@
             "text": "to give a name that lands safely, not to regret it before we reach the bottom",
             "day": 166,
             "seen": 166,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "shown"
           },
@@ -1884,13 +1907,22 @@
             "text": "to see my words land in that book before I say another syllable",
             "day": 166,
             "seen": 166,
-            "idle": 1,
+            "idle": 2,
             "times": 1,
             "why": "shown"
           },
           {
             "id": "wants-166-3-to-know-the-name-stays-in-that-s",
             "text": "to know the name stays in that second book and nowhere else before I say more",
+            "day": 166,
+            "seen": 166,
+            "idle": 1,
+            "times": 1,
+            "why": "shown"
+          },
+          {
+            "id": "wants-166-4-to-know-what-she-sees-at-that-ro",
+            "text": "to know what she sees at that rope-end before we move the sledges another foot",
             "day": 166,
             "seen": 166,
             "idle": 0,
@@ -1904,7 +1936,7 @@
             "text": "naming someone and having it used wrong",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "shown"
           },
@@ -1913,7 +1945,7 @@
             "text": "that the name reaches somewhere I didn't intend before the felt and the cut are tested",
             "day": 166,
             "seen": 166,
-            "idle": 2,
+            "idle": 3,
             "times": 1,
             "why": "shown"
           },
@@ -1922,13 +1954,22 @@
             "text": "she writes it down and it travels faster than the felt can be tested",
             "day": 166,
             "seen": 166,
-            "idle": 1,
+            "idle": 2,
             "times": 1,
             "why": "shown"
           },
           {
             "id": "fears-166-3-that-more-detail-is-more-rope-ar",
             "text": "that more detail is more rope around someone's neck before the felt and cut are even tested",
+            "day": 166,
+            "seen": 166,
+            "idle": 1,
+            "times": 1,
+            "why": "shown"
+          },
+          {
+            "id": "fears-166-4-that-rope-was-cut-after-i-last-w",
+            "text": "that rope was cut after I last walked this grade, and my word was already given",
             "day": 166,
             "seen": 166,
             "idle": 0,
@@ -1942,7 +1983,7 @@
             "text": "to give a name without knowing what happens next with it",
             "day": 166,
             "seen": 166,
-            "idle": 3,
+            "idle": 4,
             "times": 1,
             "why": "shown"
           },
@@ -1951,7 +1992,7 @@
             "text": "to add anything more until the ink is on the page and I see it",
             "day": 166,
             "seen": 166,
-            "idle": 1,
+            "idle": 2,
             "times": 1,
             "why": "shown"
           },
@@ -1960,7 +2001,7 @@
             "text": "to give bearing and face without hearing her repeat the condition first",
             "day": 166,
             "seen": 166,
-            "idle": 0,
+            "idle": 1,
             "times": 1,
             "why": "shown"
           }
@@ -1968,10 +2009,6 @@
       },
       "mindHeard": {
         "hides": [
-          {
-            "text": "that I did see someone; that it worries me more than I've let on",
-            "day": 166
-          },
           {
             "text": "that he looked back at me after, and I let him",
             "day": 166
@@ -1983,20 +2020,28 @@
           {
             "text": "that the stillness of the man unsettled me more than the watching did",
             "day": 166
+          },
+          {
+            "text": "that my stomach dropped the moment she stopped; a cut end changes everything I told her",
+            "day": 166
           }
         ],
         "refuses": [
           {
             "text": "to dress it up or explain it away",
             "day": 166
+          },
+          {
+            "text": "to call the hold before I know why she stopped us",
+            "day": 166
           }
         ]
       },
       "mind": {
-        "wants": "to know the name stays in that second book and nowhere else before I say more",
-        "hides": "that the stillness of the man unsettled me more than the watching did",
+        "wants": "to know what she sees at that rope-end before we move the sledges another foot",
+        "hides": "that my stomach dropped the moment she stopped; a cut end changes everything I told her",
         "day": 166,
-        "rel": 4,
+        "rel": 5,
         "note": ""
       }
     }
@@ -3763,7 +3808,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 121,
+    "turnsSinceOffer": 122,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -7420,11 +7465,13 @@
         "kind": "lore",
         "facts": [
           "[d6] Corv Dray, Dray Pell's lead man, says a thin man in a grey coat, hood down, stood at the outer edge of the lower switchback's bend at grey-dark and watched the sledges pass; Corv did not know him.",
-          "[d6] The verge at the lower switchback's bend carries one narrow-toed print at the outer lip with no pacing marks, supporting the report of a thin man standing still there at grey-dark."
+          "[d6] The verge at the lower switchback's bend carries one narrow-toed print at the outer lip with no pacing marks, supporting the report of a thin man standing still there at grey-dark.",
+          "[d6] The sawn rope-end by the still print and the fresh cut on the third sledge's own lashing put a blade on Dray Pell's crew's line, against his word that his crew does not cut rope."
         ],
         "links": [
           "harmonic-heights-terrace",
-          "corv-lead-man"
+          "corv-lead-man",
+          "dray-pell"
         ],
         "aliases": [],
         "createdDay": 6,
@@ -8030,17 +8077,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 16.973005021139628,
-    "patient": 0.8642427848595383,
-    "craft": 1.1120898907098575,
-    "generous": 4.172782838111198,
-    "cautious": 25.89040932905436,
-    "strategic": 8.896985327297386,
-    "social": 24.497782878968042,
-    "risky": 2.1322262167815267,
-    "carousing": 0.08155619473008346,
-    "ruthless": 0.9886261559038079,
-    "physical": 0.6409058303506997
+    "cerebral": 17.548679895611137,
+    "patient": 0.8426367152380498,
+    "craft": 1.0842876434421111,
+    "generous": 4.0684632671584176,
+    "cautious": 26.243149095828002,
+    "strategic": 8.674560694114952,
+    "social": 23.88533830699384,
+    "risky": 2.0789205613619886,
+    "carousing": 0.07951728986183138,
+    "ruthless": 0.9639105020062126,
+    "physical": 0.6248831845919322
   },
   "aptitudes": [
     "silver_tongue",
@@ -8050,7 +8097,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 110,
+  "actionCount": 111,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -8377,8 +8424,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797185405844,
-  "rev": 350,
+  "updatedAt": 1797185439155,
+  "rev": 352,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -8761,10 +8808,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T18:10:05.829Z",
+      "lastAt": "2026-12-13T18:10:39.144Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 44
+      "beats": 45
     }
   ],
   "filmsUnlocked": {
@@ -9388,8 +9435,16 @@
       "basis": "said",
       "saidBy": "dray-pell",
       "saidByName": "Dray Pell",
-      "status": "open",
-      "at": "The Upper Wall, Harmonic Heights — Lower Terrace"
+      "status": "exposed",
+      "at": "The Upper Wall, Harmonic Heights — Lower Terrace",
+      "truth": "false",
+      "speakerBelieves": false,
+      "readBy": {
+        "craft": "Plain Seeing",
+        "day": 6
+      },
+      "settledDay": 6,
+      "how": "The third sledge's own new hemp lashing carries a fresh clean blade cut at its tail, beside the sawn end by the print."
     },
     {
       "id": "claim-5",
@@ -9453,24 +9508,33 @@
       "by": "unknown",
       "to": "the verge of the lower switchback",
       "at": "outer lip of the lower switchback's bend, Harmonic Heights Lower Terrace"
+    },
+    {
+      "id": "f86",
+      "text": "The sawn rope-end lies a hand's width from the narrow-toed print at the bend's mouth, and the third sledge's new hemp lashing has a fresh clean cut at its tail.",
+      "day": 6,
+      "subjectId": null,
+      "by": "unknown",
+      "to": "the rope-end and the third sledge's lashing",
+      "at": "the mouth of the lower switchback bend, Harmonic Heights Lower Terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 102,
-    "choices": 101,
-    "questUpdates": 88,
-    "scene": 101,
-    "factUpdates": 65,
-    "codexUpdates": 70,
+    "sceneSummary": 103,
+    "choices": 102,
+    "questUpdates": 89,
+    "scene": 102,
+    "factUpdates": 66,
+    "codexUpdates": 71,
     "placeUpdates": 41,
-    "sceneEnded": 92,
+    "sceneEnded": 93,
     "generateRequest": 2,
-    "characterDeltas": 82,
-    "npcUpdates": 90,
-    "timeOps": 81,
+    "characterDeltas": 83,
+    "npcUpdates": 91,
+    "timeOps": 82,
     "_engineClosedScene": 5,
     "ledgerEvents": 5,
     "gambitApt": 1,
@@ -9482,13 +9546,13 @@
     "exchangeOps": 2,
     "imagePrompt": 1
   },
-  "_opTurns": 102,
+  "_opTurns": 103,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
   "customAbilities": {},
   "companionBonds": {
-    "quill": 9.25
+    "quill": 9.5
   },
   "bondLogFrom": 0,
   "practice": {
@@ -9825,13 +9889,21 @@
       "day": 6,
       "worldDay": 166,
       "actionCount": 108
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 6,
+      "worldDay": 166,
+      "actionCount": 110
     }
   ],
   "skillUses": {
     "craft": 3,
-    "study": 37,
+    "study": 38,
     "help": 7,
-    "careful": 69,
+    "careful": 70,
     "scout": 15,
     "investigate": 30,
     "analyze": 10,
@@ -9973,7 +10045,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 75,
+  "_sincePair": 76,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -10754,13 +10826,6 @@
   },
   "storyBefore": [
     {
-      "player": "Settle onto the third sledge, book shut, and let the crew take you down",
-      "summary": "Vell took her place on the third sledge and the haul down the grade began.",
-      "narration": "You climb onto the third sledge and sit with your back against the grown-stone block, the day-book shut in your lap and the second book under it. Quill squeezes in beside you with her coat bunched up around her ears. Dray Pell walks the line once more, tapping each rope, then lifts a hand. The haulers lean into the straps. The sledge jerks, the runners grind on the wall-stone, and the Chime Line slides backward overhead as the load tips toward the grade.\n\nThe first bend takes the whole crew's weight. Dray calls the count low and flat, and the ropes go taut and slack in time with it. You keep your hands off them as promised. Below you the switchback opens up, and the damp stone dust shows dark along the verge where someone ran a load ahead of you. Your runners stay to the crown of the turn, the same line those marks took.\n\nQuill says nothing. She watches the lower bend come up, her thumb pressed hard against the spine of her notebook, and does not open it. The sledge runs steady. It is mid-afternoon, and the grade will go on for hours yet.",
-      "at": "2026-12-13T17:00:58.002Z",
-      "day": 6
-    },
-    {
       "player": "Watch the lower switchback as the sledge nears it, looking for anything the drag-marks left behind",
       "summary": "Vell read the lower switchback as the sledge approached and found a clean-cut rope-end and a scrap of grey felt, the same stuff Ilse wrapped her seal-stones in, laid at the slowing point of the bend.",
       "narration": "You turn your eyes to the lower switchback as the sledge tips into the approach, and let Plain Seeing settle once and lightly, just enough to clear the glare off the stone. The light is flat and white, and nothing hides in it. On the inside of the bend, where the cut wall throws a strip of shade, the verge is dark with damp dust. In the dust, a hand's width from the runner-groove, lies a short length of rope-end, cut clean and not frayed. It was sawn through with a blade, and the cut face is still pale and unweathered.\n\nBeside it the dust is pressed in a shallow dish, the size of a boot-heel, and in the dish a scrap of grey felt has snagged on a chip of grown-stone. It is the same grey, close-wefted stuff Ilse wrapped her seal-stones in. You see no second print and no bootmark leading away, only the dish, the rope-end and the felt, set at the one place on the bend where a sledge must slow. Dray Pell's count carries on low and flat beside you. He has not seen it, and the crew's eyes are on the straps.\n\nQuill leans close against your shoulder. She has followed your look and says nothing, but her hand goes to the pocket where her lens lives. The sledge is a few lengths from the bend, and the haulers will take it at a walk.",
@@ -10788,7 +10853,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 36,
+    "read": 37,
     "found": 3,
     "last": [
       {
@@ -11049,6 +11114,28 @@
       "op": "added",
       "id": "refuses-166-2-to-give-bearing-and-face-without",
       "text": "to give bearing and face without hearing her repeat the condition first",
+      "why": "shown"
+    },
+    {
+      "at": "2026-12-13T18:10:39.155Z",
+      "day": 166,
+      "npcId": "corv-lead-man",
+      "who": "Corv Dray",
+      "kind": "wants",
+      "op": "added",
+      "id": "wants-166-4-to-know-what-she-sees-at-that-ro",
+      "text": "to know what she sees at that rope-end before we move the sledges another foot",
+      "why": "shown"
+    },
+    {
+      "at": "2026-12-13T18:10:39.155Z",
+      "day": 166,
+      "npcId": "corv-lead-man",
+      "who": "Corv Dray",
+      "kind": "fears",
+      "op": "added",
+      "id": "fears-166-4-that-rope-was-cut-after-i-last-w",
+      "text": "that rope was cut after I last walked this grade, and my word was already given",
       "why": "shown"
     }
   ]

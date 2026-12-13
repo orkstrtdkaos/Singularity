@@ -234,7 +234,7 @@ export function isForeverLost(holder, id) {
 export function aptitudeStandingLine(holder, id, rules = {}) {
   if (!holder || !id) return null;
   if (isForeverLost(holder, id)) return "lost for good — the world does not give this one back";
-  if (aptitudeSource(holder, id) === "background") return "from where you came from — it does not fade";
+  if (aptitudeSource(holder, id) === "background") return "part of where you came from — it does not fade";
   const n = Number(holder.aptitudeEarnCount?.[id]) || 0;
   const permanentAt = rules.aptitudePermanentAt ?? 4;
   if (n >= permanentAt) return `earned ${n} times over — this is simply who you are now`;

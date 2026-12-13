@@ -227,7 +227,7 @@ export const SEA_WAY_WORDS = Object.freeze({ road: "By road, the long way round"
 export function seaWayWords(rules = {}) { return { ...SEA_WAY_WORDS, ...(rules?.journey?.byWater || {}) }; }
 
 export function planJourney({ character, destId, content = null, locations = {}, rules = {}, catalog = {}, worldDay = null, route = null, companyNames = [], abilities = {}, said = null,
-  slow = null, npcs = {}, party = [], companionIds = null, priced = null } = {}) {
+  slow = null, npcs = {}, party = [], companionIds = null, riders = null, priced = null } = {}) {
   const fromId = character?.currentLocationId;
   if (!fromId || !destId || fromId === destId || !locations[fromId] || !locations[destId]) return null;
   const r = route || routeBetween(fromId, destId, locations, { traveller: character, rules, character, content });
@@ -252,7 +252,7 @@ export function planJourney({ character, destId, content = null, locations = {},
   const crafts = journeyCraftsOf(character, rules, abilities);
   // ⛔ CCODE-432: and a rider's is — set out from where you keep mounts, and the better of the two carries the pace
   // ⛔ CCODE-772: …and so is anybody's who is carried — by a beast, a craft of theirs, or somebody else's. The fastest sets the pace and nothing multiplies.
-  const by = carriersFor(character, { fromId, rules, abilities, npcs, party, companionIds });
+  const by = carriersFor(character, { fromId, rules, abilities, npcs, party, companionIds, riders });
   const carried = by.road && 1 - 1 / by.road.speed > (crafts.march?.share || 0) ? by.road : null;
   const march = carried ? 1 - 1 / carried.speed : (crafts.march?.share || 0);
   // ✅ ERIK 12-12, on F118 (the card said 87 days and the clock moved 306): what slows the roads is IN the days, so the card, the food and the clock agree
@@ -393,10 +393,30 @@ export function logJourneyOn(character, plan, { nowISO = null, day = null, carri
     }
   }
   for (let i = quests.length - 1; i >= 0; i--) if (quests[i]?.kind === "journey" && quests[i].status === "active") quests.splice(i, 1);
+  // CCODE-794 (Aevi's P36): a second journey to the same place on the same day took the finished one's id, and two quests answered to it
+  if (quests.some(q => q?.id === plan.id)) { const base = plan.id; let n = 2; while (quests.some(q => q?.id === `${base}-${n}`)) n++; plan.id = `${base}-${n}`; }
   quests.push(journeyQuest(plan, { nowISO, day, carried }));
   character.journey = plan;
   character._pendingArrival = null;
   return plan;
+}
+
+/** ⛔ CCODE-794 (Aevi's P36) — THE JOURNEYS A SAVE SAYS IT HAS. A journey still open to the place they stand in, or that no plan stands behind, is over; and where a
+ *  finished one has a twin under its id that was never walked, the twin goes. Returns the titles: `closed`, and `dropped`, which the player is told. Mutates. */
+export function tidyJourneys(character) {
+  const quests = character?.quests;
+  if (!Array.isArray(quests)) return [];
+  const road = (q) => q?.kind === "journey" || !!q?.journeyDestId, walked = (q) => (q.progress || []).length > 0, out = { closed: [], dropped: [] };
+  for (const q of quests) if (road(q) && q.status === "active" && q.id !== character.journey?.id) {
+    q.status = q.journeyDestId === character.currentLocationId ? "completed" : "resolved"; out.closed.push(q.title);
+  }
+  character.quests = quests.filter(q => {
+    if (!road(q) || walked(q) || q.id === character.journey?.id) return true;
+    const twin = quests.find(x => x !== q && road(x) && x.id === q.id && (walked(x) || quests.indexOf(x) < quests.indexOf(q)));
+    if (twin) out.dropped.push(q.title);
+    return !twin;
+  });
+  return out;
 }
 
 /** The quest's line follows the plan — a way chosen, rations bought. Mutates. */

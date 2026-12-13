@@ -235,7 +235,7 @@ export function companionsForGM(activeCompanions, character = null, rules = null
 
 function companionLine(c) {
   return (c =>
-    `### ${c.name} [${c.id}] — ${c.role}${c.gender ? `\nGender: ${c.gender}, ${c.pronouns || COMPANION_GENDERS[c.gender] || ""}${c.gender === "neither" ? ". This is the player's choice and outranks any she or he in the lines below" : ""}` : ""}\nAppearance: ${c.appearance}\nPersona: ${c.persona}\nVoice: ${c.voiceHints}\nKnows: ${(c.knowledge || []).join("; ")}\nBoundaries: ${c.boundaries}\n${c.hooks || ""}`
+    `### ${c.name} [${c.id}] — ${c.role}${c.seems ? `\nSpoken of as: ${c.seems}, its. Never she or he, in the telling or in anybody's mouth: whatever else is true of ${c.name} is not known yet, and the reader must not learn it from a word` : ""}${c.gender ? `\nGender: ${c.gender}, ${c.pronouns || COMPANION_GENDERS[c.gender] || ""}${c.gender === "neither" ? ". This is the player's choice and outranks any she or he in the lines below" : ""}` : ""}\nAppearance: ${c.appearance}\nPersona: ${c.persona}\nVoice: ${c.voiceHints}\nKnows: ${(c.knowledge || []).join("; ")}\nBoundaries: ${c.boundaries}\n${c.hooks || ""}`
   )(c);
 }
 
@@ -255,6 +255,11 @@ export function companionProse(base, chosen, text) {
   return chosen !== own && FAMILY[chosen] && FAMILY[own] ? swapPronouns(text, FAMILY[own]) : text;
 }
 
+/** Does this companion still seem to be something they are not, to this character? `presents: {as, untilStage}` in the content; the stage is the bond's. Pure. */
+export function seemsStill(base, character = {}, rules = null) {
+  return !!base?.presents?.as && bondOf(character || {}, base.id, rules, base.stages || []).stage < (Number(base.presents.untilStage) || 2);
+}
+
 /** One companion as this character knows them: the name they were given, and the gender. `base` is the content's record, and is not changed. */
 export function companionAs(base, character = {}) {
   if (!base) return null;
@@ -267,6 +272,9 @@ export function companionAs(base, character = {}) {
     // ⛑ sex follows gender (CCODE-468) only for somebody who HAS one: Aevi and Coil were ruled to have none, and a word here does not give them one
     c = { ...c, gender: chosen, genderChosen: true, ...(base.sex && FAMILY[chosen] ? { sex: chosen } : {}) };
   }
+  // ⛔ CCODE-794 (Aevi's P56, on ERIK's ruling of 2026-09-01): "the presentation stays 'it' through stages 1-2 and the reveal lands at stage 3". The truth was in the
+  // record for whoever draws and writes the last stage, and the page that asks who stays with you printed it. Until that stage, they are what they seem.
+  else if (!chosen && seemsStill(base, character)) c = { ...c, gender: null, sex: null, pronouns: `${base.presents.as}/its`, seems: base.presents.as };
   if (c.gender && !c.pronouns && COMPANION_GENDERS[c.gender]) c = { ...c, pronouns: COMPANION_GENDERS[c.gender] };
   return dn ? { ...c, name: dn, canonicalName: base.name } : c;
 }

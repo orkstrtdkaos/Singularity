@@ -69,7 +69,7 @@ export function feedForViewer(store, profile, { cap = 60 } = {}) {
     if (!p || !p.id) continue;
     const decision = lensDecision(p.rating, viewerLevel, p.narration || "", { viewerIsMinor });
     if (decision === "filter") continue;                                  // no analog at the viewer's ceiling → gone
-    if (decision === "adapt") out.push({ ...p, lensed: true, narration: "⌁ A charged moment from an intenser scene — softened for your rating.", image: null, caption: null });
+    if (decision === "adapt") out.push({ ...p, lensed: true, narration: "⌁ A charged moment from an intenser scene — softened for your rating.", image: null, caption: null, location: null });   // CCODE-794 (P52): the scene line is the poster's prose too
     else out.push({ ...p, lensed: false });
     if (out.length >= cap) break;
   }

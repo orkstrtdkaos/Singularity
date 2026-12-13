@@ -13,6 +13,7 @@
 // Braids/artifacts are the only sanctioned crossings (handled as combinations elsewhere).
 
 import { abilityTier } from "./skilltree.js";
+const romanTier = (n) => ["", "I", "II", "III", "IV", "V"][n] || n;   // a tier is said to a player the one way, on every line of a craft's card
 /** Build the query index from the loaded traditions.json. Reads the ring from `theGreatCircle`
  *  + per-tradition `ring`/`distances`/`opposite`, and the ability→tradition reverse map from each
  *  tradition's `abilities` list. Folk traditions are marked OPEN. */
@@ -318,10 +319,10 @@ function domainAccessInner(ability, tier, domains, index, opts = {}) {
     : { allowed: false, penalty: 1, band: "primary", reason: "beyond this domain's ceiling" };
   if (trad === secondary) return T <= cap(3)
     ? { allowed: true, penalty: 1, band: "secondary", reason: `secondary domain — to tier ${cap(3)}` }
-    : { allowed: false, penalty: 1, band: "secondary", reason: `your secondary tops out at tier ${cap(3)}` };
+    : { allowed: false, penalty: 1, band: "secondary", reason: `your secondary tops out at Tier ${romanTier(cap(3))}` };
   if (trad === tertiary) return T <= cap(2)
     ? { allowed: true, penalty: 1, band: "tertiary", reason: `tertiary domain — to tier ${cap(2)}` }
-    : { allowed: false, penalty: 1, band: "tertiary", reason: `your tertiary tops out at tier ${cap(2)}` };
+    : { allowed: false, penalty: 1, band: "tertiary", reason: `your tertiary tops out at Tier ${romanTier(cap(2))}` };
   // SNG-102: an acquired domain — a people you joined mid-play, entering at Tier I, promotable like any other
   if (acquired.includes(trad)) return T <= cap(1)
     ? { allowed: true, penalty: 1, band: "acquired", reason: `an acquired people — to tier ${cap(1)}` }

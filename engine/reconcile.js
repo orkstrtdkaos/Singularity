@@ -22,6 +22,7 @@ import { canRaiseBand, raiseBand } from "./melee.js";   // R49: the fellowship t
 import { worldPosForGenerated } from "./worldmap.js";
 import { personName, looksLikeRole } from "./names.js";
 import { sexFromGender, sexUnsaid, normalizeSex, mergePeople, correctKnownNames, knownNameWords } from "./npcs.js";
+import { tidyJourneys } from "./journeyplan.js";   // CCODE-794: step 100
 import { foldPlayer } from "./partybond.js";   // CCODE-777: somebody else's character is nobody's townsperson
 import { holdPurposeOf } from "./assignments.js";   // ✅ Aevi item 13: a charge knows which hold and which purpose it is about   // ⛔ step 75: Erik's ruling — the sex matches the gender, and gender leads   // ⛔ step 73: everyone already met has the name the world knows them by
 import { grantMartialKit, retiredBaselineIds } from "./martial.js";
@@ -3407,6 +3408,13 @@ export const CHARACTER_STEPS = [
       foldPlayer(c, "the-bark-giant", { characterId: "char-mr6eq1a5", name: "Usnea Beard" }, { day: ctx?.day ?? null });
       return { notes: ["The bark-giant at the drainage cut was Usnea Beard, who is played by somebody else. Your records hold Usnea once now, by name."] };
     }
+  },
+  {
+    version: 100, id: "one-journey-once", playerFacing: true,
+    // ⛔ CCODE-794 (Aevi's F85/P36). Vell's log held "Journey to Harmonic Heights" twice: the one she walked, and a plan made after she had arrived, under the same id.
+    // ⛑ Nothing leaves a save unsaid: what goes is named to the player (the save fixtures hold every step to that).
+    apply: (c) => { const { closed, dropped } = tidyJourneys(c);
+      return { ...(closed.length ? { applied: [`journeys closed: ${closed.join(", ")}`] } : {}), ...(dropped.length ? { notes: dropped.map(t => `"${t}" stood twice in your log. The copy you never walked has been removed; the one you did is still there.`) } : {}) }; }
   },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content
   // lands with SNG-017), Reach-tradition eligibility surfacing, universal-role tagging.

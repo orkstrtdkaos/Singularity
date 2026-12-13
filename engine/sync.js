@@ -561,6 +561,9 @@ export async function backupSaves(character, profile) {
   if (profile) {
     try {
       const body = JSON.stringify(profile);
+      // CCODE-794 (P41, what was left of it): the memory of what went up lives in the page, so the first write after every reload sent the same bytes again
+      // (19:51 and 19:53). Ask the repo once. A copy that cannot be read is written over, as before: this file has no guard to fail.
+      if (!_profileUp.has(profile.playerKey) && sameBody(await fetchRepoJSON(`players/${profile.playerKey}/profile.json`).catch(() => null), profile)) _profileUp.set(profile.playerKey, body);
       if (_profileUp.get(profile.playerKey) !== body) {   // CCODE-773 (P41): 132 of 136 `profile:` commits on 12-12 changed nothing
         await pushOwnedFile(`players/${profile.playerKey}/profile.json`, profile, `profile: ${profile.playerKey}`);
         _profileUp.set(profile.playerKey, body);

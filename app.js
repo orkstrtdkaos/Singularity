@@ -81,7 +81,7 @@ import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ri
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
 import { applyLadderGrants, companyPlaces, delegationCapacity, ladderRungLine, ladderRoll } from "./engine/ladder.js";
 import { repairFingerprint, repairNote } from "./engine/repair_note.js";   // ✅ ERIK 2026-09-11: the ask channel's repair note measures the state, not four counts   // SNG-390: how many places rapport has earned · R25b: how many can run things in your name
-import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
+import { companionBonus, companionsForGM, activeCompanions, ensureBonds, bondOf, growBond, partnerAdjacentNpcs, companionCodexUpdate, stageTextForPlayer, noteCompanionWitnessed, companionStageThresholds, shareAtOrAbove, syncStageTaughtRanks, stageTaughtBy, companionAs, seemsStill, companionArtSeed, companionProse, COMPANION_GENDERS } from "./engine/companions.js";
 // SNG-309: what happens when the player goes down — and the SAME death ladder every figure is on.
 // ⛔ 2026-09-05 (Erik: "I want our test harnesses to simulate the real game"): THE ONE PATH a skill battle takes — the menu, the
 // declaration, the rank, the guards, the turn, the apply, the end — lives in the engine now and the harness drives the same functions.
@@ -159,7 +159,7 @@ import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentA
 import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
-import { needsBackfill, runBackfill, summaryLines } from "./engine/backfill.js";
+import { needsBackfill, runBackfill, summaryLines, bornCaughtUp } from "./engine/backfill.js";
 import { ensureFacts, applyFactUpdates, factsForGM } from "./engine/facts.js";
 import { readingFor, readingForGM, makingFor, makingForGM, wordOf, loneWords, heldWords, partyWords, claimsBehind, learnedAndSaid } from "./engine/claims.js";   // CCODE-764
 import { hearHeld, notForTheWorld } from "./engine/held_world.js";   // CCODE-769
@@ -222,7 +222,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.1";
+const APP_VERSION = "2.33.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1959,7 +1959,7 @@ function companionPortrait(c) {
     { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false, promptOpts: { keeps: keepsForSubject("figure", artSeed) } });
   return url ? { url, artSeed } : null;
 }
-const companionArtRecord = c => ({ id: companionArtSeed(c), name: c.name, role: c.role, gender: c.gender === "neither" ? "androgynous" : c.gender || undefined, appearance: c.appearance, look: c.appearance });
+const companionArtRecord = c => ({ id: companionArtSeed(c), beast: !c.person, name: c.name, role: c.role, gender: c.gender === "neither" ? "androgynous" : c.gender || undefined, appearance: c.appearance, look: c.appearance });
 /** The companion a portrait seed or a codex entry is about, as this character knows them; null for anybody else. */
 function companionOfSeed(seed) {
   const s = String(seed || "").replace(/^(whois-)+/, "");
@@ -3708,7 +3708,7 @@ function ensureTestCharacter() {
     for (const s of SUBS) c.subAttributes[s] = Math.max(c.subAttributes[s] || 0, 6); // clear ability gates
     syncParentAttributes(c);
     ensureCodex(c); ensureCharacterStyle(c);
-    c.grantsVersion = 1; c.reconcileVersion = topReconcileVersion("character");
+    c.grantsVersion = 1; c.reconcileVersion = topReconcileVersion("character"); bornCaughtUp(c);
     if (!profile.charactersPlayed.includes(c.id)) profile.charactersPlayed.push(c.id);
     saveProfile(profile);
   }
@@ -6490,6 +6490,16 @@ function partyPlaceNow() {
   const id = character.currentLocationId, loc = CONTENT.locations?.[id] || null, made = character.generated?.location?.[id] || null;
   return { locationId: id, name: loc?.name || made?.name || id, room: sceneSubPlace?.name || null, communityId: loc?.communityId || null,
     settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null, record: made };
+}
+/** How long this beat takes: what the telling said, or the usual. Read before the clock is moved, too, by whatever is dated by where the beat ends (CCODE-794). */
+function hoursOfTurn(turn) {
+  const extraHours = Math.max(0, Math.min(12, Number(turn.timeAdvanceHours) || 0)); // SNG-195 G4: timeAdvanceHours is a legacy alias of timeOps (contract op) — inbound tolerance only, not advertised
+  const declared = turn.timeOps && Number.isFinite(Number(turn.timeOps.hoursPassed));
+  // a sane floor of a quarter-hour so a beat still ticks; there is no ceiling (SNG-191)
+  let hours = declared ? Math.max(0.25, Number(turn.timeOps.hoursPassed)) : (turn.sceneEnded ? ADVANCE.sceneEnd : ADVANCE.beat) + extraHours;
+  if (turn._round && !turn._leads) hours = 0;   // CCODE-776: a round's hours are the leader's to count, once; the party's clock brings them here
+  if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
+  return hours;
 }
 /** Somebody else leads the party I am in, so where it is and when it sleeps are theirs to say. */
 const iFollow = () => !!(sharedScene && character?.sharedSceneId && (sharedScene.party || []).length > 1 && leaderOf(sharedScene) !== character.id);
@@ -11050,6 +11060,7 @@ function renderCreate() {
               <button data-ainc="${k}" aria-label="Less ${k}, now ${v}">−</button><span class="pips" aria-hidden="true">${"●".repeat(v)}${"○".repeat(4 - v)}</span><button data-adec="${k}" aria-label="More ${k}, now ${v}">+</button>
               <span style="text-transform:capitalize">${k}</span>
             </div>`).join("")}</div>
+        <p class="hint">Once they are in play, your sheet gives you two more points to sharpen one or two finer gifts (strength or agility, reason or insight…). They are part of the start, and they keep.</p>
         ${flat() ? `<p class="hint">⚠️ Even across the board is a choice, not a default — and it leaves you leaning nowhere in particular. You can confirm it if that is who you are.</p>` : ""}
         <button class="btn" id="attr-done" ${left() !== 0 ? "disabled" : ""}>${left() === 0 ? "This is how I am built" : `Place ${left()} more`}</button>
       </div>`);
@@ -11085,12 +11096,16 @@ function renderCreate() {
     const selectedArch = archetypes.find(a => a.archetype === state.archetype) || null;
     const archetypeFams = selectedArch ? archetypeFamilies(selectedArch.coreFunctions, FN_INDEX) : null;
     // SNG-192 §3: suggestions with a REASON drawn from the shape chosen (§4), what the player DID (prologue) or WROTE (bio).
-    const suggestions = suggestForCreation({
+    // ⛔ CCODE-794 (Aevi's U46): reckoned again after every pick, the list moved under the pointer and her second tap took Folded Pace for Wayfinding. It is drawn for
+    // who they are and the shape they chose, and stands still while they pick from it; a pick shows as picked, where it was.
+    const heldFor = JSON.stringify([state.domains, state.attrs, state.archetype || null, grantIds, state.bio || {}]);
+    if (state._suggHeld?.for !== heldFor) state._suggHeld = { for: heldFor, list: suggestForCreation({
       learnable: choosable, character: { domains: state.domains, attributes: state.attrs, abilities: state.abilities.map(id => ({ abilityId: id })) },
       prologueTags: state.prologue?.tags || {}, bio: state.bio || {}, fnIndex: FN_INDEX,
       traditionIndex: CONTENT.traditionIndex, catalog: fullCatalog(), primary: state.domains?.primary || null,
       archetypeFams, archetypeName: selectedArch?.archetype || null, max: 5
-    });
+    }) };
+    const suggestions = state._suggHeld.list;
     const byTrad = {};
     for (const a of choosable) { const t = abilityGroupKey(a); (byTrad[t] = byTrad[t] || []).push(a); }
     const abById = Object.fromEntries(choosable.map(a => [a.id, a]));
@@ -11217,7 +11232,7 @@ function renderCreate() {
 
   /** ⛔ CCODE-747 (Erik, Aevi's P25): "set the gender of the Quill companion" as you make the character. Blank is what their author wrote. */
   function companionGenderField(base) {
-    const own = String(base.gender || "").toLowerCase() || "neither";
+    const own = seemsStill(base) ? base.presents.as : String(base.gender || "").toLowerCase() || "neither";   // CCODE-794 (P56): what they seem, never what is kept back
     return `<div class="field" style="margin-top:8px"><label for="comp-gender">${esc(state.companionName || base.name)} is</label>
       <select id="comp-gender"><option value="">${esc(own)} (as written)</option>${Object.keys(COMPANION_GENDERS).filter(g => g !== own).map(g => `<option value="${g}" ${state.companionGender === g ? "selected" : ""}>${g} (${COMPANION_GENDERS[g]})</option>`).join("")}</select></div>`;
   }
@@ -11452,6 +11467,7 @@ function renderCreate() {
     }
     character.nativeGrantsVersion = 1; // born with the starter kit — no retro native-grant owed
     character.reconcileVersion = topReconcileVersion("character"); // born current — no migration owed (no aggregate seed)
+    bornCaughtUp(character);   // CCODE-794 (P47): …and nothing to be paid for yet, whichever door they came through
     // ⛔ CCODE-443 (Aevi's starting purse, ruled by Erik): what the background carried out of its old life, in the money of where the
     // character begins. Born current, so step 71 never runs here — the purse is paid at birth. An unnamed background is asked, not paid.
     try {
@@ -13395,7 +13411,10 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
       turn.generateRequest = [...have, ...dm.splice(0).map(d => ({ type: "arc", hint: d.hint, fromMystery: true,
         why: `R49 — a mystery must arrive with its story, not as a hook: ${d.label}` }))];
     } }
-  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
+  // ⛔ CCODE-794 (Aevi's P50): a claim was dated by the hour and the room the beat BEGAN in, and a plan that walks to another yard across midnight filed its claims a day
+  // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
+  const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
+  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
   // ⛔ SNG-358 — THE ENGINE WAS BUILT AND UNREACHABLE. `testOnlyExports` caught it: holdings.js exported a
@@ -13602,7 +13621,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
   applyStep("passageOps", () => {
     const said = applyPassageOps(character, turn.passageOps || [], { placeId: character.currentLocationId, day: absoluteWorldDay(), rules: CONTENT.rules, npcs: CONTENT.npcs || {}, abilities: fullCatalog(),
-      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}) }).count });
+      riders: ridersOf(character, { party: carriedBy772().party, companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders() }).count });
     if (!said.length) return;
     character._stepAsides = [...(character._stepAsides || []), ...said].slice(-4);
     replanHere();
@@ -14197,19 +14216,14 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   // journey montage, a long vigil — or a quick exchange), the GM declares it via
   // timeOps.hoursPassed and the engine advances the clock to match, INSTEAD of the fixed
   // beat default. Narration LEADS the clock, never trails. Fallback = old beat behavior.
-  const extraHours = Math.max(0, Math.min(12, Number(turn.timeAdvanceHours) || 0)); // SNG-195 G4: timeAdvanceHours is a legacy alias of timeOps (contract op) — inbound tolerance only, not advertised
   _applyPhase = "late-ops"; // time / arcs / assignments / ledger — one label for the tail (the state-op culprits above are named)
-  const beatDefault = (turn.sceneEnded ? ADVANCE.sceneEnd : ADVANCE.beat) + extraHours;
   const declared = turn.timeOps && Number.isFinite(Number(turn.timeOps.hoursPassed));
-  const declaredHours = declared ? Number(turn.timeOps.hoursPassed) : null;
   // SNG-191 §1/§5: CHARACTER time is UNCAPPED — the 72h/168h clamp DIES here. A four-day journey costs
   // four character-days and narrates as four (acceptance §6.1). There is no shared unit to clamp
   // against any more: the world's own time is a separate real-time count, not days, so the fiction's
   // days and the world's count can never drift into a disagreement to paper over. A sane floor of a
   // quarter-hour stays so a beat still ticks; there is no ceiling.
-  let hours = declared ? Math.max(0.25, declaredHours) : beatDefault;
-  if (turn._round && !turn._leads) hours = 0;   // CCODE-776: a round's hours are the leader's to count, once; the party's clock brings them here
-  if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
+  const hours = hoursOfTurn(turn);
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
   applyStep("questDeadlines", () => runQuestDeadlines(turn));   // ⛔ CCODE-459b: and a quest whose time is up ends on it
@@ -16202,9 +16216,10 @@ function mintWaygate({ id, gateId, name, description, connectsTo, connects, at, 
 // your people, organize the trip, then begin the journey." The plan and the road's costs are `engine/journeyplan.js`; these are the doors.
 
 /** ⛔ CCODE-772: who could carry them and what slows the roads — the people here, the players with them, the world's arcs — as every plan is made with. */
+const companionRiders = () => Object.values(CONTENT.companions || {}).filter(c => c?.person).map(c => c.id);   // CCODE-794 (P43): Quill and Tal need a horse like anybody
 function carriedBy772() {
   const eco = CONTENT.rules?.economy || null;
-  return { slow: travelCostFactor(arcEffectsNow()), npcs: CONTENT.npcs || {}, party: character?.sharedSceneId ? sharedScene?.party || [] : [], companionIds: Object.keys(CONTENT.companions || {}),
+  return { slow: travelCostFactor(arcEffectsNow()), npcs: CONTENT.npcs || {}, party: character?.sharedSceneId ? sharedScene?.party || [] : [], companionIds: Object.keys(CONTENT.companions || {}), riders: companionRiders(),
     priced: (v) => priceHere(v, hereRegionId(), eco).label };
 }
 
@@ -16240,6 +16255,11 @@ function replanHere() {
   const same = again.options.find(o => o.label === chosenWay(j)?.label);
   if (same) chooseWay(again, same.key, CONTENT.rules);
   logJourney(again);
+}
+
+/** CCODE-794 (Aevi's U40): could the purse pay this here? Asked of a copy, by the same door that takes the money. */
+function coversHere(value) {
+  try { return !!payAt({ purse: structuredClone(character?.purse || {}) }, value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character?.worldState || null })?.ok; } catch { return true; }
 }
 
 /** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
@@ -22307,6 +22327,8 @@ function renderLevelUp(status = "") {
   const sc = character._suggestCache;
   const cachedPicks = (sc && sc.level === character.level) ? (sc.picks || []).filter(p => reachableNow.some(a => a.id === p.abilityId)) : [];
   const useCachedSuggest = cachedPicks.length > 0;
+  // CCODE-794 (Aevi's F90): kept for a whole level, the note went on saying four crafts sat unused after she had used them. It goes when a craft it names has been used since.
+  const noteHolds = !(character.abilities || []).some(a => (character.practice?.uses?.[a.abilityId] || 0) !== (sc?.uses?.[a.abilityId] ?? -1) && cat0[a.abilityId]?.name && String(sc?.note || "").includes(cat0[a.abilityId].name));
   if (useCachedSuggest) wheelRecommended = new Set(cachedPicks.map(p => p.abilityId));
 
   chrome(`<div class="screen">
@@ -22317,7 +22339,7 @@ function renderLevelUp(status = "") {
     ${(() => {
       // SNG-218 §2: a reasoned read already taken at THIS level → show it straight from cache (no spinner, no
       // re-call). Persists across leave/return until the next level (Erik's ask).
-      if (useCachedSuggest) return `<div class="cs-block sug-block" id="lvl-suggest">${reasonedPicksHTML(cachedPicks, sc?.note)}</div>`;
+      if (useCachedSuggest) return `<div class="cs-block sug-block" id="lvl-suggest">${reasonedPicksHTML(cachedPicks, noteHolds ? sc?.note : "")}</div>`;
       // no cached read → the INSTANT heuristic (also the §2 fallback if the LLM call fails), plus a SPINNER while
       // the reasoned read comes in (Erik: "it takes a minute — show a spinner"). Reads reachableNow (the §1 gate).
       const cov = functionCoverage(character, fullCatalog(), FN_INDEX);
@@ -22402,21 +22424,22 @@ function renderLevelUp(status = "") {
       const cat = fullCatalog();
       const okIds = new Set(reachableNow.map(a => a.id));
       const rankOf = id => (character.abilities.find(a => a.abilityId === id)?.level) || 0;
-      const topTend = Object.entries(character.tendencies || {}).filter(([, v]) => v >= 3).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k} ${v}`).join(", ") || "none yet";
+      const topTend = Object.entries(character.tendencies || {}).filter(([, v]) => v >= 3).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${plainId(k)} ${v}`).join(", ") || "none yet";
       const usesMap = character.practice?.uses || {};
       const usesTop = Object.entries(usesMap).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${cat[k]?.name || k} ${v}`).join(", ");
-      const usesUnused = (character.abilities || []).filter(a => (usesMap[a.abilityId] || 0) <= 1).map(a => cat[a.abilityId]?.name || a.abilityId).slice(0, 5).join(", ");
+      const usesUnused = (character.abilities || []).filter(a => (usesMap[a.abilityId] || 0) <= 1).map(a => `${cat[a.abilityId]?.name || a.abilityId} ${usesMap[a.abilityId] || 0}`).slice(0, 5).join(", ");   // CCODE-794 (P38): with its number, or "at most once" was read as never
       const asp = (character.practice?.aspirations || []).map(a => `${cat[a.abilityId]?.name || a.abilityId} ${a.progress ?? 0}/10`).join(", ");
       const schoolsStr = Object.entries(character.schools || {}).map(([dom, sch]) => `${dom}→${sch}`).join(", ");
       const pool = reachableNow.slice(0, 40).map(ab => {
         const fam = (familiesOfAbility(ab, FN_INDEX) || []).join("/") || (ab.functions || []).join("/") || "—";
         const cost = canLearnAbility(character, ab.id, cat, rules, { attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: CONTENT.traditionIndex }).cost ?? "?";
-        return `${ab.id} · ${ab.name} · ${fam} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
+        const of = domainVerdict(ab).band, whose = of === "primary" ? "THEIR OWN PEOPLE'S" : of === "secondary" || of === "tertiary" ? "a people they chose" : of === "folk" || of === "accord" || of === "open" ? "open to all" : of === "adjacent" ? "their people's neighbours" : "outside their peoples";
+        return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
       const res = await suggestNextCrafts({
         owned: (character.abilities || []).map(a => `${cat[a.abilityId]?.name || a.abilityId} r${rankOf(a.abilityId)}`).join(", "),
-        domains: character.domains || {}, tendencies: topTend, aptitudes: (character.aptitudes || []).join(", ") || "none",
-        reachablePool: pool, aspirations: asp, uses: `most-used: ${usesTop || "—"}${usesUnused ? ` · owned-but-unused: ${usesUnused}` : ""}`,
+        domains: character.domains || {}, tendencies: topTend, aptitudes: (character.aptitudes || []).map(plainId).join(", ") || "none",
+        reachablePool: pool, aspirations: asp, uses: `most-used: ${usesTop || "—"}${usesUnused ? ` · used least: ${usesUnused}` : ""}`,
         boosted: (character.boostedCrafts || []).map(id => cat[id]?.name || id).join(", "), // SNG-215 §A1: the player's thumb on the scale
         schools: schoolsStr, skillPoints: character.skillPoints || 0, level: character.level || 1
       });
@@ -22425,11 +22448,13 @@ function renderLevelUp(status = "") {
       // exact-string filter then drops the WHOLE set, so the level-up top silently stays on the heuristic
       // forever (Silas's fallback). Match by id, then by normalized id, then by normalized name; keep the
       // reachable-only guardrail (an unmatchable/hallucinated id still can't through). Use the canonical id.
+      const said = s => String(s || "").replace(/\b[a-z]+(?:_[a-z]+)+\b/g, id => cat[id]?.name || plainId(id));   // an id that slipped through is said as its name
       const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
       const byNorm = new Map(reachableNow.map(a => [norm(a.id), a]));
       const byName = new Map(reachableNow.map(a => [norm(a.name), a]));
       const resolvePick = pid => (okIds.has(pid) ? reachableNow.find(a => a.id === pid) : null) || byNorm.get(norm(pid)) || byName.get(norm(pid)) || null;
-      const picks = (res?.picks || []).map(p => { const ab = resolvePick(p.abilityId); return ab ? { ...p, abilityId: ab.id } : null; }).filter(Boolean).slice(0, 4);
+      const picks = (res?.picks || []).map(p => { const ab = resolvePick(p.abilityId); return ab ? { ...p, abilityId: ab.id, why: said(p.why) } : null; }).filter(Boolean).slice(0, 4);
+      if (res) res.note = said(res.note);
       if (!picks.length) {
         spin();
         if ((res?.picks || []).length) console.warn("[level-up] reasoned suggestion returned picks, none matched the reachable pool — heuristic stands. model ids:", (res.picks || []).map(p => p.abilityId), "· pool:", [...okIds].slice(0, 12));
@@ -22438,7 +22463,7 @@ function renderLevelUp(status = "") {
       wheelRecommended = new Set(picks.map(p => p.abilityId)); // SNG-218 §3: the reasoned picks light up ON the wheel
       // SNG-218 §2: cache this reasoned read at the CURRENT level so it persists across leave/return until a new
       // level grants another (Erik's ask); save so it survives a reload too.
-      character._suggestCache = { level: character.level, picks: picks.map(p => ({ abilityId: p.abilityId, why: p.why, fit: p.fit })), note: res?.note || "" };
+      character._suggestCache = { level: character.level, picks: picks.map(p => ({ abilityId: p.abilityId, why: p.why, fit: p.fit })), note: res?.note || "", uses: Object.fromEntries((character.abilities || []).map(a => [a.abilityId, usesMap[a.abilityId] || 0])) };
       try { saveCharacter(character); } catch { /* the cache is a convenience */ }
       const show = () => { box.style.display = ""; box.innerHTML = reasonedPicksHTML(picks, res?.note); bindLearn(); }; // shared renderer — carries the skill-point cost (Erik's ask)
       // ⛔ CCODE-749 (Aevi's F30): it swapped the rows under her pointer and her first Learn landed on nothing. The line that said "reasoning…" says
@@ -22472,10 +22497,13 @@ function aptitudeChips() {
     // though it can be lost; one who does not know an earned one is two re-earnings from permanent has no
     // reason to go back to it.
     const standing = aptitudeStandingLine(character, a.id, CONTENT.rules);
-    const detail = `${spoken(a.id)}${standing ? " · " + standing : isLineage ? " · yours from the start" : ""}${isFading ? " · fading: you have not been playing this way lately" : ""}\n${about}${modLine ? `\n\n${modLine}` : ""}`;
+    const detail = `${spoken(a.id)}${standing ? " · " + standing : isLineage ? " · yours from the start" : ""}${isFading ? " · fading: you have not been playing this way lately" : ""}\n\n${about}${modLine ? `\n\n${modLine}` : ""}`;
     return `<button class="aptitude-chip axis-${esc(a.axis || "earned")}${isFading ? " fading" : ""}${isLineage ? " lineage" : ""}" data-aptchip="${esc(detail)}" title="tap for detail">${esc(name)}${isFading ? " ⌁" : ""}</button>`;
   }).join("")}</div><div class="hint apt-key">Tap one to see what it does. ${held.length > 1 ? "They all count at once. " : ""}${held.some(a => lineage.has(a.id)) ? "The ringed ones came with who you were; the rest you earned by how you play. " : ""}${held.some(a => fading.has(a.id)) ? "⌁ is slipping away." : ""}</div>`;
 }
+
+/** An id read as words, where nothing better is written for it. */
+const plainId = (id) => String(id || "").replace(/_/g, " ");
 
 // SNG-215 §C: the FUNCTION FAMILIES a tradition grants — derived by unioning its abilities' families (there is
 // no authored tradition→families table). Used in the derived MECHANICS readout for the tradition trait.
@@ -24942,7 +24970,7 @@ function renderRepairScreen(note = "") {
     ${anomalies.length ? `<div class="cs-block" style="border-left:3px solid #c0392b">
       <h3 class="codex-title" style="font-size:15px">⚠ Issues the game spotted <span class="hint" style="text-transform:none">— ${anomalies.length}</span></h3>
       <p class="hint" style="margin-bottom:8px">These look like data that drifted. Tick to fix, then Apply — each is a <strong>repair</strong> (two records merged into one, a vital re-synced to its max, or a rank set back to what practice earned), never a loss of anything you earned.</p>
-      ${anomalies.map((an, i) => `<label class="rating-check"><input type="checkbox" data-fix="${i}" checked> ${esc(an.note)}${an.kind === "rankOverPractice" ? ` <span class="hint">(→ rank ${an.suggestRank})</span>` : ""}</label>`).join("")}
+      ${anomalies.map((an, i) => `<label class="rating-check"><input type="checkbox" data-fix="${i}" ${an.kind === "rankOverPractice" ? "" : "checked"}> ${esc(an.note)}${an.kind === "rankOverPractice" ? ` <span class="hint">(→ rank ${an.suggestRank})</span>` : ""}</label>`).join("")}
     </div>` : ""}
 
     <div class="field"><label>Why this repair (optional — recorded in the log)</label>
@@ -24989,7 +25017,7 @@ function renderRepairScreen(note = "") {
       const mine = activeCompanions(character, CONTENT.companions);
       return mine.length ? `<div class="cs-block"><h3 class="codex-title" style="font-size:15px">Your companion${mine.length > 1 ? "s" : ""}</h3>
       <p class="hint" style="margin-bottom:8px">Who they are to you. The card, the portrait and the telling all follow.</p>
-      ${mine.map(c => `<div class="cs-attr"><label class="cs-attr-name" style="width:auto; flex:1" for="rp-cg-${esc(c.id)}">${esc(c.name)} <span class="hint">(${esc(c.gender || "not said")}${c.genderChosen ? ", your choice" : ""})</span></label>
+      ${mine.map(c => `<div class="cs-attr"><label class="cs-attr-name" style="width:auto; flex:1" for="rp-cg-${esc(c.id)}">${esc(c.name)} <span class="hint">(${esc(c.seems || c.gender || "not said")}${c.genderChosen ? ", your choice" : ""})</span></label>
         <select id="rp-cg-${esc(c.id)}" data-compgender="${esc(c.id)}" style="max-width:190px"><option value="">no change</option>${Object.keys(COMPANION_GENDERS).filter(g => g !== c.gender).map(g => `<option value="${g}">${g} (${COMPANION_GENDERS[g]})</option>`).join("")}</select></div>`).join("")}
     </div>` : ""; })()}
 
@@ -25471,7 +25499,7 @@ function daysWords(n) { const d = Number(n) >= 10 ? Math.round(n) : Math.round(n
 function renderQuestLog() {
   const q = myQuests();
   const group = (...sts) => q.filter(x => sts.includes(x.status));
-  const stageLabel = x => { if (!x.structured) return x.progress?.length ? x.progress[x.progress.length - 1] : x.summary;
+  const stageLabel = x => { if (!x.structured) return x.progress?.length ? x.progress[x.progress.length - 1] : x.kind === "journey" && x.status !== "active" ? (x.status === "completed" ? "You arrived." : "Set down before it was walked.") : x.summary;
     const s = x.stages?.[x.stageIndex] || x.stages?.[x.stages.length - 1]; return x.status === "active" ? (s?.objective || "resolve") : (x.outcomeName || x.summary || ""); };
   const row = x => `<button class="quest quest-click" data-quest="${esc(x.id)}" style="display:block;width:100%;text-align:left;margin:3px 0">
       <span class="quest-title">${esc(x.title)}</span>${x.structured ? ` <span class="cost">${x.status === "active" ? `stage ${Math.min((x.stageIndex || 0) + 1, x.stages?.length || 1)} of ${x.stages?.length || 1}` : "a story with stages"}${x.axis ? " · " + esc(String(x.axis).replace(/_/g, "↔")) : ""}</span>` : x.giver ? ` <span class="cost">from ${esc(x.giver)}${x.giverEntityId && character.codex?.topics?.[x.giverEntityId] ? " ◈" : ""}</span>` : ""}
@@ -28357,11 +28385,12 @@ async function runGambit() {
     const a = g.actions[failed.index];
     chrome(`<div class="screen">
       <h2>The plan hits a wall</h2>
+      ${/* CCODE-794 (Aevi's U51): the steps that went well were nowhere on the page that asks what to do about the one that did not */run.receipts.filter(r => r.index < failed.index).map(r => `<div class="roll-receipt" style="margin:6px 0">Step ${r.index + 1}: ${esc(r.viaFallback || g.actions[r.index]?.label || "")} — d100: ${r.roll} vs ${r.chance} — <span class="${r.degree}">${r.degree.replace("_", " ")}</span></div>`).join("")}
       <div class="roll-receipt" style="margin:10px 0">Step ${failed.index + 1}: ${esc(a.label)} — d100: ${failed.roll} vs ${failed.breakdown ? `<span class="roll-chance" data-breakdown="${attrJson({ ...failed.breakdown, roll: failed.roll, degree: failed.degree, ...(failed.crit ? { crit: failed.crit, critRoll: failed.critRoll, critText: failed.critText } : {}) })}" tabindex="0" role="button" title="Why this number?">${failed.chance}</span>` : failed.chance} — <span class="${failed.degree}">${failed.degree.replace("_", " ")}</span></div>
       <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
         ${g.steps[failed.index]?.fallback && !run.fallbackUsed[failed.index] ? `<button class="choice" id="c-fallback">Fallback: ${esc(g.steps[failed.index].fallback)}</button>` : ""}
         ${run.adaptLeft > 0 ? `<button class="choice" id="c-adapt">Adapt — force another try (${run.adaptLeft} adaptation point${run.adaptLeft > 1 ? "s" : ""} left)</button>` : ""}
-        <button class="choice" id="c-presson">Accept the failure and press on with the rest</button>
+        <button class="choice" id="c-presson">${failed.index >= g.actions.length - 1 ? "Accept the failure and finish" : "Accept the failure and press on with the rest"}</button>
         <button class="choice" id="c-abandon">Abandon the plan — get out of it</button>
       </div>
     </div>`);
@@ -30793,7 +30822,7 @@ function renderPlay(turn, opts = {}) {
       ${peril390.length ? `<div class="jc-line hint">⚠ ${peril390.length === 1 ? "One leg runs" : `${peril390.length} legs run`} into perilous country (${esc(peril390.map(p => p.toName).join(", "))}) — each is looked over when you reach it, and taken as a plan.</div>` : ""}
       ${(j.options || []).length > 1 ? `<div class="jc-ways">${j.options.map(o => `<button class="opt${o.key === j.chosenKey ? " on" : ""}" data-journey-way="${esc(o.key)}">${esc(wayWords(o))}</button>`).join("")}</div>` : ""}
       ${j.only?.length ? `<div class="jc-line hint">${esc(j.only.join(". "))}.</div>` : ""}
-      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy">Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
+      <div class="jc-actions"><button class="btn" id="journey-go">Set out for ${esc(j.destName)}</button> ${j.buy ? `<button class="btn secondary" id="journey-buy" ${coversHere(j.buy.value) ? "" : "disabled"}>Buy ${j.buy.count > 1 ? `${j.buy.count} horses` : "a horse"} to keep, ${esc(priceHere(j.buy.value, hereRegionId(), CONTENT.rules?.economy || null).label)}${coversHere(j.buy.value) ? "" : ": more than you have"}</button> ` : ""}<button class="btn secondary" id="journey-cancel">Stay</button></div>
     </div>`;
   }
   main += newBuildBannerHtml();   // ⛔ CCODE-396: a newer build is out, and the reload is the player's to take

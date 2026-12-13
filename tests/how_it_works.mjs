@@ -40644,6 +40644,81 @@ console.log("\n── §476 · the party can spread out: each group plays its ow
   check("§477: ⛔ the same turn told without it changes nothing: its telling is shown and filed, and no op of it is applied", (() => { const w = A.slice(A.indexOf("function wireMind()"), A.indexOf("/** A telling that came back, lived")); return /\{ ctx: before793 \} = m;/.test(w) && /gmTurn\(before793,/.test(w) && !/landTurn|applyTurn|runGM|renderPlay/.test(w); })() && /\{ \.\.\.turnCtx354, npcMindDetail: null, \.\.\.structuredClone\(\{ character: turnCtx354\.character/.test(A));
 }
 
+/* ═════ §478 — WHAT THE PLAYTEST FOUND, THE SMALL ONES (CCODE-794) ═════ */
+// Aevi's open list of 2026-12-13, the ones that needed no ruling. Erik: "Fix her other items." Each line below is her own "done when".
+console.log("\n── §478 · a newborn owes nothing, Marrow keeps its secret, one journey once, and the rest of Aevi's open list (CCODE-794) ──");
+{
+  const E = (f) => import(`../engine/${f}.js`), A = rd("app.js"), { loadContentHeadless: lch } = await import("./headless_content.mjs"), C = await lch();
+  const B = await E("backfill"), K = await E("companions"), J = await E("journeyplan"), R = await E("reconcile"), Q = await E("quests"), P = await E("pace"), ART = await E("art"), PR = await E("progression"), TR = await E("traditions");
+
+  // P47 / F139 / F164
+  const born = () => ({ level: 1, xp: 0, abilities: [{ abilityId: "rivercraft", level: 1 }], companions: ["marrow"], chronicle: ["one", "two", "three"], deeds: [], quests: [], npcRegistry: {} });
+  const fresh = B.bornCaughtUp(born()), old = born(), sum = B.runBackfill(old, { rules: C.rules, abilityCatalog: C.abilities, companionCatalog: C.companions });
+  check("§478: ⛔ somebody made today is paid nothing for deeds: no experience, no practice, nothing to be told on the first opening", !B.needsBackfill(fresh) && B.runBackfill(fresh, { rules: C.rules }) === null && fresh.xp === 0 && Object.keys(fresh.practice.uses).length === 0 && fresh.companionBonds && typeof fresh.companionBonds === "object");
+  check("§478: …and a save older than the ledgers is still credited, once", sum.xpGained > 0 && B.runBackfill(old, { rules: C.rules }) === null);
+  const still = { ...born(), companionBonds: { marrow: 0.25 } }, said = B.summaryLines(B.runBackfill(still, { rules: C.rules, abilityCatalog: {}, companionCatalog: C.companions }));
+  check("§478: ⛔ a bond that did not move is not news, and nobody is called undefined", !/undefined/.test(said.join(" ")) && !/bond with/.test(said.join(" ")), said.join(" | "));
+  check("§478: every door that makes a character stamps it: the one the three doors share, and the developer's", (A.match(/bornCaughtUp\((?:c|character)\)/g) || []).length === 2 && (A.match(/reconcileVersion = topReconcileVersion\("character"\)/g) || []).length === 2);
+
+  // P56 / F158
+  const mar = C.companions.marrow, at = (bond, o = {}) => K.companionAs(mar, { companions: ["marrow"], companionBonds: { marrow: bond }, ...o }), gmOf = (c) => K.companionsForGM([c], { companions: ["marrow"], companionBonds: { marrow: 0 } }, C.rules);
+  check("§478: ⛔ Marrow is \"it\" until the bond's last stage, to the page and to the GM, and what it is kept back is nowhere in the line", [0, 5, 8, 9].every(b => at(b).seems === "it" && at(b).gender === null && at(b).sex === null) && /Spoken of as: it, its\. Never she or he/.test(gmOf(at(0))) && !/Gender:/.test(gmOf(at(0))) && !/female|she\/her/i.test(gmOf(at(0))), gmOf(at(0)).slice(0, 400));
+  check("§478: …at the last stage she is who she is, and a player's own word is heeded at any time", at(10).gender === "female" && !at(10).seems && at(10).pronouns === "she/her" && at(0, { companionGenders: { marrow: "male" } }).gender === "male" && at(0, { companionGenders: { marrow: "female" } }).gender === "female");
+  check("§478: …nobody else keeps anything back, and the shared record is as it was written", Object.values(C.companions).filter(c => c.presents).map(c => c.id).join() === "marrow" && mar.gender === "female" && K.companionAs(C.companions.quill, {}).gender === "female");
+  check("§478: the page that asks who stays with you says what they seem", /const own = seemsStill\(base\) \? base\.presents\.as : /.test(A) && K.seemsStill(mar) === true && /esc\(c\.seems \|\| c\.gender \|\| "not said"\)/.test(A));
+
+  // P36 / F85
+  const trip = (o) => ({ id: "journey-gen-harmonic-heights-165", kind: "journey", title: "Journey to Harmonic Heights", journeyDestId: "gen-harmonic-heights", progress: [], ...o });
+  const vell = { currentLocationId: "gen-harmonic-heights", journey: null, quests: [trip({ status: "completed", progress: ["Arrived on day 5."] }), { id: "q", status: "active", title: "The Missing Page" }, trip({ status: "active" })] };
+  const step = R.CHARACTER_STEPS?.find?.(s => s.id === "one-journey-once"); const told = step ? step.apply(vell) : { notes: [] };
+  check("§478: ⛔ Vell's log holds the journey once, the one walked, and nothing still to walk to where she stands", vell.quests.length === 2 && vell.quests[0].progress.length === 1 && vell.quests.every(q => q.kind !== "journey" || q.status === "completed") && told.notes.length === 1 && /never walked has been removed/.test(told.notes[0]));
+  const folded = { currentLocationId: "x", journey: null, quests: [trip({ status: "completed", progress: ["Arrived."] }), trip({ status: "completed" })] }; J.tidyJourneys(folded);
+  const going = { currentLocationId: "x", journey: { id: trip({}).id }, quests: [trip({ status: "active" })] }; J.tidyJourneys(going);
+  check("§478: …two finished under one id are one; a journey being readied is left alone", folded.quests.length === 1 && going.quests[0].status === "active");
+  const twice = { quests: [trip({ status: "completed", progress: ["Arrived."] })] }, plan = { id: trip({}).id, destId: "gen-harmonic-heights", destName: "Harmonic Heights", options: [], rations: {} }; J.logJourneyOn(twice, plan);
+  check("§478: …and a second journey there on the same day has its own id", twice.quests.length === 2 && twice.quests[1].id !== twice.quests[0].id && twice.journey.id === twice.quests[1].id);
+  check("§478: a finished journey says it was finished, never the plan for it", /x\.kind === "journey" && x\.status !== "active" \? \(x\.status === "completed" \? "You arrived\."/.test(A));
+
+  // P48, P49, P50, P51, P52, P54
+  check("§478: somebody finishing their own arc is the world's news, and a holding's sale is still yours", /news\.push\(\{ text: line, section: "world" \}\)/.test(rd("engine/worldtick.js")) && /news\.map\(t => typeof t === "string" \? \{ text: t, section: "yours" \} : t\)/.test(rd("engine/worldtick.js")));
+  const long = "You asked Ysolt which way the yard-road ran, and she walked it with you as far as the arch. You read the flood-marks there and found they did not match what the stone said, " + "nor what anybody at the gate had told you about the spring, ".repeat(3) + "which is the whole of it.";
+  check("§478: the catch-up card speaks to the player, and stops where a sentence stops", /written TO the player as 'You …'/.test(Q.buildLivedStagesPrompt({ name: "Vell" }, { title: "T", stages: [{ id: "s1", objective: "o" }] })) && Q.wholeSentences(long, 260) === "You asked Ysolt which way the yard-road ran, and she walked it with you as far as the arch." && Q.wholeSentences("You did it.", 260) === "You did it." && Q.wholeSentences("a ".repeat(400), 100).length <= 101);
+  { const i = A.indexOf("const endsAt = (() =>"), j = A.indexOf('applyStep("factUpdates"'); check("§478: a claim is dated by the hour and the room the beat ends in, and the clock is moved by the same reckoning", i > 0 && j > i && j - i < 500 && A.indexOf("if (entered) sceneSubPlace = entered;") < i && /applyFactUpdates\(character, turn\.factUpdates \|\| \[\], \{ \.\.\.memCtx, \.\.\.endsAt,/.test(A) && /const hours = hoursOfTurn\(turn\);\n  advanceClock\(character\.clock, hours\);/.test(A) && (A.match(/function hoursOfTurn\(/g) || []).length === 1); }
+  const { feedForViewer } = await E("feed"), soft = feedForViewer({ posts: [{ id: "a", characterName: "Silas", rating: "R", narration: "He strikes the wolverine down, blood on the snow.", location: "The wolverine's flesh has been eased away; the skeletal frame…", worldDay: 25 }] }, { rating: "PG-13" });
+  check("§478: ⛔ a softened post shows who and when, and none of the poster's own prose", soft.every(p => !p.lensed || (p.location === null && p.narration.startsWith("⌁") && p.characterName === "Silas" && p.worldDay === 25)) && /location: null \}\)/.test(rd("engine/feed.js")));
+  { const sky = Object.values(C.abilities).find(a => a.name === "Skydancer"), tid = TR.traditionOf(sky, C.traditionIndex), ring = Object.entries(C.traditionIndex.ringPos).sort((a, b) => a[1] - b[1]).map(e => e[0]), i = ring.indexOf(tid);
+    const c = { level: 9, skillPoints: 9, abilities: [], domains: { primary: ring[(i + 3) % ring.length], secondary: ring[(i + 1) % ring.length], tertiary: tid } };
+    const v = PR.domainGateFor(sky, c, C.traditionIndex), g = PR.canLearnAbility(c, sky.id, C.abilities, C.rules, { traditionIndex: C.traditionIndex, attributeGates: C.attributeGates, skillCapacity: C.skillCapacity });
+    check("§478: one craft, one lock: a third people's craft above its tier says the same at the head of its card and at the foot", i >= 0 && v.band === "tertiary" && !g.ok && g.why === "your tertiary tops out at Tier II" && /your tertiary tops out at Tier II/.test(A), JSON.stringify([v, g])); }
+
+  // an ending of their own (Erik, 12-12)
+  const pays = (tier, amount) => { const c = { xp: 0, level: 1, quests: [], npcRegistry: {}, worldState: {} }, def = { id: "arc", name: "The Copy", stakes: "s", tier, stages: [{ id: "s1", objective: "o" }], outcomes: [{ id: "a", name: "A", effects: [{ type: "xp", amount }] }] };
+    Q.startStructuredQuest(c, def, { day: 1 }); const q = c.quests[0]; if (!q) return "no quest"; q.stageIndex = 1; q.awaitingResolution = true; const r = Q.resolveStructuredQuest(c, q.id, "a", { defs: [def] }); return r?.xp ?? JSON.stringify(r).slice(0, 200); };
+  check("§478: ⛔ a personal story's ending pays what it was written for; any other still stops at 60", pays("personal", 100) === 100 && pays("regional", 100) === 60 && pays("personal", 500) === 120, JSON.stringify([pays("personal", 100), pays("regional", 100), pays("personal", 500)]));
+
+  // P43, U40
+  const road = { companions: ["quill", "marrow"], npcRegistry: {}, company: [] }, people = Object.values(C.companions).filter(c => c.person).map(c => c.id);
+  check("§478: a companion who is a person needs a horse; a bird, a hound and the motes keep up", people.sort().join() === "quill,tal" && P.ridersOf(road, { companionIds: Object.keys(C.companions), riders: people }).count === 2 && P.ridersOf({ ...road, companions: ["marrow", "aevi", "bristle"] }, { riders: people }).count === 1 && P.ridersOf({ ...road, companions: ["quill"], company: [{ npcId: "quill" }] }, { riders: people }).count === 2);
+  check("§478: …and every plan is laid with them, and a horse out of reach says so on its button", (A.match(/riders: companionRiders\(\)/g) || []).length === 2 && /id="journey-buy" \$\{coversHere\(j\.buy\.value\) \? "" : "disabled"\}/.test(A) && /payAt\(\{ purse: structuredClone\(character\?\.purse \|\| \{\}\) \}/.test(A));
+
+  // P53
+  const pic = (kind, ratingLevel, text = "Vell, a copyist, at her desk", o = {}) => ART.sanitizeImagePrompt(text, { kind, ratingLevel, ...o });
+  check("§478: at G and PG a picture of somebody says they are clothed, once, however often it is drawn again", [0, 1].every(l => (pic("npc", l).match(/fully clothed/g) || []).length === 1 && (pic("npc", l, pic("npc", l)).match(/fully clothed/g) || []).length === 1));
+  check("§478: ⛔ …nowhere above that, never of a place, a thing or a beast, and a description's own words are kept", [2, 3, 4].every(l => !/clothed/.test(pic("npc", l)) && !/clothed/.test(pic("npc", l, pic("npc", 1))) && /fully clothed/.test(pic("npc", l, "a diver, fully clothed, surfacing"))) && !/clothed/.test(pic("location", 0)) && !/clothed/.test(pic("item", 0)) && !/clothed/.test(pic("npc", 0, "a hound", { beast: true })));
+
+  // what the GM is told
+  const GM = rd("engine/gm.js"), { GM_CONTEXT } = await E("gm_registry"), money = GM_CONTEXT.find(r => r.key === "moneyDetail").build, env = (purse) => ({ character: { purse, currentLocationId: "millbrook" }, CONTENT: C });
+  check("§478: ⛔ an empty purse is said to the GM as one, with what that means for a hire; a purse with anything in it is not", /THE PURSE IS EMPTY/.test(money(env({ crystal: 0, coin: 0 }))) && /debtOps record, this turn/.test(money(env({ crystal: 0 }))) && !/EMPTY/.test(money(env({ coin: 3 }))) && /A PRICE AGREED IS PAID OR OWED/.test(GM));
+  check("§478: what the character did stays theirs, and a choice is one act", /"the wax you lifted"/.test(GM) && /ONE CHOICE IS ONE ACT/.test(GM) && /the telling answers both/.test(GM));
+  check("§478: the advisor looks to their own people first, and is given words and numbers, not ids", /THEIR OWN PEOPLE FIRST/.test(GM) && /map\(plainId\)\.join/.test(A) && /used least: \$\{usesUnused\}/.test(A) && /noteHolds \? sc\?\.note : ""/.test(A));
+
+  // the pages
+  check("§478: ⛔ the suggestions stand still while two are picked from them", /if \(state\._suggHeld\?\.for !== heldFor\) state\._suggHeld = /.test(A) && !/heldFor = JSON\.stringify\([^;]*state\.abilities/.test(A));
+  check("§478: the wall shows the steps that went before, and the last step has no rest to press on with", /run\.receipts\.filter\(r => r\.index < failed\.index\)/.test(A) && /failed\.index >= g\.actions\.length - 1 \? "Accept the failure and finish"/.test(A));
+  check("§478: Repair never ticks a lowered rank by itself; a play-style card says where it came from in words", /data-fix="\$\{i\}" \$\{an\.kind === "rankOverPractice" \? "" : "checked"\}/.test(A) && /"part of where you came from — it does not fade"/.test(rd("engine/playerprofile.js")));
+  const S = rd("engine/sync.js"), bs = S.slice(S.indexOf("export async function backupSaves(")); check("§478: the profile asks the repo once before its first write after a reload", /!_profileUp\.has\(profile\.playerKey\) && sameBody\(await fetchRepoJSON\([^)]*\)\.catch\(\(\) => null\), profile\)\) _profileUp\.set/.test(bs) && bs.indexOf("_profileUp.has(") < bs.indexOf("await pushOwnedFile("));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

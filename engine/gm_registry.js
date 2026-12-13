@@ -42,7 +42,7 @@ import { mapOpsForGM, foreignHoldState } from "./mapstate.js";   // SNG-679 S3: 
 import { localLayoutFor } from "./localmap.js";
 import { holdingsForGM, debtsForGM } from "./holdings.js";
 import { reckoningsForGM } from "./mending.js";   // ✅ SNG-679 Part R · R3: the one sent about damage has come
-import { purseLine } from "./purse.js";     // ⛔ CCODE-441: the GM is shown the purse —
+import { purseLine, worthOf } from "./purse.js";     // ⛔ CCODE-441: the GM is shown the purse —
 import { moneyLine } from "./money.js";     // — and the money of the place it stands in
 import { caravansForGM } from "./caravan.js";   // R49: loads on the road
 import { loreForLocation, eventsForGM, traditionMotivationsForGM } from "./state.js";
@@ -423,7 +423,7 @@ export const GM_CONTEXT = [
       const purse = env.character?.purse;
       if (!purse) return null;
       const rid = env.location?.regionId || env.CONTENT?.locations?.[env.character?.currentLocationId]?.regionId || null;
-      return `MONEY — the purse holds: ${purseLine(purse, { regionId: rid })}. ${moneyLine(rid, env.CONTENT?.rules?.economy || null)} Money moves only through exchangeOps.`;
+      return `MONEY — the purse holds: ${purseLine(purse, { regionId: rid })}. ${moneyLine(rid, env.CONTENT?.rules?.economy || null)} Money moves only through exchangeOps.${worthOf(purse, env.CONTENT?.rules?.economy || null).totalInCrystal > 0 ? "" : " ⛔ THE PURSE IS EMPTY: nothing can be paid for with it this turn. Whoever agrees to work, guard, guide or sell to this character knows that or finds it out: they say no, or they wait for their money and it is a debt (debtOps record, this turn)."}`;
     } },
   // ✅ Q5-B (SPEC_debts_and_reception): what the character OWES, and who remembers it.
   { key: "debtsDetail", builder: "holdings.debtsForGM + debtRefusalAt (§177)", carries: ["debts", "heldBy", "escalation", "the refusal HERE"],

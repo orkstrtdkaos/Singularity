@@ -11,6 +11,16 @@ import { ensurePractice } from "./practice.js";
 
 export const BACKFILL_VERSION = 1; // registry:internal
 
+/** ⛔ CCODE-794 (Aevi's P47) — SOMEBODY MADE TODAY HAS NOTHING TO BE CAUGHT UP ON. This pass is for characters older than the ledgers it fills, and nothing
+ *  said a new one was not: the first time it was opened, a character nobody had played was paid for its deeds (+4 xp, practice on seven crafts). Every door
+ *  that makes a character calls this, so the ledgers are there and empty. Mutates. */
+export function bornCaughtUp(character) {
+  ensureBonds(character);
+  ensurePractice(character);
+  character.backfillVersion = BACKFILL_VERSION;
+  return character;
+}
+
 export function needsBackfill(character) {
   return (character?.backfillVersion || 0) < BACKFILL_VERSION;
 }
@@ -59,7 +69,7 @@ export function runBackfill(character, { rules = {}, abilityCatalog = {}, emerge
     const estBond = Math.min(grantCap, Math.round(
       spine.deeds * (bg.deed ?? 0.5) + spine.questsDone * (bg.encounter ?? 1.5) + spine.chronicle * (bf.bondPerBeat ?? 0.1)));
     const before = character.companionBonds[cid] || 0;
-    if (estBond <= before) { bonds.push({ id: cid, bond: before, granted: false }); continue; }
+    if (estBond <= before) continue;   // CCODE-794 (F164): a bond that did not move is not news, and it was told as "your bond with undefined"
     character.companionBonds[cid] = estBond;
     // fire the bond-grant ability if the estimate crosses the grant tier
     let granted = false;

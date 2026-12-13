@@ -865,7 +865,8 @@ export function canLearnAbility(character, abilityId, catalog, rules, opts = {})
   const taughtTid = traditionOf(ab, idx);
   const taughtBy = taughtTid ? character?.teachers?.[taughtTid] : null;
   const willingTeacher = !!(taughtBy && taughtBy.willing);
-  if (req === null && !willingTeacher) return { ok: false, why: character?.domains?.primary ? "outside your domains" : "wrong tradition", gate: "domain" };
+  // CCODE-794 (Aevi's P54): a third people's craft above its tier said "your tertiary tops out at Tier II" at the head of its card and "outside your domains" at the foot
+  if (req === null && !willingTeacher) return { ok: false, why: (character?.domains?.primary && idx && !innateAccess && domainGateFor(ab, character, idx).reason) || (character?.domains?.primary ? "outside your domains" : "wrong tradition"), gate: "domain" };
   if (req === null) req = ab.levelReq || 1;
   if (character.level < req) return { ok: false, why: `requires level ${req}${req !== (ab.levelReq || 1) ? " (cross-training)" : ""}`, gate: "level" };
   // SNG-BATCH-10: the great-circle domain gate — antipode closed, tier caps, capstone rule.

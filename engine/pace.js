@@ -88,20 +88,22 @@ export function travelGiftsOf(character, rules = {}) {
   return { crafts: held.filter(a => R.crafts[a.id] || a.id === R.guardian.id).map(a => ({ id: a.id, rank: a.rank })), mounts: mountsOwned(character, rules).count };
 }
 
-/** Who travels: the people at your side and the players with you. A companion (the bird, the hound, the motes) keeps up and is not counted. Pure. */
-export function ridersOf(character, { party = [], companionIds = null } = {}) {
+/** Who travels: the people at your side and the players with you. A companion (the bird, the hound, the motes) keeps up and is not counted, unless they are a
+ *  person: CCODE-794 (Aevi's P43), Quill was priced no horse, and would have walked beside Vell's for 48 days. `riders` names those companions. Pure. */
+export function ridersOf(character, { party = [], companionIds = null, riders = null } = {}) {
   const kept = new Set([...(companionIds || []), ...(character?.companions || []).map(c => typeof c === "string" ? c : c?.id)]);
   const people = activeCompany(character).filter(m => m.npcId && !kept.has(m.npcId));
   const players = (party || []).filter(m => m?.characterId && m.characterId !== character?.id);
-  return { people, players, count: 1 + people.length + players.length };
+  const beside = (character?.companions || []).map(c => typeof c === "string" ? c : c?.id).filter(id => (riders || []).includes(id));
+  return { people, players, beside, count: 1 + people.length + players.length + beside.length };
 }
 
 /** ⛔ EVERYTHING THAT COULD CARRY THIS PARTY FROM HERE. → { riders, road, air, open, mountsShort, only }: the best road pace, the best flight, a door opened
  *  straight there (each `{ how, way, speed, name, by, craftId, toll, tell }` or null), how many mounts are lacking, and `only` — crafts that would carry the
  *  one who works them and leave the rest, in words. Pure. */
-export function carriersFor(character, { fromId = null, rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null } = {}) {
+export function carriersFor(character, { fromId = null, rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null } = {}) {
   const R = paceRules(rules);
-  const who = ridersOf(character, { party, companionIds });
+  const who = ridersOf(character, { party, companionIds, riders });
   const reg = character?.npcRegistry || {};
   const found = [], only = [];
   const named = (id) => abilities?.[id]?.name || String(id).replace(/_/g, " ");

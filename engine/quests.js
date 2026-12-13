@@ -298,7 +298,15 @@ HOW TO JUDGE
 - If the record does not say, the answer is no.
 
 Return ONLY JSON, one entry for every stage above:
-{"stages":[{"id":"${open[0]?.id || "s1"}","met":true or false,"because":"if met: one plain sentence, past tense, saying what ${who} did, taken from the record. If not: empty"}]}`;
+{"stages":[{"id":"${open[0]?.id || "s1"}","met":true or false,"because":"if met: ONE plain whole sentence under 200 characters, past tense, written TO the player as 'You …' (they are ${who}: never the name, never 'the character'), saying what they did, taken from the record. If not: empty"}]}`;
+}
+
+/** CCODE-794 (Aevi's P49): a reason the player reads stops where a sentence stops. Cut to the last one that fits; only a single endless one is cut inside. Pure. */
+export function wholeSentences(text, cap) {
+  const s = String(text || "").trim();
+  if (s.length <= cap) return s;
+  const fit = s.slice(0, cap).match(/^[\s\S]*[.!?]["'”’)]?(?=\s)/);
+  return fit && fit[0].length >= 12 ? fit[0] : smartClamp(s, cap);
 }
 
 /** Keep the answer on the quest. Only an open stage, only a true yes, only with its reason. Mutates; → how many were found. */
@@ -308,7 +316,7 @@ export function noteLivedStages(character, questId, verdict) {
   q.livedAskedAt = Number(character.actionCount) || 0;
   const open = new Set((q.stages || []).slice(q.stageIndex || 0).map(s => s.id)), found = {};
   for (const r of Array.isArray(verdict?.stages) ? verdict.stages : []) {
-    const because = smartClamp(normalizeProse(String(r?.because || "")).trim(), 260);
+    const because = wholeSentences(normalizeProse(String(r?.because || "")).trim(), 260);
     if (r?.met === true && because.length >= 12 && open.has(r.id) && !(q.livedNo || []).includes(r.id)) found[r.id] = because;
   }
   if (Object.keys(found).length) q.lived = found; else delete q.lived;
@@ -1129,7 +1137,8 @@ function applyQuestEffects(character, quest, effects, ctx = {}) {
       }
       case "xp": {
         // CCODE-760: what is reported is what is paid. A personal story may have been written with 80 to 120; the ceiling on an ending is 60.
-        const paid = Math.max(0, Math.min(60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
+        // ✅ ERIK, 2026-12-12 (Aevi's status list): "an ending pays its written value, uncapped by the 60", for a personal story only. CCODE-794. They are written up to 120.
+        const paid = Math.max(0, Math.min(quest?.tier === "personal" ? 120 : 60, e.amount | 0)); xp += paid; applied.push({ type: "xp", amount: paid });
         break;
       }
       // SNG-235 §3: resolve a personal/greater arc's FATE when the quest that carries it ends.

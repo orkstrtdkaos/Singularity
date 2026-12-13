@@ -398,6 +398,10 @@ const CEILING_TONE = [
   "",                                                                  // 3 R   — nothing excluded worth naming
   ""                                                                   // 4 R+  — the subject decides how it looks
 ];
+// ✅ ERIK, 2026-12-13 (Aevi's P53): *"I could see G or pg rating inserting a clothed word into the image prompt… but otherwise I don't see a need to change
+// anything."* CCODE-794. At G and PG only, and only where somebody is in the picture: said of a hill or a knife, the word puts a person there. It is taken back
+// off with the tone it follows (see TONE_RE), so a description that says it in its own words keeps it.
+const CLOTHED = "fully clothed", SOMEBODY_IN_IT = new Set(["character", "npc", "moment", "ability"]);
 const SAFETY_TAIL = "tasteful, non-explicit, no nudity, original character not a real person, no copyrighted characters, no text, no watermark, no signature";
 // ⛔ ERIK'S RULING (CCODE-176): "The safety tail is not needed at all - remove it… right now it just eats up
 // image prompt context." He is right that it was mostly not safety: "no copyrighted characters, no text, no
@@ -449,7 +453,7 @@ const escRe174 = t => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // matches at every position, so `,?\s*(?:…|)` matched every run of whitespace and the strip deleted every
 // space in the prompt: "Surgery using Light as a scalpel" came out "SurgeryusingLightasascalpel".
 // ⚠️ Caught only because the verification PRINTED the real output instead of asserting a boolean about it.
-const TONE_RE = new RegExp(",?\\s*(?:" + [...CEILING_TONE, MINOR_TONE, ...RETIRED_TONES, ...Object.values(KIND_TONE)].filter(Boolean).map(escRe174).join("|") + ")", "gi");
+const TONE_RE = new RegExp(",?\\s*(?:" + [...CEILING_TONE.slice(0, 2).map(t => `${t}, ${CLOTHED}`), ...CEILING_TONE, MINOR_TONE, ...RETIRED_TONES, ...Object.values(KIND_TONE)].filter(Boolean).map(escRe174).join("|") + ")", "gi");
 
 /** PURE. A prompt with the floors' own appended tone + safety tail removed — the DESCRIPTION, as written.
  *  Used to make `sanitizeImagePrompt` idempotent, and to keep the likeness vote counting what a picture
@@ -575,7 +579,7 @@ export function plainForArt(text) {
  *  then appends the ceiling tone + the absolute safety tail. A minor subject is forced
  *  child-safe (sexual/romantic/graphic-violence terms removed, wholesome tone imposed) at ANY
  *  ceiling — minor-protection is a hard scrub, never a softening. Pure. */
-export function sanitizeImagePrompt(prompt, { ratingLevel = 2, isMinor = false, kind = null } = {}) {
+export function sanitizeImagePrompt(prompt, { ratingLevel = 2, isMinor = false, kind = null, beast = false } = {}) {
   // ⛔ CCODE-174 — THE FLOORS MUST BE IDEMPOTENT, AND THEY WERE NOT. Erik, reading a prompt in the new
   // details panel, found the ceiling tone and the safety tail appended TWICE — and the first copy mangled:
   //
@@ -627,7 +631,7 @@ export function sanitizeImagePrompt(prompt, { ratingLevel = 2, isMinor = false, 
   // ADDITIVE is both safer and stronger. The words are present and unmissable; the picture is still a
   // picture. The ceiling is already clamped to PG for a minor a line above, which is the real protection —
   // this clause is the explicit statement of it, not a replacement for having a scene at all.
-  const tone = [CEILING_TONE[level], KIND_TONE[kind], isMinor ? MINOR_TONE : null].filter(Boolean).join(", ");
+  const tone = [CEILING_TONE[level], level <= 1 && !isMinor && !beast && SOMEBODY_IN_IT.has(kind) ? CLOTHED : null, KIND_TONE[kind], isMinor ? MINOR_TONE : null].filter(Boolean).join(", ");
   return [p, tone].filter(Boolean).join(", ");
 }
 
@@ -821,7 +825,7 @@ export function ensureImage(record, kind, { ratingLevel = 2, isMinor = null, see
   // CCODE-164: what the player has KEPT leads the prompt, and their most recent kept seed anchors the mint.
   // The floors still run after, so a liked look can never carry something past the ceiling.
   const looked = withLikeness(raw, promptOpts.keeps || []);
-  const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind }); // THE FLOORS run AFTER every addition
+  const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind, beast: !!record.beast }); // THE FLOORS run AFTER every addition
   const usedSeed = seedKey || likenessSeed(promptOpts.keeps || []) || record.id || record.name || raw;
   const url = mintURL(kind, { raw: looked, safe, seed: usedSeed, record, field: key, ratingLevel, isMinor: minor,
                               aesthetic: promptOpts.aesthetic || null, medium: promptOpts.medium || null });
@@ -1008,7 +1012,7 @@ export function regenerateImage(record, kind, { ratingLevel = 2, isMinor = null,
   // to a REBUILD: "describe it differently" is the player overriding the look on purpose, and folding the
   // old votes back in would silently refuse the instruction.
   const looked = promptOverride ? raw : withLikeness(raw, promptOpts.keeps || []);
-  const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind });
+  const safe = sanitizeImagePrompt(looked, { ratingLevel, isMinor: minor, kind, beast: !!record.beast });
   // ⛔ CCODE-193 §2: THE RE-ROLL MINTS THE SAME WAY AS THE FIRST DRAW. A record-backed "Draw again"
   // derives its prompt in here, so the call site could not compose it without discarding the likeness
   // vote — which left the one picture the player is looking hardest at as the only uncomposed one.

@@ -800,7 +800,7 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
       const claims = seatClaims(character, { seats: seatsDoc, npcs: npcsAll,
         stageOf: (arcId) => arcStageNow(content, character, arcId),
         totalOf: (arcId) => (findGreaterArc(content, arcId)?.stages || []).length });
-      for (const line of applySeatClaims(character, claims, { day: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })) news.push(line);
+      for (const line of applySeatClaims(character, claims, { day: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })) news.push({ text: line, section: "world" });   // CCODE-794 (P48): somebody finishing their own arc is the world's news, not the character's work
     }
   } catch (err) { console.warn("[seats] a finish was not read:", err.message); }   // prose-cap-ok: a console diagnostic
 
@@ -844,7 +844,7 @@ export function advanceHoldings({ character, now = Date.now(), ladder = null, co
     meleeCfg: { ...(content?.rules?.melee || {}), ...(content?.rules?.martial || {}) } })) {
     if (ev?.note) news.push(ev.note);   // ⚑ the event's OWN note — reaching for the caravan's latest duplicated arrivals
   }
-  return { news: news.map(t => ({ text: t, section: "yours" })), moved };
+  return { news: news.map(t => typeof t === "string" ? { text: t, section: "yours" } : t), moved };
 }
 
 export async function runWorldTick({ character, content, currentDay, advanceAssignments = rollAssignmentAdvancement, rng = Math.random, roadRoutes = null }) {

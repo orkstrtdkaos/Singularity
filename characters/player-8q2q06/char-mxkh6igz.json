@@ -226,40 +226,28 @@
         "player": "\"Halvard, with me.\" I go down to the drainage cut where the Kept Hunger still stands and put Unbearable Word to it, the one true thing it can't bear, to stop it before it comes up onto the terrace again.",
         "summary": "Vell took Halvard down to the drainage cut and spoke Unbearable Word to the Kept Hunger, stilling it and loosening its rotted seal.",
         "narration": "You walk the length of the terrace wall with Halvard a step behind, past the hauling hands, who have stopped their rope again to watch you go, and down the slope to where the drainage cut opens in the stone. The Kept Hunger stands at its mouth with its back to you. It is grey and tall, lopsided, and the rotted seal on its chest hangs from one strap. White frost rims the stones around its feet and stops a stride short of yours. Halvard halts at your shoulder and does not speak.\n\nYou stand where it would have to turn to see you and say the one thing you know to be so: \"You were built to keep a thing, and the keeping failed, and nobody came to tell you it was over. You aren't holding anything now. You are only holding.\" You are certain of every word, and that is why it lands. The vessel does not flinch. It stops moving altogether, the way a hand stops when it forgets what it was reaching for. The frost ring shivers once and goes still. Something inside the grey shell makes a low sound like a latch giving, and the strap holding the seal lets go and drops it to the wet stone.\n\nIt does not turn on you or come up the slope. It stands there, emptied of its errand, and you feel the cost in your own chest, where the word came out of you and will not go back in. Quill's hand finds your sleeve. Up on the wall the rope-hands have gone quiet. Halvard is looking at the fallen seal, then at you, with the face of someone deciding what he just saw."
+      },
+      {
+        "player": "Ask Quill what the vessel was built to hold, now that it has stopped.",
+        "summary": "Vell asked Quill what the Kept Hunger was made to hold; Quill read it as a vessel that kept one thing still, whose seal rotted and left its keeping running on nothing, and cannot say whether what it held is gone or loose.",
+        "narration": "Quill lets go of your sleeve, one finger at a time, and steps up beside you, careful to stay out of the frost. She does not take out a notebook. She looks at the vessel's back, at the strap that is all that holds the seal, and for once she speaks slowly.\n\n\"I think it was made to keep one thing still,\" she says. \"Not to hurt it. To hold it the way you'd hold a hand that's shaking. The old Ashwarden vessels weren't weapons. They were arms around something.\" She nods at the fallen seal on the wet stone. \"That rim is a closing-ring, the kind they set when the thing inside would never be done being kept. It rotted, and the keeping went on without it. Oh. That's why it reached for the terrace. It wasn't hunting. It was trying to keep what was nearest.\" She swallows. \"Which means what it was holding is either gone or loose. I can't tell which from here, and I don't like that I can't.\"\n\nThe frost has stopped. The vessel stands as you left it, its errand gone out of it, and up the slope the rope-hands have not gone back to hauling. Halvard has not said a word since the cut. He is looking at the seal on the stone, then at you, and his hand has gone to the kerchief on his forearm without his noticing."
       }
     ],
     "lastTurn": {
-      "narration": "You walk the length of the terrace wall with Halvard a step behind, past the hauling hands, who have stopped their rope again to watch you go, and down the slope to where the drainage cut opens in the stone. The Kept Hunger stands at its mouth with its back to you. It is grey and tall, lopsided, and the rotted seal on its chest hangs from one strap. White frost rims the stones around its feet and stops a stride short of yours. Halvard halts at your shoulder and does not speak.\n\nYou stand where it would have to turn to see you and say the one thing you know to be so: \"You were built to keep a thing, and the keeping failed, and nobody came to tell you it was over. You aren't holding anything now. You are only holding.\" You are certain of every word, and that is why it lands. The vessel does not flinch. It stops moving altogether, the way a hand stops when it forgets what it was reaching for. The frost ring shivers once and goes still. Something inside the grey shell makes a low sound like a latch giving, and the strap holding the seal lets go and drops it to the wet stone.\n\nIt does not turn on you or come up the slope. It stands there, emptied of its errand, and you feel the cost in your own chest, where the word came out of you and will not go back in. Quill's hand finds your sleeve. Up on the wall the rope-hands have gone quiet. Halvard is looking at the fallen seal, then at you, with the face of someone deciding what he just saw.",
-      "sceneSummary": "Vell took Halvard down to the drainage cut and spoke Unbearable Word to the Kept Hunger, stilling it and loosening its rotted seal.",
+      "narration": "Quill lets go of your sleeve, one finger at a time, and steps up beside you, careful to stay out of the frost. She does not take out a notebook. She looks at the vessel's back, at the strap that is all that holds the seal, and for once she speaks slowly.\n\n\"I think it was made to keep one thing still,\" she says. \"Not to hurt it. To hold it the way you'd hold a hand that's shaking. The old Ashwarden vessels weren't weapons. They were arms around something.\" She nods at the fallen seal on the wet stone. \"That rim is a closing-ring, the kind they set when the thing inside would never be done being kept. It rotted, and the keeping went on without it. Oh. That's why it reached for the terrace. It wasn't hunting. It was trying to keep what was nearest.\" She swallows. \"Which means what it was holding is either gone or loose. I can't tell which from here, and I don't like that I can't.\"\n\nThe frost has stopped. The vessel stands as you left it, its errand gone out of it, and up the slope the rope-hands have not gone back to hauling. Halvard has not said a word since the cut. He is looking at the seal on the stone, then at you, and his hand has gone to the kerchief on his forearm without his noticing.",
+      "sceneSummary": "Vell asked Quill what the Kept Hunger was made to hold; Quill read it as a vessel that kept one thing still, whose seal rotted and left its keeping running on nothing, and cannot say whether what it held is gone or loose.",
       "choices": [
         {
-          "label": "Ask Quill what the vessel was built to hold, now that it has stopped.",
+          "label": "Kneel by the fallen seal and read it with Plain Seeing, before the rain takes the stone",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "falsehood_truth": 0.4
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Kneel and read the fallen seal with Plain Seeing before anyone touches it.",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "scout",
             "careful"
           ],
           "abilityId": "the_plain_seeing",
@@ -270,15 +258,34 @@
           "emergenceId": null
         },
         {
-          "label": "Go back up to Corvin and ask him plainly who opened the bundle, now that the terrace is quiet.",
+          "label": "Turn to Halvard and ask what he made of the seal, and of what he saw you do",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "negotiate"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Go back up to Corvin and ask him to name who opened the bundle, while he is still willing",
           "attribute": "social",
           "subAttribute": "presence",
-          "axes": {},
-          "difficulty": "normal",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "plan"
+            "scout"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -288,16 +295,17 @@
           "emergenceId": null
         },
         {
-          "label": "Step toward the vessel and say something kinder to it, to see whether anything of what it kept is left to answer.",
+          "label": "Speak to the Kept Hunger again, gently, and see whether it answers to anything now",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "hard",
+          "axes": {
+            "violence_peace": 0.4
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
             "calm",
-            "risky"
+            "comfort"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -307,43 +315,24 @@
           "emergenceId": null
         }
       ],
-      "deeds": [
-        {
-          "description": "Spoke a true word that stilled the Kept Hunger at the drainage cut, ending its reach for the terrace",
-          "tags": [
-            "valor",
-            "truth"
-          ],
-          "weight": 2,
-          "communityId": "harmonic_heights_terrace"
-        }
-      ],
+      "deeds": [],
       "characterDeltas": {
-        "xp": 15
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
-      "ledgerEvents": [
-        {
-          "what": "Vell stilled the Kept Hunger at the drainage cut with a spoken truth; its rotted seal fell loose and it stopped reaching for the living",
-          "tags": [
-            "the-kept-hunger",
-            "truth"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {},
-          "impactsLocal": true
-        }
-      ],
+      "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and thinning frost. The terrace wall and the Warden Council's hall are above and behind.",
+        "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and a frost ring that has stopped spreading. The terrace wall and the Warden Council's hall are above and behind.",
         "npcsPresent": [
           {
             "name": "Halvard Ness",
-            "state": "standing at Vell's shoulder, watching the fallen seal and then Vell"
+            "state": "standing at Vell's shoulder, silent, one hand on the kerchief at his forearm, looking from the fallen seal to Vell"
           },
           {
             "name": "Quill",
-            "state": "holding Vell's sleeve, quiet"
+            "state": "standing beside Vell, out of the frost, having just given her reading of the vessel"
           },
           {
             "name": "the Kept Hunger",
@@ -365,7 +354,7 @@
           "the terrace wall above"
         ],
         "threads": [
-          "What the Kept Hunger was built to hold, and what it is now that it has stopped",
+          "Whether what the vessel held is gone or loose",
           "Corvin will name who opened the bundle if asked plainly",
           "The fallen seal has not been read",
           "Halvard has not yet said what he thinks of what he saw"
@@ -374,15 +363,13 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "the-lawspeaker-of-the-lower-terrace",
-          "here": false,
-          "note": "Left on his bench by the hall wall while Vell went down to the drainage cut."
-        },
-        {
-          "op": "update",
-          "npcId": "rope-hauling-woman",
-          "here": false,
-          "note": "Stopped hauling rope on the terrace wall to watch Vell go down to the cut."
+          "npcId": "quill",
+          "here": true,
+          "note": "Read the Kept Hunger as an Ashwarden keeping-vessel, made to hold one thing still, and admitted she cannot tell whether what it held is gone or loose.",
+          "learned": [
+            "The vessel's rim is a closing-ring, set for something never done being kept"
+          ],
+          "relationshipDelta": 0
         }
       ],
       "codexUpdates": [
@@ -390,49 +377,37 @@
           "topic": "the-kept-hunger",
           "label": "The Kept Hunger",
           "kind": "lore",
-          "fact": "A spoken true word, one it could not bear, stilled the vessel and loosened its rotted seal. It stopped reaching for the living and stood where it was.",
+          "fact": "Quill reads it as a keeping-vessel, one of the Ashwardens' arms-around-something works, not a weapon: it reached for the terrace because it was trying to keep what was nearest after its seal rotted. Whether its original charge is gone or loose is unknown.",
           "links": [
             "harmonic-heights-terrace",
-            "unbearable-word"
+            "ashwarden"
           ]
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Vell stilled the Kept Hunger at the mouth of the drainage cut with Unbearable Word; its rotted seal fell loose and the frost ring stopped spreading.",
-          "by": "Vell Saumblau",
-          "to": "the Kept Hunger",
+          "text": "Quill reads the Kept Hunger as an Ashwarden keeping-vessel, built to hold one thing still and not to harm it, with a closing-ring seal; she cannot tell whether what it held is gone or loose.",
+          "subjectId": "the-kept-hunger",
           "at": "the mouth of the drainage cut below the lower terrace"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "At dawn the Kept Hunger was stilled at the mouth of the drainage cut; its rotted seal lies fallen on the wet stone and the frost there has stopped spreading.",
-          "subPlace": {
-            "name": "The Drainage Cut",
-            "parent": "harmonic_heights_terrace",
-            "note": "A dry drainage cut below the lower terrace where the Kept Hunger came up and was stilled.",
-            "visited": true
-          }
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short walk down the slope and the working"
+        "why": "a quiet exchange at the cut"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and thinning frost. The terrace wall and the Warden Council's hall are above and behind.",
+      "setting": "Outdoors at the mouth of the dry drainage cut below the lower terrace of Harmonic Heights, dawn, early rains. Wet stone and a frost ring that has stopped spreading. The terrace wall and the Warden Council's hall are above and behind.",
       "npcsPresent": [
         {
           "name": "Halvard Ness",
-          "state": "standing at Vell's shoulder, watching the fallen seal and then Vell"
+          "state": "standing at Vell's shoulder, silent, one hand on the kerchief at his forearm, looking from the fallen seal to Vell"
         },
         {
           "name": "Quill",
-          "state": "holding Vell's sleeve, quiet"
+          "state": "standing beside Vell, out of the frost, having just given her reading of the vessel"
         },
         {
           "name": "the Kept Hunger",
@@ -454,13 +429,13 @@
         "the terrace wall above"
       ],
       "threads": [
-        "What the Kept Hunger was built to hold, and what it is now that it has stopped",
+        "Whether what the vessel held is gone or loose",
         "Corvin will name who opened the bundle if asked plainly",
         "The fallen seal has not been read",
         "Halvard has not yet said what he thinks of what he saw"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-drainage-cut",
       "name": "The Drainage Cut",
@@ -471,7 +446,8 @@
     "schemaVersion": 1,
     "day": 5,
     "hour": 6,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "quill"
@@ -2754,7 +2730,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 71,
+    "turnsSinceOffer": 72,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6253,11 +6229,13 @@
         "facts": [
           "[d5] Long ago the Ashwardens built a vessel to contain something that fed on stillness and held the living in place. They sealed it in the high stone of Harmonic Hei",
           "[d5] [d5] The Kept Hunger broke off from Vell and Quill without a chase and turned back toward the drainage cut, as though it had lost its errand; its frost ring on the stone did not spread.",
-          "[d5] A spoken true word, one it could not bear, stilled the vessel and loosened its rotted seal. It stopped reaching for the living and stood where it was."
+          "[d5] A spoken true word, one it could not bear, stilled the vessel and loosened its rotted seal. It stopped reaching for the living and stood where it was.",
+          "[d5] Quill reads it as a keeping-vessel, one of the Ashwardens' arms-around-something works, not a weapon: it reached for the terrace because it was trying to keep what was nearest after its seal rotted. Whether its original charge is gone or loose is unknown."
         ],
         "links": [
           "harmonic-heights-terrace",
-          "unbearable-word"
+          "unbearable-word",
+          "ashwarden"
         ],
         "aliases": [],
         "createdDay": 5,
@@ -6864,17 +6842,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 30.601821257052055,
-    "patient": 2.840657179410864,
-    "craft": 0.208106753070393,
-    "generous": 1.0421397135296306,
-    "cautious": 16.69703936154702,
-    "strategic": 10.16831454855177,
-    "social": 15.468880416783051,
-    "risky": 4.439838181239773,
-    "carousing": 0.268064939787834,
-    "ruthless": 3.249489653509742,
-    "physical": 1
+    "cerebral": 30.836775725625753,
+    "patient": 2.7696407499255926,
+    "craft": 0.20290408424363318,
+    "generous": 1.0160862206913899,
+    "cautious": 17.279613377508344,
+    "strategic": 9.914106684837975,
+    "social": 15.082158406363474,
+    "risky": 4.328842226708779,
+    "carousing": 0.2613633162931382,
+    "ruthless": 3.168252412171998,
+    "physical": 0.975
   },
   "aptitudes": [
     "strategist",
@@ -6884,7 +6862,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 63,
+  "actionCount": 64,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7144,15 +7122,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797121110090,
-  "rev": 191,
+  "updatedAt": 1797121188825,
+  "rev": 192,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 3
+    "the_echo_vale": 4
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7509,10 +7487,10 @@
     {
       "id": "sess-2",
       "startedAt": "2026-12-12T23:43:21.551Z",
-      "lastAt": "2026-12-12T23:57:53.582Z",
+      "lastAt": "2026-12-13T00:19:48.814Z",
       "startDay": 165,
-      "endDay": 165,
-      "beats": 3
+      "endDay": 166,
+      "beats": 4
     }
   ],
   "filmsUnlocked": {
@@ -7826,31 +7804,38 @@
       "by": "Vell Saumblau",
       "to": "the Kept Hunger",
       "at": "the mouth of the drainage cut below the lower terrace"
+    },
+    {
+      "id": "the-kept-hunger",
+      "text": "Quill reads the Kept Hunger as an Ashwarden keeping-vessel, built to hold one thing still and not to harm it, with a closing-ring seal; she cannot tell whether what it held is gone or loose.",
+      "day": 5,
+      "subjectId": "the-kept-hunger",
+      "at": "the mouth of the drainage cut below the lower terrace"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 61,
-    "choices": 60,
+    "sceneSummary": 62,
+    "choices": 61,
     "questUpdates": 55,
-    "scene": 60,
-    "factUpdates": 37,
-    "codexUpdates": 51,
+    "scene": 61,
+    "factUpdates": 38,
+    "codexUpdates": 52,
     "placeUpdates": 29,
-    "sceneEnded": 59,
+    "sceneEnded": 60,
     "generateRequest": 2,
-    "characterDeltas": 48,
-    "npcUpdates": 51,
-    "timeOps": 52,
+    "characterDeltas": 49,
+    "npcUpdates": 52,
+    "timeOps": 53,
     "_engineClosedScene": 2,
     "ledgerEvents": 2,
     "gambitApt": 1,
     "moveTo": 7,
     "newEncounter": 1
   },
-  "_opTurns": 61,
+  "_opTurns": 62,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8129,9 +8114,9 @@
   ],
   "skillUses": {
     "craft": 1,
-    "study": 27,
+    "study": 28,
     "help": 2,
-    "careful": 36,
+    "careful": 37,
     "scout": 9,
     "investigate": 25,
     "analyze": 10,
@@ -8254,7 +8239,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 25,
+  "_sincePair": 26,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [

@@ -21467,7 +21467,7 @@ function renderSkillWheel(selectedId = null, status = "") {
     : sel.band === "far" ? `costs more — +${CONTENT.skillCapacity?.bandCost?.far ?? 2} skill points, ${Math.max(2, sel.penalty)} steps out`
     : "learnable") : "";
   const sealedSel = sel && sel.isPrecursor && !sel.precursorUnlocked; // SNG-129: narrative-locked precursor
-  const details = sel ? `<div class="map-details">
+  const details = sel ? `<div class="map-details" id="craft-card">
     <div class="map-details-head"><h3>${esc(sel.name)}</h3>
       <span class="rep-band" style="border-color:${traditionColor(sel.cls)};color:${traditionColor(sel.cls)}">${esc(traditionLabel(sel.cls))} · Tier ${sel.tier}</span>
       ${sel.owned ? `<span class="rep-band trusted">owned</span>` : sealedSel ? `<span class="rep-band" style="border-color:var(--accent);color:var(--accent)">✦ sealed</span>` : ""}</div>
@@ -21532,6 +21532,10 @@ function renderSkillWheel(selectedId = null, status = "") {
     </details>
 
     ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent); margin-bottom:8px">${esc(status)}</div>` : ""}
+    ${/* Aevi's F152: a craft's card opens BELOW the wheel, off the bottom of a laptop screen, so a click on a node
+         changed nothing a player could see. Say where it went, and let them go there. (A link, not a self-scroll:
+         §238 keeps self-scrolling to the waits.) */""}
+    ${sel ? `<div class="hint wheel-sel-note"><a href="#craft-card">${esc(sel.name)}: its card is below the wheel ↓</a></div>` : ""}
     <div class="wheel-split">
     <div class="graph-wrap" id="graph-wrap">
       <div class="graph-zoom-ctl">
@@ -21633,7 +21637,7 @@ function renderSkillWheel(selectedId = null, status = "") {
     if (wheelSelTrads.has(tid)) wheelSelTrads.delete(tid); else wheelSelTrads.add(tid);
     renderSkillWheel(selectedId, status);
   };
-  document.getElementById("wheel-back").onclick = () => { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else renderCharacterScreen(); }; // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
+  document.getElementById("wheel-back").onclick = () => { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else if (rt === "play") renderPlay(character.activeScene?.lastTurn || null, {}); else renderCharacterScreen(); }; // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
   document.getElementById("wheel-list").onclick = () => { graphViews[graphSurface] = null; renderSkillGraph(); };
 }
 
@@ -24129,7 +24133,7 @@ function renderCharacterScreen() {
         return `<div class="cs-lately">
           <div class="craft-tier-label">Lately</div>
           ${recent.map(t => `<p class="map-details-desc" style="margin:4px 0">${esc(smartClamp(playerText(t), 320))}</p>`).join("")}
-          <button class="opt" id="cs-goto-chronicle" style="margin-top:4px">📜 The whole chronicle${ch.length ? ` — ${ch.length} entries` : ""}</button>
+          <button class="opt" id="cs-goto-chronicle" style="margin-top:4px">📜 The whole chronicle${ch.length ? ` — ${ch.length} entr${ch.length === 1 ? "y" : "ies"}` : ""}</button>
         </div>`;
       })()}</div>` : ""}
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Attributes ${infoDot("growth.attributes")} <span class="hint" style="text-transform:none">(full value up to ${soft}, +5 a point after that, up to ${cap})</span></h3>
@@ -24314,7 +24318,7 @@ function renderCharacterScreen() {
     el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCompanionPanel(el.dataset.companion); } };
   }
   const luBtn2 = document.getElementById("cs-levelup"); if (luBtn2) luBtn2.onclick = () => renderLevelUp();
-  const sgBtn = document.getElementById("cs-skillgraph"); if (sgBtn) sgBtn.onclick = () => { wheelLearnMode = false; renderSkillWheel(); }; // SNG-218 §3: full kit view (owned crafts shown)
+  const sgBtn = document.getElementById("cs-skillgraph"); if (sgBtn) sgBtn.onclick = () => { wheelReturnTo = null; wheelLearnMode = false; renderSkillWheel(); }; // SNG-218 §3: full kit view (owned crafts shown)
   const repBtn = document.getElementById("cs-repair"); if (repBtn) repBtn.onclick = () => renderRepairScreen();
   wireCharacterTabs();
   // SNG-053 form editor: describe the character's physical form so the portrait renders it
@@ -30859,7 +30863,7 @@ function renderPlay(turn, opts = {}) {
   // ✅ AEVI item 3 — the wheel, from the abilities panel. ⛑ `wheelLearnMode` is the same flag the Level-Up screen's own
   // "Browse crafts on the wheel" sets, so the two doors land on the same surface in the same mode.
   const swBtn = document.getElementById("sidebar-wheel");
-  if (swBtn) swBtn.onclick = () => { wheelLearnMode = (character.skillPoints || 0) > 0; renderSkillWheel(); };
+  if (swBtn) swBtn.onclick = () => { wheelLearnMode = (character.skillPoints || 0) > 0; wheelReturnTo = "play"; renderSkillWheel(); };   // Aevi's F155: its Back comes back to the story, not the sheet
   const invBtn = document.getElementById("open-inventory"); if (invBtn) invBtn.onclick = () => renderInventoryScreen();
   const feedNav = document.getElementById("open-feed"); if (feedNav) feedNav.onclick = () => renderFeed();
   const postBtn = document.getElementById("post-to-feed"); if (postBtn) postBtn.onclick = () => postTurnToFeed(turn); // SNG-168 §2

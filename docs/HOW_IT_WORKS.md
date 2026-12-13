@@ -610,8 +610,9 @@ working papers; **this is the answer.**
 | 12-13 | ✅ **THE SUITES READ A FILE ONCE, AND THE LEDGER READS THEIR REPORTS (CCODE-785)** | Aevi asked for a faster push. Three suites read the same files hundreds of times over, and the verification ledger ran smoke, content_ci and wiring_audit a second time to see what they say | A text file is read once per process and forgotten when anything writes or a child runs (`tests/lib/remember_reads.mjs`). `run_tests.mjs` hands the ledger the three reports; run alone it still runs them itself, and a report that stops short counts as a suite that did not finish. 162 s to 60 s, 33 suites. ⚠ Seven suites still read the live saves, for what must hold of ANY save; the hook's comment now says so | §180, §471 |
 | 12-13 | ✅ **EVERYBODY THE ROUND WAITS FOR HAS A CLOCK, AND THE LEAD IS NEVER WITH SOMEBODY WHO IS AWAY (CCODE-786, Aevi's 4c, U45, P45)** | Only the LAST one missing was played after ten minutes. Two who were missing were left to the leader, and a leader who was missing held everybody | Each is timed from when the round began to wait for them, or the last sign of them; when all who are missing are past `awayMinutes` the GM plays them and the round is told. Touching the page, talking, or "I'm still here" is a sign. The lead goes to whoever chose first this round, else who has been in the party longest, the telling says so, and it does not go back by itself. Nobody can hand it to somebody who is away | §471 |
 | 12-13 | ✅ **A NAME THE GM WAS NOT SHOWN IS WRITTEN DOWN (CCODE-788, Aevi's "look before you name")** | A second Corvin, with another surname, had walked into a scene that had one | Each telling is read for names against what the prompt said of this story: on record and not shown, a fuller name for somebody, another with somebody's given name, or on no record. The last thirty and how many tellings were read are in the dev report (`names`). ⛔ A log: nothing is asked again and nothing is changed. Six names in the 289 tellings the saves hold, five of them places or people on no record and one a word (Braille) | §472 |
+| 12-13 | ✅ **A JOURNEY NOBODY ASKED FOR, AND A QUESTION NOBODY COULD SEE (CCODE-789, Aevi's F160)** | Vell's choice was to ask Hessa "what she saw go into the hall". That was read as Vell going to a hall, and "the hall" as part of The Hall of Mirrors: 607 days away, and never heard of. The question it raised stood above the place header, off the screen from the choices it held, so every choice looked dead | What follows an asking, a telling or a watching is not the player's own move (`ownMoves`). A guess has to name the place: its whole name, or part of it for a place they know (`guessHolds`, `engine/intent.js`). Over 296 acts in the saves only that one reads differently. The question stands directly above the choices, which are greyed while it does, says what was chosen, and comes into view whenever it holds something back (`showAsked`, `app.js`) | §473 |
 
-**Last verified: 2026-12-13 · v2.32.7 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.32.8 · 432 crafts.**
 
 ---
 
@@ -2606,7 +2607,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 31,128 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 31,139 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

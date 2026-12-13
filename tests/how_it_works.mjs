@@ -18907,9 +18907,10 @@ console.log("\n── §238 · the frame the receipt is printed inside ──");
   // "no `scrollIntoView` here, §238 holds the page to one" counted as a second call and reddened the gate for
   // OBEYING it. Fourth time in this repo; the rule is in my notes and I committed it again.
   const code238 = A238.split("\n").filter(l => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
-  check("§238: ⛔ …and only a waiting state scrolls itself into view (the GM's, and at a party's table the others'), never anything else",
+  check("§238: ⛔ …and only a waiting state scrolls itself into view (the GM's, at a party's table the others', and a question that holds what the player just pressed), never anything else",
     /getElementById\("thinking-now"\)\?\.scrollIntoView/.test(code238) && /getElementById\("table-status"\)\?\.scrollIntoView/.test(code238)   // CCODE-776: my choice is locked, and who is still choosing is what I wait on
-    && (code238.match(/scrollIntoView/g) || []).length === 2,
+    && /^\s*el\.scrollIntoView/m.test(code238.slice(code238.indexOf("function showAsked("), code238.indexOf("async function onChoice("))) && (code238.match(/showAsked\(\)/g) || []).length === 4   // CCODE-789: the game waits on the player; its three callers are a choice pressed, words sent, and the press that raised it
+    && (code238.match(/scrollIntoView/g) || []).length === 3,
     `${(code238.match(/scrollIntoView/g) || []).length} self-scroll(s) in code`);
   check("§238: …and the hardest wait in the game — the fight ending — says what it is doing",
     /The fight is over — telling/.test(A238));
@@ -40398,6 +40399,22 @@ console.log("\n── §472 · a name the GM used and was not shown is written d
   check("§472: ⛔ it is read against what the GM had of this story and not against the rules, whose examples have people in them; a round is read once, by whoever told it", /const shownTo = \(t\) => \[t\.world, t\.scene, t\.state, t\.player\]/.test(GMS) && (GMS.match(/shown: shownTo\(t\)/g) || []).length === 2 && /if \(result\.shown\) noteNamesTold\(/.test(VA) && /if \(result && shown\) noteNamesTold\(\[result\.shared,/.test(VA) && (VA.match(/noteNamesTold\(/g) || []).length === 3);
   const { buildDevReport } = await import("../engine/devreport.js");
   check("§472: the dev report carries it, with how many tellings were read", buildDevReport({ _namesTold: { read: 9, found: 1, last: [{ name: "Corvin Vale" }] } }).names.read === 9 && buildDevReport({}).names === null);
+}
+
+/* ═════ §473 — A JOURNEY NOBODY ASKED FOR, AND A QUESTION NOBODY COULD SEE (CCODE-789; Aevi's F160) ═════ */
+console.log("\n── §473 · a guess names a place or it is no guess, and what holds the choices stands with them (CCODE-789) ──");
+{
+  const { ownMoves: O, guessHolds: G } = await import("../engine/intent.js"), VA = rd("app.js"), CSS = rd("style.css");
+  const mirrors = { name: "The Hall of Mirrors" }, heights = { name: "Harmonic Heights — Lower Terrace", aliases: ["Stillwater's Rest"] }, inn = { name: "The Wayhouse" };
+  check("§473: ⛔ Vell's own choice: what Hessa SAW go into the hall is not where Vell is going", !/go into/.test(O("Cross to Hessa on the wall and ask quietly what she saw go into the hall")) && /^Cross to Hessa on the wall and ask/.test(O("Cross to Hessa on the wall and ask quietly what she saw go into the hall")));
+  check("§473: a journey of one's own is left as it was, and so is one that comes after the asking", O("Head back to Millbrook before dark") === "Head back to Millbrook before dark" && /go to the mill/.test(O("Ask Coll where the key is, then go to the mill")) && O("Go to the mill. Ask what he saw.").startsWith("Go to the mill.") && O(null) === "");
+  check("§473: ⛔ part of a name is not a place nobody has told them of, near or far, and not a far one they do know", !G("the hall", mirrors) && !G("the hall", mirrors, { near: true }) && !G("the hall", mirrors, { known: true }));
+  check("§473: part of a name will do for a place they know, here, or written as a name", G("the hall", mirrors, { known: true, near: true }) && G("the Heights", heights, { known: true }) && !G("the Heights", heights));
+  check("§473: the whole name will do written as a name, or here, or known; an old name and the part before the dash are whole names", G("The Hall of Mirrors", mirrors) && G("Harmonic Heights", heights) && G("Stillwater's Rest", heights) && G("the wayhouse", inn, { near: true }) && G("the wayhouse", inn, { known: true }) && !G("the wayhouse", inn));
+  const ti = VA.slice(VA.indexOf("function travelIntentOf("), VA.indexOf("/** CCODE-762: the place as the player"));
+  check("§473: the app asks both before it raises a journey, and looks among the places the character knows first", /filter\(Boolean\)\.map\(ownMoves\)/.test(ti) && /if \(!guessHolds\(cand, all\[destId\], \{ known: knows\(destId\)/.test(ti) && ti.indexOf("filter(([id]) => knows(id))") < ti.indexOf("|| resolveLocationId(cand, all,"));
+  check("§473: ⛔ the question is put in directly above the choices, which are greyed while it stands; with no choices on the page it still shows", /\$\{main\.slice\(0, at\)\}\$\{asked\}<div class="choices waiting">/.test(VA) && /: main \+ asked;/.test(VA) && /\.choices\.waiting \.choice/.test(CSS) && /aria-disabled="true"/.test(VA));
+  check("§473: ⛔ whatever it holds back brings the player to it: a choice, typed words, and the moment it is asked; and what was typed stays", (VA.match(/if \(character\._pendingIntent\) \{ showAsked\(\); return; \}/g) || []).length === 2 && /redrawPlay\(\);\n\s*showAsked\(\);/.test(VA.replace(/\r/g, "")) && !/Answer the moment of intent first/.test(VA) && /scrollIntoView\(\{ block: "center" \}\)/.test(VA.slice(VA.indexOf("function showAsked("), VA.indexOf("async function onChoice("))));
 }
 
 /* ══════════ REPORT ══════════ */

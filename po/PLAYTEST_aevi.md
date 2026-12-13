@@ -89,6 +89,34 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 As a player: the first scene took the opening's own words ("a symbol before it is a door") and the place answered my feeling instead of my dice; I wanted to keep going. As a designer: the failure was the better beat; the 24% on her own best craft is P6 again. Two smaller things: "aided by Writing Case, Marrow" sits two lines above "(Marrow −0.05)", so the companion both helps and costs and the card doesn't say how (U3's family); and Marrow was "her feathers" in the first scene and "its" afterwards (F158). Also, the GM's first person for her is **Ilse** again: Ilse Corvane Hathe (Vell's Cantor), the Ilse at Klee's chantry, and now Ilse Marenne Tideward (**U52**).
 
+**d. Regression** (live, 1012 px, Maren's play screen; findings not re-checked in Sessions 24–26 first):
+- **F139 / P47** still open, and the opening door does it too (above, F164); seen live after the reload on v2.32.7: "+16 experience" for three beats, "bond with undefined", the "pattern_sense" note.
+- **F48** open: the header says The Tide Steps after she climbed to the grief arcade.
+- **F140 / P48** open: a new character's "Your work while you were elsewhere" carries a stranger's arc (Morvane of the Harvest Hand).
+- **F104** open: `gen-object-object` still in 4 of Erik's saves, `world/canon/valley.json`, `world/people/valley.json`, `world/ledger/2026-08.json`.
+- **U16** not reproduced: Marrow is listed once, under Companions, at bond 0 (Klee's case was at bond 2.5).
+- **F3** 54 of 119 controls under 24 px on the play screen, nearly all inline name links (an inline-text exception under 2.5.8); **F17** 10 font sizes, smallest 9.5 px. Both as before.
+
+**e. Interface review (Impeccable lens), on changed or never-audited screens only.**
+
+⚠️ DEGRADED: single-context (scheduled run; no reviewer agent; the Impeccable detector not run, its playbooks read from github.com/pbakaus/impeccable and applied by eye, plus an in-page script for contrast, target size, font sizes, labels and sideways overflow). Not checked: performance, theming tokens, keyboard order, a real screen reader, SVG text contrast (the script reads CSS `color`, not `fill`).
+
+Audited this run (never audited before: the opening door's five screens), live at 1012 px and in a 390 px iframe:
+
+| Screen | Controls | Under 24 px | Contrast fails | Font sizes (smallest) | Unlabelled | Sideways at 390 |
+|---|---|---|---|---|---|---|
+| Before the scene (form) | 7 | 0 | 0 | 3 (12) | 0, all five fields tied | no |
+| The openings | 4 | 0 | 0 | 6 (10.5, the tag line) | 0 | no |
+| A scripted beat | 4 | 0 | 0 | 3 (14) | 0 | no |
+| Someone stayed | 8 | 0 | 0 | 5 (12) | 0, but the pick by colour only (F163, fixed) | no |
+| Who you turned out to be | 3 | 0 | 0 | 8 (**8.5**, the circle) | the circle (F162, fixed) | no |
+
+Read by eye: the door is the calmest flow in the game: one question per screen, strong copy, and every screen works at 390. Two weaker spots: the circle at 390 px is decoration (labels about 4 px; the three cards under it carry the answer), and the background is a 40-item select with the gloss below it (a choice that shapes the character, in the least browsable control there is). Neither is a small fix; both are design (`/impeccable adapt`, `/impeccable onboard`), for Erik and me. The companion field's "female (as written)" is F158.
+
+Skipped, each said:
+- **The party block**: changed in v2.32.7 (CCODE-786, the away timer: "I'm still here", touch-as-presence, the lead line). Not audited: it shows only inside Vell's party, which the live session is playing from 08:50. For the next run once the live-session line is gone.
+- Every other screen in the ledger below: unchanged since its last audit (v2.32.7 touched only the party code and index.html's cache stamps).
+
 **New findings (Session 27)**
 - **F157 (P3, copy) — the aside shows `*…*` as literal asterisks.** Where: `app.js` ~30361 renders `opts.aside` escaped inside one `<em>`; three writers mark text with `*…*`: the new character's thread (~11174), the step notes (~29721), "The scene stands, but part of this turn's bookkeeping didn't land…" (~29724). Fix: strip the pairs before escaping (the block is already italic). **Fixed on PR #22.** `/impeccable clarify`.
 - **F158 (P2, spoiler) → P56 — the creation field names Marrow "female (as written)", and the first scene said "her feathers".** `content/packs/valley/companions/marrow.json` keeps `sex`/`gender: "female"` as the truth and Erik's 2026-09-01 ruling says the presentation stays "it" until bond 10: "the deniability IS the design". `companionGenderField` (`app.js` ~10923) prints `base.gender`. Ready for CCode (the ruling exists). Details in P56.
@@ -1859,9 +1887,31 @@ that says nothing and lists a character that wasn't saved. He also found the cau
 | P56 | 12-13 | **A companion's hidden truth is given away at creation** (F158). The opening door's "Someone stayed" field reads "MARROW IS: female (as written)"; Marrow's file keeps `gender: "female"` as the truth, and Erik's ruling (2026-09-01, `_sexRuling_20260901`) is that she presents as "it" until bond 10, "the deniability IS the design". The first scene then wrote "shakes the water off her feathers" (later beats say "its"). Ready for CCode: the ruling exists. | Where: `app.js` ~10923 `companionGenderField` prints `base.gender`; the companion's presented gender reaches the GM the same way. Reproduce: New Character → Play the opening → any opening → pick Marrow. Proposed: a companion with a staged reveal carries a `presents` value (Marrow: "it"); the field says "it (as written)", and the GM gets the presented form until the reveal stage. Check the other sleepers (Aevi the motes, Coil, Hush) for the same. Done when: picking Marrow shows no sex, and a first scene with Marrow uses "it". |
 | P57 | 12-13 | **The opening door starts a character over capacity** (F159). Maren Tollaway, level 1, made through the Thin Place: "No skill points yet · 3 of 2 learned crafts, and 4 more that take no room — at capacity". The describe door's character started at 2 of 2. **Needs Erik:** should the opening grant three counted crafts at level 1, or one fewer? | Where: the prologue's grant (`finishPrologue`, `app.js` ~11160) against `breadthCap` (`engine/skilltree.js` 146, `skillsKnownByLevel`). Reproduce: New Character → Play the opening → the Thin Place, any path; open the sheet. Done when: a new character from any door starts at or under its cap, or the sheet explains why it is over. |
 
+## Audit ledger (which screen was last audited, and at what)
+
+Started Session 27. A screen is audited again only if it was never audited, its lines in app.js/style.css/index.html changed since the commit named here, or a fix touched it. Sessions before 24 are named by session; their commits are in the log's history.
+
+| Screen | Last audited | Main at |
+|---|---|---|
+| Opening door: Before the scene, the openings, a scripted beat, Someone stayed, Who you turned out to be | S27 | 8889145b2 (v2.32.7) |
+| The wheel, at capacity, and a craft's card | S26 | cf83a6c54 |
+| Settings (sync boxes); the family feed | S25 | f2c73c8ca |
+| Settings (key, token, ratio); the Library | S24 | 690d0b2b9 |
+| Play-style chips and card; the popover | S23 | (S23) |
+| Plan (assess, run, the wall) | S22 | (S22) |
+| Map & Rest; the character list | S21 | (S21) |
+| The play screen at 390 and 768 px | S20 | (S20) |
+| The player picker; the describe door | S19 | (S19) |
+| The party block (keyboard) | S18 | (S18) — **changed in v2.32.7, due** |
+| The party panel and play column | S16 | (S16) |
+| The travel card and its states | S14 | (S14) |
+| The Quest Log and a quest page with its question boxes | S13 | (S13) |
+| The Map card, the inside view, the Codex person page | S12 | (S12) |
+| Quick start, the sheet, inventory | S3–S6 | (S6) |
+
 ## Not yet touched (so I know what I haven't seen)
 
-The **describe door** pressed end to end (Session 19: proposal, attributes, picks, companion, story, Begin; first scene read, not played) · The party's **table chat** was seen in Session 15 but nothing sent; rounds told and read from the record and in the sandbox (Session 17); **going with somebody** pressed by the live session, **away** seen played by the GM, the **scroll-back** used at 390 px in the sandbox (Session 17), a **cover** not yet; a message to a real partner is still untested · Play the opening (the second door) · the wheel **taking a craft** (opened and read in Session 9; Session 26 at capacity, 0 points: the card and its locks read, F152–F155; no craft taken yet) · Plan **assessed and run** with a model ✅ (Session 22: filled from the conversation, GM look, a wall, Adapt, one telling) · the Codex after turns ✅ (Session 16, with a claim in it) · "Mark this stage met" on a structured quest (seen, not pressed, Session 13) · the Map **Set out** with a model telling the legs (Set out, a perilous leg and an arrival pressed in the sandbox, Session 14) · a horse **bought or hired with crystal**, a flyer, a road craft (2.31.6) · rest: **Sleep** ✅ (Session 21, live, mid-scene; a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
+The **describe door** pressed end to end (Session 19: proposal, attributes, picks, companion, story, Begin; first scene read, not played) · The party's **table chat** was seen in Session 15 but nothing sent; rounds told and read from the record and in the sandbox (Session 17); **going with somebody** pressed by the live session, **away** seen played by the GM, the **scroll-back** used at 390 px in the sandbox (Session 17), a **cover** not yet; a message to a real partner is still untested · Play the opening ✅ (Session 27: the Thin Place, end to end; made the solo character) · the Waystation and the Debt openings · the wheel **taking a craft** (opened and read in Session 9; Session 26 at capacity, 0 points: the card and its locks read, F152–F155; no craft taken yet) · Plan **assessed and run** with a model ✅ (Session 22: filled from the conversation, GM look, a wall, Adapt, one telling) · the Codex after turns ✅ (Session 16, with a claim in it) · "Mark this stage met" on a structured quest (seen, not pressed, Session 13) · the Map **Set out** with a model telling the legs (Set out, a perilous leg and an arrival pressed in the sandbox, Session 14) · a horse **bought or hired with crystal**, a flyer, a road craft (2.31.6) · rest: **Sleep** ✅ (Session 21, live, mid-scene; a Breather tried in the sandbox, Session 11) · a fight · a skill battle ·
 a hold · a party **in a fight or on the road** (a shared scene started, joined and played live at 17:40) · read-aloud **with sound** (toggles in Session 9) · a real screen reader (keyboard order and page structure checked in Session 6; Quick start played by Klee
 and measured in Session 6) · the keyboard through the party block (Session 18: order follows the page, focus ring visible; "Go with somebody" not pressed) · the play screen at 390 px with a live turn ✅ (Session 20, in an iframe; a choice taken and told at 390) · the 2.30.0 "You may already have done this part of it" card ✅ (Session 22, live; "Not yet" pressed, "Yes" not yet) · the Plan wall's "Accept the failure and press on" and "Abandon" (Session 22 took Adapt) · Play-style after turns ✅ (Session 23: the chips, the card, the keyboard; nothing earned yet in 14 beats) · Settings and the Library ✅ (Session 24, live: read and measured; nothing changed in Settings) · the family feed ✅ (Session 25, live: read and measured; nothing posted) · the wheel and "Mark this stage met" remain the oldest untouched.
 

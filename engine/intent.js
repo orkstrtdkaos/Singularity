@@ -216,6 +216,20 @@ function wholeWordIn(hay, n) {
   const esc = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(^|[^\\p{L}\\p{N}])${esc}($|[^\\p{L}\\p{N}])`, "u").test(hay);
 }
+/** ⛔ CCODE-789 (Aevi's F160) — WHAT SOMEBODY ELSE DID IS NOT WHERE I AM GOING. "Ask quietly what she saw go into the hall" was read as her setting out for
+ *  a hall. The words after an asking, a telling or a watching, from the "what", "who" or "whether" on, are taken out before a journey is looked for; what
+ *  comes after a "then" is the player's own again. PURE. */
+export function ownMoves(text) {
+  return String(text || "").replace(/\b((?:ask|tell|told|say|said|wonder|learn|find out|hear|heard|see|saw|seen|watch|know|remember|explain|describe|show|check|read|work out|guess)\w*\b[^.;!?]*?)\b(?:what|who|whom|whose|which|whether|if|where|why|how|when)\b[^.;!?]*?(?=[.;!?]|,?\s+(?:and\s+)?then\b|$)/gi, "$1");
+}
+/** ⛔ CCODE-789 — DOES A GUESS FROM A FEW WORDS REALLY NAME THIS PLACE? "The hall" is part of The Hall of Mirrors, which was 607 days away and which she had never
+ *  heard of, and it held every choice on the page. The whole name (or the part before its dash, or an old name) will do for a place the character knows,
+ *  one in the region they stand in, or one written as a name. A part of a name will do only for a place they know, here or written as a name. PURE. */
+export function guessHolds(cand, loc, { known = false, near = false } = {}) {
+  const said = String(cand || ""), named = /\p{Lu}/u.test(said.replace(/^the\s+/i, ""));
+  const whole = placeNamesOf(loc).flatMap(n => [n, n.split(/\s+[—–-]\s+|,/)[0]]).map(n => n.replace(/^the\s+/, "").trim()).some(n => n && wholeWordIn(said.toLowerCase(), n));
+  return whole ? named || known || near : known && (near || named);
+}
 export function guessedDestination(text, locations = {}, hereId = null) {
   const hay = String(text || "").toLowerCase();
   if (!hay) return null;

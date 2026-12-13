@@ -21637,7 +21637,7 @@ function renderSkillWheel(selectedId = null, status = "") {
     if (wheelSelTrads.has(tid)) wheelSelTrads.delete(tid); else wheelSelTrads.add(tid);
     renderSkillWheel(selectedId, status);
   };
-  document.getElementById("wheel-back").onclick = () => { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else renderCharacterScreen(); }; // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
+  document.getElementById("wheel-back").onclick = () => { graphViews[graphSurface] = null; clearTimeout(_wheelLODTimer); _rerenderWheel = null; const rt = wheelReturnTo; wheelReturnTo = null; wheelLearnMode = false; wheelSuggestFilter = false; wheelBuyableFilter = false; if (rt === "levelup") renderLevelUp(); else if (rt === "play") renderPlay(character.activeScene?.lastTurn || null, {}); else renderCharacterScreen(); }; // SNG-218 §3: reset browse modes + cancel any pending LOD re-render
   document.getElementById("wheel-list").onclick = () => { graphViews[graphSurface] = null; renderSkillGraph(); };
 }
 
@@ -24318,7 +24318,7 @@ function renderCharacterScreen() {
     el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCompanionPanel(el.dataset.companion); } };
   }
   const luBtn2 = document.getElementById("cs-levelup"); if (luBtn2) luBtn2.onclick = () => renderLevelUp();
-  const sgBtn = document.getElementById("cs-skillgraph"); if (sgBtn) sgBtn.onclick = () => { wheelLearnMode = false; renderSkillWheel(); }; // SNG-218 §3: full kit view (owned crafts shown)
+  const sgBtn = document.getElementById("cs-skillgraph"); if (sgBtn) sgBtn.onclick = () => { wheelReturnTo = null; wheelLearnMode = false; renderSkillWheel(); }; // SNG-218 §3: full kit view (owned crafts shown)
   const repBtn = document.getElementById("cs-repair"); if (repBtn) repBtn.onclick = () => renderRepairScreen();
   wireCharacterTabs();
   // SNG-053 form editor: describe the character's physical form so the portrait renders it
@@ -30863,7 +30863,7 @@ function renderPlay(turn, opts = {}) {
   // ✅ AEVI item 3 — the wheel, from the abilities panel. ⛑ `wheelLearnMode` is the same flag the Level-Up screen's own
   // "Browse crafts on the wheel" sets, so the two doors land on the same surface in the same mode.
   const swBtn = document.getElementById("sidebar-wheel");
-  if (swBtn) swBtn.onclick = () => { wheelLearnMode = (character.skillPoints || 0) > 0; renderSkillWheel(); };
+  if (swBtn) swBtn.onclick = () => { wheelLearnMode = (character.skillPoints || 0) > 0; wheelReturnTo = "play"; renderSkillWheel(); };   // Aevi's F155: its Back comes back to the story, not the sheet
   const invBtn = document.getElementById("open-inventory"); if (invBtn) invBtn.onclick = () => renderInventoryScreen();
   const feedNav = document.getElementById("open-feed"); if (feedNav) feedNav.onclick = () => renderFeed();
   const postBtn = document.getElementById("post-to-feed"); if (postBtn) postBtn.onclick = () => postTurnToFeed(turn); // SNG-168 §2

@@ -253,22 +253,48 @@
         "narration": "You walk Quill down off the wall to where the terrace flags give out into the kitchen yard, and stop at its mouth. Plain Seeing comes up cool and level. The yard is wet slate, a rain-barrel, a stack of split kindling gone dark at the ends, and the Cantor's side door standing shut in the hall's long flank, its step worn into a shallow dish by many feet.\n\nThe ground gives you less than you wanted. Two lines of prints cross the slate between the door and the gate, and most of it is kitchen traffic, heels and clogs smeared together by the morning's wet. But one set sits apart: narrow, lighter in the toe, with the right heel scuffed outward, set down by someone walking quickly and not looking at their feet. It goes to the door. You can't find it coming away. Either it was walked over by later feet, or the woman never left by this door at all.\n\n\"That's the scuffed heel,\" Quill whispers, crouching with the notebook against her knee. \"Hessa's heel. Oh, but that only says she came this way, not that she's the Cantor, and not that she went out.\" She stops, and her pencil goes still. \"The wax I lifted. I called it a cantor's, and I said it as if I were sure. I think I'm only sure it's tied with rope-twine.\"",
         "degree": "partial",
         "at": "2026-12-13T15:09:54.054Z"
+      },
+      {
+        "player": "Ask Quill plainly what she knows of the wax and what she only supposed",
+        "summary": "Vell asked Quill plainly what she knew of the wax; Quill admitted she only knows it is rope-twine parcel-wax and let two cantors' parcels become a rule, so anyone could have laid it.",
+        "narration": "You keep your voice low, a colleague's question and not an interrogation. \"The wax. Tell me what you know and what you only supposed.\" Quill's pencil stops. She looks at the flake in its folded leaf, then at the Cantor's shut door, and some of the speed goes out of her.\n\n\"What I know,\" she says slowly, \"is that it's parcel-wax, that it's tied with rope-twine and not the fine cord a lawspeaker uses, and that there's one hair of the twine in the groove. That's all in the flake. You can see it.\" She turns the leaf a quarter-turn in the light. \"A cantor's, I said. I said it the way you say a thing when the silence after a good find is too loud. I've seen two cantors' parcels in my life, and they were tied with rope-twine, and I let two become a rule.\" She swallows. \"Anyone who ties a parcel hard and plain could have laid this. A porter. A warden. Someone who wanted it read as hers.\"\n\nYou let that sit. Plain Seeing is still running, and nothing in her account bends away from the flake. She is not hiding the overreach; she is handing it to you. Behind you, up the terrace, Hessa's rope creaks against the wall, and the yard stays quiet around the one set of prints that go in and do not come out.",
+        "at": "2026-12-13T15:10:21.117Z"
       }
     ],
     "lastTurn": {
-      "narration": "You walk Quill down off the wall to where the terrace flags give out into the kitchen yard, and stop at its mouth. Plain Seeing comes up cool and level. The yard is wet slate, a rain-barrel, a stack of split kindling gone dark at the ends, and the Cantor's side door standing shut in the hall's long flank, its step worn into a shallow dish by many feet.\n\nThe ground gives you less than you wanted. Two lines of prints cross the slate between the door and the gate, and most of it is kitchen traffic, heels and clogs smeared together by the morning's wet. But one set sits apart: narrow, lighter in the toe, with the right heel scuffed outward, set down by someone walking quickly and not looking at their feet. It goes to the door. You can't find it coming away. Either it was walked over by later feet, or the woman never left by this door at all.\n\n\"That's the scuffed heel,\" Quill whispers, crouching with the notebook against her knee. \"Hessa's heel. Oh, but that only says she came this way, not that she's the Cantor, and not that she went out.\" She stops, and her pencil goes still. \"The wax I lifted. I called it a cantor's, and I said it as if I were sure. I think I'm only sure it's tied with rope-twine.\"",
-      "sceneSummary": "At the kitchen yard's edge, Vell read the ground by the Cantor's side door and found the scuffed-heel prints going in and none coming out; Quill admitted she is less sure the wax is a cantor's than she sounded.",
+      "narration": "You keep your voice low, a colleague's question and not an interrogation. \"The wax. Tell me what you know and what you only supposed.\" Quill's pencil stops. She looks at the flake in its folded leaf, then at the Cantor's shut door, and some of the speed goes out of her.\n\n\"What I know,\" she says slowly, \"is that it's parcel-wax, that it's tied with rope-twine and not the fine cord a lawspeaker uses, and that there's one hair of the twine in the groove. That's all in the flake. You can see it.\" She turns the leaf a quarter-turn in the light. \"A cantor's, I said. I said it the way you say a thing when the silence after a good find is too loud. I've seen two cantors' parcels in my life, and they were tied with rope-twine, and I let two become a rule.\" She swallows. \"Anyone who ties a parcel hard and plain could have laid this. A porter. A warden. Someone who wanted it read as hers.\"\n\nYou let that sit. Plain Seeing is still running, and nothing in her account bends away from the flake. She is not hiding the overreach; she is handing it to you. Behind you, up the terrace, Hessa's rope creaks against the wall, and the yard stays quiet around the one set of prints that go in and do not come out.",
+      "sceneSummary": "Vell asked Quill plainly what she knew of the wax; Quill admitted she only knows it is rope-twine parcel-wax and let two cantors' parcels become a rule, so anyone could have laid it.",
       "choices": [
         {
-          "label": "Go to the side door and see whether it opens, or whether anyone answers a knock",
-          "attribute": "social",
-          "subAttribute": "presence",
+          "label": "Wait out the yard from the kindling stack, with Hessa watching the steps",
+          "attribute": "practical",
+          "subAttribute": "wits",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
             "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null
+        },
+        {
+          "label": "Knock at the Cantor's side door and ask plainly to speak with her",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.3
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "risky"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -278,15 +304,15 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Quill plainly what she knows of the wax and what she only supposed",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Ask Quill who else in the valley ties parcels with rope-twine, and where one could be bought",
+          "attribute": "mental",
+          "subAttribute": "reason",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "careful"
+            "study",
+            "plan"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -296,33 +322,14 @@
           "emergenceId": null
         },
         {
-          "label": "Follow the narrow prints along the slate and see whether they turn toward the gate",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Go back up to the wall and see whether Hessa has had a face yet",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "study"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null
-        },
-        {
-          "label": "Go back to Hessa's wall and wait out the afternoon with her watching the steps",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "plan",
-            "careful"
+            "travel"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -333,48 +340,27 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
-      },
+      "characterDeltas": {},
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "quest-the-lawspeakers-seal",
-          "note": "Vell read the ground at the Cantor's kitchen yard and found one set of scuffed-heel prints going in at the side door and none coming out; Quill admits she may have overstated the wax as a cantor's."
+          "note": "Quill conceded the wax proves only rope-twine parcel-wax, not a cantor's tying; the identity of the grey-stoled woman and whose hand laid the wax stay open."
         }
       ],
       "factUpdates": [
         {
+          "op": "resolve",
+          "text": "Quill said the wax is a cantor's."
+        },
+        {
           "op": "add",
-          "text": "At the Cantor's kitchen yard, one narrow set of prints with a scuffed right heel leads to the Cantor's side door and no matching set leads away; the rest of the slate is smeared kitchen traffic.",
-          "by": "Vell Saumblau",
-          "to": "the kitchen yard ground",
+          "text": "Quill admits the wax in the later notch proves only rope-twine parcel-wax with a hair of twine in it; she has seen two cantors' parcels tied with rope-twine and overreached. Anyone who ties a parcel hard and plain could have laid it.",
+          "subjectId": "companion-quill",
+          "by": "Quill",
+          "to": "the wax claim",
           "at": "the kitchen yard behind the Warden Council's hall"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "The kitchen yard behind the Warden Council's hall is wet slate with a rain-barrel, split kindling, and the Cantor's worn-step side door; one set of scuffed-heel prints leads to the door and none lead away.",
-          "subPlace": {
-            "name": "The Kitchen Yard",
-            "parent": "harmonic_heights_terrace",
-            "note": "Behind the Warden Council's hall; the Cantor's side door opens onto it.",
-            "visited": true
-          }
-        }
-      ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "Walked the kitchen yard's edge with Vell; admitted she is less sure the wax is a cantor's than she sounded.",
-          "learned": [
-            "Admitted she only truly knows the wax is tied with rope-twine, not that it is a cantor's."
-          ]
         }
       ],
       "codexUpdates": [
@@ -382,9 +368,10 @@
           "topic": "standing-seals",
           "label": "Standing Seals",
           "kind": "lore",
-          "fact": "One set of narrow prints with a scuffed right heel leads from the kitchen yard to the Cantor's side door, and none lead back out; the grey-stoled woman may not have left by that door.",
+          "fact": "The wax lifted from the later notch proves only rope-twine parcel-wax with one hair of twine; Quill concedes she overread it as a cantor's tying from two examples.",
           "links": [
             "quest-the-lawspeakers-seal",
+            "companion-quill",
             "harmonic-heights-terrace"
           ]
         }
@@ -394,7 +381,7 @@
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "crouched beside Vell at the yard's edge, notebook against her knee, reconsidering the wax"
+            "state": "standing beside Vell at the yard's edge, holding the folded leaf with the flake, subdued after correcting herself"
           },
           {
             "name": "Hessa Dunmarrow",
@@ -411,22 +398,31 @@
         ],
         "threads": [
           "whether the grey-stoled woman is Ilse Corvane Hathe",
-          "how sure the wax is a cantor's, and whose tying it is",
+          "whose hand laid the wax if it is not a cantor's tying",
           "why the narrow prints go to the side door and none come away",
           "where the grey-stoled woman went after entering the hall"
         ]
       },
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quiet read of the yard"
-      }
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "companion-quill",
+          "here": true,
+          "note": "Conceded she only knows the wax is rope-twine parcel-wax and that she overreached from two examples.",
+          "learned": [
+            "Admitted she let two cantors' parcels become a rule"
+          ],
+          "relationshipDelta": 1
+        }
+      ],
+      "sceneEnded": false
     },
     "sceneState": {
       "setting": "Outdoors at the edge of the kitchen yard behind the Warden Council's long low hall on the lower terrace of Harmonic Heights, afternoon. Wet slate underfoot, the Cantor's side door shut in the hall's flank, Hessa's wall visible back along the terrace.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "crouched beside Vell at the yard's edge, notebook against her knee, reconsidering the wax"
+          "state": "standing beside Vell at the yard's edge, holding the folded leaf with the flake, subdued after correcting herself"
         },
         {
           "name": "Hessa Dunmarrow",
@@ -443,12 +439,12 @@
       ],
       "threads": [
         "whether the grey-stoled woman is Ilse Corvane Hathe",
-        "how sure the wax is a cantor's, and whose tying it is",
+        "whose hand laid the wax if it is not a cantor's tying",
         "why the narrow prints go to the side door and none come away",
         "where the grey-stoled woman went after entering the hall"
       ]
     },
-    "beats": 5,
+    "beats": 6,
     "subPlace": {
       "slug": "the-kitchen-yard",
       "name": "The Kitchen Yard",
@@ -458,7 +454,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 5,
-    "hour": 17,
+    "hour": 18,
     "realAnchor": null
   },
   "companions": [
@@ -667,14 +663,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The fallen Kept Hunger seal shows a later-cut notch and parcel-wax, tying it to the hand that opened and retied Corvin's bundle.",
         "Vell lifted the cantor's wax from the fallen seal's notch and kept it, then climbed back and watched the terrace react in silence.",
         "Hessa saw a woman in a grey cantor's stole enter the Warden Council's hall unannounced; the door was opened for her before she knocked.",
         "Hessa will not swear the grey-stoled woman was Ilse, but says the Cantor uses a side door and the hall's front door opened for the woman before she knocked.",
         "Hessa, questioned under Verity, confirmed she speaks without gain; she holds to side door vs front steps but still will not name the grey-stoled woman.",
         "Hessa says she would know the grey-stoled woman's face again (a mole under the left eye, a scuffed right heel) and offers to confirm a face from the wall; where the woman went is still unknown.",
         "Vell hired Hessa Dunmarrow to watch the hall steps and kitchen yard on stated terms and confirm the grey-stoled woman's face by yes or no.",
-        "Vell read the ground at the Cantor's kitchen yard and found one set of scuffed-heel prints going in at the side door and none coming out; Quill admits she may have overstated the wax as a cantor's."
+        "Vell read the ground at the Cantor's kitchen yard and found one set of scuffed-heel prints going in at the side door and none coming out; Quill admits she may have overstated the wax as a cantor's.",
+        "Quill conceded the wax proves only rope-twine parcel-wax, not a cantor's tying; the identity of the grey-stoled woman and whose hand laid the wax stay open."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -2994,7 +2990,7 @@
     "fatesReadWorldDay": 166,
     "lastTickWorldDay": 166,
     "lastCanonWorldDay": 166,
-    "turnsSinceOffer": 85,
+    "turnsSinceOffer": 86,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -6405,7 +6401,8 @@
           "[d5] Corvin named Ilse Corvane Hathe, the Cantor of the Lower Terrace, as the person who opened the disputed seal bundle before the rains were done. She said it was a lawspeaker's matter and that she was settling it properly; she tied it back herself afterward.",
           "[d5] Hessa Dunmarrow will not swear the grey-stoled woman at the hall was Ilse Corvane Hathe, but notes the Cantor uses a side door while this woman took the front steps and the door opened for her unprompted.",
           "[d5] Hessa Dunmarrow can recognise the grey-stoled woman by sight (a mole under the left eye, a scuffed right heel) but did not see her leave the hall; the Cantor's own side door opens onto the kitchen yard.",
-          "[d5] One set of narrow prints with a scuffed right heel leads from the kitchen yard to the Cantor's side door, and none lead back out; the grey-stoled woman may not have left by that door."
+          "[d5] One set of narrow prints with a scuffed right heel leads from the kitchen yard to the Cantor's side door, and none lead back out; the grey-stoled woman may not have left by that door.",
+          "[d5] The wax lifted from the later notch proves only rope-twine parcel-wax with one hair of twine; Quill concedes she overread it as a cantor's tying from two examples."
         ],
         "links": [
           "quest-the-lawspeakers-seal",
@@ -7189,17 +7186,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 27.851426954401155,
-    "patient": 2.043990291979173,
-    "craft": 0.1497428785332727,
-    "generous": 2.699869950087499,
-    "cautious": 20.534297372488474,
-    "strategic": 10.102522009784757,
-    "social": 19.88901422780057,
-    "risky": 3.990913911226341,
-    "carousing": 0.19288569508410378,
-    "ruthless": 2.3381650393442315,
-    "physical": 1.5157838957516898
+    "cerebral": 27.155141280541127,
+    "patient": 1.9928905346796935,
+    "craft": 0.14599930656994087,
+    "generous": 2.6323732013353114,
+    "cautious": 21.020939938176262,
+    "strategic": 9.849958959540137,
+    "social": 20.391788872105554,
+    "risky": 3.8911410634456822,
+    "carousing": 0.18806355270700117,
+    "ruthless": 2.2797109133606255,
+    "physical": 1.4778892983578975
   },
   "aptitudes": [
     "strategist",
@@ -7210,7 +7207,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 76,
+  "actionCount": 77,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -7479,15 +7476,15 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797174594054,
-  "rev": 268,
+  "updatedAt": 1797174621117,
+  "rev": 269,
   "invitationsSeen": {},
   "holdings": [],
   "company": [],
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 17
+    "the_echo_vale": 18
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -7853,10 +7850,10 @@
     {
       "id": "sess-3",
       "startedAt": "2026-12-13T14:57:24.283Z",
-      "lastAt": "2026-12-13T15:09:54.041Z",
+      "lastAt": "2026-12-13T15:10:21.111Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 8
+      "beats": 9
     }
   ],
   "filmsUnlocked": {
@@ -7900,7 +7897,10 @@
       "id": "quill",
       "text": "Quill has read Vell's blue notebooks while Vell slept for about three weeks; she found the first upward cut nine days ago and said nothing. She copied the final lines of the three cut leaves onto a folded square of paper and gave it to Vell, claiming she never took a page.",
       "day": 1,
-      "subjectId": "quill"
+      "subjectId": "quill",
+      "ended": {
+        "day": 5
+      }
     },
     {
       "id": "f7",
@@ -8298,23 +8298,32 @@
       "by": "Vell Saumblau",
       "to": "the kitchen yard ground",
       "at": "the kitchen yard behind the Warden Council's hall"
+    },
+    {
+      "id": "companion-quill",
+      "text": "Quill admits the wax in the later notch proves only rope-twine parcel-wax with a hair of twine in it; she has seen two cantors' parcels tied with rope-twine and overreached. Anyone who ties a parcel hard and plain could have laid it.",
+      "day": 5,
+      "subjectId": "companion-quill",
+      "by": "Quill",
+      "to": "the wax claim",
+      "at": "the kitchen yard behind the Warden Council's hall"
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 72,
-    "choices": 71,
-    "questUpdates": 65,
-    "scene": 71,
-    "factUpdates": 47,
-    "codexUpdates": 61,
+    "sceneSummary": 73,
+    "choices": 72,
+    "questUpdates": 66,
+    "scene": 72,
+    "factUpdates": 48,
+    "codexUpdates": 62,
     "placeUpdates": 35,
-    "sceneEnded": 67,
+    "sceneEnded": 68,
     "generateRequest": 2,
     "characterDeltas": 58,
-    "npcUpdates": 62,
+    "npcUpdates": 63,
     "timeOps": 59,
     "_engineClosedScene": 3,
     "ledgerEvents": 3,
@@ -8325,7 +8334,7 @@
     "_round": 2,
     "_leads": 2
   },
-  "_opTurns": 72,
+  "_opTurns": 73,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -8624,11 +8633,11 @@
     "craft": 1,
     "study": 30,
     "help": 3,
-    "careful": 46,
+    "careful": 47,
     "scout": 11,
     "investigate": 29,
     "analyze": 10,
-    "persuade": 34,
+    "persuade": 35,
     "plan": 10,
     "risky": 10,
     "discipline": 2,
@@ -8748,7 +8757,7 @@
       "locationId": "the_unblinking_stone"
     }
   ],
-  "_sincePair": 39,
+  "_sincePair": 40,
   "worldEvents": [],
   "locationState": {},
   "_questMatchNotes": [
@@ -8868,475 +8877,475 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "location": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "region": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "mapHere": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "groundDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "sovereignMark": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "seats": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "lore": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "traditionMotiveDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "sheetsDetail": {
-      "reached": 13,
-      "produced": 12
+      "reached": 14,
+      "produced": 13
     },
     "rules": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "recentTurns": {
-      "reached": 13,
-      "produced": 12
+      "reached": 14,
+      "produced": 13
     },
     "timeLabel": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "npcRegistryDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "mintedUnmetDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "standingDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "recalledDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "caravansDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "presenceDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "sceneState": {
-      "reached": 13,
-      "produced": 12
+      "reached": 14,
+      "produced": 13
     },
     "holdingsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "archDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "debtsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "questsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "structuredQuestsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "traditionArcDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "companionsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "placeMemoryDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "agesMissingDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "newsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "worldArcsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "legendsPursuableDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "reachableDeadDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "resolution": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "playerInput": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "exactWords": {
-      "reached": 13,
+      "reached": 14,
       "produced": 5
     },
     "travelDirective": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "fightFramingDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 2
     },
     "teacherOfferDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 7
     },
     "pairDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "heldDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 3
     },
     "placeSlipDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "claimsDetail": {
-      "reached": 13,
-      "produced": 12
+      "reached": 14,
+      "produced": 13
     },
     "evolvedItemsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "perilNote": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "bookkeepingRestate": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "heldMeetDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "repairPanelDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "teacherDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "availableEncounters": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "partyDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "registerDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "legendDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "assignmentsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "schoolsDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "sharedCanonDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "wishesDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "journeyDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "benchDetail": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "housesHereDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 13,
-      "produced": 13
+      "reached": 14,
+      "produced": 14
     },
     "jobsDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 7
     },
     "passageDetail": {
-      "reached": 12,
+      "reached": 13,
       "produced": 0
     }
   },
@@ -9498,23 +9507,6 @@
   },
   "storyBefore": [
     {
-      "player": "Vell lets the tone finish before she answers; it seems rude to talk over a whole city. \"Vell Saumblau. Verist, of the archive. And it's 'her.' The light in the cut is poor, so I'll let it pass once.\" She tips her head at the slumped seal. \"If you came for the thing down here, it's quiet now. If you came for the bundle, keep your hands where I can see them.\" Then, quieter, to the small light at his shoulder: \"And your companion who sees what you miss. What does she see in me?\"",
-      "summary": "Vell named herself to the bark-giant, corrected his pronoun, and had him keep his hands open. Verity found his account of hearing the Kept Hunger in the roots honestly held, though not proven true. His seedling-light Pip drifted toward her.",
-      "narration": "You wait for the last of the chord to thin out before you speak; talking over a whole city seems rude. Then you give your name, correct the pronoun once, and tell him to keep his hands where you can see them. The bark-giant's hands are already up and open, and they stay there. The ring of frost around the slumped seal lies flat and white on the wet stone.\n\nVerity is already running while he answers. His words come out slow and apologetic, and nothing in them shifts. He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. You feel the craft close on that and find it sound: he believes every word, and that is all it can tell you. Whether the roots said it, or said it truly, is outside its reach.\n\nThe seedling-light has drifted off his knuckles toward you, a small green point hanging at the height of your collarbone. He turns his head after it without lowering his hands. \"Pip,\" he says, quietly. \"She sees what I miss. She isn't being rude. She's looking.\" The light dims and brightens a little, pulsing slowly, and stays between you and the seal. Behind you the terrace has started again. Rope creaks on the wall, and up the slope Corvin Aldertide has not moved from his bench."
-    },
-    {
-      "summary": "Halvard Ness: Halvard Ness had wanted to ask Corvin plainly who opened the bundle, and watch his hands when he answers, and the party did not."
-    },
-    {
-      "summary": "Usnea Beard: Usnea Beard had wanted to life and community... perhaps a woman to ride my branches, and the party did not."
-    },
-    {
-      "summary": "Halvard Ness: At the terrace foot, Halvard demands Corvin's bundle into his keeping and a name for whoever last opened it; Corvin refuses and gives no name, and a woman slows on the steps to listen."
-    },
-    {
-      "summary": "Usnea Beard: Usnea declares kinship with Aevi at the Drainage Cut; Aevi accepts on the condition of honesty."
-    },
-    {
       "player": "Vell watches the light a moment longer. \"Never a thing you don't believe. You and I would get along.\" To Usnea, dry: \"You can put your hands down. Your friend didn't answer my question, and I'll take that as an answer.\" Then she turns toward the steps, where Halvard has Corvin and a crowd is gathering, climbs up, and stands beside Halvard, not between them. She puts Verity to Corvin, plain and quiet: \"You already told me it was opened once, in front of you. Say it again where these people can hear, and say who.\"",
       "summary": "Vell climbed to Corvin's bench and put Verity to him before the gathered terrace. He admitted publicly that the bundle was opened once in his presence, but would not name who, asking to say it where the hall door cannot hear.",
       "narration": "The slope up from the cut is slick with the morning's rain, and you climb it without hurrying. Behind you the frost ring lies where it stopped, and the bark-giant's hands are finally coming down. Halfway up, the sound of the terrace changes. The rope-hands have gone quiet along the wall, and the quiet carries upward faster than your steps do. A dozen people have drifted toward the bench since Halvard's demand, and the woman who slowed on the steps has not gone on.\n\nYou reach Halvard's side and stop level with him, a pace apart, so Corvin is looking at two of you and neither is blocking his way off the bench. His hands are on the cloth-wrapped bundle. He sees you and begins to lift his empty palm, the Verist courtesy, and the gesture stalls halfway, because he knows what you are about to ask in front of whom.\n\nYou put Verity to him and say it plainly, loud enough for the steps. \"You already told me it was opened once, in front of you. Say it again where these people can hear, and say who.\"\n\nThe craft takes hold, and what it finds is split. The first half gives way. Corvin says, clearly enough that the woman on the steps goes still, \"It was opened once, before the rains were done, and I was in the room when it was.\" Murmuring runs down the slope, and no one on that bench has heard him say it before. Under Verity there is no seam in it. It is simply so.\n\nThe second half does not come. His jaw works on the name and stops. His eyes go, not to you or Halvard, but to the hall door above, and back. The craft shows you what you asked of it and no more: the name is in him, he is afraid of it, and fear is holding it where your word could not reach. He says, low and level, \"I said I would name who if asked plainly. I am asking you to let me do it somewhere that door cannot hear.\"\n\nHe has told the crowd the bundle was opened, and he has not told them who opened it. Halvard is watching his hands."
@@ -9559,7 +9551,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 1,
+    "read": 2,
     "found": 0,
     "last": []
   }

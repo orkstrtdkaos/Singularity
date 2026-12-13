@@ -14961,9 +14961,9 @@ async function onChoice(choice) {
       }
       saveCharacter(character);
       if (minted) {
-        renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || null } });
+        renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null } });   // F171 (Aevi, S28): a typed act shows the words typed (SNG-181), not the parser's label
         const result = await runGM({ resolution: null, playerInput: `(Practice has ripened into breakthrough: the character accepts "${minted.name}" — ${tpl.tier === "combo" ? tpl.discoveredBlurb || tpl.description : tpl.grants}. Narrate the moment it clicks into something repeatable, then continue the scene.)` });
-        if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.playerWords || null }, degraded: result.degraded });
+        if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null }, degraded: result.degraded });
         return;
       }
     }
@@ -15036,9 +15036,9 @@ async function onChoice(choice) {
     if (bout) character.activeEncounter.coliseum = bout;
     try { noteBeastImage(def); } catch { /* CCODE-31: a beast portrait is a grace, never a blocker */ }
     saveCharacter(character);
-    renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || null } });
+    renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null } });
     const result = await runGM({ resolution: null, playerInput: `(The encounter "${def.name}" begins: ${def.setup} Narrate the opening${isSB ? " of the contest (the mechanics play out in a panel — just set the scene and the stakes)" : " and offer round choices"}.)` });
-    if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.playerWords || null }, degraded: result.degraded });
+    if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null }, degraded: result.degraded });
     if (isSB) renderSkillBattle(); // take over the rounds with the contest panel
     return;
   }
@@ -15052,9 +15052,9 @@ async function onChoice(choice) {
   // trivial actions — no real chance of failure, no cost: no dice, no energy
   if (choice.trivial && !choice.abilityId && !(choice.comboAbilities || []).length && !action.novel) {
     const resolution = { action, degree: "auto", roll: null, chance: null };
-    renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || null } });
+    renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null } });
     const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null });
-    if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.playerWords || null }, degraded: result.degraded });
+    if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.playerWords || choice.exactWords || null }, degraded: result.degraded });
     return;
   }
   // a technique already discovered isn't novel anymore — it's earned skill

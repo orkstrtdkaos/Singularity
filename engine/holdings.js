@@ -632,10 +632,11 @@ export function applyDebtOps(character, ops = [], { day = null, regionId = null,
     const key = op?.holderId || op?.npcId || null;
     if (kind === "record") {
       // ⛔ CCODE-437: a debt the fiction names no money for is owed in the money of the place it was made — a Reach's is its scrip
-      const own = moneyHere(regionId, economy).pays;
-      const r = recordDebt(character, { holderId: key, kind: op.kind || "unpaid-price", amount: op.amount ?? null, currency: op.currency || own.currency,
-        reason: op.reason || op.why || null, day, communityId: op.communityId || null, regionId: op.regionId || (op.currency ? regionId : own.regionId) });
-      out.push({ op: kind, ok: !!r, key, ...(r ? {} : { why: "a debt needs a holder and is never in coin" }) });
+      // ⛑ CCODE-791: "coin" in somebody's mouth is money, and only the old coin is never owed: a debt said that way is in the money of the place too
+      const own = moneyHere(regionId, economy).pays, named = op.currency && String(op.currency).toLowerCase() !== "coin" ? op.currency : null;
+      const r = recordDebt(character, { holderId: key, kind: op.kind || "unpaid-price", amount: op.amount ?? null, currency: named || own.currency,
+        reason: op.reason || op.why || null, day, communityId: op.communityId || null, regionId: op.regionId || (named ? regionId : own.regionId) });
+      out.push({ op: kind, ok: !!r, key, ...(r ? {} : { why: "a debt needs somebody it is owed to" }) });
     } else if (kind === "settle") {
       const d = character?.worldState?.debts?.[key];
       if (!d) { out.push({ op: kind, ok: false, key, why: "no such debt" }); continue; }

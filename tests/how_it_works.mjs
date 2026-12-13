@@ -40447,6 +40447,24 @@ console.log("\n── §474 · the story is under the game, newest first, and op
   check("§474: every row says what day it was", (VA.match(/sceneTurns\.push\(/g) || []).length === (VA.match(/sceneTurns\.push\([^\n]*day: storyDay\(\)/g) || []).length);
 }
 
+/* ═════ §475 — MONEY MOVES OUTSIDE A FIGHT; A BEAT THAT ENDED THE SCENE IS STILL THERE AFTER THE SHEET; THE LEARN BUTTON KNOWS WHAT LEARN KNOWS (CCODE-791; Aevi's F168, F169, F170) ═════ */
+console.log("\n── §475 · what the story pays reaches the purse, Back brings the beat back, and no Learn button refuses (CCODE-791) ──");
+{
+  const app = rd("app.js"), M = await import("../engine/market.js"), H = await import("../engine/holdings.js"), eco = rj("content/packs/core/rules/economy.json");
+  // ⛔ every step of a turn stands by itself: none of them may wait on something the turn does not name. The five that did had been unreachable since the day they were written.
+  const at = app.indexOf('applyStep("debtOps"'), to = app.indexOf("\n  if (turn.newEncounter) {", at), part = app.slice(at, to), lines = part.split("\n");
+  const loose = ["exchangeOps", "encounterOps", "strikeOps", "bandOps", "deathOps", "projectOps"].filter(op => !lines.some(l => new RegExp(`^  (?:if \\(turn\\.${op}\\) )?applyStep\\("${op}"`).test(l)));
+  check("§475: ⛔ money, strikes, followings, deaths and long works are applied on any turn, not only in a fight", at > 0 && to > at && !loose.length && !lines.some(l => /^  if \(.*\{\s*$/.test(l)) && !/if \(character\.activeEncounter && turn\.encounterOps\) \{/.test(app), loose.join());
+  const c = { name: "Vell", purse: { crystal: 0, coin: 0, paper: 0, marks: 0, scrip: {} }, inventory: [] };
+  const r = M.applyMoneyOps(c, [{ op: "receive", amount: 3, currency: "crystal" }], { regionId: "harmonic", economy: eco });
+  check("§475: …three crystals counted into a hand are three crystals in the purse, and the page says so", c.purse.crystal === 3 && r[0].settled && /^Received 3 /.test(r[0].said) && /const moved = rec\.filter\(r => r\?\.settled && r\.said\)/.test(app), JSON.stringify(r));
+  const d = { name: "Vell", worldState: {} }, rec = H.applyDebtOps(d, [{ op: "record", holderId: "hessa", amount: 2, currency: "coin", reason: "an afternoon's watch" }], { day: 5, economy: eco });
+  check("§475: ⛔ \"your coin is owed\" is a debt in the money of the place, and the GM is asked for it the turn it is said", rec[0].ok && d.worldState.debts.hessa.amount === 2 && d.worldState.debts.hessa.currency !== "coin" && /a promise to pay said aloud/.test(rd("engine/gm.js")) && !/Never in coin/.test(rd("engine/gm.js")), JSON.stringify(d.worldState));
+  check("§475: ⛔ the beat that ended a scene is what Back comes back to, for that character in that place, until the next one opens", /if \(character\.activeScene\) _lastPage = null;\s*else if \(turn\) _lastPage = \{ turn, who: character\.id, at: character\.currentLocationId \};\s*else if \(!opts\.thinking && !opts\.error && _lastPage\?\.who === character\.id && _lastPage\.at === character\.currentLocationId\) turn = _lastPage\.turn;/.test(app));
+  const ls = app.slice(app.indexOf("const learnState = ab => {"), app.indexOf("const learnable = Object.values(CONTENT.abilities)"));
+  check("§475: ⛔ the list asks the same question the button asks, so a craft whose people have not been won is locked, with the reason, before it is pressed", /const real = canLearnAbility\(character, ab\.id, fullCatalog\(\), rules, \{ free: ripe,/.test(ls) && /why: real\.why/.test(ls) && !/meetsLearnGate/.test(ls));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

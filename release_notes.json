@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.32.10",
+      "date": "2026-12-13",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Money paid in the story reaches your purse",
+          "summary": "When somebody in the story paid you, or you paid them, the purse stayed as it was unless you were in a fight. Now the money moves, and a line under the telling says how much. The same fault held back followings you raised, long works you began, and attempts to bring back the dead. Those work again too."
+        },
+        {
+          "kind": "fix",
+          "title": "A promise to pay is remembered",
+          "summary": "If you tell somebody that you owe them and will pay later, it is now written down as a debt to them."
+        },
+        {
+          "kind": "fix",
+          "title": "Back from your sheet no longer empties the page",
+          "summary": "If a telling ended the scene and you then looked at your character sheet, “← Back” showed an empty page. Now it brings back the telling and your choices."
+        },
+        {
+          "kind": "fix",
+          "title": "The Learn button tells you before you press it",
+          "summary": "Some crafts in the Level Up list had a Learn button that refused when you pressed it. Now they show a lock and the reason."
+        }
+      ]
+    },
+    {
       "version": "2.32.9",
       "date": "2026-12-13",
       "entries": [

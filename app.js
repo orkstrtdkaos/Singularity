@@ -220,7 +220,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.32.9";
+const APP_VERSION = "2.32.10";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -13342,8 +13342,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
   }
   for (const u of turn.npcUpdates || []) noteGeneratedAttention(u.npcId, "interact", memCtx.day);
   for (const u of turn.codexUpdates || []) if (u.entityId) noteGeneratedAttention(u.entityId, "fact", memCtx.day);
-  if (character.activeEncounter && turn.encounterOps) {
-    // ⛔ CCODE-235 — THE EXCHANGE IS AN OP GROUP, not a screen. `economy.json`: "There is no shop screen and
+  // ⛔ CCODE-791 (Aevi's F169): MONEY, STRIKES, A FOLLOWING, A DEATH HELD OPEN AND A LONG WORK ALL SAT INSIDE "if there is a fight on, and it sent fight ops", from the day
+  // each was added, so in ordinary play every one of them was dropped without a word: three crystals counted into a hand, and an empty purse. §475 keeps them out.
+  // ⛔ CCODE-235 — THE EXCHANGE IS AN OP GROUP, not a screen. `economy.json`: "There is no shop screen and
   // there should not be one. A trader is an NPC with wants, and buying is a conversation."
   applyStep("exchangeOps", () => {
     // ⛔ CCODE-441: settled BY PLACE — a value with no money named is paid here, local first — and a refusal is said under the beat, so a
@@ -13351,13 +13352,15 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
     const rec = applyMoneyOps(character, turn.exchangeOps || [], {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
     const refused441 = rec.filter(r => r && r.ok === false).map(r => r.why).filter(Boolean);
+    const moved = rec.filter(r => r?.settled && r.said).map(r => `${r.said}.`);   // CCODE-791: a purse that moves says so under the beat, so one that doesn't is noticed
+    if (moved.length) character._correctionAside = [character._correctionAside, moved.join(" ")].filter(Boolean).join(" ");
     if (refused441.length) character._correctionAside = [character._correctionAside, `The purse did not move: ${refused441.join("; ")}.`].filter(Boolean).join(" ");
     // ⚠️ A REFUSED TRADE MUST REACH THE PLAYER. Silently dropping it lets the narration describe a purchase
     // that never happened, which turns a bookkeeping miss into a lie in the fiction. Kept on the sheet and
     // rendered in the Purse block, because a console warning is not "reaching the player".
     character._exchangeReceipts = rec.filter(r => r && (r.ok === false || r.settled));
   });
-  applyStep("encounterOps", () => { const encA = activeEnc(); if (encA) applyEncounterOps(encA.state, sanitizeEncounterOps(turn.encounterOps, encA.def, encA.state)); });
+  if (turn.encounterOps) applyStep("encounterOps", () => { const encA = activeEnc(); if (encA) applyEncounterOps(encA.state, sanitizeEncounterOps(turn.encounterOps, encA.def, encA.state)); });
   // ⛔ CCODE-268 — THE DOOR PROJECTS NEVER HAD. `tickAllProjects` was wired by CCODE-239, so work BANKED —
   // against projects nothing could create. `openProject` had no caller, which is why Aevi's "Sunk Assay
   // Level 4 cannot be started" was true for months: a threshold with no way to open one is a duration that
@@ -13636,7 +13639,6 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false } = {}) {
       if (res?.ok === false && res.why) character._projectRefusals = [...(character._projectRefusals || []).slice(-2), res.why];
     }
   });
-  }
   if (turn.newEncounter) {
     // SNG-231 §2: ISOLATED — the GM-invented fight/duel def MUST register even if an earlier op (npcUpdates on a
     // fresh NPC) threw. This is the "the duel won't start" fix: before the isolation, an npcUpdates throw aborted
@@ -21948,9 +21950,11 @@ function renderLevelUp(status = "") {
   // opinion on the same question, and the two would drift the first time either changed — the shape that
   // put six copies of the cost calculation in this codebase before learnPointCost collapsed them.
   const learnState = ab => {
-    const gate = meetsLearnGate(character, ab.id, CONTENT.attributeGates);
     const dv = domainVerdict(ab);
     const ripe = aspirationRipe(character, ab.id, rules);
+    // ⛔ CCODE-791 (F168): …and it is the answer LEARN gives. It asked for the attribute alone, so a craft whose people had not been won yet showed a live button that refused.
+    const real = canLearnAbility(character, ab.id, fullCatalog(), rules, { free: ripe, attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: CONTENT.traditionIndex });
+    const gate = real.ok || real.gate === "capacity" || real.gate === "cost" ? { ok: true } : { ok: false, why: real.why };
     const cost = learnPointCost(ab, character, CONTENT.skillCapacity, dv);
     const tooPoor = !ripe && sp < cost;
     const capBlock = cap && ab.powerSystem !== "learned";
@@ -29762,7 +29766,12 @@ async function beginFightFromChase(chaseDef) {
 
 let _lastRoll = null;
 let _storyShown = null, _storyFight = false;   // the first words of the telling the page last opened at, and whether that page was a fight's
+/** CCODE-791 (Aevi's F170): the beat that ended a scene. `activeScene` is gone by then, and every "← Back" draws what is in it, so a look at the sheet blanked the page. */
+let _lastPage = null;
 function renderPlay(turn, opts = {}) {
+  if (character.activeScene) _lastPage = null;
+  else if (turn) _lastPage = { turn, who: character.id, at: character.currentLocationId };
+  else if (!opts.thinking && !opts.error && _lastPage?.who === character.id && _lastPage.at === character.currentLocationId) turn = _lastPage.turn;
   bannerFrom("events");   // CCODE-355: the story so far rides above the scene
   // SNG-252b §2b (Erik: "move the narration to a good place INSIDE the encounter… I'm lost with everything
   // it's showing"). The scene prose rendered as a separate block BELOW the whole ribbon, so the thing you are

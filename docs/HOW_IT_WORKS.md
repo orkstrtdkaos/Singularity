@@ -612,8 +612,9 @@ working papers; **this is the answer.**
 | 12-13 | ✅ **A NAME THE GM WAS NOT SHOWN IS WRITTEN DOWN (CCODE-788, Aevi's "look before you name")** | A second Corvin, with another surname, had walked into a scene that had one | Each telling is read for names against what the prompt said of this story: on record and not shown, a fuller name for somebody, another with somebody's given name, or on no record. The last thirty and how many tellings were read are in the dev report (`names`). ⛔ A log: nothing is asked again and nothing is changed. Six names in the 289 tellings the saves hold, five of them places or people on no record and one a word (Braille) | §472 |
 | 12-13 | ✅ **A JOURNEY NOBODY ASKED FOR, AND A QUESTION NOBODY COULD SEE (CCODE-789, Aevi's F160)** | Vell's choice was to ask Hessa "what she saw go into the hall". That was read as Vell going to a hall, and "the hall" as part of The Hall of Mirrors: 607 days away, and never heard of. The question it raised stood above the place header, off the screen from the choices it held, so every choice looked dead | What follows an asking, a telling or a watching is not the player's own move (`ownMoves`). A guess has to name the place: its whole name, or part of it for a place they know (`guessHolds`, `engine/intent.js`). Over 296 acts in the saves only that one reads differently. The question stands directly above the choices, which are greyed while it does, says what was chosen, and comes into view whenever it holds something back (`showAsked`, `app.js`) | §473 |
 | 12-13 | ✅ **THE STORY IS UNDER THE GAME (CCODE-790, addendum 1 of `po/SPEC_aevi_story_scrollback.md`)** | Erik: *"The running story so far pushes the entire game down... it should be part of the main reading screen... likely oldest at the bottom. Keeping it tidy."* ⛔ Since CCODE-778 every telling stood above the one on the page, so opening one pushed the scene and its choices off the screen | One column: the scene, the telling and the choices at the top, and the story under them, newest first, each telling a line until it is opened, days as quiet dividers, older days folded. `engine/story.js` `storyColumn` says what stands where; §9e has the table | §474 |
+| 12-13 | ✅ **WHAT THE STORY PAYS REACHES THE PURSE; BACK BRINGS THE BEAT BACK; NO LEARN BUTTON REFUSES (CCODE-791; Aevi's F168, F169, F170)** | ⛔ `exchangeOps`, `strikeOps`, `bandOps`, `deathOps` and `projectOps` were applied only inside "a fight is on, and the turn sent fight ops", so in ordinary play all five were dropped without a word: three crystals counted into Vell's hand, and an empty purse. A spoken debt was never sent, because the GM's rule said "never in coin". The beat that ended a scene was kept nowhere, so ← Back drew an empty page. The level-up list asked one of the Learn gates and the button asked all of them | Every step of a turn stands by itself, and a purse that moves says so under the beat. A promise to pay is a debt, in the money of the place. `_lastPage` keeps the beat that ended the scene until the next one opens. `learnState` asks `canLearnAbility` | §475 |
 
-**Last verified: 2026-12-13 · v2.32.9 · 432 crafts.**
+**Last verified: 2026-12-13 · v2.32.10 · 432 crafts.**
 
 ---
 
@@ -2610,7 +2611,7 @@ reaches it** — and that gap has produced a specific, repeated defect described
 ### 12.1 · THE SHAPE — one document, one shell, 47 screens
 
 **Singularity is a single-page app with no build step and no framework.** `index.html` is 75 lines; the
-whole interface is **`app.js`, 31,153 lines**, and there are **56 `render*` functions** that paint into one
+whole interface is **`app.js`, 31,162 lines**, and there are **56 `render*` functions** that paint into one
 shell function, `chrome()`, called from **59 sites**. ⚠️ **THERE IS NO ROUTER AND NO SCREEN VARIABLE.**
 A screen does not "navigate" — it **calls the next render function directly**. `renderCompanionStep`'s
 done-button *is* the edge into `renderBioStep`.

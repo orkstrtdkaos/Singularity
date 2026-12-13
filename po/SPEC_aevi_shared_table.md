@@ -174,7 +174,13 @@ Every line of that is Usnea's, and Erik's to write. **The telling never says "Us
 1. **Make the GM name them.** `partyBlockForGM`: *"Call every other player's character by name at least once in each paragraph they appear in."* This is better for the reader too: in a three-player scene "he" is ambiguous.
 2. **The check reads epithets too.** `partnersOf` returns `aka`: the character's kind and people words from their sheet (Usnea: "bark-giant", "giant", "the Quickwood"; take them from `people` / `species` / the sheet's short descriptor), plus any word the telling uses for them as "the X" within a sentence of their name. `N` matches `name | first | the <aka>`.
 3. **The pronoun rule, widened.** A `he/she/they` + SAY verb (anywhere in the sentence, including `…, he says,`) counts as the partner's when the nearest earlier person-reference in the same paragraph is the partner (name or aka), **or** when the scene has no NPC of that pronoun named in the last two sentences. If unsure, retry: a second GM call is cheaper than a stolen line.
-4. **Test, from the live text above** (partners: Usnea Beard with aka "bark-giant"): hits on *he says, and he came to see* and on *"Pip," he says*; and *The bark-giant's hands are already up and open* → no hit (a gesture).
+4. **Mutate the live text before trusting the test** (Aevi, 20:00: A0's test was built from one sentence where the GM used the name, and the check learned that sentence). From each live hit make its siblings:
+   - the name swapped for each `aka` and for "he"/"she";
+   - the speech tag moved mid-sentence (`…, he says, and…`) and after the quote (`"Pip," he says`);
+   - reported speech without a verb of saying (`His answer is that…`).
+   
+   Each sibling is a test row. And one row that must **not** hit: the same sentence given to an NPC who is named in the sentence before.
+5. **Test, from the live text above** (partners: Usnea Beard with aka "bark-giant"): hits on *he says, and he came to see* and on *"Pip," he says*; and *The bark-giant's hands are already up and open* → no hit (a gesture).
 
 ### Addendum 1d — a stale tab must say its party turn didn't go (F115, live again)
 

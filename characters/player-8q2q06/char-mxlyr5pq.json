@@ -66,7 +66,7 @@
   "maxHealth": 38,
   "health": 10,
   "maxEnergy": 108,
-  "energy": 42,
+  "energy": 37,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -4738,7 +4738,7 @@
       "sinceDay": 1,
       "id": "mind",
       "kind": "mind",
-      "depth": "swayed",
+      "depth": "muddled",
       "by": "the test",
       "byId": "dev-test",
       "craft": "",
@@ -4746,12 +4746,45 @@
       "level": 1,
       "holds": 2,
       "lasts": 1,
-      "turns": 1,
+      "turns": 2,
       "words": "Go back the way you came, and tell nobody",
       "feeling": "fear",
       "scene": "wellspring",
       "told": true,
       "fact": "will-1"
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": {
+      "kind": "strain",
+      "roll": 43,
+      "chance": 46,
+      "kept": true,
+      "crit": false,
+      "unseen": false,
+      "breakdown": {
+        "components": [
+          {
+            "label": "insight 5",
+            "value": 50
+          },
+          {
+            "label": "what reaches for it (tier 2)",
+            "value": -4
+          }
+        ],
+        "total": 46
+      },
+      "was": "swayed",
+      "now": "muddled",
+      "by": "the test",
+      "craft": "",
+      "told": true,
+      "words": "Go back the way you came, and tell nobody",
+      "feeling": "fear"
+    },
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

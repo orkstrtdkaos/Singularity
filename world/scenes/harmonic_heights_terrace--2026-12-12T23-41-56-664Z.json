@@ -44,7 +44,14 @@
           "numenwork"
         ],
         "inventory": []
-      }
+      },
+      "carry": {
+        "crafts": [],
+        "mounts": 0
+      },
+      "with": [
+        "Quill"
+      ]
     },
     {
       "characterId": "char-mxkoc96u",
@@ -218,11 +225,20 @@
       "summary": "Usnea Beard broadcasts a broad tone through the Lower Terrace chime-trees and introduces themself to Vell Saumblau at the Drainage Cut.",
       "at": "2026-12-13T01:36:01.196Z",
       "told": "You stretch your roots through the cobbles of the Lower Terrace and lift your branches toward the thin dawn light that reaches the mouth of the Drainage Cut. The crystal chime-trees around you ring at a pitch you can feel in your bark, and you let your own sap-deep vibration rise to meet them. It is not a word. It is a low, wide tone that climbs through the stone and out across the terrace, and the nearest wardens look up as the hanging crystals take it and carry it on. Aevi goes still at your shoulder, then brightens a little, as if surprised the tone holds.\n\nYou turn your crown toward the lip of the Cut where Vell Saumblau stands. You let the tone settle into something shaped like a greeting and address them directly: \"Good morning. I am Usnea Beard, of the Radiant Plateau. I walk with a companion who sees things I miss, and I am glad to find you here.\" Your voice carries through the tuned air without strain, as the terrace was built to let it.\n\nVell is close enough that you can see the set of their shoulders relax slightly at the sound. The wardens nearest the chime-trees have stopped their work to listen, and one of them is already turning to fetch someone with a chord-staff."
+    },
+    {
+      "by": "char-mxkh6igz",
+      "name": "Vell Saumblau",
+      "label": "Vell answers the lawspeaker-figure, correcting his pronoun, warning him off…",
+      "degree": "success",
+      "summary": "Vell named herself to the bark-giant, corrected his pronoun, and had him keep his hands open. Verity found his account of hearing the Kept Hunger in the roots honestly held, though not proven true…",
+      "at": "2026-12-13T01:54:56.349Z",
+      "told": "You wait for the last of the chord to thin out before you speak; talking over a whole city seems rude. Then you give your name, correct the pronoun once, and tell him to keep his hands where you can see them. The bark-giant's hands are already up and open, and they stay there. The ring of frost around the slumped seal lies flat and white on the wet stone.\n\nVerity is already running while he answers. His words come out slow and apologetic, and nothing in them shifts. He heard the Kept Hunger whispering in the roots three nights ago, he says, and he came to see what it keeps, not to take it. You feel the craft close on that and find it sound: he believes every word, and that is all it can tell you. Whether the roots said it, or said it truly, is outside its reach.\n\nThe seedling-light has drifted off his knuckles toward you, a small green point hanging at the height of your collarbone. He turns his head after it without lowering his hands. \"Pip,\" he says, quietly. \"She sees what I miss. She isn't being rude. She's looking.\" The light dims and brightens a little, pulsing slowly, and stays between you and the seal. Behind you the terrace has started again. Rope creaks on the wall, and up the slope Corvin Aldertide has not moved from his bench."
     }
   ],
-  "turn": "char-mxkh6igz",
+  "turn": "char-mxkoc96u",
   "encounters": {},
-  "updatedAt": "2026-12-13T01:38:41.697Z",
+  "updatedAt": "2026-12-13T01:54:56.349Z",
   "closedAt": null,
   "communityId": "echo_vale.harmonic_heights",
   "settlementId": "harmonic_heights_terrace",
@@ -244,7 +260,7 @@
   "time": {
     "start": 126.25,
     "spent": {
-      "char-mxkh6igz": 1,
+      "char-mxkh6igz": 1.25,
       "char-mxkoc96u": 0.5,
       "char-mr6eq1a5": 2
     },

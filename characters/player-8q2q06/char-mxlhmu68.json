@@ -8,7 +8,7 @@
   "whyHere": "There is a thing you cannot weigh that you are nonetheless certain is real, and you cannot say that at home.",
   "background": "river_runner",
   "level": 1,
-  "xp": 83,
+  "xp": 85,
   "attributes": {
     "physical": 4,
     "mental": 2,
@@ -63,7 +63,7 @@
   "maxHealth": 51,
   "health": 51,
   "maxEnergy": 100,
-  "energy": 55,
+  "energy": 50,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -184,22 +184,29 @@
         "narration": "You draw the cord's tail through the hitch the way a drover would, one slow tug, and the knot gives. The oilcloth is slick and stinks of river mud. Ysolt's hand tightens on your sleeve, but she does not pull you back. You fold the wrapping open from the corded end.\n\nUnder it is a box of pale wood, a crate with its lid nailed down, hollow and light. A flat iron bar is wired inside the lid, and it rings against the slats every time the box shifts, which it does now, a dry knock that lands against your knee. The box is not alone in there. Something else is packed in the straw, and when you press your thumb to the lid it moves, a small hard weight rolling against the side. Beyond it, down the causeway, the answering raps come again, closer, in the same slow count.\n\nBristle has gone silent against your leg, nose pointed past the crate into the dark. Ysolt breathes out through her teeth. \"That's no cargo,\" she says. \"Someone built it to knock.\"",
         "degree": "success",
         "at": "2026-12-13T12:52:32.102Z"
+      },
+      {
+        "player": "Pry the lid up an inch and look at what is rolling inside",
+        "summary": "You failed to pry the crate lid; the iron bar rang out, the answering knock fell silent, and then one rap came from close down the causeway.",
+        "narration": "You work the flat of your knife under the lid's edge and lean. The nails hold. The wood bows, then the blade skids on wet pine and your knuckles bark against the slats. The crate rocks in the straw and the iron bar inside slams the planks, a loud flat clang that carries down the causeway like a struck pan.\n\nYou got a thumb's width of dark gap and nothing out of it. Whatever is rolling in there rolls back out of reach. Ysolt's grip on your sleeve goes tight enough to hurt. Bristle's growl cuts off mid-breath, and you feel the hound go rigid against your knee.\n\nThe answering knock does not come at its slow count. It stops. For three held breaths there is only river sound and the drip off the oilcloth. Then a single rap sounds from down the causeway, close enough now that you can hear it come off stone rather than wood.",
+        "degree": "failure",
+        "at": "2026-12-13T13:51:20.556Z"
       }
     ],
     "lastTurn": {
-      "narration": "You draw the cord's tail through the hitch the way a drover would, one slow tug, and the knot gives. The oilcloth is slick and stinks of river mud. Ysolt's hand tightens on your sleeve, but she does not pull you back. You fold the wrapping open from the corded end.\n\nUnder it is a box of pale wood, a crate with its lid nailed down, hollow and light. A flat iron bar is wired inside the lid, and it rings against the slats every time the box shifts, which it does now, a dry knock that lands against your knee. The box is not alone in there. Something else is packed in the straw, and when you press your thumb to the lid it moves, a small hard weight rolling against the side. Beyond it, down the causeway, the answering raps come again, closer, in the same slow count.\n\nBristle has gone silent against your leg, nose pointed past the crate into the dark. Ysolt breathes out through her teeth. \"That's no cargo,\" she says. \"Someone built it to knock.\"",
-      "sceneSummary": "On the causeway you cut the drover's cord and opened the oilcloth: a lidded crate with an iron bar wired inside, a loose weight rolling in the straw, built to knock, while answering raps close in from further down.",
+      "narration": "You work the flat of your knife under the lid's edge and lean. The nails hold. The wood bows, then the blade skids on wet pine and your knuckles bark against the slats. The crate rocks in the straw and the iron bar inside slams the planks, a loud flat clang that carries down the causeway like a struck pan.\n\nYou got a thumb's width of dark gap and nothing out of it. Whatever is rolling in there rolls back out of reach. Ysolt's grip on your sleeve goes tight enough to hurt. Bristle's growl cuts off mid-breath, and you feel the hound go rigid against your knee.\n\nThe answering knock does not come at its slow count. It stops. For three held breaths there is only river sound and the drip off the oilcloth. Then a single rap sounds from down the causeway, close enough now that you can hear it come off stone rather than wood.",
+      "sceneSummary": "You failed to pry the crate lid; the iron bar rang out, the answering knock fell silent, and then one rap came from close down the causeway.",
       "choices": [
         {
-          "label": "Pry the lid up an inch and look at what is rolling inside",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Back away from the crate with Ysolt and Bristle and hold the dark between you and the knocking",
+          "attribute": "physical",
+          "subAttribute": "agility",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "careful",
+            "defend"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -209,15 +216,14 @@
           "emergenceId": null
         },
         {
-          "label": "Ask Ysolt what a crate built to knock is for, and who needs it knocking tonight",
+          "label": "Ask Ysolt what she knows of crates that knock, and who would send one down this fork",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "very easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "persuade"
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -227,35 +233,37 @@
           "emergenceId": null
         },
         {
-          "label": "Quiet the crate by taking out the loose weight, then listen for who answers",
+          "label": "Drive the knife under the lid again, harder, and tear it up",
           "attribute": "physical",
-          "subAttribute": "agility",
+          "subAttribute": "strength",
           "axes": {},
-          "difficulty": "normal",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "sneak",
-            "careful"
+            "risky",
+            "attack"
           ],
           "abilityId": null,
-          "spend": "conserve",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null
         },
         {
-          "label": "Haul the crate toward the river and be rid of it before whatever answers arrives",
+          "label": "Spend a burst of stride to put the crate behind you and meet whatever is coming head on",
           "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
+          "subAttribute": "agility",
+          "axes": {
+            "violence_peace": -0.3
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "risky",
-            "hide"
+            "attack",
+            "risky"
           ],
-          "abilityId": null,
+          "abilityId": "long_reach",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -264,40 +272,43 @@
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-oar-kept-end-for-end",
-          "note": "On the causeway you opened the wrapped shape: a lidded crate with an iron bar wired inside, built to knock, with the answering raps still closing."
+          "note": "The opened crate rang when you tried the lid; the answering knock went quiet and then came once, closer."
         }
       ],
       "stageOps": [],
       "scene": {
-        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You crouch on the dragged strip of spoil between two dressed kerbs, the opened crate at your knee, wet slabs underfoot, the river close and unseen on the right.",
+        "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You crouch on the dragged strip of spoil between two dressed kerbs, the opened crate at your knee with its lid sprung a thumb's width, wet slabs underfoot, the river close and unseen on the right.",
         "npcsPresent": [
           {
             "name": "Ysolt Brandreth",
-            "state": "gripping your sleeve, brass rule in her other hand, watching the dark past the crate"
+            "state": "gripping your sleeve hard, brass rule in her other hand, staring down the causeway"
           },
           {
             "name": "Bristle",
-            "state": "silent and rigid against your knee, nose pointed down the causeway"
+            "state": "rigid and silent against your knee, nose pointed down the causeway"
           }
         ],
         "objects": [
           "the opened oilcloth wrapping and slack drover's cord",
-          "a pale wooden crate with its lid nailed down",
+          "a pale wooden crate with its lid sprung a thumb's width",
           "an iron bar wired inside the lid that rings against the slats",
           "a small weight rolling loose in the straw",
           "the dragged strip of spoil, high in the middle",
           "the open drop to the river on the right",
-          "the answering knocking, nearer down the causeway"
+          "the single rap, now close down the causeway"
         ],
         "threads": [
           "the crate was built to knock, and whoever sent it wanted it answered",
-          "something answers from down the causeway in a slow count, nearer each time",
+          "the answering knock has stopped its slow count and come once, close",
           "a lightless cart took this fork and has not returned",
           "what is rolling loose inside the crate is not yet seen"
         ]
@@ -307,75 +318,45 @@
           "op": "update",
           "npcId": "ysolt-brandreth",
           "here": true,
-          "note": "Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to knock.",
-          "learned": [
-            "The wrapped shape is a lidded crate with an iron bar wired inside, made to knock"
-          ],
+          "note": "Held your sleeve harder when the bar clanged and the answer fell silent.",
           "relationshipDelta": 0
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "The wrapped shape on the left-hand causeway fork is a lidded wooden crate with an iron bar wired inside the lid that rings against the slats, and a small weight rolling loose in the straw; it is hollow, built to knock.",
-          "by": "you",
-          "to": "the wrapped shape on the causeway spoil",
-          "at": "the left-hand causeway fork beyond the gate yard arch"
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "On the left-hand causeway fork the buried shape was opened: a lidded crate with an iron bar wired inside, built to knock, with a loose weight in the straw."
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "bedrock",
-          "label": "Bedrock",
-          "kind": "place",
-          "entityId": "bedrock",
-          "fact": "A crate with an iron bar wired inside its lid was buried under dragged spoil on the left-hand causeway fork, built to knock, with something answering from further down.",
-          "links": [
-            "the-oar-kept-end-for-end",
-            "ysolt-brandreth"
-          ]
         }
       ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a few minutes cutting the cord and opening the wrapping"
+        "why": "a few minutes at the crate"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You crouch on the dragged strip of spoil between two dressed kerbs, the opened crate at your knee, wet slabs underfoot, the river close and unseen on the right.",
+      "setting": "On the left-hand causeway fork beyond the Weighmaster's gate yard at Bedrock, deep night. You crouch on the dragged strip of spoil between two dressed kerbs, the opened crate at your knee with its lid sprung a thumb's width, wet slabs underfoot, the river close and unseen on the right.",
       "npcsPresent": [
         {
           "name": "Ysolt Brandreth",
-          "state": "gripping your sleeve, brass rule in her other hand, watching the dark past the crate"
+          "state": "gripping your sleeve hard, brass rule in her other hand, staring down the causeway"
         },
         {
           "name": "Bristle",
-          "state": "silent and rigid against your knee, nose pointed down the causeway"
+          "state": "rigid and silent against your knee, nose pointed down the causeway"
         }
       ],
       "objects": [
         "the opened oilcloth wrapping and slack drover's cord",
-        "a pale wooden crate with its lid nailed down",
+        "a pale wooden crate with its lid sprung a thumb's width",
         "an iron bar wired inside the lid that rings against the slats",
         "a small weight rolling loose in the straw",
         "the dragged strip of spoil, high in the middle",
         "the open drop to the river on the right",
-        "the answering knocking, nearer down the causeway"
+        "the single rap, now close down the causeway"
       ],
       "threads": [
         "the crate was built to knock, and whoever sent it wanted it answered",
-        "something answers from down the causeway in a slow count, nearer each time",
+        "the answering knock has stopped its slow count and come once, close",
         "a lightless cart took this fork and has not returned",
         "what is rolling loose inside the crate is not yet seen"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "weighmaster-s-gate-yard",
       "name": "Weighmaster's gate yard",
@@ -385,9 +366,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 3,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 4,
+    "realAnchor": null
   },
   "companions": [
     "bristle"
@@ -544,14 +524,14 @@
         "s1"
       ],
       "progress": [
-        "Something has followed you to the gate yard, and the clerk is afraid of it. The seal's trail is no longer the only trail.",
         "You pressed the clerk too hard for the seal-holder's name and he shut down, frightened of whatever is out on the causeway.",
         "Backed off the seal question and learned a lightless cart took the causeway's left-hand fork after hours and never came back.",
         "Pushed down the left-hand causeway fork by feet alone and reached the dragged spoil strip, with a dark shape on it and a knocking sound close ahead.",
         "Ysolt read the dragged spoil: one weight pulled across the slabs and laid back by hand, sitting high over something still beneath it.",
         "You called out to the knocking on the causeway and it answered faster and closer; whatever came down this fork is awake and now knows where you are.",
         "On the causeway you found the buried shape is a corded, oilcloth-wrapped hollow with something knocking inside it, and a second knocking is answering from beyond.",
-        "On the causeway you opened the wrapped shape: a lidded crate with an iron bar wired inside, built to knock, with the answering raps still closing."
+        "On the causeway you opened the wrapped shape: a lidded crate with an iron bar wired inside, built to knock, with the answering raps still closing.",
+        "The opened crate rang when you tried the lid; the answering knock went quiet and then came once, closer."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T06:54:20.796Z",
@@ -576,7 +556,6 @@
       },
       "relationship": 2,
       "history": [
-        "[d2] Steadied you by the sleeve when your bearing failed, and moved herself between you and the arch.",
         "[d2] Steadied you, then read the arch and noticed the raked spoil had been pulled across the causeway behind you.",
         "[d2] Went quiet and still beside you as the clerk shut down.",
         "[d2] Pointed out that the left-hand cut is where the spoil was raked back over the slabs.",
@@ -585,7 +564,8 @@
         "[d2] Read the dragged spoil for you: a single wheel-wide pull, laid back over by hand, sitting too high over something still beneath it. She will not lift it unmeasured.",
         "[d2] She pulled you back half a step when the knocking answered your call, her hand tight on your sleeve.",
         "[d2] Held your sleeve hard as you read the wrapped shape; she is waiting on you to decide whether to open it or pull back.",
-        "[d2] Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to knock."
+        "[d2] Stayed gripping your sleeve as you cut the cord and opened the wrapping; named the crate as built to knock.",
+        "[d2] Held your sleeve harder when the bar clanged and the answer fell silent."
       ],
       "knownFacts": [
         "She cannot open the Assize's warden-ledger for a stranger.",
@@ -614,7 +594,7 @@
         "locationId": "bedrock",
         "day": 2
       },
-      "met": 21,
+      "met": 22,
       "statusNote": "Kneeling beside you on the far pier, working the flood-marks together and willing to let you look at the dressed stone."
     },
     "gate-yard-clerk": {
@@ -842,7 +822,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 3996,
+    "lastGenCount": 3997,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -880,7 +860,7 @@
         "echo_vale.thornwake_glade"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T12:50:49.383Z",
+    "lastSharedReadAt": "2026-12-13T13:50:37.540Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1883,7 +1863,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 22
+    "turnsSinceOffer": 23
   },
   "domains": {
     "primary": "horizon",
@@ -2694,7 +2674,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
@@ -2795,7 +2775,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -2887,7 +2867,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -2899,7 +2879,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
@@ -2911,7 +2891,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -2977,7 +2957,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -3013,7 +2993,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -3077,9 +3057,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_glass_assembly",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -3096,7 +3076,7 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
@@ -3111,7 +3091,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
@@ -3119,7 +3099,7 @@
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3138,7 +3118,7 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 2
@@ -3154,7 +3134,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
@@ -3187,20 +3167,20 @@
     }
   },
   "tendencies": {
-    "craft": 8.4376275230674,
-    "risky": 13.152091491187264,
-    "cautious": 6.657684033697919,
-    "cerebral": 8.590100091181696,
-    "social": 7.980508948495731,
-    "generous": 1.5937795434248252,
-    "strategic": 4.725868451680378,
-    "ruthless": 0.8375915934997556
+    "craft": 8.226686834990716,
+    "risky": 12.823289203907581,
+    "cautious": 7.491241932855471,
+    "cerebral": 9.375347588902153,
+    "social": 7.780996224783338,
+    "generous": 1.5539350548392046,
+    "strategic": 4.607721740388368,
+    "ruthless": 0.8166518036622618
   },
   "aptitudes": [
     "daredevil",
     "artisan"
   ],
-  "actionCount": 20,
+  "actionCount": 21,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3415,8 +3395,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797166352102,
-  "rev": 57,
+  "updatedAt": 1797169880556,
+  "rev": 60,
   "generated": {
     "schemaVersion": 1,
     "npc": {},
@@ -3590,480 +3570,480 @@
     }
   ],
   "regionsKnown": {
-    "the_given_land": 22
+    "the_given_land": 23
   },
   "_promptRows": {
     "character": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "location": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "region": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "mapHere": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "groundDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "seats": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "lore": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "traditionMotiveDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sheetsDetail": {
-      "reached": 22,
-      "produced": 19
+      "reached": 23,
+      "produced": 20
     },
     "rules": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "recentTurns": {
-      "reached": 22,
-      "produced": 19
+      "reached": 23,
+      "produced": 20
     },
     "timeLabel": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "npcRegistryDetail": {
-      "reached": 22,
-      "produced": 21
+      "reached": 23,
+      "produced": 22
     },
     "mintedUnmetDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "standingDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "recalledDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 2
     },
     "bearingsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "caravansDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "presenceDetail": {
-      "reached": 22,
-      "produced": 10
+      "reached": 23,
+      "produced": 11
     },
     "worthHereDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sceneState": {
-      "reached": 22,
-      "produced": 19
+      "reached": 23,
+      "produced": 20
     },
     "holdingsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "archDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "debtsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "questsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "structuredQuestsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "traditionArcDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "companionsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "placeMemoryDetail": {
-      "reached": 22,
-      "produced": 21
+      "reached": 23,
+      "produced": 22
     },
     "agesMissingDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "worldArcsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "legendsPursuableDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "reachableDeadDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "resolution": {
-      "reached": 22,
-      "produced": 20
+      "reached": 23,
+      "produced": 21
     },
     "playerInput": {
-      "reached": 22,
+      "reached": 23,
       "produced": 2
     },
     "exactWords": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "travelDirective": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 6
     },
     "teacherOfferDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 8
     },
     "pairDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "heldDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 22,
-      "produced": 17
-    },
-    "claimsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 18
     },
+    "claimsDetail": {
+      "reached": 23,
+      "produced": 19
+    },
     "evolvedItemsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "perilNote": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 22,
-      "produced": 21
+      "reached": 23,
+      "produced": 22
     },
     "heldMeetDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "teacherDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "availableEncounters": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "partyDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "registerDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "legendDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "assignmentsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "schoolsDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "sharedCanonDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "wishesDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "benchDetail": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "housesHereDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 22,
-      "produced": 22
+      "reached": 23,
+      "produced": 23
     },
     "jobsDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 22,
-      "produced": 7
+      "reached": 23,
+      "produced": 8
     }
   },
   "localLayouts": {
@@ -4139,13 +4119,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T06:54:37.711Z",
-      "lastAt": "2026-12-13T12:52:32.097Z",
+      "lastAt": "2026-12-13T13:51:20.547Z",
       "startDay": 166,
       "endDay": 166,
-      "beats": 22
+      "beats": 23
     }
   ],
-  "_sincePair": 27,
+  "_sincePair": 28,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_mind_body": 166
@@ -4154,13 +4134,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Propose you both walk the road toward the gate yard tonight and ask the clerk directly",
-      "summary": "You and Ysolt set out for the Weighmaster's gate yard at night; your sense of the way failed you among forking causeways, and the road ended at a milestone whose Weighgate mark had been freshly chiselled off.",
-      "narration": "You put it to Ysolt plainly: shoulder the road tonight, reach the gate yard, ask the clerk who pressed the seal. She nods once and falls in beside you with Bristle ranging ahead. Past the last tolerance post the road bends away from the river, and you reach for the bearing you always carry. It does not come. The dressed-stone causeway forks, then forks again around quarry spoil and dark sluice-cuts, and every heading feels as sure as the last. You walk it anyway, and the dusk comes down while you do.\n\nBristle is the first to stop. He plants at a milestone whose carved face has been chiselled smooth, one notched ear flat, and will not go on. Ysolt holds her lantern to the stone. \"That's the old Weighgate mark,\" she says slowly. \"It's been dressed off. Fresh.\" Beyond it the road is only road, with no yard-light showing and no sound of a gate, and Ysolt is quiet in the way of someone who has just seen another piece of work she was never told about.\n\nYou have lost an hour and the evening's last light, and you are no nearer the clerk. The river is still rising behind you, and the slot at the far pier is still drawing water.",
-      "degree": "failure",
-      "at": "2026-12-13T09:51:56.100Z"
-    },
     {
       "player": "GAMBIT — learn who pressed the Assize seal on Ysolt's posting paper by reaching the gate yard clerk",
       "summary": "You and Ysolt reached the Weighmaster's gate yard. After a rough start the clerk admitted her posting paper went out under the Warden-Registrar's hand on a day the Registrar was absent, and no further.",
@@ -4215,8 +4188,8 @@
   "backfillVersion": 1,
   "skillUses": {
     "travel": 4,
-    "careful": 9,
-    "study": 10,
+    "careful": 10,
+    "study": 11,
     "persuade": 7,
     "risky": 6,
     "help": 2,
@@ -4236,12 +4209,12 @@
     "stageOps": 1,
     "npcUpdates": 16,
     "timeOps": 13,
-    "characterDeltas": 13,
+    "characterDeltas": 14,
     "sceneEnded": 14,
     "questUpdates": 13,
-    "factUpdates": 9,
-    "placeUpdates": 6,
-    "codexUpdates": 7,
+    "factUpdates": 8,
+    "placeUpdates": 5,
+    "codexUpdates": 6,
     "moveTo": 1,
     "_engineClosedScene": 1
   },

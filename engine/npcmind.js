@@ -20,6 +20,7 @@ import { heldForMind } from "./mindheld.js"; // CCODE-808
 import { theirView } from "./witness.js"; // CCODE-810
 import { seatOf } from "./npcs.js";
 import { sameThing } from "./claims.js";
+import { comingFor } from "./tocome.js"; // CCODE-811
 
 export const MIND = { met: 2, stayed: 2, beats: 3, wait: 15000, words: 220, most: 4 };
 
@@ -86,7 +87,7 @@ const keyOf = s => plain(s).slice(0, 80);
 /** EVERYTHING THEY KNOW: `text`, as lines, and `things`, the happenings in it by number, each with how many days `ago` it was (null when nobody wrote the day down). `turns`: the beats of this scene, as
  *  the game keeps them. `today` is the player's own day, which the record's days are in. ⛔ A beat they were not in is left out, and so is what was told to the player alone. CCODE-810: and of the record, what
  *  they saw, heard said or have been told, as they have it: a thing that ended behind their back is still so to them. Pure. */
-export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, rung = rungOf(person) } = {}) {
+export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, now = null, rung = rungOf(person) } = {}) {
   const things = [], since = d => (d != null && today != null && Number.isFinite(Number(d)) ? Math.max(0, today - Number(d)) : null);
   const thing = (shown, { text = shown, ago = null } = {}) => { const t = { n: things.length + 1, text: smartClamp(String(text).replace(/\s+/g, " ").trim(), 200), key: keyOf(text), ago }; things.push(t); return `(${t.n}) ${shown}`; };
   const you = character?.name || "the traveler", said = (character?.establishedFacts || []).filter(Boolean), d = drivesOf(drives, person, { day, rung }) || {}, was = person.mind || {}, much = RUNGS[rung];
@@ -109,6 +110,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
     list("What you know and have lived through:", person.knownFacts, much.facts), list(`What has passed between you and ${you}:`, (person.history || []).filter(h => h && !NOT_THEIRS.test(h)).slice(-5).map(h => { const [, d, what] = /^\[d(\d+)\]\s*([^]*)$/.exec(h) || [null, null, h]; return thing(h, { text: what, ago: since(d) }); }), 5, 250),
     list("What you have seen, heard or been told, and take to be so:", theirs.map(v => { const ago = since(v.day); return thing(`${v.text}${v.as === "told" ? " (You weren't there: you were told.)" : ""}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: v.text, ago }); }), much.facts, 380),
+    now != null ? list("What is still to come, as far as you know, and what was promised you:", comingFor(character, person, now).map(t => thing(t)), 6, 380) : null,   // CCODE-811
     `How you stand with ${you}: ${rel >= 6 ? "you trust them" : rel >= 2 ? "you are warm to them" : rel <= -6 ? "you are their enemy" : rel <= -2 ? "you are cool to them" : "you have no strong feeling either way"}.${person.bondType && person.bondType !== "platonic" ? ` There is something ${person.bondType} between you.` : ""}`,
     list(`What you have told ${you}:`, own.map(f => thing(theirWord(f), { text: f.text, ago: since(f.day) })), 6, 370), list(`What ${you} has told you, and you take it to be so:`, toldThem.map(f => thing(f.text, { ago: since(f.day) })), 4, 310),
     place ? `WHERE: ${place}${when ? `, ${when}` : ""}.` : null,

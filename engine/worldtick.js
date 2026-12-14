@@ -15,6 +15,8 @@ import { canonLookRecord } from "./art.js";   // SNG-576: the shared look, shape
 import { advanceSeeking } from "./seeking.js"; // CCODE-222: a reason for the engine to bring someone to you
 import { battleRound, synthesizeOpponentSheet } from "./skill_battle.js";   // CCODE-113: an arc is CONTESTED with the same dice the player rolls
 import { applyNpcUpdates } from "./npcs.js";
+import { presentOf } from "./witness.js";   // CCODE-812: who is here
+import { awayOnJob } from "./jobstate.js";
 import { activeCompany } from "./company.js";   // SNG-358: a holding's keeper must still be with you
 import { queueFeatureOffers, advanceHolding, holdingNews, unstewardedHoldings, takeHoldingEvents, CONDITIONS, tickStore, storeNews, advanceDebts, growHolding, holdingGround, holdingMeaningAura, healingAt, chargeQuartering } from "./holdings.js";
 import { tickArmory } from "./armory.js";   // CCODE-445: the forge works the order, a pass at a time
@@ -63,7 +65,7 @@ import { absoluteWorldDay, worldDayAt, worldCount, readClock, positionedPlace } 
 import { localsMendPass, mapThingOf, learnMapEvents, knownStateOf, ladderOf, MAP_STORE_PATH, unpublishedMapEvents, mergeMapEvents, adoptMapStore } from "./mapstate.js";   // ✅ SNG-679 Part R · R2 · S7: what the character learns
 import { postMendingJobs, reckoningPass, postHuntJobs, holdHitsPass, holdDebtPass, closeDamages } from "./mending.js";   // ✅ SNG-679 Part R · R6: mending is a job on the job list · R3: the reckoning
 import { voyageTick, whereaboutsOf } from "./carriage.js";   // ⛔ B6b: a voyage arrives on world time, and where she is now is where she can be raided
-import { advanceAssignment, progressAgainst, problemCost } from "./assignments.js"; // SNG-191 §4: the world advances delegated work
+import { advanceAssignment, progressAgainst, problemCost, chargesOf } from "./assignments.js"; // SNG-191 §4: the world advances delegated work
 import { rollErrands, workCraftsOf, workDayChance, workHeads, bandMissionOutcome } from "./jobs.js";   // ⛔ CCODE-428: …by the job's own dice · CCODE-450: standing work
 import { tickWork, workMods, workTable, workersAt } from "./holdwork.js";   // ⛔ CCODE-450
 import { payAt, saidPaid } from "./money.js";   // ⛔ CCODE-450: those at standing work are paid, in the money of the hold's place
@@ -3398,7 +3400,9 @@ export function attemptRetrievals(ws, roster, living, worldDay, rules = {}, cfg 
 
 export function offscreenPopulation(character, content = {}, { worldDay = 0, rng = Math.random, lastEpicDay = null, minEpicGapDays = 3, epicRate = 0.6 } = {}) {
   const out = [];
-  const seen = new Set();
+  // ⛔ CCODE-812 (Aevi's F206): NOBODY WHO IS HERE HAS BEEN ANYWHERE ELSE. "[while away] Ilse kept her watch and went home with nothing changed", on the page of somebody who had held Maren up all that night. Whoever the open scene has in it, and
+  // whoever travels along, is left out until they part; their turn comes then, with the days they waited.
+  const seen = new Set([...presentOf(character, (character?.activeScene?.sceneState?.npcsPresent || []).map(n => n?.name || n).filter(n => typeof n === "string"), []).map(p => p.id), ...(character?.activeScene ? activeCompany(character).map(m => m?.npcId).filter(id => !chargesOf(character, id).some(c => !c.done) && !awayOnJob(character, id)) : [])].filter(Boolean));
   const add = (id, name, kind, descriptor, source) => { if (id && name && !seen.has(id)) { seen.add(id); out.push({ id, name, kind, descriptor: descriptor || "their own ends", source }); } };
   // 1. established/nominated generated figures + threads (the original Phase-2 population)
   for (const r of [...generatedRecords(character, "npc"), ...generatedRecords(character, "arc")]) {

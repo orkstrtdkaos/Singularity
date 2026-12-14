@@ -16,6 +16,37 @@
   "next": [],
   "releases": [
     {
+      "version": "2.34.1",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Promises and plans come due",
+          "summary": "When somebody says they'll meet you at first light, or you give your word by nightfall, the game now keeps it with its hour. You'll see what's still to come beside your quests, and a line above the scene when one is near. When the hour comes it is kept, broken or called off, and the people you made it to remember which."
+        },
+        {
+          "kind": "fix",
+          "title": "Tellings that stopped before the end",
+          "summary": "Now and then a telling stopped just before somebody was paid, though your purse had already changed. The game now asks for the rest of the scene before you see it. If it doesn't come, no money moves until it has been told."
+        },
+        {
+          "kind": "fix",
+          "title": "A short walk isn't a journey",
+          "summary": "Going to a shed, a hut or a hall you can already see no longer asks you to set out on the road."
+        },
+        {
+          "kind": "fix",
+          "title": "People beside you aren't away",
+          "summary": "Somebody in the scene with you, or travelling with you, no longer gets news of what they did while you were away."
+        },
+        {
+          "kind": "internal",
+          "title": "Place names need a capital",
+          "summary": "The story is no longer asked whether you have gone to Switchback because a scene mentions the foot of a switchback."
+        }
+      ]
+    },
+    {
       "version": "2.34.0",
       "date": "2026-12-14",
       "entries": [

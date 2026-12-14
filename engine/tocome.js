@@ -1,0 +1,195 @@
+// tocome.js — CCODE-811 · WHAT IS STILL TO COME (Aevi's `po/SPEC_aevi_agent_architecture.md` §12b, the tense `will`). "It's certain to come, with a when (a day, or a condition)… pending: it comes unless someone stops it, which is what
+// play is."
+// ⛔ WHY. A promise was filed among the things that had happened, and nothing ever came due but an authored quest. Measured 2026-12-13: 68 of the 447 facts on every save are about something ahead ("summoning the clerk to this
+// counter alone at first light tomorrow", "he will speak the stay's ending after midday today"), and the day came and went with nobody told.
+//
+// So a line that looks ahead is kept here, with the hour it falls on: who owes it, to whom, where. The clock is the character's own.
+// ⛔ THE GM SAYS WHEN IN PLAIN WORDS, AND CODE READS THE HOUR. Words it can't place on the clock ("when the tide turns") are kept as the thing it waits for.
+// ⛔ IT COMES. Once written, a thing to come only leaves by being kept, broken, stopped or moved, each with how. One whose hour has gone by is put to the GM until it says which, and not for ever: after `nags` turns it is down as gone by.
+// ⛔ WHAT THE CHARACTER DOESN'T KNOW IS COMING IS MARKED `hidden`, and no page of theirs shows it.
+
+import { smartClamp } from "./namematch.js";
+import { sawIt } from "./witness.js";
+import { seatOf } from "./npcs.js";
+import { sameThing } from "./claims.js";
+
+/** `told`: how many the GM is handed. `lately`: for how many days it is reminded how one came out. `nags`: how many turns it is asked about one that has gone by. `near`: hours within which one is close. */
+export const COMING = { told: 7, lately: 2, nags: 3, near: 24, mind: 4 };
+
+const arr = x => (Array.isArray(x) ? x.filter(Boolean) : []);
+const plain = s => String(s || "").toLowerCase().replace(/[’]/g, "'").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+const say = (s, n) => smartClamp(String(s || "").replace(/\s+/g, " ").trim(), n);
+const bare = s => String(s || "").replace(/[.\s]+$/, "");
+
+// ── WHEN ──
+/** Parts of a day, as the hours they run from and to. The ones past 24 run into the next day. The first that fits is the one meant, so "midnight" comes before "night". */
+const PARTS = [
+  [/\b(?:first light|dawn|daybreak|day break|sun ?up|sunrise|cock ?crow|grey light)\b/, 5, 8, "first light"], [/\bmid ?night\b/, 24, 25, "midnight"], [/\b(?:noon|mid ?day)\b/, 12, 14, "midday"], [/\bmorning\b/, 6, 12, "morning"], [/\bafternoon\b/, 14, 18, "afternoon"],
+  [/\b(?:dusk|sun ?down|sunset|twilight|evening|supper|lamp ?lighting)\b/, 18, 21, "evening"], [/\b(?:tonight|night ?fall|night|grey ?dark|full dark|dark)\b/, 20, 29, "night"],
+];
+const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14, "a couple of": 2, "a few": 3, "half an": 0.5 };
+const COUNT = "(\\d+(?:\\.\\d+)?|half an|a couple of|a few|an?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fourteen)";
+const SPAN = new RegExp(`\\b(?:in|within|after|for|inside)?\\s*${COUNT}\\s+(?:more\\s+)?(hour|day|night|week|month)s?\\b`), DAY = /\bday (\d+)\b/;
+const HOURS = { hour: 1, day: 24, night: 24, week: 168, month: 720 };
+/** The hour a clock reading is at, counted from day nought. */
+export const hoursAt = c => (Number(c?.day) || 0) * 24 + (Number(c?.hour) || 0);
+
+/** WHEN SOMEBODY'S WORDS FALL, as hours on the same count: `{from, till}`, with `d` the day it is on and `part` the part of it, and `by` when it is a limit and not a meeting. Null when the words name no hour ("when the tide
+ *  turns", "on the third night"), or one that has gone. Pure. */
+export function whenIs(words, now) {
+  const w = plain(words); if (!w || !Number.isFinite(now)) return null;
+  if (/^(?:when|once|if|as soon as|unless|whenever|the moment)\b/.test(w) && !/^(?:when|once|as soon as) (?:the |it s |it is )?(?:sun|dark|night|dawn|day|light|evening|morning)\b(?: \w+){0,2}$/.test(w)) return null;
+  if (/\b(?:second|third|fourth|fifth|last|next but one) (?:night|day|morning|evening|dawn)\b/.test(w)) return null;
+  const day = Math.floor(now / 24), hour = now - day * 24, part = PARTS.find(([re]) => re.test(w)), span = SPAN.exec(w), named = DAY.exec(w);
+  const limit = /\b(?:by|before|within|inside|no later than|until|till)\b/.test(w), after = /\bafter\b/.test(w) && !/\bday after tomorrow\b/.test(w) && !span, before = /\bbefore\b/.test(w);
+  if (/\bwithin the hour\b/.test(w)) return { from: now, till: now + 1, by: true };
+  const n = span ? (Number(span[1]) || NUM[span[1]] || 1) : 0, unit = span?.[2];
+  if (span && unit === "hour") { const at = now + n; return limit ? { from: now, till: at, by: true } : { from: at - 0.25, till: at + Math.max(1, n / 4) }; }
+  const said = /\bday after tomorrow\b/.test(w) ? 2 : /\btomorrow\b/.test(w) ? 1 : span ? Math.round(n * HOURS[unit] / 24) : named ? Number(named[1]) - day : /\bnext week\b/.test(w) ? 7 : /\b(?:today|tonight|this (?:morning|afternoon|evening|night))\b/.test(w) ? 0 : null;
+  if (said === null && !part) return null;
+  const on = off => {
+    const base = (day + off) * 24, [, a, b, name] = part || [null, 6, 24, null], rest = { d: day + off, ...(name ? { part: after ? partAt(b) : name } : {}) };
+    return limit ? { from: now, till: part ? base + (before ? a : a + 1) : base + 24, by: true, ...rest } : after && part ? { from: base + b, till: base + Math.max(24, b + 4), ...rest } : { from: base + a, till: base + b, ...rest };
+  };
+  // "at dawn", said at noon, is the next one; "tonight", said in the small hours, is this night
+  const tries = said === null ? [0, 1] : said === 0 && hour < 5 && part?.[3] === "night" ? [-1] : said < 0 ? [] : [said];
+  return tries.map(on).find(x => x.till > now && (said !== null || limit || x.from > now - 0.01 || x.till - now >= 2)) || null;
+}
+const partAt = h => { const x = h % 24; return x < 5 ? "night" : x < 8 ? "first light" : x < 12 ? "morning" : x < 14 ? "midday" : x < 18 ? "afternoon" : x < 20 ? "evening" : "night"; };
+const IN = { "first light": "at first light", midnight: "at midnight", midday: "at midday", morning: "in the morning", afternoon: "in the afternoon", evening: "in the evening", night: "at night" };
+const BY = { "first light": "by first light", midnight: "by midnight", midday: "by midday", morning: "by morning", afternoon: "by the afternoon", evening: "by evening", night: "by nightfall" };
+/** The other way: how a person would say it now. Pure. */
+export function sayWhen(e, now) {
+  if (e.from == null) return bare(e.due);
+  const day = Math.floor(now / 24), off = (e.d ?? Math.floor((e.by ? e.till : e.from) / 24)) - day, at = e.by ? e.till : e.from;
+  if (stateOf(e, now) === "past") { const gone = day - Math.floor((e.till - 0.01) / 24); return gone <= 0 ? "earlier today" : gone === 1 ? "yesterday" : `${gone} days ago`; }
+  if (!e.by && now >= e.from) return "now";
+  if (e.d == null) return at - now <= 0.75 ? "within the hour" : `${e.by ? "within" : "in"} ${hoursSaid(at - now)}`;
+  if (!e.part) return off <= 0 ? (e.by ? "by the end of today" : "today") : off === 1 ? (e.by ? "by the end of tomorrow" : "tomorrow") : `${e.by ? "within" : "in"} ${off} days`;
+  if (off >= 2) return `in ${off} days, ${(e.by ? BY : IN)[e.part]}`;
+  if (e.by) return `${BY[e.part]}${off === 1 && hourOf(now) >= 5 && !/^(?:first light|morning|midnight)$/.test(e.part) ? " tomorrow" : ""}`;
+  if (/^(?:first light|midday|midnight)$/.test(e.part)) return `${IN[e.part]}${off === 1 ? " tomorrow" : ""}`;
+  return off === 1 ? `tomorrow ${e.part}` : e.part === "night" ? "tonight" : `this ${e.part}`;
+}
+const hourOf = now => now - Math.floor(now / 24) * 24;
+const hoursSaid = n => (Math.round(n) <= 1 ? "an hour" : `${Math.round(n)} hours`);
+/** Where it stands against the clock: `past` (its hour has gone by), `due` (now), `soon`, `later`, or `waits` (for something, not for an hour). Pure. */
+export function stateOf(e, now) {
+  if (e.from == null) return "waits";
+  if (now > e.till) return "past";
+  if (e.by ? e.till - now <= 4 : now >= e.from) return "due";
+  return (e.by ? e.till : e.from) - now <= COMING.near ? "soon" : "later";
+}
+
+// ── KEEPING IT ──
+const people = character => Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).filter(p => p.name);
+const isYou = (character, n) => { const p = plain(n), me = plain(character?.name); return !!p && (/^(?:you|me|the character|the player)$/.test(p) || p === me || me.split(" ")[0] === p); };
+/** Everything that hasn't come out yet. Pure. */
+export const stillToCome = character => arr(character?.toCome).filter(e => !e.came);
+/** Whether an op looks ahead: it says when, and it is a thing being put on record. Pure. */
+export const looksAhead = (u, ctx = {}) => { const op = String(u?.op || "add").toLowerCase(), due = say(u?.due, 120); return !ctx.ask && !!due && (op === "add" || op === "claim" || op === "coming") && !!String(u.text || "").trim() && !goneBy(due, ctx.now); };
+/** "This morning", said in the evening: that is a thing that happened, and the GM has put the hour of it in the wrong field. */
+const goneBy = (due, now) => /^(?:now|at once|immediately|already|done|none|never|no)$/i.test(due) || Number.isFinite(now) && !whenIs(due, now) && (/\b(?:yesterday|ago|earlier|last (?:night|evening|week))\b/i.test(due) || /\b(?:today|this (?:morning|afternoon|evening)|day \d+)\b/i.test(due)) && !/\b(?:when|once|if|as soon as|unless|until|after)\b/i.test(due);
+/** The one an op means: by its id, or by its own words. Pure. */
+export function comingNamed(character, u, pool = stillToCome(character)) {
+  const id = plain(u?.id).replace(/ /g, "-"); if (/^due-\d+$/.test(id)) return arr(character?.toCome).find(e => e.id === id) || null;
+  const t = String(u?.text || "").trim(); if (!t) return null;
+  return pool.find(e => plain(e.text) === plain(t)) || pool.find(e => sameThing(e.text, t)) || null;
+}
+/** Whether an op is about one of these, so it never reaches the facts. Pure. */
+export const aboutComing = (character, u) => /^due-\d+$/i.test(String(u?.id || "").trim()) || String(u?.op || "").toLowerCase() === "came";
+
+/** One more thing to come. The same one said again is the same one, and takes a new hour only from "change". Changes the character; returns a note. */
+export function addComing(character, u, ctx = {}) {
+  const list = character.toCome || (character.toCome = []), text = say(u.text, 300), due = say(u.due, 120), reg = people(character), at = whenIs(due, ctx.now), had = comingNamed(character, { text });
+  const who = n => { const t = typeof n === "string" ? say(n, 80) : ""; return !t ? null : isYou(character, t) ? { id: "you", name: character.name } : (p => (p ? { id: p.id, name: p.name } : { id: null, name: t }))(reg.find(p => p.id === t) || seatOf(t, reg)); };
+  if (had) return { note: `already to come: ${had.text}` };
+  const by = who(u.by), said = who(u.saidBy), to = who(u.to), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));
+  const saw = hidden && u.seenBy === undefined ? [] : sawIt(character, u, ctx.present || []) || [];
+  const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && said.id !== by?.id ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
+    saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}) };
+  list.push(e);
+  return { note: `to come, ${due}: ${text}`, entry: e };
+}
+const CAME = { kept: "kept", came: "kept", happened: "kept", true: "kept", broken: "broken", missed: "broken", false: "broken", stopped: "stopped", averted: "stopped", cancelled: "stopped", released: "stopped" };
+/** It came, or it didn't, or it was moved to another hour. Changes the character; returns a note, or `{refused}` for the GM's next turn. */
+export function settleComing(character, u, ctx = {}) {
+  const op = String(u.op || "").toLowerCase(), e = comingNamed(character, u), how = say(u.how, 220);
+  if (!e) return { refused: `"${op}" did not say which thing to come${u.id ? `: there is no ${say(u.id, 20)}` : ""}. Give its id from WHAT IS STILL TO COME.` };
+  if (e.came) return { note: `that has come out already: ${e.text}` };
+  if (ctx.ask) { if (op !== "resolve") return { note: "what is to come is settled in play, not here" }; character.toCome = character.toCome.filter(x => x !== e); return { note: "taken off what is to come" }; }
+  if (op === "change" || (u.due && op !== "came" && op !== "resolve")) {
+    const due = say(u.due || "", 120), now = say(u.now || "", 300); if (!due && !now) return { refused: `"change" on ${e.id} needs "due", the new time, or "now", what is to come instead.` };
+    if (!how) return { refused: `"change" on ${e.id} needs "how": what was done, or agreed, that moved it.` };
+    e.moved = [...arr(e.moved), { day: ctx.day ?? null, from: e.due, how }].slice(-4);
+    if (now) e.text = now;
+    if (due) { e.due = due; for (const k of ["from", "till", "by", "d", "part"]) delete e[k]; Object.assign(e, whenIs(due, ctx.now) || {}); }
+    delete e.nag; return { note: `moved: ${e.text} (${e.due})` };
+  }
+  const came = op === "resolve" ? "stopped" : CAME[plain(u.kept ?? "kept")] || "kept";
+  if (!how && came !== "kept") return { refused: `${e.id} can't be ${came} without "how": who or what saw to that.` };
+  Object.assign(e, { came, on: { day: ctx.day ?? null, ...(how ? { how } : {}) } }); delete e.nag;
+  const seen = sawIt(character, u, ctx.present || []); if (seen) e.on.saw = seen;
+  if (e.hidden && (u.hidden === false || (came !== "stopped" && u.seenBy === undefined))) delete e.hidden;   // it has landed in front of everybody
+  return { note: `${came}: ${e.text}` };
+}
+/** Once the hour has moved on at the end of a turn: counts the turns the GM has been asked about one that went by, and lets it go at last. ⛔ Nobody is said to have broken anything: nobody knows. Changes the character; returns the ones let go. */
+export function comingTick(character, now, { day = null } = {}) {
+  const gone = [];
+  for (const e of stillToCome(character)) {
+    if (stateOf(e, now) !== "past") { delete e.nag; continue; }
+    e.nag = (Number(e.nag) || 0) + 1;
+    if (e.nag > COMING.nags) { e.came = "gone by"; e.on = { day }; delete e.nag; gone.push(e); }
+  }
+  return gone;
+}
+
+// ── WHO IS TOLD ──
+const RANK = { past: 0, due: 1, soon: 2, waits: 3, later: 4 };
+const nearest = (list, now) => [...list].sort((a, b) => RANK[stateOf(a, now)] - RANK[stateOf(b, now)] || (a.by ? a.till : a.from ?? 0) - (b.by ? b.till : b.from ?? 0));
+const named = (character, p) => (p?.id === "you" ? character?.name || "the character" : character?.npcRegistry?.[p?.id]?.name || p?.name || null);
+const whose = (character, e) => [e.said && `${named(character, e.said)} says so`, e.owes && `owed by ${named(character, e.owes)}`, e.to && `to ${named(character, e.to)}`, e.at && `at ${e.at}`].filter(Boolean).join(", ");
+
+/** ⛔ WHAT IS STILL TO COME, for the GM: what has gone by unsettled first, then what is due, then the nearest. Null when nothing is. `secrets: false` is for Ask GM, where the player is the one listening. Pure. */
+export function comingForGM(character, now, { secrets = true } = {}) {
+  const ok = e => secrets || !e.hidden, open = nearest(stillToCome(character).filter(ok), now), shown = open.slice(0, COMING.told), day = Math.floor(now / 24), lately = arr(character?.toCome).filter(e => ok(e) && e.came && e.came !== "gone by" && e.on?.day != null && day - e.on.day <= COMING.lately).slice(-3);
+  if (!shown.length && !lately.length) return null;
+  const mark = { past: "⛔ GONE BY", due: "⛔ DUE", soon: "SOON", later: "LATER", waits: "WAITS" };
+  const line = e => { const s = stateOf(e, now), w = whose(character, e); return `- ${e.id} · ${mark[s]}${s === "waits" ? ` (${bare(e.due)})` : ` (${sayWhen(e, now)})`}: ${bare(e.text)}${w ? ` [${w}]` : ""}${e.hidden ? ` (GM only: ${character?.name || "the character"} doesn't know)` : ""}${e.empty && secrets ? " (GM only: whoever said it doesn't mean to)" : ""}`; };
+  const past = shown.some(e => stateOf(e, now) === "past"), due = shown.some(e => stateOf(e, now) === "due");
+  return [...shown.map(line), open.length > shown.length ? `- (…and ${open.length - shown.length} more, further off)` : null,
+    ...lately.map(e => `- ${e.came === "stopped" ? "CAME TO NOTHING" : e.came.toUpperCase()} on day ${e.on.day}: ${bare(e.text)}${e.on.how ? `. ${bare(e.on.how)}` : ""}`),
+    past && secrets ? "GONE BY: its hour has passed and nobody has said what became of it. Decide that now, from who they are and where everybody was, and send \"came\" with its id: kept, broken or stopped, and how. If the character wasn't there to see it, they find out later, and not from you in this telling." : null,
+    due && secrets ? "DUE: it is happening, or plainly not happening, while this beat goes on. If the character is where it falls, it comes into the telling." : null].filter(Boolean).join("\n");
+}
+/** What this person knows is coming, as they would say it to themselves; and what was promised them lately and never came. ⛔ Never the hidden part of it, unless it is their own doing. Pure. */
+export function comingFor(character, person, now) {
+  const id = person?.id, you = character?.name || "the traveler", mine = e => (e.owes || e.said)?.id === id, know = e => arr(e.saw).includes(id);
+  const ahead = nearest(stillToCome(character).filter(know), now).slice(0, COMING.mind).map(e => `${mine(e) ? "You said you would: " : e.owes?.id === "you" && e.to?.id === id ? `${you} promised you: ` : ""}${bare(e.text)} (${stateOf(e, now) === "past" ? `that was for ${sayWhen(e, now)}` : sayWhen(e, now)})${mine(e) && e.empty ? ". You don't mean to" : ""}`);
+  const let_down = arr(character?.toCome).filter(e => e.came === "broken" && e.owes?.id !== id && e.to?.id === id).slice(-2).map(e => `${named(character, e.owes) || "Somebody"} promised you, and didn't keep it: ${bare(e.text)}${arr(e.on?.saw).includes(id) && e.on.how ? `. ${bare(e.on.how)}` : ""}`);
+  return [...ahead, ...let_down];
+}
+/** How many promises between the character and this person were kept and broken, each way. Null when none has come out. Pure. */
+export function wordKept(character, id) {
+  const out = { you: { kept: 0, broken: 0 }, them: { kept: 0, broken: 0 } };
+  for (const e of arr(character?.toCome)) { const side = e.owes?.id === "you" && e.to?.id === id ? "you" : e.owes?.id === id ? "them" : null; if (side && !e.hidden && (e.came === "kept" || e.came === "broken")) out[side][e.came]++; }
+  return out.you.kept + out.you.broken + out.them.kept + out.them.broken ? out : null;
+}
+/** The player's own page of it: what they know is coming, the nearest first, and how the last ones came out. Pure. */
+export function comingShown(character, now) {
+  const row = e => ({ id: e.id, text: e.text, when: sayWhen(e, now), state: stateOf(e, now), from: e.owes && e.owes.id !== "you" ? named(character, e.owes) : null, said: e.said ? named(character, e.said) : null, yours: e.owes?.id === "you", to: e.to && e.to.id !== "you" ? named(character, e.to) : null, at: e.at || null, day: e.day });
+  return { open: nearest(stillToCome(character).filter(e => !e.hidden), now).map(row), done: arr(character?.toCome).filter(e => e.came && !e.hidden).reverse().map(e => ({ ...row(e), came: e.came, on: e.on?.day ?? null, how: e.on?.how || null })) };
+}
+/** What the Canon keeper may hand over of it (truth.js): how the older ones came out. Pure. */
+export const comingTruths = character => arr(character?.toCome).filter(e => e.came && e.came !== "gone by").map(e => ({ day: e.on?.day ?? e.day ?? null, at: e.at || null, about: [named(character, e.owes), named(character, e.to)].filter(Boolean), secret: !!e.hidden, text: `${bare(e.text)}. That was ${e.came === "stopped" ? "stopped" : e.came}${e.on?.how ? `: ${bare(e.on.how)}` : ""}.` }));
+
+/** ⛔ THE GM FORGETS THE FIELD. A line put on record as a fact that binds somebody to an hour ("has sworn to be at the gate by nightfall") is a fact, and something to come. Both halves have to be there: somebody bound by their own word or an
+ *  order, and an hour that can be read. Returns the words of the hour, or null. Pure. */
+const BOUND = /\b(?:promis(?:ed|es)|pledged|sw(?:ore|orn)|vow(?:ed|s)|agreed to|committed to|undert(?:ook|aken)|will (?!not\b|be so\b)|shall\b|is (?:due|to be|to come|expected|summoned|sent for)|are (?:due|to be|to come|to meet|expected)|summon(?:ed|ing)|challenge|arranged|expects?)\b/i;
+const HOUR = /\b(?:(?:by|before|at|until|after|from|on) )?(?:the )?(?:first light|dawn|daybreak|morning|noon|midday|afternoon|dusk|sundown|sunset|evening|nightfall|midnight)(?: (?:tomorrow|today|on day \d+))\b|\b(?:(?:by|before|at|after) )?(?:first light|dawn|daybreak|sundown|sunset|nightfall|midnight|noon|midday)\b|\b(?:by|before) (?:the )?(?:morning|evening|tonight|tomorrow(?: (?:morning|night|evening))?)\b|\btomorrow(?: (?:at|by) (?:first light|dawn|noon|midday|dusk|sundown|nightfall)| morning| night| evening| afternoon)?\b|\b(?:in|within) (?:\d+|a|an|one|two|three|four|five|six|seven|ten|a few|a couple of) (?:hours?|days?|nights?|weeks?)\b/i;
+export function hourWithin(text, now) {
+  for (const t of String(text || "").split(/(?<=[.!?;])\s+|\s+—\s+/)) {   // both in one sentence: "completed at dawn… it will clear on its own schedule" is nothing to come
+    const m = HOUR.exec(t); if (m && BOUND.test(t) && !/\b(?:every|each|any|always|last|used to|since|ago)\b/i.test(t) && whenIs(m[0], now)) return m[0].trim();
+  }
+  return null;
+}

@@ -2062,6 +2062,14 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
 .hold-near { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 10px; padding: 6px 12px;
   border: 1px dashed rgba(90, 168, 160, 0.30); border-radius: 8px; font-family: var(--font-ui); font-size: 13px; color: var(--ink-dim); }
 .hold-near .hn-what { color: var(--ink); }
+/* CCODE-811: what is still to come */
+.coming-list { margin: 10px 0 4px; }
+.coming-row { padding: 5px 0 5px 10px; margin: 5px 0; border-left: 2px solid var(--line); font-size: 13px; line-height: 1.4; }
+.coming-row.due, .coming-row.past { border-left-color: var(--accent); }
+.coming-row.soon { border-left-color: var(--accent2); }
+.coming-when { font-size: 12px; color: var(--accent2); }
+.coming-row.due .coming-when, .coming-row.past .coming-when { color: var(--accent); }
+.coming-what { color: var(--ink); overflow-wrap: anywhere; }
 /* CCODE-388: a hold opened to other travelers' trade */
 .hold-trade-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .hold-trade-toggle input { margin: 0; }

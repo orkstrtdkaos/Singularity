@@ -37,6 +37,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { hoursAt, comingTick, comingShown, wordKept } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -229,7 +230,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.0";
+const APP_VERSION = "2.34.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -7248,6 +7249,8 @@ function endOfScene({ cut = false } = {}) {
 }
 const myStory = (now) => storyRows({ before: character.storyBefore, turns: sceneTurns, now });
 const storyDay = () => readClock(character.clock).day;
+/** The hour it is in the character's own story, counted from day nought, which is how what is to come is dated (tocome.js). */
+const storyHour = () => hoursAt(readClock(character.clock));
 let _storyTurn = null;                    // the telling on the page
 const _storyFolds = new Map();            // rows the reader opened or folded, so drawing the page again keeps them as they were
 const rowKey = (r) => `${r.at || ""}|${String(r.summary || r.line || "").slice(0, 60)}`;   // prose-cap-ok: a key
@@ -12504,7 +12507,7 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
     const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
-      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), today: readClock(character.clock).day, rung: mindRung(person) })) })));
+      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) })) })));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     // CCODE-810: somebody who has been asked what they want is somebody, whether or not the GM remembers to write them down; and before the turn is told, so that its facts can say what they saw
     const newly = asked.filter(r => r.mind && r.person.fresh).map(r => ({ op: "meet", name: r.person.name, description: r.person.description || "", here: true }));
@@ -13675,7 +13678,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const present = ask ? null : peopleHere([...(turn.moveTo ? [] : (sceneState?.npcsPresent || []).map(n => n?.name)), ...(memCtx.cast || [])]);
   // ⛔ CCODE-794 (Aevi's P50): a claim was dated by the hour and the room the beat BEGAN in, and a plan that walks to another yard across midnight filed its claims a day
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
-  const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
+  const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, now: hoursAt(readClock(k)), placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
   applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
@@ -13935,8 +13938,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // ⛔ CCODE-441: settled BY PLACE — a value with no money named is paid here, local first — and a refusal is said under the beat, so a
     // purchase the purse could not cover never stands in the story as if it happened
     // ⛔ CCODE-809 (Aevi's F202): "Hand Aske the half-crystal", told into his palm and in the chronicle, and no op came. Where the act and the telling both say it was paid, it is; where only the telling does, the GM is asked next turn.
-    const told809 = ask || turn._round || settled ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
-    if (!ask) { if (told809?.ask) character._moneyTold = told809.ask; else delete character._moneyTold; }
+    // ⛔ CCODE-812 (F205): a telling that stopped before the money, and whose rest never came, moves no money. The GM is asked to tell it first.
+    const short812 = !ask && turn._stoppedShort ? { op: turn._stoppedShort.op, amount: turn._stoppedShort.amount, ...(turn._stoppedShort.currency ? { currency: turn._stoppedShort.currency } : {}), ...(turn._stoppedShort.to ? { to: turn._stoppedShort.to } : {}), short: true, words: smartClamp(turn.sceneSummary || "", 300), upTo: String(turn.narration || "").trim().slice(-160) } : null;   // prose-cap-ok: quoted back to the GM for one turn
+    if (short812) turn.exchangeOps = (turn.exchangeOps || []).filter(o => o !== turn._stoppedShort);
+    if (!ask && (turn._finished || short812)) character._toldShort = [...(character._toldShort || []), { at: new Date().toISOString(), finished: !!turn._finished }].slice(-10);
+    const told809 = ask || turn._round || settled || short812 ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
+    if (!ask) { if (short812 || told809?.ask) character._moneyTold = short812 || told809.ask; else delete character._moneyTold; }
     const rec = applyMoneyOps(character, told809?.settle ? [told809.settle] : turn.exchangeOps || [], {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
     if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[0]?.ok }].slice(-10);
@@ -14502,6 +14509,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const hours = hoursOfTurn(turn);
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
+  if (!ask) comingTick(character, storyHour(), { day: storyDay() });   // CCODE-811: what has gone by with nobody saying what became of it is asked about, and not for ever
   applyStep("questDeadlines", () => runQuestDeadlines(turn));   // ⛔ CCODE-459b: and a quest whose time is up ends on it
   if (declared && hours >= 2) autoVerifyLeg("b8-time", `narrative time moved ${hours}h via timeOps`); // SNG-051 auto-verify
   // BATCH-12 §3c: the company you keep earns standing with their people, on the IN-GAME DAY. Erik's
@@ -14642,7 +14650,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const subParent = findSubPlaceParent(character, moveRef);
     // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
     const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
-      && isNearStep(moveRef, `${resolution?.action?.label || ""} ${resolution?.action?.exactWords || ""}`);
+      && isNearStep(moveRef, `${resolution?.action?.label || ""} ${resolution?.action?.exactWords || ""}`, `${turn.narration || ""} ${sceneState?.setting || ""}`);
     if (doorstep) {
       applyPlaceUpdates(character, character.currentLocationId, [{ subPlace: { name: moveRef, visited: true } }], { day: readClock(character.clock).day, resolveLocationId, locations: CONTENT.locations });
       const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
@@ -16174,7 +16182,7 @@ function travelIntentOf(action) {
     // destination — redirect to their PLACE if it's recoverable (§3c), else no travel intent (no phantom).
     const person = personDestination(ref, action, { npcRegistry: character.npcRegistry, locations: CONTENT.locations });
     if (person.isPerson) return person.destId ? { ref: CONTENT.locations[person.destId].name, name: CONTENT.locations[person.destId].name, destId: person.destId } : null;
-    if (isNearStep(ref, contactText)) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
+    if (isNearStep(ref, contactText, `${sceneTurns.at(-1)?.narration || ""} ${sceneState?.setting || ""}`)) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
     return { ref, name: titleize(ref), destId: null }; // a genuinely new PLACE — mint on arrival (SNG-117)
   }
   // (2) a GUESS from tag/phrase — must resolve to a real place to be trusted as a destination
@@ -25846,6 +25854,7 @@ function renderQuestLog() {
   const availSection = offerGroup("Available here", offers.filter(o => o.at.days <= 2)) + offerGroup("Heard of here, and far off", offers.filter(o => o.at.days > 2));
   chrome(`<div class="screen screen-ground">
     <h2>Quest Log</h2>
+    ${comingHtml({ most: 40, done: 30 })}
     ${availSection}
     ${q.length ? section("Active", group("active")) + section("Resolved", group("resolved")) + section("Completed", group("completed")) + section("Failed, or let go", group("failed"))
       : (availSection ? "" : "<div class='insight'>No undertakings yet — the valley will provide.</div>")}
@@ -28227,9 +28236,28 @@ function wordHtml(rec) {
 
 /** CCODE-810 (Aevi's §12b): the newest of what they were there for, or have been told, as they have it. Somebody who wasn't there isn't on the line, so the player can see who still has to be told. */
 function sawHtml(rec) {
+  const k = rec?.id ? wordKept(character, rec.id) : null, n = (x, w) => (x ? `${w} ${x === 1 ? "once" : x === 2 ? "twice" : `${x} times`}` : null), tally = (who, t) => { const s = [n(t.kept, "kept"), n(t.broken, "broken")].filter(Boolean).join(", "); return s ? `<div class="codex-fact">${who}: ${s}</div>` : ""; };
+  const kept = k ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Promises between you</h3>${tally("Yours to them", k.you)}${tally("Theirs", k.them)}</div>` : "";   // CCODE-811
   const v = rec?.id ? theirView(character, rec, { most: 8 }).reverse() : [];
   const row = x => `<div class="codex-fact">${esc(playerText(x.text))} <span class="hint">(${[x.as === "told" ? "they were told" : x.as === "heard" ? "they heard it said" : "they were there", x.day != null && `day ${x.day}`, x.old && "they don't know that it's over"].filter(Boolean).map(esc).join(", ")})</span></div>`;
-  return v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "";
+  return kept + (v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "");
+}
+/** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
+function comingRow(e) {
+  const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
+  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}</span><div class="coming-what">${esc(playerText(e.text))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
+}
+const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());
+/** The nearest few, for the side of the play screen; the rest are on the quest log's page. */
+function comingHtml({ most = 4, done = 0 } = {}) {
+  const c = comingShown(character, storyHour()), open = c.open.slice(0, most), past = c.done.slice(0, done);
+  if (!open.length && !past.length) return "";
+  return `<div class="coming-list"><div class="sys-label">Still to come</div>${open.length ? open.map(comingRow).join("") : `<div class="insight">nothing you know of</div>`}${c.open.length > open.length ? `<div class="hint">${c.open.length - open.length} more in the Quest Log</div>` : ""}${past.length ? `<details class="codex-details"><summary class="hint">How the last ones came out (${past.length})</summary>${past.map(comingRow).join("")}</details>` : ""}</div>`;
+}
+/** One quiet line over the scene when something the character knows of is within half a day, so nobody sleeps through their own promise. */
+function nextUpHtml() {
+  const now = storyHour(), n = comingShown(character, now).open.find(e => e.state === "due" || (e.state === "soon" && (() => { const x = character.toCome.find(t => t.id === e.id); return (x.by ? x.till : x.from) - now <= 12; })()));
+  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(n.text))}</span></div>` : "";
 }
 
 /** ⛔ SNG-570/571 — ONE RENDERER, EVERY SURFACE A PERSON APPEARS ON.
@@ -30665,6 +30693,7 @@ function renderPlay(turn, opts = {}) {
           <div class="quest-note">${esc(q.structured ? (stage?.objective || "resolve") : (q.progress?.length ? q.progress[q.progress.length - 1] : q.summary))}</div>${thingsGoneHtml(q)}
         </button>`; }).join("") || "<div class='insight'>no undertakings yet — the valley will provide</div>"}
       ${(() => { const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState)); return avail.length ? `<div class="hint" style="margin-top:4px">✦ ${avail.length} quest${avail.length === 1 ? "" : "s"} to take up here</div>` : ""; })()}
+      ${comingHtml()}
       ${(() => { const all = myQuests();   // ⛔ SNG-542: one reader here too. Status is not prose, but a rendering line that reaches past the reader is where the next prose read gets written.
         return `<button class="opt" id="open-questlog" style="display:block;width:100%;margin-top:4px">📜 Quest Log${all.some(q => q.status !== "active") ? ` — ${all.filter(q => q.status === "completed" || q.status === "resolved").length} done${all.some(q => q.status === "failed") ? ` · ${all.filter(q => q.status === "failed").length} failed or let go` : ""}` : ""}</button>`; })()}
     </div></details>
@@ -30815,6 +30844,7 @@ function renderPlay(turn, opts = {}) {
       if (!near383.length) return "";
       return `<div class="hold-near">${near383.map(n => `<span class="hn-what">⌂ ${esc(holdNearLine(n))}</span>`).join("")}</div>`;
     })()}
+    ${nextUpHtml()}
     <div class="location-tag loc-head" ${sceneState?.setting ? `title="${esc(sceneState.setting)}"` : ""}>${(() => {
       // ⛔ CCODE-356 (Erik) — "this area needs a cleanup. The location should be a good title size - not crammed inline with
       // everythign else. plus it duplicates. The standing can go next to it - with the popup describing the general effect it

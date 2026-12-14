@@ -61,6 +61,7 @@ import { companionsForGM, activeCompanions } from "./companions.js";
 import { waysForGM } from "./choosing.js";   // CCODE-803
 import { isCommanded } from "./mindheld.js";   // CCODE-808
 import { notSeenForGM } from "./witness.js";   // CCODE-810
+import { comingForGM, hoursAt } from "./tocome.js";   // CCODE-811
 import { questsForGM, structuredQuestsForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
 import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wiring: legends pursuable as teachers; SNG-591: the rung a meeting happens across
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
@@ -643,6 +644,12 @@ export const GM_CONTEXT = [
   { key: "mindHeldDetail", builder: "mindheld.mindsAtTurnStart → mindsHeldForGM (app.js)", carries: ["that the character is muddled, swayed or commanded: by whom, with what words, and how this turn's roll against it went", "the same for anybody else in the story", "what the choices must be while it lasts", "who here could do it, and that the telling stops before the die", "that a won craft of the player's can do it to somebody"],
     reachedBy: "somebody is held, or somebody here could do it, or the player won a craft that does", spec: "CCODE-808 (Aevi's architecture §15)", views: ["turn"],
     build: (env) => env.ephemera?.mindHeldDetail ?? null },
+  { key: "comingDetail", builder: "tocome.comingForGM", carries: ["promises, meetings and things set going that haven't come out yet, the nearest first, with how near each is", "what has gone by with nobody saying what became of it", "how the last few came out", "what is coming that the character doesn't know of"],
+    reachedBy: "a factUpdates line with \"due\", or one that binds somebody to an hour", spec: "CCODE-811 (Aevi's architecture §12b)", views: ["turn"],
+    build: (env) => comingForGM(env.character, hoursAt(env.time)) },
+  { key: "comingAskDetail", builder: "tocome.comingForGM({ secrets: false })", carries: ["what the character knows is still to come, and how near it is"],
+    reachedBy: "the same, when the player asks the GM", spec: "CCODE-811", views: ["ask"],   // ⛔ the player is the one listening
+    build: (env) => comingForGM(env.character, hoursAt(env.time), { secrets: false }) },
   { key: "notSeenDetail", builder: "witness.notSeenForGM", carries: ["the newest things on record that somebody here wasn't there for and hasn't been told, and who"],
     reachedBy: "somebody on record is here, and something was recorded without them (done behind a back, found alone, read by a craft, or before they came)", spec: "CCODE-810 (Aevi's architecture §12)", views: ["turn", "ask"],
     build: (env) => notSeenForGM(env.character, env.app?.peopleHere?.() || [], { also: env.truthsHanded || [] }) },

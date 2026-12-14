@@ -12,6 +12,7 @@ import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp } from "./namematch.js";
 import { basisOf, speakerName, claimsTold } from "./claims.js";
 import { factsTold } from "./facts.js";
+import { comingTruths } from "./tocome.js";
 
 /** How much of each list the GM is sent every turn by the blocks that own them, here so the keeper knows what they leave out: lines of the story, and facts and moments of a person who is here / elsewhere. */
 export const TOLD = { story: 16, facts: { here: 6, away: 3 }, moments: { here: 4, away: 2 } };
@@ -46,6 +47,7 @@ export function truthsOf(character, { here = [], locationId = null, placeName = 
       else add({ ...b, text: `${word} Nobody has shown whether it is so.` });
     }
   }
+  for (const t of comingTruths(character)) add({ ...t, from: "promise" });   // CCODE-811: what was promised or arranged, and how it came out
   for (const p of Object.values(character?.npcRegistry || {})) {
     if (!p?.name) continue;
     const near = here.some(n => same(n, p.name)) ? "here" : "away", tail = (xs, n) => (xs || []).map((x, i, all) => ({ ...dated(x), told: i >= all.length - n }));

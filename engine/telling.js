@@ -61,11 +61,35 @@ export function moneyTold({ act = "", narration = "", exchangeOps = [], debtOps 
   }
   return null;
 }
+/** ⛔ CCODE-812 (Aevi's F205) · A TELLING THAT STOPS BEFORE THE MONEY. Maren went down to the shed to pay the bonesetter, and the telling ended as a woman in a stained apron looked up. The GM's own summary has the scrip set down and taken, and its
+ *  op paid it: the purse moved for something nobody read. The one before it was Vell's, where Ilse "is already moving" and three crystals arrive. Of the last 129 tellings those were the two, both one short paragraph, both with money, both
+ *  ending where somebody was about to speak. ⛑ Only for a telling that short, and only where no sentence of it hands anything over: a long one that says it in its own way is the GM's word, and stands. The op it never told, or null. Pure. */
+const SHORT = 700, MONEY = /\b(?:coins?|crystals?|shards?|scrip|marks?|money|purse|fee|price|sum|pay|pays|paid)\b/i, TO_YOU = /\b(?:in|into|across to|over to) your (?:\w+ )?(?:hand|hands|palm|purse|side)\b|\b(?:hands|gives|pays|tosses|passes|slides|counts|pushes) (?:\w+ ){0,4}?(?:to |out to |across to |toward )?you\b|\byou (?:take|pocket|accept|gather|close your (?:hand|fingers))\b/i;
+export function stoppedShort({ narration = "", exchangeOps = [] } = {}) {
+  const t = String(narration || "").trim(), op = arr(exchangeOps).find(o => /^(?:pay|buy|receive|sell)$/.test(o.op || "") && Number(o.amount) > 0);
+  if (!op || !t || t.length > SHORT || /\n\s*\n/.test(t)) return null;
+  const out = /^(?:pay|buy)$/.test(op.op), done = sentences(unspoken(t)).map(plainly).some(x => !NOT_DONE.test(x) && MONEY.test(x) && (out ? GIVE_TOLD.test(x) || TAKES.test(x) || /\byou pay\b/i.test(x) : TO_YOU.test(x)));
+  return done ? null : op;
+}
+const opSaid = o => `${/^(?:pay|buy)$/.test(o.op) ? "pays" : "is paid"} ${o.amount} ${o.currency || "shards"}${o.to ? ` to ${o.to}` : ""}`;
+/** What is asked for, once: the rest of it. Pure. */
+export function askForTheRest(turn, op) {
+  const last = sentences(turn?.narration).slice(-1)[0] || "";
+  return `Your telling stops too soon. Its last words are “${last.slice(-200)}”, and your own summary and ops say more happened after that: ${turn?.sceneSummary ? `“${turn.sceneSummary}”, and ` : ""}the player ${opSaid(op)}. The player reads only the telling. Write the rest of it now, from the next sentence on: what was said and what was done, up to the moment your choices begin. Same voice, same rules, one to three paragraphs. Repeat none of what is already told, and change nothing in the ops or the choices. Reply with the prose alone: no JSON, no heading.`;   // prose-cap-ok: the model's own last sentence, shown back to it
+}
+/** The telling with the rest of it put on, or null when what came back isn't a telling. Pure. */
+export function withTheRest(narration, more) {
+  const was = String(narration || "").trim(), s = String(more || "").trim().replace(/^```\w*\s*|\s*```$/g, "").trim();
+  if (s.length < 40 || /^[[{]/.test(s)) return null;
+  return s.startsWith(was.slice(0, 60)) ? (s.length > was.length + 40 ? s : null) : `${was}\n\n${s}`;
+}
+
 /** What the GM is told about it: the sum in the act before it, and the sum the last telling left hanging. Null when there is neither. Pure. */
 export function moneyToldForGM({ act = "", last = null, people = [] } = {}) {
   const sum = sumHandedOver(act), to = sum ? paidTo(act, people) : null, opOf = o => JSON.stringify({ op: o.op || "pay", amount: o.amount, ...(o.currency ? { currency: o.currency } : {}), ...(o.to ? { to: o.to } : {}) }), out = [];
   if (sum) out.push(`THIS ACT HANDS OVER MONEY. If it changes hands in your telling, the same reply carries "exchangeOps": [${opOf({ ...sum, to })}]. Halves and quarters of a crystal, and half coins, are sums like any other.`);
-  if (last?.words && !(sum && same(sum, last))) out.push(`THE LAST BEAT TOLD MONEY CHANGING HANDS AND THE PURSE NEVER MOVED: “${last.words}” If it did change hands, send "exchangeOps": [${opOf(last)}] now and don't tell it a second time. If it didn't, leave it out, and don't write as if it had.`);
+  if (last?.short) out.push(`YOUR LAST TELLING STOPPED BEFORE THE MONEY MOVED, AND THE PURSE HASN'T. The player read as far as “${last.upTo}” and never read this: “${last.words}” Tell it now, before anything else, and send "exchangeOps": [${opOf(last)}] with it.`);
+  else if (last?.words && !(sum && same(sum, last))) out.push(`THE LAST BEAT TOLD MONEY CHANGING HANDS AND THE PURSE NEVER MOVED: “${last.words}” If it did change hands, send "exchangeOps": [${opOf(last)}] now and don't tell it a second time. If it didn't, leave it out, and don't write as if it had.`);
   return out.length ? out.join("\n") : null;
 }
 

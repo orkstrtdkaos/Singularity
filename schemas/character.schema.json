@@ -107,6 +107,26 @@
         }
       }
     },
+    "toCome": {
+      "type": "array",
+      "description": "CCODE-811 (engine/tocome.js): what is still to come, and how the rest came out: promises, meetings, orders, threats with a day on them. Never trimmed.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "`due-N`, which is how the GM names it on a later op." },
+          "text": { "type": "string" }, "due": { "type": "string", "description": "When, in the GM's own words, or what it waits for." },
+          "day": { "type": ["number", "null"], "description": "The character's day it was made." },
+          "from": { "type": "number", "description": "The hour it falls on, counted from day nought of the character's own clock. Not there when it waits for something and not for an hour." },
+          "till": { "type": "number", "description": "The hour by which it has gone by." }, "by": { "type": "boolean", "description": "It is a limit (\"by nightfall\"), and not a meeting." },
+          "d": { "type": "number", "description": "The day it is on." }, "part": { "type": "string", "description": "The part of that day." },
+          "owes": { "type": "object", "description": "Whose promise or doing: `{id, name}`; `you` is the character." }, "said": { "type": "object", "description": "Who says it will be so, when that is somebody else." }, "to": { "type": "object", "description": "Whom it is owed to." },
+          "at": { "type": "string" }, "saw": { "type": "array", "items": { "type": "string" }, "description": "Who knows of it, by registry or companion id." },
+          "hidden": { "type": "boolean", "description": "⛔ The character doesn't know it is coming." }, "empty": { "type": "boolean", "description": "⛔ GM-private. Whoever said it doesn't mean to." },
+          "moved": { "type": "array", "description": "The other hours it was for: `{day, from, how}`." }, "nag": { "type": "number", "description": "For how many turns it has gone by with nobody saying what became of it." },
+          "came": { "type": "string", "enum": ["kept", "broken", "stopped", "gone by"] }, "on": { "type": "object", "description": "The day it came out, how, and who saw: `{day, how, saw}`." }
+        }
+      }
+    },
     "startingLocation": {
       "type": "string",
       "description": "Where this character BEGAN, as a location id, written once at birth (`finishOnce` in app.js, CCODE-483). ⚠️ Not where they are: `currentLocationId` is that, and the two part the first time they travel. `powers.js` reads it for the region they came from. Saves born before CCODE-483 do not have it. Declared 2026-12-12 when the first character born since then synced."

@@ -252,11 +252,19 @@ export function guessedDestination(text, locations = {}, hereId = null) {
  *  "hours on the road", then offered again as somewhere to arrive while the telling already stood on its threshold. A building is somewhere
  *  WITHIN where you are, unless the player's own words say otherwise. Only ever asked of a place with no record. */
 const A_BUILDING = /\b(?:doors?|doorstep|threshold|house|home|cottage|rooms?|kitchen|yard|garden|stables?|barn|cellar|loft|attic|porch|steps|stairs|shop|stall|workshop|counter|bench|well|fire|hearth|alley|lane|gate)\s*$/i;
+/** ⛔ CCODE-812 (Aevi's F204): …and so is the lit shed at the foot of the stair. Maren had read her way down to it, the telling had put its lamp in front of her, and going down to it raised "a real journey… hours on the road". A shed or a hut
+ *  is never a town. A hall, a mill or a tower may be, so those have to be in what was just told, and not told of as days away. */
+const A_SMALL_PLACE = /\b(?:doors|houses|shops|stalls|sheds?|huts?|shacks?|lean-to|courtyards?|corridor|passage|landing|jetty|piers?|docks?|quays?|wharf|boathouse|storehouse|storeroom|outhouse|workroom|stairwell|arcade|niche|ledge|bend)\s*$/i;
+const A_PLACE_IN_TOWN = /\b(hall|inn|tavern|alehouse|common house|wayhouse|mill|forge|smithy|chapel|shrine|temple|tower|market|square|bridge|granary|library|school|baths?|gatehouse|infirmary|archive|registry|orchard|grove|pool|spring|cave|cellars?|cut|wall|steps|terrace)s?\s*$/i;
+function inWhatWasTold(ref, shown) {
+  const head = (A_PLACE_IN_TOWN.exec(ref) || [])[1]; if (!head) return false;
+  return String(shown || "").split(/(?<=[.!?])\s+/).some(s => wholeWordIn(s.toLowerCase(), head.toLowerCase()) && !/\b(?:days?|weeks?|miles?|leagues?|valleys?|another|hours?)\b/i.test(s));
+}
 const FAR_WORDS = /\b(?:ride|road|roads|journey|travel|days?|miles|leagues|sail|fly|set out|leave town|another (?:town|village|city)|next (?:town|village|city))\b/i;
-export function isNearStep(ref, words = "") {
+export function isNearStep(ref, words = "", shown = "") {   // `shown`: the last telling and the setting
   const r = String(ref || "").trim(), w = String(words || "");
   if (!r || FAR_WORDS.test(w)) return false;
-  return A_BUILDING.test(r) || /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
+  return A_BUILDING.test(r) || A_SMALL_PLACE.test(r) || inWhatWasTold(r, shown) || /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
 }
 
 /** ⛔ CCODE-761 (Aevi's Vell 49–50) — WORDS THAT TAKE THE ROAD WITHOUT NAMING WHERE IT GOES. Vell's journey to the Heights was planned and waiting on its
@@ -277,19 +285,22 @@ export function leftTheRoom(setting, room) {
 }
 
 /** ⛔ CCODE-749 (Aevi's F41, F48) — THE TELLING WENT SOMEWHERE AND THE HEADER DID NOT. A scene whose setting names a recorded place other than the one
- *  on the header: the narrator is asked to settle it next beat. Null when the setting also names where they are, or anywhere that holds it. */
+ *  on the header: the narrator is asked to settle it next beat. Null when the setting also names where they are, or anywhere that holds it.
+ *  ⛔ CCODE-811: A NAME HAS A CAPITAL. "At the foot of the lower switchback" had the narrator asked every turn whether Vell had gone to Switchback, with the op that would take her there; so did "the wayhouse",
+ *  "root-ridges crossing at intervals", "light thinning through the window" and "where Branch has stopped". */
 export function placeSlip(setting, hereId, locations = {}) {
   const hay = String(setting || "").toLowerCase(), here = locations?.[hereId];
   if (!hay || !here) return null;
   const part = l => [...placeNamesOf(l), ...String(l?.name || "").toLowerCase().split(/\s+[—–-]\s+/)].map(s => s.replace(/^the\s+/, "").trim()).filter(n => n.length > 4);
-  const near = new Set([hereId, here.parentId, here.parent, here.communityId].filter(Boolean));
+  const near = new Set([hereId, here.parentId, here.parent, here.communityId].filter(Boolean)), text = String(setting);
+  const named = n => { for (let i = hay.indexOf(n); i >= 0; i = hay.indexOf(n, i + 1)) if (text[i] !== hay[i] && wholeWordIn(hay.slice(Math.max(0, i - 1), i + n.length + 1), n)) return true; return false; };
   if (part(here).some(n => wholeWordIn(hay, n))) return null;
   let best = null, len = 0;
   for (const [id, l] of Object.entries(locations)) {
     if (near.has(id) || l?.parentId === hereId || l?.parent === hereId) continue;
     const whole = String(l?.name || "").toLowerCase().replace(/^the\s+/, "").trim();
-    const hit = Math.max(0, ...part(l).filter(n => wholeWordIn(hay, n)).map(n => n.length));
-    if (hit > len && (wholeWordIn(hay, whole) || part(l).filter(n => n !== whole).every(n => wholeWordIn(hay, n)))) { best = { id, name: l.name }; len = hit; }
+    const hit = Math.max(0, ...part(l).filter(named).map(n => n.length));
+    if (hit > len && (named(whole) || part(l).filter(n => n !== whole).every(named))) { best = { id, name: l.name }; len = hit; }
   }
   return best;
 }

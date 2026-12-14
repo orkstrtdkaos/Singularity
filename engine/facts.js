@@ -7,6 +7,7 @@
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { underLine } from "./mindheld.js"; // CCODE-808
 import { sawIt, nowTold, asItStood, whoWasThere } from "./witness.js"; // CCODE-810
+import { looksAhead, aboutComing, addComing, settleComing, comingNamed, hourWithin } from "./tocome.js"; // CCODE-811
 import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing, wordsWithin, fileWordWithin } from "./claims.js"; // CCODE-764
 
 const CAP = 40, PAST_TOLD = 8;
@@ -34,7 +35,7 @@ function factEnded(facts, u) {
 }
 
 /** Apply GM factUpdates ops. op "add" pins a fact, from today; op "change" says what was so and no longer is, or wasn't and now is, and "resolve"
- *  that it simply ended (both matched by id or fuzzy text, and both leave the old line standing with its days); "tell", that somebody who wasn't there has heard of it now; "claim", "confirm", "refute" and "expose" are what somebody SAID, and "hold", "collapse" and "hide" are lies made to stick (claims.js, CCODE-764 to 766).
+ *  that it simply ended (both matched by id or fuzzy text, and both leave the old line standing with its days); "tell", that somebody who wasn't there has heard of it now; "claim", "confirm", "refute" and "expose" are what somebody SAID, and "hold", "collapse" and "hide" are lies made to stick (claims.js, CCODE-764 to 766). An op with "due" is still to come, and "came" is how it came out (tocome.js, CCODE-811; `ctx.now`: the hour the beat ends at).
  *  `ctx.present` ({id, name}): who is there, so every line keeps who saw it (witness.js). `ctx.ask`: the op came from Ask GM, where nothing in the story happens. `ctx.reading`: the craft rolled this beat, if it sees through people; `ctx.making`: if it makes a lie hold. Clamped and deduped. Returns notes. */
 export function applyFactUpdates(character, updates = [], ctx = {}) {
   ensureFacts(character);
@@ -47,6 +48,10 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     if (!u || typeof u !== "object") continue;
     keptWho(); wrote = u;
     const op = String(u.op || "add").toLowerCase(), settles = op === "confirm" || op === "refute" || op === "expose" || op === "collapse" || op === "hold" || op === "hide" || op === "change" || op === "tell";
+    // CCODE-811: what looks ahead isn't so yet. It is kept apart, with its hour, until it is kept, broken or stopped
+    if (looksAhead(u, ctx)) { took(addComing(character, u, ctx)); continue; }
+    if (aboutComing(character, u) || ((op === "resolve" || op === "change") && !u.id && !factEnded(shownFacts(character), u) && comingNamed(character, u))) { took(settleComing(character, u, ctx)); continue; }
+    const ahead = () => { const due = !ctx.ask && Number.isFinite(ctx.now) ? hourWithin(u.text, ctx.now) : null; if (due) took(addComing(character, { ...u, due }, ctx)); };   // ⛑ the GM left the field out, and the line itself has the hour
     if (settles && ctx.ask) { notes.push("what somebody claimed is settled in play, not here"); continue; }
     if (op === "tell") {
       const it = claimNamed(character, u) || factEnded(shownFacts(character), u), ids = it ? sawIt(character, { seenBy: u.seenBy ?? u.to }, ctx.present || []) : [];
@@ -63,7 +68,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     if (op === "refute") { if (!took(refuteClaim(character, u, ctx))) notes.push("nothing refuted: no claim like that"); continue; }
     if (op === "confirm" && (took(confirmClaim(character, u, ctx)) || !u.text)) continue;   // nobody had claimed it: then it is simply shown, and added below
     // ⛔ A CLAIM IS FILED AS ONE, whichever op it came in on: the GM has written "Dren Marr claims…" under "add" since the first day of play
-    if (op === "claim" || (op !== "resolve" && !settles && (u.basis === "said" || u.saidBy || toldAs(u.text, character)))) { took(makeClaim(character, u, { ...ctx, making })); continue; }
+    if (op === "claim" || (op !== "resolve" && !settles && (u.basis === "said" || u.saidBy || toldAs(u.text, character)))) { took(makeClaim(character, u, { ...ctx, making })); ahead(); continue; }
     if (op === "resolve") {
       // a claim does not end: it is confirmed, or it is refuted, and either way it stays. ⛑ Ask GM may still strike one nobody made.
       const said = claimNamed(character, u), fact = factEnded(shownFacts(character), u);
@@ -96,7 +101,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
       // Marr's counter turned up in Vell's room. The place is the engine's own when the GM leaves it out.
       ...Object.fromEntries([["by", u.by], ["to", u.to], ["at", u.at || ctx.placeName]].filter(([, v]) => v && typeof v === "string" && v.trim()).map(([k, v]) => [k, smartClamp(v.trim(), 80)]))
     });
-    notes.push(`established: ${text}`);
+    notes.push(`established: ${text}`); ahead();
     for (const w of within?.found || []) took(fileWordWithin(character, w, within.rest, ctx));
   }
   keptWho(); wrote = { op: "expose" };

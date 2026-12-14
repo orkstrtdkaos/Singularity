@@ -43450,6 +43450,23 @@ console.log("\n── §522 · a quest knows where it is, and what is said is re
   check("§524: a fight picture takes as many whole pieces of a long look as it has room for, the first first", a.length <= 200 && king.look.startsWith(a) && king.look[a.length] === "," && /crown/.test(a) && B.wholePieces("one, two, three", 8) === "one, two" && B.wholePieces("a very long first piece", 4) === "a very long first piece");
 }
 
+/* ═════ §525 — A QUEST IS WHERE ITS WORDS PUT IT, IN A BIG WORLD (CCODE-840) ═════ */
+console.log("\n── §525 · a quest is where its words put it, in a big world ──");
+{
+  const { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), L = C.locations, Wm = await import("../engine/worldmap.js");
+  const placesOf = (q) => [...new Set([q.locationId, ...(q.stages || []).map(s => s.locationId)].filter(Boolean))], land = (id) => L[id]?.regionId || null, npcs = Object.values(C.npcs || {});
+  const HOME = "valley", names = Object.values(L).filter(l => land(l.id) === HOME).flatMap(l => [l.name, ...(l.aliases || [])]).filter(n => String(n || "").length > 4);
+  // What the quest itself says: never `region` (filled in for nearly all of them, some 160 days off), nor the place fields this reads against.
+  const saysHome = (q) => { const t = [q.premise, q.stakes, ...(q.stages || []).flatMap(s => [s.title, s.objective, s.condition])].join(" "), g = npcs.find(n => n.id === q.giver); return /\bvalley\b/i.test(t) || names.some(n => t.includes(n)) || land(g?.homeLocation) === HOME; };
+  const home = C.quests.filter(q => placesOf(q).some(id => land(id) === HOME));
+  check("§525: ⛔ no quest is in the valley only because the game began there: its words say so, or whoever gives it lives there (Erik: \"it's a big world\")", home.length >= 3 && home.every(saysHome), home.filter(q => !saysHome(q)).map(q => q.name).join(", "));
+  check("§525: …and that can fail: these three say nothing of the valley", ["present_at_the_birth", "the_walk_that_wont_stop", "the_mercy_that_wont_ask"].every(id => !saysHome(C.quests.find(q => q.id === id))));
+  const at = (id) => C.quests.find(q => q.id === id).stages.map(s => s.locationId).join(" ");
+  check("§525: the wall stands where the Churn begins and the birth is in the Churn, both near the maker who gives them", at("the_walk_that_wont_stop") === "the_churn_edge the_churn_edge the_churn_edge" && at("present_at_the_birth") === "the_churn the_churn the_churn" && ["the_churn_edge", "the_churn"].every(id => Wm.walkingDays(L[npcs.find(n => n.id === "maker_orrin").homeLocation], L[id]) < 20));
+  check("§525: the unasked mercy is in the Ashwardens' own country: Greypool, where nobody arrives, then the Long Grey", at("the_mercy_that_wont_ask") === "the_quiet_ground the_long_grey the_long_grey");
+  const lands = new Set(C.quests.flatMap(q => placesOf(q).map(land))); check("§525: the quests are spread over the lands", lands.size >= 10, `${lands.size} lands`);
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

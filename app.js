@@ -13003,7 +13003,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
   if (pendingRankAdvances.length) {
     const names = [...new Set(pendingRankAdvances)].map(id => fullCatalog()[id]?.name).filter(Boolean);
     pendingRankAdvances = [];
-    if (names.length) result.turn.narration = (result.turn.narration || "") + "\n\n" + names.map(n => `*▲ Practiced — **${n}** is fluent now (rank 2), earned through use.*`).join("\n");
+    if (names.length) result.turn.narration = (result.turn.narration || "") + "\n\n" + names.map(n => `*▲ Practiced — **${n}** is fluent now (rank 2), earned through use.*`).join("\n\n");   // each its own paragraph, or the asterisks of the middle lines reach the page (S39, F226)
   }
   // SNG-BATCH-9: the world grows through play — mint any entities the fiction reached for,
   // persist them durable + in-grain, and surface a light note. A generation failure never
@@ -13786,7 +13786,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     });
     const iu = applyItemUpdates(character, ops, itemEvolveDeps(ops));
     for (const u of iu) if (u.changed.includes("grants")) { const held = findItem(character, u.name); if (held) recordEvolution(held, wd); }
-    if (iu.length) turn.narration = (turn.narration || "") + "\n\n" + iu.map(u => `*✦ ${u.name} has changed — ${u.changed.join(", ")}.*`).join("\n");
+    if (iu.length) turn.narration = (turn.narration || "") + "\n\n" + iu.map(u => `*✦ ${u.name} has changed — ${u.changed.join(", ")}.*`).join("\n\n");   // one aside per paragraph (S39, F226)
     for (const r of (iu.refused || [])) turn.narration = (turn.narration || "") + `\n\n*✦ ${r.item} cannot hold "${r.grant}" as well — it carries all it can at your level and craft.*`;
   }
   // SNG-251 §2d: an evolution can SPLIT an item — the shadow-twin as its own callable thing. A derived item

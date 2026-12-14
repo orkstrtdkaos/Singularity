@@ -923,7 +923,7 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "relationship": 0,
+      "relationship": 2,
       "history": [
         "[d3] Read Maren's closed ring and judged its wind true; asked who showed her the second ring and did not press when Maren was silent; offered her a seat before opening the old pages."
       ],
@@ -949,7 +949,27 @@
         "locationId": "wellspring",
         "day": 3
       },
-      "met": 1
+      "met": 1,
+      "regard": {
+        "days": [
+          3
+        ],
+        "big": 1,
+        "log": [
+          {
+            "day": 3,
+            "scene": "5:3",
+            "turn": 2,
+            "did": "served",
+            "by": 2,
+            "how": "you drew the closed ring from memory, showing Sol you had read it truly",
+            "want": "to know who has read the held thing's shape and verify it against the ledger's oldest records",
+            "from": "mind",
+            "cost": "you revealed what you have learned of the ring's pattern",
+            "big": true
+          }
+        ]
+      }
     }
   },
   "placeMemory": {
@@ -6602,8 +6622,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797288922325,
-  "rev": 231,
+  "updatedAt": 1797288942222,
+  "rev": 234,
   "corrections": [
     {
       "kind": "purse",
@@ -9004,11 +9024,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 26,
+    "asked": 27,
     "failed": 0,
-    "ms": 31013,
-    "read": 70031,
-    "wrote": 1474,
+    "ms": 31831,
+    "read": 72957,
+    "wrote": 1491,
     "against": 1,
     "out": 1,
     "untold": 0,
@@ -9911,7 +9931,7 @@
         "costed": 8,
         "plain": 42822,
         "kept": 365947,
-        "checked": 6,
+        "checked": 7,
         "read": 205399,
         "out": 1
       }
@@ -10344,7 +10364,36 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Sol Tidewell will ask Maren what else she has drawn before opening the old counts—whether Maren has sketched the Tide Steps spiral, the bands on the made thing under the pilings, or anything else that would show Sol how deep Maren has read into the held thing's shape. Sol needs to know the full extent of what Maren has mapped before deciding whether to open the ledgers and…. Sol guards the old counts as the record of who sealed the held thing and when. If Maren has drawn more than the closed ring and the buried spiral, it proves she has read the containment's architecture—the full…",
+      "clues": [
+        {
+          "what": "Maren's notebook, opened to show Sol every page Maren has drawn since the thin door closed.",
+          "where": "In Maren's cloak, on the desk in front of Sol Tidewell."
+        },
+        {
+          "what": "Sol's expression when she sees whether the Tide Steps spiral is among Maren's drawings, and whether Maren has drawn the made thing's bands or only copied their count.",
+          "where": "Sol Tidewell's face, as she turns the notebook's pages."
+        },
+        {
+          "what": "Sol naming aloud what Maren has drawn—which spirals, which rings, which bands—and what that choice tells Maren about how much Sol already knew Maren had read.",
+          "where": "Sol Tidewell's voice, at the last desk under the shuttered lamp."
+        }
+      ],
+      "why": "What Maren has drawn shows what Maren has understood. Sol's question is not curiosity; it is measurement of a threshold. The answer will decide whether the old counts open or close.",
+      "herring": "Corvane's glance toward the shed side of the arcade suggests he is warning Maren away from asking about the shed directly. It is not a warning—it is a redirect. Corvane knows Sol Tidewell will ask about the second ring, and by naming Sol…",
+      "end": "Maren opens her notebook and shows Sol every drawing she has made. Sol reads them and decides.",
+      "left": {
+        "how": "obvious",
+        "what": "Sol closes the notebook and stands. By the second bell, the ledger-keepers meet in the back room. By midday, Corvane knows what Maren has drawn. The question spreads to the shed guardians' hands by evening.",
+        "days": 2
+      },
+      "by": [
+        "Sol Tidewell"
+      ],
+      "since": 3,
+      "filed": 10
     }
   ],
   "_caseNo": 13,
@@ -10375,10 +10424,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 0,
     "cut": 0,
-    "mystery": 9,
+    "mystery": 10,
     "back": 5,
     "owed": 1,
     "mood": 2,
@@ -10390,9 +10439,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 126183,
-    "read": 32774,
-    "wrote": 9900,
+    "ms": 146066,
+    "read": 38320,
+    "wrote": 11620,
     "log": [
       {
         "day": 2,
@@ -10502,6 +10551,14 @@
         "ask": "Sol asked who showed Maren the second ring, and Maren has not answered",
         "is": "same",
         "to": "m11"
+      },
+      {
+        "day": 3,
+        "id": "m13",
+        "ask": "Sol Tidewell wants to know what else Maren has drawn before she opens the old counts",
+        "is": "mystery",
+        "to": null,
+        "why": "What Maren has drawn shows what Maren has understood. Sol's question is not curiosity; it is measurement of a threshold. The answer will decide whether the old counts open or close."
       }
     ],
     "bent": 0
@@ -10532,13 +10589,13 @@
     },
     "n": 2,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 1,
-    "asked": 1,
+    "beats": 2,
+    "asked": 2,
     "failed": 0,
-    "ms": 1362,
-    "read": 1271,
-    "wrote": 102,
-    "up": 0,
+    "ms": 3781,
+    "read": 2741,
+    "wrote": 302,
+    "up": 1,
     "down": 1,
     "held": 0,
     "talk": 0,
@@ -10555,6 +10612,18 @@
         "held": "",
         "from": "mind",
         "secret": true
+      },
+      {
+        "day": 3,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": 0,
+        "by": 2,
+        "now": 2,
+        "want": "to know who has read the held thing's shape and verify it against the ledger's oldest records",
+        "how": "you drew the closed ring from memory, showing Sol you had read it truly",
+        "held": "",
+        "from": "mind"
       }
     ],
     "refused": []

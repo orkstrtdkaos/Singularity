@@ -187,3 +187,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-13 22:00 · Erik ratified (21:54 "Yes"):** §16 of `po/SPEC_aevi_agent_architecture.md`. A character's circle (minds per turn, companions held at full depth) starts from Rapport and grows by attentive acts: promises kept, debts paid unasked, confidences held. It replaces the fixed `MIND.most = 4`.
 
 - **2026-12-13 22:40 · Superseded:** §16 is now *More thinking, for everyone* (Erik 22:37). The circle stat is withdrawn because it duplicated followers. Instead, everyone the telling shows acting gets a mind next turn: 2 full plus 4 short (Haiku) per turn, for every character.
+
+- **2026-12-14 07:40 · Erik (by voice, 07:33):** §17 of `po/SPEC_aevi_agent_architecture.md`, the GM's prompt as fixed slots. Every `gm_registry` row gets a `slot` and a `changes` value, and `tierParts()` assembles by slot. **Measure first:** a 20-turn delta log, then an order A/B behind `?slots=1`. Default only on Erik's call.

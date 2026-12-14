@@ -838,3 +838,32 @@ It needs §14's choice row (the list has to be the character's before it can be 
 4. On the real GM: a scene with five or more people who matter runs more than two minds for a character whose circle allows it, and the test report says how often the circle was the limit (`circle.hit`).
 
 **Open for Erik later (not blocking):** whether companions themselves have circles (Hessa's own people), and whether a band's size (§ party rules) should follow the leader's circle.
+
+## 17 · The GM's prompt as fixed slots (Erik, 2026-12-14 07:33, by voice)
+
+*Erik: "the GM prompt ultimately is probably the most important functional piece of the game. So when we update it or configure it, we really need to do it in an intentional, smart, systematic way… the GM needs to take in a request and break it down… for other orchestrators… then have the specialists work and bring it back together and deliver that back in pieces that are the same type of pieces in the same locations… with caching… the game master doesn't need everything changed every turn."*
+
+**What we have.** `engine/gm_registry.js` already declares every row the GM can be told (137 rows: key, builder, carries, views). What it doesn't declare is **where a row goes** or **how often it changes**. Those live by hand in `engine/gm.js tierParts()`, and the last part has become an append log. Lines 652 to 678 are in shipping order: the keeper's truths, what's to come, what somebody doesn't know, money, frames, how they think, the minds, then the player's words. Block 41 (Aevi) found it; the played moment is the keeper's with/without vote, where the list made the telling careful and thin, nine blocks from the end.
+
+**The rule.** Every registry row gets two more fields, and `tierParts()` assembles from them instead of by hand:
+- **`slot`**: which kind of piece it is. A fixed, short list in a fixed order:
+  1. *the world* (place, register, who's here, canon);
+  2. *the people* (sheets, minds, who follows);
+  3. *what is already so* (the keeper's truths, names taken, what's to come);
+  4. *what the engine has already rolled, HARD* (reads, foresight, lies held, money, a mind held);
+  5. *how to tell it* (pacing, frames already used, how they think);
+  6. *the player's words*, always last.
+
+  Each specialist (§1 to §9: the keeper, the minds, the People agent, the makers) writes only into its slot. So the same kind of piece is always in the same place, which is what Erik asked for.
+- **`changes`**: `static` (never in a save), `scene` (when the scene changes), or `turn` (every turn). The cache points fall between these: static rows sit above the first cache point, scene rows above the second, and turn rows only in the last part. A row that claims `scene` but changes every turn is a bug the registry test catches.
+
+**Measure before moving anything** (Erik, 12-13 08:45: "let's make sure of what we're doing before changing it"):
+1. **The delta log:** for 20 real turns, record which rows actually changed from the turn before. That gives each row's true `changes` value and shows what the cache is really saving.
+2. **The order A/B:** behind a dev flag (`?slots=1`), assemble the last part in slot order and keep everything else the same. Run the with/without comparison on the same turn. Counters: the continuity check's breaks, `frames: again`, money ops told but not sent, and the keeper's with/without votes.
+3. Only if (2) is no worse on every counter does slot order become the default.
+
+**Done when:**
+1. Every registry row has a `slot` and a `changes` value, and a test fails on a row without them.
+2. `tierParts()` builds the last part by iterating slots, with no hand-placed `player.push` left.
+3. The delta log and the A/B results are written to `po/` and linked from the queue, with Erik's call on the default.
+4. Adding a new piece of context means adding a registry row with its slot, never a `push` line.

@@ -12565,7 +12565,7 @@ function checkHTML() {
   const l = character._continuity, n = l?.asked || 0, log = [...(l?.log || [])].reverse();
   return `<div class="mach-lever"><span class="mach-label">A telling held against the record (trial, logged only)</span>
       <button class="btn secondary" id="mach-check-toggle">${checkOn() ? "On — switch it off" : "Off — switch it on"}</button>
-      <span class="hint">After a turn is told, it is read once more beside what is already so: does it go against any of that, or say something only the GM should know? It is <strong>one small call on the cheap model</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> what it finds is written down here. On in developer play until you switch it off here; <code>?check=0</code> in the address leaves it off for one visit.${n ? ` ${n} telling${n === 1 ? "" : "s"} read${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.against} against the record (${l.untold} of them against something the GM hadn't been told), ${l.out} that said a secret, and ${l.dropped} things it said that didn't hold up. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+      <span class="hint">After a turn is told, it is read once more beside what is already so: does it go against any of that, or say something only the GM should know? It is <strong>one small call on the cheap model</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> what it finds is written down here. On in developer play until you switch it off here; <code>?check=0</code> in the address leaves it off for one visit.${n ? ` ${n} telling${n === 1 ? "" : "s"} read${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.against} against the record (${l.untold} of them against something the GM hadn't been told), ${l.out} that said a secret, and ${l.dropped} thing${l.dropped === 1 ? "" : "s"} it said that didn't hold up. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind !== "out" ? ` <span class="hint">(${[f.why, f.kind === "out" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
@@ -13194,7 +13194,7 @@ function momentCard({ kicker, ariaLabel, image = null, imageAlt = "", regenKind 
   closeLabel = "Hold it close" } = {}) {
   return `<div class="help-card braid-moment" role="dialog" aria-label="${esc(ariaLabel || kicker)}">
     <div class="braid-moment-kicker">✦ ${kicker} ✦</div>
-    ${image ? `<img class="braid-moment-art" src="${esc(image)}" alt="${esc(imageAlt)}" data-lightbox="${esc(image)}"${regenKind ? ` data-regen-kind="${esc(regenKind)}"` : ""}${regenSubject ? ` data-regen-subject="${esc(regenSubject)}"` : ""}>` : ""}
+    ${image ? `<img class="braid-moment-art" src="${esc(image)}" alt="${esc(imageAlt)}" onerror="this.style.display='none'" data-lightbox="${esc(image)}"${regenKind ? ` data-regen-kind="${esc(regenKind)}"` : ""}${regenSubject ? ` data-regen-subject="${esc(regenSubject)}"` : ""}>` : ""}
     <div class="braid-moment-parents">${provenance}</div>
     <div class="braid-moment-arrow">${arrow}</div>
     <h2 class="braid-moment-name" id="braid-name">${esc(name)}</h2>
@@ -15906,9 +15906,9 @@ async function onChoice(choice) {
       if (outcome) endEncounter(outcome); else saveCharacter(character);
     }
   }
-  renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, resolution } });
+  renderPlay(null, { thinking: "…", playerBeat: { label: choice.label, playerWords: choice.exactWords || null, resolution } });   // F213 (Aevi, S35): a typed act that rolls shows the words typed too, as F171 did for one that doesn't
   const result = await runGM({ resolution, playerInput: null, exactWords: choice.exactWords || null, itemAdvance: itemsAdvanced, solo: !!enc, settled: enc ? settledHere() || "losses" : false });   // CCODE-776: the last blow of a fight of my own is not a choice at the table
-  if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, resolution }, degraded: result.degraded, itemsAdvanced });
+  if (result) renderPlay(result.turn, { playerBeat: { label: choice.label, playerWords: choice.exactWords || null, resolution }, degraded: result.degraded, itemsAdvanced });
 }
 
 async function onFreeform(text) {

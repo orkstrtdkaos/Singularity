@@ -174,7 +174,7 @@ check("353b: app.js parses — a syntax error there renders NOTHING and no engin
     "prompt", "open", "print", "requestAnimationFrame", "cancelAnimationFrame", "requestIdleCallback", "cancelIdleCallback", "MutationObserver",
     "ResizeObserver", "IntersectionObserver", "NodeFilter", "Node", "Element", "HTMLElement", "Event", "CustomEvent", "KeyboardEvent", "DOMParser",
     "Image", "Audio", "SpeechSynthesisUtterance", "speechSynthesis", "getComputedStyle", "getSelection", "matchMedia", "innerWidth", "innerHeight",
-    "devicePixelRatio", "scrollTo", "FileReader", "indexedDB", "caches", "WebSocket", "Worker", "FormData"];
+    "devicePixelRatio", "scrollTo", "FileReader", "createImageBitmap", "indexedDB", "caches", "WebSocket", "Worker", "FormData"];
   const NODE_ONLY = new Set(["process", "Buffer", "global", "setImmediate", "clearImmediate", "require", "module", "exports", "__filename", "__dirname"]);
   const allowed = new Set([...Object.getOwnPropertyNames(globalThis).filter(n => !NODE_ONLY.has(n)), ...BROWSER_GLOBALS]);
   // ⚠️ A READ THAT IS SAFE ONLY BECAUSE OF A GUARD names the guard here, one site at a time.

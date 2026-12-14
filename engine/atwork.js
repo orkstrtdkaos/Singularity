@@ -11,7 +11,7 @@ export const WORKERS = {
   "canon-keeper": { icon: "📖", name: "Canon keeper" }, "npc-mind": { icon: "🎭", name: "A mind" }, "mind-short": { icon: "🎭", name: "A mind", short: true },
   "gm-narrate": TELLS, "gm-narrate-fast": TELLS, "gm-narrate-rich": TELLS, "party-round": TELLS, "gm-retell": { icon: "✒️", name: "Telling it again" }, "gm-meta": { icon: "💬", name: "An answer" }, "combat-quick-beat": { icon: "⚔️", name: "The round" },
   continuity: { icon: "🧷", name: "Continuity" }, "npc-step": { icon: "🕰️", name: "Their own wants" }, "how-it-ended": { icon: "⌛", name: "How it came out" }, "case-file": { icon: "🗝️", name: "What lies behind it" }, "world-tick": { icon: "⏳", name: "The world" }, "nemesis-choose": { icon: "🗡️", name: "A nemesis" }, "story-lived": { icon: "🧵", name: "Their story" },
-  "image-prompt": { icon: "🖼️", name: "A picture" }, generate: { icon: "🧬", name: "Somebody or something new" }, "bio-gen": { icon: "🧬", name: "A biography" },
+  "image-prompt": { icon: "🖼️", name: "A picture" }, "battle-scene": { icon: "🖼️", name: "A picture of the fight" }, "picture-check": { icon: "🔎", name: "Looking at a picture" }, generate: { icon: "🧬", name: "Somebody or something new" }, "bio-gen": { icon: "🧬", name: "A biography" },
   chronicle: SCRIBE, "chronicle-compress": SCRIBE, "codex-summarise": CODEX, "codex-adjudicate": CODEX,
 };
 /** How many calls of one turn are kept. */

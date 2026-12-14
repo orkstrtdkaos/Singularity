@@ -42795,6 +42795,73 @@ console.log("\n── §513 · questions live in places, and the world keeps tim
   const O = rj("docs/ontology.json"); check("§513: ⛔ everything there is a name for has its time: standing, a lifetime, or what ends it", Object.values(O.things).every(t => ["standing", "lifetime", "trigger"].includes(t.time?.is) && t.time.how) && Object.values(O.records).every(r => r.ends?.by && r.ends.how) && !!O.records["a shop's wares"], Object.entries(O.things).filter(([, t]) => !t.time).map(([k]) => k));
 }
 
+/* ═════ §514 — A FIGHT IS ONE MOMENT (CCODE-829, Aevi's §25) ═════
+ * Erik, 12-14: "every legendary has a description, but the conflicts have largely been a huge miss in terms of visualization."
+ * The words for a fight were cut out of two portraits, so two portraits were drawn side by side. On record before this: a handshake, a double portrait, and two small women in a stairwell. */
+console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
+{
+  const B = await import("../engine/battlescene.js"), Art = await import("../engine/art.js"), A = rd("app.js").replace(/\r\n/g, "\n"), gm = rd("engine/gm.js"), claude = rd("engine/claude.js");
+  const epics = rj("content/packs/valley/tradition_epics.json").epics, figures = rj("content/packs/valley/lore/legends.json").figures, byId = {}; for (const f of [...figures, ...epics]) byId[f.id] = f;
+  const all = Object.values(byId), of = id => byId[id];
+
+  // who they are, on file
+  check("§514: ⛔ every legend has one line for how they look and one for what their power looks like, and no two are alike", all.length === 70 && all.every(f => f.look && f.look.length <= 190 && f.powerLook && f.powerLook.length <= 170) && new Set(all.map(f => f.look)).size === 70 && new Set(all.map(f => f.powerLook)).size === 70, all.filter(f => !f.look || !f.powerLook || f.look.length > 190 || f.powerLook.length > 170).map(f => f.id).join());
+  const bad = all.filter(f => { const t = `${f.look} ${f.powerLook}`, names = String(f.name).split(/[\s,]+/).filter(w => /^[A-Z]/.test(w) && w.length > 3 && !["The", "Last", "With", "From", "Called", "Master", "Keeper", "Hand", "Deep", "Lantern", "Light", "Edge", "Holds", "Who", "Walks"].includes(w)); return /\b(?:no|not|never|without|nothing|skeletal)\b/i.test(t) || names.some(n => new RegExp(`\\b${n}\\b`).test(t)); });
+  check("§514: they say only what is there, and name nobody: a painter paints every word", !bad.length, bad.map(f => f.id).join());
+  const wrong = all.filter(f => (/^she/i.test(f.pronouns || "") && /\b(?:man|his|him|he)\b/i.test(f.look)) || (/^he/i.test(f.pronouns || "") && /\b(?:woman|matriarch|her|she)\b/i.test(f.look)) || (/^they/i.test(f.pronouns || "") && /\b(?:woman|man|his|her)\b/i.test(f.look)));
+  check("§514: …and they agree with the pronouns on the record", !wrong.length, wrong.map(f => `${f.id} ${f.pronouns}`).join());
+  check("§514: a portrait of a legend leads with the same words", Art.assembleImagePrompt("npc", of("the_starless"), {}).startsWith(of("the_starless").look));
+
+  // the question
+  const blaze = { victim: of("the_edge_that_holds"), killer: of("sunwrack_valen"), ability: { name: "Radiance", description: "Throw light that shows things as they are.", narrationHints: "The searchers reach the stair." }, outcome: "stalemate", place: "The Blaze", placeLook: "⛔ SHOUTED. Land burned to flat glass", said: "Valen Sunwrack and Kesh Ardent met at The Blaze." };
+  const f = B.battleFacts(blaze), q = B.battleAsk(f);
+  check("§514: ⛔ the one who did it is A, on the left, and the record's own words are what the model is told", f.a.id === "sunwrack_valen" && q.user.startsWith(`A, on the left: ${of("sunwrack_valen").look}`) && q.user.includes(`B, on the right: ${of("the_edge_that_holds").look}`) && q.user.includes("Throw light") && !/stair/.test(q.user) && !/SHOUTED/.test(q.user));
+  check("§514: each part of the shape is asked for: the moment, where they stand, the power, the answer to it, the size of them, the cost", ["beat", "stand", "power", "answer", "scale", "cost"].every(k => q.system.includes(`"${k}":`)) && !/look_a/.test(q.system));
+  check("§514: ⛔ how it came out decides the moment: nobody falls in a draw, and a blow that was stopped is stopped", /equal/.test(q.user) && /stops it dead/.test(B.battleAsk(B.battleFacts({ ...blaze, outcome: "stopped" })).user) && /dies of this/.test(B.battleAsk(B.battleFacts({ ...blaze, outcome: "killed" })).user));
+
+  // the answer
+  const raw = { beat: "Valen drives his white palms into Kesh Ardent's shield, and B braces behind it", stand: "Nearly touching. A's knees are bent, B leans in.", power: "A hard white light grinds on the metal, but not a shadow is left", answer: "Pale light runs along the ground, and the inlaid floor is unmarked", scale: "Both small on the plain", cost: "The shield's rim glows" };
+  const got = B.readBattle(JSON.stringify(raw), f), s = got.scene;
+  check("§514: ⛔ no name reaches the painter: each is called by their look", !/Valen|Kesh|Ardent/.test(JSON.stringify(s)) && /^the powerful burnt-brown man drives/.test(s.beat) && /the square-built woman's shield/.test(s.beat) && /and the square-built woman braces/.test(s.beat), s.beat);
+  check("§514: …the letters are put back into people, and an \"A\" that is only a word is left alone", /^A hard white light/.test(s.power) && /the powerful burnt-brown man's knees/.test(s.stand) && /the square-built woman leans/.test(s.stand), s.stand);
+  check("§514: what isn't there is left out of the words", s.power === "A hard white light grinds on the metal" && s.answer === "Pale light runs along the ground", `${s.power} | ${s.answer}`);
+  check("§514: an answer with no moment in it is no answer", B.readBattle("{\"stand\":\"close\"}", f) === null && B.readBattle("I can't", f) === null && B.readBattle("{\"beat\":\"They fight.\"}", f) === null);
+  check("§514: a part that is missing comes from the records", B.readBattle(JSON.stringify({ beat: raw.beat }), f).scene.power === f.a.power);
+
+  // the words
+  const w = B.battleWords(s, f), at = t => w.toLowerCase().indexOf(t.toLowerCase());
+  check("§514: ⛔ how many and the moment come first, then the power, then who they are, word for word", w.startsWith("Two people in a furious fight") && at(s.beat) > 0 && at(s.beat) < at(s.power) && at(s.power) < at(f.a.look) && at(f.a.look) < at(f.b.look) && at(f.b.look) < at(s.stand), w);
+  check("§514: what there is no room for is left out whole, never cut", w.length <= 860 && !w.includes("…") && all.every(x => all.slice(0, 12).every(y => { const g = B.battleFacts({ victim: x, killer: y, outcome: "wounded" }), t = B.battleWords(B.plainBattle(g), g); return t.length <= 1000 && t.includes(x.look) && t.includes(y.look); })));
+  const twice = B.battleWords(s, f, { again: true }); check("§514: asked again, it says the moment twice and drops the rest", twice.split(s.beat.slice(4)).length === 3 && !twice.includes(s.stand));
+  check("§514: ⛔ with nobody to ask, the same shape is filled from the records, and no two ways it can end give the same words", new Set(["killed", "wounded", "stopped", "stalemate"].map(o => { const g = B.battleFacts({ ...blaze, outcome: o }); return B.battleWords(B.plainBattle(g), g); })).size === 4 && !/Valen|Kesh/.test(B.battleWords(B.plainBattle(f), f)));
+  { const two = B.battleFacts({ victim: of("the_two_who_are_one"), killer: of("the_starless"), outcome: "stopped" }); check("§514: a legend who is two people makes it three", /^Three people/.test(B.battleWords(B.plainBattle(two), two)) && B.readLook('{"people":2,"touching":true,"beat":true}', two).ok === false); }
+
+  // once, and kept
+  { let asked = 0; const cache = {}, call = async (m, o) => { asked++; return o.task === "battle-scene" ? JSON.stringify(raw) : ""; }, one = await B.composeBattle(blaze, { key: "k", cache, call }), two = await B.composeBattle(blaze, { key: "k", cache, call });
+    check("§514: a fight is written once, and is the same fight for ever", asked === 1 && one.prompt === two.prompt && one.composed && two.composed);
+    const down = {}, no = await B.composeBattle(blaze, { key: "k", cache: down, call: async () => { throw new Error("NO_API_KEY"); } }); check("§514: ⛔ with the model down there is still a fight, and nothing false is kept", /strain against each other/.test(no.prompt) && !no.composed && !Object.keys(down).length);
+    const ansa = { id: "person-1", name: "Ansa Pell", appearance: "A dyer of the low town" }, LOOK = "a stocky woman of thirty, cropped red hair, a dyer's stained apron, blue hands, a short spear"; let sys = "";
+    const c2 = {}, ask = async (m, o) => { sys = o.system; return JSON.stringify({ ...raw, beat: "The stocky woman drives her spear into the kite shield and it rings", look_a: LOOK }); }, a = await B.composeBattle({ ...blaze, killer: ansa }, { key: "k2", cache: c2, call: ask });
+    check("§514: somebody with no look on file is given one, and it is theirs from then on", /"look_a"/.test(sys) && a.prompt.includes(LOOK) && B.battleFacts({ ...blaze, killer: ansa, kept: { "person-1": c2["look:person-1"] } }).a.look === LOOK);
+    await B.composeBattle({ ...blaze, killer: ansa }, { key: "k3", cache: c2, call: ask }); check("§514: …so the next fight doesn't ask again", !/"look_a"/.test(sys)); }
+
+  // looked at before it is kept
+  check("§514: ⛔ two people, touching, doing what was asked: short of any of them it missed, and it says what", B.readLook('{"people":2,"touching":true,"beat":true,"wrong":""}', f).ok && B.readLook('{"people":1,"touching":false,"beat":false,"wrong":"a portrait"}', f).missed === 3 && /they don't touch/.test(B.readLook('{"people":2,"touching":false,"beat":true,"wrong":""}', f).why) && B.readLook("a fine picture", f) === null && B.readLook('{"people":2,"touching":true,"beat":"nearly"}', f).ok && !B.readLook('{"people":2,"touching":true,"beat":"no"}', f).ok);
+  { let seen = null; const saw = await B.lookAtBattle({ data: "AAAA", type: "image/jpeg" }, s, f, { call: async (m, o) => { seen = { m, o }; return '{"people":2,"touching":true,"beat":true}'; } });
+    check("§514: the picture goes with the question, and with no picture or no answer there is no judgement", saw.ok && seen.o.task === "picture-check" && seen.m[0].content[0].type === "image" && seen.m[0].content[1].text.includes(s.beat) && await B.lookAtBattle(null, s, f) === null && await B.lookAtBattle({ data: "A" }, s, f, { call: async () => { throw new Error("down"); } }) === null); }
+  check("§514: both have their own place in the list of calls, with room to answer", ["battle-scene", "picture-check"].every(t => new RegExp(`"${t}": "claude-haiku`).test(claude) && new RegExp(`"${t}": \\d+`).test(claude) && rd("engine/atwork.js").includes(`"${t}": {`)));
+
+  // in play
+  const fn = n => { const i = A.indexOf(`function ${n}(`); return A.slice(i, A.indexOf("\n}\n", i)); }, over = fn("lookOverFight"), redraw = fn("regenLightboxItem");
+  check("§514: ⛔ two people fighting go the new way; an ending with nobody else in it keeps its own", /const fight = killer \? fightOf\(\{ \.\.\.item, outcome \}\) : null;\n  if \(fight\) \{/.test(fn("battleImageFor")) && fn("battleImageFor").indexOf("if (fight)") < fn("battleImageFor").indexOf("buildBattlePrompt("));
+  check("§514: ⛔ the old ones too: drawn again, a fight is made from the fight, and not from its old words", /const key829 = it\.regen\.kind === "battle"/.test(redraw) && redraw.indexOf("drawFight(fight829") < redraw.indexOf("composeImagePrompt(") && /versionOf: it\.versionOf \|\| it\.url/.test(redraw.slice(0, redraw.indexOf("composeImagePrompt("))));
+  check("§514: the player's own words change the moment, and who the two are stays", /beat: describe \|\| ""/.test(redraw) && /beat: inLooks\(beat, made\.facts\)/.test(fn("drawFight")));
+  check("§514: ⛔ the first picture is never taken away (CCODE-198): the second goes in beside it, and one the player kept is nobody's to judge", /keepsFor\(\{ kind: "battle", subjectId: key \}\)\.length\) return;/.test(over) && /rec\.other = better \? \{ url: rec\.url, prompt: rec\.prompt \}/.test(over) && !/forgetImageUrl|swapImageUrl|discard/.test(over));
+  check("§514: one more go and no more", (over.match(/drawFight\(/g) || []).length === 1 && /rec\.looked\b/.test(over) && /_lookingOver\.has\(key\)/.test(over));
+  check("§514: the floors are on every fight, and a child in it on either side sets them", /sanitizeImagePrompt\(words, \{ ratingLevel: viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(fn("drawFight")));
+  check("§514: the GM's own pictures of a fight are one instant too", /A fight is one instant of it: who does what to whom, where it lands, and what the power looks like\./.test(gm));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

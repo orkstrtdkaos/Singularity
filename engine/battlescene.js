@@ -1,0 +1,125 @@
+// battlescene.js — CCODE-829 (§25 of Aevi's `po/SPEC_aevi_agent_architecture.md`): A FIGHT IS ONE MOMENT.
+//
+// Erik, 12-14: "every legendary has a description, but the conflicts have largely been a huge miss in terms of visualization." The words for
+// a fight were cut out of two portraits, so two portraits were drawn beside each other. The two on record before this: "an austere orderer in
+// hierarchical robes… and a half-corporeal being at the margins of flesh", and "a heat-scarred zealot… and a weather-cracked champion". Nobody
+// in them does anything.
+//
+// So the words have a fixed shape now, and each part has its owner:
+//   who they are   — on file (`look`, one line each), word for word the same in every picture of them. The code puts it in; no model rewrites it.
+//   the moment     — who does what to whom, right now. From the line the world tells about the fight, and how it came out.
+//   where they are — how close, who is higher, what is between them.
+//   their power    — what it looks like when it works. On file too (`powerLook`), and fitted to the moment.
+//   scale and cost — how big they are against each other, and what is already broken.
+//
+// The model fills the parts the file can't know. With no model, or no answer, the same shape is filled from the records. A picture that came
+// back is looked at once before it is trusted: two people, touching, doing what was asked.
+//
+// No I/O here but the two calls, and both can be handed in.
+
+import { callClaude, parseLooseJSON } from "./claude.js";
+import { smartClamp } from "./namematch.js";
+import { plainForArt } from "./art.js";
+import { figureLook, powerPhrase } from "./battleprompt.js";
+
+const one = (s, n) => smartClamp(String(s ?? "").replace(/[\n*_`]+/g, " ").replace(/\s+/g, " ").trim(), n).replace(/[\s.;,…]+$/, "");
+/** Say what is there. An image model draws the word it is told to leave out, so a piece of a sentence that says what isn't there is left out itself. Pure. */
+export const onlyWhatIs = s => String(s || "").split(/(?<=[,;])\s+|\s+(?=(?:but|and) (?:not|no|never)\b)/).filter(p => !/\b(?:no|not|never|nothing|nobody|neither|without|isn't|doesn't|lacks?|absent|un(?:marked|hurt|harmed|touched|broken|damaged|scathed))\b/i.test(p)).join(" ").replace(/[\s,;]+$/, "").trim();
+
+const HOW = {
+  killed: { tell: "B dies of this. Show the blow arriving, with B still falling.", beat: (a, b) => `${a} drives the last blow home and ${b} folds around it`, stand: "a stride apart, A over B, B going down on one knee" },
+  wounded: { tell: "A drives B back. B is hurt and still standing.", beat: (a, b) => `${a} strikes ${b} full in the side and knocks them back a step`, stand: "an arm's length apart, A leaning in, B thrown onto the back foot" },
+  stopped: { tell: "B attacks, and A stops it dead. Show B's blow caught and held.", beat: (a, b) => `${a} catches the blow of ${b} in mid-swing and holds it there`, stand: "face to face and chest to chest, A planted, B at full stretch" },
+  stalemate: { tell: "Both push with everything, and they are equal. Show the two powers pressed against each other.", beat: (a, b) => `${a} and ${b} strain against each other, weapons locked between them`, stand: "face to face, feet dug in, leaning into each other at the same height" },
+};
+/** Two or three words for somebody, out of their own look, for the sentence that says what happens. Pure. */
+export function shortLook(look) {
+  const head = String(look || "").split(",")[0].trim().replace(/^(?:an?|the|two)\s+/i, "").replace(/\s+(?:past|of|in|with|half|grown|turning|fading|moving|seen|through|wrapped|set|bent|about)\b.*$/i, ""), w = head.split(" ");
+  return `the ${w.length > 3 ? w.slice(-3).join(" ") : head || "other"}`;
+}
+/** WHAT THE PICTURE IS MADE FROM, chosen by code. `a` did it and stands left; `b` had it done to them and stands right. `kept`: looks written down earlier for somebody whose file has none. Pure. */
+export function battleFacts({ victim = {}, killer = {}, ability = null, place = "", placeLook = "", outcome = "killed", said = "", strike = null, kept = {} } = {}) {
+  const who = (f, mine) => { const look = one(plainForArt(f?.look || kept?.[f?.id] || ""), 190), from = figureLook(f || {});
+    return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
+  return { a: who(killer, true), b: who(victim, false), how: HOW[outcome] ? outcome : "wounded", craft: ability ? one(`${ability.name}: ${ability.description || ability.narrationHints || ""}`, 260) : "", place: one(place, 60), placeLook: one(plainForArt(placeLook), 200), said: one(said, 300), strike: strike || null };
+}
+
+/** THE QUESTION: one instant, in five parts. Pure. */
+export function battleAsk(f) {
+  const want = [f.a, f.b].map((x, i) => (x.filed ? null : "ab"[i])).filter(Boolean);
+  const system = `You stand in front of a fight and tell a painter about ONE INSTANT of it. The painter knows neither of them, reads no names, and paints exactly what you say.
+You are told who the two are, how it came out, and the line the world tells about it. Choose the instant where it is decided: something lands, is caught, cracks or gives way. They are touching, or the power of one is touching the other.
+Reply with one JSON object and nothing else:
+"beat": at most 28 words. Who does what to whom in this instant, with one strong verb, and where it lands: on an arm, a shield, the chest, the ground. Call each of them by two or three words of their look, as "the tall bald man".
+"stand": at most 20 words. How close they are, who is higher, what each one's body is doing: feet, knees, back, arms.
+"power": at most 22 words. What A's power looks like as it arrives: its light, its colour, what it does to the air and the ground.
+"answer": at most 18 words. What B's own power, weapon or guard looks like in the same instant.
+"scale": at most 14 words. How big they are against each other, and against the place.
+"cost": at most 18 words. What the fight has already broken, on the two of them and around them.${want.length ? `\n${want.map(k => `"look_${k}"`).join(" and ")}: at most 32 words. ${want.map(k => k.toUpperCase()).join(" and ")} ${want.length > 1 ? "have" : "has"} no look on file, and this one will be kept: build, age, how many heads tall, face and hair, clothes, one mark, and what they hold.` : ""}
+⛔ Only what can be seen. Say what is there: the painter paints every word, so "unhurt" paints a wound and "no helmet" paints a helmet. No names, no feelings, no history, no rules of a game.
+⛔ It fits how the fight came out, and their looks as given.`;
+  const row = (k, x) => `${k}, on the ${k === "A" ? "left" : "right"}: ${x.look}.${x.power ? ` When their power works: ${x.power}.` : ""}`;
+  const user = [row("A", f.a), row("B", f.b), `HOW IT CAME OUT: ${HOW[f.how].tell}`, f.craft ? `WHAT A USED: ${f.craft}` : "", f.strike ? `IT WAS: ${String(f.strike).replace(/_/g, " ")}` : "", f.said ? `WHAT THE WORLD SAYS OF IT: ${f.said}` : "", f.place || f.placeLook ? `WHERE: ${[f.place, f.placeLook].filter(Boolean).join(". ")}` : ""].filter(Boolean).join("\n");
+  return { system, user };
+}
+const PARTS = { beat: 200, stand: 150, power: 170, answer: 150, scale: 110, cost: 150 };
+/** The same shape from the records alone, for when nobody answers. Pure. */
+export function plainBattle(f) {
+  const h = HOW[f.how], said = h.stand.replace(/\bA\b/g, shortLook(f.a.look)).replace(/\bB\b/g, shortLook(f.b.look));
+  return { beat: h.beat(shortLook(f.a.look), shortLook(f.b.look)), stand: said, power: f.a.power, answer: f.b.power, scale: "", cost: "the ground between them broken, dust and splinters in the air" };
+}
+/** Words with no name in them: each of the two called by their look. Pure. */
+export function inLooks(text, f) {
+  const names = [f.a, f.b].map(x => [x, String(x.name).split(/[\s,]+/).filter(w => /^\p{Lu}/u.test(w) && w.length > 3 && !/^(?:The|Who|Last|With|From|Called|Master|Keeper)$/.test(w))]);
+  const whole = [f.a, f.b].reduce((t, x) => t.split(x.name).join(shortLook(x.look)), String(text || ""));
+  return names.reduce((t, [x, ns]) => ns.reduce((u, n) => u.replace(new RegExp(`(?<![\\p{L}])(?:the )?${n.replace(/[^\p{L}'’-]/gu, "")}(?![\\p{L}])`, "gu"), shortLook(x.look)), t), whole);
+}
+/** The answer, with no name in it and nothing that isn't there. What is missing comes from the records; with no moment in it, it is no answer. → { scene, looks } or null. Pure. */
+export function readBattle(raw, f) {
+  let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
+  const get = (k, n) => (typeof o?.[k] === "string" ? one(onlyWhatIs(inLooks(o[k], f).replace(/\bA(?=['’]s)|(?<=[\p{Ll},;] )A\b/gu, shortLook(f.a.look)).replace(/\bB\b/g, shortLook(f.b.look))), n) : "");
+  const plain = plainBattle(f), scene = Object.fromEntries(Object.entries(PARTS).map(([k, n]) => [k, get(k, n) || plain[k] || ""])); if (get("beat", PARTS.beat).split(" ").length < 6) return null;
+  const looks = {}; for (const k of ["a", "b"]) { const l = get(`look_${k}`, 190); if (!f[k].filed && f[k].id && l.split(" ").length >= 8) looks[f[k].id] = l; }
+  return { scene, looks };
+}
+/** THE WORDS, in the order a painter needs them: how many, the moment and the power in it, who is who, and then the rest, as much as there is room for. (Tried on the painter the game uses: a power told last was left out of the picture.) `again`: the first picture missed it, so the moment is said twice and the rest is left out. Pure. */
+export function battleWords(scene, f, { again = false, max = 860 } = {}) {
+  const up = s => (s ? s.charAt(0).toUpperCase() + s.slice(1) : ""), n = f.a.bodies + f.b.bodies, count = ["", "", "Two", "Three", "Four"][n] || "Two";
+  const lead = `${count} people in a furious fight, caught mid-blow, close together, seen whole from low down, cloth and dust flying`, who = [`On the left, ${f.a.look}`, `On the right, ${f.b.look}`];
+  if (again) return [lead, up(scene.beat), ...who, `They are in contact: ${scene.beat}`, up(scene.power)].filter(Boolean).join(". ");
+  let out = [lead, up(scene.beat), up(scene.power), ...who].filter(Boolean).join(". ");
+  for (const s of [scene.stand, scene.answer, f.place ? `Behind them, ${f.placeLook ? one(f.placeLook, 90) : f.place}` : "", scene.cost, scene.scale].filter(Boolean)) if (out.length + s.length + 2 <= max) out += `. ${up(s)}`;
+  return out;
+}
+
+/** One fight, once: what was written of it is kept under the fight's own key, so that it is the same fight for ever. `cache` is the save's, and changes. Never throws. → { scene, facts, prompt, composed } */
+export async function composeBattle(input, { key, cache = null, call = callClaude } = {}) {
+  const kept = {}; for (const x of [input.killer, input.victim]) if (x?.id && typeof cache?.[`look:${x.id}`] === "string") kept[x.id] = cache[`look:${x.id}`];
+  let f = battleFacts({ ...input, kept }); const at = `battle:${key}`, had = cache?.[at];
+  if (had && typeof had === "object" && had.beat) return { scene: had, facts: f, prompt: battleWords(had, f), composed: true };
+  let got = null; try { const { system, user } = battleAsk(f); got = readBattle(await call([{ role: "user", content: user }], { task: "battle-scene", system }), f); } catch (err) { console.warn("[battle] told from the records:", err?.message); }
+  if (!got) return { scene: plainBattle(f), facts: f, prompt: battleWords(plainBattle(f), f), composed: false };
+  if (cache) { cache[at] = got.scene; for (const [id, l] of Object.entries(got.looks)) cache[`look:${id}`] = l; }
+  if (Object.keys(got.looks).length) f = battleFacts({ ...input, kept: { ...kept, ...got.looks } });
+  return { scene: got.scene, facts: f, prompt: battleWords(got.scene, f), composed: true };
+}
+
+// ── LOOK BEFORE YOU KEEP ──
+/** What somebody is asked who has the picture in front of them. Pure. */
+export function lookAsk(scene, f) {
+  return `This picture was drawn for a fight. What was asked for: ${scene.beat}. On the left ${shortLook(f.a.look)}, on the right ${shortLook(f.b.look)}.
+Look at it, and reply with one JSON object and nothing else:
+{"people": how many people are in it, "touching": true when they touch, or when the weapon or the power of one reaches the other, "beat": "yes" when this is what is happening in it, "nearly" when it is this fight with details off (another light, another grip, a blow that lands higher), "no" when something else is happening or one of the two is plainly somebody else, "wrong": "what is missing or badly drawn, in one line"}`;
+}
+/** → { ok, why } or null when there is no telling. "Nearly" is good enough: a painter is not a witness, and a redraw is for a picture of something else. Pure. */
+export function readLook(raw, f) {
+  let o = null; try { o = parseLooseJSON(String(raw || "")); } catch { return null; } if (!o || typeof o !== "object" || !Number.isFinite(Number(o.people))) return null;
+  const want = f.a.bodies + f.b.bodies, n = Number(o.people), miss = [n < want ? `${n} of ${want} people` : "", o.touching === false ? "they don't touch" : "", o.beat === false || /^no\b/i.test(o.beat) ? "it isn't what happened" : ""].filter(Boolean);
+  return { ok: !miss.length, missed: miss.length, why: miss.length ? [miss.join(", "), one(o.wrong, 160)].filter(Boolean).join(". ") : "" };
+}
+/** Looks at one picture. `image`: { data, type }, small and in base64. Never throws; null is "couldn't look". */
+export async function lookAtBattle(image, scene, f, { call = callClaude } = {}) {
+  if (!image?.data) return null;
+  try { return readLook(await call([{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: image.type || "image/jpeg", data: image.data } }, { type: "text", text: lookAsk(scene, f) }] }], { task: "picture-check" }), f); }
+  catch (err) { console.warn("[battle] nobody looked at it:", err?.message); return null; }
+}

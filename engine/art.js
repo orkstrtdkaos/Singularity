@@ -757,7 +757,7 @@ export function npcPromptSeed(npc = {}, character = {}, ctx = {}) {
   // layer — that is what stops an Ent rendering human." So: what the author WROTE about this body first;
   // then what their PEOPLE look like (SNG-367's new `people` layer, authored for 26 traditions); then what
   // they DO; and only if all of that is empty, the anonymous default.
-  const authored = npc.appearance || npc.form || npc.lineage || null;   // what someone wrote about THIS body
+  const authored = npc.look || npc.appearance || npc.form || npc.lineage || null;   // what someone wrote about THIS body
   const people = !authored && ctx.aesthetic?.people ? String(ctx.aesthetic.people) : null;
   const doing = npc.description || npc.role || null;
   const lead = String(authored || people || doing || npc.name || "a person").slice(0, 200);

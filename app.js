@@ -17,6 +17,7 @@ import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
+import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
 import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
@@ -242,7 +243,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.36.0";
+const APP_VERSION = "2.36.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1730,6 +1731,59 @@ function battleCaption(victim, killer, outcome) {
   return `${k} and ${v}`;
 }
 
+/** CCODE-829 (§25): A FIGHT AS THE PAINTER NEEDS IT, out of its news line, or long after out of its key alone (victim|killer|craft|day|how it came out). null when either of the two is nobody the world knows. */
+function fightOf(item) {
+  const bits = typeof item === "string" ? item.split("|") : null; if (bits && bits.length < 4) return null;
+  const it = bits ? { victimId: bits[0], killerId: bits[1], abilityId: bits[2] === "-" ? null : bits[2], worldDay: Number(bits[3]), outcome: bits[4] || "killed" } : item || {};
+  const b = it.victimId || it.loserId, a = it.killerId || it.winnerId, roster = worldRoster(character.worldState || {}, CONTENT) || [], victim = roster.find(f => f.id === b), killer = roster.find(f => f.id === a);
+  if (!victim || !killer) return null;
+  const told = it.text ? it : newsLogOf(character).find(n => n && (n.victimId || n.loserId) === b && (n.killerId || n.winnerId) === a && n.worldDay === it.worldDay) || it;
+  const craft = it.abilityId ? CONTENT.rules?.abilityRenames?.[it.abilityId]?.to || it.abilityId : null, at = told.locationId ? CONTENT.locations?.[told.locationId] : null;
+  return { victim, killer, ability: craft ? fullCatalog()[craft] || null : null, place: at?.name || "", placeLook: at ? at.appearance || at.descriptionSeed || "" : "", outcome: it.kind === "death" ? "killed" : it.outcome || "wounded", said: told.text || "", strike: told.strike || null };
+}
+/** …drawn. The words are written once for a fight and kept with the save; the floors come after them, as for every picture. `attempt`: another go at it. `again`: the first go missed, so the moment is said twice. `beat`: the player's own words for the moment. */
+async function drawFight(fight, key, { attempt = 0, again = false, beat = "" } = {}) {
+  const made = await composeBattle(fight, { key, cache: (character.promptCompositions = character.promptCompositions || {}) });
+  const words = again || beat ? battleWords(beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene, made.facts, { again }) : made.prompt;
+  const prompt = sanitizeImagePrompt(words, { ratingLevel: viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) });
+  return { url: imageURLFor("battle", prompt, attempt ? `${key}#r${attempt}` : key), prompt, made };
+}
+/** A picture small enough to show somebody: { data, type }, or null when there is no picture there to look at. */
+async function smallPicture(url) {
+  try {
+    const res = await fetch(url); if (!res.ok) return null;
+    const blob = await res.blob(); if (blob.size < IMAGE_MIN_BYTES) return null;
+    const bmp = await createImageBitmap(blob), k = Math.min(1, 640 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return { data: c.toDataURL("image/jpeg", 0.8).split(",")[1], type: "image/jpeg" };
+  } catch { return null; }
+}
+const _lookingOver = new Set();
+/** ⛔ CCODE-829 (§25, "look before you keep"): SOMEBODY LOOKS AT A FIGHT ONCE. Two people, touching, doing what was asked? When not, it is drawn ONE more time, and that one is looked at too. ⚠️ The first is never taken away (CCODE-198, Erik: "I don't want
+ *  the first generated image to disappear"): both are there, side by side, and the better of the two is what the fight opens with next time. One the player has kept is theirs, and nobody judges it. */
+async function lookOverFight(item, key, onAnother = null) {
+  const me = character, rec = me.battleImages?.[key], fight = fightOf(item);
+  if (!rec?.url || rec.looked || !fight || !imagesEnabled() || _lookingOver.has(key) || keepsFor({ kind: "battle", subjectId: key }).length) return;
+  _lookingOver.add(key);
+  try {
+    const first = await smallPicture(rec.url); if (!first || character !== me) return;
+    const { scene, facts } = await composeBattle(fight, { key, cache: (me.promptCompositions = me.promptCompositions || {}) }), saw = await lookAtBattle(first, scene, facts);
+    if (!saw || character !== me) return;
+    rec.looked = saw.ok ? "yes" : saw.why;
+    if (!saw.ok) {
+      const two = await drawFight(fight, key, { attempt: 1, again: true }), small = await smallPicture(two.url), then = small ? await lookAtBattle(small, scene, facts) : null;
+      if (character !== me) return;
+      if (small) {
+        const better = !then || then.missed < saw.missed, other = better ? { url: two.url, prompt: two.prompt } : { url: rec.url, prompt: rec.prompt }; rec.other = better ? { url: rec.url, prompt: rec.prompt } : { url: two.url, prompt: two.prompt };
+        Object.assign(rec, other); if (better) rec.looked = !then || then.ok ? "yes" : then.why; notePromptFor(two.url, two.prompt);
+        addGalleryImage(me, { kind: "battle", prompt: two.prompt, url: two.url, worldDay: item.worldDay, caption: battleCaption(fight.victim, fight.killer, fight.outcome), subjectKind: "battle", subjectId: key });
+        onAnother?.({ url: two.url, prompt: two.prompt, better });
+      }
+    }
+    saveCharacter(me);
+  } catch (err) { console.warn("[battle] not looked over:", err?.message); } finally { _lookingOver.delete(key); }
+}
+
 async function battleImageFor(item) {
   // ⛔ SNG-431 §3: A CLASH IS A FIGHT TOO. This refused anything that was not a death, which was correct
   // when a death was the only news item carrying ids — and is the reason Aevi could write "every fight on
@@ -1756,6 +1810,15 @@ async function battleImageFor(item) {
   // the place: an offscreen clash happens on an ARC, not at a location — the honest "where" is its region.
   const place = item.locationId ? (CONTENT.locations?.[item.locationId]?.name || "")
     : String(item.regionId || item.arcId || "").replace(/^arc_/, "").replace(/_/g, " ");
+  // ⛔ CCODE-829 (§25): two people fighting is one moment, told in a fixed shape (engine/battlescene.js). An ending with nobody else in it keeps the build below.
+  const fight = killer ? fightOf({ ...item, outcome }) : null;
+  if (fight) {
+    const drawn = await drawFight(fight, key), rec = { url: drawn.url, prompt: drawn.prompt, kind: "battle" };
+    character.battleImages[key] = rec; notePromptFor(rec.url, rec.prompt);
+    addGalleryImage(character, { kind: "battle", prompt: rec.prompt, url: rec.url, worldDay: item.worldDay, caption: battleCaption(victim, killer, outcome), subjectKind: "battle", subjectId: key });
+    saveCharacter(character);
+    return { ...rec, key };
+  }
   const depth = character.worldState?.epicStatus?.[loserId]?.deathRoad?.depth ?? 0;
   const built = buildBattlePrompt({ victim, killer, ability, place, depth, outcome });
   // ⛔ CCODE-190 — COMPOSE BEFORE THE FLOORS, NEVER AFTER. The floors append the ceiling tone and the house
@@ -2499,6 +2562,12 @@ async function regenLightboxItem(it, attempt, describe = null) {
   const sub = regenSubject(it.regen);
   if (!sub) return null;
   const { spec, record } = sub;
+  // ⛔ CCODE-829 (§25): a fight is drawn again from the fight, the old ones too. Its stored words were two costumes side by side, and a new seed only moves those about. New words from the player are the MOMENT; who the two are stays as it is on file.
+  const key829 = it.regen.kind === "battle" ? String(it.regen.subjectId || "") : "", fight829 = key829 ? fightOf(key829) : null;
+  if (fight829) {
+    const drawn = await drawFight(fight829, key829, { attempt: attempt + 1, beat: describe || "" });
+    return { url: drawn.url, caption: it.caption, prompt: drawn.prompt, seedKey: `${key829}#r${attempt + 1}`, regen: { ...it.regen, prompt: drawn.prompt }, isDraw: true, rebuilt: !!describe, versionOf: it.versionOf || it.url, meta: it.meta };
+  }
   // prompt-only kinds (and a subject that has since gone) fall back to the prompt the tile carried
   const stored = it.regen.prompt || _regenPrompts.get(String(it.url)) || it.prompt || null;
   if (!record && !describe && !stored) return null;
@@ -2785,7 +2854,7 @@ function openLightbox(items, start = 0, { onClose = null } = {}) {
         const run = runOf(i);
         const pos = run ? `version ${run.indexOf(i) + 1} of ${run.length}` : (list.length > 1 ? `${i + 1}/${list.length}` : "");
         const wider = run && list.length > 1 ? ` · ${i + 1}/${list.length} in the gallery` : "";
-        const bits = [it.caption, pos && `${pos}${wider}`, isNewDraw && "a new draw", isCurrent && "the one in use",
+        const bits = [it.caption, it.note, pos && `${pos}${wider}`, isNewDraw && "a new draw", isCurrent && "the one in use",
           myKeeps.length && `${myKeeps.length} kept look${myKeeps.length === 1 ? "" : "s"} guiding them`].filter(Boolean);
         return bits.length ? `<div class="lightbox-cap">${bits.map(esc).join(" · ")}${run ? `<span class="lb-ring" title="The arrows are walking this subject's versions. Nothing else is in the way.">⇄ versions</span>` : ""}</div>` : "";
       })()}
@@ -2987,6 +3056,8 @@ It leaves your gallery, and stops guiding what ${it.regen?.label || "they"} look
   render();
   document.body.appendChild(el);
   el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Picture"); el.setAttribute("aria-modal", "true"); el.tabIndex = -1; el.focus({ preventScroll: true });   // CCODE-825: and the keyboard goes in with you
+  // CCODE-829: something that comes while the box is open goes in beside the first, and the first stays where it is and says so
+  return { add: (it, note = "") => { if (!el.isConnected || !it?.url) return; it.regen = keepableRegen(it); list.splice(1, 0, it); if (i >= 1) i++; if (note) list[0].note = note; render(); } };
 }
 
 /** One-time delegated handler: any img[data-lightbox] opens the lightbox; a gallery image opens
@@ -8099,7 +8170,7 @@ function newsBodyHtml(list, { sectioned = true, keepOrder = false } = {}) {
       // because a link inside a button is invalid HTML and a trap for a thumb. So no name in a fight line could EVER be clicked: *The
       // Starless One*, *Ateph of the First Flame*, *Harrow*. ⛑ The sentence is a sibling now and the cue is the control, so the line
       // reads with its names live and the fight is still one tap away.
-      ? `<div class="news-item news-${n.kind === "death" ? "death" : "clash"}${nearCls}">${chip367(nm)}◈ <span class="news-text">${esc(n.text)}</span> <button class="news-open" data-battlenews="${attrJson({ kind: n.kind, outcome: n.outcome || null, victimId: n.victimId || n.loserId || null, killerId: n.killerId || n.winnerId || null, winnerId: n.winnerId || n.killerId || null, loserId: n.loserId || n.victimId || null, abilityId: n.abilityId || null, locationId: n.locationId || null, regionId: n.regionId || null, arcId: n.arcId || null, worldDay: n.worldDay ?? null })}" title="${n.kind === "death" ? (n.killerId ? "See the fight that ended them" : "See how it ended") : "See this fight"}"><span class="news-open-cue">${cue(n)}</span></button></div>`
+      ? `<div class="news-item news-${n.kind === "death" ? "death" : "clash"}${nearCls}">${chip367(nm)}◈ <span class="news-text">${esc(n.text)}</span> <button class="news-open" data-battlenews="${attrJson({ kind: n.kind, outcome: n.outcome || null, victimId: n.victimId || n.loserId || null, killerId: n.killerId || n.winnerId || null, winnerId: n.winnerId || n.killerId || null, loserId: n.loserId || n.victimId || null, abilityId: n.abilityId || null, locationId: n.locationId || null, regionId: n.regionId || null, arcId: n.arcId || null, worldDay: n.worldDay ?? null, text: n.text || "", strike: n.strike || null })}" title="${n.kind === "death" ? (n.killerId ? "See the fight that ended them" : "See how it ended") : "See this fight"}"><span class="news-open-cue">${cue(n)}</span></button></div>`
       : n.kind === "update" ? `<div class="news-item news-update">✦ <span class="news-text">${esc(n.text)}</span> <button class="link-btn" data-whats-new="all">What's new</button></div>`
       : `<div class="news-item${nearCls}">${chip367(nm)}◈ ${esc(n.text)}</div>`; }).join("");
     return sectioned && populated.length > 1
@@ -8121,11 +8192,14 @@ function wireBattleNews(root) {
     const roster = worldRoster(character.worldState || {}, CONTENT) || [];
     const victim = roster.find(f => f.id === (item.victimId || item.loserId));
     const killer = (item.killerId || item.winnerId) ? roster.find(f => f.id === (item.killerId || item.winnerId)) : null;
-    openLightbox([{
-      url: img.url, prompt: img.prompt,
+    const page = (p, note = "") => ({
+      url: p.url, prompt: p.prompt, note,
       caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome),
-      regen: { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: img.prompt }
-    }]);
+      regen: { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt }
+    });
+    // CCODE-829: the other try at it, when there was one, is an arrow away
+    const box = openLightbox([page(img), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
+    if (killer) lookOverFight(item, img.key, two => box?.add(page(two, "a second try"), "there is a second try, one arrow on"));
   };
 }
 

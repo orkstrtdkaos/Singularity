@@ -41,11 +41,13 @@ const MODEL_MAP = {
   // ⚠️ HAIKU, AND CHEAP ON PURPOSE: one call per subject EVER (the result is cached beside the picture),
   // in front of an image call that already costs more. `effort` is not passed — it ERRORS on Haiku 4.5.
   "image-prompt": "claude-haiku-4-5-20251001",
+  "battle-scene": "claude-haiku-4-5-20251001",   // CCODE-829 (§25): one fight as one moment, in five parts of a fixed shape. Once for a fight, and kept
+  "picture-check": "claude-haiku-4-5-20251001",   // CCODE-829 (§25): somebody looks at the picture of a fight: two people, touching, doing what was asked? Three short answers
   "chronicle": "claude-sonnet-4-6",
   _default: "claude-sonnet-4-6"
 };
 
-const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "how-it-ended": 700, "case-file": 3200, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "how-it-ended": 700, "case-file": 3200, "battle-scene": 900, "picture-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

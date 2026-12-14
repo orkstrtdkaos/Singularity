@@ -666,13 +666,13 @@ contribute to authored dice without recreating the double-scaling bug.
 | `tier` | 432 | `root`×432 | ✅ READ | `backfill.js`, `battle_turn.js`, `borncontract.js` |
 | `axes` | 432 | `root`×432 | ✅ READ | `affinities.js`, `armory.js`, `borncontract.js` |
 | `attribute` | 432 | `root`×432 | ✅ READ | `affinities.js`, `battle_turn.js`, `braids.js` |
-| `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `braids.js`, `companions.js` |
+| `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `battlescene.js`, `braids.js` |
 | `description` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `art.js`, `authormode.js` |
 | `notFor` | 432 | `root`×432 | ✅ READ | `braids.js`, `entityDetail.js`, `generate.js` |
 | `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
 | `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
 | `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `claims.js` |
-| `plainly` | 432 | `root`×432 | ✅ READ | `casefile.js`, `ends.js`, `fight_words.js` |
+| `plainly` | 432 | `root`×432 | ✅ READ | `battlescene.js`, `casefile.js`, `ends.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |
@@ -755,7 +755,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `theNames` | 1 | `root`×1 | ⛔ DARK | — |
 | `penetrationNote` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `choosing.js`, `corrections.js` |
-| `type` | 1 | `mechanic`×1 | ✅ READ | `battle_turn.js`, `borncontract.js`, `canon.js` |
+| `type` | 1 | `mechanic`×1 | ✅ READ | `battlescene.js`, `battle_turn.js`, `borncontract.js` |
 | `status` | 1 | `root`×1 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
 | `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `recovery_snapshots.js` |
 | `awaitingEngine` | 1 | `mechanic`×1 | ⛔ DARK | — |

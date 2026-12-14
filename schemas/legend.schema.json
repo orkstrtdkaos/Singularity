@@ -165,6 +165,16 @@
    "type": "string",
    "description": "present on 70 of 70"
   },
+  "look": {
+   "type": "string",
+   "maxLength": 190,
+   "description": "CCODE-829 (§25): WHO YOU SEE, in one line a painter can draw: build, age, hair and face, clothes, one mark, what is in the hands. The same words go into every picture of them, so it says only what is there. `appearance` stays the prose a reader gets."
+  },
+  "powerLook": {
+   "type": "string",
+   "maxLength": 170,
+   "description": "CCODE-829 (§25): WHAT THEIR POWER LOOKS LIKE when it works, in one line: its light, its colour, what it does to the air and the ground. Written once, used in every fight they are in."
+  },
   "assistTags": {
    "type": "array",
    "description": "present on 59 of 70"

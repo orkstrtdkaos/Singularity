@@ -796,3 +796,26 @@ It needs §14's choice row (the list has to be the character's before it can be 
 2. On a crit, the commanded player isn't told: **"Yes."**
 3. The ceiling on turns: **"Skill dependent."** It's `holds` on each craft.
 4. Softening for young players: **"I don't think this game will be for younger players... the ratings settings are preferences. No."** No softening by rating. (The existing floor for a profile marked as a minor is not a preference and is untouched.)
+
+## 16 · A character's circle grows with practice (Erik, 2026-12-13 21:54: "Yes")
+
+*The question was: should a character's circle of close people grow with practice? Erik said yes. It came from his own framework claim that attention is bounded at any moment, and the bound widens with practice. §10 already lets one person's sheet hold more as they matter more. This is the other half: how many people a player's character can hold at depth.*
+
+**What we saw.** At the store hut tonight seven people stood in Vell's scene (Dray, Corv, Hobb, Wick, Aske, Hessa, Quill), and at most two minds ran on a turn. The ceiling today is a constant, `MIND.most = 4` in `engine/npcmind.js`, the same for a level-1 stranger to the valley as for a level-10 copyist who has kept every promise she made on the grade. The toolkit caps companion capabilities at 2 (`engine/toolkit.js`, `cap(..., 2)`).
+
+**The rule.**
+- **The circle** is a number on the character: how many people the game holds at full depth around them in one turn. It's the most minds run per turn (replacing `MIND.most` for that character), and the most companions whose sheets the GM gets in full; the rest get their one-line form.
+- **It starts from Rapport.** Rapport 1 to 2: a circle of 2. 3 to 4: 3. 5 to 6: 4 (today's number, so nobody loses anything). 7 and up: 5.
+- **It grows by practice, not by points.** Each **attentive act** adds a mark toward the next step: a promise kept to the letter, a confidence held when telling it would have helped, a debt paid before it was asked for, a companion's want served at a cost to the character. The engine already sees most of these: the Canon's kept promises (§12), `exchangeOps` paid unasked, the secrets ladder (§10, a secret *given*). The GM can also flag one in a turn's ops (`attentiveOps`, one at most per turn), which the Canon keeper checks against the telling, the same way a payment is checked now. Ten marks raise the circle by one, up to 8.
+- **It can shrink, slowly.** A promise broken or a confidence spilled takes three marks back. The circle never drops below its Rapport start.
+- **The player can see it.** One line on the sheet under Rapport: *Your circle: 4 · 6 of 10 toward 5*, with a tap that lists the last few acts that counted.
+
+**Cost and caching.** More minds is more calls. A larger circle only *permits* more minds; the plan (§9) still decides who needs to think that round, so most turns stay at one or two. The circle is read once per turn, from state already in the save. Nothing new goes in the cached prompt tiers.
+
+**Done when:**
+1. `MIND.most` is per character, read from the circle, and a test shows a Rapport-2 newcomer runs at most 2 minds while a level-10 with a grown circle runs up to theirs.
+2. Kept promises, unasked payments and held confidences add marks; a broken promise takes three. Tests cover each, including a payment that *was* asked for (no mark).
+3. The sheet shows the circle and its progress, and Author mode can see and revert a mark (the `sheetChanges` log, §10).
+4. On the real GM: a scene with five or more people who matter runs more than two minds for a character whose circle allows it, and the test report says how often the circle was the limit (`circle.hit`).
+
+**Open for Erik later (not blocking):** whether companions themselves have circles (Hessa's own people), and whether a band's size (§ party rules) should follow the leader's circle.

@@ -62,7 +62,8 @@ import { waysForGM } from "./choosing.js";   // CCODE-803
 import { isCommanded } from "./mindheld.js";   // CCODE-808
 import { notSeenForGM } from "./witness.js";   // CCODE-810
 import { comingForGM, hoursAt } from "./tocome.js";   // CCODE-811
-import { casesForGM, closeForGM, closingNow, wayBack } from "./casefile.js";   // CCODE-824
+import { casesForGM, closeForGM, closingNow, wayBack, caseNewsForGM } from "./casefile.js";   // CCODE-824
+import { waresForGM } from "./wares.js";   // CCODE-828
 import { questsForGMView, questsForGM, structuredQuestsForGM, traditionArcForGM, npcQuestsForGM, practicedTraditions } from "./quests.js";
 import { legendsForGM, tierForArc, tierRank } from "./legends.js"; // SNG-208 wiring: legends pursuable as teachers; SNG-591: the rung a meeting happens across
 import { wakesForGM } from "./wake.js"; // SNG-204: the aftermath waiting to become the next thread
@@ -73,7 +74,7 @@ import { threatToPlayer, guardiansFor, worldRoster } from "./worldtick.js"; // S
 import { npcRegistryForGM, npcQuestSeedBlock, bearersOf, carriedForGM, findExistingNpc, agesMissingForGM, whoCouldBeHere} from "./npcs.js";
 import { debtRefusalAt } from "./holdings.js";   // §177: "The GM block reads it" — now it does
 import { presenceForGM, resolvePresence } from "./presence.js";   // SPEC_npc_presence_cadence: who the day could offer
-import { placeMemoryForGM, recallForGM } from "./places.js";
+import { placeMemoryForGM, recallForGM, backForGM, awayFrom } from "./places.js";
 import { sheetsForGM } from "./npcsheet.js";     // the person-keyed sheet, first live caller
 import { groundForGM } from "./places.js";       // R28: authored ground is canon
 import { assignmentsForGM } from "./assignments.js"; // SNG-191 §4: delegated commitments the world is honouring
@@ -121,6 +122,9 @@ import { milestoneEffects } from "./ladder.js";
 import { rulesForAsk } from "./rulestalk.js";
 
 const ALL = ["turn", "ask", "quest", "gambit"];
+
+/** CCODE-828: where the character stands and who is with them, which is whose questions they are. */
+const whoAndWhere = (env) => ({ at: env.character?.currentLocationId || null, people: (env.sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean) });
 
 export const GM_CONTEXT = [
   // ---- core: present in every view ----
@@ -668,7 +672,20 @@ export const GM_CONTEXT = [
   { key: "caseDetail", slot: "so", changes: "turn", builder: "casefile.casesForGM", carries: ["what lies behind each question the scene has open: its answer, what is still to be found and where, what points the wrong way, where it leads, and how many tellings it has left", "a line for each one left lying"],
     reachedBy: "the scene's own `threads`, once the case-file call has answered for them", spec: "CCODE-824 (Aevi's architecture §18)", views: ["turn"],   // ⛔ never when the player asks the GM: they are the one listening
     say: v => `## WHAT LIES BEHIND THE OPEN QUESTIONS (HARD, for you alone, see BEHIND)\n${v}`,
-    build: (env) => env.app.casesNow?.() ? casesForGM(env.character, { quests: questsForGMView(env.character, env.CONTENT.quests), aside: env.character._caseAside || null }) : null },
+    build: (env) => env.app.casesNow?.() ? casesForGM(env.character, { quests: questsForGMView(env.character, env.CONTENT.quests), aside: env.character._caseAside || null, ...whoAndWhere(env) }) : null },
+  // CCODE-828 (§19b): the world keeps time. What became of what they left, how long they have been gone, and what the shops have today
+  { key: "caseNewsDetail", slot: "so", changes: "turn", builder: "casefile.caseNewsForGM", carries: ["each question left here, or with somebody who is here, that the world has settled while the character was away, how, and its answer"],
+    reachedBy: "the days a question's own file gives it, with nobody working on it", spec: "CCODE-828 (Aevi's architecture §19b)", views: ["turn"],
+    say: v => `## WHAT BECAME OF WHAT THEY LEFT (HARD, see BEHIND)\nThe world didn't wait. Let them meet each of these once, as it says, in this telling or the next. Then emit threadOps "closed" with its id.\n${v}`,
+    build: (env) => env.app.casesNow?.() ? caseNewsForGM(env.character, { ...whoAndWhere(env), day: env.time?.day ?? null, regionOf: id => env.CONTENT?.locations?.[id]?.regionId || null, placeName: id => env.CONTENT?.locations?.[id]?.name || id }) : null },
+  { key: "backDetail", slot: "so", changes: "turn", builder: "places.backForGM", carries: ["how many days the character has been gone from this place, or has let go by in it"],
+    reachedBy: "coming back to a place on a later day", spec: "CCODE-828 (§19b)", views: ["turn"],
+    say: v => `## COMING BACK\n${v}`,
+    build: (env) => backForGM(env.character, env.character.currentLocationId, env.time?.day ?? null) },
+  { key: "waresDetail", slot: "so", changes: "turn", builder: "wares.waresForGM", carries: ["the shop the character is in or means to buy from: what it always has, what it has today, the price of each, what is new and gone since they were last in it, and who keeps it"],
+    reachedBy: "being in a shop, naming one, or meaning to buy; or coming back to a place whose shops they know", spec: "CCODE-828 (§19b)", views: ["turn"],
+    say: v => `## THE SHOPS HERE TODAY (for you: the trader says it, and nobody reads a list aloud)\nEach price is in shards. A shop and its keeper stay as they are; its wares come and go. What isn't here isn't in stock today: the keeper says so, and may know when it comes or who has it.\n${v}`,
+    build: (env) => { const id = env.character.currentLocationId; return waresForGM(env.character, { placeId: id, day: env.time?.day ?? null, since: awayFrom(env.character, id, env.time?.day ?? null)?.since ?? null, season: env.time?.season || null, regionId: env.location?.regionId || null, economy: env.CONTENT?.rules?.economy || null, effects: env.arcEffects || [], doc: env.CONTENT?.rules?.wares || null, layouts: env.rules?.localLayouts || null, standingIn: env.sceneSubPlace || null, setting: env.sceneState?.setting || "", words: [env.exactWords, env.resolution?.action?.label].filter(Boolean).join(" ") }); } },
   { key: "caseEndDetail", slot: "rolled", changes: "turn", builder: "casefile.closeForGM", carries: ["the open question whose tellings are gone, its answer, how it comes out, and the quest the story goes back to"],
     reachedBy: "a question that has run its course", spec: "CCODE-824 (§18a)", views: ["turn"],
     say: v => `## THIS ONE ENDS NOW (HARD, see BEHIND)\n${v}`,

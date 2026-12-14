@@ -702,7 +702,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `soak` | 33 | `mechanic`×33 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
 | `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `atwork.js`, `canon.js` |
 | `soakRank` | 32 | `mechanic`×32 | ✅ READ | `skill_battle.js`, `app.js` |
-| `meaning` | 31 | `mechanic`×31 | ✅ READ | `field.js`, `gm.js`, `holdings.js` |
+| `meaning` | 31 | `mechanic`×31 | ✅ READ | `field.js`, `gm.js`, `gm_registry.js` |
 | `sense` | 31 | `root`×31 | ✅ READ | `battle_turn.js`, `combatants.js`, `encounters.js` |
 | `powerMix` | 28 | `root`×28 | ⛔ DARK | — |
 | `stage` | 27 | `tree`×27 | ✅ READ | `arceffects.js`, `art.js`, `authormode.js` |

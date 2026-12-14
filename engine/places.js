@@ -130,6 +130,22 @@ export function applyPlaceUpdates(character, locationId, updates = [], ctx = {})
   return p;
 }
 
+/** CCODE-828 (§19b): a telling happened here on this day. It is the place the telling began in: one they walked to in it was told without anybody knowing how long they had been gone. Changes the save. */
+export function markSeen(character, locationId, day) { const p = character?.placeMemory?.[locationId]; if (p && day != null) p.seen = day; return p || null; }
+/** HOW LONG THEY HAVE BEEN GONE: `{since, days, left}`, or null when they were here a moment ago or never. `left`: they were somewhere else in between, and didn't just let the days go by here. A save from before this has the rooms' own days. Pure. */
+export function awayFrom(character, locationId, day) {
+  const all = character?.placeMemory || {}, seenAt = p => p?.seen ?? Object.values(p?.subPlaces || {}).reduce((m, s) => (Number.isFinite(s?.lastSeen) && (m == null || s.lastSeen > m) ? s.lastSeen : m), null), since = seenAt(all[locationId]);
+  if (since == null || day == null || day <= since) return null;
+  const left = Object.entries(all).some(([id, p]) => id !== locationId && seenAt(p) != null && seenAt(p) >= since), days = day - since;
+  return left || days >= 2 ? { since, days, left } : null;
+}
+/** ⛔ COMING BACK READS THE GAP: the same place, so many days older. Null when there is none. Pure. */
+export function backForGM(character, locationId, day) {
+  const g = awayFrom(character, locationId, day); if (!g) return null;
+  const you = character?.name || "The character", n = `${g.days} day${g.days === 1 ? "" : "s"}`;
+  return `${g.left ? `${you} was last here on day ${g.since}, ${n} ago` : `${n} have gone by here since the last telling, on day ${g.since}`}. It is the same place, ${n} older: the same people at the same work, and the same doors. What they were in the middle of then is done or further on. Show one small thing that has changed. Don't start anything from scratch that was begun here.`;
+}
+
 /** History block for the GM on arrival/each turn: what THIS character knows
  *  changed here. The GM must honor these as established fact. */
 /** SNG-555: the sub-place this character was last recorded entering HERE, or null. ⚠️ This is place MEMORY, so after

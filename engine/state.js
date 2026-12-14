@@ -785,7 +785,7 @@ export async function loadContent() {
   // fold the two that mutate already-loaded maps (accords tag abilities, legends hydrate into npcs).
   // Failure semantics preserved exactly: `region` stays fatal; every optional one keeps its fallback.
   const [region, substrate, greaterArcs, sovereignMarksDoc, sovereignSeatsDoc, genNpc, genLoc, genArc, genCreature, originsDoc, backgroundsDoc, regionsDoc,
-         accords, helpDoc, substrateModel, powerSourcesDoc, foothillsDoc, prologue, legendsLoaded, traitReadoutsDoc, traditionAestheticsDoc, frameContentDoc, frameKindsDoc, receiptLineDoc, consumerMapDoc, moveHintsDoc, ribbonCopyDoc, earnedPowerDoc, localLayoutsDoc, locationKindsDoc, openingDoc, filmDocs, theVeilDoc, powerCosmologyDoc, tierSignalsDoc, tierRarityDoc, seaLanesDoc, localGroundDoc, roadLengthsDoc, partyDoc, playDoc, houseDoc] = await Promise.all([
+         accords, helpDoc, substrateModel, powerSourcesDoc, foothillsDoc, prologue, legendsLoaded, traitReadoutsDoc, traditionAestheticsDoc, frameContentDoc, frameKindsDoc, receiptLineDoc, consumerMapDoc, moveHintsDoc, ribbonCopyDoc, earnedPowerDoc, localLayoutsDoc, locationKindsDoc, openingDoc, filmDocs, theVeilDoc, powerCosmologyDoc, tierSignalsDoc, tierRarityDoc, seaLanesDoc, localGroundDoc, roadLengthsDoc, partyDoc, playDoc, houseDoc, waresDoc] = await Promise.all([
     fetchJSON("world/regions/valley.json"),
     fetchJSON("content/packs/valley/lore/generative_substrate.json").catch(() => null),           // generation off on a miss
     fetchJSON("content/packs/valley/lore/greater_arcs.json").then(x => x.arcs || []).catch(() => []), // no arc few-shot
@@ -901,8 +901,10 @@ export async function loadContent() {
     fetchJSON("content/packs/core/world/road_lengths.json").catch(() => null),
     loadRule("party", null),   // CCODE-776: whether a party is told one story together
     loadRule("play", null),    // CCODE-778: whether the story scrolls back
-    loadRule("house_words", { list: [] })                                                         // CCODE-825: the words of its own this game has, and what each means
+    loadRule("house_words", { list: [] }),                                                        // CCODE-825: the words of its own this game has, and what each means
+    loadRule("wares", null)                                                                       // CCODE-828: what each kind of shop carries
   ]);
+  if (waresDoc) rules.wares = waresDoc;
   if (partyDoc) rules.party = partyDoc;
   if (playDoc) rules.play = playDoc;
   // ⛔ R28 — ATTACHED, not merely fetched, and attached IN THIS WAVE. My first pass put this beside the

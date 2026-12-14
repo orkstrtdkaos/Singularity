@@ -29,6 +29,18 @@ export function ensurePartyBonds(character) {
   return character.partyBonds;
 }
 
+/** CCODE-828: who was at the table, kept by name, so that the story told to one player never decides what another player's character does. Changes the character. */
+export function noteParty(character, party) {
+  const others = (party || []).filter(m => m?.characterId && m.name && m.characterId !== character?.id); if (!character || !others.length) return;
+  const bonds = ensurePartyBonds(character); for (const m of others) if (!bonds[m.characterId]) bonds[m.characterId] = { score: 0, name: m.name, heardIn: [] };
+}
+/** The names of the characters other people play, as far as this save knows them. A save from before they were kept has the line each shared scene left in the chronicle. Pure. */
+export function playedByOthers(character) {
+  const told = (character?.chronicle || []).map(x => /^With ([^.]{3,160})\. /.exec(typeof x === "string" ? x : x?.text || x?.summary || "")?.[1]).filter(Boolean).flatMap(s => s.split(" and ")).map(s => s.trim()).filter(n => /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){0,3}$/u.test(n));
+  const met = new Set(Object.values(character?.npcRegistry || {}).map(n => normName(n?.name))), names = [...Object.values(character?.partyBonds || {}).map(b => b?.name).filter(Boolean), ...told.filter(n => !met.has(normName(n)))];
+  return [...new Set(names)].filter(n => normName(n) !== normName(character?.name));
+}
+
 /** PURE-ish (mutates the character, like every bond writer here). What this character feels toward another PLAYER's. */
 export function partyBondOf(character, otherId) {
   const b = character?.partyBonds?.[otherId];

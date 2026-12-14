@@ -133,11 +133,16 @@
           "is": { "type": "string", "enum": ["mystery", "owed", "mood"], "description": "Not there until somebody has looked into it." },
           "answer": { "type": "string" }, "by": { "type": "array", "items": { "type": "string" }, "description": "Who did it, and who keeps it hidden." }, "why": { "type": "string", "description": "Why it leads where it leads." },
           "back": { "type": "object", "description": "What it leads to: `{kind: quest|arc|want, id, name}`. Not there when it is its own." },
-          "clues": { "type": "array", "items": { "type": "object" }, "description": "`{what, where, found}`, with `found` the day it was." }, "herring": { "type": "string" }, "end": { "type": "string", "description": "How it comes out if nobody finds it." },
+          "clues": { "type": "array", "items": { "type": "object" }, "description": "`{what, where, found}`, with `found` the day it was." }, "herring": { "type": "string" }, "end": { "type": "string", "description": "How it comes out once its tellings are gone." },
+          "ending": { "type": "string", "enum": ["cold", "overtaken", "obvious", "somebody"], "description": "CCODE-828: which way that is. Not there when it is found." }, "endWho": { "type": "string", "description": "Who works it out, when somebody else does." },
+          "left": { "type": "object", "description": "CCODE-828: what the world does with it while nobody works on it: `{how, what, who, days}`, `days` counted from the last telling that had it open." },
+          "at": { "type": "string", "description": "CCODE-828: the place it opened in, which keeps it." }, "room": { "type": "string", "description": "…and the place within that place." },
+          "cold": { "type": "number", "description": "CCODE-828: the day its trail went cold. It isn't over: a later clue, or asking again on a later day, opens it." }, "coldHow": { "type": "string" },
+          "heard": { "type": "number", "description": "CCODE-828: the world ended it, and the GM has had it to tell so many times. At CASE.heard the character counts as having heard." }, "again": { "type": "number", "description": "How often it was taken up after going cold." },
           "day": { "type": ["number", "null"], "description": "The day it was first open." }, "since": { "type": ["number", "null"], "description": "The day it was looked into." }, "filed": { "type": "number", "description": "Its place in the order they were." },
           "on": { "type": "boolean", "description": "The scene has it open now." }, "seen": { "type": ["number", "null"], "description": "The last day it was." }, "beats": { "type": "number", "description": "The tellings that have had it open since it was looked into." },
           "tries": { "type": "number", "description": "How often the answer for it couldn't be used." }, "nag": { "type": "number", "description": "How often the GM has been asked to end it." },
-          "over": { "type": "object", "description": "`{day, by, how}`, with `by` told (it came out), `let go` or left (nobody came back to it)." }
+          "over": { "type": "object", "description": "`{day, by, how, who}`, with `by` told (it came out), `let go`, left (nobody came back to it), or one of the world's ways: overtaken, obvious, somebody." }
         }
       }
     },

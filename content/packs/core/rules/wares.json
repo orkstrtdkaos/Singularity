@@ -1,0 +1,497 @@
+{
+ "schemaVersion": 1,
+ "id": "wares",
+ "kind": "rules",
+ "note": "CCODE-828 (Aevi's architecture §19b; Erik, 2026-12-14: \"you can come back to a place and find the same shops and people running them, but the wares have shifted\"). What each kind of shop always has (`always`) and what comes and goes (`wares`). engine/wares.js works out today's shelves from the day, the season and what this country has; nothing is stored and nobody is asked. `find`: the words in a shop's name that say what it is, tried in this order. `keeper`: the words in a person's role that say they keep one. `turns`: after how many days its wares turn over. `worth` and `goods` are economy.json's own, so the price is the one the economy gives. The lists are a first writing by CCode: Aevi's and Erik's to change. ⛔ There is no shop screen (economy.json, tradersNotShops): the GM has the list, and the trader says it.",
+ "show": 4,
+ "mix": [
+  "store",
+  "food",
+  "cloth",
+  "remedies",
+  "salvage",
+  "fine"
+ ],
+ "kinds": [
+  {
+   "id": "arms",
+   "label": "an armourer's",
+   "find": "armou?rer|armory|fletcher|bowyer|swordsmith|gunsmith|blade[- ]?smith",
+   "keeper": [
+    "armourer",
+    "fletcher",
+    "bowyer",
+    "swordsmith"
+   ],
+   "turns": 3,
+   "always": [
+    { "name": "a whetstone and oil", "worth": "trivial", "goods": "arms" },
+    { "name": "arrows by the sheaf", "worth": "useful", "goods": "arms" }
+   ],
+   "wares": [
+    { "name": "a belt knife, plain and true", "worth": "useful", "goods": "arms" },
+    { "name": "a hand axe on a new haft", "worth": "useful", "goods": "arms" },
+    { "name": "a round shield, repainted", "worth": "useful", "goods": "arms" },
+    { "name": "a padded coat with a plate over the heart", "worth": "valuable", "goods": "arms" },
+    { "name": "a crossbow with a slow trigger", "worth": "valuable", "goods": "arms" },
+    { "name": "a boar spear", "worth": "useful", "goods": "arms", "seasons": ["autumn", "winter"] },
+    { "name": "a matched pair of throwing knives", "worth": "useful", "goods": "arms" },
+    { "name": "a mail shirt short of a sleeve", "worth": "valuable", "goods": "arms" },
+    { "name": "a sling and a pouch of lead shot", "worth": "trivial", "goods": "arms" },
+    { "name": "a travelling scabbard that keeps the rain out", "worth": "useful", "goods": "arms" },
+    { "name": "a sword somebody pawned and never came for", "worth": "valuable", "goods": "arms" },
+    { "name": "a bow of two woods", "worth": "valuable", "goods": "arms" },
+    { "name": "bolts with barbed heads", "worth": "useful", "goods": "arms" },
+    { "name": "a leather cap with iron under it", "worth": "useful", "goods": "arms" }
+   ]
+  },
+  {
+   "id": "smith",
+   "label": "a smithy",
+   "find": "smith(?:y|ies)?|forge|farrier|foundry",
+   "keeper": [
+    "smith",
+    "farrier",
+    "founder"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "nails by the pound", "worth": "trivial", "goods": "raw_material" },
+    { "name": "mending: a pot, a hinge, a blade", "worth": "trivial", "goods": null }
+   ],
+   "wares": [
+    { "name": "a set of horseshoes", "worth": "useful", "goods": "raw_material" },
+    { "name": "a fire-steel on a chain", "worth": "trivial", "goods": "instruments" },
+    { "name": "a pair of door hinges, a fern beaten into each", "worth": "useful", "goods": "raw_material" },
+    { "name": "a pry bar", "worth": "useful", "goods": "instruments" },
+    { "name": "a new ploughshare", "worth": "useful", "goods": "instruments", "seasons": ["spring"] },
+    { "name": "ice-cleats for boots", "worth": "useful", "goods": "instruments", "seasons": ["winter"] },
+    { "name": "a scythe blade", "worth": "useful", "goods": "instruments", "seasons": ["summer", "autumn"] },
+    { "name": "a lantern frame with no glass", "worth": "trivial", "goods": "raw_material" },
+    { "name": "a lock with two keys", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a hunting knife, unfinished", "worth": "useful", "goods": "arms" },
+    { "name": "a fire-basket on legs", "worth": "useful", "goods": "raw_material", "seasons": ["autumn", "winter"] },
+    { "name": "a boat-hook head", "worth": "useful", "goods": "raw_material" },
+    { "name": "a chain of forty links", "worth": "useful", "goods": "raw_material" },
+    { "name": "a cooking tripod", "worth": "useful", "goods": "raw_material" }
+   ]
+  },
+  {
+   "id": "chandler",
+   "label": "a chandler's, for rope and tar",
+   "find": "chandler|chandlery|tar|nets?|netting|net-menders?|rope-?walk|rigging|boat-?yard|slipway",
+   "keeper": [
+    "chandler",
+    "ropemaker",
+    "netmaker",
+    "net-mender",
+    "tar-boiler"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "rope by the fathom", "worth": "trivial", "goods": "raw_material" },
+    { "name": "tar by the bucket", "worth": "trivial", "goods": "raw_material" }
+   ],
+   "wares": [
+    { "name": "a mended net, cheap", "worth": "trivial", "goods": "raw_material" },
+    { "name": "a new net, fine mesh", "worth": "useful", "goods": "raw_material" },
+    { "name": "cork floats on a string", "worth": "trivial", "goods": "raw_material" },
+    { "name": "a tin of pitch and a brush", "worth": "trivial", "goods": "raw_material" },
+    { "name": "an oilskin cape", "worth": "useful", "goods": "raw_material", "seasons": ["rains", "spring", "autumn", "winter"] },
+    { "name": "a block and tackle", "worth": "useful", "goods": "mech_parts" },
+    { "name": "sailcloth, a piece as long as a door", "worth": "useful", "goods": "raw_material" },
+    { "name": "hooks in six sizes", "worth": "trivial", "goods": "raw_material" },
+    { "name": "a boat lamp with a blue glass", "worth": "useful", "goods": "worked_light" },
+    { "name": "twine, waxed", "worth": "trivial", "goods": "raw_material" },
+    { "name": "a sounding line with leather marks", "worth": "useful", "goods": "instruments" },
+    { "name": "caulking irons", "worth": "useful", "goods": "instruments" },
+    { "name": "an anchor for a small boat", "worth": "useful", "goods": "raw_material" },
+    { "name": "a sea chest with one good hinge", "worth": "useful", "goods": "raw_material" }
+   ]
+  },
+  {
+   "id": "remedies",
+   "label": "a remedy seller's",
+   "find": "apothecary|herbal|herbs?|healer|physic|remed(?:y|ies)|still-?room|dispensary",
+   "keeper": [
+    "apothecary",
+    "herbalist",
+    "healer",
+    "physician"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "clean bandage by the roll", "worth": "trivial", "goods": "medicines" },
+    { "name": "willow-bark powder for pain", "worth": "trivial", "goods": "medicines" }
+   ],
+   "wares": [
+    { "name": "a salve for burns", "worth": "useful", "goods": "medicines" },
+    { "name": "drops for a cough", "worth": "trivial", "goods": "medicines", "seasons": ["autumn", "winter", "rains"] },
+    { "name": "a tea that brings sleep", "worth": "trivial", "goods": "medicines" },
+    { "name": "leeches in a jar", "worth": "trivial", "goods": "medicines" },
+    { "name": "a tin of smelling salts", "worth": "trivial", "goods": "medicines" },
+    { "name": "a splint and straps", "worth": "useful", "goods": "medicines" },
+    { "name": "a wash for bad eyes", "worth": "trivial", "goods": "medicines" },
+    { "name": "fever-root, fresh dug", "worth": "useful", "goods": "medicines", "seasons": ["spring", "summer", "rains"] },
+    { "name": "dried mallow and mint", "worth": "trivial", "goods": "medicines", "seasons": ["summer", "autumn"] },
+    { "name": "a bitter that settles the stomach", "worth": "trivial", "goods": "medicines" },
+    { "name": "a poultice that draws a splinter", "worth": "trivial", "goods": "medicines" },
+    { "name": "something for foot-rot", "worth": "trivial", "goods": "medicines", "seasons": ["rains", "winter"] },
+    { "name": "a bone needle and gut", "worth": "useful", "goods": "medicines" },
+    { "name": "a remedy for the shakes, sold with a warning", "worth": "valuable", "goods": "medicines" }
+   ]
+  },
+  {
+   "id": "paper",
+   "label": "a stationer's",
+   "find": "book-?(?:binder|seller|shop|stall)|bindery|copyist|scrivener|scriptorium|stationer|print(?:er|shop|ing)|chart(?:maker|house|-maker)|map-?(?:maker|shop)",
+   "keeper": [
+    "bookbinder",
+    "copyist",
+    "scrivener",
+    "stationer",
+    "printer",
+    "mapmaker",
+    "bookseller"
+   ],
+   "turns": 3,
+   "always": [
+    { "name": "paper by the quire", "worth": "trivial", "goods": "documents" },
+    { "name": "ink, black", "worth": "trivial", "goods": "documents" }
+   ],
+   "wares": [
+    { "name": "ink, a red that browns in a year", "worth": "useful", "goods": "documents" },
+    { "name": "a blank book, sewn", "worth": "useful", "goods": "documents" },
+    { "name": "a road map eight years old", "worth": "useful", "goods": "documents" },
+    { "name": "a letter written for you, by the page", "worth": "trivial", "goods": "documents" },
+    { "name": "an almanac for the year", "worth": "trivial", "goods": "documents", "seasons": ["winter", "spring"] },
+    { "name": "a primer with somebody's name in it", "worth": "trivial", "goods": "documents" },
+    { "name": "a book of songs with the last leaves gone", "worth": "useful", "goods": "documents" },
+    { "name": "sealing wax and a plain seal", "worth": "trivial", "goods": "documents" },
+    { "name": "pens, a bundle of ten", "worth": "trivial", "goods": "documents" },
+    { "name": "a copied charter, for show", "worth": "useful", "goods": "documents" },
+    { "name": "a history of this place by somebody who disliked it", "worth": "useful", "goods": "documents" },
+    { "name": "a map of wells", "worth": "useful", "goods": "documents", "seasons": ["summer", "dry"] },
+    { "name": "pounce and a horn scraper", "worth": "trivial", "goods": "documents" },
+    { "name": "a case that keeps papers dry", "worth": "useful", "goods": "raw_material", "seasons": ["rains", "autumn", "winter"] }
+   ]
+  },
+  {
+   "id": "instruments",
+   "label": "an instrument maker's",
+   "find": "tuner|luthier|instrument|clock-?maker|lens(?:es)?|fiddle|bell-?founder|watch-?maker",
+   "keeper": [
+    "luthier",
+    "tuner",
+    "clockmaker",
+    "instrument-maker",
+    "lens-grinder"
+   ],
+   "turns": 3,
+   "always": [
+    { "name": "strings, gut and wire", "worth": "trivial", "goods": "instruments" },
+    { "name": "a tuning, done while you wait", "worth": "trivial", "goods": null }
+   ],
+   "wares": [
+    { "name": "a tuning fork", "worth": "useful", "goods": "instruments" },
+    { "name": "a reed pipe", "worth": "trivial", "goods": "instruments" },
+    { "name": "a fiddle with a new neck", "worth": "valuable", "goods": "instruments" },
+    { "name": "a spy-glass, scratched", "worth": "valuable", "goods": "instruments" },
+    { "name": "a reading lens in a brass ring", "worth": "useful", "goods": "instruments" },
+    { "name": "a hand bell", "worth": "useful", "goods": "instruments" },
+    { "name": "a drum with a patched skin", "worth": "useful", "goods": "instruments" },
+    { "name": "a clock that loses an hour a week", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a level and a plumb line", "worth": "useful", "goods": "instruments" },
+    { "name": "a needle that points north most days", "worth": "useful", "goods": "instruments" },
+    { "name": "a set of pan scales and weights", "worth": "useful", "goods": "instruments" },
+    { "name": "a small harp, unstrung", "worth": "valuable", "goods": "instruments" },
+    { "name": "a metronome", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a case of fine files", "worth": "useful", "goods": "instruments" }
+   ]
+  },
+  {
+   "id": "lamps",
+   "label": "a lamp maker's",
+   "find": "lamp-?\\s?(?:maker|makers|wright)s?|lampworks|glass-?(?:works|house|blower)|candle-?(?:maker|works)",
+   "keeper": [
+    "lampmaker",
+    "lamp-maker",
+    "glassblower",
+    "candlemaker"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "wicks and lamp oil", "worth": "trivial", "goods": "worked_light" },
+    { "name": "candles by the dozen", "worth": "trivial", "goods": "worked_light" }
+   ],
+   "wares": [
+    { "name": "a storm lantern", "worth": "useful", "goods": "worked_light" },
+    { "name": "kindled glass, a bead that glows till morning", "worth": "useful", "goods": "worked_light" },
+    { "name": "a lamp with three shutters", "worth": "useful", "goods": "worked_light" },
+    { "name": "a window pane, green at the edge", "worth": "useful", "goods": "worked_light" },
+    { "name": "a night-light in the shape of an owl", "worth": "trivial", "goods": "worked_light" },
+    { "name": "a carrying mirror for a lamp", "worth": "useful", "goods": "worked_light" },
+    { "name": "beeswax tapers", "worth": "trivial", "goods": "worked_light", "seasons": ["summer", "autumn"] },
+    { "name": "bottles, odd sizes", "worth": "trivial", "goods": "worked_light" },
+    { "name": "a red lamp for a doorway", "worth": "useful", "goods": "worked_light" },
+    { "name": "a lamp that burns under water, says the seller", "worth": "valuable", "goods": "worked_light" },
+    { "name": "coloured glass by the piece", "worth": "trivial", "goods": "worked_light" },
+    { "name": "a lens for a lighthouse, cracked", "worth": "valuable", "goods": "worked_light" }
+   ]
+  },
+  {
+   "id": "salvage",
+   "label": "a salvage yard",
+   "find": "salvage|scrap|breaker'?s|junk|tinker|parts? (?:shop|store|yard)",
+   "keeper": [
+    "salvager",
+    "tinker",
+    "scrapper",
+    "breaker"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "wire by the arm's length", "worth": "trivial", "goods": "mech_parts" },
+    { "name": "odd screws by the scoop", "worth": "trivial", "goods": "mech_parts" }
+   ],
+   "wares": [
+    { "name": "a gear as wide as a plate", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a pump with its seal gone", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a plate of old alloy nobody can cut", "worth": "valuable", "goods": "precursor_salvage" },
+    { "name": "springs, sorted", "worth": "trivial", "goods": "mech_parts" },
+    { "name": "a dial with a language round it", "worth": "useful", "goods": "precursor_salvage" },
+    { "name": "a sealed case that rattles", "worth": "useful", "goods": "precursor_salvage" },
+    { "name": "a crank and shaft", "worth": "useful", "goods": "mech_parts" },
+    { "name": "half a pair of old goggles", "worth": "trivial", "goods": "mech_parts" },
+    { "name": "a coil that is always a little warm", "worth": "valuable", "goods": "precursor_salvage" },
+    { "name": "bearings in grease", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a hand drill", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a box of valves", "worth": "useful", "goods": "mech_parts" },
+    { "name": "a thing with three pins, sold as it is", "worth": "useful", "goods": "precursor_salvage" },
+    { "name": "a kettle made from something else", "worth": "trivial", "goods": "mech_parts" }
+   ]
+  },
+  {
+   "id": "stock",
+   "label": "a stable and seed store",
+   "find": "stables?|livery|stock-?yard|seed|nursery|hatchery|feed store|kennels?",
+   "keeper": [
+    "stabler",
+    "ostler",
+    "stockman",
+    "seedsman"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "feed by the sack", "worth": "trivial", "goods": "living_stock" },
+    { "name": "a stall and water for the night", "worth": "trivial", "goods": null }
+   ],
+   "wares": [
+    { "name": "a mule with opinions", "worth": "valuable", "goods": "living_stock" },
+    { "name": "seed barley", "worth": "trivial", "goods": "living_stock", "seasons": ["spring"] },
+    { "name": "onion sets", "worth": "trivial", "goods": "living_stock", "seasons": ["spring"] },
+    { "name": "two goats, sold together", "worth": "useful", "goods": "living_stock" },
+    { "name": "a broody hen", "worth": "trivial", "goods": "living_stock", "seasons": ["spring", "summer"] },
+    { "name": "a pack frame and straps", "worth": "useful", "goods": "raw_material" },
+    { "name": "fruit saplings with their roots in sacking", "worth": "useful", "goods": "living_stock", "seasons": ["autumn", "spring", "rains"] },
+    { "name": "a dog that needs work", "worth": "useful", "goods": "living_stock" },
+    { "name": "hay, this year's", "worth": "trivial", "goods": "living_stock", "seasons": ["summer", "autumn"] },
+    { "name": "hay, last year's", "worth": "trivial", "goods": "living_stock", "seasons": ["winter", "spring"] },
+    { "name": "a saddle with a mended girth", "worth": "useful", "goods": "raw_material" },
+    { "name": "a hive, bees in it", "worth": "useful", "goods": "living_stock", "seasons": ["spring", "summer"] },
+    { "name": "cuttings wrapped in wet moss", "worth": "trivial", "goods": "living_stock", "seasons": ["spring", "rains"] },
+    { "name": "a halter and a bell", "worth": "trivial", "goods": "raw_material" }
+   ]
+  },
+  {
+   "id": "cloth",
+   "label": "a cloth and leather shop",
+   "find": "weaver|tailor|dyer|draper|loom|cobbler|shoe-?maker|tanner(?:y|'s)?|leather|hatter|mercer|seamstress",
+   "keeper": [
+    "weaver",
+    "tailor",
+    "dyer",
+    "draper",
+    "cobbler",
+    "shoemaker",
+    "tanner",
+    "hatter",
+    "seamstress"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "thread and needles", "worth": "trivial", "goods": "raw_material" },
+    { "name": "mending, ready tomorrow", "worth": "trivial", "goods": null }
+   ],
+   "wares": [
+    { "name": "a wool cloak, undyed", "worth": "useful", "goods": "raw_material", "seasons": ["autumn", "winter", "rains"] },
+    { "name": "a linen shirt", "worth": "useful", "goods": "raw_material", "seasons": ["spring", "summer", "dry"] },
+    { "name": "boots, nearly your size", "worth": "useful", "goods": "raw_material" },
+    { "name": "a bolt of blue cloth, the dye still strong", "worth": "useful", "goods": "raw_material" },
+    { "name": "lined gloves", "worth": "useful", "goods": "raw_material", "seasons": ["autumn", "winter"] },
+    { "name": "a straw hat", "worth": "trivial", "goods": "raw_material", "seasons": ["summer", "dry"] },
+    { "name": "a belt with a hidden pocket", "worth": "useful", "goods": "raw_material" },
+    { "name": "a blanket in two colours", "worth": "useful", "goods": "raw_material" },
+    { "name": "a satchel", "worth": "useful", "goods": "raw_material" },
+    { "name": "a coat turned and lined again", "worth": "useful", "goods": "raw_material" },
+    { "name": "ribbons, a tray of them", "worth": "trivial", "goods": "luxuries" },
+    { "name": "a child's smock", "worth": "trivial", "goods": "raw_material" },
+    { "name": "leather by the hide", "worth": "useful", "goods": "raw_material" },
+    { "name": "a festival mask", "worth": "useful", "goods": "luxuries", "seasons": ["autumn", "spring"] }
+   ]
+  },
+  {
+   "id": "food",
+   "label": "a food shop",
+   "find": "bakery|baker'?s|cook-?(?:shop|house)|pie|fish-?monger|butcher|green-?grocer|grocer|eating house|food stall|dairy|smoke-?house",
+   "keeper": [
+    "baker",
+    "cook",
+    "butcher",
+    "fishmonger",
+    "grocer",
+    "dairyman"
+   ],
+   "turns": 1,
+   "always": [
+    { "name": "bread", "worth": "trivial", "goods": null },
+    { "name": "broth and something in it", "worth": "trivial", "goods": null }
+   ],
+   "wares": [
+    { "name": "a wheel of hard cheese", "worth": "useful", "goods": "luxuries" },
+    { "name": "smoked fish on a stick", "worth": "trivial", "goods": null },
+    { "name": "plums", "worth": "trivial", "goods": null, "seasons": ["summer", "autumn"] },
+    { "name": "a honey cake", "worth": "trivial", "goods": "luxuries" },
+    { "name": "pickled cabbage by the crock", "worth": "trivial", "goods": null, "seasons": ["autumn", "winter"] },
+    { "name": "new peas", "worth": "trivial", "goods": null, "seasons": ["spring", "summer"] },
+    { "name": "dried apple rings", "worth": "trivial", "goods": null, "seasons": ["winter", "spring"] },
+    { "name": "a goose, plucked", "worth": "useful", "goods": null, "seasons": ["autumn", "winter"] },
+    { "name": "eggs, a dozen", "worth": "trivial", "goods": null, "seasons": ["spring", "summer", "autumn"] },
+    { "name": "a hot pie, today's", "worth": "trivial", "goods": null },
+    { "name": "salt pork", "worth": "trivial", "goods": null, "seasons": ["winter"] },
+    { "name": "berries in a leaf", "worth": "trivial", "goods": null, "seasons": ["summer"] },
+    { "name": "road biscuit that lasts a month", "worth": "trivial", "goods": null },
+    { "name": "sausages, strongly flavoured", "worth": "trivial", "goods": null },
+    { "name": "melons", "worth": "trivial", "goods": null, "seasons": ["summer", "dry"] },
+    { "name": "mushrooms on a string", "worth": "trivial", "goods": null, "seasons": ["autumn", "rains"] }
+   ]
+  },
+  {
+   "id": "fine",
+   "label": "a shop for fine things",
+   "find": "jewell?er|goldsmith|silversmith|curio|antiques?|perfumer|vintner|tea-?(?:house|shop|room)|wine",
+   "keeper": [
+    "jeweller",
+    "goldsmith",
+    "silversmith",
+    "perfumer",
+    "vintner"
+   ],
+   "turns": 3,
+   "always": [
+    { "name": "tea, or something stronger", "worth": "trivial", "goods": "luxuries" },
+    { "name": "small repairs to small things", "worth": "trivial", "goods": null }
+   ],
+   "wares": [
+    { "name": "a silver ring with a worn crest", "worth": "valuable", "goods": "luxuries" },
+    { "name": "a carved box with a false floor", "worth": "useful", "goods": "luxuries" },
+    { "name": "wine from before the last bad year", "worth": "valuable", "goods": "luxuries" },
+    { "name": "a bone comb", "worth": "useful", "goods": "luxuries" },
+    { "name": "a string of river pearls", "worth": "precious", "goods": "luxuries" },
+    { "name": "scent in a stoppered bottle", "worth": "useful", "goods": "luxuries" },
+    { "name": "a painted fan", "worth": "useful", "goods": "luxuries", "seasons": ["summer", "dry"] },
+    { "name": "a snuffbox that plays four notes", "worth": "valuable", "goods": "luxuries" },
+    { "name": "a chess piece, only the one", "worth": "trivial", "goods": "luxuries" },
+    { "name": "a portrait of nobody the seller knows", "worth": "useful", "goods": "luxuries" },
+    { "name": "enamel pins", "worth": "trivial", "goods": "luxuries" },
+    { "name": "a glass bird", "worth": "useful", "goods": "luxuries" },
+    { "name": "spiced tea in a tin", "worth": "useful", "goods": "luxuries", "seasons": ["autumn", "winter"] },
+    { "name": "a mourning brooch", "worth": "useful", "goods": "luxuries" }
+   ]
+  },
+  {
+   "id": "inn",
+   "label": "an inn",
+   "find": "inn|tavern|ale-?house|tap-?room|public house|hostel|lodging|guest-?house|wayhouse",
+   "keeper": [
+    "innkeeper",
+    "publican",
+    "landlord",
+    "landlady",
+    "tapster"
+   ],
+   "turns": 1,
+   "always": [
+    { "name": "a bed for the night", "worth": "trivial", "goods": null },
+    { "name": "the house ale", "worth": "trivial", "goods": "luxuries" }
+   ],
+   "wares": [
+    { "name": "mutton stew", "worth": "trivial", "goods": null, "seasons": ["autumn", "winter", "rains"] },
+    { "name": "cold pie and pickles", "worth": "trivial", "goods": null, "seasons": ["spring", "summer", "dry"] },
+    { "name": "a private room, tonight only", "worth": "useful", "goods": null },
+    { "name": "eel in green sauce", "worth": "trivial", "goods": null },
+    { "name": "last of the plum brandy", "worth": "useful", "goods": "luxuries" },
+    { "name": "hot cider", "worth": "trivial", "goods": "luxuries", "seasons": ["autumn", "winter"] },
+    { "name": "small beer, fresh", "worth": "trivial", "goods": "luxuries" },
+    { "name": "a bath, if you carry the water", "worth": "trivial", "goods": null },
+    { "name": "a seat by the fire", "worth": "trivial", "goods": null, "seasons": ["autumn", "winter"] },
+    { "name": "onion soup", "worth": "trivial", "goods": null },
+    { "name": "river fish, if the boats are in", "worth": "trivial", "goods": null },
+    { "name": "a bed in the loft, shared", "worth": "trivial", "goods": null },
+    { "name": "a bottle with no label", "worth": "useful", "goods": "luxuries" },
+    { "name": "dumplings", "worth": "trivial", "goods": null }
+   ]
+  },
+  {
+   "id": "store",
+   "label": "a general store",
+   "find": "stores?|storehouse|shop|trading post|provision(?:er|s)?|outfitter|commissary|supply",
+   "keeper": [
+    "storekeeper",
+    "store-keeper",
+    "shopkeeper",
+    "provisioner",
+    "quartermaster"
+   ],
+   "turns": 2,
+   "always": [
+    { "name": "rope", "worth": "trivial", "goods": "raw_material" },
+    { "name": "lamp oil", "worth": "trivial", "goods": "worked_light" },
+    { "name": "salt", "worth": "trivial", "goods": "raw_material" }
+   ],
+   "wares": [
+    { "name": "an oiled canvas sheet", "worth": "useful", "goods": "raw_material" },
+    { "name": "a good axe", "worth": "useful", "goods": "instruments" },
+    { "name": "pickled cabbage by the crock", "worth": "trivial", "goods": null, "seasons": ["autumn", "winter"] },
+    { "name": "seed in twists of paper", "worth": "trivial", "goods": "living_stock", "seasons": ["spring"] },
+    { "name": "lined work gloves", "worth": "useful", "goods": "raw_material", "seasons": ["autumn", "winter"] },
+    { "name": "a tin kettle", "worth": "trivial", "goods": "raw_material" },
+    { "name": "hobnails and an awl", "worth": "trivial", "goods": "raw_material" },
+    { "name": "chalk and a slate", "worth": "trivial", "goods": "documents" },
+    { "name": "fishing line and hooks", "worth": "trivial", "goods": "raw_material" },
+    { "name": "second-hand boots", "worth": "useful", "goods": "raw_material" },
+    { "name": "a sledge harness", "worth": "useful", "goods": "raw_material", "seasons": ["winter", "autumn"] },
+    { "name": "honey in a jar", "worth": "trivial", "goods": "luxuries", "seasons": ["summer", "autumn"] },
+    { "name": "a straw hat", "worth": "trivial", "goods": "raw_material", "seasons": ["summer", "dry"] },
+    { "name": "an oilskin cape", "worth": "useful", "goods": "raw_material", "seasons": ["rains", "spring", "autumn"] },
+    { "name": "a crate of tinned peaches, three left", "worth": "useful", "goods": "luxuries" },
+    { "name": "a grindstone with its handle", "worth": "useful", "goods": "instruments" },
+    { "name": "heavy wool blankets", "worth": "useful", "goods": "raw_material", "seasons": ["winter", "autumn"] },
+    { "name": "a ball of red twine", "worth": "trivial", "goods": "raw_material" }
+   ]
+  },
+  {
+   "id": "market",
+   "label": "a market",
+   "find": "market|bazaar|fair|stalls?|exchange",
+   "keeper": [
+    "stallholder",
+    "trader",
+    "market-warden"
+   ],
+   "turns": 1,
+   "always": [],
+   "wares": []
+  }
+ ]
+}

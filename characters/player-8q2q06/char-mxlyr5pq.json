@@ -6413,8 +6413,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797281608738,
-  "rev": 218,
+  "updatedAt": 1797281626896,
+  "rev": 220,
   "corrections": [
     {
       "kind": "purse",
@@ -8779,11 +8779,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 24,
+    "asked": 25,
     "failed": 0,
-    "ms": 28014,
-    "read": 63802,
-    "wrote": 1318,
+    "ms": 28759,
+    "read": 66870,
+    "wrote": 1341,
     "against": 1,
     "out": 1,
     "untold": 0,
@@ -9666,7 +9666,7 @@
         "costed": 6,
         "plain": 31059,
         "kept": 262808,
-        "checked": 4,
+        "checked": 5,
         "read": 163976,
         "out": 1
       }
@@ -10048,7 +10048,44 @@
       "at": "wellspring",
       "room": "The Ledger Desks",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Corvane Ledgerlow keeps the old counts himself and will name the keeper to Maren because he has already guessed from her description—rings one cord short, gaps facing water—that she has read the held thing's containment. He names the keeper to draw her away from asking the shed guardians directly, to keep the secret in the ledger-keepers' hands where it can be managed, not in…. The ledger-keepers have a claim on the old counts and on what they record. If Maren reads the counts and matches them to what she has found, the city's records will show the held thing exists, and the quarter's private…",
+      "clues": [
+        {
+          "what": "The name of the keeper and what she asks to see first",
+          "where": "Corvane Ledgerlow's desk, when Maren returns after the second bell"
+        },
+        {
+          "what": "A ledger page showing the old counts in the same bands and wind as the made thing and the stone spiral",
+          "where": "Open on the keeper's desk or in her hands, if Maren asks to read it"
+        },
+        {
+          "what": "A mark or note in the ledger showing when the counts were first made and by whom, or when the gaps were left open",
+          "where": "In the margins or on a facing page, if the keeper allows Maren to see the full record"
+        },
+        {
+          "what": "The keeper's hesitation or refusal when Maren asks whether the ledger-keepers have told the city's figurists or the law what the counts mean",
+          "where": "In her face and her silence, when Maren asks her directly"
+        },
+        {
+          "what": "Corvane Ledgerlow's presence at the keeper's desk, or a note in his hand telling the keeper to watch what Maren asks and what she already knows",
+          "where": "When Maren returns, or hidden in the counts' sleeve or case"
+        }
+      ],
+      "why": "He means to intercept the secret before it breaks free into the quarter's story and becomes a thing the city must act on. The ledger-keepers can keep it written but closed, as the quarter keeps it sealed but leaking.",
+      "herring": "Corvane's offer to 'name the keeper' sounds like a gift of help, but his eyes going to the shed-side of the arcade show he already knows what Maren has found there. He is not helping her; he is positioning himself between her and Carol's…",
+      "end": "Maren compares the counts in the ledger with her copied bands and finds they match exactly, and the ledger shows when the first gap was left and by whose order. The keeper admits, under pressure, that Corvane sent word to watch for someone reading closing paths.",
+      "left": {
+        "how": "obvious",
+        "what": "Corvane Ledgerlow brings the matter to the city's figurists himself, naming the held thing and the quarter's binding, forcing the question into the open where the city must act. Carol learns from Marrow or from the quarter's own talk.",
+        "days": 6
+      },
+      "by": [
+        "Corvane Ledgerlow"
+      ],
+      "since": 3,
+      "filed": 7
     }
   ],
   "_caseNo": 10,
@@ -10079,10 +10116,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 4,
+    "asked": 5,
     "failed": 0,
     "cut": 0,
-    "mystery": 6,
+    "mystery": 7,
     "back": 5,
     "owed": 1,
     "mood": 2,
@@ -10094,9 +10131,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 88110,
-    "read": 21957,
-    "wrote": 6545,
+    "ms": 106241,
+    "read": 27208,
+    "wrote": 8134,
     "log": [
       {
         "day": 2,
@@ -10168,6 +10205,14 @@
         "id": "m9",
         "ask": "the Threnodists' ledger-keepers who might read closing paths are up in the Public Arcade",
         "is": "mood"
+      },
+      {
+        "day": 3,
+        "id": "m10",
+        "ask": "the keeper will name who holds the old counts, and what she will want to see first",
+        "is": "mystery",
+        "to": null,
+        "why": "He means to intercept the secret before it breaks free into the quarter's story and becomes a thing the city must act on. The ledger-keepers can keep it written but closed, as the quarter keeps it sealed but leaking."
       }
     ]
   },

@@ -1058,6 +1058,15 @@ This is the Aevi app's method, moved into the game: the studio passes my referen
 - **A battle prompt becomes short:** the two people's sheets and the power's sheet go in as references, and the words carry only the moment: who does what to whom, where each stands, the place, the cost so far. No costume lists, no head counts, no colours of a power that a painter might take literally. That one change fixes all three of F230's misses at the root: the power is a picture, not a phrase; each object belongs to the sheet it's on; height is in the pictures.
 - **Gore follows the viewer's rating, nothing else.** Blood is right where the table plays at a rating that shows it (Erik, 11:41). The rating floor's own words stay as they are; the "power came out as blood" note in F230 is withdrawn as a fault. It is still a miss that the shadow didn't show.
 - **What it needs: a model that takes references.** The game's art worker draws from words only (CCODE-829's note). The sheets are only worth making alongside a reference-taking model, so this rides the same decision as F224: which service, and what it costs a picture. The Aevi app's model takes up to a handful of references at a few cents a picture; Workers AI's image models should be checked for one that does too. A text-only fallback keeps today's long prompt.
-- **Order:** (1) pick the model (Erik); (2) sheets for the legendaries in Vell's and Usnea's news first, each looked at and approved; (3) power sheets for those legendaries' gifts; (4) fights drawn from sheets, beside the old ones, for Erik's judgment. The other legendaries fill in as they appear.
+- **The model, measured (Aevi, 2026-12-14 11:50, from Workers AI's own model list and pricing page).** Workers AI now has three FLUX.2 models that take reference pictures ("multi-reference editing"), sent as `input_image_0…n` in a multipart form. The art worker (`singularity-art`) runs `flux-1-schnell` today, words only. For one 1024×1024 picture with three 1024×1024 references:
+
+  | Model | Cost a picture | Inside the free 10,000 neurons a day |
+  |---|---|---|
+  | FLUX.2 klein 4B (4 fixed steps, fast) | about $0.002 (≈180 neurons) | about 55 pictures |
+  | FLUX.2 klein 9B | about $0.021 (≈1,900 neurons) | about 5 |
+  | FLUX.2 dev (≈25 steps) | about $0.10 | about 1 |
+
+  **Trial on klein 4B** (Erik, 11:44: "excellent. proceed"): it costs next to nothing and fits the free allowance, so the sheets and the first fights can be judged before any money is spent. Step up to 9B only for what 4B can't hold. The claude.ai Cloudflare connector won't run image models, so the route has to live in the art worker.
+- **Order:** (1) the model: klein 4B for the trial; (2) sheets for the legendaries in Vell's and Usnea's news first, each looked at and approved; (3) power sheets for those legendaries' gifts; (4) fights drawn from sheets, beside the old ones, for Erik's judgment. The other legendaries fill in as they appear.
 
 **Done when:** Erik judges three fights drawn from sheets as the people and powers he'd expect, and the same legendary in two different fights is plainly the same person.

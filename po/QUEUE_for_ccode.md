@@ -9,6 +9,13 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 11:50 · §25b GO: REFERENCE SHEETS ON FLUX.2 KLEIN 4B (Erik: "excellent. proceed")
+1. **The art worker gets a reference route** for `@cf/black-forest-labs/flux-2-klein-4b` (multipart, `input_image_0…n`, the same shape the Workers AI changelog shows for klein 9B). `flux-1-schnell` stays as the words-only fallback. About $0.002 a picture with three references, so about 55 a day inside the free neurons. (The claude.ai Cloudflare connector refuses to run image models, so I couldn't try it from here.)
+2. **Sheets first, for the legendaries in Vell's and Usnea's news:** the Hollow King, Saehara the Undefeated, the Two Who Are One, the Thornmother, the Last Walker, the Starless One, Valen Sunwrack, Kesh Ardent, the Still Lattice, the Choirmaster. Sheet prompt: "one figure, full body, standing plainly facing the viewer, even light, plain light-grey ground", then the record's `look`, nothing else. Kept by id under a `sheets/` path the worker can serve; a sheet is **pending until Erik approves it** (dev-only Approve / Redraw on the legend's page).
+3. **Power sheets** for the same gifts: the record's `powerLook`, "the effect alone, no person, plain dark ground".
+4. **Fights from sheets:** two people's sheets plus the winner's power sheet as references, and only the moment in words (who does what to whom, where each stands, the place, the cost). Drawn next to the old picture, for Erik's judgment.
+Done when Erik has approved the ten sheets and judged three fights drawn from them.
+
 ### ⛑ 2026-12-14 11:41 · §25b: REFERENCE SHEETS (Erik's direction for battle pictures)
 Default looks for legendaries and recurring people, and default power visuals, each kept as an approved reference picture; the battle prompt passes the sheets in and carries only the moment. Gore follows the rating (Erik: blood is fine where it should show). Needs a reference-taking model, so it rides F224's decision; please find out what Workers AI or the art worker can take, and at what cost a picture. F230's three misses are fixed at the root by this.
 

@@ -42116,6 +42116,48 @@ console.log("\n── §504 · a telling is held against the record once it is t
     check("§504: …and a line that only starts a longer one over isn't shown twice; the record keeps both", X.fullerFacts(F).join("|") === [F[0], F[2], F[3], F[4]].join("|") && X.fullerFacts([F[1], F[1]]).length === 2 && X.fullerFacts(undefined).length === 0 && (A.match(/fullerFacts\(/g) || []).length === 2); }
 }
 
+/* ═════ §505 — WHO IS WORKING ON THIS TURN (CCODE-820, Aevi's agent architecture §2 "the icon plan", §5 F, §13) ═════
+ * Up to ten calls go out for one turn, some at once and some after the telling, and the page said "The GM is writing…" for all of them. A plain row first, in developer play. ⛔ It watches, and does nothing else. */
+console.log("\n── §505 · the calls that work on a turn are shown as they go out and come back (CCODE-820) ──");
+{
+  const W = await import("../engine/atwork.js"), A = rd("app.js"), AI = rd("engine/claude.js"), CSS = rd("style.css");
+  let t = W.newTurn();
+  t = W.begins(t, { id: 1, task: "intent-parse", at: 0 }); t = W.ends(t, { id: 1, at: 900, read: 400, wrote: 20 });
+  t = W.newTurn(t);
+  check("§505: what read the player's words comes along into the turn it was asked for", t.list.length === 1 && W.rowOf(t)[0].name === "What you mean" && W.rowOf(t)[0].state === "done");
+  t = W.begins(t, { id: 2, task: "npc-mind", who: "Berrin Orrow", at: 1000 }); t = W.begins(t, { id: 3, task: "mind-short", who: "Corv Quarrie", at: 1000 });
+  t = W.ends(t, { id: 3, at: 2200, read: 1100, wrote: 60 });
+  { const r = W.rowOf(t); check("§505: each has an icon and a name, a person's own where it is a person, and how it stands", r.map(x => `${x.name}:${x.state}`).join("|") === "What you mean:done|Berrin Orrow:working|Corv Quarrie:done" && r.every(x => x.icon) && r[2].short && !r[1].short && r[2].seconds === 1.2 && r[1].seconds === null); }
+  check("§505: while the telling isn't done, nobody can say how long the turn waited", W.sumOf(t).waited === null && W.sumOf(t).working === 1);
+  t = W.ends(t, { id: 2, ok: false, at: 4000 }); t = W.begins(t, { id: 4, task: "gm-narrate", at: 4000 }); t = W.ends(t, { id: 4, at: 14000, read: 30000, wrote: 900 }); t = W.begins(t, { id: 5, task: "continuity", at: 14010 });
+  { const s = W.sumOf(t); check("§505: the wait is from the act to the end of the telling: not the time somebody thought it over first, nor what works on after it", s.waited === 13000 && s.asked === 5 && s.working === 1 && s.failed === 1 && s.read === 31500 && s.wrote === 980, JSON.stringify(s)); }
+  t = W.newTurn(t);
+  check("§505: a new turn starts empty, and an answer that comes late from the last one is nobody's here", t.list.length === 0 && W.ends(t, { id: 5, at: 16000 }).list.length === 0);
+  check("§505: a kind of call nobody has named is shown by its own name, and a turn keeps a bounded number", W.rowOf(W.begins(null, { id: 1, task: "some-new-agent" }))[0].name === "some-new-agent" && W.rowOf(W.begins(null, { id: 1, task: "_default" }))[0].name === "default" && Array.from({ length: 60 }, (_, i) => i).reduce((x, i) => W.begins(x, { id: i, task: "generate" }), null).list.length === W.KEPT);
+  { const M = [...AI.slice(AI.indexOf("MODEL_MAP = {"), AI.indexOf("_default:", AI.indexOf("MODEL_MAP = {"))).matchAll(/^\s*"?([a-z-]+)"?:\s*"claude/gm)].map(m => m[1]);
+    check("§505: every kind of call the game has a model for has a name in the row", M.length > 15 && M.every(k => W.WORKERS[k]), M.filter(k => !W.WORKERS[k]).join(", ")); }
+
+  // the one door
+  { const real = globalThis.fetch, heard = [], C = await import("../engine/claude.js"), had = C.usingFamilyKey();   // ⛔ nothing goes out: what would send it is a stand-in from here to the end of the block
+    try {
+      C.setFamilyAccess(true); C.setWorkObserver(o => heard.push(o));
+      globalThis.fetch = async () => ({ ok: true, headers: new Map(), json: async () => ({ model: "m", stop_reason: "end_turn", content: [{ type: "text", text: "yes" }], usage: { input_tokens: 10, cache_read_input_tokens: 5, output_tokens: 2 } }) });
+      const a = await C.callClaude([{ role: "user", content: "x" }], { task: "npc-mind", who: "Berrin" });
+      globalThis.fetch = async () => ({ ok: false, status: 400, text: async () => "no" }); const b = await C.callClaude([{ role: "user", content: "x" }], { task: "canon-keeper" }).catch(e => e.message);
+      globalThis.fetch = async () => { throw new Error("offline"); }; const d = await C.callClaude([{ role: "user", content: "x" }], { task: "continuity" }).catch(e => e.message);
+      C.setWorkObserver(() => { throw new Error("a watcher that breaks"); });
+      globalThis.fetch = async () => ({ ok: true, headers: new Map(), json: async () => ({ content: [{ type: "text", text: "still" }], usage: {} }) }); const e = await C.callClaude([{ role: "user", content: "x" }], { task: "chronicle" });
+      check("§505: the one door tells of every call as it begins and ends, well, refused or cut off, and the call itself goes on as it did", a === "yes" && /^API_400/.test(b) && d === "offline" && heard.length === 6 && heard[0].began && heard[0].who === "Berrin" && heard[1].ok === true && heard[1].id === heard[0].id && heard[1].read === 15 && heard[1].wrote === 2 && heard[3].ok === false && heard[5].ok === false && heard[5].id === heard[4].id, JSON.stringify([a, b, d, heard.length]));
+      check("§505: ⛔ a watcher that breaks never breaks a call", e === "still");
+    } finally { C.setWorkObserver(null); C.setFamilyAccess(had); globalThis.fetch = real; } }
+
+  // on the page
+  check("§505: ⛔ developer play only: nothing is listened to and nothing is drawn otherwise", /if \(isDevMode\(\)\) \{ armDevCapture\(true\); setCallObserver\(recordCall\); setWorkObserver\(workHeard\); \}/.test(A) && (A.match(/setWorkObserver\(/g) || []).length === 1 && /function workHTML\(told = false\) \{\n  if \(!isDevMode\(\)\) return "";/.test(A.replace(/\r\n/g, "\n")));
+  check("§505: it is under the line that says what the turn waits for, and under the telling afterwards", /\$\{esc\(said\)\}<\/div>\$\{workHTML\(\)\}`/.test(A) && /main \+= workHTML\(true\)/.test(A) && /busy = true; _atWork = newTurn\(_atWork\);/.test(A));
+  check("§505: how it stands is in words and not only in colour or movement, and the movement stops for whoever asked for none", /const SAID_STATE = \{ working: "at work", done: "done", failed: "no answer" \}/.test(A) && /prefers-reduced-motion: reduce\) \{ \.at-work \.work-working \{ animation: none/.test(CSS));
+  check("§505: a mind is shown by the name of whoever it is", ["npcmind", "foemind", "ownsteps"].every(f => /task: [^{}]*who: (?:who\.)?person\.name/.test(rd(`engine/${f}.js`))));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

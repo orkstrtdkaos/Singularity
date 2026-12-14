@@ -2792,3 +2792,11 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 @keyframes intent-look { 0%, 100% { box-shadow: none; } 35% { box-shadow: 0 0 0 3px var(--accent); } }
 .intent-card.look { animation: intent-look .9s ease-out 1; }
 @media (prefers-reduced-motion: reduce) { .intent-card.look { animation: none; box-shadow: 0 0 0 2px var(--accent); } }
+/* CCODE-820: who is working on this turn. A lit one moves; one that is done stands back; one that gave no answer says so in words as well as in colour. */
+.at-work ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; }
+.at-work li { font-family: var(--font-ui); font-size: 12px; line-height: 1.4; padding: 3px 9px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel2); color: var(--ink); }
+.at-work .work-note { color: var(--ink-dim); }
+.at-work .work-working { border-color: var(--accent); animation: work-lit 1.4s ease-in-out infinite; }
+.at-work .work-failed { border-color: var(--danger); }
+@keyframes work-lit { 0%, 100% { box-shadow: 0 0 0 0 transparent } 50% { box-shadow: 0 0 0 2px var(--accent) } }
+@media (prefers-reduced-motion: reduce) { .at-work .work-working { animation: none; border-width: 2px; padding: 2px 8px } }

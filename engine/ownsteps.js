@@ -95,7 +95,7 @@ export async function askStep(character, who, ask = {}, { call = callClaude, wai
   const done = more => ({ id: who.person.id, who: who.person.name, ms: now() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, model: meta?.model || null, ...more });
   try {
     const { system, user, things } = stepAsk(character, who, ask);
-    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "npc-step", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
+    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "npc-step", who: who.person.name, system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
     const r = readStep(raw, { character, person: who.person, wants: who.wants, things }); if (!r) return done({ error: "the answer had no step in it" });
     if (!r.step) return done({ step: null, ...(r.refused ? { refused: r.refused } : {}) });
     const { did, well, badly, tells, where } = r.step, names = keepNames({ did, well, badly, tells, where }, { given: user, known: ask.known || [], offers: ask.offers || [] });

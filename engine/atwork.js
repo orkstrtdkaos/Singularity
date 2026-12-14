@@ -1,0 +1,37 @@
+// atwork.js — CCODE-820 · WHO IS WORKING ON THIS TURN (Aevi's `po/SPEC_aevi_agent_architecture.md` §2 "the icon plan", §5 F, §13: "a plain strip at first").
+// A turn used to be one call, and "The GM is writing…" was the whole truth. Now up to ten go out for one turn, some at once and some after the telling, and nobody could see which, or what the turn was waiting for.
+// Every model call goes through one door (`callClaude`), so this is told of each of them as it begins and ends, whoever asked. Pure: app.js draws it, in developer play.
+//
+// ⛔ IT WATCHES AND DOES NOTHING ELSE. No call waits for it, and none is made or left out because of it.
+
+const TELLS = { icon: "✒️", name: "The telling", tells: true }, READS = { icon: "🔎", before: true }, SCRIBE = { icon: "📜", name: "Chronicle" }, CODEX = { icon: "📚", name: "Codex" };
+/** A kind of call, as a person would name it. `tells`: the turn is over for the reader once it ends. `before`: it reads what was typed, so it belongs to the turn that comes after it. A task that isn't here is shown by its own name. */
+export const WORKERS = {
+  "intent-parse": { ...READS, name: "What you mean" }, "fight-move": { ...READS, name: "Your move" },
+  "canon-keeper": { icon: "📖", name: "Canon keeper" }, "npc-mind": { icon: "🎭", name: "A mind" }, "mind-short": { icon: "🎭", name: "A mind", short: true },
+  "gm-narrate": TELLS, "gm-narrate-fast": TELLS, "gm-narrate-rich": TELLS, "party-round": TELLS, "gm-retell": { icon: "✒️", name: "Telling it again" }, "gm-meta": { icon: "💬", name: "An answer" }, "combat-quick-beat": { icon: "⚔️", name: "The round" },
+  continuity: { icon: "🧷", name: "Continuity" }, "npc-step": { icon: "🕰️", name: "Their own wants" }, "world-tick": { icon: "⏳", name: "The world" }, "nemesis-choose": { icon: "🗡️", name: "A nemesis" }, "story-lived": { icon: "🧵", name: "Their story" },
+  "image-prompt": { icon: "🖼️", name: "A picture" }, generate: { icon: "🧬", name: "Somebody or something new" }, "bio-gen": { icon: "🧬", name: "A biography" },
+  chronicle: SCRIBE, "chronicle-compress": SCRIBE, "codex-summarise": CODEX, "codex-adjudicate": CODEX,
+};
+/** How many calls of one turn are kept. */
+export const KEPT = 24;
+const kindOf = task => WORKERS[task] || { icon: "⚙️", name: String(task || "a call").replace(/^_/, "") };
+
+/** A new turn. What read the player's words for it was asked just before, and comes along. Pure. */
+export function newTurn(was = null) {
+  const list = was?.list || [], told = list.map(c => !!kindOf(c.task).tells).lastIndexOf(true);
+  return { list: list.slice(told + 1).filter(c => kindOf(c.task).before) };
+}
+/** A call begins. Returns the turn with it on. Pure. */
+export const begins = (turn, { id, task, who = null, at = 0 } = {}) => ({ ...turn, list: [...(turn?.list || []), { id, task, who, at, state: "working" }].slice(-KEPT) });
+/** A call ends, well or not. One that belongs to an earlier turn is nobody's here. Pure. */
+export const ends = (turn, { id, ok = true, at = 0, read = 0, wrote = 0 } = {}) => ({ ...turn, list: (turn?.list || []).map(c => (c.id === id ? { ...c, state: ok ? "done" : "failed", ms: Math.max(0, at - c.at), read, wrote } : c)) });
+
+/** The row: an icon and a name for each, in the order they were asked, and how it stands with each. Pure. */
+export const rowOf = turn => (turn?.list || []).map(c => { const k = kindOf(c.task); return { icon: k.icon, name: c.who || k.name, short: !!k.short, state: c.state, seconds: c.state === "working" ? null : c.ms / 1000 }; });
+/** What the turn came to: how many were asked, how long the reader waited (from their act to the end of the telling; null while it is still being told), and the tokens. What read their words came before they said "Do it", and how long they thought it over is theirs. Pure. */
+export function sumOf(turn) {
+  const list = turn?.list || [], told = list.filter(c => kindOf(c.task).tells && c.state !== "working").pop(), from = list.filter(c => !kindOf(c.task).before).map(c => c.at);
+  return { asked: list.length, working: list.filter(c => c.state === "working").length, failed: list.filter(c => c.state === "failed").length, waited: told ? told.at + told.ms - Math.min(...from) : null, read: list.reduce((n, c) => n + (c.read || 0), 0), wrote: list.reduce((n, c) => n + (c.wrote || 0), 0) };
+}

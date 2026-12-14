@@ -240,7 +240,7 @@ export async function askMind(character, person, ask = {}, { call = callClaude, 
   const done = (more) => ({ id: person.id, who: person.name, ms: now() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, model: meta?.model || null, ...(short ? { short: true } : {}), ...more });
   try {
     const { system, user, things } = (short ? shortAsk : mindAsk)(character, person, ask);
-    const raw = await Promise.race([call([{ role: "user", content: user }], { task: short ? "mind-short" : "npc-mind", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
+    const raw = await Promise.race([call([{ role: "user", content: user }], { task: short ? "mind-short" : "npc-mind", who: person.name, system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
     const mind = short ? readShort(raw) : readMind(raw, { things });
     return mind ? done(keepNames(mind, { given: user, known: ask.known || [], offers: ask.offers || [] })) : done({ mind: null, error: "the answer had no mind in it" });
   } catch (err) { return done({ mind: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }

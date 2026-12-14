@@ -700,7 +700,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `marginFloorPer` | 45 | `mechanic`×45 | ✅ READ | `craftmechanics.js` |
 | `learnedAt` | 43 | `root`×43 | ⚠️ CI-ONLY | _3 test/script only_ |
 | `soak` | 33 | `mechanic`×33 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
-| `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `canon.js`, `chronicle.js` |
+| `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `atwork.js`, `canon.js` |
 | `soakRank` | 32 | `mechanic`×32 | ✅ READ | `skill_battle.js`, `app.js` |
 | `meaning` | 31 | `mechanic`×31 | ✅ READ | `field.js`, `gm.js`, `holdings.js` |
 | `sense` | 31 | `root`×31 | ✅ READ | `battle_turn.js`, `combatants.js`, `encounters.js` |
@@ -708,7 +708,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `stage` | 27 | `tree`×27 | ✅ READ | `arceffects.js`, `art.js`, `authormode.js` |
 | `subAttribute` | 27 | `root`×27 | ✅ READ | `affinities.js`, `battle_turn.js`, `choosing.js` |
 | `push` | 26 | `mechanic`×26 | ✅ READ | `affinities.js`, `arceffects.js`, `armory.js` |
-| `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `battle_turn.js`, `cityplan.js`, `claude.js` |
+| `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `atwork.js`, `battle_turn.js`, `cityplan.js` |
 | `backlash` | 23 | `root`×23 | ✅ READ | `gm.js`, `app.js` |
 | `conserveSuppresses` | 23 | `root`×23 | ✅ READ | `app.js` |
 | `traditionV2` | 21 | `root`×21 | ⛔ DARK | — |
@@ -737,7 +737,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `summon` | 5 | `root`×5 | ✅ READ | `combatants.js`, `encounters.js`, `gm.js` |
 | `wildVariance` | 5 | `root`×5 | ✅ READ | `resolve.js`, `app.js` |
 | `companionStageName` | 3 | `tree`×3 | ⛔ DARK | — |
-| `read` | 3 | `root`×1 `tree`×2 | ✅ READ | `art.js`, `battle_turn.js`, `borncontract.js` |
+| `read` | 3 | `root`×1 `tree`×2 | ✅ READ | `art.js`, `atwork.js`, `battle_turn.js` |
 | `projectThreshold` | 3 | `root`×3 | ✅ READ | `projects.js` |
 | `projectTicks` | 3 | `root`×3 | ✅ READ | `projects.js` |
 | `requiresPoles` | 3 | `mechanic`×3 | ✅ READ | `braids.js` |

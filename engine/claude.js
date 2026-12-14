@@ -90,6 +90,17 @@ export function setApiKey(k) { localStorage.setItem("singularity.anthropicKey", 
 let _callObserver = null;
 export function setCallObserver(fn) { _callObserver = typeof fn === "function" ? fn : null; }
 
+// CCODE-820: told of every call as it begins and as it ends, so the row of who is working on a turn can be drawn (atwork.js). `who` in a call's options is the person it is for.
+let _workObserver = null, _workNo = 0;
+export function setWorkObserver(fn) { _workObserver = typeof fn === "function" ? fn : null; }
+/** Tell it that a call began; returns what tells it that the same call ended. A watcher never breaks a call. */
+function workBegins(task, who) {
+  if (!_workObserver) return () => {};
+  const id = ++_workNo, tell = o => { try { _workObserver?.(o); } catch (e) { console.warn("[at work] watcher threw (ignored):", e?.message); } };
+  tell({ id, task, who: who || null, began: true, at: Date.now() });
+  return (ok, u = {}) => tell({ id, ok, at: Date.now(), read: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), wrote: u.output_tokens || 0 });
+}
+
 /** Call Claude. messages: [{role, content}]. opts: { task, system, maxTokens }. Returns text. */
 export async function callClaude(messages, opts = {}) {
   const task = opts.task || "_default";
@@ -115,7 +126,7 @@ export async function callClaude(messages, opts = {}) {
   else if (opts.system) body.system = [{ type: "text", text: opts.system, cache_control: { type: "ephemeral", ttl: "1h" } }];
 
   const startedAt = Date.now();
-  const viaFamily = key === FAMILY_KEY;
+  const viaFamily = key === FAMILY_KEY, workEnds = workBegins(task, opts.who), lost = err => { workEnds(false); throw err; };
   const res = await fetch(viaFamily ? "/api/claude" : "https://api.anthropic.com/v1/messages", {
     method: "POST",
     // x-task lets the family door route by task (feedback.orkstrtdkaos.com/models); x-model-forced keeps an explicit override (SNG-242).
@@ -126,13 +137,14 @@ export async function callClaude(messages, opts = {}) {
       "anthropic-dangerous-direct-browser-access": "true"
     },
     body: JSON.stringify(body)
-  });
+  }).catch(lost);
   if (!res.ok) {
+    workEnds(false);
     const errText = await res.text().catch(() => "");
     throw new Error(`API_${res.status}: ${errText.slice(0, 300)}`);
   }
-  const data = await res.json();
-  const u = data.usage || {};
+  const data = await res.json().catch(lost);
+  const u = data.usage || {}; workEnds(true, u);
   // ⛑ THE ALLOWANCE THIS REPLY WAS REALLY WRITTEN UNDER (CCODE-742). On the family key the door gives a newer model more
   // room than the game asked for, and asks again itself when a reply is cut off — so the number above is not the one the
   // reply ran out of. The door says which it was. On a player's own key there is no such header, and ours is the truth.

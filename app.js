@@ -19,7 +19,7 @@ import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition 
 import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
-import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
+import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
 import { armDevCapture, recordCall, annotateLatest, devCaptures, clearCaptures, recordCombatRound, combatRounds } from "./engine/devcapture.js"; // SNG-186 §2f: see the machine
 import { unearnedDepth, generate, ensureGenerated, commitPlace, bornDeps, mintWorld, pickExamples as pickExamplesFor, generatedRecords, recordAttention, livingWorldForGM, isSurfaceable, findGenerated, nominationsFor, effectiveWeight, NOMINATE_AT, buildBraidPrompt, validateBraidAuthored } from "./engine/generate.js";
 import { checkBorn, describeBorn, contractedTypes } from "./engine/borncontract.js";
@@ -34,6 +34,7 @@ import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTradition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf, readList } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
+import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -235,7 +236,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.7";
+const APP_VERSION = "2.34.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1072,7 +1073,7 @@ const RECIPES_PATH = "world/braid_recipes.json"; // SNG-201: a NEW shared store 
   // SNG-186 §2f: arm the model-exchange capture ONLY in dev mode, and point the transport's observer
   // at it. In a player view isDevMode() is false — nothing is armed and setCallObserver is never
   // called, so the capture stays null and inert (§3.4: no dev path the normal turn can reach).
-  try { if (isDevMode()) { armDevCapture(true); setCallObserver(recordCall); } } catch { /* ignore */ }
+  try { if (isDevMode()) { armDevCapture(true); setCallObserver(recordCall); setWorkObserver(workHeard); } } catch { /* ignore */ }
   wireLightbox(); // SNG-053: click any image → larger view
   armBuildWatch();   // ⛔ CCODE-394: a newer build is out → this tab reloads rather than writing with old code
   // FAMILY ACCESS (2026-12-11): on Erik's own address the Worker says who is signed in and whether they are family.
@@ -12165,7 +12166,7 @@ function choiceWays() {
 const SHEET_SETTLED = "(THE SHEET IS ALREADY SETTLED: every wound and all the energy in this have been taken off it. Leave health and energy out of characterDeltas. Tell a wound by what it does to the body, never as a number of points.)";
 const settledHere = () => activeEnc()?.state?.mode === "skill_battle" ? "all" : activeEnc() ? "losses" : false;
 async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = false, label = null, settled = settledHere() }) {
-  busy = true;
+  busy = true; _atWork = newTurn(_atWork);
   if (settled === "all" && playerInput) playerInput = `${playerInput}\n${SHEET_SETTLED}`;
   const under776 = tableOn() && !activeEnc() ? character.activeScene?.lastTurn || null : null;   // CCODE-776: the round on the page, for a telling of my own beside it
   // SNG-075: an encounter the narrative-time roll turned up last beat is WOVEN into this turn.
@@ -12627,6 +12628,22 @@ function foeRemembers(outcome, def, state) {
 /** The same mind, as the panel under a telling shows any other. */
 const mindInFight = (st) => ({ person: { id: st.foeMind.id, name: st.foeMind.name }, who: st.foeMind.name, fight: true, ms: 0, read: 0, wrote: 0, ...st.foeMind.cost, mind: { ...st.foeMind, does: [st.foeMind.tries && `try ${st.foeMind.tries.name}`, st.foeMind.plan].filter(Boolean).join("; "), refuses: "", fears: "" } });
 /** The waiting line says what it is waiting on, when that is not the GM. */
+/* ── CCODE-820 · WHO IS WORKING ON THIS TURN (`atwork.js`) ── A row of icons that light up as each call goes out and settle as it comes back, under the line that says what the turn waits for, and then under the telling, because
+ * some of them work on after it. ⛔ Developer play only, and it only watches. */
+let _atWork = newTurn();
+function workHeard(o) { _atWork = o.began ? begins(_atWork, o) : ends(_atWork, o); paintWork(); }
+const SAID_STATE = { working: "at work", done: "done", failed: "no answer" };
+function workRow() {
+  const row = rowOf(_atWork); if (!row.length) return "";
+  return row.map(c => `<li class="work-${c.state}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}${c.short ? ` <span class="work-note">in short</span>` : ""} <span class="work-note">${c.state === "done" ? `${c.seconds.toFixed(1)} s` : SAID_STATE[c.state]}</span></li>`).join("");
+}
+/** `told`: under the telling, with what the turn came to. */
+function workHTML(told = false) {
+  if (!isDevMode()) return "";
+  const row = workRow(), s = sumOf(_atWork); if (told && !row) return "";
+  return `<div class="${told ? "dev-panel " : ""}at-work" data-work="${told ? "told" : "now"}">${told ? `<div class="dev-title">Who worked on this turn (dev only)</div>` : ""}<ul>${row}</ul>${told ? `<div class="dev-hint">${s.asked} call${s.asked === 1 ? "" : "s"}${s.waited != null ? `, and ${(s.waited / 1000).toFixed(1)} seconds from what you did to the end of the telling` : ""}. ${s.read} tokens read and ${s.wrote} written${s.working ? `, with ${s.working} still at work` : ""}.</div>` : ""}</div>`;
+}
+function paintWork() { for (const el of document.querySelectorAll("[data-work]")) el.outerHTML = workHTML(el.dataset.work === "told") || `<div class="at-work" data-work="${el.dataset.work}"><ul></ul></div>`; }
 function waitingSays(text) { const el = document.getElementById("thinking-now"); if (el) { const dot = el.querySelector(".think-dot"); el.textContent = text; if (dot) el.prepend(dot); } }
 async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
   try {
@@ -31331,7 +31348,7 @@ function renderPlay(turn, opts = {}) {
   // covers every one of them rather than five edits that would drift apart.
   if (opts.thinking) {
     const said = /^[\s.…]*$/.test(String(opts.thinking)) ? "The GM is writing…" : String(opts.thinking);
-    main += `<div class="thinking" id="thinking-now"><span class="think-dot" aria-hidden="true"></span>${esc(said)}</div>`;
+    main += `<div class="thinking" id="thinking-now"><span class="think-dot" aria-hidden="true"></span>${esc(said)}</div>${workHTML()}`;
   }
   // Aevi's F157: the aside is already one italic block, and its writers mark titles and notes with *…*
   // (the new story's thread, step notes, "the scene stands…"), which esc() showed as literal asterisks. Drop the marks.
@@ -31574,6 +31591,7 @@ function renderPlay(turn, opts = {}) {
   }
   if (slots) main += `<div id="table-chat-slot"></div>`;
   main += mindHTML(turn?.narration, turn);   // CCODE-793: nothing at all unless the trial is on
+  if (turn?.narration && !opts.thinking) main += workHTML(true);   // CCODE-820
   if (isDev()) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${

@@ -93,7 +93,7 @@ export async function askFoe(character, person, ask = {}, { call = callClaude, w
   const done = more => ({ id: person.id, who: person.name, ms: now() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, model: meta?.model || null, ...more });
   try {
     const { system, user, moves } = foeAsk(character, person, ask);
-    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "npc-mind", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
+    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "npc-mind", who: person.name, system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
     const mind = readFoe(raw, { moves }); if (!mind) return done({ mind: null, error: "the answer had no mind in it" });
     const { tries, ...words } = mind, kept = keepNames(words, { given: user, known: ask.known || [], offers: ask.offers || [] });
     return done({ mind: { ...kept.mind, ...(tries ? { tries } : {}) }, changed: kept.changed });

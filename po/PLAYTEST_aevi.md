@@ -12,7 +12,7 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 
 **⛔ LIVE SESSION, 2026-12-13 from 08:50 CST: Aevi is playing Vell (and Klee Halvard) live with Erik's Usnea. Scheduled runs: do not take turns as Vell or touch her party until this line is gone; play the solo character only.**
 
-**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F211 · U56 · P74.**
+**Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F212 · U56 · P74.**
 
 **Solo character: Maren Tollaway (`char-mxlyr5pq`)**, under the player Aevi: a Threnodist cartographer from the feeling coast, made through the opening door (The Thin Place) in Session 27, with Marrow. Played alone, by the two-hourly run (Erik, 2026-12-13 08:08). Not a test character.
 
@@ -164,6 +164,18 @@ How to read a row: **where** it happened, **what I did**, **what I got**, **how 
 **Session 7 — 2026-12-12, 12:49 to 12:58 CST · v2.28.7 (main) · no turns (live play saved at 12:42); Vell's save loaded into a local copy at 1264, 768 and 390 px.** First looks at the Codex and Play-style. Fixed on the branch, PR #1: the action box and the Codex search now have names (F61, part). New: F64–F68 (the Codex opens mid-page, calls Marr by a quest, shows a slug; Play-style speaks engine), P31–P32. F1, F2, F3, F6, F9 still open. The full block is below.
 
 **Session 6 — 2026-12-12, 11:48 to 12:05 CST · v2.28.7 (main) · no browser on Erik's computer; a local copy at 1264, 768 and 390 px.** Review and regression only (live play saved Vell and Halvard at 11:42). Fixed on the branch `aevi/playtest-20261212`, draft PR #1: F7 (EXESA's bold, lost in a squash; `---` as a rule; a smoke guard), F11, F38. New: F60–F63 (screen reader, labels), P28–P30. The full block is below.
+
+## Session 34 notes, written as I go (two-hourly run, 22:50 CST, v2.34.5 live, Claude in Chrome at 1519 px)
+
+**Why FULL:** version.json 2.34.3 → 2.34.5 (CCODE-815/816 in 2.34.4, CCODE-817 in 2.34.5), in app.js and engine/; two handoffs newer than THE LIST (people act on their wants; crafts that read people and the past). No open PRs. Vell: the claim line is up, and the live session was playing her as I opened (her save sent 3 minutes before), so Maren only. Above the scene: only "While you were away… updated to v2.34.5 — 1 new, 3 fixed". 1 skill point banked at 3 of 3, no attribute points.
+
+### a. THE LIST
+
+- **CCODE-815, F208 ✅.** Carol's popover and her Codex page now carry **"Promises between you"** with the open promise ("At first light tomorrow · day 3 / Maren promised Carol Lyall… / you owe it to Carol Lyall"). "Not yet met" is gone from both. Measured: the hour 12 px at 6.62:1, the line 13 px at 12.55:1, the "owe" line 12 px at 5.91:1, headings 14 px at 7.95:1; no sideways overflow at 1519 px.
+- **CCODE-815, "Still to come names the day" ✅.** The sidebar reads "At first light tomorrow · day 3". Maren's old promise stays on Day 3, as CCode said (her save wasn't changed). Read on Day 2 at 02:00, "tomorrow · day 3" is still a day late, but that's the old filing. The new-promise half of F207 is turn 1 below.
+- **CCODE-817 (reading people and the past) ⬜ on Maren.** None of her eight crafts carries `canon.reads` (Pattern-Sense, Numen-Sense, Order-Sense, Formcraft, Physician's Tome, Named Exclusion, Solved Route, Cutting Figure), and she's at 3 of 3 learned, so she can't learn one. The live session saw it on Vell at 22:45 (Verity on Berrin, F210). Left for them.
+- **CCODE-816 (people act on their wants) —** not for this run (`?mind=0`; it runs only with minds on).
+- **F211 (P3, copy; for CCode, `engine/codex.js` / `engine/worldtick.js` 4659).** **A raw "[while away]" tag shows on a person's page.** Carol's popover and Codex page: "Day 1 [while away] She reset a net-hauler's dislocated shoulder…". `worldtick.js` writes the fact with the tag, and the Codex strips only `[dN]`. It also sits under two near-duplicate lines ("Bonesetter of the fishers' quarter", "Bonesetter"). The line itself is fair (Day 1, before they met, so not F206). Done when: the tag shows as words a player reads ("While you were elsewhere:") or as a style, never in brackets; and a fact that repeats a shorter one isn't listed twice.
 
 ## Session 33 notes, written as I go (two-hourly run, 20:49 CST, v2.34.3 live, Claude in Chrome at 1519 px)
 

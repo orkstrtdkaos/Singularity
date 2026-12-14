@@ -403,10 +403,11 @@
       "startedAt": "2026-07-19T16:06:41.716Z",
       "startedWorldDay": 19,
       "livedAskedAt": 64,
-      "lived": {
-        "s3": "You swore a blood oath on your father Andyr's name to seek honorable vengeance against Jarl Kjotve Olafsson."
-      },
-      "stageStartedAt": 64
+      "lived": {},
+      "stageStartedAt": 64,
+      "livedNo": [
+        "s3"
+      ]
     }
   ],
   "npcRegistry": {
@@ -1072,7 +1073,7 @@
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-14T20:24:21.709Z",
+    "lastSharedReadAt": "2026-12-14T20:25:47.932Z",
     "lastTickWorldDay": 167,
     "lastCanonWorldDay": 167,
     "lastGenCount": 4028,
@@ -6589,7 +6590,23 @@
         "want": null
       }
     },
-    "pressureQueue": [],
+    "pressureQueue": [
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_pale_reader",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a pale reader has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_pale_reader",
+          "name": "a pale reader"
+        },
+        "addedDay": 4,
+        "locationId": "the_crossing"
+      }
+    ],
     "arcTurnings": [
       {
         "arcId": "arc_what_wakes_beneath",
@@ -7843,7 +7860,10 @@
         ],
         "createdDay": 1,
         "entityId": "ragnar-solmyr",
-        "updatedDay": 4
+        "updatedDay": 4,
+        "summary": "Ragnar Solmyr is a Redline Warrior and Marcher duelist visiting the Marchward neutral ground, where he saw movement at the east fork before dawn and knows the Stillhold road four miles out. He committed to search for Sera without hesitation when asked directly. Over three days of sparring he drew two other visiting duelists into a loose, unspoken rivalry. He left the Crow and Thistle heading widdershins around first light on day 3, leaving no word for Brynjar and no stated destination, and Doss offered the waygate chalk-board as the only realistic way to pass him a message. The record also says that while away, he and Brynjar covered ground into the first southern stretch of the Marchward…",
+        "summarisedAt": 8,
+        "summaryDay": 4
       },
       "stillhold-operatives": {
         "id": "stillhold-operatives",
@@ -9703,8 +9723,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797279873246,
-  "rev": 320,
+  "updatedAt": 1797279953891,
+  "rev": 325,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -10728,8 +10748,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 4
     },
@@ -10758,11 +10778,11 @@
         "how": "renown",
         "day": null
       },
-      "losses": 0,
+      "losses": 1,
       "lastVerb": "tax",
       "lastVerbDay": 4,
-      "lossFrom": null,
-      "lossHow": null,
+      "lossFrom": "power_the_ceaseless",
+      "lossHow": "feud",
       "lost": {
         "0": 30
       },
@@ -10783,9 +10803,9 @@
       },
       "lastVerb": "patrol",
       "lastVerbDay": 4,
-      "losses": 0,
-      "lossFrom": null,
-      "lossHow": null,
+      "losses": 1,
+      "lossFrom": "power_harvest_hand",
+      "lossHow": "feud",
       "lost": {
         "0": 32
       },
@@ -10814,9 +10834,9 @@
       },
       "lastVerb": "inform",
       "lastVerbDay": 4,
-      "lossFrom": "power_seraphic_orders",
-      "lossHow": "crusade",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 30
       },
@@ -10837,9 +10857,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "losses": 0,
-      "lossFrom": null,
-      "lossHow": null,
+      "losses": 1,
+      "lossFrom": "power_grovehome_moot",
+      "lossHow": "feud",
       "lost": {
         "0": 8
       },
@@ -10856,8 +10876,8 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 9,
       "grewDay": 4
     },
@@ -10880,9 +10900,9 @@
     "power_the_ceaseless": {
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "losses": 0,
-      "lossFrom": null,
-      "lossHow": null,
+      "losses": 1,
+      "lossFrom": "power_scaffold_court",
+      "lossHow": "feud",
       "lost": {
         "0": 22
       },
@@ -10896,9 +10916,9 @@
     "power_harvest_hand": {
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "losses": 0,
-      "lossFrom": null,
-      "lossHow": null,
+      "losses": 1,
+      "lossFrom": "power_cairnhold_wardens",
+      "lossHow": "feud",
       "lost": {
         "0": 12
       },
@@ -10920,8 +10940,8 @@
     "power_wayhouse_compact": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 4
     },
@@ -10932,16 +10952,16 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 4
     },
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 4
     },
@@ -10968,16 +10988,16 @@
     "power_the_ones_called": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 4
     },
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 4
     },
@@ -11044,7 +11064,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_hanging_weather": {

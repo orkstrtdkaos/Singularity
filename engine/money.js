@@ -65,6 +65,16 @@ export function placeName(regionId) {
 /** A money's authored worth against crystal's, with crystal's own reference standing when no economy is loaded. */
 const bvOf = (currency, economy, worldState) => num(baseValueOf(currency, currencyDefs(economy), worldState), 0) || (currency === "crystal" ? 10 : 0);
 
+/** ⛔ CCODE-809 (Aevi's F202): THE SUMS A SENTENCE NAMES, in order: "the half-crystal", "two and a half crystals", "three old coin", "a quarter of a crystal", "40 shards" (a value, so no money named). ⚠️ "the crystal" and "the coin" are
+ *  not sums, and neither is a "mark" on a board: only counted marks are money. → [{amount, currency}]. Pure. */
+const COUNT = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50 }, PART = { half: 0.5, quarter: 0.25 };
+const UNIT_RE = "(?:old |good |cut |whole |clean )*(crystals?|coins?|shards?|marks)", COUNT_RE = `(\\d+(?:\\.\\d+)?|${Object.keys(COUNT).join("|")})`;
+const SUM_RE = new RegExp(`\\b(?:${COUNT_RE} and an? (half|quarter) ${UNIT_RE}|(?:(three)[ -])?(half|quarter)s?[ -](?:of )?(?:an? )?${UNIT_RE}|${COUNT_RE} ${UNIT_RE})\\b`, "gi");
+export function moneyNamed(text) {
+  const count = w => (w == null ? null : /^\d/.test(w) ? Number(w) : COUNT[w.toLowerCase()] ?? null), unit = u => { const x = u.toLowerCase().replace(/s$/, ""); return x === "shard" ? null : x === "mark" ? "marks" : x; };
+  return [...String(text || "").matchAll(SUM_RE)].map(m => (m[3] ? { amount: count(m[1]) + PART[m[2].toLowerCase()], currency: unit(m[3]) } : m[6] ? { amount: (m[4] ? 3 : 1) * PART[m[5].toLowerCase()], currency: unit(m[6]) } : { amount: count(m[7]), currency: unit(m[8]) })).filter(x => x.amount > 0);
+}
+
 /** How a sum of one money reads: "14 crystal", "46.67 Palelands scrip", "3 marks". Pure. */
 export function moneyLabel(amount, currency, regionId = null) {
   const n = round2(num(amount, 0));

@@ -43,6 +43,7 @@ import { localLayoutFor } from "./localmap.js";
 import { holdingsForGM, debtsForGM } from "./holdings.js";
 import { reckoningsForGM } from "./mending.js";   // ✅ SNG-679 Part R · R3: the one sent about damage has come
 import { purseLine, worthOf } from "./purse.js";     // ⛔ CCODE-441: the GM is shown the purse —
+import { moneyToldForGM, framesForGM } from "./telling.js";   // CCODE-809
 import { moneyLine } from "./money.js";     // — and the money of the place it stands in
 import { caravansForGM } from "./caravan.js";   // R49: loads on the road
 import { loreForLocation, eventsForGM, traditionMotivationsForGM } from "./state.js";
@@ -632,6 +633,12 @@ export const GM_CONTEXT = [
   { key: "choiceWaysDetail", builder: "choosing.waysOfThinking → waysForGM", carries: ["what the character is best and worst at", "the crafts most likely to land here", "what their days are made of and what moves them", "what they have no craft for", "who is beside them and could have an idea"],
     reachedBy: "always, outside a fight on the panel", spec: "CCODE-803 (Aevi's architecture §14)", views: ["turn"],
     build: (env) => env.app.activeEnc?.()?.state?.mode === "skill_battle" || isCommanded(env.character) /* under a command the list isn't theirs, nor an idea of somebody beside them */ ? null : waysForGM(env.app.choiceWays?.() || null) },
+  { key: "moneyToldDetail", builder: "telling.moneyToldForGM", carries: ["the sum the player's act hands over, with the op that moves it", "a sum the last telling moved and the purse did not"],
+    reachedBy: "an act that names a sum of money, or the beat after one that was told and not written", spec: "CCODE-809 (Aevi's F202)", views: ["turn"],
+    build: (env) => moneyToldForGM({ act: env.exactWords || env.resolution?.action?.label || env.playerInput || "", last: env.character?._moneyTold || null, people: [...(env.sceneState?.npcsPresent || []), ...Object.values(env.character?.npcRegistry || {})] }) },
+  { key: "framesUsedDetail", builder: "telling.framesForGM", carries: ["the comparisons the last few tellings keep making, so this one doesn't"],
+    reachedBy: "the same frame of comparison in two of the last four tellings (or every one of them, for the plain ones)", spec: "CCODE-809 (Aevi's F203)", views: ["turn"],
+    build: (env) => framesForGM((env.sceneTurns || []).map(t => t?.narration).filter(Boolean)) },
   { key: "mindHeldDetail", builder: "mindheld.mindsAtTurnStart → mindsHeldForGM (app.js)", carries: ["that the character is muddled, swayed or commanded: by whom, with what words, and how this turn's roll against it went", "the same for anybody else in the story", "what the choices must be while it lasts", "who here could do it, and that the telling stops before the die", "that a won craft of the player's can do it to somebody"],
     reachedBy: "somebody is held, or somebody here could do it, or the player won a craft that does", spec: "CCODE-808 (Aevi's architecture §15)", views: ["turn"],
     build: (env) => env.ephemera?.mindHeldDetail ?? null },

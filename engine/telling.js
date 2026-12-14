@@ -1,0 +1,104 @@
+// telling.js — CCODE-809 · A TELLING READ BACK BY THE ENGINE, for two things a narrator can't see itself do (Aevi's F202 and F203, live play, 2026-12-13).
+//
+// ⛔ MONEY TOLD AND NEVER MOVED. The player chose "Hand Aske the half-crystal now, in front of the crew", the telling counted it into his palm, the chronicle says he was paid, and the purse stood at 3 crystal: the GM wrote
+// the beat and no `exchangeOps`. (A half IS a thing the purse holds; nothing had asked it to.) So an act that names a sum is put to the GM with the op beside it, and when the act and the telling both say it was paid and
+// nothing came to move it, the engine does. Where only the telling says so, the GM is asked about it once, the turn after: a sentence alone never spends anybody's money.
+//
+// ⛔ THE SAME COMPARISON, TURN AFTER TURN. "The way you would name a fee to a clerk", then "…settle a fee across a registry counter", then "…ask a clerk what he knew of the man at the next desk": six tellings running. The last
+// tellings are in front of the GM as the way this story sounds, so one good line becomes a habit. The ones already used are named, with the frame they share.
+
+import { moneyNamed } from "./money.js";
+
+const arr = x => (Array.isArray(x) ? x.filter(Boolean) : []);
+const tidy = s => String(s || "").replace(/\s+/g, " ").trim();
+/** What is told, with everything anybody SAYS taken out: "I'll give you three crystal" hasn't been given. */
+const unspoken = s => tidy(String(s || "").replace(/“[^”]*”|"[^"]*"/g, " … "));
+const sentences = s => tidy(s).split(/(?<=[.!?…])\s+/).filter(Boolean);
+/** A sentence without its comparisons: "you count it out, the way you would settle a fee" is a thing done, and the "would" is not about it. */
+const plainly = s => FRAMES.reduce((t, [, , re]) => t.replace(re, " "), s);
+
+// ── MONEY ──
+const GIVES = "hand|give|pay|count|toss|slide|press|drop|put|place|lay|set|slip|flip|pass|tip|leave|spend";
+const GIVE_ACT = new RegExp(`(?:^|[,.;:]\\s*|\\b(?:and|then)\\s+)(?:i\\s+)?(?:\\w+ly\\s+)?(?:${GIVES})\\b([^.;!?]*)`, "gi");
+const GIVE_TOLD = new RegExp(`\\byou\\b[^.!?…]{0,60}\\b(?:${GIVES})\\b([^.!?…]*)`, "i");
+/** …to somebody: a sum counted out on a table in the dark is nobody's pay. */
+const TO_THEM = /\b(?:into|in|across to|over to) (?:his|her|their|\p{Lu}[\p{L}-]*['’]s?) (?:\w+ )?(?:hand|hands|palm|purse)\b|\byou (?:pay|give|hand|tip) (?:him|her|them|the [\p{L}-]+|\p{Lu}[\p{L}-]*) /u;
+const TAKES = /\b(?:takes|pockets|accepts|palms|closes (?:his|her|their) (?:hand|fingers|fist) (?:on|over|around))\b([^.!?…]*)/i;
+const NOT_DONE = /\b(?:don['’]t|do not|won['’]t|would|could|might|offer|promise|if|unless|until|before|almost|instead|owe|later|tomorrow)\b/i;
+const MONEY_IT = "(?:it|them|(?:the|your|that) (?:[\\w]+[ -])?(?:coins?|crystals?|money|shards?|marks|sum|fee))";
+const SENT_BACK = new RegExp(`\\b(?:push|slide|hand|give|press|hold|wave|shove|toss)(?:s|es)? ${MONEY_IT} (?:straight |right )?(?:back|away|off)\\b|\\b(?:won['’]t|will not|doesn['’]t|does not|refuses to) (?:take|touch|accept|have) (?:${MONEY_IT}|any)\\b`, "i");
+const same = (a, b) => !!a && !!b && a.currency === b.currency && Math.abs(a.amount - b.amount) < 0.005;
+/** The sum an act hands over, or null: "Hand Aske the half-crystal now", "pay the ferryman two crystal", "find him, and give him three old coin". Not an offer, a promise or a question. Pure. */
+export function sumHandedOver(act) {
+  const s = unspoken(act); if (!s || /^\(/.test(s) || /^(?:offer|promise|ask|refuse|threaten|pretend)\b/i.test(s)) return null;
+  for (const m of s.matchAll(GIVE_ACT)) { const sum = NOT_DONE.test(m[1].split(/[,;]/)[0]) ? null : moneyNamed(m[1])[0]; if (sum) return { amount: sum.amount, currency: sum.currency }; }
+  return null;
+}
+/** Who it goes to: the first of `people` whose name is in the act. Pure. */
+const paidTo = (act, people) => { const s = ` ${tidy(act).toLowerCase()} `; return arr(people).map(p => p?.name || p).find(n => typeof n === "string" && n && new RegExp(`\\b${n.split(/\s+/)[0].toLowerCase().replace(/[^\p{L}\p{N}]/gu, "\\$&")}\\b`, "u").test(s)) || null; };
+/** Does the telling say this sum was handed over by the player? Pure. */
+function toldPaid(narration, sum) {
+  const list = sentences(unspoken(narration)).map(plainly); if (list.some(x => SENT_BACK.test(x))) return null;
+  return list.find(x => { const m = (GIVE_TOLD.exec(x) || TAKES.exec(x)); return m && !NOT_DONE.test(x) && moneyNamed(x).some(n => same(n, sum)); }) || null;
+}
+/** ⛔ WHAT TO DO ABOUT MONEY THE TELLING MOVED. `ops`: the turn's own (any that touch money, and it is the GM's word that stands). `before`: what moved the beat before, so a fee paid when it was agreed isn't paid again when
+ *  it is told. `pack`: their things, because "the crystal" may be one of them. `settle`: an op for the purse. `ask`: something to ask the GM about next turn. Null when there is nothing in it. Pure. */
+export function moneyTold({ act = "", narration = "", exchangeOps = [], debtOps = [], before = [], people = [], pack = [] } = {}) {
+  if (arr(exchangeOps).length || arr(debtOps).length) return null;
+  const isThing = sum => arr(pack).some(i => new RegExp(`\\b${sum.currency || "shard"}s?\\b`, "i").test(`${i.name || i} ${i.customName || ""}`)), paid = sum => arr(before).some(r => r.ok !== false && /^(?:pay|buy)$/.test(r.op || "") && same({ amount: Number(r.amount), currency: r.currency || null }, sum));
+  const named = sumHandedOver(act), to = named ? paidTo(act, people) : null;
+  if (named) {
+    if (paid(named) || isThing(named)) return null;
+    const line = toldPaid(narration, named), op = { op: "pay", amount: named.amount, ...(named.currency ? { currency: named.currency } : {}), ...(to ? { to } : {}) };
+    return line ? { settle: op } : SENT_BACK.test(unspoken(narration)) ? null : { ask: { ...op, words: tidy(act).slice(0, 160) } };   // prose-cap-ok: quoted back to the GM for one turn
+  }
+  for (const was of sentences(unspoken(narration))) {
+    const x = plainly(was);
+    if (NOT_DONE.test(x) || SENT_BACK.test(x)) continue;
+    const out = GIVE_TOLD.test(x) && TO_THEM.test(x), into = /\b(?:into|in|across to|over to) your (?:hand|hands|palm|purse)\b|\b(?:hands|gives|pays|tosses|passes|slides|counts) (?:it |them )?(?:to |out to )?you\b/i.test(x), sum = out || into ? moneyNamed(x)[0] : null;
+    if (!sum || isThing(sum) || paid(sum)) continue;
+    return { ask: { op: into ? "receive" : "pay", amount: sum.amount, ...(sum.currency ? { currency: sum.currency } : {}), words: was.slice(0, 160) } };   // prose-cap-ok: the same
+  }
+  return null;
+}
+/** What the GM is told about it: the sum in the act before it, and the sum the last telling left hanging. Null when there is neither. Pure. */
+export function moneyToldForGM({ act = "", last = null, people = [] } = {}) {
+  const sum = sumHandedOver(act), to = sum ? paidTo(act, people) : null, opOf = o => JSON.stringify({ op: o.op || "pay", amount: o.amount, ...(o.currency ? { currency: o.currency } : {}), ...(o.to ? { to: o.to } : {}) }), out = [];
+  if (sum) out.push(`THIS ACT HANDS OVER MONEY. If it changes hands in your telling, the same reply carries "exchangeOps": [${opOf({ ...sum, to })}]. Halves and quarters of a crystal, and half coins, are sums like any other.`);
+  if (last?.words && !(sum && same(sum, last))) out.push(`THE LAST BEAT TOLD MONEY CHANGING HANDS AND THE PURSE NEVER MOVED: “${last.words}” If it did change hands, send "exchangeOps": [${opOf(last)}] now and don't tell it a second time. If it didn't, leave it out, and don't write as if it had.`);
+  return out.length ? out.join("\n") : null;
+}
+
+// ── COMPARISONS ──
+/** The frames a comparison comes in, each with how it is named to the GM, and in how many of the last tellings it is a habit. ⚠️ Read back over 779 tellings: "as if" and "like a" are how anybody writes, and only every telling
+ *  running is too much of them; "the way you would" is a frame, and the second time it shows. */
+const FRAMES = [
+  ["the way you would …", 2, /\b(?:the way|(?:just |much |exactly )?as(?: \w+)? as|as) you(?:['’]d| would| might)\b[^.;:!?]*/gi],
+  ["the way somebody else does …", 3, /\b(?:the way|as) (?:an?|some|any|most|old|people|men|women|folk)\b(?: \w+){0,3} (?:does|do|would|might|will)\b[^.;:!?]*/gi],
+  ["as if …", 4, /\bas (?:if|though)\b[^.;:!?]*/gi],
+  ["like a …", 4, /\blike an? [^.;:,!?]*/gi],
+];
+/** The comparisons in one telling, each with its frame. Pure. */
+export function comparisonsIn(text) {
+  const s = unspoken(text), out = [];
+  for (const [frame, , re] of FRAMES) for (const m of s.matchAll(re)) out.push({ frame, words: tidy(m[0]).replace(/,.*$/, "") });
+  return out;
+}
+/** How many tellings back a frame is remembered. */
+export const LOOK_BACK = 4;
+/** The frames the last few tellings keep coming back to, and what was said with them. Empty when there are none. Pure. */
+export function framesOverused(tellings) {
+  const last = arr(tellings).slice(-LOOK_BACK).map(comparisonsIn);
+  return FRAMES.map(([frame, habit]) => ({ frame, habit, in: last.filter(l => l.some(c => c.frame === frame)).length, words: last.flat().filter(c => c.frame === frame).map(c => c.words) })).filter(f => f.in >= f.habit);
+}
+/** The same, as the GM is told it. Null when the telling is free of it. Pure. */
+export function framesForGM(tellings) {
+  const worn = framesOverused(tellings); if (!worn.length) return null;
+  return `${worn.map(f => `"${f.frame}" has been in ${f.in} of the last ${Math.min(LOOK_BACK, arr(tellings).length)} tellings: ${f.words.slice(-4).map(w => `“${w.length > 90 ? `${w.slice(0, 90).replace(/\s+\S*$/, "")}…` : w}”`).join(", ")}.`).join("\n")}\n⛔ Not once in this telling: not ${worn.length > 1 ? "those frames" : "that frame"}, and nothing else out of the same trade or the same room. Most things need no comparison. Say what is done and what is there; if one is truly needed, make it of something that is in this scene.`;   // prose-cap-ok: a quotation in the prompt
+}
+/** Whether a telling did it again, for the test report: how many were told with the warning in front of them, and how many had the frame anyway. Changes `character`. */
+export function noteFrames(character, before, narration) {
+  const worn = new Set(framesOverused(before).map(f => f.frame)); if (!worn.size || !narration) return null;
+  const again = comparisonsIn(narration).filter(c => worn.has(c.frame)), log = character._framesTold || { warned: 0, again: 0, last: [] };
+  return character._framesTold = { warned: log.warned + 1, again: log.again + (again.length ? 1 : 0), last: [...log.last, ...again.map(c => c.words.slice(0, 120))].slice(-6) };   // prose-cap-ok: a log
+}

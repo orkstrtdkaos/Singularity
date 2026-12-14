@@ -197,7 +197,16 @@ export function applyMindOps(character, ops = [], { you = {}, people = () => ({}
 
 // ── THE CHOICES ──
 export const WAYS = { letter: "To the letter", grudging: "Grudgingly", twist: "With a twist" };
-const OWN_WAYS = h => (h.told === false ? { letter: { label: "Do the one thing that seems right", attribute: "practical", subAttribute: "wits" }, grudging: { label: "Do it, but take your time over it", attribute: "mental", subAttribute: "reason" }, twist: { label: "Do it, in a way nobody here will expect", attribute: "mental", subAttribute: "insight" } } /* they don't know of it, so it says nothing of it */ : { letter: { label: `Do as you were told: ${h.words ? `“${h.words}”` : "every word of it"}`, attribute: "practical", subAttribute: "wits" }, grudging: { label: "Obey, slowly, and give nothing that wasn’t asked for", attribute: "mental", subAttribute: "reason" }, twist: { label: "Obey the words, and look for what they didn’t forbid", attribute: "mental", subAttribute: "insight" } });
+/** ⛔ CCODE-809 (Aevi's F199): the list written here said "Do the one thing that seems right", with nothing to do in it. What was commanded is in the hold, so every one of the three names it. One who doesn't know it isn't their
+ *  own idea has it as their own idea: the thing itself, and never a word of being told. */
+const asAct = words => { const s = String(words || "").replace(/\s+/g, " ").trim().replace(/^(?:now,? )?(?:you (?:will|must|shall|are to|are going to)|thou shalt) /i, "").replace(/[.!…]+$/, ""); return s && s.length <= 110 ? s[0].toUpperCase() + s.slice(1) : ""; };
+const OWN_WAYS = h => {
+  const act = asAct(h.words), mk = (label, attribute, subAttribute) => ({ label, attribute, subAttribute }), three = (a, b, c) => ({ letter: mk(a, "practical", "wits"), grudging: mk(b, "mental", "reason"), twist: mk(c, "mental", "insight") });
+  // "Give me the ledger" is the other one's way of putting it; as a thing they thought of themselves it is "Give Aske the ledger". Where that can't be turned round, nothing is said of it
+  const own = /\b(?:I|mine|myself|we|us|our)\b/i.test(act) ? "" : act.replace(/\bme\b/gi, h.by || "them").replace(/\bmy\b/gi, h.by ? `${h.by}’s` : "their");
+  if (h.told === false) return own ? three(own, `${own}, but take your time over it`, `${own}, in a way nobody here will expect`) : three("Do the one thing that seems right", "Do it, but take your time over it", "Do it, in a way nobody here will expect");
+  return act ? three(`Do as you were told: “${act}”`, `“${act}”: obey it slowly, and give nothing that wasn’t asked for`, `“${act}”: obey the words, and look for what they didn’t forbid`) : three("Do as you were told, every word of it", "Obey, slowly, and give nothing that wasn’t asked for", "Obey the words, and look for what they didn’t forbid");
+};
 /** ⛔ EXACTLY THREE, AND EVERY ONE OBEYS: one of each way, whatever came back. A way that is missing is written here; a fourth is dropped. Returns the new list. Pure. */
 export function obeying(hold, choices = []) {
   const left = arr(choices).filter(c => String(c.label || "").trim()).map(c => ({ ...c })), out = {};

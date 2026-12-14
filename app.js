@@ -16,7 +16,7 @@ import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, 
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { applyQuestUpdates, questsFor, questsForGM, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
@@ -35,6 +35,7 @@ import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat
 import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
+import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -227,7 +228,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.11";
+const APP_VERSION = "2.33.12";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12115,12 +12116,14 @@ const groundKind = () => (character.currentLocationId ? placeKindOf(character.cu
 /** CCODE-807 (Erik): the list in the order the player's two settings ask for. `again` when they flipped one with the list already on the page. */
 function leanChoices(choices, { again = false, ways = choiceWays() } = {}) {
   if (!Array.isArray(choices) || !choices.length || !ways) return;
-  noteLead(character, leadWith(choices, ways, { familiesOf: id => familiesOfAbility(fullCatalog()[id], FN_INDEX), table: obTable() }), { again });
+  noteLead(character, leadWith(choices, ways, { familiesOf: id => familiesOfAbility(fullCatalog()[id], FN_INDEX), table: obTable(), chanceOf: c => (c.trivial && !c.abilityId ? 100 : cardChance(c)) }), { again });
 }
 /** The two settings, as buttons: both whole beside the game, and one tap each above the choices. */
 const leanPickHtml = () => { const l = leaningOf(character), row = (what, name, opts, cur) => `<div class="lean-row"><span class="lean-name">${name}</span><span class="ob-stance" role="group" aria-label="${name}">${opts.map(([k, n, say]) => `<button type="button" class="${k === cur ? "on" : ""}" data-lean="${what}:${k}" aria-pressed="${k === cur}" title="${esc(say)}">${esc(n)}</button>`).join("")}</span></div>`;
   return `<div class="lean-pick">${row("lead", "Lead with", Object.entries(LEADS).map(([k, v]) => [k, v.name, v.say]), l.lead)}${row("stance", "Stance", STANCE_NAMES.map(s => [s, s[0].toUpperCase() + s.slice(1), STANCE_SAYS[s]]), l.stance)}
     <p class="hint">How your choices lean. ${esc(LEADS[l.lead].say[0].toUpperCase() + LEADS[l.lead].say.slice(1))}; ${esc(STANCE_SAYS[l.stance])}. Nothing is ever taken off the list, and you can always type your own. Your companions start a fight in this stance too, unless you’ve given them their own.</p></div>`; };
+/** CCODE-809 (Aevi): with nothing they haven't tried lately to lead with, the list was put in another order and nobody said why. */
+const nothingNewHtml = () => { if (leaningOf(character).lead !== "new") return ""; const w = choiceWays(); return w && !w.fresh.length && !w.braid ? `<p class="hint lean-none">Nothing you haven’t tried lately has a fair chance here, so this is the list as it stands.</p>` : ""; };
 const leanChipsHtml = () => { const l = leaningNow(character), next = (k, all) => all[(all.indexOf(k) + 1) % all.length], lead = next(l.lead, Object.keys(LEADS)), st = next(l.stance, STANCE_NAMES);
   return `<div class="lean-chips"><button type="button" class="lean-chip${l.lead === "mix" ? "" : " on"}" data-lean="lead:${lead}" title="What your choices lead with. Tap for ${esc(LEADS[lead].name.toLowerCase())}.">Lead with: ${esc(LEADS[l.lead].name.toLowerCase())}</button>${l.swayed ? `<span class="lean-chip on" title="Your own setting comes back when it lets go.">Stance: ${l.stance}, and not by your choice</span>` : `<button type="button" class="lean-chip${l.stance === "balanced" ? "" : " on"}" data-lean="stance:${st}" title="How bold your choices lean. Tap for ${st}.">Stance: ${l.stance}</button>`}</div>`; };
 /** What this character would think with, HERE: each craft's chance is the one its card shows (`craftChanceHere`). Null if it can't be worked out; the turn goes on without it. */
@@ -12128,7 +12131,8 @@ function choiceWays() {
   try {
     const cat = fullCatalog(), bg = (CONTENT.backgrounds || []).find(b => b.id === character.background) || null;
     const crafts = (character.abilities || []).map(a => ({ id: a.abilityId, name: cat[a.abilityId]?.name || a.abilityId, chance: craftChanceHere(cat[a.abilityId], a)?.chance ?? null }));
-    return waysOfThinking(character, { background: bg, crafts, missing: functionCoverage(character, cat, FN_INDEX).missing, beside: besideMe(), day: absoluteWorldDay(), kind: groundKind(), hard: CONTENT.rules?.difficultyBands?.hard });
+    return waysOfThinking(character, { background: bg, crafts, missing: functionCoverage(character, cat, FN_INDEX).missing, beside: besideMe(), day: absoluteWorldDay(), kind: groundKind(), hard: CONTENT.rules?.difficultyBands?.hard,
+      pairChance: (a, b) => cardChance({ comboAbilities: [a, b], novel: true, difficulty: "normal" }) ?? 0 });   // CCODE-809: what the two land at together, which is not what either does alone
   } catch (err) { console.warn("[choices] how they think was not worked out:", err?.message || err); return null; }
 }
 
@@ -12363,6 +12367,7 @@ const mindCreature = (c) => ({ id: c.id, name: `the ${c.name}`.replace(/^the the
 /** ⛔ WHO THE GM SAYS DID IT, AND WHETHER THEY CAN. `rolled`: what the other players used in the round that carried it. Somebody the story made up can have a craft named for them when their level would let them hold it; a person
  *  with a sheet of their own has what is on it. */
 function mindSource(by, craft, rolled = []) {
+  if (character._mindTest && (by === MIND_TEST.id || craft === MIND_TEST.id || namesMatch(by, MIND_TEST.name))) return { ...MIND_TEST, level: (character.level || 1) + 6, mind: { does: "command", feeling: "fear", lasts: 1, holds: 2 } };   // 🔧 dev
   if (by && (namesMatch(by, character.name) || by === character.id)) return { self: true };
   const named = (c) => craft && (c.craftId === craft || String(c.craft).toLowerCase() === String(craft).toLowerCase()), mate = rolled.find(m => m.id === by || namesMatch(m.name, by));
   if (mate) { const own = mate.won ? mindCraftsOf([{ abilityId: mate.craft, level: mate.rank }])[0] : null; return { id: mate.id, name: mate.name, level: mate.level || 1, player: true, ...(own || { mind: null }) }; }
@@ -12379,6 +12384,7 @@ function mindSource(by, craft, rolled = []) {
 function mindsThatCould(said = "") {
   const here = (sceneState?.npcsPresent || []).map(n => character.npcRegistry?.[n?.id] || CONTENT.npcs?.[n?.id] || Object.values(character.npcRegistry || {}).find(p => p?.name === n?.name)).filter(p => p?.id && !activeCompanions(character, CONTENT.companions).some(c => c.id === p.id));
   const people = here.flatMap(p => mindCraftsOf(mindPerson(p).crafts).slice(0, 2).map(c => ({ id: p.id, name: p.name, craft: c.craft, craftId: c.craftId, does: c.mind.does, feeling: c.mind.feeling }))), text = ` ${String(said).toLowerCase().replace(/[^a-z0-9]+/g, " ")} `;
+  if (character._mindTest) people.unshift({ id: MIND_TEST.id, name: MIND_TEST.name, craft: MIND_TEST.craft, craftId: MIND_TEST.id, does: "command", feeling: "fear" });   // 🔧 dev
   const beasts = (CONTENT.bestiary?.roster || []).filter(b => b.mind && text.includes(` ${String(b.name).toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]+/g, " ").trim()}`)).map(b => ({ id: b.id, name: b.name, craft: "what it is", craftId: "", does: b.mind.does, feeling: b.mind.feeling }));
   return [...people, ...beasts].slice(0, 4);
 }
@@ -12395,6 +12401,7 @@ function mindsAtStart({ resolution = null, acting = true, said = "" } = {}) {
 function mindsLand(turn) {
   const t = character._mindTurn || {}, rolled = turn._rolledBy || []; delete character._mindTurn; delete turn._rolledBy;
   const r = applyMindOps(character, turn.mindOps || [], { ...mindCtx(), sources: (by, craft) => mindSource(by, craft, rolled), made: t.made, inFight: mindFight() });
+  delete character._mindTest;
   if (t.you) turn._strain = t.you; if (t.act) turn._act = t.act; if (r.you) turn._reach = r.you;
   // ⛔ a command that came with no list of its own has none: the usual one was written for a mind still its own, and nothing on it obeys
   const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
@@ -12439,9 +12446,16 @@ const mindBannerHtml = () => { const b = holdBanner(character); return b ? `<div
 const mindTagHtml = (c) => { const h = mindHold(character); if (!h) return "";
   if (h.depth === "commanded" && h.told !== false) return `${c.how ? `<span class="idea-from">${esc(WAYS[c.how] || "")}</span>` : ""}${c.undoes ? `<span class="sense">Can’t be taken back (${esc(c.undoes)}): a roll first, your own will against it</span>` : ""}`;
   return h.depth === "swayed" && goesAgainst(character, c, mindBold(c)) ? `<span class="idea-from">Against the ${esc(h.feeling)}${h.tried ? ": you have tried that this turn" : ": a roll first"}</span>` : ""; };
-/** 🔧 Dev only: the real thing, from something that isn't there. */
-function mindTry(does) {
+/** 🔧 Dev only: the real thing, from something that isn't there. ⛔ A command is tried the whole way (CCODE-809; Aevi's F199): the GM tells a stranger up to the moment of it and writes both lists, because what the button wrote by
+ *  itself tested the hold and never the three ways of obeying. It is a turn of the story like any other, and the die may still go the player's way. */
+const MIND_TEST = { id: "stranger-in-grey", name: "the stranger in grey", craft: "a word that has to be obeyed", tier: 3 };
+async function mindTry(does) {
   const turn = character.activeScene?.lastTurn; if (!isDev() || busy || !turn || mindFight()) return;
+  if (does === "command" && !isCommanded(character)) {
+    character._mindTest = true; saveCharacter(character); renderPlay(null, { thinking: "A stranger in grey…" });
+    const result = await runGM({ resolution: null, solo: true, playerInput: `(A TEST, asked for by the player. ${MIND_TEST.name[0].toUpperCase()}${MIND_TEST.name.slice(1)} [${MIND_TEST.id}] walks into this scene now, speaks to ${character.name}, and tries to command them: one plain order, in a few words, about something or somebody that matters here. Tell it up to the moment the order is spoken, and send the "hold" in \`mindOps\` with its "words" and all three of its own "choices", beside the usual \`choices\`. Make no person record for them.)` });
+    delete character._mindTest; if (result) renderPlay(result.turn, { degraded: result.degraded }); return;
+  }
   const r = applyMindOps(character, [{ op: "hold", target: "you", by: "the test", does, words: "Go back the way you came, and tell nobody", feeling: "fear" }], { ...mindCtx(), sources: () => ({ id: "dev-test", name: "the test", level: character.level || 1, craft: "", tier: 2, mind: { does, feeling: "fear", lasts: 1, holds: 2 } }) });
   if (r.you) turn._reach = r.you; if (r.choices && isCommanded(character)) turn.choices = []; choicesHeld(character, turn); saveCharacter(character); redrawPlay(turn);
 }
@@ -12575,7 +12589,7 @@ function noteNamesTold(texts, shown, ops = {}) {
 async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) {
   const partners773 = partnersNow();
   const ways = choiceWays(), held808 = mindHold(character);   // CCODE-808: a list written under somebody else's will isn't counted as theirs, and under a command it isn't theirs to order
-  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); { const whose = cleanFrom(result.turn?.choices, besideMe()); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
+  try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); { const whose = cleanFrom(result.turn?.choices, besideMe(), { due: !ways || ways.due }); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
   markPartnerChoices(result.turn?.choices, partners773);   // CCODE-773: a question put to another player's character says who answers it, and when
   try { if (held808?.depth !== "commanded") leanChoices(result.turn?.choices, { ways }); } catch (err) { console.warn("[choices] not put in order:", err?.message || err); }   // CCODE-807
   // Erik, 12-12: the GM may tell the others. What it gave them is written down and nothing is done about it, so it can be read back (Aevi's addendum 2)
@@ -13909,8 +13923,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   applyStep("exchangeOps", () => {
     // ⛔ CCODE-441: settled BY PLACE — a value with no money named is paid here, local first — and a refusal is said under the beat, so a
     // purchase the purse could not cover never stands in the story as if it happened
-    const rec = applyMoneyOps(character, turn.exchangeOps || [], {
+    // ⛔ CCODE-809 (Aevi's F202): "Hand Aske the half-crystal", told into his palm and in the chronicle, and no op came. Where the act and the telling both say it was paid, it is; where only the telling does, the GM is asked next turn.
+    const told809 = ask || turn._round || settled ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
+    if (!ask) { if (told809?.ask) character._moneyTold = told809.ask; else delete character._moneyTold; }
+    const rec = applyMoneyOps(character, told809?.settle ? [told809.settle] : turn.exchangeOps || [], {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
+    if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[0]?.ok }].slice(-10);
     const refused441 = rec.filter(r => r && r.ok === false).map(r => r.why).filter(Boolean);
     const moved = rec.filter(r => r?.settled && r.said).map(r => `${r.said}.`);   // CCODE-791: a purse that moves says so under the beat, so one that doesn't is noticed
     if (moved.length) character._correctionAside = [character._correctionAside, moved.join(" ")].filter(Boolean).join(" ");
@@ -14808,6 +14826,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // chronicle + scene persistence
   let endedIn = null;   // who was there when it ended
   if (turn.sceneSummary) {
+    if (!turn._round) noteFrames(character, sceneTurns.map(t => t?.narration).filter(Boolean), turn.narration);   // CCODE-809: was it asked not to say it that way again, and did it?
     sceneTurns.push(ownRow(turn, { did: did797, degree: resolution?.degree, at: new Date().toISOString(), day: storyDay() })); // SNG-081: keep the player's half
     if (sceneTurns.length > SCENE_TURN_CAP) sceneTurns = sceneTurns.slice(-SCENE_TURN_CAP); // CCODE-02: bounded storage
     sceneTurns = keepWords(sceneTurns, storyDials().keep); character.storyBefore = keepBefore(character.storyBefore, sceneTurns, storyDials().keep);   // CCODE-778
@@ -15041,6 +15060,25 @@ function choiceRoll(c = {}) {
   const held = (id) => (character?.abilities || []).some(a => a.abilityId === id);
   const crafts = [c.abilityId, ...(c.comboAbilities || [])].filter((id, i, a) => id && a.indexOf(id) === i && held(id)).map(id => cat[id]).filter(Boolean);
   return rollForChoice(crafts, c, CONTENT.rules?.craftSubAttributes);
+}
+
+/** ⛔ THE CHANCE A CHOICE'S BUTTON SAYS, in one place: the button reads it, and so does whatever puts the list in order (CCODE-809: a pair of crafts was offered by what each lands at alone, and led the list at under 20 in 100).
+ *  `action` already carries the roll, the novelty and the crit terms. */
+function chanceOnCard(c, action, { location, rules, mods, sp }) {
+  const equip = equipmentBonus(character, action.tags, rules, action.attribute);
+  const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character, aimWords(c));
+  const aff = affinityFor(action, location);
+  // SNG-116: the preview must include the SAME substrate penalty the resolve path applies — else "how
+  // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.
+  return successChance({ character, action, location, rules, aptitudeMods: modsWith(mods, jointOf(c)), skillBonus: skillBonus(character, action.tags, rules).bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) });   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
+    // CCODE-746: and how hard it will be spent
+}
+/** The same for a choice nobody is drawing. Null with no place to stand. */
+function cardChance(c) {
+  const location = CONTENT.locations?.[character.currentLocationId], rules = CONTENT.rules; if (!c || !location) return null;
+  const sp = spendOf(c), action = { label: c.label || "", attribute: c.attribute || "practical", axes: c.axes || {}, difficulty: c.difficulty || 0, tags: c.intentTags || [], abilityLevel: sp.crafts.length ? sp.level : 0, planned: (c.intentTags || []).some(t => ["plan", "prepare", "scout"].includes(t)) };
+  Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
+  return chanceOnCard(c, action, { location, rules, mods: aptitudeMods(character, rules.playerAptitudes), sp });
 }
 
 /** ✅ ERIK 2026-09-11: "I don't see the base chance skill success (per skill) based on ground yet." The chance this craft's first
@@ -24924,7 +24962,7 @@ function renderCharacterScreen() {
       <div class="cs-lean">${esc(profileInsight(character, CONTENT.rules.playerAptitudes || [], CONTENT.rules))}</div>
       ${aptitudeChips()}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Active quests ${infoDot("quest.routes")}</h3>
-      ${myQuests().filter(q => q.status === "active").map(q => `<div class="codex-fact"><strong>${esc(q.title)}</strong> — ${esc((q.structured ? q.stages?.[q.stageIndex || 0]?.objective : null) || q.progress?.slice(-1)[0] || q.summary || q.stakes)}</div>`).join("") || "<div class='insight'>none</div>"}</div>
+      ${myQuests().filter(q => q.status === "active").map(q => `<div class="codex-fact"><strong>${esc(q.title)}</strong> — ${esc((q.structured ? q.stages?.[q.stageIndex || 0]?.objective : null) || q.progress?.slice(-1)[0] || q.summary || q.stakes)}${thingsGoneHtml(q)}</div>`).join("") || "<div class='insight'>none</div>"}</div>
     <div class="cs-block"><h3 class="codex-title" style="font-size:15px">Companions ${infoDot("companion.bond")}</h3>
       ${activeCompanions(character, CONTENT.companions).map(c => { const b = bondOf(character, c.id, CONTENT.rules, c.stages); const mx = CONTENT.rules?.companions?.tiers?.maxBond ?? 10;
         // ⚠️ THE CODEX IS WHERE ERIK LOOKED, so it is the second tap target rather than an afterthought —
@@ -25517,6 +25555,8 @@ function renderQuestDetail(questId, guidance = null, loading = false) {
  *  ⛔ Reads that never touch prose stay raw on purpose (a Set of ids, two `arcId` lookups, the dev-mode writer) and §189 ratchets
  *  their number so a seventh cannot appear quietly. */
 function myQuests() { return questsFor(character, CONTENT.quests); }
+/** CCODE-809 (Aevi's F200): under a stage that leans on something they no longer carry, that it is gone, and that the stage isn't. `stage`: the one being read; the current one when none is given. */
+const thingsGoneHtml = (q, stage = q?.stages?.[q.stageIndex || 0]) => { const said = thingsGoneSaid(stageThingsGone(character, q, stage)); return said ? `<div class="quest-gone">${esc(said)}</div>` : ""; };
 
 function questAtDecision(q) {
   if (!q || !q.structured || q.status !== "active") return false;
@@ -25677,7 +25717,7 @@ function renderStructuredQuestDetail(q) {
     const stageImg = (current || done) && imagesEnabled() ? ensureQuestArt(s.imagePrompt, `quest-${q.id}-stage-${s.id}`) : null;
     return `<div class="quest-stage ${done ? "done" : current ? "current" : ""}">
       ${current && stageImg ? `<img class="quest-stage-img" data-lightbox="quest" src="${esc(stageImg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}
-      <div class="quest-stage-obj">${done ? "✓ " : current ? "▶ " : "○ "}${esc(s.objective)}</div>
+      <div class="quest-stage-obj">${done ? "✓ " : current ? "▶ " : "○ "}${esc(s.objective)}</div>${done ? "" : thingsGoneHtml(q, s)}
       <div class="hint">${esc(s.condition)}</div>
       ${done && s.change ? `<div class="codex-fact" style="margin-top:4px">${esc(s.change)}</div>` : ""}
       ${/* ⛔ CCODE-459: THE DECISION THIS STAGE ASKS FOR. Erik: "I want the quest to have decisions she needs
@@ -25776,7 +25816,7 @@ function renderQuestLog() {
     const s = x.stages?.[x.stageIndex] || x.stages?.[x.stages.length - 1]; return x.status === "active" ? (s?.objective || "resolve") : (x.outcomeName || x.summary || ""); };
   const row = x => `<button class="quest quest-click" data-quest="${esc(x.id)}" style="display:block;width:100%;text-align:left;margin:3px 0">
       <span class="quest-title">${esc(x.title)}</span>${x.structured ? ` <span class="cost">${x.status === "active" ? `stage ${Math.min((x.stageIndex || 0) + 1, x.stages?.length || 1)} of ${x.stages?.length || 1}` : "a story with stages"}${x.axis ? " · " + esc(String(x.axis).replace(/_/g, "↔")) : ""}</span>` : x.giver ? ` <span class="cost">from ${esc(x.giver)}${x.giverEntityId && character.codex?.topics?.[x.giverEntityId] ? " ◈" : ""}</span>` : ""}
-      <div class="quest-note">${esc(stageLabel(x))}</div></button>`;
+      <div class="quest-note">${esc(stageLabel(x))}</div>${thingsGoneHtml(x)}</button>`;
   const section = (title, list) => list.length ? `<div class="codex-group"><div class="codex-group-title">${title} (${list.length})</div>${list.map(row).join("")}</div>` : "";
   // SNG-065/SNG-112: authored quests startable HERE — giver present, at/adjacent to the quest's place, or thread already touched (not bare region).
   const offerCtx = questOfferContext(character, sceneState);
@@ -30604,7 +30644,7 @@ function renderPlay(turn, opts = {}) {
     <details class="sidebar-sec" data-sec="quests"${sectionOpen("quests", myQuests().some(q => q.status === "active")) ? " open" : ""}><summary><span class="sec-title">Quests</span> ${infoDot("quest.routes")}${(() => { const n = myQuests().filter(q => q.status === "active").length; return n ? ` <span class="sec-sum">(${n})</span>` : ""; })()}</summary><div class="sec-body">
       ${myQuests().filter(q => q.status === "active").map(q => { const stage = q.structured ? (q.stages?.[q.stageIndex] || q.stages?.[q.stages.length - 1]) : null;
         return `<button class="quest quest-click" data-quest="${esc(q.id)}"><span class="quest-title">${esc(q.title)}</span>${q.structured ? ` <span class="cost">✦</span>` : ""}
-          <div class="quest-note">${esc(q.structured ? (stage?.objective || "resolve") : (q.progress?.length ? q.progress[q.progress.length - 1] : q.summary))}</div>
+          <div class="quest-note">${esc(q.structured ? (stage?.objective || "resolve") : (q.progress?.length ? q.progress[q.progress.length - 1] : q.summary))}</div>${thingsGoneHtml(q)}
         </button>`; }).join("") || "<div class='insight'>no undertakings yet — the valley will provide</div>"}
       ${(() => { const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState)); return avail.length ? `<div class="hint" style="margin-top:4px">✦ ${avail.length} quest${avail.length === 1 ? "" : "s"} to take up here</div>` : ""; })()}
       ${(() => { const all = myQuests();   // ⛔ SNG-542: one reader here too. Status is not prose, but a rendering line that reaches past the reader is where the next prose read gets written.
@@ -31223,7 +31263,7 @@ function renderPlay(turn, opts = {}) {
     _joinDrawn = joinKey();
     const mind808 = mindHold(character); main += mindBannerHtml();   // CCODE-808: whose will it is
     if (mind808?.depth === "commanded" && !activeEnc() && !(turn.choices || []).some(c => c?.obeys)) { turn.choices = []; choicesHeld(character, turn); }   // a list from before it took hold has nothing on it they could do
-    if ((turn.choices || []).length > 1 && mind808?.depth !== "commanded") main += leanChipsHtml();   // CCODE-807
+    if ((turn.choices || []).length > 1 && mind808?.depth !== "commanded") main += leanChipsHtml() + nothingNewHtml();   // CCODE-807
     main += `<div class="choices">${(turn.choices || []).map((c, i) => {
       let senseHtml = "", abilityHtml = "";
       const askedOf = (c.toPartner = c.toPartner || partnerAddressed(c.label, partnersNow()) || undefined) ? `<span class="sense trivial-tag">${atTable ? `for ${esc(c.toPartner.name)}` : `${esc(c.toPartner.name)} answers on ${c.toPartner.of ? `${esc(c.toPartner.of)}'s` : "their own"} turn`}</span>` : "";   // CCODE-773; at the table they take it in the same telling
@@ -31255,13 +31295,7 @@ function renderPlay(turn, opts = {}) {
       } else {
         // ⛔ CCODE-379: "how hard" prices the sub the roll will use · ⛔ CCODE-415: and the novelty and crit terms the roll will pay
         Object.assign(action, choiceRoll(c), noveltyOf(c), choiceCritTerms(c));
-        const equip = equipmentBonus(character, action.tags, rules, action.attribute);
-        const comp = companionBonus(activeCompanions(character, CONTENT.companions), action.tags, rules, character, aimWords(c));
-        const aff = affinityFor(action, location);
-        // SNG-116: the preview must include the SAME substrate penalty the resolve path applies — else "how
-        // hard" assumes a full lattice and reads easy on thin ground where the real roll is hard.
-        const chance = successChance({ character, action, location, rules, aptitudeMods: modsWith(mods, jointOf(c)), skillBonus: skillBonus(character, action.tags, rules).bonus, equipmentBonus: equip.bonus + comp.bonus + aff.bonus + sp.mod, substratePenalty: substratePenaltyFor(c, location) });   // CCODE-749: training was on the roll (SNG-339) and never on the button's odds
-          // CCODE-746: and how hard it will be spent
+        const chance = chanceOnCard(c, action, { location, rules, mods, sp });
         const sense = mind808?.depth === "muddled" ? { text: "You can’t tell how hard this is" } : senseAction({ character, action, location, rules, aptitudeMods: mods }, chance);
         if (sense.text) senseHtml = `<span class="sense">${esc(sense.text)}</span>`;
         // ⛔ CCODE-415 (Erik: "the choice buttons should show the bar when the sense is sharp enough") — at the precise tier, the five
@@ -31347,7 +31381,7 @@ function renderPlay(turn, opts = {}) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
     main += `<div class="dev-panel"><div class="dev-title">🔧 Test encounters (dev only)</div><div class="dev-btns">${
       flavors.map(f => `<button class="dev-fire" data-fire="${f}">${f}</button>`).join("")
-    }<button class="dev-fire" data-fire-aggro="fight" title="SNG-246: fire a fight as the AGGRESSOR — the engage button reads 'Press the attack', not 'stand and meet it'">⚔ attack (you start it)</button>${["muddle", "sway", "command"].map(d => `<button class="dev-fire" data-mindtry="${d}" title="Something reaches for your mind, and the die is thrown. Tap again if you keep it.">🌀 ${d}</button>`).join("")}</div><div class="dev-hint">Fires the flavor here (danger gate bypassed for testing). Fight/chase/dangerous show a decline/flee choice before anything starts. <b>⚔ attack</b> frames YOU as the aggressor. Each combat round now writes a receipt + machine-tab log (🔬 Machine → Combat rounds → Copy).</div></div>`;
+    }<button class="dev-fire" data-fire-aggro="fight" title="SNG-246: fire a fight as the AGGRESSOR — the engage button reads 'Press the attack', not 'stand and meet it'">⚔ attack (you start it)</button>${["muddle", "sway", "command"].map(d => `<button class="dev-fire" data-mindtry="${d}" title="${d === "command" ? "A stranger walks into this story and commands you: the GM tells it, so it is a turn, and the die is thrown after. Try again if you keep your own mind." : "Something reaches for your mind, and the die is thrown. Tap again if you keep it."}">🌀 ${d}</button>`).join("")}</div><div class="dev-hint">Fires the flavor here (danger gate bypassed for testing). Fight/chase/dangerous show a decline/flee choice before anything starts. <b>⚔ attack</b> frames YOU as the aggressor. Each combat round now writes a receipt + machine-tab log (🔬 Machine → Combat rounds → Copy).</div></div>`;
   }
   const wasOpen = onPlayScreen(), reading = wasOpen ? storyPlace() : null;
   main += `<section class="story-col" id="story-so-far" aria-label="The story so far">${storyColumnHtml(turn?.narration || null, { telling: !!opts.thinking })}</section></div>`;

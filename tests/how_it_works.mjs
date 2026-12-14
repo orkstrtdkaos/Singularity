@@ -25425,7 +25425,7 @@ console.log("\n── §320 · the GM's money door — shown the purse and the m
     && /if \(moneyDetail\) world\.push\(`## MONEY/.test(GM320));
   const A320 = rd("app.js").replace(/\r\n/g, "\n").split("\n").filter(l => !/^\s*\/\//.test(l)).join("\n");
   check("§320: ⛑ the turn applies it by where the character stands, and a refusal is said under the beat — a purchase the purse could not cover never stands in the story",
-    /const rec = applyMoneyOps\(character, turn\.exchangeOps \|\| \[\], \{\n\s*regionId: hereRegionId\(\), economy: CONTENT\.rules\?\.economy \|\| null/.test(A320)
+    /const rec = applyMoneyOps\(character, (?:told809\?\.settle \? \[told809\.settle\] : )?turn\.exchangeOps \|\| \[\], \{\n\s*regionId: hereRegionId\(\), economy: CONTENT\.rules\?\.economy \|\| null/.test(A320)
     && /`The purse did not move: \$\{refused441\.join\("; "\)\}\.`/.test(A320));
 }
 
@@ -41229,7 +41229,7 @@ console.log("\n── §491 · nobody is hurt by the telling, and nobody is give
   const GM491 = rd("engine/gm.js"), G = await import("../engine/gm.js"), APP491 = rd("app.js");
   check("§491: ⛔ whose idea it was, and the words on the button, go to the telling, from a roll and from a thing that needs none", /const idea = resolution\?\.action\?\.idea;/.test(GM491) && /That has been said\. Go on from it/.test(GM491) && /\.\.\.\(choice\.from\?\.name \? \{ idea: \{ name: choice\.from\.name, says: choice\.says \|\| "" \} \} : \{\}\)/.test(APP491));
   check("§491: ⛔ a craft shows in what they do, and its name isn't a thing that acts in the telling (F196), alone and at a table", /The name is for you: in the telling it shows in how they speak, move or see/.test(GM491) && /Its name is for you, and is never written as a thing that acts/.test(rd("engine/round.js")));
-  check("§491: …and those words are asked for as a suggestion or a question, never a fact not yet shown", /a suggestion or a question and never a fact the telling has not shown/.test(GM491));
+  check("§491: …and those words are asked for as a suggestion or a question, never a fact not yet shown", /out of what they know or want, a suggestion and never a fact the telling has not shown/.test(GM491));
 }
 
 /* ═════ §492 — HOW THE LIST LEANS (CCODE-807) ═════ */
@@ -41346,7 +41346,7 @@ console.log("\n── §493 · a mind can be clouded, swayed or commanded, and t
   check("§493: ⛔ when it lands that well they aren't told (Erik: \"Yes.\"): no banner, no roll, only the tell", u.h.told === false && M.holdBanner(u.c) === null && M.rollSays(u.r.you) === null && M.cantBecause(u.c) === "Nothing else comes to mind." && /NOTHING_ELSE : "There is nothing else you can do\."/.test(APP));
   check("§493: …the buttons don't give it away, nor does the sheet", /h\.depth === "commanded" && h\.told !== false/.test(APP) && /filter\(c => c\.kind !== "mind" \|\| c\.told !== false\)/.test(APP));
   const unk = { choices: [] }; M.choicesHeld(u.c, unk);
-  check("§493: ⛔ …and a list the engine had to write itself doesn't either", unk.choices.length === 3 && !/told|obey|command|ledger/i.test(unk.choices.map(c => c.label).join()));
+  check("§493: ⛔ …and a list the engine had to write itself doesn't either", unk.choices.length === 3 && !/told|obey|command|\bme\b/i.test(unk.choices.map(c => c.label).join()) && unk.choices.every(c => /^Give Aske the ledger/.test(c.label)), JSON.stringify(unk.choices.map(c => c.label)));
   check("§493: …the GM knows, and is told to keep it", /THEY DON'T KNOW IT IS SOMEBODY ELSE'S DOING/.test(M.mindsHeldForGM(u.c)) && !/THEY DON'T KNOW/.test(M.mindsHeldForGM(a.c)));
 
   // ── the roll at the start of a turn ──
@@ -41449,6 +41449,72 @@ console.log("\n── §493 · a mind can be clouded, swayed or commanded, and t
   // ── the dice are thrown once ──
   check("§493: ⛔ a turn's roll is made once, however often the GM has to be asked", /if \(acting && !t\.rolled\)/.test(APP) && /\{ rolled: true \}/.test(APP) && /delete character\._mindTurn/.test(APP));
   check("§493: a list written under somebody else's will isn't counted as what they would think of", /if \(!held808\) noteChoices\(/.test(APP) && /if \(held808\?\.depth !== "commanded"\) leanChoices\(/.test(APP));
+}
+
+/* ═════ §494 — THE SIX THINGS FROM AEVI'S TEN MINUTES LIVE AND HER THIRTY-FIRST SITTING (CCODE-809) ═════ */
+{
+console.log("\n── §494 · money told is money moved, a comparison isn't a habit, and what's new is worth trying (CCODE-809) ──");
+  const T = await import("../engine/telling.js"), MO = await import("../engine/money.js"), MK = await import("../engine/market.js"), C = await import("../engine/choosing.js"), Q = await import("../engine/quests.js"), MH = await import("../engine/mindheld.js"), G = await import("../engine/gm_registry.js"), GM = await import("../engine/gm.js");
+  const APP = rd("app.js"), sums = s => MO.moneyNamed(s).map(x => `${x.amount} ${x.currency}`).join("; ");
+
+  // ── F202: the half-crystal ──
+  check("§494: a sum is read in words or figures, halves and quarters too", sums("the half-crystal") === "0.5 crystal" && sums("two and a half crystals, and three old coin") === "2.5 crystal; 3 coin" && sums("three quarters of a crystal") === "0.75 crystal" && sums("40 shards") === "40 null" && sums("two marks") === "2 marks", sums("two and a half crystals, and three old coin"));
+  check("§494: …and a thing that isn't counted is no sum", !sums("the crystal hums") && !sums("the mark on the board") && !sums("coin is found, never made"));
+  const told = `You count the half-crystal into Aske's palm where the crew can see it, the way you would settle a fee across a registry counter: plain, with nothing folded into it. He closes his hand without lifting it to the lamp and pockets it. “Coin's counted,” he says.`;
+  const act = "Hand Aske the half-crystal now, in front of the crew, and start down the grade", people = [{ name: "Corv" }, { name: "Aske Verrel" }], paid = T.moneyTold({ act, narration: told, people });
+  check("§494: ⛔ an act that hands over a sum, told as done, with no op: the engine has the op", JSON.stringify(paid) === JSON.stringify({ settle: { op: "pay", amount: 0.5, currency: "crystal", to: "Aske Verrel" } }), JSON.stringify(paid));
+  const purse = { purse: { crystal: 3, coin: 7, paper: 0, marks: 0, scrip: {} }, inventory: [] }, rec = MK.applyMoneyOps(purse, [paid.settle], { regionId: "valley", economy: rj("content/packs/core/rules/economy.json") });
+  check("§494: ⛔ …and the purse holds a half: 3 crystal is 2.5, and it is said", purse.purse.crystal === 2.5 && purse.purse.coin === 7 && /^Paid 0\.5 crystal to Aske Verrel$/.test(rec[0].said), JSON.stringify([purse.purse, rec]));
+  const poor = { purse: { crystal: 0, coin: 7, paper: 0, marks: 0, scrip: {} }, inventory: [] }, no = MK.applyMoneyOps(poor, [paid.settle], { regionId: "valley", economy: null })[0];
+  check("§494: …a purse that can't cover it says so, and isn't touched", no.ok === false && /not enough crystal/.test(no.why) && poor.purse.coin === 7);
+  const none = (o, why) => check(`§494: ⛔ it never pays ${why}`, !T.moneyTold({ act, narration: told, people, ...o })?.settle, JSON.stringify(T.moneyTold({ act, narration: told, people, ...o })));
+  none({ exchangeOps: [{ op: "pay", amount: 1 }] }, "when the GM's own op moved money"); none({ debtOps: [{ op: "record" }] }, "when the GM wrote it down as owed"); none({ before: [{ op: "pay", ok: true, currency: "crystal", amount: 0.5 }] }, "a fee that was paid the beat before");
+  none({ narration: "You put the half-crystal in his palm. He pushes it back with one finger." }, "what was handed back"); none({ narration: "You hold the half-crystal out. “I'll give you the half-crystal at the bottom,” you say." }, "what was only said"); none({ act: "Offer Aske a half-crystal to walk down" }, "an offer"); none({ pack: [{ name: "Cracked crystal" }] }, "when the crystal may be a thing of theirs");
+  const q1 = T.moneyTold({ act, narration: "You do it, and the crew sees it done." }), q2 = T.moneyTold({ act: "Thank her", narration: "Hessa counts three crystal into your palm and nods." });
+  check("§494: ⛔ where only one of the two says it, the GM is asked, and nothing is spent", q1.ask?.op === "pay" && !q1.settle && q2.ask?.op === "receive" && q2.ask.amount === 3, JSON.stringify([q1, q2]));
+  check("§494: …a sum counted out in the dark, or crystals that are loaded and not paid, is nobody's pay", !T.moneyTold({ act: "Count", narration: "You turn your back on the dark and count it out aloud, one coin to a number. You set three crystals in the frame." }));
+  const before = T.moneyToldForGM({ act, people }), after = T.moneyToldForGM({ act: "Walk on", last: q2.ask });
+  check("§494: ⛔ the GM has the op beside an act that hands over money, and is asked once about a sum left hanging", /"exchangeOps": \[\{"op":"pay","amount":0\.5,"currency":"crystal","to":"Aske Verrel"\}\]/.test(before) && /THE PURSE NEVER MOVED: “Hessa counts three crystal/.test(after) && /"op":"receive","amount":3/.test(after) && T.moneyToldForGM({ act: "Walk on" }) === null, `${before}\n${after}`);
+  check("§494: …in an ordinary turn only: not a question to the GM, not a round at the table, not a fight", /const told809 = ask \|\| turn\._round \|\| settled \? null : moneyTold\(/.test(APP) && /if \(told809\?\.ask\) character\._moneyTold = told809\.ask; else delete character\._moneyTold;/.test(APP));
+
+  // ── F203: the clerk ──
+  const tell = ["You look at the rope the way you would look at a column of figures.", "He holds still with the cuff out.", "You name the price the way you would name a fee to a clerk: plain.", told], said = T.framesForGM(tell);
+  check("§494: ⛔ a comparison made twice in four tellings is named to the GM, and not to be made again", /"the way you would …" has been in 3 of the last 4/.test(said) && /name a fee to a clerk/.test(said) && /Not once in this telling/.test(said), said);
+  check("§494: …the plain ones (\"as if\", \"like a\") only when every telling has them, and what people say isn't counted", T.framesForGM(["It moves like a door.", "It hums like a bee."]) === null && !!T.framesForGM(["It moves like a door.", "It hums like a bee.", "He runs like a deer.", "She stands like a post."]) && T.comparisonsIn("“Do it the way you would at home,” he says.").length === 0);
+  check("§494: …and the test report counts how often it was said again anyway", (() => { const c = {}; T.noteFrames(c, tell, "You ask, the way you would ask a clerk."); T.noteFrames(c, tell, "You ask."); return c._framesTold.warned === 2 && c._framesTold.again === 1; })() && /telling: c\._framesTold/.test(rd("engine/devreport.js")));
+  const env = { character: { npcRegistry: {}, _moneyTold: null }, resolution: { action: { label: act } }, sceneTurns: tell.map(narration => ({ narration })), sceneState: { npcsPresent: people }, app: {} }, row = k => G.GM_CONTEXT.find(r => r.key === k).build(env);
+  const sys = GM.tierParts({ character: { name: "Tam", subAttributes: {}, attributes: {}, abilities: [] }, location: { id: "cut", name: "Orrin's Cut" }, moneyToldDetail: row("moneyToldDetail"), framesUsedDetail: row("framesUsedDetail"), rules: {}, time: {} });
+  check("§494: both reach the GM, after the last cache point", sys.player.some(p => /^## MONEY CHANGES HANDS ONLY IN THE OPS/.test(p)) && sys.player.some(p => /^## ALREADY SAID THAT WAY/.test(p)) && ![...sys.system, ...sys.world].some(p => /ALREADY SAID THAT WAY\n/.test(p)));
+
+  // ── F198: what is new is worth trying ──
+  const crafts = [{ id: "a", name: "A", chance: 60 }, { id: "b", name: "B", chance: 55 }, { id: "c", name: "C", chance: 50 }], ch = { name: "M", lean: { lead: "new" }, subAttributes: { reason: 5, wits: 3, craft: 2, presence: 1 } }, pairOf = at => C.waysOfThinking(ch, { crafts, day: 9, pairChance: (x, y) => at[[x, y].sort().join("+")] ?? 10 }).braid?.map(x => x.id).sort().join("+") || null;
+  check("§494: ⛔ two crafts are offered together only where the two TOGETHER could go either way or better", pairOf({}) === null && pairOf({ "b+c": 45 }) === "b+c" && pairOf({ "b+c": 39 }) === null && C.EVEN_CHANCE === 40);
+  const ways = C.waysOfThinking(ch, { crafts, day: 9 }), list = () => [{ label: "look" }, { label: "pair", comboAbilities: ["a", "b"] }, { label: "one", abilityId: "c" }], led = at => { const l = list(); C.leadWith(l, ways, { chanceOf: c => at[c.label] }); return l.map(c => c.label).join(" "); };
+  check("§494: ⛔ …and \"something new\" never opens with a long shot, whatever the GM made of it", led({ look: 80, pair: 18, one: 60 }) === "one look pair" && led({ look: 80, pair: 55, one: 60 }).startsWith("pair") && led({ look: 80, pair: 18, one: 12 }).startsWith("look"), [led({ look: 80, pair: 18, one: 60 }), led({ look: 80, pair: 55, one: 60 }), led({ look: 80, pair: 18, one: 12 })].join(" | "));
+  check("§494: the button, the order and the pair all read one chance", /const chance = chanceOnCard\(c, action,/.test(APP) && /chanceOf: c => \(c\.trivial && !c\.abilityId \? 100 : cardChance\(c\)\)/.test(APP) && /pairChance: \(a, b\) => cardChance\(\{ comboAbilities: \[a, b\], novel: true/.test(APP) && /return chanceOnCard\(c, action,/.test(APP));
+  check("§494: …and a list with nothing new to lead with says so", /Nothing you haven’t tried lately has a fair chance here/.test(APP) && /leanChipsHtml\(\) \+ nothingNewHtml\(\)/.test(APP));
+
+  // ── F201: a companion's own words, and not every turn ──
+  const real = [["Have Quill say what she makes of the singing note", "That note keeps time with him. Listen — it stops when he stops.", "Quill", 1], ["Ask Hessa quietly what she makes of him", "Does his face mean anything to you, Hessa?", "Hessa Dunmarrow", 0], ["Ask Quill whether the threads came off a pack-cord", "Those threads — are they line-hemp or pack-cord? Can you tell by the twist?", "Quill", 0], ["Ask Quill to read the tally-board's ink", "The order of the ink will tell us things the keeper won't. Shall I look at that, not the keeper?", "Quill", 1], ["Fall back beside Hessa and ask what she watched", "Hessa, you watched the loading line. Who touched the third sledge?", "Hessa Dunmarrow", 0], ["Ask Marrow whether anything on the stair is ending", "What is ending on the east stair?", "Marrow", 0], ["Ask Marrow what the fear looks like", "What do you see on me?", "Marrow", 0], ["Ask Dray who else has touched the board", "Before we knock, ask him who else has a hand on that board.", "Quill", 1]];
+  check("§494: ⛔ a companion never asks themselves the player's question (eight buttons from live play)", real.every(([l, s, n, w]) => C.theirOwnWords(l, s, n) === !!w), real.filter(([l, s, n, w]) => C.theirOwnWords(l, s, n) !== !!w).map(x => x[1]).join(" | "));
+  const idea = () => [{ label: "Ask Marrow whether the stair is ending", from: "marrow", says: "What is ending on the east stair?" }, { label: "Read the dust", abilityId: "a" }], beside = [{ id: "marrow", name: "Marrow" }], due = idea(), early = idea(), r1 = C.cleanFrom(due, beside, { due: true }), r2 = C.cleanFrom(early, beside, { due: false });
+  check("§494: ⛔ …the choice keeps whose idea it was and drops the words; one that comes before its turn is the character's own", r1.theirs === 1 && due[0].from.name === "Marrow" && !due[0].says && r2.theirs === 0 && !early[0].from && !early[0].says && early.length === 2, JSON.stringify([due, early]));
+  let ago = { name: "M" }, came = 0; for (let i = 0; i < 12; i++) { const w = C.waysOfThinking(ago, { crafts, beside }), l = idea(); const t = C.cleanFrom(l, beside, { due: w.due }); C.noteChoices(ago, l, w, t); came += t.theirs; }
+  check("§494: ⛔ with a GM that offers one every turn, one in three is shown as theirs", came === 4, String(came));
+  check("§494: …and it is told when none is wanted, and whose words they are", /no idea of theirs this turn/.test(C.waysForGM(C.waysOfThinking({ name: "M", subAttributes: { reason: 5, wits: 3, craft: 2, presence: 1 } }, { crafts, beside }))) && /Never the character's question to them/.test(rd("engine/gm.js")));
+
+  // ── F200: the Writing Case ──
+  const stage = { id: "s2", objective: "Compare the Writing Case notes you have kept.", anchors: [{ kind: "item", id: "Writing Case", name: "Writing Case" }, { kind: "people", id: "figurist", name: "figurist" }] }, quest = (over = {}) => ({ id: "door", title: "The Thin Door", structured: true, status: "active", tier: "personal", arcId: "m_personal_arc", stageIndex: 0, stages: [stage], ...over }), holder = { npcRegistry: { corv: { id: "corv", name: "Corv", inventory: [{ name: "Writing Case" }] } }, inventory: [] };
+  const gone = Q.stageThingsGone({ inventory: [] }, quest(), stage);
+  check("§494: ⛔ a stage that names a thing they have lost says it is gone", /You no longer have the Writing Case: get it back, or find another way/.test(Q.thingsGoneSaid(gone)) && /THE WRITING CASE THIS STAGE NAMES ISN'T IN THEIR PACK ANY MORE\. Never tell it as if it were there/.test(Q.structuredQuestsForGM({ name: "M", inventory: [], quests: [quest()] })), JSON.stringify(gone));
+  check("§494: …says who has it when somebody does, and nothing while it is in the pack, or on a quest that was never written round it", /^Corv has the Writing Case now\.$/.test(Q.thingsGoneSaid(Q.stageThingsGone(holder, quest(), stage))) && !Q.stageThingsGone({ inventory: [{ name: "Writing Case" }] }, quest(), stage).length && !Q.stageThingsGone({ inventory: [{ name: "Old tin", customName: "Writing Case" }] }, quest(), stage).length && !Q.stageThingsGone({ inventory: [] }, quest({ tier: "regional", arcId: null }), stage).length);
+  check("§494: …in the sidebar, the log, the quest's own page and the character's", (APP.match(/\$\{thingsGoneHtml\(q\)\}/g) || []).length === 2 && /\$\{thingsGoneHtml\(x\)\}<\/button>/.test(APP) && /done \? "" : thingsGoneHtml\(q, s\)/.test(APP));
+
+  // ── F199: the command has something in it ──
+  const obey = (words, toldIt = true, by = "Aske") => MH.obeying({ depth: "commanded", by, told: toldIt, words }, []).map(c => c.label);
+  check("§494: ⛔ the three ways of obeying name what was commanded, even written by the engine", obey("Go back the way you came.").every(l => /Go back the way you came/.test(l)) && obey("You will go back the way you came", false)[0] === "Go back the way you came", obey("You will go back the way you came", false).join(" | "));
+  check("§494: …one who doesn't know it reads it as their own idea, the right way round", obey("Give me the ledger", false)[0] === "Give Aske the ledger" && !/told|obey|\bme\b/i.test(obey("Give me the ledger", false).join()) && obey("Bring what is mine", false)[0] === "Do the one thing that seems right" && obey("", true)[0] === "Do as you were told, every word of it", obey("Give me the ledger", false).join(" | "));
+  check("§494: ⛔ the Command button goes the whole way: the GM tells a stranger to the brink and writes both lists, and the die is the real one", /if \(does === "command" && !isCommanded\(character\)\) \{/.test(APP) && /send the "hold" in \\`mindOps\\` with its "words" and all three of its own "choices"/.test(APP) && /if \(character\._mindTest\) people\.unshift\(/.test(APP) && /delete character\._mindTest;/.test(APP) && /if \(!isDev\(\) \|\| busy \|\| !turn \|\| mindFight\(\)\) return;/.test(APP));
 }
 
 /* ══════════ REPORT ══════════ */

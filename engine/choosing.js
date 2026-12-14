@@ -29,10 +29,10 @@ export function strongest(subs) {
 }
 
 /** What this character would think with. `crafts`: the ones they hold, each with the `chance` it has here (null where that can't be told). `beside`: who is with them and could have an idea. Pure. */
-export function waysOfThinking(character, { background = null, crafts = [], missing = [], beside = [], day = null, kind = null, hard = -15 } = {}) {
+export function waysOfThinking(character, { background = null, crafts = [], missing = [], beside = [], day = null, kind = null, hard = -15, pairChance = null } = {}) {
   const bio = character?.bio && typeof character.bio === "object" ? character.bio : {}, lean = leaningNow(character), fresh = freshFrom(crafts, character, { day, kind }), tired = tiredLead(character);
   return {
-    lean, fresh, braid: lean.lead === "new" ? untriedPair(crafts, fresh, character) : null, tired: tired ? { id: tired, name: arr(crafts).find(c => c.id === tired)?.name || tired } : null,
+    lean, fresh, braid: lean.lead === "new" ? untriedPair(crafts, fresh, character, pairChance) : null, tired: tired ? { id: tired, name: arr(crafts).find(c => c.id === tired)?.name || tired } : null,
     name: character?.name || "the character", ...strongest(character?.subAttributes),
     best: arr(crafts).filter(c => c.id && Number.isFinite(c.chance)).sort((a, b) => b.chance - a.chance).slice(0, 3),
     work: [background?.name || words(character?.background, 40).replace(/[-_]+/g, " "), words(background?.gmHint || background?.description, 170), words(bio.livelihood, 170)].filter(Boolean),
@@ -53,7 +53,7 @@ export function waysForGM(w) {
     w.moves ? `- WHAT MOVES THEM: ${line(w.moves)}` : null,
     leanLine(w),
     w.missing.length ? `- NO CRAFT FOR: ${w.missing.join(", ").toLowerCase()}.` : null,
-    w.beside.length ? `- BESIDE THEM, and may think of what they wouldn't: ${w.beside.map(b => `${b.name} [${b.id}]`).join(", ")}.${w.due ? " It has been a while: one of this turn's choices is an idea of theirs." : ""}` : null,
+    w.beside.length ? `- BESIDE THEM, and may think of what they wouldn't: ${w.beside.map(b => `${b.name} [${b.id}]`).join(", ")}.${w.due ? ` It has been a while: one of this turn's choices is an idea of theirs, with what they say to ${w.name} for it.` : ` ⛔ They had one lately: no idea of theirs this turn, and no "from" with their name.`}` : null,
   ].filter(Boolean);
   return lines.length ? lines.join("\n") : null;
 }
@@ -85,6 +85,9 @@ export const tiredLead = (character) => { const last = (Array.isArray(character?
 
 /** The crafts they hold, could land here, and haven't reached for: never used, not for a week, or not in a place of this kind. At most four, the longest left first. Pure. */
 export const QUIET_DAYS = 7, FAIR_CHANCE = 25;
+/** ⛔ CCODE-809 (Aevi's F198): two crafts that each clear the floor are ONE act when joined, rolled at the surcharge a new use pays, and that led the list at under 20 in 100. "Could go either way" is the least that may
+ *  open it: what is new is meant to be worth trying. */
+export const EVEN_CHANCE = 40;
 export function freshFrom(crafts, character, { day = null, kind = null } = {}) {
   const p = character?.practice || {}, led = new Set(arr(character?._choiceLed).slice(-LED_RUN));
   return arr(crafts).filter(c => c.id && Number.isFinite(c.chance) && c.chance >= FAIR_CHANCE && !led.has(c.id)).map(c => {
@@ -93,11 +96,12 @@ export function freshFrom(crafts, character, { day = null, kind = null } = {}) {
     return { id: c.id, name: c.name, chance: c.chance, why, rank };
   }).filter(c => c.rank).sort((a, b) => b.rank - a.rank || b.chance - a.chance).slice(0, 4);
 }
-/** Two crafts they hold and have never used together: one of the likeliest here, with one they haven't reached for. Null when every such pair has been tried. Pure. */
-function untriedPair(crafts, fresh, character) {
+/** Two crafts they hold and have never used together: one of the likeliest here, with one they haven't reached for. `pairChance(a, b)` is what the two land at TOGETHER, as their button would say it. Null when every such pair
+ *  has been tried, or is too long a shot. Pure. */
+function untriedPair(crafts, fresh, character, pairChance = null) {
   const done = character?.practice?.coActivations || {}, tried = (a, b) => [[a, b], [b, a]].some(x => done[x.join("+")] || done[x.join("|")]);
   const able = arr(crafts).filter(c => c.id && Number.isFinite(c.chance) && c.chance >= FAIR_CHANCE).sort((a, b) => b.chance - a.chance);
-  for (const f of arr(fresh)) for (const c of able.slice(0, 5)) if (c.id !== f.id && !tried(c.id, f.id)) return [{ id: c.id, name: c.name }, { id: f.id, name: f.name }];
+  for (const f of arr(fresh)) for (const c of able.slice(0, 5)) if (c.id !== f.id && !tried(c.id, f.id) && (!pairChance || pairChance(c.id, f.id) >= EVEN_CHANCE)) return [{ id: c.id, name: c.name }, { id: f.id, name: f.name }];
   return null;
 }
 
@@ -122,15 +126,17 @@ export function boldness(choice, families = [], table = null) {
 }
 
 /** The list put in the order the settings ask for. Only the character's OWN choices move, among the places they hold: an idea of somebody beside them, a reach, a fight on offer and a question for another
- *  player stay where they are. Nothing is added or taken away. Changes the list; returns the craft that leads it ("" when no craft does). */
-export function leadWith(choices, ways, { familiesOf = () => [], table = null } = {}) {
+ *  player stay where they are. Nothing is added or taken away. `chanceOf(choice)`: what its button will say; "something new" never opens with a thing that is likely to go wrong. Changes the list; returns the craft
+ *  that leads it ("" when no craft does). */
+export function leadWith(choices, ways, { familiesOf = () => [], table = null, chanceOf = null } = {}) {
   if (!Array.isArray(choices) || !ways) return "";
   const at = choices.map((c, i) => i).filter(i => { const c = choices[i]; return c && c.label && !c.from && !c.encounterId && !c.emergenceId && !c.toPartner; }), crafts = c => [c.abilityId, ...arr(c.comboAbilities)].filter(Boolean);
   const { lead, stance } = ways.lean || {}, best = arr(ways.best).map(c => c.id), fresh = arr(ways.fresh).map(c => c.id), good = new Set(arr(ways.strong).map(([k]) => k)), place = (list, c, top) => { const n = crafts(c).map(id => list.indexOf(id)).filter(i => i >= 0); return n.length ? top - Math.min(...n) * 0.2 : 0; };
+  const long = c => { const n = chanceOf ? chanceOf(c) : null; return Number.isFinite(n) && n < EVEN_CHANCE; };
   const worth = c => {
     let s = 0;
     if (lead === "best") s += Math.max(place(best, c, 3), good.has(c.subAttribute) ? 1.5 : 0);
-    if (lead === "new") s += arr(c.comboAbilities).length > 1 ? 3.2 : Math.max(place(fresh, c, 3), crafts(c).length ? 0 : 1);
+    if (lead === "new") s += long(c) ? -1 : arr(c.comboAbilities).length > 1 ? 3.2 : Math.max(place(fresh, c, 3), crafts(c).length ? 0 : 1);
     if (stance === "cautious" || stance === "aggressive") s += boldness(c, crafts(c).flatMap(id => familiesOf(id) || []), table) * (stance === "aggressive" ? 2.5 : -2.5);
     return s;
   };
@@ -154,14 +160,21 @@ export function cleanBraids(choices, held = []) {
   }
 }
 
-/** Whose idea each choice is, made sure of: "reach", or somebody who is there (by id or by name) with what they say. Anything else is the character's own, and has no mark. Changes the choices; returns how
- *  many are somebody else's and how many a reach. */
-export function cleanFrom(choices, beside = []) {
+/** ⛔ CCODE-809 (Aevi's F201) — IS THAT THEIRS TO SAY, OR THE PLAYER'S QUESTION PUT IN THEIR MOUTH? "Ask Marrow what is ending on the stair" came back with Marrow saying "What is ending on the east stair?", and "Ask Hessa…" with
+ *  Hessa saying "Does his face mean anything to you, Hessa?". Theirs when they don't speak to themselves by name, and when a choice that is asking THEM doesn't have them ask it. Pure. */
+export function theirOwnWords(label, says, name) {
+  const first = plain(String(name || "").split(/\s+/)[0]), s = ` ${plain(says)} `, l = plain(label); if (!first) return true;
+  if (s.includes(` ${first} `) && !/\b(?:I|I['’]m|my name)\b/.test(String(says))) return false;
+  return !(/^(?:ask|have|get|let|turn|go|say|put)\b/.test(l) && ` ${l} `.includes(` ${first} `) && /\?\s*$/.test(String(says).trim()) && !/\bI\b/.test(String(says)));
+}
+/** Whose idea each choice is, made sure of: "reach", or somebody who is there (by id or by name) with what they say. Anything else is the character's own, and has no mark. `due`: whether an idea of theirs was asked for; one
+ *  that comes anyway stays on the list as the character's own (it came on 12 lists of 17, and about one in three was meant). Changes the choices; returns how many are somebody else's and how many a reach. */
+export function cleanFrom(choices, beside = [], { due = true } = {}) {
   let theirs = 0, reach = 0;
   for (const c of arr(choices)) {
     const f = plain(c.from), who = f ? arr(beside).find(b => [b.id, b.name, String(b.name).split(/\s+/)[0]].some(x => plain(x) === f)) : null, says = words(c.says, 140).replace(/^["“”]+|["“”]+$/g, "");
     delete c.from; delete c.says;
-    if (who) { c.from = { id: who.id, name: who.name }; if (says) c.says = says; theirs++; } else if (f === "reach") { c.from = "reach"; reach++; }
+    if (who) { if (due && !theirs) { c.from = { id: who.id, name: who.name }; if (says && theirOwnWords(c.label, says, who.name)) c.says = says; theirs++; } } else if (f === "reach") { c.from = "reach"; reach++; }
   }
   return { theirs, reach };
 }

@@ -115,6 +115,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     keeper: c._keeperTrial || null,
     // CCODE-803: the choices, held against who they were for: how many lead with what the character is good at, whether the hardest is in their own field, and how often a companion gets a word in.
     choices: c._choiceFit || null,
+    // CCODE-809: how many tellings were asked not to make the comparison the last few made, how many made it anyway, and money the engine had to move because the telling did and the GM's ops didn't.
+    telling: c._framesTold || c._moneyMoved ? { frames: c._framesTold || null, money: c._moneyMoved || null } : null,
     // CCODE-795: what play has written on people's sheets, by rule, newest last.
     sheets: (c.sheetChanges || []).slice(-30),
     ops: {

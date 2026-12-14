@@ -16,6 +16,7 @@ import { createWake } from "./wake.js"; // SNG-204: a significant outcome leaves
 import { addHolding } from "./holdings.js";              // ⛔ SNG-579: an ending that says "you own a ship" has to hand one over
 import { carriageOf, CARRIAGE_KINDS } from "./carriage.js"; // …and a hold that moves is validated, never taken on trust
 import { recordDeed } from "./reputation.js";   // SNG-282: a resolved quest is a deed, and deeds travel
+import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
 import { renderNamesDeep } from "./names.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
 
 /** SNG-217: models often "type" \n / \t as the literal two-character escape inside their JSON strings.
@@ -1605,6 +1606,19 @@ export function questArcRanOn(q, arcs = [], stageOf = null) {
   return at >= total ? { arc: arc.name, stage: arc.stages[total - 1]?.name || null, at, of: total } : null;
 }
 
+/** ⛔ CCODE-809 (Aevi's F200) — A STAGE THAT LEANS ON A THING THEY NO LONGER HAVE. A person's own quest is written round what they were carrying the day it was written: "compare the Writing Case notes you have kept" went on being
+ *  asked after a man with a hooked blade had walked off with the case. The things such a stage names that aren't in the pack, each with who carries it now if somebody does. ⚠️ Only their own quest: nobody else's names an item it
+ *  knows they had, and one that asks them to FIND a thing says so with `requires`. Pure. */
+export function stageThingsGone(character, quest, stage) {
+  if (!quest?.structured || quest.status !== "active" || !(quest.tier === "personal" || /_personal_arc$/.test(String(quest.arcId || "")))) return [];
+  return (Array.isArray(stage?.anchors) ? stage.anchors : []).filter(a => a?.kind === "item" && a.name && !resolveInventoryItem(character, { name: a.name }) && !resolveInventoryItem(character, { name: String(a.id || a.name) }))
+    .map(a => { const by = Object.values(character?.npcRegistry || {}).find(n => Array.isArray(n?.inventory) && n.inventory.length && resolveInventoryItem({ inventory: n.inventory.filter(i => i?.name) }, { name: a.name })); return { name: a.name, with: by?.name || null }; });
+}
+/** The same as the player reads it, under the stage: "" when nothing is missing. Pure. */
+export function thingsGoneSaid(gone) {
+  return (gone || []).map(g => (g.with ? `${g.with} has the ${g.name} now.` : `You no longer have the ${g.name}: get it back, or find another way to do this.`)).join(" ");
+}
+
 export function structuredQuestsForGM(character, opts = {}) {
   // ⛔ READ THROUGH THE DEF. The record is progress; the words are content. Without this the GM was handed
   // three live quests whose every stage was `{}` and narrated around the hole.
@@ -1616,6 +1630,8 @@ export function structuredQuestsForGM(character, opts = {}) {
     const stage = q.stages[q.stageIndex] || q.stages[q.stages.length - 1];
     const open = routesForCharacter(q, character).filter(r => r.open).map(r => r.trad);
     let line = `- [${q.id}] ${q.title} (axis: ${q.axis || "?"}) — STAKES: ${q.stakes}\n  Now: ${stage?.objective || "resolve"}${stage?.condition ? ` (${stage.condition})` : ""}${open.length ? `\n  This character's domains open: ${open.join(", ")}` : ""}`;
+    const gone = stageThingsGone(character, q, stage);
+    if (gone.length) line += `\n  ⛔ ${gone.map(g => `THE ${g.name.toUpperCase()} THIS STAGE NAMES ISN'T IN THEIR PACK ANY MORE${g.with ? `: ${g.with} has it` : ""}.`).join(" ")} Never tell it as if it were there. The stage still stands, and its means have changed: it can be got back, or what was in it remembered, or the same thing learned from somebody else. Let that be part of the story, and take any of them as doing what the stage asks.`;
     const ran = questArcRanOn(q, opts.arcs, opts.stageOf);
     if (ran) line += `\n  ⚠ THE WORLD HAS MOVED PAST THIS QUEST'S OPENING: ${ran.arc} now stands at its last stage${ran.stage ? `, "${ran.stage}"` : ""}. Play this as where it began, or as what is left to settle in its wake. Never say it is only starting.`;
     // SNG-343 — ⚠️ AND IF THIS STAGE'S TEXT WAS SEVERED, SAY SO. A store-time cap cut six of Splarf's

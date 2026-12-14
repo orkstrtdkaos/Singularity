@@ -10714,8 +10714,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290650157,
-  "rev": 532,
+  "updatedAt": 1797290674711,
+  "rev": 533,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -16360,7 +16360,49 @@
       "room": "The Low Yard Gate",
       "on": true,
       "seen": 7,
-      "bent": 1
+      "is": "mystery",
+      "answer": "Aske Verrel, a cantor trained in Ashwarden work, cut the drainage notch and tied the parcel. The hemp threads caught in his cuff came from the parcel-wax he used. He works for the thin man in the grey coat, who orchestrates the drift's feeding. Verrel serves the thin man's design—or answers to something the thin man fears more than he fears the law. The drift's growth demands a cantor's hand: only trained work cuts stone right, ties parcels that hold…",
+      "clues": [
+        {
+          "what": "Aske Verrel's left coat cuff with the pale hemp threads caught in its weave, and his hands and sleeves without grey felt or blade-oil on them",
+          "where": "On Verrel himself, visible if he is questioned or brought to account"
+        },
+        {
+          "what": "A second notch-cut tool or a parcel-tying rope that matches the wax and hemp in Verrel's cuff",
+          "where": "In the cantor's quarters, or hidden somewhere on the Choir's grounds near where Verrel works"
+        },
+        {
+          "what": "Verrel's own mark or initials on the inside of the parcel, or a matching wax seal he uses for his own tallies",
+          "where": "Inside the parcel at the drainage cut, visible when it is opened"
+        },
+        {
+          "what": "Verrel's admission, or Berrin's second ledger connecting the rope-coil to the thin man, matched against Verrel's work-rotation on the days the notch was cut",
+          "where": "Pressed by Vell with both records in hand, or overheard by another cantor who knows Verrel's schedule"
+        },
+        {
+          "what": "The thin man's answer to the question 'who trained you to cut stone like a cantor,' or a name spoken aloud under oath",
+          "where": "From the thin man's own mouth, or from Ansel if he is told what the parcel proves"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-choir-that-means-nothing",
+        "name": "The Choir That Means Nothing"
+      },
+      "why": "A cantor's mark on the notch and parcel ties the drift's expansion directly to its source: not accident, not sabotage, but deliberate keeping-alive of what sleeps beneath. Verrel's hand proves the Choir is not unmoored…",
+      "herring": "The flat tone from the crest was a signal—Quill assumes it is the thin man singing to call Verrel or to mark time. It is not. The tone is Verrel himself, a cantor keeping the drift's edge open while he works. The thin man came down only…",
+      "end": "Verrel's hemp threads are examined under Plain Seeing and matched to the parcel-wax. Ilse Corvane Hathe, who knows every cantor's hand, is brought to the drainage cut and identifies Verrel's notch-work by its angle and depth. Verrel confesses when confronted with Berrin's…",
+      "left": {
+        "how": "somebody",
+        "what": "Ilse Corvane Hathe works it out from the parcel alone—a cantor's tie, a cantor's wax, a cantor's notch—and names Verrel to the old choirmaster. The drift's expansion becomes Ilse's burden to manage.",
+        "who": "Ilse Corvane Hathe",
+        "days": 6
+      },
+      "by": [
+        "Aske Verrel"
+      ],
+      "since": 7,
+      "filed": 9
     }
   ],
   "_caseNo": 16,
@@ -16494,10 +16536,10 @@
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 11,
+    "asked": 12,
     "failed": 2,
-    "mystery": 8,
-    "back": 8,
+    "mystery": 9,
+    "back": 9,
     "owed": 1,
     "mood": 1,
     "same": 2,
@@ -16506,9 +16548,9 @@
     "answered": 1,
     "letGo": 0,
     "left": 0,
-    "ms": 326227,
-    "read": 66082,
-    "wrote": 27764,
+    "ms": 352227,
+    "read": 72413,
+    "wrote": 29918,
     "log": [
       {
         "day": 7,
@@ -16650,6 +16692,15 @@
         "ask": "who the thin man in the grey coat is, and why he came down for the parcel in plain sight",
         "is": "bent",
         "to": "What the Water Remembers"
+      },
+      {
+        "day": 7,
+        "id": "m16",
+        "ask": "who the thin man in the grey coat is, and why he came down for the parcel in plain sight",
+        "is": "mystery",
+        "to": "The Choir That Means Nothing",
+        "bigger": true,
+        "why": "A cantor's mark on the notch and parcel ties the drift's expansion directly to its source: not accident, not sabotage, but deliberate keeping-alive of what sleeps beneath. Verrel's hand proves the Choir is not unmoored…"
       }
     ],
     "cut": 5,

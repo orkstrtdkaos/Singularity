@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 126,
+  "xp": 131,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -73,7 +73,7 @@
   "maxHealth": 43,
   "health": 43,
   "maxEnergy": 113,
-  "energy": 113,
+  "energy": 108,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -205,39 +205,28 @@
         "narration": "You let the lamp burn low and sleep takes you in shallow pieces. The pilings talk to themselves all night, and each time you surface the bench is a little colder under your back. Carol Lyall does not go home. She sits on an upturned float at the foot of the bench with a net across her knees, mending it by feel, and neither of you says anything about that.\n\nWhen the dark at the open end goes from black to the grey of old slate, the rib has stiffened into one long ache, but it holds. Marrow is already off its perch and standing on the lip of the boards, looking down. Carol lifts the guttering lamp from the bench, trims the wick with two fingers until it steadies, and puts it in your hand without a word. Ilse is gone from the shed's end. A wet print of her sandal is drying on the planks where she stood.\n\nThe ladder down to the piling walk is tar-black and slick. You take it one rung at a time with the lamp hooked on your wrist, your bound ribs complaining at every reach. Below, the water moves under the boards in slow, heavy folds, and the posts stand out of it in a crooked row, green to the waterline. Marrow drops from the boards and lands on the first post. It walks the cap of each one in turn, counting without being asked, and stops at the third.",
         "at": "2026-12-14T04:54:23.398Z",
         "day": 2
+      },
+      {
+        "player": "Lower the lamp to the water left of the third post and look closely at what sits low under the boards",
+        "summary": "At first light Maren lowered Carol's lamp under the third post and found a banded, spiral-wound made thing wedged against the piling, built to turn the eye away.",
+        "narration": "You crouch on the slick planks and lower Carol's lamp over the edge until its light lies on the water left of the third post. The green fur on the pilings parts along a line too straight to be growth. Low under the boards, just above the waterline, something sits wedged against the post: a flat lozenge of grey-brown stuff the size of a bread board, banded like old net-cord and packed tight with fibre. It is not rot and not driftwood. A hand made it, and a patient one.\n\nMarrow drops to the rail beside you and looks where the light does, which is as close to agreement as it gets. You find the pattern before you find a word for it: the bands run in an unclosed spiral, the same turn your notebook failed to read on the Tide Steps landing, and the tilt of the whole thing pulls the eye along the planks away from the post. Your own gaze has slid off it twice already. You hold it back by force and look again, and the cord holds in place by a tension that feels like leaning on a closed door.\n\nBehind you the shed is silent, and Carol will want the first word of this. Whatever the lozenge is, it was set here by someone who did not want the third post looked at, and it is still working.",
+        "degree": "success",
+        "at": "2026-12-14T04:55:01.629Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You let the lamp burn low and sleep takes you in shallow pieces. The pilings talk to themselves all night, and each time you surface the bench is a little colder under your back. Carol Lyall does not go home. She sits on an upturned float at the foot of the bench with a net across her knees, mending it by feel, and neither of you says anything about that.\n\nWhen the dark at the open end goes from black to the grey of old slate, the rib has stiffened into one long ache, but it holds. Marrow is already off its perch and standing on the lip of the boards, looking down. Carol lifts the guttering lamp from the bench, trims the wick with two fingers until it steadies, and puts it in your hand without a word. Ilse is gone from the shed's end. A wet print of her sandal is drying on the planks where she stood.\n\nThe ladder down to the piling walk is tar-black and slick. You take it one rung at a time with the lamp hooked on your wrist, your bound ribs complaining at every reach. Below, the water moves under the boards in slow, heavy folds, and the posts stand out of it in a crooked row, green to the waterline. Marrow drops from the boards and lands on the first post. It walks the cap of each one in turn, counting without being asked, and stops at the third.",
-      "sceneSummary": "Maren slept out the night in the netting shed, then took Carol's lamp down the ladder to the piling walk at first light with Marrow, who stopped at the third post.",
+      "narration": "You crouch on the slick planks and lower Carol's lamp over the edge until its light lies on the water left of the third post. The green fur on the pilings parts along a line too straight to be growth. Low under the boards, just above the waterline, something sits wedged against the post: a flat lozenge of grey-brown stuff the size of a bread board, banded like old net-cord and packed tight with fibre. It is not rot and not driftwood. A hand made it, and a patient one.\n\nMarrow drops to the rail beside you and looks where the light does, which is as close to agreement as it gets. You find the pattern before you find a word for it: the bands run in an unclosed spiral, the same turn your notebook failed to read on the Tide Steps landing, and the tilt of the whole thing pulls the eye along the planks away from the post. Your own gaze has slid off it twice already. You hold it back by force and look again, and the cord holds in place by a tension that feels like leaning on a closed door.\n\nBehind you the shed is silent, and Carol will want the first word of this. Whatever the lozenge is, it was set here by someone who did not want the third post looked at, and it is still working.",
+      "sceneSummary": "At first light Maren lowered Carol's lamp under the third post and found a banded, spiral-wound made thing wedged against the piling, built to turn the eye away.",
       "choices": [
         {
-          "label": "Lower the lamp to the water left of the third post and look closely at what sits low under the boards",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Go back up and tell Carol what you have seen so far, as you promised, before you touch anything",
+          "label": "Climb back up and tell Carol first, as you promised, what sits under her pilings",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
             "falsehood_truth": 0.2
           },
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
             "help",
@@ -252,30 +241,32 @@
           "_n": 2
         },
         {
-          "label": "Let Marrow say what it makes of the third post before you decide how near to go",
+          "label": "Take the lamp closer and work out how the banding is tied off, to learn what holds it and what would undo it",
           "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
+          "subAttribute": "reason",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
+            "study",
             "careful"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "order_sense",
+          "spend": "standard",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 3
+          "_n": 0
         },
         {
-          "label": "Read the made thing's whole shape at once: how it was built, what it was set there to do, and who it answers to",
+          "label": "Read the whole piling row at once, and trace every turn of the spiral to find what it hides and who set it",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "concrete_abstract": 0.3
+            "falsehood_truth": 0.3
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
@@ -290,31 +281,90 @@
           "encounterId": null,
           "emergenceId": null,
           "_n": 1
+        },
+        {
+          "label": "Lean out and cut the cord with a drawn line, and see what it was holding back",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "destruction_creation": -0.3
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "risky",
+            "attack"
+          ],
+          "abilityId": "cutting_figure",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 3,
-        "energy": 36,
-        "inventoryAdd": [],
-        "inventoryRemove": [],
-        "xp": 0
+        "health": 0,
+        "energy": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren kept her word to Carol and went down to the pilings at first light with a lit lamp to look at the made thing under the third post."
+          "note": "Maren found a banded, spiral-wound made thing under the third post at first light, built to turn the eye away from the piling."
         }
       ],
       "stageOps": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Under the third post, just above the waterline, a flat banded lozenge of net-cord and packed fibre is wedged against the piling; its bands run in an unclosed spiral like the one on the Tide Steps landing and it turns the eye away from the post.",
+          "by": "unknown maker",
+          "to": "the third piling",
+          "at": "The Piling Walk",
+          "seenBy": [
+            "Maren Tollaway",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "came",
+          "id": "due-2",
+          "kept": "kept",
+          "how": "Maren took Carol's lamp down to the third post at first light, as promised, though she has not yet told Carol what she found."
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "A banded, spiral-wound made thing sits under the third piling below the netting sheds, tilted to pull the eye off the post; its unclosed spiral matches the one on the Tide Steps landing.",
+          "links": [
+            "wellspring",
+            "carol-lyall-bonesetter",
+            "marrow"
+          ]
+        }
+      ],
+      "placeUpdates": [
+        {
+          "note": "A banded made thing with an unclosed spiral is wedged against the third post of the piling walk, just above the waterline.",
+          "flag": {
+            "third_post_made_thing_found": "true"
+          }
+        }
+      ],
+      "npcUpdates": [],
       "scene": {
-        "setting": "The piling walk below the fishers' netting sheds, at first light: a crooked row of green-furred posts standing in slow grey water, the shed's boards overhead, the ladder behind. Cold, tar and wet rope in the air. Maren stands on the plank walk with Carol's lamp, her rib bound but unset.",
+        "setting": "The piling walk below the fishers' netting sheds, at first light: slick planks above slow grey water, a crooked row of green-furred posts, the shed's boards overhead, the ladder behind. Cold, tar and wet rope in the air. Maren crouches at the edge with Carol's lamp lowered toward the third post.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "perched on the capstone of the third post, looking into the water left of it"
+            "state": "on the rail beside Maren, watching the made thing under the third post"
           },
           {
             "name": "Carol Lyall",
@@ -322,74 +372,27 @@
           }
         ],
         "objects": [
-          "Carol's lamp, steadied and lit",
-          "the row of green pilings",
-          "the third post",
-          "slick plank walk",
+          "Carol's lamp, lowered over the water",
+          "the banded made thing under the third post",
+          "the green pilings",
           "the ladder up to the shed"
         ],
         "threads": [
-          "something made and slow lies low and left of the third post",
-          "the pattern in the signs has no named maker yet",
+          "the made thing under the third post turns the eye away and shares the Tide Steps spiral",
           "Maren promised to tell Carol first what she finds",
-          "the salt-coated man went up the arcade with the Writing Case and the copied spiral"
+          "the maker is still unnamed; the salt-coated man took the Writing Case up the arcade"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "carol-lyall-bonesetter",
-          "here": false,
-          "note": "Sat up through the night mending a net at the foot of the bench, then handed Maren her own lamp at first light without comment.",
-          "relationshipDelta": 1
-        },
-        {
-          "op": "update",
-          "npcId": "ilse-threnodist-wellspring",
-          "here": false,
-          "note": "Was gone from the shed's open end by first light, leaving a wet sandal print on the boards."
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Maren slept in the netting shed until first light on day 3's dawn; Carol Lyall stayed the night mending a net and gave Maren her lamp to take down to the pilings.",
-          "by": "Carol Lyall",
-          "to": "Maren Tollaway",
-          "at": "The Netting Sheds",
-          "seenBy": [
-            "Maren Tollaway",
-            "Carol Lyall"
-          ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Below the netting sheds, a ladder drops to a plank walk along a crooked row of green-furred pilings in slow grey water; the third post is where Marrow says the made thing lies.",
-          "subPlace": {
-            "name": "The Piling Walk",
-            "parent": "The Netting Sheds",
-            "note": "A slick plank walk below the netting shed, running along a row of green pilings over the tide",
-            "visited": true
-          }
-        }
-      ],
-      "timeOps": {
-        "hoursPassed": 6,
-        "why": "slept the rest of the night on the bench until first light"
-      },
-      "moveTo": {
-        "location": "The Piling Walk",
-        "why": "climbed down the ladder below the netting shed at first light"
-      },
-      "sceneEnded": false
+      "imagePrompt": "one person (female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied back with…) crouched on a slick plank walk at grey dawn, lowering a lantern toward a green-furred piling where a banded, spiral-wound lozenge of net-cord is wedged just above the slow water, a grey-black corvid watching from the rail",
+      "sceneEnded": false,
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/one%20person%20(female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%20back%20with%E2%80%A6)%20crouched%20on%20a%20slick%20plank%20walk%20at%20grey%20dawn%2C%20lowering%20a%20lantern%20toward%20a%20green-furred%20piling%20where%20a%20banded%2C%20spiral-wound%20lozenge%20of%20net-cord%20is%20wedged%20just%20above%20the%20slow%20water%2C%20a%20grey-black%20corvid%20watching%20from%20the%20rail%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=73066&nologo=true"
     },
     "sceneState": {
-      "setting": "The piling walk below the fishers' netting sheds, at first light: a crooked row of green-furred posts standing in slow grey water, the shed's boards overhead, the ladder behind. Cold, tar and wet rope in the air. Maren stands on the plank walk with Carol's lamp, her rib bound but unset.",
+      "setting": "The piling walk below the fishers' netting sheds, at first light: slick planks above slow grey water, a crooked row of green-furred posts, the shed's boards overhead, the ladder behind. Cold, tar and wet rope in the air. Maren crouches at the edge with Carol's lamp lowered toward the third post.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched on the capstone of the third post, looking into the water left of it"
+          "state": "on the rail beside Maren, watching the made thing under the third post"
         },
         {
           "name": "Carol Lyall",
@@ -397,20 +400,18 @@
         }
       ],
       "objects": [
-        "Carol's lamp, steadied and lit",
-        "the row of green pilings",
-        "the third post",
-        "slick plank walk",
+        "Carol's lamp, lowered over the water",
+        "the banded made thing under the third post",
+        "the green pilings",
         "the ladder up to the shed"
       ],
       "threads": [
-        "something made and slow lies low and left of the third post",
-        "the pattern in the signs has no named maker yet",
+        "the made thing under the third post turns the eye away and shares the Tide Steps spiral",
         "Maren promised to tell Carol first what she finds",
-        "the salt-coated man went up the arcade with the Writing Case and the copied spiral"
+        "the maker is still unnamed; the salt-coated man took the Writing Case up the arcade"
       ]
     },
-    "beats": 10,
+    "beats": 11,
     "subPlace": {
       "slug": "the-piling-walk",
       "name": "The Piling Walk",
@@ -420,7 +421,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 9,
+    "hour": 10,
     "realAnchor": null,
     "part": 0.5
   },
@@ -584,14 +585,14 @@
         "s1"
       ],
       "progress": [
-        "Maren yielded; the salt-coated man took the Writing Case with the copied spiral and left up the arcade toward the east stair.",
         "Maren shook off the hold the test left in her and tried the road to Carol Lyall, but failed to stand and walk on her own.",
         "Maren rebound her cracked rib properly and can breathe through it, ready to try the road to Carol Lyall again.",
         "Maren stood and walked the wall side, reading the lamp-niches well enough to shorten Ilse's own route, and reached the tilt above the fishers' netting sheds.",
         "Marrow marked something made and slow under the pilings below the netting sheds, tied to the ending it sensed on the east stair.",
         "Maren let Carol bind the rib and promised to scout the made, slow thing under the pilings at first light, bringing the answer to Carol first.",
         "Maren laid every sign side by side and found one shape in them: made things set to turn attention away from a place. She could not tell whether the salt-coated man is the hand or a tool.",
-        "Maren kept her word to Carol and went down to the pilings at first light with a lit lamp to look at the made thing under the third post."
+        "Maren kept her word to Carol and went down to the pilings at first light with a lit lamp to look at the made thing under the third post.",
+        "Maren found a banded, spiral-wound made thing under the third post at first light, built to turn the eye away from the piling."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -745,9 +746,12 @@
         "[d1] Route from the soundless gap along the arcade's wall side: nine lamp-niches, then the floor tilts toward the water and the east stair.",
         "[d1] Maren found a shorter line along the arcade's wall side from the soundless gap to the ninth lamp-niche, by walking the level stretches between the bunched niches; it runs through a gap between two weeping groups.",
         "[d1] Maren reached the lit netting shed and paid Carol Lyall for her rib.",
-        "[d2] Below the netting sheds, a ladder drops to a plank walk along a crooked row of green-furred pilings in slow grey water; the third post is where Marrow says the made thing lies."
+        "[d2] Below the netting sheds, a ladder drops to a plank walk along a crooked row of green-furred pilings in slow grey water; the third post is where Marrow says the made thing lies.",
+        "[d2] A banded made thing with an unclosed spiral is wedged against the third post of the piling walk, just above the waterline."
       ],
-      "flags": {},
+      "flags": {
+        "third_post_made_thing_found": "true"
+      },
       "subPlaces": {
         "the-tide-steps": {
           "name": "The Tide Steps",
@@ -2123,7 +2127,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 39,
+    "turnsSinceOffer": 40,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5187,7 +5191,8 @@
           "[d1] A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's grief drowns the reading and the gap returns no feeling of its own, though it is not empty.",
           "[d1] A salt-coated stranger who fears the soundless gap took Maren's Writing Case and the copied spiral at the gap's lip; someone sent him, and he was after whatever she took from the Tide Steps.",
           "[d2] Marrow places something made and slow under the pilings below the netting sheds, low and left of the third post, which Maren means to look at by lamp at first light.",
-          "[d2] Maren's Pattern-Sense finds one family in the landing spiral, the soundless gap, the borrowed fear and the made thing under the pilings: each turns attention away from a place. She cannot name the maker, and the salt-coated man, who is afraid of the gap, may be a tool and not the hand."
+          "[d2] Maren's Pattern-Sense finds one family in the landing spiral, the soundless gap, the borrowed fear and the made thing under the pilings: each turns attention away from a place. She cannot name the maker, and the salt-coated man, who is afraid of the gap, may be a tool and not the hand.",
+          "[d2] A banded, spiral-wound made thing sits under the third piling below the netting sheds, tilted to pull the eye off the post; its unclosed spiral matches the one on the Tide Steps landing."
         ],
         "links": [
           "wellspring",
@@ -5793,13 +5798,13 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.416071688788456,
-    "risky": 6.08249587763142,
-    "social": 5.425275433645975,
-    "cautious": 14.891600622813755,
-    "strategic": 6.912806215689523,
-    "generous": 9.692494876767448,
-    "craft": 1.4835719720870872
+    "cerebral": 14.055669896568745,
+    "risky": 5.930433480690634,
+    "social": 5.289643547804825,
+    "cautious": 15.51931060724341,
+    "strategic": 7.7399860602972845,
+    "generous": 9.45018250484826,
+    "craft": 1.44648267278491
   },
   "aptitudes": [
     "scholar",
@@ -5807,7 +5812,7 @@
     "good_samaritan",
     "stalwart"
   ],
-  "actionCount": 30,
+  "actionCount": 31,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -5870,6 +5875,14 @@
     }
   },
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "one person (female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied back with…) crouched on a slick plank walk at grey dawn, lowering a lantern toward a green-",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/one%20person%20(female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%20back%20with%E2%80%A6)%20crouched%20on%20a%20slick%20plank%20walk%20at%20grey%20dawn%2C%20lowering%20a%20lantern%20toward%20a%20green-furred%20piling%20where%20a%20banded%2C%20spiral-wound%20lozenge%20of%20net-cord%20is%20wedged%20just%20above%20the%20slow%20water%2C%20a%20grey-black%20corvid%20watching%20from%20the%20rail%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=73066&nologo=true",
+      "caption": "At first light Maren lowered Carol's lamp under the third post and found a banded, spiral-",
+      "worldDay": 167,
+      "at": "2026-12-14T04:55:01.632Z"
+    },
     {
       "kind": "moment",
       "prompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren stood with Ilse's help and counted the wall side aloud, and read the lamp niches so",
@@ -6063,8 +6076,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797224063398,
-  "rev": 119,
+  "updatedAt": 1797224101632,
+  "rev": 121,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6520,538 +6533,550 @@
       "saw": [
         "carol-lyall-bonesetter"
       ]
+    },
+    {
+      "id": "f19",
+      "text": "Under the third post, just above the waterline, a flat banded lozenge of net-cord and packed fibre is wedged against the piling; its bands run in an unclosed spiral like the one on the Tide Steps landing and it turns the eye away from the post.",
+      "day": 2,
+      "subjectId": null,
+      "by": "unknown maker",
+      "to": "the third piling",
+      "at": "The Piling Walk",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 39
+    "the_feeling_coast": 40
   },
   "_promptRows": {
     "character": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "location": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "region": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "mapHere": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "groundDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "seats": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "lore": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "traditionMotiveDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sheetsDetail": {
-      "reached": 39,
-      "produced": 23
+      "reached": 40,
+      "produced": 24
     },
     "rules": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "recentTurns": {
-      "reached": 39,
-      "produced": 37
-    },
-    "timeLabel": {
-      "reached": 39,
-      "produced": 39
-    },
-    "npcRegistryDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 38
     },
+    "timeLabel": {
+      "reached": 40,
+      "produced": 40
+    },
+    "npcRegistryDetail": {
+      "reached": 40,
+      "produced": 39
+    },
     "mintedUnmetDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 39,
-      "produced": 6
+      "reached": 40,
+      "produced": 7
     },
     "traditionVocab": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "standingDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "recalledDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "caravansDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "presenceDetail": {
-      "reached": 39,
-      "produced": 5
+      "reached": 40,
+      "produced": 6
     },
     "worthHereDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sceneState": {
-      "reached": 39,
-      "produced": 37
+      "reached": 40,
+      "produced": 38
     },
     "holdingsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "archDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "debtsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "questsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "structuredQuestsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "traditionArcDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "companionsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "placeMemoryDetail": {
-      "reached": 39,
-      "produced": 38
+      "reached": 40,
+      "produced": 39
     },
     "agesMissingDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "worldArcsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "legendsPursuableDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "reachableDeadDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "resolution": {
-      "reached": 39,
-      "produced": 30
+      "reached": 40,
+      "produced": 31
     },
     "playerInput": {
-      "reached": 39,
+      "reached": 40,
       "produced": 9
     },
     "exactWords": {
-      "reached": 39,
+      "reached": 40,
       "produced": 4
     },
     "travelDirective": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 9
     },
     "teacherOfferDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 8
     },
     "pairDetail": {
-      "reached": 39,
-      "produced": 28
+      "reached": 40,
+      "produced": 29
     },
     "heldDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 39,
-      "produced": 28
+      "reached": 40,
+      "produced": 29
     },
     "claimsDetail": {
-      "reached": 39,
-      "produced": 4
+      "reached": 40,
+      "produced": 5
     },
     "evolvedItemsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "perilNote": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 39,
-      "produced": 38
+      "reached": 40,
+      "produced": 39
     },
     "heldMeetDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "teacherDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "availableEncounters": {
-      "reached": 39,
-      "produced": 33
+      "reached": 40,
+      "produced": 34
     },
     "partyDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "registerDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "legendDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 39,
-      "produced": 15
+      "reached": 40,
+      "produced": 16
     },
     "assignmentsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "schoolsDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "sharedCanonDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "wishesDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "benchDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "housesHereDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "jobsDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 39,
+      "reached": 40,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 39,
-      "produced": 15
+      "reached": 40,
+      "produced": 16
     },
     "lastSceneDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "npcMindDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "askAlongDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 24,
-      "produced": 20
+      "reached": 25,
+      "produced": 21
     },
     "choiceWaysDetail": {
-      "reached": 16,
-      "produced": 16
+      "reached": 17,
+      "produced": 17
     },
     "mindHeldDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 11,
+      "reached": 12,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 11,
-      "produced": 6
+      "reached": 12,
+      "produced": 7
     },
     "comingDetail": {
-      "reached": 6,
-      "produced": 5
+      "reached": 7,
+      "produced": 6
     },
     "foeMindDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 6,
+      "reached": 7,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
@@ -7118,13 +7143,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T04:54:23.381Z",
+      "lastAt": "2026-12-14T04:55:01.622Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 39
+      "beats": 40
     }
   ],
-  "_sincePair": 14,
+  "_sincePair": 15,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7133,14 +7158,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Ask Ilse to say aloud what the fear is doing to you, and let her name it",
-      "summary": "Maren asked Ilse to say aloud what the fear was doing to her; Ilse named it as set into her from outside, without a reason of her own, which loosened its hold a little.",
-      "narration": "You say it out loud, to Ilse, because the fear has no edges from the inside: tell me what it is doing to me. She doesn't answer at once. Her hands stay open on her knees, her wet eyes go to your face, and you can tell she is feeling toward you the way the whole hall feels toward everything, without pretending to do otherwise.\n\n\"It is not shaped like yours,\" she says. \"Yours has a reason in it, the rib, the man, the case. This has none. It arrived whole and it points at every way out of here at once, which is why you stood up and stalled.\" She lets that sit, then adds more gently, \"Someone set it down in you. I cannot say who. I can say it does not feel like grief and it does not feel like yours.\"\n\nSomething in the fog gives a little. The words don't lift it, but naming it puts a handle on it: you can almost see the thing as a thing. Marrow presses harder against your hip and says nothing. The stair, the nets, Carol Lyall's sheds are all still down the wall side, nine niches off, though which of those are still your own wants and which are only the fear's pointing, you can't yet say.",
-      "degree": "success",
-      "at": "2026-12-13T22:54:17.600Z",
-      "day": 1
-    },
     {
       "player": "Rest here until the fog thins, with Marrow keeping watch",
       "summary": "Maren rested against the pillar by the soundless gap while the lamps came up and the fear-fog thinned but did not clear; Marrow kept watch and Ilse stayed near, and the road to Carol Lyall waited at the east stair.",
@@ -7152,20 +7169,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 33,
-    "choices": 33,
-    "characterDeltas": 27,
-    "scene": 33,
+    "sceneSummary": 34,
+    "choices": 34,
+    "characterDeltas": 28,
+    "scene": 34,
     "npcUpdates": 25,
-    "codexUpdates": 13,
-    "placeUpdates": 9,
+    "codexUpdates": 14,
+    "placeUpdates": 10,
     "timeOps": 22,
-    "sceneEnded": 31,
-    "questUpdates": 18,
+    "sceneEnded": 32,
+    "questUpdates": 19,
     "partyOps": 1,
     "stageOps": 1,
-    "imagePrompt": 1,
-    "factUpdates": 11,
+    "imagePrompt": 2,
+    "factUpdates": 12,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7173,7 +7190,7 @@
     "_engineClosedScene": 1,
     "moveTo": 1
   },
-  "_opTurns": 33,
+  "_opTurns": 34,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T04:53:13.328Z",
@@ -7284,9 +7301,9 @@
   },
   "skillUses": {
     "persuade": 4,
-    "careful": 20,
+    "careful": 21,
     "study": 11,
-    "scout": 6,
+    "scout": 7,
     "travel": 4,
     "help": 8,
     "rapport": 2,
@@ -7333,7 +7350,7 @@
     }
   },
   "companionBonds": {
-    "marrow": 3.5
+    "marrow": 3.75
   },
   "bondLogFrom": 1,
   "bondLog": [
@@ -7368,6 +7385,14 @@
       "day": 1,
       "worldDay": 166,
       "actionCount": 15
+    },
+    {
+      "companionId": "marrow",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 2,
+      "worldDay": 167,
+      "actionCount": 30
     }
   ],
   "abilityImages": {
@@ -7381,7 +7406,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 35,
+    "read": 36,
     "found": 1,
     "last": [
       {
@@ -7450,37 +7475,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 20,
+    "asked": 21,
     "failed": 0,
-    "ms": 21348,
-    "read": 48819,
-    "wrote": 873,
-    "gave": 106,
+    "ms": 22319,
+    "read": 51972,
+    "wrote": 924,
+    "gave": 112,
     "untold": 9,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-14T02:51:03.988Z",
-        "ms": 1012,
-        "of": 41,
-        "gave": [
-          {
-            "text": "Maren found where the lowest cracked rib rides proud of its neighbour and rebound it lower, snug at the break and…"
-          },
-          {
-            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
-          },
-          {
-            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
-          },
-          {
-            "text": "Marrow says something ending on the east stair is made, not natural, and that old nets are rotting there; it would not…"
-          },
-          {
-            "text": "Motet Tidewell: Named by Ilse as someone who would recognise the salt-coated man."
-          }
-        ]
-      },
       {
         "at": "2026-12-14T02:51:44.287Z",
         "ms": 952,
@@ -7594,6 +7597,31 @@
             "text": "Maren found where the lowest cracked rib rides proud of its neighbour and rebound it lower, snug at the break and…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T04:54:45.989Z",
+        "ms": 971,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
+          },
+          {
+            "text": "Below the netting sheds, a ladder drops to a plank walk along a crooked row of green-furred pilings in slow grey…"
+          },
+          {
+            "text": "Carol Lyall: Stopped mid-binding and followed Maren's gaze toward the dark under the pilings, mouth tight."
+          },
+          {
+            "text": "Carol Lyall: Sat up through the night mending a net at the foot of the bench, then handed Maren her own lamp at first…"
+          },
+          {
+            "text": "Maren's cracked rib is bound firm at the break and slack above, but not set; Carol will look at the binding again at…"
+          },
+          {
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
+          }
+        ]
       }
     ]
   },
@@ -7601,15 +7629,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 13,
-    "choices": 48,
-    "fitting": 22,
-    "hardestFits": 13,
-    "hard": 13,
-    "withCompany": 13,
+    "turns": 14,
+    "choices": 52,
+    "fitting": 24,
+    "hardestFits": 14,
+    "hard": 14,
+    "withCompany": 14,
     "theirs": 5,
     "reach": 1
   },
@@ -7705,7 +7733,15 @@
       "saw": [
         "carol-lyall-bonesetter"
       ],
-      "nag": 1
+      "came": "kept",
+      "on": {
+        "day": 2,
+        "how": "Maren took Carol's lamp down to the third post at first light, as promised, though she has not yet told Carol what she found.",
+        "saw": [
+          "carol-lyall-bonesetter",
+          "marrow"
+        ]
+      }
     },
     {
       "id": "due-3",
@@ -7730,7 +7766,7 @@
         "ilse-threnodist-wellspring",
         "marrow"
       ],
-      "nag": 1
+      "nag": 2
     }
   ]
 }

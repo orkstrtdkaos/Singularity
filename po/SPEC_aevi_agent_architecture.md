@@ -886,6 +886,27 @@ It needs §14's choice row (the list has to be the character's before it can be 
 3. On Vell's save, after it ships, the rope thread's case file names what it connects to, and within six beats the story is moving toward a quest again.
 4. The Machine tab shows a save's open threads with their budget left, and the answers show only in dev play.
 
+### 18a · The Mystery agent (Erik, 2026-12-14 07:40, by voice)
+
+*Erik: "We need another agent for this, like the mystery agent… the game is meant to be generative. The GM will generate the fact that there's a cut rope in a scene, and it's just out of nowhere. But it's inside this arc of you're trying to get to the choir, or maybe there's a side quest… When something pops up, the mystery agent needs to say, 'I've got a new thing I need to deal with.' Is this its own mystery that resolves simply in six beats, or does it point back to something bigger in the plot? I don't want it to be all the time in either of those cases, but in a narrative it's usually better to point it back to whatever plot points you are acting on or are acting on you."*
+
+This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in advance; they get caught as they appear.
+
+- **When it runs.** After a telling, the continuity check (CCODE-819's reader of the telling against the record) already sees what's new. When the telling leaves something unexplained and pointed (a cut rope, a stranger watching, a wiped row), it flags a new thread, and the **Mystery agent** runs once on it, in the background after the telling, so the player doesn't wait.
+- **What it's handed.** The new thing, in the telling's own words. **What's acting on the character now:** their open quests, the latent arcs in this region (`engine/latentarcs.js`), the wants of the people around them (§11), and their own arc. The Canon lines that touch any of these. And the threads already open with their budgets left.
+- **What it decides.** One of two, with a reason:
+  - **It points back.** It ties to one named plot point acting on the character, and its answer is part of that one's answer. The case file (§18) says how, and its clues lead there.
+  - **It's its own.** A local mystery with a small, honest answer, closed inside 6 beats.
+
+  **The lean, not a rule:** about two in three point back, when a plot point fits without strain. A thread never points back to something it would have to contradict. And it won't make every stranger part of the conspiracy: if the last three threads all pointed back, the next fitting one is more likely its own.
+- **It writes the case file** (§18) and the clock or trigger (§19). Then it's done, until the thread's clues are told or its end comes.
+- **Cost.** One Haiku call on the turn a thread opens. Most turns open none, so most turns cost nothing.
+
+**Done when (adds to §18):**
+1. A thread the telling opens gets a Mystery-agent decision, *points back to X* or *its own*, in the dev report, with the reason in a line.
+2. Over the first 20 threads on the real GM, between half and three-quarters point back, and none contradicts the Canon.
+3. For Vell, the open rope thread gets its decision on the first turn after this ships. If it points back, it's to the Choir, the seal or Ilse's stones, and the next six beats bring her toward that.
+
 ## 19 · Everything logged has a clock or a trigger (Erik, 2026-12-14 07:38, by voice)
 
 *Erik: "We need to put a clock on every single thing that was logged. If Maren says she's going to be there the next morning, that statement has a clock. When that clock runs out, it needs to be assessed: either she was there or she wasn't. Once it's assessed, it becomes a fact… This will keep the logs and the memories and the wants from becoming a massive clutter. They'll expire, they'll resolve, and the things that aren't resolved will most likely be the biggest parts of the game… Not everything has to have the same exact clock… especially for the smaller things, they need clocks ticking on them, and they're either resolved or dependent on events that are triggers that will close them."*

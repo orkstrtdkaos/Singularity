@@ -955,3 +955,41 @@ This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in 
 3. With two people sharing a name in one save (Dray Pell and Pell Ran Marsh), a telling's *Pell* links to the one the GM tagged, and the keeper's and continuity's lines name that same id.
 4. A new person introduced in a telling has an id and a registry entry by the end of that turn.
 5. The dev report counts tagged against untagged names per telling (`tags: 14 of 16`), so we can see the GM keeping to it.
+
+## 21 · "Agent" means a job, not a model call (Erik, 2026-12-14 07:48, by voice)
+
+*Erik: "I'm okay with not having everything be an AI agent call. When I say agent, what I mean is functions or little bits of code that are meant to do things structurally… I don't mind if it's deterministic and it searches and gives you back the relevant words based on some fixed, deterministic way. That's inexpensive and good. I want that. But we should be applying the power of AI where it is best… some places need some reasoning, and those are probably the specialists and the orchestrators. But I'm not certain about that."*
+
+Every agent in §2 to §20 is a **job**. Each one says in the spec whether it's **code** or **model**:
+- **Code** when the answer can be looked up or counted: the librarians (§2 L1), names taken (§9), clocks running out (§19, the countdown), slot assembly (§17), tag resolution (§20), the plain-words scan (§22, layer 1), deltas (§7b).
+- **Model** when it takes judgment: the minds, the keeper's pick of what bears on a moment, the continuity read, the Mystery agent's *points back or its own*, assessing a clock's end against the record (§19), the plain-words reader (§22, layer 2), and the narrator.
+- **The orchestrator stays code until a played moment says otherwise** (Klee's rule, block 40). Today routing is deterministic in `app.js`, and CCode is right that a planner call is a wait every turn. The test that would justify a model planner: turns where the code router sent the act to the wrong coordinator, counted in the dev report (`route: missed`). If it's under 1 in 50, it stays code.
+
+## 22 · Plain words for players (Erik, 2026-12-14 07:48, by voice)
+
+*Erik: "I still see quite a lot of Aevi-and-Erik speak… text that says 'what are you holding', or 'you lean this way or that way', in places that the players I see reading it are like, what in the world does that mean? It's just too abstract. I'd like to make something that checks for that type of language versus plain language. Most of it is in the tooltips, the guidance, the instructions, the skill descriptions. It's less important in the narrative, but even there, people have a hard time grasping it if they're not used to that type of talk."*
+
+**Examples, from the game today** (`app.js`, as a player sees them):
+- *Substrate density here: 62%. Continuous craft thrives dense, starves thin; Returned craft the reverse.*
+- *the lattice crowds your signal — your craft ran at 78%*
+- *Everything is declared before anything resolves — which is why a ward declared last still catches a blow declared first*
+- *How bold your choices lean.*
+
+**The check, in two layers:**
+1. **Code, every push** (`tests/plain_words.mjs`, run by CI). It reads every string a player can see: `title=` and hint text in `app.js`, help pages, and the descriptions of crafts, places, items and peoples in `content/`. It flags:
+   - **house words** from a list kept in the ontology (§20) with their plain meaning: *substrate, lattice, signal, spectrum, register, attunement, aura, resonance, valence, braid, foreclosure, held (as a noun), lean (as a stance)*, and growing;
+   - sentences over 25 words;
+   - a sentence with no person or thing in it (all abstract nouns).
+
+   It writes a count and a list to `po/PLAIN_WORDS.md`. The count can't go up: a push that adds flags fails, so new text arrives plain and old text gets fixed over time.
+2. **Model, on what changed** (Haiku, run in the playtest when the list has new entries). It reads each flagged string *as a new player who has never played a game like this*: *what does this tell me to do or expect?* If it can't say in plain words, it writes a plain rewrite beside it. Rewrites of crafts' and places' descriptions go to Erik's list (`needs Erik`, wording), because those are the world's voice. Tooltips and instructions CCode can rewrite himself, with the before and after in the handoff.
+
+**The tooltips' shape:** plain first, the world's word second. For example: *How much power is in the ground here: 62%. Your crafts work best where there's more (the old texts call it **substrate**).* The house word stays, since it's part of the world, but it never stands alone.
+
+**In the telling:** the GM gets one static line, *say what the character sees, hears and can do; a world word gets a plain gloss the first time in a scene*. The frame counter (CCODE-809) also counts house words per telling, and the dev report shows it.
+
+**Done when:**
+1. `tests/plain_words.mjs` runs in CI and writes `po/PLAIN_WORDS.md` with a count, and the count can't go up.
+2. The four examples above read plain first, and the first 20 flags have rewrites (CCode's applied, Erik's listed).
+3. A player who has never played (Erik's test: someone from the family) can say what the top ten tooltips mean.
+

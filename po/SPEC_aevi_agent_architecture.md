@@ -867,3 +867,21 @@ It needs §14's choice row (the list has to be the character's before it can be 
 2. `tierParts()` builds the last part by iterating slots, with no hand-placed `player.push` left.
 3. The delta log and the A/B results are written to `po/` and linked from the queue, with Erik's call on the default.
 4. Adding a new piece of context means adding a registry row with its slot, never a `push` line.
+
+## 18 · A thread knows its own answer (Erik, 2026-12-14 07:36, by voice)
+
+*Erik: "the game needs to have the plot, the immediate plot, specced out, not to be constrictive, but to move things along… if the fibers or the rope actually were important to the big mystery, if there even is a big mystery, then that needs to be determined ahead of time and be what you're working on. Right now it just seems like it's just coming up with stuff."*
+
+**The played moment.** Vell left the terrace with two quests, *What the Water Remembers* and *The Choir That Means Nothing*. For about thirty turns since, she's followed a cut rope on Dray's grade: the felt, the print, the knot, the singer, the cuff threads, the store hut, a wiped row, and now *Ansel Orrow · held*. Each clue was invented on the turn it appeared, and none had a place to point. The story turned into a spiral of new clues because nothing knew the answer. Latent arcs (`engine/latentarcs.js`) already give the world causes that come before contact. Scene-sized mysteries have nothing like that.
+
+**The rule.**
+- **When a thread opens, its answer is written at once, hidden.** A thread is anything the GM leaves deliberately unexplained: a cut rope, a stranger watching, a wiped row. A Plot agent (Haiku, one call, only on the turn a thread opens) writes a **case file**: what happened, who did it and why, and what it **connects to**. It names a quest, a latent arc, a person's want (§11), or **nothing**, in which case it's *local*: small, honest, and over soon. It also lists **three to five clues** with where each one is, any **red herring** (declared as one), and **how it ends**. It goes into the save beside the Canon. The player never sees it. The Canon keeper can hand the GM the parts the player has earned.
+- **Clues are placed, not invented.** When the telling shows something about a thread, it comes from the case file. Something the file doesn't hold can still be told, but as texture, never as a new clue. The continuity check flags a telling that adds a clue the file doesn't have.
+- **A beat budget.** A *local* thread resolves in 6 beats at most. One tied to a quest can run longer, but each beat has to move a clue or the quest. When the budget is spent, the next telling closes the thread from its file: the answer is found, overheard, or simply turns out to be small (*it was the Tucks' old knot; the cut was a drunk second's mistake*), and the story turns back to the quest it came from.
+- **Retroactive for what's open now.** On the first turn after this ships, the Plot agent writes case files for every open thread in a save, binding them to what the Canon already holds. It contradicts nothing already told. For Vell, that's the rope, the felt, the singer, the wiped row and Ansel Orrow, and it decides now whether they connect to the Choir, the seal and Ilse's stones, or are local.
+
+**Done when:**
+1. A thread opened in a telling gets a case file the same turn, and a test checks that a clue the telling adds is in the file.
+2. A local thread past its budget is closed by the next telling, and the choices after that include a way back to a quest.
+3. On Vell's save, after it ships, the rope thread's case file names what it connects to, and within six beats the story is moving toward a quest again.
+4. The Machine tab shows a save's open threads with their budget left, and the answers show only in dev play.

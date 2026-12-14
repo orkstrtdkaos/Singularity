@@ -189,3 +189,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-13 22:40 · Superseded:** §16 is now *More thinking, for everyone* (Erik 22:37). The circle stat is withdrawn because it duplicated followers. Instead, everyone the telling shows acting gets a mind next turn: 2 full plus 4 short (Haiku) per turn, for every character.
 
 - **2026-12-14 07:40 · Erik (by voice, 07:33):** §17 of `po/SPEC_aevi_agent_architecture.md`, the GM's prompt as fixed slots. Every `gm_registry` row gets a `slot` and a `changes` value, and `tierParts()` assembles by slot. **Measure first:** a 20-turn delta log, then an order A/B behind `?slots=1`. Default only on Erik's call.
+
+- **2026-12-14 07:45 · Erik (by voice, 07:36):** §18, *a thread knows its own answer*. When a mystery opens, a Plot agent writes its case file hidden: the answer, what it connects to (a quest, an arc, or local), 3 to 5 placed clues, and a beat budget (6 for local). Clues come from the file, not from each turn. Retroactive for open threads, with Vell's rope first.

@@ -61,3 +61,12 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 
 - Log what happened in `po/PLAYTEST_aevi.md`: one line of story, findings with numbers from the "Next free" line, and anything Erik ruled.
 - Take your claim line down.
+
+## Have a direction, and say it (Erik, 2026-12-14 07:36)
+
+"You don't really express a direction or a want to do specific things yourself, so Vell doesn't really go anywhere." For a day and a half I followed the clue in front of me (rope, felt, print, knot, singer, cuff, board), because the choices offered the next clue and I took it.
+
+- **Know what your character is for, right now.** Before every few turns, say it in one line: *Vell is going to the Choir; the rope is in her way.* If the last five turns didn't move that, the next act does: leave, ask the question that ends it, or type your own act.
+- **Three clues without a door is a spiral.** If three turns in a row have only added detail to the same small thing, close it. Write it down, give it to someone else, or walk on.
+- **Type your own act** when no choice goes where your character wants. The four choices follow the scene; your character follows their want.
+

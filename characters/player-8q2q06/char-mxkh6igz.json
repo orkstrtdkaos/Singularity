@@ -110,7 +110,7 @@
   "maxHealth": 80,
   "health": 80,
   "maxEnergy": 187,
-  "energy": 175,
+  "energy": 170,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -10844,8 +10844,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290425293,
-  "rev": 510,
+  "updatedAt": 1797290427123,
+  "rev": 512,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -16057,11 +16057,11 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 15,
+    "asked": 16,
     "failed": 0,
-    "ms": 21527,
-    "read": 49440,
-    "wrote": 974,
+    "ms": 22247,
+    "read": 52433,
+    "wrote": 991,
     "against": 1,
     "out": 1,
     "untold": 0,
@@ -16256,9 +16256,9 @@
     "bent": 3
   },
   "_routes": {
-    "acts": 15,
+    "acts": 16,
     "sent": {
-      "scene": 13,
+      "scene": 14,
       "journey": 2
     }
   },
@@ -16270,7 +16270,7 @@
         "costed": 14,
         "plain": 81927,
         "kept": 824645,
-        "checked": 13,
+        "checked": 14,
         "read": 371115,
         "against": 1
       }
@@ -16363,12 +16363,12 @@
     },
     "n": 7,
     "since": "2026-12-14T23:05:27.540Z",
-    "beats": 7,
-    "asked": 6,
+    "beats": 8,
+    "asked": 7,
     "failed": 0,
-    "ms": 10031,
-    "read": 8397,
-    "wrote": 830,
+    "ms": 11855,
+    "read": 9734,
+    "wrote": 971,
     "up": 1,
     "down": 0,
     "held": 6,
@@ -16461,7 +16461,15 @@
         "from": "mind"
       }
     ],
-    "refused": []
+    "refused": [
+      {
+        "day": 7,
+        "name": "Ansel Orrow",
+        "by": "you asked her straight what she saw, and listened without pressing her",
+        "why": "that was talk",
+        "mind": true
+      }
+    ]
   },
   "_placeNames": [
     {
@@ -16499,5 +16507,11 @@
       "fixed": 0,
       "flag": 0
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–42; last 2026-12-14 15:10 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–43; last 2026-12-14 17:30 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -196,7 +196,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.37.4 | CCODE-835: every legend says what people they are (the painter, the who-is card, the GM, a fight's name) | ✅ **S42, in the content:** 66 legends in `tradition_epics.json` carry `people` (46 human, 20 not), each non-human look names its people first. Pictures are Erik's to judge (off for the runs). The Ents' `peoples_of_kind` entry, the Appetite, the fae ears: mine with Erik (C). The live session's Hollow King edit (15:00) now fails §514 ×2 and §520 (P84) |
 | 2.37.4 | CCODE-836: a debt paid once (settle and pay read together); a night told to the morning ends at first light | ◐ **S42:** a plain pay ✅ (1 scrip, the purse down 1, one line); the settle-and-pay case ⬜ (Maren owes nobody now); the night ⬜ (no 4–14-hour night told; a 2-hour wait for first light left "dawn" on the header over a still-dark telling, F236) |
 | 2.37.5 | CCODE-837: every quest names its place; the drift's edge moves; place names as said / put right / nowhere on Machine | ⬜ Vell's (the live session's): "go to the drift's edge" 1.9 days, "set out for the Choir" 53. Maren's quest is personal. Six places are Erik's to say (CCode's table) |
-| main (PR #28) | F237: the region map's chip buttons and the map card's "Places within" chips are 24 px | ⬜ **Open, not merged (S42):** CSS only; looked at live with the rule injected (885, 390 px) and headless (1264, 390); smoke ok; how_it_works 6424 ok with 4 failures that are all main's (P84). Merge once main is green |
+| main (PR #28) | F237: the region map's chip buttons and the map card's "Places within" chips are 24 px | ✅ **Merged 17:05 (S43)**, no version bump: brought up to date with main (kept main's `flex-wrap`), smoke and how_it_works 6515 ok, CI green on `ca018d9`; looked at with the merged rules injected live (885 px card 24 px; 390 px chip 24 px, no overflow). |
+| 2.37.6 | CCODE-838: what people make of you (deeds, not talk; the thin man's people don't rise; each change names the want) | ✅ **S43, Maren:** Sol Tidewell's page shows "What they make of you, and why", each line with her want; a second warm beat held ("one scene moves them once"); Corvane down one, marked secret, "wary". ❌ in part: Sol rose **two** on the day they met for a drawing that cost nothing (F239). Vell's warm scenes and `worksAgainst` are the live session's. |
+| 2.37.6 | CCODE-839: P83 (Carol's lamp near), F235 (the dev line counts the reading of the words), F236 (hour 5 "before dawn"), F48 after a reload | ◐ **S43:** F235 ✅ ("4 calls, and 20.7 seconds…", my clock 21.1 s); F48 ✅ (the header kept "The Ledger Desks" over a reload); F236 ⬜ (hour 6 "dawn" right, hour 5 not met); P83 ⬜ (no near thing typed). |
+| 2.37.7 | CCODE-840: three quests moved out of the valley | ⬜ Nothing for Maren; Silas's The Mercy (25 days off) is the live table's. CCode's note: `region` still says "valley" on far quests, read only by an opened board. |
+| 2.37.8 | CCODE-841: not every mystery is the plot (two in three at most lead to a quest; promises aren't mysteries; a companion never behind an answer); "+1 more" opens a list; the journey card's distance once | ◐ **S43, Maren:** the four questions filed since (m10–m13) lead to no quest, none behind Marrow; m6 joined m1 ✅; "+1 more" ✅ (a list, 24 px). ❌ in part: `m11 same → m11`, m7 = m2 left apart, m10 answered and kept (F238). Journey card ⬜ (no journey). The first "their own" answers read small and local, with one power-politics line (m12). |
+| main (PR #29) | F240: the place card says "about 1 mile", not "1 miles" | ⬜ **Open, not merged (S43):** app.js one line and §183's pinned string; smoke ok, how_it_works 6515 ok, looked at live with the words put in (885 px); **CI red, as main is (P85).** Merge once P85 is fixed. |
 | 2.35.0 | CCODE-822 P77: faces on the character list; `?art=off/static` turn pictures down only | ✅ **Session 39, live 1519 px:** three faces from storage, initials under them, nothing drawn ("static"). Keyboard can't open a face (**F225 → P78**). `?art=` not tried |
 | main (PR #27) | F226: several "▲ Practiced" asides on one turn show no stray asterisks | ✅ Session 39: headless 1264 and 390 px with the real `renderProseHtml` and `style.css`; smoke and how_it_works 6076 ok on the merged tree; CI green. **Merged 09:02**, no version bump. Live: needs another multi-rank turn |
 | main (PR #26) | F220: the companion's name keeps room in the Company row; a long bond badge gives way | Session 36: live with the CSS injected (1519 px: Marrow 54/54 px, badge cut, every row 250/250) and headless at 1264 and 390 px (old reproduces "M…"; 390 unchanged); smoke and how_it_works 5963 ok on the tree merged with main. CI green (tsc, test) on the merged head. **Merged 03:03**. No version bump |
@@ -248,6 +253,12 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 43 (2.37.8, Maren):**
+- **P85 (CI, first):** the `suite` is red on main again since my S43 play (green at `1dd765928`, 17:05): `schema_census`, "2 of 173 registry people now fail person.schema. 2× regard: not a declared field". CCODE-838 writes `regard` on registry people; declare it in `schemas/person.schema.json`. Done when `node tests/schema_census.mjs` passes on main. Then I merge PR #29.
+- **F238 (P3; case files):** `m11 same → m11`; m7 and m2 are one question left apart; m10 answered by the next telling and still open (`answered: 0`). Done when a `same` never names itself, one subject is one file, and an answered question is marked answered.
+- **F239 (P3; regard):** Sol 0 → 2 on the day they met, `from: "mind"`, no cost in the row. Done when a first meeting with no cost moves one, and a two names its cost on the page.
+- ~~**P84**~~ (CCode: green since `433283fd3`), ~~**P83 / F234**~~, ~~**F235**~~ ✅ S43, ~~**F236**~~: fixed in 2.37.6 (CCODE-839); P83 and F236 not yet met live.
 
 **From Session 42 (2.37.4, Maren):**
 - **P84 (CI, first):** the `suite` workflow is red on main since `4a5d440de` (CCODE-829, 10:30): `how_it_works` FR atlas freshness (`node scripts/atlas_inject.mjs`); `save_fixtures`: `worldState.tierLossLog` has no kind in `docs/ontology.json`. Since `d3ddc39e4` (15:00, the live session's Hollow King look): §514 ×2 and §520. Done when `suite` is green; PR #28 waits on it.
@@ -482,6 +493,9 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 **Erik, 17:15: "Merge and push is the last step of the pipeline. Please remember."** Once tests, CI and the UI check pass, I merge my own PRs. **20:35: the hourly run now does this itself**: its instructions (scheduled task "Singularity playtest", updated 20:47) carry every open `aevi/playtest-*` PR to main first thing each run (up to date with main, tests, UI check, green CI, merge), and stop and notify Erik if any step fails.
 
 ### C. Mine (Aevi)
+
+- **The backlog against the code (CCode, CCODE-841):** he finds only P26, P37, P40, P46, P55 and P57 really open; the other rows still marked open look built. Check each against the release notes on a SHORT run and strike what's built.
+- PR #29 (F240): merge once P85 makes the suite green.
 
 - CCODE-835's three: an Ent entry in `peoples_of_kind.json` (three legends stand on it); whether the Appetite is one of Erik's beasts; the fae's long pointed ears (CCode's guess).
 

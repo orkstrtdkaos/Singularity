@@ -1402,6 +1402,176 @@
         "promotedWorldDay": 88,
         "birthWeight": 8
       }
+    },
+    "carol-lyall-bonesetter": {
+      "schemaVersion": 1,
+      "id": "carol-lyall-bonesetter",
+      "name": "Carol Lyall",
+      "tradition": "tidewright",
+      "tier": "common",
+      "alignment": "neither",
+      "role": "Bonesetter",
+      "archetype": "the healer",
+      "spectrum": {
+        "emotional_logical": 0.7,
+        "falsehood_truth": 0.2
+      },
+      "sex": "female",
+      "age": 58,
+      "gender": "woman",
+      "pronouns": "she/her",
+      "appearance": "A broad, weathered woman in a salt-stiff apron over a faded blue smock, forearms scarred pale from net-cord and old splints, grey hair tied up with a strip of tarred line. Her hands are large, warm, and steady. A satchel of linen bindings, a clay pot of comfrey salve, and a coil of cord hang at her hip. Her shed smells of brine, tar, and drying kelp.",
+      "disposition": "Blunt, unhurried, and openly moved by other people's pain. She weeps freely while she works and does not apologise for it. Trusts a stranger quickly if they are honest about hurting; wary of anyone who hides a wound.",
+      "wants": "To see the fishers' quarter's broken and bruised mended well enough that the people who depend on their hands can go back to the water.",
+      "knowledge": [
+        "Which of the stair-hands broke a rib last spring and set it crooked on purpose, so it would hold under the net.",
+        "A bone can be set in a single breath if the one setting it is not afraid of the sound it makes.",
+        "The tide-wardens' sealed ledger lists every bonesetting in the quarter, and she has never once let them read her copy."
+      ],
+      "fears": [
+        "A patient dying under her hands while the whole quarter watches and grieves with her.",
+        "Losing the feeling for the work, so that setting a bone becomes only a task."
+      ],
+      "rivals": [],
+      "deathRoad": null,
+      "offscreenVerbs": [
+        "sets a child's wrist at the east stair and sings to keep them still",
+        "trades comfrey salve for a week of mended nets",
+        "sits up with a drowned man's widow until the lamps go out"
+      ],
+      "personalVerbs": [
+        "humming over a splint",
+        "weeping openly at a clean break",
+        "telling a patient the truth about how long the healing will take"
+      ],
+      "placing": "A bonesetter in her netting shed below the east stair of Wellspring, sorting bindings by the tide-line of the morning's catch.",
+      "homeLocation": "wellspring",
+      "assistTags": [
+        "heal",
+        "bind",
+        "ward",
+        "steady"
+      ],
+      "vocation": "ATTENDANT",
+      "domains": {
+        "primary": "threnodist"
+      },
+      "fullName": "Carol Maud Lyall",
+      "nameKnown": "many",
+      "title": "Bonesetter of the Fishers' Quarter",
+      "legend": {
+        "tier": "common",
+        "alignment": "neither",
+        "presencePattern": {
+          "beats": [],
+          "rarity": "common"
+        },
+        "signature": "Sets bones in the netting shed below the east stair, and the whole quarter knows the sound of her weeping over a clean break. Men who would not cry for themselves will cry for her.",
+        "threading": "",
+        "weight": 8
+      },
+      "domainsSource": "derived",
+      "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=55432&nologo=true",
+      "personality": {
+        "warmth": 0.45,
+        "trust": 0.55,
+        "candor": 0.6,
+        "patience": 0.55
+      },
+      "voiceHints": "Carol speaks in short, plain sentences and rarely uses a word where a gesture will do. She calls people by their trade before their name, 'stair-hand', 'net-mender', 'ledger-girl', and she says 'hold still' the way other people say 'good morning'. When she is frightened she goes quieter and more exact, counting under her breath. When she is pleased she mostly just asks a second question. She…",
+      "history": "Carol was born in the fishers' quarter of Wellspring to a line of setters who worked from the back of the drying sheds, where the light was better and the floor could be hosed. Her mother taught her to set by feel before she could read, having her press on a cod's spine until she could tell a clean break from a split. She learned the threnody, the low hummed lament the quarter sings over the…",
+      "relationships": "The stair-hands trust her more than they trust the wardens, though they do not say so and she does not ask them to; the one who broke a rib last spring and asked her to set it crooked still brings her the first catch of each season, and she has never told anyone why she agreed. Tessaly Brand, the net-mender who lost two fingers to a winch, is the closest thing Carol has to a friend, and the two…",
+      "questSeeds": [
+        {
+          "id": "crooked-rib",
+          "title": "The Rib That Was Set Crooked",
+          "hook": "Carol asks the player to find out why the stair-hand she set last spring still won't say the name of the man who made him take the net, and what the crooked rib has been holding in place since.",
+          "stakes": "The stair-hand is the only witness to a debt that the tide-wardens are quietly collecting in labor. If the player presses him, he may leave the quarter, and Carol will have set his bones for nothing.",
+          "reward": "Carol shares her full knowledge of the splint she made that night and tells the player how to read a healed break for hidden pressure, a skill she has never taught anyone."
+        },
+        {
+          "id": "the-sealed-ledger",
+          "title": "What the Wardens Keep",
+          "hook": "Carol has been refusing the tide-wardens' requests to read her copy of their sealed ledger of bonesettings. She wants the player to find out why they keep asking, and what they might do with the names in it.",
+          "stakes": "Every bonesetting in the quarter is recorded there, including the ones Carol kept off the public tally. A warden with the list could decide which families are too injured to be worth the water.",
+          "reward": "If the player retrieves Carol's own copy and checks it against the wardens' seal, Carol will give them the quarter's unrecorded bonesettings and the house where she sets bones in secret."
+        },
+        {
+          "id": "single-breath",
+          "title": "The Breath Before the Sound",
+          "hook": "A bone-break patient is brought in on a bad tide, and Carol needs someone to hold the lamp and keep the family back. She is afraid the setting will go wrong, and she says so.",
+          "stakes": "Her fear of a patient dying under her hands is now close to the surface. A failed setting in front of the whole quarter could break her faith in the single-breath method she has built her life on.",
+          "reward": "Carol teaches the player the breath she uses to steady her hands and the way she listens for the sound that tells her the bone has seated true."
+        }
+      ],
+      "arcId": "mending-the-quarter",
+      "boundaries": {
+        "willNotDo": [
+          "Carol will not hand over her sealed-ledger copy to the tide-wardens or to anyone who has not earned her trust over time.",
+          "Carol will not name the stair-hand's tormentor in public, since doing so would end the quiet work that keeps the quarter's injured alive.",
+          "Carol will not set a bone she believes she cannot save, even when the family begs and the quarter watches."
+        ],
+        "willingToDo": [
+          "Carol will walk the player through the quarter's injury house at night and show them the splints she keeps for work the wardens never see.",
+          "Carol will trade favors for information about which families are behind on their water-debt, since knowing that keeps her patients from being sent out too soon.",
+          "Carol will teach the single-breath setting method to a player who holds the lamp steady through two bad settings in a row."
+        ],
+        "tensions": [
+          "Her wish to see the quarter go back to the water pulls against her fear of losing a patient, because pushing people back to work early is exactly what breaks them again.",
+          "Keeping her copy of the ledger private protects her patients and also keeps her from helping the families the wardens are quietly ruining."
+        ]
+      },
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Holding the Lamp",
+          "condition": "The player has interacted with Carol several times and has shown they can be trusted in a bonesetting.",
+          "carolState": "She begins to speak about her fears directly, though she still keeps the ledger closed.",
+          "unlocks": [
+            "crooked-rib"
+          ]
+        },
+        {
+          "stage": 2,
+          "name": "The Copy Question",
+          "condition": "The player has completed the crooked-rib seed and earned some of Carol's confidence.",
+          "carolState": "She admits the wardens have been asking for her copy and begins to worry about what they intend.",
+          "unlocks": [
+            "the-sealed-ledger"
+          ]
+        },
+        {
+          "stage": 3,
+          "name": "The Breath Before the Sound",
+          "condition": "The player has completed the ledger seed or has been her steady hand in the injury house.",
+          "carolState": "She trusts the player with the single-breath method and with the quarter's unrecorded work, and she begins to think about returning the people she mends to the water.",
+          "unlocks": [
+            "single-breath"
+          ]
+        }
+      ],
+      "_canon": {
+        "entityId": "carol-lyall-bonesetter",
+        "type": "npc",
+        "weight": 5,
+        "rating": "PG-13",
+        "tier": "canonical",
+        "provenance": {
+          "playerKey": "player-8q2q06",
+          "characterId": "char-mxlyr5pq",
+          "locationId": "wellspring",
+          "day": 1,
+          "worldDay": null,
+          "hint": "Carol Lyall, bonesetter of the fishers' quarter, in her netting shed below the east stair",
+          "why": "Maren is likely to seek her out to have the cracked rib set"
+        },
+        "contributedBy": {
+          "playerKey": "player-8q2q06",
+          "characterId": "char-mxlyr5pq"
+        },
+        "promotedWorldDay": 167,
+        "birthWeight": 1
+      }
     }
   },
   "variants": [

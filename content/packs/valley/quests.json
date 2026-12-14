@@ -960,7 +960,7 @@
   },
   {
    "id": "present_at_the_birth",
-   "locationId": "disputed_zone_fringe",
+   "locationId": "the_churn",
    "calledHere": ["the bloom", "the place Orrin sensed"],
    "name": "Present at the Birth",
    "region": "valley",
@@ -985,7 +985,7 @@
    "stages": [
     {
      "id": "s1",
-     "locationId": "disputed_zone_fringe",
+     "locationId": "the_churn",
      "site": "the place Orrin sensed",
      "there": "Thin air, readings climbing, and a creature that belongs nowhere near here.",
      "title": "Reach the site before it blooms",
@@ -996,7 +996,7 @@
     },
     {
      "id": "s2",
-     "locationId": "disputed_zone_fringe",
+     "locationId": "the_churn",
      "site": "the bloom",
      "there": "The bloom itself, and whatever is already coming out of it.",
      "title": "Witness what is being born",
@@ -1007,7 +1007,7 @@
     },
     {
      "id": "s3",
-     "locationId": "disputed_zone_fringe",
+     "locationId": "the_churn",
      "site": "the bloom",
      "there": "A place being born, close enough to touch.",
      "title": "Decide how to meet a domain's birth",
@@ -1780,7 +1780,7 @@
   },
   {
    "id": "the_walk_that_wont_stop",
-   "locationId": "echo_river_crossing",
+   "locationId": "the_churn_edge",
    "calledHere": ["the fallen wall"],
    "name": "The Walk That Won't Stop",
    "region": "valley",
@@ -1797,8 +1797,8 @@
    "stages": [
     {
      "id": "s1",
-     "locationId": "echo_river_crossing",
-     "site": "the fallen wall on the road to the bridge",
+     "locationId": "the_churn_edge",
+     "site": "the fallen wall across the road, where the Churn's edge begins",
      "there": "The gap where the wall stood, and the walking frame that still guards it.",
      "title": "Watch the hollow-pace and learn its dead patrol",
      "objective": "Go to the fallen wall and observe. It defends a gap that isn't there anymore. Learn the pattern of its patrol before you touch it — Order-Sense reads the directive still driving it.",
@@ -1807,7 +1807,7 @@
     },
     {
      "id": "s2",
-     "locationId": "echo_river_crossing",
+     "locationId": "the_churn_edge",
      "site": "the fallen wall",
      "there": "The frame on its rounds, and the old order that drives it.",
      "title": "Break its directive — without destroying the core Orrin wants",
@@ -1817,7 +1817,7 @@
     },
     {
      "id": "s3",
-     "locationId": "echo_river_crossing",
+     "locationId": "the_churn_edge",
      "site": "the fallen wall",
      "there": "The frame, stopped or not, and a road waiting to open.",
      "title": "End the frame — or bind it whole for the Enginewrights",
@@ -2130,8 +2130,8 @@
   },
   {
    "id": "the_mercy_that_wont_ask",
-   "locationId": "gen-ashwarden-march-road",
-   "calledHere": ["the Ashwarden road"],
+   "locationId": "the_long_grey",
+   "calledHere": ["the road from the Long Grey"],
    "name": "The Mercy That Won't Ask",
    "region": "valley",
    "tier": "leader",
@@ -2147,9 +2147,8 @@
    "stages": [
     {
      "id": "s1",
-     "locationId": "gen-ashwarden-march-road",
-     "alsoAt": ["gen-waygate"],
-     "there": "Houses along the road where somebody died who had not asked to.",
+     "locationId": "the_quiet_ground",
+     "there": "Beds made up and empty. Nobody sent here by the road from the Long Grey has arrived, and some of them were not dying.",
      "title": "Find where the Pure-of-Ash walks its 'mercy'",
      "objective": "Keeper Ilma knows what this was. Go where the unasked deaths are happening and find the Pure-of-Ash at their work — a warden hollowed into doctrine.",
      "condition": "Find the Pure-of-Ash administering unasked death.",
@@ -2157,7 +2156,7 @@
     },
     {
      "id": "s2",
-     "locationId": "gen-ashwarden-march-road",
+     "locationId": "the_long_grey",
      "there": "The Pure-of-Ash, calm, grey-robed and at work.",
      "title": "Survive real Palework turned to murder",
      "objective": "This is a master of true death-craft, and it will use it on you. Survive the mercy turned around — ward yourself, endure, do not fall.",
@@ -2166,7 +2165,7 @@
     },
     {
      "id": "s3",
-     "locationId": "gen-ashwarden-march-road",
+     "locationId": "the_long_grey",
      "there": "The Pure-of-Ash, and nobody left inside to reach.",
      "title": "Test whether any person remains — then end it",
      "objective": "Reach for the warden that was. Learn there is no one left inside. Then end a thing wearing a warden's face — the fear every Ashwarden carries.",

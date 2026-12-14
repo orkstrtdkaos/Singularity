@@ -283,6 +283,7 @@ export function worldSeason(nowMs = Date.now(), epoch = getWorldEpoch(), place =
 
 export function phaseOf(hour) {
   if (hour < 5) return "deep night";
+  if (hour < FIRST_LIGHT) return "before dawn";   // CCODE-839 (Aevi's F236): the header said "dawn" over a telling that was still dark
   if (hour < 8) return "dawn";
   if (hour < 12) return "morning";
   if (hour < 14) return "midday";

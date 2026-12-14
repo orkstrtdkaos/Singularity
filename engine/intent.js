@@ -266,10 +266,21 @@ const WHERE_IN_TOWN = /^(.+?),?\s+(?:above|below|beneath|beside|by|near|nearest|
 const ELSEWHERE = /\b(?:city|town|village|capital|valley|coast|border|pass|island|isle|province|region|kingdom|frontier|mountains?)\s*$/i;
 const nounOf = r => { const m = WHERE_IN_TOWN.exec(r); return m && !ELSEWHERE.test(m[2]) ? m[1].trim() : r; };
 const FAR_WORDS = /\b(?:ride|road|roads|journey|travel|days?|miles|leagues|sail|fly|set out|leave town|another (?:town|village|city)|next (?:town|village|city))\b/i;
-export function isNearStep(ref, words = "", shown = "") {   // `shown`: the last telling and the setting
+/** ⛔ CCODE-839 (Aevi's F234) — WHAT IS BESIDE SOMEBODY IN THE SCENE IS IN THE SCENE. "Go to Carol's lamp" raised "Set out for Carol's Lamp? … Travel takes hours on the road", with Carol at the lit end of the same shed. So what belongs to somebody who is here is near,
+ *  and so is any plain thing the last telling showed, unless it was told of as far off. A name ("Emberfall") isn't a plain thing: it has to have been written small. */
+const ones = s => String(s || "").replace(/^the\s+/i, "").split(/\s+/).filter(x => x.length > 2);
+function besideSomebody(ref, people) {
+  const m = /^(?:the\s+)?(.+?)['’]s?\s+(.+)$/i.exec(ref); if (!m || ELSEWHERE.test(m[2])) return false;
+  const who = m[1].toLowerCase(); return (people || []).some(p => { const name = String(p || "").toLowerCase(); return name === who || ones(name).includes(who); });
+}
+function aThingShown(ref, shown) {
+  const last = (/([\p{L}-]{3,})\s*$/u.exec(ref) || [])[1]?.toLowerCase(); if (!last || ELSEWHERE.test(last)) return false;
+  return String(shown || "").split(/[.!?]+["”’]?\s+|\n+/).some(s => wholeWordIn(s, last) && !/\b(?:days?|weeks?|miles?|leagues?|valleys?|another|hours?|far|distant)\b/i.test(s));
+}
+export function isNearStep(ref, words = "", shown = "", people = []) {   // `shown`: the last telling and the setting; `people`: who is in the scene
   const r = String(ref || "").trim(), w = String(words || "");
   if (!r || FAR_WORDS.test(w)) return false;
-  if ([r, nounOf(r)].some(n => A_BUILDING.test(n) || A_SMALL_PLACE.test(n) || inWhatWasTold(n, shown))) return true;
+  if ([r, nounOf(r)].some(n => A_BUILDING.test(n) || A_SMALL_PLACE.test(n) || inWhatWasTold(n, shown) || aThingShown(n, shown)) || besideSomebody(r, people)) return true;
   return /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
 }
 
@@ -306,6 +317,7 @@ export function roomNow(setting, room, known = [], said = undefined) {
   if (room && (inText(roomPlain(room.name)) || roomWords(room.name).every(inText))) return room;
   if (room && leftTheRoom(setting, room.name)) return null;
   if (!room) return null;   // the setting alone puts nobody in a room: entering one is a step the story takes
+  if (roomWords(room.name).some(w => w.length > 3 && !A_SPOT.test(w) && inText(w))) return room;   // CCODE-839 (F48 again): "the quiet wall of the Public Arcade… a row of low desks" is still the Ledger Desks, and a reload said the arcade
   const other = list.filter(r => r.slug !== room.slug && roomWords(r.name).length > 1 && roomWords(r.name).every(inText)).sort((a, b) => roomWords(b.name).length - roomWords(a.name).length)[0];
   if (other) return other;
   const opens = ` ${roomPlain(String(setting).split(/[,.;:—]/)[0])} `;

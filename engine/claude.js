@@ -18,6 +18,7 @@ const MODEL_MAP = {
   "continuity": "claude-haiku-4-5-20251001",   // CCODE-819, logged only: does a telling go against the record, or say what only the GM should know? It points at a line and copies a few words, and nobody waits for it
   "case-file": "claude-haiku-4-5-20251001",   // CCODE-824 (§18): the scene has left a question open, and nobody has decided what lies behind it. Asked once for each, up to five together, and nobody waits for it
   "how-it-ended": "claude-haiku-4-5-20251001",   // CCODE-823 (§19): the hour of a promise has gone by, or what it waited on has been told. Does the record show how it came out? Once or twice a day of the story, and nobody waits for it
+  "regard": "claude-haiku-4-5-20251001",   // CCODE-838 (§26): did what the character just did serve what each person there wants, cut against it, or neither? One call for all of them, only when something was done, and nobody waits for it
   "gm-retell": "claude-sonnet-4-6",       // SNG-242 §5c: the state-safe "tell it again, richer" — re-renders PROSE only from a committed beat, never re-rolls
   "gm-meta": "claude-sonnet-4-6",
   "bio-gen": "claude-sonnet-4-6",
@@ -47,7 +48,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-4-6"
 };
 
-const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "how-it-ended": 700, "case-file": 3200, "battle-scene": 900, "picture-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "how-it-ended": 700, "case-file": 3200, "regard": 600, "battle-scene": 900, "picture-check": 220, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

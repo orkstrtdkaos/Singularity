@@ -2666,7 +2666,7 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 .rm-chip[hidden] { display: none; }
 .rm-chip .rmc-what { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
 .rm-chip .rmc-far { margin: 2px 0 6px; font-size: 11px; }
-.rm-chip .rmc-acts { display: flex; gap: 6px; }
+.rm-chip .rmc-acts { display: flex; flex-wrap: wrap; gap: 6px; }
 .rm-chip .rmc-acts .opt { padding: 3px 8px; font-size: 11px; min-height: 24px; }   /* Aevi F237: a 24 px target (was 23) */
 
 /* ═════ SNG-677 P2 · THE PLACE CARD, ON THE MAP ═════

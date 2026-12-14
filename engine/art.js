@@ -1263,3 +1263,6 @@ export function deleteGalleryImage(character, url) {
 
 /** A timestamp that degrades gracefully where Date is stubbed out (tests). */
 function nowStamp() { try { return new Date().toISOString(); } catch { return null; } }
+
+/** CCODE-841: A POSE THE RECORD NAMES ("seated on a throne of dark stone") belongs to the person's own picture. In a fight, or walking in, they don't bring the throne. Pure. */
+export const offTheThrone = look => String(look || "").replace(/,?\s*\b(?:seated|sitting|enthroned)\b(?!-)[^,;.]*/gi, "").replace(/^[,\s]+/, "");

@@ -12,7 +12,7 @@ import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
 import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
-import { placeMeant, questPlaces, questPlaceIn, assumesThere, questPointsElsewhere, placeOfStage, countPlaces, placesSaid } from "./engine/questplace.js";   // CCODE-837: where the quests are
+import { stageNow, placeMeant, questPlaces, questPlaceIn, assumesThere, questPointsElsewhere, placeOfStage, countPlaces, placesSaid, metHere, metBefore } from "./engine/questplace.js";   // CCODE-837: where the quests are
 import { resolveNames, namesTold, countNames, tagsSaid, whichOne, whoIsWho, spelled, spelledRows } from "./engine/tags.js";   // CCODE-822: names that know who they are
 import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from "./engine/slots.js";   // CCODE-827: the prompt in fixed places, behind a switch
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
@@ -22,7 +22,7 @@ import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/batt
 import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { giverRegistryId, applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
@@ -38,11 +38,12 @@ import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscover
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
-import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
+import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf, movedBecause } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
 import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay, worldMoves, endedBy, coldCases, awayWay, ENDWAYS } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
+import { REGARD, whoIsWeighed, wantsOf, suggested, setSide, fromTheRecord, stand, askRegard, weigh, noteRegard, regardShown, sideOf } from "./engine/regard.js";   // CCODE-838: what somebody thinks of you comes of what you did for them
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames, noteHouseWords } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -96,7 +97,7 @@ import { makeInfluence, makeInfluenceGrid } from "./engine/influence.js";
 import { glyphFor, drawGlyph, drawStateMark } from "./engine/mapicons.mjs";
 import { localLayoutFor, localFrame, localModel, paintLocalMap, enlargementFor, paintEnlargement, shotRefocus, regionFaceOf, levelsOf, levelWord, isCityPlace, cityPlacesOf, siteLevel, regionLook, isSpreading, spreadingSay, lookRand, placeKindOf } from "./engine/localmap.js";   // SNG-678 L0/L1/L2/L4/L5
 import { bakeEarthRGB, earthCityLights, EARTH_BAKE } from "./engine/earth.js";   // ⛔ SNG-680: the first world the film shows IS Earth   // SNG-409 §4: a pole must never read as a town   // SNG-390: the globe, read-only
-import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels } from "./engine/worldmap.js";
+import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels, placesUnder } from "./engine/worldmap.js";
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
 import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
@@ -246,7 +247,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.37.5";
+const APP_VERSION = "2.37.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -3267,7 +3268,7 @@ function saveLegStatus(map) { try { localStorage.setItem("singularity.previewLeg
 // ⛑ 2026-12-12: `sceneSummary` is IN the reply format (gm.js, "one line for the chronicle") and was not in this set, so
 // every single turn logged "the GM emitted sceneSummary, which this engine has no op for — discarded" and counted it
 // in the dev report. It is read on every beat. The false alarm this comment warns about, by the other road.
-const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "goesTo", "gambitApt", "narration", "choices", "sceneSummary"]);
+const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "goesTo", "gambitApt", "narration", "choices", "sceneSummary", "onlyYou", "names"]);   // CCODE-841: the last two are ours (a table's telling, and the names read off it), and were counted as ops nobody knows
 
 // ⛑ SNG-559 — THE OUTPUT GOES TO THE REPO, BECAUSE ERIK SHOULD NOT HAVE TO CARRY IT. His words: "I don't want to have
 // to copy and paste anything... so make it so the outputs go back to the repo for you to read as needed." So the loop is:
@@ -4724,7 +4725,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
     </div>
-    ${checkHTML()}${endsHTML()}${casesHTML()}
+    ${checkHTML()}${endsHTML()}${casesHTML()}${regardPanel()}
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4891,6 +4892,8 @@ function renderMachine() {
   if (casesTgl) casesTgl.onclick = () => { try { localStorage.setItem("singularity.threads", casesOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const endsTgl = document.getElementById("mach-ends-toggle");
   if (endsTgl) endsTgl.onclick = () => { try { localStorage.setItem("singularity.ends", endsOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
+  const regardTgl = document.getElementById("mach-regard-toggle");
+  if (regardTgl) regardTgl.onclick = () => { try { localStorage.setItem("singularity.regard", regardOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const keepTgl = document.getElementById("mach-keeper-toggle");
   if (keepTgl) keepTgl.onclick = () => { try { localStorage.setItem("singularity.canonKeeper", keeperOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   if (mindTgl) mindTgl.onclick = () => { try { localStorage.setItem("singularity.npcMind", mindOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
@@ -12181,6 +12184,7 @@ async function enterPlay() {
   setTimeout(() => maybeChooseNemesis(), 2500);
   setTimeout(() => maybeAskLivedStages(), 3500);   // CCODE-760: asks only when it is owed
   pruneEmptyGalleryTiles(character); // SNG-136: drop any failed-gen blank tiles
+  try { metBefore(character, myQuests(), { here: character.currentLocationId, locations: CONTENT.locations || {} }); } catch (err) { console.warn("[places]", err?.message || err); }   // CCODE-839
   noteArtifactMarks(character);       // ⛔ SNG-642 §5 (C16): an artifact in your hands IS its mark, caught up on load
   ensureBondPortraits(character);    // SNG-136: retro backfill — an already-devoted bond (Pell) gets its portrait once
   let met776 = null;
@@ -12672,7 +12676,7 @@ function mindsLand(turn) {
 /** Somebody's mind was reached into against their will, and they felt it: it costs with them, and with their people. `x`: {id, craft, weight}. */
 function wrongDone(x, did) {
   const person = character.npcRegistry?.[x.id]; if (!person) return;
-  person.relationship = Math.max(-10, Math.min(10, (Number(person.relationship) || 0) - x.weight));
+  movedBecause(person, -x.weight, `you ${did}`, { day: storyDay() });   // CCODE-838: and their page says why
   const people = [person.tradition, person.traditionId, CONTENT.npcs?.[x.id]?.tradition].find(p => p && CONTENT.traditionIndex?.byId?.[p]);
   if (people) applyStandingOps(character, [{ people, delta: -Math.min(3, x.weight), why: `${x.craft} used on ${person.name}’s mind, against their will` }], { rules: CONTENT.rules, knownPeople: new Set(Object.keys(CONTENT.traditionIndex.byId)), day: absoluteWorldDay() });
   character._stepAsides = [...(character._stepAsides || []), `${person.name} felt it: you ${did}. They won’t forget whose it was${people ? `, and neither will the ${traditionLabel(people)}` : ""}`].slice(-4);
@@ -12816,6 +12820,7 @@ function howItEnded(turn) {
       _ending++;
       askEnds(mine, items, record, { now, told }).then(r => {
         const closed = r.error ? [] : closeEnds(mine, items, r.ends, { now, day }); mine._ends = noteEnds(mine._ends, r, closed, { day, asked: items.length });
+        if (closed.length) { const moves = countRecord(mine); if (moves.length) regardKept(mine, { moves }); }   // CCODE-838: a promise read as kept counts with whoever it was made to
         for (const c of closed) console.info(`[ends] ${c.came}: "${c.text}"${c.how ? ` (${c.how})` : ""}`); if (r.error) console.warn(`[ends] ${r.error}`);
         if (character !== mine) return; if (!_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
         const list = document.getElementById("coming-now"); if (list && closed.length) list.innerHTML = comingHtml();
@@ -12832,28 +12837,77 @@ function endsHTML() {
       <span class="hint">A promise has its hour, or waits for something. When that has gone by, the record is read for how it came out. It is <strong>one small call on the cheap model</strong>, once or twice a day of the story, and nobody waits for it. What was kept closes at once. What wasn't is put to the GM first. It has to show the line it read, or it counts for nothing. <code>?ends=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.kept} kept, ${l.broken} not kept, ${l.now} whose time had come, and ${l.quiet} the record didn't settle. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${log.length ? `<details class="mind-waiting" open><summary>What it read (${log.length})</summary>${log.map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}<strong>${SAID[x.came] || esc(x.came)}.</strong> ${esc(x.text)}${x.how || x.words ? ` <span class="hint">(${[x.how, x.words && `“${x.words}”`].filter(Boolean).map(esc).join(" · ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}`;
 }
+/* ── CCODE-838 · WHAT SOMEBODY THINKS OF YOU COMES OF WHAT YOU DID FOR THEM (§26; `regard.js`) ── Erik, 12-14: "did you support their needs and wants or act against them?" The GM moved people by how warm the scene was. Now it suggests.
+ * Once a turn is lived, what the record shows by itself is counted: a promise kept or not, a debt paid, a quest brought further. Then, when something was done, one small call weighs it for everybody there, each from their own wants; nobody waits.
+ * For everybody, like how things came out. With `?regard=0`, in a fight, or with no answer, the rule on the record decides. */
+const regardOn = () => { try { const now = new URLSearchParams(location.search).get("regard"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.regard") !== "0"; } catch { return true; } };
+const regardAt = mine => { const day = readClock(mine.clock).day; return { day, scene: `${(mine.chronicle || []).length}:${day}`, turn: mine._regard?.n || 0 }; };   // one scene of one day
+/** What nobody has to judge. Returns the moves. */
+const countRecord = (mine, paid = []) => fromTheRecord(mine, { paid }).map(x => stand(mine, x.entry, x.v, regardAt(mine))).filter(Boolean);
+function regardKept(mine, kept) {
+  mine._regard = noteRegard(mine._regard, { ...kept, day: readClock(mine.clock).day });
+  for (const m of kept.moves || []) if (m.by || m.held) console.info(`[regard] ${m.name} ${m.was} → ${m.now}: ${m.how}${m.want ? ` (${m.want})` : ""}${m.held ? `; held: ${m.held}` : ""}`);
+}
+/** After a turn is lived. `turn._suggest` is what the GM suggested while it was applied, and `turn._paidTo` whoever was paid what they were owed. */
+function comeToThink(turn, { resolution = null, words = "" } = {}) {
+  const hints = turn?._suggest || [], paid = turn?._paidTo || []; if (turn) { delete turn._suggest; delete turn._paidTo; }
+  try {
+    const mine = character; if (!mine || !turn) return;
+    (mine._regard = mine._regard || {}).n = (Number(mine._regard.n) || 0) + 1;
+    const at = regardAt(mine), counted = countRecord(mine, paid), suggest = new Map(hints.filter(h => h.s).map(h => [h.id, h.s]));
+    const did = /^\(/.test(String(words).trim()) ? "" : String(words), acted = !!resolution || ["exchangeOps", "debtOps", "itemUpdates", "questUpdates", "stageOps", "holdingOps"].some(k => turn[k]?.length) || (turn.npcUpdates || []).some(u => u?.carries?.length || u?.returns?.length);
+    const quests = (mine.quests || []).filter(q => q?.id && q.status === "active").map(q => ({ id: q.id, title: q.title || q.id, objective: stageNow(q)?.objective || q.summary || q.premise || "", giver: giverRegistryId(mine.npcRegistry, q.giver) })).slice(0, 8);
+    const people = whoIsWeighed(mine, { here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean), words: did, suggest, not: [...Object.values(CONTENT.companions || {}).flatMap(c => [c?.name, compName(c)]), ...partnersNow().map(p => p.name)].filter(Boolean) });
+    const asks = regardOn() && !!getApiKey() && !activeEnc() && people.length > 0 && ((!!did && acted) || suggest.size > 0);
+    const rows = (asks ? people.slice(0, REGARD.people) : []).map(x => ({ ...x, wants: wantsOf(mine, x.person, { authored: drivesFor(x.person.id), quests, day: absoluteWorldDay(), rung: mindRung(x.person) }) })), rest = people.filter(x => x.s && !rows.some(r => r.person === x.person));
+    const now = weigh(mine, rest, null, at);
+    if (counted.length || rest.length) regardKept(mine, { moves: [...counted, ...now.moves], refused: now.refused });
+    if (!rows.length) return;
+    askRegard(mine, rows, { words: did, degree: resolution?.degree || null, told: spelled(turn.narration || "", turn.names), quests, counted: counted.filter(m => m.by).map(m => `${m.name}: ${m.how}`) }).then(r => {
+      const w = weigh(mine, rows, r, at); regardKept(mine, { r, ...w }); if (r.error) console.warn(`[regard] ${r.error}. The rule decided.`);
+      if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
+    });
+  } catch (err) { console.warn("[regard] not weighed:", err?.message || err); }   // it never costs a beat
+}
+/** On a person's page: what has moved them, and the want behind it. ⛔ A want they hide isn't named to the player; in developer play everything is, with what was held back. */
+function regardHtml(rec) {
+  const dev = isDevMode(), rows = regardShown(rec, { all: dev }), side = dev && rec ? sideOf(character, rec) : null, OPEN = 5; if (!rows.length && !side) return "";
+  const row = x => `<div class="codex-fact">${x.by > 0 ? "Warmer" : x.by < 0 ? "Cooler" : "No change"}${x.day != null ? ` on day ${x.day}` : ""}: ${esc(playerText(x.how))}.${x.want ? ` <span class="hint">(${x.did === "served" ? "it helped with" : "it went against"} ${/^(?:something they|what you)/.test(x.want) ? esc(playerText(x.want)) : `what they want: “${esc(playerText(x.want).replace(/[“”]/g, "’"))}”`})</span>` : ""}${x.held ? ` <span class="hint">[${esc(x.held)}]</span>` : ""}</div>`;
+  return `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they make of you, and why</h3>${side ? `<div class="codex-fact"><strong>On the other side of “${esc(side.title)}”</strong> <span class="hint">(dev only${side.want ? `: they want ${esc(side.want)}` : ""})</span></div>` : ""}${rows.slice(0, OPEN).map(row).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(row).join("")}</details>` : ""}</div>`;
+}
+/** Machine's page of it: every move with the want behind it, and what the GM suggested that wasn't taken. */
+function regardPanel() {
+  if (!character) return "";
+  const l = character._regard || {}, n = l.asked || 0, moves = [...(l.moves || [])].reverse(), no = [...(l.refused || [])].reverse(), WHO = { record: "the record has it", mind: "weighed from where they stand", rule: "by the rule", face: "a new face" };
+  return `<div class="mach-lever"><span class="mach-label">What people make of you, and why</span>
+      <button class="btn secondary" id="mach-regard-toggle">${regardOn() ? "On — switch it off" : "Off — switch it on"}</button>
+      <span class="hint">Somebody warms to you for what you did for something they want, and cools when you go against it. Talk does neither. A promise kept, a debt paid or a quest brought further is counted from the record. For the rest, <strong>one small call on the cheap model</strong> weighs the beat for everybody in it, and nobody waits for it. Off, a plain rule decides. <code>?regard=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}. ${l.up} moved up, ${l.down} down, ${l.held} held where they were. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+    </div>${moves.length ? `<details class="mind-waiting" open><summary>What moved them (${moves.length})</summary>${moves.map(m => `<div class="mind-grown"><span>${m.day != null ? `Day ${m.day}: ` : ""}<strong>${esc(m.name)} ${m.was} → ${m.now}.</strong> ${esc(m.how)}. <span class="hint">(${[m.want && `the want: “${String(m.want).replace(/[“”]/g, "’")}”`, m.held && `held: ${m.held}`, WHO[m.from]].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span></span></div>`).join("")}</details>` : ""}${no.length ? `<details class="mind-waiting"><summary>Suggested, and not taken (${no.length})</summary>${no.map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}<strong>${esc(x.name)}${x.delta ? ` ${x.delta > 0 ? "+" : ""}${x.delta}` : ""}.</strong> ${esc(x.by || "no reason given")}. <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
+}
 /* ── CCODE-824 · AN OPEN QUESTION KNOWS ITS OWN ANSWER (§18, §18a; `casefile.js`) ── Erik, 12-14: "If there even is a big mystery, then that needs to be determined ahead of time and be what you're working on." The GM goes on writing
  * freely. What its scene leaves open is looked into once, by a small call nobody waits for, and from then on the GM is told where it leads, what is left to find, and when it has to end. For everybody; not in a fight, and not at a table other players share. */
 let _looking = false;
 const casesOn = () => { try { const now = new URLSearchParams(location.search).get("threads"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.threads") !== "0"; } catch { return true; } };
 const casesNow = () => casesOn() && !!character && !activeEnc() && !tableOn();
 const questsNow = () => questsForGMView(character, CONTENT?.quests || null);
+/** Who goes with them, for whoever decides an answer: the companions are their own, and somebody who joined is a person with a story. */
+const goingAlong = () => [...activeCompanions(character, CONTENT.companions).map(c => ({ name: compName(c), what: String(c.role || "their companion").replace(/^Companion\s+[—-]\s+/, "their companion, ").slice(0, 120), own: true })), ...activeCompany(character).map(m => ({ name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name, what: "who walks with them" }))].filter(c => c.name);
 /** While a turn is applied, with its scene already in place: what it did with the open questions, what is still open, and the way back when one has ended. */
 function openQuestions(turn, { fresh = false } = {}) {
   if (!casesNow()) return;
-  const day = storyDay(), quests = questsNow(), closed = []; let clues = 0, loose = 0; delete character._caseAside;
+  const day = storyDay(), quests = questsNow(), closed = []; let clues = 0, loose = 0, lines = []; delete character._caseAside;
   for (const u of (Array.isArray(turn.threadOps) ? turn.threadOps : []).slice(0, 6)) {
     const r = settleCase(character, u, { day }); if (r.closed) closed.push(r.closed); if (r.clue) clues++;
     const no = r.refused; if (no) { loose++; character._caseAside = no; } logOpOutcome("threadOps", no ? "rejected-no-file" : "applied");
   }
-  if (fresh && sceneState) { const k = keepOpen(character, sceneState.threads, { day, quests, at: character.currentLocationId || null, room: sceneSubPlace?.name || null, people: (sceneState.npcsPresent || []).map(n => n?.name).filter(Boolean), regionOf: id => CONTENT.locations?.[id]?.regionId || null }); closed.push(...k.closed.filter(r => !closed.includes(r))); if (k.strike.length) sceneState = { ...sceneState, threads: sceneState.threads.filter(t => !k.strike.includes(t)) }; }
+  if (fresh && sceneState) { const k = keepOpen(character, sceneState.threads, { day, quests, at: character.currentLocationId || null, room: sceneSubPlace?.name || null, people: (sceneState.npcsPresent || []).map(n => n?.name).filter(Boolean), regionOf: id => CONTENT.locations?.[id]?.regionId || null, own: goingAlong().filter(c => c.own).map(c => c.name) }); closed.push(...k.closed.filter(r => !closed.includes(r))); lines = k.lines; if (k.strike.length) sceneState = { ...sceneState, threads: sceneState.threads.filter(t => !k.strike.includes(t)) }; }
   // what has ended comes off the scene's list, so that the next telling doesn't take it up again
   if (closed.length) {
     const way = wayBack(quests, closed[0]);
     if (way && Array.isArray(turn.choices) && turn.choices.length && !offersWay(turn.choices, way)) turn.choices.push({ label: `Go back to what you came for: ${way.title}`, attribute: "practical", subAttribute: "wits", axes: {}, difficulty: "easy", intentTags: ["careful"], trivial: true });
     for (const r of closed) console.info(`[threads] ${HOW_OVER[endedBy(r)] || endedBy(r)}: "${r.ask}"`);
   }
-  if (closed.length || clues || loose) character._cases = noteCases(character._cases, { closed, clues, loose, day });
+  if (closed.length || clues || loose || lines.length) character._cases = noteCases(character._cases, { closed, clues, loose, lines, day });
 }
 /** CCODE-828 (§19b) · THE WORLD GOES ON WITHOUT THEM. Erik, 12-14: "they simply don't figure it out, or it becomes OBE, or obvious, or someone else figures it out." Before anything is told, the questions nobody has worked on for long enough come out the world's way. */
 function worldGoesOn() {
@@ -12877,7 +12931,7 @@ function lookBehind() {
     const acting = actingOn(mine, { quests: questsNow(), regionId: hereNow()?.regionId || null, wants }), placeName = id => CONTENT.locations?.[id]?.name || id;
     const record = recordOfCase(mine, rows, { secrets: secretsOf(mine, { here: people, drives, day: absoluteWorldDay(), rung: mindRung }), locationId: mine.currentLocationId, placeName });
     _looking = true;
-    askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()) }).then(r => {
+    askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()), company: goingAlong() }).then(r => {
       const lines = r.cases ? fileCases(mine, rows, r.cases, { day }) : []; mine._cases = noteCases(mine._cases, { r, lines, day });
       for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error || r.cut) console.warn(`[threads] ${r.error || "the answer was cut off; what was finished is kept"}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
@@ -12887,15 +12941,15 @@ function lookBehind() {
 /** Machine's page of it. ⛔ Where one leads, and what lies behind it, are only in developer play and behind a fold: they are what the player is trying to find out. */
 function casesHTML() {
   if (!character) return "";
-  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
+  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", bent: "Sent back: the last ones all led to something bigger too, and this one led to", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
   return `<div class="mach-lever"><span class="mach-label">What lies behind the open questions</span>
       <button class="btn secondary" id="mach-threads-toggle">${casesOn() ? "On — switch it off" : "Off — switch it on"}</button>
-      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. It belongs to the place it opened in and the people in its answer. Leave it there, and after some days the world settles it without you. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go${l.cold ? `, ${l.cold} gone cold` : ""}${l.moved ? `, ${l.moved} the world settled without you` : ""}${l.left ? `, ${l.left} left behind` : ""}.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. It belongs to the place it opened in and the people in its answer. Leave it there, and after some days the world settles it without you. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}${l.same ? `, ${l.same} that ${l.same === 1 ? "was" : "were"} another one asked again` : ""}${l.bent ? `, ${l.bent} sent back because the last ones all led to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go${l.cold ? `, ${l.cold} gone cold` : ""}${l.moved ? `, ${l.moved} the world settled without you` : ""}${l.left ? `, ${l.left} left behind` : ""}.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${open.length ? `<details class="mind-waiting" open><summary>Open now (${open.length})</summary>${open.map(r => `<div class="mind-grown"><span>${esc(r.ask)} <span class="hint">(${leftOf(r)} telling${leftOf(r) === 1 ? "" : "s"} left${r.on ? "" : ", left lying"}${where(r) ? `; at ${esc(where(r))}` : ""}; if you leave it, the world has ${world(r)})</span></span></div>`).join("")}</details>` : ""}${
     waits.length ? `<details class="mind-waiting" open><summary>Not decided yet (${waits.length})</summary><p class="hint">They are asked about after the next telling, ${CASE.full} answers at a time.${dev && l?.error ? ` Last time: ${esc(l.error)}.` : ""}</p>${waits.map(r => `<div class="mind-grown"><span>${esc(r.ask)}</span></div>`).join("")}</details>` : ""}${
     dev && open.length ? `<details class="mind-waiting"><summary>Show what lies behind them (this gives them away)</summary>${open.map(r => `<div class="mind-grown"><span><strong>${esc(r.ask)}</strong> ${esc(r.answer)}<br>${r.back ? `Leads to: ${esc(r.back.name)}. ` : ""}${esc(r.why || (r.back ? "" : "Its own."))}<br>${r.clues.map((c, i) => `${i + 1}. ${esc(c.what)}${c.where ? ` <span class="hint">(${esc(c.where)})</span>` : ""}${c.found != null ? " <strong>Found.</strong>" : ""}`).join("<br>")}${r.herring ? `<br>Points the wrong way: ${esc(r.herring)}` : ""}${r.end ? `<br>When its tellings are gone (${esc(ENDWAYS[r.ending || "found"])}${r.endWho ? `: ${esc(r.endWho)}` : ""}): ${esc(r.end)}` : ""}${r.left ? `<br>If you leave it (${esc(ENDWAYS[r.left.how])}${r.left.who ? `: ${esc(r.left.who)}` : ""}): ${esc(r.left.what || "")}` : ""}</span></div>`).join("")}</details>` : ""}${
     cold.length ? `<details class="mind-waiting"><summary>Gone cold (${cold.length})</summary><p class="hint">Nobody has the answer. Each stays where you left it, and looking there again can open it.</p>${cold.map(r => `<div class="mind-grown"><span>${esc(r.ask)}${where(r) ? ` <span class="hint">(${esc(where(r))})</span>` : ""}</span></div>`).join("")}</details>` : ""}${
-    dev && l?.log?.length ? `<details class="mind-waiting"><summary>What was decided of each (${l.log.length})</summary>${[...l.log].reverse().map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}${esc(x.ask)} <span class="hint">(${x.is === "over" ? `Over: ${HOW_OVER[x.by] || esc(x.by)}, after ${x.beats} telling${x.beats === 1 ? "" : "s"}` : `${IS[x.is]}${x.is === "same" ? ` ${esc(x.to)}` : x.is === "mystery" ? (x.to ? `, leading to ${esc(x.to)}` : ", its own") : ""}${x.why ? `. ${esc(x.why)}` : ""}`})</span></span></div>`).join("")}</details>` : ""}`;
+    dev && l?.log?.length ? `<details class="mind-waiting"><summary>What was decided of each (${l.log.length})</summary>${[...l.log].reverse().map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}${esc(x.ask)} <span class="hint">(${x.is === "over" ? `Over: ${HOW_OVER[x.by] || esc(x.by)}, after ${x.beats} telling${x.beats === 1 ? "" : "s"}` : `${IS[x.is]}${["same", "bent"].includes(x.is) ? ` ${esc(x.to)}` : x.is === "mystery" ? (x.to ? `, leading to ${esc(x.to)}` : ", its own") : ""}${x.why ? `. ${esc(x.why)}` : ""}`})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
  * it. What comes back goes on the fight's own state: the move they chose is theirs if the player hasn't moved yet (`skill_battle.foeChose`), and the rest is why they fight. */
@@ -12992,7 +13046,7 @@ function workHeard(o) { _atWork = o.began ? begins(_atWork, o) : ends(_atWork, o
 const SAID_STATE = { working: "at work", done: "done", failed: "no answer" };
 function workRow() {
   const row = rowOf(_atWork); if (!row.length) return "";
-  return row.map(c => `<li class="work-${c.state}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}${c.short ? ` <span class="work-note">in short</span>` : ""} <span class="work-note">${c.state === "done" ? `${c.seconds.toFixed(1)} s` : SAID_STATE[c.state]}</span></li>`).join("");
+  return row.map(c => `<li class="work-${c.state}"><span aria-hidden="true">${c.icon}</span> ${esc(c.name)}${c.short ? ` <span class="work-note">in short</span>` : ""} <span class="work-note">${c.state === "done" ? `${c.seconds.toFixed(1)} s${c.slow != null ? `, slow: ${c.slow} tokens written` : ""}` : SAID_STATE[c.state]}</span></li>`).join("");
 }
 /** `told`: under the telling, with what the turn came to. */
 function workHTML(told = false) {
@@ -13152,7 +13206,9 @@ function noteNamesTold(texts, shown, ops = {}) {
     character._namesTold = { ...log, read: log.read + 1, found: log.found + found.length, last: [...log.last, ...found.map(n => ({ at: new Date().toISOString(), ...n }))].slice(-30) };
   } catch (err) { console.warn("[names] not read:", err?.message || err); }   // a log never costs a beat
 }
-async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) { namesIn(result.turn);   // CCODE-822
+/** ⛔ CCODE-838: what had happened before this rule has had its say, and moves nobody again. */
+function regardBegins() { if (!character._regard?.quests) { try { fromTheRecord(character); } catch (err) { console.warn("[regard]", err?.message || err); } } }
+async function landTurn(result, { resolution = null, exactWords = null, playerInput = null, jobs = [], invitation = null, movedOn = false, settled = false } = {}) { namesIn(result.turn); regardBegins();   // CCODE-822, CCODE-838
   const partners773 = partnersNow();
   const ways = choiceWays(), held808 = mindHold(character);   // CCODE-808: a list written under somebody else's will isn't counted as theirs, and under a command it isn't theirs to order
   try { cleanBraids(result.turn?.choices, (character.abilities || []).map(a => a.abilityId)); { const whose = cleanFrom(result.turn?.choices, besideMe(), { due: !ways || ways.due }); if (!held808) noteChoices(character, result.turn?.choices, ways, whose); } } catch (err) { console.warn("[choices]", err?.message || err); }   // CCODE-803: whose idea each one is
@@ -13355,6 +13411,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       }
     } catch (err) { console.warn("[art] moment art skipped:", err?.message); }
   }
+  comeToThink(result.turn, { resolution, words: exactWords || resolution?.action?.label || playerInput || "" });   // CCODE-838: nor this
   howItEnded(result.turn);   // CCODE-823: not waited for
   lookBehind();   // CCODE-824: nor this
   // SNG-197 p2: a co-activation that ripened this turn earns a braid — authored, minted, given its moment.
@@ -14175,6 +14232,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null,   // CCODE-750: where a fact was established
     cast: (turn.scene?.npcsPresent || []).map(n => typeof n === "string" ? n : n?.name).filter(Boolean),   // CCODE-748: who this beat says is in the room
     told: turn.narration || "",   // CCODE-797: what the player has read somebody called
+    suggest: (n, u) => { if (ask) return; if (u.worksAgainst !== undefined) setSide(character, n, u.worksAgainst, { want: u.relationshipWhy?.want, day: dayNow }); const s = suggested(u); if (s) turn._suggest = [...(turn._suggest || []).filter(h => h.id !== n.id), { id: n.id, s }]; },   // CCODE-838: the GM suggests, and `comeToThink` decides
     npcs: CONTENT.npcs || {},   // ⛔ CCODE-421: a person met or revealed under an authored person's name is that person — one id
     // R49: what counts as a story that already exists — the quests this character holds and the arcs the world has
     questIds: new Set((character.quests || []).map(q => q && q.id).filter(Boolean)),
@@ -14449,6 +14507,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   applyStep("debtOps", () => {
     const rec = applyDebtOps(character, once836.debtOps, { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
     character._debtReceipts = rec.filter(r => r && r.ok === false);
+    turn._paidTo = [...(turn._paidTo || []), ...rec.filter(r => r?.op === "settle" && r.ok && r.paid > 0).map(r => r.key)];   // CCODE-838
     for (const r of rec) if (r?.op === "settle" && r.amount > 0) { const to = folk836.find(p => p.id === r.key)?.name || CONTENT.npcs?.[r.key]?.name || null; settled836.push({ op: "pay", ok: r.ok, settled: r.ok, why: r.why, to, amount: r.amount, currency: r.currency, said: r.ok ? `Paid ${moneyLabel(r.amount, r.currency, r.regionId)}${to ? ` to ${to}` : ""}` : undefined }); }
     if (!ask) oweWhatWasPromised(character, moneyPromised(character), { sent: turn.debtOps || [], day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });   // CCODE-821 (Aevi's F222): money promised is money owed
   });
@@ -14517,7 +14576,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const rec = applyMoneyOps(character, sent, {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
     // CCODE-821: what is paid to somebody you owe comes off what you owe them (CCODE-836: in whatever money the place took it, when the op named none)
-    payOff(character, sent.slice(0, 6).flatMap((o, i) => (rec[i]?.settled && o?.op === "pay" && o.to ? (o.currency ? [{ currency: o.currency, amount: Number(o.amount) }] : rec[i].paid || []).map(p => ({ ...p, to: holder836(o.to) })) : [])), { day: absoluteWorldDay() });
+    const done838 = payOff(character, sent.slice(0, 6).flatMap((o, i) => (rec[i]?.settled && o?.op === "pay" && o.to ? (o.currency ? [{ currency: o.currency, amount: Number(o.amount) }] : rec[i].paid || []).map(p => ({ ...p, to: holder836(o.to) })) : [])), { day: absoluteWorldDay() });
+    turn._paidTo = [...(turn._paidTo || []), ...done838.map(d => d?.heldBy).filter(Boolean)];   // CCODE-838
     for (const c of once836.cleared) if (rec[sent.indexOf(c.pay)]?.settled) settleDebt(character, c.key, { how: "paid", day: absoluteWorldDay() });
     rec.unshift(...settled836);
     if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[settled836.length]?.ok }].slice(-10);
@@ -15046,10 +15106,11 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // stage is visible rather than mysteriously ineffective.
   if (turn.stageOps?.length) {
     _applyPhase = "stageOps";
-    const advanced = [], refusedStages = [];
+    const advanced = [], refusedStages = [], told = turn.narration || "";
     for (const op of turn.stageOps.slice(0, 3)) {
+      const stood = myQuests().find(q => q.id === slugify(String(op?.questId || ""))), stage = stood ? stageNow(stood) : null;
       const r = advanceStructuredQuest(character, op, { day: dayNow, defs: CONTENT?.quests || null });
-      if (r.ok) advanced.push(r); else refusedStages.push(r);
+      if (r.ok) { advanced.push(r); if (!turn.moveTo) placesMet(r, stage, told); } else refusedStages.push(r);
     }
     for (const r of advanced) {
       turn.narration = (turn.narration || "") + `\n\n*✦ ${r.title}${r.of > 1 ? ` (${r.done} of ${r.of})` : ""} — ${String(r.change || r.evidence || "a step forward").replace(/[.\s]+$/, "")}.${r.awaitingResolution ? " Every stage is done; how it ends is yours to choose." : ""}*`;
@@ -15228,7 +15289,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     const subParent = findSubPlaceParent(character, moveRef);
     // CCODE-749 (F53): …and so does a door or a house nothing has a record of. It becomes a place within this one, not a town of its own.
     const doorstep = !subParent && !resolveLocationId(moveRef, CONTENT.locations, { here: CONTENT.locations?.[character?.currentLocationId] || null })
-      && isNearStep(moveRef, `${resolution?.action?.label || ""} ${resolution?.action?.exactWords || ""}`, `${turn.narration || ""} ${sceneState?.setting || ""}`);
+      && isNearStep(moveRef, `${resolution?.action?.label || ""} ${resolution?.action?.exactWords || ""}`, `${turn.narration || ""} ${sceneState?.setting || ""}`, whoIsHereNamed());
     if (doorstep) {
       applyPlaceUpdates(character, character.currentLocationId, [{ subPlace: { name: moveRef, visited: true } }], { day: readClock(character.clock).day, resolveLocationId, locations: CONTENT.locations });
       const in749 = lastEnteredSubPlace(character, character.currentLocationId); if (in749) sceneSubPlace = in749;
@@ -16035,7 +16096,7 @@ async function onChoice(choice) {
     const plan387 = ti387?.destId && ti387.destId !== character.currentLocationId ? journeyPlanFor(ti387.destId, saidPlace(ti387, action), off833) : null;
     const depGate = harmGate ? null : departureGateFor(ti387, character, CONTENT.locations) || (plan387 ? { kind: "departure" } : null);
     if (depGate && plan387) {
-      depGate.act = `${plan387.destName} is ${waysBrief833(plan387, { away: true })}: ${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
+      depGate.act = `${plan387.destName} is ${roadAndCountry(plan387)?.shorter ? `${waysBrief833(plan387, { away: true })}: ` : ""}${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
       depGate.cost = ["A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready.", openCountryLine(plan387), roadsYouKnowLine(plan387, CONTENT.rules)].filter(Boolean).join(" ");
       depGate.said = plan387.said || null;
       const across833 = chosenWay(plan387).kind !== "country" && !!countryWay(plan387)?.round;   // ⛔ CCODE-833: the road goes the long way round, so both ways out are on the card
@@ -16752,6 +16813,13 @@ function farQuestPlace(action) {
   if (!p || p.id === here || (p.alsoAt || []).includes(here) || isSpeechAct(said) || isRemoteContact(said)) return null;
   const days = daysTo(p.id); return days >= 0.5 ? { ...p, days } : null;
 }
+/** Everybody the scene has in it, by name. */
+const whoIsHereNamed = () => (sceneState?.npcsPresent || []).map(p => (typeof p === "string" ? p : p?.name)).filter(Boolean);
+/** CCODE-839: a step of a quest done in a telling that stands in its place says it can be met from here. `before`: the stage each quest stood at. */
+function placesMet(r, stage, told) {
+  const q = myQuests().find(x => x.id === r.questId);
+  if (q && stage) metHere(character, q, stage, { here: character.currentLocationId, told, locations: CONTENT.locations || {} });
+}
 let _placeNotes = [];   // what this beat did with places, for the developer's count
 const placeNoted = (how, said) => { if (said && !_placeNotes.some(n => n.how === how && n.said === said)) _placeNotes.push({ how, said }); };
 function countThePlaces(turn) {
@@ -16809,7 +16877,7 @@ function travelIntentOf(action) {
     const person = personDestination(ref, action, { npcRegistry: character.npcRegistry, locations: CONTENT.locations });
     if (person.isPerson) return person.destId ? { ref: CONTENT.locations[person.destId].name, name: CONTENT.locations[person.destId].name, destId: person.destId } : null;
     placeNoted("flag", ref);
-    if (isNearStep(ref, contactText, `${sceneTurns.at(-1)?.narration || ""} ${sceneState?.setting || ""}`)) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
+    if (isNearStep(ref, contactText, `${sceneTurns.at(-1)?.narration || ""} ${sceneState?.setting || ""}`, whoIsHereNamed())) return null;   // CCODE-749 (F53): the house two doors down, which is within where you stand
     return { ref, name: titleize(ref), destId: null }; // a genuinely new PLACE — mint on arrival (SNG-117)
   }
   // (2) a GUESS from tag/phrase — must resolve to a real place to be trusted as a destination
@@ -19387,14 +19455,14 @@ function paintRegionMap(regionId) {
    * ⛔ Authored in August and read by nothing until now — the region map said "Harmonic Heights — Lower Terrace"
    * and drew the inn on top of its district. The decision is `regionFaceOf`'s, one pure reader the gate drives
    * too; here it only skips, renames, and counts the skipped into the parent's tally. */
-  const suppressed416 = {};
+  const suppressed416 = {}, within841 = {};
   const face416 = {};
   for (const id of Object.keys(locs692)) {
     const l = locs692[id];   // ✅ CCODE-692: where it stands for this character today
     if (!l?.worldPos || (l.regionId || l.region) !== regionId) continue;
     if (l.supersededBy || aliased416[id]) continue;
     const face = regionFaceOf(id, CONTENT);
-    if (face.suppressed) { if (face.tallyTo) suppressed416[face.tallyTo] = (suppressed416[face.tallyTo] || 0) + 1; continue; }
+    if (face.suppressed) { if (face.tallyTo) suppressed416[face.tallyTo] = (suppressed416[face.tallyTo] || 0) + 1, (within841[face.tallyTo] = within841[face.tallyTo] || []).push(id); continue; }
     face416[id] = face;
     // ⛔ ON A CITY THE PLAN IS THE PROJECTION. Reading `base.toScreen` here would put the hub's eleven places
     // back on one pixel at the pole — which is the whole thing the city exists to fix — and the labels, the
@@ -19456,7 +19524,7 @@ function paintRegionMap(regionId) {
   // ⛑ L0: a site suppressed at this scale counts under its parent's name, with the names the placer hid
   for (const [pid, n] of Object.entries(suppressed416)) hidden416[pid] = (hidden416[pid] || 0) + n;
   for (const id of Object.keys(hidden416)) if (!pass2.shown.has(id)) delete hidden416[id];
-  const labels416 = { shown: pass2.shown, hiddenBy: hidden416 };
+  const labels416 = { shown: pass2.shown, hiddenBy: hidden416 }, under841 = placesUnder(pass1, pass2, within841);
   // ═════ D1 · THE PLACES JOIN THE SHARED SPACE ═════
   // ✅ AEVI, from the code rather than from the screen: *"`labels416` is decided by its own two `placeLabels`
   // passes and the names are then drawn WITHOUT a `_labelSpace` reservation. The powers reserve from
@@ -20079,6 +20147,7 @@ function paintRegionMap(regionId) {
     regionId,
     marks: marks416.map(m => ({ id: m.id, name: m.name, x: m.p.x, y: m.p.y })),
     clusters: clusterMarks(marks416.map(m => ({ id: m.id, name: m.name, x: m.p.x, y: m.p.y }))),
+    labels: marks416.filter(m => placeBox.has(m.id)).map(m => ({ id: m.id, name: m.name, box: placeBox.get(m.id), under: under841[m.id] || [] })),   // CCODE-841: a name is pressed like the dot over it
   };
   // ⚠️ A FAN BELONGS TO ITS STACK. If the region changed or the places moved under it, the open fan is stale and
   // goes — otherwise a click would select a place that is no longer where the ring says it is.
@@ -20230,7 +20299,10 @@ function wireRegionGroundMap(selectedId) {
       const d = Math.min((c.x - x) ** 2 + (c.y - y) ** 2, c.members.length > 1 ? (c.x + 10 - x) ** 2 + (c.y - 10 - y) ** 2 : Infinity);
       if (d < bd) { bd = d; best = c; }
     }
-    if (!best) return null;
+    // CCODE-841 (Aevi): "pressing the '+1 more' text did nothing". A name answers, and one that stands for others says which
+    const said = _regionFan ? null : (P.labels || []).find(l => x >= l.box.x0 && x <= l.box.x1 && y >= l.box.y0 && y <= l.box.y1);
+    if (said?.under.length) return { kind: "more", id: said.id, name: said.name, ids: [said.id, ...said.under] };
+    if (!best) return said ? { kind: "place", id: said.id, name: said.name } : null;
     return best.members.length > 1
       ? { kind: "seal", cluster: best, id: best.lead.id, name: best.lead.name }
       : { kind: "place", id: best.members[0].id, name: best.members[0].name };
@@ -20241,6 +20313,25 @@ function wireRegionGroundMap(selectedId) {
    *  ⚠️ "N days from <lead>" is `walkingDays`, the SAME reader the place card and the journey planner use — a
    *  second distance here would be a number the player could catch disagreeing with itself one click later. */
   const hideChip = () => { if (chip) { chip.hidden = true; chip.innerHTML = ""; } };
+  // ⚠️ PLACED IN CSS PIXELS over the canvas, and kept inside it — a chip half off the right edge is a button
+  // nobody can press.
+  const standChip = (px, py) => {
+    const r = cv.getBoundingClientRect();
+    const sx = r.width / (cv.width / dprOf()), sy = r.height / (cv.height / dprOf());
+    const w = chip.offsetWidth || 160, h = chip.offsetHeight || 60;
+    // ⛑ `px, py` are the PAINTED map's pixels; the chip floats over the canvas, so it wants the view's
+    const vp = review(px, py, cv.width / dprOf(), cv.height / dprOf());
+    chip.style.left = `${Math.max(2, Math.min(r.width - w - 2, vp.x * sx - w / 2))}px`;
+    chip.style.top = `${Math.max(2, Math.min(r.height - h - 2, vp.y * sy + 12))}px`;
+  };
+  /** CCODE-841: the places one name stands for, each a press away. */
+  const showMore = (hit, px, py) => {
+    if (!chip) return;
+    chip.hidden = false;
+    chip.innerHTML = `<div class="rmc-what"><strong>${hit.ids.length} places here</strong></div><div class="rmc-acts">${hit.ids.map(id => `<button class="opt" data-rmc-pick="${esc(id)}">${esc(isPlaceKnown(character, id, CONTENT.locations) ? CONTENT.locations[id]?.name || id : "Somewhere you have not heard of")}</button>`).join("")}</div>`;
+    chip.querySelectorAll("[data-rmc-pick]").forEach(b => { b.onclick = (e) => { e.stopPropagation(); hideChip(); pickPlace(b.dataset.rmcPick); }; });
+    standChip(px, py);
+  };
   const showChip = (hit, px, py) => {
     if (!chip) return;
     const l = CONTENT.locations[hit.id];
@@ -20270,15 +20361,7 @@ function wireRegionGroundMap(selectedId) {
       + (houseLine ? `<div class="hint rmc-houses">${houseLine}</div>` : "")
       + `<div class="rmc-acts">${heard ? `<button class="opt" data-rmc-inside="${esc(hit.id)}">Look inside</button>` : ""}`
       + `<button class="opt" data-rmc-travel="${esc(hit.id)}">Travel</button></div>`;
-    // ⚠️ PLACED IN CSS PIXELS over the canvas, and kept inside it — a chip half off the right edge is a button
-    // nobody can press.
-    const r = cv.getBoundingClientRect();
-    const sx = r.width / (cv.width / dprOf()), sy = r.height / (cv.height / dprOf());
-    const w = chip.offsetWidth || 160, h = chip.offsetHeight || 60;
-    // ⛑ `px, py` are the PAINTED map's pixels; the chip floats over the canvas, so it wants the view's
-    const vp = review(px, py, cv.width / dprOf(), cv.height / dprOf());
-    chip.style.left = `${Math.max(2, Math.min(r.width - w - 2, vp.x * sx - w / 2))}px`;
-    chip.style.top = `${Math.max(2, Math.min(r.height - h - 2, vp.y * sy + 12))}px`;
+    standChip(px, py);
     // ⛑ THE SAME TWO DOORS THE PLACE CARD USES. `Look inside` is the location tier; `Travel` asks the journey
     // planner first, because a far arrival is a journey to ready rather than a tap away (CCODE-387).
     const ib = chip.querySelector("[data-rmc-inside]");
@@ -20317,6 +20400,7 @@ function wireRegionGroundMap(selectedId) {
     const p = toCanvas(e), hit = pickAt(p.x, p.y);
     cv.style.cursor = hit ? "pointer" : "default";
     if (!hit) return;                                   // ⛑ the chip stays until the pointer finds something else
+    if (hit.kind === "more") return;                    // …and what a press on it opened stays open under the pointer
     if (hit.kind === "seal") { hideChip(); return; }     // a closed seal says its piece on the canvas already
     if (hit.kind === "person") {                          // ✅ SNG-678: who they are, where they live
       hideChip();
@@ -20384,6 +20468,7 @@ function wireRegionGroundMap(selectedId) {
       const p = unview(m.x, m.y, mapDims().mw, mapDims().mh);
       const hit = pickAt(p.x, p.y);
       if (!hit) { hidePlaceCard(); if (_regionFan) { _regionFan = null; hideChip(); repaint(); } return; }
+      if (hit.kind === "more") { hidePlaceCard(); showMore(hit, p.x, p.y); return; }
       if (hit.kind === "seal") { _regionFan = { key: hit.cluster.key }; hideChip(); repaint(); return; }
       if (hit.kind === "person") { hideChip(); if (hit.id) renderCodexScreen("", hit.id); return; }
       if (hit.kind === "pill" && hit.pill?.kind === "lead") { _regionFan = null; hideChip(); repaint(); return; }
@@ -20405,6 +20490,7 @@ function wireRegionGroundMap(selectedId) {
       if (_regionFan) { _regionFan = null; hideChip(); repaint(); }
       return;
     }
+    if (hit.kind === "more") { hidePlaceCard(); showMore(hit, p.x, p.y); return; }
     if (hit.kind === "seal") { _regionFan = { key: hit.cluster.key }; hideChip(); repaint(); return; }
     if (hit.kind === "person") { hideChip(); if (hit.id) renderCodexScreen("", hit.id); return; }   // ✅ SNG-678: the codex
     if (hit.kind === "pill" && hit.pill.kind === "lead") { _regionFan = null; hideChip(); repaint(); return; }
@@ -22408,7 +22494,7 @@ function renderMap(selectedId = null) {
     ${/* ⛑ the name under the pointer stays as the quiet fallback; the chip is what carries the verbs. */""}
     <div id="region-map-readout" class="hint" style="min-height:14px;margin:2px 0 6px"></div>
     ${fieldPanel(regionExtent(focusRegion, CONTENT.locations, { authored: (_regionMaps && _regionMaps[focusRegion]) || null }))}
-    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A well feeds the power around it and a sink drains it, by the number beside it. “+2 more” means two more places stand too close together to name. Connections draws the threads between places, which the ground does not show.</p>
+    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A well feeds the power around it and a sink drains it, by the number beside it. “+2 more” means two more places stand too close together to name: press the name to see which. Connections draws the threads between places, which the ground does not show.</p>
     <div style="margin-bottom:8px"><button class="opt ${mapShowKG ? "selected" : ""}" id="map-kg-toggle" title="People you've met (solid) and threads you've only heard of (dimmed diamonds) — where they live">${mapShowKG ? "✓ " : ""}Show what you know</button>
       <button class="opt ${mapShowLinks ? "selected" : ""}" id="map-links-toggle" title="The threads between places — which places CONNECT, which the ground does not say" style="margin-left:6px">${mapShowLinks ? "✓ " : ""}Connections</button>
       <button class="opt" id="rm-me" title="Centre the map on where you stand" style="margin-left:6px">◎ me</button>
@@ -29009,7 +29095,7 @@ function sawHtml(rec) {
   // CCODE-817: what was read in them by craft, and whether they know
   const read = readList(rec), READ = { wants: "Wants", feels: "Felt", refuses: "Won’t have", hides: "Keeps back" };
   const readHTML = read.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What you have read in them</h3>${read.slice(0, 8).map(x => `<div class="codex-fact">${READ[x.of] || "Found"}${x.shape ? " something" : ""}: ${esc(playerText(x.text))} <span class="hint">(${[x.by, x.day != null && `day ${x.day}`, x.given ? "they let you" : x.felt ? "they felt you look" : ""].filter(Boolean).map(esc).join(", ")})</span></div>`).join("")}</div>` : "";
-  return kept + readHTML + (v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "");
+  return regardHtml(rec) + kept + readHTML + (v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "");
 }
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {

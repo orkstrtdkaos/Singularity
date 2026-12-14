@@ -28,7 +28,7 @@ const bare = s => String(s || "").replace(/[.\s]+$/, "");
 // ── WHEN ──
 /** Parts of a day, as the hours they run from and to. The ones past 24 run into the next day. The first that fits is the one meant, so "midnight" comes before "night". */
 const PARTS = [
-  [/\b(?:first light|dawn|daybreak|day break|sun ?up|sunrise|cock ?crow|grey light)\b/, 5, 8, "first light"], [/\bmid ?night\b/, 24, 25, "midnight"], [/\b(?:noon|mid ?day)\b/, 12, 14, "midday"], [/\bmorning\b/, 6, 12, "morning"], [/\bafternoon\b/, 14, 18, "afternoon"],
+  [/\b(?:first light|dawn|daybreak|day break|sun ?up|sunrise|cock ?crow|grey light)\b/, 6, 8, "first light"], [/\bmid ?night\b/, 24, 25, "midnight"], [/\b(?:noon|mid ?day)\b/, 12, 14, "midday"], [/\bmorning\b/, 6, 12, "morning"], [/\bafternoon\b/, 14, 18, "afternoon"],
   [/\b(?:dusk|sun ?down|sunset|twilight|evening|supper|lamp ?lighting)\b/, 18, 21, "evening"], [/\b(?:tonight|night ?fall|night|grey ?dark|full dark|dark)\b/, 20, 29, "night"],
 ];
 const NUM = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fourteen: 14, "a couple of": 2, "a few": 3, "half an": 0.5 };

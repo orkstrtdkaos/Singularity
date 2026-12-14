@@ -28,7 +28,7 @@ const rd = (p) => readFileSync(join(root, p), "utf8");
 
 /* ── corpora ──────────────────────────────────────────────────────────────────────────────────── */
 function walk(dir, exts, out = []) {
-  let entries; try { entries = readdirSync(join(root, dir)); } catch { return out; }
+  let entries; try { entries = readdirSync(join(root, dir)).sort(); } catch { return out; }
   for (const e of entries) {
     const rel = `${dir}/${e}`;
     let st; try { st = statSync(join(root, rel)); } catch { continue; }
@@ -74,7 +74,8 @@ const note = (f, loc) => {
   const r = inv[f] || (inv[f] = { n: 0, at: {} });
   r.n++; r.at[loc] = (r.at[loc] || 0) + 1;
 };
-for (const file of readdirSync(join(root, ABIL)).filter(x => x.endsWith(".json"))) {
+// ⛔ CCODE-839 (Aevi's P84): IN ORDER, BY NAME. A folder is listed in another order on another machine, so the same code made one table here and another on GitHub, and the check that the table is fresh was red there for a day and green here.
+for (const file of readdirSync(join(root, ABIL)).filter(x => x.endsWith(".json")).sort()) {
   const j = JSON.parse(rd(`${ABIL}/${file}`));
   for (const a of (j.abilities || [])) {
     for (const k of Object.keys(a)) if (!k.startsWith("_")) note(k, "root");
@@ -112,7 +113,7 @@ for (const [name, rec] of Object.entries(inv)) {
   const bucket = configOnly ? "COLLISION" : play.length ? "READ" : tests.length ? "CI-ONLY" : "DARK";
   rows.push({ name, n: rec.n, at: rec.at, bucket, play, tests });
 }
-rows.sort((a, b) => b.n - a.n);
+rows.sort((a, b) => b.n - a.n || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
 
 /* ── report ───────────────────────────────────────────────────────────────────────────────────── */
 const W = 112;

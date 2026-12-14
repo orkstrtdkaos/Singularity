@@ -35,7 +35,7 @@ export function placeOfStage(q, stage = stageNow(q), locations = {}) {
   const own = settled || real(stage?.locationId) || anchor, from = own ? null : stage?.placeFrom || (stage?.locationId ? null : q.placeFrom) || null;
   const id = own || (from ? null : base);
   if (!id && !from) return null;
-  return { id, from, site: stage?.site || null, there: stage?.there || null, alsoAt: arr(stage?.alsoAt).map(real).filter(x => x && x !== id),
+  return { id, from, site: stage?.site || null, there: stage?.there || null, alsoAt: [...new Set([...arr(stage?.alsoAt), ...arr(q.metAt?.[id])].map(real).filter(x => x && x !== id))],
     words: [...arr(stage?.calledHere), ...(id && id === base ? arr(q.calledHere) : [])] };
 }
 
@@ -92,6 +92,32 @@ const ONLY_SPEAKS = /\b(?:ask|tell|talk|speak|say|explain|describe|question|read
 export function assumesThere(text, places = [], locations = {}) {
   if (ONLY_SPEAKS.test(String(text || ""))) return null;
   return questPlaceIn(text, places, locations);
+}
+
+/** A line that stands in a place, rather than one that looks, means or remembers to go there. */
+const AFAR = /\b(?:days?|weeks?|months?|miles?|leagues?|valleys?|another|hours?|far|distant|away|until|would|could|might|says?|said|tells?|told|asks?|asked|road to|way to|rumou?rs?)\b/i;
+/** PURE. Does this telling stand in the place? It names it, in a sentence that says nothing of distance and isn't somebody talking of it. */
+export function standsIn(text, place, locations = {}) {
+  return !!place && String(text || "").split(/[.!?]+["”’]?\s+|\n+/).some(s => !AFAR.test(s) && !!questPlaceIn(s, [place], locations));
+}
+/** ⛔ CCODE-839 — THE STORY HAS BEEN THERE ALREADY. Vell paced the drift's edge and fixed its line, and the step of the quest was done, all from the Heights, before the edge had a place of its own. The map then put it 1.9 days off,
+ *  and the next act at it raised a journey to where she stood. A step that the game has accepted, in a telling that stands in its place, says the place is met from here: `q.metAt`. ⛑ Both are needed. A telling alone can be wrong about where it is.
+ *  `quest`: the quest with its words; the character's own record of it is what is written. True when something was written. */
+export function metHere(character, quest, stage, { here = null, told = "", locations = {} } = {}) {
+  const record = arr(character?.quests).find(r => r?.id && r.id === quest?.id), p = placeOfStage(quest, stage, locations); if (!record || !p?.id || !here || p.id === here || p.alsoAt.includes(here)) return false;
+  if (!standsIn(told, { name: locations[p.id]?.name || p.id, id: p.id, words: p.words }, locations)) return false;
+  record.metAt = { ...(record.metAt || {}), [p.id]: [...arr(record.metAt?.[p.id]), here].slice(-3) };
+  return true;
+}
+/** The same for a game from before this: the last step of an open quest, done in a telling of the scene that is still open. The line the game writes under a step says which telling it was. */
+export function metBefore(character, quests, { here = null, locations = {} } = {}) {
+  let n = 0;
+  for (const q of arr(quests)) {
+    const last = arr(q?.completedStages).at(-1); if (!q || q.metAt || q.status !== "active" || !last) continue;
+    const line = `✦ ${q.title} (`, t = arr(character?.activeScene?.turns).map(x => String(x?.narration || "")).reverse().find(x => x.includes(line)); if (!t) continue;
+    if (metHere(character, q, arr(q.stages).find(s => s.id === last), { here, told: t.slice(0, t.indexOf(line)), locations })) n++;
+  }
+  return n;
 }
 
 /** PURE. Going to `destId`, which no open quest points to: the quest they may have meant, or null. `text`: what they called the place, and not the whole of what they wrote. `shared` when their words are partly that quest's ("Choir-Height", with a quest at the Sunken Choir). */

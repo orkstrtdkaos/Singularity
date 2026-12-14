@@ -4,7 +4,7 @@
 // prompt doesn't have to carry all of it... it gets the reference images and the situational prompt."
 //
 // ⛑ THE RULES:
-//   · A SHEET IS ONE PLAIN PICTURE, drawn once from the record: the person (`look`), whole, standing, on plain ground; or their power alone (`powerLook`), with nobody in it.
+//   · A SHEET IS ONE PLAIN PICTURE, drawn once from the record: the person (`look`), whole, standing unless the record names a pose, painted dark and lit from one side; or their power alone (`powerLook`), with nobody in it.
 //   · IT IS PENDING UNTIL SOMEBODY APPROVES IT. An approved one is filed with the world's shared looks (`canon.js`, kinds `sheet` and `power`), so every game draws from the same
 //     one. A redraw is a new picture to approve, and the approved one stands until then.
 //   · A RECORD THAT CHANGES LEAVES ITS SHEET BEHIND (`stale`): the sheet says what it was drawn from, and nothing redraws it on its own.
@@ -37,7 +37,7 @@ export function sheetWords(kind, fig) {
   const line = up(plainForArt(kind === "power" ? powerAlone(fig?.powerLook) : fig?.look));
   if (!line || isMinorSubject(fig)) return null;   // ⛔ a fight is drawn from these: nobody the record leaves as a child has one, whatever their look says (`art.js`: a recorded age is the answer)
   const said = kind === "power" ? `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`
-    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, standing plainly, facing the viewer, even light, plain light-grey ground. ${line}. A painted study`;
+    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, cinematic low light from one side with a cold rim light on the edges, a dim smoky atmosphere behind with a few distant embers. ${line}. Dark fantasy concept art, a richly detailed painterly digital illustration, high contrast, deep blacks with one strong accent colour, grave and imposing`;   // ⛑ Erik, 2026-12-14 16:15: "I am not a fan of the whole miniature looking game piece... I think we need a vibe shift." Plain grey ground and even light drew figurines; a pose the record names (seated, enthroned) is kept. 16:30, Erik showed the vibe he wants (two dark-fantasy portraits): cinematic rim light, smoky depth, embers, deep blacks with one strong accent, detailed painterly concept art. Taken in words only; no outside picture is ever passed in
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
 }
 /** Where a sheet is. `go`: which try at it. Pure. */

@@ -28,6 +28,7 @@ import { locationDensity } from "./substrate.js";   // Q18: the ground scales an
 import { legionClash, contingentsFromPeople, contingentsOf, bloodBand } from "./melee.js";
 import { raidersFrom, notePowerLoss, contingentsOf as powerContingents, marketFeeAt} from "./powers.js";   // SNG-634 C1: the raiders have an owner
 import { isMoored, carriageOf, frameOf, canBuildOn } from "./carriage.js";   // ⛔ SPEC_mobile_holdings §4: moored is raidable, moving is not   // R46a: a detected raid is a FIGHT, resolved unattended
+import { movedBecause } from "./npcgrown.js";   // CCODE-838
 import { smartClamp } from "./namematch.js";   // an evidence quote is prose — cut at a word, never mid-word
 import { isNetworkGate, comesByGate, gateArrivalFor } from "./waygate.js";   // runner fees: a NETWORK gate near a relay post brings traffic   // ⛔ SNG-663 §2b: a force that comes by gate lands in the yard
 import { walkingDays } from "./worldmap.js";
@@ -2247,7 +2248,7 @@ function voucherPays(character, holding, cfg, wasAt, day = null) {
   const v = reg[k.vouchedBy];
   if (!v) return null;
   const cost = Number.isFinite(Number(cfg?.delegates?.vouchFallCost)) ? Number(cfg.delegates.vouchFallCost) : 1;
-  v.relationship = Math.max(-10, Math.min(10, (Number(v.relationship) || 0) - cost));
+  movedBecause(v, -cost, `their word for ${k.name || k.id} cost them when ${holding.name || holding.id} slipped`);   // CCODE-838: the holds run on the world's days and their page is in yours, so it says no day
   v.history = [...(v.history || []), `[d${day ?? "?"}] their word for ${k.name || k.id} cost them — ${holding.name || holding.id} slipped on that watch.`].slice(-30);
   return { voucher: v.id, voucherName: v.name || v.id, keeper: k.name || k.id, cost };
 }

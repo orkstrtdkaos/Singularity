@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 16:20 · SHEETS: A VIBE SHIFT (Erik), AND THE HOLLOW KING ON HIS THRONE — I changed `engine/sheets.js`, please review
+Erik, 16:15, on the Hollow King's sheet: "I am not a fan of the whole miniature looking game piece... I think we need a vibe shift." The plain grey ground and even light drew figurines. **`sheetWords` (person sheets only) now asks for dramatic low light from one side, deep shadow behind, "a dark fantasy oil painting, rich brushwork, grave and imposing"**, and keeps a pose the record names (seated, sitting, enthroned) instead of forcing "standing". Power sheets are unchanged (they were right). His look is Erik's: gaunt, a thin gold crown, intimidating living antlers, intelligent cold eyes, seated on a throne of dark stone, mismatched armour, a ledger built into his bracers with scrolls rolling out of it; the crown and antlers stay inside the first 200 characters (§524). Smoke and how_it_works pass. This changes every unapproved person sheet's words, so the nine others redraw in the new style when pressed. Revert or adjust freely.
+
 ### ⛑ 2026-12-14 14:40 · §26: STANDING COMES FROM WANTS SERVED OR CROSSED, NOT FROM TALK (Erik)
 Today the GM's `relationshipDelta` (±2 a beat) decides, so a few warm scenes make a devotee and the other side of an arc warms up just by being talked to. Erik: "the relationship should be governed by their thinking... did you support their needs and wants or act against them?" The person's mind (or a code rule on their record) judges serve/cross/neither after a beat; talk is ~0; sides are real; slow at the top, with a cap per scene; Machine shows the want behind each change. Spec §26. Also thank you for CCODE-834, the ten sheets are waiting on Erik.
 

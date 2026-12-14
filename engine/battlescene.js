@@ -19,9 +19,11 @@
 
 import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp } from "./namematch.js";
-import { plainForArt } from "./art.js";
+import { offTheThrone, plainForArt } from "./art.js";
 import { figureLook, powerPhrase } from "./battleprompt.js";
 
+/** As many whole pieces of a line as there is room for, the first ones first: who wrote it put what matters most there. Pure. */
+export const wholePieces = (s, n) => { let out = ""; for (const p of String(s || "").split(/,\s+/)) { if (out && out.length + p.length + 2 > n) break; out += `${out ? ", " : ""}${p}`; } return out; };
 const one = (s, n) => smartClamp(String(s ?? "").replace(/[\n*_`]+/g, " ").replace(/\s+/g, " ").trim(), n).replace(/[\s.;,…]+$/, "");
 /** Say what is there. An image model draws the word it is told to leave out, so a piece of a sentence that says what isn't there is left out itself. Pure. */
 export const onlyWhatIs = s => String(s || "").split(/(?<=[,;])\s+|\s+(?=(?:but|and) (?:not|no|never)\b)/).filter(p => !/\b(?:no|not|never|nothing|nobody|neither|without|isn't|doesn't|lacks?|absent|un(?:marked|hurt|harmed|touched|broken|damaged|scathed))\b/i.test(p)).join(" ").replace(/[\s,;]+$/, "").trim();
@@ -39,7 +41,7 @@ export function shortLook(look) {
 }
 /** WHAT THE PICTURE IS MADE FROM, chosen by code. `a` did it and stands left; `b` had it done to them and stands right. `kept`: looks written down earlier for somebody whose file has none. Pure. */
 export function battleFacts({ victim = {}, killer = {}, ability = null, place = "", placeLook = "", outcome = "killed", said = "", strike = null, kept = {} } = {}) {
-  const who = (f, mine) => { const look = one(plainForArt(f?.look || kept?.[f?.id] || ""), 200), from = figureLook(f || {});
+  const who = (f, mine) => { const look = one(wholePieces(offTheThrone(plainForArt(f?.look || kept?.[f?.id] || "")), 200), 200), from = figureLook(f || {});
     return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
   return { a: who(killer, true), b: who(victim, false), how: HOW[outcome] ? outcome : "wounded", craft: ability ? one(`${ability.name}: ${ability.description || ability.narrationHints || ""}`, 260) : "", place: one(place, 60), placeLook: one(plainForArt(placeLook), 200), said: one(said, 300), strike: strike || null };
 }

@@ -6387,8 +6387,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797274325621,
-  "rev": 203,
+  "updatedAt": 1797274344112,
+  "rev": 204,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -9626,7 +9626,41 @@
       "at": "wellspring",
       "room": "The Net-Menders' Shed",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Pell's mother left the corner untarred so water and pressure could seep out slowly through the ground itself, draining what the closed ring holds without breaking the seal or drawing notice. The ground drinks tar because it drinks other things: it is a slow vent. She bound herself—as Carol and Pell are bound—to keep what is held from breaking free all at once, which would drown the quarter or worse. A slow leak keeps it safe.",
+      "clues": [
+        {
+          "what": "A mark or wear on the earth itself—a path the water takes, or a stain, or the way the ground looks different there than anywhere else the tar has soaked in",
+          "where": "The untarred corner of Pell's lean-to, under the kettle floor"
+        },
+        {
+          "what": "What Pell's mother said to him about why she left it open, or a written record, or a tool she left behind that shows what she meant to do",
+          "where": "Pell Anselm, or something kept in the lean-to he has not yet named"
+        },
+        {
+          "what": "Whether the ground there is hollow, or whether it leads down to a channel that runs toward the water, or whether the spiral under it connects to a natural seep",
+          "where": "What lies under the packed earth if Maren reads it again, or if Pell answers what his mother taught him about the…"
+        },
+        {
+          "what": "Pell saying aloud what his mother meant, or showing Maren how to listen to the ground the way she was taught to listen to it",
+          "where": "Pell Anselm at the kettle, in the deep night or at first light, when the tide is loud enough to cover a voice"
+        }
+      ],
+      "why": "It is part of the same system as the closed ring and the open gaps: one held thing, many slow outlets, an oath kept in the work of hands across years.",
+      "herring": "That the quarter turned its head from the third post because they are ashamed or afraid of it. It is true they avoid it, but not from shame: they are keeping the secret of what it seals, and they look away to protect it.",
+      "end": "Pell tells Maren, or she reads it in what his mother left him—a word, a tool, a way of standing at the corner that shows what it means.",
+      "left": {
+        "how": "somebody",
+        "what": "Carol Lyall works it out from the hoop and the half-knowledge she carries, or Marrow shifts and clacks until someone who listens understands.",
+        "who": "Carol Lyall",
+        "days": 7
+      },
+      "by": [
+        "Pell's mother"
+      ],
+      "since": 3,
+      "filed": 4
     }
   ],
   "_caseNo": 6,
@@ -9658,10 +9692,10 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 0,
     "cut": 0,
-    "mystery": 3,
+    "mystery": 4,
     "back": 3,
     "owed": 1,
     "mood": 1,
@@ -9673,9 +9707,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 48205,
-    "read": 11466,
-    "wrote": 3232,
+    "ms": 67351,
+    "read": 17431,
+    "wrote": 4823,
     "log": [
       {
         "day": 2,
@@ -9715,6 +9749,14 @@
         "to": "The Thin Door",
         "bigger": true,
         "why": "Marrow's presence answers where the figurist is: not in a street or a stair, but here, keeping watch over what is held. It leads to what Maren must ask it, not what it will freely tell."
+      },
+      {
+        "day": 3,
+        "id": "m6",
+        "ask": "what Pell's mother meant to leave through the open corner",
+        "is": "mystery",
+        "to": null,
+        "why": "It is part of the same system as the closed ring and the open gaps: one held thing, many slow outlets, an oath kept in the work of hands across years."
       }
     ]
   },

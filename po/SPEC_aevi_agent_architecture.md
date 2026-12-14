@@ -1084,3 +1084,19 @@ This is the Aevi app's method, moved into the game: the studio passes my referen
 - **Order:** (1) the model: klein 4B for the trial; (2) sheets for the legendaries in Vell's and Usnea's news first, each looked at and approved; (3) power sheets for those legendaries' gifts; (4) fights drawn from sheets, beside the old ones, for Erik's judgment. The other legendaries fill in as they appear.
 
 **Done when:** Erik judges three fights drawn from sheets as the people and powers he'd expect, and the same legendary in two different fights is plainly the same person.
+
+
+## 26 · Standing is earned by what you did for someone's wants, not by talking to them (Erik, 2026-12-14 14:40)
+
+> "just interacting with NPCs makes them devoted to you pretty quickly.. I think the relationship should be governed by their thinking... did you support their needs and wants or act against them? that way agents for the other side of an arc won't like you more just from talking to them."
+
+**What the code does now:** the GM's own `npcUpdates[].relationshipDelta` moves a person up to ±2 a beat (`engine/npcs.js` ~780), and 7 is "devoted" (`relationshipBand`). The storyteller, who wants scenes to go warmly, decides; four friendly beats make an ally, and a few more make a devotee. Vell's list today: Corv Quarrie and Hessa Dunmarrow "devoted", Ilse an ally, after a few days of story.
+
+**What it should be:**
+- **The person's mind keeps the score.** A person with a mind (§16, minds for everyone acting) already holds wants and needs. After a beat they were in, their mind (or, without one, a short code rule on the record) judges one thing: *did what this person just did serve what I want and need, cut against it, or neither?* That judgement moves standing, not the GM's prose.
+- **Talking is neither.** Pleasant words, a meal, a question answered move standing by 0, or by at most +1 the first time (they now know your face). Help with their want moves it; a promise kept, a debt paid, a risk taken for them moves it most. Working against their want moves it down, however politely it's done.
+- **Sides are real.** Someone who serves the other side of an arc (the thin man; the Hollow King's people) has wants that run against the player's quest. Every step the player takes on that quest cuts against them, so their standing *falls* as the player succeeds, whatever their face does in the scene. They can be courteous, use the player, even deal; they don't become friends by conversation.
+- **Slow at the top.** Ally and devoted take a shared history: kept promises over days of story (§19's clocks know which were kept), not beats in one scene. A cap per scene (+1, or +2 for a real sacrifice) keeps one warm scene from making a devotee.
+- **The GM still writes how it feels,** and may suggest a move; the mind or the rule decides it, and Machine shows "why" (which want was served or crossed) beside each change.
+
+**Done when:** over twenty tellings with Vell, nobody moves up from talk alone; the thin man's people never rise while she works the rope; and each change on a person's page names the want behind it. Existing standings are left as they are (root cause, not save edits: Erik, 08:09); they settle on the new rule from here.

@@ -1208,7 +1208,12 @@
       "aliases": [],
       "startedAt": "2026-12-13T15:55:10.880Z",
       "startedWorldDay": 166,
-      "stageStartedAt": 149
+      "stageStartedAt": 149,
+      "metAt": {
+        "the_drifts_edge": [
+          "harmonic_heights_terrace"
+        ]
+      }
     }
   ],
   "npcRegistry": {
@@ -2880,7 +2885,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.37.5",
+    "updatesToldTo": "2.37.7",
     "pressureQueue": [],
     "newsLog": [
       {
@@ -3514,6 +3519,14 @@
         "worldDay": 167,
         "text": "The game was updated to v2.37.5 — 2 new, 2 fixed.",
         "loggedAt": "2026-12-14T21:02:39.080Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.37.7",
+        "worldDay": 167,
+        "text": "The game was updated to v2.37.7 — 2 new, 3 fixed, 2 changed.",
+        "loggedAt": "2026-12-14T22:23:41.522Z"
       }
     ],
     "quarteredAtCount": 3973,
@@ -3546,7 +3559,7 @@
       "Breaking / Building|cinder_vael|presses"
     ],
     "debts": {},
-    "lastGenCount": 4029,
+    "lastGenCount": 4030,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -3581,7 +3594,7 @@
         "threnodist.deep"
       ]
     },
-    "lastSharedReadAt": "2026-12-14T21:02:32.651Z",
+    "lastSharedReadAt": "2026-12-14T22:23:33.677Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -9509,7 +9522,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 23,
       "grewDay": 2
@@ -9601,9 +9614,9 @@
       "lastVerbDay": 7,
       "wins": 0,
       "winHow": "quest",
-      "lossFrom": "power_deepwood_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "grownHeads": 40,
       "grewDay": 5,
       "lost": {
@@ -9696,7 +9709,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -9708,9 +9721,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 7,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 8
       },
@@ -9756,7 +9769,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 1
@@ -9800,7 +9813,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -9994,9 +10007,9 @@
       "winHow": null,
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": "power_glass_assembly",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -10005,7 +10018,7 @@
     "power_flesh_temple": {
       "lastVerb": "quest",
       "lastVerbDay": 7,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 1
@@ -10021,9 +10034,9 @@
     "power_the_ceaseless": {
       "lastVerb": "feud",
       "lastVerbDay": 7,
-      "lossFrom": "power_scaffold_court",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 22
       },
@@ -10036,7 +10049,7 @@
     "power_long_choir": {
       "lastVerb": "expand",
       "lastVerbDay": 7,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 12,
       "grewDay": 1
@@ -10044,7 +10057,7 @@
     "power_harvest_hand": {
       "lastVerb": "expand",
       "lastVerbDay": 7,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 12,
       "grewDay": 1,
@@ -10053,9 +10066,9 @@
       "losses": 0
     },
     "power_the_scouring": {
-      "lossFrom": "power_the_scour",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "feud",
       "lastVerbDay": 7,
       "wins": 0,
@@ -10070,7 +10083,7 @@
     "power_harborward": {
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 14,
       "grewDay": 1
@@ -10086,7 +10099,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -10098,7 +10111,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 7,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     }
   },
@@ -10519,8 +10532,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797282159080,
-  "rev": 476,
+  "updatedAt": 1797287021522,
+  "rev": 478,
   "invitationsSeen": {},
   "holdings": [],
   "company": [

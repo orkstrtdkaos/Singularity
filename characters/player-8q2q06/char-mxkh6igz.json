@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 12,
-  "xp": 1122,
+  "xp": 1130,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -255,7 +255,6 @@
       {
         "player": "Follow the drainage channels upslope by eye and ear to find where the rerouted water went, and read the old channel-marks as you go",
         "summary": "Following the drainage channels upslope, Vell and Quill found a recently cut notch that sends the water away from the terrace and toward the Choir's rise.",
-        "narration": "You walk with your eyes low and your ear turned to the ground. Quill's idea about the channels gives you the thing to look for, and within a quarter hour the pale morning shows it: a shallow stone-lipped cut running across the stubble, its old marks worn but plain, a mason's chisel-scoring on each lip and a scatter of grown-stone chips at every bend, set by hands that wanted the water to go one way.\n\nThe cut is not dry. A thin bright thread runs in the bottom of it, and it runs the wrong way for a drainage line: upslope, away from the terrace, toward the grey rise where the singing edge of the Choir is said to begin. You crouch and set your palm flat on the lip. The old scoring says the water was meant to fall down toward the sheds. Something has since cut a fresh notch in the upper bank, with raw earth still dark in it, and the flow now turns aside there and goes the other way.\n\n\"Oh. Oh, that's not erosion,\" Quill says, crouching beside you with her pencil already out. \"Somebody gave the water a new road, and gave it recently. The edges haven't slumped.\" She sketches the notch and writes a margin line you can't read upside down. Ahead, where the cut climbs toward the rise, the stubble gives way to rough grass, and a faint tone hangs in the still air, flat and wavering, not a bird and not the terrace's own echo.",
         "degree": "success",
         "at": "2026-12-14T18:43:56.028Z",
         "day": 7
@@ -485,112 +484,131 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Step away from the doorstep and walk the yard fence and the gate for a second print or a dropped thing, while the light is good",
+        "summary": "Vell walked the yard fence and gate and found a second narrow-toed print leading out of the yard, hemp threads on the rail, and a fresh scrape on the gate post.",
+        "narration": "You step off the doorstep and walk the yard fence while the light is still flat and honest. The fence is split rail, grey with weather, and the packed earth along its foot has taken no rain since the print at the step. Halfway along the western run, where the stubble starts, you find what you came for: a narrow-toed print with a squared heel, pressed into a soft patch beside the lowest rail, pointing out of the yard. This one is clean at the toe, so whoever made it was walking away, not standing.\n\nA hand's breadth past it, caught low on a splinter of the rail, hangs a few short pale threads of twisted hemp, the same stock as the cuff-threads and the cut lashing. You lift them free without tearing them and lay them on a clean leaf. At the gate itself the crooked post has a bright new scrape on its inner face, the height of a man's hip. Something was carried through here and brushed it going out.\n\nQuill has come up behind you with her book open and her lens already out. She says nothing until you point at the print, then writes, and murmurs that it is the third time this foot has left the same mark.",
+        "degree": "success",
+        "at": "2026-12-14T23:20:48.474Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You ask her plainly, not as a charge: has she seen anyone near the step these three evenings? Ansel shifts as if to answer for her, and you lift a hand without looking at him. Quill opens her book to a clean leaf and says nothing, which gives the woman room.\n\nShe takes her time. Her fingers work at the fringe of her shawl. The first evening, she says, was ordinary: she banked the fire at dusk, and nothing stood in the yard. The second, there was a dog barking along the stubble past the gate, and it stopped all at once, the way a dog stops when someone it knows walks by or someone it fears does. She did not go to the window. The third was last night, and she is surer of it. She woke after the lamp-oil hour to the sound of one thing set down on stone, small and careful, and then nothing, no footfalls going away. She lay still. She thought if she looked, it would become her business. Her eyes go to the bucket and stay there.\n\n\"I didn't see a face,\" she says. \"I'd have told you. I heard it set down, and I let it be.\" Behind her, Ansel has gone the grey of damp chalk. You tell her that is enough, that she has told it straight, and Quill's pencil scratches the three evenings down in order, with the dog on the second.",
-      "sceneSummary": "Vell asked Ansel Orrow's mother whether she'd seen anyone at the step; she heard something small set down on stone the night before, saw no one, and let it be.",
+      "narration": "You step off the doorstep and walk the yard fence while the light is still flat and honest. The fence is split rail, grey with weather, and the packed earth along its foot has taken no rain since the print at the step. Halfway along the western run, where the stubble starts, you find what you came for: a narrow-toed print with a squared heel, pressed into a soft patch beside the lowest rail, pointing out of the yard. This one is clean at the toe, so whoever made it was walking away, not standing.\n\nA hand's breadth past it, caught low on a splinter of the rail, hangs a few short pale threads of twisted hemp, the same stock as the cuff-threads and the cut lashing. You lift them free without tearing them and lay them on a clean leaf. At the gate itself the crooked post has a bright new scrape on its inner face, the height of a man's hip. Something was carried through here and brushed it going out.\n\nQuill has come up behind you with her book open and her lens already out. She says nothing until you point at the print, then writes, and murmurs that it is the third time this foot has left the same mark.",
+      "sceneSummary": "Vell walked the yard fence and gate and found a second narrow-toed print leading out of the yard, hemp threads on the rail, and a fresh scrape on the gate post.",
       "choices": [
         {
-          "label": "Ask Ansel's mother to keep the lamp lit tonight, sit up inside the door with Quill, and take whoever comes for the bucket at first sound, before they can leave",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "difficulty": "hard",
-          "intentTags": [
-            "plan",
-            "risky",
-            "lead"
-          ],
-          "trivial": false,
-          "_n": 2
-        },
-        {
-          "label": "Lay out for Ansel and his mother, in plain order, what you now know of the bucket, the cut rope and the drift, and name what the thin man has used them for",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "difficulty": "very hard",
-          "abilityId": "honest_price",
-          "intentTags": [
-            "persuade",
-            "negotiate"
-          ],
-          "trivial": false,
-          "_n": 3
-        },
-        {
-          "label": "Ask her where the sound came from, how long after the lamp-oil hour, and whether the dog barked again that night",
+          "label": "Follow the outbound prints through the stubble and see which way they bend, toward the drainage cut or toward the road",
           "attribute": "mental",
           "subAttribute": "insight",
+          "axes": {},
           "difficulty": "easy",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "trivial": false,
-          "_n": 0
-        },
-        {
-          "label": "Tell Ansel to describe the lamp-oil hour at the sheds three evenings back, and set it against his mother's three nights, to put the thin man's visits in order",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "difficulty": "normal",
-          "intentTags": [
-            "study",
-            "plan"
-          ],
-          "trivial": false,
-          "_n": 1
-        },
-        {
-          "label": "Step away from the doorstep and walk the yard fence and the gate for a second print or a dropped thing, while the light is good",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
             "scout",
             "study"
           ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
-          "_n": 4
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Take the hemp threads and the scrape to Berrin and ask which rack that stock came off, and what he carried through this gate",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Lay out every mark in order, the print, the threads, the scrape, the coin and the heard sound, and name aloud who the thin man is and what he is feeding, before Ansel and his mother",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "plan",
+            "study",
+            "risky"
+          ],
+          "abilityId": "known_price",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Ask Quill to set the print beside the one at the bend and tell you whether the heel drags the same way",
+          "attribute": "mental",
+          "subAttribute": "reason",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "help"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "xp": 3
       },
       "ledgerEvents": [],
-      "questUpdates": [
-        {
-          "op": "progress",
-          "questId": "quest-the-lawspeakers-seal",
-          "note": "Ansel Orrow's mother heard something set down on stone after the lamp-oil hour last night, saw no one, and let it be; a dog along the stubble went silent two nights back."
-        }
-      ],
-      "stageOps": [],
+      "questUpdates": [],
       "scene": {
-        "setting": "The packed-earth yard behind the low yard gate, midday-leaning-to-afternoon, thin pale light and damp stubble. Vell stands before the open plank door of Ansel Orrow's mother's small house; the shutters are closed and a thread of smoke stands straight up from the chimney. The bucket on the step has been read and left in place.",
+        "setting": "The packed-earth yard behind the low yard gate, afternoon, thin pale light and damp stubble. Vell has stepped away from the doorstep and stands at the western fence rail, near the gate. Ansel Orrow's mother's small house stands shuttered behind her, a straight thread of smoke from its chimney.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "at Vell's shoulder, writing down the three evenings in order"
+            "state": "at Vell's shoulder, writing the new print and threads into her book"
           },
           {
             "name": "Ansel Orrow",
-            "state": "behind his mother in the doorway, grey in the face, hand flat on the door"
+            "state": "in the doorway of his mother's house, watching Vell work the fence"
           },
           {
             "name": "Ansel's mother",
-            "state": "at the threshold, shawl held at her throat, eyes on the bucket after telling what she heard"
+            "state": "at the threshold behind him, shawl held at her throat"
           }
         ],
         "objects": [
-          "the crooked low yard gate, open",
-          "a sweating tin bucket on the doorstep with coin under its rim",
-          "a narrow-toed squared-heel boot-print in the dust beside it",
-          "the plank door with its iron bolt",
-          "the shuttered windows",
-          "the straight thread of chimney smoke"
+          "the crooked low yard gate with a bright new scrape on its inner post",
+          "the bucket on the doorstep with coin under its rim, untouched",
+          "a narrow-toed squared-heel print by the western fence rail pointing out of the yard",
+          "pale twisted hemp threads on a clean leaf in Vell's hand",
+          "the split-rail fence and the stubble beyond it"
         ],
         "threads": [
           "what the thin man meant by 'plain after the Choir'",
@@ -603,97 +621,69 @@
       "npcUpdates": [
         {
           "op": "update",
-          "npcId": "ansel-orrow",
+          "npcId": "quill",
           "here": true,
-          "note": "Went grey while his mother told what she heard; said nothing."
+          "note": "Wrote the new print and the hemp threads into her book beside Vell."
         },
         {
-          "op": "meet",
-          "npcId": "ansel-orrows-mother",
+          "op": "update",
+          "npcId": "ansel-orrow",
           "here": true,
-          "name": "Dessa Orrow",
-          "role": "Ansel's widowed mother, keeper of the small house behind the low yard gate",
-          "age": 58,
-          "sex": "female",
-          "gender": "woman",
-          "pronouns": "she/her",
-          "description": "A small grey woman in a worn shawl, unslept, who looks at the bucket and not at you when she says the hard thing.",
-          "note": "Told Vell she heard a thing set down on stone last night and let it be; agreed to leave the step as it is.",
-          "learned": [
-            "Heard something set down on stone after the lamp-oil hour last night and did not look",
-            "A dog along the stubble stopped barking all at once on the second evening"
-          ]
+          "note": "Watched Vell walk the fence from his mother's doorway."
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Ansel Orrow's mother heard one small thing set down on stone after the lamp-oil hour last night, with no footfalls going away, and did not look; two evenings back a dog barking along the stubble past the low yard gate stopped all at once.",
-          "by": "Ansel Orrow's mother",
-          "to": "the doorstep of her house",
-          "at": "The Low Yard Gate",
-          "seenBy": [
-            "Vell Saumblau",
-            "Quill",
-            "Ansel Orrow"
-          ]
+          "text": "A second narrow-toed, squared-heel print lies by the lowest rail on the western run of the yard fence, clean at the toe and pointing out of the yard; a few pale twisted hemp threads hang on the rail beside it, and the gate's inner post has a fresh bright scrape at hip height.",
+          "by": "unknown",
+          "to": "the yard fence, the gate post",
+          "at": "The Low Yard Gate, Harmonic Heights Lower Terrace"
         }
       ],
-      "placeUpdates": [],
-      "codexUpdates": [],
+      "placeUpdates": [
+        {
+          "note": "A second narrow-toed print leads out of the low yard past the western fence rail, with hemp threads on the rail and a fresh scrape on the gate's inner post."
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a short exchange at the door"
+        "why": "a slow walk along the fence and gate"
       },
       "sceneEnded": false,
-      "names": [
-        {
-          "k": "p",
-          "id": "ansel-orrow",
-          "name": "Ansel Orrow",
-          "said": "Ansel",
-          "card": "npc"
-        },
-        {
-          "k": "p",
-          "id": "quill",
-          "name": "Quill",
-          "said": "Quill",
-          "card": "npc"
-        }
-      ],
       "_order": "today",
       "_tags": {
-        "tagged": 2,
-        "said": 2,
-        "bare": [],
+        "tagged": 0,
+        "said": 1,
+        "bare": [
+          "Quill"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "The packed-earth yard behind the low yard gate, midday-leaning-to-afternoon, thin pale light and damp stubble. Vell stands before the open plank door of Ansel Orrow's mother's small house; the shutters are closed and a thread of smoke stands straight up from the chimney. The bucket on the step has been read and left in place.",
+      "setting": "The packed-earth yard behind the low yard gate, afternoon, thin pale light and damp stubble. Vell has stepped away from the doorstep and stands at the western fence rail, near the gate. Ansel Orrow's mother's small house stands shuttered behind her, a straight thread of smoke from its chimney.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "at Vell's shoulder, writing down the three evenings in order"
+          "state": "at Vell's shoulder, writing the new print and threads into her book"
         },
         {
           "name": "Ansel Orrow",
-          "state": "behind his mother in the doorway, grey in the face, hand flat on the door"
+          "state": "in the doorway of his mother's house, watching Vell work the fence"
         },
         {
           "name": "Ansel's mother",
-          "state": "at the threshold, shawl held at her throat, eyes on the bucket after telling what she heard"
+          "state": "at the threshold behind her, shawl held at her throat"
         }
       ],
       "objects": [
-        "the crooked low yard gate, open",
-        "a sweating tin bucket on the doorstep with coin under its rim",
-        "a narrow-toed squared-heel boot-print in the dust beside it",
-        "the plank door with its iron bolt",
-        "the shuttered windows",
-        "the straight thread of chimney smoke"
+        "the crooked low yard gate with a bright new scrape on its inner post",
+        "the bucket on the doorstep with coin under its rim, untouched",
+        "a narrow-toed squared-heel print by the western fence rail pointing out of the y",
+        "pale twisted hemp threads on a clean leaf in Vell's hand",
+        "the split-rail fence and the stubble beyond it"
       ],
       "threads": [
         "what the thin man meant by 'plain after the Choir'",
@@ -703,7 +693,7 @@
         "what was set down on stone last night, and what it was"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-low-yard-gate",
       "name": "The Low Yard Gate",
@@ -715,7 +705,7 @@
     "day": 7,
     "hour": 14,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -1769,7 +1759,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d7] Angled her lens low across the slate and confirmed the old scoring shows through under the rewritten line.",
         "[d7] Held her lens over the slate while Vell pressed Berrin, ready to say what the underlying stroke can prove.",
         "[d7] Read the margin line with her lens and said it was the same chalk as the ghost-stroke, written before the rewrite.",
         "[d7] Stayed a half-step behind Vell on the step, watching the door and keeping the pencil capped.",
@@ -1778,7 +1767,8 @@
         "[d7] Compared the chisel-scoring with the notch's ragged floor under her lens and sketched both beside Vell.",
         "[d7] Climbed the rise behind Vell and sketched the drift's ring against the old boundary, noting it has grown past the line meant to hold it.",
         "[d7] Walked back down with Vell in near silence, then offered a quiet read on Ansel's fear of the water.",
-        "[d7] Wrote down what Vell said to Ansel's mother."
+        "[d7] Wrote down what Vell said to Ansel's mother.",
+        "[d7] Wrote the new print and the hemp threads into her book beside Vell."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1803,7 +1793,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 41,
+      "met": 42,
       "readIn": [
         {
           "of": "wants",
@@ -2613,7 +2603,6 @@
       },
       "relationship": 3,
       "history": [
-        "[d7] Opened the door a hand's width after Vell knocked and named herself and her errand.",
         "[d7] Answered Vell on his mother's step: the thin man wanted the break believed as a hand's work, and promised it would all be plain after the Choir.",
         "[d7] Vell told him she was going to the Choir's edge, would return before naming him, and to keep his mother inside; he shut and bolted the door.",
         "[d7] Opened the door to Vell at morning and took her word kept; he has not run and says he is not going anywhere.",
@@ -2622,7 +2611,8 @@
         "[d7] Vell read the coin and bucket on his step and told him to leave it untouched; he felt relief that someone else is deciding.",
         "[d7] Stood behind his mother while Vell told her what lies under the bucket and why it stays.",
         "[d7] Went grey while his mother told what she heard; said nothing.",
-        "[d7] Told Vell she heard a thing set down on stone last night and let it be; agreed to leave the step as it is."
+        "[d7] Told Vell she heard a thing set down on stone last night and let it be; agreed to leave the step as it is.",
+        "[d7] Watched Vell walk the fence from his mother's doorway."
       ],
       "knownFacts": [
         "The thin man told him the break must be where it would be believed",
@@ -2648,7 +2638,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 9,
+      "met": 10,
       "regard": {
         "days": [
           7
@@ -2831,7 +2821,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d7] The store-keeper's hut is a narrow room of lamp-oil and damp hemp, with a bench along one wall, coils on pegs, and the tally-board's scored slate facing the door.",
         "[d7] The store-keeper's hut tally-board shows a scrubbed patch under a whiter row, the old scoring still pressed in the slate beneath.",
         "[d7] The tally-board in the upper store hut: Berrin's claim of wiping a crowded board was exposed as false; he admitted the wipe and the sign-out but refused the name beneath.",
         "[d7] The tally-board in the upper store hut carries a smeared margin line beside the wiped row: Ansel Orrow, 'held'. It was left because scrubbing it would have scrubbed Berrin's own mark.",
@@ -2842,7 +2831,8 @@
         "[d7] Flat marker stones pressed into the turf along the crest of the Choir's rise show where Vell fixed the drift's ring against the old boundary stones.",
         "[d7] A copy of the boundary map lies under a squared boundary stone on the crest, and the drift's edge is fixed by a Standing Word at its seventh-day line where it leans furthest toward the hollow.",
         "[d7] The low yard gate now stands open after Vell passed through to Ansel Orrow's door; no crew has come behind her.",
-        "[d7] A bucket sits on the doorstep of Ansel Orrow's mother's house behind the low yard gate, with coin said to lie beneath it, left as payment for the coil."
+        "[d7] A bucket sits on the doorstep of Ansel Orrow's mother's house behind the low yard gate, with coin said to lie beneath it, left as payment for the coil.",
+        "[d7] A second narrow-toed print leads out of the low yard past the western fence rail, with hemp threads on the rail and a fresh scrape on the gate's inner post."
       ],
       "flags": {},
       "subPlaces": {
@@ -4749,7 +4739,7 @@
     "fatesReadWorldDay": 167,
     "lastTickWorldDay": 167,
     "lastCanonWorldDay": 167,
-    "turnsSinceOffer": 14,
+    "turnsSinceOffer": 15,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -10428,17 +10418,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.629361452149684,
-    "patient": 0.26967959335586617,
-    "craft": 1.1233477906992402,
-    "generous": 3.0202179137588767,
-    "cautious": 22.66821387245685,
-    "strategic": 12.249662366698608,
-    "social": 26.648900015414366,
-    "risky": 2.5066613644469284,
-    "carousing": 0.0254489152999239,
-    "ruthless": 1.4153344240559966,
-    "physical": 0.19998920064628745
+    "cerebral": 26.96362741584594,
+    "patient": 0.2629376035219695,
+    "craft": 1.0952640959317592,
+    "generous": 2.944712465914905,
+    "cautious": 22.10150852564543,
+    "strategic": 12.943420807531142,
+    "social": 25.982677515029007,
+    "risky": 2.4439948303357553,
+    "carousing": 0.024812692417425803,
+    "ruthless": 1.3799510634545966,
+    "physical": 0.19498947063013025
   },
   "aptitudes": [
     "strategist",
@@ -10449,7 +10439,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 156,
+  "actionCount": 157,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10844,8 +10834,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290427123,
-  "rev": 512,
+  "updatedAt": 1797290448474,
+  "rev": 513,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -10862,7 +10852,7 @@
   "_pinsInitialized": true,
   "regionsKnown": {
     "the_stark_reach": 68,
-    "the_echo_vale": 99
+    "the_echo_vale": 100
   },
   "localLayouts": {
     "the_unblinking_stone": {
@@ -11245,10 +11235,10 @@
     {
       "id": "sess-5",
       "startedAt": "2026-12-14T15:17:25.371Z",
-      "lastAt": "2026-12-14T23:20:25.275Z",
+      "lastAt": "2026-12-14T23:20:48.196Z",
       "startDay": 167,
       "endDay": 167,
-      "beats": 16
+      "beats": 17
     }
   ],
   "filmsUnlocked": {
@@ -12570,24 +12560,38 @@
         "quill",
         "ansel-orrow"
       ]
+    },
+    {
+      "id": "f134",
+      "text": "A second narrow-toed, squared-heel print lies by the lowest rail on the western run of the yard fence, clean at the toe and pointing out of the yard; a few pale twisted hemp threads hang on the rail beside it, and the gate's inner post has a fresh bright scrape at hip height.",
+      "day": 7,
+      "subjectId": null,
+      "by": "unknown",
+      "to": "the yard fence, the gate post",
+      "at": "The Low Yard Gate, Harmonic Heights Lower Terrace",
+      "saw": [
+        "quill",
+        "ansel-orrow",
+        "rope-hauling-woman"
+      ]
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 144,
-    "choices": 143,
+    "sceneSummary": 145,
+    "choices": 144,
     "questUpdates": 127,
-    "scene": 143,
-    "factUpdates": 102,
+    "scene": 144,
+    "factUpdates": 103,
     "codexUpdates": 89,
-    "placeUpdates": 55,
-    "sceneEnded": 131,
+    "placeUpdates": 56,
+    "sceneEnded": 132,
     "generateRequest": 2,
-    "characterDeltas": 111,
-    "npcUpdates": 129,
-    "timeOps": 116,
+    "characterDeltas": 112,
+    "npcUpdates": 130,
+    "timeOps": 117,
     "_engineClosedScene": 7,
     "ledgerEvents": 9,
     "gambitApt": 1,
@@ -12598,17 +12602,17 @@
     "_leads": 2,
     "exchangeOps": 3,
     "imagePrompt": 4,
-    "_tags": 16,
+    "_tags": 17,
     "offer": 1,
     "names": 13,
     "_which": 2,
-    "_order": 14,
+    "_order": 15,
     "_beats": 1,
     "threadOps": 1,
     "stageOps": 1,
     "_suggest": 1
   },
-  "_opTurns": 144,
+  "_opTurns": 145,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -13171,14 +13175,22 @@
       "day": 7,
       "worldDay": 167,
       "actionCount": 155
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 7,
+      "worldDay": 167,
+      "actionCount": 156
     }
   ],
   "skillUses": {
     "craft": 4,
-    "study": 62,
+    "study": 63,
     "help": 8,
     "careful": 93,
-    "scout": 21,
+    "scout": 22,
     "investigate": 39,
     "analyze": 11,
     "persuade": 72,
@@ -13469,559 +13481,559 @@
   },
   "_promptRows": {
     "character": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "location": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "region": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "mapHere": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "groundDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "sovereignMark": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "seats": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "lore": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "traditionMotiveDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "sheetsDetail": {
-      "reached": 95,
-      "produced": 90
+      "reached": 96,
+      "produced": 91
     },
     "rules": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "recentTurns": {
-      "reached": 95,
-      "produced": 90
+      "reached": 96,
+      "produced": 91
     },
     "timeLabel": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "npcRegistryDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "mintedUnmetDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "standingDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "recalledDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "caravansDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "presenceDetail": {
-      "reached": 95,
-      "produced": 33
+      "reached": 96,
+      "produced": 34
     },
     "worthHereDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "sceneState": {
-      "reached": 95,
-      "produced": 90
+      "reached": 96,
+      "produced": 91
     },
     "holdingsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "archDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "debtsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "questsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "structuredQuestsDetail": {
-      "reached": 95,
-      "produced": 71
+      "reached": 96,
+      "produced": 72
     },
     "traditionArcDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "companionsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "placeMemoryDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "agesMissingDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "newsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "worldArcsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "legendsPursuableDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "reachableDeadDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "resolution": {
-      "reached": 95,
-      "produced": 93
+      "reached": 96,
+      "produced": 94
     },
     "playerInput": {
-      "reached": 95,
+      "reached": 96,
       "produced": 2
     },
     "exactWords": {
-      "reached": 95,
+      "reached": 96,
       "produced": 21
     },
     "travelDirective": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 4
     },
     "encounterOfferDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 4
     },
     "fightFramingDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "offerDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 13
     },
     "teacherOfferDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 46
     },
     "pairDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "heldDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 18
     },
     "placeSlipDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 5
     },
     "romanceGuidanceDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "claimsDetail": {
-      "reached": 95,
-      "produced": 94
+      "reached": 96,
+      "produced": 95
     },
     "evolvedItemsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "perilNote": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "masteryDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "bookkeepingRestate": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "heldMeetDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "repairPanelDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "teacherDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "availableEncounters": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "partyDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 5
     },
     "ratingDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "registerDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "legendDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "livingWorldDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "assignmentsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "schoolsDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "sharedCanonDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "wishesDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "companionLivesDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "journeyDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "benchDetail": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "housesHereDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 7
     },
     "worldCountLabel": {
-      "reached": 95,
-      "produced": 95
+      "reached": 96,
+      "produced": 96
     },
     "jobsDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 95,
+      "reached": 96,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 95,
-      "produced": 42
+      "reached": 96,
+      "produced": 43
     },
     "passageDetail": {
-      "reached": 94,
+      "reached": 95,
       "produced": 0
     },
     "npcMindDetail": {
-      "reached": 58,
+      "reached": 59,
       "produced": 19
     },
     "namesTakenDetail": {
-      "reached": 52,
-      "produced": 52
+      "reached": 53,
+      "produced": 53
     },
     "lastSceneDetail": {
-      "reached": 48,
+      "reached": 49,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 45,
-      "produced": 45
+      "reached": 46,
+      "produced": 46
     },
     "askAlongDetail": {
-      "reached": 45,
+      "reached": 46,
       "produced": 0
     },
     "choiceWaysDetail": {
-      "reached": 39,
-      "produced": 39
+      "reached": 40,
+      "produced": 40
     },
     "mindHeldDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "moneyToldDetail": {
-      "reached": 22,
+      "reached": 23,
       "produced": 1
     },
     "framesUsedDetail": {
-      "reached": 22,
-      "produced": 3
+      "reached": 23,
+      "produced": 4
     },
     "comingDetail": {
-      "reached": 18,
-      "produced": 12
+      "reached": 19,
+      "produced": 13
     },
     "notSeenDetail": {
-      "reached": 18,
-      "produced": 17
+      "reached": 19,
+      "produced": 18
     },
     "foeMindDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 4
     },
     "caseDetail": {
-      "reached": 16,
-      "produced": 13
+      "reached": 17,
+      "produced": 14
     },
     "caseEndDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 2
     },
     "ideaDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "caseNewsDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "backDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 14,
+      "reached": 15,
       "produced": 0
     }
   },
@@ -14184,7 +14196,7 @@
   "storyBefore": [],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 82,
+    "read": 83,
     "found": 4,
     "last": [
       {
@@ -14749,40 +14761,15 @@
   ],
   "_keeperTrial": {
     "since": "2026-12-13T19:48:24.440Z",
-    "asked": 45,
+    "asked": 46,
     "failed": 0,
-    "ms": 48336,
-    "read": 162667,
-    "wrote": 1954,
-    "gave": 288,
-    "untold": 17,
+    "ms": 49305,
+    "read": 166619,
+    "wrote": 1999,
+    "gave": 294,
+    "untold": 18,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-14T23:14:51.394Z",
-        "ms": 1621,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Vell promised Ansel Orrow she would see the Choir's edge for herself and return to his door before naming him, then…"
-          },
-          {
-            "text": "Ansel Orrow is Berrin Haskeld Orrow's brother's boy; he signed out the coil before the sheds woke and walked it down…"
-          },
-          {
-            "text": "Ansel Orrow said: \"The thin man told Ansel the rope line was already failing, that someone would be sent to say a hand…"
-          },
-          {
-            "text": "Ansel Orrow: Vell told him she was going to the Choir's edge, would return before naming him, and to keep his mother…"
-          },
-          {
-            "text": "A Standing Word now holds that the drift's edge on the crest of the Choir's rise stood at its seventh-day line where…"
-          },
-          {
-            "text": "Quill copied the boundary map twice: one copy lies beneath a squared boundary stone on the crest of the Choir's rise…"
-          }
-        ]
-      },
       {
         "at": "2026-12-14T23:15:20.112Z",
         "ms": 937,
@@ -14906,6 +14893,32 @@
             "text": "Along the crest of the Choir's rise, the drift's ring of bare grey stone lies outside the old row of squared boundary…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T23:20:32.248Z",
+        "ms": 969,
+        "of": 48,
+        "gave": [
+          {
+            "text": "The coin under the bucket on Ansel Orrow's step is a mixed handful of worn valley crystal-chips and old coppers laid…"
+          },
+          {
+            "text": "Ansel Orrow said: \"The thin man found Ansel at the sheds three evenings ago while he was locking up the lamp-oil, knew…"
+          },
+          {
+            "text": "Ansel Orrow: Answered Vell on his mother's step: the thin man wanted the break believed as a hand's work, and promised…",
+            "untold": true
+          },
+          {
+            "text": "An old stone-lipped drainage cut with a mason's chisel-scoring crosses the stubble above the low yard gate; a fresh…"
+          },
+          {
+            "text": "The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise; the water pools…"
+          },
+          {
+            "text": "Ansel Orrow's mother heard one small thing set down on stone after the lamp-oil hour last night, with no footfalls…"
+          }
+        ]
       }
     ],
     "pairs": [
@@ -14932,25 +14945,25 @@
       "same": 0
     }
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_choiceFit": {
-    "turns": 39,
-    "choices": 138,
-    "fitting": 118,
-    "hardestFits": 35,
-    "hard": 32,
-    "withCompany": 39,
+    "turns": 40,
+    "choices": 142,
+    "fitting": 122,
+    "hardestFits": 36,
+    "hard": 33,
+    "withCompany": 40,
     "theirs": 18,
     "reach": 1
   },
   "_safeFor": 0,
   "_choiceLed": [
-    "",
     "honest_price",
+    "",
     ""
   ],
   "_framesTold": {
-    "warned": 3,
+    "warned": 4,
     "again": 0,
     "last": []
   },
@@ -14968,12 +14981,12 @@
     }
   },
   "_promptBlocks": {
-    "turns": 16,
+    "turns": 17,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 509,
@@ -14981,8 +14994,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -14990,8 +15003,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 883,
@@ -14999,8 +15012,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 311,
@@ -15008,8 +15021,8 @@
       },
       "WHO IS AROUND TODAY": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 1227,
@@ -15017,8 +15030,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 1028,
@@ -15026,8 +15039,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 789,
@@ -15035,8 +15048,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 567,
@@ -15044,8 +15057,8 @@
       },
       "THE GROUND HERE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 453,
@@ -15053,8 +15066,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 969,
@@ -15062,8 +15075,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1852,
@@ -15071,17 +15084,17 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "world",
-        "sent": 15,
-        "against": 10,
-        "changed": 2,
+        "sent": 16,
+        "against": 11,
+        "changed": 3,
         "came": 0,
-        "chars": 351,
+        "chars": 363,
         "row": "sheetsDetail"
       },
       "LORE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 9809,
@@ -15089,8 +15102,8 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1608,
@@ -15098,8 +15111,8 @@
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -15107,8 +15120,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1776,
@@ -15116,8 +15129,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 2086,
@@ -15125,8 +15138,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 676,
@@ -15134,8 +15147,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 225,
@@ -15143,8 +15156,8 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 316,
@@ -15152,8 +15165,8 @@
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 12597,
@@ -15161,8 +15174,8 @@
       },
       "ANOTHER TRAVELER IS HERE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1174,
@@ -15170,8 +15183,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1203,
@@ -15179,8 +15192,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1197,
@@ -15188,8 +15201,8 @@
       },
       "THE PEOPLES": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -15197,8 +15210,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 203,
@@ -15206,26 +15219,26 @@
       },
       "KNOWN PEOPLE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
-        "changed": 9,
+        "sent": 17,
+        "against": 12,
+        "changed": 10,
         "came": 0,
-        "chars": 11318,
+        "chars": 11210,
         "row": "npcRegistryDetail"
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
-        "changed": 10,
+        "sent": 17,
+        "against": 12,
+        "changed": 11,
         "came": 0,
-        "chars": 1303,
+        "chars": 1404,
         "row": "couldBeHereDetail"
       },
       "CODEX": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 7,
         "came": 0,
         "chars": 6334,
@@ -15233,8 +15246,8 @@
       },
       "LIVING WORLD": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 530,
@@ -15242,8 +15255,8 @@
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -15251,8 +15264,8 @@
       },
       "FACTS NOT YET RECORDED ABOUT PEOPLE YOU KNOW": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 796,
@@ -15260,8 +15273,8 @@
       },
       "PLACE HISTORY": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 6,
         "came": 0,
         "chars": 3726,
@@ -15269,8 +15282,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 55,
@@ -15278,8 +15291,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1690,
@@ -15287,26 +15300,26 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "scene",
-        "sent": 15,
-        "against": 10,
-        "changed": 10,
+        "sent": 16,
+        "against": 11,
+        "changed": 11,
         "came": 0,
-        "chars": 1628,
+        "chars": 1671,
         "row": "sceneState"
       },
       "SCENE PACING": {
         "tier": "scene",
-        "sent": 8,
-        "against": 4,
-        "changed": 4,
+        "sent": 9,
+        "against": 5,
+        "changed": 5,
         "came": 1,
         "chars": 204,
         "row": "scenePacingDetail"
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 2466,
@@ -15314,8 +15327,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 806,
@@ -15323,17 +15336,17 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
-        "changed": 7,
+        "sent": 17,
+        "against": 12,
+        "changed": 8,
         "came": 0,
-        "chars": 1414,
+        "chars": 1428,
         "row": "questsDetail"
       },
       "WHAT MAKES A QUEST": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -15341,8 +15354,8 @@
       },
       "STRUCTURED QUESTS": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 4567,
@@ -15350,8 +15363,8 @@
       },
       "RIPE FOR MASTERY": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 462,
@@ -15359,8 +15372,8 @@
       },
       "POSSIBLE ERROR": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 605,
@@ -15368,8 +15381,8 @@
       },
       "THE REPAIR PANEL": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -15377,8 +15390,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 1034,
@@ -15395,8 +15408,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 1003,
@@ -15404,17 +15417,17 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "state",
-        "sent": 16,
-        "against": 11,
-        "changed": 7,
+        "sent": 17,
+        "against": 12,
+        "changed": 8,
         "came": 0,
-        "chars": 14454,
+        "chars": 14407,
         "row": "factsDetail"
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "state",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 3,
         "came": 0,
         "chars": 5351,
@@ -15422,17 +15435,17 @@
       },
       "CHARACTER": {
         "tier": "state",
-        "sent": 16,
-        "against": 11,
-        "changed": 11,
+        "sent": 17,
+        "against": 12,
+        "changed": 12,
         "came": 0,
         "chars": 1942,
         "row": "character"
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 1,
         "came": 0,
         "chars": 3668,
@@ -15440,17 +15453,17 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "state",
-        "sent": 15,
-        "against": 10,
-        "changed": 10,
+        "sent": 16,
+        "against": 11,
+        "changed": 11,
         "came": 0,
-        "chars": 4471,
+        "chars": 4155,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 2,
         "came": 0,
         "chars": 683,
@@ -15458,43 +15471,43 @@
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
-        "changed": 11,
+        "sent": 17,
+        "against": 12,
+        "changed": 12,
         "came": 0,
-        "chars": 605
+        "chars": 656
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
-        "changed": 9,
+        "sent": 17,
+        "against": 12,
+        "changed": 10,
         "came": 0,
-        "chars": 566,
+        "chars": 562,
         "row": "namesTakenDetail"
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
-        "changed": 11,
+        "sent": 17,
+        "against": 12,
+        "changed": 12,
         "came": 0,
-        "chars": 2586,
+        "chars": 2396,
         "row": "truthsDetail"
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
-        "changed": 6,
+        "sent": 17,
+        "against": 12,
+        "changed": 7,
         "came": 0,
-        "chars": 1947,
+        "chars": 1942,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 7,
         "came": 0,
         "chars": 1482,
@@ -15502,8 +15515,8 @@
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 16,
-        "against": 11,
+        "sent": 17,
+        "against": 12,
         "changed": 0,
         "came": 0,
         "chars": 406,
@@ -15547,11 +15560,11 @@
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
-        "sent": 13,
-        "against": 10,
-        "changed": 10,
+        "sent": 14,
+        "against": 11,
+        "changed": 11,
         "came": 0,
-        "chars": 8011,
+        "chars": 8012,
         "row": "caseDetail"
       },
       "HOW THE SCENE BEFORE ENDED": {
@@ -15565,8 +15578,8 @@
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 12,
-        "against": 9,
+        "sent": 13,
+        "against": 10,
         "changed": 1,
         "came": 1,
         "chars": 362,
@@ -15583,8 +15596,8 @@
       },
       "ALREADY SAID THAT WAY": {
         "tier": "player",
-        "sent": 1,
-        "against": 0,
+        "sent": 2,
+        "against": 1,
         "changed": 0,
         "came": 1,
         "chars": 408,
@@ -15646,6 +15659,11 @@
         "chars": 142112,
         "same": 48441,
         "first": "KNOWN PEOPLE"
+      },
+      {
+        "chars": 140688,
+        "same": 10701,
+        "first": "WHAT THESE PEOPLE CAN DO"
       }
     ]
   },
@@ -15751,6 +15769,14 @@
       "tagged": 2,
       "said": 2,
       "bad": 0
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Quill"
+      ]
     }
   ],
   "caseFiles": [
@@ -15765,7 +15791,7 @@
         "what the thin man meant by 'plain after the Choir'"
       ],
       "day": 7,
-      "beats": 6,
+      "beats": 7,
       "on": true,
       "seen": 7,
       "at": "harmonic_heights_terrace",
@@ -15934,7 +15960,7 @@
         "who cut the notch in the drainage cut, and when"
       ],
       "day": 7,
-      "beats": 11,
+      "beats": 12,
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
@@ -16266,18 +16292,18 @@
     "since": "2026-12-14T17:32:36.695Z",
     "by": {
       "today": {
-        "turns": 14,
-        "costed": 14,
-        "plain": 81927,
-        "kept": 824645,
+        "turns": 15,
+        "costed": 15,
+        "plain": 88079,
+        "kept": 869854,
         "checked": 14,
-        "read": 371115,
+        "read": 412538,
         "against": 1
       }
     }
   },
   "_wordsTold": {
-    "tellings": 14,
+    "tellings": 15,
     "said": 1,
     "bare": 1,
     "words": {
@@ -16361,7 +16387,7 @@
         "n": 1
       }
     },
-    "n": 7,
+    "n": 8,
     "since": "2026-12-14T23:05:27.540Z",
     "beats": 8,
     "asked": 7,
@@ -16506,12 +16532,11 @@
       "ok": 0,
       "fixed": 0,
       "flag": 0
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

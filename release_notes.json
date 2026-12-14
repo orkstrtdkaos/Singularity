@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.37.4",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "A debt is paid once",
+          "summary": "Paying somebody back in the story could take the money twice and say it once. It takes it once now, and the line under the telling says what left your purse."
+        },
+        {
+          "kind": "fix",
+          "title": "A night ends in the morning",
+          "summary": "When the story has you sleep until first light, the clock is at first light too. It could stay in the small hours, and the next telling would go back to the dark."
+        }
+      ]
+    },
+    {
       "version": "2.37.3",
       "date": "2026-12-14",
       "entries": [

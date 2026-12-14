@@ -63,7 +63,7 @@ import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH } from "./engin
 import { composeImagePrompt } from "./engine/imageprompt.js";   // CCODE-190: code selects the parts, a model composes the line
 import { ITEM_KINDS, itemKindsIn, itemKindLabel, wieldBonusFor, usableCombatItems, normalizeInventory, reclaimEstablishedItems, fromCatalog, addItem, removeItem, consumeItem, equipmentBonus, inventoryForGM, nameItem, displayName, itemUses, ensurePins, togglePin, pinnedItems, applyItemUpdates, deriveItem, findItem, skillBonus, startingSkills, gearIntoWorld } from "./engine/inventory.js"; // CCODE-161: reclaim items the story conferred but the ledger missed
 import { grantCeiling, evolutionBudget, recordEvolution, foldGrants, canDerive, madeAtLevelOf } from "./engine/earnedpower.js"; // SNG-251 §2c · SNG-659 §2b: the level an item was made at/§4: the earned-power economy (ceiling = f(level, craft rank); ~1 evolution/day)
-import { newClock, readClock, advanceClock, nightHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
+import { newClock, readClock, advanceClock, nightHours, toldHours, getTimeSettings, setTimeSettings, ADVANCE, absoluteWorldDay, worldCount, worldDate, relativeWorldDays, getWorldEpoch, setWorldEpoch, positionedPlace, seasonCalendar, seasonOfWorldDay, circuitWords } from "./engine/worldtime.js";
 import { smartClamp, playerText, normName } from "./engine/namematch.js"; // SNG-095: used at app.js:562 (GM context) + the gambit advise clamp — was never imported
 import { LIBRARY_INDEX, loreToHtml, libMdToHtml, circleRows } from "./engine/library.js";
 import { contributionsBy, lookKey } from "./engine/canon.js";   // CCODE-422: where a look is filed   // ⛔ SNG-584: who made the shared world — tallied since SNG-128, read by nobody until now   // SNG-538 §4: the Library's index and renderers — pure, gated by §181
@@ -117,7 +117,7 @@ import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
 wireDeathModel(DeathModel);
 import { carriageOf, voyageOf, isMoored, canSail, sailHolding, voyageLine, featureRuling, canBuildOn } from "./engine/carriage.js";
 import { roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mountsAt, healingAt, quarteringOf, vaultOf, chargeOf, chargeWord, depositToVault, withdrawFromVault, holdingFieldSources, sellPlanFor, stockPolicyFor, clearingQuote, startClearing, clearingHands, setClearingHands, payArrears, arrearsSaid, holdRepairCost } from "./engine/holdings.js";   // ⛔ CCODE-429: a hold has room · CCODE-430: a yard trains   // B6b: the holding that moves
-import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, payOff, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
+import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, paidOnce, payOff, settleDebt, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
 import { buildDevReport, unknownOpsIn, ROUTES, sentTo, missedRoute, routeSaid } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
@@ -245,7 +245,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.37.3";
+const APP_VERSION = "2.37.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -6736,11 +6736,12 @@ function partyPlaceNow() {
     settlementId: whereOf(character, CONTENT.locations || {})?.settlementId || null, record: made };
 }
 /** How long this beat takes: what the telling said, or the usual. Read before the clock is moved, too, by whatever is dated by where the beat ends (CCODE-794). */
-function hoursOfTurn(turn) {
+function hoursOfTurn(turn, act = "") {
   const extraHours = Math.max(0, Math.min(12, Number(turn.timeAdvanceHours) || 0)); // SNG-195 G4: timeAdvanceHours is a legacy alias of timeOps (contract op) — inbound tolerance only, not advertised
   const declared = turn.timeOps && Number.isFinite(Number(turn.timeOps.hoursPassed));
   // a sane floor of a quarter-hour so a beat still ticks; there is no ceiling (SNG-191)
   let hours = declared ? Math.max(0.25, Number(turn.timeOps.hoursPassed)) : (turn.sceneEnded ? ADVANCE.sceneEnd : ADVANCE.beat) + extraHours;
+  if (declared) hours = toldHours(character.clock, hours, { act, why: turn.timeOps.why, narration: turn.narration });   // CCODE-836: a night told to first light ends there
   if (turn._round && !turn._leads) hours = 0;   // CCODE-776: a round's hours are the leader's to count, once; the party's clock brings them here
   if (hours > FOLLOWER_HOURS && iFollow()) hours = FOLLOWER_HOURS;   // CCODE-771: a night or a road is the leader's to take the party through
   return hours;
@@ -14224,7 +14225,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const present = ask ? null : peopleHere([...(turn.moveTo ? [] : (sceneState?.npcsPresent || []).map(n => n?.name)), ...(memCtx.cast || [])]);
   // ⛔ CCODE-794 (Aevi's P50): a claim was dated by the hour and the room the beat BEGAN in, and a plan that walks to another yard across midnight filed its claims a day
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
-  const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, now: hoursAt(readClock(k)), placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
+  const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn, playerWords || resolution?.action?.label)); return { day: readClock(k).day, now: hoursAt(readClock(k)), placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
   applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking, foreseeing: ask || !resolution ? null : foreseeing }));
   if (!ask) namesMet(turn);   // CCODE-822: once everybody the beat brought in has a record
   if (!ask) applyStep("factUpdates", () => { knowThem(character); oneOfEach(character, { day: endsAt.day }); });   // CCODE-821: a promise finds the person it was made to, and new terms on it are the same promise
@@ -14429,9 +14430,13 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     }
     if (said.length) character._correctionAside = [character._correctionAside, said.join(" ")].filter(Boolean).join(" ");
   });
+  // ⛔ CCODE-836 (Aevi's F232): a debt settled and paid in one beat is paid once, and the purse says so
+  const folk836 = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name).map(([id, n]) => ({ ...n, id: n.id || id })), holder836 = to => (folk836.find(p => p.id === to) || seatOf(to, folk836))?.id || to;
+  const once836 = paidOnce(character, turn.debtOps, turn.exchangeOps, { whoIs: holder836, regionId: hereRegionId(), short: ask ? null : turn._stoppedShort || null }), settled836 = [];
   applyStep("debtOps", () => {
-    const rec = applyDebtOps(character, turn.debtOps || [], { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
+    const rec = applyDebtOps(character, once836.debtOps, { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
     character._debtReceipts = rec.filter(r => r && r.ok === false);
+    for (const r of rec) if (r?.op === "settle" && r.amount > 0) { const to = folk836.find(p => p.id === r.key)?.name || CONTENT.npcs?.[r.key]?.name || null; settled836.push({ op: "pay", ok: r.ok, settled: r.ok, why: r.why, to, amount: r.amount, currency: r.currency, said: r.ok ? `Paid ${moneyLabel(r.amount, r.currency, r.regionId)}${to ? ` to ${to}` : ""}` : undefined }); }
     if (!ask) oweWhatWasPromised(character, moneyPromised(character), { sent: turn.debtOps || [], day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });   // CCODE-821 (Aevi's F222): money promised is money owed
   });
   // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
@@ -14490,17 +14495,19 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // ⛔ CCODE-809 (Aevi's F202): "Hand Aske the half-crystal", told into his palm and in the chronicle, and no op came. Where the act and the telling both say it was paid, it is; where only the telling does, the GM is asked next turn.
     // ⛔ CCODE-812 (F205): a telling that stopped before the money, and whose rest never came, moves no money. The GM is asked to tell it first.
     const short812 = !ask && turn._stoppedShort ? { op: turn._stoppedShort.op, amount: turn._stoppedShort.amount, ...(turn._stoppedShort.currency ? { currency: turn._stoppedShort.currency } : {}), ...(turn._stoppedShort.to ? { to: turn._stoppedShort.to } : {}), short: true, words: smartClamp(turn.sceneSummary || "", 300), upTo: String(turn.narration || "").trim().slice(-160) } : null;   // prose-cap-ok: quoted back to the GM for one turn
-    if (short812) turn.exchangeOps = (turn.exchangeOps || []).filter(o => o !== turn._stoppedShort);
+    if (short812) { turn.exchangeOps = (turn.exchangeOps || []).filter(o => o !== turn._stoppedShort); once836.exchangeOps = once836.exchangeOps.filter(o => o !== turn._stoppedShort); }
     if (!ask && (turn._finished || short812)) character._toldShort = [...(character._toldShort || []), { at: new Date().toISOString(), finished: !!turn._finished }].slice(-10);
     const told809 = ask || turn._round || settled || short812 ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
     if (!ask) { if (short812 || told809?.ask) character._moneyTold = short812 || told809.ask; else delete character._moneyTold; }
     if (!ask && (short812 || told809?.ask || told809?.settle)) countOrder(turn._order, { money: 1 });   // CCODE-827: told, and the GM's ops didn't have it
-    const sent = told809?.settle ? [told809.settle] : turn.exchangeOps || [];
+    const sent = told809?.settle ? [told809.settle] : once836.exchangeOps;
     const rec = applyMoneyOps(character, sent, {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
-    { const folk = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name).map(([id, n]) => ({ ...n, id: n.id || id }));   // CCODE-821: what is paid to somebody you owe comes off what you owe them
-      payOff(character, sent.slice(0, 6).flatMap((o, i) => { const to = rec[i]?.settled && o?.op === "pay" && o.to && o.currency ? folk.find(p => p.id === o.to) || seatOf(o.to, folk) : null; return to ? [{ to: to.id, amount: Number(o.amount), currency: o.currency }] : []; }), { day: absoluteWorldDay() }); }
-    if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[0]?.ok }].slice(-10);
+    // CCODE-821: what is paid to somebody you owe comes off what you owe them (CCODE-836: in whatever money the place took it, when the op named none)
+    payOff(character, sent.slice(0, 6).flatMap((o, i) => (rec[i]?.settled && o?.op === "pay" && o.to ? (o.currency ? [{ currency: o.currency, amount: Number(o.amount) }] : rec[i].paid || []).map(p => ({ ...p, to: holder836(o.to) })) : [])), { day: absoluteWorldDay() });
+    for (const c of once836.cleared) if (rec[sent.indexOf(c.pay)]?.settled) settleDebt(character, c.key, { how: "paid", day: absoluteWorldDay() });
+    rec.unshift(...settled836);
+    if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[settled836.length]?.ok }].slice(-10);
     const refused441 = rec.filter(r => r && r.ok === false).map(r => r.why).filter(Boolean);
     const moved = rec.filter(r => r?.settled && r.said).map(r => `${r.said}.`);   // CCODE-791: a purse that moves says so under the beat, so one that doesn't is noticed
     if (moved.length) character._correctionAside = [character._correctionAside, moved.join(" ")].filter(Boolean).join(" ");
@@ -15062,7 +15069,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // days and the world's count can never drift into a disagreement to paper over. A sane floor of a
   // quarter-hour stays so a beat still ticks; there is no ceiling.
   const dayBefore = storyDay();
-  const hours = hoursOfTurn(turn);
+  const hours = hoursOfTurn(turn, playerWords || resolution?.action?.label);
   advanceClock(character.clock, hours);
   settleJobsNow();   // ⛔ CCODE-420: a team whose time is up comes home on the beat that passes it
   if (!ask) comingTick(character, storyHour(), { day: storyDay() });   // CCODE-811: what has gone by with nobody saying what became of it is asked about, and not for ever

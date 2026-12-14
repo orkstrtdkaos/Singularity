@@ -651,6 +651,29 @@ export function debtsForGM(character, { nameOf = null } = {}) {
   }).join("\n");
 }
 
+/** ⛔ CCODE-836 (Aevi's F232) — A DEBT PAID IN THE STORY IS PAID ONCE. One beat sent "settle", which moves the purse, and "pay" to the same person, which moves it too, as each of their rules asks. Two scrip were owed, four left the purse, and one line said two.
+ *  ⛑ The debt's own sum is the settle's to move and comes off the pay; what the pay holds beyond it still moves. Paid in some other money, the pay moves it and the settle only clears it. `whoIs(to)`: the id a pay's "to" means. `short`: a pay the telling
+ *  stopped before, so its debt stands too. → { debtOps, exchangeOps, cleared: [{key, pay}] }. Pure. */
+export function paidOnce(character, debtOps = [], exchangeOps = [], { whoIs = x => x, regionId = null, short = null } = {}) {
+  const debts = character?.worldState?.debts || {}, out = { debtOps: [], exchangeOps: (Array.isArray(exchangeOps) ? exchangeOps : []).slice(), cleared: [] };
+  for (const op of Array.isArray(debtOps) ? debtOps : []) {
+    const key = op?.holderId || op?.npcId || null, d = /^settle$/i.test(op?.op || "") ? debts[key] : null;
+    const pays = d && Number(d.amount) > 0 ? out.exchangeOps.filter(p => /^pay$/i.test(p?.op || "") && p.to && Number(p.amount) > 0 && [key, d.heldBy].filter(Boolean).includes(whoIs(p.to))) : [];
+    if (short && pays.includes(short)) continue;
+    const same = p => !p.currency || (p.currency === d.currency && (p.currency !== "scrip" || (p.regionId || regionId) === (d.regionId || regionId)));
+    if (pays.length && !pays.some(same) && !d.owedTo && !d.mapKey) { out.cleared.push({ key, pay: pays[0] }); continue; }
+    let left = Number(d?.amount) || 0;
+    for (const p of pays) {   // damages are always the settle's: it is the one that sends them on to whoever is owed
+      if (!(left > 0)) break;
+      const rest = p.currency && same(p) ? Math.round((Number(p.amount) - left) * 100) / 100 : 0, i = out.exchangeOps.indexOf(p);
+      if (rest > 0) out.exchangeOps[i] = { ...p, amount: rest }; else out.exchangeOps.splice(i, 1);
+      left = p.currency && same(p) ? Math.max(0, left - Number(p.amount)) : 0;
+    }
+    out.debtOps.push(op);
+  }
+  return out;
+}
+
 /** The GM's ops: record · settle (the purse pays) · forgive (a deed outweighed it). Returns receipts, refusals said. */
 export function applyDebtOps(character, ops = [], { day = null, regionId = null, economy = null } = {}) {
   const out = [];
@@ -669,7 +692,7 @@ export function applyDebtOps(character, ops = [], { day = null, regionId = null,
       if (!d) { out.push({ op: kind, ok: false, key, why: "no such debt" }); continue; }
       if (Number.isFinite(d.amount) && d.amount > 0) {
         const paid = debit(character, d.currency, d.amount, { regionId: d.regionId || regionId });   // an obligation is paid in its own money
-        if (!paid.ok) { out.push({ op: kind, ok: false, key, why: paid.why }); continue; }
+        if (!paid.ok) { out.push({ op: kind, ok: false, key, why: paid.why, amount: d.amount, currency: d.currency }); continue; }
       }
       settleDebt(character, key, { how: "paid", day });
       /* ⛔ CCODE-731 — DAMAGES PAID FOR ANOTHER PLAYER'S HOLD ARE THAT PLAYER'S. The keeper collects for the owner, and the owner
@@ -687,7 +710,7 @@ export function applyDebtOps(character, ops = [], { day = null, regionId = null,
       }
       // ✅ SNG-679 R3: the damages paid are paid — the reckoning is over, and the locals' spending up to now is settled
       if (d.mapKey && character?.reckonings?.[d.mapKey]) { const rk = character.reckonings[d.mapKey]; rk.paidValue = (Number(rk.paidValue) || 0) + (Number(d.valueOwed) || 0); rk.state = "settled"; }
-      out.push({ op: kind, ok: true, key, paid: Number.isFinite(d.amount) ? d.amount : 0 });
+      out.push({ op: kind, ok: true, key, paid: Number.isFinite(d.amount) ? d.amount : 0, ...(d.amount > 0 ? { amount: d.amount, currency: d.currency, regionId: d.regionId || regionId || null } : {}) });
     } else if (kind === "refuse" || kind === "flee" || kind === "work") {
       // ✅ SNG-679 R3 — `reckoning.outcomes`: refuse sends the escalation to the top at once; flee starts the search again from
       // where they went; work it off offers the making-good again (their rungs then come off what is owed)

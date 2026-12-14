@@ -220,6 +220,21 @@ export function nightHours(clock, hours = ADVANCE.rest) {
   return wake < FIRST_LIGHT ? hours + FIRST_LIGHT - wake : wake >= 21 ? hours + 24 - wake + FIRST_LIGHT : hours;
 }
 
+/** ⛔ CCODE-836 (Aevi's F233) — A NIGHT TOLD TO THE LIGHT ENDS IN THE LIGHT, whoever told it. "Rest the night in the shed", told to "First light is here", came with eight hours from seven in the evening: three in the morning. The next telling went by the clock and
+ *  took the dawn back. Sleep has ended in the light since CCODE-757; a night in the story does now too. ⛑ Only where the hours are a night's, they end in the dark, and the words have it light: the telling itself, or an act that slept until then with nothing in the
+ *  telling that says it is still dark. `act`: what they chose. Returns the hours. Pure. */
+const LIGHT = "(?:first light|dawn|daybreak|day break|sun ?rise|sun ?up|gr[ea]y light|morning)", REST = /\b(?:sleep|sleeps|slept|asleep|rest|rests|rested|resting|night|bed|bedded|doze|dozes|camp|camps|vigil|watch)\b/;
+const IS_LIGHT = new RegExp(`\\b${LIGHT} (?:is here|is coming|is (?:grey|gray|thin|pale|breaking)|has (?:come|broken)|comes|came|coming (?:in|under|through)|finds you|breaks|broke|arrives|wakes you)\\b|\\b(?:wakes?|woke|waking) (?:you )?(?:up )?(?:to|with|at|in) (?:the )?(?:\\w+ ){0,2}${LIGHT}\\b`);
+const STILL_DARK = /\b(?:still (?:dark|night)|not (?:yet|quite) (?:first )?(?:light|dawn|morning|day)|middle of the night|(?:dead|small hours) of (?:the )?night|small hours|deep night|(?:long|well|hours?) before (?:first light|dawn|daybreak|morning))\b/;
+const NOT_YET = /\b(?:when|until|till|til|before|if|once|by the time|as soon as|after|the next time|promise of|hope of|waiting for) (?:the |a )?(?:\w+ )?$/;
+const lastAt = (re, text, ok = () => true) => { let at = -1; for (const m of text.matchAll(new RegExp(re.source, "g"))) if (ok(text.slice(0, m.index))) at = m.index; return at; };
+export function toldHours(clock, hours, { act = "", why = "", narration = "" } = {}) {
+  if (!(hours >= 4 && hours <= 14)) return hours;
+  const told = plainWords(narration), asked = plainWords(`${act} ${why}`), light = lastAt(IS_LIGHT, told, before => !NOT_YET.test(before)), dark = lastAt(STILL_DARK, told);
+  return light > dark || (dark < 0 && REST.test(asked) && new RegExp(`\\b${LIGHT}\\b`).test(asked)) ? nightHours(clock, hours) : hours;   // whichever the telling says last is how it leaves them
+}
+const plainWords = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ");
+
 function fromTotalHours(total, place = null) {
   const day = Math.floor(total / 24);
   const hour = Math.floor(total % 24);

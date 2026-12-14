@@ -156,7 +156,7 @@ export function applyMoneyOps(character, ops = [], { regionId = null, economy = 
         if (o.currency) { const d = debit(character, o.currency, num(o.amount, 0), { regionId: o.regionId || regionId });
           out.push({ op, ...d, settled: !!d.ok, said: d.ok ? `Paid ${moneyLabel(o.amount, o.currency, o.regionId || regionId)}${o.to ? ` to ${o.to}` : ""}` : undefined }); continue; }
         const p = payAt(character, num(o.amount, 0), regionId, economy, { worldState });
-        out.push({ op, ok: p.ok, why: p.why, settled: p.ok, said: p.ok ? `Paid ${saidPaid(p)}${o.to ? ` to ${o.to}` : ""}` : undefined }); continue;
+        out.push({ op, ok: p.ok, why: p.why, settled: p.ok, ...(p.ok ? { paid: p.paid.map(x => ({ currency: x.currency, amount: x.amount })) } : {}), said: p.ok ? `Paid ${saidPaid(p)}${o.to ? ` to ${o.to}` : ""}` : undefined }); continue;
       }
       if (op === "receive") {
         if (o.currency) { const c = credit(character, o.currency, num(o.amount, 0), { origin: o.origin || "traded", regionId: o.regionId || regionId });

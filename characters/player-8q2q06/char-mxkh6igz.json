@@ -12,7 +12,7 @@
   "attributes": {
     "physical": 3,
     "mental": 6,
-    "social": 5,
+    "social": 6,
     "practical": 5
   },
   "skills": {
@@ -31,7 +31,7 @@
     },
     {
       "abilityId": "unbearable_word",
-      "level": 1
+      "level": 2
     },
     {
       "abilityId": "true_ground",
@@ -8408,13 +8408,13 @@
     "agility": 3,
     "reason": 6,
     "insight": 6,
-    "presence": 4,
+    "presence": 5,
     "rapport": 6,
     "craft": 3,
     "wits": 6
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [],
   "codex": {
     "schemaVersion": 1,
@@ -10728,8 +10728,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290194864,
-  "rev": 499,
+  "updatedAt": 1797290230536,
+  "rev": 502,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -15802,7 +15802,8 @@
       "at": "harmonic_heights_terrace",
       "room": "The Low Yard Gate",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "bent": 1
     }
   ],
   "_caseNo": 13,
@@ -15896,7 +15897,7 @@
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 6,
+    "asked": 7,
     "failed": 2,
     "mystery": 7,
     "back": 7,
@@ -15908,9 +15909,9 @@
     "answered": 0,
     "letGo": 0,
     "left": 0,
-    "ms": 154547,
-    "read": 33728,
-    "wrote": 13206,
+    "ms": 191898,
+    "read": 39842,
+    "wrote": 16406,
     "log": [
       {
         "day": 7,
@@ -16007,12 +16008,19 @@
         "ask": "Ansel has just asked whether the water goes to the Choir and is waiting for an answer",
         "is": "bent",
         "to": "What the Water Remembers"
+      },
+      {
+        "day": 7,
+        "id": "m13",
+        "ask": "the coin under the bucket, and whether Ansel is allowed to touch it",
+        "is": "bent",
+        "to": "What the Water Remembers"
       }
     ],
-    "cut": 1,
+    "cut": 2,
     "cold": 0,
     "moved": 0,
-    "bent": 1
+    "bent": 2
   },
   "_routes": {
     "acts": 12,

@@ -2593,9 +2593,26 @@
             "want": "to know if he was used to poison the water supply and damn the lower terrace",
             "from": "mind",
             "held": "one scene moves them once"
+          },
+          {
+            "day": 7,
+            "scene": "16:7",
+            "turn": 4,
+            "did": "served",
+            "by": 0,
+            "how": "you drew out how he was trapped and by whom, naming the thin man",
+            "want": "his mother's roof-tax paid, burden lifted from his shoulders",
+            "from": "mind",
+            "secret": true,
+            "held": "they are on the other side of “What the Water Remembers”"
           }
         ],
-        "big": 1
+        "big": 1,
+        "against": {
+          "quest": "what-the-water-remembers",
+          "title": "What the Water Remembers",
+          "day": 7
+        }
       }
     }
   },
@@ -10711,8 +10728,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290193118,
-  "rev": 497,
+  "updatedAt": 1797290194864,
+  "rev": 499,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -15823,11 +15840,11 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 12,
+    "asked": 13,
     "failed": 0,
-    "ms": 18389,
-    "read": 39158,
-    "wrote": 821,
+    "ms": 19122,
+    "read": 42353,
+    "wrote": 844,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -16012,7 +16029,7 @@
         "costed": 11,
         "plain": 62653,
         "kept": 646092,
-        "checked": 10,
+        "checked": 11,
         "read": 288269
       }
     }
@@ -16104,15 +16121,15 @@
     },
     "n": 4,
     "since": "2026-12-14T23:05:27.540Z",
-    "beats": 4,
-    "asked": 3,
+    "beats": 5,
+    "asked": 4,
     "failed": 0,
-    "ms": 5060,
-    "read": 4094,
-    "wrote": 395,
+    "ms": 6801,
+    "read": 5495,
+    "wrote": 539,
     "up": 1,
     "down": 0,
-    "held": 3,
+    "held": 4,
     "talk": 0,
     "moves": [
       {
@@ -16162,6 +16179,19 @@
         "how": "you found and spoke aloud the deliberate notch, the pool, the drift's ring, the hidden flow",
         "held": "they can't think more of you than they do",
         "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "ansel-orrow",
+        "name": "Ansel Orrow",
+        "was": 3,
+        "by": 0,
+        "now": 3,
+        "want": "his mother's roof-tax paid, burden lifted from his shoulders",
+        "how": "you drew out how he was trapped and by whom, naming the thin man",
+        "held": "they are on the other side of “What the Water Remembers”",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": []

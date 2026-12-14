@@ -511,8 +511,8 @@ console.log("\n── §0b · Erik's log requirement, enforced ──");
   const rows = doc.split("\n").filter(l => /^\|\s*\d\d-\d\d\s*\|/.test(l));
   check("§0b: the log has entries (non-vacuity)", rows.length >= 5, `${rows.length} rows`);
   check("§0b: every log row carries all five columns — date, change, intent, tested by, impacts",
-    rows.every(r => r.split("|").filter(c => c.trim()).length >= 5),
-    rows.filter(r => r.split("|").filter(c => c.trim()).length < 5).slice(0, 2).join(" ⏎ "));
+    rows.every(r => r.split(/(?<!\\)\|/).filter(c => c.trim()).length >= 5),
+    rows.filter(r => r.split(/(?<!\\)\|/).filter(c => c.trim()).length < 5).slice(0, 2).join(" ⏎ "));
   // ⛔ AND THE STRONGEST FORM: a change that ships without a log line is what the rule exists to stop.
   check("§0b: the log names the reachOf clamp shipped for it", /reachOf/.test(doc));
 }
@@ -42340,6 +42340,119 @@ console.log("\n── §507 · names that know who they are, and what each thing
     const face = A.slice(A.indexOf("function rosterFace("), A.indexOf("function renderRoster("));
     check("§507: ⛔ P77 — the list asks for no new picture: only the stored one, and the initial where there is none, where it doesn't load, or with pictures off", /getArtMode\(\) === "off" \? null : servicedURL\(c\?\.portrait/.test(face) && !/ensureImage|imageURLFor|mintURL/.test(face) && /onerror="this\.remove\(\)"/.test(face) && /\$\{rosterFace\(c\)\}/.test(A));
     check("§507: ⛔ a face opened from the list is only looked at: nobody's story is open there, so there is nobody to keep a look for", /data-lookonly/.test(face) && /if \(!it\?\.url \|\| it\.lookOnly\) return/.test(A) && /"lookonly" in img\.dataset \? \{ lookOnly: true \}/.test(A)); }
+}
+
+/* ═════ §508 — WHAT WAS TO COME COMES OUT AS THE RECORD SHOWS IT (CCODE-823, Aevi's §19) ═════
+ * Maren said she'd be back at first light, and was. The promise was filed a day late, and would have counted against her. Erik, 12-14: "When that clock runs out, it needs to be assessed: either she was there or she wasn't. Once it's assessed, it becomes a fact." */
+console.log("\n── §508 · a promise comes out as the record shows it (CCODE-823) ──");
+{
+  const E = await import("../engine/ends.js"), T = await import("../engine/tocome.js"), F = await import("../engine/facts.js"), TR = await import("../engine/truth.js"), CL = await import("../engine/claims.js"), W = await import("../engine/atwork.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), AI = rd("engine/claude.js"), day = (d, h = 0) => d * 24 + h;
+  const maren = () => {
+    const c = { id: "m", name: "Maren Tollaway", npcRegistry: { "carol-lyall": { id: "carol-lyall", name: "Carol Lyall", knownFacts: [], history: ["[d1] Looked at the rib by lamplight.", "[d2] Checked the binding at first light and found it holding."] } }, establishedFacts: [], toCome: [] };
+    F.applyFactUpdates(c, [{ op: "add", text: "Maren promised Carol Lyall that she would come back so that Carol can look at the binding again." }], { day: 2 });
+    T.addComing(c, { text: "Maren promised Carol Lyall that she would come back so that Carol can look at the binding again.", due: "first light tomorrow", by: "Maren", to: "Carol Lyall" }, { day: 2, now: day(2, 6) });
+    return c;
+  };
+  const rows = [{ day: 1, player: "Sit still for it", summary: "Carol bound Maren's rib by lamplight." }, { day: 2, player: "Go down with the lamp", summary: "At first light Maren went down to the piling walk with Carol Lyall holding the lamp." }];
+
+  // when it is looked at
+  { const c = maren(), e = c.toCome[0], now = day(3, 9);
+    check("§508: nothing is read while its hour is still to come", !E.atAnEnd(c, day(2, 12), { day: 2 }).length);
+    T.comingTick(c, now, { day: 3 }); const first = E.atAnEnd(c, now, { day: 3 }); T.comingTick(c, now, { day: 3 }); const second = E.atAnEnd(c, now, { day: 3 }); T.comingTick(c, now, { day: 3 }); const third = E.atAnEnd(c, now, { day: 3 });
+    check("§508: one whose hour has gone by is read for at once, and once more before it is let go", first.length === 1 && first[0].e === e && first[0].why === "clock" && !second.length && third.length === 1, `${first.length} ${second.length} ${third.length}`);
+    e.fixed = true; check("§508: what a craft saw to its end, or showed falsely, isn't read for: that is settled already", !E.atAnEnd(c, now, { day: 3 }).length && (delete e.fixed, e.untrue = true, !E.atAnEnd(c, now, { day: 3 }).length)); }
+
+  // Maren's own case
+  { const c = maren(), now = day(3, 9); T.comingTick(c, now, { day: 3 }); const items = E.atAnEnd(c, now, { day: 3 }), rec = E.recordOfEnds(c, items, { rows }), at = rec.findIndex(l => /found it holding/.test(l.text)) + 1;
+    check("§508: the record has what passed and what was told, in the order of the days", at > 0 && rec.some(l => /piling walk/.test(l.text)) && rec.every((l, i) => !i || (rec[i - 1].day ?? -1) <= (l.day ?? -1)), JSON.stringify(rec));
+    check("§508: ⛔ the line that only says it was promised is no proof of it, and isn't shown", !rec.some(l => /promised Carol/.test(l.text)));
+    const q = E.endsAsk(c, items, rec, { now });
+    check("§508: the question has the promise, its hour, whose it was and the record", /first light tomorrow/.test(q.user) && /it was on Maren Tollaway, owed to Carol Lyall/.test(q.user) && /THE RECORD/.test(q.user) && /EARLIER/.test(q.system));
+    const r = E.readEnds(JSON.stringify({ ends: [{ n: 1, came: "yes", line: at, words: "found it holding", how: "Carol looked at the binding at first light on day 2." }] }), items, rec), log = E.closeEnds(c, items, r.ends, { now, day: 3 });
+    const e = c.toCome[0], shown = T.comingShown(c, now);
+    check("§508: ⛔ a promise kept a day before the hour it was filed under is KEPT, with nobody's save edited", e.came === "kept" && e.on.day === 2 && /first light on day 2/.test(e.on.how) && e.on.read === "found it holding" && !e.nag && log[0].came === "kept", JSON.stringify(e));
+    check("§508: the player's list says how it closed, and it counts as a word kept", !shown.open.length && shown.done[0].came === "kept" && shown.done[0].on === 2 && /looked at the binding/.test(shown.done[0].how) && T.wordKept(c, "carol-lyall").you.kept === 1);
+    check("§508: the fact that she had promised it is behind her too: it stays on the save, and the GM isn't told it again", c.establishedFacts.length === 1 && c.establishedFacts[0].over?.came === "kept" && !/come back so that/.test(F.factsForGM(c) || "") && TR.truthsOf(c).some(t => /That was done: Carol looked/.test(t.text)), JSON.stringify(c.establishedFacts)); }
+
+  // one that was missed
+  { const c = { id: "v", name: "Vell", npcRegistry: { dray: { id: "dray", name: "Dray Pell", history: ["[d7] Asked at the sledge yard where she had been that morning, and loaded without her."] } }, establishedFacts: [], toCome: [] }, now = day(7, 18);
+    T.addComing(c, { text: "Vell promised Dray Pell she would help load the sledges.", due: "first light tomorrow", by: "Vell", to: "Dray Pell" }, { day: 6, now: day(6, 15) });
+    T.comingTick(c, now, { day: 7 }); const items = E.atAnEnd(c, now, { day: 7 }), rec = E.recordOfEnds(c, items, { rows: [{ day: 7, player: "Sleep", summary: "Vell slept until past noon." }] }), at = rec.findIndex(l => /without her/.test(l.text)) + 1;
+    E.closeEnds(c, items, E.readEnds({ ends: [{ n: 1, came: "no", line: at, words: "loaded without her", how: "Vell never came, and Dray loaded without her." }] }, items, rec).ends, { now, day: 7 });
+    const e = c.toCome[0];
+    check("§508: ⛔ nobody is said to have broken their word before the GM has had its say: it is told what the record shows", !e.came && e.shows?.how && /⛔ the record shows it wasn't kept: Vell never came/.test(T.comingForGM(c, now)), T.comingForGM(c, now));
+    const other = structuredClone(c); T.settleComing(other, { op: "came", id: "due-1", kept: "stopped", how: "Dray had let her off it" }, { day: 7 });
+    for (let i = 0; i < T.COMING.nags; i++) { T.comingTick(c, now, { day: 7 }); const again = E.atAnEnd(c, now, { day: 7 }); if (again.length) E.closeEnds(c, again, [null], { now, day: 7 }); }   // the second look finds nothing new, and what the first one showed still stands
+    check("§508: …and when the GM says nothing else, a promise really missed is BROKEN, with what showed it", e.came === "broken" && e.on.day === 7 && /never came/.test(e.on.how) && e.on.read === "loaded without her" && !e.shows && T.comingFor(c, { id: "dray" }, now).some(l => /didn't keep it/.test(l)), JSON.stringify(e));
+    check("§508: …and where the GM says otherwise, its word stands", other.toCome[0].came === "stopped" && !other.toCome[0].shows); }
+
+  // one that waits for something
+  { const c = { id: "v", name: "Vell", npcRegistry: { dray: { id: "dray", name: "Dray Pell" } }, establishedFacts: [], toCome: [] }, now = day(7, 21), told = "Dray Pell turns the rope over, and his thumb stops on the flat of it. \"Cut,\" he says.";
+    T.addComing(c, { text: "Dray will shut the upper road to every crew but his own.", due: "when Dray learns of the cut rope", by: "Dray Pell" }, { day: 6, now: day(6, 15) });
+    T.addComing(c, { text: "The ferry goes over to the far side.", due: "when the tide turns" }, { day: 6, now: day(6, 15) });
+    const items = E.atAnEnd(c, now, { told, day: 7 });
+    check("§508: one that waits on something is read for when a telling speaks of it, and one that waits on something else isn't", items.length === 1 && items[0].why === "trigger" && /upper road/.test(items[0].e.text) && !E.atAnEnd(c, now, { told: "Dray Pell eats his supper.", day: 7 }).length, JSON.stringify(items));
+    const rec = E.recordOfEnds(c, items, {}), q = E.endsAsk(c, items, rec, { now, told }), r = E.readEnds({ ends: [{ n: 1, came: "now", line: rec.length + 1, words: "his thumb stops on the flat of it", how: "Dray has seen that the rope was cut." }] }, items, rec, { told });
+    const log = E.closeEnds(c, items, r.ends, { now, day: 7 }), e = c.toCome[0];
+    check("§508: the turn it is told, its time has come: from then it has an hour, and the GM is told why", /it WAITS on this: when Dray learns/.test(q.user) && /just told/.test(q.user) && log[0].came === "now" && T.stateOf(e, now) === "due" && /it waited on this, and it has come: Dray has seen/.test(T.comingForGM(c, now)) && e.till === now + E.ENDS.due, T.comingForGM(c, now));
+    T.comingTick(c, now + 30, { day: 9 }); check("§508: …and when that has gone by, it is read for like any other", E.atAnEnd(c, now + 30, { day: 9 })[0]?.why === "clock");
+    const w = c.toCome[1]; w.looks = E.ENDS.looks; check("§508: a thing whose sign keeps being spoken of isn't asked about for ever", !E.atAnEnd(c, now, { told: "The tide turns at last.", day: 7 }).length && (w.looks = 0, E.atAnEnd(c, now, { told: "The tide turns at last.", day: 7 }).length === 1)); }
+
+  // what counts as showing it
+  { const c = maren(), now = day(3, 9); T.comingTick(c, now, { day: 3 }); const items = E.atAnEnd(c, now, { day: 3 }), rec = [{ day: 1, text: "Maren said she would come back so that Carol can look at the binding." }, { day: 2, text: "Carol checked the binding at first light and found it holding." }, { day: 2, text: "Pell mended a net." }];
+    const one = (x, its = items) => E.readEnds({ ends: [{ n: 1, came: "yes", line: 2, words: "found it holding", how: "x", ...x }] }, its, rec);
+    check("§508: ⛔ it has to show it: words that aren't in the record close nothing", !one({ words: "Maren was there all morning" }).ends[0] && one({ words: "Maren was there all morning" }).dropped.length === 1);
+    check("§508: …nor a word or two that could be anywhere", !one({ words: "Carol" }).ends[0]);
+    check("§508: …nor the line that says it was promised", !one({ line: 1, words: "she would come back so that Carol can look at the binding" }).ends[0]);
+    check("§508: the right words under the wrong number are still the right words", one({ line: 9 }).ends[0]?.of === 2 && one({ line: 3 }).ends[0]?.of === 2);
+    check("§508: \"its time has come\" is only for one that was waiting", !one({ came: "now" }).ends[0]);
+    const n = one({ came: "not shown" }), e = c.toCome[0]; E.closeEnds(c, items, n.ends, { now, day: 3 });
+    check("§508: what the record doesn't settle is left as it was, and the GM is asked", !n.ends[0] && !n.dropped.length && !e.came && !e.shows && /GONE BY/.test(T.comingForGM(c, now)));
+    for (let i = 0; i < T.COMING.nags; i++) T.comingTick(c, now, { day: 3 }); check("§508: …and nobody is said to have broken anything", e.came === "gone by"); }
+  { const c = maren(), now = day(3, 9); T.comingTick(c, now, { day: 3 }); const items = E.atAnEnd(c, now, { day: 3 }); T.settleComing(c, { op: "came", id: "due-1", kept: "stopped", how: "Carol sent word not to come" }, { day: 3 });
+    E.closeEnds(c, items, [{ came: "kept", words: "x", how: "y", of: 2 }], { now, day: 3 }); check("§508: ⛔ an answer that comes after the GM has spoken changes nothing", c.toCome[0].came === "stopped"); }
+
+  // what the character doesn't know
+  { const c = maren(), now = day(3, 9); T.addComing(c, { text: "Ansel means to have the shed emptied before anybody looks.", due: "first light tomorrow", by: "Ansel Orrow", hidden: true }, { day: 2, now: day(2, 6) }); T.comingTick(c, now, { day: 3 });
+    const items = E.atAnEnd(c, now, { day: 3 }), parts = E.apart(items); F.applyFactUpdates(c, [{ op: "claim", text: "The binding is Carol's own work.", saidBy: "Carol Lyall", truth: "false", speakerBelieves: false }], { day: 2 });
+    check("§508: ⛔ one the character doesn't know of is asked about by itself, so nothing of it is said of another", items.length === 2 && parts.length === 2 && parts[0].every(x => !x.e.hidden) && parts[1].every(x => x.e.hidden));
+    check("§508: ⛔ …and the record shown for the others has nothing the character doesn't know", !E.recordOfEnds(c, parts[0], { rows }).some(l => /they know it/.test(l.text)) && E.recordOfEnds(c, parts[1], { rows }).length > 0); }
+
+  // nothing is put down with no end
+  { const now = day(4, 10), dues = ["tomorrow", "by nightfall", "in a few days", "in three weeks", "when the Choir is reached", "soon", "once the stay is lifted", "day 30"], c = { name: "Vell", toCome: [], npcRegistry: {} };
+    dues.forEach((due, i) => T.addComing(c, { text: `Thing number ${i} that is ${["red", "blue", "cold", "warm", "old", "new", "tall", "small"][i]}`, due }, { day: 4, now }));
+    check("§508: everything still to come has an hour it runs to, or words it waits on", c.toCome.length === dues.length && c.toCome.every(e => Number.isFinite(e.till) || (T.stateOf(e, now) === "waits" && e.due)));
+    const plan = t => E.planTill({ text: t, day: 4 });
+    check("§508: what somebody means to do, put down with no hour, runs some days and no more", ["Tuning-warden plans to walk the eastern path and see the gate-senior.", "Orla has agreed to write a settlement request.", "Carol says the rib is proud, and she means to bind it first."].every(t => plan(t) === 4 + E.ENDS.plan), ["Tuning-warden plans to walk the eastern path and see the gate-senior.", "Orla has agreed to write a settlement request.", "Carol says the rib is proud, and she means to bind it first."].map(plan).join(" "));
+    check("§508: …and what simply is so runs for ever", ["Corvin is Vell's brother.", "The ford is the only crossing above the mill.", "The rope was sawn through and the end tucked.", "Dray means no harm.", "The Choir agreed that the bell was cast in the south."].every(t => plan(t) === null) && E.planTill({ text: "Orla has agreed to write a request.", day: 4, pinned: true }) === null);
+    const c2 = { name: "Vell", npcRegistry: {}, toCome: [], establishedFacts: [{ text: "Orla has agreed to write a settlement request.", day: 4 }, { text: "The ford is the only crossing above the mill.", day: 4 }] };
+    check("§508: a plan is the GM's to know while it runs", /Orla has agreed/.test(F.factsForGM(c2)) && !E.atAnEnd(c2, day(8, 10), { day: 8 }).length);
+    const it = E.atAnEnd(c2, day(9, 10), { day: 9 }); E.closeEnds(c2, it, [null], { now: day(9, 10), day: 9 });
+    check("§508: …and when its days are up it is read for, and leaves what the GM is told, and not the save", it.length === 1 && it[0].why === "plan" && !/Orla/.test(F.factsForGM(c2)) && !/more you established/.test(F.factsForGM(c2)) && c2.establishedFacts.length === 2 && c2.establishedFacts[0].over.came === "gone by" && !E.atAnEnd(c2, day(10, 10), { day: 10 }).length, F.factsForGM(c2)); }
+
+  // a long story is told no more than a short one
+  { const OPEN = [["Vell promised Hessa a lamp.", "in three weeks"], ["Dray will shut the road.", "when Dray learns of the cut rope"]], save = days => {
+      const c = { name: "Vell", npcRegistry: {}, toCome: [], establishedFacts: [] };
+      for (let d = 1; d <= days; d++) { T.addComing(c, { text: `Vell promised Hessa errand ${d * 7919} at the ${["well", "wall", "yard", "mill", "ford"][d % 5]}.`, due: "by nightfall", by: "Vell", to: "Hessa" }, { day: d, now: day(d, 8) }); c.establishedFacts.push({ text: `Dray has agreed to carry parcel ${d * 6101} over.`, day: d });
+        const now = day(d + 1, 9); T.comingTick(c, now, { day: d + 1 }); const items = E.atAnEnd(c, now, { day: d + 1 }); E.closeEnds(c, items, items.map(() => ({ came: "kept", words: "it was done", how: "It was done.", of: d })), { now, day: d + 1 }); }
+      for (const [text, due] of OPEN) T.addComing(c, { text, due }, { day: days, now: day(days, 10) });
+      return { c, now: day(days + 1, 9), said: [T.comingForGM(c, day(days + 1, 9)), F.factsForGM(c)].join("\n").split("\n").filter(l => l.startsWith("- ")).length }; };
+    const five = save(5), thirty = save(30), n = E.openCount(thirty.c, thirty.now);
+    check("§508: ⛔ with the same things open, day 30 tells the GM no more lines than day 5", thirty.said <= five.said && thirty.c.toCome.length > 25, `day 5: ${five.said}, day 30: ${thirty.said}`);
+    check("§508: what is open and what has closed is counted, by kind", n.open === 2 && n.waits === 1 && n.later === 1 && n.closed >= 30, JSON.stringify(n));
+    const log = E.noteOpen(E.noteOpen(null, 5, { open: 3 }), 5, { open: 2 }), many = Array.from({ length: 60 }, (_, i) => i).reduce((l, d) => E.noteOpen(l, d, { open: 1 }), null);
+    check("§508: …once for each day, for the test report", log.days.length === 1 && log.days[0].open === 2 && many.days.length === E.ENDS.days && many.days.at(-1).day === 59 && /ends: c\._ends/.test(rd("engine/devreport.js"))); }
+
+  // the call
+  { const c = maren(), now = day(3, 9); T.comingTick(c, now, { day: 3 }); const items = E.atAnEnd(c, now, { day: 3 }), rec = E.recordOfEnds(c, items, { rows }); let seen = null;
+    const ok = await E.askEnds(c, items, rec, { now }, { call: async (_m, o) => { seen = o; return '{"ends":[{"n":1,"came":"not shown"}]}'; } }), bad = await E.askEnds(c, items, rec, { now }, { call: async () => { throw new Error("offline"); } }), odd = await E.askEnds(c, items, rec, { now }, { call: async () => "I think so." });
+    const log = E.noteEnds(E.noteEnds(E.noteOpen(null, 3, { open: 1 }), ok, [], { asked: 1 }), bad, [], { asked: 1 });
+    check("§508: it is one small call on the cheap model, with a name the player can see, and it never throws", seen.task === "how-it-ended" && /"how-it-ended": "claude-haiku/.test(AI) && /"how-it-ended": 700/.test(AI) && W.WORKERS["how-it-ended"]?.name && bad.error === "offline" && bad.ends[0] === null && odd.error, JSON.stringify([bad, odd]));
+    check("§508: the log keeps the days beside what was asked", log.asked === 2 && log.failed === 1 && log.quiet === 1 && log.days.length === 1, JSON.stringify(log)); }
+  check("§508: it is asked after a turn is lived, by nobody who waits, and an answer is only saved onto the character it was about", /\n  howItEnded\(result\.turn\);/.test(A) && /for \(const items of apart\(atAnEnd\(mine, now, \{ told, day \}\)\)\)/.test(A) && /if \(character !== mine\) return; if \(!_landing\) saveCharacter\(mine\);/.test(A));
+  check("§508: the list of what is to come is drawn again when one closes, and Machine has a switch and what it read", /id="coming-now"/.test(A) && /mach-ends-toggle/.test(A) && /\$\{endsHTML\(\)\}/.test(A) && /hid\.has\(x\.text\)/.test(A));
+  check("§508: the GM is asked for an hour, or what it waits for, for everything somebody sets going", /One that names no hour has one all the same/.test(rd("engine/gm.js")));
 }
 
 /* ══════════ REPORT ══════════ */

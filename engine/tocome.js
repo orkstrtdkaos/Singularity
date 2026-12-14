@@ -6,6 +6,7 @@
 // So a line that looks ahead is kept here, with the hour it falls on: who owes it, to whom, where. The clock is the character's own.
 // ⛔ THE GM SAYS WHEN IN PLAIN WORDS, AND CODE READS THE HOUR. Words it can't place on the clock ("when the tide turns") are kept as the thing it waits for.
 // ⛔ IT COMES. Once written, a thing to come only leaves by being kept, broken, stopped or moved, each with how. One whose hour has gone by is put to the GM until it says which, and not for ever: after `nags` turns it is down as gone by.
+// ⛔ CCODE-823 (§19): …unless the record shows how it came out (engine/ends.js), which is asked first. Kept closes it at once; not kept is put beside the question, and stands when the GM says nothing else.
 // ⛔ WHAT THE CHARACTER DOESN'T KNOW IS COMING IS MARKED `hidden`, and no page of theirs shows it.
 // CCODE-813 (§12f): …but for the part a craft that sees ahead has shown them (`seen`, engine/foresee.js). One it followed to its end is `fixed` and can't come out otherwise. One it showed them falsely is `untrue`: they have it as any other,
 // the GM knows, and when its hour is past nothing has come.
@@ -181,12 +182,12 @@ export function settleComing(character, u, ctx = {}) {
     e.moved = [...arr(e.moved), { day: ctx.day ?? null, from: e.due, how }].slice(-4);
     if (now) e.text = now;
     if (due) { e.due = due; for (const k of ["from", "till", "by", "d", "part"]) delete e[k]; Object.assign(e, whenIs(due, ctx.now) || {}); }
-    delete e.nag; return { note: `moved: ${e.text} (${e.due})` };
+    delete e.nag; delete e.shows; delete e.looks; delete e.sprung; return { note: `moved: ${e.text} (${e.due})` };
   }
   const came = op === "resolve" ? "stopped" : CAME[plain(u.kept ?? "kept")] || "kept";
   if (e.fixed && came !== (e.empty ? "broken" : "kept")) return { refused: fixedSaid(e) };
   if (!how && came !== "kept") return { refused: `${e.id} can't be ${came} without "how": who or what saw to that.` };
-  Object.assign(e, { came, on: { day: ctx.day ?? null, ...(how ? { how } : {}) } }); delete e.nag;
+  Object.assign(e, { came, on: { day: ctx.day ?? null, ...(how ? { how } : {}) } }); delete e.nag; delete e.shows; delete e.looks;
   const seen = sawIt(character, u, ctx.present || []); if (seen) e.on.saw = seen;
   if (e.hidden && (u.hidden === false || (came !== "stopped" && u.seenBy === undefined))) delete e.hidden;   // it has landed in front of everybody
   return { note: `${came}: ${e.text}` };
@@ -198,7 +199,7 @@ export function comingTick(character, now, { day = null } = {}) {
     if (stateOf(e, now) !== "past") { delete e.nag; continue; }
     if (e.untrue) { e.came = "never"; e.on = { day, how: `what ${lastly(e)} showed was false` }; gone.push(e); continue; }   // CCODE-813
     e.nag = (Number(e.nag) || 0) + 1;
-    if (e.nag > COMING.nags) { e.came = e.fixed ? (e.empty ? "broken" : "kept") : "gone by"; e.on = { day, ...(e.fixed ? { how: `as ${lastly(e)} showed it` } : {}) }; delete e.nag; gone.push(e); }
+    if (e.nag > COMING.nags) { const s = e.fixed ? null : e.shows; e.came = e.fixed ? (e.empty ? "broken" : "kept") : s ? "broken" : "gone by"; e.on = { day: s ? Math.max(s.of ?? 0, e.d ?? day ?? 0) : day, ...(e.fixed ? { how: `as ${lastly(e)} showed it` } : s ? { how: s.how, read: s.words } : {}) }; delete e.nag; delete e.shows; gone.push(e); }   // CCODE-823: the GM was told what the record shows, and said nothing else
   }
   return gone;
 }
@@ -216,11 +217,11 @@ export function comingForGM(character, now, { secrets = true } = {}) {
   const ok = e => secrets || !e.hidden, open = nearest(stillToCome(character).filter(ok), now), shown = open.slice(0, COMING.told), day = Math.floor(now / 24), lately = arr(character?.toCome).filter(e => ok(e) && e.came && e.came !== "gone by" && e.on?.day != null && day - e.on.day <= COMING.lately).slice(-3);
   if (!shown.length && !lately.length) return null;
   const mark = { past: "⛔ GONE BY", due: "⛔ DUE", soon: "SOON", later: "LATER", waits: "WAITS" };
-  const line = e => { const s = stateOf(e, now), w = whose(character, e); return `- ${e.id} · ${mark[s]}${s === "waits" ? ` (${bare(e.due)})` : ` (${sayWhen(e, now)})`}: ${bare(e.text)}${w ? ` [${w}]` : ""}${e.hidden ? ` (GM only: ${character?.name || "the character"} doesn't know)` : ""}${e.empty && secrets ? " (GM only: whoever said it doesn't mean to)" : ""}${e.fixed ? " (FIXED: it comes as it was seen, whatever anybody does)" : ""}${e.untrue && secrets ? ` (GM only: ⛔ NOTHING IS COMING. ${cap(lastly(e))} showed this falsely, and ${character?.name || "the character"} believes it)` : ""}${e.seen && secrets ? seenSaid(character, e) : ""}`; };
+  const line = e => { const s = stateOf(e, now), w = whose(character, e); return `- ${e.id} · ${mark[s]}${s === "waits" ? ` (${bare(e.due)})` : ` (${sayWhen(e, now)})`}: ${bare(e.text)}${w ? ` [${w}]` : ""}${e.sprung && s === "due" ? ` (it waited on this, and it has come: ${bare(e.sprung.how)})` : ""}${e.shows && s === "past" ? ` (⛔ the record shows it wasn't kept: ${bare(e.shows.how)})` : ""}${e.hidden ? ` (GM only: ${character?.name || "the character"} doesn't know)` : ""}${e.empty && secrets ? " (GM only: whoever said it doesn't mean to)" : ""}${e.fixed ? " (FIXED: it comes as it was seen, whatever anybody does)" : ""}${e.untrue && secrets ? ` (GM only: ⛔ NOTHING IS COMING. ${cap(lastly(e))} showed this falsely, and ${character?.name || "the character"} believes it)` : ""}${e.seen && secrets ? seenSaid(character, e) : ""}`; };
   const past = shown.some(e => stateOf(e, now) === "past" && !e.untrue), due = shown.some(e => stateOf(e, now) === "due");
   return [...shown.map(line), open.length > shown.length ? `- (…and ${open.length - shown.length} more, further off)` : null,
     ...lately.map(e => `- ${e.came === "stopped" ? "CAME TO NOTHING" : e.came === "never" ? "NEVER CAME" : e.came.toUpperCase()} on day ${e.on.day}: ${bare(e.text)}${e.on.how ? `. ${bare(e.on.how)}` : ""}`),
-    past && secrets ? "GONE BY: its hour has passed and nobody has said what became of it. Decide that now, from who they are and where everybody was, and send \"came\" with its id: kept, broken or stopped, and how. If the character wasn't there to see it, they find out later, and not from you in this telling." : null,
+    past && secrets ? "GONE BY: its hour has passed and nobody has said what became of it. Decide that now, from who they are and where everybody was (where the record shows it, that is how it came out), and send \"came\" with its id: kept, broken or stopped, and how. If the character wasn't there to see it, they find out later, and not from you in this telling." : null,
     due && secrets ? "DUE: it is happening, or plainly not happening, while this beat goes on. If the character is where it falls, it comes into the telling." : null].filter(Boolean).join("\n");
 }
 /** What this person knows is coming, as they would say it to themselves; and what was promised them lately and never came. ⛔ Never the hidden part of it, unless it is their own doing. Pure. */

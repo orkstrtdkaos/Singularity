@@ -94,6 +94,7 @@
           "speakerBelieves": { "type": "boolean", "description": "⛔ GM-private. False is a lie; true with `truth: false` is an honest mistake." },
           "settledDay": { "type": ["number", "null"] }, "how": { "type": "string", "description": "What showed it, or what changed it." },
           "ended": { "type": "object", "description": "It was so, until this: `{day, how, now}`. `now` is true when another fact took its place.", "properties": { "day": { "type": ["number", "null"] }, "how": { "type": "string" }, "now": { "type": "boolean" }, "saw": { "type": "array", "items": { "type": "string" }, "description": "Who saw it end. Somebody who saw the fact and isn't here goes on knowing it as it was." } } },
+          "over": { "type": "object", "description": "CCODE-823 (engine/ends.js): what somebody meant or promised to do, and that is behind them now: `{day, came, how}`, with `came` kept, broken or gone by. It stays here, and the GM isn't told it again." },
           "was": { "type": "object", "description": "What this fact took the place of: `{text, day}`, or `{lie}` for a claim or held lie that became so." },
           "changed": { "type": "object", "description": "On a claim or held lie: the world moved after it was said. `so` is whether it is so since `day`.", "properties": { "day": { "type": ["number", "null"] }, "so": { "type": "boolean" }, "how": { "type": "string" }, "now": { "type": "string" } } },
           "readBy": { "type": "object", "description": "The truth craft that answered it, and whether it read only the person." }, "read": { "type": "string" },
@@ -138,9 +139,11 @@
           "hidden": { "type": "boolean", "description": "⛔ The character doesn't know it is coming." }, "owed": { "type": "object", "description": "CCODE-821: the money in it, once it is among the debts: `{to, amount, currency}`." },
           "empty": { "type": "boolean", "description": "⛔ GM-private. Whoever said it doesn't mean to." },
           "moved": { "type": "array", "description": "The other hours it was for: `{day, from, how}`." }, "nag": { "type": "number", "description": "For how many turns it has gone by with nobody saying what became of it." },
+          "shows": { "type": "object", "description": "CCODE-823 (engine/ends.js): the record shows it wasn't kept, and the GM hasn't said yet: `{how, words, of}`." }, "looks": { "type": "number", "description": "How often the record was read for what it waits on." },
+          "sprung": { "type": "object", "description": "CCODE-823: what it waited on has come: `{day, how}`. From then it has an hour." },
           "seen": { "type": "object", "description": "CCODE-813 (engine/foresee.js): what a craft has shown the character of it: `{what, when, near, where, holds, by, day}`, with `by` the crafts that showed it. Of a hidden one, the player's page has this and no more." },
           "fixed": { "type": "boolean", "description": "A craft followed it to its end: it can't come out otherwise." }, "untrue": { "type": "boolean", "description": "⛔ GM-private. A craft that failed badly showed it: nothing is coming." },
-          "came": { "type": "string", "enum": ["kept", "broken", "stopped", "gone by", "never"] }, "on": { "type": "object", "description": "The day it came out, how, and who saw: `{day, how, saw}`." }
+          "came": { "type": "string", "enum": ["kept", "broken", "stopped", "gone by", "never"] }, "on": { "type": "object", "description": "The day it came out, how, and who saw: `{day, how, saw}`. `read`: the words of the record that showed it (CCODE-823)." }
         }
       }
     },

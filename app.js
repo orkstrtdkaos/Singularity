@@ -37,6 +37,7 @@ import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat
 import { growthOf, setGrown, logSheet, rungOf, readList } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
+import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -45,7 +46,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingShown, wordKept, knowThem, oneOfEach, moneyPromised } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, wordKept, knowThem, oneOfEach, moneyPromised } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -238,7 +239,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.35.0";
+const APP_VERSION = "2.35.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4569,7 +4570,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
     </div>
-    ${checkHTML()}
+    ${checkHTML()}${endsHTML()}
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4732,6 +4733,8 @@ function renderMachine() {
   if (stepNow) stepNow.onclick = async () => { stepNow.disabled = true; stepNow.textContent = "Asking…"; const n = await peopleStep({ now: true }); if (!document.getElementById("mach-step-now")) return; renderMachine(); if (!n) document.getElementById("mach-step-now").insertAdjacentHTML("afterend", ` <span class="hint">Nobody could be asked: nobody who matters has a want on record, or there is no key here, or you are at a shared table.</span>`); };
   const checkTgl = document.getElementById("mach-check-toggle");
   if (checkTgl) checkTgl.onclick = () => { try { localStorage.setItem("singularity.continuity", checkOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
+  const endsTgl = document.getElementById("mach-ends-toggle");
+  if (endsTgl) endsTgl.onclick = () => { try { localStorage.setItem("singularity.ends", endsOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const keepTgl = document.getElementById("mach-keeper-toggle");
   if (keepTgl) keepTgl.onclick = () => { try { localStorage.setItem("singularity.canonKeeper", keeperOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   if (mindTgl) mindTgl.onclick = () => { try { localStorage.setItem("singularity.npcMind", mindOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
@@ -12620,6 +12623,37 @@ function checkHTML() {
       <span class="hint">After a turn is told, it is read once more beside what is already so: does it go against any of that, or say something only the GM should know? It is <strong>one small call on the cheap model</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> what it finds is written down here. On in developer play until you switch it off here; <code>?check=0</code> in the address leaves it off for one visit.${n ? ` ${n} telling${n === 1 ? "" : "s"} read${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.against} against the record (${l.untold} of them against something the GM hadn't been told), ${l.out} that said a secret, and ${l.dropped} thing${l.dropped === 1 ? "" : "s"} it said that didn't hold up. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind !== "out" ? ` <span class="hint">(${[f.why, f.kind === "out" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
 }
+/* ── CCODE-823 · WHAT WAS TO COME COMES OUT AS THE RECORD SHOWS IT (§19; `ends.js`) ── Erik, 12-14: "When that clock runs out, it needs to be assessed: either she was there or she wasn't. Once it's assessed, it becomes a fact."
+ * After a turn, when the hour of a promise has gone by, or the telling spoke of what one waits on, one small call reads the record. For everybody: it is asked once or twice a day of the story, and nobody waits. `?ends=0` leaves it off for one visit, and then the GM alone is asked, as before. */
+const endsOn = () => { try { const now = new URLSearchParams(location.search).get("ends"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.ends") !== "0"; } catch { return true; } };
+let _ending = 0;
+function howItEnded(turn) {
+  try {
+    const mine = character, now = storyHour(), day = storyDay(); if (!mine || _ending > 0) return;
+    mine._ends = noteOpen(mine._ends, day, { ...openCount(mine, now), told: (comingForGM(mine, now) || "").split("\n").filter(l => l.startsWith("- ")).length });
+    if (!endsOn() || !getApiKey()) return;
+    const told = spelled(turn?.narration || "", turn?.names), rows = scenesSoFar(mine.storyBefore, sceneTurns, 40);
+    for (const items of apart(atAnEnd(mine, now, { told, day }))) {
+      const record = recordOfEnds(mine, items, { rows, locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
+      _ending++;
+      askEnds(mine, items, record, { now, told }).then(r => {
+        const closed = r.error ? [] : closeEnds(mine, items, r.ends, { now, day }); mine._ends = noteEnds(mine._ends, r, closed, { day, asked: items.length });
+        for (const c of closed) console.info(`[ends] ${c.came}: "${c.text}"${c.how ? ` (${c.how})` : ""}`); if (r.error) console.warn(`[ends] ${r.error}`);
+        if (character !== mine) return; if (!_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
+        const list = document.getElementById("coming-now"); if (list && closed.length) list.innerHTML = comingHtml();
+      }).finally(() => { _ending--; });
+    }
+  } catch (err) { console.warn("[ends] not asked:", err?.message || err); }   // it never costs a beat
+}
+/** Machine's page of it. ⛔ One the character doesn't know of is counted and not shown. */
+function endsHTML() {
+  if (!character) return "";
+  const l = character._ends, n = l?.asked || 0, hid = new Set((character.toCome || []).filter(e => e.hidden).map(e => e.text)), log = [...(l?.log || [])].reverse().filter(x => !hid.has(x.text)), SAID = { kept: "Kept", broken: "Not kept", now: "Its time has come", "gone by": "Went by", "not taken": "Not taken" };
+  return `<div class="mach-lever"><span class="mach-label">How things came out, read off the record</span>
+      <button class="btn secondary" id="mach-ends-toggle">${endsOn() ? "On — switch it off" : "Off — switch it on"}</button>
+      <span class="hint">When the hour of a promise has gone by, or a telling speaks of what one was waiting for, the record is read for how it came out. It is <strong>one small call on the cheap model</strong>, once or twice a day of the story, and nobody waits for it. What was kept closes at once. What wasn't is put to the GM first. It has to show the line it read, or it counts for nothing. <code>?ends=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.kept} kept, ${l.broken} not kept, ${l.now} whose time had come, and ${l.quiet} the record didn't settle. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+    </div>${log.length ? `<details class="mind-waiting" open><summary>What it read (${log.length})</summary>${log.map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}<strong>${SAID[x.came] || esc(x.came)}.</strong> ${esc(x.text)}${x.how || x.words ? ` <span class="hint">(${[x.how, x.words && `“${x.words}”`].filter(Boolean).map(esc).join(" · ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}`;
+}
 /* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
  * it. What comes back goes on the fight's own state: the move they chose is theirs if the player hasn't moved yet (`skill_battle.foeChose`), and the rest is why they fight. */
 let _foeAsked = null, _foeEnded = null;   // the turn somebody was asked about, so a redraw doesn't ask again; and the fight just over, for the telling of its end
@@ -13021,6 +13055,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
       }
     } catch (err) { console.warn("[art] moment art skipped:", err?.message); }
   }
+  howItEnded(result.turn);   // CCODE-823: not waited for
   // SNG-197 p2: a co-activation that ripened this turn earns a braid — authored, minted, given its moment.
   await maybeMintBraids(result.turn);
 }
@@ -30930,7 +30965,7 @@ function renderPlay(turn, opts = {}) {
           <div class="quest-note">${esc(q.structured ? (stage?.objective || "resolve") : (q.progress?.length ? q.progress[q.progress.length - 1] : q.summary))}</div>${thingsGoneHtml(q)}
         </button>`; }).join("") || "<div class='insight'>no undertakings yet — the valley will provide</div>"}
       ${(() => { const avail = availableStructuredQuests(character, [...(CONTENT.quests || []), ...(character.personalArc ? [character.personalArc] : [])], questOfferContext(character, sceneState)); return avail.length ? `<div class="hint" style="margin-top:4px">✦ ${avail.length} quest${avail.length === 1 ? "" : "s"} to take up here</div>` : ""; })()}
-      ${comingHtml()}
+      <div id="coming-now">${comingHtml()}</div>
       ${(() => { const all = myQuests();   // ⛔ SNG-542: one reader here too. Status is not prose, but a rendering line that reaches past the reader is where the next prose read gets written.
         return `<button class="opt" id="open-questlog" style="display:block;width:100%;margin-top:4px">📜 Quest Log${all.some(q => q.status !== "active") ? ` — ${all.filter(q => q.status === "completed" || q.status === "resolved").length} done${all.some(q => q.status === "failed") ? ` · ${all.filter(q => q.status === "failed").length} failed or let go` : ""}` : ""}</button>`; })()}
     </div></details>

@@ -37,7 +37,7 @@ export function truthsOf(character, { here = [], locationId = null, placeName = 
   const facts = character?.establishedFacts || [], sent = factsTold(character), claims = claimsTold(character), nameIs = id => character?.npcRegistry?.[id]?.name || null;
   for (const f of facts) {
     const base = { day: f.day ?? null, at: f.at || null, about: [nameIs(f.subjectId), f.by, f.to].filter(Boolean), from: "fact" }, kind = basisOf(f);
-    if (kind === "shown") add({ ...base, text: f.text, pinned: !!f.pinned, told: f.ended ? sent.past.includes(f) || !!f.ended.now : sent.now.includes(f), ...(f.ended ? { tense: "was", until: f.ended.day ?? null, how: f.ended.how || null } : {}) });
+    if (kind === "shown") add({ ...base, text: f.over && f.over.came !== "gone by" ? `${String(f.text).replace(/[.\s]+$/, "")}. ${f.over.came === "kept" ? "That was done" : "That was never done"}${f.over.how ? `: ${f.over.how}` : "."}` : f.text, pinned: !!f.pinned, told: f.ended ? sent.past.includes(f) || !!f.ended.now : sent.now.includes(f), ...(f.ended ? { tense: "was", until: f.ended.day ?? null, how: f.ended.how || null } : {}) });
     else if (kind === "held") { if (f.status === "open") add({ ...base, from: "held", told: true, text: `${you} has it believed that "${f.text}" It isn't so.` }); }
     else if (f.saidBy !== "you") {
       const who = speakerName(character, f), word = `${who} said: "${f.text}"`, b = { ...base, from: "word", about: [who, ...base.about], told: claims.includes(f) };

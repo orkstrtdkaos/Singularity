@@ -130,10 +130,12 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
   return notes;
 }
 
+/** CCODE-823 (§19): what is so, without what somebody once meant to do and has done, or never did. That is over: it stays on the save, and the GM isn't told it again. Pure. */
+const standing = character => shownFacts(character).filter(f => !f.over);
 /** CCODE-798: which facts the GM is sent every turn, so the Canon keeper (truth.js) knows what it leaves out. `past` is what was so and ended with nothing said to have taken its place (the ones something did replace are told
  *  on the line that replaced them). Pure. */
 export function factsTold(character, budget = CAP) {
-  const facts = shownFacts(character), pinned = facts.filter(f => f?.pinned), rest = facts.filter(f => !f?.pinned), room = Math.max(0, budget - pinned.length);
+  const facts = standing(character), pinned = facts.filter(f => f?.pinned), rest = facts.filter(f => !f?.pinned), room = Math.max(0, budget - pinned.length);
   return { now: [...pinned, ...(room ? rest.slice(-room) : [])], past: (character?.establishedFacts || []).filter(f => basisOf(f) === "shown" && f.ended && !f.ended.now).slice(-PAST_TOLD) };
 }
 
@@ -151,7 +153,7 @@ export function factsTold(character, budget = CAP) {
  *  a GM comes to believe the ledger is short. Naming the remainder keeps "what is true" and "what I was told
  *  this turn" as separate claims. */
 export function factsForGM(character, budget = CAP) {
-  const facts = shownFacts(character), told = factsTold(character, budget);   // CCODE-764: a claim, and a lie made to hold, have their own blocks (claims.js)
+  const facts = standing(character), told = factsTold(character, budget);   // CCODE-764: a claim, and a lie made to hold, have their own blocks (claims.js)
   const past = told.past.map(f => `- ${f.text} (so from day ${f.day ?? "?"} to day ${f.ended.day ?? "?"}${f.ended.how ? `: ${f.ended.how}` : ""})${underLine(f)}`);
   if (!facts.length && !past.length) return null;
   const shown = told.now;

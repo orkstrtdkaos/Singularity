@@ -117,6 +117,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     keeper: c._keeperTrial || null,
     // CCODE-819: tellings held against the record after they were told: how many, what went against it, how many of those lines the GM had never been told (`untold`), and what the check said that code threw out. A log, and nothing acts on it.
     continuity: c._continuity || null,
+    // CCODE-823 (§19): what came to its end, read off the record: how many, how each came out, and (`days`) how much was open on each of the last days, by kind, so a long story can be held against a short one.
+    ends: c._ends || null,
     // CCODE-803: the choices, held against who they were for: how many lead with what the character is good at, whether the hardest is in their own field, and how often a companion gets a word in.
     choices: c._choiceFit || null,
     // CCODE-809: how many tellings were asked not to make the comparison the last few made, how many made it anyway, and money the engine had to move because the telling did and the GM's ops didn't.

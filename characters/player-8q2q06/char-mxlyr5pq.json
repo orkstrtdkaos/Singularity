@@ -11,7 +11,7 @@
   "xp": 100,
   "attributes": {
     "physical": 3,
-    "mental": 4,
+    "mental": 5,
     "social": 3,
     "practical": 3
   },
@@ -54,6 +54,10 @@
       "abilityId": "solved_route",
       "level": 1,
       "native": true
+    },
+    {
+      "abilityId": "cutting_figure",
+      "level": 1
     }
   ],
   "alignment": {
@@ -67,7 +71,7 @@
   "maxHealth": 43,
   "health": 43,
   "maxEnergy": 113,
-  "energy": 113,
+  "energy": 110,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -4297,14 +4301,14 @@
     "strength": 3,
     "agility": 3,
     "reason": 3,
-    "insight": 5,
+    "insight": 6,
     "presence": 3,
     "rapport": 3,
     "craft": 3,
     "wits": 3
   },
-  "pendingSubPoints": 1,
-  "skillPoints": 2,
+  "pendingSubPoints": 0,
+  "skillPoints": 1,
   "discoveries": [],
   "ladderPaid": {
     "strength": 3,
@@ -5843,8 +5847,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797209554551,
-  "rev": 94,
+  "updatedAt": 1797209621015,
+  "rev": 97,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6093,519 +6097,519 @@
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 31
+    "the_feeling_coast": 32
   },
   "_promptRows": {
     "character": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "location": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "region": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "mapHere": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "groundDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "seats": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "lore": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "traditionMotiveDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "sheetsDetail": {
-      "reached": 31,
-      "produced": 15
+      "reached": 32,
+      "produced": 16
     },
     "rules": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "recentTurns": {
-      "reached": 31,
-      "produced": 29
-    },
-    "timeLabel": {
-      "reached": 31,
-      "produced": 31
-    },
-    "npcRegistryDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 30
     },
+    "timeLabel": {
+      "reached": 32,
+      "produced": 32
+    },
+    "npcRegistryDetail": {
+      "reached": 32,
+      "produced": 31
+    },
     "mintedUnmetDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "standingDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "recalledDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "caravansDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "presenceDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "sceneState": {
-      "reached": 31,
-      "produced": 29
+      "reached": 32,
+      "produced": 30
     },
     "holdingsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "archDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "debtsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "questsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "structuredQuestsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "traditionArcDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "companionsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "placeMemoryDetail": {
-      "reached": 31,
-      "produced": 30
+      "reached": 32,
+      "produced": 31
     },
     "agesMissingDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "worldArcsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "legendsPursuableDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "reachableDeadDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "resolution": {
-      "reached": 31,
-      "produced": 22
+      "reached": 32,
+      "produced": 23
     },
     "playerInput": {
-      "reached": 31,
+      "reached": 32,
       "produced": 9
     },
     "exactWords": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "travelDirective": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 7
     },
     "teacherOfferDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 31,
-      "produced": 6
+      "reached": 32,
+      "produced": 7
     },
     "pairDetail": {
-      "reached": 31,
-      "produced": 20
+      "reached": 32,
+      "produced": 21
     },
     "heldDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 31,
-      "produced": 20
+      "reached": 32,
+      "produced": 21
     },
     "claimsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "perilNote": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 31,
-      "produced": 30
+      "reached": 32,
+      "produced": 31
     },
     "heldMeetDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "teacherDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "availableEncounters": {
-      "reached": 31,
-      "produced": 25
+      "reached": 32,
+      "produced": 26
     },
     "partyDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "registerDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "legendDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 31,
-      "produced": 7
+      "reached": 32,
+      "produced": 8
     },
     "assignmentsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "schoolsDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "sharedCanonDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "wishesDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "benchDetail": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "housesHereDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 31,
-      "produced": 31
+      "reached": 32,
+      "produced": 32
     },
     "jobsDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 31,
+      "reached": 32,
       "produced": 13
     },
     "lastSceneDetail": {
-      "reached": 23,
+      "reached": 24,
       "produced": 1
     },
     "npcMindDetail": {
-      "reached": 23,
+      "reached": 24,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 23,
-      "produced": 23
+      "reached": 24,
+      "produced": 24
     },
     "askAlongDetail": {
-      "reached": 23,
+      "reached": 24,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 16,
-      "produced": 13
+      "reached": 17,
+      "produced": 14
     },
     "choiceWaysDetail": {
-      "reached": 8,
-      "produced": 8
+      "reached": 9,
+      "produced": 9
     },
     "mindHeldDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
@@ -6918,7 +6922,7 @@
       "formcraft": 4,
       "physicians_tome": 8,
       "named_exclusion": 4,
-      "solved_route": 7
+      "solved_route": 8
     },
     "coActivations": {},
     "aspirations": [],
@@ -7055,41 +7059,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 13,
+    "asked": 14,
     "failed": 0,
-    "ms": 13756,
-    "read": 27658,
-    "wrote": 577,
-    "gave": 70,
-    "untold": 7,
+    "ms": 15460,
+    "read": 30264,
+    "wrote": 625,
+    "gave": 75,
+    "untold": 8,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-13T22:52:47.290Z",
-        "ms": 934,
-        "of": 30,
-        "gave": [
-          {
-            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
-          },
-          {
-            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
-          },
-          {
-            "text": "About Ilse Marenne Tideward: knows the arcade's wall side is quieter and level, and that nine lamp-niches mark the way…"
-          },
-          {
-            "text": "Ilse Marenne Tideward: Ilse named Carol Lyall as the one who could set Maren's rib and offered to walk her there."
-          },
-          {
-            "text": "Ilse Marenne Tideward: Told Maren the salt-coated man is likely tied to the fishers' quarter below the east stair, and…",
-            "untold": true
-          },
-          {
-            "text": "About Ilse Marenne Tideward: knows the fishers' quarter lies below the east stair and that Motet Tidewell keeps the…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T22:53:37.104Z",
         "ms": 887,
@@ -7223,6 +7201,29 @@
             "text": "Marrow says something ending on the east stair is made, not natural, and that old nets are rotting there; it would not…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T00:54:09.376Z",
+        "ms": 1704,
+        "of": 36,
+        "gave": [
+          {
+            "text": "About Ilse Marenne Tideward: knows the arcade's wall side is quieter and level, and that nine lamp-niches mark the way…"
+          },
+          {
+            "text": "About Ilse Marenne Tideward: knows a bonesetter named Carol Lyall works the netting sheds below the east stair for the…"
+          },
+          {
+            "text": "Maren found where the lowest cracked rib rides proud of its neighbour and rebound it lower, snug at the break and…"
+          },
+          {
+            "text": "Ilse Marenne Tideward: Held Maren under the arm while she found and rebound her cracked rib, then waited to learn what…"
+          },
+          {
+            "text": "Ilse Marenne Tideward: Ilse named Carol Lyall as the one who could set Maren's rib and offered to walk her there.",
+            "untold": true
+          }
+        ]
       }
     ]
   },
@@ -7251,5 +7252,47 @@
     "lead": "new",
     "stance": "balanced"
   },
-  "conditions": []
+  "conditions": [],
+  "_suggestCache": {
+    "level": 2,
+    "picks": [
+      {
+        "abilityId": "the_true_figure",
+        "why": "You already lean hard on Pattern-Sense, Order-Sense, and Solved Route to read situations before acting — True Figure is the capstone of that habit, letting you name the one definitive truth in any scene, record, or crowd. It deepens your most-used signature (reading over acting) and costs only 1 point, leaving room for a second pick.",
+        "fit": "strength"
+      },
+      {
+        "abilityId": "scholars_margin",
+        "why": "Scholar aptitude plus 14 cerebral play-style is who this character is, yet you have no craft that cashes in directly on lore and history questions — Physician's Tome handles medical knowledge but Scholar's Margin covers everything else you've been reading around the edges of, filling the gap your aptitude promises but your kit doesn't yet deliver.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "staunch",
+        "why": "Physician's Tome is your single most-used craft and your clearest identity, but it has no field-triage companion — when someone is bleeding out and there's no time for a full Tome reading, Staunch is the portable mercy that lets your healer instinct actually save lives in the moment, closing the gap between diagnosis and intervention.",
+        "fit": "gap"
+      },
+      {
+        "abilityId": "quiet_the_room",
+        "why": "You are cautious above almost everything else, yet your kit has no way to defuse fear, rage, or panic — conditions that force risky confrontations a cautious character hates. Quiet the Room is a 1-point tool that turns a rout or a mob into a moment you can actually think through, which is exactly how you play.",
+        "fit": "gap"
+      }
+    ],
+    "note": "With only 2 skill points you must choose: either spend both on Scholar's Margin and get the full lore payoff, or take two 1-point crafts (True Figure + Staunch, or True Figure + Quiet the Room) and gain two new functions at once — the shape of this level is that tension between going deep and going wide.",
+    "uses": {
+      "pattern_sense": 5,
+      "numen_sense": 6,
+      "order_sense": 4,
+      "formcraft": 4,
+      "physicians_tome": 8,
+      "named_exclusion": 4,
+      "solved_route": 7,
+      "cutting_figure": 0
+    }
+  },
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

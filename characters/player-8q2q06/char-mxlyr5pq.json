@@ -160,45 +160,41 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Take the east stair now and ask the Threnodists' ledger-keepers who reads closing paths",
+        "summary": "Maren climbed the east stair to the Public Arcade and put her question about closing paths to a Threnodist ledger-keeper, who deflected the shed but offered to name the one who keeps the old counts.",
+        "narration": "You take the east stair with one hand flat against the wall and your ribs held tight under Carol's binding. The steps are wet from the night's tide and worn hollow in the middle, and above the ninth niche the floor levels out as she said it would. The sound changes as you climb: the slap of water falls away behind you and the arcade's long hum takes its place, hundreds of voices in the cupped stone, already starting on the morning's grief. Marrow flies the stair ahead of you and lands on a lamp-niche, waiting.\n\nThe ledger-keepers are not hard to find once you stop looking for singers. Along the quiet wall past the soundless gap, a row of low desks stands under shuttered lamps, and a thin man in a tide-grey sleeve is rubbing ink from his fingers at the nearest. He looks at your bound side, then your face, then the notebook in your cloak. \"The singers will want to know how you feel,\" he says. \"We only want to know what you're carrying. Which is it?\"\n\nYou tell him you are looking for someone who reads closing paths: rings that stop a cord short, gaps that face the water. He does not ask where you saw them. His eyes go to the shed-side of the arcade and come back, and he caps his ink. \"Closing paths are read from the ledgers of the old counts, and I can't hand those to a stranger before the second bell.\" He turns one palm up on the desk. \"But I can tell you who keeps them, and what she'll want to see first.\"",
+        "at": "2026-12-14T20:53:28.738Z",
+        "day": 3,
+        "names": [
+          {
+            "k": "p",
+            "id": "marrow",
+            "name": "Marrow",
+            "said": "Marrow"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You sit under the eave with your back to the post and wait. The dark thins by degrees: first the shed roofs against the sky, then the tarred lines of the nets hung out to drip, then the water itself, flat and the colour of slate. Marrow settles on the bench rail a cloak's width from you and does not shift. When the grey is enough to read a face by, you stand, ribs complaining, and cross to the lit end.\n\nCarol has a half-mended net across her knees and a hoop beside her on the trestle, its last cord left hanging. She looks up at the sound of your step and puts the net down without being asked. \"Sit. Cloak off the one side.\" Her fingers find the binding before you have finished lifting the cloth, thumb pressed flat along the break, then the slack above it, then the break again. \"Holding,\" she says. \"You've kept it where it was put. Rare.\" You set a scrip on the trestle beside the hoop and say it is for the night's care and the lamp. She looks at it, then at you, and slides it under the lip of the lamp-base without a word.\n\nYou ask her, plainly, the way up to the Threnodists in the Public Arcade, whoever there might still read closing paths. She tightens the binding a finger's width, one hitch at a time, and answers to the knot rather than to you. \"Up the east stair, the way you came down. Past the ninth niche the floor levels and the halls begin. Ask for the keepers of the old ledgers, not the singers; the singers will only ask what you feel.\" Her hands stop. \"Ask them nothing about this shed.\" Behind you Marrow clacks its beak once against the rail, and Carol's eyes go to it, and away.",
-      "sceneSummary": "At first grey Maren let Carol Lyall check her binding, paid her a scrip for the night, and was told the way up the east stair to the Threnodists' ledger-keepers in the Public Arcade, with a warning to ask them nothing about the shed.",
+      "narration": "You take the east stair with one hand flat against the wall and your ribs held tight under Carol's binding. The steps are wet from the night's tide and worn hollow in the middle, and above the ninth niche the floor levels out as she said it would. The sound changes as you climb: the slap of water falls away behind you and the arcade's long hum takes its place, hundreds of voices in the cupped stone, already starting on the morning's grief. Marrow flies the stair ahead of you and lands on a lamp-niche, waiting.\n\nThe ledger-keepers are not hard to find once you stop looking for singers. Along the quiet wall past the soundless gap, a row of low desks stands under shuttered lamps, and a thin man in a tide-grey sleeve is rubbing ink from his fingers at the nearest. He looks at your bound side, then your face, then the notebook in your cloak. \"The singers will want to know how you feel,\" he says. \"We only want to know what you're carrying. Which is it?\"\n\nYou tell him you are looking for someone who reads closing paths: rings that stop a cord short, gaps that face the water. He does not ask where you saw them. His eyes go to the shed-side of the arcade and come back, and he caps his ink. \"Closing paths are read from the ledgers of the old counts, and I can't hand those to a stranger before the second bell.\" He turns one palm up on the desk. \"But I can tell you who keeps them, and what she'll want to see first.\"",
+      "sceneSummary": "Maren climbed the east stair to the Public Arcade and put her question about closing paths to a Threnodist ledger-keeper, who deflected the shed but offered to name the one who keeps the old counts.",
       "choices": [
         {
-          "label": "Take the east stair now and ask the Threnodists' ledger-keepers who reads closing paths",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "scout"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Tell Carol what you found at the third post before anyone else, as you promised",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Read the old ledgers' bindings and the keeper's desk for any closing-path count that matches the three rings, before he lets you near them",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {
-            "falsehood_truth": 0.4
+            "concrete_abstract": 0.4
           },
-          "difficulty": "normal",
+          "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "help",
-            "persuade"
+            "study",
+            "risky"
           ],
-          "abilityId": null,
+          "abilityId": "the_true_figure",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -207,34 +203,33 @@
           "_n": 2
         },
         {
-          "label": "Ask Marrow what it makes of Carol's silence",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Ask him plainly who keeps the old counts, and what she will want to see first",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study"
+            "persuade"
           ],
           "abilityId": null,
-          "spend": "standard",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 3
+          "_n": 1
         },
         {
-          "label": "Ask Carol why she binds the rib one hitch short of closing, and why the hoop beside her is left the same way",
-          "attribute": "social",
+          "label": "Show him the buried ring and the stone spiral in your notebook and ask whose ledger holds that wind",
+          "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
             "falsehood_truth": 0.3
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
             "study",
             "careful"
           ],
@@ -245,11 +240,34 @@
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
+        },
+        {
+          "label": "Let Marrow's silence decide it: watch where the bird looks when you say the word 'water'",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Not him. The one he's not naming. Ask him again, slower."
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 2,
+        "health": 0,
         "energy": 0,
         "xp": 0
       },
@@ -258,138 +276,154 @@
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "title": "The Thin Door",
-          "summary": "",
-          "giver": "",
-          "note": "Carol Lyall pointed the way up the east stair to the Threnodists' ledger-keepers who might read closing paths, and warned Maren to ask nothing there about the shed.",
-          "xpReward": 0
+          "note": "Maren climbed the east stair and put the question about closing paths to a Threnodist ledger-keeper; he offered to name the keeper of the old counts."
         }
       ],
       "stageOps": [],
       "scene": {
-        "setting": "Under the eave at the lit open end of the long low netting sheds below the east stair, at first grey on day 3; the tide is loud and the air smells of tar and salt, and the lamp still burns low on the trestle.",
+        "setting": "The quiet wall of the Public Arcade past the soundless gap, early morning on day 3; a row of low desks under shuttered lamps, the arcade's hum rising as the halls fill.",
         "npcsPresent": [
           {
-            "name": "Carol Lyall",
-            "state": "binding Maren's rib at the trestle, answering to the knot rather than to Maren"
+            "name": "Corvane Ledgerlow",
+            "state": "a ledger-keeper at the nearest desk, capping his ink, offering to name the keeper of the old counts"
           },
           {
             "name": "Marrow",
-            "state": "perched on the bench rail a cloak's width away, silent, watching the hoop"
+            "state": "perched on a lamp-niche above the desk, silent, watching the keeper"
           }
         ],
         "objects": [
-          "trestle with an unfinished hoop one cord short and a half-mended net",
-          "low lamp",
-          "scrip beneath the lamp-base",
+          "low desks under shuttered lamps",
+          "the keeper's ink and ledgers",
           "Maren's notebook, in her cloak"
         ],
         "threads": [
-          "Carol's binding and the hoop both stop one cord short of closing",
-          "Carol warned Maren to ask nothing about the shed",
-          "the Threnodists' ledger-keepers who might read closing paths are up in the Public Arcade",
+          "the keeper will name who holds the old counts, and what she will want to see first",
+          "Carol warned Maren to ask nothing here about the shed",
           "Maren has not yet told Carol what she found at the third post"
         ]
       },
       "npcUpdates": [
         {
-          "op": "update",
-          "npcId": "carol-lyall-bonesetter",
+          "op": "meet",
+          "npcId": "corvane-ledgerlow",
           "here": true,
-          "note": "Carol checked the binding at first light, tightened it a finger's width, took Maren's scrip without comment, and gave her the way to the Threnodists' ledger-keepers, warning her to ask them nothing about the shed.",
-          "relationshipDelta": 0,
+          "name": "Corvane Ledgerlow",
+          "role": "Ledger-keeper of the old counts, Public Arcade",
+          "age": 52,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "A thin man in a tide-grey sleeve, ink-stained at the fingertips, who asks what you are carrying rather than what you feel.",
+          "note": "Questioned Maren about what she carries; glanced toward the shed side of the arcade at the mention of closing paths and offered to name the keeper of the old counts.",
           "learned": [
-            "Carol will not speak of the shed aloud and answers to her hands instead"
-          ]
+            "wants to know what a stranger carries, not what they feel",
+            "knows closing paths are read from the old counts"
+          ],
+          "skillsObserved": [
+            "reads a stranger's injuries and pack at a glance"
+          ],
+          "relationshipDelta": 0
         }
       ],
       "factUpdates": [
         {
-          "op": "came",
-          "id": "due-1",
-          "kept": "kept",
-          "how": "Maren came back to the lit end of the shed at first grey and let Carol look at the binding; Carol found it holding and tightened it"
-        },
-        {
           "op": "add",
-          "text": "Carol Lyall told Maren the way up to the Threnodists: the east stair, level floor past the ninth niche, ask the keepers of the old ledgers rather than the singers, and ask them nothing about the shed.",
-          "by": "Carol Lyall",
-          "to": "Maren Tollaway",
-          "at": "The Netting Sheds"
+          "text": "A thin Threnodist ledger-keeper, Corvane Ledgerlow, keeps a desk on the quiet wall of the Public Arcade; closing paths are read from the ledgers of the old counts, which he will not hand to a stranger before the second bell, and he offered to name the one who keeps them.",
+          "by": "Corvane Ledgerlow",
+          "at": "The Public Arcade",
+          "seenBy": [
+            "Maren Tollaway",
+            "Marrow"
+          ]
         }
       ],
-      "threadOps": [
+      "threadOps": [],
+      "placeUpdates": [
         {
-          "op": "clue",
-          "id": "m1",
-          "clue": 1
+          "note": "The ledger-keepers' desks stand on the quiet wall of the Public Arcade, past the soundless gap, under shuttered lamps.",
+          "subPlace": {
+            "name": "The Ledger Desks",
+            "parent": "wellspring",
+            "note": "Low desks on the arcade's quiet wall where the Threnodists' keepers of the old counts sit.",
+            "visited": true
+          }
         }
       ],
-      "exchangeOps": [
+      "codexUpdates": [
         {
-          "op": "pay",
-          "amount": 1,
-          "currency": "scrip",
-          "to": "Carol Lyall",
-          "with": "carol-lyall-bonesetter"
+          "topic": "wellspring",
+          "label": "Wellspring",
+          "kind": "place",
+          "entityId": "wellspring",
+          "fact": "The Threnodists' ledger-keepers sit at low desks on the arcade's quiet wall; closing paths are read from the ledgers of the old counts, not by the singers.",
+          "links": [
+            "the-thin-door"
+          ]
         }
       ],
+      "moveTo": {
+        "location": "wellspring",
+        "why": "up the east stair to the Public Arcade"
+      },
       "timeOps": {
         "hoursPassed": 0.5,
-        "why": "waiting out the last of the dark, then the binding and a short talk"
+        "why": "the climb up the east stair and a short exchange at the desks"
       },
       "sceneEnded": false,
       "names": [
         {
           "k": "p",
-          "id": "carol-lyall-bonesetter",
-          "name": "Carol Lyall",
-          "said": "Carol",
-          "card": "npc"
+          "id": "marrow",
+          "name": "Marrow",
+          "said": "Marrow"
         }
       ],
       "_order": "today",
       "_tags": {
         "tagged": 1,
-        "said": 1,
-        "bare": [],
+        "said": 2,
+        "bare": [
+          "Carol"
+        ],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Under the eave at the lit open end of the long low netting sheds below the east stair, at first grey on day 3; the tide is loud and the air smells of tar and salt, and the lamp still burns low on the trestle.",
+      "setting": "The quiet wall of the Public Arcade past the soundless gap, early morning on day 3; a row of low desks under shuttered lamps, the arcade's hum rising as the halls fill.",
       "npcsPresent": [
         {
-          "name": "Carol Lyall",
-          "state": "binding Maren's rib at the trestle, answering to the knot rather than to Maren"
+          "name": "Corvane Ledgerlow",
+          "state": "a ledger-keeper at the nearest desk, capping his ink, offering to name the keeper of the old counts"
         },
         {
           "name": "Marrow",
-          "state": "perched on the bench rail a cloak's width away, silent, watching the hoop"
+          "state": "perched on a lamp-niche above the desk, silent, watching the keeper"
         }
       ],
       "objects": [
-        "trestle with an unfinished hoop one cord short and a half-mended net",
-        "low lamp",
-        "scrip beneath the lamp-base",
+        "low desks under shuttered lamps",
+        "the keeper's ink and ledgers",
         "Maren's notebook, in her cloak"
       ],
       "threads": [
-        "Carol's binding and the hoop both stop one cord short of closing",
-        "Carol warned Maren to ask nothing about the shed",
-        "the Threnodists' ledger-keepers who might read closing paths are up in the Public Arcade",
+        "the keeper will name who holds the old counts, and what she will want to see first",
+        "Carol warned Maren to ask nothing here about the shed",
         "Maren has not yet told Carol what she found at the third post"
       ]
     },
-    "beats": 1,
-    "subPlace": null
+    "beats": 2,
+    "subPlace": {
+      "slug": "the-ledger-desks",
+      "name": "The Ledger Desks",
+      "day": 3
+    }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 3,
-    "hour": 5,
-    "realAnchor": null,
-    "part": 0.5
+    "hour": 6,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -551,20 +585,20 @@
         "s1"
       ],
       "progress": [
-        "Maren spoke each gap aloud and had Pell Anselm answer it back; three gaps now hold (stone, cord, and one under Pell's kettle floor) and the other guessed gaps are ruled out.",
         "Maren read the buried ring under Pell's untarred corner with True Figure; its gap faces the water, the same wind as the other two.",
         "Maren copied the buried ring under Pell's corner into her notebook, promised Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner.",
         "Maren read the net-menders' shed floor and found a fully closed ring along the back wall, the whole counterpart to the open gaps she has been tracing.",
         "Maren read the open and closed rings as one figure: the open gaps are outlets facing the water, the closed ring is a seal holding something at the water end.",
         "Maren showed the net-mender the whole ring figure; she says her mother tied her hoop open, has never opened the shed floor, and knows only that a little is let out slowly to keep the quarter dry.",
         "Pell would only repeat his mother's saying and shut the question out; the open corner's purpose is still unnamed.",
-        "Carol Lyall pointed the way up the east stair to the Threnodists' ledger-keepers who might read closing paths, and warned Maren to ask nothing there about the shed."
+        "Carol Lyall pointed the way up the east stair to the Threnodists' ledger-keepers who might read closing paths, and warned Maren to ask nothing there about the shed.",
+        "Maren climbed the east stair and put the question about closing paths to a Threnodist ledger-keeper; he offered to name the keeper of the old counts."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
       "startedWorldDay": 166,
       "stageStartedAt": 9,
-      "livedAskedAt": 49,
+      "livedAskedAt": 57,
       "livedNo": [
         "s1"
       ]
@@ -746,13 +780,47 @@
       },
       "met": 5,
       "roleSince": 167
+    },
+    "corvane-ledgerlow": {
+      "id": "corvane-ledgerlow",
+      "name": "Corvane Ledgerlow",
+      "role": "Ledger-keeper of the old counts, Public Arcade",
+      "description": "A thin man in a tide-grey sleeve, ink-stained at the fingertips, who asks what you are carrying rather than what you feel.",
+      "firstMet": {
+        "locationId": "wellspring",
+        "day": 3
+      },
+      "relationship": 0,
+      "history": [
+        "[d3] Questioned Maren about what she carries; glanced toward the shed side of the arcade at the mention of closing paths and offered to name the keeper of the old counts."
+      ],
+      "knownFacts": [
+        "wants to know what a stranger carries, not what they feel",
+        "knows closing paths are read from the old counts"
+      ],
+      "skillsObserved": [
+        "reads a stranger's injuries and pack at a glance"
+      ],
+      "status": "active",
+      "sex": "male",
+      "gender": "man",
+      "pronouns": "he/him",
+      "age": 52,
+      "domains": {
+        "primary": "threnodist"
+      },
+      "domainsSource": "derived",
+      "lastSeen": {
+        "locationId": "wellspring",
+        "day": 3
+      },
+      "met": 1
     }
   },
   "placeMemory": {
     "wellspring": {
       "visits": 1,
       "notes": [
-        "[d1] Maren reached the lit netting shed and paid Carol Lyall for her rib.",
         "[d2] Below the netting sheds, a ladder drops to a plank walk along a crooked row of green-furred pilings in slow grey water; the third post is where Marrow says the made thing lies.",
         "[d2] A banded made thing with an unclosed spiral is wedged against the third post of the piling walk, just above the waterline.",
         "[d2] [d2] Maren copied the banded made thing's spiral from life at the third post; its unclosed last band faces the water.",
@@ -763,7 +831,8 @@
         "[d2] The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it.",
         "[d2] Maren read the net-menders' shed floor with True Figure and found a fully closed ring under the back wall, the whole counterpart to the open-gapped spirals.",
         "[d2] The closed ring under the net-menders' shed runs toward the water end, where every open gap points; it reads as a seal over something held there.",
-        "[d3] Maren waits under the eave of the netting sheds, one lamp lit at the open end, before first light on day 3."
+        "[d3] Maren waits under the eave of the netting sheds, one lamp lit at the open end, before first light on day 3.",
+        "[d3] The ledger-keepers' desks stand on the quiet wall of the Public Arcade, past the soundless gap, under shuttered lamps."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -835,11 +904,19 @@
           "lastSeen": 2,
           "visited": true,
           "note": "A drip-hung shed three roofs up from Pell's lean-to, with a fully closed ring under its back wall."
+        },
+        "the-ledger-desks": {
+          "name": "The Ledger Desks",
+          "parentId": "wellspring",
+          "day": 3,
+          "lastSeen": 3,
+          "visited": true,
+          "note": "Low desks on the arcade's quiet wall where the Threnodists' keepers of the old counts sit."
         }
       },
       "lastEntered": {
-        "slug": "the-netting-sheds",
-        "name": "The Netting Sheds",
+        "slug": "the-ledger-desks",
+        "name": "The Ledger Desks",
         "day": 3
       },
       "vectorsKnown": [
@@ -2266,7 +2343,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 66,
+    "turnsSinceOffer": 67,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5316,7 +5393,8 @@
           "[d1] A bonesetter named Carol Lyall works the netting sheds below the east stair in the fishers' quarter; the tide breaks more ribs here than knives do.",
           "[d1] The arcade's wall side is quieter and level, with nine lamp-niches between the soundless gap and the tilt toward the east stair and the fishers' netting sheds.",
           "[d1] The arcade's lamp-niches are bunched and stretched unevenly, and the level stretches between the bunches make a shorter wall-side route than the nine-niche count Ilse gave; the arcade tilts toward the water at the ninth niche, above the fishers' netting sheds.",
-          "[d1] The fishers' netting sheds below the east stair smell of tar and salt; Carol Lyall works at the lit bench there."
+          "[d1] The fishers' netting sheds below the east stair smell of tar and salt; Carol Lyall works at the lit bench there.",
+          "[d3] The Threnodists' ledger-keepers sit at low desks on the arcade's quiet wall; closing paths are read from the ledgers of the old counts, not by the singers."
         ],
         "links": [
           "power-halls-of-wellspring",
@@ -5327,7 +5405,7 @@
         "aliases": [],
         "createdDay": 1,
         "entityId": "wellspring",
-        "updatedDay": 1
+        "updatedDay": 3
       },
       "the-thin-door": {
         "id": "the-thin-door",
@@ -5429,6 +5507,19 @@
         "createdDay": 2,
         "entityId": "pell-anselm",
         "updatedDay": 2
+      },
+      "corvane-ledgerlow": {
+        "id": "corvane-ledgerlow",
+        "label": "Corvane Ledgerlow",
+        "kind": "person",
+        "facts": [
+          "[d3] Ledger-keeper of the old counts, Public Arcade"
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 3,
+        "entityId": "corvane-ledgerlow",
+        "updatedDay": 3
       }
     }
   },
@@ -6004,15 +6095,15 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.024603718085288,
-    "risky": 4.646071171166517,
-    "social": 13.8643130878707,
-    "cautious": 15.707673698154956,
-    "strategic": 5.859187299327466,
-    "generous": 8.21617778615695,
-    "craft": 0.7489162324186053,
-    "carousing": 0.572929976008282,
-    "patient": 0.9036878906249999
+    "cerebral": 21.473988625133156,
+    "risky": 4.529919391887353,
+    "social": 13.517705260673932,
+    "cautious": 15.314981855701081,
+    "strategic": 6.71270761684428,
+    "generous": 8.010773341503025,
+    "craft": 0.7301933266081402,
+    "carousing": 0.558606726608075,
+    "patient": 0.8810956933593749
   },
   "aptitudes": [
     "silver_tongue",
@@ -6022,7 +6113,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 57,
+  "actionCount": 58,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6322,8 +6413,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797281570883,
-  "rev": 214,
+  "updatedAt": 1797281608738,
+  "rev": 218,
   "corrections": [
     {
       "kind": "purse",
@@ -7130,566 +7221,578 @@
         "carol-lyall-bonesetter",
         "marrow"
       ]
+    },
+    {
+      "id": "f42",
+      "text": "A thin Threnodist ledger-keeper, Corvane Ledgerlow, keeps a desk on the quiet wall of the Public Arcade; closing paths are read from the ledgers of the old counts, which he will not hand to a stranger before the second bell, and he offered to name the one who keeps them.",
+      "day": 3,
+      "subjectId": null,
+      "by": "Corvane Ledgerlow",
+      "at": "The Public Arcade",
+      "saw": [
+        "marrow",
+        "corvane-ledgerlow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 66
+    "the_feeling_coast": 67
   },
   "_promptRows": {
     "character": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "location": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "region": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "mapHere": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "groundDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "seats": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "lore": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "traditionMotiveDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "sheetsDetail": {
-      "reached": 66,
-      "produced": 36
+      "reached": 67,
+      "produced": 37
     },
     "rules": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "recentTurns": {
-      "reached": 66,
-      "produced": 62
+      "reached": 67,
+      "produced": 63
     },
     "timeLabel": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "npcRegistryDetail": {
-      "reached": 66,
-      "produced": 65
+      "reached": 67,
+      "produced": 66
     },
     "mintedUnmetDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 66,
-      "produced": 33
+      "reached": 67,
+      "produced": 34
     },
     "traditionVocab": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "standingDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "recalledDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 3
     },
     "bearingsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "caravansDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "presenceDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 28
     },
     "worthHereDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "sceneState": {
-      "reached": 66,
-      "produced": 62
+      "reached": 67,
+      "produced": 63
     },
     "holdingsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "archDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "debtsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 8
     },
     "carriedDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "questsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "structuredQuestsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "traditionArcDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "companionsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "placeMemoryDetail": {
-      "reached": 66,
-      "produced": 65
+      "reached": 67,
+      "produced": 66
     },
     "agesMissingDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 1
     },
     "newsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "worldArcsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "legendsPursuableDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "reachableDeadDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "resolution": {
-      "reached": 66,
-      "produced": 57
+      "reached": 67,
+      "produced": 58
     },
     "playerInput": {
-      "reached": 66,
+      "reached": 67,
       "produced": 9
     },
     "exactWords": {
-      "reached": 66,
+      "reached": 67,
       "produced": 13
     },
     "travelDirective": {
-      "reached": 66,
+      "reached": 67,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 2
     },
     "encounterOfferDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 3
     },
     "fightFramingDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 66,
-      "produced": 15
+      "reached": 67,
+      "produced": 16
     },
     "teacherOfferDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 21
     },
     "pairDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 51
     },
     "heldDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 66,
-      "produced": 55
+      "reached": 67,
+      "produced": 56
     },
     "claimsDetail": {
-      "reached": 66,
-      "produced": 31
+      "reached": 67,
+      "produced": 32
     },
     "evolvedItemsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "perilNote": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 66,
-      "produced": 65
+      "reached": 67,
+      "produced": 66
     },
     "heldMeetDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 1
     },
     "askedMeetDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "teacherDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "availableEncounters": {
-      "reached": 66,
-      "produced": 60
+      "reached": 67,
+      "produced": 61
     },
     "partyDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "registerDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "legendDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 66,
-      "produced": 42
+      "reached": 67,
+      "produced": 43
     },
     "assignmentsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "schoolsDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "sharedCanonDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "wishesDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "benchDetail": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "housesHereDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 66,
-      "produced": 66
+      "reached": 67,
+      "produced": 67
     },
     "jobsDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 66,
+      "reached": 67,
       "produced": 25
     },
     "lastSceneDetail": {
-      "reached": 58,
+      "reached": 59,
       "produced": 3
     },
     "npcMindDetail": {
-      "reached": 58,
+      "reached": 59,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 58,
-      "produced": 58
+      "reached": 59,
+      "produced": 59
     },
     "askAlongDetail": {
-      "reached": 58,
+      "reached": 59,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 51,
-      "produced": 47
+      "reached": 52,
+      "produced": 48
     },
     "choiceWaysDetail": {
-      "reached": 43,
-      "produced": 43
+      "reached": 44,
+      "produced": 44
     },
     "mindHeldDetail": {
-      "reached": 43,
+      "reached": 44,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 38,
+      "reached": 39,
       "produced": 1
     },
     "framesUsedDetail": {
-      "reached": 38,
+      "reached": 39,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 38,
-      "produced": 33
+      "reached": 39,
+      "produced": 34
     },
     "comingDetail": {
-      "reached": 33,
-      "produced": 32
+      "reached": 34,
+      "produced": 33
     },
     "foeMindDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 30,
+      "reached": 31,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 12,
+      "reached": 13,
       "produced": 0
     },
     "ideaDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "caseDetail": {
-      "reached": 8,
-      "produced": 7
+      "reached": 9,
+      "produced": 8
     },
     "caseNewsDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "backDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "waresDetail": {
-      "reached": 8,
-      "produced": 7
+      "reached": 9,
+      "produced": 8
     },
     "caseEndDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     }
   },
@@ -7756,13 +7859,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T20:52:50.452Z",
+      "lastAt": "2026-12-14T20:53:28.486Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 66
+      "beats": 67
     }
   ],
-  "_sincePair": 4,
+  "_sincePair": 5,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7771,14 +7874,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Say each gap aloud and have Pell answer it back, to pin the real ones from the guessed",
-      "summary": "Maren spoke each guessed gap aloud and had Pell Anselm answer it back, which pinned a third real gap under his own kettle floor and ruled out the others.",
-      "narration": "You open the notebook flat on your knee and say the first gap aloud, plainly, the way you would read a bearing: \"Stone, facing the arcade.\" Pell's paddle stops over the kettle. \"Aye,\" he says. \"That one I've seen. Everyone's walked past it.\" You say the second, cord facing the water, and he answers that too, quieter, without looking at the third post's direction.\n\nThen the guesses. Each one you speak, Pell has to give back, and the giving back is the test. \"Up the hill.\" He repeats it and his mouth goes flat; the words come back from him with nothing under them, the way a counted-out lie does. \"East of the stair.\" Same. You feel the tally hold as he says it: the pattern stays pinned to the sound instead of sliding, and the ones that are only pattern talking to itself will not stay pinned. Both crossed out. Then you say, \"Under the kettle floor, toward the sheds.\" Pell does not answer at once. He sets the net-end down. \"Say it again,\" he says. You do, and he gives it back slowly, and it holds, hard and clean. He looks at the packed ground under his own lean-to as if it had spoken.\n\n\"My mother never tarred that corner,\" he says. \"Said the ground there drank it.\" The coals tick under the kettle. Three gaps, then, that you can stand behind: the stone, the cord, and one under this shed, and the other four you penciled are rubbed out in your head.\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-      "degree": "success",
-      "at": "2026-12-14T14:51:43.437Z",
-      "day": 2
-    },
     {
       "player": "Kneel at the corner his mother never tarred, palm flat on the packed ground, and look at it with True Figure: not what it seems, what it is. \"Pell, this is the third. I'm done drawing guesses.\"",
       "summary": "Maren read the untarred corner of Pell's lean-to with True Figure and found a ring buried under the packed earth, open at one gap that faces the water.",
@@ -7935,37 +8030,37 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 59,
-    "choices": 59,
-    "characterDeltas": 52,
-    "scene": 59,
-    "npcUpdates": 48,
-    "codexUpdates": 26,
-    "placeUpdates": 19,
-    "timeOps": 43,
-    "sceneEnded": 51,
-    "questUpdates": 39,
+    "sceneSummary": 60,
+    "choices": 60,
+    "characterDeltas": 53,
+    "scene": 60,
+    "npcUpdates": 49,
+    "codexUpdates": 27,
+    "placeUpdates": 20,
+    "timeOps": 44,
+    "sceneEnded": 52,
+    "questUpdates": 40,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 33,
+    "factUpdates": 34,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 2,
-    "moveTo": 2,
+    "moveTo": 3,
     "discovery": 1,
     "exchangeOps": 3,
-    "_tags": 12,
+    "_tags": 13,
     "ledgerEvents": 1,
     "_beats": 2,
-    "_order": 8,
-    "names": 5,
+    "_order": 9,
+    "names": 6,
     "debtOps": 1,
     "threadOps": 1
   },
-  "_opTurns": 59,
+  "_opTurns": 60,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T20:50:34.864Z",
@@ -8078,8 +8173,8 @@
     "persuade": 10,
     "careful": 31,
     "study": 25,
-    "scout": 8,
-    "travel": 9,
+    "scout": 9,
+    "travel": 10,
     "help": 12,
     "rapport": 6,
     "craft": 2,
@@ -8254,7 +8349,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 62,
+    "read": 63,
     "found": 2,
     "last": [
       {
@@ -8273,17 +8368,7 @@
       }
     ]
   },
-  "_exchangeReceipts": [
-    {
-      "op": "pay",
-      "ok": true,
-      "currency": "scrip",
-      "amount": 1,
-      "regionId": "the_feeling_coast",
-      "settled": true,
-      "said": "Paid 1 Feeling Coast scrip to Carol Lyall"
-    }
-  ],
+  "_exchangeReceipts": [],
   "customEncounters": {
     "re-re_raider_duel": {
       "schemaVersion": 1,
@@ -8340,40 +8425,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 47,
+    "asked": 48,
     "failed": 0,
-    "ms": 50561,
-    "read": 137996,
-    "wrote": 2083,
-    "gave": 261,
+    "ms": 51588,
+    "read": 141633,
+    "wrote": 2131,
+    "gave": 266,
     "untold": 14,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-14T16:54:09.719Z",
-        "ms": 931,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Maren read the open gaps of the stone, cord and buried rings as outlets turned to the water, and the closed ring under…"
-          },
-          {
-            "text": "The closed ring under the net-menders' shed runs toward the water end, where every open gap points; it reads as a seal…"
-          },
-          {
-            "text": "A fully closed ring, every band shut with no gap, lies a hand's width under the boards along the back wall of the…"
-          },
-          {
-            "text": "Maren tried to read the made thing's whole structure and what it holds shut; the thing turns her attention aside, and…"
-          },
-          {
-            "text": "Pell Anselm said: \"Pell Anselm says his mother taught him that an open net-end is left open so something can leave…"
-          },
-          {
-            "text": "Pell Anselm says the fishers' quarter has avoided the third post and the spirals since before the stone one was carved…"
-          }
-        ]
-      },
       {
         "at": "2026-12-14T18:51:24.446Z",
         "ms": 2617,
@@ -8490,6 +8550,28 @@
             "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T20:53:09.178Z",
+        "ms": 1027,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Carol Lyall told Maren the way up to the Threnodists: the east stair, level floor past the ninth niche, ask the…"
+          },
+          {
+            "text": "Carol Lyall: Carol checked the binding at first light, tightened it a finger's width, took Maren's scrip without…"
+          },
+          {
+            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
+          },
+          {
+            "text": "Maren read the open gaps of the stone, cord and buried rings as outlets turned to the water, and the closed ring under…"
+          },
+          {
+            "text": "Maren compared the Tide Steps spiral with the made thing's bands and found the same band counts and wind, with the…"
+          }
+        ]
       }
     ]
   },
@@ -8497,22 +8579,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 40,
-    "choices": 151,
-    "fitting": 70,
-    "hardestFits": 37,
-    "hard": 39,
-    "withCompany": 40,
-    "theirs": 13,
+    "turns": 41,
+    "choices": 154,
+    "fitting": 72,
+    "hardestFits": 38,
+    "hard": 40,
+    "withCompany": 41,
+    "theirs": 14,
     "reach": 1
   },
   "_choiceLed": [
-    "spoken-tally",
     "",
-    ""
+    "",
+    "the_true_figure"
   ],
   "lean": {
     "lead": "new",
@@ -8697,15 +8779,15 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 23,
+    "asked": 24,
     "failed": 0,
-    "ms": 25722,
-    "read": 60538,
-    "wrote": 1147,
+    "ms": 28014,
+    "read": 63802,
+    "wrote": 1318,
     "against": 1,
-    "out": 0,
+    "out": 1,
     "untold": 0,
-    "dropped": 9,
+    "dropped": 10,
     "log": [
       {
         "day": 2,
@@ -8715,6 +8797,17 @@
         "so": "A soundless gap lies at the far end of the arcade, lit at the same wrong angle as the spiral on the Tide Steps landing.",
         "why": "Line 5 says the spiral is 'lit at the same wrong angle as the spiral on the Tide Steps landing' but doesn't state which direction the gap faces. The telling now states the landing gap faces the…",
         "of": 1,
+        "told": true
+      },
+      {
+        "day": 3,
+        "at": "2026-12-14T20:52:52.715Z",
+        "kind": "out",
+        "words": "Marrow settles on the bench rail a cloak's width from you",
+        "so": "What lies behind \"where in Wellspring a figurist or cogitant who reads closing paths can be found\", and Maren Tollaway doesn't know: Marrow is a threnodist or cogitant who reads closing paths. It lives in the net-menders' shed, perched on a rack behind where Maren stands. The net-mender knows this and has kept it hidden; it has not spoken aloud to Maren, only shifted and clacked its beak. Marrow is bound to the…",
+        "why": "Line 1 says Marrow is perched on a rack behind where Maren stands, not on the bench rail",
+        "of": 2,
+        "secret": true,
         "told": true
       }
     ],
@@ -8772,6 +8865,12 @@
         "kind": "out",
         "words": "Carol knows Maren walks the thin door's logic and needs to learn to read held things before…",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 3,
+        "kind": "out",
+        "words": "it has not spoken aloud to Maren, only shifted and clacked its beak",
+        "why": "those words aren't in the telling"
       }
     ]
   },
@@ -8788,12 +8887,12 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 12,
+    "turns": 13,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 509,
@@ -8801,8 +8900,8 @@
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1860,
@@ -8810,8 +8909,8 @@
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 905,
@@ -8819,8 +8918,8 @@
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 274,
@@ -8828,8 +8927,8 @@
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 260,
@@ -8846,8 +8945,8 @@
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1087,
@@ -8855,8 +8954,8 @@
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 556,
@@ -8864,8 +8963,8 @@
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 241,
@@ -8873,8 +8972,8 @@
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 399,
@@ -8882,8 +8981,8 @@
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1681,
@@ -8891,8 +8990,8 @@
       },
       "LORE": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 7968,
@@ -8900,17 +8999,17 @@
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
-        "changed": 0,
+        "sent": 13,
+        "against": 9,
+        "changed": 1,
         "came": 0,
-        "chars": 1458,
+        "chars": 2023,
         "row": "traditionMotiveDetail"
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1512,
@@ -8918,8 +9017,8 @@
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 985,
@@ -8927,8 +9026,8 @@
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 2136,
@@ -8936,8 +9035,8 @@
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 566,
@@ -8945,8 +9044,8 @@
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 253,
@@ -8954,17 +9053,17 @@
       },
       "MONEY": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
-        "changed": 1,
+        "sent": 13,
+        "against": 9,
+        "changed": 2,
         "came": 0,
         "chars": 303,
         "row": "moneyDetail"
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 1,
         "came": 0,
         "chars": 7348,
@@ -8972,8 +9071,8 @@
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1178,
@@ -8981,8 +9080,8 @@
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 1,
         "came": 0,
         "chars": 1267,
@@ -8990,8 +9089,8 @@
       },
       "THE PEOPLES": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1008,
@@ -8999,8 +9098,8 @@
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 201,
@@ -9008,44 +9107,44 @@
       },
       "KNOWN PEOPLE": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
-        "changed": 5,
+        "sent": 13,
+        "against": 9,
+        "changed": 6,
         "came": 0,
-        "chars": 2789,
+        "chars": 3330,
         "row": "npcRegistryDetail"
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
-        "changed": 5,
+        "sent": 13,
+        "against": 9,
+        "changed": 6,
         "came": 0,
-        "chars": 931,
+        "chars": 1023,
         "row": "couldBeHereDetail"
       },
       "CODEX": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
-        "changed": 6,
+        "sent": 13,
+        "against": 9,
+        "changed": 7,
         "came": 0,
-        "chars": 2956,
+        "chars": 2845,
         "row": "codexDetail"
       },
       "LIVING WORLD": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
-        "changed": 1,
+        "sent": 13,
+        "against": 9,
+        "changed": 2,
         "came": 0,
         "chars": 311,
         "row": "livingWorldDetail"
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1679,
@@ -9053,8 +9152,8 @@
       },
       "PLACE HISTORY": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 5,
         "came": 0,
         "chars": 2807,
@@ -9062,8 +9161,8 @@
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 55,
@@ -9071,8 +9170,8 @@
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1677,
@@ -9080,11 +9179,11 @@
       },
       "CURRENT SCENE STATE": {
         "tier": "scene",
-        "sent": 11,
+        "sent": 12,
         "against": 7,
         "changed": 7,
-        "came": 0,
-        "chars": 1424,
+        "came": 1,
+        "chars": 1282,
         "row": "sceneState"
       },
       "SCENE PACING": {
@@ -9097,8 +9196,8 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 2233,
@@ -9106,8 +9205,8 @@
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 475,
@@ -9115,17 +9214,17 @@
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
-        "changed": 5,
+        "sent": 13,
+        "against": 9,
+        "changed": 6,
         "came": 0,
-        "chars": 367,
+        "chars": 418,
         "row": "questsDetail"
       },
       "WHAT MAKES A QUEST": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 2949,
@@ -9133,17 +9232,17 @@
       },
       "STRUCTURED QUESTS": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
-        "changed": 8,
+        "sent": 13,
+        "against": 9,
+        "changed": 9,
         "came": 0,
         "chars": 3772,
         "row": "structuredQuestsDetail"
       },
       "THE REPAIR PANEL": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 3436,
@@ -9151,8 +9250,8 @@
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1005,
@@ -9169,8 +9268,8 @@
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 0,
         "came": 0,
         "chars": 1036,
@@ -9178,17 +9277,17 @@
       },
       "ESTABLISHED FACTS": {
         "tier": "state",
-        "sent": 12,
-        "against": 8,
-        "changed": 4,
+        "sent": 13,
+        "against": 9,
+        "changed": 5,
         "came": 0,
-        "chars": 9719,
+        "chars": 9993,
         "row": "factsDetail"
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "state",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 2,
         "came": 0,
         "chars": 2244,
@@ -9196,17 +9295,17 @@
       },
       "CHARACTER": {
         "tier": "state",
-        "sent": 12,
-        "against": 8,
-        "changed": 7,
+        "sent": 13,
+        "against": 9,
+        "changed": 8,
         "came": 0,
-        "chars": 1416,
+        "chars": 1425,
         "row": "character"
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 2,
         "came": 0,
         "chars": 1106,
@@ -9214,17 +9313,17 @@
       },
       "THIS SCENE SO FAR": {
         "tier": "state",
-        "sent": 11,
+        "sent": 12,
         "against": 7,
         "changed": 7,
-        "came": 0,
-        "chars": 4607,
+        "came": 1,
+        "chars": 1336,
         "row": "recentTurns"
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
+        "sent": 13,
+        "against": 9,
         "changed": 3,
         "came": 0,
         "chars": 679,
@@ -9232,55 +9331,55 @@
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
-        "changed": 8,
+        "sent": 13,
+        "against": 9,
+        "changed": 9,
         "came": 0,
-        "chars": 206
+        "chars": 215
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
-        "changed": 5,
+        "sent": 13,
+        "against": 9,
+        "changed": 6,
         "came": 0,
-        "chars": 490,
+        "chars": 494,
         "row": "namesTakenDetail"
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
-        "changed": 8,
+        "sent": 13,
+        "against": 9,
+        "changed": 9,
         "came": 0,
-        "chars": 1575,
+        "chars": 1864,
         "row": "truthsDetail"
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
-        "changed": 4,
+        "sent": 13,
+        "against": 9,
+        "changed": 5,
         "came": 0,
-        "chars": 1118,
+        "chars": 811,
         "row": "comingDetail"
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
-        "changed": 4,
+        "sent": 13,
+        "against": 9,
+        "changed": 5,
         "came": 0,
-        "chars": 951,
+        "chars": 1865,
         "row": "notSeenDetail"
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 12,
-        "against": 8,
-        "changed": 5,
+        "sent": 13,
+        "against": 9,
+        "changed": 6,
         "came": 0,
-        "chars": 1702,
+        "chars": 1734,
         "row": "choiceWaysDetail"
       },
       "TWO CRAFTS TOGETHER": {
@@ -9294,11 +9393,11 @@
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "world",
-        "sent": 5,
+        "sent": 6,
         "against": 2,
         "changed": 1,
-        "came": 2,
-        "chars": 227,
+        "came": 3,
+        "chars": 163,
         "row": "sheetsDetail"
       },
       "WHAT YOU OWE": {
@@ -9337,20 +9436,20 @@
       },
       "THE SHOPS HERE TODAY": {
         "tier": "player",
-        "sent": 7,
+        "sent": 8,
         "against": 4,
         "changed": 1,
-        "came": 0,
-        "chars": 1225,
+        "came": 1,
+        "chars": 527,
         "row": "waresDetail"
       },
       "WHAT LIES BEHIND THE OPEN QUESTIONS": {
         "tier": "player",
-        "sent": 7,
-        "against": 4,
-        "changed": 4,
+        "sent": 8,
+        "against": 5,
+        "changed": 5,
         "came": 1,
-        "chars": 6748,
+        "chars": 6915,
         "row": "caseDetail"
       },
       "RECALLED": {
@@ -9373,8 +9472,8 @@
       },
       "THERE IS ROOM IN THIS BEAT": {
         "tier": "scene",
-        "sent": 3,
-        "against": 1,
+        "sent": 4,
+        "against": 2,
         "changed": 0,
         "came": 2,
         "chars": 1029,
@@ -9439,6 +9538,11 @@
         "chars": 94327,
         "same": 7775,
         "first": "LORE"
+      },
+      {
+        "chars": 97253,
+        "same": 7775,
+        "first": "WHAT THESE PEOPLE CAN DO"
       }
     ]
   },
@@ -9536,6 +9640,14 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Carol"
+      ]
     }
   ],
   "_orderTrial": {
@@ -9550,12 +9662,13 @@
         "read": 81964
       },
       "today": {
-        "turns": 5,
-        "costed": 5,
-        "plain": 25653,
-        "kept": 232985,
-        "checked": 3,
-        "read": 122970
+        "turns": 6,
+        "costed": 6,
+        "plain": 31059,
+        "kept": 262808,
+        "checked": 4,
+        "read": 163976,
+        "out": 1
       }
     },
     "pairs": [
@@ -9823,20 +9936,93 @@
       "day": 3,
       "beats": 0,
       "at": "wellspring",
-      "on": true,
-      "seen": 3
+      "on": false,
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Carol Lyall warned Maren to ask the ledger-keepers nothing about the shed because they would see in Maren's True Figure reading—in the spiral bands she copied, the closed ring she found, the gaps she mapped—that she has already read the held thing's containment. Asking them would name it aloud and break the compact that keeps it sealed. Carol is bound to the held thing as its guardian. If the ledger-keepers learn what Maren has found and begin to read it themselves, the secret leaves the quarter's hands and enters the city's knowing, which could break…",
+      "clues": [
+        {
+          "what": "A ledger-keeper's reaction when Maren mentions the spiral bands or the closed ring under the shed—a sudden stillness, a question asked too carefully, a hand moved to cover writing.",
+          "where": "In the Public Arcade with the keepers of the old ledgers."
+        },
+        {
+          "what": "A name or a date in the old ledgers that matches the year the closed ring was laid or the first vent was opened, or a mention of a compact made between the fishers' quarter and the Threnodists.",
+          "where": "In the pages the ledger-keepers show or refuse to show Maren."
+        },
+        {
+          "what": "A second figurist or cogitant—not a ledger-keeper—who already knows what is held and why the quarter keeps it, and who warns Maren that the keepers have been given an order not to speak of the nets…",
+          "where": "Encountered by chance in the Arcade, or found through asking about the Threnodists' reach into the quarter."
+        },
+        {
+          "what": "Carol's or Pell's face when Maren returns and admits she asked the keepers about the shed, or a sign that the keepers have sent word down into the quarter that the secret is compromised.",
+          "where": "At the lit end of the shed, or in the quarter's changed air."
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "why": "What the ledger-keepers read, the city learns. The quarter's compact holds only while the held thing stays hidden from the figurists and cogitants who serve powers outside the nets and tar.",
+      "herring": "Carol's warning sounds like a simple caution not to draw attention—like asking the keepers about the shed would only make them curious and cause trouble. It is instead a warning that the keepers already have standing orders, and that…",
+      "end": "Maren either asks about the shed and faces the ledger-keepers' sudden knowledge, forcing Carol and Pell to decide whether the compact can hold; or she does not ask, and later learns from another source that the keepers have been watching the quarter all along, waiting for…",
+      "left": {
+        "how": "obvious",
+        "what": "The ledger-keepers, moving on their own order, begin to read the closed ring themselves or send word that the held thing's secret has been compromised. The quarter learns Maren could not keep silence.",
+        "days": 3
+      },
+      "by": [
+        "Carol Lyall"
+      ],
+      "since": 3,
+      "filed": 5
     },
     {
       "id": "m8",
-      "ask": "Carol warned Maren to ask nothing about the shed",
+      "ask": "Carol warned Maren to ask nothing here about the shed",
       "asks": [
-        "Carol warned Maren to ask nothing about the shed"
+        "Carol warned Maren to ask nothing about the shed",
+        "Carol warned Maren to ask nothing here about the shed"
       ],
       "day": 3,
-      "beats": 0,
+      "beats": 1,
       "at": "wellspring",
       "on": true,
-      "seen": 3
+      "seen": 3,
+      "is": "mystery",
+      "answer": "Carol warned Maren to ask nothing about the shed because the warning itself—given plainly, in front of Marrow if it is listening—is Carol's way of naming the compact without breaking her oath. The warning tells Maren what matters most: that the shed is not a place to be investigated by the city's figurists, only guarded by the quarter's hands. Carol cannot speak the oath aloud or name the held thing to Maren directly. Instead she teaches through what she does not say, leaving Maren to read the shape of the secret from the shape of the silence around it.",
+      "clues": [
+        {
+          "what": "Marrow's reaction to Carol's warning—a shift of wings, a tilt of its head, or a small clack of its beak that sounds like acknowledgment rather than alarm.",
+          "where": "On the bench rail or the rack behind Maren as Carol speaks."
+        },
+        {
+          "what": "A moment when Maren realizes that everyone in the quarter who knows about the held thing—Carol, Pell, Marrow, perhaps others—has been warned or trained the same way: through what they are shown and…",
+          "where": "In Maren's own understanding, as she compares Carol's teaching method (the half-mended net, the hoop one cord short…"
+        },
+        {
+          "what": "Evidence that someone outside the quarter—a ledger-keeper or another figurist—has tried to learn about the shed before, and was turned away or misled by a carefully crafted non-answer.",
+          "where": "In the old ledgers, or in a story one of the fishers tells about a stranger who asked too many questions years ago."
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "why": "It is the same bond that keeps the nets mended one cord short and the rib bound firm before it is set: knowledge held in the hands, not in words, so that it cannot be spoken away or overheard by those who have no right…",
+      "herring": "The warning sounds like Carol is afraid Maren will slip and mention the shed by accident. It is instead Carol's trust: she is warning Maren because she believes Maren has already read the shape of the secret and will understand why the…",
+      "end": "Maren reaches the ledger-keepers, sees in their faces or their careful questions that they already know someone in the quarter has been reading the rings, and understands that Carol's warning was not about keeping a secret from strangers—it was about keeping Maren from naming…",
+      "left": {
+        "how": "cold",
+        "what": "If Maren leaves Wellspring without going to the ledger-keepers or without asking them anything about the shed, the warning goes unanswered. Carol will know Maren kept the oath, but Maren will never know whether the warning was meant to protect her, the secret, or the compact…",
+        "days": 7
+      },
+      "by": [
+        "Carol Lyall"
+      ],
+      "since": 3,
+      "filed": 6
     },
     {
       "id": "m9",
@@ -9847,13 +10033,27 @@
       "day": 3,
       "beats": 0,
       "at": "wellspring",
+      "on": false,
+      "seen": 3,
+      "is": "mood"
+    },
+    {
+      "id": "m10",
+      "ask": "the keeper will name who holds the old counts, and what she will want to see first",
+      "asks": [
+        "the keeper will name who holds the old counts, and what she will want to see first"
+      ],
+      "day": 3,
+      "beats": 0,
+      "at": "wellspring",
+      "room": "The Ledger Desks",
       "on": true,
       "seen": 3
     }
   ],
-  "_caseNo": 9,
+  "_caseNo": 10,
   "_wordsTold": {
-    "tellings": 8,
+    "tellings": 9,
     "said": 0,
     "bare": 0,
     "words": {}
@@ -9871,7 +10071,7 @@
       {
         "day": 3,
         "open": 0,
-        "plans": 1,
+        "plans": 2,
         "closed": 4,
         "told": 3
       }
@@ -9879,13 +10079,13 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
     "cut": 0,
-    "mystery": 4,
-    "back": 3,
+    "mystery": 6,
+    "back": 5,
     "owed": 1,
-    "mood": 1,
+    "mood": 2,
     "same": 0,
     "clues": 1,
     "loose": 0,
@@ -9894,9 +10094,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 67351,
-    "read": 17431,
-    "wrote": 4823,
+    "ms": 88110,
+    "read": 21957,
+    "wrote": 6545,
     "log": [
       {
         "day": 2,
@@ -9944,11 +10144,35 @@
         "is": "mystery",
         "to": null,
         "why": "It is part of the same system as the closed ring and the open gaps: one held thing, many slow outlets, an oath kept in the work of hands across years."
+      },
+      {
+        "day": 3,
+        "id": "m7",
+        "ask": "Carol's binding and the hoop both stop one cord short of closing",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "What the ledger-keepers read, the city learns. The quarter's compact holds only while the held thing stays hidden from the figurists and cogitants who serve powers outside the nets and tar."
+      },
+      {
+        "day": 3,
+        "id": "m8",
+        "ask": "Carol warned Maren to ask nothing about the shed",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "It is the same bond that keeps the nets mended one cord short and the rib bound firm before it is set: knowledge held in the hands, not in words, so that it cannot be spoken away or overheard by those who have no right…"
+      },
+      {
+        "day": 3,
+        "id": "m9",
+        "ask": "the Threnodists' ledger-keepers who might read closing paths are up in the Public Arcade",
+        "is": "mood"
       }
     ]
   },
   "_opUnknown": {
-    "names": 5
+    "names": 6
   },
   "_routes": {
     "acts": 2,

@@ -381,7 +381,7 @@ The table sat on round 3 from 22:47 on 12-12 to past 07:00 on 12-13, waiting on 
 
 ---
 
-## Addendum 7 — PROPOSAL, pending Erik's yes: split up, stay a party (Erik, 2026-12-13 08:26)
+## Addendum 7 — RATIFIED: split up, stay a party (Erik, 2026-12-13 08:26; ratified 2026-12-14 08:09: "i'm ok with those initial settings for side-quest mode")
 
 > "Side quest party mode... limited autonomy to explore and act in an area without waiting on anyone who isn't in the same exact area. This allows players to break up while staying in the same party and do separate fights and challenges while everyone gets to read about their friends' adventures. They can even go help out if needed."
 

@@ -9,6 +9,13 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 08:09 · ERIK'S CALLS THIS MORNING
+- **Shared table Addendum 7 (side-quest party mode) is ratified** with its initial settings as written. Erik and Brayden will play together to test party play.
+- **P77, portraits on the character selection screen** (`po/PLAYTEST_aevi.md` backlog). Stored pictures only; works with pictures off.
+- **The agents row stays dev-only.** Players don't see behind the curtain unless there's a reason; none yet.
+- **Pictures are off for playtesting** (`singularity.artMode` = static in Erik's Chrome and in the playtest runs) unless the work is about images. A `?art=off|static|generate` address override would make that per-visit; small, yours if you like it.
+- **Root cause over save edits** (Erik): "i prefer to fix the root cause than to tweak saves, unless they are a big impact." Maren's open promise (F212) is left for §19's clocks to close, not hand-edited.
+
 ### ⛑ 2026-12-13 15:22 · CCODE-803 CHECKED ON THE REAL GM — `po/PLAYTEST_aevi.md`, the entry dated 15:16
 It works for Vell (one craft in four became three in four; Quill spoke on turn two, in voice). Three things back: **P64** nothing offered is ambitious (hardest in three turns read 80; §14a's main point), **P65** the mason test character was led with a social ask and no craft (one sample), **F194** Quill's line on the button wasn't what she said and asserted a clue not yet shown.
 

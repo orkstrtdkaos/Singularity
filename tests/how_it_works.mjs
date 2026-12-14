@@ -4726,7 +4726,7 @@ console.log("\n── §42 · creation: points are placed, and the copy tells th
   // ⚠️ AND IT MUST STILL SAY SOMETHING — silence is not the fix. A player choosing a pole should be told
   // the axis costs, or the whole lean mechanic is invisible at the moment it starts mattering.
   check("§42: …it says what IS true — the far pole costs more and opens as you carry it",
-    /leaned away from it/.test(code42) && /opens as you carry it/.test(code42));
+    /costs? more while nearly all your crafts are from your own side, and less as you carry some of theirs/.test(code42));
 }
 /* ═════ §43 — SNG-369: THE 63 AUTHORED BRAIDS HAVE A READER ═════ */
 // ⛔ `combination_recipes.json` held 63 recipes, was REGISTERED IN THE MANIFEST, and was read by nothing.
@@ -14817,7 +14817,7 @@ console.log("\n── §193 · a name that cannot vanish, four sources with thei
       const ab = Object.values(C193.abilities).find(a => a && a.tradition === TRd);
       if (!ab) return false;
       const v = TR193.domainAccess(ab, null, silas193.domains, idx, { skillCapacity: C193.skillCapacity });
-      return v.castable === true && v.band === "antipode" && v.penalty > 1 && /far pole of your own axis/.test(v.reason || "")
+      return v.castable === true && v.band === "antipode" && v.penalty > 1 && /people opposite your own/.test(v.reason || "")
         && Array.isArray(C193.skillCapacity?.antipodeCeilingByLean); })());
   // ⚠️ THIS ASSERTED THAT ERIK'S SAVE STILL CARRIED TWO FORECLOSED POLES — evidence that the un-telling had
   // somebody to tell. ⛔ Step 60 has since cleared them from his save, so the gate failed for the best possible
@@ -16645,7 +16645,7 @@ console.log("\n── §213 · a person's sheet, as much of it as you have witne
   // ⚠️ SNG-572: a rung a ROLE STRING suggested must never read as the same kind of fact as one somebody authored.
   const guessed213 = of213({ name: "C", role: "Warden", skillsObserved: ["seen something"] });
   check("§213: ⚠️ a rung guessed from a role string is carried as a guess and rendered as one",
-    guessed213.numbers?.tierGuessed === "leader" && /rung guessed from their role/.test(rd("app.js")),
+    guessed213.numbers?.tierGuessed === "leader" && /\(guessed from their role\)/.test(rd("app.js")),
     `guessed ${guessed213.numbers?.tierGuessed}`);
 
   /* ---- 5 · ⛑ AND IT REACHES THE PLAYER — the two zeroes, closed ---- */
@@ -42538,6 +42538,69 @@ console.log("\n── §509 · an open question knows its own answer (CCODE-824)
   const page = A.slice(A.indexOf("function casesHTML()"), A.indexOf("/* ── CCODE-814 · SOMEBODY YOU FIGHT"));
   check("§509: ⛔ Machine shows what is open and how long it has; what lies behind it only in developer play, behind a fold", /Open now/.test(page) && /leftOf\(r\)/.test(page) && (page.match(/r\.answer/g) || []).length === 1 && page.indexOf("r.answer") > page.indexOf("dev && open.length") && !/<details class="mind-waiting" open><summary>Show what lies/.test(page));
   check("§509: on the save, the new field and what it holds are declared", (() => { const p = rj("schemas/character.schema.json").properties.caseFiles.items.properties, c = vell(); filed(c, [ROPE], [answer()]); K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }); return c.caseFiles.every(r => Object.keys(r).every(k => p[k])); })());
+}
+
+/* ═════ §510 — WHAT A PLAYER READS, IN PLAIN WORDS (CCODE-825, Aevi's §22, F227 and F225) ═════
+ * Erik, 12-14: "places that the players I see reading it are like, what in the world does that mean? It's just too abstract." */
+console.log("\n── §510 · plain words, names read back, and pictures from the keyboard (CCODE-825) ──");
+{
+  const W = await import("./plain_words.mjs"), T = await import("../engine/telling.js"), G = await import("../engine/tags.js"), R = await import("../engine/gm_registry.js"), GM = await import("../engine/gm.js"), DR = await import("../engine/devreport.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), gm = rd("engine/gm.js"), st = rd("engine/state.js"), list = rj("content/packs/core/rules/house_words.json").list, house = W.houseWords();
+  const why = t => W.flagsOf(t, house).map(f => (f.why === "house word" ? f.of : f.why));
+
+  // what is flagged
+  check("§510: a house word by itself is flagged, and with its plain meaning beside it is not", why("The substrate here is thin.").join() === "substrate" && !why("How much power is in the ground here: 62% (the substrate).").length && why("The lattice crowds you.").join() === "lattice");
+  check("§510: a place that is called the Grand Lattice is a name", !why("You have come to the Grand Lattice, and the Lattice-Cities lie beyond it.").length);
+  { const long = n => `You ${Array.from({ length: n - 1 }, () => "go").join(" ")}.`; check("§510: twenty-five words are a sentence, and twenty-six are too many", !why(long(25)).length && why(long(26)).join() === "long"); }
+  check("§510: …and a sentence of ideas with nobody in it is flagged, where the same with a person in it is not", why("Evaluation of position, of density and of alignment is continuous.").join() === "nobody in it" && !why("You read the evaluation of position, of density and of alignment.").length);
+  check("§510: every house word says what it is in plain words, and its own meaning counts as having said it", list.length >= 20 && list.every(w => w.word && w.means && new RegExp(w.with, "i").test(w.means)), list.filter(w => !new RegExp(w.with, "i").test(w.means)).map(w => w.word));
+  check("§510: the words Aevi named are all on the list", ["substrate", "lattice", "signal", "spectrum", "register", "attunement", "aura", "resonance", "valence", "braid", "foreclosure", "held", "lean"].every(w => list.some(x => x.word === w)));
+
+  // what is read
+  { const src = 'x = `<b title="One two ${n ? "three four five six" : `seven ${esc(m.name || "nobody at all here")} eight nine ten`} eleven twelve">`;\n// title="not this one at all"\ny = `<p class="hint">Alpha beta ${f({ a: "}" })} gamma delta.</p>`;\nz = `<div class="hint">It was left open at the end`; // and this is code, which nobody reads';
+    const w = W.appWords(src).map(x => x.text);
+    check("§510: a tooltip is read whole, and what is said inside it as well", w.includes("One two … eleven twelve") && w.includes("three four five six") && w.includes("seven … eight nine ten"), w);
+    check("§510: …a brace in a string doesn't end it, and a hint that is never closed stops where its text does", w.includes("Alpha beta … gamma delta.") && w.includes("It was left open at the end") && !w.some(x => /nobody reads/.test(x)), w); }
+  const S = W.scan(), page = rd("po/PLAIN_WORDS.md"), was = W.writtenDown(page);
+  check("§510: the tooltips, the hints, the help pages, the crafts, the places, the things, the creatures and the peoples are all read", ["tooltip", "hint", "help page", "craft", "place", "thing", "creature", "where you are from"].every(k => S.total[k] > 20) && S.total.tooltip > 250 && S.total.craft > 3000, S.total);
+  check("§510: nothing the app says for itself is flagged any more", !S.flags.some(f => f.mine), S.flags.filter(f => f.mine).slice(0, 5).map(f => `${f.where} ${f.of}`));
+  check("§510: the page has the counts, and there are no more flags than it says", !!was && !W.over(S.counts, was).length, W.over(S.counts, was));
+  check("§510: …one more than was written down is over, and so is a kind nobody counted", W.over({ hint: 3, craft: 5 }, { hint: 2, craft: 5 }).map(x => x.kind).join() === "hint" && W.over({ new: 1 }, {}).length === 1 && !W.over({ hint: 1 }, { hint: 2 }).length);
+  check("§510: every push runs it", /\["plain_words", "node", \["tests\/plain_words\.mjs"\]\]/.test(rd("scripts/run_tests.mjs")));
+  check("§510: the four lines Aevi quoted say the plain thing first", /title="How much power is in the ground here: \$\{/.test(A) && /too much power in the ground here \(a crowded lattice\), so your craft ran at/.test(A) && /title="Everybody says what they do first, and then it all happens at once\./.test(A) && /How careful or bold the choices you are offered mostly are\./.test(A)
+    && !/Substrate density here|crowds your signal|Everything is declared before anything resolves|How bold your choices lean/.test(A));
+  check("§510: nobody is shown a note about the code, or who decided something", !/title="Erik |This line used to say/.test(A.split("\n").filter(l => !/^\s*(?:\/\/|\*|\/\*)/.test(l)).join("\n")));
+  check("§510: a help page names no family player's character", !/Cellaceron|Usnea|Silas|Vell\b|Maren/.test(rd("content/packs/core/rules/helper_text.json")));
+
+  // what was no longer so
+  { const code = A.split("\n").filter(l => !/^\s*(?:\/\/|\*|\/\*)/.test(l)).join("\n"), help = rd("content/packs/core/rules/helper_text.json");
+    check("§510: ⛔ nobody is told that joining a people, or rising in one, closes another", !/clos(?:e|es|ing) the far pole|braid road remains|the opposite pole closes|already closed to you/.test(code) && !/forecloses the far pole/.test(gm) && !/it is closed to you|No amount of study opens this|closes something forever/.test(help)); }
+  { const rs = [...rd("engine/traditions.js").matchAll(/reason: [`"]([^`"]+)[`"]/g)].map(m => m[1]);
+    check("§510: the reason on a craft's card says who stands where, in words", rs.some(r => /the people opposite your own: as deep as tier/.test(r)) && !rs.some(r => /far pole|axis|lean|\bpole\b/.test(r)), rs.filter(r => /far pole|axis|lean|\bpole\b/.test(r))); }
+
+  // the GM's own telling
+  check("§510: the GM is told to say it plainly, once, in the part that never changes", (gm.match(/\nPLN\. PLAIN WORDS\./g) || []).length === 1 && gm.indexOf("\nPLN. ") < gm.indexOf('"narration": "the prose for this beat'));
+  { const c = {}, bare = "The lattice is thin under the hut.", told = "The lattice, the old power in the ground, is thin under the hut.";
+    T.noteHouseWords(c, [], bare, list); T.noteHouseWords(c, [bare], bare, list); T.noteHouseWords(c, [], told, list); T.noteHouseWords(c, [], "Dray leans on the rope's braid. A rung creaks.", list);
+    check("§510: a telling's house words are counted, once in a while and not every time, and a rope's braid isn't one", c._wordsTold.tellings === 4 && c._wordsTold.said === 3 && c._wordsTold.bare === 1 && c._wordsTold.words.lattice === 1, c._wordsTold);
+    check("§510: …and the report and Machine have the count", DR.buildDevReport({ ...c, id: "x", name: "X" }).telling?.words?.bare === 1 && /\$\{wordsToldSaid\(\)\}/.test(A)); }
+  check("§510: the game loads the list the check reads", /loadRule\("house_words", \{ list: \[\] \}\)/.test(st) && /houseWords: houseDoc\?\.list \|\| \[\]/.test(st) && rd("content/packs/core/manifest.json").includes('"rules/house_words.json"') && /noteHouseWords\(character, sceneTurns[^\n]*CONTENT\.houseWords\)/.test(A));
+
+  // F227: its own tellings, with who everybody is
+  { const lists = { p: [{ id: "pell-anselm", name: "Pell Anselm" }, { id: "carol-lyall", name: "Carol Lyall" }, { id: "stone", name: "Stone" }], l: [{ id: "ts", name: "Tide Steps" }] }, folk = [{ id: "pell-anselm", name: "Pell Anselm" }, { id: "carol-lyall", name: "Carol Lyall" }, { id: "ann", name: "Ann Marsh" }, { id: "bo", name: "Bo Marsh" }], of = (t, names = [], more = {}) => G.namesTold(t, names, { lists, folk, not: ["Maren Tollaway"], ...more });
+    const t = "Pell nods at Carol. The Tide Steps are wet. Maren waits, and Marsh is out. Pell goes.", n = of(t);
+    check("§510: ⛔ an untagged telling is read back to the GM with who is meant, once for each", G.retag(t, n) === "[[p:Pell Anselm|Pell]] nods at [[p:Carol Lyall|Carol]]. The [[l:Tide Steps|Tide Steps]] are wet. Maren waits, and Marsh is out. Pell goes.", G.retag(t, n));
+    check("§510: …not the player's own character, and not a name two people go by", !n.some(x => /Maren|Marsh/.test(x.said)));
+    check("§510: ⛔ …nor somebody else who shares a name: \"Ansel Orrow\" is not the Ansel on record, and \"Then Ansel\" is", !of("A name set down in full, Ansel Orrow, and one word.", [], { folk: [{ id: "a", name: "Ansel Brae Tollen" }] }).length && !of("She saw Corin Ansel there.", [], { folk: [{ id: "a", name: "Ansel Brae Tollen" }] }).length && of("Then Ansel nods, and Old Ansel smiles.", [], { folk: [{ id: "a", name: "Ansel Brae Tollen" }] }).length === 1);
+    check("§510: …and what the GM said itself stands", JSON.stringify(of("Pell nods.", [{ k: "p", id: "o", name: "Pell Ran Marsh", said: "Pell" }])) === JSON.stringify([{ k: "p", id: "o", name: "Pell Ran Marsh", said: "Pell" }]));
+    const row = R.GM_CONTEXT.find(r => r.key === "recentTurns"), turn = { player: "ask", summary: "Pell nodded.", narration: t };
+    { const got = row.build({ character: {}, sceneTurns: [turn], app: { namesRead: x => ({ ...x, names: n }) } }); check("§510: the scene so far goes through it, and the turn itself is not touched", /\[\[p:Pell Anselm\|Pell\]\]/.test(GM.renderSceneHistory(got)) && !turn.names, GM.renderSceneHistory(got)); }
+    check("§510: the form is beside the field it goes in, and what is counted is what the GM tagged", /"narration": "the prose for this beat\. The first time a name on record comes up in it, the name says who it is: \[\[p:Whole Name\|Name\]\]/.test(gm) && !/turn\.names = namesTold/.test(A) && /casesNow, namesRead,/.test(A)); }
+
+  // F225: a picture opens from the keyboard
+  { const w = A.slice(A.indexOf("function wireLightbox()"), A.indexOf("function wireLightbox()") + 2600), o = A.slice(A.indexOf("function openLightbox("), A.indexOf("function wireLightbox()"));
+    check("§510: every picture that opens can be reached and opened with the keyboard, and says what it is", /querySelectorAll\("img\[data-lightbox\]:not\(\[tabindex\]\)"\)/.test(w) && /img\.tabIndex = 0; img\.setAttribute\("role", "button"\)/.test(w) && /Open the picture: \$\{of\}/.test(w) && /e\.key === "Enter" \|\| e\.key === " "/.test(w));
+    check("§510: …the keyboard goes in with it, and back to the picture when it closes", /el\.tabIndex = -1; el\.focus\(/.test(o) && /back\?\.focus\?\.\(/.test(o) && /img\[data-lightbox\]:focus-visible \{ outline: 2px/.test(rd("style.css"))); }
 }
 
 /* ══════════ REPORT ══════════ */

@@ -20191,7 +20191,7 @@ await (async () => {
       check(`CCODE-224: …and ${far224} FAR-band crafts ARE offered, so the wheel must paint the band or say nothing`,
         far224 > 0 && far224 > pool.length / 3, `${far224} far of ${pool.length}`);
       check("CCODE-224: the create copy no longer enumerates a whitelist the rule does not enforce",
-        !/The far pole of what you are isn't here/.test(appSrc224) && /antipode<\/strong> isn't here/.test(appSrc224));
+        !/The far pole of what you are isn't here|antipode<\/strong> isn't here/.test(appSrc224) && /Nothing is barred\. Your own people[\s\S]{0,260}?antipode<\/strong>\) are the furthest reach/.test(appSrc224));   // CCODE-825: it said the antipode's crafts weren't here, and they are (see the check above)
       check("CCODE-224: the wheel classes a far craft as pickable-but-far, never as barred",
         /near \? "open near" : "open far"/.test(appSrc224));
     }

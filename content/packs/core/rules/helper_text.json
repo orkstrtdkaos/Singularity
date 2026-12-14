@@ -13,14 +13,14 @@
     {
       "id": "lock.antipode",
       "surface": "a barred ability whose tradition is the player's antipode",
-      "short": "Closed — this is your antipode.",
-      "more": "You stand at one end of an axis; this craft belongs to the other. You chose an end, and choosing an end is what makes it mean something. **No amount of study opens this.** The only road to your own opposite is a BRAID — an ability that holds both poles at once — and nobody teaches those. You find them by doing something that should not have worked.",
+      "short": "This is the craft of the people most unlike yours (your antipode). You can go no deeper in it yet.",
+      "more": "You may learn their crafts and use them. **They cost more, and stop sooner, while nearly all your crafts are from your own side.** Carry some of theirs, and you can go deeper.",
       "libraryLink": "the-great-circle"
     },
     {
       "id": "lock.adjacent_capstone",
       "surface": "a capstone (tier IV–V) in an adjacent tradition",
-      "short": "Free to learn — but not their capstone. You are kin, not one of them.",
+      "short": "Free to learn, but not their highest crafts (their capstones). You are kin, not one of them.",
       "more": "Your neighbours on the circle share your leanings, so their crafts come easily. But a people's deepest work is theirs. **Greatness is taught, not bought** — and they teach it to their own.",
       "libraryLink": "domains-and-access"
     },
@@ -55,28 +55,28 @@
       "id": "lock.capacity",
       "surface": "the breadth cap — 'N of N skills, at capacity'",
       "short": "You can carry only so many crafts at once. Points you can't use yet are kept until your next level makes room; what you already hold deepens by being used.",
-      "more": "**Breadth or depth. That is the trade, and it is meant to cost you.** A person who knows a little of everything is not the same as a person who knows one thing to its root — and the game will not let you pretend otherwise. If you want a different craft, you must give one up, or grow.",
+      "more": "**Breadth or depth. That is the trade, and it is meant to cost you.** Somebody who knows a little of everything is not somebody who knows one thing to its root. The game will not let you pretend otherwise. If you want a different craft, you must give one up, or grow.",
       "libraryLink": "abilities-and-ranks"
     },
     {
       "id": "circle.what",
       "surface": "the great circle, wherever it is shown",
-      "short": "Twenty-four peoples on a ring. Twelve axes. Each people stands opposite the one it is the answer to.",
-      "more": "The world's physics is DISPOSITION. Every axis is a tension between two peoples — dark and light, death and life, order and chaos — and each people bears one end of it. **Your neighbours on the ring are your kin; the station directly across is your antipode, and it is closed to you.** This is not only a skill tree. It is the geography of the world, the map of who you can become, and the shape of what you gave up.",
+      "short": "Twenty-four peoples in a ring. Each stands opposite the one it is the answer to.",
+      "more": "Dark stands across from light, death from life, order from chaos. Each people lives by one of the two. **The peoples beside yours on the ring are your kin. The people straight across are the ones most unlike you (your antipode), and theirs is the hardest craft for you to carry.** This is not only a skill tree. It is the map of the world, and of who you can become.",
       "libraryLink": "the-great-circle"
     },
     {
       "id": "circle.domains",
       "surface": "primary / secondary / tertiary",
-      "short": "Primary: everything. Adjacent: free, but not their capstones. Secondary: to tier III. Tertiary: to tier II.",
-      "more": "Where you stand determines what you can reach. **And what you choose closes something forever** — the far side of your own axis. That closure is the price of being someone in particular.",
+      "short": "Primary: everything. The peoples beside it: free, but not their highest crafts (capstones). Secondary: to tier III. Tertiary: to tier II.",
+      "more": "Where you stand decides what comes easily to you. **What you choose also makes something harder:** the craft of the people opposite. That is the price of being someone in particular.",
       "libraryLink": "domains-and-access"
     },
     {
       "id": "circle.braid",
       "surface": "a cross-pole braid (known or rumoured)",
-      "short": "A braid holds an axis WHOLE — both poles at once. It is the only road to your own opposite.",
-      "more": "No people teaches these. You cannot buy one, and you cannot be trained in one. **You do something that should not have worked, and afterward you discover what you did.** To carry a braid is the rarest thing a character can do: to have refused to choose an end.",
+      "short": "A braid is two crafts made into one. The rarest join two peoples who stand opposite each other.",
+      "more": "No people teaches these. You cannot buy one, and you cannot be trained in one. **You do something that should not have worked, and afterward you discover what you did.** To carry two opposites as one is the rarest thing a character can do.",
       "libraryLink": "combinations"
     },
     {
@@ -95,19 +95,19 @@
       "id": "roll.spectral_fit",
       "surface": "after a roll where the place helped or hindered",
       "short": "The place favoured this. / The place was against you.",
-      "more": "**Geography is disposition.** A place leans one way; when you act with its grain it lifts you, and when you act against it, it drags. Some places lean so hard that a stranger can barely function there — and your own antipode's country is the hardest ground in the world for you specifically."
+      "more": "**Every place has a nature.** Act the way the place goes and it lifts you. Act against it and it drags. Some places go so hard one way that a stranger can barely do anything there. The country of the people most unlike yours is the hardest ground in the world for you."
     },
     {
       "id": "roll.difficulty",
       "surface": "the difficulty read on an action",
-      "short": "Routine · Hard · Very hard. The GM sets it from the fiction, not from your sheet.",
-      "more": "The world does not scale itself to you. Some things are simply beyond you right now, and the game will say so rather than quietly making them easy. When something is actively *fighting* you, the breakdown names it (\"the raider — threat 35\") instead; a plain \"difficulty\" line means the task itself is hard, with no one rolling against you."
+      "short": "Routine · Hard · Very hard. The GM sets it by what you are trying to do, not by your sheet.",
+      "more": "The world does not scale itself to you. Some things are simply beyond you right now, and the game will say so rather than quietly making them easy. When somebody is *fighting* you, the breakdown names them instead (\"the raider — threat 35\"). A plain \"difficulty\" line means the task itself is hard, and nobody is rolling against you."
     },
     {
       "id": "roll.substrate",
       "surface": "after a craft roll where the lattice was thin or crowded",
-      "short": "How STRONG your craft ran — not whether it landed. The lattice here is the wrong density for it.",
-      "more": "Every craft has a best ground. **Continuous** craft thrives where the lattice is dense (machine-thick country); **Returned** craft the reverse (thin, wild country). Off your ground the craft still works, but runs at a fraction of full strength — that's the %. This is separate from your success chance: the chance is *whether* it lands, this is *how much of it arrives*. A companion's aura or a charged item you carry can shift the effective density — that's the (name +value) beside it: what they add to, or drain from, the ground you stand on. A + helps a craft that wants it denser; it hurts one that wants it thinner."
+      "short": "How STRONG your craft ran, not whether it landed. The ground here has too much power in it for this craft, or too little.",
+      "more": "Every craft has a best ground. **Continuous** crafts work best where there is a lot of power in the ground: machine country, a dense lattice. **Returned** crafts work best where there is little, out in the wild. Off its ground the craft still works, but at a part of its full strength. That part is the %. Your chance says *whether* it lands, and this says *how much of it arrives*. A companion or a charged thing you carry can change the power around you. That is the (name +value) beside it. A + helps a craft that wants more of it, and hurts one that wants less."
     },
     {
       "id": "roll.exhaustion",
@@ -130,8 +130,8 @@
     {
       "id": "ability.tiers",
       "surface": "tier I–V on an ability",
-      "short": "Depth of mastery within a people's craft. I–III you can be taught. IV–V is a capstone — those are given, not sold.",
-      "more": "A capstone is one profound thing, not a longer version of a small thing. It is why you must have standing with a people to hold theirs."
+      "short": "How deep you are in a people's craft. I–III you can be taught. IV–V are their highest (capstones): those are given, not sold.",
+      "more": "Their highest craft is one profound thing, not a longer version of a small thing. It is why you must have standing with a people to hold theirs."
     },
     {
       "id": "ability.notFor",
@@ -149,13 +149,13 @@
       "id": "combo.discovery",
       "surface": "the moment a combination is minted",
       "short": "You did two things together, enough times, and they became one thing. It has a name now.",
-      "more": "The engine noticed. It always was noticing. **You did not buy this and nobody taught it to you** — you found it by doing it, and it is yours in a way a purchased thing never is."
+      "more": "The engine noticed. It always was noticing. **You did not buy this and nobody taught it to you.** You found it by doing it, and it is yours in a way a purchased thing never is."
     },
     {
       "id": "combo.tiers",
       "surface": "the combination list",
-      "short": "Within-tradition · kin-civilization · cross-axis · cross-pole. In that order of difficulty.",
-      "more": "What you can braid tracks what you are NEAR. Your own people's crafts braid easily; your neighbours' with effort; the far side of the world only by accident and grace. **And the braid across your own axis — cross-pole — is the hardest thing there is.**",
+      "short": "From easy to hard: two crafts of one people · of two peoples side by side · of peoples far apart · of two opposites.",
+      "more": "What you can make into one (a braid) goes by what you are NEAR. Your own people's crafts join easily, and your neighbours' with effort. Those from the far side of the world join only by accident and grace. **Joining your own craft with its opposite is the hardest thing there is.**",
       "libraryLink": "combinations"
     },
     {
@@ -187,7 +187,7 @@
     {
       "id": "growth.level",
       "surface": "levelling up",
-      "short": "A level buys: +1 attunement · +5 reserves · a sub-attribute point · a skill point · one more craft you may carry.",
+      "short": "A level buys: +1 attunement (how much you sense, and how well sitting still restores you) · +5 reserves · a sub-attribute point · a skill point · one more craft you may carry.",
       "more": "Levels widen what you can hold. They do not, by themselves, make you good at anything — that is what you spend them on."
     },
     {
@@ -200,31 +200,31 @@
       "id": "growth.aptitudes",
       "surface": "when an aptitude is earned",
       "short": "The game has been watching HOW you play, not just what you picked.",
-      "more": "Play things carefully and you become a strategist. Talk your way through and you become silver-tongued. **These accrue to the CHARACTER, not to you** — Cellaceron can be a strategist while Usnea is not, even though you play both."
+      "more": "Play things carefully and you become a strategist. Talk your way through and you become silver-tongued. **These accrue to the CHARACTER, not to you.** One character of yours can be a strategist while another is not, even though you play both."
     },
     {
       "id": "world.danger",
       "surface": "the danger marker on a location",
       "short": "How dangerous this place is to ANYONE. How dangerous it is to YOU also depends on how far it sits from what you are.",
-      "more": "A pure pole — the Blaze, the Unlit Deep, the Grand Lattice — is brutal to everyone, and lethal to someone from its opposite. **You do not unlock a region. You become able to survive it.**"
+      "more": "Some places are all one thing: the Blaze is all light, the Unlit Deep all dark. They are brutal to everyone, and lethal to someone from the opposite. **You do not unlock a region. You become able to survive it.**"
     },
     {
       "id": "world.folk_open",
       "surface": "a folk tradition (Valley Craft · Harmonic · Radiant)",
       "short": "Open to anyone. No standing required.",
-      "more": "These are the crafts of the near-centre, where all the axes cross faintly. **The centre can hold a little of everything — which is exactly why anyone may learn from it.**"
+      "more": "These are the crafts of the middle of the ring, where every people's way is a little present. **The centre can hold a little of everything, which is exactly why anyone may learn from it.**"
     },
     {
       "id": "world.precursor",
       "surface": "a precursor ability",
-      "short": "Not a people's craft. The substrate the world is built on.",
-      "more": "You do not learn this by studying. Something in the old lattice has to touch you first — and it does not ask."
+      "short": "Not a people's craft. It comes from the old power the world is built on, left by those who were here before anybody.",
+      "more": "You do not learn this by studying. Something old in the ground has to touch you first, and it does not ask."
     },
     {
       "id": "world.heard_of",
       "surface": "a dimmed entity on the map or in the codex",
       "short": "You have heard of this. You have not seen it.",
-      "more": "Rumour is real information and the game treats it as such — but it is not knowledge, and it is drawn faintly to remind you of the difference."
+      "more": "What you have heard is worth something, and the game treats it so. But hearing is not knowing. It is drawn faintly to remind you of the difference."
     },
     {
       "id": "quest.stakes",
@@ -236,7 +236,7 @@
       "id": "quest.routes",
       "surface": "the route list on a quest",
       "short": "There is more than one way through this. Your domains change which ways are open.",
-      "more": "**A challenge with a single solution is a lock, not a story.** Force, guile, care, reason, craft, concealment, truth, endurance — the game does not have a preferred answer, and it will not punish you for solving things your own way."
+      "more": "**A challenge with a single solution is a lock, not a story.** Force, guile, care, reason, craft, hiding, truth, endurance: the game has no favourite. It will not punish you for solving things your own way."
     },
     {
       "id": "companion.bond",
@@ -248,7 +248,7 @@
       "id": "rating.ceiling",
       "surface": "the content-rating setting",
       "short": "This sets how intense the narration and the generated world get, for THIS person.",
-      "more": "G through R+. **Two floors are always on regardless of the ceiling:** never any prohibited content, and a minor is never portrayed in romantic or sexual terms. Those do not move, for anyone, ever. **In a shared world each player sees it through their own ceiling — so a family can play one world at different intensities without anyone bleeding into anyone else's.**"
+      "more": "G through R+. **Two floors are always on regardless of the ceiling:** never any prohibited content, and a minor is never portrayed in romantic or sexual terms. Those do not move, for anyone, ever. **In a shared world each player sees it through their own ceiling. So a family can play one world, each as strong as suits them, and nobody's spills into anybody else's.**"
     },
     {
       "id": "hold.pass",

@@ -1,7 +1,7 @@
 # THE APPARATUS — every harness, what it is for, and whether it runs
 
 ⛔ **ERIK, 2026-08-29: *"I want this to be a well oiled factory."*** ⚠️ **A factory you cannot see is not
-well oiled.** 116 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
+well oiled.** 117 harnesses across `tests/` and `scripts/`, and before this document nobody could say which
 were gates, which were reports, and which had quietly stopped being wired into anything.
 
 ```bash
@@ -10,7 +10,7 @@ node scripts/apparatus.mjs --md     # …as markdown for §5
 node scripts/run_tests.mjs --ratchet    # the gates, blocking only on regression
 ```
 
-**Last measured: 2026-12-14 · v2.35.2 · 116 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
+**Last measured: 2026-12-14 · v2.35.3 · 117 files.** (`tests/world_roads_measure.mjs` is new — CCODE-660, SNG-682: Aevi's road measurement in the runner, ratcheted. Before it: 2026-10-07 · v2.22.12 · 115 files, `scripts/worldspace_audit.mjs` gone — CCODE-656, Aevi's ruling 4: it measured the retired `map.x/y` as positions. Before it: 2026-09-26 · v2.10.1 · 116 files, `scripts/freeze_save_fixtures.mjs` — CCODE-527: a gate may not read a save somebody is playing.)
 
 ---
 
@@ -133,7 +133,7 @@ worthless.
 <!-- APPARATUS:BEGIN -->
 | harness | kind | assertions | purpose |
 |---|---|---|---|
-| `tests/how_it_works` | ✅ GATE | 5968 | CCODE-285 |
+| `tests/how_it_works` | ✅ GATE | 5998 | CCODE-285 |
 | `tests/smoke` | ✅ GATE | 3912 | — |
 | `tests/content_ci` | ✅ GATE | 218 | SNG-BATCH-10 Phase 4 / SNG-040/064: the content integrity gate |
 | `tests/skill_battle_sim` | ✅ GATE | 217 | SNG-098: the two-sided contest + fog-of-war invariant |
@@ -156,6 +156,7 @@ worthless.
 | `tests/endgame_scaling` | ✅ GATE | 5 | — |
 | `tests/dev_world` | ✅ GATE | 4 | CCODE-94: a DEV WORLD |
 | `tests/world_drive_audit` | ✅ GATE | 4 | — |
+| `tests/plain_words` | ✅ GATE | 3 | CCODE-825 (SPEC_aevi_agent_architecture §22): WHAT A PLAYER READS, READ FOR PLAIN WORDS |
 | `tests/staged_crafts_check` | ✅ GATE | 3 | — |
 | `tests/parse_probe` | ✅ GATE | 1 | — |
 | `tests/playthrough_sim` | ✅ GATE | 1 | SNG-236: THE PLAYTHROUGH AUDITOR |

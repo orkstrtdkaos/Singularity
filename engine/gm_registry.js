@@ -234,7 +234,7 @@ export const GM_CONTEXT = [
     build: (env) => env.CONTENT.rules },
   { key: "recentTurns", builder: "app.sceneTurns window", carries: ["scene history"],
     reachedBy: "always", spec: "§11", views: ALL,
-    build: (env) => scenesSoFar(env.character?.storyBefore, env.sceneTurns, env.recentTurnsWindow ?? 6) },   // CCODE-796: over a cut, the scene goes on
+    build: (env) => { const rows = scenesSoFar(env.character?.storyBefore, env.sceneTurns, env.recentTurnsWindow ?? 6); return env.app?.namesRead ? rows.map(env.app.namesRead) : rows; } },   // CCODE-796: over a cut, the scene goes on · CCODE-825: with who everybody in it is
   { key: "lastSceneDetail", builder: "gm_registry.lastSceneForGM", carries: ["the closing beat of the scene before, what was done in it, and who was there at the end"],
     reachedBy: "the first beat after a scene has ended, when the player is alone", spec: "CCODE-796 (Aevi's F178)", views: ["turn"],
     build: (env) => (env.sharedScene || env.sceneTurns?.length ? null : lastSceneForGM(env.character)) },

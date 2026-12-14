@@ -330,8 +330,8 @@ function domainAccessInner(ability, tier, domains, index, opts = {}) {
 
   // adjacent to primary (kin): free, but not the capstones
   if (ringDistance(trad, primary, index) === 1) return T < CAPSTONE_TIER
-    ? { allowed: true, penalty: 1, band: "adjacent", reason: "kin to your primary — free, no capstones" }
-    : { allowed: false, penalty: 1, band: "adjacent", reason: "near a people is not being of them — no capstones" };
+    ? { allowed: true, penalty: 1, band: "adjacent", reason: "a people beside your own: free, all but their highest crafts (the capstones)" }
+    : { allowed: false, penalty: 1, band: "adjacent", reason: "their highest crafts (the capstones) are for their own, and you only stand beside them" };
 
   // anything else reachable costs more (the existing cross-class penalty), scaling a little with distance
   const chosen = [primary, secondary, tertiary, ...acquired].filter(Boolean);
@@ -358,9 +358,9 @@ function domainAccessInner(ability, tier, domains, index, opts = {}) {
     const surcharge = Math.round((num(opts.skillCapacity?.antipodeLeanSurcharge, 2)) * lean);
     return T <= ceiling
       ? { allowed: true, penalty, band: "antipode", lean, leanSurcharge: surcharge,
-          reason: `the far pole of your own axis — to tier ${ceiling} at your present balance` }
+          reason: `the people opposite your own: as deep as tier ${ceiling}, with the crafts you carry now` }
       : { allowed: false, penalty, band: "antipode", lean, leanSurcharge: surcharge,
-          reason: `the far pole of your own axis — you have leaned too far from it to reach tier ${T} (yours tops out at ${ceiling}; carry more of that pole and it rises)` };
+          reason: `the people opposite your own: with the crafts you carry now you reach tier ${ceiling} of theirs, not ${T}. Carry more of theirs and you go deeper` };
   }
   return { allowed: true, penalty, band: "far", reason: `${Number.isFinite(steps) ? steps : "many"} steps from your nearest domain — costs more` };
 }

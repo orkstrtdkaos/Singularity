@@ -117,6 +117,27 @@ export function retag(text, names) {
   for (const { at, n } of firstSaid(s, names)) { out += `${s.slice(from, at)}[[${n.k}:${n.name}|${n.said}]]`; from = at + n.said.length; }
   return out + s.slice(from);
 }
+/** Is this word somebody else's name somewhere in it: "Ansel Orrow", where the only Ansel on record is Ansel Brae Tollen? A capital that only begins a sentence ("Then Ansel") is no name. Pure. */
+function inAnotherName(text, w, name) {
+  const own = new Set(plain(name).split(" ")), x = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), other = c => !!c && !own.has(plain(c)) && !NOT_A_NAME.test(c);
+  for (const m of text.matchAll(new RegExp(`(?<![\\p{L}\\p{N}])${x}(?![\\p{L}\\p{N}'’])`, "gu"))) {
+    if (other(/^ (\p{Lu}[\p{L}'’-]+)/u.exec(text.slice(m.index + w.length, m.index + w.length + 40))?.[1])) return true;
+    if (other(/[\p{Ll},;:] (\p{Lu}[\p{L}'’-]+) $/u.exec(text.slice(Math.max(0, m.index - 40), m.index))?.[1])) return true;
+  }
+  return false;
+}
+/** ⛔ CCODE-825 (Aevi's F227) · 0 OF 5. The rule was in the prompt, and beside it were the last three tellings with every name in them plain, because nobody had tagged those: what the GM reads of its own is how it writes. So its
+ *  own tellings are read back to it with who everybody is, whether it said so at the time or not. `lists`: { p, l } as for `resolveNames`; `folk`: the people on record, for a short name that only one of them goes by; `not`: the
+ *  player's own. ⛑ For the GM's eyes only: what a telling really tagged stays as it was, and is what is counted. The names, with the ones found by their spelling added. Pure. */
+export function namesTold(text, names, { lists = {}, folk = [], not = [] } = {}) {
+  const told = String(text || ""), out = [...arr(names)], has = n => out.some(x => plain(x.name) === plain(n)), own = new Set(arr(not).flatMap(n => [plain(n), ...plain(n).split(" ")]).filter(Boolean));
+  for (const k of ["p", "l"]) for (const e of arr(lists[k])) if (e?.id && properName(e.name) && !own.has(plain(e.name)) && !has(e.name) && told.includes(e.name) && wordAt(told, e.name) && !inAnotherName(told, e.name, e.name)) out.push({ k, id: e.id, name: e.name, said: e.name });
+  const by = new Map(), taken = w => out.some(x => x.said !== x.name && x.said === w);
+  for (const p of arr(folk)) for (const w of new Set(String(p?.name || "").replace(/\([^)]*\)/g, " ").split(/[\s,]+/))) if (w.length > 2 && /^\p{Lu}/u.test(w) && !NOT_A_NAME.test(w) && !own.has(plain(w))) by.set(w, by.has(w) && by.get(w).name !== p.name ? null : p);
+  let rest = out.reduce((t, n) => t.split(n.name).join(" "), told);
+  for (const [w, p] of by) if (p && p.name !== w && !has(p.name) && !taken(w) && wordAt(rest, w) && !inAnotherName(rest, w, p.name)) out.push({ k: "p", id: p.id, name: p.name, said: w });
+  return out.slice(0, 24);
+}
 /** …and for a mind, the keeper, anybody who finds people by their names: the whole name wherever only a part of it was said. Pure. */
 export function spelled(text, names) {
   return arr(names).filter(n => n?.k === "p" && n.name && n.said && n.said !== n.name && plain(n.said).split(" ").every(w => plain(n.name).split(" ").includes(w))).reduce((t, n) => {

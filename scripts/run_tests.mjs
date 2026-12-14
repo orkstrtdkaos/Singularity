@@ -65,6 +65,8 @@ const SUITES = [
   // `protectionFromCraft` both passed their own tests the whole time the chain was unreachable, so §4 runs a
   // real round and asks who is holding the wound afterwards.
   ["interpose_wiring", "node", ["tests/interpose_wiring.mjs"]],
+  // CCODE-825 (§22): every line a player is shown to explain something, read for house words, long sentences and sentences with nobody in them. The counts in po/PLAIN_WORDS.md may only go DOWN.
+  ["plain_words", "node", ["tests/plain_words.mjs"]],
   ["engine_map --check", "node", ["scripts/engine_map.mjs", "--check"]],
   // ⛔ WORK ORDER 2026-09-07 — the roster is DERIVED, and a derived doc with no gate is a stale doc carrying a promise.
   ["roster --check", "node", ["scripts/roster.mjs", "--check"]],

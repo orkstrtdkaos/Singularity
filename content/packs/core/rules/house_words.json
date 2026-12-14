@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "house_words",
+  "kind": "ui_copy",
+  "note": "CCODE-825 (SPEC_aevi_agent_architecture §22). The words this game means something of its own by. `find`: how one is recognised. `means`: what it is, said plainly, and what a tooltip says first, with the word after it. `with`: the plain words that count as having said so. `told`: it is also counted in the GM's tellings, for the test report; the others are ordinary words there (a rope has a braid, a ladder has rungs). tests/plain_words.mjs reads every line a player is shown against this list.",
+  "list": [
+    {"word": "substrate", "find": "\\bsubstrate\\b", "means": "how much power is in the ground", "with": "\\bpower\\b", "told": true},
+    {"word": "lattice", "find": "(?<!Grand )\\blattice\\b(?!-)", "means": "the power in the ground, where it lies in order", "with": "\\bpower\\b", "told": true},
+    {"word": "nanite", "find": "\\bnanites?\\b", "means": "dust too small to see that carries the power", "with": "\\b(?:dust|power)\\b", "told": true},
+    {"word": "precursor", "find": "\\bprecursors?\\b", "means": "left by those who were here before anybody", "with": "\\b(?:before|older|oldest|left)\\b", "told": true},
+    {"word": "signal", "find": "\\b(?:your|the|a) signal\\b", "means": "how clearly your craft comes through", "with": "\\bclear"},
+    {"word": "spectrum", "find": "\\b(?:spectrum|spectra|spectral)\\b", "means": "a scale with an opposite at each end", "with": "\\b(?:scale|between|opposite|suits?)\\b", "told": true},
+    {"word": "axis", "find": "\\b(?:axis|axes)\\b", "means": "a pair of opposites", "with": "\\b(?:opposites?|between|pairs?)\\b", "told": true},
+    {"word": "pole", "find": "\\bpoles?\\b", "means": "one of two opposites", "with": "\\b(?:opposites?|sides?|ends?)\\b"},
+    {"word": "antipode", "find": "\\bantipod(?:e|es|al)\\b", "means": "the people most unlike yours", "with": "\\b(?:opposite|unlike)\\b", "told": true},
+    {"word": "register", "find": "\\b(?:a|the|this|that|which|same) register\\b", "means": "the tone it is told in", "with": "\\btone\\b"},
+    {"word": "attunement", "find": "\\battune(?:d|s|ment)?\\b", "means": "how much you sense, and how well sitting still restores you", "with": "\\b(?:sense|how well|restores?)\\b", "told": true},
+    {"word": "aura", "find": "\\bauras?\\b", "means": "what somebody or something gives off around them", "with": "\\b(?:gives? off|around)\\b"},
+    {"word": "resonance", "find": "\\bresona(?:nce|nt|tes?)\\b", "means": "two things that strengthen each other", "with": "\\bstrengthens?\\b", "told": true},
+    {"word": "valence", "find": "\\bvalences?\\b", "means": "whether it is good or bad for you", "with": "\\b(?:good|bad)\\b", "told": true},
+    {"word": "braid", "find": "\\bbraid(?:s|ed|ing)?\\b", "means": "two crafts made into one", "with": "\\b(?:two crafts|both crafts|into one|as one)\\b"},
+    {"word": "foreclosure", "find": "\\bforeclos(?:e|es|ed|ure|ing)\\b", "means": "closed to you for good", "with": "\\b(?:closed|shut)\\b", "told": true},
+    {"word": "capstone", "find": "\\bcapstones?\\b", "means": "a people's highest craft", "with": "\\b(?:highest|last|top|deepest)\\b", "told": true},
+    {"word": "held", "find": "\\b(?:the|a|an) held\\b", "means": "somebody whose mind isn't their own", "with": "\\b(?:mind|command)"},
+    {"word": "lean", "find": "\\b(?:you|your|choices?|they|their|crafts?)\\b[^.?!]{0,30}\\blean(?:s|ed|ing)?\\b(?! (?:on|against|over|in|back|out)\\b)", "means": "what you mostly do", "with": "\\b(?:mostly|usually|more often|tend)\\b"},
+    {"word": "beat", "find": "\\b(?:this|next|last|every|each|per|that|\\d+) beats?\\b", "means": "a turn of the story", "with": "\\bturns?\\b"},
+    {"word": "rung", "find": "\\brungs?\\b", "means": "a step", "with": "\\bsteps?\\b"},
+    {"word": "canon", "find": "\\bcanon\\b", "means": "what is so in this world", "with": "\\b(?:is so|true for everyone|everybody)\\b"},
+    {"word": "the fiction", "find": "\\bthe fiction\\b", "means": "the story", "with": "\\bstory\\b"}
+  ]
+}

@@ -120,6 +120,18 @@ export function framesForGM(tellings) {
   const worn = framesOverused(tellings); if (!worn.length) return null;
   return `${worn.map(f => `"${f.frame}" has been in ${f.in} of the last ${Math.min(LOOK_BACK, arr(tellings).length)} tellings: ${f.words.slice(-4).map(w => `“${w.length > 90 ? `${w.slice(0, 90).replace(/\s+\S*$/, "")}…` : w}”`).join(", ")}.`).join("\n")}\n⛔ Not once in this telling: not ${worn.length > 1 ? "those frames" : "that frame"}, and nothing else out of the same trade or the same room. Most things need no comparison. Say what is done and what is there; if one is truly needed, make it of something that is in this scene.`;   // prose-cap-ok: a quotation in the prompt
 }
+/** ⛔ CCODE-825 (§22) · THE WORDS ONLY THIS GAME HAS, as the GM uses them: which were in a telling, and which of those stood with no plain word to say what they are. `list`: rules/house_words.json. Pure. */
+export function houseWordsIn(narration, list) {
+  const t = String(narration || "").replace(/\s+/g, " "), said = arr(list).filter(w => w.told && new RegExp(w.find, "i").test(t));
+  return { said: said.map(w => w.word), bare: said.filter(w => !new RegExp(w.with, "i").test(t)).map(w => w.word) };
+}
+/** …counted, for the test report. A word explained a few tellings ago needs no explaining again, so what counts is one that has not been in `before` either. Changes `character`. */
+export function noteHouseWords(character, before, narration, list) {
+  if (!narration || !arr(list).length) return null;
+  const now = houseWordsIn(narration, list), lately = new Set(arr(before).flatMap(b => houseWordsIn(b, list).said)), log = character._wordsTold || { tellings: 0, said: 0, bare: 0, words: {} }, bare = now.bare.filter(w => !lately.has(w)), words = { ...log.words };
+  for (const w of bare) words[w] = (words[w] || 0) + 1;
+  return character._wordsTold = { tellings: log.tellings + 1, said: log.said + now.said.length, bare: log.bare + bare.length, words };
+}
 /** Whether a telling did it again, for the test report: how many were told with the warning in front of them, and how many had the frame anyway. Changes `character`. */
 export function noteFrames(character, before, narration) {
   const worn = new Set(framesOverused(before).map(f => f.frame)); if (!worn.size || !narration) return null;

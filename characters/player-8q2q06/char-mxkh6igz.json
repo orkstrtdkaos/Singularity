@@ -10507,8 +10507,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797269557541,
-  "rev": 445,
+  "updatedAt": 1797269595335,
+  "rev": 446,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -14954,10 +14954,53 @@
         "what the Choir is to Ansel, and what the thin man meant would be 'plain' after it"
       ],
       "day": 7,
-      "beats": 2,
+      "beats": 0,
       "on": true,
       "seen": 7,
-      "at": "harmonic_heights_terrace"
+      "at": "harmonic_heights_terrace",
+      "is": "mystery",
+      "answer": "The thin man in the grey coat orchestrated the rope's failure to disrupt the lower terrace's water supply, feeding it into the Choir's expanding drift zone. Ansel signed out the coil and delivered it; the man used it to sabotage the line, then seeded false witness accounts to hide the deliberate act. The drift's growth demands a continuous poison source—cutting the rope diverts clean water away from the lower terrace into channels running toward the drift's hollow center, sustaining it.",
+      "clues": [
+        {
+          "what": "The second tally-board entry—the original, whole and unwiped—which Berrin has not offered, and which names who truly signed the coil out and to whom",
+          "where": "In Berrin's hut, in the drawer beneath the lamp, kept from sight"
+        },
+        {
+          "what": "The thin man's name, spoken or written, in any place where the grey coat has been seen or the coil has gone",
+          "where": "Ansel Orrow knows it, or will speak it if pressed on what the Choir promised him"
+        },
+        {
+          "what": "Water flow records or changed channel-marks showing the rerouted current from the severed line and its path toward the drift's known boundary",
+          "where": "The lower switchback and the channels feeding the bend where the rope was cut"
+        },
+        {
+          "what": "A second grey-coated figure or the thin man himself, observed moving toward the Choir's edge or toward the waste-treatment facility that feeds What Wakes Beneath",
+          "where": "Following the rerouted water upslope from the cut, or at the drift's singing boundary"
+        },
+        {
+          "what": "Proof that the thin man knew the rope was failing before Ansel brought the coil—a tool mark, a witness, or a confession that the coil was never meant to cut, but to anchor something into the failing…",
+          "where": "The rope's severed end, examined closely by Vell's own hand, or Ansel's admission of what the man told him to do with it"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "what-the-water-remembers",
+        "name": "What the Water Remembers"
+      },
+      "why": "The rope's failure is the first visible sign that What Wakes Beneath has begun harvesting the valley's resources. The thin man serves it; Ansel does not yet know what he has enabled.",
+      "herring": "Aske Verrel's cuff-threads and his presence at the bend: they point toward him as the rope-cutter, but the threads came loose when he carried the coil that morning, and he touched neither blade nor rope. The story of a careless hand…",
+      "end": "Ansel breaks when his mother comes to the door and sees him speaking to a Verist; he gives the thin man's name and admits what the coil was truly meant to anchor, and Vell carries that to Mara Wells and the water-runners, closing the loop between the rope's failure and the…",
+      "left": {
+        "how": "obvious",
+        "what": "Berrin, unable to bear the weight of the second entry and his own mark's entanglement with Ansel's act, offers the original tally-board to another crew or runner who comes asking; it surfaces in a larger investigation.",
+        "days": 6
+      },
+      "by": [
+        "thin man in grey coat",
+        "Ansel Orrow"
+      ],
+      "since": 7,
+      "filed": 1
     },
     {
       "id": "m3",
@@ -14966,10 +15009,53 @@
         "who the thin man in the grey coat is, and whether Aske Verrel knows him"
       ],
       "day": 7,
-      "beats": 2,
+      "beats": 0,
       "on": true,
       "seen": 7,
-      "at": "harmonic_heights_terrace"
+      "at": "harmonic_heights_terrace",
+      "is": "mystery",
+      "answer": "The thin man in the grey coat is a servant or agent of What Wakes Beneath, moving through the valley to poison its water sources and feed its expanding drift. He chose the rope at the lower terrace because it lies at the boundary between human settlement and the drift's growing reach. The facility runs again after a century dark; it needs water diverted from the living zones and channeled toward the drift's hollow center to sustain the unmoored Choir and whatever wakes beneath it.",
+      "clues": [
+        {
+          "what": "The thin man's connection to the old waste-treatment facility or to someone who tends it—a mark, a habit, a phrase, or a path he walks that leads that way",
+          "where": "Ansel Orrow, pressed on what the man told him, or any crew member who has seen him walk away from the bend"
+        },
+        {
+          "what": "Evidence that the rope was weakened deliberately before Ansel brought the coil, so the coil itself was used to anchor or guide the break, not cause it",
+          "where": "The rope's severed end, examined by someone who knows old hemp-work and sabotage"
+        },
+        {
+          "what": "A second act or sabotage at another water point in the lower terrace, carried out in the same style by the same hand, while Vell works on the rope",
+          "where": "Reports from other crew leaders, or Dray Pell's crew, or Mara Wells' runners working the water upstream"
+        },
+        {
+          "what": "The thin man's face or full name, witnessed by Quill's eye or given up by Ansel under oath, or overheard in conversation between Berrin and Ansel's mother",
+          "where": "Ansel Orrow's answer to Vell, or Quill's pencil-work, or at Ansel's mother's door when she asks who gave the coil to…"
+        },
+        {
+          "what": "Proof that the grey-coated man has visited the waste-treatment facility, or has been seen near the Choir's singing edge, or has spoken to someone who tends either place",
+          "where": "Mara Wells' knowledge of the facility or its present keepers; or following the drift's edge and asking who watches it"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-choir-that-means-nothing",
+        "name": "The Choir That Means Nothing"
+      },
+      "why": "He is not acting alone or for Ansel's small ends. His promise that 'it will all be plain after the Choir' means the Choir will spread far enough that the rope's cutting and its purpose will be obvious to everyone at…",
+      "herring": "Aske Verrel's standing word and his offer of the coil as the hemp's source: it is true as far as it goes, but it anchors suspicion to him and away from the man who gave Ansel the coil and the plan. Aske's presence at the bend was…",
+      "end": "Ansel speaks the name and Vell carries it to Dray and the water-runners; they set eyes on the thin man, follow him to the facility or the drift's edge, and bring back proof of his work. He does not run—he is not meant to be hidden, only delayed.",
+      "left": {
+        "how": "somebody",
+        "what": "Mara Wells or one of her runners works the water line and finds the diversion; they discover the thin man's name in the facility's log or from interrogating the present keepers, and the story comes to the Radiant leadership and the town guards before Vell can close it, forcing…",
+        "who": "Mara Wells",
+        "days": 8
+      },
+      "by": [
+        "thin man in grey coat"
+      ],
+      "since": 7,
+      "filed": 2
     },
     {
       "id": "m5",
@@ -14978,10 +15064,48 @@
         "who retied the tuck and sawed the line"
       ],
       "day": 7,
-      "beats": 2,
+      "beats": 0,
       "on": true,
       "seen": 7,
-      "at": "harmonic_heights_terrace"
+      "at": "harmonic_heights_terrace",
+      "is": "mystery",
+      "answer": "The original tally-board entry—whole, unwiped, in Berrin's hand—names the true signatory of the coil. Berrin kept it because lifting it would lift his own mark; it sits in the drawer beneath the lamp, a second accounting that proves what Ansel did and ties Berrin's hand to it. Berrin signed the coil out to Ansel knowing why Ansel wanted it, and he recorded it in the second entry in case the first was questioned. Keeping it hidden protects Ansel but also proves Berrin's own complicity.",
+      "clues": [
+        {
+          "what": "The drawer beneath the lamp in Berrin's hut, opened with his permission or permission withheld",
+          "where": "Berrin Haskeld Orrow's hut at the foot of the lower switchback, in the store-keeper's presence"
+        },
+        {
+          "what": "Berrin's hesitation or his hand's movement when asked plainly whether the board holds a second entry, or his eyes at the moment Vell names the keeper of the board",
+          "where": "In conversation with Vell, or under the lamp in his hut, or when Dray Pell's weight shifts in the doorway"
+        },
+        {
+          "what": "Corv Quarrie's knowledge of how a tally-board is kept and whether a second entry is standard practice in the upper store—a nod, a word, a handed memory",
+          "where": "Corv, in conversation with Vell or the crew, or in his own observation of the board's work"
+        },
+        {
+          "what": "Ansel Orrow's admission that Berrin made him a second mark, or that his mother knows the board holds two accounts and will say so if asked",
+          "where": "Ansel Orrow, pressed on the detail of how the coil left the store; or his mother, if Vell returns to the door after…"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "what-the-water-remembers",
+        "name": "What the Water Remembers"
+      },
+      "why": "The second entry is Berrin's insurance: if Ansel is taken, Berrin can produce it and claim he was deceived or that Ansel forged the first line. If Ansel runs, Berrin destroys it. As long as Vell keeps her word and the…",
+      "herring": "The wiped row and the smeared margin line: they draw the eye and hold suspicion, but the real proof lies in what was not wiped and was not offered. Berrin's admission of the wipe and his explanation of crowded boards serves to settle…",
+      "end": "Berrin, pressed by conscience or by Ansel's mother through the shuttered window, offers the drawer and the second entry without being asked; Vell takes it and the full chain of the coil's journey is proven.",
+      "left": {
+        "how": "cold",
+        "what": "Berrin destroys the second entry rather than risk it being found, and Vell never learns that he kept it; the trail stops with the wiped row and the margin line, and Ansel's full guilt cannot be proved beyond his own confession.",
+        "days": 3
+      },
+      "by": [
+        "Berrin Haskeld Orrow"
+      ],
+      "since": 7,
+      "filed": 3
     },
     {
       "id": "m6",
@@ -15061,10 +15185,10 @@
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 2,
+    "asked": 3,
     "failed": 2,
-    "mystery": 0,
-    "back": 0,
+    "mystery": 3,
+    "back": 3,
     "owed": 0,
     "mood": 0,
     "same": 0,
@@ -15073,11 +15197,41 @@
     "answered": 0,
     "letGo": 0,
     "left": 0,
-    "ms": 49967,
-    "read": 12029,
-    "wrote": 4400,
-    "log": [],
-    "error": "the answer had no files in it"
+    "ms": 88208,
+    "read": 18468,
+    "wrote": 7600,
+    "log": [
+      {
+        "day": 7,
+        "id": "m1",
+        "ask": "what the Choir is to Ansel, and what the thin man meant would be 'plain' after it",
+        "is": "mystery",
+        "to": "What the Water Remembers",
+        "bigger": true,
+        "why": "The rope's failure is the first visible sign that What Wakes Beneath has begun harvesting the valley's resources. The thin man serves it; Ansel does not yet know what he has enabled."
+      },
+      {
+        "day": 7,
+        "id": "m3",
+        "ask": "who the thin man in the grey coat is, and whether Aske Verrel knows him",
+        "is": "mystery",
+        "to": "The Choir That Means Nothing",
+        "bigger": true,
+        "why": "He is not acting alone or for Ansel's small ends. His promise that 'it will all be plain after the Choir' means the Choir will spread far enough that the rope's cutting and its purpose will be obvious to everyone at…"
+      },
+      {
+        "day": 7,
+        "id": "m5",
+        "ask": "who retied the tuck and sawed the line",
+        "is": "mystery",
+        "to": "What the Water Remembers",
+        "bigger": true,
+        "why": "The second entry is Berrin's insurance: if Ansel is taken, Berrin can produce it and claim he was deceived or that Ansel forged the first line. If Ansel runs, Berrin destroys it. As long as Vell keeps her word and the…"
+      }
+    ],
+    "cut": 1,
+    "cold": 0,
+    "moved": 0
   },
   "_routes": {
     "acts": 1,

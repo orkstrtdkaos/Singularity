@@ -980,6 +980,17 @@
             "from": "mind",
             "cost": "you revealed what you have learned of the ring's pattern",
             "big": true
+          },
+          {
+            "day": 3,
+            "scene": "5:3",
+            "turn": 3,
+            "did": "served",
+            "by": 0,
+            "how": "you laid out all four drawings in order, showing the pattern you found",
+            "want": "to know the full extent of what you have mapped before opening the ledgers",
+            "from": "mind",
+            "held": "one scene moves them once"
           }
         ]
       }
@@ -6636,8 +6647,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797288977500,
-  "rev": 235,
+  "updatedAt": 1797288979638,
+  "rev": 237,
   "corrections": [
     {
       "kind": "purse",
@@ -9044,13 +9055,13 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 27,
+    "asked": 28,
     "failed": 0,
-    "ms": 31831,
-    "read": 72957,
-    "wrote": 1491,
+    "ms": 33496,
+    "read": 76248,
+    "wrote": 1588,
     "against": 1,
-    "out": 1,
+    "out": 2,
     "untold": 0,
     "dropped": 12,
     "log": [
@@ -9072,6 +9083,17 @@
         "so": "What lies behind \"where in Wellspring a figurist or cogitant who reads closing paths can be found\", and Maren Tollaway doesn't know: Marrow is a threnodist or cogitant who reads closing paths. It lives in the net-menders' shed, perched on a rack behind where Maren stands. The net-mender knows this and has kept it hidden; it has not spoken aloud to Maren, only shifted and clacked its beak. Marrow is bound to the…",
         "why": "Line 1 says Marrow is perched on a rack behind where Maren stands, not on the bench rail",
         "of": 2,
+        "secret": true,
+        "told": true
+      },
+      {
+        "day": 3,
+        "at": "2026-12-14T22:56:18.957Z",
+        "kind": "out",
+        "words": "Corvane has not turned a page in some while",
+        "so": "What lies behind \"Corvane's glance toward the shed side: what he already knows about it\", and Maren Tollaway doesn't know: Corvane's glance toward the shed side tells Maren that he knows she has read the held thing's containment from the gaps and spirals she mapped, and he has named Sol Tidewell to keep the secret in the ledger-keepers' hands where it can be managed, rather than letting Maren ask the shed guardians…",
+        "why": "Tells that Corvane knows Maren read the held thing's containment and named Sol to manage the secret in ledger-keepers' hands",
+        "of": 3,
         "secret": true,
         "told": true
       }
@@ -9961,9 +9983,9 @@
         "costed": 9,
         "plain": 48518,
         "kept": 397761,
-        "checked": 7,
+        "checked": 8,
         "read": 246822,
-        "out": 1
+        "out": 2
       }
     },
     "pairs": [
@@ -10620,15 +10642,15 @@
     },
     "n": 3,
     "since": "2026-12-14T22:54:44.107Z",
-    "beats": 2,
-    "asked": 2,
+    "beats": 3,
+    "asked": 3,
     "failed": 0,
-    "ms": 3781,
-    "read": 2741,
-    "wrote": 302,
+    "ms": 5914,
+    "read": 4274,
+    "wrote": 484,
     "up": 1,
     "down": 1,
-    "held": 0,
+    "held": 1,
     "talk": 0,
     "moves": [
       {
@@ -10654,6 +10676,18 @@
         "want": "to know who has read the held thing's shape and verify it against the ledger's oldest records",
         "how": "you drew the closed ring from memory, showing Sol you had read it truly",
         "held": "",
+        "from": "mind"
+      },
+      {
+        "day": 3,
+        "id": "sol-tidewell-old-counts",
+        "name": "Sol Tidewell",
+        "was": 2,
+        "by": 0,
+        "now": 2,
+        "want": "to know the full extent of what you have mapped before opening the ledgers",
+        "how": "you laid out all four drawings in order, showing the pattern you found",
+        "held": "one scene moves them once",
         "from": "mind"
       }
     ],

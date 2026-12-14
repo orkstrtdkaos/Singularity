@@ -48,6 +48,7 @@ Erik, 12-12 and again 12-13: *"You get tunnel vision... check the full image bef
 
 - **Element refs go stale fast.** The page re-renders. Use a fresh `find` right before a click, or click by text in JavaScript (`[...document.querySelectorAll('button.choice')].find(b => b.innerText.startsWith('…')).click()`), then confirm something changed.
 - **Browser dialogs freeze the extension.** Before a click that may raise `confirm`/`prompt`, override them for that one click, then put them back.
+- **Never click a box and type into it in the same breath.** A click by a stale ref fails, and the typing then goes to the page, where a key can be a shortcut (Session 40: it only scrolled, but it could have pressed something). Click by a fresh ref, check `document.activeElement` is the box, then type, then check the box's value before Do it.
 - **Read a long telling in slices** with JavaScript (`main.innerText`, from the act's text onward). Page-text reads get cut off.
 - **Time each turn**, click to full telling. It's playtest data.
 - **Make the wait loop watch for the end of the turn, not only for the thing you hope to see.** In Session 39 three turns were timed by a loop that only broke on a road card, so each ran to its own limit and the time came out "≤25 s". Break when the new act's "▸" line, its d100 line and fresh choices are all on the page.

@@ -54,7 +54,7 @@ const { GM_CONTEXT, registryKeys } = await import("../engine/gm_registry.js");
 const gmSrc = read("engine/gm.js");
 
 // The consumer's declared appetite: the tierParts() destructure.
-const destructMatch = gmSrc.match(/export function tierParts\(ctx\) \{\s*const \{ ([^}]+) \} = ctx;/);
+const destructMatch = gmSrc.match(/export function tierParts\(ctx[^)]*\) \{\s*const \{ ([^}]+) \} = ctx;/);
 check("gm.js tierParts destructure found", !!destructMatch);
 const consumed = new Set((destructMatch?.[1] || "").split(",").map(s => s.trim()).filter(Boolean));
 const provided = new Set(registryKeys());
@@ -63,7 +63,10 @@ const unprovided = [...consumed].filter(k => !provided.has(k));
 check(`every key gm.js consumes has a registry row (${consumed.size} keys)`, unprovided.length === 0,
   `consumed but NEVER provided — can never land: ${unprovided.join(", ")}`);
 
-const unconsumed = [...provided].filter(k => !consumed.has(k));
+// ⛔ CCODE-827 (§17): a row with a `say` puts its own words in the part that is sent fresh every turn, and one `within` another is said in that one's block. gm.js never names either.
+const says = new Set(GM_CONTEXT.filter(r => typeof r.say === "function").map(r => r.key));
+const saidElsewhere = r => says.has(r?.within) && new RegExp(`\\bc\\.${r.key}\\b`).test(String(GM_CONTEXT.find(x => x.key === r.within).say));
+const unconsumed = [...provided].filter(k => !consumed.has(k) && !says.has(k) && !saidElsewhere(GM_CONTEXT.find(r => r.key === k)));
 check(`every registry row lands in gm.js (${provided.size} rows)`, unconsumed.length === 0,
   `registered but never read — a value with no reader: ${unconsumed.join(", ")}`);
 
@@ -73,6 +76,14 @@ for (const row of GM_CONTEXT) {
   if (!whole) check(`registry row "${row.key || "?"}" declares key/builder/carries/reachedBy/spec/views/build`, false);
 }
 check("all registry rows declare their full chain (builder/carries/reachedBy/spec/views/build)", true);
+
+// ⛔ CCODE-827 (§17): WHERE A ROW GOES AND HOW OFTEN IT CHANGES ARE DECLARED ON IT, and nothing is put in the fresh part by hand.
+const { SLOTS, CHANGES } = await import("../engine/slots.js");
+const unplaced = GM_CONTEXT.filter(r => !Object.hasOwn(SLOTS, r.slot) || !Object.hasOwn(CHANGES, r.changes)).map(r => r.key);
+check(`every registry row says its slot and how often it changes (${GM_CONTEXT.length} rows)`, unplaced.length === 0, `no slot, or no word on how often it changes: ${unplaced.join(", ")}`);
+const freshButStill = GM_CONTEXT.filter(r => says.has(r.key) && r.changes !== "turn").map(r => r.key);
+check("a row that is sent fresh every turn is one that changes every turn", freshButStill.length === 0, `sent fresh and said to keep still, so it belongs above a cache point: ${freshButStill.join(", ")}`);
+check("no line in gm.js puts anything in the fresh part by hand", !/\bplayer\.push\(/.test(gmSrc), "a new piece of context is a new registry row with a slot and a `say`");
 
 // ---------- 2. call-site discipline ----------
 const appSrc = read("app.js");

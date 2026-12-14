@@ -7181,7 +7181,7 @@ await (async () => {
   const stateSrc191 = readFileSync(new URL('../engine/state.js', import.meta.url), 'utf8');
   check("191: world_clock.json is loaded and rides on CONTENT.worldClock", /loadRule\("world_clock"/.test(stateSrc191) && /worldClock,/.test(stateSrc191));
   const gmSrc191 = readFileSync(new URL('../engine/gm.js', import.meta.url), 'utf8');
-  check("191: the CURRENT TIME block shows the world COUNT, never a shared calendar day", /World time \(the shared count, spoken as the people here count it\): \$\{worldCountLabel\}/.test(gmSrc191) && !/Shared world calendar/.test(gmSrc191));
+  check("191: the CURRENT TIME block shows the world COUNT, never a shared calendar day", /World time \(the shared count, spoken as the people here count it\): \$\{c\.worldCountLabel\}/.test(readFileSync(new URL('../engine/gm_registry.js', import.meta.url), 'utf8')) && !/Shared world calendar/.test(gmSrc191));   // CCODE-827: the row says its own block
 }
 
 // --- SNG-191 §4 assignments: the pure model + the delegateOps capture (the world honours delegated work) ---
@@ -24631,7 +24631,7 @@ await (async () => {
     check("679/S3: ⛔ the channel has the shape of the others — in the response schema, the doctrine, the salvageable and claim-backed lists; the block is a registered section the GM reads; the app applies it through `applyMapOp` after the hold ops and says the world's word",
       /"mapOps": \[\{"op": "damaged\|ruined\|destroyed\|repaired\|moved\|renamed\|added\|revealed\|hidden"/.test(gmS3) && /"mapOps": THE MAP IS STATE, AND IT CHANGES ONLY HERE/.test(gmS3)
       && /SALVAGEABLE_OPS = \["strikeOps", "holdingOps", "mapOps",/.test(gmS3) && /"debtOps", "mapOps", "deeds"/.test(gmS3)
-      && /key: "mapHere", builder: "mapstate\.mapOpsForGM \(SNG-679 S3\)"/.test(regS3) && /if \(mapHere\) world\.push\(mapHere\);/.test(gmS3)
+      && /key: "mapHere", slot: "world", changes: "scene", builder: "mapstate\.mapOpsForGM \(SNG-679 S3\)"/.test(regS3) && /if \(mapHere\) world\.push\(mapHere\);/.test(gmS3)
       && /applyStep\("mapOps", \(\) => \{/.test(appS3) && /const res = applyMapOp\(character, op, \{ content: CONTENT, worldDay: absoluteWorldDay\(\), hereId: location\?\.id, layout, visible, recordOf,/.test(appS3)
       && appS3.indexOf('applyStep("holdingOps"') < appS3.indexOf('applyStep("mapOps"') && appS3.indexOf('applyStep("mapOps"') < appS3.indexOf('applyStep("holdTrades"'));
   }

@@ -13,6 +13,7 @@ import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standi
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
 import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
 import { resolveNames, namesTold, countNames, tagsSaid, whichOne, whoIsWho, spelled, spelledRows } from "./engine/tags.js";   // CCODE-822: names that know who they are
+import { ORDERS, CHANGES, byChange, rowFor, noteOrder, costOf, ordersSaid } from "./engine/slots.js";   // CCODE-827: the prompt in fixed places, behind a switch
 import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
@@ -130,7 +131,7 @@ import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkill
 import { toolkitForGM } from "./engine/toolkit.js";
 import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
-import { assembleGMContext, namesFreeHere } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
+import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
 import { harmGateFor, harmTargetFor, departureGateFor, guessedDestination, guessHolds, ownMoves, isNearStep, placeSlip, takesTheRoad, leftTheRoom, isConsequentialMove, isSpeechAct, isRemoteContact, personDestination, sanitizeOfferIntent, intentNoteFor, splitLedgerEvents } from "./engine/intent.js"; // SNG-145: intent confirmation for costly acts (Law 9 in the play loop); SNG-188: speech-act guard; SNG-228: person-as-place guard; CCODE-158: one departure definition for both doors; CCODE-159: remote contact is not travel
 import { resolveWaygateTransit, routeGmMoveTo, isNetworkGate, networkGatesFrom, gateHopCost, aimsOpen } from "./engine/waygate.js";
@@ -240,7 +241,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.35.4";
+const APP_VERSION = "2.35.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -3629,7 +3630,8 @@ function devReportNow() {
     build: APP_VERSION,
     vocabulary: [...OP_VOCABULARY].filter(k => k !== "narration" && k !== "choices"),
     promptRows: character?._promptRows || null,
-    promptBlocks: promptLogSaid(character?._promptBlocks),
+    promptBlocks: promptLogSaid(character?._promptBlocks, GM_CONTEXT),
+    orders: ordersSaid(character?._orderTrial),
     nameTags: tagsSaid(character?._nameTags),
     contentCounts: CONTENT ? { locations: Object.keys(CONTENT.locations || {}).length,
       abilities: Object.keys(CONTENT.abilities || {}).length, npcs: Object.keys(CONTENT.npcs || {}).length } : null,
@@ -4584,7 +4586,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. Whoever else the last telling showed doing something is asked too, in short, on the cheap model. It is <strong>one more call for each of them: two people in full and four in short at most</strong>. They all go at the same time, on the key this browser plays with, and take a few seconds more. The page then shows what they wanted, and can tell the same turn without it. On in developer play until you switch it off here; <code>?mind=0</code> in the address leaves it off for one visit.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}${(() => { const s = character?._mindTrial?.short, w = character?._mindTrial?.scenes; return `${s?.asked ? ` In short, ${s.asked} time${s.asked === 1 ? "" : "s"}${s.failed ? `, ${s.failed} with no answer` : ""}; on average ${(s.ms / s.asked / 1000).toFixed(1)} seconds, ${Math.round(s.read / s.asked)} tokens read and ${Math.round(s.wrote / s.asked)} written.` : ""}${w?.turns ? ` A turn asks ${(w.people / w.turns).toFixed(1)} people and waits ${(w.ms / w.turns / 1000).toFixed(1)} seconds for all of them together.` : ""}`; })()}</span>
     </div>${mindRecordHTML()}
-    ${stepsHTML()}${promptLogHTML()}${nameTagsHTML()}
+    ${stepsHTML()}${promptLogHTML()}${ordersHTML()}${nameTagsHTML()}
     <div class="mach-lever"><span class="mach-label">The Canon keeper (trial)</span>
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
@@ -12442,8 +12444,11 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
   const asWas = { character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null };
   const before793 = minded || foeMinded ? { ...turnCtx354, npcMindDetail: null, foeMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
-  if (isDevMode()) try { const parts = promptParts(tierParts(turnCtx354)), mine = _promptWas?.id === character.id ? _promptWas.parts : null; countPrompt(character._promptBlocks = character._promptBlocks || {}, parts, mine); _promptWas = { id: character.id, parts }; } catch (err) { console.warn("[prompt log]", err?.message); }   // CCODE-821
-  const result = await gmTurn(turnCtx354, { tier });
+  const order827 = orderNow();   // CCODE-827: today's, unless a developer's address says otherwise
+  const before827 = order827 === "today" ? null : { ...turnCtx354, ...structuredClone(asWas) };
+  if (isDevMode()) try { const sent = tierParts(turnCtx354, order827), parts = promptParts(order827 === "cheap" ? { ...sent, ...byChange(sent, turnCtx354, GM_CONTEXT) } : sent, t => rowFor(t, turnCtx354, GM_CONTEXT)), mine = _promptWas?.id === character.id && _promptWas.order === order827 ? _promptWas.parts : null; countPrompt(character._promptBlocks = character._promptBlocks || {}, parts, mine); _promptWas = { id: character.id, order: order827, parts }; } catch (err) { console.warn("[prompt log]", err?.message); }   // CCODE-821
+  const result = await gmTurn(turnCtx354, { tier, order: order827 });
+  if (isDevMode()) toldInOrder(result, order827, before827, tier);
   busy = false;
   if (!result.ok && character.askingAlong) delete character.askingAlong.sent;   // CCODE-797: nobody has heard it yet
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
@@ -12630,6 +12635,7 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     if (list.length < CHECK.few) return;
     askCheck(mine, turn.narration, list, { did: words, degree: resolution?.degree || null, moved: movedBy(turn), names: whoIsWho(turn.names) }).then(r => {
       mine._continuity = noteCheck(mine._continuity, r, { day });
+      if (!r.error) countOrder(turn._order, { checked: 1, against: r.found.some(f => f.kind !== "out") ? 1 : 0, out: r.found.some(f => f.kind === "out") ? 1 : 0 }, mine);   // CCODE-827
       for (const f of r.found) console.info(`[check] ${f.kind === "out" ? "said what only the GM should know" : "against the record"}: "${f.words}"`);
       if (r.error) console.warn(`[check] ${r.error}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
@@ -12774,10 +12780,10 @@ async function peopleStep({ now = false } = {}) {
 const LANDS = { intrudes: "would come up in front of you", waits: "would wait for a pause: it touches something you have in hand", lies: "would be there for you to find" };
 /** CCODE-821 (§17, step 1): which parts of the prompt change from turn to turn, on the developer's page. */
 function promptLogHTML() {
-  const l = promptLogSaid(character?._promptBlocks); if (!l) return "";
+  const l = promptLogSaid(character?._promptBlocks, GM_CONTEXT); if (!l) return "";
   return `<div class="mach-lever"><span class="mach-label">What changes in the GM's prompt</span>
       <span class="hint">Counted over ${l.turns} turn${l.turns === 1 ? "" : "s"}${l.compared ? `, ${l.compared} of them against the turn before. From the top, <strong>${l.sameFromTop}%</strong> of it was word for word what was sent last time (about ${l.chars.toLocaleString("en-US")} characters a turn, after the fixed rules). What broke the run most: ${esc(l.breaksAt.slice(0, 3).map(b => `${b.block} (${b.times})`).join(", "))}.` : ". The next turn has something to be compared with."}</span>
-    </div>${l.compared ? `<details class="mind-waiting"><summary>Every part, the dearest first (${l.blocks.length})</summary>${l.blocks.map(b => `<div class="mind-grown"><span><strong>${esc(b.block)}</strong> <span class="hint">${esc(b.tier)}</span>: sent ${b.sent}, ${b.changed == null ? "never twice running" : `changed ${b.changed}% of the time`}, ${b.chars.toLocaleString("en-US")} characters</span></div>`).join("")}</details>` : ""}`;
+    </div>${l.wrong.length ? `<details class="mind-waiting" open><summary>Said to change less often than it does, or more (${l.wrong.length})</summary>${l.wrong.map(w => `<div class="mind-grown"><span><strong>${esc(w.block)}</strong> <span class="hint">${esc(w.row)}</span>: its row says ${esc(CHANGES[w.says])}, and it changed in ${w.changed}% of ${w.of} turns</span></div>`).join("")}</details>` : ""}${l.compared ? `<details class="mind-waiting"><summary>Every part, the dearest first (${l.blocks.length})</summary>${l.blocks.map(b => `<div class="mind-grown"><span><strong>${esc(b.block)}</strong> <span class="hint">${esc(b.tier)}</span>: sent ${b.sent}, ${b.changed == null ? "never twice running" : `changed ${b.changed}% of the time`}, ${b.chars.toLocaleString("en-US")} characters</span></div>`).join("")}</details>` : ""}`;
 }
 function nameTagsHTML() {   // CCODE-822
   const t = tagsSaid(character?._nameTags); if (!t) return "";
@@ -12866,7 +12872,7 @@ function grownRows(rec) {
   const all = growthOf(rec, { day: absoluteWorldDay(), rung: mindRung(rec) });
   return all.filter(g => !g.state).map(g => row(g, true)).join("") + all.filter(g => g.state).map(g => row(g, false)).join("");
 }
-const votes = (attr, better, label1 = "With the mind") => [["with", label1], ["without", "Without it"], ["same", "No difference"]].map(([w, label]) => `<button class="dev-fire" ${attr} data-mind-better="${w}" ${better === w ? "disabled" : ""}>${label}</button>`).join("");
+const votes = (attr, better, label1 = "With the mind", label2 = "Without it") => [["with", label1], ["without", label2], ["same", "No difference"]].map(([w, label]) => `<button class="dev-fire" ${attr} data-mind-better="${w}" ${better === w ? "disabled" : ""}>${label}</button>`).join("");
 /** CCODE-818: the ones at the edge of the scene, in a line each, and what they cost together. */
 const edgesHTML = (edge) => (edge.length ? `<div class="dev-title">🎭 At the edge of it (short, dev only)</div>${edge.map(x => `<div><strong>${esc(x.who)}</strong>${x.mind.why ? ` <strong>Why:</strong> ${esc(x.mind.why)}${x.mind.keep ? ` <span class="hint">(they keep this back)</span>` : ""}` : ""} <strong>Wants:</strong> ${esc(x.mind.wants)}${x.mind.does ? ` <strong>Would:</strong> ${esc(x.mind.does)}` : ""}</div>`).join("")}<div class="dev-hint">Asked at the same time, on the cheap model: ${(Math.max(...edge.map(x => x.ms)) / 1000).toFixed(1)} seconds for the slowest, ${edge.reduce((n, x) => n + x.read, 0)} tokens read and ${edge.reduce((n, x) => n + x.wrote, 0)} written. Nothing of this goes on a sheet.</div>` : "");
 function mindHTML(narration, turn = null) {
@@ -12889,13 +12895,55 @@ function wireMind() {
   const other = el.querySelector("[data-mind-other]"), { ctx: before793 } = m;
   if (other) other.onclick = async () => {
     const mine = character; m.asking = true; m.failed = null; paintMind();
-    const r = await gmTurn(before793, { tier: m.tier }).catch(err => ({ ok: false, error: err?.message }));
+    const r = await gmTurn(before793, { tier: m.tier, order: m.turn?._order || "today" }).catch(err => ({ ok: false, error: err?.message }));
     m.asking = false;
     if (r.ok && r.turn?.narration && character === mine) { m.pair = notePair(trialOf(m), { who: m.minds.map(x => x.who).join(" and ") || "the Canon keeper", mind: m.minds.length > 1 ? m.minds.map(x => ({ who: x.who, ...x.mind })) : m.minds[0]?.mind || m.kept.truths.map(t => smartClamp(t.text, 160)), withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(character); }
     else m.failed = r.error || "the reply came back empty";
     paintMind();
   };
-  for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => { if (noteBetter(trialOf(m), m.pair, b.dataset.mindBetter)) { saveCharacter(character); paintMind(); } };
+  for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => {
+    const was = m.pair?.better; if (!noteBetter(trialOf(m), m.pair, b.dataset.mindBetter)) return;
+    if (!m.minds.length) countOrder(m.turn?._order, { ...(was ? { [`list_${was}`]: -1 } : {}), [`list_${b.dataset.mindBetter}`]: 1 });   // CCODE-827: whether the keeper's list reads better, per order
+    saveCharacter(character); paintMind();
+  };
+}
+/* ── CCODE-827 · THE GM'S PROMPT IN FIXED PLACES (Aevi's architecture §17; `slots.js`) ── Erik, 12-14: "deliver that back in pieces that are the same type of pieces in the same locations."
+ * ⛔ NOBODY PLAYS WITH IT UNASKED: without `?slots=` in a developer's address every prompt is what it was, letter for letter. `?slots=1`: the part sent fresh every turn stands in fixed places. `?slots=2`: that, and what changes every turn
+ * comes out of the cached part. At a party's table it stays as it was. Every telling in developer play is counted under its order, so the two can be held side by side. */
+const orderNow = () => { try { const n = new URLSearchParams(location.search).get("slots"); return isDevMode() && !tableOn() ? { 1: "slots", 2: "cheap" }[n] || "today" : "today"; } catch { return "today"; } };
+let _orderTold = null;   // the last turn told in another order, for the side by side: never saved
+const countOrder = (order, found, who = character) => { if (order && who) who._orderTrial = noteOrder(who._orderTrial, order, found); };
+function toldInOrder(result, order, ctx, tier) {
+  if (!result?.ok || !result.turn) return;
+  result.turn._order = order; countOrder(order, { turns: 1, ...costOf(result.used) });
+  _orderTold = ctx ? { ctx, order, tier, told: result.turn.narration || "", turn: result.turn } : null;
+}
+function orderHTML(narration, turn = null) {
+  const m = _orderTold; if (!m || (turn !== m.turn && !isTelling({ narration: m.told }, narration))) return "";
+  return `<div class="dev-panel" id="order-trial"><div class="dev-title">🧩 The GM's prompt for this turn was ${ORDERS[m.order]} (trial, dev only)</div>
+    ${m.pair ? `<div class="dev-title">The same turn, with the prompt as it is today</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, "In fixed slots", "As it is today")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
+      : `<div class="dev-btns"><button class="dev-fire" data-order-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : "Tell the same turn with the prompt as it is today"}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
+}
+function paintOrder() { const el = document.getElementById("order-trial"); if (el && _orderTold) { el.outerHTML = orderHTML(_orderTold.told, _orderTold.turn); wireOrder(); } }
+function wireOrder() {
+  const el = document.getElementById("order-trial"), m = _orderTold; if (!el || !m) return;
+  const other = el.querySelector("[data-order-other]"), { ctx: before827 } = m;
+  if (other) other.onclick = async () => {
+    const mine = character; m.asking = true; m.failed = null; paintOrder();
+    const r = await gmTurn(before827, { tier: m.tier }).catch(err => ({ ok: false, error: err?.message }));
+    m.asking = false;
+    if (r.ok && r.turn?.narration && character === mine) { mine._orderTrial = mine._orderTrial || noteOrder(null, m.order); m.pair = notePair(mine._orderTrial, { who: m.order, mind: null, withIt: m.told, without: r.turn.narration }); Object.defineProperty(m.pair, "full", { value: r.turn.narration }); saveCharacter(mine); }
+    else m.failed = r.error || "the reply came back empty";
+    paintOrder();
+  };
+  for (const b of el.querySelectorAll("[data-mind-better]")) b.onclick = () => { if (noteBetter(character._orderTrial, m.pair, b.dataset.mindBetter)) { saveCharacter(character); paintOrder(); } };
+}
+/** Machine's page of it: each order beside the others, as far as they have been played. */
+function ordersHTML() {
+  const s = ordersSaid(character?._orderTrial), n = (x, one, many) => `${x} ${x === 1 ? one : many}`, b = s?.better;
+  return `<div class="mach-lever"><span class="mach-label">The order of the GM's prompt (trial)</span>
+      <span class="hint">The GM is told the same things in every order. Only where each thing stands is different, and <strong>without a switch it is as it is today</strong>. With <code>?slots=1</code> in the address, the part sent fresh every turn stands in fixed places. <code>?slots=2</code> does that too, and puts what changes every turn after the part that is kept, which should cost less. A button under the telling then tells the same turn as it is today, so you can hold the two side by side.${b && (b.with || b.without || b.same) ? ` Read side by side: the slots were better ${n(b.with, "time", "times")}, today's order ${n(b.without, "time", "times")}, and ${n(b.same, "time", "times")} there was no difference.` : ""}</span>
+    </div>${s ? `<details class="mind-waiting" open><summary>What each order has done so far</summary>${s.rows.map(r => `<div class="mind-grown"><span><strong>${ORDERS[r.order].replace(/^./, c => c.toUpperCase())}:</strong> ${n(r.turns, "telling", "tellings")}${r.cost != null ? `. To read, each cost as much as about ${r.cost.toLocaleString("en-US")} tokens sent plain, and ${r.fromCache}% of it was kept from before` : ""}. ${r.checked ? `${r.against} of ${n(r.checked, "telling", "tellings")} read afterwards went against the record and ${r.out} said a secret.` : "None was read against the record."} A worn comparison came back ${n(r.again, "time", "times")}, and money was told and not sent ${n(r.money, "time", "times")}.${r.list.with || r.list.without || r.list.same ? ` The keeper's list: better with it ${r.list.with}, without it ${r.list.without}, no difference ${r.list.same}.` : ""}</span></div>`).join("")}</details>` : ""}`;
 }
 /** Machine's part of it: what changed on people's sheets, and the pairs nobody has judged. A reload loses the panel under the telling; these stay. */
 function mindRecordHTML() {
@@ -14285,6 +14333,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (!ask && (turn._finished || short812)) character._toldShort = [...(character._toldShort || []), { at: new Date().toISOString(), finished: !!turn._finished }].slice(-10);
     const told809 = ask || turn._round || settled || short812 ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
     if (!ask) { if (short812 || told809?.ask) character._moneyTold = short812 || told809.ask; else delete character._moneyTold; }
+    if (!ask && (short812 || told809?.ask || told809?.settle)) countOrder(turn._order, { money: 1 });   // CCODE-827: told, and the GM's ops didn't have it
     const sent = told809?.settle ? [told809.settle] : turn.exchangeOps || [];
     const rec = applyMoneyOps(character, sent, {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
@@ -15191,7 +15240,8 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   let endedIn = null;   // who was there when it ended
   if (turn.sceneSummary) {
     if (isDevMode()) noteHouseWords(character, sceneTurns.map(t => t?.narration).filter(Boolean), turn.narration, CONTENT.houseWords);   // CCODE-825: words only this game has, with nothing to say what they are
-    if (!turn._round) noteFrames(character, sceneTurns.map(t => t?.narration).filter(Boolean), turn.narration);   // CCODE-809: was it asked not to say it that way again, and did it?
+    const worn809 = character._framesTold?.again || 0; if (!turn._round) noteFrames(character, sceneTurns.map(t => t?.narration).filter(Boolean), turn.narration);   // CCODE-809: was it asked not to say it that way again, and did it?
+    if ((character._framesTold?.again || 0) > worn809) countOrder(turn._order, { again: 1 });   // CCODE-827
     sceneTurns.push(ownRow(turn, { did: did797, degree: resolution?.degree, at: new Date().toISOString(), day: storyDay() })); // SNG-081: keep the player's half
     if (sceneTurns.length > SCENE_TURN_CAP) sceneTurns = sceneTurns.slice(-SCENE_TURN_CAP); // CCODE-02: bounded storage
     sceneTurns = keepWords(sceneTurns, storyDials().keep); character.storyBefore = keepBefore(character.storyBefore, sceneTurns, storyDials().keep);   // CCODE-778
@@ -31780,6 +31830,7 @@ function renderPlay(turn, opts = {}) {
   }
   if (slots) main += `<div id="table-chat-slot"></div>`;
   main += mindHTML(turn?.narration, turn);   // CCODE-793: nothing at all unless the trial is on
+  main += orderHTML(turn?.narration, turn);   // CCODE-827: nothing at all without ?slots=
   if (turn?.narration && !opts.thinking) main += workHTML(true);   // CCODE-820
   if (isDev()) {
     const flavors = ["beneficial", "benign", "beautiful", "dangerous", "theft", "chase", "fight"];
@@ -31863,7 +31914,7 @@ function renderPlay(turn, opts = {}) {
   }
   for (const btn of app.querySelectorAll("[data-travel]")) btn.onclick = () => travelTo(btn.dataset.travel);
   for (const btn of app.querySelectorAll("[data-fire]")) btn.onclick = () => { if (!busy) fireEncounter(btn.dataset.fire, { dev: true }); };
-  wireMind();
+  wireMind(); wireOrder();
   for (const btn of app.querySelectorAll("[data-mindtry]")) btn.onclick = () => mindTry(btn.dataset.mindtry);
   for (const btn of app.querySelectorAll("[data-fire-aggro]")) btn.onclick = () => { if (!busy) fireEncounter(btn.dataset.fireAggro, { dev: true, aggressor: true }); };
   for (const btn of app.querySelectorAll("[data-join]")) btn.onclick = async () => {

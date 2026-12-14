@@ -96,7 +96,7 @@ import { partnersOf, partnerActionForGM } from "./partyvoice.js";   // CCODE-773
 import { tableForGM } from "./table.js";   // CCODE-774: the party's one cast
 import { partyTimeForGM } from "./partytime.js";
 import { strandsForGM } from "./strands.js";   // CCODE-792
-import { narrativeRegister } from "./gm.js";
+import { narrativeRegister, resolutionForGM } from "./gm.js";
 import { livingWorldForGM } from "./generate.js";
 import { standingForGM } from "./standing.js"; // BATCH-12 §3
 import { renderNamesDeep, offerNames } from "./names.js"; // SNG-182
@@ -124,13 +124,13 @@ const ALL = ["turn", "ask", "quest", "gambit"];
 
 export const GM_CONTEXT = [
   // ---- core: present in every view ----
-  { key: "character", builder: "env passthrough", carries: ["identity", "attributes", "state"],
+  { key: "character", slot: "people", changes: "turn", heads: ["CHARACTER\n"], builder: "env passthrough", carries: ["identity", "attributes", "state"],
     reachedBy: "always", spec: "§7", views: ALL,
     build: (env) => env.character },
-  { key: "location", builder: "app.hereNow → worldtick.effectiveLocation", carries: ["place", "spectrum", "regionId"],
+  { key: "location", slot: "world", changes: "scene", heads: ["LOCATION: ", "QUEST SEEDS", "LOCAL REPUTATION"], builder: "app.hereNow → worldtick.effectiveLocation", carries: ["place", "spectrum", "regionId"],
     reachedBy: "always", spec: "§9", views: ALL,
     build: (env) => env.location },
-  { key: "region", builder: "worldtick.buildRegionView + state.eventsForGM", carries: ["region facts", "active events"],
+  { key: "region", slot: "world", changes: "scene", heads: ["ACTIVE WORLD EVENTS"], builder: "worldtick.buildRegionView + state.eventsForGM", carries: ["region facts", "active events"],
     reachedBy: "always", spec: "§9", views: ALL,
     build: (env) => ({ ...env.CONTENT.region, activeEvents: eventsForGM(buildRegionView(env.CONTENT, env.character), env.CONTENT.events,
       { quests: env.CONTENT.quests || [], selfId: env.character?.id || null }) }) },   // CCODE-354: an answered crisis names its aftermath
@@ -140,13 +140,13 @@ export const GM_CONTEXT = [
   // this is the reader that makes the ground load-bearing in play.
   // ✅ SNG-679 S3 (CCODE-667): the keys the GM may change — ONLY what the scene can see — each with the world's word for its
   // state, so a ruined mill reads ruined in the prose and on the map alike. The same list the door checks.
-  { key: "mapHere", builder: "mapstate.mapOpsForGM (SNG-679 S3)", carries: ["what stands here and can change: the place, its sites, ground and water, the roads out, the holds — keyed, with their state"],
+  { key: "mapHere", slot: "world", changes: "scene", builder: "mapstate.mapOpsForGM (SNG-679 S3)", carries: ["what stands here and can change: the place, its sites, ground and water, the roads out, the holds — keyed, with their state"],
     reachedBy: "standing anywhere with a place record", spec: "SNG-679 S3", views: ALL,
     build: (env) => { let layout = null; try { layout = localLayoutFor(env.location?.id, { content: env.CONTENT, character: env.character }); } catch { layout = null; }
       // ✅ CCODE-731: another traveler's hold standing here is listed too — the one thing of theirs this character can change
       return mapOpsForGM(env.character, env.CONTENT, { hereId: env.location?.id, layout,
         holdsHere: holdsAt(env.app?.holdsStore?.() || null, env.location?.id, { selfId: env.character?.id || null }) }); } },
-  { key: "groundDetail", builder: "places.groundForGM (R28)", carries: ["the authored ground of this place — what stands where"],
+  { key: "groundDetail", slot: "world", changes: "scene", builder: "places.groundForGM (R28)", carries: ["the authored ground of this place — what stands where"],
     reachedBy: "standing in one of the 18 places with an authored local layout", spec: "§9 / R28", views: ALL,
     build: (env) => groundForGM(env.location?.id, env.rules?.localLayouts) },
   // ⛔ SNG-641 §2 (C14) — A MARK, AND AT MOST ONE. Aevi's principle: CONFIRM THE LINE, NEVER THE HAND. Found
@@ -156,7 +156,7 @@ export const GM_CONTEXT = [
   // key and this block drops it, because the Sovereign's name may come only from somebody who knows.
   // ⚠️ Nothing is RECORDED here. The GM being told about a mark is not the character having seen one; `seeMark`
   // is the writer, and it runs when the beat that shows it comes back.
-  { key: "sovereignMark", builder: "sovereign.markForHere + markLinesFor", carries: ["one mark that may be here, with its ordinary reading", "what the collecting so far lets the GM say"],
+  { key: "sovereignMark", slot: "world", changes: "scene", builder: "sovereign.markForHere + markLinesFor", carries: ["one mark that may be here, with its ordinary reading", "what the collecting so far lets the GM say"],
     reachedBy: "standing somewhere a supply line's marks belong, with sovereign_marks loaded", spec: "SNG-641 §2", views: ALL,
     build: (env) => {
       const marks = env.CONTENT.sovereignMarks;
@@ -179,7 +179,7 @@ export const GM_CONTEXT = [
   // filled doesn't mean they keep it." ⛑ GM-ONLY, and the block says out loud that a HOLDER DOES NOT KNOW she holds
   // a seat — Aevi's line is exact ("what she is holding back — not that it is a seat"), and without saying so a
   // narrator would have her explain her own cosmic function the first time she is asked why she stays.
-  { key: "seats", builder: "sovereign.seatsForGM", carries: ["who holds each seat", "who is reaching past them", "which seats are open, and to whom"],
+  { key: "seats", slot: "world", changes: "scene", builder: "sovereign.seatsForGM", carries: ["who holds each seat", "who is reaching past them", "which seats are open, and to whom"],
     reachedBy: "always, once sovereign_seats is loaded", spec: "SNG-644", views: ALL,
     // ⛔ SNG-663 §1 — AND WHO HAS FINISHED, which the block says out loud: a claimant standing at the end of their
     // arc is the most dangerous thing on the map, and a narrator who does not know it writes the week as if nothing
@@ -191,10 +191,10 @@ export const GM_CONTEXT = [
           stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
           totalOf: (arcId) => ((env.CONTENT.greaterArcs || []).find(a => a && a.id === arcId)?.stages || []).length });
       } catch { return null; } })() }) },
-  { key: "lore", builder: "state.loreForLocation", carries: ["local lore"],
+  { key: "lore", slot: "world", changes: "scene", builder: "state.loreForLocation", carries: ["local lore"],
     reachedBy: "always", spec: "§9", views: ALL,
     build: (env) => loreForLocation(env.location, env.CONTENT.lore) },
-  { key: "traditionMotiveDetail", builder: "state.traditionMotivationsForGM", carries: ["why the in-play traditions act", "what their craft dreads (bestiary fear)"],
+  { key: "traditionMotiveDetail", slot: "world", changes: "scene", builder: "state.traditionMotivationsForGM", carries: ["why the in-play traditions act", "what their craft dreads (bestiary fear)"],
     reachedBy: "when tradition_motivations is loaded + a tradition is in play", spec: "§9 / SNG-229 §2c", views: ALL,
     build: (env) => {
       const doc = env.CONTENT.traditionMotivations;
@@ -212,7 +212,7 @@ export const GM_CONTEXT = [
   // ⛔ SPEC_npc_sheet_architecture §2 — the person-keyed sheet is primary where a person exists, and this
   // is its first caller in play. ⚠️ DELIBERATELY A READING ONE: if the sheet is wrong the narrator says
   // something odd and no number moves.
-  { key: "sheetsDetail", builder: "npcsheet.sheetsForGM", carries: ["what the people in this scene can actually do"],
+  { key: "sheetsDetail", slot: "people", changes: "turn", builder: "npcsheet.sheetsForGM", carries: ["what the people in this scene can actually do"],
     reachedBy: "a scene with named people in it", spec: "§13 / sheet-architecture §2", views: ALL,
     build: (env) => {
       const npcs = env.CONTENT.npcs || {};
@@ -229,26 +229,27 @@ export const GM_CONTEXT = [
       return present.length ? sheetsForGM(present, { catalog: env.CONTENT.abilities, day: env.time?.day,
         cfg: env.CONTENT.rules?.npcStanding || {} }) : "";
     } },
-  { key: "rules", builder: "CONTENT.rules", carries: ["world rules", "recovery", "precursor bands"],
+  { key: "rules", slot: "world", changes: "static", heads: ["RECOVERY GUIDE", "WHAT MAKES A QUEST"], builder: "CONTENT.rules", carries: ["world rules", "recovery", "precursor bands"],
     reachedBy: "always", spec: "§7", views: ALL,
     build: (env) => env.CONTENT.rules },
-  { key: "recentTurns", builder: "app.sceneTurns window", carries: ["scene history"],
+  { key: "recentTurns", slot: "so", changes: "turn", heads: ["THIS SCENE SO FAR"], builder: "app.sceneTurns window", carries: ["scene history"],
     reachedBy: "always", spec: "§11", views: ALL,
     build: (env) => { const rows = scenesSoFar(env.character?.storyBefore, env.sceneTurns, env.recentTurnsWindow ?? 6); return env.app?.namesRead ? rows.map(env.app.namesRead) : rows; } },   // CCODE-796: over a cut, the scene goes on · CCODE-825: with who everybody in it is
-  { key: "lastSceneDetail", builder: "gm_registry.lastSceneForGM", carries: ["the closing beat of the scene before, what was done in it, and who was there at the end"],
+  { key: "lastSceneDetail", slot: "so", changes: "scene", heads: ["CHRONICLE"], builder: "gm_registry.lastSceneForGM", carries: ["the closing beat of the scene before, what was done in it, and who was there at the end"],
     reachedBy: "the first beat after a scene has ended, when the player is alone", spec: "CCODE-796 (Aevi's F178)", views: ["turn"],
     build: (env) => (env.sharedScene || env.sceneTurns?.length ? null : lastSceneForGM(env.character)) },
-  { key: "timeLabel", builder: "worldtime.readClock", carries: ["time of day"],
+  { key: "timeLabel", slot: "world", changes: "turn", builder: "worldtime.readClock", carries: ["time of day"],
     reachedBy: "always", spec: "§10", views: ALL,
+    say: (v, c) => `## CURRENT TIME\n${v}${c.worldCountLabel ? `\nWorld time (the shared count, spoken as the people here count it): ${c.worldCountLabel}` : ""}\n(SNG-191 — TWO CLOCKS, DIFFERENT UNITS. Narrate ONLY from the character's own time above — days, season, time of day. The world count is a shared ORDERING mark that only ever climbs; it is NOT a date and NOT days — different peoples merely name the same count in their own idiom (tolls, revolutions, risings). NEVER convert it to a day-number, never say "World-day N", never state or invent a calendar date. Time the scene causes passes on the character's clock; the world's count moves on its own and the return-tick reports what changed.)`,
     build: (env) => env.time.label },
-  { key: "npcRegistryDetail", builder: "npcs.npcRegistryForGM", carries: ["known people", "bonds", "gender/pronouns"],
+  { key: "npcRegistryDetail", slot: "people", changes: "turn", builder: "npcs.npcRegistryForGM", carries: ["known people", "bonds", "gender/pronouns"],
     reachedBy: "always", spec: "§13", views: ALL,
     build: (env) => npcRegistryForGM(env.character, { people: env.CONTENT?.npcs || null, locationId: env.character.currentLocationId, sceneNpcNames: (env.sceneState?.npcsPresent || []).map(n => n.name), interiority: env.CONTENT?.npcInteriority, communityId: env.location?.communityId ?? null, rules: env.CONTENT?.rules, saidNo: (n, me) => noForGM(n, me, env.worldDay ?? null) }) }, // SNG-233 §2b: drives fold into the NPC block
   // ✅ ERIK 2026-09-12 ("I can't find the Radiant guy who helped finish the Made Gate... the GM doesn't recall him at all"): Bryn Callowell
   // was minted on d14 (twice) and never entered KNOWN PEOPLE — a minted person is registered only by a `meet`, and the GM saw minted people
   // only at their home place. 14 of Silas's 21 minted people sat in that limbo. This row shows every one of them, everywhere, with the id
   // to meet them by. §174.
-  { key: "mintedUnmetDetail", builder: "gm_registry.mintedUnmetForGM (§174)", carries: ["people minted for this story not yet in the registry", "the stable ids to meet them by"],
+  { key: "mintedUnmetDetail", slot: "people", changes: "scene", builder: "gm_registry.mintedUnmetForGM (§174)", carries: ["people minted for this story not yet in the registry", "the stable ids to meet them by"],
     reachedBy: "any beat while a minted person is unregistered", spec: "§174", views: ALL,
     build: (env) => mintedUnmetForGM(env.character) },
 
@@ -256,7 +257,7 @@ export const GM_CONTEXT = [
   // questSeeds and there is no equivalent for anyone you meet. That is backwards: the memorable arcs
   // start with someone, not somewhere. 0 of 47 authored NPCs carry seeds and 45 carry `wants`, so
   // the want is the fallback premise rather than a reason to wait for a content pass.
-  { key: "npcSeedDetail", builder: "npcs.npcQuestSeedBlock (SNG-167 §2)", carries: ["quest seeds carried by the PEOPLE present"],
+  { key: "npcSeedDetail", slot: "people", changes: "scene", builder: "npcs.npcQuestSeedBlock (SNG-167 §2)", carries: ["quest seeds carried by the PEOPLE present"],
     reachedBy: "GM offer (rule 10b)", spec: "SNG-167 §2", views: ["turn", "ask"],
     build: (env) => npcQuestSeedBlock(env.character, {
       npcs: env.CONTENT.npcs, locationId: env.character.currentLocationId,
@@ -265,7 +266,7 @@ export const GM_CONTEXT = [
 
   // SNG-179: the id vocabulary itself. World tier — it is stable for the whole game, so it caches
   // once and costs nothing per turn. ~27 ids and their names.
-  { key: "traditionVocab", builder: "CONTENT.traditionIndex ids + names (SNG-179)", carries: ["the valid traditionId enum"],
+  { key: "traditionVocab", slot: "world", changes: "static", builder: "CONTENT.traditionIndex ids + names (SNG-179)", carries: ["the valid traditionId enum"],
     reachedBy: "always", spec: "SNG-179", views: ALL,
     build: (env) => {
       const by = env.CONTENT.traditionIndex?.byId || {};
@@ -276,7 +277,7 @@ export const GM_CONTEXT = [
   // BATCH-12 §3: who regards you how, across BOTH holder kinds. Without this the GM could describe a
   // people's welcome only from the settlement deed-reputation it already had, so a character the
   // Radiants counted as kin was met by strangers.
-  { key: "standingDetail", builder: "standing.standingForGM", carries: ["people standing", "settlement standing", "bands"],
+  { key: "standingDetail", slot: "people", changes: "scene", builder: "standing.standingForGM", carries: ["people standing", "settlement standing", "bands"],
     reachedBy: "always", spec: "BATCH-12 §3", views: ALL,
     build: (env) => standingForGM(env.character, env.CONTENT.rules, { settlements: [env.location?.communityId].filter(Boolean) }) },
 
@@ -284,7 +285,7 @@ export const GM_CONTEXT = [
   // wrong for memory — a mother's house, a hometown, a grave are the places you are not standing in
   // when you speak of them. This row is keyed to the QUESTION instead, and costs nothing on a turn
   // that names nowhere.
-  { key: "recalledDetail", builder: "places.recallForGM (SNG-176)", carries: ["places the question named, from anywhere in the save"],
+  { key: "recalledDetail", slot: "world", changes: "turn", builder: "places.recallForGM (SNG-176)", carries: ["places the question named, from anywhere in the save"],
     reachedBy: "always (empty unless the player names a known place)", spec: "SNG-176", views: ALL,
     build: (env) => recallForGM(env.character, `${env.playerInput || ""} ${env.exactWords || ""} ${env.asked || ""}`, {   // `asked`: the question put to the GM out of character, which this never saw (CCODE-798)
       locations: env.CONTENT.locations, isKnown: env.app.isPlaceKnown || null
@@ -296,7 +297,7 @@ export const GM_CONTEXT = [
   // going outward" has learned something true about where they are going and not only which way.
   // ⛔ ONLY KNOWN PLACES, through the same predicate the map uses: a bearing to somewhere the character has
   // never heard of would let the GM point confidently at a place they have no business knowing exists.
-  { key: "bearingsDetail", builder: "worldmap.bearingsToKnown (SNG-386 §4.3)", carries: ["which way known places lie", "how many days"],
+  { key: "bearingsDetail", slot: "world", changes: "scene", builder: "worldmap.bearingsToKnown (SNG-386 §4.3)", carries: ["which way known places lie", "how many days"],
     reachedBy: "always (empty until the character knows a second placed place)", spec: "SNG-386", views: ALL,
     build: (env) => {
       const rows = bearingsToKnown(env.location, env.CONTENT.locations, { isKnown: env.app.isPlaceKnown || null });
@@ -310,7 +311,7 @@ export const GM_CONTEXT = [
   // ⚑ R49 — WHAT IS ON THE ROAD. A caravan the world never mentions is a number in a panel; one the GM can
   // ask after is a thread. ⛔ It carries whether anyone is WALKING WITH IT, because that is the difference
   // between losing a share and losing everything (Erik 2026-09-06) and the player should hear it named.
-  { key: "caravansDetail", builder: "caravan.caravansForGM (R49)", carries: ["loads on the road", "who walks with them", "the danger of that road"],
+  { key: "caravansDetail", slot: "people", changes: "scene", builder: "caravan.caravansForGM (R49)", carries: ["loads on the road", "who walks with them", "the danger of that road"],
     reachedBy: "sending a load out of a hold (holdingOps caravan)", spec: "R49", views: ALL,
     build: (env) => caravansForGM(env.character, env.CONTENT.locations) },
 
@@ -318,7 +319,7 @@ export const GM_CONTEXT = [
   // added about what levels of party/band/legion even exist so a player can pursue building them up."
   // ⚑ Every rung is built — `commandSlots`, `canRaiseBand`, `raiseBand`, `legionClash` — and the GM has
   // never been told one of them, so it could not offer a following or name what it would take.
-  { key: "commandDetail", builder: "melee.commandSlots + canRaiseBand (R25/CCODE-272/CCODE-279)", carries: ["the three scales", "where the player stands", "what the next rung costs"],
+  { key: "commandDetail", slot: "people", changes: "scene", builder: "melee.commandSlots + canRaiseBand (R25/CCODE-272/CCODE-279)", carries: ["the three scales", "where the player stands", "what the next rung costs"],
     reachedBy: "always — it is a fact about the character, and the rung they cannot yet reach is the point", spec: "§23", views: ALL,
     build: (env) => {
       // ⚠️ BOTH HALVES OF THE RULE. `rules.martial` carries `bandAtSlots`/`bandAtHoldings` and `rules.melee`
@@ -355,7 +356,7 @@ export const GM_CONTEXT = [
   // figures, 110 of whom Silas has never met, because nothing ever offered them.
   // ⚑ OFFERED, NEVER FORCED — and never a quota: when the world genuinely has nobody near, this is empty,
   // which is how a remote moorland post differs from a market town.
-  { key: "presenceDetail", builder: "presence.presenceForGM (SPEC_npc_presence_cadence)", carries: ["who the day could offer", "their tier", "whether the player has met them"],
+  { key: "presenceDetail", slot: "people", changes: "scene", builder: "presence.presenceForGM (SPEC_npc_presence_cadence)", carries: ["who the day could offer", "their tier", "whether the player has met them"],
     reachedBy: "always — it is who is around, and being nobody is an answer too", spec: "SPEC_npc_presence_cadence", views: ["turn"],
     build: (env) => presenceForGM(env.character, env.CONTENT, {
       day: (() => { try { return env.time?.worldDay ?? env.character?.clock?.day ?? 0; } catch { return 0; } })(),
@@ -376,7 +377,7 @@ export const GM_CONTEXT = [
   // a number to be honest about, not so a UI can render a catalogue." So this hands the GM the numbers for
   // what the player is actually carrying, in the region they are actually in, and lets them say it in
   // character. ⛔ An irreplaceable thing comes through as a REFUSAL, never a big number.
-  { key: "worthHereDetail", builder: "economy.priceLine (SNG-302)", carries: ["what a carried thing fetches here", "why"],
+  { key: "worthHereDetail", slot: "world", changes: "scene", builder: "economy.priceLine (SNG-302)", carries: ["what a carried thing fetches here", "why"],
     reachedBy: "carrying anything, anywhere with an economy", spec: "§15", views: ["turn"],
     build: (env) => {
       const economy = env.CONTENT?.rules?.economy;
@@ -389,17 +390,17 @@ export const GM_CONTEXT = [
       }
       return lines.length ? lines.join(" · ") : null;
     } },
-  { key: "inventoryDetail", builder: "inventory.inventoryForGM", carries: ["carried items", "uses"],
+  { key: "inventoryDetail", slot: "people", changes: "scene", builder: "inventory.inventoryForGM", carries: ["carried items", "uses"],
     reachedBy: "always", spec: "§12", views: ["turn", "ask", "gambit"],
     // ⛔ SNG-642 §5 (C16): the catalogue rides so an ARTIFACT's `whatItDoes`/`whatItCosts` reach the narrator — a
     // relic whose shape the GM does not know gets narrated as a nice ring.
     build: (env) => inventoryForGM(env.character, { items: env.CONTENT.items }) },
-  { key: "sceneState", builder: "app scene state", carries: ["who/what is present now"],
+  { key: "sceneState", slot: "world", changes: "turn", heads: ["CURRENT SCENE STATE"], builder: "app scene state", carries: ["who/what is present now"],
     reachedBy: "always", spec: "§11", views: ["turn", "ask", "gambit"],
     build: (env) => env.sceneState },
   // SNG-358: what the character HOLDS — a narrator that does not know about the post cannot write the
   // messenger from it. The block is the reader that stops holdings.js being a writer with no reader.
-  { key: "holdingsDetail", builder: "holdings.holdingsForGM", carries: ["holdings", "steward", "condition"],
+  { key: "holdingsDetail", slot: "people", changes: "scene", builder: "holdings.holdingsForGM", carries: ["holdings", "steward", "condition"],
     reachedBy: "always", spec: "SNG-358", views: ["turn", "ask"],
     // ⛔ SNG-356 presence 20 — the obligation clause inverts, so the GM must be handed the live effects.
     build: (env) => holdingsForGM(env.character,
@@ -413,7 +414,7 @@ export const GM_CONTEXT = [
   // ✅ SNG-663 §2c — THE ARCH, WHERE THERE IS ONE. A GM narrating at one of the Lattice's twenty-six should know that
   // nobody has ever claimed it, and whether that is still true. ⚠️ A MADE gate is named as made: the whole exemption is
   // that it was permitted, and a GM that did not know would invent the wrong awe about it.
-  { key: "archDetail", builder: "gatehold.holderOfGate + isLatticeGate", carries: ["whose arch this is", "the made/inherited difference"],
+  { key: "archDetail", slot: "world", changes: "scene", builder: "gatehold.holderOfGate + isLatticeGate", carries: ["whose arch this is", "the made/inherited difference"],
     reachedBy: "at a waygate", spec: "SNG-663 §2c", views: ["turn", "ask"],
     build: (env) => {
       const id = env.character?.currentLocationId || null;
@@ -430,7 +431,7 @@ export const GM_CONTEXT = [
     } },
   // ⛔ CCODE-441 — THE PURSE AND THE MONEY OF THE PLACE. The GM was never shown the purse, so it could not be honest about a price or
   // know what the character could pay; and it had no op to move money. Both halves arrive together (exchangeOps in the contract).
-  { key: "moneyDetail", builder: "purse.purseLine + money.moneyLine", carries: ["purse", "the money of the place"],
+  { key: "moneyDetail", slot: "people", changes: "scene", builder: "purse.purseLine + money.moneyLine", carries: ["purse", "the money of the place"],
     reachedBy: "always", spec: "CCODE-441", views: ["turn", "ask"],
     build: (env) => {
       const purse = env.character?.purse;
@@ -439,7 +440,7 @@ export const GM_CONTEXT = [
       return `MONEY — the purse holds: ${purseLine(purse, { regionId: rid })}. ${moneyLine(rid, env.CONTENT?.rules?.economy || null)} Money moves only through exchangeOps.${worthOf(purse, env.CONTENT?.rules?.economy || null).totalInCrystal > 0 ? "" : " ⛔ THE PURSE IS EMPTY: nothing can be paid for with it this turn. Whoever agrees to work, guard, guide or sell to this character knows that or finds it out: they say no, or they wait for their money and it is a debt (debtOps record, this turn)."}`;
     } },
   // ✅ Q5-B (SPEC_debts_and_reception): what the character OWES, and who remembers it.
-  { key: "debtsDetail", builder: "holdings.debtsForGM + debtRefusalAt (§177)", carries: ["debts", "heldBy", "escalation", "the refusal HERE"],
+  { key: "debtsDetail", slot: "people", changes: "scene", builder: "holdings.debtsForGM + debtRefusalAt (§177)", carries: ["debts", "heldBy", "escalation", "the refusal HERE"],
     reachedBy: "always", spec: "SPEC_debts_and_reception", views: ["turn", "ask"],
     build: (env) => {
       const nameOf = (id) => env.character?.npcRegistry?.[id]?.name || env.CONTENT?.npcs?.[id]?.name || id;
@@ -454,47 +455,47 @@ export const GM_CONTEXT = [
     } },
   // ✅ R45c (2026-09-05): what OTHER PEOPLE carry of yours — a lent blade is a fact the narrator must hold, or the next
   // scene hands it back to a character who never had it.
-  { key: "carriedDetail", builder: "npcs.carriedForGM", carries: ["inventory", "lentBy"],
+  { key: "carriedDetail", slot: "people", changes: "scene", builder: "npcs.carriedForGM", carries: ["inventory", "lentBy"],
     reachedBy: "always", spec: "R45c", views: ["turn", "ask"],
     build: (env) => carriedForGM(env.character) },
-  { key: "abilityLawDetail", builder: "progression.abilitiesForGM", carries: ["abilities", "ranks", "energy", "harmRung"],
+  { key: "abilityLawDetail", slot: "people", changes: "scene", builder: "progression.abilitiesForGM", carries: ["abilities", "ranks", "energy", "harmRung"],
     reachedBy: "always", spec: "§7", views: ["turn", "ask", "gambit"],
     build: (env) => abilitiesForGM(env.character, env.app.fullCatalog(), env.CONTENT.branchForks, env.CONTENT.rules) },
 
   // ---- shared by turn + ask + quest ----
-  { key: "questsDetail", builder: "quests.questsForGM", carries: ["quest log"],
+  { key: "questsDetail", slot: "so", changes: "turn", builder: "quests.questsForGM", carries: ["quest log"],
     reachedBy: "quest log screen", spec: "§14", views: ["turn", "ask", "quest"],
     build: (env) => questsForGM(env.character, env.CONTENT.quests) },
-  { key: "structuredQuestsDetail", builder: "quests.structuredQuestsForGM", carries: ["active structured quests", "stages", "personalArc once taken"],
+  { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM", carries: ["active structured quests", "stages", "personalArc once taken"],
     reachedBy: "quest log 'Take it on'", spec: "§14", views: ["turn", "ask", "quest"],
     build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId) }) },
   // SNG-203 tier-2: the character's live tradition arc (finding→proving→ultimate), gated on teacher standing.
-  { key: "traditionArcDetail", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
+  { key: "traditionArcDetail", slot: "so", changes: "scene", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
     reachedBy: "always (a practiced tradition with an authored arc)", spec: "SNG-203 §4", views: ["turn", "ask", "quest"],
     build: (env) => traditionArcForGM(env.character, env.CONTENT) },
   // SNG-203 tier-6: offerable NPC errands whose giver the character already knows (in the registry).
-  { key: "npcErrandsDetail", builder: "quests.npcQuestsForGM", carries: ["offerable errands", "giver want/task/reward"],
+  { key: "npcErrandsDetail", slot: "so", changes: "scene", builder: "quests.npcQuestsForGM", carries: ["offerable errands", "giver want/task/reward"],
     reachedBy: "always (a known errand-giver)", spec: "SNG-203 §5", views: ["turn", "ask"],
     build: (env) => npcQuestsForGM(env.character, env.CONTENT, { knownGivers: new Set(Object.keys(env.character.npcRegistry || {})) }) },
-  { key: "codexDetail", builder: "codex.codexForGM", carries: ["codex topics", "known facts"],
+  { key: "codexDetail", slot: "so", changes: "turn", builder: "codex.codexForGM", carries: ["codex topics", "known facts"],
     reachedBy: "codex screen", spec: "§13", views: ["turn", "ask", "quest"],
     build: (env) => codexForGM(env.character, { playerInput: env.playerInput || env.exactWords || "", locationId: env.character.currentLocationId, questTitles: env.focusQuest ? [env.focusQuest.title] : (env.character.quests || []).filter(q => q.status === "active").map(q => q.title) }) },
 
   // ---- shared by turn + ask ----
-  { key: "companionsDetail", builder: "companions.companionsForGM", carries: ["companion capabilities"],
+  { key: "companionsDetail", slot: "people", changes: "scene", builder: "companions.companionsForGM", carries: ["companion capabilities"],
     reachedBy: "company section", spec: "§13", views: ["turn", "ask"],
     build: (env) => companionsForGM(activeCompanions(env.character, env.CONTENT.companions), env.character, env.CONTENT.rules) },
-  { key: "placeMemoryDetail", builder: "places.placeMemoryForGM", carries: ["what happened here before"],
+  { key: "placeMemoryDetail", slot: "so", changes: "turn", builder: "places.placeMemoryForGM", carries: ["what happened here before"],
     reachedBy: "always", spec: "§9", views: ["turn", "ask"],
     // SNG-555: the ROOM rides in with the place's history. `currentLocationId` names the parent by design, so
     // without this the prompt listed every interior known here and named none of them as the one they are IN.
     build: (env) => placeMemoryForGM(env.character, env.character.currentLocationId, { standingIn: env.sceneSubPlace || null }) },
   // ⛑ SNG-556: the age gate needs ages. Nobody had one (0 of 53 across two live saves), so the prompt asks for the
   // few who are nearby rather than guessing from prose — which is how a minor got written as a romance prospect.
-  { key: "agesMissingDetail", builder: "npcs.agesMissingForGM", carries: ["known people with no recorded age"],
+  { key: "agesMissingDetail", slot: "people", changes: "scene", builder: "npcs.agesMissingForGM", carries: ["known people with no recorded age"],
     reachedBy: "always", spec: "§556", views: ["turn", "ask"],
     build: (env) => agesMissingForGM(env.character, { sceneNpcNames: (env.sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean) }) },
-  { key: "newsDetail", builder: "worldtick.newsForGM", carries: ["world-tick news"],
+  { key: "newsDetail", slot: "world", changes: "scene", builder: "worldtick.newsForGM", carries: ["world-tick news"],
     reachedBy: "always", spec: "§19", views: ["turn", "ask"],
     build: (env) => newsForGM(env.character, { locations: env.CONTENT?.locations || null }) },   // CCODE-367: near news marked, and kept
   // SNG-203 §3: the shared, public state of the valley's greater arcs (truth sealed) — so the GM weaves the moving world.
@@ -503,7 +504,7 @@ export const GM_CONTEXT = [
   // effect — the TARGET does"), and the character's own tradition's relation to the divide is the line that
   // stops the narrator inventing one. ASK view only — a question about the Veil deserves the fact; a turn does not
   // need a cosmology paragraph it did not ask for (the waygate ruling, one seam over).
-  { key: "veilDetail", builder: "CONTENT.theVeil (SNG-448)", carries: ["the four-cell table", "this tradition's relation to the Veil", "what a nexus is"],
+  { key: "veilDetail", slot: "world", changes: "scene", builder: "CONTENT.theVeil (SNG-448)", carries: ["the four-cell table", "this tradition's relation to the Veil", "what a nexus is"],
     reachedBy: "any question about the Veil, nexuses, the other side", spec: "SNG-448 / R40", views: ["ask"],
     build: (env) => {
       const v = env.CONTENT?.theVeil; if (!v) return null;
@@ -521,28 +522,28 @@ export const GM_CONTEXT = [
         + (mine ? ` Their own domain (${mine[0]}): ${smartClamp(String(mine[1]).replace(/\s+/g, " "), 160)}` : "")
         + ` A Veil nexus is a DOOR somebody built, not a thin patch.`;
     } },
-  { key: "worldArcsDetail", builder: "worldtick.worldArcsForGM", carries: ["greater arcs' public stage", "what has moved on the shared clock"],
+  { key: "worldArcsDetail", slot: "world", changes: "scene", builder: "worldtick.worldArcsForGM", carries: ["greater arcs' public stage", "what has moved on the shared clock"],
     reachedBy: "always", spec: "SNG-203 §3", views: ["turn", "ask"],
     build: (env) => worldArcsForGM(env.CONTENT, env.character) },
   // SNG-208 wiring: the great figures the character can PURSUE — legendary teachers of a craft they practice, and near-by wants to aid/oppose.
-  { key: "legendsPursuableDetail", builder: "legends.legendsForGM (SNG-208)", carries: ["legendary teachers to seek", "great figures' wants as quest hooks"],
+  { key: "legendsPursuableDetail", slot: "people", changes: "scene", builder: "legends.legendsForGM (SNG-208)", carries: ["legendary teachers to seek", "great figures' wants as quest hooks"],
     reachedBy: "always (a practiced tradition or a legend at hand)", spec: "SNG-208 wiring", views: ["turn", "ask"],
     build: (env) => legendsForGM(env.character, env.CONTENT, {
       practiced: practicedTraditions(env.character, env.CONTENT),
       deadIds: new Set(Object.entries(env.character?.worldState?.epicStatus || {}).filter(([, s]) => s?.status === "dead").map(([id]) => id))
     }) },
   // SNG-204: the open WAKES — resolved consequences waiting to become the next thread; the GM weaves them out.
-  { key: "wakesDetail", builder: "wake.wakesForGM (SNG-204)", carries: ["open wakes", "the pressure each pushes", "the next thread to weave"],
+  { key: "wakesDetail", slot: "world", changes: "scene", builder: "wake.wakesForGM (SNG-204)", carries: ["open wakes", "the pressure each pushes", "the next thread to weave"],
     reachedBy: "always (a significant outcome recently resolved)", spec: "SNG-204 §OQ1", views: ["turn", "ask"],
     build: (env) => wakesForGM(env.character, env.CONTENT) },
   // SNG-209 §1: the reachable DEAD — figures in the death state at a depth the roads back still reach. A killed
   // figure is a latent hook, not a void; the GM narrates them so death reads as a hard wall, never a delete.
   // SNG-273: an advanced arc is felt in how PEOPLE are, not only in what things cost. Prose, not a number —
   // the GM reads it as the mood of the room rather than a modifier.
-  { key: "arcMoodDetail", builder: "arceffects.npcMoodLines (SNG-273)", carries: ["how people are carrying themselves", "why"],
+  { key: "arcMoodDetail", slot: "world", changes: "scene", heads: ["HOW PEOPLE ARE CARRYING"], builder: "arceffects.npcMoodLines (SNG-273)", carries: ["how people are carrying themselves", "why"],
     reachedBy: "a greater arc at a stage that changes mood", spec: "§25.3", views: ["turn"],
     build: (env) => (env.arcMoods?.length ? env.arcMoods : null) },
-  { key: "reachableDeadDetail", builder: "death.reachableDeadForGM (SNG-209)", carries: ["the dead still within reach", "how deep each has sunk (the wall)"],
+  { key: "reachableDeadDetail", slot: "people", changes: "scene", heads: ["THE DEAD WHO ARE NOT GONE"], builder: "death.reachableDeadForGM (SNG-209)", carries: ["the dead still within reach", "how deep each has sunk (the wall)"],
     reachedBy: "always (a figure has died and is not yet sealed)", spec: "SNG-209 §1", views: ["turn", "ask"],
     build: (env) => reachableDeadForGM(env.character, env.CONTENT, env.character?.worldState?.lastTickWorldDay ?? null) },
 
@@ -553,7 +554,7 @@ export const GM_CONTEXT = [
   // ⛑ THE DAY COMES FROM THE SAME PLACE THE ROW ABOVE TAKES IT. §232 once caught a row of mine reading
   // `env.day`, which does not exist — a registry row with a wrong env path is a block that silently never
   // fills, so it takes the neighbour's path verbatim rather than one that merely looks right.
-  { key: "undeadDetail", builder: "undeath.undeadForGM (§48)",
+  { key: "undeadDetail", slot: "people", changes: "scene", heads: ["THE UNDEAD HERE", "THE ROAD BACK HAS CLOSED"], builder: "undeath.undeadForGM (§48)",
     carries: ["who in the room is not alive", "how worn each cocoon is", "what Wither would leave", "whose road back has closed and who could be made to continue"],
     reachedBy: "a figure carries an undeath record, or a dead figure has been reached for before", spec: "SYSTEM_SPEC §48", views: ["turn", "ask"],
     build: (env) => undeadForGM(env.character, env.CONTENT, env.character?.worldState?.lastTickWorldDay ?? null, env.CONTENT?.rules || {}) },
@@ -563,7 +564,7 @@ export const GM_CONTEXT = [
   // triggers it though." The world engine MARKS and never resolves; this is the seam where the mark becomes
   // something a scene can be made of. Without this entry the whole mechanic is a field nobody reads — the
   // PromisedButUnread family aimed at the sharpest consequence in the game.
-  { key: "threatToPlayer", builder: "worldtick.threatToPlayer (SNG-310)",
+  { key: "threatToPlayer", slot: "people", changes: "scene", heads: ["SOMEONE HAS BEEN SENT"], builder: "worldtick.threatToPlayer (SNG-310)",
     carries: ["that someone has been sent for the player", "who, WHEN THEY DECLARED IT", "how many have not"],
     reachedBy: "the offscreen world chose the player as a strike target while they held a contested front",
     spec: "SNG-310", views: ["turn", "ask"],
@@ -572,7 +573,7 @@ export const GM_CONTEXT = [
   // SNG-311 — ⛔ AND WHO IS STANDING OVER THEM. The symmetric half of SNG-310: a marked FIGURE has always
   // been able to draw a guard, and the player was the one marked party nobody could stand over. Same rule as
   // retrieval — somebody who shares the care comes — and the same cost: a front they are not pushing.
-  { key: "guardiansDetail", builder: "worldtick.guardiansFor (SNG-311)",
+  { key: "guardiansDetail", slot: "people", changes: "scene", heads: ["SOMEONE IS STANDING", "NOBODY IS STANDING"], builder: "worldtick.guardiansFor (SNG-311)",
     carries: ["who has put themselves between the player and what is coming", "what they share with the player", "what it is costing them"],
     reachedBy: "the player is marked for a strike and someone alive shares the care it is about",
     spec: "SNG-311", views: ["turn", "ask"],
@@ -581,200 +582,233 @@ export const GM_CONTEXT = [
                                  env.CONTENT?.rules?.arcResponse || {}) },
 
   // ---- turn-only: pass-throughs from runGM's own parameters ----
-  { key: "resolution", builder: "runGM param (resolve.resolveAction)", carries: ["this action's mechanical outcome"],
+  { key: "resolution", slot: "rolled", changes: "turn", builder: "runGM param (resolve.resolveAction)", carries: ["this action's mechanical outcome"],
     reachedBy: "action choice", spec: "§8", views: ["turn"],
+    say: v => resolutionForGM(v),
     build: (env) => env.resolution },
-  { key: "playerInput", builder: "runGM param", carries: ["the player's words/synthetic beat"],
+  { key: "playerInput", slot: "words", changes: "turn", builder: "runGM param", carries: ["the player's words/synthetic beat"],
     reachedBy: "input box", spec: "§11", views: ["turn"],
+    say: v => `## PLAYER SAYS\n${v}`,
     build: (env) => env.playerInput },
-  { key: "exactWords", builder: "runGM param", carries: ["the player's literal input"],
+  { key: "exactWords", slot: "words", changes: "turn", builder: "runGM param", carries: ["the player's literal input"],
     reachedBy: "input box", spec: "§11", views: ["turn"],
+    say: v => `## PLAYER'S EXACT WORDS (honor these specifics in the narration — the resolution says whether it worked; these say what was actually attempted, who to address, what to watch, how to act)\n${v}`,
     build: (env) => env.exactWords },
-  { key: "travelDirective", builder: "app.buildTravelDirective", carries: ["MUST-emit moveTo + reachable places"],
+  { key: "travelDirective", slot: "rolled", changes: "turn", builder: "app.buildTravelDirective", carries: ["MUST-emit moveTo + reachable places"],
     reachedBy: "travel intent", spec: "§9", views: ["turn"],
+    say: v => `## TRAVEL THIS TURN (SNG-122 — the player is MOVING to another place)\n${v}`,
     build: (env) => env.travelDirective },
-  { key: "itemAdvance", builder: "evolution stage advance (runGM param)", carries: ["an item just woke a stage"],
+  { key: "itemAdvance", slot: "rolled", changes: "turn", builder: "evolution stage advance (runGM param)", carries: ["an item just woke a stage"],
     reachedBy: "item use", spec: "§12", views: ["turn"],
+    say: v => `## AN ITEM WAKES (narrate this shift into the scene — a real, felt change in the object)\n${v}`,
     build: (env) => (env.itemAdvance || []).map(a => `${a.itemName} has woken to Stage ${a.stage} "${a.stageName}": ${a.narrationHints}${a.grant ? ` (${a.grant})` : ""}`).join("; ") || null },
 
   // ---- turn-only: one-shot ephemera (consumed by runGM BEFORE assembly) ----
-  { key: "encounterWeaveDetail", builder: "app pendingWeave (SNG-075)", carries: ["an encounter to weave into THIS beat"],
+  { key: "encounterWeaveDetail", slot: "rolled", changes: "turn", builder: "app pendingWeave (SNG-075)", carries: ["an encounter to weave into THIS beat"],
     reachedBy: "narrative-time roll", spec: "§15", views: ["turn"],
     build: (env) => env.ephemera?.encounterWeaveDetail ?? null },
-  { key: "encounterOfferDetail", builder: "app pendingEncounterOffer (SNG-236 fix A)", carries: ["a STRUCTURED encounter the roll turned up — the GM MUST present it THIS beat as a framed encounterId choice (hard, not the soft rule-18 offer)"],
+  { key: "encounterOfferDetail", slot: "rolled", changes: "turn", builder: "app pendingEncounterOffer (SNG-236 fix A)", carries: ["a STRUCTURED encounter the roll turned up — the GM MUST present it THIS beat as a framed encounterId choice (hard, not the soft rule-18 offer)"],
     reachedBy: "the narrative-time roll picking a STRUCTURED (duel/challenge) entry — the engine decides, the model no longer judges 'when the fiction invites it' (the Silas fix)", spec: "SNG-236", views: ["turn"],
     build: (env) => env.ephemera?.encounterOfferDetail ?? null },
-  { key: "fightFramingDetail", builder: "app pendingFightFraming (SNG-246 Fix A, fallback b)", carries: ["the player COMMITTED a killing blow the engine could not attribute to a named person — the GM MUST frame it as a bounded fight and emit newEncounter for whoever it already narrated"],
+  { key: "fightFramingDetail", slot: "rolled", changes: "turn", builder: "app pendingFightFraming (SNG-246 Fix A, fallback b)", carries: ["the player COMMITTED a killing blow the engine could not attribute to a named person — the GM MUST frame it as a bounded fight and emit newEncounter for whoever it already narrated"],
     reachedBy: "a confirmed harm-rung intent with NO active encounter AND no target resolvable from the choice (harmTargetFor returned null). When the target DOES resolve, the engine mints and enters the duel itself and this never fires — the directive is only for the case where inventing a person would be the alternative", spec: "SNG-246 Fix A", views: ["turn"],
     build: (env) => env.ephemera?.fightFramingDetail ?? null },
-  { key: "abilityGrantDetail", builder: "app abilityGrantDetail (live finding 2026-08-01)", carries: ["a craft was TAUGHT TO COMPLETION this beat — the GM MUST emit newAbility, with a `functions` array from the closed verb vocabulary"],
+  { key: "abilityGrantDetail", slot: "rolled", changes: "turn", builder: "app abilityGrantDetail (live finding 2026-08-01)", carries: ["a craft was TAUGHT TO COMPLETION this beat — the GM MUST emit newAbility, with a `functions` array from the closed verb vocabulary"],
     reachedBy: "the player's own input carrying BOTH a teaching word and a completion word (narrow on purpose — mid-lesson must not fire). Found by the live GM suite: newAbility never fired, on a meta-instruction OR a clean in-fiction beat, because it had no hard directive anywhere — a SOFT rule against 114 MUSTs, exactly where itemUpdates was before SNG-251 §2a. Without it, sanitizeNewAbility (and its functions fix) effectively never runs in play", spec: "SNG-251 §2a pattern", views: ["turn"],
     build: (env) => env.ephemera?.abilityGrantDetail ?? null },
-  { key: "stageRevealDetail", builder: "app pendingStageReveal (SNG-239)", carries: ["a quest stage's EARNED reveal (change) the GM MUST state PLAINLY this beat — the earned truth paid out, not withheld"],
+  { key: "stageRevealDetail", slot: "rolled", changes: "turn", builder: "app pendingStageReveal (SNG-239)", carries: ["a quest stage's EARNED reveal (change) the GM MUST state PLAINLY this beat — the earned truth paid out, not withheld"],
     reachedBy: "a stageOp completing a stage last beat — the engine knows the reveal is EARNED and hands it hard, so the QUEST CLARITY rule isn't left soft under the 114-MUST load (the SNG-237 lesson)", spec: "SNG-239", views: ["turn"],
     build: (env) => env.ephemera?.stageRevealDetail ?? null },
-  { key: "itemEvolveDetail", builder: "app itemEvolveDetail (SNG-251 §2a)", carries: ["the player did real WORK on an item they HOLD, in their own words — the GM MUST emit itemUpdates this turn (prose + imagePrompt + explicit `grants` when the fiction earned power), and deriveItem if the work split it"],
+  { key: "itemEvolveDetail", slot: "rolled", changes: "turn", builder: "app itemEvolveDetail (SNG-251 §2a)", carries: ["the player did real WORK on an item they HOLD, in their own words — the GM MUST emit itemUpdates this turn (prose + imagePrompt + explicit `grants` when the fiction earned power), and deriveItem if the work split it"],
     reachedBy: "the player's own input naming a carried item AND a verb of MAKING (bind/seat/reforge/inscribe/temper/seal/split…). Deliberately narrow: this is a HARD directive and a false positive spends one on an ordinary turn. Erik bound rune-threads into a spear and the GM never fired the op — itemUpdates is one of 114 MUSTs and drops under saturation (the SNG-237/246 class), so the ENGINE decides the beat happened rather than hoping the model remembers", spec: "SNG-251 §2a", views: ["turn"],
     build: (env) => env.ephemera?.itemEvolveDetail ?? null },
-  { key: "worldPressureDetail", builder: "app pendingPressure (SNG-080) · pressure.nextInvitation (CCODE-410)", carries: ["quiet-turn world push", "an invitation bound to this character, brought in person by its giver — once (CCODE-410)"],
+  { key: "worldPressureDetail", slot: "rolled", changes: "turn", builder: "app pendingPressure (SNG-080) · pressure.nextInvitation (CCODE-410)", carries: ["quiet-turn world push", "an invitation bound to this character, brought in person by its giver — once (CCODE-410)"],
     reachedBy: "always (paced) — or an invitation waiting in the queue with room this beat (pacing.roomForAnInvitation)", spec: "§19", views: ["turn"],
     build: (env) => env.ephemera?.worldPressureDetail ?? null },
-  { key: "offerDetail", builder: "pacing.roomForAnOffer + npcs.npcFearsForGM (SNG-194 §4b)", carries: ["a room-computed invitation to introduce ONE unprompted thing this beat, with present people's FEARS as material"],
+  { key: "offerDetail", slot: "telling", changes: "turn", builder: "pacing.roomForAnOffer + npcs.npcFearsForGM (SNG-194 §4b)", carries: ["a room-computed invitation to introduce ONE unprompted thing this beat, with present people's FEARS as material"],
     reachedBy: "the ENGINE finding room this beat (a lull or arrival, no encounter/gambit/intent grip, off cooldown) — the model never judges it", spec: "SNG-194", views: ["turn"],
     build: (env) => env.ephemera?.offerDetail ?? null },
-  { key: "teacherOfferDetail", builder: "pacing.roomForATeacherOffer + company.teacherOfferReady (SNG-195 G2)", carries: ["a present teacher's reachable next step, engine-gated to fire as initiative — the fix for teachers that teach nothing"],
+  { key: "teacherOfferDetail", slot: "rolled", changes: "turn", builder: "pacing.roomForATeacherOffer + company.teacherOfferReady (SNG-195 G2)", carries: ["a present teacher's reachable next step, engine-gated to fire as initiative — the fix for teachers that teach nothing"],
     reachedBy: "the ENGINE finding a present teacher with a reachable next step + room this beat (not the same beat as the general offer) — the model no longer judges 'when the moment fits'", spec: "SNG-195 G2", views: ["turn"],
     build: (env) => env.ephemera?.teacherOfferDetail ?? null },
-  { key: "substrateDetail", builder: "app pendingSubstrateNote (SNG-090)", carries: ["lattice density here"],
+  { key: "substrateDetail", slot: "world", changes: "scene", builder: "app pendingSubstrateNote (SNG-090)", carries: ["lattice density here"],
     reachedBy: "always (location)", spec: "§6", views: ["turn"],
     build: (env) => env.ephemera?.substrateDetail ?? null },
   // CCODE-798 (Erik: "the Canon keeper needs to list the appropriate truths that are relevant. That package comes back like the others and gets synthesized"). On a turn it is the keeper's, asked beside
   // the minds. A question to the GM names what it is about, so there code picks, and it costs no call.
-  { key: "truthsDetail", builder: "truth.askKeeper → truthsForGM (app.js); on Ask GM, truth.pickTruths", carries: ["the few things already so that bear on this moment, out of everything the save holds", "a fact still written down as so that a later one shows is over"],
+  { key: "truthsDetail", slot: "so", changes: "turn", builder: "truth.askKeeper → truthsForGM (app.js); on Ask GM, truth.pickTruths", carries: ["the few things already so that bear on this moment, out of everything the save holds", "a fact still written down as so that a later one shows is over"],
     reachedBy: "a turn: developer play, unless it is switched off (Machine, Model & cost). Ask GM: always, when the question's own words reach something", spec: "CCODE-798 (Aevi's architecture §12)", views: ["turn", "ask"],
+    say: v => `## WHAT IS ALREADY SO, AND BEARS ON THIS (out of the whole record)\n${v}`,
     build: (env) => env.ephemera?.truthsDetail ?? (env.asked ? truthsForGM(pickTruths(env.character, { words: env.asked, locationId: env.character?.currentLocationId, placeName: id => env.CONTENT?.locations?.[id]?.name || id }), { secrets: false }) : null) },
-  { key: "choiceWaysDetail", builder: "choosing.waysOfThinking → waysForGM", carries: ["what the character is best and worst at", "the crafts most likely to land here", "what their days are made of and what moves them", "what they have no craft for", "who is beside them and could have an idea"],
+  { key: "choiceWaysDetail", slot: "telling", changes: "turn", builder: "choosing.waysOfThinking → waysForGM", carries: ["what the character is best and worst at", "the crafts most likely to land here", "what their days are made of and what moves them", "what they have no craft for", "who is beside them and could have an idea"],
     reachedBy: "always, outside a fight on the panel", spec: "CCODE-803 (Aevi's architecture §14)", views: ["turn"],
+    say: v => `## HOW THEY THINK (the choices are theirs: what this character would think of here)\n${v}`,
     build: (env) => env.app.activeEnc?.()?.state?.mode === "skill_battle" || isCommanded(env.character) /* under a command the list isn't theirs, nor an idea of somebody beside them */ ? null : waysForGM(env.app.choiceWays?.() || null) },
-  { key: "moneyToldDetail", builder: "telling.moneyToldForGM", carries: ["the sum the player's act hands over, with the op that moves it", "a sum the last telling moved and the purse did not"],
+  // ⛔ CCODE-806 (Aevi's F194): the button gave Quill's words, and the telling had her say something else. They were said, so the telling goes on from them.
+  { key: "ideaDetail", slot: "words", changes: "turn", builder: "the choice the player took, when it was somebody else's idea", carries: ["whose idea the act was, and the words it was put in on the button"],
+    reachedBy: "a choice offered as a companion's idea", spec: "CCODE-806 (Aevi's F194)", views: ["turn"],
+    say: v => `## WHOSE IDEA THIS WAS\n${v.name}'s.${v.says ? ` The player has read on the button how ${v.name} put it: “${v.says}” That has been said. Go on from it, and let what ${v.name} says now agree with it.` : ""} Give ${v.name} a part in how it goes.`,
+    build: (env) => (env.resolution?.action?.idea?.name ? env.resolution.action.idea : null) },
+  { key: "moneyToldDetail", slot: "rolled", changes: "turn", builder: "telling.moneyToldForGM", carries: ["the sum the player's act hands over, with the op that moves it", "a sum the last telling moved and the purse did not"],
     reachedBy: "an act that names a sum of money, or the beat after one that was told and not written", spec: "CCODE-809 (Aevi's F202)", views: ["turn"],
+    say: v => `## MONEY CHANGES HANDS ONLY IN THE OPS (HARD)\n${v}`,
     build: (env) => moneyToldForGM({ act: env.exactWords || env.resolution?.action?.label || env.playerInput || "", last: env.character?._moneyTold || null, people: [...(env.sceneState?.npcsPresent || []), ...Object.values(env.character?.npcRegistry || {})] }) },
-  { key: "framesUsedDetail", builder: "telling.framesForGM", carries: ["the comparisons the last few tellings keep making, so this one doesn't"],
+  { key: "framesUsedDetail", slot: "telling", changes: "turn", builder: "telling.framesForGM", carries: ["the comparisons the last few tellings keep making, so this one doesn't"],
     reachedBy: "the same frame of comparison in two of the last four tellings (or every one of them, for the plain ones)", spec: "CCODE-809 (Aevi's F203)", views: ["turn"],
+    say: v => `## ALREADY SAID THAT WAY\n${v}`,
     build: (env) => framesForGM((env.sceneTurns || []).map(t => t?.narration).filter(Boolean)) },
-  { key: "mindHeldDetail", builder: "mindheld.mindsAtTurnStart → mindsHeldForGM (app.js)", carries: ["that the character is muddled, swayed or commanded: by whom, with what words, and how this turn's roll against it went", "the same for anybody else in the story", "what the choices must be while it lasts", "who here could do it, and that the telling stops before the die", "that a won craft of the player's can do it to somebody"],
+  { key: "mindHeldDetail", slot: "rolled", changes: "turn", builder: "mindheld.mindsAtTurnStart → mindsHeldForGM (app.js)", carries: ["that the character is muddled, swayed or commanded: by whom, with what words, and how this turn's roll against it went", "the same for anybody else in the story", "what the choices must be while it lasts", "who here could do it, and that the telling stops before the die", "that a won craft of the player's can do it to somebody"],
     reachedBy: "somebody is held, or somebody here could do it, or the player won a craft that does", spec: "CCODE-808 (Aevi's architecture §15)", views: ["turn"],
+    say: v => `## A MIND THAT ISN'T ITS OWN (the engine rolls; what it says here has already happened — HARD)\n${v}`,
     build: (env) => env.ephemera?.mindHeldDetail ?? null },
-  { key: "comingDetail", builder: "tocome.comingForGM", carries: ["promises, meetings and things set going that haven't come out yet, the nearest first, with how near each is", "what has gone by with nobody saying what became of it", "how the last few came out", "what is coming that the character doesn't know of"],
+  { key: "comingDetail", slot: "so", changes: "turn", builder: "tocome.comingForGM", carries: ["promises, meetings and things set going that haven't come out yet, the nearest first, with how near each is", "what has gone by with nobody saying what became of it", "how the last few came out", "what is coming that the character doesn't know of"],
     reachedBy: "a factUpdates line with \"due\", or one that binds somebody to an hour", spec: "CCODE-811 (Aevi's architecture §12b)", views: ["turn"],
+    say: v => `## WHAT IS STILL TO COME (HARD, see DUE)\n${v}`,
     build: (env) => comingForGM(env.character, hoursAt(env.time)) },
-  { key: "caseDetail", builder: "casefile.casesForGM", carries: ["what lies behind each question the scene has open: its answer, what is still to be found and where, what points the wrong way, where it leads, and how many tellings it has left", "a line for each one left lying"],
+  { key: "caseDetail", slot: "so", changes: "turn", builder: "casefile.casesForGM", carries: ["what lies behind each question the scene has open: its answer, what is still to be found and where, what points the wrong way, where it leads, and how many tellings it has left", "a line for each one left lying"],
     reachedBy: "the scene's own `threads`, once the case-file call has answered for them", spec: "CCODE-824 (Aevi's architecture §18)", views: ["turn"],   // ⛔ never when the player asks the GM: they are the one listening
+    say: v => `## WHAT LIES BEHIND THE OPEN QUESTIONS (HARD, for you alone, see BEHIND)\n${v}`,
     build: (env) => env.app.casesNow?.() ? casesForGM(env.character, { quests: questsForGMView(env.character, env.CONTENT.quests), aside: env.character._caseAside || null }) : null },
-  { key: "caseEndDetail", builder: "casefile.closeForGM", carries: ["the open question whose tellings are gone, its answer, how it comes out, and the quest the story goes back to"],
+  { key: "caseEndDetail", slot: "rolled", changes: "turn", builder: "casefile.closeForGM", carries: ["the open question whose tellings are gone, its answer, how it comes out, and the quest the story goes back to"],
     reachedBy: "a question that has run its course", spec: "CCODE-824 (§18a)", views: ["turn"],
+    say: v => `## THIS ONE ENDS NOW (HARD, see BEHIND)\n${v}`,
     build: (env) => { if (!env.app.casesNow?.()) return null; const quests = questsForGMView(env.character, env.CONTENT.quests), r = closingNow(env.character, { quests }); return r ? closeForGM(env.character, { quests, way: wayBack(quests, r) }) : null; } },
-  { key: "comingAskDetail", builder: "tocome.comingForGM({ secrets: false })", carries: ["what the character knows is still to come, and how near it is"],
+  { key: "comingAskDetail", slot: "so", changes: "turn", builder: "tocome.comingForGM({ secrets: false })", carries: ["what the character knows is still to come, and how near it is"],
     reachedBy: "the same, when the player asks the GM", spec: "CCODE-811", views: ["ask"],   // ⛔ the player is the one listening
+    say: v => `## WHAT THE CHARACTER KNOWS IS STILL TO COME\n${v}`,
     build: (env) => comingForGM(env.character, hoursAt(env.time), { secrets: false }) },
-  { key: "notSeenDetail", builder: "witness.notSeenForGM", carries: ["the newest things on record that somebody here wasn't there for and hasn't been told, and who"],
+  { key: "notSeenDetail", slot: "so", changes: "turn", builder: "witness.notSeenForGM", carries: ["the newest things on record that somebody here wasn't there for and hasn't been told, and who"],
     reachedBy: "somebody on record is here, and something was recorded without them (done behind a back, found alone, read by a craft, or before they came)", spec: "CCODE-810 (Aevi's architecture §12)", views: ["turn", "ask"],
+    say: v => `## WHAT SOMEBODY HERE DOESN'T KNOW (HARD)\n${v}\nThey weren't there, and nobody has told them. They don't speak of it, act on it or look as if they know. They can guess from what they see, and be wrong. When this beat tells one of them, send factUpdates "tell" with the fact's own words and "seenBy", who heard it.`,
     build: (env) => notSeenForGM(env.character, env.app?.peopleHere?.() || [], { also: env.truthsHanded || [] }) },
-  { key: "npcMindDetail", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the people the act is towards want in this moment, fear, would do and say, and keep back"],
+  { key: "npcMindDetail", slot: "people", changes: "turn", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the people the act is towards want in this moment, fear, would do and say, and keep back"],
     reachedBy: "developer play, unless it is switched off (Machine, Model & cost): somebody who matters is spoken to in an ordinary scene", spec: "CCODE-793, 795", views: ["turn"],
+    say: v => `## THE MIND OF SOMEBODY HERE (their own, in this moment)\n${v}`,
     build: (env) => env.ephemera?.npcMindDetail ?? null },
-  { key: "foeMindDetail", builder: "foemind.askFoe → foeForGM (app.js)", carries: ["what the person they are fighting wants out of the fight, is working towards, would stop for, might say across it, and hides"],
+  { key: "foeMindDetail", slot: "people", changes: "turn", builder: "foemind.askFoe → foeForGM (app.js)", carries: ["what the person they are fighting wants out of the fight, is working towards, would stop for, might say across it, and hides"],
     reachedBy: "developer play, with minds on: a fight against somebody on record", spec: "CCODE-814 (Aevi's architecture §11a)", views: ["turn"],
+    say: v => `## THE ONE THEY ARE FIGHTING (their own mind, in this fight)\n${v}`,
     build: (env) => env.ephemera?.foeMindDetail ?? null },
-  { key: "whichOneDetail", builder: "tags.whichOne, on the last telling (app.js)", carries: ["a short name in the last telling that two people on record go by, with nothing to say which"],
+  { key: "whichOneDetail", slot: "telling", changes: "turn", builder: "tags.whichOne, on the last telling (app.js)", carries: ["a short name in the last telling that two people on record go by, with nothing to say which"],
     reachedBy: "the turn after a telling that did it", spec: "CCODE-822 (§20 B)", views: ["turn"],
+    say: v => `## WHICH ONE DID YOU MEAN?\n${v}`,
     build: (env) => {
       const l = env.character?.activeScene?.lastTurn?._which; if (!Array.isArray(l) || !l.length) return null;
       return `${l.map(w => `In your last telling "${w.word}" could be ${w.who.join(" or ")}.`).join(" ")} Make it plain now, and tag the name.`;
     } },
-  { key: "namesTakenDetail", builder: "namematch.namesTaken + names.offerNames", carries: ["the given names this story already has, so a newcomer isn't called something a reader would mix up with one", "three names from this country's own pools that nobody here has"],
+  { key: "namesTakenDetail", slot: "so", changes: "turn", builder: "namematch.namesTaken + names.offerNames", carries: ["the given names this story already has, so a newcomer isn't called something a reader would mix up with one", "three names from this country's own pools that nobody here has"],
     reachedBy: "always, once anybody has been met", spec: "CCODE-795 (Aevi's F176)", views: ["turn"],
+    say: v => `## NAMES ALREADY TAKEN IN THIS STORY\n${v}\nOnly when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken: never the same name, not as a family name either, and never the same first three letters. Take a free one where one is listed, unless they come from somewhere else.`,
     build: (env) => {
       const l = namesTaken(env.character, activeCompanions(env.character, env.CONTENT?.companions).map(c => c?.name)); if (l.length < 2) return null;
       const free = namesFreeHere(env.character, env.location, env.CONTENT);
       return `${l.join(", ")}${free.length ? `\nFREE, and the way the people of this country are named: ${free.map(f => f.name).join(", ")}.` : ""}`;
     } },
-  { key: "askAlongDetail", builder: "company.askAlongForGM", carries: ["who the player asks to travel with them, beside what they do this turn", "that the person answers in the telling", "the one op that records the answer"],
+  { key: "askAlongDetail", slot: "words", changes: "turn", builder: "company.askAlongForGM", carries: ["who the player asks to travel with them, beside what they do this turn", "that the person answers in the telling", "the one op that records the answer"],
     reachedBy: "the player tapped \uff0b beside somebody who is here, and then acted", spec: "CCODE-797 (Aevi's F172, P58)", views: ["turn"],
+    say: v => `## SOMEBODY IS ASKED TO COME ALONG (the player does this in the same beat)\n${v}`,
     build: (env) => (env.resolution && !env.app?.activeEnc?.() ? askAlongForGM(env.character, env.character?.currentLocationId || null) : null) },
-  { key: "pairDetail", builder: "twocraft.PAIR_PROMPT when one is due (app.js)", carries: ["offer a choice that uses two of their crafts together"],
+  { key: "pairDetail", slot: "telling", changes: "turn", builder: "twocraft.PAIR_PROMPT when one is due (app.js)", carries: ["offer a choice that uses two of their crafts together"],
     reachedBy: "a turn that is due one", spec: "CCODE-746", views: ["turn"],
+    say: v => v,
     build: (env) => env.ephemera?.pairDetail ?? null },
-  { key: "heldDetail", builder: "claims.heldForGM", carries: ["what isn't so and people act on as true: who holds it, what breaks it", "what the character has told others that isn't so"],
+  { key: "heldDetail", slot: "so", changes: "scene", builder: "claims.heldForGM", carries: ["what isn't so and people act on as true: who holds it, what breaks it", "what the character has told others that isn't so"],
     reachedBy: "a falsehood craft won, or a lie told", spec: "CCODE-766", views: ["turn", "ask"],
     build: (env) => heldForGM(env.character) },
-  { key: "lieMadeDetail", builder: "claims.makingFor → makingForGM (app.js)", carries: ["that a won falsehood craft may make something false hold, once", "that a won Harbor may hide a true thing"],
+  { key: "lieMadeDetail", slot: "rolled", changes: "turn", builder: "claims.makingFor → makingForGM (app.js)", carries: ["that a won falsehood craft may make something false hold, once", "that a won Harbor may hide a true thing"],
     reachedBy: "a won roll of a falsehood craft, or of Harbor", spec: "CCODE-766", views: ["turn"],
+    say: v => `## A CRAFT THAT MAKES A LIE HOLD, OR HIDES A TRUE THING (already rolled by the engine — HARD)\n${v}`,
     build: (env) => env.ephemera?.lieMadeDetail ?? null },
-  { key: "claimReadDetail", builder: "claims.readingFor → readingForGM (app.js)", carries: ["what a won truth craft shows of a claim: so or not, and whether they believe it", "that a failed one shows nothing"],
+  { key: "claimReadDetail", slot: "rolled", changes: "turn", builder: "claims.readingFor → readingForGM (app.js)", carries: ["what a won truth craft shows of a claim: so or not, and whether they believe it", "that a failed one shows nothing"],
     reachedBy: "a roll of a craft that sees through people, on somebody who has claimed something", spec: "CCODE-764", views: ["turn"],
+    say: v => `## A CRAFT MET WHAT SOMEBODY SAID (already rolled by the engine — HARD)\n${v}`,
     build: (env) => env.ephemera?.claimReadDetail ?? null },
-  { key: "foreseenDetail", builder: "foresee.foreseeingFor → foreseeingForGM (app.js)", carries: ["what a craft that sees ahead shows this beat of what is still to come, by its sheet and its roll: the hour, whether it holds, its shape, what it is, or one thing to its end", "that nothing is on its way, when nothing is", "that a failed one shows nothing, and one that failed badly shows something false"],
+  { key: "foreseenDetail", slot: "rolled", changes: "turn", builder: "foresee.foreseeingFor → foreseeingForGM (app.js)", carries: ["what a craft that sees ahead shows this beat of what is still to come, by its sheet and its roll: the hour, whether it holds, its shape, what it is, or one thing to its end", "that nothing is on its way, when nothing is", "that a failed one shows nothing, and one that failed badly shows something false"],
     reachedBy: "a roll of a craft whose sheet reads what is to come (`canon.reads.will`)", spec: "CCODE-813 (Aevi's architecture §12f)", views: ["turn"],
+    say: v => `## A CRAFT LOOKED AT WHAT IS TO COME (already rolled by the engine — HARD)\n${v}`,
     build: (env) => env.ephemera?.foreseenDetail ?? null },
-  { key: "readInDetail", builder: "reading.readFor → readForGM (app.js)", carries: ["what a craft that reads people brings out of one this beat, by its sheet and its roll: what they want, feel, won't have or keep back, plainly, in shape, or only a sign of it", "whether they felt it, and what that makes of it", "what a craft that reads the past is shown by, and what is already on record of it", "that a failed one shows nothing, and one that failed badly shows something false"],
+  { key: "readInDetail", slot: "rolled", changes: "turn", builder: "reading.readFor → readForGM (app.js)", carries: ["what a craft that reads people brings out of one this beat, by its sheet and its roll: what they want, feel, won't have or keep back, plainly, in shape, or only a sign of it", "whether they felt it, and what that makes of it", "what a craft that reads the past is shown by, and what is already on record of it", "that a failed one shows nothing, and one that failed badly shows something false"],
     reachedBy: "a roll of a craft whose sheet reads what is so in a person or what was (`canon.reads.is`, `canon.reads.was`)", spec: "CCODE-817 (Aevi's architecture §10, §12f)", views: ["turn"],
+    say: v => `## A CRAFT LOOKED INTO SOMEBODY, OR BACK AT WHAT HAPPENED (already rolled by the engine — HARD)\n${v}`,
     build: (env) => env.ephemera?.readInDetail ?? null },
-  { key: "placeSlipDetail", builder: "intent.placeSlip on the last scene's setting (app.js)", carries: ["the scene and the header name two places"],
+  { key: "placeSlipDetail", slot: "world", changes: "turn", builder: "intent.placeSlip on the last scene's setting (app.js)", carries: ["the scene and the header name two places"],
     reachedBy: "a scene set somewhere the header is not", spec: "CCODE-749", views: ["turn"],
+    say: v => v,
     build: (env) => env.ephemera?.placeSlipDetail ?? null },
-  { key: "romanceGuidanceDetail", builder: "CONTENT.romanceGuidance on tagged intent", carries: ["romance craft guidance at rating"],
+  { key: "romanceGuidanceDetail", slot: "telling", changes: "turn", builder: "CONTENT.romanceGuidance on tagged intent", carries: ["romance craft guidance at rating"],
     reachedBy: "flirtatious intent", spec: "§17", views: ["turn"],
     build: (env) => env.ephemera?.romanceGuidanceDetail ?? null },
 
   // ---- turn-only: built fresh each turn ----
-  { key: "factsDetail", builder: "facts.factsForGM", carries: ["pinned findable facts"],
+  { key: "factsDetail", slot: "so", changes: "turn", builder: "facts.factsForGM", carries: ["pinned findable facts"],
     reachedBy: "always", spec: "§13", views: ["turn", "ask"],   // CCODE-751: a player asks who made the mark, and the record knows
     build: (env) => factsForGM(env.character) },
-  { key: "claimsDetail", builder: "claims.claimsForGM", carries: ["what people have said, as their word", "whether each is so, for the GM alone"],
+  { key: "claimsDetail", slot: "so", changes: "turn", builder: "claims.claimsForGM", carries: ["what people have said, as their word", "whether each is so, for the GM alone"],
     reachedBy: "a factUpdates claim", spec: "CCODE-764", views: ["turn"],
     build: (env) => claimsForGM(env.character) },
-  { key: "claimsAskDetail", builder: "claims.claimsForGM({ secrets: false })", carries: ["what people have said, and never whether it is so"],
+  { key: "claimsAskDetail", slot: "so", changes: "turn", builder: "claims.claimsForGM({ secrets: false })", carries: ["what people have said, and never whether it is so"],
     reachedBy: "a factUpdates claim, when the player asks the GM", spec: "CCODE-764", views: ["ask"],   // ⛔ the player is the one listening
     build: (env) => claimsForGM(env.character, { secrets: false }) },
-  { key: "diceRulesDetail", builder: "rulestalk.rulesForAsk", carries: ["how a roll is built, in numbers", "the last roll, part by part"],
+  { key: "diceRulesDetail", slot: "rolled", changes: "turn", builder: "rulestalk.rulesForAsk", carries: ["how a roll is built, in numbers", "the last roll, part by part"],
     reachedBy: "Ask GM", spec: "CCODE-751", views: ["ask"],
+    say: v => `## HOW THE DICE WORK HERE (the engine's own rules, for answering questions about a roll)\n${v}`,
     build: (env) => rulesForAsk({ rules: env.CONTENT.rules, intensity: env.CONTENT.intensity, help: env.CONTENT.helpText, roll: env.lastRoll }) },
-  { key: "evolvedItemsDetail", builder: "evolution.evolvedItemsForGM", carries: ["evolving items' stages"],
+  { key: "evolvedItemsDetail", slot: "people", changes: "scene", builder: "evolution.evolvedItemsForGM", carries: ["evolving items' stages"],
     reachedBy: "item use", spec: "§12", views: ["turn"],
     build: (env) => evolvedItemsForGM(env.character, env.CONTENT.items, { bearers: bearersOf(env.character) }) },
-  { key: "opLossNote", builder: "character.opLossPending (SNG-009)", carries: ["restate lost ops directive"],
+  { key: "opLossNote", slot: "telling", changes: "turn", builder: "character.opLossPending (SNG-009)", carries: ["restate lost ops directive"],
     reachedBy: "always (self-heal)", spec: "§11", views: ["turn"],
+    say: v => `## PREVIOUS TURN OPS LOST\n${v}`,
     build: (env) => env.character.opLossPending ? "The previous turn's structured updates failed to apply. Restate NOW, as ops, any quest/npc/place/codex/FACT updates that occurred last beat — INCLUDING any name reveal (revealName) or established fact the fiction set. The narration advanced; the state did not." : null },
-  { key: "emergenceDetail", builder: "practice.emergenceNoticeForGM", carries: ["ripe combos/branches"],
+  { key: "emergenceDetail", slot: "rolled", changes: "scene", builder: "practice.emergenceNoticeForGM", carries: ["ripe combos/branches"],
     reachedBy: "practice", spec: "§7", views: ["turn"],
     build: (env) => emergenceNoticeForGM(env.character, env.CONTENT.emergence, env.CONTENT.rules) },
-  { key: "perilNote", builder: "character.precursorAxes band", carries: ["precursor is changing them"],
+  { key: "perilNote", slot: "telling", changes: "turn", builder: "character.precursorAxes band", carries: ["precursor is changing them"],
     reachedBy: "precursor use", spec: "§6", views: ["turn"],
     build: (env) => (env.character.precursorAxes || []).length ? `Precursor use has pushed the character's own vector past ±${env.CONTENT.rules.precursor?.bandNotice ?? 0.4} on: ${env.character.precursorAxes.join(", ")}. They are being changed by what they wield — let it show.` : null },
-  { key: "encounterDetail", builder: "encounters.encounterReceiptForGM", carries: ["active encounter receipt"],
+  { key: "encounterDetail", slot: "rolled", changes: "turn", builder: "encounters.encounterReceiptForGM", carries: ["active encounter receipt"],
     reachedBy: "encounter offer", spec: "§15", views: ["turn"],
     build: (env) => env.resolution?.encounterReceipt || (env.app.activeEnc() ? encounterReceiptForGM(env.app.activeEnc().state, env.app.activeEnc().def, null, null) : null) },
-  { key: "masteryDetail", builder: "app.masteryReadyForGM (ability-arch v2)", carries: ["rank-2 crafts ripe for a defining moment"],
+  { key: "masteryDetail", slot: "rolled", changes: "scene", builder: "app.masteryReadyForGM (ability-arch v2)", carries: ["rank-2 crafts ripe for a defining moment"],
     reachedBy: "practice", spec: "§7", views: ["turn"],
     build: (env) => env.app.masteryReadyForGM() },
   // ✅ ERIK 2026-09-12 ("make sure I don't lose anything"): the aside promised the GM would restate a failed bookkeeping step next beat,
   // and nothing carried that promise into the prompt. This row does — only while the previous turn carries `_applyFailed`, so once.
-  { key: "bookkeepingRestate", builder: "app.applyTurn failure flags → this row (§172)", carries: ["which op step failed last beat", "whom it touched", "restate them"],
+  { key: "bookkeepingRestate", slot: "telling", changes: "turn", heads: ["LAST BEAT'S BOOKKEEPING"], builder: "app.applyTurn failure flags → this row (§172)", carries: ["which op step failed last beat", "whom it touched", "restate them"],
     reachedBy: "any beat after an isolated op-group failure", spec: "§172", views: ["turn"],
     build: (env) => restateForGM(env.character) },
   // ✅ SNG-664 §2.1/§2.2 — KNOWN BEFORE NEW, and the question the engine held rather than guessing at.
-  { key: "couldBeHereDetail", builder: "gm_registry.couldBeHereForGM (SNG-664 §2.1)", carries: ["known people who could plausibly be here", "why each one", "never introduce a met person as a stranger"],
+  { key: "couldBeHereDetail", slot: "people", changes: "turn", builder: "gm_registry.couldBeHereForGM (SNG-664 §2.1)", carries: ["known people who could plausibly be here", "why each one", "never introduce a met person as a stranger"],
     reachedBy: "always", spec: "SNG-664 §2.1", views: ["turn"],
     build: (env) => couldBeHereForGM(env.character, { locationId: env.location?.id || null,
       day: (() => { try { return env.app.absoluteWorldDay(); } catch { return null; } })(),
       sceneText: [env.playerInput, env.character?.activeScene?.lastTurn?.narration].filter(Boolean).join(" \u00b7 ").slice(0, 1200),   // prose-cap-ok: tokenised, never rendered
       locations: env.CONTENT?.locations || {}, npcs: env.CONTENT?.npcs || {}, powers: env.CONTENT?.powers || [] }) },
-  { key: "heldMeetDetail", builder: "gm_registry.heldMeetsForGM (SNG-664 §2.2)", carries: ["a meet that was NOT written", "the known people it might be", "sameAs / distinctFrom"],
+  { key: "heldMeetDetail", slot: "people", changes: "turn", builder: "gm_registry.heldMeetsForGM (SNG-664 §2.2)", carries: ["a meet that was NOT written", "the known people it might be", "sameAs / distinctFrom"],
     reachedBy: "a stranger whose office matches somebody known", spec: "SNG-664 §2.2", views: ["turn"],
     build: (env) => heldMeetsForGM(env.character) },
-  { key: "askedMeetDetail", builder: "gm_registry.askedMeetsForGM (SNG-664 §2.2)", carries: ["a minted person described like somebody known"],
+  { key: "askedMeetDetail", slot: "people", changes: "turn", builder: "gm_registry.askedMeetsForGM (SNG-664 §2.2)", carries: ["a minted person described like somebody known"],
     reachedBy: "a stranger described much like somebody known", spec: "SNG-664 §2.2", views: ["turn"],
     build: (env) => askedMeetsForGM(env.character) },
-  { key: "anomalyDetail", builder: "corrections.detectAnomalies→anomaliesForGM (SNG-137)", carries: ["POSSIBLE ERROR repairs"],
+  { key: "anomalyDetail", slot: "telling", changes: "scene", builder: "corrections.detectAnomalies→anomaliesForGM (SNG-137)", carries: ["POSSIBLE ERROR repairs"],
     reachedBy: "Repair panel", spec: "§11", views: ["turn"],
     build: (env) => anomaliesForGM(detectAnomalies(env.character, { rules: env.CONTENT.rules })) },
   // SNG-207 §6.2: the authoritative Repair-panel capability — so the GM never hallucinates a fix-screen control or deflects to a missing one.
-  { key: "repairPanelDetail", builder: "corrections.repairPanelForGM (SNG-207)", carries: ["exact fix-screen capability", "act-don't-deflect rule"],
+  { key: "repairPanelDetail", slot: "telling", changes: "static", builder: "corrections.repairPanelForGM (SNG-207)", carries: ["exact fix-screen capability", "act-don't-deflect rule"],
     reachedBy: "always (any state-fix ask)", spec: "SNG-207 §6.2", views: ["turn"],
     build: (env) => repairPanelForGM(env.CONTENT.repairPanelManifest) },
   // SNG-175 §3.3: teachers appeared in NONE of the 48 rows. The teacher GATE existed — it decided
   // what a player was permitted to learn — but nothing ever made a teacher ACT. Erik held a Radiant
   // teacher and a bound Ashwarden teacher and was taught nothing, because permission is not
   // initiative. This is the row that lets them offer the next step themselves.
-  { key: "teacherDetail", builder: "company.teachersForGM (SNG-175)", carries: ["what each bonded teacher can teach", "the next step THEY would choose", "braids that tradition opens"],
+  { key: "teacherDetail", slot: "people", changes: "scene", builder: "company.teachersForGM (SNG-175)", carries: ["what each bonded teacher can teach", "the next step THEY would choose", "braids that tradition opens"],
     reachedBy: "GM offer in the fiction (rule 16B)", spec: "SNG-175 §3", views: ["turn", "ask"],
     build: (env) => teachersForGM(env.character, {
       catalog: env.app.fullCatalog(), traditionIndex: env.CONTENT.traditionIndex, npcs: env.CONTENT.npcs,
       combosFor: (t) => combinationsAvailableFor(t, env.character, env.app.fullCatalog())
     }) },
 
-  { key: "toolkitDetail", builder: "toolkit.toolkitForGM (SNG-142)", carries: ["what the player COULD reach for"],
+  { key: "toolkitDetail", slot: "people", changes: "scene", builder: "toolkit.toolkitForGM (SNG-142)", carries: ["what the player COULD reach for"],
     reachedBy: "GM offer (rule 16B)", spec: "§7", views: ["turn"],
     build: (env) => toolkitForGM(env.character, {
       catalog: env.app.fullCatalog(), fnIndex: env.app.FN_INDEX(), rules: env.CONTENT.rules,
@@ -783,38 +817,38 @@ export const GM_CONTEXT = [
       party: env.sharedScene ? env.sharedScene.party.filter(m => m.characterId !== env.character.id) : [],
       day: env.worldDay ?? null   // SNG-173: recency needs a clock, or the quiet-craft pool cannot judge
     }) },
-  { key: "availableEncounters", builder: "app.listAvailableEncounters", carries: ["encounters the GM may fire"],
+  { key: "availableEncounters", slot: "world", changes: "scene", builder: "app.listAvailableEncounters", carries: ["encounters the GM may fire"],
     reachedBy: "GM offer + decline path", spec: "§15", views: ["turn"],
     build: (env) => env.app.activeEnc() ? null : env.app.listAvailableEncounters() },
-  { key: "partyDetail", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats", "the party's one hour and place", "the party's one cast and what its stories hold about them"],
+  { key: "partyDetail", slot: "people", changes: "turn", builder: "party.partyBlockForGM", carries: ["co-present players", "their last beats", "the party's one hour and place", "the party's one cast and what its stories hold about them"],
     reachedBy: "shared scene join", spec: "§18", views: ["turn"],
     build: (env) => [strandsForGM(env.partyWhole, env.character.id), partyBlockForGM(env.sharedScene, env.character.id), partyTimeForGM(env.sharedScene, env.character.id), tableForGM(env.sharedScene),
       partnerActionForGM(env.resolution?.action?.label || env.exactWords || env.playerInput, partnersOf(env.sharedScene, env.character.id))].filter(Boolean).join("\n\n") || null },   // CCODE-771: one hour, one place
-  { key: "ratingDetail", builder: "app.ratingLineForGM (rating + bluntness)", carries: ["content ceiling + register"],
+  { key: "ratingDetail", slot: "telling", changes: "static", builder: "app.ratingLineForGM (rating + bluntness)", carries: ["content ceiling + register"],
     reachedBy: "settings", spec: "§17", views: ["turn"],
     build: (env) => env.app.ratingLineForGM() },
-  { key: "registerDetail", builder: "gm.narrativeRegister (SNG-048/144)", carries: ["place voice, plainness-dialed"],
+  { key: "registerDetail", slot: "world", changes: "scene", builder: "gm.narrativeRegister (SNG-048/144)", carries: ["place voice, plainness-dialed"],
     reachedBy: "settings", spec: "§17", views: ["turn"],
     build: (env) => narrativeRegister(env.location, env.profile?.plainness).cue },
-  { key: "legendDetail", builder: "app.maybeLegendDetail (SNG-042)", carries: ["a great figure surfaces (governed)"],
+  { key: "legendDetail", slot: "world", changes: "scene", builder: "app.maybeLegendDetail (SNG-042)", carries: ["a great figure surfaces (governed)"],
     reachedBy: "qualifying beat", spec: "§16", views: ["turn"],
     build: (env) => env.app.maybeLegendDetail() },
-  { key: "livingWorldDetail", builder: "generate.livingWorldForGM", carries: ["live grown content"],
+  { key: "livingWorldDetail", slot: "world", changes: "scene", builder: "generate.livingWorldForGM", carries: ["live grown content"],
     reachedBy: "always", spec: "§19", views: ["turn"],
     build: (env) => livingWorldForGM(env.character, { locationId: env.character.currentLocationId, day: env.time.day }) },
-  { key: "assignmentsDetail", builder: "assignments.assignmentsForGM (SNG-191 §4)", carries: ["delegated commitments the world is honouring while away"],
+  { key: "assignmentsDetail", slot: "people", changes: "scene", builder: "assignments.assignmentsForGM (SNG-191 §4)", carries: ["delegated commitments the world is honouring while away"],
     reachedBy: "the player putting a known person in charge of ongoing work (delegateOps)", spec: "§4", views: ["turn"],
     build: (env) => assignmentsForGM(env.character.worldState, { ladder: env.rules?.subAttributeLadder || null, character: env.character }) },
-  { key: "latentArcsDetail", builder: "latentarcs.arcsForGM (SNG-191 §7)", carries: ["latent arcs that have SURFACED — the world's own agenda, now in front of the player"],
+  { key: "latentArcsDetail", slot: "world", changes: "scene", builder: "latentarcs.arcsForGM (SNG-191 §7)", carries: ["latent arcs that have SURFACED — the world's own agenda, now in front of the player"],
     reachedBy: "the generation turn surfacing an arc that fomented on the world count", spec: "§7", views: ["turn"],
     build: (env) => arcsForGM(env.character.worldState) },
-  { key: "seasonalDetail", builder: "latentarcs.seasonalDetailForGM (SNG-191 §7.4)", carries: ["the season's conditions — the cyclical pressure a scene sits in"],
+  { key: "seasonalDetail", slot: "world", changes: "scene", builder: "latentarcs.seasonalDetailForGM (SNG-191 §7.4)", carries: ["the season's conditions — the cyclical pressure a scene sits in"],
     reachedBy: "always (the character clock always has a season)", spec: "§7.4", views: ["turn"],
     build: (env) => seasonalDetailForGM(env.time?.season) },
-  { key: "schoolsDetail", builder: "substrate.schoolsDetailForGM (SNG-193b §3.6)", carries: ["the character's SCHOOL per practised domain — what each craft is joined to, and its best-ground"],
+  { key: "schoolsDetail", slot: "people", changes: "scene", builder: "substrate.schoolsDetailForGM (SNG-193b §3.6)", carries: ["the character's SCHOOL per practised domain — what each craft is joined to, and its best-ground"],
     reachedBy: "always when schools.json is loaded and the character practises a domain", spec: "§3.6", views: ["turn"],
     build: (env) => schoolsDetailForGM(env.character, env.CONTENT.schools, env.CONTENT.substrateModel) },
-  { key: "sharedCanonDetail", builder: "app.sharedCanonForGM", carries: ["other players' promoted canon"],
+  { key: "sharedCanonDetail", slot: "world", changes: "scene", builder: "app.sharedCanonForGM", carries: ["other players' promoted canon"],
     reachedBy: "always (rating-lensed)", spec: "§18", views: ["turn"],
     build: (env) => env.app.sharedCanonForGM() },
   // ⛔ SNG-595 (Erik: "Courtney's PC Adelheid asked Edvar Crane about Silas and the gm doesn't seem to be able to follow
@@ -824,34 +858,34 @@ export const GM_CONTEXT = [
   // beats', because a conversation about someone does not repeat their name every line.
   // ⛔ CCODE-355 (Erik: "Courtney would like to spend her time in the game collecting herbs and painting at a cabin
   // overlooking the valley... let's make this really engaging and beautiful for her") — the player's own session-zero note.
-  { key: "wishesDetail", builder: "playerprofile.playerWishesForGM (CCODE-355)", carries: ["what this player wants from the game — interests and tone, in their own words"],
+  { key: "wishesDetail", slot: "telling", changes: "static", builder: "playerprofile.playerWishesForGM (CCODE-355)", carries: ["what this player wants from the game — interests and tone, in their own words"],
     reachedBy: "Settings → What I want from this game (on the player's profile, so it follows them to every character and device)", spec: "CCODE-355", views: ["turn", "ask"],
     build: (env) => playerWishesForGM(env.profile) },
   // ⛔ CCODE-354 (Erik: "her particular quest needs to morph into discovering that the water coming down the watershed IS
   // clean now") — for a few beats after a character's world first carries an answer somebody else made. Adelheid's codex
   // still says the water is "actively waking"; this is the row that lets the story tell her otherwise.
-  { key: "worldMovedOnDetail", builder: "worldevents.worldMovedOnForGM (CCODE-354)", carries: ["a crisis another traveler answered, for the first beats after this world learns it"],
+  { key: "worldMovedOnDetail", slot: "so", changes: "turn", builder: "worldevents.worldMovedOnForGM (CCODE-354)", carries: ["a crisis another traveler answered, for the first beats after this world learns it"],
     reachedBy: "always (empty unless an answered event this character did not make is still within its beats)", spec: "CCODE-354", views: ["turn", "ask"],
     build: (env) => worldMovedOnForGM(env.character, { events: env.CONTENT?.events || {}, quests: env.CONTENT?.quests || [] }) },
   // ⛔ CCODE-360 (Erik: "I would like the opportunity to invite her to my Band of the Fell Pell - probably through mutual connections
   // when I recruit") — an invitation her own world's carrier brings, and the bands she chose to join.
   // ⛔ SNG-597 §3 (Erik: "she didn't mention it to Silas — now that she's in his party"; "Go with Aevi's suggestion on Marrow").
-  { key: "companionLivesDetail", builder: "worldtick.companionLivesForGM (SNG-597)", carries: ["a companion who is also a figure of the world: their cares, and what they want"],
+  { key: "companionLivesDetail", slot: "people", changes: "scene", builder: "worldtick.companionLivesForGM (SNG-597)", carries: ["a companion who is also a figure of the world: their cares, and what they want"],
     reachedBy: "always (empty unless someone in the company is also a figure of the world)", spec: "SNG-597", views: ["turn", "ask"],
     build: (env) => companionLivesForGM(env.character, env.CONTENT || {}) },
   // ⛔ CCODE-369 (Erik: "a home is a different type than a hold... to start with it's a location") — where this character lives.
-  { key: "homeDetail", builder: "home.homeForGM (CCODE-369)", carries: ["the place this character chose as home, and whether they are there"],
+  { key: "homeDetail", slot: "people", changes: "scene", builder: "home.homeForGM (CCODE-369)", carries: ["the place this character chose as home, and whether they are there"],
     reachedBy: "always (empty unless the character has made a place home)", spec: "CCODE-369", views: ["turn", "ask"],
     build: (env) => homeForGM(env.character, env.CONTENT?.locations || {}) },
-  { key: "invitationsDetail", builder: "invitations.invitationsForGM (CCODE-360)", carries: ["an invitation from another traveler, carried by someone this character knows"],
+  { key: "invitationsDetail", slot: "people", changes: "turn", builder: "invitations.invitationsForGM (CCODE-360)", carries: ["an invitation from another traveler, carried by someone this character knows"],
     reachedBy: "always (empty unless an unanswered invitation's carrier is someone this character's own save knows)", spec: "CCODE-360", views: ["turn", "ask"],
     build: (env) => invitationsForGM(env.character, env.app?.invitationsStore?.() || null) },
-  { key: "bandsJoinedDetail", builder: "invitations.bandsJoinedForGM (CCODE-360)", carries: ["bands this character chose to join, led by another traveler"],
+  { key: "bandsJoinedDetail", slot: "people", changes: "scene", builder: "invitations.bandsJoinedForGM (CCODE-360)", carries: ["bands this character chose to join, led by another traveler"],
     reachedBy: "always (empty unless the character accepted an invitation)", spec: "CCODE-360", views: ["turn", "ask"],
     build: (env) => bandsJoinedForGM(env.character) },
   // ⛔ CCODE-359 (Erik: "Silas is about to come back to Millbrook to check on everything - it would be great to have Adelheid and he
   // meet") — another player's character is in this same town, seen recently.
-  { key: "travelersHereDetail", builder: "travelers.travelersHereForGM (CCODE-359)", carries: ["another player's character in this same community, seen in the last three days", "and one within three days' walk (CCODE-763)"],
+  { key: "travelersHereDetail", slot: "people", changes: "scene", builder: "travelers.travelersHereForGM (CCODE-359)", carries: ["another player's character in this same community, seen in the last three days", "and one within three days' walk (CCODE-763)"],
     reachedBy: "always (empty unless another traveler's card places them in this community, or a short walk from it, recently)", spec: "CCODE-359", views: ["turn", "ask"],
     build: (env) => travelersHereForGM(env.app?.travelersIndex?.() || null, { character: env.character,
       where: whereOf(env.character, env.CONTENT?.locations || {}), origins: env.CONTENT?.origins || [], locations: env.CONTENT?.locations || {} }) },
@@ -859,18 +893,18 @@ export const GM_CONTEXT = [
   // with it") — another traveler's holding within two walking days: what it is, who runs it, whether it thrives, what it has.
   // ⛔ CCODE-387 (Erik: "agree to go on a journey and it logs it as a task... that gives you time to stock up, collect your people,
   // organize the trip, then begin the journey") — a journey planned and not yet begun.
-  { key: "journeyDetail", builder: "journeyplan.journeyForGM (CCODE-387)", carries: ["a journey the character agreed to and has not begun", "its way, days, rations, nights and company"],
+  { key: "journeyDetail", slot: "so", changes: "scene", builder: "journeyplan.journeyForGM (CCODE-387)", carries: ["a journey the character agreed to and has not begun", "its way, days, rations, nights and company"],
     reachedBy: "always (empty unless a journey is planned)", spec: "CCODE-387", views: ["turn", "ask"],
     build: (env) => journeyForGM(env.character) },
   // ⛔ CCODE-390 (Aevi's theQuestShape: "an encounter mid-leg does not cancel it") — a journey on the road, stopped where the character stands.
-  { key: "journeyUnderwayDetail", builder: "journeyroad.journeyUnderwayForGM (CCODE-390)", carries: ["a journey on the road and stopped part-way", "where it stands and why, and what is left of it"],
+  { key: "journeyUnderwayDetail", slot: "so", changes: "scene", builder: "journeyroad.journeyUnderwayForGM (CCODE-390)", carries: ["a journey on the road and stopped part-way", "where it stands and why, and what is left of it"],
     reachedBy: "always (empty unless a journey is on the road)", spec: "CCODE-390", views: ["turn", "ask"],
     build: (env) => journeyUnderwayForGM(env.character, { rules: env.CONTENT?.rules || {} }) },
   // ⛔ CCODE-772 (Erik: "getting a skill applied on you by someone") — who has agreed to carry them on the next road, so nobody forgets they said yes.
-  { key: "passageDetail", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how"],
+  { key: "passageDetail", slot: "so", changes: "scene", builder: "pace.passageForGM (CCODE-772)", carries: ["who agreed to carry the character on their next journey from here, and how"],
     reachedBy: "a passageOps lend (empty otherwise)", spec: "CCODE-772", views: ["turn", "ask"],
     build: (env) => passageForGM(env.character) },
-  { key: "powersHereDetail", builder: "powers.powersHoldingForGM (SNG-634 C5)", carries: ["a power whose reach covers this place", "what it can field and what it holds HERE", "whether this character has already taken it"],
+  { key: "powersHereDetail", slot: "world", changes: "scene", builder: "powers.powersHoldingForGM (SNG-634 C5)", carries: ["a power whose reach covers this place", "what it can field and what it holds HERE", "whether this character has already taken it"],
     reachedBy: "always (empty at the 120 of 143 places nobody holds)", spec: "SNG-634", views: ["turn", "ask"],
     build: (env) => powersHoldingForGM(env.location?.id || env.character?.currentLocationId,
       { content: env.CONTENT, character: env.character }) },
@@ -879,7 +913,7 @@ export const GM_CONTEXT = [
   // ⛑ IT REACHES FURTHER THAN THE SAND. A reach's own bench is a fair thing to mention ANYWHERE in that reach
   // — *"our Haldor fights at the Crossing"* — so the block carries both the card and the local fighters, and
   // the GM is told which is which.
-  { key: "benchDetail", builder: "coliseum.benchForGM (SNG-669 Y3)", carries: ["who is on the Coliseum's card today, by name, reach and people", "the fighters this reach keeps at the Crossing", "that a head is a reach's champion with their own encounter"],
+  { key: "benchDetail", slot: "world", changes: "scene", heads: ["THE COLISEUM'S CARD"], builder: "coliseum.benchForGM (SNG-669 Y3)", carries: ["who is on the Coliseum's card today, by name, reach and people", "the fighters this reach keeps at the Crossing", "that a head is a reach's champion with their own encounter"],
     reachedBy: "always — the bench covers all 38 reaches, and a character standing in any of them has a local one", spec: "SNG-416", views: ["turn", "ask"],
     build: (env) => benchForGM(env.CONTENT, {
       here: env.location?.regionId || env.location?.region || null,
@@ -893,20 +927,20 @@ export const GM_CONTEXT = [
   // of powers."* ⚠️ Deliberately a SEPARATE key from `powersHereDetail`: that one is reach, this one is
   // presence, and folding thirty-three embassies into the reach list would have made the hub read as the most
   // contested ground in the world when it is the one place everyone is a guest.
-  { key: "housesHereDetail", builder: "powers.housesForGM (C4.2)", carries: ["a power that keeps a house at this place", "its name and what kind of power it is", "the plain statement that a house is presence and not a claim on the ground"],
+  { key: "housesHereDetail", slot: "world", changes: "scene", heads: ["POWERS THAT KEEP A HOUSE"], builder: "powers.housesForGM (C4.2)", carries: ["a power that keeps a house at this place", "its name and what kind of power it is", "the plain statement that a house is presence and not a claim on the ground"],
     reachedBy: "a place where any power keeps a house — today the Crossing (33) and the Hundred Markets (1)", spec: "SNG-416", views: ["turn", "ask"],
     build: (env) => housesForGM(env.location?.id || env.character?.currentLocationId, { content: env.CONTENT }) },
   // ⛔ SNG-648 — Erik: "I want you to make sure the game engine and GM know to do this." This is the GM half.
-  { key: "nemesisDetail", builder: "nemesis.nemesisForGM (SNG-648 §3.1)", carries: ["who this character's nemesis is and why in plain words", "where they are and in what state", "what they want", "the personal arc's legend tie", "the pacing line — the nemesis acts on its own clock", "whether the character has even MET them"],
+  { key: "nemesisDetail", slot: "people", changes: "scene", builder: "nemesis.nemesisForGM (SNG-648 §3.1)", carries: ["who this character's nemesis is and why in plain words", "where they are and in what state", "what they want", "the personal arc's legend tie", "the pacing line — the nemesis acts on its own clock", "whether the character has even MET them"],
     reachedBy: "a character with a bound nemesis (reconcile binds every existing one)", spec: "SNG-648", views: ["turn", "ask"],
     build: (env) => nemesisForGM(env.character, { content: env.CONTENT }) },
-  { key: "holdsNearDetail", builder: "sharedholds.holdsNearForGM (CCODE-383)", carries: ["another traveler's holding within two walking days", "what it is and who runs it", "its condition, what it has and who guards it"],
+  { key: "holdsNearDetail", slot: "world", changes: "scene", builder: "sharedholds.holdsNearForGM (CCODE-383)", carries: ["another traveler's holding within two walking days", "what it is and who runs it", "its condition, what it has and who guards it"],
     reachedBy: "always (empty unless another traveler's hold stands within two walking days)", spec: "CCODE-383", views: ["turn", "ask"],
     build: (env) => holdsNearForGM(env.app?.holdsStore?.() || null, { selfId: env.character?.id || null,
       here: positionedPlace(env.CONTENT?.locations || {}, env.location?.id || env.character?.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() }),   // H5
       pending: env.app?.tradesPending?.() || [],   // CCODE-388: what is already bought and not yet filled
       stateOf: (card) => foreignHoldState(env.character, card, env.CONTENT) }) },   // CCODE-731: its fabric, as this game holds it
-  { key: "travelersDetail", builder: "travelers.travelersForGM (SNG-595)", carries: ["another player's character the words named", "their public deeds, every ledger month", "who in this story was part of theirs"],
+  { key: "travelersDetail", slot: "people", changes: "turn", builder: "travelers.travelersForGM (SNG-595)", carries: ["another player's character the words named", "their public deeds, every ledger month", "who in this story was part of theirs"],
     reachedBy: "always (empty unless the words, or the last two beats, name another traveler)", spec: "SNG-595", views: ["turn", "ask"],
     build: (env) => travelersForGM(
       [env.playerInput, env.exactWords, ...(env.sceneTurns || []).slice(-2).map(t => `${t?.player || ""} ${t?.summary || ""}`)].filter(Boolean).join(" \n "),
@@ -917,7 +951,7 @@ export const GM_CONTEXT = [
         // ⛑ THE FAMILY FLOOR. Ledger rows carry no rating, so the canon lens cannot place them — a minor's GM simply
         // never receives a row the canon lens would have kept from them.
         withhold: isMinorProfile(env.profile) ? (t) => SEXUAL_MARKERS.test(t) || HARD_INTENSITY_MARKERS.test(t) : null }) },
-  { key: "worldCountLabel", builder: "worldtime.worldCount + worldCountLabel (SNG-191)", carries: ["the world count in the LOCAL people's idiom — a shared ordering mark, never a date"],
+  { key: "worldCountLabel", slot: "world", changes: "turn", within: "timeLabel", builder: "worldtime.worldCount + worldCountLabel (SNG-191)", carries: ["the world count in the LOCAL people's idiom — a shared ordering mark, never a date"],
     reachedBy: "always", spec: "§2/§10", views: ["turn"],
     build: (env) => {
       // SNG-191 §2: the count is one number underneath, spoken in the idiom of the people whose region
@@ -934,13 +968,13 @@ export const GM_CONTEXT = [
   // the character is standing at one, and that ruling is right.
   // ⛔ CCODE-420 — JOBS: what came back and is untold (decided and applied — the GM gives it a shape), who is OUT and so cannot walk
   // into a scene, and what is offered and not yet taken. The app marks a result told only after the GM's call returns.
-  { key: "jobsDetail", builder: "jobs.jobsForGM (CCODE-420)", carries: ["results to tell", "who is out on a job", "jobs offered"],
+  { key: "jobsDetail", slot: "so", changes: "scene", builder: "jobs.jobsForGM (CCODE-420)", carries: ["results to tell", "who is out on a job", "jobs offered"],
     reachedBy: "jobOps offers; the Jobs tab sends a team; a team coming back", spec: "CCODE-420", views: ["turn", "ask"],
     build: (env) => jobsForGM(env.character, { content: env.CONTENT }) },
-  { key: "waygateTruthDetail", builder: "waygate.waygateTruthForGM", carries: ["the gates ARE a network", "the hub", "the nearest gate they know"],
+  { key: "waygateTruthDetail", slot: "world", changes: "scene", builder: "waygate.waygateTruthForGM", carries: ["the gates ARE a network", "the hub", "the nearest gate they know"],
     reachedBy: "any question about travel", spec: "§9", views: ["ask"],
     build: (env) => waygateTruthForGM(env.character, env.CONTENT.locations) },
-  { key: "waygateDetail", builder: "waygate.waygateBlockForGM (SNG-148)", carries: ["gate here", "aimable gates", "hub routing"],
+  { key: "waygateDetail", slot: "world", changes: "scene", builder: "waygate.waygateBlockForGM (SNG-148)", carries: ["gate here", "aimable gates", "hub routing"],
     // ⛔ "How do I get to the hub?" IS A QUESTION, and the ask channel had no waygate fact at all — so the GM invented
     // lore that contradicted the world and closed the player's goal (Erik 2026-09-07).
     reachedBy: "map ◈ Waygate control + GM offer", spec: "§9", views: ["turn", "ask"],
@@ -951,10 +985,10 @@ export const GM_CONTEXT = [
   // SNG-155 §3a: read-aloud is a PROSE CONSTRAINT, not only an output channel — so it belongs in
   // the context the model writes from, not in the audio layer. Rides SNG-144's per-profile dials
   // rather than inventing a second style system. Null (and free) in a silent session.
-  { key: "readAloudDetail", builder: "narration_voice.readAloudDirective (SNG-155)", carries: ["spoken at a table", "write for the ear"],
+  { key: "readAloudDetail", slot: "telling", changes: "static", builder: "narration_voice.readAloudDirective (SNG-155)", carries: ["spoken at a table", "write for the ear"],
     reachedBy: "Settings → read aloud + the ▶ speak control", spec: "§16b", views: ["turn"],
     build: (env) => readAloudDirective(env.profile?.readAloud) },
-  { key: "scenePacingDetail", builder: "gm_registry (scene length pressure)", carries: ["scene has run long", "find its close"],
+  { key: "scenePacingDetail", slot: "telling", changes: "turn", builder: "gm_registry (scene length pressure)", carries: ["scene has run long", "find its close"],
     reachedBy: "always (paced)", spec: "§11", views: ["turn"],
     build: (env) => {
       // SNG-266/1d — COUNT BEATS, NOT MEMORY. This read `sceneTurns.length`, which is BOUNDED STORAGE

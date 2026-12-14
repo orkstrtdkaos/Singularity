@@ -56,10 +56,11 @@ const CHARS_PER_TOKEN = 4; // rough estimate for the fold heuristic
 /** Assemble the `system` array from stable→volatile tier blocks. Folds any tier below
  *  the model's cache minimum into the next tier (so we never spend one of the 4
  *  breakpoints on a block too small to cache), and puts a 1h-TTL cache_control on each
- *  resulting block — the four-tier cached prefix IS the runtime prompt cache. */
-function buildSystemArray(systemBlocks, model) {
+ *  resulting block — the four-tier cached prefix IS the runtime prompt cache.
+ *  ⛔ CCODE-827: a block marked `now` is different on nearly every turn, so it goes last and is never put in the cache: writing a block there costs twice what sending it does, and nobody would ever read this one back. */
+export function buildSystemArray(systemBlocks, model) {
   const min = MIN_CACHE_TOKENS[model] || MIN_CACHE_TOKENS._default;
-  const texts = systemBlocks.map(b => b.text).filter(t => t && t.trim());
+  const texts = systemBlocks.filter(b => !b.now).map(b => b.text).filter(t => t && t.trim()), now = systemBlocks.filter(b => b.now).map(b => b.text).filter(t => t && t.trim());
   const folded = [];
   let buf = "";
   for (let i = 0; i < texts.length; i++) {
@@ -67,7 +68,7 @@ function buildSystemArray(systemBlocks, model) {
     const bigEnough = Math.ceil(buf.length / CHARS_PER_TOKEN) >= min;
     if (bigEnough || i === texts.length - 1) { folded.push(buf); buf = ""; }
   }
-  return folded.slice(0, 4).map(text => ({ type: "text", text, cache_control: { type: "ephemeral", ttl: "1h" } }));
+  return [...folded.slice(0, 4).map(text => ({ type: "text", text, cache_control: { type: "ephemeral", ttl: "1h" } })), ...now.map(text => ({ type: "text", text }))];
 }
 
 // FAMILY KEY (2026-12-11, Erik: "have it use my anthropic key if it's one of my family. If it's anyone else, they'll

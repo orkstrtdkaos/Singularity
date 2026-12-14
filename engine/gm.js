@@ -13,6 +13,8 @@ import { reputationSummary } from "./reputation.js";
 import { recoveryEnergy } from "./progression.js";
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { shownFacts } from "./claims.js";   // CCODE-764
+import { GM_CONTEXT } from "./gm_registry.js";   // ⛔ CCODE-827: the rows say the last part themselves. The two files need each other, so neither may use the other while it is being loaded
+import { lastPart, byChange } from "./slots.js";
 import { TOLD } from "./truth.js";   // CCODE-798
 
 const GM_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG set in the Valley of Echoes — a post-de-technologizing world of nanite-mediated power systems, fifteen years after humanity chose to step back from its own technology.
@@ -260,14 +262,62 @@ export function ratingRegister(preset = "PG-13") {
 }
 
 /** Build the context block the GM sees each turn. */
+/** What the dice said, as the narrator is told it. ⛔ A WHITELIST: a field added to the resolution reaches the narrator only if a line here carries it. Pure. → null with no roll */
+export function resolutionForGM(resolution) {
+  if (resolution?.gambit) {
+    return (`## RESOLUTION — GAMBIT (already rolled by the engine; narrate the whole run per rule 15A)\nGoal: ${resolution.gambit.goal}\nOutcome: ${resolution.gambit.outcome}\n${resolution.gambit.steps.join("\n")}`);
+  } else if (resolution?.degree === "auto") {
+    return (`## RESOLUTION\nAction: ${resolution.action.label}\nNo roll — routine action with no real chance of failure. Narrate it naturally and move the scene forward.`);
+  } else if (resolution) {
+    let block = `## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: ${resolution.action.label}\nResult: ${resolution.degree} (rolled ${resolution.roll} vs ${resolution.chance})`;
+    // ⛔ CCODE-746 (Aevi's F25, F29): THIS BLOCK NEVER SAID WHICH CRAFT. It gave a label and a degree, so the narrator guessed: a turn tuned to Verity
+    // read "the Plain Seeing runs under her words", and a choice tagged ✦ Verity opened "with no craft behind it".
+    if (Array.isArray(resolution.crafts)) block += resolution.crafts.length
+      ? `\nCRAFT USED: ${resolution.crafts.map(c => c.name).join(" + ")}. ${resolution.crafts.length > 1 ? "These are the crafts" : "This is the craft"} at work in this beat; narrate no other craft of theirs doing it. The name is for you: in the telling it shows in how they speak, move or see and in what comes of it, and is never written as a thing that acts (not "Honest Price holds each word", but how she weighs them).`
+      : "\nNO CRAFT WAS USED: this was done by plain means. Narrate none of their crafts at work in it.";
+    if (resolution.energyTaken != null) block += `\nENERGY (engine-applied): the ${resolution.energyTaken} this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with "energyWhy" naming it.`;
+    // ⛔ CCODE-748 (Aevi's F8, P20): the roll line said "aided by Traveler's Pack" and the telling knew nothing of it
+    if (resolution.roll != null) block += resolution.equipHelpers?.length
+      ? `\nAIDED BY: ${resolution.equipHelpers.join(", ")}. The engine has counted this help; if you show what helped, show this.`
+      : "\nNOTHING AIDED THIS ROLL: no gear and no companion gave it weight. Credit none with the result.";
+    if (resolution.joined) block += `\nTWO PEOPLE'S CRAFTS IN ONE ACT: ${resolution.joined.mine.name} (the character's) joined by ${resolution.joined.craft.name} (${resolution.joined.name}'s). One roll, the one above, and one thing done.`;   // CCODE-777
+    if (resolution.action.novel) block += `\nNOVEL USE${resolution.action.comboAbilities?.length ? ` — combining: ${resolution.action.comboAbilities.join(" + ")}` : ""}${resolution.action.noveltyHint ? ` (${resolution.action.noveltyHint})` : ""} — see rule 16.`;
+    // ⚠️ SNG-359 §2a — THE AUTHORED CONSEQUENCE LEADS. The number tells the narrator HOW MUCH; the authored
+    // line tells it WHAT HAPPENED, and only the craft's author knows that. Aevi wrote 23 of these and none
+    // reached the prompt, so every backlash in the game was narrated from a generic list of suggestions
+    // (resonance-burn, light-scald, a nosebleed) — which is what you write when you don't know which craft
+    // slipped. The numbers stay, because they are engine truth; they stop being the whole brief.
+    if (resolution.backlash) block += `\nBACKLASH (engine-applied): ${resolution.backlash.health} health, ${resolution.backlash.energy} energy — narrate the cost.`
+      + (resolution.backlashText ? `\n⛔ WHAT THE BACKLASH OF ${String(resolution.backlashText.name).toUpperCase()} IS, authored — narrate THIS, not a generic burn: ${resolution.backlashText.text}` : "");
+    // SNG-359 — a CONSERVE-intensity use holds the craft back, and what that MEANS is authored per craft.
+    // ⛔ IT IS PROSE, SO IT GOES TO THE NARRATOR RATHER THAN INTO CODE. "the snare stays at bind only — no
+    // bite, on anyone, including you" is a statement about fiction; an engine clamp would have to guess
+    // which mechanical term it clamps, and would be wrong for most of the twenty-three.
+    if (resolution.conserveNote) block += `\n⚠️ CONSERVED — this use is held back, and for this craft that means: ${resolution.conserveNote}`;
+    if (resolution.discoveryEligible) block += `\nDISCOVERY-ELIGIBLE: narrate the breakthrough and return the "discovery" field naming the new technique.`;
+    if (resolution.usedDiscovery) block += `\nUsing discovered technique: ${resolution.usedDiscovery} — earned skill, narrate with confidence.`;
+    // CCODE-76: the craft authored what ITS critical looks like. This block is a WHITELIST — a field added to
+    // the resolution receipt reaches the narrator only if a line here carries it, the same seam that dropped
+    // four battleRound options. Narrate the authored consequence, not a generic fumble or triumph.
+    if (resolution.critText) block += `\nTHIS CRAFT'S OWN CRITICAL — its author wrote what going ${resolution.degree === "crit_failure" ? "critically WRONG" : "critically RIGHT"} means for this specific craft: "${resolution.critText}". Narrate THAT; do not substitute a generic ${resolution.degree === "crit_failure" ? "fumble" : "triumph"}.`;
+    if (resolution.intentNote) block += `\n${resolution.intentNote}`; // SNG-145: the player's confirmed intent binds the narration
+    if (resolution.meditation) block += `\nMEDITATION (engine-applied): +${resolution.meditation.energy} energy restored — narrate the centering; do not grant additional energy.`;
+    if (resolution.locationAffinity?.length) block += `\nLOCATION AFFINITY (engine-applied — narrate why THIS place helped or resisted): ${resolution.locationAffinity.join("; ")}`;
+    if (resolution.intensity && resolution.intensity !== "standard") block += `\nINTENSITY: ${resolution.intensity.toUpperCase()} — narrate to it (a CONSERVE cast reads restrained and economical; a SURGE reads as pushing the power hard).${resolution.surgeBacklash ? " The surge BACKLASHED — narrate the power snapping back as real cost." : ""}`
+      + (resolution.intensitySays || []).map(x => `\n⛔ WHAT THAT MEANS FOR ${String(x.name).toUpperCase()}, in its author's words — narrate THIS: ${x.says}`).join("");
+    return block;
+  }
+  return null;
+}
+
 /** SNG runtime prompt-cache tiers (stable → volatile). Every byte in system/world/
  *  scene/state must be identical turn-to-turn EXCEPT when the underlying data really
  *  changes (travel, scene shift, state) — NO timestamps / run-ids / rng / session vars
  *  before a breakpoint. Ephemeral per-turn inputs (time, resolution, player words) live
  *  in `player`, which goes AFTER the last breakpoint, uncached. See callClaude systemBlocks. */
-export function tierParts(ctx) {
-  const { bookkeepingRestate, whichOneDetail, notSeenDetail, foeMindDetail, foreseenDetail, readInDetail, comingDetail, caseDetail, caseEndDetail, comingAskDetail, moneyToldDetail, framesUsedDetail, mindHeldDetail, choiceWaysDetail, truthsDetail, lastSceneDetail, askAlongDetail, archDetail, couldBeHereDetail, heldMeetDetail, askedMeetDetail, mintedUnmetDetail, nemesisDetail, character, location, region, lore, groundDetail, sheetsDetail, mapHere, rules, resolution, playerInput, recentTurns, timeLabel, inventoryDetail, companionsDetail, questsDetail, structuredQuestsDetail, traditionArcDetail, npcErrandsDetail, sceneState, npcRegistryDetail, placeMemoryDetail, newsDetail, worldArcsDetail, legendsPursuableDetail, wakesDetail, abilityLawDetail, holdingsDetail, debtsDetail, moneyDetail, carriedDetail, codexDetail, encounterDetail, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, masteryDetail, availableEncounters, partyDetail, opLossNote, emergenceDetail, perilNote, exactWords, factsDetail, claimsDetail, claimsAskDetail, heldDetail, claimReadDetail, lieMadeDetail, evolvedItemsDetail, itemAdvance, ratingDetail, registerDetail, livingWorldDetail, sharedCanonDetail, legendDetail, worldCountLabel, assignmentsDetail, latentArcsDetail, seasonalDetail, schoolsDetail, offerDetail, teacherOfferDetail, travelDirective, anomalyDetail, repairPanelDetail, toolkitDetail, waygateDetail, scenePacingDetail, readAloudDetail, standingDetail, recalledDetail, teacherDetail, traditionVocab, npcSeedDetail, reachableDeadDetail, undeadDetail, arcMoodDetail, worthHereDetail, traditionMotiveDetail, sovereignMark, seats, threatToPlayer, guardiansDetail, bearingsDetail, caravansDetail, commandDetail, presenceDetail, waygateTruthDetail, veilDetail, agesMissingDetail, travelersDetail, worldMovedOnDetail, wishesDetail, travelersHereDetail, holdsNearDetail, powersHereDetail, housesHereDetail, benchDetail, journeyDetail, journeyUnderwayDetail, passageDetail, invitationsDetail, bandsJoinedDetail, homeDetail, companionLivesDetail, jobsDetail, placeSlipDetail, diceRulesDetail, pairDetail, npcMindDetail, namesTakenDetail } = ctx;
-  const system = [], world = [], scene = [], state = [], player = [];
+export function tierParts(ctx, order = "today") {
+  const { bookkeepingRestate, lastSceneDetail, archDetail, couldBeHereDetail, heldMeetDetail, askedMeetDetail, mintedUnmetDetail, nemesisDetail, character, location, region, lore, groundDetail, sheetsDetail, mapHere, rules, resolution, recentTurns, inventoryDetail, companionsDetail, questsDetail, structuredQuestsDetail, traditionArcDetail, npcErrandsDetail, sceneState, npcRegistryDetail, placeMemoryDetail, newsDetail, worldArcsDetail, legendsPursuableDetail, wakesDetail, abilityLawDetail, holdingsDetail, debtsDetail, moneyDetail, carriedDetail, codexDetail, encounterDetail, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, masteryDetail, availableEncounters, partyDetail, emergenceDetail, perilNote, factsDetail, claimsDetail, claimsAskDetail, heldDetail, evolvedItemsDetail, ratingDetail, registerDetail, livingWorldDetail, sharedCanonDetail, legendDetail, assignmentsDetail, latentArcsDetail, seasonalDetail, schoolsDetail, offerDetail, teacherOfferDetail, anomalyDetail, repairPanelDetail, toolkitDetail, waygateDetail, scenePacingDetail, readAloudDetail, standingDetail, recalledDetail, teacherDetail, traditionVocab, npcSeedDetail, reachableDeadDetail, undeadDetail, arcMoodDetail, worthHereDetail, traditionMotiveDetail, sovereignMark, seats, threatToPlayer, guardiansDetail, bearingsDetail, caravansDetail, commandDetail, presenceDetail, waygateTruthDetail, veilDetail, agesMissingDetail, travelersDetail, worldMovedOnDetail, wishesDetail, travelersHereDetail, holdsNearDetail, powersHereDetail, housesHereDetail, benchDetail, journeyDetail, journeyUnderwayDetail, passageDetail, invitationsDetail, bandsJoinedDetail, homeDetail, companionLivesDetail, jobsDetail } = ctx;
+  const system = [], world = [], scene = [], state = [];
 
   // ---- TIER 1: rules/constitution (constant; GM_SYSTEM is prepended in gmTurn) ----
   if (rules?.recovery) {
@@ -609,91 +659,19 @@ ${abilityGrantDetail}`);
   if (lastSceneDetail) state.push(`## HOW THE SCENE BEFORE ENDED (the player has read this; go on from it. Somebody who left has left, and what was put down or kept stays so. The player has done nothing since but what this turn says they do)\n${lastSceneDetail}`);   // CCODE-796 (F178)
   if (recentTurns?.length) state.push(`## THIS SCENE SO FAR (oldest first — YOU is the player's own words, kept verbatim)\n${renderSceneHistory(recentTurns)}`);
 
-  // ---- AFTER breakpoint 4 (UNCACHED): this-turn ephemeral inputs ----
-  if (opLossNote) player.push(`## PREVIOUS TURN OPS LOST\n${opLossNote}`);
-  if (timeLabel) player.push(`## CURRENT TIME\n${timeLabel}${worldCountLabel ? `\nWorld time (the shared count, spoken as the people here count it): ${worldCountLabel}` : ""}\n(SNG-191 — TWO CLOCKS, DIFFERENT UNITS. Narrate ONLY from the character's own time above — days, season, time of day. The world count is a shared ORDERING mark that only ever climbs; it is NOT a date and NOT days — different peoples merely name the same count in their own idiom (tolls, revolutions, risings). NEVER convert it to a day-number, never say "World-day N", never state or invent a calendar date. Time the scene causes passes on the character's clock; the world's count moves on its own and the return-tick reports what changed.)`);
-  if (itemAdvance) player.push(`## AN ITEM WAKES (narrate this shift into the scene — a real, felt change in the object)\n${itemAdvance}`);
-  if (resolution?.gambit) {
-    player.push(`## RESOLUTION — GAMBIT (already rolled by the engine; narrate the whole run per rule 15A)\nGoal: ${resolution.gambit.goal}\nOutcome: ${resolution.gambit.outcome}\n${resolution.gambit.steps.join("\n")}`);
-  } else if (resolution?.degree === "auto") {
-    player.push(`## RESOLUTION\nAction: ${resolution.action.label}\nNo roll — routine action with no real chance of failure. Narrate it naturally and move the scene forward.`);
-  } else if (resolution) {
-    let block = `## RESOLUTION (already rolled by the engine — narrate this outcome)\nAction: ${resolution.action.label}\nResult: ${resolution.degree} (rolled ${resolution.roll} vs ${resolution.chance})`;
-    // ⛔ CCODE-746 (Aevi's F25, F29): THIS BLOCK NEVER SAID WHICH CRAFT. It gave a label and a degree, so the narrator guessed: a turn tuned to Verity
-    // read "the Plain Seeing runs under her words", and a choice tagged ✦ Verity opened "with no craft behind it".
-    if (Array.isArray(resolution.crafts)) block += resolution.crafts.length
-      ? `\nCRAFT USED: ${resolution.crafts.map(c => c.name).join(" + ")}. ${resolution.crafts.length > 1 ? "These are the crafts" : "This is the craft"} at work in this beat; narrate no other craft of theirs doing it. The name is for you: in the telling it shows in how they speak, move or see and in what comes of it, and is never written as a thing that acts (not "Honest Price holds each word", but how she weighs them).`
-      : "\nNO CRAFT WAS USED: this was done by plain means. Narrate none of their crafts at work in it.";
-    if (resolution.energyTaken != null) block += `\nENERGY (engine-applied): the ${resolution.energyTaken} this action cost is already taken. Never charge for the action again through characterDeltas. Only something ELSE in the scene that drains them (bitter cold, poison, a wound) may, with "energyWhy" naming it.`;
-    // ⛔ CCODE-748 (Aevi's F8, P20): the roll line said "aided by Traveler's Pack" and the telling knew nothing of it
-    if (resolution.roll != null) block += resolution.equipHelpers?.length
-      ? `\nAIDED BY: ${resolution.equipHelpers.join(", ")}. The engine has counted this help; if you show what helped, show this.`
-      : "\nNOTHING AIDED THIS ROLL: no gear and no companion gave it weight. Credit none with the result.";
-    if (resolution.joined) block += `\nTWO PEOPLE'S CRAFTS IN ONE ACT: ${resolution.joined.mine.name} (the character's) joined by ${resolution.joined.craft.name} (${resolution.joined.name}'s). One roll, the one above, and one thing done.`;   // CCODE-777
-    if (resolution.action.novel) block += `\nNOVEL USE${resolution.action.comboAbilities?.length ? ` — combining: ${resolution.action.comboAbilities.join(" + ")}` : ""}${resolution.action.noveltyHint ? ` (${resolution.action.noveltyHint})` : ""} — see rule 16.`;
-    // ⚠️ SNG-359 §2a — THE AUTHORED CONSEQUENCE LEADS. The number tells the narrator HOW MUCH; the authored
-    // line tells it WHAT HAPPENED, and only the craft's author knows that. Aevi wrote 23 of these and none
-    // reached the prompt, so every backlash in the game was narrated from a generic list of suggestions
-    // (resonance-burn, light-scald, a nosebleed) — which is what you write when you don't know which craft
-    // slipped. The numbers stay, because they are engine truth; they stop being the whole brief.
-    if (resolution.backlash) block += `\nBACKLASH (engine-applied): ${resolution.backlash.health} health, ${resolution.backlash.energy} energy — narrate the cost.`
-      + (resolution.backlashText ? `\n⛔ WHAT THE BACKLASH OF ${String(resolution.backlashText.name).toUpperCase()} IS, authored — narrate THIS, not a generic burn: ${resolution.backlashText.text}` : "");
-    // SNG-359 — a CONSERVE-intensity use holds the craft back, and what that MEANS is authored per craft.
-    // ⛔ IT IS PROSE, SO IT GOES TO THE NARRATOR RATHER THAN INTO CODE. "the snare stays at bind only — no
-    // bite, on anyone, including you" is a statement about fiction; an engine clamp would have to guess
-    // which mechanical term it clamps, and would be wrong for most of the twenty-three.
-    if (resolution.conserveNote) block += `\n⚠️ CONSERVED — this use is held back, and for this craft that means: ${resolution.conserveNote}`;
-    if (resolution.discoveryEligible) block += `\nDISCOVERY-ELIGIBLE: narrate the breakthrough and return the "discovery" field naming the new technique.`;
-    if (resolution.usedDiscovery) block += `\nUsing discovered technique: ${resolution.usedDiscovery} — earned skill, narrate with confidence.`;
-    // CCODE-76: the craft authored what ITS critical looks like. This block is a WHITELIST — a field added to
-    // the resolution receipt reaches the narrator only if a line here carries it, the same seam that dropped
-    // four battleRound options. Narrate the authored consequence, not a generic fumble or triumph.
-    if (resolution.critText) block += `\nTHIS CRAFT'S OWN CRITICAL — its author wrote what going ${resolution.degree === "crit_failure" ? "critically WRONG" : "critically RIGHT"} means for this specific craft: "${resolution.critText}". Narrate THAT; do not substitute a generic ${resolution.degree === "crit_failure" ? "fumble" : "triumph"}.`;
-    if (resolution.intentNote) block += `\n${resolution.intentNote}`; // SNG-145: the player's confirmed intent binds the narration
-    if (resolution.meditation) block += `\nMEDITATION (engine-applied): +${resolution.meditation.energy} energy restored — narrate the centering; do not grant additional energy.`;
-    if (resolution.locationAffinity?.length) block += `\nLOCATION AFFINITY (engine-applied — narrate why THIS place helped or resisted): ${resolution.locationAffinity.join("; ")}`;
-    if (resolution.intensity && resolution.intensity !== "standard") block += `\nINTENSITY: ${resolution.intensity.toUpperCase()} — narrate to it (a CONSERVE cast reads restrained and economical; a SURGE reads as pushing the power hard).${resolution.surgeBacklash ? " The surge BACKLASHED — narrate the power snapping back as real cost." : ""}`
-      + (resolution.intensitySays || []).map(x => `\n⛔ WHAT THAT MEANS FOR ${String(x.name).toUpperCase()}, in its author's words — narrate THIS: ${x.says}`).join("");
-    player.push(block);
-  }
-  if (askAlongDetail) player.push(`## SOMEBODY IS ASKED TO COME ALONG (the player does this in the same beat)\n${askAlongDetail}`);   // CCODE-797
-  if (travelDirective) player.push(`## TRAVEL THIS TURN (SNG-122 — the player is MOVING to another place)\n${travelDirective}`);
-  if (readInDetail) player.push(`## A CRAFT LOOKED INTO SOMEBODY, OR BACK AT WHAT HAPPENED (already rolled by the engine — HARD)\n${readInDetail}`);   // CCODE-817
-  if (foreseenDetail) player.push(`## A CRAFT LOOKED AT WHAT IS TO COME (already rolled by the engine — HARD)\n${foreseenDetail}`);   // CCODE-813
-  if (claimReadDetail) player.push(`## A CRAFT MET WHAT SOMEBODY SAID (already rolled by the engine — HARD)\n${claimReadDetail}`);   // CCODE-764
-  if (lieMadeDetail) player.push(`## A CRAFT THAT MAKES A LIE HOLD, OR HIDES A TRUE THING (already rolled by the engine — HARD)\n${lieMadeDetail}`);   // CCODE-766
-  if (whichOneDetail) player.push(`## WHICH ONE DID YOU MEAN?\n${whichOneDetail}`);   // CCODE-822
-  if (namesTakenDetail) player.push(`## NAMES ALREADY TAKEN IN THIS STORY\n${namesTakenDetail}\nOnly when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken: never the same name, not as a family name either, and never the same first three letters. Take a free one where one is listed, unless they come from somewhere else.`);   // CCODE-795 (Aevi's F176)
-  if (truthsDetail) player.push(`## WHAT IS ALREADY SO, AND BEARS ON THIS (out of the whole record)\n${truthsDetail}`);   // CCODE-798: after the last cache point too, beside the minds
-  if (comingDetail) player.push(`## WHAT IS STILL TO COME (HARD, see DUE)\n${comingDetail}`);   // CCODE-811
-  if (caseDetail) player.push(`## WHAT LIES BEHIND THE OPEN QUESTIONS (HARD, for you alone, see BEHIND)\n${caseDetail}`);   // CCODE-824
-  if (caseEndDetail) player.push(`## THIS ONE ENDS NOW (HARD, see BEHIND)\n${caseEndDetail}`);
-  if (comingAskDetail) player.push(`## WHAT THE CHARACTER KNOWS IS STILL TO COME\n${comingAskDetail}`);
-  if (notSeenDetail) player.push(`## WHAT SOMEBODY HERE DOESN'T KNOW (HARD)\n${notSeenDetail}\nThey weren't there, and nobody has told them. They don't speak of it, act on it or look as if they know. They can guess from what they see, and be wrong. When this beat tells one of them, send factUpdates "tell" with the fact's own words and "seenBy", who heard it.`);   // CCODE-810
-  // ⛔ CCODE-806 (Aevi's F194): the button gave Quill's words, and the telling had her say something else. They were said, so the telling goes on from them.
-  const idea = resolution?.action?.idea;
-  if (idea?.name) player.push(`## WHOSE IDEA THIS WAS\n${idea.name}'s.${idea.says ? ` The player has read on the button how ${idea.name} put it: “${idea.says}” That has been said. Go on from it, and let what ${idea.name} says now agree with it.` : ""} Give ${idea.name} a part in how it goes.`);
-  if (moneyToldDetail) player.push(`## MONEY CHANGES HANDS ONLY IN THE OPS (HARD)\n${moneyToldDetail}`);   // CCODE-809
-  if (framesUsedDetail) player.push(`## ALREADY SAID THAT WAY\n${framesUsedDetail}`);   // CCODE-809
-  if (choiceWaysDetail) player.push(`## HOW THEY THINK (the choices are theirs: what this character would think of here)\n${choiceWaysDetail}`);   // CCODE-803: their chances move with the place, so it is after the last cache point
-  if (mindHeldDetail) player.push(`## A MIND THAT ISN'T ITS OWN (the engine rolls; what it says here has already happened — HARD)\n${mindHeldDetail}`);   // CCODE-808: after how they think, because it overrules it
-  if (foeMindDetail) player.push(`## THE ONE THEY ARE FIGHTING (their own mind, in this fight)\n${foeMindDetail}`);   // CCODE-814
-  if (npcMindDetail) player.push(`## THE MIND OF SOMEBODY HERE (their own, in this moment)\n${npcMindDetail}`);   // CCODE-793: after the last cache point, so a turn with one costs no more to read than a turn without
-  if (pairDetail) player.push(pairDetail);
-  if (placeSlipDetail) player.push(placeSlipDetail);
-  if (diceRulesDetail) player.push(`## HOW THE DICE WORK HERE (the engine's own rules, for answering questions about a roll)\n${diceRulesDetail}`);
-  if (exactWords) player.push(`## PLAYER'S EXACT WORDS (honor these specifics in the narration — the resolution says whether it worked; these say what was actually attempted, who to address, what to watch, how to act)\n${exactWords}`);
-  if (playerInput) player.push(`## PLAYER SAYS\n${playerInput}`);
-
+  // ---- AFTER breakpoint 4 (UNCACHED): what is sent fresh every turn ----
+  // ⛔ CCODE-827 (§17): NOTHING IS ADDED HERE BY HAND. A row of the registry with a `say` is in this part, in the place its `slot` gives it; a new piece of context is a new row.
+  const player = lastPart(GM_CONTEXT, ctx, order).map(x => x.text);
   return { system, world, scene, state, player };
 }
 
 /** Cache-tier blocks for the runtime prompt: four stable→volatile prefix tiers, then the
  *  uncached player turn. Tier 1's constant rules are folded onto GM_SYSTEM by the caller. */
-export function buildTiers(ctx) { // registry:internal
+export function buildTiers(ctx, order = "today") { // registry:internal
  // registry:internal
-  const t = tierParts(ctx);
+  const p = tierParts(ctx, order), t = order === "cheap" ? { ...p, ...byChange(p, ctx, GM_CONTEXT) } : p;   // CCODE-827: `?slots=2` takes what changes every turn out of the cached part
   return {
+    ...(t.now ? { now: t.now.join("\n\n") } : {}),
     rules: t.system.join("\n\n"),
     world: t.world.join("\n\n"),
     scene: t.scene.join("\n\n"),
@@ -703,7 +681,7 @@ export function buildTiers(ctx) { // registry:internal
 }
 
 /** What the GM had in front of it about THIS story, for `namesNotShown` (CCODE-788). Not the rules: the people in their examples are nobody's. Pure. */
-const shownTo = (t) => [t.world, t.scene, t.state, t.player].join("\n");
+const shownTo = (t) => [t.world, t.scene, t.state, t.now, t.player].filter(x => x != null).join("\n");
 
 /** SNG-081: render scene history as an actual DIALOGUE — the player's own words kept VERBATIM (they
  *  are short and load-bearing: a promise, a name, a flirtation, a threat), only the GM's prose
@@ -972,15 +950,15 @@ export function emptyClaim(turn) {
 
 const PROSE_SYSTEM = `You are the Game Master for SINGULARITY, a narrative RPG in the Valley of Echoes. Narrate the current beat in 2-4 tight paragraphs of second-person present-tense prose. Honor the resolution outcome and scene state provided. Reply with PROSE ONLY — no JSON, no lists, no headers.`;
 
-export async function gmTurn(ctx, { tier = "standard" } = {}) {
+export async function gmTurn(ctx, { tier = "standard", order = "today" } = {}) {   // `order`: CCODE-827, which order the prompt is put in (`slots.js`)
   const content = buildTurnContext(ctx); // flat — used only by the prose fallback
   // Prompt-cache tiers (stable → volatile), each a cached system block: [1] GM system +
   // rules, [2] world model, [3] immediate scene, [4] rolling state + history. The player's
   // turn (resolution + words + time) is the UNCACHED user message after the last breakpoint.
-  const t = buildTiers(ctx);
+  const t = buildTiers(ctx, order);
   const systemBlocks = [
     { text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") },
-    { text: t.world }, { text: t.scene }, { text: t.state }
+    { text: t.world }, { text: t.scene }, { text: t.state }, { text: t.now, now: true }
   ].filter(b => b.text && b.text.trim());
   // SNG-242 §5: the player's quality tier. "rich" routes to gm-narrate-rich (flagship + a fuller budget) and
   // asks for the beautiful telling of THIS beat — same outcome/ops/scene, richer prose. The directive rides the
@@ -995,8 +973,9 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
     raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
     const turn = untagTurn(parseLooseJSON(raw));   // CCODE-822: the names' tags come out here, and nothing after this has one
     if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
+    const used = meta?.usage || null;   // before the rest is asked for: the count is of this telling
     await finishTelling(turn, { raw, userContent, opts: gmOpts });
-    return { ok: true, turn, shown: shownTo(t) };
+    return { ok: true, turn, shown: shownTo(t), used };
   } catch (err) {
     console.warn(`[gmTurn] structured parse failed: ${err.message} (stop=${meta?.stop_reason || "?"}, ${String(raw).length} chars${String(raw).trim() ? `, begins ${JSON.stringify(String(raw).trim().slice(0, 80))}` : ", empty"})`);
     // SNG-009 Fix 1 — never silently drop ops:

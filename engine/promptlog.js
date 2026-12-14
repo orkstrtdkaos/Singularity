@@ -12,12 +12,13 @@ export function partName(text) {
   return line.split(/\s*[(:]|\s+[—–-]\s/)[0].trim().slice(0, 90) || "(no heading)";   // prose-cap-ok: a label in a log
 }
 
-/** tierParts' five lists, in the order they are sent. → [{ block, tier, text }]; two with one heading are numbered. Pure. */
-export function promptParts(tiers) {
+/** tierParts' lists, in the order they are sent (`now` is there only with `?slots=2`). → [{ block, tier, text, row? }]; two with one heading are numbered. `rowOf` (CCODE-827): which row of the registry a text came from. Pure. */
+export function promptParts(tiers, rowOf = null) {
   const seen = {}, out = [];
-  for (const tier of ["system", "world", "scene", "state", "player"]) for (const text of tiers?.[tier] || []) {
+  for (const tier of ["system", "world", "scene", "state", "now", "player"]) for (const text of tiers?.[tier] || []) {
     const name = partName(text), n = (seen[name] = (seen[name] || 0) + 1);
-    out.push({ block: n > 1 ? `${name} #${n}` : name, tier: tier === "system" ? "rules" : tier, text: String(text ?? "") });
+    const row = rowOf?.(text)?.key;
+    out.push({ block: n > 1 ? `${name} #${n}` : name, tier: tier === "system" ? "rules" : tier, text: String(text ?? ""), ...(row ? { row } : {}) });
   }
   return out;
 }
@@ -29,7 +30,7 @@ export function countPrompt(log, parts, last = null) {
   const was = new Map((last || []).map(p => [p.block, p.text])), chars = parts.reduce((n, p) => n + p.text.length, 0);
   for (const p of parts) {
     const b = (log.blocks[p.block] = log.blocks[p.block] || { tier: p.tier, sent: 0, against: 0, changed: 0, came: 0, chars: 0 });
-    b.tier = p.tier; b.sent++; b.chars = p.text.length;
+    b.tier = p.tier; b.sent++; b.chars = p.text.length; if (p.row) b.row = p.row;
     if (!last) continue;
     if (!was.has(p.block)) b.came++; else { b.against++; if (was.get(p.block) !== p.text) b.changed++; }   // not there last turn, or there and different
   }
@@ -45,8 +46,16 @@ export function countPrompt(log, parts, last = null) {
   return { chars, same, first };
 }
 
+/** ⛔ CCODE-827 (§17): A ROW THAT SAYS IT RARELY CHANGES AND CHANGES EVERY TURN IS DECLARED WRONGLY, and it is what makes the cache dear. Counted after four turns against the one before, and only where it changed in
+ *  more than half of them: one that moves with the scene may well change now and then. And the other way round: one said to change every turn that never did. `rows`: the registry. Pure. */
+export function declaredWrong(log, rows = []) {
+  const says = new Map(rows.map(r => [r.key, r.changes]));
+  return Object.entries(log?.blocks || {}).filter(([, b]) => b.row && b.against >= 4 && b.tier !== "player").map(([block, b]) => ({ block, row: b.row, says: says.get(b.row), changed: Math.round(100 * b.changed / b.against), of: b.against }))
+    .filter(x => (x.says === "turn" ? x.changed === 0 && x.of >= 8 : x.says && x.changed > 50));
+}
+
 /** The log as it is read: what breaks the run from the top, and how often each part changes. Dearest first. Pure. → null with nothing counted. */
-export function promptLogSaid(log) {
+export function promptLogSaid(log, rows = []) {
   if (!log?.turns) return null;
   const runs = log.runs || [], sum = k => runs.reduce((n, r) => n + (r[k] || 0), 0), breaks = {};
   for (const r of runs) if (r.first) breaks[r.first] = (breaks[r.first] || 0) + 1;
@@ -55,7 +64,8 @@ export function promptLogSaid(log) {
     sameFromTop: runs.length ? Math.round(100 * sum("same") / Math.max(1, sum("chars"))) : null,
     chars: runs.length ? Math.round(sum("chars") / runs.length) : null,
     breaksAt: Object.entries(breaks).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([block, times]) => ({ block, times })),
-    blocks: Object.entries(log.blocks || {}).map(([block, b]) => ({ block, tier: b.tier, sent: b.sent, changed: b.against ? Math.round(100 * b.changed / b.against) : null, came: b.came, chars: b.chars }))
+    wrong: declaredWrong(log, rows),
+    blocks: Object.entries(log.blocks || {}).map(([block, b]) => ({ block, ...(b.row ? { row: b.row } : {}), tier: b.tier, sent: b.sent, changed: b.against ? Math.round(100 * b.changed / b.against) : null, came: b.came, chars: b.chars }))
       .sort((a, b) => (b.changed || 0) * b.chars - (a.changed || 0) * a.chars),
   };
 }

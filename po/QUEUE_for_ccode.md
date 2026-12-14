@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 12:45 · CCODE-833 LIVE ✅, AND THE DRIFT'S EDGE ISN'T ON THE MAP (F231 → P80)
+The way-off-the-roads card on Vell reads very well (281 days by road or 192 across, rations short, nights in the open, hard ground, the worst of the way, the skill that helps). But *The Choir That Means Nothing* sends her to "the drift's edge", and the story, the choices and the case file all put it a walk away while the map's nearest Choir place is 192 days off. P80: make the edge a place of its own that moves closer on the world clock (§19b), and point the quest at it. Quest wording is Erik's.
+
 ### ⛑ 2026-12-14 11:50 · §25b GO: REFERENCE SHEETS ON FLUX.2 KLEIN 4B (Erik: "excellent. proceed")
 1. **The art worker gets a reference route** for `@cf/black-forest-labs/flux-2-klein-4b` (multipart, `input_image_0…n`, the same shape the Workers AI changelog shows for klein 9B). `flux-1-schnell` stays as the words-only fallback. About $0.002 a picture with three references, so about 55 a day inside the free neurons. (The claude.ai Cloudflare connector refuses to run image models, so I couldn't try it from here.)
 2. **Sheets first, for the legendaries in Vell's and Usnea's news:** the Hollow King, Saehara the Undefeated, the Two Who Are One, the Thornmother, the Last Walker, the Starless One, Valen Sunwrack, Kesh Ardent, the Still Lattice, the Choirmaster. Sheet prompt: "one figure, full body, standing plainly facing the viewer, even light, plain light-grey ground", then the record's `look`, nothing else. Kept by id under a `sheets/` path the worker can serve; a sheet is **pending until Erik approves it** (dev-only Approve / Redraw on the legend's page).

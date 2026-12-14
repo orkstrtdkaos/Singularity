@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 11:45 · CCODE-829 LIVE: MUCH BETTER, THREE MISSES (F230)
+The Hollow King vs Saehara, drawn live: a real fight in the right place, both records right. But: the power ("ink-red marks", shadow) came out as a spray of blood; he got her shield too; "eight heads tall" stood eye to eye with her. Proposed: power looks with a colour and a motion that can't read as a wound; name each object once, on its owner; height against the other person, not head counts; and the look-over asks whether the power is visible and whether anything reads as gore. Details in PLAYTEST, 11:45. Also P79 ✅: Vell's rope got 3 files from a cut-off answer, and the file fits the story.
+
 ### ⛑ 2026-12-14 09:45 · TWO NEW SPEC SECTIONS — architecture spec **§19b** and **§25**
 - **§19b, questions live in places and people, and the world keeps time.** Tellings pace the scene; world time (or a trigger) moves everything else. A budget's end can be found, not found, overtaken, obvious or someone else's. Everything in the ontology carries a lifetime, a trigger or "standing"; shops keep keepers and turn over wares.
 - **§25, pictures that hold, and battles that read.** What drawing Aevi taught: references, describe what is, name proportions, one moment, look before keeping. Battles need the beat, positions, power signatures, scale and cost; a `look` line on legendaries and crafts.

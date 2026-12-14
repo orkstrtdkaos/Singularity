@@ -16,7 +16,7 @@ import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, 
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, MODELS } from "./engine/claude.js";
@@ -37,6 +37,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { hoursAt, comingTick, comingShown, wordKept } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
@@ -230,7 +231,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.1";
+const APP_VERSION = "2.34.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -898,6 +899,7 @@ let pendingArcCostNote = null;   // SNG-273: why this craft just cost what it di
 // anything anyone reads. The chronicle keeps each scene's summary independently on scene end.
 const SCENE_TURN_CAP = 40;
 let claimReading = null; // CCODE-764: what this beat's roll shows of what people have said (engine/claims.js readingFor)
+let foreseeing = null;   // CCODE-813: …and what it shows of what is still to come (engine/foresee.js)
 let lieMaking = null;    // CCODE-766: …and whether it was a craft that makes a lie hold (makingFor)
 let sceneState = null;   // authoritative scene anchor: setting, npcsPresent, objects, threads
 // ⛔ SNG-555 — WHICH ROOM, NOT JUST WHICH PLACE. `currentLocationId` names the PARENT on purpose: the moveTo contract
@@ -7251,6 +7253,10 @@ const myStory = (now) => storyRows({ before: character.storyBefore, turns: scene
 const storyDay = () => readClock(character.clock).day;
 /** The hour it is in the character's own story, counted from day nought, which is how what is to come is dated (tocome.js). */
 const storyHour = () => hoursAt(readClock(character.clock));
+/** CCODE-813: what the engine itself is counting, for a craft that says the hour: who is out on a job and when they are back, and the quests that run out. */
+const engineClocks = () => clocksFor({ now: storyHour(), nowDay: absoluteWorldDay(),
+  jobs: (character.jobs?.out || []).map(e => ({ who: (e.team || []).filter(id => id !== "player").map(id => e.names?.[id] || character.npcRegistry?.[id]?.name || null).filter(Boolean), label: e.job?.label, at: CONTENT.locations?.[e.job?.where]?.name || null, backAtHours: Number(e.backAtHours) })),
+  quests: questsForGMView(character, CONTENT?.quests || null).filter(q => q?.structured && q.status === "active").map(q => ({ title: q.title, day: questDeadline(q)?.day })) });
 let _storyTurn = null;                    // the telling on the page
 const _storyFolds = new Map();            // rows the reader opened or folded, so drawing the page again keeps them as they were
 const rowKey = (r) => `${r.at || ""}|${String(r.summary || r.line || "").slice(0, 60)}`;   // prose-cap-ok: a key
@@ -7509,7 +7515,7 @@ function withMyPart(write) {
  *  or a dead line loses neither the choice nor the roll. */
 async function lockForTable(ctx, { resolution = null, label = null, words = null, jobs = [], invitation = null, together = null, taken = 0 }) {
   const tiers = tierParts(ctx), act = resolution?.action || {}, ab = fullCatalog()[act.abilityId || (act.comboAbilities || [])[0]], said = act.label || label || words || "acts", roll = rollForTable(resolution), j = resolution?.joined;
-  character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, jobs, invitation, ...(taken ? { taken } : {}),
+  character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, foreseeing, jobs, invitation, ...(taken ? { taken } : {}),
     lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, sheet: sheetPart(tiers), ...(together || { own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }) }), ...(roll ? { roll } : {}), ...(!together && ab ? { uses: { id: ab.id, name: ab.name, level: (character.abilities || []).find(a => a.abilityId === ab.id)?.level || 1 } } : {}), ...(j ? { joined: { by: j.by, craft: j.craft, mine: j.mine, fresh: j.fresh } } : {}) } };
   if (!together) character.opLossPending = false;   // this lock carries the reminder
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
@@ -7539,7 +7545,7 @@ async function goWith(how, id = null, craftId = null) {
   const had = character.energy;
   if (mine) character.energy = applyEnergyCost(character, mine.cost, CONTENT.rules);
   const { cost, ...put } = mine || {}, into = mine ? tableOf(sharedScene).locks[id]?.uses?.id : null;   // CCODE-783: already chosen, and still open to a craft
-  claimReading = null; lieMaking = null;
+  claimReading = null; lieMaking = null; foreseeing = null;
   await lockForTable(assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} })),
     { label: { back: `Back ${who} up`, join: `Join ${who} with ${mine?.name}`, cover: `Cover ${who}`, hold: "Hold, and watch" }[how], together: { how, ...(id ? { with: id } : {}), ...(mine ? { craft: put, die: 1 + Math.floor(Math.random() * 100), known: into && knownDiscovery(character, [mine.id, into], "", { together: true }) ? CONTENT.rules.novel?.discoveryBonus ?? 10 : 0 } : {}) }, taken: had - character.energy });
 }
@@ -7676,7 +7682,7 @@ async function landRound(row) {
   const turn = turnOfRound(row, me, { leads: row.lead === me, nameOfMe: character.name, known: whoInMyStory }), seat = mineAt(character.tableSeat) || { sceneId: character.sharedSceneId, said: [] };
   turn.narration += SEAM;
   const notes777 = withTheOthers(row, mine);
-  claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null;
+  claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null; foreseeing = mine?.foreseeing || null;
   turn._rolledBy = Object.entries(row.did || {}).filter(([id, d]) => id !== me && d?.used?.id).map(([id, d]) => { const m = (sharedScene?.party || []).find(x => x.characterId === id); return { id, name: partyNameOf(id), level: m?.level || 1, craft: d.used.id, rank: d.used.level || 1, won: d.degree === "success" || d.degree === "crit_success" }; });   // CCODE-808: a craft of the mind one of us turns on another is theirs only if they rolled it here and won
   character.tableSeat = { ...seat, took: row.n, said: [...(seat.said || []), row.summary].slice(-40) };   // before anything else can fail: a round is never lived twice
   await landTurn({ ok: true, turn }, { resolution: mine?.resolution || null, exactWords: mine?.words || null, playerInput: mine ? mine.lock.label : null, jobs: mine?.jobs || [], invitation: mine?.invitation || null });
@@ -12316,6 +12322,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   // env.ephemera so a registry row can never double-fire them.
   hearHeld(character, { regionId: hereNow()?.regionId || null, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), placeName: hereNow()?.name || null });   // CCODE-769: what people here have been made to believe
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
+  foreseeing = foreseeingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, now: storyHour(), here: [hereNow()?.name, sceneState?.setting].filter(Boolean), clocks: engineClocks() });   // CCODE-813
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
   _mindMissed = [];
   const mindHeldDetail = mindsAtStart({ resolution, acting: !!(resolution || label || exactWords), said: [encounterWeaveDetail, encounterOfferDetail, sceneState?.setting, character.activeScene?.lastTurn?.narration].filter(Boolean).join(" ") });   // CCODE-808: before anybody is asked anything
@@ -12326,7 +12333,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { mindHeldDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { mindHeldDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -13679,7 +13686,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // ⛔ CCODE-794 (Aevi's P50): a claim was dated by the hour and the room the beat BEGAN in, and a plan that walks to another yard across midnight filed its claims a day
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
   const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, now: hoursAt(readClock(k)), placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
-  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
+  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking, foreseeing: ask || !resolution ? null : foreseeing }));
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
@@ -28244,7 +28251,7 @@ function sawHtml(rec) {
 }
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {
-  const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
+  const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at, e.by && `${e.by} showed you`, e.holds === false ? "it won't hold" : e.holds && "it holds", e.fixed && "it can't be otherwise"].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by", never: "Never came" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
   return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}</span><div class="coming-what">${esc(playerText(e.text))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
 }
 const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());

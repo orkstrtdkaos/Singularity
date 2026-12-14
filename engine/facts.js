@@ -7,6 +7,7 @@
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { underLine } from "./mindheld.js"; // CCODE-808
 import { sawIt, nowTold, asItStood, whoWasThere } from "./witness.js"; // CCODE-810
+import { settleForeseeing } from "./foresee.js"; // CCODE-813
 import { looksAhead, aboutComing, addComing, settleComing, comingNamed, hourWithin } from "./tocome.js"; // CCODE-811
 import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing, wordsWithin, fileWordWithin } from "./claims.js"; // CCODE-764
 
@@ -39,7 +40,7 @@ function factEnded(facts, u) {
  *  `ctx.present` ({id, name}): who is there, so every line keeps who saw it (witness.js). `ctx.ask`: the op came from Ask GM, where nothing in the story happens. `ctx.reading`: the craft rolled this beat, if it sees through people; `ctx.making`: if it makes a lie hold. Clamped and deduped. Returns notes. */
 export function applyFactUpdates(character, updates = [], ctx = {}) {
   ensureFacts(character);
-  const notes = [], refused = [], made = [], making = ctx.making?.won ? ctx.making : (!ctx.ask && character._lieOwed) || null, before = (character.establishedFacts || []).filter(f => ctx.reading?.ids.includes(f.id)).map(f => [f, f.status, f.read]);
+  const notes = [], refused = [], made = [], had = (character.toCome || []).map(e => e.id), making = ctx.making?.won ? ctx.making : (!ctx.ask && character._lieOwed) || null, before = (character.establishedFacts || []).filter(f => ctx.reading?.ids.includes(f.id)).map(f => [f, f.status, f.read]);
   const took = r => { if (r?.refused) { refused.push(r.refused); notes.push(`refused: ${r.refused}`); } else if (r) notes.push(r.note); if (r?.told) refused.push(r.told); if (r?.claim?.status === "open") made.push(r.claim.id); return r; };
   if (!ctx.ask) notes.push(...fadeHeld(character, ctx));
   let stood = asItStood(character), wrote = null;
@@ -113,6 +114,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     if (ctx.making?.won && ctx.making.kind === "held" && !ctx.making.used) { character._lieOwed = { ...ctx.making, grants: undefined, cannot: undefined }; refused.push(`${ctx.making.craft} was won, and no "hold" came. If it made something false work as true, send "hold" now, with "heldBy" and "breaksIf".`); }
     else delete character._lieOwed;
   }
+  const owing = ctx.ask ? null : settleForeseeing(character, ctx.foreseeing, { day: ctx.day ?? null, had, sent: updates }); if (owing) took({ refused: owing });   // CCODE-813: what a craft showed of what is to come
   // the GM hears on its next turn why something did not take; a question asked out of character changes none of that
   if (!ctx.ask) { if (refused.length) character._factNotes = refused.slice(0, 3); else delete character._factNotes; }
   // SNG-334 — ⛔ THE STORE IS UNBOUNDED NOW. Erik: "it seems good that we want the ability to reach any TRUE

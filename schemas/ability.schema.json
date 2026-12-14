@@ -138,6 +138,28 @@
     }
    ]
   },
+  "canon": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "CCODE-813 (Aevi's architecture \u00a712f): what this craft reads of what is so, from the rank that promises it. No craft reads it without saying so here, and it may say so only where its own sheet's words promise it. Beside `mechanic` and not in it: that block is numbers.",
+   "required": ["reads"],
+   "properties": {
+    "reads": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "will": {
+       "type": "object",
+       "description": "What is still to come (engine/foresee.js), by rank. hour: when, never what. holds: whether it holds, and where it gives. shape: that something comes, when and from where. event: what comes, and when. whole: one thing to its end, and then it can't be otherwise.",
+       "additionalProperties": false,
+       "patternProperties": { "^[1-3]$": { "enum": ["hour", "holds", "shape", "event", "whole"] } }
+      }
+     }
+    },
+    "only": { "type": "string", "description": "What it is turned on, in the sheet's own terms. Told to the GM with the answer." },
+    "ground": { "type": "boolean", "description": "It reads only what comes to the place the character is in." }
+   }
+  },
   "mechanic": {
    "type": "object",
    "additionalProperties": false,

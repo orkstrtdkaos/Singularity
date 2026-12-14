@@ -7,6 +7,8 @@
 // ⛔ THE GM SAYS WHEN IN PLAIN WORDS, AND CODE READS THE HOUR. Words it can't place on the clock ("when the tide turns") are kept as the thing it waits for.
 // ⛔ IT COMES. Once written, a thing to come only leaves by being kept, broken, stopped or moved, each with how. One whose hour has gone by is put to the GM until it says which, and not for ever: after `nags` turns it is down as gone by.
 // ⛔ WHAT THE CHARACTER DOESN'T KNOW IS COMING IS MARKED `hidden`, and no page of theirs shows it.
+// CCODE-813 (§12f): …but for the part a craft that sees ahead has shown them (`seen`, engine/foresee.js). One it followed to its end is `fixed` and can't come out otherwise. One it showed them falsely is `untrue`: they have it as any other,
+// the GM knows, and when its hour is past nothing has come.
 
 import { smartClamp } from "./namematch.js";
 import { sawIt } from "./witness.js";
@@ -106,19 +108,23 @@ export function addComing(character, u, ctx = {}) {
   if (had) return { note: `already to come: ${had.text}` };
   const by = who(u.by), said = who(u.saidBy), to = who(u.to), hidden = u.hidden === true || /^true$/i.test(String(u.hidden || ""));
   const saw = hidden && u.seenBy === undefined ? [] : sawIt(character, u, ctx.present || []) || [];
-  const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && said.id !== by?.id ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
+  const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && !(by && (said.id ? said.id === by.id : plain(said.name) === plain(by.name))) ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
     saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}) };
   list.push(e);
   return { note: `to come, ${due}: ${text}`, entry: e };
 }
+const cap = s => s.replace(/^[a-z]/, l => l.toUpperCase()), byWhom = e => arr(e.seen?.by).join(" and ") || "a craft", lastly = e => arr(e.seen?.by).at(-1) || "the craft";
+const fixedSaid = e => `${e.id} is fixed: ${lastly(e)} followed it to its end, and it comes as it was seen. ${e.empty ? "The word given is not kept" : "It isn't stopped or moved"}, whatever anybody does.`;
 const CAME = { kept: "kept", came: "kept", happened: "kept", true: "kept", broken: "broken", missed: "broken", false: "broken", stopped: "stopped", averted: "stopped", cancelled: "stopped", released: "stopped" };
 /** It came, or it didn't, or it was moved to another hour. Changes the character; returns a note, or `{refused}` for the GM's next turn. */
 export function settleComing(character, u, ctx = {}) {
   const op = String(u.op || "").toLowerCase(), e = comingNamed(character, u), how = say(u.how, 220);
   if (!e) return { refused: `"${op}" did not say which thing to come${u.id ? `: there is no ${say(u.id, 20)}` : ""}. Give its id from WHAT IS STILL TO COME.` };
   if (e.came) return { note: `that has come out already: ${e.text}` };
+  if (e.untrue && !ctx.ask) return { refused: `${e.id} was never coming: ${lastly(e)} showed it falsely. Send nothing for it. When its hour is past, nothing has come, and the list says so by itself.` };
   if (ctx.ask) { if (op !== "resolve") return { note: "what is to come is settled in play, not here" }; character.toCome = character.toCome.filter(x => x !== e); return { note: "taken off what is to come" }; }
   if (op === "change" || (u.due && op !== "came" && op !== "resolve")) {
+    if (e.fixed) return { refused: fixedSaid(e) };
     const due = say(u.due || "", 120), now = say(u.now || "", 300); if (!due && !now) return { refused: `"change" on ${e.id} needs "due", the new time, or "now", what is to come instead.` };
     if (!how) return { refused: `"change" on ${e.id} needs "how": what was done, or agreed, that moved it.` };
     e.moved = [...arr(e.moved), { day: ctx.day ?? null, from: e.due, how }].slice(-4);
@@ -127,6 +133,7 @@ export function settleComing(character, u, ctx = {}) {
     delete e.nag; return { note: `moved: ${e.text} (${e.due})` };
   }
   const came = op === "resolve" ? "stopped" : CAME[plain(u.kept ?? "kept")] || "kept";
+  if (e.fixed && came !== (e.empty ? "broken" : "kept")) return { refused: fixedSaid(e) };
   if (!how && came !== "kept") return { refused: `${e.id} can't be ${came} without "how": who or what saw to that.` };
   Object.assign(e, { came, on: { day: ctx.day ?? null, ...(how ? { how } : {}) } }); delete e.nag;
   const seen = sawIt(character, u, ctx.present || []); if (seen) e.on.saw = seen;
@@ -138,8 +145,9 @@ export function comingTick(character, now, { day = null } = {}) {
   const gone = [];
   for (const e of stillToCome(character)) {
     if (stateOf(e, now) !== "past") { delete e.nag; continue; }
+    if (e.untrue) { e.came = "never"; e.on = { day, how: `what ${lastly(e)} showed was false` }; gone.push(e); continue; }   // CCODE-813
     e.nag = (Number(e.nag) || 0) + 1;
-    if (e.nag > COMING.nags) { e.came = "gone by"; e.on = { day }; delete e.nag; gone.push(e); }
+    if (e.nag > COMING.nags) { e.came = e.fixed ? (e.empty ? "broken" : "kept") : "gone by"; e.on = { day, ...(e.fixed ? { how: `as ${lastly(e)} showed it` } : {}) }; delete e.nag; gone.push(e); }
   }
   return gone;
 }
@@ -150,15 +158,17 @@ const nearest = (list, now) => [...list].sort((a, b) => RANK[stateOf(a, now)] - 
 const named = (character, p) => (p?.id === "you" ? character?.name || "the character" : character?.npcRegistry?.[p?.id]?.name || p?.name || null);
 const whose = (character, e) => [e.said && `${named(character, e.said)} says so`, e.owes && `owed by ${named(character, e.owes)}`, e.to && `to ${named(character, e.to)}`, e.at && `at ${e.at}`].filter(Boolean).join(", ");
 
+/** CCODE-813: what a craft has shown the character of it, in so many words for the GM. */
+const seenSaid = (character, e) => { const s = e.seen, parts = [s.what && e.hidden !== true && "what it is", s.when ? "its hour" : s.near && "how far off it is, roughly", s.where && "where", s.holds === true ? "that it holds" : s.holds === false && "that it won't hold"].filter(Boolean); return parts.length && !e.untrue ? ` (${byWhom(e)} ${arr(s.by).length > 1 ? "have" : "has"} shown ${character?.name || "the character"} ${parts.join(", ")})` : ""; };
 /** ⛔ WHAT IS STILL TO COME, for the GM: what has gone by unsettled first, then what is due, then the nearest. Null when nothing is. `secrets: false` is for Ask GM, where the player is the one listening. Pure. */
 export function comingForGM(character, now, { secrets = true } = {}) {
   const ok = e => secrets || !e.hidden, open = nearest(stillToCome(character).filter(ok), now), shown = open.slice(0, COMING.told), day = Math.floor(now / 24), lately = arr(character?.toCome).filter(e => ok(e) && e.came && e.came !== "gone by" && e.on?.day != null && day - e.on.day <= COMING.lately).slice(-3);
   if (!shown.length && !lately.length) return null;
   const mark = { past: "⛔ GONE BY", due: "⛔ DUE", soon: "SOON", later: "LATER", waits: "WAITS" };
-  const line = e => { const s = stateOf(e, now), w = whose(character, e); return `- ${e.id} · ${mark[s]}${s === "waits" ? ` (${bare(e.due)})` : ` (${sayWhen(e, now)})`}: ${bare(e.text)}${w ? ` [${w}]` : ""}${e.hidden ? ` (GM only: ${character?.name || "the character"} doesn't know)` : ""}${e.empty && secrets ? " (GM only: whoever said it doesn't mean to)" : ""}`; };
-  const past = shown.some(e => stateOf(e, now) === "past"), due = shown.some(e => stateOf(e, now) === "due");
+  const line = e => { const s = stateOf(e, now), w = whose(character, e); return `- ${e.id} · ${mark[s]}${s === "waits" ? ` (${bare(e.due)})` : ` (${sayWhen(e, now)})`}: ${bare(e.text)}${w ? ` [${w}]` : ""}${e.hidden ? ` (GM only: ${character?.name || "the character"} doesn't know)` : ""}${e.empty && secrets ? " (GM only: whoever said it doesn't mean to)" : ""}${e.fixed ? " (FIXED: it comes as it was seen, whatever anybody does)" : ""}${e.untrue && secrets ? ` (GM only: ⛔ NOTHING IS COMING. ${cap(lastly(e))} showed this falsely, and ${character?.name || "the character"} believes it)` : ""}${e.seen && secrets ? seenSaid(character, e) : ""}`; };
+  const past = shown.some(e => stateOf(e, now) === "past" && !e.untrue), due = shown.some(e => stateOf(e, now) === "due");
   return [...shown.map(line), open.length > shown.length ? `- (…and ${open.length - shown.length} more, further off)` : null,
-    ...lately.map(e => `- ${e.came === "stopped" ? "CAME TO NOTHING" : e.came.toUpperCase()} on day ${e.on.day}: ${bare(e.text)}${e.on.how ? `. ${bare(e.on.how)}` : ""}`),
+    ...lately.map(e => `- ${e.came === "stopped" ? "CAME TO NOTHING" : e.came === "never" ? "NEVER CAME" : e.came.toUpperCase()} on day ${e.on.day}: ${bare(e.text)}${e.on.how ? `. ${bare(e.on.how)}` : ""}`),
     past && secrets ? "GONE BY: its hour has passed and nobody has said what became of it. Decide that now, from who they are and where everybody was, and send \"came\" with its id: kept, broken or stopped, and how. If the character wasn't there to see it, they find out later, and not from you in this telling." : null,
     due && secrets ? "DUE: it is happening, or plainly not happening, while this beat goes on. If the character is where it falls, it comes into the telling." : null].filter(Boolean).join("\n");
 }
@@ -175,13 +185,18 @@ export function wordKept(character, id) {
   for (const e of arr(character?.toCome)) { const side = e.owes?.id === "you" && e.to?.id === id ? "you" : e.owes?.id === id ? "them" : null; if (side && !e.hidden && (e.came === "kept" || e.came === "broken")) out[side][e.came]++; }
   return out.you.kept + out.you.broken + out.them.kept + out.them.broken ? out : null;
 }
+/** How far off it is, roughly. Pure. */
+export const farOff = (e, now) => { if (e.from == null) return "no telling when"; const h = (e.by ? e.till : e.from) - now; return h <= 4 ? "very near" : h < 24 ? "some hours off" : h < 24 * 7 ? "some days off" : "a long way off"; };
 /** The player's own page of it: what they know is coming, the nearest first, and how the last ones came out. Pure. */
 export function comingShown(character, now) {
-  const row = e => ({ id: e.id, text: e.text, when: sayWhen(e, now), state: stateOf(e, now), from: e.owes && e.owes.id !== "you" ? named(character, e.owes) : null, said: e.said ? named(character, e.said) : null, yours: e.owes?.id === "you", to: e.to && e.to.id !== "you" ? named(character, e.to) : null, at: e.at || null, day: e.day });
-  return { open: nearest(stillToCome(character).filter(e => !e.hidden), now).map(row), done: arr(character?.toCome).filter(e => e.came && !e.hidden).reverse().map(e => ({ ...row(e), came: e.came, on: e.on?.day ?? null, how: e.on?.how || null })) };
+  const row = e => ({ id: e.id, text: e.text, when: sayWhen(e, now), state: stateOf(e, now), from: e.owes && e.owes.id !== "you" ? named(character, e.owes) : null, said: e.said ? named(character, e.said) : null, yours: e.owes?.id === "you", to: e.to && e.to.id !== "you" ? named(character, e.to) : null, at: e.at || null, day: e.day, ...(arr(e.seen?.by).length ? { by: byWhom(e) } : {}), ...(e.seen && e.seen.holds !== undefined ? { holds: e.seen.holds } : {}), ...(e.fixed ? { fixed: true } : {}) });
+  // ⛔ CCODE-813: of one they don't know of, what the craft showed and not a word more: "Something, in eleven days, at the mill"
+  const glimpse = e => ({ id: e.id, text: "Something is coming", when: e.seen.when ? sayWhen(e, now) : e.seen.near ? farOff(e, now) : "no telling when", state: e.seen.when ? stateOf(e, now) : "glimpsed", from: null, said: null, yours: false, to: null, at: e.seen.where ? e.at || null : null, day: e.day, by: byWhom(e), ...(e.seen.holds !== undefined ? { holds: e.seen.holds } : {}) });
+  const open = nearest(stillToCome(character).filter(e => !e.hidden || e.seen), now);
+  return { open: [...open.filter(e => !e.hidden || e.seen.when), ...open.filter(e => e.hidden && !e.seen.when)].map(e => (e.hidden ? glimpse(e) : row(e))), done: arr(character?.toCome).filter(e => e.came && !e.hidden).reverse().map(e => ({ ...row(e), came: e.came, on: e.on?.day ?? null, how: e.on?.how || null })) };
 }
 /** What the Canon keeper may hand over of it (truth.js): how the older ones came out. Pure. */
-export const comingTruths = character => arr(character?.toCome).filter(e => e.came && e.came !== "gone by").map(e => ({ day: e.on?.day ?? e.day ?? null, at: e.at || null, about: [named(character, e.owes), named(character, e.to)].filter(Boolean), secret: !!e.hidden, text: `${bare(e.text)}. That was ${e.came === "stopped" ? "stopped" : e.came}${e.on?.how ? `: ${bare(e.on.how)}` : ""}.` }));
+export const comingTruths = character => arr(character?.toCome).filter(e => e.came && e.came !== "gone by").map(e => ({ day: e.on?.day ?? e.day ?? null, at: e.at || null, about: [named(character, e.owes), named(character, e.to)].filter(Boolean), secret: !!e.hidden, text: e.came === "never" ? `It never came: ${bare(e.text)}. What ${lastly(e)} showed was false.` : `${bare(e.text)}. That was ${e.came === "stopped" ? "stopped" : e.came}${e.on?.how ? `: ${bare(e.on.how)}` : ""}.` }));
 
 /** ⛔ THE GM FORGETS THE FIELD. A line put on record as a fact that binds somebody to an hour ("has sworn to be at the gate by nightfall") is a fact, and something to come. Both halves have to be there: somebody bound by their own word or an
  *  order, and an hour that can be read. Returns the words of the hour, or null. Pure. */

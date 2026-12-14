@@ -924,7 +924,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4014,
+    "lastGenCount": 4015,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -977,7 +977,7 @@
         "echo_vale.old_switchback"
       ]
     },
-    "lastSharedReadAt": "2026-12-14T06:50:10.971Z",
+    "lastSharedReadAt": "2026-12-14T07:01:18.518Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1878,6 +1878,21 @@
           "type": "encounter",
           "encounterId": "beast_cinder_mote_drift",
           "name": "a cinder-mote drift"
+        },
+        "addedDay": 2,
+        "locationId": "wellspring"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_hollow_pace",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a hollow-pace has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_hollow_pace",
+          "name": "a hollow-pace"
         },
         "addedDay": 2,
         "locationId": "wellspring"
@@ -5314,8 +5329,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 2
     },
@@ -5414,7 +5429,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -5505,7 +5520,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -5517,8 +5532,8 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 2
     },
@@ -5529,7 +5544,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -5595,8 +5610,8 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
     },
@@ -5631,7 +5646,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -5695,9 +5710,9 @@
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": "power_glass_assembly",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lost": {
         "0": 14
       },
@@ -5714,8 +5729,8 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 6,
       "grewDay": 2
     },
@@ -5729,15 +5744,15 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 22,
       "grewDay": 2
     },
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -5756,8 +5771,8 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 2
     },
@@ -5772,8 +5787,8 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 2
     },
@@ -6100,8 +6115,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797231242881,
-  "rev": 134,
+  "updatedAt": 1797231684109,
+  "rev": 136,
   "generated": {
     "schemaVersion": 1,
     "npc": {

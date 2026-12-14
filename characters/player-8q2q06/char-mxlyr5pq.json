@@ -5903,8 +5903,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797209668632,
-  "rev": 99,
+  "updatedAt": 1797209697551,
+  "rev": 100,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -7347,6 +7347,51 @@
       "named_exclusion": 4,
       "solved_route": 7,
       "cutting_figure": 0
+    }
+  },
+  "_pendingIntent": {
+    "kind": "departure",
+    "act": "Set out for The Fishers' Netting Sheds? The way there isn't certain from here — leaving is a real journey, so it is yours to choose.",
+    "cost": "Travel takes hours on the road, and the scene here ends.",
+    "options": [
+      {
+        "id": "go",
+        "label": "Take the road to The Fishers' Netting Sheds"
+      },
+      {
+        "id": "stay",
+        "label": "Stay here for now"
+      }
+    ],
+    "default": "stay",
+    "resume": {
+      "choice": {
+        "label": "Seek out Carol Lyall at the lit netting shed and pay her to look at the…",
+        "attribute": "social",
+        "subAttribute": "rapport",
+        "axes": {
+          "emotional_logical": 0.2,
+          "body_mind": -0.2
+        },
+        "difficulty": "easy",
+        "intentTags": [
+          "travel",
+          "negotiate",
+          "help",
+          "heal",
+          "give"
+        ],
+        "abilityId": null,
+        "energyCost": null,
+        "spend": "standard",
+        "spendBy": "words",
+        "novel": false,
+        "comboAbilities": [],
+        "noveltyHint": "",
+        "trivial": false,
+        "travelTo": "the fishers' netting sheds",
+        "exactWords": "I go down to the lit shed and ask for Carol Lyall by name, and when she comes I set one and a quarter scrip on her bench, paid now, for looking at the rib."
+      }
     }
   }
 }

@@ -724,7 +724,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `progression.js` |
 | `sectFlavour` | 12 | `root`×12 | ✅ READ | `progression.js` |
 | `interceptDamage` | 11 | `tree`×11 | ✅ READ | `battle_turn.js`, `intercept.js` |
-| `companionTaught` | 9 | `root`×9 | ✅ READ | `state.js` |
+| `companionTaught` | 9 | `root`×9 | ✅ READ | `progression.js`, `state.js`, `wheelgeom.js` |
 | `companionId` | 9 | `root`×9 | ✅ READ | `companionlives.js`, `companions.js`, `evolution.js` |
 | `antisoakImposed` | 8 | `mechanic`×2 `tree`×6 | ✅ READ | `capabilities.js`, `skill_battle.js` |
 | `namedCurrent` | 7 | `root`×7 | ⛔ DARK | — |

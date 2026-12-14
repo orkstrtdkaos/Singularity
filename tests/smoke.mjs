@@ -20130,7 +20130,8 @@ await (async () => {
     // check fired at the POOL for a disagreement in the CONTENT. A guard that asserts an identity between two
     // readings of one fact is measuring the corpus's self-consistency and calling it an engine defect.
     const { abilityTier: tier224 } = await import("../engine/skilltree.js");
-    const rank1All = Object.values(cat224).filter(a => tier224(a) === 1).length;
+    // CCODE-830: a companion's own craft is learned from that companion, in play, so nobody begins with one; every other is offered.
+    const rank1All = Object.values(cat224).filter(a => tier224(a) === 1 && !a.companionTaught).length;
     // ⛔ THE POOL STOPPED BEING A FILTER, DELIBERATELY. This asserted `pool.length < rank1All` — that
     // creation refuses something. Under CCODE-339b it refuses NOTHING at rank 1, and asserting otherwise
     // would re-impose the wall Erik just removed.

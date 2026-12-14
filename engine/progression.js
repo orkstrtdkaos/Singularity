@@ -821,6 +821,9 @@ export function meetsStandingBar(character, traditionId, tier, rules, opts = {})
   return { ok: true };
 }
 
+/** CCODE-830: whether they travel with whoever this craft is learned from. True for every craft no companion teaches. Pure. */
+export const companionTeaches = (character, ab) => !ab?.companionTaught || !ab.companionId || (character?.companions || []).some(c => { const id = String(typeof c === "string" ? c : c?.id || c?.companionId || ""); return id === ab.companionId || id.startsWith(`${ab.companionId}_`); });
+
 /** SNG-218 §1: THE SINGLE LEARN GATE. Run EVERY learn-gate term (access/level, domain, attribute, the
  *  capstone STANDING bar, capacity, affordability) and return {ok, why, gate?, cost, band, free} WITHOUT
  *  mutating. `learnAbility` performs this exact check before it writes, and the level-up UI reads it for
@@ -832,6 +835,9 @@ export function canLearnAbility(character, abilityId, catalog, rules, opts = {})
   if ((character.abilities || []).some(a => a.abilityId === abilityId)) return { ok: false, why: "already known", gate: "owned" };
   const ab = catalog[abilityId];
   if (!ab) return { ok: false, why: "unknown ability", gate: "unknown" };
+  // ⛔ CCODE-830: A COMPANION'S OWN CRAFT IS TAUGHT BY THAT COMPANION. Its ranks follow the bond and nothing else, "an absent bird grants nothing", and yet Ember's was for sale to somebody who had only ever travelled with Quill: three
+  // points for a craft that can never grow. One already held stays held.
+  if (!companionTeaches(character, ab)) { const who = String(ab.taughtBy || ab.companionId).replace(/\s*\(.*$/, ""); return { ok: false, why: `only ${who} can teach this, to somebody ${who} travels with`, gate: "companion" }; }
   // SNG-094: the DOMAIN gate (SNG-055) is authoritative for a character with domains — the legacy
   // effectiveLevelReq gates by `powerSystem === origin`, which returns null for every 24-tradition
   // ability whose powerSystem is an axis-file name (e.g. "reach_death_life"), so a native Ashwarden

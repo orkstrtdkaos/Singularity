@@ -166,6 +166,7 @@ export function creationPickable(ability, { domains, grantIds = [], traditionInd
   if (!ability) return false;
   if (abilityTier(ability) > 1) return false;                    // depth is earned in play, never bought at creation
   if ((grantIds instanceof Set ? grantIds.has(ability.id) : (grantIds || []).includes(ability.id))) return false; // already yours — a pick spent here is wasted
+  if (ability.companionTaught) return false;   // CCODE-830: it is learned from a companion, in play, as the bond grows; nobody begins with one
   if (typeof domainAccess !== "function") return false;
   // ⛔ CCODE-339b / ERIK: "I'm ok with having the antipodes L1 skills open during character creation."
   //

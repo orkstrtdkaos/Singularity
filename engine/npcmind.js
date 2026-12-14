@@ -160,7 +160,7 @@ Decide what YOU want in this moment, and what you would do about it.
 - What ${you} is trying, and how it goes, is already decided. You decide how you take it, never what ${you} does, says or feels. What ${you} says aside to somebody else, or does behind your back, you don't hear or see: at most you notice that there was something.
 - Keep every answer short: at most 30 words each. Plain words.${ratingLine ? `\n- ${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
 ${first
-    ? `- All of that is about this moment. Nobody has written down yet who you are under it. Say it once, in "underneath": what you want in life, what you fear, what you refuse, what you keep to yourself. Answer as you would have a year ago, before any of the numbered things below had happened: they are today, and who you are was there first. Name none of them, and nobody you only think of because of them. It has to fit your work and your temper, and it stands from now on.`
+    ? `- All of that is about this moment. Nobody has written down yet who you are under it. Say it once, in "underneath": what you want in life, what you fear, what you refuse, what you keep to yourself. Answer as you would have a year ago, before any of the numbered things below had happened: they are today, and who you are was there first. Name none of them, and nobody you only think of because of them; and no "tonight", no "I already have". It has to fit your work and your temper, and it stands from now on.`
     : `- All of that is about this moment. Under it is who you are, and that seldom changes. "changed" is only for when one of the numbered things below has altered something that lasts: what you want in life, what you fear, what you won't stand for, or what you keep to yourself. Give the number of the thing that did it. What will be over when this talk is over isn't one. Nearly always nothing has, and it is null.`}
 Reply with one JSON object and nothing else:
 {"wants": "what you want right now", "feels": "what you feel", "fears": "what you are afraid of here, or empty", "refuses": "what you won't do or allow here, or empty", "does": "what you do", "says": "what you might say, in your own words, or empty", "hides": "what you keep back from ${you}, or empty", ${first
@@ -194,6 +194,14 @@ export function readShort(raw) {
   return t("wants") || t("why") ? { ...(t("why") ? { why: t("why"), ...(o.keep === true || /^(?:true|yes)$/i.test(String(o.keep || "")) ? { keep: true } : {}) } : {}), wants: t("wants"), does: t("would") || t("does") } : null;
 }
 
+/** ⛔ CCODE-830 (Berrin: "refuses to put my name under another man's erasure, except I already have, once, tonight"): WHAT STANDS FROM NOW ON SAYS NOTHING OF TODAY. The part of it that does is left out; the rest of the line is kept
+ *  when there is enough of it to mean something. */
+const TODAY = /\b(?:tonight|today|this (?:morning|evening|afternoon|night|hour|minute|very)|just now|right now|an hour ago|already (?:have|did|had|has)|(?:have|has|had) already|yesterday|last night|earlier)\b/i;
+export function standing(line) {
+  const s = String(line || "").trim(); if (!TODAY.test(s)) return s;
+  const kept = s.split(/(\s*[,;:—–]\s+|(?<=[.!?])\s+)/).reduce((a, p, i, all) => (i % 2 || TODAY.test(p) || !/\s/.test(p.trim()) ? a : [...a, (a.length ? all[i - 1] : "") + p]), []).join("").replace(/[\s,;:—–]+(?:(?:except|but|and|though|although|even|unless)(?: that)?(?: (?:I|he|she|they))?)?$/i, "").trim();
+  return kept.split(/\s+/).length >= 4 ? kept.replace(/^\p{Ll}/u, l => (/^\p{Lu}/u.test(s) ? l.toUpperCase() : l)) : "";
+}
 const KIND = { want: "wants", fear: "fears", refuse: "refuses", hide: "hides" };
 /** Their answer, bounded. Null when there is no mind in it. `first` is who they are underneath, said once; `change` is one lasting thing that altered, with the happening they gave for it out of `things`
  *  (null when the number is nobody's). Pure. */
@@ -201,7 +209,7 @@ export function readMind(raw, { things = [] } = {}) {
   const o = typeof raw === "string" ? parseLooseJSON(raw) : raw, t = (k, x = o) => (typeof x?.[k] === "string" ? smartClamp(x[k].replace(/\s+/g, " ").trim(), MIND.words) : "");
   const some = (k, x = o) => (/^(?:nothing|none|no|empty|null|n\/a)\.?$/i.test(t(k, x)) ? "" : t(k, x));
   const m = { wants: t("wants"), feels: t("feels"), fears: some("fears"), refuses: some("refuses"), does: t("does"), says: some("says"), hides: some("hides") };
-  const first = Object.fromEntries(Object.keys(KINDS).map(k => [k, some(k, o?.underneath || {})]).filter(([, v]) => v)), c = o?.changed, kind = KIND[c?.what] || c?.what;
+  const first = Object.fromEntries(Object.keys(KINDS).map(k => [k, standing(some(k, o?.underneath || {}))]).filter(([, v]) => v)), c = o?.changed, kind = KIND[c?.what] || c?.what;
   if (Object.keys(first).length) m.first = first;
   else if (KINDS[kind] && some("now", c)) m.change = { kind, text: some("now", c), was: some("was", c), because: things.find(x => x.n === Number(c.because)) || null };
   return m.wants || m.does ? m : null;

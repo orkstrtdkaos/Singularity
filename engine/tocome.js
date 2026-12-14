@@ -247,6 +247,27 @@ export function comingShown(character, now) {
   const open = nearest(stillToCome(character).filter(e => !e.hidden || e.seen), now);
   return { open: [...open.filter(e => !e.hidden || e.seen.when), ...open.filter(e => e.hidden && !e.seen.when)].map(e => (e.hidden ? glimpse(e) : row(e))), done: arr(character?.toCome).filter(e => e.came && !e.hidden).reverse().map(e => ({ ...row(e), came: e.came, on: e.on?.day ?? null, how: e.on?.how || null })) };
 }
+const ODD = { has: "have", is: "are", was: "were", does: "do", goes: "go", hasn: "haven", isn: "aren", wasn: "weren", doesn: "don" };
+const yourVerb = v => ODD[v] || (/(?:ch|sh|ss|x|z|o)es$/.test(v) ? v.slice(0, -2) : /[^aeiou]ies$/.test(v) ? `${v.slice(0, -3)}y` : /[^su]s$/.test(v) && !/^(?:always|perhaps|besides|sometimes|yes|its|his|hers|ours|as)$/.test(v) ? v.slice(0, -1) : v);
+/** How the player has said they are spoken of: on their sheet, or in their own words for themselves ("a lean woman in her thirties"). "" when they haven't said. */
+const spokenOf = c => plain(c?.pronouns).split(" ")[0] || { she: "she", her: "she", he: "he", his: "he", him: "he", they: "they", their: "they" }[(/\b(she|her|he|his|him|they|their)\b/i.exec(c?.form || "")?.[1] || "").toLowerCase()] || "";
+const THEIRS = { she: "she|her|hers|herself", he: "he|him|his|himself", they: "they|them|their|theirs|themselves|themself" };
+/** ⛔ CCODE-830: THE RECORD, SAID TO THE ONE IT IS ABOUT. It is written of them ("Maren promised Carol she would return"), since a mind and a table read it too; on the player's own list it is "You promised Carol you would return".
+ *  ⛔ Only when it can be turned whole: where a "she" is left that might be them or might be somebody else, the line stays as the record has it. Half turned, it would say something that isn't so. Pure. */
+export function saidToYou(text, character) {
+  const was = String(text || ""), full = String(character?.name || "").trim(), first = full.split(/\s+/)[0] || "";
+  if (first.length < 3 || !was.includes(first)) return was;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), me = full === first ? esc(first) : `(?:${esc(full)}|${esc(first)})`, mine = THEIRS[spokenOf(character)] || Object.values(THEIRS).join("|");
+  if (new RegExp(`(?<!\\p{L})${me} (?!I\\b${full === first ? "" : `|${esc(full.slice(first.length).trim())}`})\\p{Lu}`, "u").test(was)) return was;   // "Maren Coldwater" in Maren Tollaway's list is somebody else
+  const open = "(^|[.!?;:,]\\s+|\\b(?:and|but|that|when|if|because|until|before|after|so|while|once|though|unless|what|where)\\s+)";
+  let t = was.replace(new RegExp(`(?<!\\p{L})${me}(?:'s|’s)(?!\\p{L})`, "gu"), "your")
+    .replace(new RegExp(`${open}${me}(\\s+(?:always|never|still|also|now|then|only|already|both|\\p{Ll}+ly))?\\s+(\\p{Ll}+)`, "gu"), (_, a, how = "", v) => `${a}you${how || ""} ${yourVerb(v)}`)
+    .replace(new RegExp(`(?<!\\p{L})${me}(?!\\p{L})`, "gu"), "you");
+  // "You promised Carol Lyall (that) she would": whoever gives their word, gives it of themselves
+  t = t.replace(/\b(you (?:have )?(?:promised|told|assured|swore to|agreed with|pledged to|vowed to)(?: (?:the |a )?(?:\p{Lu}[\p{L}’'-]*|\p{Ll}+)){1,4}?(?: that)?) (?:she|he|they) (would|will|had|has|have|was|were|is|are|could|can)\b/iu, (_, a, v) => `${a} you ${yourVerb(v)}`);
+  if (new RegExp(`(?<!\\p{L})(?:${mine})(?!\\p{L})`, "iu").test(t)) return was;
+  return t.replace(/(^|[.!?]\s+)(you)/g, (_, a) => `${a}You`);
+}
 /** What the Canon keeper may hand over of it (truth.js): how the older ones came out. Pure. */
 export const comingTruths = character => arr(character?.toCome).filter(e => e.came && e.came !== "gone by").map(e => ({ day: e.on?.day ?? e.day ?? null, at: e.at || null, about: [named(character, e.owes), named(character, e.to)].filter(Boolean), secret: !!e.hidden, text: e.came === "never" ? `It never came: ${bare(e.text)}. What ${lastly(e)} showed was false.` : `${bare(e.text)}. That was ${e.came === "stopped" ? "stopped" : e.came}${e.on?.how ? `: ${bare(e.on.how)}` : ""}.` }));
 

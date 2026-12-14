@@ -12907,7 +12907,7 @@ console.log("\n── §134 · a spinner you cannot escape is worse than an erro
   check("§134: ⛔ AND A SILENT NETWORK FAILS LOUDLY — both fight narrations carry a deadline, because a call that never answers is indistinguishable from a wedged app",
     /function runGMOrTimeout\(args\) \{ return raceTimeout\(runGM\(args\), GM_FIGHT_DEADLINE_MS/.test(app) && (app.match(/await runGMOrTimeout\(/g) || []).length >= 2);   // the ENDING is a third (§138)
   check("§134: ⚑ …and a failure SAYS what happened and hands the turn back — an error you can act on beats a spinner you cannot",
-    /Your turn is still yours \\u2014 choose your action/.test(app) && /Nothing was lost \\u2014 try it again/.test(app));
+    /Your turn is still yours\. Choose your action/.test(app) && /Nothing was lost\. Try it again/.test(app));
   // ⛔ THE FOLD IS MECHANICAL, NOT NARRATIVE. Erik never acts for them; the narrator tells what they did.
   check("§134: ⛔ THE FOLDED ALLIES ARE NAMED TO THE GM, with what each brings, and told to narrate them in detail",
     /rr\?\.party\?\.folded/.test(app) && /NARRATE WHAT EACH OF THEM DID, in detail/.test(app) && /Their help is ALREADY in the numbers above \u2014 do not re-resolve it/.test(app)
@@ -42860,6 +42860,63 @@ console.log("\n── §514 · a fight is one moment (CCODE-829) ──");
   check("§514: one more go and no more", (over.match(/drawFight\(/g) || []).length === 1 && /rec\.looked\b/.test(over) && /_lookingOver\.has\(key\)/.test(over));
   check("§514: the floors are on every fight, and a child in it on either side sets them", /sanitizeImagePrompt\(words, \{ ratingLevel: viewerRatingLevel\(\), isMinor: isMinorSubject\(fight\.victim\) \|\| isMinorSubject\(fight\.killer\) \}\)/.test(fn("drawFight")));
   check("§514: the GM's own pictures of a fight are one instant too", /A fight is one instant of it: who does what to whom, where it lands, and what the power looks like\./.test(gm));
+}
+
+/* ═════ §515 — THE SMALL ONES (CCODE-830) ═════
+ * Five things left over from Aevi's sessions of 12-13 and 12-14, and the end of her P16. None of them lost anything; each was a place where the page said something a little wrong. */
+console.log("\n── §515 · the small ones (CCODE-830) ──");
+{
+  const T = await import("../engine/tocome.js"), N = await import("../engine/npcmind.js"), H = await import("../engine/mindheld.js"), S = await import("../engine/synctalk.js"), F = await import("../engine/functions.js"), P = await import("../engine/progression.js"), gm = rd("engine/gm.js"), A = rd("app.js").replace(/\r\n/g, "\n");
+
+  // 1 · their own list, said to them
+  const maren = { name: "Maren Tollaway", pronouns: "she/her" }, say = (t, c = maren) => T.saidToYou(t, c);
+  check("§515: a promise on the player's own list is said to them", say("Maren promised Carol Lyall she would return at first light tomorrow so Carol can look at the binding again.") === "You promised Carol Lyall you would return at first light tomorrow so Carol can look at the binding again.");
+  check("§515: a debt, a thing of theirs, and two names for one person", say("Maren owes Pell Anselm two scrip for his open-end mend lesson.") === "You owe Pell Anselm two scrip for his open-end mend lesson." && say("Maren's cracked rib is bound firm.") === "Your cracked rib is bound firm." && say("Maren Tollaway has agreed to meet Ilse; Maren still carries the lamp.") === "You have agreed to meet Ilse; you still carry the lamp.");
+  const left = ["Maren promised Carol Lyall she would go down at first light and tell Carol what she finds.", "Carol told Maren things she would not repeat.", "Maren Coldwater is due at dusk.", "Pell Anselm will be at the sheds at first light."];
+  check("§515: ⛔ one that can't be turned whole stays as the record has it: a “she” that might be somebody else, a namesake, a line they aren't in", left.every(t => say(t) === t));
+  check("§515: …and with no pronouns on their sheet, any “he” or “she” left over keeps it as it was", say("Vell owes Berrin her coat.", { name: "Vell" }) === "Vell owes Berrin her coat." && say("Vell swore to Berrin that she would be back by dusk.", { name: "Vell" }) === "You swore to Berrin that you would be back by dusk.");
+  check("§515: …or their own words for themselves say it", say("Maren owes Pell Anselm two scrip for his lesson.", { name: "Maren Tollaway", form: "A lean woman in her thirties" }) === "You owe Pell Anselm two scrip for his lesson." && say("Maren owes Carol two scrip for her lamp.", { name: "Maren Tollaway", form: "A lean woman in her thirties" }) === "Maren owes Carol two scrip for her lamp.");
+  check("§515: the list and the line over the scene are both said to them; the record itself isn't changed", (A.match(/playerText\(saidToYou\(\w\.text, character\)\)/g) || []).length === 2 && !/saidToYou/.test(gm));
+
+  // 2 · a craft in their hands
+  const vell = { attributes: { physical: 3, mental: 6, social: 5, practical: 5 }, subAttributes: { strength: 2, agility: 3, reason: 6, insight: 6, presence: 4, rapport: 6, craft: 3, wits: 6 }, abilities: [], tendencies: { cerebral: 9, physical: 8 } };
+  const hand = (...subs) => F.handFor(vell, { attribute: "physical", subs: subs.map(sub => ({ sub })) });
+  check("§515: how good they are at what a craft rolls: weak, strong, or neither, beside the rest of them", hand("agility").side === "weak" && hand("wits").side === "strong" && hand("presence").side === null && hand("agility", "wits").name === "wits" && F.handFor({ attributes: { a: 4, b: 4 } }, { attribute: "a", subs: [] }).side === null && F.handFor({}, { attribute: "a", subs: [] }) === null);
+  const index = F.buildFunctionIndex(rj("content/packs/core/rules/function_vocabulary.json")), two = [{ id: "steady", name: "Steady", functions: ["strike"], attribute: "physical", subAttribute: "agility", energyCost: 1 }, { id: "known", name: "Known", functions: ["strike"], attribute: "mental", subAttribute: "reason", energyCost: 2 }];
+  const pick = (who, o = {}) => F.recommendSkills(who, two, { fnIndex: index, catalog: {}, max: 1, hand: ab => F.handFor(who, P.craftRolls(ab, { enabled: false })), ...o }), bare = { ...vell, subAttributes: null, attributes: { physical: 3, mental: 6, social: 5, practical: 5 } };
+  check("§515: ⛔ of two crafts that fill the same gap, the one that works in their hands is offered; before, the cheaper one was", pick(bare)[0].abilityId === "known" && pick(bare, { hand: null })[0].abilityId === "steady", JSON.stringify(pick(bare)));
+  const only = F.recommendSkills(bare, [two[0]], { fnIndex: index, catalog: {}, max: 1, hand: ab => F.handFor(bare, P.craftRolls(ab, { enabled: false })) })[0];
+  check("§515: one that is all there is for a gap is still offered, and says what it rolls on", only?.abilityId === "steady" && /though it rolls on your Physical, which is 3/.test(only.why), only?.why);
+  check("§515: the reasoned picks are told the same, and what to do with it", /IN THEIR HANDS\./.test(gm) && /ATTRIBUTES: \$\{attributes\}/.test(gm) && /, WEAK for them/.test(A) && /hand: ab => handFor\(character, craftRollsOf\(ab\)\)/.test(A));
+
+  // …and a companion's own craft is learned from that companion
+  const own = rj("content/packs/core/abilities/companion_taught.json").abilities, cat = Object.fromEntries(own.map(a => [a.id, a])), learn = (who, id) => P.canLearnAbility({ level: 10, skillPoints: 9, abilities: [], ...who }, id, cat, {}, {});
+  check("§515: ⛔ a companion's craft can only be learned from that companion: Ember's was for sale to somebody who travels with Quill", own.length === 9 && learn({ companions: ["quill"] }, "thin_place_sense").gate === "companion" && /only Ember can teach this/.test(learn({ companions: ["quill"] }, "thin_place_sense").why) && own.every(a => learn({ companions: [a.companionId] }, a.id).gate !== "companion" && learn({ companions: [{ id: a.companionId }] }, a.id).gate !== "companion" && learn({}, a.id).gate === "companion"));
+  const W = await import("../engine/wheelgeom.js");
+  check("§515: …and nobody begins with one", own.every(a => !W.creationPickable({ ...a, tier: 1, levelReq: 1 }, { domainAccess: () => ({ allowed: true }) })) && W.creationPickable({ id: "x", tier: 1, levelReq: 1 }, { domainAccess: () => ({ allowed: true }) }));
+
+  // 3 · what stands says nothing of today
+  const real = "to put my name under another man's erasure, except I already have, once, tonight";
+  check("§515: ⛔ who somebody is under it all says nothing of tonight (Berrin's real line), and the rest of it is kept", N.standing(real) === "to put my name under another man's erasure" && N.standing("being blamed for what happened tonight") === "" && N.standing("I keep a second tally, and nobody has ever asked to see it") === "I keep a second tally, and nobody has ever asked to see it");
+  const read = N.readMind(JSON.stringify({ wants: "quiet", does: "waits", hides: "what I saw tonight", underneath: { wants: "a tally-board that is never questioned", refuses: real, fears: "what they'll do to me today" } }));
+  check("§515: …only there: what they want and keep back in this minute may be all about tonight", read.first.refuses === "to put my name under another man's erasure" && !("fears" in read.first) && read.hides === "what I saw tonight");
+
+  // 4 · a held mind, on their page
+  const c = { id: "c1", name: "Vell", establishedFacts: [{ id: "will-1", under: [{ day: 4, what: "opened the gate" }] }] }, card = held => H.heldShown(c, { name: "Dray", held });
+  const mine = card({ depth: "commanded", by: "Vell", byId: "c1", craft: "Names of Power", words: "Open the gate.", sinceDay: 4, lasts: 2, until: 5, fact: "will-1" });
+  check("§515: somebody under the player's command says so on their page: the words, whose doing, how long, and what was done under it", mine.title === "Under a command" && /You said: “Open the gate.”/.test(mine.lines[0]) && /Your doing, by Names of Power, since day 4\. It lasts until day 5\./.test(mine.lines[1]) && /Dray knows it is you/.test(mine.lines[2]) && /day 4, opened the gate/.test(mine.lines[3]));
+  check("§515: ⛔ a hold by somebody else that nobody felt isn't there; the player's own always is, and says they don't know", card({ depth: "swayed", by: "Corv", byId: "x", feeling: "fear", told: false, lasts: 1 }) === null && /Dray doesn’t know/.test(card({ depth: "swayed", by: "Vell", byId: "c1", feeling: "fear", told: false, lasts: 1 }).lines.join(" ")) && H.heldShown(c, { name: "Dray" }) === null);
+  check("§515: it stands above what they have said, wherever they have a page", /return heldHtml\(rec\) \+ part\(`What they've told you/.test(A));
+
+  // 5 · under a command, a thing used or bought is an act too
+  const door = n => A.slice(A.indexOf(`function ${n}(`), A.indexOf(`function ${n}(`) + 420);
+  check("§515: ⛔ using a thing, buying a horse, calling a unit together and sending people on a job wait for the word to let go", ["useItem", "buyMounts", "callUnitTogether"].every(n => /mindStays\(\)/.test(door(n))) && /if \(!team\.length \|\| mindStays\(\)\) return;/.test(A));
+
+  // 6 · no code on a player's page (the end of P16)
+  const raw = ["Cannot read properties of undefined (reading 'x')", "GH_PUT_401: Bad credentials", "API_529: overloaded", "Failed to fetch", "GH_STALE_BUILD_a/b: this tab runs 1", "API_400: Your credit balance is too low", "REPLY_CUT_OFF", "the GM didn't answer in time", "NO_API_KEY"], said = raw.map(r => S.whyNot(r));
+  check("§515: why something didn't come through is said in words, or not at all; never a code", said.every(s => s === "" || /^ because [a-z’' :]+$/i.test(s)) && said[0] === "" && said[6] === "" && said.filter(Boolean).length === 7, JSON.stringify(said));
+  const told = A.split("\n").filter(l => !/^\s*(?:\/\/|\*|\/\*)/.test(l) && /(?:aside:|status\.textContent|renderGambitBuilder\(|gmAdvice =)[^\n]*(?:err|e)\??\.message/.test(l));
+  check("§515: ⛔ and no line the player reads in play is made out of an error", told.length === 0, told.map(l => l.trim().slice(0, 120)).join(" | "));
 }
 
 /* ══════════ REPORT ══════════ */

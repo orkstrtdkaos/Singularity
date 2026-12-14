@@ -49,12 +49,12 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingForGM, comingShown, wordKept, knowThem, oneOfEach, moneyPromised } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingForGM, comingShown, saidToYou, wordKept, knowThem, oneOfEach, moneyPromised } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
-import { syncReasonWords } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
+import { syncReasonWords, whyNot } from "./engine/synctalk.js";           // CCODE-745: a sync reason, in a player's words
 import { buildFeedPost, appendFeedPost, feedForViewer, FEED_PATH } from "./engine/feed.js"; // SNG-168 §2: the world feed (post a turn to the family — never canon)
 // ⚠️ `composeImagePrompt` ONLY. I imported `COMPOSED_MAX` beside it and never called it — the
 // importedNeverCalled ratchet caught it on the next run, which is the same "built, shipped, unreachable"
@@ -128,7 +128,7 @@ import { unitsOf, unitLine, poolRows, atSideRows, wherePerson, canBringForward, 
 // ⛔ CCODE-407 (Erik): "I want this to be easy on the PC so we can have a delegate (GM through a chosen npc) come up with the legion plan."
 import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
 import { familyMapOf, typesOfFamily } from "./engine/damagetypes.js";   // CCODE-409: the ward types a contingent may carry   // SNG-541: the roster, the pool, and EVERY band rather than one
-import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
+import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
 import { toolkitForGM } from "./engine/toolkit.js";
 import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
@@ -162,7 +162,7 @@ import { makeInvitation, incomingInvitations, sentInvitations, joinBandLocally, 
 import { newsNearness, nearFirst } from "./engine/newsvoice.js";   // CCODE-367: nearby news stands out
 // ⛔ CCODE-404: what a person BRINGS to a unit is the same question the party screen asks of them (CCODE-402), answered the same way.
 import { contributionsOf, familiesOfKit } from "./engine/combatants.js";
-import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
+import { mindOf, mindHold, isCommanded, cantBecause, NOTHING_ELSE, mindsAtTurnStart, mindMade, applyMindOps, choicesHeld, goesAgainst, tryAgainst, tryToRefuse, doneUnder, holdBanner, rollSays, heldShown, mindsHeldForGM, MIND_RULES, WAYS } from "./engine/mindheld.js";   // CCODE-808: a mind that isn't its own
 import { derivedLevel, authoredFor, craftsOf as personCrafts, topTierFromBands } from "./engine/npcsheet.js";   // CCODE-422: an authored person is found behind a registry record
 import { musterCapacityOf, queueHoldingEvent } from "./engine/holdings.js";
 import { ARMORY_SLOTS, SLOT_WORDS, armoryTable, armoryOf, armoryLine, makersAt, setForgeOrder, outfitContingent, gearPrice, sellGear } from "./engine/armory.js";   // CCODE-445: the armory
@@ -243,7 +243,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.36.1";
+const APP_VERSION = "2.36.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -11516,7 +11516,7 @@ function renderCreate() {
         renderBioStep({ ...read(), ...Object.fromEntries(Object.entries(draft).filter(([, v]) => v)) }, before);
       } catch (err) {
         if (finished) return;
-        status.textContent = "The weave slipped (" + err.message.slice(0, 60) + ") — write it by hand or try again.";
+        status.textContent = `Your story wasn't written${whyNot(err)}. You can write it by hand, or try again.`; console.warn("[bio] draft failed:", err);
       }
     };
     if (revertTo) document.getElementById("bio-revert").onclick = () => renderBioStep(revertTo); // SNG-220 §2c: put their own words back
@@ -11781,7 +11781,7 @@ function renderCreate() {
         renderDescribeReveal();
       } catch (e) {
         btn.disabled = false;
-        status.textContent = "The reading slipped (" + String(e.message || e).slice(0, 70) + "). Try again, or use Quick start / Play the opening.";
+        status.textContent = `What you wrote wasn't read${whyNot(e)}. Try again, or use Quick start or Play the opening.`; console.warn("[describe] reading failed:", e);
       }
     };
   }
@@ -17075,7 +17075,7 @@ function coversHere(value) {
 /** ⛔ CCODE-772: A HORSE TO KEEP, bought where horses are sold; one for everybody who is walking. */
 function buyMounts() {
   const b = character?.journey?.buy;
-  if (!b?.count || character.journey.underway) return;
+  if (!b?.count || character.journey.underway || mindStays()) return;
   if ((character.inventory || []).length >= 30 && !character.inventory.some(it => it.name === "Riding horse")) { renderPlay(character.activeScene?.lastTurn || null, { aside: "You are carrying all you can. Put something down before you buy a horse." }); return; }
   const paid = payAt(character, b.value, hereRegionId(), CONTENT.rules?.economy || null, { worldState: character.worldState || null });
   if (!paid?.ok) { renderPlay(character.activeScene?.lastTurn || null, { aside: `You have not bought ${b.count > 1 ? "the horses" : "the horse"}: ${paid?.why || "you cannot cover it"}.` }); return; }
@@ -23157,7 +23157,7 @@ function renderLevelUp(status = "") {
       const suggestions = recommendSkills(character, reachableNow, {
         fnIndex: FN_INDEX, traditionIndex: CONTENT.traditionIndex, catalog: fullCatalog(),
         ripe: new Set(reachableNow.filter(ab => aspirationRipe(character, ab.id, rules)).map(ab => ab.id)),
-        effectiveCost: ab => effectiveEnergyCost(ab, character, rules), max: 4
+        effectiveCost: ab => effectiveEnergyCost(ab, character, rules), hand: ab => handFor(character, craftRollsOf(ab)), max: 4
       });
       wheelRecommended = new Set(suggestions.map(s => s.abilityId)); // SNG-218 §3: the same picks light up ON the wheel
       const gap = cov.missing.length ? `Your kit has no <strong>${cov.missing.join(", ")}</strong> yet — gaps worth filling.` : `Your kit already touches all ${cov.covered.length} function families.`;
@@ -23245,14 +23245,16 @@ function renderLevelUp(status = "") {
         const fam = (familiesOfAbility(ab, FN_INDEX) || []).join("/") || (ab.functions || []).join("/") || "—";
         const cost = canLearnAbility(character, ab.id, cat, rules, { attributeGates: CONTENT.attributeGates, skillCapacity: CONTENT.skillCapacity, traditionIndex: CONTENT.traditionIndex }).cost ?? "?";
         const of = domainVerdict(ab).band, whose = of === "primary" ? "THEIR OWN PEOPLE'S" : of === "secondary" || of === "tertiary" ? "a people they chose" : of === "folk" || of === "accord" || of === "open" ? "open to all" : of === "adjacent" ? "their people's neighbours" : "outside their peoples";
-        return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
+        const hand = handFor(character, craftRollsOf(ab)), rolls = hand ? `rolls ${plainId(hand.name)} ${hand.value}${hand.side === "weak" ? ", WEAK for them" : hand.side ? ", strong for them" : ""}` : "rolls —";   // CCODE-830
+        return `${ab.id} · ${ab.name} · ${whose} · ${fam} · ${rolls} · ${String(ab.description || "").slice(0, 90)} · school:${ab.schoolAffinity || "—"} · ${cost}pt`;
       }).join("\n");
       const res = await suggestNextCrafts({
         owned: (character.abilities || []).map(a => `${cat[a.abilityId]?.name || a.abilityId} r${rankOf(a.abilityId)}`).join(", "),
         domains: character.domains || {}, tendencies: topTend, aptitudes: (character.aptitudes || []).map(plainId).join(", ") || "none",
         reachablePool: pool, aspirations: asp, uses: `most-used: ${usesTop || "—"}${usesUnused ? ` · used least: ${usesUnused}` : ""}`,
         boosted: (character.boostedCrafts || []).map(id => cat[id]?.name || id).join(", "), // SNG-215 §A1: the player's thumb on the scale
-        schools: schoolsStr, skillPoints: character.skillPoints || 0, level: character.level || 1
+        schools: schoolsStr, skillPoints: character.skillPoints || 0, level: character.level || 1,
+        attributes: Object.entries({ ...(character.attributes || {}), ...(character.subAttributes || {}) }).map(([k, v]) => `${plainId(k)} ${v}`).join(", ")
       });
       // SNG-218 fix: canonicalize each model pick to a REAL reachable id before the guardrail filter. A model
       // often echoes the display NAME ("The Dread") or a near-miss slug instead of the exact id — and an
@@ -25707,7 +25709,7 @@ async function postTurnToFeed(turn) {
     await pushMergedFile(FEED_PATH, (remote) => appendFeedPost(remote, post), `feed: ${character.name || character.id} shared a moment`);
     renderPlay(turn, { aside: "📮 Posted to the family feed." });
   } catch (e) {
-    renderPlay(turn, { aside: `Couldn't post right now — the moment is safe, try again. (${e?.message || "sync error"})` });
+    renderPlay(turn, { aside: `The moment wasn't posted${whyNot(e)}. It is safe here, so you can try again.` }); console.warn("[feed] post failed:", e);
   }
 }
 
@@ -25732,7 +25734,7 @@ async function renderFeed() {
         <div class="feed-text">${p.narration.split(/\n\n+/).map(renderProseHtml).join("")}${p.caption ? `<div class="feed-caption">${esc(p.caption)}</div>` : ""}</div>
       </div></div>`).join("");
   } catch (e) {
-    body.innerHTML = `<div class="insight">The feed couldn't load right now (${esc(e?.message || "sync error")}). Try again in a moment.</div>`;
+    body.innerHTML = `<div class="insight">You can't read the feed just now${esc(whyNot(e))}. Try again in a moment.</div>`; console.warn("[feed] load failed:", e);
   }
 }
 
@@ -27051,7 +27053,7 @@ function trainedSaid(c) {
 }
 async function callUnitTogether(unitId) {
   const u = unitsOf(character).find(x => x.id === unitId);
-  if (!u) return;
+  if (!u || mindStays()) return;
   const wage = Number(CONTENT.rules?.economy?.holdStore?.growth?.wagePerHand) || 0;
   const cost = callCostOf(character.bands || [], u.unit, { cfg: meleeCfg(), wagePerHand: wage, trainedAt: trainingHere() });
   if (!cost.heads) { alert("Nobody stands in it yet."); return; }
@@ -27436,7 +27438,7 @@ function renderJobsTab(selId = null) {
   if (send && job) send.onclick = async () => {
     const pick = new Set((_jobsUi.pick[job.id] || []).map(String));
     const team = pool.filter(p => pick.has(String(p.id)) && !awayOnJob(character, p.id));
-    if (!team.length) return;
+    if (!team.length || mindStays()) return;
     if (team.some(p => p.isYou) && await leaderDecides(l => `You are in a party, and it goes where ${l} goes. Your people can do this one without you.`, `go and do “${job.label}”`, job.where || null)) return;
     const plan = planJob(job, team, ctx);
     const cost = jobCost(job);
@@ -28449,7 +28451,7 @@ async function postSessionSynopsis(sessionId, text, caption, span) {
     const host = document.querySelector(".screen"); if (host) { const d = document.createElement("div"); d.className = "insight"; d.style.marginTop = "6px"; d.textContent = "📮 Your session synopsis is on the family feed."; host.prepend(d); }
   } catch (e) {
     const b2 = document.getElementById("syn-post"); if (b2) { b2.disabled = false; b2.textContent = "📮 Post to the feed"; }
-    const host = document.querySelector(".screen"); if (host) { const d = document.createElement("div"); d.className = "insight"; d.style.marginTop = "6px"; d.textContent = `Couldn't post right now — the story is safe, try again. (${e?.message || "sync error"})`; host.prepend(d); }
+    const host = document.querySelector(".screen"); if (host) { const d = document.createElement("div"); d.className = "insight"; d.style.marginTop = "6px"; d.textContent = `The story wasn't posted${whyNot(e)}. It is safe here, so you can try again.`; host.prepend(d); } console.warn("[feed] post failed:", e);
   }
 }
 
@@ -28712,7 +28714,7 @@ function wordRow(w) {
 function wordHtml(rec) {
   if (!rec?.id) return "";
   const w = wordOf(character, rec.id), OPEN = 6, part = (title, rows) => rows.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">${title}</h3>${rows.slice(0, OPEN).map(wordRow).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(wordRow).join("")}</details>` : ""}</div>` : "";
-  return part(`What they've told you <span class="hint" style="text-transform:none">— their word, until something shows it</span>`, w.said) + part("What you've told them", w.told);
+  return heldHtml(rec) + part(`What they've told you <span class="hint" style="text-transform:none">— their word, until something shows it</span>`, w.said) + part("What you've told them", w.told);
 }
 
 /** CCODE-810 (Aevi's §12b): the newest of what they were there for, or have been told, as they have it. Somebody who wasn't there isn't on the line, so the player can see who still has to be told. */
@@ -28730,7 +28732,7 @@ function sawHtml(rec) {
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {
   const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at, e.by && `${e.by} showed you`, e.holds === false ? "it won't hold" : e.holds && "it holds", e.fixed && "it can't be otherwise"].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by", never: "Never came" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
-  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(e.text))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
+  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(saidToYou(e.text, character)))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
 }
 const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());
 /** The nearest few, for the side of the play screen; the rest are on the quest log's page. */
@@ -28742,7 +28744,7 @@ function comingHtml({ most = 4, done = 0 } = {}) {
 /** One quiet line over the scene when something the character knows of is within half a day, so nobody sleeps through their own promise. */
 function nextUpHtml() {
   const now = storyHour(), n = comingShown(character, now).open.find(e => e.state === "due" || (e.state === "soon" && (() => { const x = character.toCome.find(t => t.id === e.id); return (x.by ? x.till : x.from) - now <= 12; })()));
-  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(n.text))}</span></div>` : "";
+  return n ? `<div class="hold-near next-up"><span class="hn-what">◷ <strong>${esc(cap811(n.when))}:</strong> ${esc(playerText(saidToYou(n.text, character)))}</span></div>` : "";
 }
 
 /** ⛔ SNG-570/571 — ONE RENDERER, EVERY SURFACE A PERSON APPEARS ON.
@@ -28761,6 +28763,11 @@ function nextUpHtml() {
 function personSheetHtml(rec) {
   const grown = rec && isDevMode() ? personGrownHtml(rec) : "";
   return personSheetOnly(rec) + grown;
+}
+/** CCODE-830: whose mind isn't their own just now, on their page, and above what they have said: it is the first thing to know of them. */
+function heldHtml(rec) {
+  const h = heldShown(character, rec); if (!h) return "";
+  return `<div class="cs-block held-mind" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">${esc(h.title)}</h3>${h.lines.map(l => `<div class="codex-fact">${esc(l)}</div>`).join("")}</div>`;
 }
 /** CCODE-795: what grew in play, on their own page. ⛔ Developer play only: what somebody keeps back is not the player's to read. */
 function personGrownHtml(rec) {
@@ -29164,7 +29171,7 @@ function renderGambitBuilder(status = "") {
       const why88 = String(err?.message || err);
       renderGambitBuilder(/failed to fetch|networkerror|load failed|network request failed/i.test(why88)
         ? "Couldn't reach the GM to read the plan. Check your connection, then try again."
-        : "Couldn't read the plan (" + why88.slice(0, 60) + ") — try again.");
+        : `The GM didn't read your plan${whyNot(err)}. Try again.`);
       return;
     }
     renderGambitBuilder();
@@ -29185,9 +29192,9 @@ function renderGambitBuilder(status = "") {
       // SNG-088A (SNG-076 miss): the GM's plan-advice is PROSE — clamp on a word boundary with a real
       // ellipsis (not a mid-word cut at 400), raise the bound, and keep the full text for an expander.
       if (result.ok) { g.gmAdviceFull = String(result.text).trim(); g.gmAdvice = smartClamp(g.gmAdviceFull, 600); g.gmAdviceExpanded = false; }
-      else { g.gmAdvice = g.gmAdviceFull = "The GM couldn't weigh in (" + String(result.error).slice(0, 50) + ") — plan on."; }
+      else { g.gmAdvice = g.gmAdviceFull = `The GM has no advice just now${whyNot(result.error)}. You can plan on without it.`; console.warn("[gambit] no advice:", result.error); }
     } catch (err) {
-      g.gmAdvice = g.gmAdviceFull = "The GM didn't answer (" + String(err?.message || err).slice(0, 50) + ") — try again.";
+      g.gmAdvice = g.gmAdviceFull = `The GM didn't answer${whyNot(err)}. Try again.`; console.warn("[gambit] no advice:", err);
     } finally {
       renderGambitBuilder();
     }
@@ -29229,7 +29236,7 @@ async function autofillGambitFromConversation(announce = true) {
     g.assessed = null; g.actions = null;
     renderGambitBuilder("✦ Pulled from your conversation — edit anything, reorder as you like, then Assess and Run.");
   } catch (e) {
-    renderGambitBuilder(announce ? "Couldn't read the conversation (" + String(e.message || e).slice(0, 50) + ") — write the plan here." : "");
+    renderGambitBuilder(announce ? `The GM didn't read your conversation${whyNot(e)}. Write the plan here.` : ""); console.warn("[gambit] conversation not read:", e);
   }
 }
 
@@ -29363,7 +29370,7 @@ async function finishGambit(run) {
 }
 
 function useItem(name) {
-  if (busy) return;
+  if (busy || mindStays()) return;   // CCODE-830: a thing used is an act like any other, and under a command it isn't theirs to choose
   const item = character.inventory.find(i => i.name === name || i.customName === name);
   if (!item) return;
   if (item.consumable) {
@@ -30535,7 +30542,7 @@ async function sbResolveSense() {
     sbNoteFailure("sense-step", err);
     const t2 = sbTurn(); if (t2) { t2.senseDone = true; t2.phase = "action"; }
     try { saveCharacter(character); } catch { /* best effort */ }
-    renderPlay(character.activeScene?.lastTurn || null, { aside: `The read did not resolve (${esc(String(err?.message || err).slice(0, 80))}). Your turn is still yours \u2014 choose your action.` });
+    renderPlay(character.activeScene?.lastTurn || null, { aside: `You couldn't read them${whyNot(err)}. Your turn is still yours. Choose your action.` });
   }
   finally { sbSetBusy(false); renderSkillBattle(sbLastRound); }
 }
@@ -30728,12 +30735,12 @@ async function sbExecuteTurn() {
       // screen is another strike, landing a SECOND round on top of the first — which is what Erik saw.
       try { character.activeEncounter.state.turn = sbFreshTurn(); saveCharacter(character); } catch { /* best effort */ }
       renderPlay(character.activeScene?.lastTurn || null, { aside: roundSaved
-        ? `Your action STOOD \u2014 it is in the log and on your sheet. What came after it did not (${esc(String(err?.message || err).slice(0, 80))}). The next round is yours.`
+        ? `Your action STOOD \u2014 it is in the log and on your sheet. What came after it didn't come through${whyNot(err)}. The next round is yours.`
         // ⚠️ SAY IT PLAINLY. A fight that moves while nothing is written is the exact thing that cannot be
         // diagnosed from the outside, and the player is the one who can tell us it happened.
-        : `\u26a0 Your action resolved, but it COULD NOT BE SAVED (${esc(String(err?.message || err).slice(0, 90))}). Reload before you go on \u2014 this round may not survive.` });
+        : `\u26a0 Your action resolved, but it COULD NOT BE SAVED${whyNot(err)}. Reload before you go on \u2014 this round may not survive.` });
     } else {
-      renderPlay(character.activeScene?.lastTurn || null, { aside: `The turn did not resolve (${esc(String(err?.message || err).slice(0, 80))}). Nothing was lost \u2014 try it again.` });
+      renderPlay(character.activeScene?.lastTurn || null, { aside: `Your turn didn't come through${whyNot(err)}. Nothing was lost. Try it again.` });
     }
   }
   finally { sbSetBusy(false); sbQuickBeat = ""; renderSkillBattle(sbLastRound); }

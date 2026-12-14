@@ -55,12 +55,23 @@ const TENDENCY_FAMILY = {
   ruthless: "HARM", social: "INFLUENCE", carousing: "INFLUENCE", generous: "RESTORE"
 };
 
+/** CCODE-830 (Aevi, 12-14: four Agility crafts for a Verist with Agility 3): HOW GOOD THEY ARE AT WHAT A CRAFT ROLLS. `rolls` is `craftRolls` of it. `side`: "weak" or "strong" beside the rest of them, or null in the
+ *  middle, and for somebody who is the same at everything. Null when nothing says. Pure. */
+export function handFor(character, rolls) {
+  if (!rolls) return null;
+  const subs = character?.subAttributes || {}, own = (rolls.subs || []).map(s => [s.sub, Number(subs[s.sub])]).filter(([, v]) => Number.isFinite(v)), all = own.length ? subs : character?.attributes || {};
+  const [name, value] = own.length ? own.reduce((a, b) => (b[1] > a[1] ? b : a)) : [rolls.attribute, Number(all[rolls.attribute])], every = Object.values(all).map(Number).filter(Number.isFinite);
+  if (!Number.isFinite(value) || every.length < 2) return null;
+  const mean = every.reduce((a, b) => a + b, 0) / every.length;
+  return { name, value, side: value <= mean - 1 ? "weak" : value >= mean + 1 ? "strong" : null };
+}
+
 /** SNG-124: recommend 2–max learnable skills, scored on GAP (fills a missing family — highest value),
  *  CLASS (a primary-domain native by-right basic), STYLE (its family suits the player's top tendency),
  *  and ASPIRATION (ripe → ready + free). Pure over the supplied learnable RECORDS + signals.
  *  `opts`: { fnIndex, traditionIndex, primary, ripe:Set<id>, tendencies:{id:score}, effectiveCost:fn, max }. */
 export function recommendSkills(character, learnable = [], opts = {}) {
-  const { fnIndex, traditionIndex = null, primary = character?.domains?.primary || null, ripe = new Set(), tendencies = character?.tendencies || {}, effectiveCost = null, max = 4 } = opts;
+  const { fnIndex, traditionIndex = null, primary = character?.domains?.primary || null, ripe = new Set(), tendencies = character?.tendencies || {}, effectiveCost = null, hand = null, max = 4 } = opts;
   const coverage = functionCoverage(character, opts.catalog || {}, fnIndex);
   const missing = new Set(coverage.missing);
   const topTendencies = Object.entries(tendencies).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
@@ -79,13 +90,15 @@ export function recommendSkills(character, learnable = [], opts = {}) {
     if (fillsGap) score += 3;        // the highest-value axis (spec): a balanced kit
     if (isPrimaryNative) score += 2; // your people's by-right basics
     if (suitsStyle) score += 1;      // how you play
+    const held = hand?.(ab) || null;  // CCODE-830: and whether it would work in their hands
+    if (held?.side === "weak") score -= 2; else if (held?.side === "strong" && score) score += 1;
     const why = isRipe ? "ready to learn — you've practiced toward it"
       : fillsGap ? `fills your ${gapFamily} gap`
       : isPrimaryNative ? `a ${prettyTrad(trad)} basic, from your own people`
       : suitsStyle ? "suits how you play"
       : "a craft within your reach";
     const gaps = fams.filter(f => missing.has(f)).map(f => ({ family: f, verb: (ab.functions || []).find(v => familyOfVerb(v, fnIndex) === f) || null }));
-    return { abilityId: ab.id, name: ab.name || ab.id, families: fams, why, score, cost: effectiveCost ? effectiveCost(ab) : (ab.energyCost ?? null), gaps, ripe: isRipe };
+    return { abilityId: ab.id, name: ab.name || ab.id, families: fams, why, score, cost: effectiveCost ? effectiveCost(ab) : (ab.energyCost ?? null), gaps, ripe: isRipe, ...(held ? { hand: held } : {}) };
   }).filter(s => s.score > 0);
 
   scored.sort((a, b) => b.score - a.score || (a.cost ?? 99) - (b.cost ?? 99));
@@ -99,6 +112,7 @@ export function recommendSkills(character, learnable = [], opts = {}) {
     pool.splice(pool.indexOf(next), 1);
     const gap = next.gaps.find(g => !answered.has(g.family)) || null;
     if (!next.ripe && next.gaps.length) next.why = gap ? `fills your ${gap.family} gap${gap.verb ? ` (${prettyTrad(gap.verb)})` : ""}` : `another way to ${next.gaps[0].family}`;
+    if (next.hand?.side === "weak") next.why += `, though it rolls on your ${prettyTrad(next.hand.name)}, which is ${next.hand.value}`;
     for (const g of next.gaps) answered.add(g.family);
     const { gaps, ripe: _r, ...rest } = next; picked.push(rest);
   }

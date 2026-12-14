@@ -292,6 +292,23 @@ export function mindsHeldForGM(character, { turn = null, made = null, can = [], 
   return `${out.join("\n\n")}\n\n${LINES_HOLD}`;
 }
 
+/** CCODE-830: A HELD MIND, ON THAT PERSON'S PAGE: `{title, lines}`, or null. What the player did to them is always there. What somebody else did is there only when it was felt, since a hold nobody feels is nobody's to know. Pure. */
+const FOR = { 1: () => "It lasts while this scene does.", 2: h => (h.until != null ? `It lasts until day ${h.until}.` : "It lasts a day."), 3: h => (h.until != null ? `It lasts until day ${h.until}.` : "It lasts some days."), 4: () => "It lasts until somebody breaks it." };
+export function heldShown(character, person) {
+  const h = person?.held, deep = DEPTHS.indexOf(h?.depth); if (!h || deep < 1) return null;
+  const yours = !!h.by && (h.byId ? h.byId === character?.id : h.by === character?.name); if (!yours && h.told === false) return null;
+  const who = person.name || "They", whose = yours ? "Your" : `${cap(h.by)}’s`, under = arr(recordOf(character, h)?.under);
+  return {
+    title: deep === 3 ? "Under a command" : deep === 2 ? `${cap(h.feeling)} that isn’t their own` : "A mind that isn’t clear",
+    lines: [
+      deep === 3 && h.words ? `${yours ? "You" : cap(h.by)} said: “${h.words}” ${who} can’t refuse it, and can still choose how to obey.` : deep === 2 ? `${cap(h.feeling)} has hold of ${who}, stronger than anything else they want.` : `${who} can’t think straight.${yours && h.untrue ? ` They are sure of this, and it isn’t so: ${String(h.untrue).replace(/[.\s]+$/, "")}.` : ""}`,
+      `${[`${whose} doing`, h.craft && `by ${h.craft}`, h.sinceDay != null && `since day ${h.sinceDay}`].filter(Boolean).join(", ")}. ${FOR[h.lasts]?.(h) || ""} They fight it, so it can slip on any turn.`.replace(/\s+/g, " "),
+      yours ? (h.told === false ? `${who} doesn’t know. It seems to them their own idea.` : `${who} knows it is you.`) : null,
+      under.length ? `Done under it: ${under.map(u => `${u.day != null ? `day ${u.day}, ` : ""}${u.what}`).join("; ")}.` : null,
+    ].filter(Boolean),
+  };
+}
+
 /** What somebody who is held is told of themselves, when their own mind is asked (npcmind.js). Null when nothing holds them. Pure. */
 export function heldForMind(person) {
   const h = person?.held; if (!h || DEPTHS.indexOf(h.depth) < 1) return null; const whose = h.told === false ? "" : ` It is ${h.by}'s doing, and you know it.`;

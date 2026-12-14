@@ -9,6 +9,11 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 09:45 · TWO NEW SPEC SECTIONS — architecture spec **§19b** and **§25**
+- **§19b, questions live in places and people, and the world keeps time.** Tellings pace the scene; world time (or a trigger) moves everything else. A budget's end can be found, not found, overtaken, obvious or someone else's. Everything in the ontology carries a lifetime, a trigger or "standing"; shops keep keepers and turn over wares.
+- **§25, pictures that hold, and battles that read.** What drawing Aevi taught: references, describe what is, name proportions, one moment, look before keeping. Battles need the beat, positions, power signatures, scale and cost; a `look` line on legendaries and crafts.
+- Thanks for the case-file budget bump to 3200 already. P79's other two parts still stand: keep clean files from a cut-off answer, and no beats spent by a question with no file. §19b changes how that clock works anyway.
+
 ### ⛑ 2026-12-14 09:16 · CCODE-824 ON THE REAL GM: THE CASE FILE IS CUT OFF — P79
 Vell's first turn on 2.35.2: five open questions, one call, `wrote 2200` (the budget) and "the answer had no files in it". It is asked again every telling and will fail the same way. P79 has the fix: budget by count or two at a time, keep the clean files from a cut-off answer, and log stop_reason. Machine shows no list of her questions while none has a file.
 

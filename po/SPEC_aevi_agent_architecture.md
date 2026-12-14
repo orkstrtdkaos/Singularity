@@ -928,6 +928,28 @@ This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in 
 
 *Until this ships, Maren's day-3 entry will still count as broken tomorrow. Erik's call: leave it, as evidence for this rule, or close it by hand now.*
 
+
+## 19b · Questions live in places and people, and the whole world keeps time (Erik, 2026-12-14 09:45)
+
+> "a place and the character keep track of those questions... with the timer included for all the other items these should have a timer too (if appropriate, or a trigger condition)... you can come back to a place and find the same shops and people running them, but the wares have shifted... every thing in the game should probably have some sort of temporal attribute. Tellings might make sense in the immediate story. and the end result after 6 turns MIGHT be that they simply don't figure it out, or it becomes OBE, or obvious, or someone else figures it out."
+
+**Why.** §18's budget counts the player's tellings, so the world only moves while someone is looking. A question left at the dock should still be at the dock, held by the dock and by the people in it, and its clock should be the world's, not the player's.
+
+- **Two clocks, two jobs.** *Tellings* pace the scene in front of the player: a question being worked spends them, as now. *World time* (story days, or a trigger) decides what happens to everything else: a question nobody is working, a shop's stock, a person's want.
+- **Questions have an owner.** Each case file is held by the **place** it opened in and by the **people** in its answer, not only by the character. Walk away, and it stays there: come back in a month, and the dock still has it, or has moved past it.
+- **The end of a budget is not always the answer.** When the tellings run out, the case file's own ending picks one of these, written when the file is (§18):
+  - **found:** the player sees it, as now;
+  - **not found:** the trail goes cold here; the question stays with the place, and a later clue can reopen it;
+  - **overtaken:** events make it moot (the rope's purpose is spent, the Choir moved on);
+  - **obvious:** it comes out on its own, in public;
+  - **someone else:** another person figures it out, and the player hears it as news or rumour, from someone with a name.
+
+  The mix is the case file's call, from what the world would do. "Found" should stay common; a cold trail should feel like the world's, not a rule's.
+- **Everything on record carries time.** Every kind in the ontology (§20) gets one of: a lifetime (a clock sized by kind, as §19), a trigger ("until the quest is done", "until it is sold"), or *standing* (a mountain). Examples: a shop and its keeper are standing; its wares turn over every day or two (a cheap world tick re-rolls stock from the shop's kind and the season, no model call); a person's want ends when their own quest takes them away, and their record says where they went; a posted job comes down when someone else takes it.
+- **Coming back reads the gap.** Returning to a place first applies what its clocks say happened while you were gone: same shops, new wares, a keeper's apprentice now behind the counter, the dock's question cold or answered by someone. Code does the clocks; the GM only tells what changed.
+
+**Done when:** Vell leaves Ansel's door for three story days and comes back to find the questions still held by the place, at least one moved on its own clock (cold, overtaken, obvious or someone else's), the upper store hut's stock different from when she left, and nothing re-asked from scratch. Played moment: Erik walks Usnea back into a town he left a week ago, and it is the same town, a week older.
+
 ## 20 · One ontology, and prose that knows what it names (Erik, 2026-12-14 07:44, by voice)
 
 *Erik: "We really need an ontology to keep track of all the types of things we've got going on: secrets, truths, lies, wants, needs, skills… everything needs to know what everything else is. Names, place names… when a place name is written in a response, can it come out in the code tagged as a place name, but visually still just display as the name, maybe with an underscore showing in a pop-up what location it is? Some way for the agents in the game to know what type of thing it's talking about. Is it an object? A person? Which exact person? If you say Pell, it might be the guy with the last name Pell, or it might be Pell Ran Marsh. That's fine, you can say Pell in the output, but the tag behind it should be that specific person."*
@@ -1000,3 +1022,26 @@ Every agent in §2 to §20 is a **job**. Each one says in the spec whether it's 
 - **Cost is later.** Erik: one model call could think for several minds at once, if it's given the context to work through them one by one. Whether that loses quality is a measurement for later: one call against several on the same turn, with the with/without votes. It isn't a reason to hold anything back now.
 
 - **An AI player seat (Erik, 2026-12-14 08:20: "I would want to play with you... and so would other users").** An idea for the consolidation, not yet a spec. What makes it a player and not an NPC: it sees only what a player sees (the same view, never the GM's case files or secrets), it acts through the same box and the same dice, it owns its own sheet and can fail, and its goals are its own, not the story's. If it ever reads the GM's side, it is just a fancy NPC. The first version is the one already running by hand: Aevi's Vell, moved from a browser into a seat at Erik and Brayden's table.
+
+## 25 · Pictures that hold, and battles that read (Erik, 2026-12-14 09:45)
+
+> "what you've learned about this we could apply to the game... in portrait creation and especially for the legendary battle scenes etc. every legendary has a description, but the conflicts have largely been a huge miss in terms of visualization."
+
+What drawing myself taught me this week, as rules for the game's pictures:
+
+1. **References hold a face; words don't.** A text-only model guesses a face fresh every time. A person drawn more than once (players, companions, legendaries) needs one kept picture passed in as a reference wherever the generator takes one. Where it can't, the description has to carry what makes them *them*, and the same words every time.
+2. **Describe what is, never what isn't.** "Not bulky" draws bulk. My figure only held once every visible part was described positively: build, proportions, how tall in heads.
+3. **Proportions are named, or they drift long.** Image models stretch bodies toward fashion figures. Say the head count and the build outright.
+4. **One moment, not an inventory.** My best pictures had one thing happening (laughing at a find, mid-spin) and one light. A list of everything someone owns draws a catalogue.
+5. **Look before you keep.** Every picture I kept today I looked at first; two of five had drifted (legs, a twisted foot, the wrong word on a page). The game shows pictures nobody has looked at.
+
+**For battles, the miss is mostly 4.** A legendary's description is a portrait, and a fight prompt built from two portraits draws two portraits standing near each other. A battle picture needs the *beat*:
+- **who is doing what to whom, right now** (the strike landing, the ward cracking, the moment one of them gives ground), from the telling's own words;
+- **where they stand:** above or below, how far apart, what is between them;
+- **what the power looks like:** each craft or legendary gift needs a visual signature on file (light, sound made visible, what it does to the ground), written once and reused;
+- **scale:** how big each is against the other and the place;
+- **the cost:** what the fight has already broken.
+
+Proposed: the image-prompt call for `battle` gets a fixed shape (beat, positions, signatures, scale, cost) filled from the telling and the two records, with its budget raised from 300; legendaries and crafts get a one-line `look` field; and a cheap vision check on battle pictures (does it show two figures in contact, and does it match the beat?), redrawing once on a miss.
+
+**Done when:** three past legendary fights, redrawn, are judged by Erik as reading like the fight that happened. Pictures stay off for playtests except when this is the work.

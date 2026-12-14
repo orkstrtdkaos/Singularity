@@ -60,13 +60,14 @@
     "emotional_logical": -0.04276078124999999,
     "falsehood_truth": 0.015,
     "concrete_abstract": 0.02425,
-    "death_life": -0.005000000000000001
+    "death_life": -0.005000000000000001,
+    "violence_peace": 0.010000000000000002
   },
   "attunement": 1,
   "maxHealth": 38,
-  "health": 10,
+  "health": 12,
   "maxEnergy": 108,
-  "energy": 37,
+  "energy": 45,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -113,215 +114,116 @@
   "deeds": [],
   "relationships": {},
   "chronicle": [
-    "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side."
+    "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
+    "Maren rested against the pillar by the soundless gap while the lamps came up and the fear-fog thinned but did not clear; Marrow kept watch and Ilse stayed near, and the road to Carol Lyall waited at the east stair."
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
   "activeScene": {
     "locationId": "wellspring",
-    "turns": [
-      {
-        "player": "Bind your forearm and let Marrow settle you before you decide anything",
-        "summary": "Maren bound her wound at the lip of the gap, finding and easing a second hurt under the first, while Marrow settled on her knee and Ilse came down the arcade to speak to her.",
-        "degree": "crit_success",
-        "at": "2026-12-13T20:50:36.682Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Ilse who in Wellspring would know the salt-coated man, and where he would have gone",
-        "summary": "Maren asked Ilse where the salt-coated man might have gone; Ilse offered the fishers' quarter below the east stair and named Motet Tidewell at the Brine Stair as someone who would know his coat.",
-        "narration": "Ilse takes the question without hurrying it. She glances up the arcade, to where the man went, then back at your bound arm. \"Salt on the coat, a hooked blade, and afraid of the gap,\" she says. \"That is three things, and none of them is a name. The halls are loud, and loud places hide people well.\"\n\nShe tells you what she can, and keeps it plain. Wellspring has a fishers' quarter below the east stair, where the tide-nets are mended and the clothes stay white with dried brine. A man who dresses in salt belongs to the water or lives beside it. \"The Threnodists who keep the lower halls would see him come and go. Motet Tidewell keeps the door at the Brine Stair, and she notices coats.\" Ilse is careful to say she has no reason to think he went that way, only that it is where salt-coated men tend to be known.\n\nMarrow shifts on your knee and says nothing, though its eye is fixed up the arcade where the man left. The hall's weeping rolls over you, loud and distant. Behind you the gap stays as quiet as before.",
-        "at": "2026-12-13T20:51:07.800Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "The salt-coated man came back down the arcade with the Writing Case and drew on Maren, having overheard her ask Ilse about him; a fight opens at the lip of the soundless gap.",
-        "narration": "The man comes back down the arcade, faster than he went. The salt on his coat is dry and white at the cuffs, and the hooked blade is out in his right hand, held low and ready. He has the Writing Case under his left arm and he is not hiding it. He stops six paces off, between you and the daylight, and keeps his eyes on your face, never the gap behind you.\n\n\"You marked me,\" he says, flat and quick. \"Her, asking after a salt coat. I heard it from the far pillar.\" His chin jerks toward Ilse, who has stepped in front of the benches with her hands open and her face wet and calm. \"Whatever you tell the Brine Stair, I'm not letting you carry it there.\"\n\nThe bound forearm throbs against your knee. Marrow lifts off your leg without a sound and settles on the pillar above your shoulder, gone completely still. Behind you the cold of the gap presses at your back, and the man will not look at it. He circles left, putting his shoulder toward you, blade angled to cut, and he is waiting for you to flinch or run or speak. The hall's weeping carries on distantly, and nobody has moved to stop him.",
-        "at": "2026-12-13T20:51:59.822Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "Maren dared the salt-coated man to open the Writing Case at the gap; he answered with a blow that reopened her bound arm and left them locked at close quarters.",
-        "narration": "You push up the pillar until your legs hold, the bound forearm held out where he can see the strip of hem gone dark. \"Open it,\" you say. \"Here, at the lip. If it's yours, read it.\" Your voice cracks halfway through and you say it anyway. Marrow drops off your shoulder to the stone and stays between your feet, saying nothing.\n\nHe does not open it. His eyes flick to the gap behind you for the first time, and his jaw sets. He is not afraid of you, he is afraid of standing here, and that has made him quick. The hooked blade comes round in a short hard arc at your bound arm, no feint in it. You twist to take it on the pillar side, but your feet are wrong and your weight is still half in the sitting you just left. The hook rips along the cloth, finds the cut you bound and drags it open again. The strip goes slack and hot blood runs down to your wrist.\n\nHe has overreached, though. The swing carries him a pace nearer than he meant to be, and his boots are on the stone at the very edge of where the hall's noise stops. Neither of you has gained anything. You are bleeding, he is closer than he wants to be, and he still has the Writing Case clamped under his left arm. Ilse has not moved from the benches. Her hands are still open, her face still wet, and she is watching you both.",
-        "at": "2026-12-13T20:52:58.223Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "Maren hummed the hall's dirge at the salt-coated man to let the gap swallow it; it unsettled him but did nothing, and his next stroke opened her ribs, leaving her reeling against the pillar with him a pace and a half away.",
-        "narration": "You hum the hall's dirge back at him, low and flat, a half-tone under the key the arcade is holding. Behind you the gap takes the ends of the lines the way it took the grief, and the notes stop short in the air. He hears it. Something crosses his face that is not anger, and for a breath his blade hangs.\n\nThen he comes in anyway, and the breath cost you. You have no craft in the tune and no plan behind it, only a tired woman humming at a wall of stone, and he reads that correctly. The hook comes up from below in a hard short stroke and takes you across the ribs under the bound arm. The pillar catches your back, the air leaves you, and the dirge dies in your throat with a wet cough. Your knees go loose and the arcade tilts a quarter-turn. Marrow is a grey blur against your ankles, wings half-open and silent.\n\nHe stands a pace and a half off now, closer than he has been, the Writing Case still clamped under his left arm and his boots planted in the dry salt he has tracked onto the stone. His breath comes fast. His eyes have gone to the gap over your shoulder and come back twice since the song. Past him Ilse has not moved from the benches, hands open and face wet, and the people around her have gone quiet. You are reeling against the pillar with your back to a place the hall cannot feel, and he is the nearer danger.",
-        "at": "2026-12-13T20:53:52.297Z",
-        "day": 1
-      },
-      {
-        "player": null,
-        "summary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
-        "narration": "Your knees go before you decide anything. The pillar scrapes up your back as you slide, and the stone takes you at the base of it, one hand pressed to your ribs where the warm is soaking through the cloth, the other open on the floor in plain sight. \"Enough,\" you say, and it comes out as a wet breath. \"It's yours. Take it.\"\n\nHe doesn't gloat. His eyes go once to the gap beside your shoulder and then back to you, and the hooked blade stays low and ready until he is sure you are not getting up. He shifts the Writing Case higher under his arm. \"Stay down,\" he says, quick and flat, and he is already backing, three paces, four, his heel scuffing the dry salt he tracked in. He does not turn his back on the gap until the pillars hide it from him. Then his footsteps go up the arcade at a fast walk, toward the daylight and the east stair, and the hall's weeping closes over the sound.\n\nMarrow comes down off the stone at your ankles and settles against your hip, wings folded, saying nothing. Its calm eye is on your ribs. Across the floor, Ilse has not moved from the front of the benches, hands open, face wet. The woman on the bench, the two men by the pillar and the girl all watch you and no one speaks. At your back the gap is still cold and soundless. The case is gone with the spiral in it, and so is the afternoon's light, gone amber and low along the arcade floor. Evening is coming in.",
-        "at": "2026-12-13T20:54:15.055Z",
-        "day": 1
-      },
-      {
-        "player": "Use Physician's Tome to name what is really wrong under the bleeding before you move",
-        "summary": "Maren used Physician's Tome on her wounds and found a cracked rib under the bleeding, but could not yet treat it.",
-        "narration": "You press two fingers under the strip of hem on your forearm and the first fault is the plain one: the cloth has gone stiff and the edge is cutting back into the cut every time you flex. You loosen it a finger's width and the dark seep slows. Then you turn to the one that matters. The hook caught you across the ribs, and when you draw a breath and hold it, the pain does not sit where the blood is. It sits a hand's width lower, sharp on the in-breath, a rib cracked and riding wrong against the one beside it. That is what has been stealing your wind, not the cut.",
-        "degree": "partial",
-        "at": "2026-12-13T20:54:36.606Z",
-        "day": 1
-      },
-      {
-        "player": "Take the weight off your side with Marrow's help, and bind the ribs yourself, slowly",
-        "summary": "Maren leaned on Marrow and bound her cracked ribs with a torn strip of hem, easing her breathing; the deeper work of setting the rib is left undone.",
-        "narration": "You shift your weight off the cracked side and let Marrow settle where you lean, a warm dead-calm bulk against your hip, and you stop pretending the floor is level. The rib is the fault, so you treat the rib and nothing else. You blot the soaked cloth away from the cut across it and press the skin flat with your palm to feel how far it gapes. Not far. The hook slid along the bone rather than into the meat, which is why you are still sitting up. You tear the strip of hem you loosened into a longer band, fold the end into a pad, and bind it snug over the ribs on the out-breath, drawing it only as tight as you can bear in the next breath. The first wrap hurts. The second hurts less. By the third your lungs can fill to the bottom of the pillar's shadow without the sharp catch under the arm.",
-        "degree": "success",
-        "at": "2026-12-13T20:58:09.883Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Ilse if the halls have anyone who can properly set a cracked rib before you go anywhere",
-        "summary": "Maren asked Ilse who could properly set her cracked rib; Ilse named Carol Lyall, a bonesetter in the netting sheds below the east stair, on the same way the salt-coated man took.",
-        "narration": "\"A rib,\" Ilse says, and her whole face tilts toward you, as if the word itself were something to be felt. \"Yes. Of course.\" She doesn't ask what happened or why you are on the floor. She has watched all of it from the benches, and she says so with her eyes before she says anything else. \"The halls keep a bonesetter for the fishers, a woman who works the east stair. The tide breaks more ribs here than the knives do.\"\n\nShe crouches, hands still open, and the wet on her face doesn't hurt her voice. \"Her name is Carol Lyall. She works out of the netting sheds below the east stair, where the fishers' quarter begins, and she'll be there until the lamps come up. You can't walk it with that rib unless you go slowly. I can take your arm.\" A pause, honest as everything she says. \"It is the same way the salt-coated man went, up the arcade and then down. I won't tell you that is nothing.\"\n\nMarrow shifts against your hip, a rustle of grey-black feathers, and turns its calm eye down the arcade where the man went. It says nothing, and the silence has the same weight it had when you asked it to bring the thing to you.",
-        "at": "2026-12-13T22:51:21.327Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Ilse to draw you the way from the arcade to the east stair, and check it against the lay of the halls",
-        "summary": "Ilse drew Maren the route from the arcade pillar to the east stair; Maren checked it against the lay of the halls and found it sound for the first stretch.",
-        "narration": "Ilse takes the question the way she takes everything, whole and without hurry. She smooths a patch of floor with her palm, wets one fingertip on her own cheek, and draws in the dust beside the pillar: a line for the arcade, a bend where it opens onto the stair-head, the east stair dropping away to the left. \"Count the lamp-niches,\" she says. \"Nine from here. At the ninth the floor tilts toward the water and you will hear the nets before you see them.\"\n\nYou lay her drawing against what you already hold of the halls: the cupped ceiling, the amber light running low along the stone, the way the weeping swells toward the middle and thins near the walls. It agrees. The wall side is quieter, the floor there is level, and a woman with a cracked rib can keep a hand on the stone the whole way. You fix the first stretch only: pillar, wall, nine niches, then the tilt. Beyond that the arcade turns and you cannot see it yet. Marrow lifts from your hip, hops once to the edge of Ilse's drawing, and sets a claw on the bend, a flat, unhurried comment that she has it right.\n\n\"Stay close to the wall,\" Ilse adds. \"The hall will take your breath if you walk its middle, and you have little to spare.\" She does not offer to carry you, and she does not stand between you and the stair. She waits, hands open, for what you do with it.",
-        "degree": "success",
-        "at": "2026-12-13T22:52:17.676Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Marrow whether anything on the east stair is already ending that you should know about before you go down",
-        "summary": "Maren asked Marrow what on the east stair was already ending; Marrow spoke twice, naming old rotting nets and one thing made rather than natural, and refused to say more.",
-        "narration": "You turn your head toward Marrow without moving your ribs and say it plainly: the east stair, and what on it is already ending. The bird takes its time, the way it takes everything. Its eye goes past you to the arcade, to the benches, to the amber light lying wrong along the floor, and it stays on the far end a moment before it answers.\n\n\"Soon,\" it says, in that voice like a door on a cold hinge. A pause with a length to it. \"Not the stair.\" It shifts its feet on the stone, grey feathers settling against your hip. \"Nets. Old ones. Rotting where they hang.\" Then, lower, almost to itself: \"One thing. Made, not natural.\" It will not say what, or where on the stair, and when you look at it a beat too long it turns its head away and is only a bird again, picking at a feather.\n\nIlse has caught the sound of it. She says nothing, but her open hands go very still, and her wet face tilts toward you a degree, as if she is feeling whether you heard what she heard. The nine lamp-niches are still waiting in her drawing in the dust, and the light through the high slits has gone a shade lower and redder. The lamps will come up soon, and Carol Lyall works only until they do.",
-        "at": "2026-12-13T22:53:01.916Z",
-        "day": 1
-      },
-      {
-        "player": "Do it, in a way nobody here will expect",
-        "summary": "Maren strained against the fear the test left in her, got one foot under her, and stalled halfway to standing.",
-        "narration": "You tell yourself you will do it in a way nobody here will expect, and the choosing is the whole of it: you push up off the pillar and the fear comes up with you, cold and total, and every direction it offers is a way out of the arcade. Your body wants the stair at a run. You get one foot under you, and your ribs bite where the hem binding holds them, and the wanting stalls halfway into a stand. Marrow shifts against your hip and says nothing, which is its own kind of weight.",
-        "degree": "partial",
-        "at": "2026-12-13T22:53:47.280Z",
-        "day": 1
-      },
-      {
-        "player": "Ask Ilse to say aloud what the fear is doing to you, and let her name it",
-        "summary": "Maren asked Ilse to say aloud what the fear was doing to her; Ilse named it as set into her from outside, without a reason of her own, which loosened its hold a little.",
-        "narration": "You say it out loud, to Ilse, because the fear has no edges from the inside: tell me what it is doing to me. She doesn't answer at once. Her hands stay open on her knees, her wet eyes go to your face, and you can tell she is feeling toward you the way the whole hall feels toward everything, without pretending to do otherwise.\n\n\"It is not shaped like yours,\" she says. \"Yours has a reason in it, the rib, the man, the case. This has none. It arrived whole and it points at every way out of here at once, which is why you stood up and stalled.\" She lets that sit, then adds more gently, \"Someone set it down in you. I cannot say who. I can say it does not feel like grief and it does not feel like yours.\"\n\nSomething in the fog gives a little. The words don't lift it, but naming it puts a handle on it: you can almost see the thing as a thing. Marrow presses harder against your hip and says nothing. The stair, the nets, Carol Lyall's sheds are all still down the wall side, nine niches off, though which of those are still your own wants and which are only the fear's pointing, you can't yet say.",
-        "degree": "success",
-        "at": "2026-12-13T22:54:17.600Z",
-        "day": 1
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You say it out loud, to Ilse, because the fear has no edges from the inside: tell me what it is doing to me. She doesn't answer at once. Her hands stay open on her knees, her wet eyes go to your face, and you can tell she is feeling toward you the way the whole hall feels toward everything, without pretending to do otherwise.\n\n\"It is not shaped like yours,\" she says. \"Yours has a reason in it, the rib, the man, the case. This has none. It arrived whole and it points at every way out of here at once, which is why you stood up and stalled.\" She lets that sit, then adds more gently, \"Someone set it down in you. I cannot say who. I can say it does not feel like grief and it does not feel like yours.\"\n\nSomething in the fog gives a little. The words don't lift it, but naming it puts a handle on it: you can almost see the thing as a thing. Marrow presses harder against your hip and says nothing. The stair, the nets, Carol Lyall's sheds are all still down the wall side, nine niches off, though which of those are still your own wants and which are only the fear's pointing, you can't yet say.",
-      "sceneSummary": "Maren asked Ilse to say aloud what the fear was doing to her; Ilse named it as set into her from outside, without a reason of her own, which loosened its hold a little.",
+      "narration": "You let your weight settle against the pillar and stop trying to stand. Marrow stays at your hip, its eye on the far end of the arcade, and for a long while nothing asks anything of you. The amber light drains off the floor by degrees. The lamps in the wall niches are being lit one at a time by someone you never see, and each flame pushes a little of the dark back toward the gap behind you.\n\nThe fog in your head does not lift cleanly. It thins and thickens like breath on cold glass. The fear is still in you, whole and without a reason, but it has stopped pushing you to your feet, and Ilse's naming has left it a stranger in your chest. You count lamps from the pillar and lose the count at six. Your ribs ache under the hem binding, steady and honest, a pain that at least has a cause. Ilse keeps her place across from you, hands open, and says nothing, and the hall's weeping rolls on, loud and far away.\n\n\"Soon,\" Marrow says, low, to nobody. When you look at it, it is a bird again, grey and unbothered, watching the east end of the arcade where the salt-coated man went. Somewhere below the east stair a bonesetter is working by lamplight, and the way there is nine niches along the wall, then the tilt toward the water.",
+      "sceneSummary": "Maren rested against the pillar by the soundless gap while the lamps came up and the fear-fog thinned but did not clear; Marrow kept watch and Ilse stayed near, and the road to Carol Lyall waited at the east stair.",
       "choices": [
         {
-          "label": "Ask Ilse what a person does to carry a fear that isn't theirs down a stair",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "emotional_logical": -0.3
-          },
+          "label": "Keep resting; let Marrow watch the east end a while longer",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "comfort",
-            "negotiate"
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
+        },
+        {
+          "label": "Have Ilse help you up and take the wall side toward Carol Lyall's sheds",
+          "attribute": "practical",
+          "subAttribute": "wits",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "careful"
+          ],
+          "abilityId": "solved_route",
+          "spend": "standard",
+          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Rest here until the fog thins, with Marrow keeping watch",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "violence_peace": 0.2
-          },
-          "difficulty": "very easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "defend"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Make yourself move: walk the wall side toward the east stair, counting niches aloud",
-          "attribute": "physical",
-          "subAttribute": "agility",
-          "axes": {
-            "body_mind": -0.2
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "careful",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "untrue": "The fear is pointing the right way: whatever scared you is behind you in the arcade, and the stair is the only safe place.",
-          "_n": 2
-        },
-        {
-          "label": "Ask Marrow what the fear looks like from where it sits",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "death_life": 0.1
-          },
+          "label": "Ask Ilse to stay beside you and lend her calm until the fog clears from your head",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
+            "comfort",
+            "calm"
           ],
           "abilityId": null,
           "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "What do you see on me?"
+          "untrue": "Ilse can lift the fear out of you if she keeps naming it.",
+          "_n": 1
+        },
+        {
+          "label": "Walk the way you have drawn, all of it at once, and be at the Brine Stair before the lamps are done",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {},
+          "difficulty": "very hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "travel",
+            "risky"
+          ],
+          "abilityId": null,
+          "spend": "surge",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 2,
+        "energy": 8,
+        "inventoryAdd": [],
+        "inventoryRemove": [],
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [],
+      "stageOps": [],
       "scene": {
-        "setting": "Wellspring's public arcade, far end beside the soundless gap where the ceiling dips low. Night is coming on; the amber light lies low and redder along the floor, and the hall's weeping is loud but distant. Maren is half-upright against the pillar, one foot under her, ribs bound with a torn strip of hem, forearm wrapped.",
+        "setting": "Wellspring's public arcade, far end beside the soundless gap where the ceiling dips low. Night has come on; wall lamps are being lit one by one, and the hall's weeping is loud but distant. Maren sits half-upright against the pillar, ribs bound with a torn strip of hem, forearm wrapped.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "pressed against Maren's hip, silent, looking down the arcade"
+            "state": "pressed against Maren's hip, watching the east end of the arcade"
           },
           {
             "name": "Ilse Marenne Tideward",
-            "state": "crouched in front of Maren, hands open, having just named the fear aloud"
+            "state": "crouched across from Maren, hands open, silent"
           },
           {
             "name": "the woman on the bench",
@@ -346,9 +248,9 @@
         ],
         "threads": [
           "the fear in you is not yours: someone put it there, and Ilse says it has no reason in it",
-          "Marrow says something made lies ending on the east stair, among old rotting nets, and will not say where",
+          "Marrow says something made lies ending on the east stair, among old rotting nets",
           "the salt-coated man has gone up the arcade toward the east stair with the Writing Case and the copied spiral",
-          "Carol Lyall, a bonesetter in the netting sheds below the east stair, can set the cracked rib until the lamps come up",
+          "Carol Lyall, a bonesetter in the netting sheds below the east stair, can set the cracked rib",
           "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
         ]
       },
@@ -357,41 +259,21 @@
           "op": "update",
           "npcId": "ilse-threnodist-wellspring",
           "here": true,
-          "note": "Named the fear in Maren aloud: shaped unlike her own grief, no reason in it, set down in her by someone else.",
-          "learned": [
-            "can tell Maren's fear was put into her from outside; it has no cause of its own"
-          ]
+          "note": "Kept her place across from Maren through the dusk, silent and open-handed, while the fear thinned."
         }
       ],
-      "mindOps": [
-        {
-          "op": "help",
-          "target": "you",
-          "by": "ilse-threnodist-wellspring"
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Ilse Marenne Tideward told Maren aloud that the fear in her is not grief and not Maren's own: it has no reason in it, arrived whole, and points at every way out at once; someone set it down in her.",
-          "by": "Ilse Marenne Tideward",
-          "to": "Maren Tollaway",
-          "at": "The Soundless Gap, Wellspring"
-        }
-      ],
-      "codexUpdates": [],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a quiet exchange"
+        "hoursPassed": 1,
+        "why": "rested against the pillar while the lamps came up and the fog thinned"
       },
-      "sceneEnded": false,
+      "sceneEnded": true,
       "_strain": {
         "kind": "strain",
-        "roll": 43,
-        "chance": 46,
-        "kept": true,
+        "roll": 97,
+        "chance": 95,
+        "kept": false,
         "crit": false,
-        "unseen": false,
+        "unseen": true,
         "breakdown": {
           "components": [
             {
@@ -399,31 +281,45 @@
               "value": 50
             },
             {
+              "label": "only to cloud it",
+              "value": 10
+            },
+            {
               "label": "what reaches for it (tier 2)",
               "value": -4
+            },
+            {
+              "label": "it has held 2 turns running",
+              "value": 30
+            },
+            {
+              "label": "ilse-threnodist-wellspring beside you",
+              "value": 15
             }
           ],
-          "total": 46
+          "total": 95,
+          "clampedFrom": 101
         },
-        "was": "swayed",
+        "was": "muddled",
         "now": "muddled",
         "by": "the test",
         "craft": "",
         "told": true,
         "words": "Go back the way you came, and tell nobody",
         "feeling": "fear"
-      }
+      },
+      "_engineClosedScene": 14
     },
     "sceneState": {
-      "setting": "Wellspring's public arcade, far end beside the soundless gap where the ceiling dips low. Night is coming on; the amber light lies low and redder along the floor, and the hall's weeping is loud but distant. Maren is half-upright against the pillar, one foot under her, ribs bound with a torn strip of hem, forearm wrapped.",
+      "setting": "Wellspring's public arcade, far end beside the soundless gap where the ceiling dips low. Night has come on; wall lamps are being lit one by one, and the hall's weeping is loud but distant. Maren sits half-upright against the pillar, ribs bound with a torn strip of hem, forearm wrapped.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "pressed against Maren's hip, silent, looking down the arcade"
+          "state": "pressed against Maren's hip, watching the east end of the arcade"
         },
         {
           "name": "Ilse Marenne Tideward",
-          "state": "crouched in front of Maren, hands open, having just named the fear aloud"
+          "state": "crouched across from Maren, hands open, silent"
         },
         {
           "name": "the woman on the bench",
@@ -448,13 +344,13 @@
       ],
       "threads": [
         "the fear in you is not yours: someone put it there, and Ilse says it has no reason in it",
-        "Marrow says something made lies ending on the east stair, among old rotting nets, and will not say where",
+        "Marrow says something made lies ending on the east stair, among old rotting nets",
         "the salt-coated man has gone up the arcade toward the east stair with the Writing Case and the copied spiral",
-        "Carol Lyall, a bonesetter in the netting sheds below the east stair, can set the cracked rib until the lamps come up",
+        "Carol Lyall, a bonesetter in the netting sheds below the east stair, can set the cracked rib",
         "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": {
       "slug": "the-soundless-gap",
       "name": "The Soundless Gap",
@@ -464,7 +360,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 1,
-    "hour": 21,
+    "hour": 22,
     "realAnchor": null,
     "part": 0.75
   },
@@ -660,7 +556,6 @@
       },
       "relationship": 4,
       "history": [
-        "[d1] Came down the arcade after the theft, apologised for only watching, and noted she felt Maren decide to stop bleeding.",
         "[d1] Told Maren the salt-coated man is likely tied to the fishers' quarter below the east stair, and named Motet Tidewell at the Brine Stair as someone who would know his coat.",
         "[d1] stood at the benches and watched Maren dare the man and take the blow; has not stepped in",
         "[d1] watched Maren's dirge and the blow that followed from the benches; has not stepped in",
@@ -669,7 +564,8 @@
         "[d1] Ilse named Carol Lyall as the one who could set Maren's rib and offered to walk her there.",
         "[d1] Drew Maren the route to the east stair in the dust and counselled her to keep to the wall side.",
         "[d1] Heard Marrow speak and went still; waits to see whether Maren will say what she heard.",
-        "[d1] Named the fear in Maren aloud: shaped unlike her own grief, no reason in it, set down in her by someone else."
+        "[d1] Named the fear in Maren aloud: shaped unlike her own grief, no reason in it, set down in her by someone else.",
+        "[d1] Kept her place across from Maren through the dusk, silent and open-handed, while the fear thinned."
       ],
       "knownFacts": [
         "keeps children to the benches and walks wandering grievers back before they reach the gap",
@@ -695,7 +591,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 19,
+      "met": 20,
       "wontCome": {
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
@@ -910,10 +806,42 @@
         "text": "The Harmonic Council is stronger than it was — 28 more under it.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Sister Alder, the Ward That Does Not Break is spoken of: not forgiving herself for the last one.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Halvex Coil, the Rewriter is spoken of: admiring the quiet.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_service_ways"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Overseer Grael of the Edge District is spoken of: a daughter who thinks he is a clerk.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "radiant_plateau_edge"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Carol Lyall: She reset a net-hauler's dislocated shoulder and splinted a boy's wrist, and the hauler should be back on the water within the week.",
+        "tier": "ambient",
+        "section": "world",
+        "figureId": "carol-lyall-bonesetter"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.33.11",
+    "updatesToldTo": "2.34.0",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -936,7 +864,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4006,
+    "lastGenCount": 4008,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -984,9 +912,12 @@
       ],
       "char-mxkh6igz::2026-12-13T21:17:03.381Z": [
         "echo_vale.radiant_plateau"
+      ],
+      "char-mxkh6igz::2026-12-14T00:20:31.217Z": [
+        "echo_vale.old_switchback"
       ]
     },
-    "lastSharedReadAt": "2026-12-13T22:50:33.676Z",
+    "lastSharedReadAt": "2026-12-14T00:50:30.246Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1841,11 +1772,27 @@
         }
       }
     },
-    "fatesReadWorldDay": 166,
-    "lastTickWorldDay": 166,
-    "lastCanonWorldDay": 166,
+    "fatesReadWorldDay": 167,
+    "lastTickWorldDay": 167,
+    "lastCanonWorldDay": 167,
     "heldAbroad": [],
-    "pressureQueue": [],
+    "pressureQueue": [
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_rust_choir_gnats",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A rust-choir gnats has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_rust_choir_gnats",
+          "name": "rust-choir gnats"
+        },
+        "addedDay": 1,
+        "locationId": "wellspring"
+      }
+    ],
     "newsLog": [
       {
         "day": 1,
@@ -1960,6 +1907,50 @@
         "worldDay": 166,
         "text": "The game was updated to v2.33.11 — 4 new, 6 fixed, 2 changed.",
         "loggedAt": "2026-12-13T22:50:39.302Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Sister Alder, the Ward That Does Not Break is spoken of: not forgiving herself for the last one.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "harmonic_heights_terrace",
+        "loggedAt": "2026-12-14T00:50:38.588Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Halvex Coil, the Rewriter is spoken of: admiring the quiet.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "the_service_ways",
+        "loggedAt": "2026-12-14T00:50:38.588Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Overseer Grael of the Edge District is spoken of: a daughter who thinks he is a clerk.",
+        "tier": "murmur",
+        "section": "world",
+        "locationId": "radiant_plateau_edge",
+        "loggedAt": "2026-12-14T00:50:38.588Z"
+      },
+      {
+        "day": 1,
+        "worldDay": 167,
+        "text": "Carol Lyall: She reset a net-hauler's dislocated shoulder and splinted a boy's wrist, and the hauler should be back on the water within the week.",
+        "tier": "ambient",
+        "section": "world",
+        "figureId": "carol-lyall-bonesetter",
+        "loggedAt": "2026-12-14T00:50:38.588Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.34.0",
+        "worldDay": 167,
+        "text": "The game was updated to v2.34.0 — 1 new, 4 fixed.",
+        "loggedAt": "2026-12-14T00:50:38.588Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -1967,7 +1958,2334 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 28
+    "turnsSinceOffer": 29,
+    "offscreenCursor": 4,
+    "retrievalWanted": [],
+    "arcRetrievals": [],
+    "careIdle": {
+      "sister_alder": {
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "halvex_coil": {
+        "arc_manifestation_storm": 1
+      },
+      "overseer_grael": {
+        "arc_the_poles_pull": 1
+      },
+      "maren_ossitide": {},
+      "the_hollow_king": {
+        "arc_what_wakes_beneath": 1
+      },
+      "cinder_vael": {
+        "arc_block_bleed": 1
+      },
+      "the_last_walker": {
+        "arc_the_poles_pull": 1,
+        "arc_manifestation_storm": 1
+      },
+      "neth_the_stayed": {
+        "arc_green_schism": 1,
+        "arc_the_poles_pull": 1
+      },
+      "morvane_the_harvest": {},
+      "halcyon_the_finished": {
+        "arc_manifestation_storm": 0
+      },
+      "vessa_truename": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "thornmother_sealed": {},
+      "the_last_choirmistress": {
+        "arc_manifestation_storm": 1
+      },
+      "the_unbodied_choir_master": {},
+      "sunwrack_valen": {},
+      "ember_who_banks_the_fire": {
+        "arc_manifestation_storm": 1
+      },
+      "the_deep_lantern": {
+        "arc_manifestation_storm": 1
+      },
+      "the_starless": {
+        "arc_manifestation_storm": 1
+      },
+      "the_weeping_archive": {
+        "arc_block_bleed": 1
+      },
+      "the_raw_chord": {},
+      "the_cogitant_ninefold": {
+        "arc_block_bleed": 1
+      },
+      "harrow_the_hollowing": {
+        "arc_manifestation_storm": 1
+      },
+      "the_last_mercy": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_scouring_hand": {
+        "arc_the_poles_pull": 1
+      },
+      "the_edge_that_holds": {
+        "arc_block_bleed": 1,
+        "arc_green_schism": 1
+      },
+      "the_ender_who_forgot": {
+        "arc_manifestation_storm": 1
+      },
+      "keeper_the_unsaid": {
+        "arc_block_bleed": 1
+      },
+      "the_lidded_calm": {
+        "arc_what_wakes_beneath": 1,
+        "arc_green_schism": 1
+      },
+      "the_unbending_witness": {
+        "arc_block_bleed": 1,
+        "arc_manifestation_storm": 1
+      },
+      "the_last_seraph": {
+        "arc_the_poles_pull": 1
+      },
+      "the_burning_certainty": {},
+      "the_clockmother": {
+        "arc_manifestation_storm": 1,
+        "arc_block_bleed": 1
+      },
+      "the_hour_hoarder": {
+        "arc_manifestation_storm": 1
+      },
+      "the_hundred_hands": {
+        "arc_what_wakes_beneath": 1,
+        "arc_green_schism": 1
+      },
+      "the_appetite": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_ninefold_ascendant": {
+        "arc_manifestation_storm": 1
+      },
+      "the_one_who_stayed_embodied": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_glad_dissolution": {
+        "arc_manifestation_storm": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_still_lattice": {
+        "arc_manifestation_storm": 1
+      },
+      "the_final_argument": {
+        "arc_block_bleed": 1
+      },
+      "the_kind_liar": {
+        "arc_manifestation_storm": 1
+      },
+      "the_cornerstone": {
+        "arc_manifestation_storm": 1,
+        "arc_green_schism": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_open_figure": {
+        "arc_block_bleed": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_farwalker": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_gate_that_gapes": {
+        "arc_what_wakes_beneath": 1
+      },
+      "first_flame_ateph": {
+        "arc_manifestation_storm": 1
+      },
+      "the_first_moot": {
+        "arc_the_poles_pull": 1
+      },
+      "the_oathbreaker_sel": {
+        "arc_the_poles_pull": 1
+      },
+      "the_nine_year_master": {},
+      "prodigal_gearheart": {
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_edge_seeker": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_lost_chord_seeker": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_undefeated": {
+        "arc_the_poles_pull": 0
+      },
+      "the_doubting_lattice": {
+        "arc_the_poles_pull": 1
+      },
+      "the_apostate_choir": {
+        "arc_manifestation_storm": 1
+      },
+      "the_two_who_are_one": {
+        "arc_manifestation_storm": 1,
+        "arc_block_bleed": 1
+      },
+      "iselde_the_wanderer": {
+        "arc_green_schism": 1,
+        "arc_block_bleed": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_unravelled_mind": {
+        "arc_block_bleed": 1
+      },
+      "the_hundred_faces": {},
+      "the_long_grudge": {},
+      "the_archive_that_walks": {
+        "arc_block_bleed": 1,
+        "arc_manifestation_storm": 1
+      },
+      "the_bridgewright": {
+        "arc_manifestation_storm": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_war_ender": {
+        "arc_the_poles_pull": 0
+      },
+      "the_penitent_maw": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_pattern_prophet": {
+        "arc_what_wakes_beneath": 1,
+        "arc_block_bleed": 1
+      },
+      "the_unbound_churn": {
+        "arc_the_poles_pull": 1
+      },
+      "the_one_called_zeus": {},
+      "the_one_called_loki": {},
+      "the_one_called_athena": {},
+      "the_one_called_ares": {},
+      "person-617fc1f9d32fdabd": {
+        "arc_manifestation_storm": 1
+      },
+      "person-5e7fbd40733ed12e": {
+        "arc_manifestation_storm": 1
+      },
+      "person-daf1562a9d614dae": {
+        "arc_manifestation_storm": 1
+      },
+      "person-d9f15497a71b44d7": {
+        "arc_manifestation_storm": 1
+      },
+      "person-efeb8943b0a0dd2b": {
+        "arc_what_wakes_beneath": 1
+      }
+    },
+    "careHeld": {
+      "sister_alder": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1
+      },
+      "halvex_coil": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1,
+        "arc_block_bleed": 1
+      },
+      "overseer_grael": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "maren_ossitide": {
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_hollow_king": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "cinder_vael": {
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_last_walker": {
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 0,
+        "arc_green_schism": 1
+      },
+      "neth_the_stayed": {
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "morvane_the_harvest": {
+        "arc_the_poles_pull": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "halcyon_the_finished": {
+        "arc_manifestation_storm": 1
+      },
+      "vessa_truename": {
+        "arc_the_poles_pull": 1,
+        "arc_block_bleed": 0
+      },
+      "thornmother_sealed": {
+        "arc_green_schism": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_last_choirmistress": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_unbodied_choir_master": {
+        "arc_what_wakes_beneath": 1,
+        "arc_manifestation_storm": 1
+      },
+      "sunwrack_valen": {
+        "arc_the_poles_pull": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "ember_who_banks_the_fire": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_deep_lantern": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_starless": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1,
+        "arc_green_schism": 1
+      },
+      "the_weeping_archive": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_raw_chord": {
+        "arc_the_poles_pull": 1,
+        "arc_manifestation_storm": 1
+      },
+      "the_cogitant_ninefold": {
+        "arc_block_bleed": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "harrow_the_hollowing": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_last_mercy": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_scouring_hand": {
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_edge_that_holds": {
+        "arc_block_bleed": 0,
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_ender_who_forgot": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "keeper_the_unsaid": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_lidded_calm": {
+        "arc_what_wakes_beneath": 0,
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_unbending_witness": {
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_last_seraph": {
+        "arc_the_poles_pull": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_burning_certainty": {
+        "arc_what_wakes_beneath": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_clockmother": {
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_hour_hoarder": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_hundred_hands": {
+        "arc_what_wakes_beneath": 0,
+        "arc_green_schism": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_appetite": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_ninefold_ascendant": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_one_who_stayed_embodied": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_glad_dissolution": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_still_lattice": {
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 1,
+        "arc_the_poles_pull": 1
+      },
+      "the_final_argument": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_kind_liar": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_cornerstone": {
+        "arc_manifestation_storm": 0,
+        "arc_green_schism": 0,
+        "arc_what_wakes_beneath": 0,
+        "arc_block_bleed": 1
+      },
+      "the_open_figure": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_farwalker": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_gate_that_gapes": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "first_flame_ateph": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_first_moot": {
+        "arc_the_poles_pull": 0,
+        "arc_green_schism": 1
+      },
+      "the_oathbreaker_sel": {
+        "arc_the_poles_pull": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_nine_year_master": {
+        "arc_manifestation_storm": 1
+      },
+      "prodigal_gearheart": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 0,
+        "arc_block_bleed": 1
+      },
+      "the_edge_seeker": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_lost_chord_seeker": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_undefeated": {
+        "arc_the_poles_pull": 1
+      },
+      "the_doubting_lattice": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_apostate_choir": {
+        "arc_manifestation_storm": 0,
+        "arc_what_wakes_beneath": 1
+      },
+      "the_two_who_are_one": {
+        "arc_manifestation_storm": 0,
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "iselde_the_wanderer": {
+        "arc_green_schism": 0,
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_unravelled_mind": {
+        "arc_block_bleed": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_hundred_faces": {
+        "arc_manifestation_storm": 1
+      },
+      "the_long_grudge": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_archive_that_walks": {
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_bridgewright": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_war_ender": {
+        "arc_the_poles_pull": 1
+      },
+      "the_penitent_maw": {
+        "arc_what_wakes_beneath": 0,
+        "arc_the_poles_pull": 1
+      },
+      "the_pattern_prophet": {
+        "arc_what_wakes_beneath": 0,
+        "arc_block_bleed": 0,
+        "arc_manifestation_storm": 1
+      },
+      "the_unbound_churn": {
+        "arc_the_poles_pull": 0,
+        "arc_block_bleed": 1
+      },
+      "the_one_called_zeus": {
+        "arc_the_poles_pull": 1
+      },
+      "the_one_called_loki": {
+        "arc_block_bleed": 1
+      },
+      "the_one_called_athena": {
+        "arc_what_wakes_beneath": 1
+      },
+      "the_one_called_ares": {
+        "arc_the_poles_pull": 1
+      },
+      "person-617fc1f9d32fdabd": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-5e7fbd40733ed12e": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-daf1562a9d614dae": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-d9f15497a71b44d7": {
+        "arc_manifestation_storm": 0,
+        "arc_the_poles_pull": 1
+      },
+      "person-efeb8943b0a0dd2b": {
+        "arc_what_wakes_beneath": 0,
+        "arc_manifestation_storm": 1
+      }
+    },
+    "figureTenure": {
+      "the_scouring_hand": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "sister_alder": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "halcyon_the_finished": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "halvex_coil": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 1,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_burning_certainty": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_one_called_loki": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "morvane_the_harvest": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0,
+        "deeds": 3,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "the_starless": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 1,
+        "losses": 0,
+        "deeds": 6,
+        "deedLog": [
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          },
+          {
+            "by": "arcContestWon",
+            "worldDay": 167,
+            "playerInvolved": false
+          }
+        ]
+      },
+      "overseer_grael": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "maren_ossitide": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hollow_king": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "cinder_vael": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_walker": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "neth_the_stayed": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "vessa_truename": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "thornmother_sealed": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_choirmistress": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unbodied_choir_master": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "sunwrack_valen": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "ember_who_banks_the_fire": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_deep_lantern": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_weeping_archive": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_raw_chord": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_cogitant_ninefold": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "harrow_the_hollowing": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_mercy": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_edge_that_holds": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_ender_who_forgot": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "keeper_the_unsaid": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_lidded_calm": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unbending_witness": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_last_seraph": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_clockmother": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hour_hoarder": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hundred_hands": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_appetite": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_ninefold_ascendant": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_who_stayed_embodied": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_glad_dissolution": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_still_lattice": {
+        "tier": "legendary",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_final_argument": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_kind_liar": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_cornerstone": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_open_figure": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_farwalker": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_gate_that_gapes": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "first_flame_ateph": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_first_moot": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_oathbreaker_sel": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_nine_year_master": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "prodigal_gearheart": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_edge_seeker": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_lost_chord_seeker": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_undefeated": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_doubting_lattice": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_apostate_choir": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_two_who_are_one": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "iselde_the_wanderer": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unravelled_mind": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_hundred_faces": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_long_grudge": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_archive_that_walks": {
+        "tier": "epic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_bridgewright": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_war_ender": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_penitent_maw": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_pattern_prophet": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_unbound_churn": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_zeus": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_athena": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "the_one_called_ares": {
+        "tier": "heroic",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-617fc1f9d32fdabd": {
+        "tier": "riffraff",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-5e7fbd40733ed12e": {
+        "tier": "notable",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-daf1562a9d614dae": {
+        "tier": "riffraff",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-d9f15497a71b44d7": {
+        "tier": "notable",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      },
+      "person-efeb8943b0a0dd2b": {
+        "tier": "notable",
+        "sinceDay": 167,
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "figureCareer": {
+      "the_scouring_hand": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_farwalker": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_gate_that_gapes": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "sister_alder": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_unbodied_choir_master": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_raw_chord": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "halcyon_the_finished": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_lost_chord_seeker": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "person-efeb8943b0a0dd2b": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "halvex_coil": {
+        "deeds": 3,
+        "losses": 1,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "maren_ossitide": {
+        "deeds": 0,
+        "losses": 2,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_burning_certainty": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_last_seraph": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_long_grudge": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_one_called_loki": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "morvane_the_harvest": {
+        "deeds": 3,
+        "losses": 0,
+        "wins": 1,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_unbending_witness": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_undefeated": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_two_who_are_one": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_starless": {
+        "deeds": 6,
+        "losses": 0,
+        "wins": 2,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_penitent_maw": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      },
+      "the_last_walker": {
+        "deeds": 0,
+        "losses": 1,
+        "wins": 0,
+        "deaths": 0,
+        "retrieved": 0,
+        "stageMoves": 0,
+        "guards": 0,
+        "protectedDeaths": 0,
+        "negWeight": 0,
+        "totalWeight": 0,
+        "spread": 0
+      }
+    },
+    "epicArcPushes": {
+      "the_farwalker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.35106382978723405
+      },
+      "the_gate_that_gapes": {
+        "arcId": "arc_manifestation_storm",
+        "push": 1.0531914893617023
+      },
+      "the_scouring_hand": {
+        "arcId": "arc_manifestation_storm",
+        "push": -3.0140000000000002
+      },
+      "the_unbodied_choir_master": {
+        "arcId": "arc_manifestation_storm",
+        "push": 2.8600000000000003
+      },
+      "the_raw_chord": {
+        "arcId": "arc_manifestation_storm",
+        "push": 2.7500000000000004
+      },
+      "sister_alder": {
+        "arcId": "arc_manifestation_storm",
+        "push": -2.64
+      },
+      "the_lost_chord_seeker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.15
+      },
+      "person-efeb8943b0a0dd2b": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.3
+      },
+      "halcyon_the_finished": {
+        "arcId": "arc_manifestation_storm",
+        "push": -2.9040000000000004
+      },
+      "cinder_vael": {
+        "arcId": "arc_manifestation_storm",
+        "push": 2.9920000000000004
+      },
+      "the_nine_year_master": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.264
+      },
+      "the_edge_seeker": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.264
+      },
+      "the_hundred_faces": {
+        "arcId": "arc_manifestation_storm",
+        "push": 0.264
+      },
+      "the_last_mercy": {
+        "arcId": "arc_manifestation_storm",
+        "push": -1.056
+      },
+      "the_pattern_prophet": {
+        "arcId": "arc_manifestation_storm",
+        "push": -0.264
+      },
+      "the_open_figure": {
+        "arcId": "arc_manifestation_storm",
+        "push": -0.528
+      },
+      "iselde_the_wanderer": {
+        "arcId": "arc_manifestation_storm",
+        "push": -0.264
+      },
+      "halvex_coil": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 5.676470588235294
+      },
+      "maren_ossitide": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.1774193548387097
+      },
+      "the_burning_certainty": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 6
+      },
+      "the_last_seraph": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.6
+      },
+      "the_long_grudge": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.15
+      },
+      "morvane_the_harvest": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 3.2560000000000002
+      },
+      "harrow_the_hollowing": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.9920000000000004
+      },
+      "the_hour_hoarder": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 1.056
+      },
+      "the_oathbreaker_sel": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 0.528
+      },
+      "neth_the_stayed": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.056
+      },
+      "the_last_choirmistress": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.056
+      },
+      "the_cogitant_ninefold": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.528
+      },
+      "the_clockmother": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -1.056
+      },
+      "the_apostate_choir": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.264
+      },
+      "the_one_called_athena": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": -0.264
+      },
+      "sunwrack_valen": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.8160000000000007
+      },
+      "the_ninefold_ascendant": {
+        "arcId": "arc_what_wakes_beneath",
+        "push": 2.9920000000000004
+      },
+      "the_one_called_loki": {
+        "arcId": "arc_block_bleed",
+        "push": 0.44880000000000003
+      },
+      "the_glad_dissolution": {
+        "arcId": "arc_block_bleed",
+        "push": 0.528
+      },
+      "the_doubting_lattice": {
+        "arcId": "arc_block_bleed",
+        "push": 0.528
+      },
+      "the_unbound_churn": {
+        "arcId": "arc_block_bleed",
+        "push": 0.264
+      },
+      "overseer_grael": {
+        "arcId": "arc_block_bleed",
+        "push": -0.528
+      },
+      "the_still_lattice": {
+        "arcId": "arc_block_bleed",
+        "push": -2.2880000000000007
+      },
+      "the_cornerstone": {
+        "arcId": "arc_block_bleed",
+        "push": -1.056
+      },
+      "prodigal_gearheart": {
+        "arcId": "arc_block_bleed",
+        "push": -0.264
+      },
+      "the_bridgewright": {
+        "arcId": "arc_block_bleed",
+        "push": -0.264
+      },
+      "the_unbending_witness": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.0645161290322582
+      },
+      "the_undefeated": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.13306451612903228
+      },
+      "the_starless": {
+        "arcId": "arc_the_poles_pull",
+        "push": 6
+      },
+      "the_penitent_maw": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.15
+      },
+      "the_ender_who_forgot": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.584
+      },
+      "the_appetite": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "the_unravelled_mind": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.264
+      },
+      "the_one_called_ares": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.264
+      },
+      "person-5e7fbd40733ed12e": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.528
+      },
+      "person-d9f15497a71b44d7": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.528
+      },
+      "vessa_truename": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "ember_who_banks_the_fire": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "the_deep_lantern": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "the_weeping_archive": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "the_edge_that_holds": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "keeper_the_unsaid": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_hundred_hands": {
+        "arcId": "arc_the_poles_pull",
+        "push": -1.056
+      },
+      "the_one_who_stayed_embodied": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_kind_liar": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.264
+      },
+      "first_flame_ateph": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_archive_that_walks": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_war_ender": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.528
+      },
+      "the_one_called_zeus": {
+        "arcId": "arc_the_poles_pull",
+        "push": -0.264
+      },
+      "the_hollow_king": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "the_lidded_calm": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "the_final_argument": {
+        "arcId": "arc_the_poles_pull",
+        "push": 1.056
+      },
+      "thornmother_sealed": {
+        "arcId": "arc_the_poles_pull",
+        "push": 2.9920000000000004
+      },
+      "person-617fc1f9d32fdabd": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.264
+      },
+      "person-daf1562a9d614dae": {
+        "arcId": "arc_the_poles_pull",
+        "push": 0.264
+      },
+      "the_last_walker": {
+        "arcId": "arc_green_schism",
+        "push": -0.3
+      },
+      "the_first_moot": {
+        "arcId": "arc_green_schism",
+        "push": -0.528
+      }
+    },
+    "arcContests": {
+      "arc_manifestation_storm": {
+        "duels": 3,
+        "proWins": 0,
+        "conWins": 3,
+        "fought": 9,
+        "worked": 8
+      },
+      "arc_what_wakes_beneath": {
+        "duels": 2,
+        "proWins": 2,
+        "conWins": 0,
+        "fought": 5,
+        "worked": 15
+      },
+      "arc_block_bleed": {
+        "duels": 1,
+        "proWins": 1,
+        "conWins": 0,
+        "fought": 2,
+        "worked": 8
+      },
+      "arc_the_poles_pull": {
+        "duels": 2,
+        "proWins": 2,
+        "conWins": 0,
+        "fought": 7,
+        "worked": 31
+      },
+      "arc_green_schism": {
+        "duels": 1,
+        "proWins": 1,
+        "conWins": 0,
+        "fought": 2,
+        "worked": 2
+      }
+    },
+    "arcChallenges": [],
+    "arcCasualties": [],
+    "arcStrikes": [],
+    "arcVacancies": {
+      "arc_what_wakes_beneath": 16,
+      "arc_the_poles_pull": 17,
+      "arc_manifestation_storm": 27,
+      "arc_block_bleed": 15,
+      "arc_green_schism": 6
+    },
+    "arcStageSeen": {
+      "arc_manifestation_storm": 2,
+      "arc_what_wakes_beneath": 4,
+      "arc_block_bleed": 1,
+      "arc_the_poles_pull": 4,
+      "arc_green_schism": 1
+    },
+    "personalCoverage": {
+      "lived": 75,
+      "onThePage": 75,
+      "neglected": 0
+    },
+    "strikeCoverage": {
+      "traditions": 26,
+      "withDisposition": 24,
+      "crusadeTraditions": 7,
+      "eitherTraditions": 9,
+      "crusades": [
+        "rootkin",
+        "blazeborn",
+        "marcher",
+        "stillhold",
+        "verist",
+        "seraphic",
+        "syllogist"
+      ],
+      "bothKindsLive": true,
+      "note": "both kinds reachable — 7 declare, 9 do either"
+    },
+    "personalBeats": [
+      {
+        "id": "sister_alder",
+        "name": "Sister Alder, the Ward That Does Not Break",
+        "pursuit": "not forgiving herself for the last one",
+        "locationId": "harmonic_heights_terrace"
+      },
+      {
+        "id": "halvex_coil",
+        "name": "Halvex Coil, the Rewriter",
+        "pursuit": "admiring the quiet",
+        "locationId": "the_service_ways"
+      },
+      {
+        "id": "overseer_grael",
+        "name": "Overseer Grael of the Edge District",
+        "pursuit": "a daughter who thinks he is a clerk",
+        "locationId": "radiant_plateau_edge"
+      },
+      {
+        "id": "maren_ossitide",
+        "name": "Maren Ossitide, Who Buried the Drowned Year",
+        "pursuit": "reaching someone in time",
+        "locationId": "the_quiet_ground"
+      },
+      {
+        "id": "the_hollow_king",
+        "name": "The Hollow King of the Wild Half",
+        "pursuit": "cataloguing what he has been given",
+        "locationId": "the_maw"
+      },
+      {
+        "id": "cinder_vael",
+        "name": "Cinder Vael, the Wright Who Would Not Stop",
+        "pursuit": "arguing with a smith about a tolerance nobody else can measure",
+        "locationId": "the_ceaseless"
+      },
+      {
+        "id": "the_last_walker",
+        "name": "The Last Walker of the Sealed Wood",
+        "pursuit": "not choosing, publicly, again",
+        "locationId": "the_greenward"
+      },
+      {
+        "id": "neth_the_stayed",
+        "name": "Neth, Who Has Buried More Than She Has Known",
+        "pursuit": "keeping a bee-hive at the edge of the burying ground",
+        "locationId": "the_quiet_ground"
+      },
+      {
+        "id": "morvane_the_harvest",
+        "name": "Morvane of the Harvest Hand",
+        "pursuit": "re-reading her own old judgements and finding them soft",
+        "locationId": "the_long_grey"
+      },
+      {
+        "id": "halcyon_the_finished",
+        "name": "Halcyon, Who Built One Perfect Thing",
+        "pursuit": "arguing with Cinder Vael by letter, and keeping every one she sends",
+        "locationId": "the_forge_eternal"
+      },
+      {
+        "id": "vessa_truename",
+        "name": "Vessa Who Trades in True Names",
+        "pursuit": "auditing her own old bargains for the one she got wrong",
+        "locationId": "the_bargain_gate"
+      },
+      {
+        "id": "thornmother_sealed",
+        "name": "The Thornmother of the Closing Wood",
+        "pursuit": "counting what the wood has lost this season",
+        "locationId": "the_heartroot"
+      },
+      {
+        "id": "the_last_choirmistress",
+        "name": "The Last Choirmistress",
+        "pursuit": "writing down a word she is not sure she heard",
+        "locationId": "the_numen"
+      },
+      {
+        "id": "the_unbodied_choir_master",
+        "name": "The Choirmaster Who Would Not Return",
+        "pursuit": "gathering the willing",
+        "locationId": "the_thinning"
+      },
+      {
+        "id": "sunwrack_valen",
+        "name": "Valen Sunwrack, Who Left No Shadow Standing",
+        "pursuit": "burning out one more shadowed place",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "ember_who_banks_the_fire",
+        "name": "Ember, Who Banks the Fire",
+        "pursuit": "teaching a child to carry flame safely",
+        "locationId": "glasshome"
+      },
+      {
+        "id": "the_deep_lantern",
+        "name": "The Deep Lantern, Who Walks Where Light Won't",
+        "pursuit": "walking someone home through the dark",
+        "locationId": "the_underlight"
+      },
+      {
+        "id": "the_starless",
+        "name": "The Starless One",
+        "pursuit": "refusing light offered kindly",
+        "locationId": "the_slow_stair"
+      },
+      {
+        "id": "the_weeping_archive",
+        "name": "The Weeping Archive",
+        "pursuit": "pressing flowers, which is keeping a small grief",
+        "locationId": "the_grief_house"
+      },
+      {
+        "id": "the_raw_chord",
+        "name": "The Raw Chord",
+        "pursuit": "playing something no one can sit through",
+        "locationId": "the_wellspring_deep"
+      },
+      {
+        "id": "the_cogitant_ninefold",
+        "name": "Rethe, Who Is Becoming the Engine",
+        "pursuit": "being disappointed by an easy objection",
+        "locationId": "the_great_engine"
+      },
+      {
+        "id": "harrow_the_hollowing",
+        "name": "Harrow, Who Makes People Into Mechanisms",
+        "pursuit": "studying a person as a system",
+        "locationId": "pressureholt"
+      },
+      {
+        "id": "the_last_mercy",
+        "name": "The Last Mercy",
+        "pursuit": "gardening, and being unsentimental about thinning",
+        "locationId": "the_clearing_ground"
+      },
+      {
+        "id": "the_scouring_hand",
+        "name": "The Scouring Hand",
+        "pursuit": "moving on before anyone notices",
+        "locationId": "the_scour"
+      },
+      {
+        "id": "the_edge_that_holds",
+        "name": "Kesh Ardent, the Edge That Holds",
+        "pursuit": "the family on the Redline he stood a watch for, unasked, years ago",
+        "locationId": "the_redline"
+      },
+      {
+        "id": "the_ender_who_forgot",
+        "name": "The Ender Who Forgot Why",
+        "pursuit": "sitting with the quiet after",
+        "locationId": "the_marchward"
+      },
+      {
+        "id": "keeper_the_unsaid",
+        "name": "The Keeper of the Unsaid",
+        "pursuit": "keeping a peace by keeping a secret",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_lidded_calm",
+        "name": "The Lidded Calm",
+        "pursuit": "calculating whose burden the calm cost",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_unbending_witness",
+        "name": "Seraphine the Unbending Witness",
+        "pursuit": "losing a friendship over it and not regretting it out loud",
+        "locationId": "the_unblinking_stone"
+      },
+      {
+        "id": "the_last_seraph",
+        "name": "The Last Seraph of the Pre-Transition Choir",
+        "pursuit": "waiting for the waking to answer",
+        "locationId": "the_unfallen"
+      },
+      {
+        "id": "the_burning_certainty",
+        "name": "The Burning Certainty",
+        "pursuit": "being certain, publicly and at length",
+        "locationId": "choirheight"
+      },
+      {
+        "id": "the_clockmother",
+        "name": "The Clockmother, Who Keeps the Deep Hour",
+        "pursuit": "an apprentice she will not give the one power to",
+        "locationId": "the_slow_hour"
+      },
+      {
+        "id": "the_hour_hoarder",
+        "name": "The Hour-Hoarder",
+        "pursuit": "counting what it has cost",
+        "locationId": "the_stopped"
+      },
+      {
+        "id": "the_hundred_hands",
+        "name": "The Hundred Hands",
+        "pursuit": "cooking for more people than are coming",
+        "locationId": "the_flesh_temple"
+      },
+      {
+        "id": "the_appetite",
+        "name": "The Appetite",
+        "pursuit": "looking for a hunger that will hold",
+        "locationId": "the_appetite_halls"
+      },
+      {
+        "id": "the_ninefold_ascendant",
+        "name": "The Unbodied",
+        "pursuit": "persuading someone to follow",
+        "locationId": "the_cogitarium"
+      },
+      {
+        "id": "the_one_who_stayed_embodied",
+        "name": "The One Who Stayed Embodied",
+        "pursuit": "coming home to the body on purpose",
+        "locationId": "the_middle_way"
+      },
+      {
+        "id": "the_glad_dissolution",
+        "name": "The Glad Dissolution",
+        "pursuit": "keeping the churn moving",
+        "locationId": "the_churn_edge"
+      },
+      {
+        "id": "the_still_lattice",
+        "name": "The Still Lattice",
+        "pursuit": "holding a thing in place",
+        "locationId": "the_grand_lattice"
+      },
+      {
+        "id": "the_final_argument",
+        "name": "The Final Argument",
+        "pursuit": "proving a thing that did not need proving",
+        "locationId": "the_proof_halls"
+      },
+      {
+        "id": "the_kind_liar",
+        "name": "The Kind Liar",
+        "pursuit": "checking whether the kindness held",
+        "locationId": "the_kindly_court"
+      },
+      {
+        "id": "the_cornerstone",
+        "name": "The Cornerstone",
+        "pursuit": "dry-stone walling, for the pleasure of a thing that holds",
+        "locationId": "bedrock"
+      },
+      {
+        "id": "the_open_figure",
+        "name": "The Open Figure",
+        "pursuit": "opening a pattern someone had closed",
+        "locationId": "the_untethered"
+      },
+      {
+        "id": "the_farwalker",
+        "name": "The Farwalker",
+        "pursuit": "refusing to open the one waygate",
+        "locationId": "the_long_span"
+      },
+      {
+        "id": "the_gate_that_gapes",
+        "name": "The Gate That Gapes",
+        "pursuit": "opening a way and not looking through",
+        "locationId": "the_unlanded"
+      },
+      {
+        "id": "first_flame_ateph",
+        "name": "Ateph of the First Flame",
+        "pursuit": "refusing to teach the strike",
+        "locationId": "the_lensward"
+      },
+      {
+        "id": "the_first_moot",
+        "name": "The One Who Called the First Moot",
+        "pursuit": "keeping a silence from settling",
+        "locationId": "grovehome"
+      },
+      {
+        "id": "the_oathbreaker_sel",
+        "name": "Sel Who Broke the Warding",
+        "pursuit": "doing an unasked kindness",
+        "locationId": "the_mercy_house"
+      },
+      {
+        "id": "the_nine_year_master",
+        "name": "The Nine-Year Master",
+        "pursuit": "training against her own strong side",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "prodigal_gearheart",
+        "name": "Gearheart, Who Built at Twelve What Masters Couldn't",
+        "pursuit": "starting again the next morning",
+        "locationId": "the_gearlands_verge"
+      },
+      {
+        "id": "the_edge_seeker",
+        "name": "The One Who Walks Toward the Edge",
+        "pursuit": "not going home",
+        "locationId": "the_unlanded"
+      },
+      {
+        "id": "the_lost_chord_seeker",
+        "name": "Seeker of the Lost Chord",
+        "pursuit": "nearly hearing it",
+        "locationId": "wellspring"
+      },
+      {
+        "id": "the_undefeated",
+        "name": "Saehara the Undefeated",
+        "pursuit": "losing on purpose and being caught",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "the_doubting_lattice",
+        "name": "The One Who Doubts the Proof",
+        "pursuit": "introducing a small disorder",
+        "locationId": "the_unplanned_room"
+      },
+      {
+        "id": "the_apostate_choir",
+        "name": "The Apostate of the Choir",
+        "pursuit": "not saying she has lost it",
+        "locationId": "the_lampless_hermitage"
+      },
+      {
+        "id": "the_two_who_are_one",
+        "name": "The Two Who Are One",
+        "pursuit": "being asked which one they are",
+        "locationId": "the_grief_house"
+      },
+      {
+        "id": "iselde_the_wanderer",
+        "name": "Iselde Wend, She Who Reads the Long Roads",
+        "pursuit": "two places that stopped speaking, and she carries word between them",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_unravelled_mind",
+        "name": "The Unravelled Mind",
+        "pursuit": "being understood by one person for one moment",
+        "locationId": "the_cogitarium"
+      },
+      {
+        "id": "the_hundred_faces",
+        "name": "The One With a Hundred Faces",
+        "pursuit": "being someone else for a day",
+        "locationId": "the_hall_of_mirrors"
+      },
+      {
+        "id": "the_long_grudge",
+        "name": "The One Who Has Not Forgotten",
+        "pursuit": "counting the debt",
+        "locationId": "the_lampless_market"
+      },
+      {
+        "id": "the_archive_that_walks",
+        "name": "The Archive That Walks",
+        "pursuit": "memorising a true thing nobody wants",
+        "locationId": "the_told_ground"
+      },
+      {
+        "id": "the_bridgewright",
+        "name": "The One Who Bridged the Unbridgeable",
+        "pursuit": "building something that will outlast the argument",
+        "locationId": "the_weighing_yard"
+      },
+      {
+        "id": "the_war_ender",
+        "name": "The One Who Ended the Long War",
+        "pursuit": "repairing boots",
+        "locationId": "the_stillhold"
+      },
+      {
+        "id": "the_penitent_maw",
+        "name": "The Penitent Maw",
+        "pursuit": "everyone she ever struck a bargain with, and she is finding them",
+        "locationId": "the_bargain_gate"
+      },
+      {
+        "id": "the_pattern_prophet",
+        "name": "The One Who Reads the Coming Shape",
+        "pursuit": "describing the pattern to someone who leaves",
+        "locationId": "cloudform"
+      },
+      {
+        "id": "the_unbound_churn",
+        "name": "The Unbound",
+        "pursuit": "leaving somewhere good",
+        "locationId": "the_wend"
+      },
+      {
+        "id": "the_one_called_zeus",
+        "name": "The One Called Zeus",
+        "pursuit": "hearing his own name and not reacting",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_loki",
+        "name": "The One Called Loki",
+        "pursuit": "restating his terms plainly to someone who is not listening",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_athena",
+        "name": "The One Called Athena",
+        "pursuit": "repairing other people's armour, unasked",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "the_one_called_ares",
+        "name": "The One Called Ares",
+        "pursuit": "a valley he defended so thoroughly that they no longer speak to him",
+        "locationId": "the_wayhouse"
+      },
+      {
+        "id": "person-617fc1f9d32fdabd",
+        "name": "Bram the Scarred",
+        "pursuit": "avoiding where it happened",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-5e7fbd40733ed12e",
+        "name": "Ganna the Edgeholder",
+        "pursuit": "waiting for someone who is not coming",
+        "locationId": "the_great_coliseum"
+      },
+      {
+        "id": "person-daf1562a9d614dae",
+        "name": "Cinder the Unshadowed",
+        "pursuit": "avoiding where it happened",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "person-d9f15497a71b44d7",
+        "name": "Cinder the Burning Truth",
+        "pursuit": "waiting for someone who is not coming",
+        "locationId": "the_blaze"
+      },
+      {
+        "id": "person-efeb8943b0a0dd2b",
+        "name": "Kirra Bywater the Distance",
+        "pursuit": "learning what the old one knew",
+        "locationId": "the_long_span"
+      }
+    ],
+    "neglectedLives": [],
+    "figureTier": {},
+    "outOfAction": {
+      "sister_alder": 0,
+      "halvex_coil": 0,
+      "overseer_grael": 0,
+      "maren_ossitide": 0,
+      "the_hollow_king": 0,
+      "cinder_vael": 0,
+      "the_last_walker": 0,
+      "neth_the_stayed": 0,
+      "morvane_the_harvest": 0,
+      "halcyon_the_finished": 0,
+      "vessa_truename": 0,
+      "thornmother_sealed": 0,
+      "the_last_choirmistress": 0,
+      "the_unbodied_choir_master": 0,
+      "sunwrack_valen": 0,
+      "ember_who_banks_the_fire": 0,
+      "the_deep_lantern": 0,
+      "the_starless": 0,
+      "the_weeping_archive": 0,
+      "the_raw_chord": 0,
+      "the_cogitant_ninefold": 0,
+      "harrow_the_hollowing": 0,
+      "the_last_mercy": 0,
+      "the_scouring_hand": 1,
+      "the_edge_that_holds": 0,
+      "the_ender_who_forgot": 0,
+      "keeper_the_unsaid": 0,
+      "the_lidded_calm": 0,
+      "the_unbending_witness": 0,
+      "the_last_seraph": 0,
+      "the_burning_certainty": 0,
+      "the_clockmother": 0,
+      "the_hour_hoarder": 0,
+      "the_hundred_hands": 0,
+      "the_appetite": 0,
+      "the_ninefold_ascendant": 0,
+      "the_one_who_stayed_embodied": 0,
+      "the_glad_dissolution": 0,
+      "the_still_lattice": 0,
+      "the_final_argument": 0,
+      "the_kind_liar": 0,
+      "the_cornerstone": 0,
+      "the_open_figure": 0,
+      "the_farwalker": 0,
+      "the_gate_that_gapes": 0,
+      "first_flame_ateph": 0,
+      "the_first_moot": 0,
+      "the_oathbreaker_sel": 0,
+      "the_nine_year_master": 0,
+      "prodigal_gearheart": 0,
+      "the_edge_seeker": 0,
+      "the_lost_chord_seeker": 0,
+      "the_undefeated": 1,
+      "the_doubting_lattice": 0,
+      "the_apostate_choir": 0,
+      "the_two_who_are_one": 1,
+      "iselde_the_wanderer": 0,
+      "the_unravelled_mind": 0,
+      "the_hundred_faces": 0,
+      "the_long_grudge": 0,
+      "the_archive_that_walks": 0,
+      "the_bridgewright": 0,
+      "the_war_ender": 0,
+      "the_penitent_maw": 0,
+      "the_pattern_prophet": 0,
+      "the_unbound_churn": 0,
+      "the_one_called_zeus": 0,
+      "the_one_called_loki": 0,
+      "the_one_called_athena": 0,
+      "the_one_called_ares": 0,
+      "person-617fc1f9d32fdabd": 0,
+      "person-5e7fbd40733ed12e": 0,
+      "person-daf1562a9d614dae": 0,
+      "person-d9f15497a71b44d7": 0,
+      "person-efeb8943b0a0dd2b": 0
+    },
+    "unavenged": {},
+    "tierLostFor": {},
+    "figuresDormant": 0,
+    "deedSourcesSeen": {
+      "arcContestWon": 0
+    },
+    "careShifts": [],
+    "arcStandings": {
+      "risen": [],
+      "fallen": []
+    },
+    "arcUnheldStreak": {
+      "arc_manifestation_storm": 0,
+      "arc_what_wakes_beneath": 0,
+      "arc_block_bleed": 0,
+      "arc_the_poles_pull": 0,
+      "arc_green_schism": 0
+    },
+    "arcBirths": [],
+    "arcNetPush": {
+      "arc_manifestation_storm": 0.578255319148937,
+      "arc_what_wakes_beneath": 19.165051233396586,
+      "arc_block_bleed": -2.6312000000000006,
+      "arc_the_poles_pull": 6.5884193548387096,
+      "arc_green_schism": -0.8280000000000001
+    },
+    "offscreenBacklog": {
+      "person-5e7fbd40733ed12e": {
+        "days": 1,
+        "since": 167,
+        "want": null
+      },
+      "person-83693e0ee6487310": {
+        "days": 1,
+        "since": 167,
+        "want": null
+      },
+      "person-daf1562a9d614dae": {
+        "days": 1,
+        "since": 167,
+        "want": null
+      },
+      "person-d9f15497a71b44d7": {
+        "days": 1,
+        "since": 167,
+        "want": null
+      },
+      "person-efeb8943b0a0dd2b": {
+        "days": 1,
+        "since": 167,
+        "want": null
+      }
+    },
+    "wantProgress": {
+      "carol-lyall-bonesetter": {
+        "progress": 1,
+        "status": "active",
+        "updatedWorldDay": 167,
+        "lastOutcome": "progress"
+      },
+      "person-617fc1f9d32fdabd": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 167,
+        "lastOutcome": "stall"
+      },
+      "ilse-threnodist-wellspring": {
+        "progress": 0,
+        "status": "active",
+        "updatedWorldDay": 167,
+        "lastOutcome": "stall"
+      }
+    }
   },
   "domains": {
     "primary": "figurist",
@@ -2658,7 +4976,8 @@
         "label": "Ilse Marenne Tideward",
         "kind": "person",
         "facts": [
-          "[d1] Threnodist who meets arrivals at the Tide Steps"
+          "[d1] Threnodist who meets arrivals at the Tide Steps",
+          "[d1] [while away] No boats put in at the Tide Steps worth singing for, so Ilse kept her watch and went home with nothing changed."
         ],
         "links": [],
         "aliases": [],
@@ -2732,12 +5051,26 @@
         "kind": "person",
         "facts": [
           "[d1] Bonesetter of the fishers' quarter",
-          "[d1] Bonesetter"
+          "[d1] Bonesetter",
+          "[d1] [while away] She reset a net-hauler's dislocated shoulder and splinted a boy's wrist, and the hauler should be back on the water within the week."
         ],
         "links": [],
         "aliases": [],
         "createdDay": 1,
         "entityId": "carol-lyall-bonesetter",
+        "updatedDay": 1
+      },
+      "person-617fc1f9d32fdabd": {
+        "id": "person-617fc1f9d32fdabd",
+        "label": "Bram the Scarred",
+        "kind": "person",
+        "facts": [
+          "[d1] [while away] Bram spent the day at ordinary work and came no nearer to feeling he had earned the place of the one who did not come back."
+        ],
+        "links": [],
+        "aliases": [],
+        "createdDay": 1,
+        "entityId": "person-617fc1f9d32fdabd",
         "updatedDay": 1
       }
     }
@@ -2774,7 +5107,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -2784,7 +5117,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -2796,7 +5129,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -2816,7 +5149,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -2888,7 +5221,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -2900,7 +5233,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -2927,7 +5260,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -2939,7 +5272,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -2959,7 +5292,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -2971,7 +5304,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -2991,7 +5324,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -3107,7 +5440,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -3167,7 +5500,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -3175,7 +5508,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -3198,7 +5531,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -3206,7 +5539,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -3223,7 +5556,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -3235,7 +5568,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -3243,7 +5576,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -3255,24 +5588,25 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 2,
+      "wins": 1,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 14.228831784001342,
-    "risky": 8.035835736254668,
-    "social": 3.704500650596934,
-    "cautious": 9.389733721879212,
-    "strategic": 4.04311718521542,
-    "generous": 3.4583380401139125,
-    "craft": 0.8810956933593749
+    "cerebral": 13.873110989401308,
+    "risky": 7.834939842848302,
+    "social": 3.6118881343320104,
+    "cautious": 11.154990378832231,
+    "strategic": 3.9420392555850348,
+    "generous": 3.3718795891110647,
+    "craft": 0.8590683010253904
   },
   "aptitudes": [
     "scholar",
-    "daredevil"
+    "daredevil",
+    "stalwart"
   ],
-  "actionCount": 19,
+  "actionCount": 20,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -3284,7 +5618,8 @@
   ],
   "aptitudeEarnCount": {
     "scholar": 1,
-    "daredevil": 1
+    "daredevil": 1,
+    "stalwart": 1
   },
   "peopleDisposition": {
     "figurist": 4,
@@ -3518,8 +5853,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797202457600,
-  "rev": 87,
+  "updatedAt": 1797209482956,
+  "rev": 92,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -3610,7 +5945,14 @@
           "createdDay": 1,
           "repaired": false,
           "stubbed": false,
-          "romanceEligible": true
+          "romanceEligible": true,
+          "offscreen": [
+            {
+              "worldDay": 167,
+              "note": "She reset a net-hauler's dislocated shoulder and splinted a boy's wrist, and the hauler should be back on the water within the week.",
+              "outcome": "progress"
+            }
+          ]
         },
         "domainsSource": "derived",
         "image": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/A%20broad%2C%20weathered%20woman%20in%20a%20salt-stiff%20apron%20over%20a%20faded%20blue%20smock%2C%20forearms%20scarred%20pale%20from%20net-cord%20and%20old%20splints%2C%20grey%20hair%20tied%20up%20with%20a%20strip%20of%20tarred%20line.%20Her%20hands%20are%20large%2C%20warm%2C%20character%20portrait%2C%20named%20Carol%20Lyall%2C%20woman%2C%20Bonesetter%2C%20mild%20peril%2C%20no%20gore%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=512&height=640&seed=55432&nologo=true",
@@ -3736,508 +6078,520 @@
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 28
+    "the_feeling_coast": 29
   },
   "_promptRows": {
     "character": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "location": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "region": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "mapHere": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "groundDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "seats": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "lore": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "traditionMotiveDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "sheetsDetail": {
-      "reached": 28,
-      "produced": 12
+      "reached": 29,
+      "produced": 13
     },
     "rules": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "recentTurns": {
-      "reached": 28,
-      "produced": 26
-    },
-    "timeLabel": {
-      "reached": 28,
-      "produced": 28
-    },
-    "npcRegistryDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 27
     },
+    "timeLabel": {
+      "reached": 29,
+      "produced": 29
+    },
+    "npcRegistryDetail": {
+      "reached": 29,
+      "produced": 28
+    },
     "mintedUnmetDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "traditionVocab": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "standingDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "recalledDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "caravansDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "presenceDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "sceneState": {
-      "reached": 28,
-      "produced": 26
+      "reached": 29,
+      "produced": 27
     },
     "holdingsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "archDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "debtsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "questsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "structuredQuestsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "traditionArcDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "companionsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "placeMemoryDetail": {
-      "reached": 28,
-      "produced": 27
+      "reached": 29,
+      "produced": 28
     },
     "agesMissingDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "worldArcsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "legendsPursuableDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "reachableDeadDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "resolution": {
-      "reached": 28,
-      "produced": 19
+      "reached": 29,
+      "produced": 20
     },
     "playerInput": {
-      "reached": 28,
+      "reached": 29,
       "produced": 9
     },
     "exactWords": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "travelDirective": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "itemAdvance": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "fightFramingDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 6
     },
     "teacherOfferDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 5
     },
     "pairDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 19
     },
     "heldDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 28,
-      "produced": 17
+      "reached": 29,
+      "produced": 18
     },
     "claimsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "perilNote": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 28,
-      "produced": 27
+      "reached": 29,
+      "produced": 28
     },
     "heldMeetDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "teacherDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "availableEncounters": {
-      "reached": 28,
-      "produced": 22
+      "reached": 29,
+      "produced": 23
     },
     "partyDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "registerDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "legendDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 28,
-      "produced": 4
+      "reached": 29,
+      "produced": 5
     },
     "assignmentsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "schoolsDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "sharedCanonDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "wishesDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "benchDetail": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "housesHereDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 28,
-      "produced": 28
+      "reached": 29,
+      "produced": 29
     },
     "jobsDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 28,
+      "reached": 29,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 28,
-      "produced": 12
+      "reached": 29,
+      "produced": 13
     },
     "lastSceneDetail": {
-      "reached": 20,
+      "reached": 21,
       "produced": 1
     },
     "npcMindDetail": {
-      "reached": 20,
+      "reached": 21,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 20,
-      "produced": 20
+      "reached": 21,
+      "produced": 21
     },
     "askAlongDetail": {
-      "reached": 20,
+      "reached": 21,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 13,
-      "produced": 10
+      "reached": 14,
+      "produced": 11
     },
     "choiceWaysDetail": {
-      "reached": 5,
-      "produced": 5
+      "reached": 6,
+      "produced": 6
     },
     "mindHeldDetail": {
-      "reached": 5,
-      "produced": 2
+      "reached": 6,
+      "produced": 3
+    },
+    "moneyToldDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "framesUsedDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "notSeenDetail": {
+      "reached": 1,
+      "produced": 0
     }
   },
   "localLayouts": {
@@ -4303,13 +6657,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-13T22:54:17.597Z",
+      "lastAt": "2026-12-14T00:51:22.943Z",
       "startDay": 166,
-      "endDay": 166,
-      "beats": 28
+      "endDay": 167,
+      "beats": 29
     }
   ],
-  "_sincePair": 3,
+  "_sincePair": 4,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -4317,11 +6671,103 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": null,
+      "summary": "The salt-coated man came back down the arcade with the Writing Case and drew on Maren, having overheard her ask Ilse about him; a fight opens at the lip of the soundless gap.",
+      "narration": "The man comes back down the arcade, faster than he went. The salt on his coat is dry and white at the cuffs, and the hooked blade is out in his right hand, held low and ready. He has the Writing Case under his left arm and he is not hiding it. He stops six paces off, between you and the daylight, and keeps his eyes on your face, never the gap behind you.\n\n\"You marked me,\" he says, flat and quick. \"Her, asking after a salt coat. I heard it from the far pillar.\" His chin jerks toward Ilse, who has stepped in front of the benches with her hands open and her face wet and calm. \"Whatever you tell the Brine Stair, I'm not letting you carry it there.\"\n\nThe bound forearm throbs against your knee. Marrow lifts off your leg without a sound and settles on the pillar above your shoulder, gone completely still. Behind you the cold of the gap presses at your back, and the man will not look at it. He circles left, putting his shoulder toward you, blade angled to cut, and he is waiting for you to flinch or run or speak. The hall's weeping carries on distantly, and nobody has moved to stop him.",
+      "at": "2026-12-13T20:51:59.822Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "Maren dared the salt-coated man to open the Writing Case at the gap; he answered with a blow that reopened her bound arm and left them locked at close quarters.",
+      "narration": "You push up the pillar until your legs hold, the bound forearm held out where he can see the strip of hem gone dark. \"Open it,\" you say. \"Here, at the lip. If it's yours, read it.\" Your voice cracks halfway through and you say it anyway. Marrow drops off your shoulder to the stone and stays between your feet, saying nothing.\n\nHe does not open it. His eyes flick to the gap behind you for the first time, and his jaw sets. He is not afraid of you, he is afraid of standing here, and that has made him quick. The hooked blade comes round in a short hard arc at your bound arm, no feint in it. You twist to take it on the pillar side, but your feet are wrong and your weight is still half in the sitting you just left. The hook rips along the cloth, finds the cut you bound and drags it open again. The strip goes slack and hot blood runs down to your wrist.\n\nHe has overreached, though. The swing carries him a pace nearer than he meant to be, and his boots are on the stone at the very edge of where the hall's noise stops. Neither of you has gained anything. You are bleeding, he is closer than he wants to be, and he still has the Writing Case clamped under his left arm. Ilse has not moved from the benches. Her hands are still open, her face still wet, and she is watching you both.",
+      "at": "2026-12-13T20:52:58.223Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "Maren hummed the hall's dirge at the salt-coated man to let the gap swallow it; it unsettled him but did nothing, and his next stroke opened her ribs, leaving her reeling against the pillar with him a pace and a half away.",
+      "narration": "You hum the hall's dirge back at him, low and flat, a half-tone under the key the arcade is holding. Behind you the gap takes the ends of the lines the way it took the grief, and the notes stop short in the air. He hears it. Something crosses his face that is not anger, and for a breath his blade hangs.\n\nThen he comes in anyway, and the breath cost you. You have no craft in the tune and no plan behind it, only a tired woman humming at a wall of stone, and he reads that correctly. The hook comes up from below in a hard short stroke and takes you across the ribs under the bound arm. The pillar catches your back, the air leaves you, and the dirge dies in your throat with a wet cough. Your knees go loose and the arcade tilts a quarter-turn. Marrow is a grey blur against your ankles, wings half-open and silent.\n\nHe stands a pace and a half off now, closer than he has been, the Writing Case still clamped under his left arm and his boots planted in the dry salt he has tracked onto the stone. His breath comes fast. His eyes have gone to the gap over your shoulder and come back twice since the song. Past him Ilse has not moved from the benches, hands open and face wet, and the people around her have gone quiet. You are reeling against the pillar with your back to a place the hall cannot feel, and he is the nearer danger.",
+      "at": "2026-12-13T20:53:52.297Z",
+      "day": 1
+    },
+    {
+      "player": null,
+      "summary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
+      "narration": "Your knees go before you decide anything. The pillar scrapes up your back as you slide, and the stone takes you at the base of it, one hand pressed to your ribs where the warm is soaking through the cloth, the other open on the floor in plain sight. \"Enough,\" you say, and it comes out as a wet breath. \"It's yours. Take it.\"\n\nHe doesn't gloat. His eyes go once to the gap beside your shoulder and then back to you, and the hooked blade stays low and ready until he is sure you are not getting up. He shifts the Writing Case higher under his arm. \"Stay down,\" he says, quick and flat, and he is already backing, three paces, four, his heel scuffing the dry salt he tracked in. He does not turn his back on the gap until the pillars hide it from him. Then his footsteps go up the arcade at a fast walk, toward the daylight and the east stair, and the hall's weeping closes over the sound.\n\nMarrow comes down off the stone at your ankles and settles against your hip, wings folded, saying nothing. Its calm eye is on your ribs. Across the floor, Ilse has not moved from the front of the benches, hands open, face wet. The woman on the bench, the two men by the pillar and the girl all watch you and no one speaks. At your back the gap is still cold and soundless. The case is gone with the spiral in it, and so is the afternoon's light, gone amber and low along the arcade floor. Evening is coming in.",
+      "at": "2026-12-13T20:54:15.055Z",
+      "day": 1
+    },
+    {
+      "player": "Use Physician's Tome to name what is really wrong under the bleeding before you move",
+      "summary": "Maren used Physician's Tome on her wounds and found a cracked rib under the bleeding, but could not yet treat it.",
+      "narration": "You press two fingers under the strip of hem on your forearm and the first fault is the plain one: the cloth has gone stiff and the edge is cutting back into the cut every time you flex. You loosen it a finger's width and the dark seep slows. Then you turn to the one that matters. The hook caught you across the ribs, and when you draw a breath and hold it, the pain does not sit where the blood is. It sits a hand's width lower, sharp on the in-breath, a rib cracked and riding wrong against the one beside it. That is what has been stealing your wind, not the cut.",
+      "degree": "partial",
+      "at": "2026-12-13T20:54:36.606Z",
+      "day": 1
+    },
+    {
+      "player": "Take the weight off your side with Marrow's help, and bind the ribs yourself, slowly",
+      "summary": "Maren leaned on Marrow and bound her cracked ribs with a torn strip of hem, easing her breathing; the deeper work of setting the rib is left undone.",
+      "narration": "You shift your weight off the cracked side and let Marrow settle where you lean, a warm dead-calm bulk against your hip, and you stop pretending the floor is level. The rib is the fault, so you treat the rib and nothing else. You blot the soaked cloth away from the cut across it and press the skin flat with your palm to feel how far it gapes. Not far. The hook slid along the bone rather than into the meat, which is why you are still sitting up. You tear the strip of hem you loosened into a longer band, fold the end into a pad, and bind it snug over the ribs on the out-breath, drawing it only as tight as you can bear in the next breath. The first wrap hurts. The second hurts less. By the third your lungs can fill to the bottom of the pillar's shadow without the sharp catch under the arm.",
+      "degree": "success",
+      "at": "2026-12-13T20:58:09.883Z",
+      "day": 1
+    },
+    {
+      "player": "Ask Ilse if the halls have anyone who can properly set a cracked rib before you go anywhere",
+      "summary": "Maren asked Ilse who could properly set her cracked rib; Ilse named Carol Lyall, a bonesetter in the netting sheds below the east stair, on the same way the salt-coated man took.",
+      "narration": "\"A rib,\" Ilse says, and her whole face tilts toward you, as if the word itself were something to be felt. \"Yes. Of course.\" She doesn't ask what happened or why you are on the floor. She has watched all of it from the benches, and she says so with her eyes before she says anything else. \"The halls keep a bonesetter for the fishers, a woman who works the east stair. The tide breaks more ribs here than the knives do.\"\n\nShe crouches, hands still open, and the wet on her face doesn't hurt her voice. \"Her name is Carol Lyall. She works out of the netting sheds below the east stair, where the fishers' quarter begins, and she'll be there until the lamps come up. You can't walk it with that rib unless you go slowly. I can take your arm.\" A pause, honest as everything she says. \"It is the same way the salt-coated man went, up the arcade and then down. I won't tell you that is nothing.\"\n\nMarrow shifts against your hip, a rustle of grey-black feathers, and turns its calm eye down the arcade where the man went. It says nothing, and the silence has the same weight it had when you asked it to bring the thing to you.",
+      "at": "2026-12-13T22:51:21.327Z",
+      "day": 1
+    },
+    {
+      "player": "Ask Ilse to draw you the way from the arcade to the east stair, and check it against the lay of the halls",
+      "summary": "Ilse drew Maren the route from the arcade pillar to the east stair; Maren checked it against the lay of the halls and found it sound for the first stretch.",
+      "narration": "Ilse takes the question the way she takes everything, whole and without hurry. She smooths a patch of floor with her palm, wets one fingertip on her own cheek, and draws in the dust beside the pillar: a line for the arcade, a bend where it opens onto the stair-head, the east stair dropping away to the left. \"Count the lamp-niches,\" she says. \"Nine from here. At the ninth the floor tilts toward the water and you will hear the nets before you see them.\"\n\nYou lay her drawing against what you already hold of the halls: the cupped ceiling, the amber light running low along the stone, the way the weeping swells toward the middle and thins near the walls. It agrees. The wall side is quieter, the floor there is level, and a woman with a cracked rib can keep a hand on the stone the whole way. You fix the first stretch only: pillar, wall, nine niches, then the tilt. Beyond that the arcade turns and you cannot see it yet. Marrow lifts from your hip, hops once to the edge of Ilse's drawing, and sets a claw on the bend, a flat, unhurried comment that she has it right.\n\n\"Stay close to the wall,\" Ilse adds. \"The hall will take your breath if you walk its middle, and you have little to spare.\" She does not offer to carry you, and she does not stand between you and the stair. She waits, hands open, for what you do with it.",
+      "degree": "success",
+      "at": "2026-12-13T22:52:17.676Z",
+      "day": 1
+    },
+    {
+      "player": "Ask Marrow whether anything on the east stair is already ending that you should know about before you go down",
+      "summary": "Maren asked Marrow what on the east stair was already ending; Marrow spoke twice, naming old rotting nets and one thing made rather than natural, and refused to say more.",
+      "narration": "You turn your head toward Marrow without moving your ribs and say it plainly: the east stair, and what on it is already ending. The bird takes its time, the way it takes everything. Its eye goes past you to the arcade, to the benches, to the amber light lying wrong along the floor, and it stays on the far end a moment before it answers.\n\n\"Soon,\" it says, in that voice like a door on a cold hinge. A pause with a length to it. \"Not the stair.\" It shifts its feet on the stone, grey feathers settling against your hip. \"Nets. Old ones. Rotting where they hang.\" Then, lower, almost to itself: \"One thing. Made, not natural.\" It will not say what, or where on the stair, and when you look at it a beat too long it turns its head away and is only a bird again, picking at a feather.\n\nIlse has caught the sound of it. She says nothing, but her open hands go very still, and her wet face tilts toward you a degree, as if she is feeling whether you heard what she heard. The nine lamp-niches are still waiting in her drawing in the dust, and the light through the high slits has gone a shade lower and redder. The lamps will come up soon, and Carol Lyall works only until they do.",
+      "at": "2026-12-13T22:53:01.916Z",
+      "day": 1
+    },
+    {
+      "player": "Do it, in a way nobody here will expect",
+      "summary": "Maren strained against the fear the test left in her, got one foot under her, and stalled halfway to standing.",
+      "narration": "You tell yourself you will do it in a way nobody here will expect, and the choosing is the whole of it: you push up off the pillar and the fear comes up with you, cold and total, and every direction it offers is a way out of the arcade. Your body wants the stair at a run. You get one foot under you, and your ribs bite where the hem binding holds them, and the wanting stalls halfway into a stand. Marrow shifts against your hip and says nothing, which is its own kind of weight.",
+      "degree": "partial",
+      "at": "2026-12-13T22:53:47.280Z",
+      "day": 1
+    },
+    {
+      "player": "Ask Ilse to say aloud what the fear is doing to you, and let her name it",
+      "summary": "Maren asked Ilse to say aloud what the fear was doing to her; Ilse named it as set into her from outside, without a reason of her own, which loosened its hold a little.",
+      "narration": "You say it out loud, to Ilse, because the fear has no edges from the inside: tell me what it is doing to me. She doesn't answer at once. Her hands stay open on her knees, her wet eyes go to your face, and you can tell she is feeling toward you the way the whole hall feels toward everything, without pretending to do otherwise.\n\n\"It is not shaped like yours,\" she says. \"Yours has a reason in it, the rib, the man, the case. This has none. It arrived whole and it points at every way out of here at once, which is why you stood up and stalled.\" She lets that sit, then adds more gently, \"Someone set it down in you. I cannot say who. I can say it does not feel like grief and it does not feel like yours.\"\n\nSomething in the fog gives a little. The words don't lift it, but naming it puts a handle on it: you can almost see the thing as a thing. Marrow presses harder against your hip and says nothing. The stair, the nets, Carol Lyall's sheds are all still down the wall side, nine niches off, though which of those are still your own wants and which are only the fear's pointing, you can't yet say.",
+      "degree": "success",
+      "at": "2026-12-13T22:54:17.600Z",
+      "day": 1
+    },
+    {
+      "player": "Rest here until the fog thins, with Marrow keeping watch",
+      "summary": "Maren rested against the pillar by the soundless gap while the lamps came up and the fear-fog thinned but did not clear; Marrow kept watch and Ilse stayed near, and the road to Carol Lyall waited at the east stair.",
+      "narration": "You let your weight settle against the pillar and stop trying to stand. Marrow stays at your hip, its eye on the far end of the arcade, and for a long while nothing asks anything of you. The amber light drains off the floor by degrees. The lamps in the wall niches are being lit one at a time by someone you never see, and each flame pushes a little of the dark back toward the gap behind you.\n\nThe fog in your head does not lift cleanly. It thins and thickens like breath on cold glass. The fear is still in you, whole and without a reason, but it has stopped pushing you to your feet, and Ilse's naming has left it a stranger in your chest. You count lamps from the pillar and lose the count at six. Your ribs ache under the hem binding, steady and honest, a pain that at least has a cause. Ilse keeps her place across from you, hands open, and says nothing, and the hall's weeping rolls on, loud and far away.\n\n\"Soon,\" Marrow says, low, to nobody. When you look at it, it is a bird again, grey and unbothered, watching the east end of the arcade where the salt-coated man went. Somewhere below the east stair a bonesetter is working by lamplight, and the way there is nine niches along the wall, then the tilt toward the water.",
+      "at": "2026-12-14T00:51:22.955Z",
+      "day": 1,
+      "over": "Wellspring",
+      "cut": true
+    }
+  ],
   "_opEmitted": {
     "sceneSummary": 24,
     "choices": 24,
-    "characterDeltas": 18,
+    "characterDeltas": 19,
     "scene": 24,
     "npcUpdates": 17,
     "codexUpdates": 10,
@@ -4332,17 +6778,18 @@
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 5,
+    "factUpdates": 4,
     "newEncounter": 2,
     "generateRequest": 1,
-    "mindOps": 2,
-    "_strain": 2
+    "mindOps": 1,
+    "_strain": 2,
+    "_engineClosedScene": 1
   },
   "_opTurns": 24,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
-    "at": "2026-12-13T22:51:21.414Z",
-    "build": "2.33.11",
+    "at": "2026-12-14T00:51:23.472Z",
+    "build": "2.34.0",
     "results": [
       {
         "op": "jobOps",
@@ -4449,7 +6896,7 @@
   },
   "skillUses": {
     "persuade": 4,
-    "careful": 12,
+    "careful": 13,
     "study": 8,
     "scout": 4,
     "travel": 1,
@@ -4458,7 +6905,8 @@
     "craft": 1,
     "plan": 1,
     "obey": 1,
-    "calm": 1
+    "calm": 1,
+    "defend": 1
   },
   "practice": {
     "schemaVersion": 1,
@@ -4534,7 +6982,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 24,
+    "read": 25,
     "found": 1,
     "last": [
       {
@@ -4603,35 +7051,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 10,
+    "asked": 11,
     "failed": 0,
-    "ms": 10166,
-    "read": 20160,
-    "wrote": 439,
-    "gave": 49,
+    "ms": 11667,
+    "read": 22650,
+    "wrote": 481,
+    "gave": 56,
     "untold": 6,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-13T20:57:57.963Z",
-        "ms": 937,
-        "of": 27,
-        "gave": [
-          {
-            "text": "Maren's wounds: the forearm cut is shallow and the hem binding had been cutting into it; the hook across the ribs left…"
-          },
-          {
-            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
-          },
-          {
-            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
-          },
-          {
-            "text": "Ilse Marenne Tideward: Came down the arcade after the theft, apologised for only watching, and noted she felt Maren…",
-            "untold": true
-          }
-        ]
-      },
       {
         "at": "2026-12-13T22:51:05.295Z",
         "ms": 1333,
@@ -4745,6 +7173,34 @@
             "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T00:51:09.229Z",
+        "ms": 1501,
+        "of": 34,
+        "gave": [
+          {
+            "text": "Ilse Marenne Tideward told Maren aloud that the fear in her is not grief and not Maren's own: it has no reason in it…"
+          },
+          {
+            "text": "About Ilse Marenne Tideward: can tell Maren's fear was put into her from outside; it has no cause of its own"
+          },
+          {
+            "text": "Marrow says something ending on the east stair is made, not natural, and that old nets are rotting there; it would not…"
+          },
+          {
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
+          },
+          {
+            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
+          },
+          {
+            "text": "Maren has bound her cracked ribs snugly with a torn strip of hem; her breathing eases, but the rib itself is not set…"
+          },
+          {
+            "text": "Carol Lyall, a bonesetter, works from the netting sheds below the east stair in the fishers' quarter, until the lamps…"
+          }
+        ]
       }
     ]
   },
@@ -4786,15 +7242,12 @@
       "level": 1,
       "holds": 2,
       "lasts": 1,
-      "turns": 2,
+      "turns": 3,
       "words": "Go back the way you came, and tell nobody",
       "feeling": "fear",
       "scene": "wellspring",
       "told": true,
-      "fact": "will-1",
-      "help": {
-        "by": "ilse-threnodist-wellspring"
-      }
+      "fact": "will-1"
     }
   ]
 }

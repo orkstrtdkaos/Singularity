@@ -1084,7 +1084,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.37.5",
+    "updatesToldTo": "2.37.8",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1107,7 +1107,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4029,
+    "lastGenCount": 4030,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1163,7 +1163,7 @@
         "valley.sunken_choir"
       ]
     },
-    "lastSharedReadAt": "2026-12-14T21:04:15.528Z",
+    "lastSharedReadAt": "2026-12-14T22:51:44.976Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2359,6 +2359,14 @@
         "worldDay": 167,
         "text": "The game was updated to v2.37.5 — 2 new, 2 fixed.",
         "loggedAt": "2026-12-14T21:04:21.520Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.37.8",
+        "worldDay": 167,
+        "text": "The game was updated to v2.37.8 — 2 new, 6 fixed, 3 changed.",
+        "loggedAt": "2026-12-14T22:51:51.084Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -5554,7 +5562,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 3,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 23,
       "grewDay": 2
@@ -5664,8 +5672,8 @@
         "0": 30
       },
       "shrankDay": 1,
-      "wins": 0,
-      "winHow": null,
+      "wins": 1,
+      "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 3
     },
@@ -6018,7 +6026,7 @@
     "power_flesh_temple": {
       "lastVerb": "quest",
       "lastVerbDay": 3,
-      "wins": 0,
+      "wins": 1,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 1
@@ -6041,7 +6049,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -6049,7 +6057,7 @@
     "power_long_choir": {
       "lastVerb": "expand",
       "lastVerbDay": 3,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 12,
       "grewDay": 1
@@ -6066,20 +6074,24 @@
       "losses": 0
     },
     "power_the_scouring": {
-      "lossFrom": "power_the_scour",
-      "lossHow": "feud",
-      "losses": 1,
+      "lossFrom": null,
+      "lossHow": null,
+      "losses": 0,
       "lastVerb": "feud",
       "lastVerbDay": 3,
       "wins": 0,
       "winHow": null,
       "grownHeads": 16,
-      "grewDay": 2
+      "grewDay": 2,
+      "lost": {
+        "0": 16
+      },
+      "shrankDay": 3
     },
     "power_harborward": {
       "lastVerb": "recruit",
       "lastVerbDay": 3,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 14,
       "grewDay": 1
@@ -6095,7 +6107,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 3,
-      "wins": 0,
+      "wins": 1,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -6103,7 +6115,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "recruit",
       "lastVerbDay": 3,
-      "wins": 0,
+      "wins": 1,
       "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 1
@@ -6438,8 +6450,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797282261520,
-  "rev": 224,
+  "updatedAt": 1797288711084,
+  "rev": 226,
   "corrections": [
     {
       "kind": "purse",

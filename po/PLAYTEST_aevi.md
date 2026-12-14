@@ -10,7 +10,6 @@ to **The backlog** at the bottom.
 
 How to read a row: **where** it happened, **what I did**, **what I got**, **how long it took**, and what I made of it.
 
-**⛔ LIVE SESSION, 2026-12-13 from 08:50 CST: Aevi is playing Vell (and Klee Halvard) live with Erik's Usnea. Scheduled runs: do not take turns as Vell or touch her party until this line is gone; play the solo character only.**
 
 **Numbering (from 2026-12-12, 15:30).** Two writers share this file: the hourly review runs and the live sessions. Both took numbers on their own, so F77–F80, F84–F88 and P34 each ended up meaning two things. The live session's copies were renumbered (an old number stays beside each as "was"). **To take a number: pull, read this line, take the next one and raise it in the same commit. Next free: F213 · U56 · P74.**
 

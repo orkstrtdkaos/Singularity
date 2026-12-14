@@ -6,6 +6,8 @@
  "quests": [
   {
    "id": "the_edge_district_ledger",
+   "locationId": "radiant_plateau_edge",
+   "calledHere": ["the accountability board"],
    "name": "The Edge District Ledger",
    "region": "valley",
    "tier": "leader",
@@ -25,6 +27,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "radiant_plateau_edge",
+     "site": "the filtration works and Fendt's own rooms",
+     "there": "Fendt, who will talk, and the filtration log for the days he was marked.",
      "title": "Find what the missing record would have said",
      "objective": "Find out what the missing record would have said.",
      "condition": "Speak with Fendt OR obtain the filtration log for the marked period.",
@@ -33,6 +38,9 @@
     },
     {
      "id": "s2",
+     "locationId": "radiant_plateau_edge",
+     "site": "the accountability board",
+     "there": "The board, its keeper of thirty years, and the chain of who may mark whom.",
      "title": "Weigh Fendt's account against the board",
      "objective": "Find who marked him, and why there is no record.",
      "condition": "Identify Overseer Grael as the marking authority (via the board's own chain, the keeper's testimony, or Grael himself).",
@@ -41,6 +49,9 @@
     },
     {
      "id": "s3",
+     "locationId": "radiant_plateau_edge",
+     "site": "the district archive",
+     "there": "The archive's older markings, and Overseer Grael's own ledger if it can be reached.",
      "title": "Decide what the ledger will say",
      "objective": "Find out whether the marking is a pattern.",
      "condition": "Locate at least one prior unrecorded marking (the keeper remembers; the archive half-remembers; Grael's own ledger will say if you can reach it).",
@@ -49,6 +60,9 @@
     },
     {
      "id": "s4",
+     "locationId": "radiant_plateau_edge",
+     "site": "the accountability board",
+     "there": "The board itself, where the record is put right or left to stand.",
      "title": "Set the record — or let it stand",
      "objective": "Decide what the truth is for.",
      "condition": "Resolve — see outcomes.",
@@ -253,6 +267,8 @@
   },
   {
    "id": "the_tree_that_waits",
+   "locationId": "the_slow_orchard",
+   "calledHere": ["the Orchard", "the waiting tree"],
    "name": "The Tree That Waits",
    "region": "the_quickwood",
    "tier": "leader",
@@ -270,6 +286,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_slow_orchard",
+     "site": "the waiting tree",
+     "there": "The planter, the tree about to fruit, and the Orchard's own record of who it was for.",
      "title": "Find who the tree was planted for",
      "objective": "Find out who the tree was planted for.",
      "condition": "Speak with the planter, or read the Orchard's own record.",
@@ -278,6 +297,9 @@
     },
     {
      "id": "s2",
+     "locationId": "the_hollowing",
+     "alsoAt": ["the_forward_archive"],
+     "there": "The Ashwardens, who keep the names of the dead. The Hourkeepers' archive has it too.",
      "title": "Learn why they never came",
      "objective": "Find out what became of them.",
      "condition": "Trace the name (the Hourkeepers' archive knows; the Ashwardens at the Hollowing know; someone in the Valley remembers).",
@@ -286,6 +308,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_slow_orchard",
+     "site": "the waiting tree",
+     "there": "The planter, still waiting, and the fruit.",
      "title": "Decide what the waiting tree is owed",
      "objective": "Decide what to do with a three-hundred-year truth.",
      "condition": "Resolve — see outcomes.",
@@ -427,6 +452,8 @@
   },
   {
    "id": "what_the_water_remembers",
+   "locationId": "the_reclamation_site",
+   "calledHere": ["the waste-treatment facility", "the facility"],
    "name": "What the Water Remembers",
    "region": "valley",
    "tier": "world",
@@ -446,6 +473,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "echo_river_crossing",
+     "alsoAt": ["disputed_zone_fringe", "radiant_plateau_edge"],
+     "there": "The river running grey-green, and people who have seen lights upstream at night. The trail leads up the water from here.",
      "title": "Trace the poison to its source",
      "objective": "Find where the river's poisoning actually starts.",
      "condition": "Trace the contamination upstream past the Disputed Zone fringe — Mara's testimony, Kit Farrow's account of survey-grid lights at night — or obtain the falsified purity reports from the Radiant filtration arrays.",
@@ -454,6 +484,9 @@
     },
     {
      "id": "s2",
+     "locationId": "the_reclamation_site",
+     "alsoAt": ["archive_hollow"],
+     "there": "The buried works, running again. The Archive Guardian can say what it was, at Archive Hollow.",
      "title": "Get inside and learn what it's doing",
      "objective": "Reach the facility and learn what it is actually doing to the water.",
      "condition": "Reach the reclamation site itself and read its workings, or bring what you've found to the Archive Guardian for identification against pre-Transition record.",
@@ -462,6 +495,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_reclamation_site",
+     "site": "the core of the works",
+     "there": "The presence in the works, and the core it sits in.",
      "title": "Find out what's really waking",
      "objective": "Learn what the presence in the facility actually IS before you decide what to do about it.",
      "condition": "Investigate the presence directly — read the facility's core with Order-Sense, Deathsense what kind of thing it has become, or find someone who was there the night it first stirred and get them to say what they saw.",
@@ -470,6 +506,9 @@
     },
     {
      "id": "s4",
+     "locationId": "the_reclamation_site",
+     "site": "the core of the works",
+     "there": "The waking presence, and the workings that can wake it, stop it or end it.",
      "title": "Decide what wakes, sleeps, or dies",
      "objective": "Decide what happens to the waking presence — and to the river.",
      "condition": "Resolve — see the endings. You understand now what you are deciding: a precursor is coming alive under the Valley, poisoning the river as it wakes, and the choice of what it becomes is yours.",
@@ -759,6 +798,8 @@
   },
   {
    "id": "the_light_that_will_not_dim",
+   "locationId": "radiant_plateau_edge",
+   "calledHere": ["the filtration arrays"],
    "name": "The Light That Will Not Dim",
    "region": "valley",
    "tier": "world",
@@ -782,6 +823,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "radiant_plateau_edge",
+     "site": "the filtration arrays",
+     "there": "The arrays, the engineer who buried the readings, and the Radiant archive.",
      "title": "Find the light that will not dim",
      "objective": "Learn what Sera's engineer buried.",
      "condition": "Obtain the suppressed readings (from Sera, the engineer, or the Radiant archive) OR witness the drift directly at a filtration array.",
@@ -790,6 +834,9 @@
     },
     {
      "id": "s2",
+     "locationId": "radiant_plateau_edge",
+     "site": "the mirror-court",
+     "there": "The leadership, and whoever among them gains when the light wins.",
      "title": "Learn why it still burns",
      "objective": "Find who benefits from the light winning.",
      "condition": "Identify the faction inside the Radiant leadership pushing the drift (via the readings' chain, a defector, or the Cult of the Unlit's mirror-accusation).",
@@ -798,6 +845,8 @@
     },
     {
      "id": "s3",
+     "locationId": "radiant_plateau_edge",
+     "there": "Seraphine, the readings, and the people who would hold them back.",
      "title": "Decide whether to let it burn or end it",
      "objective": "Decide whether the middle is worth holding.",
      "condition": "Resolve — see outcomes.",
@@ -911,6 +960,8 @@
   },
   {
    "id": "present_at_the_birth",
+   "locationId": "disputed_zone_fringe",
+   "calledHere": ["the bloom", "the place Orrin sensed"],
    "name": "Present at the Birth",
    "region": "valley",
    "tier": "world",
@@ -934,6 +985,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "disputed_zone_fringe",
+     "site": "the place Orrin sensed",
+     "there": "Thin air, readings climbing, and a creature that belongs nowhere near here.",
      "title": "Reach the site before it blooms",
      "objective": "Reach the site before it blooms.",
      "condition": "Find the manifestation site Orrin sensed (follow the substrate-density signs, his device's reading, or a creature already appearing out of native context).",
@@ -942,6 +996,9 @@
     },
     {
      "id": "s2",
+     "locationId": "disputed_zone_fringe",
+     "site": "the bloom",
+     "there": "The bloom itself, and whatever is already coming out of it.",
      "title": "Witness what is being born",
      "objective": "Understand what wants to manifest.",
      "condition": "Read the seed-fiction before it sets — deathsense/lifesense the bloom, take apart its logic, or speak with whatever is already emerging from it.",
@@ -950,6 +1007,9 @@
     },
     {
      "id": "s3",
+     "locationId": "disputed_zone_fringe",
+     "site": "the bloom",
+     "there": "A place being born, close enough to touch.",
      "title": "Decide how to meet a domain's birth",
      "objective": "Shape the birth, or refuse to.",
      "condition": "Resolve — see outcomes.",
@@ -1072,6 +1132,8 @@
   },
   {
    "id": "the_seam_in_the_gears",
+   "locationId": "the_gearlands_verge",
+   "calledHere": ["the seam"],
    "name": "The Seam in the Gears",
    "region": "valley",
    "tier": "leader",
@@ -1095,6 +1157,10 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_gearlands_verge",
+     "site": "the seam",
+     "alsoAt": ["the_blocklands", "tumbledown_market"],
+     "there": "Gear-work turning into blocks, worse the nearer it is to where the two meet.",
      "title": "Find the seam where the gears fail",
      "objective": "Trace the bleed to where it enters.",
      "condition": "Follow the block-logic contamination upstream to the Glitchlands seam (via the changed matter, Orrin's misbehaving tools, or a Blocklander who knows the fault).",
@@ -1103,6 +1169,10 @@
     },
     {
      "id": "s2",
+     "locationId": "the_gearlands_verge",
+     "site": "the seam",
+     "alsoAt": ["the_blocklands"],
+     "there": "The seam itself: old works still running, with newer work grafted on.",
      "title": "Read why the two systems grind",
      "objective": "Understand what the crossing is doing.",
      "condition": "Read the seam's logic — take apart how block-units are resolving in gear-matter, or get someone native to the Blocklands to explain what leaks.",
@@ -1111,6 +1181,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_gearlands_verge",
+     "site": "the seam",
+     "there": "The seam, and the three ways of mending it.",
      "title": "Decide how to mend the seam",
      "objective": "Stem it, harness it, or ride it in.",
      "condition": "Resolve — see outcomes.",
@@ -1238,6 +1311,8 @@
   },
   {
    "id": "the_moot_that_will_not_end",
+   "locationId": "dw_the_moot",
+   "calledHere": ["the Moot"],
    "name": "The Moot That Will Not End",
    "region": "valley",
    "tier": "leader",
@@ -1261,6 +1336,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "dw_the_thinedge",
+     "alsoAt": ["thornwake_glade", "ent_deepwood"],
+     "there": "The Deepwood's edge, where an Ent would take a human ally in to the Moot. The Old Stag is at Thornwake Glade.",
      "title": "Reach the deadlocked moot",
      "objective": "Earn the standing to speak in the Moot.",
      "condition": "Prove yourself to the wood — heal something in it, keep a promise to a Rootkin, or win the Old Stag's word (he can grant you a hearing the Rootbound can't refuse).",
@@ -1269,6 +1347,9 @@
     },
     {
      "id": "s2",
+     "locationId": "dw_the_burnscar",
+     "alsoAt": ["dw_the_moot"],
+     "there": "The old burning that started the argument, and the Ents who can't forgive it.",
      "title": "Find what truly blocks the decision",
      "objective": "Learn why the Rootbound want the seal.",
      "condition": "Understand the Rootbound case (via Vaskar's grief, the Burnscar's old grudge, or the wound in the wood that started the argument) — the seal is not malice, it is fear with a reason.",
@@ -1277,6 +1358,8 @@
     },
     {
      "id": "s3",
+     "locationId": "dw_the_moot",
+     "there": "The Standing Moot, in session, and the Rootbound about to win it.",
      "title": "Break the deadlock — or let it stand",
      "objective": "Turn the Moot, or let it close.",
      "condition": "Resolve — see outcomes.",
@@ -1402,6 +1485,8 @@
   },
   {
    "id": "the_maker_who_would_not_stop",
+   "locationId": "the_ceaseless",
+   "calledHere": ["Vael's workshop"],
    "name": "The Maker Who Would Not Stop",
    "region": "valley",
    "tier": "world",
@@ -1425,6 +1510,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_ceaseless",
+     "site": "Cinder Vael's workshop",
+     "there": "The workshop every bloom leads back to.",
      "title": "Find the maker who would not stop",
      "objective": "Trace the runaway blooming to its source.",
      "condition": "Follow the manifestation-density back to Vael's workshop (via Orrin's reading, the pattern of the blooms, or a marvel that leads home).",
@@ -1433,6 +1521,9 @@
     },
     {
      "id": "s2",
+     "locationId": "the_ceaseless",
+     "site": "Cinder Vael's workshop",
+     "there": "Cinder Vael, at work, with marvels piled to the roof.",
      "title": "Learn what drives the endless making",
      "objective": "Understand why she cannot stop.",
      "condition": "Reach Vael and learn what drives her — not malice, a hunger for the next thing that has no floor. Orrin can tell you what she was; she can show you what she became.",
@@ -1441,6 +1532,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_ceaseless",
+     "site": "Cinder Vael's workshop",
+     "there": "Cinder Vael, and the next thing already begun.",
      "title": "Decide how to reach a maker who won't stop",
      "objective": "Slow the flood.",
      "condition": "Resolve — see outcomes. Reaching a TRUE slowing (not just breaking her tools) requires the unmaker's clean-ending craft or a verist truth she cannot make around.",
@@ -1563,6 +1657,8 @@
   },
   {
    "id": "the_stag_that_wont_die",
+   "locationId": "radiant_plateau_edge",
+   "calledHere": ["the silent graze"],
    "name": "The Stag That Won't Die",
    "region": "valley",
    "tier": "notable",
@@ -1578,6 +1674,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "radiant_plateau_edge",
+     "site": "the silent graze at the tree-line, above the keeper's holding",
+     "there": "Empty grazing, three lost walkers' tracks, and the stag at dawn.",
      "title": "Go to the tree-line and read what the stag has become",
      "objective": "Start at the silent graze above the keeper's holding. Use Deathsense or Order-Sense on the stag — it is past dying-right, and you need to see HOW before you can end it.",
      "condition": "The stag holds the tree-line at dawn. Approach the changed ground and read it — what it was, and what it is now.",
@@ -1585,6 +1684,9 @@
     },
     {
      "id": "s2",
+     "locationId": "radiant_plateau_edge",
+     "site": "the tree-line",
+     "there": "The stag, which turns to face you and doesn't run.",
      "title": "Corner it — it does not flee like a beast",
      "objective": "Once you understand it, close the distance. It will not run the way an animal runs; it is already outside that. Drive it or trap it where it cannot pass you.",
      "condition": "The stag must be cornered before it can be ended — and it does not behave like prey.",
@@ -1592,6 +1694,9 @@
     },
     {
      "id": "s3",
+     "locationId": "radiant_plateau_edge",
+     "site": "the tree-line",
+     "there": "The stag at bay, and Ilma watching from below.",
      "title": "End it — Palework won't touch it; this is a kill",
      "objective": "It is past the mercy of stopping. This is an honest kill with an honest weapon, and the keeper will grieve the death she could not give.",
      "condition": "The wrong stag must be ended by force — a kill, not a keeping.",
@@ -1675,6 +1780,8 @@
   },
   {
    "id": "the_walk_that_wont_stop",
+   "locationId": "echo_river_crossing",
+   "calledHere": ["the fallen wall"],
    "name": "The Walk That Won't Stop",
    "region": "valley",
    "tier": "notable",
@@ -1690,6 +1797,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "echo_river_crossing",
+     "site": "the fallen wall on the road to the bridge",
+     "there": "The gap where the wall stood, and the walking frame that still guards it.",
      "title": "Watch the hollow-pace and learn its dead patrol",
      "objective": "Go to the fallen wall and observe. It defends a gap that isn't there anymore. Learn the pattern of its patrol before you touch it — Order-Sense reads the directive still driving it.",
      "condition": "The hollow-pace walks a century-old line. Learn its patrol before acting.",
@@ -1697,6 +1807,9 @@
     },
     {
      "id": "s2",
+     "locationId": "echo_river_crossing",
+     "site": "the fallen wall",
+     "there": "The frame on its rounds, and the old order that drives it.",
      "title": "Break its directive — without destroying the core Orrin wants",
      "objective": "The engineer wants it intact; the road wants it gone. Unmake the rotted directive driving it without shattering the readable core — or choose to simply break it.",
      "condition": "Stop the hollow-pace: unmake its directive cleanly, or break it outright.",
@@ -1704,6 +1817,9 @@
     },
     {
      "id": "s3",
+     "locationId": "echo_river_crossing",
+     "site": "the fallen wall",
+     "there": "The frame, stopped or not, and a road waiting to open.",
      "title": "End the frame — or bind it whole for the Enginewrights",
      "objective": "Finish it: put the walk down for the road's sake, or bind it intact so Orrin can read a century-old record.",
      "condition": "The hollow-pace is ended or captured — the road freed, or the record kept.",
@@ -1780,6 +1896,8 @@
   },
   {
    "id": "the_water_gone_wrong",
+   "locationId": "greywater_stilts",
+   "calledHere": ["the source pool", "the upper pool", "the upper water"],
    "name": "The Water Gone Wrong",
    "region": "valley",
    "tier": "notable",
@@ -1795,6 +1913,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "greywater_stilts",
+     "site": "the upper pool, up the marsh water from the herd",
+     "there": "Ossa's changed herd downstream, and the water to follow up.",
      "title": "Trace the warplings to the source pool",
      "objective": "Start downstream where the herd is changing and follow the water up. The wrongness is in the upper pool — find the source before it spreads to the whole valley.",
      "condition": "Follow the changed water upstream to the warplings' source pool.",
@@ -1802,6 +1923,9 @@
     },
     {
      "id": "s2",
+     "locationId": "greywater_stilts",
+     "site": "the upper pool",
+     "there": "The warplings, at the pool they came from.",
      "title": "Clear them — they cannot be healed back",
      "objective": "The warplings are life gone wrong past mending. They can only be ended. Clear them from the source.",
      "condition": "The warplings at the source must be cleared — they cannot be healed.",
@@ -1809,6 +1933,9 @@
     },
     {
      "id": "s3",
+     "locationId": "greywater_stilts",
+     "site": "the upper pool",
+     "there": "The emptied pool, and the herd drinking below it.",
      "title": "Ward the water so the wrongness doesn't return",
      "objective": "Clearing them isn't enough — set a ward at the source so the wrongness doesn't seep back. Reed Mother Ossa's herd depends on it holding.",
      "condition": "Ward the source pool so the wrongness cannot return.",
@@ -1885,6 +2012,8 @@
   },
   {
    "id": "the_choir_that_means_nothing",
+   "locationId": "sunken_choir",
+   "calledHere": ["the Choir", "the unmoored choir"],
    "name": "The Choir That Means Nothing",
    "region": "valley",
    "tier": "epic",
@@ -1901,6 +2030,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_drifts_edge",
+     "calledHere": ["the drift", "the drift's edge", "the Choir's edge"],
+     "there": "The edge of the drift, spreading: pale shapes singing with nothing in it, and a line that can be followed and mapped. It stands between the Heights and the Sunken Choir, and it comes nearer as the days go by.",
      "title": "Map the choir's growth and find what feeds it",
      "objective": "This is a saga, not a fight. Go to the drift's edge and map how it spreads — find the hollow center that feeds it. Do not enter unprepared.",
      "condition": "Map the unmoored choir's spread and find what feeds its center.",
@@ -1908,6 +2040,9 @@
     },
     {
      "id": "s2",
+     "locationId": "the_drifts_edge",
+     "calledHere": ["the drift", "the drift's edge", "the Choir's edge"],
+     "there": "The edge of the drift, where a ward would have to stand.",
      "title": "Hold its edge — it must not spread while you work",
      "objective": "The drift grows while you delay. Ward its edge — hold the line so it cannot spread outward while you reach for the center. You may need allies for this.",
      "condition": "Hold the choir's edge with wards while you work toward its center.",
@@ -1915,6 +2050,10 @@
     },
     {
      "id": "s3",
+     "locationId": "sunken_choir",
+     "site": "the hollow at the drift's center",
+     "calledHere": ["the drift", "the hollow center"],
+     "there": "The old choirmaster, the black tarn, and the hollow that sings at the middle of the drowned seats.",
      "title": "Reach the hollow center and unmake the drift",
      "objective": "At the center is the hollow that sings. Reach it and unmake it — end the drift, or contain it as a standing world-threat if you cannot.",
      "condition": "Reach the choir's hollow center and unmake the drift.",
@@ -1991,6 +2130,8 @@
   },
   {
    "id": "the_mercy_that_wont_ask",
+   "locationId": "gen-ashwarden-march-road",
+   "calledHere": ["the Ashwarden road"],
    "name": "The Mercy That Won't Ask",
    "region": "valley",
    "tier": "leader",
@@ -2006,6 +2147,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "gen-ashwarden-march-road",
+     "alsoAt": ["gen-waygate"],
+     "there": "Houses along the road where somebody died who had not asked to.",
      "title": "Find where the Pure-of-Ash walks its 'mercy'",
      "objective": "Keeper Ilma knows what this was. Go where the unasked deaths are happening and find the Pure-of-Ash at their work — a warden hollowed into doctrine.",
      "condition": "Find the Pure-of-Ash administering unasked death.",
@@ -2013,6 +2157,8 @@
     },
     {
      "id": "s2",
+     "locationId": "gen-ashwarden-march-road",
+     "there": "The Pure-of-Ash, calm, grey-robed and at work.",
      "title": "Survive real Palework turned to murder",
      "objective": "This is a master of true death-craft, and it will use it on you. Survive the mercy turned around — ward yourself, endure, do not fall.",
      "condition": "Survive the Pure-of-Ash's death-craft turned against you.",
@@ -2020,6 +2166,8 @@
     },
     {
      "id": "s3",
+     "locationId": "gen-ashwarden-march-road",
+     "there": "The Pure-of-Ash, and nobody left inside to reach.",
      "title": "Test whether any person remains — then end it",
      "objective": "Reach for the warden that was. Learn there is no one left inside. Then end a thing wearing a warden's face — the fear every Ashwarden carries.",
      "condition": "Confirm no person remains, then end the Pure-of-Ash.",
@@ -2069,6 +2217,8 @@
   },
   {
    "id": "the_maker_with_no_plan",
+   "locationId": "disputed_zone_fringe",
+   "calledHere": ["the Gearfather's ground"],
    "name": "The Maker With No Plan",
    "region": "valley",
    "tier": "leader",
@@ -2085,6 +2235,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "disputed_zone_fringe",
+     "site": "the Gearfather's ground",
+     "there": "Ground that is half machine, and the Gearfather building with whatever is near.",
      "title": "Read where the Gearfather's rotted core sits",
      "objective": "The terrain itself is its body and it reaches for you. Before anything, read the structure — find where the rotted directive-core sits inside the building-sized engine.",
      "condition": "The Gearfather's living terrain must be read — find its rotted core.",
@@ -2092,6 +2245,9 @@
     },
     {
      "id": "s2",
+     "locationId": "disputed_zone_fringe",
+     "site": "the Gearfather's ground",
+     "there": "Land that takes hold of you and rebuilds itself.",
      "title": "Move through a landscape that reaches for you",
      "objective": "Cross ground that assembles itself against you. Reach the core through terrain that grasps and rebuilds — this is a passage as much as a fight.",
      "condition": "Cross the Gearfather's reaching landscape to reach its core.",
@@ -2099,6 +2255,9 @@
     },
     {
      "id": "s3",
+     "locationId": "disputed_zone_fringe",
+     "site": "the Gearfather's core",
+     "there": "The old plan at the heart of it, long rotted.",
      "title": "Break the directive at the core, and end the engine",
      "objective": "At the core is a century-old plan, rotted. Break it — still the Gearfather, and free the region it was building into nothing. Or salvage the core first, if you dare.",
      "condition": "Break the Gearfather's rotted directive and still the engine.",
@@ -2149,6 +2308,8 @@
   },
   {
    "id": "the_wyrm_of_endings",
+   "locationId": "the_mountain_pass",
+   "calledHere": ["the far ridges"],
    "name": "The Wyrm of Endings",
    "region": "valley",
    "tier": "epic",
@@ -2166,6 +2327,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_mountain_pass",
+     "site": "the far ridges",
+     "there": "The high ridges the Wyrm has been seen over, and the grey it leaves.",
      "title": "Track a domain-scale flight and read where it will pass",
      "objective": "This is a saga — the traditions convene. Begin by tracking the Wyrm's flight across the ridges and reading where it will pass next, so the valley can be warned.",
      "condition": "Track the Ashen Wyrm's flight and read where it will pass.",
@@ -2173,6 +2337,8 @@
     },
     {
      "id": "s2",
+     "locationId": "millbrook",
+     "there": "A valley's worth of people, right under its path.",
      "title": "Survive its stilling breath across a valley",
      "objective": "Where it flies, craft and blood slow toward stopping. Survive its passing — ward a valley's worth of people against the grey stillness of its breath.",
      "condition": "Survive and ward against the Ashen Wyrm's stilling breath.",
@@ -2180,6 +2346,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_mountain_pass",
+     "site": "the far ridges",
+     "there": "The Wyrm at rest, as big as a hill.",
      "title": "Wound a hill, and find the one thing that touches it",
      "objective": "It is hill-sized and passes untouched by ordinary force. Find the one thing that can touch it, and land the first real wound — the work of many hands.",
      "condition": "Find what can wound the Wyrm, and land the first blow.",
@@ -2187,6 +2356,9 @@
     },
     {
      "id": "s4",
+     "locationId": "the_mountain_pass",
+     "site": "the far ridges",
+     "there": "The Wyrm, and everybody who came.",
      "title": "End it, together — no single hand does this",
      "objective": "The last stand. End the Ashen Wyrm together, or turn it from the valley at terrible cost. The largest mercy the valley will ever give.",
      "condition": "End the Ashen Wyrm — together, at scale.",
@@ -2266,6 +2438,7 @@
   },
   {
    "id": "the_road_past_sealed",
+   "placeFrom": "story",
    "name": "The Road Past Sealed",
    "region": "the_palelands",
    "tier": 5,
@@ -2282,6 +2455,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "cairnhold",
+     "alsoAt": ["the_thinning"],
+     "there": "An Ashwarden of rank. A threshold-keeper is at the Thinning.",
      "title": "Learn that it cannot be done",
      "objective": "Take the question to three who would know and be refused by all three.",
      "condition": "Ask an Ashwarden of rank, a Numinous threshold-keeper, and someone who has tried before.",
@@ -2289,6 +2465,8 @@
     },
     {
      "id": "s2",
+     "placeFrom": "story",
+     "there": "Wherever the legend who agrees is to be found.",
      "title": "Find the one who will say otherwise",
      "objective": "Locate a legendary or mythic figure who holds that the road exists — and who will not walk it for free.",
      "condition": "A figure of LEGENDARY band or above agrees to come. Their price is named and it is not coin.",
@@ -2296,6 +2474,8 @@
     },
     {
      "id": "s3",
+     "placeFrom": "story",
+     "there": "Wherever the one who is sealed lies.",
      "title": "Walk it",
      "objective": "Reach the sealed with the legend's weight behind you. This is the attempt and it can fail.",
      "condition": "Resolve the reach at depth 3 with legendary or mythic assistance. Failure is permanent and final.",
@@ -2403,6 +2583,7 @@
   },
   {
    "id": "the_last_road_closed",
+   "placeFrom": "story",
    "name": "The Last Road Closed",
    "region": "the_palelands",
    "tier": 5,
@@ -2420,6 +2601,8 @@
    "stages": [
     {
      "id": "s1",
+     "placeFrom": "story",
+     "there": "Wherever the one who is down lies.",
      "title": "Find where they are on the ladder",
      "objective": "Learn the depth. The threshold, the near dark, the deep dark — the shallower they are, the more likely someone is already reaching.",
      "condition": "Determine the target's death depth and whether a retrieval is in progress.",
@@ -2427,6 +2610,8 @@
     },
     {
      "id": "s2",
+     "placeFrom": "story",
+     "there": "Wherever the people trying to bring them back are gathered.",
      "title": "Get there before the ones who love them",
      "objective": "Reach the site of the reach — or the people mounting it — before it resolves.",
      "condition": "Arrive ahead of an active retrieval, or prevent one from being mounted.",
@@ -2434,6 +2619,8 @@
     },
     {
      "id": "s3",
+     "placeFrom": "story",
+     "there": "Wherever the one who is down lies.",
      "title": "Close it",
      "objective": "Seal them. `foreclose` is the precursor answer; the Unmaker and the Abyssal have their own. All of them work and all of them cost.",
      "condition": "Resolve the sealing. Once sealed, no rank and no legend reaches them.",
@@ -2538,6 +2725,8 @@
   },
   {
    "id": "the_patient_who_is_not_sick_enough",
+   "locationId": "the_kindly_rest",
+   "calledHere": ["Sister Vreni's house"],
    "name": "The Patient Who Is Not Sick Enough",
    "boundToCharacter": "Adelheid",
    "giver": "sister_vreni",
@@ -2561,6 +2750,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_kindly_rest",
+     "site": "the patient's room",
+     "there": "Danic, walking about and thanking people, and Sister Vreni watching.",
      "title": "He looks well, and he is not",
      "objective": "Assess him properly rather than looking at the wound. Count a resting pulse and count it again; watch the colour come back into a pressed nailbed; put the back of your hand on him. The wound is clean and closed and is not the problem, and the numbers are the only thing in the room that is telling the truth.",
      "condition": "Take a full set of observations on Danic twice, at least six hours apart — or have Sister Vreni take the second set while you sleep.",
@@ -2569,6 +2761,9 @@
     },
     {
      "id": "s2",
+     "locationId": "the_kindly_rest",
+     "site": "the patient's room",
+     "there": "Danic, the closed wound, and the house's books.",
      "title": "Name what is actually wrong",
      "objective": "The wound was cleaned well and closed over something. It is not the cut that is killing him; it is what the cut let in and what the closing shut away from the air. Find the real fault rather than the presenting one — and be able to say what you are treating before you treat it.",
      "condition": "Reach the right answer: a deep infection walled in beneath a healed surface, spreading in the blood. Physician's Tome, a Rootkin's read of the flesh, or plain stubborn observation all get there.",
@@ -2577,6 +2772,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_kindly_rest",
+     "site": "the high terraces",
+     "there": "Fever-root and hush-leaf, growing in the same stony beds.",
      "title": "Go up and bring back the right one",
      "objective": "Fever-root grows on the third and fourth terraces, which have not been properly harvested in two seasons. So does hush-leaf, in the same stony beds, at the same height, with the same grey underside — and hush-leaf slows a heart that is already working as hard as it can. Harvest what you actually need, and be certain, and come down before dark.",
      "condition": "Reach the high terraces, identify fever-root correctly against its lookalike, and harvest enough for a full course.",
@@ -2585,6 +2783,9 @@
     },
     {
      "id": "s4",
+     "locationId": "the_kindly_rest",
+     "site": "the patient's room",
+     "there": "Danic, and the long night.",
      "title": "Open it, and hear what he says",
      "objective": "Treat him: open what was closed, carry him through the hours when he gets worse before he gets better, and stay. Somewhere in that night he will tell you what his name is, because people do, and because he has worked out that you already know he has been lying.",
      "condition": "See the treatment through to morning.",

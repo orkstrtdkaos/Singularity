@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "the_name_that_travels",
+ "placeFrom": "player",
  "name": "The Name That Travels",
  "region": "valley",
  "tier": "legendary",
@@ -57,6 +58,7 @@
  "stages": [
   {
    "id": "s1",
+   "placeFrom": "player",
    "title": "The first to come looking",
    "objective": "Answer (or decline) the first challenger who sought you by name.",
    "condition": "A duelist finds Saehara specifically — not a random encounter, but someone who came because of the name. Face them (skill battle) or turn them away (there is always a decline path; even refusing writes something).",
@@ -66,6 +68,7 @@
   },
   {
    "id": "s2",
+   "placeFrom": "player",
    "title": "The schools take notice",
    "objective": "Meet the challenge of a ryūha — a sword-school defending its lineage.",
    "condition": "A school champion or rival ronin challenges not just Saehara but what his nameless, masterless way IMPLIES about their tradition. The duel is about more than the blade — it's about whether a ronin's road can stand against a lineage.",
@@ -75,6 +78,7 @@
   },
   {
    "id": "s3",
+   "placeFrom": "player",
    "title": "The last blade",
    "objective": "Face the challenge that decides what your name means.",
    "condition": "The defining duel — a blade (or a fire, or a mind) that may genuinely be his equal or better. This is the Ganryūjima beat: the one that the book will be about. The GM lets Saehara's whole arc of choices — how he's won, whom he's spared, whether he's killed for the name or refused to — shape who this last challenger is and what the duel costs.",

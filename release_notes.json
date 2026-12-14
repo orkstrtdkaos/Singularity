@@ -16,6 +16,32 @@
   "next": [],
   "releases": [
     {
+      "version": "2.37.5",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Quests know where they are",
+          "summary": "Each quest now has its place on the map. Its page says where to go and how far that is, with a button to plan the journey. Use the quest’s own words for the place and the game knows which one you mean."
+        },
+        {
+          "kind": "feature",
+          "title": "The drift’s edge",
+          "summary": "The near edge of the singing drift is on the map now, about two days from Harmonic Heights, and it comes closer as the weeks go by."
+        },
+        {
+          "kind": "fix",
+          "title": "Nobody arrives without the walk",
+          "summary": "If a choice would put you somewhere that is days away, it says how far it is and asks whether you want to set out. If the story forgets and puts you there, the next telling puts you back."
+        },
+        {
+          "kind": "fix",
+          "title": "The right room at the top of the page",
+          "summary": "Walk from one house or shed into another and the name at the top changes with you. It used to keep the first one."
+        }
+      ]
+    },
+    {
       "version": "2.37.4",
       "date": "2026-12-14",
       "entries": [

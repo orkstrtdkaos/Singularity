@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "the_take_that_stops_her",
+ "locationId": "loose_moorings",
+ "calledHere": ["the unclaimed hull"],
  "name": "The Take That Stops Her",
  "region": "foothill_longshore",
  "tier": "heroic",
@@ -16,6 +18,8 @@
  "stages": [
   {
    "id": "s1",
+   "locationId": "loose_moorings",
+   "there": "Cassa, and a crew that has stopped listening.",
    "title": "Four times",
    "objective": "Meet Cassa and hear the pitch — the same pitch, for the fifth time.",
    "condition": "A scene where she offers you a share before you have asked for one. ⚠️ Her `patience` is 3 and she agrees to things fast; the beat is noticing that her crew has stopped listening.",
@@ -23,6 +27,9 @@
   },
   {
    "id": "s2",
+   "locationId": "loose_moorings",
+   "site": "the unclaimed hull, lying off the jetties",
+   "there": "A sound ship nobody will claim, and what is in her hold.",
    "title": "The unclaimed hull",
    "objective": "Find out why nobody will claim a sound ship.",
    "condition": "Reach the hull — beached, moored or under way — and learn what is in the hold. ⛔ It is not cargo, and whoever left it there did not leave willingly.",
@@ -30,6 +37,8 @@
   },
   {
    "id": "s3",
+   "locationId": "loose_moorings",
+   "there": "Cassa's whole crew, within hearing.",
    "title": "In front of the crew",
    "objective": "Get the terms said aloud where her people can hear them.",
    "condition": "⚑ HER OWN POLE-SIGNATURE IS THE PUZZLE: 'she agrees to things fast and means them for about a week — GET IT IN FRONT OF HER CREW IF YOU WANT IT TO LAST.' A private handshake with Cassa is worth a week.",

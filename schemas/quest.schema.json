@@ -75,6 +75,60 @@
   },
   "stages": {
    "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id"
+    ],
+    "anyOf": [
+     {
+      "required": [
+       "locationId"
+      ]
+     },
+     {
+      "required": [
+       "placeFrom"
+      ]
+     }
+    ],
+    "properties": {
+     "locationId": {
+      "type": "string",
+      "description": "where on the map this stage happens, by id"
+     },
+     "placeFrom": {
+      "type": "string",
+      "enum": [
+       "player",
+       "story"
+      ],
+      "description": "as the quest's own"
+     },
+     "site": {
+      "type": "string",
+      "description": "the spot inside that place, in the quest's words (\"the drift's edge\")"
+     },
+     "alsoAt": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "other places on the map where it can be met, by id"
+     },
+     "calledHere": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "this stage's own words for its place"
+     },
+     "there": {
+      "type": "string",
+      "description": "what is there that the stage needs. For the GM; never a secret, which goes in `truth`"
+     }
+    }
+   },
    "description": "present on 25 of 25"
   },
   "routes": {
@@ -164,6 +218,25 @@
   "shape": {
    "type": "string",
    "description": "present on 2 of 25"
+  },
+  "locationId": {
+   "type": "string",
+   "description": "CCODE-837: the place on the map this quest is about, by its id. Every quest says this or `placeFrom`."
+  },
+  "placeFrom": {
+   "type": "string",
+   "enum": [
+    "player",
+    "story"
+   ],
+   "description": "CCODE-837: no one place. `player`: it comes to them, wherever they are. `story`: it hangs on who or what it is about, so the story settles it on a real place."
+  },
+  "calledHere": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "CCODE-837: the quest's own words for its place (\"the drift\"), so that a player who types them is taken to mean it. Never a word any town has (\"the house\")."
   }
  },
  "patternProperties": {

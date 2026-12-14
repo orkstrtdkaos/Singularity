@@ -9,7 +9,7 @@ Nothing here invents lore: every place, person and belief in X–XII is drawn fr
 not decided something, the guide says so rather than filling it in.
 -->
 
-Last verified: 2026-12-14 · v2.37.4 · 441 crafts · 183 places · 209 people · 9 companions.
+Last verified: 2026-12-14 · v2.37.5 · 441 crafts · 184 places · 209 people · 9 companions.
 
 Every craft in the game is in the **Library**, under **Powers & Crafts** — what each one costs, what it
 does, and what its three ranks give you. (The same list as one file, by domain and sect: [`SKILLS.md`](SKILLS.md).)
@@ -555,7 +555,7 @@ leader when you meet again, and nobody arranged that — the world grew while yo
 
 # PART X · WHERE YOU BEGIN
 
-Exesa has a hundred and eighty-three authored places across fifty-six regions, and you do not all begin
+Exesa has a hundred and eighty-four authored places across fifty-six regions, and you do not all begin
 in the same one. Where you start decides which of the world's troubles is *yours* — the water crisis
 belongs to the valley, and someone who begins in the Deepwood will meet a different quarrel entirely.
 

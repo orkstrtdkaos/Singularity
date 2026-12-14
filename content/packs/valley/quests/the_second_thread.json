@@ -4,6 +4,8 @@
   {
    "schemaVersion": 1,
    "id": "the_second_thread",
+   "locationId": "the_crossing",
+   "calledHere": ["the fold"],
    "name": "The Second Thread",
    "region": "the_crossing",
    "tier": "legendary",
@@ -26,6 +28,8 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_crossing",
+     "there": "The markets, and whoever remembers a craftsman called Edvar Crane.",
      "title": "Find Edvar Crane, or find what is left of him",
      "objective": "Fifteen years is a long time. Learn what happened to the man who held the second thread.",
      "condition": "Fifteen years is a long time and the Crossing is the biggest market in the world. A craftsman leaves a trail even when a man doesn't — work carries a mark, and debts outlive their debtors.",
@@ -36,6 +40,8 @@
     },
     {
      "id": "s2",
+     "locationId": "the_crossing",
+     "there": "The second thread: work begun, and never finished.",
      "title": "The thing that could not go in a drawer",
      "objective": "Take custody of the second thread and understand what kind of object it is.",
      "condition": "Whatever your father left, it isn't paper. Ama was clear about that: it couldn't go in a drawer. Find out what kind of thing it is by handling it.",
@@ -46,6 +52,8 @@
     },
     {
      "id": "s3",
+     "locationId": "the_crossing",
+     "there": "Somebody alive who knows why the post fell.",
      "title": "The post that fell",
      "objective": "Find out what actually happened where your father worked — and why the work stopped.",
      "condition": "'The post fell.' Everyone says it that way and nobody says more. Someone alive knows what actually happened there.",
@@ -56,6 +64,9 @@
     },
     {
      "id": "s4",
+     "locationId": "the_crossing",
+     "site": "the half-made fold",
+     "there": "The fold, fifteen years waiting.",
      "title": "Stand in front of it",
      "objective": "Reach the half-made fold and read it. Do nothing else.",
      "condition": "Go and stand in front of it. Don't work it, don't touch it — look at it properly, with everything you have, and understand what you are looking at.",
@@ -66,6 +77,8 @@
     },
     {
      "id": "s5",
+     "locationId": "the_crossing",
+     "there": "The way in to three peoples who each hold a piece of the work.",
      "title": "Learn what nobody can teach",
      "objective": "Find the practice. Reconstruct, borrow, or invent what the Waymarkers could not finish.",
      "condition": "Nobody alive has made one. Three peoples each hold a piece and none of them holds the whole. Find, borrow, or work out the rest.",
@@ -76,6 +89,9 @@
     },
     {
      "id": "s6",
+     "locationId": "the_crossing",
+     "site": "the half-made fold",
+     "there": "The fold, to finish or to end.",
      "title": "Finish it or end it",
      "objective": "Resolve the fold. Both are real completions; neither is a failure.",
      "condition": "You know what it is now, and you know what you can do. Both roads are real.",

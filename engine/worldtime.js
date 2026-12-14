@@ -8,7 +8,7 @@
 // CCODE-193 §2: module-private. Exported and imported by app.js, which never used it — the
 // "live code, needless public surface" third of the importedNeverCalled list.
 const TIME_MODES = ["story", "real"];
-import { geodesic, worldPosBetween } from "./worldmap.js";
+import { geodesic, worldPosBetween, walkingDays } from "./worldmap.js";
 import { placedAncestor } from "./placeclimb.js";   // ✅ M5 (CCODE-710): the one climb — territory reads it too   // ✅ SNG-679 H5: a moving place walks its circuit on the great circle
 
 export const DEFAULT_RATIO = 3; // real mode default: 1 real hour = 1 game day
@@ -116,6 +116,10 @@ export function positionedPlace(locations, id, { worldDay = null } = {}) {
     const live = circuitPosition(loc, worldDay, { locations });
     if (live?.worldPos) return { ...loc, worldPos: { ...loc.worldPos, ...live.worldPos }, circuitAt: live };
   }
+  if (worldDay != null && loc.closes && !loc.closesAt) {   // CCODE-837
+    const live = closingPosition(loc, worldDay, { locations });
+    if (live) return { ...loc, worldPos: { ...loc.worldPos, ...live.worldPos }, closesAt: live };
+  }
   return loc;
 }
 
@@ -155,8 +159,21 @@ export function circuitPosition(loc, worldDay, { locations = {} } = {}) {
   }
   return null;
 }
+/** ⛔ CCODE-837 (Aevi's P80: "the drift's edge" was a place in a quest and nowhere on the map) — A PLACE THAT COMES CLOSER. `closes` is { from, toward, daysOff, onDay, perDay, nearest }:
+ *  it stands on the line between two places, `daysOff` days' walk short of the one it moves toward on world day `onDay`, `perDay` days' walk nearer each day after, and never nearer than `nearest`.
+ *  Before that day it was further off, up to the place it comes from. Pure, and the same for every game on the same day. */
+export function closingPosition(loc, worldDay, { locations = {} } = {}) {
+  const c = loc?.closes, a = locations?.[c?.toward], b = locations?.[c?.from], day = Number(worldDay);
+  if (!a?.worldPos || !b?.worldPos || worldDay == null || !Number.isFinite(day)) return null;
+  const whole = walkingDays(a, b); if (!(whole > 0)) return null;
+  const off = Math.min(whole, Math.max(Number(c.nearest) || 0, (Number(c.daysOff) || 0) - (day - (Number(c.onDay) || 0)) * (Number(c.perDay) || 0)));
+  const at = worldPosBetween(a, b, off / whole);
+  return at ? { worldPos: { colatitude: Number(at.colatitude), longitude: Number(at.longitude) }, daysOff: Math.round(off * 100) / 100, toward: c.toward, from: c.from } : null;
+}
 /** Where a moving place is today, in words a card can show — or null for a place that does not move. */
 export function circuitWords(loc, worldDay, { locations = {} } = {}) {
+  const near = closingPosition(loc, worldDay, { locations });
+  if (near) return `It comes nearer to ${locations?.[near.toward]?.name || near.toward} as the days go by: about ${near.daysOff === 1 ? "a day" : `${near.daysOff} days`}’ walk off today.`;
   const live = circuitPosition(loc, worldDay, { locations });
   if (!live) return null;
   const nm = (id) => (id === loc.id ? "its own ground" : locations?.[id]?.name || id);

@@ -776,7 +776,8 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
         if (!n.skillsObserved.includes(skill)) n.skillsObserved = [...n.skillsObserved, skill].slice(-CAPS.skills);
       }
     }
-    if (typeof u.relationshipDelta === "number") {
+    if (ctx.suggest) ctx.suggest(n, u);   // ⛔ CCODE-838 (§26): in play the GM suggests, and `regard.js` decides once the beat is over. What follows is for everybody else who moves somebody
+    else if (typeof u.relationshipDelta === "number") {
       n.relationship = Math.max(-10, Math.min(10, n.relationship + Math.max(-2, Math.min(2, u.relationshipDelta))));
     }
     // ⛔ PROPOSAL_delegate_tiers v2 §4 — MY PEOPLE'S PEOPLE (Erik: "Veth knew him and vouched for him, so that should
@@ -1257,7 +1258,7 @@ export function temperOf(personality, { words = null, low = 0.35, high = 0.65 } 
   return out.join(", ");
 }
 
-export function npcRegistryForGM(character, { locationId = null, sceneNpcNames = [], interiority = null, communityId = null, rules = null, people = null, saidNo = null } = {}) {
+export function npcRegistryForGM(character, { locationId = null, sceneNpcNames = [], interiority = null, communityId = null, rules = null, people = null, saidNo = null, stands = null } = {}) {
   const ctx = { communityId, rules };
   const reg = character.npcRegistry || {};
   // ⛔ CCODE-220 — THE KEY IS THE ID, SO AN ENTRY MISSING ONE BORROWS IT HERE. `driveOf` reads `n.id`, so
@@ -1331,6 +1332,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
       (facts.length ? ` What they know/have experienced: ${facts.join("; ")}.` : "") +
       (hist.length ? ` History with ${character.name}: ${hist.join(" | ")}` : "") +
       driveLine + readLine(n, character.name) +   // CCODE-817
+      (wide && stands ? stands(n) : "") +   // CCODE-838: whose side they are on, and what last moved them
       // CCODE-85: WHAT THEY ARE KNOWN FOR. Erik's arena ask is that the ladder gets a face — an epic stops
       // being a threat number and becomes a person whose record you have been hearing about. Gated on the
       // deed having REACHED here (`spread`), so a legend stays local until news carries it and nobody is
@@ -1900,6 +1902,12 @@ export function mergePeople(character, keepId, dropId, { why = null, day = null 
     moved.push(`name → ${drop.name}`);
   }
 
+  // CCODE-838: why they stand where they do, from both
+  if (keep.regard && drop.regard) {
+    const a = keep.regard, b = drop.regard, days = [...new Set([...(a.days || []), ...(b.days || [])])].sort((x, y) => x - y);
+    keep.regard = { ...b, ...a, log: [...(a.log || []), ...(b.log || [])].sort((x, y) => (x.day ?? 0) - (y.day ?? 0)).slice(-12), ...(days.length ? { days: days.slice(-12) } : {}), ...(a.big || b.big ? { big: (a.big || 0) + (b.big || 0) } : {}) };
+    moved.push("regard");
+  }
   // ⛑ THE UNIONS. Lists are concatenated and de-duplicated by their own shape; maps take the dropped one's entries
   // only where the kept record has none, because the kept record is the one the rest of the save points at.
   const listUnion = (f, keyOf, cap = 0) => {

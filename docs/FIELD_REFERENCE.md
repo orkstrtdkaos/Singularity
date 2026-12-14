@@ -649,11 +649,11 @@ contribute to authored dice without recreating the double-scaling bug.
 | field | n | authored at | bucket | read by |
 |---|---|---|---|---|
 | `rank` | 1727 | `tree`×1216 `rankDeltas`×511 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
-| `name` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `affiliation.js`, `arceffects.js`, `armory.js` |
 | `functions` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
+| `name` | 1648 | `root`×432 `tree`×1216 | ✅ READ | `affiliation.js`, `arceffects.js`, `armory.js` |
 | `harmRung` | 1575 | `root`×432 `tree`×1143 | ✅ READ | `braids.js`, `gm_registry.js`, `intent.js` |
-| `grants` | 1216 | `tree`×1216 | ✅ READ | `braids.js`, `capabilities.js`, `claims.js` |
 | `cannot` | 1216 | `tree`×1216 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
+| `grants` | 1216 | `tree`×1216 | ✅ READ | `braids.js`, `capabilities.js`, `claims.js` |
 | `gains` | 1186 | `tree`×1186 | ✅ READ | `encounters.js`, `gm.js`, `roundreceipt.js` |
 | `gainAxes` | 1127 | `tree`×1127 | ✅ READ | `capabilities.js` |
 | `axis` | 511 | `rankDeltas`×511 | ✅ READ | `borncontract.js`, `cityplan.js`, `coliseum.js` |
@@ -662,17 +662,17 @@ contribute to authored dice without recreating the double-scaling bug.
 | `kind` | 489 | `rankDeltas`×489 | ✅ READ | `arceffects.js`, `armory.js`, `art.js` |
 | `mechanic` | 437 | `root`×425 `tree`×12 | ✅ READ | `battle_turn.js`, `braids.js`, `capabilities.js` |
 | `powerSystem` | 434 | `root`×432 `tree`×2 | ✅ READ | `art.js`, `backfill.js`, `braids.js` |
-| `id` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `affinities.js`, `arceffects.js` |
-| `tier` | 432 | `root`×432 | ✅ READ | `backfill.js`, `battle_turn.js`, `borncontract.js` |
-| `axes` | 432 | `root`×432 | ✅ READ | `affinities.js`, `armory.js`, `borncontract.js` |
 | `attribute` | 432 | `root`×432 | ✅ READ | `affinities.js`, `battle_turn.js`, `braids.js` |
-| `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `battlescene.js`, `braids.js` |
+| `axes` | 432 | `root`×432 | ✅ READ | `affinities.js`, `armory.js`, `borncontract.js` |
 | `description` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `art.js`, `authormode.js` |
-| `notFor` | 432 | `root`×432 | ✅ READ | `braids.js`, `entityDetail.js`, `generate.js` |
-| `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
-| `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
+| `id` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `affinities.js`, `arceffects.js` |
 | `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `claims.js` |
+| `narrationHints` | 432 | `root`×432 | ✅ READ | `battleprompt.js`, `battlescene.js`, `braids.js` |
+| `notFor` | 432 | `root`×432 | ✅ READ | `braids.js`, `entityDetail.js`, `generate.js` |
+| `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
 | `plainly` | 432 | `root`×432 | ✅ READ | `battlescene.js`, `casefile.js`, `ends.js` |
+| `tier` | 432 | `root`×432 | ✅ READ | `backfill.js`, `battle_turn.js`, `borncontract.js` |
+| `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |
@@ -707,67 +707,67 @@ contribute to authored dice without recreating the double-scaling bug.
 | `powerMix` | 28 | `root`×28 | ⛔ DARK | — |
 | `stage` | 27 | `tree`×27 | ✅ READ | `arceffects.js`, `art.js`, `authormode.js` |
 | `subAttribute` | 27 | `root`×27 | ✅ READ | `affinities.js`, `battle_turn.js`, `choosing.js` |
-| `push` | 26 | `mechanic`×26 | ✅ READ | `affinities.js`, `arceffects.js`, `armory.js` |
 | `mind` | 26 | `tree.mechanic`×12 `mechanic`×14 | ✅ READ | `atwork.js`, `battle_turn.js`, `cityplan.js` |
+| `push` | 26 | `mechanic`×26 | ✅ READ | `affinities.js`, `arceffects.js`, `armory.js` |
 | `backlash` | 23 | `root`×23 | ✅ READ | `gm.js`, `app.js` |
 | `conserveSuppresses` | 23 | `root`×23 | ✅ READ | `app.js` |
-| `traditionV2` | 21 | `root`×21 | ⛔ DARK | — |
 | `imposes` | 21 | `tree`×21 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `melee.js` |
+| `traditionV2` | 21 | `root`×21 | ⛔ DARK | — |
+| `schoolAffinity` | 18 | `root`×18 | ✅ READ | `app.js` |
 | `touchTier` | 18 | `root`×18 | ✅ READ | `capabilities.js` |
 | `upkeep` | 18 | `root`×18 | ✅ READ | `caravan.js`, `combatants.js`, `holdings.js` |
-| `schoolAffinity` | 18 | `root`×18 | ✅ READ | `app.js` |
 | `obscure` | 16 | `root`×16 | ✅ READ | `encounters.js`, `npcsheet.js`, `skill_battle.js` |
-| `variance` | 15 | `mechanic`×15 | ✅ READ | `craftmechanics.js`, `app.js` |
 | `ongoingHarm` | 15 | `tree`×15 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `skill_battle.js` |
+| `variance` | 15 | `mechanic`×15 | ✅ READ | `craftmechanics.js`, `app.js` |
 | `area` | 14 | `mechanic`×14 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `gm.js` |
 | `damageMix` | 13 | `mechanic`×13 | ✅ READ | `damagetypes.js` |
 | `taughtBy` | 13 | `root`×13 | ✅ READ | `companions.js`, `gm.js`, `progression.js` |
 | `sectFlavour` | 12 | `root`×12 | ✅ READ | `progression.js` |
 | `interceptDamage` | 11 | `tree`×11 | ✅ READ | `battle_turn.js`, `intercept.js` |
-| `companionTaught` | 9 | `root`×9 | ✅ READ | `progression.js`, `state.js`, `wheelgeom.js` |
 | `companionId` | 9 | `root`×9 | ✅ READ | `companionlives.js`, `companions.js`, `evolution.js` |
+| `companionTaught` | 9 | `root`×9 | ✅ READ | `progression.js`, `state.js`, `wheelgeom.js` |
 | `antisoakImposed` | 8 | `mechanic`×2 `tree`×6 | ✅ READ | `capabilities.js`, `skill_battle.js` |
-| `namedCurrent` | 7 | `root`×7 | ⛔ DARK | — |
 | `evasion` | 7 | `mechanic`×7 | ✅ READ | `craftmechanics.js`, `skill_battle.js`, `app.js` |
 | `evasionRank` | 7 | `mechanic`×7 | ✅ READ | `skill_battle.js` |
-| `requiresSelf` | 6 | `mechanic`×6 | ✅ READ | `skill_battle.js` |
-| `peril` | 6 | `root`×6 | ✅ READ | `art.js`, `gm.js`, `spectrum.js` |
+| `namedCurrent` | 7 | `root`×7 | ⛔ DARK | — |
 | `penetration` | 6 | `mechanic`×6 | ✅ READ | `capabilities.js`, `craftmechanics.js`, `skill_battle.js` |
+| `peril` | 6 | `root`×6 | ✅ READ | `art.js`, `gm.js`, `spectrum.js` |
 | `persistUntilHealed` | 6 | `tree`×6 | ✅ READ | `battle_turn.js`, `capabilities.js`, `conditions.js` |
+| `requiresSelf` | 6 | `mechanic`×6 | ✅ READ | `skill_battle.js` |
 | `summon` | 5 | `root`×5 | ✅ READ | `combatants.js`, `encounters.js`, `gm.js` |
 | `wildVariance` | 5 | `root`×5 | ✅ READ | `resolve.js`, `app.js` |
+| `backlashRungNone` | 3 | `root`×3 | ✅ READ | `progression.js`, `app.js` |
 | `companionStageName` | 3 | `tree`×3 | ⛔ DARK | — |
-| `read` | 3 | `root`×1 `tree`×2 | ✅ READ | `art.js`, `atwork.js`, `battle_turn.js` |
+| `interceptCondition` | 3 | `tree`×3 | ✅ READ | `battle_turn.js`, `intercept.js` |
 | `projectThreshold` | 3 | `root`×3 | ✅ READ | `projects.js` |
 | `projectTicks` | 3 | `root`×3 | ✅ READ | `projects.js` |
-| `requiresPoles` | 3 | `mechanic`×3 | ✅ READ | `braids.js` |
 | `reachesDepth` | 3 | `mechanic`×3 | ⛔ DARK | — |
-| `backlashRungNone` | 3 | `root`×3 | ✅ READ | `progression.js`, `app.js` |
-| `interceptCondition` | 3 | `tree`×3 | ✅ READ | `battle_turn.js`, `intercept.js` |
-| `opensAccess` | 2 | `tree`×2 | ✅ READ | `progression.js` |
+| `read` | 3 | `root`×1 `tree`×2 | ✅ READ | `art.js`, `atwork.js`, `battle_turn.js` |
+| `requiresPoles` | 3 | `mechanic`×3 | ✅ READ | `braids.js` |
 | `directsSubstrate` | 2 | `tree`×2 | ⛔ DARK | — |
 | `downtime` | 2 | `root`×2 | ⚠️ CI-ONLY | _1 test/script only_ |
-| `ongoing` | 2 | `mechanic`×2 | ✅ READ | `craftmechanics.js`, `gm.js`, `gm_registry.js` |
-| `pierce` | 2 | `tree`×1 `mechanic`×1 | ✅ READ | `capabilities.js`, `skill_battle.js` |
 | `innatePrecursor` | 2 | `root`×2 | ✅ READ | `progression.js`, `app.js` |
-| `progression` | 1 | `root`×1 | ✅ READ | `authormode.js`, `backfill.js`, `battle_turn.js` |
-| `resistDrop` | 1 | `mechanic`×1 | ⛔ DARK | — |
-| `theNames` | 1 | `root`×1 | ⛔ DARK | — |
-| `penetrationNote` | 1 | `mechanic`×1 | ⛔ DARK | — |
-| `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `choosing.js`, `corrections.js` |
-| `type` | 1 | `mechanic`×1 | ✅ READ | `battlescene.js`, `battle_turn.js`, `borncontract.js` |
-| `status` | 1 | `root`×1 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
-| `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `recovery_snapshots.js` |
-| `awaitingEngine` | 1 | `mechanic`×1 | ⛔ DARK | — |
-| `questions` | 1 | `mechanic`×1 | ✅ READ | `gm_registry.js`, `waygate.js`, `app.js` |
-| `killCost` | 1 | `mechanic`×1 | ✅ READ | `skill_battle.js` |
-| `wornBenefits` | 1 | `mechanic`×1 | ✅ READ | `undeath.js` |
+| `ongoing` | 2 | `mechanic`×2 | ✅ READ | `craftmechanics.js`, `gm.js`, `gm_registry.js` |
+| `opensAccess` | 2 | `tree`×2 | ✅ READ | `progression.js` |
+| `pierce` | 2 | `tree`×1 `mechanic`×1 | ✅ READ | `capabilities.js`, `skill_battle.js` |
 | `accord` | 1 | `root`×1 | ✅ READ | `combatants.js`, `progression.js`, `state.js` |
-| `emotions` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `awaitingEngine` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `carriesEmotion` | 1 | `mechanic`×1 | ⛔ DARK | — |
 | `clearsConditions` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `emotions` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `killCost` | 1 | `mechanic`×1 | ✅ READ | `skill_battle.js` |
+| `penetrationNote` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `progression` | 1 | `root`×1 | ✅ READ | `authormode.js`, `backfill.js`, `battle_turn.js` |
+| `questions` | 1 | `mechanic`×1 | ✅ READ | `gm_registry.js`, `waygate.js`, `app.js` |
 | `reflectCondition` | 1 | `tree`×1 | ✅ READ | `intercept.js` |
+| `resistDrop` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `status` | 1 | `root`×1 | ✅ READ | `art.js`, `assignments.js`, `authormode.js` |
+| `theNames` | 1 | `root`×1 | ⛔ DARK | — |
 | `timeReach` | 1 | `mechanic`×1 | ⛔ DARK | — |
+| `trails` | 1 | `mechanic`×1 | ✅ READ | `gm.js`, `recovery_snapshots.js` |
+| `type` | 1 | `mechanic`×1 | ✅ READ | `battle_turn.js`, `battlescene.js`, `borncontract.js` |
+| `uses` | 1 | `mechanic`×1 | ✅ READ | `backfill.js`, `choosing.js`, `corrections.js` |
+| `wornBenefits` | 1 | `mechanic`×1 | ✅ READ | `undeath.js` |
 <!-- ATLAS:END -->
 
 ---

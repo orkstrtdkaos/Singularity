@@ -15,6 +15,7 @@ import { canonLookRecord } from "./art.js";   // SNG-576: the shared look, shape
 import { advanceSeeking } from "./seeking.js"; // CCODE-222: a reason for the engine to bring someone to you
 import { battleRound, synthesizeOpponentSheet } from "./skill_battle.js";   // CCODE-113: an arc is CONTESTED with the same dice the player rolls
 import { applyNpcUpdates } from "./npcs.js";
+import { movedBecause } from "./npcgrown.js";   // CCODE-838
 import { presentOf } from "./witness.js";   // CCODE-812: who is here
 import { awayOnJob } from "./jobstate.js";
 import { activeCompany } from "./company.js";   // SNG-358: a holding's keeper must still be with you
@@ -432,7 +433,7 @@ export async function advanceDelegatedWork({ character, content, advanceAssignme
           // rather than having the engine invent an item transfer nobody authored.
           if (cost.standing && a.npcId && character?.npcRegistry?.[a.npcId]) {
             const n = character.npcRegistry[a.npcId];
-            n.relationship = (Number(n.relationship) || 0) + cost.standing;
+            movedBecause(n, cost.standing, "the errand you sent them on went wrong");   // CCODE-838
           }
           noteOnce(a.npcId, cost.line, 5);
         }

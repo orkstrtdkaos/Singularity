@@ -1,0 +1,247 @@
+/* Singularity — engine/regard.js
+ *
+ * CCODE-838 (SPEC_aevi_agent_architecture §26): WHAT SOMEBODY THINKS OF YOU COMES OF WHAT YOU DID FOR THEM.
+ * "just interacting with NPCs makes them devoted to you pretty quickly.. I think the relationship should be governed by their thinking... did you support their needs and wants or act against them? that way agents for the other
+ * side of an arc won't like you more just from talking to them." (Erik, 2026-12-14)
+ *
+ * The GM moved people by up to two a beat, and the GM likes a warm scene. After seven days of story a rope-hauler stood at ten out of ten. Now the GM only suggests. After a beat that could have mattered to somebody, one small call
+ * reads it from where each of them stands, beside what they want, and says: it served that, it cut against that, or neither. With no call, or no answer, a plain rule on the record decides.
+ *
+ * ⛔ WORDS AREN'T DEEDS. Talk, thanks, a meal, an answer, a promise to do it later: neither. A face you know is the one exception: up one, once, on the day you meet.
+ * ⛔ SOME THINGS NOBODY HAS TO JUDGE. A promise kept or broken, a debt paid, a quest of theirs brought further: the record has them, and they count without anybody's opinion.
+ * ⛔ SIDES ARE REAL. Somebody whose want is for your quest to fail never comes up while it runs, however the talk goes, and comes down each time you bring it further.
+ * ⛔ SLOW AT THE TOP. An ally and a devoted friend take days and deeds behind them. One scene moves somebody up by one, or by two when it cost you something.
+ * ⛔ NOBODY IS PUT BACK. Where people stand today is where they stand (Erik: "root cause, not save edits"). What was kept before this rule counts as history, and moves nothing again.
+ */
+import { callClaude, parseLooseJSON } from "./claude.js";
+import { smartClamp, namesMatch } from "./namematch.js";
+import { drivesOf, alike } from "./npcgrown.js";
+import { caseOf, behindWhat } from "./casefile.js";
+import { giverRegistryId } from "./quests.js";
+
+/** `scene` and `cost`: the most one scene brings somebody up, and the most when it cost the character something. `fall`: the most one beat brings them down. `people`: how many are weighed in one beat. `ally`, `devoted`: from what standing on, how many
+ *  days they have to have known the character, on how many different days they were helped, and how many times a promise was kept, a debt paid or something risked. */
+export const REGARD = { scene: 1, cost: 2, fall: 2, people: 4, wants: 8, told: 3600, log: 12, moves: 40, refused: 20, wait: 30000, ally: { from: 4, days: 3, helped: 2, kept: 1 }, devoted: { from: 7, days: 10, helped: 4, kept: 3 } };
+
+const arr = x => (Array.isArray(x) ? x : []), say = (x, n = 160) => smartClamp(String(x ?? "").replace(/\s+/g, " ").trim(), n).replace(/[.\s]+$/, ""), num = x => Number(x) || 0, low = x => String(x || "").trim().toLowerCase();
+
+// ── WORDS AND DEEDS ──
+const PLEASANT = /^(?:(?:just|only|simply|openly|plainly|kindly|quietly|gently|warmly|politely|honestly|calmly|carefully|briefly|again|also|then|did|has|have|had|was|were|is|are|kept|by|for|while|in|with)\s+)*(?:talk\w*|chat\w*|convers\w*|sp[eo]a?k\w*|spoken|sa(?:y|id|ys|ying)(?! nothing)|t(?:ell|old|ells|elling)(?! (?:nobody|no one|nothing))|ask\w*|answer\w*|repl(?:y|ied|ies|ying)|listen\w*|hear(?:d|s|ing)?|thank\w*|prais\w*|compliment\w*|greet\w*|welcom\w*|nod\w*|smil\w*|laugh\w*|jok\w*|agree\w*|promis\w*|swore|swear\w*|vow\w*|explain\w*|introduc\w*|apologi\w*|assur\w*|reassur\w*|comfort\w*|encourag\w*|sympath\w*|acknowledg\w*|respect\w*|trust\w*|believ\w*|admir\w*|look\w*(?! (?:after|for|into|through))|sat|sit(?:s|ting)?|ate|eat(?:s|ing)?|dr[aiu]nk\w*|walk\w* (?:beside|with)|st(?:ood|and\w*) (?:beside|with|by)|honest\w*|friendl\w*|kind(?:ly|ness)?|polite\w*|courteous\w*|open\w* up to|patien\w*|shar(?:e|ed|es|ing) (?:a |an |the |some |her |his |their |your )?(?:meal|supper|breakfast|bread|tea|drink|cup|word|words|story|stories|joke|laugh|moment|silence|name|thought|thoughts|feeling|feelings)|offer\w*|g[ai]ve\w* (?:her|his|their|your|a|an) (?:name|word|compliment|honest answer|answer|promise|smile|nod)|treat\w* \w+ (?:with|as|kindly|fairly|well)|sh[eo]w\w* (?:\w+ )?(?:respect|interest|kindness|patience|trust|concern|sympathy))\b/i;
+const WHO = /^(?:(?:and|but|then|she|he|they|you|it|the character|the traveler|the player)\s+)+/i;
+/** Is this only talk: every part of it words, company or good manners? "Told the guard off and paid her fine" isn't. `you`: the character's name. Pure. */
+export function onlyTalk(text, you = "") {
+  const names = String(you || "").split(/\s+/).filter(w => w.length > 2).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), own = names.length ? new RegExp(`^(?:(?:${names.join("|")})\\s+)+`, "i") : null;
+  const parts = String(text || "").replace(/\blook(?:s|ed|ing)? after\b/gi, "tended").split(/\s*[,;.]\s*|\s+(?:and|then|while|before|after)\s+/i).map(p => { let s = p.trim(); for (let i = 0; i < 2; i++) { if (own) s = s.replace(own, ""); s = s.replace(WHO, ""); } return s; }).filter(Boolean);
+  return !parts.length || PLEASANT.test(parts[0]) && parts.slice(1).every(p => PLEASANT.test(p) || !DEED.test(p));
+}
+/** A part that isn't talk by its first word still has to have something done in it. */
+const DEED = /\b(?:paid|pays?|pulled|carried|carries|hauled|held off|fought|fights?|mended|healed|saved|freed|found|brought|gave up|gave (?:him|her|them|back)|handed|returned|stole|took|broke|cut|burn\w*|hid|guarded|shielded|bled|risked|went back|fixed|repaired|built|won|lost|stopped|rescued|cleared|untied|lifted|worked|followed|fetched|buried|tended|bound|kept (?:watch|the|his|her|their))\b/i;
+
+/** What the character did, said to the player: "you carried her load down". Pure. */
+/** A promise without its own opening: "Vell Saumblau promised Ansel Orrow she will come back" is "to come back". */
+const promised = (text, name = "") => { const t = say(text, 200), first = String(name).split(/\s+/)[0], m = first && new RegExp(`^(?:${first.replace(/[^\p{L}\p{N}]/gu, ".")}[^,.;]{0,40}?|you|she|he|they)\\s+(?:has |have )?promised\\s+[^,.;]{0,60}?\\b(?:that\\s+)?(?:(?:she|he|they|you)\\s+(?:will|would|['’]ll)|to)\\s+(.+)$`, "iu").exec(t); return m ? `to ${m[1].replace(/\band will\b/g, "and")}` : t; };
+const asYou = (text, name = "") => { let s = say(text, 140); for (const w of [...String(name).split(/\s+/), "you", "she", "he", "they"]) if (w && low(s).startsWith(`${low(w)} `)) s = s.slice(w.length + 1); return s ? `you ${s.replace(/^\p{Lu}(?=\p{Ll})/u, l => l.toLowerCase())}` : ""; };
+
+// ── WHAT THEY WANT ──
+/** Everything on record of what somebody wants, needs, fears or won't have, each `{ text, secret }`: their sheet's, what grew, what they wanted last, and the quest they gave. `authored` is their sheet's drives. Pure. */
+export function wantsOf(character, entry, { authored = null, quests = [], day = null, rung = null } = {}) {
+  const d = drivesOf(authored, entry, { day, rung }) || {}, m = entry?.mind || {}, out = [], add = (t, { as = "", secret = false } = {}) => { const of = say(t); if (of && !out.some(o => alike(o.of, of))) out.push({ text: `${as}${of}`, of, ...(secret ? { secret: true } : {}) }); };
+  for (const q of quests) if (q.giver === entry?.id) add(`“${q.title}” to come out well${q.objective ? `: ${q.objective}` : ""}`);
+  for (const t of arr(d.wants)) add(t); if (!arr(d.wants).length && d.driveSummary) add(d.driveSummary); if (m.wants) add(m.wants);
+  for (const t of [...arr(d.keepsBack), m.hides].filter(Boolean)) add(t, { as: "that this stays hidden: ", secret: true });
+  for (const t of arr(d.fears)) add(t, { as: "not this, which they fear: " }); for (const t of [...arr(d.refuses), ...arr(d.pushesBackWhen)]) add(t, { as: "not this, which they won't have: " });
+  return out.slice(0, REGARD.wants).map(({ of, ...w }) => w);
+}
+
+// ── SIDES ──
+/** The quest somebody is against, while the character is still on it: `{ quest, title, want }`, or null. Pure. */
+export function sideOf(character, entry) {
+  const a = entry?.regard?.against, q = a && arr(character?.quests).find(x => x?.id === a.quest);
+  return q && q.status === "active" ? { quest: q.id, title: q.title || a.title, want: a.want || "" } : null;
+}
+/** Somebody has been found to be against a quest, or no longer to be. Changes `entry`. */
+export function setSide(character, entry, questId, { want = "", day = null } = {}) {
+  if (!entry) return null;
+  const q = questId && arr(character?.quests).find(x => x?.status === "active" && (x.id === questId || low(x.title) === low(questId)));
+  if (!q) { if (entry.regard?.against && !questId) delete entry.regard.against; return null; }
+  const r = entry.regard = entry.regard || {}, was = r.against;
+  r.against = { quest: q.id, title: q.title || q.id, day: was?.quest === q.id ? was.day : day, ...(say(want) || was?.want ? { want: say(want) || was.want } : {}) };
+  return r.against;
+}
+
+// ── HOW FAR BACK IT GOES ──
+/** What lies between the character and somebody: days known, different days they were helped on, and how often something weighed more than a hand lent. Promises come from what was to come, and everything else from `entry.regard`. Pure. */
+export function sharedTime(character, entry, day = null) {
+  const kept = arr(character?.toCome).filter(e => e.came === "kept" && !e.hidden && e.owes?.id === "you" && e.to?.id === entry?.id), r = entry?.regard || {}, met = entry?.firstMet?.day;
+  return { days: met != null && day != null ? Math.max(0, day - met) : 0, helped: new Set([...arr(r.days), ...kept.map(e => e.on?.day).filter(d => d != null)]).size, kept: kept.length + num(r.big) };
+}
+const NTH = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], many = (n, one, more) => `${NTH[n] || n} ${n === 1 ? one : more}`;
+/** What is still missing before they stand at `to`, in plain words, or null. Pure. */
+export function stillLacks(character, entry, to, day = null) {
+  const g = to >= REGARD.devoted.from ? REGARD.devoted : to >= REGARD.ally.from ? REGARD.ally : null; if (!g) return null;
+  const s = sharedTime(character, entry, day), l = [s.days < g.days && `${many(g.days, "day", "days")} of knowing each other (${s.days} so far)`, s.helped < g.helped && `help on ${many(g.helped, "day", "different days")} (${s.helped} so far)`, s.kept < g.kept && `${many(g.kept, "promise kept, debt paid or risk taken", "promises kept, debts paid or risks taken")} for them (${s.kept} so far)`].filter(Boolean);
+  return l.length ? `${g === REGARD.devoted ? "devotion" : "an ally"} takes ${l.join(", and ")}` : null;
+}
+
+// ── THE MOVE ──
+/** ⛔ THE ONE DOOR. Moves somebody by what was found, as far as the rules let it, and writes down why. `v`: { did: "served" | "crossed", want, by, secret, cost, big, promise, from }. `by` is what the character did. `scene`: one name for one scene of one day.
+ *  Changes `entry`; returns what came of it, `{ id, name, was, by, now, want, how, held, from }`, or null when there was nothing to do. */
+export function stand(character, entry, v, { day = null, scene = "", turn = null } = {}) {
+  if (!entry || !v || /^dead/i.test(entry.status || "")) return null;
+  const was = num(entry.relationship), r = entry.regard = entry.regard || {}, log = arr(r.log), up = v.did === "served", here = log.filter(l => l.scene === scene), same = l => l.did === v.did && alike(l.want || l.how, v.want || v.by);
+  if (!up && turn != null && log.some(l => l.turn === turn && l.by < 0)) return null;   // one beat cuts them once, whoever noticed it first
+  if (!up && here.some(l => l.by < 0 && same(l))) return null;   // …and one want, crossed again in the same scene, is the same quarrel
+  let by = 0, held = "";
+  if (!up) by = Math.max(-10 - was, -Math.min(REGARD.fall, v.big ? 2 : 1));
+  else {
+    const side = sideOf(character, entry), got = here.reduce((n, l) => n + Math.max(0, l.by), 0), most = v.cost ? REGARD.cost : REGARD.scene;
+    if (!v.face && !side) { if (day != null) r.days = [...new Set([...arr(r.days), day])].slice(-REGARD.log); if ((v.big || v.cost) && !v.promise && !here.some(l => l.big && same(l))) r.big = num(r.big) + 1; }
+    if (side) held = `they are on the other side of “${side.title}”`;
+    else if (got >= most) held = "one scene moves them once";
+    else if (was >= 10) held = "they can't think more of you than they do";
+    else while (by < most - got && was + by < 10) { const no = stillLacks(character, entry, was + by + 1, day); if (no) { held = no; break; } by++; }
+  }
+  if (!by && here.some(same)) return null;   // it has been written down for this scene already
+  entry.relationship = was + by; if (v.face) r.face = day ?? 0;
+  const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}) };
+  r.log = [...log, row].slice(-REGARD.log);
+  return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(v.secret ? { secret: true } : {}) };
+}
+
+// ── WHAT THE GM SUGGESTS ──
+/** The GM's word on somebody, off their entry in `npcUpdates`: { delta, want, by, note }, or null. Pure. */
+export function suggested(u) {
+  const delta = Math.max(-2, Math.min(2, Math.round(Number(u?.relationshipDelta) || 0))); if (!delta) return null;
+  const w = u.relationshipWhy; return { delta, want: say(w?.want), by: say(typeof w === "string" ? w : w?.did || w?.by), cost: say(w?.cost), note: say(u.note, 200) };
+}
+/** Met today, and nothing has passed between them yet: the one time that good company is worth something. Pure. */
+export const newFace = (character, entry, day) => num(entry?.relationship) === 0 && day != null && entry?.firstMet?.day === day && entry.regard?.face == null && !arr(entry.regard?.log).some(l => l.by) && !sideOf(character, entry) && !behindWhat(character, entry).length;
+const FACE = { did: "served", face: true, from: "face", by: "you met, and it went well", want: "" };
+/** ⛑ WITH NOBODY TO JUDGE IT: the rule on the record. Down is believed. Up has to name something they want, and something DONE for it; and somebody with a hand in what the character is looking into isn't won by less than a cost. → { verdict } or { no }. Pure. */
+export function byTheRule(character, entry, s, { day = null } = {}) {
+  if (s.delta < 0) return { verdict: { did: "crossed", want: s.want, by: asYou(s.by, character?.name) || s.note || "the way you dealt with them", big: s.delta <= -2, from: "rule" } };
+  if (!s.by || (onlyTalk(s.by, character?.name) && !s.cost)) return newFace(character, entry, day) ? { verdict: FACE } : { no: s.by ? "that was talk" : "it didn't say what was done for them" };
+  if (!s.want) return { no: "it named nothing they want" };
+  if (behindWhat(character, entry).length && !s.cost) return { no: "they had a hand in what you are looking into" };
+  return { verdict: { did: "served", want: s.want, by: asYou(s.by, character?.name), ...(s.cost ? { cost: s.cost } : {}), from: "rule" } };
+}
+
+// ── WHAT THE RECORD SAYS BY ITSELF ──
+/** Every promise of the character's to somebody that has come out, and every quest brought further, since this was last looked at: `[{ entry, v }]` for `stand`. ⛔ The first look at a save counts nothing: what had happened before this rule has had its say.
+ *  Changes the character (what has been counted). `paid`: the ids of people a debt was paid to in this beat. */
+export function fromTheRecord(character, { paid = [] } = {}) {
+  const k = character._regard = character._regard || {}, first = !k.quests, reg = character.npcRegistry || {}, out = [], of = id => reg[id] || Object.values(reg).find(n => n?.id === id) || null;
+  for (const e of arr(character.toCome)) {
+    if (e.weighed || e.hidden || e.owes?.id !== "you" || !e.to?.id || (e.came !== "kept" && e.came !== "broken")) continue;
+    e.weighed = true; const entry = of(e.to.id); if (first || !entry) continue;
+    out.push({ entry, v: { did: e.came === "kept" ? "served" : "crossed", want: `what you promised them: ${promised(e.text, character?.name)}`, by: e.came === "kept" ? "you kept your word" : "you didn't keep your word", big: true, promise: true, from: "record" } });
+  }
+  for (const id of new Set(paid)) { const entry = of(id); if (entry) out.push({ entry, v: { did: "served", want: "what you owed them", by: "you paid your debt", big: true, from: "record" } }); }
+  const seen = k.quests || {}, now = {};
+  for (const q of arr(character.quests)) {
+    if (!q?.id) continue; const n = arr(q.completedStages).length, over = q.status !== "active", was = seen[q.id]; now[q.id] = { n, ...(over ? { over: true } : {}) };
+    if (first || !was || was.over) continue;
+    const won = over && /^(?:completed|resolved|done)$/i.test(q.status), step = n > was.n || won; if (!step) continue;
+    const said = won ? `you saw “${q.title}” through` : `you brought “${q.title}” further`, gid = giverRegistryId(reg, q.giver), giver = gid ? of(gid) : null;
+    if (giver && !(giver.regard?.against?.quest === q.id)) out.push({ entry: giver, v: { did: "served", want: `“${q.title}” to come out well`, by: said, ...(won ? { big: true } : {}), from: "record" } });
+    for (const p of Object.values(reg)) if (p?.regard?.against?.quest === q.id) out.push({ entry: p, v: { did: "crossed", want: p.regard.against.want || `“${q.title}” to fail`, by: said, secret: true, side: true, from: "record" } });
+  }
+  k.quests = now;
+  return out;
+}
+
+// ── THEIR OWN MIND ON IT ──
+const WENT = { crit_success: "it worked, better than anybody could expect", success: "it worked", partial: "it half worked", failure: "it didn't work", crit_failure: "it went badly wrong" };
+/** The question, for everybody in the beat at once. `rows`: [{ person, wants, day }]. `quests`: what the character is on, [{ id, title, objective }]. `beat`: { words, degree, told, counted }. Pure. */
+export function regardAsk(character, rows, { words = "", degree = null, told = "", quests = [], counted = [] } = {}) {
+  const you = character?.name || "the character", L = i => "ABCDEFGHIJ"[i];
+  const system = `You weigh one moment of a story, from where each of a few people stands. For each of them you answer one thing: did what ${you} DID in this moment serve something that person wants or needs, cut against it, or neither?
+- Words aren't deeds. Talking, asking, listening, answering, thanking, praising, being honest or polite, eating together, keeping somebody company, agreeing with them, and promising to do something later are all "neither", however warm it was and however pleased they look.
+- "served": something was done that brought a want or need of theirs closer, and it came off. Say which want.
+- "crossed": something was done that set a want of theirs back, or gave away what they keep hidden, or helped whoever is against them. It is crossed however politely it was done, and whether or not they show it.
+- Only what they could come to know of counts. What was done behind their back, and left no sign, is "neither" for now.
+- Judge each by their OWN wants, not by whether ${you} was good. Somebody who wants one of ${you}'s quests to fail is against ${you}, even while they smile, trade or help with something else: say which quest. Only when their wants, or what lies behind them, show it. Nearly nobody is.
+- "cost": only if ${you} gave up or risked something real for them in this moment: blood, safety, money that mattered, something ${you} wanted too. Otherwise leave it empty.
+- Nearly always the answer is "neither".
+"want" is the number of one of their wants in the list, or, if none fits, what they plainly need in this moment, in at most 12 words. "did" is what ${you} did, in at most 12 plain words, written to ${you}: "you carried her load down the steps", never "she" or "her own" for ${you}.
+Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": ""}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. For somebody written down below as against one already, it is "turned" when they have truly given that up, and empty otherwise.`;
+  const one = ({ person: p, wants }, i) => [`${i + 1}. ${p.name}${p.role ? `, ${say(p.role, 100)}` : ""}${p.statusNote ? `. ${say(p.statusNote, 180)}` : ""}.`,
+    wants.length ? `   What they want or need:\n${wants.map((w, j) => `   ${j + 1}) ${w.text}`).join("\n")}` : "   Nobody has written down what they want. Go by who they are and what they plainly need here.",
+    ...[sideOf(character, p)].filter(Boolean).map(s => `   Against ${quests.findIndex(q => q.id === s.quest) >= 0 ? L(quests.findIndex(q => q.id === s.quest)) : `“${s.title}”`} already${s.want ? `: they want ${s.want}` : ""}.`), ...caseOf(character, p).slice(-1).map(a => `   What lies behind it all, which ${you} hasn't found out: ${say(a, 420)}.`)].join("\n");
+  const user = [`THE PEOPLE:\n${rows.map(one).join("\n")}`, quests.length ? `WHAT ${you.toUpperCase()} IS ON:\n${quests.map((q, i) => `${L(i)}. ${q.title}${q.objective ? `: ${say(q.objective, 200)}` : ""}`).join("\n")}` : null,
+    `WHAT ${you.toUpperCase()} DID: ${say(words, 700) || "waited"}.${WENT[degree] ? ` How that went: ${WENT[degree]}.` : ""}`, `HOW IT WAS TOLD (to ${you}, who is "you" in it):\n${smartClamp(String(told), REGARD.told)}`,
+    counted.length ? `COUNTED ALREADY, so don't count it again:\n${counted.map(c => `- ${c}`).join("\n")}` : null].filter(Boolean).join("\n\n");
+  return { system, user };
+}
+/** The answer, bounded and held against the same rules: `rows[i].found` as a verdict for `stand`, or null for "neither"; `sides` is the quest each is against, "" for somebody who has turned, or null when it says nothing new; `dropped` is what it said that wasn't taken. Null when there is no answer in it. Pure. */
+export function readRegard(raw, rows, { quests = [], you = "" } = {}) {
+  let o = raw; if (typeof raw === "string") { try { o = parseLooseJSON(raw); } catch { return null; } }
+  if (!Array.isArray(o?.people)) return null;
+  const found = rows.map(() => null), sides = rows.map(() => undefined), dropped = [];
+  for (const x of o.people) {
+    const i = Number(x?.n) - 1, row = rows[i]; if (!row || sides[i] !== undefined) continue;
+    const q = quests["ABCDEFGHIJ".indexOf(String(x.against || "").trim().charAt(0).toUpperCase() || "?")] || null; sides[i] = /^turned\b/i.test(say(x.against)) ? "" : /^[a-j]\.?$/i.test(String(x.against || "").trim()) && q ? q.id : null;
+    const did = low(x.it); if (did !== "served" && did !== "crossed") continue;
+    const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : say(x.want, 120)), by = say(x.did, 140), sacrifice = /^(?:none|nothing|no|empty|n\/a|0)$/i.test(say(x.cost)) ? "" : say(x.cost, 100), no = why => dropped.push({ name: row.person.name, did, by, why });
+    if (!want) { no("it named nothing they want"); continue; }
+    if (!by) { no("it didn't say what was done"); continue; }
+    if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }
+    found[i] = { did, want, by: asYou(by, you), from: "mind", ...(w?.secret || sides[i] || did === "crossed" && row.person.regard?.against ? { secret: true } : {}), ...(did === "served" && sacrifice ? { cost: sacrifice } : {}) };
+  }
+  return { found, sides, dropped };
+}
+/** Ask. Nobody waits for it. Never throws: whatever goes wrong, `error` says what, and the rule decides. */
+export async function askRegard(character, rows, beat = {}, { call = callClaude, wait = REGARD.wait, clock = () => Date.now() } = {}) {
+  const at = clock(); let meta = null, timer = null;
+  const done = x => ({ ms: clock() - at, read: meta?.usage ? num(meta.usage.input_tokens) + num(meta.usage.cache_creation_input_tokens) + num(meta.usage.cache_read_input_tokens) : 0, wrote: num(meta?.usage?.output_tokens), ...x });
+  try {
+    const { system, user } = regardAsk(character, rows, beat);
+    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "regard", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
+    const r = readRegard(raw, rows, { quests: beat.quests || [], you: character?.name || "" });
+    return r ? done(r) : done({ found: null, error: "the answer had no list in it" });
+  } catch (err) { return done({ found: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
+}
+
+/** THE WHOLE BEAT, weighed: what was found for each, or with no answer the rule, put through the one door. `rows`: [{ person, wants, s }], `s` being what the GM suggested. Changes the people; returns { moves, refused } for the log. */
+export function weigh(character, rows, r, at = {}) {
+  const moves = [], refused = [], go = (row, v) => { const m = stand(character, row.person, v, at); if (m) moves.push(m); };
+  rows.forEach((row, i) => {
+    const s = row.s, no = why => { if (s) refused.push({ name: row.person.name, delta: s.delta, by: s.by || s.note || "", why }); };
+    if (!r?.found) { if (!s) return; const x = byTheRule(character, row.person, s, at); if (x.verdict) go(row, x.verdict); else no(x.no); return; }
+    if (r.sides[i] != null) setSide(character, row.person, r.sides[i], { want: r.found[i]?.did === "crossed" ? r.found[i].want : "", day: at.day });
+    const v = r.found[i];
+    if (v) { go(row, v); if (s && Math.sign(s.delta) !== (v.did === "served" ? 1 : -1)) no(`to them it was the other way: ${v.by}`); return; }
+    if (s?.delta > 0 && newFace(character, row.person, at.day)) return go(row, FACE);
+    no("it neither helped nor hurt anything they want");
+  });
+  return { moves, refused };
+}
+/** The log, on the save, for Machine and the test report. Returns it. */
+export function noteRegard(log, { r = null, moves = [], refused = [], day = null } = {}, at = new Date().toISOString()) {
+  const l = Object.assign(log || {}, { since: at, beats: 0, asked: 0, failed: 0, ms: 0, read: 0, wrote: 0, up: 0, down: 0, held: 0, talk: 0, moves: [], refused: [], ...log });
+  l.beats++; if (r) { l.asked++; l.ms += r.ms || 0; l.read += r.read || 0; l.wrote += r.wrote || 0; if (r.error) { l.failed++; l.error = r.error; } }
+  for (const m of moves) { if (m.by > 0) l.up++; else if (m.by < 0) l.down++; else l.held++; }
+  l.talk += refused.filter(x => x.delta > 0).length; l.moves = [...l.moves, ...moves.map(m => ({ day, ...m }))].slice(-REGARD.moves);
+  l.refused = [...l.refused, ...refused.map(x => ({ day, ...x })), ...arr(r?.dropped).map(x => ({ day, name: x.name, by: x.by, why: x.why, mind: true }))].slice(-REGARD.refused);
+  return l;
+}
+
+// ── WHAT IS SHOWN ──
+/** Who in this beat is weighed, the ones it was about first: [{ person, s }]. `here`: the names in the scene. `suggest`: Map of id → what the GM suggested. `not`: names that have a bond of their own (companions, other players). Pure. */
+export function whoIsWeighed(character, { here = [], words = "", suggest = new Map(), not = [] } = {}) {
+  const reg = Object.values(character?.npcRegistry || {}).filter(p => p?.id && p.name && !/^dead/i.test(p.status || "") && !not.some(n => namesMatch(n, p.name))), out = [];
+  const add = p => { if (p && !out.some(o => o.person === p)) out.push({ person: p, s: suggest.get(p.id) || null }); }, spoken = low(words);
+  for (const id of suggest.keys()) add(reg.find(p => p.id === id)); const there = here.map(n => reg.find(p => namesMatch(n, p.name))).filter(Boolean);
+  for (const p of there) if (p.name.split(/\s+/).some(w => w.length > 2 && spoken.includes(low(w)))) add(p);
+  for (const p of there) add(p);
+  return out;
+}
+/** The changes on a person's page, the newest first: [{ by, day, how, want, held }]. ⛔ A want they keep hidden isn't named to the player. `all`: developer play, with everything, and what was held back. Pure. */
+export function regardShown(entry, { all = false } = {}) {
+  return arr(entry?.regard?.log).filter(l => l.by || all).map(l => ({ by: l.by, day: l.day ?? null, how: l.how, want: l.want ? (l.secret && !all ? "something they keep to themselves" : l.want) : "", did: l.did, ...(all && l.held ? { held: l.held } : {}), ...(all ? { from: l.from } : {}) })).reverse();
+}
+/** For the GM's line about somebody who is in the scene: whose side they are on, and what last moved them. Pure. */
+export function regardForGM(character, entry) {
+  const side = sideOf(character, entry), l = arr(entry?.regard?.log).filter(x => x.by).at(-1);
+  return `${side ? ` ⛔ ON THE OTHER SIDE of “${side.title}”${side.want ? `: they want ${side.want}` : ""}. They may be courteous, deal, or use the character. Talk doesn't win them, and ${character?.name || "the character"} hasn't been told this.` : ""}${l ? ` WHAT LAST MOVED THEM: ${l.by > 0 ? "warmer" : "cooler"}${l.day != null ? ` on day ${l.day}` : ""}, because ${l.how}${l.want ? ` (${l.did === "served" ? "it served" : "it cut against"} this: ${l.want})` : ""}.` : ""}`;
+}

@@ -10,12 +10,14 @@ export const WORKERS = {
   "intent-parse": { ...READS, name: "What you mean" }, "fight-move": { ...READS, name: "Your move" },
   "canon-keeper": { icon: "📖", name: "Canon keeper" }, "npc-mind": { icon: "🎭", name: "A mind" }, "mind-short": { icon: "🎭", name: "A mind", short: true },
   "gm-narrate": TELLS, "gm-narrate-fast": TELLS, "gm-narrate-rich": TELLS, "party-round": TELLS, "gm-retell": { icon: "✒️", name: "Telling it again" }, "gm-meta": { icon: "💬", name: "An answer" }, "combat-quick-beat": { icon: "⚔️", name: "The round" },
-  continuity: { icon: "🧷", name: "Continuity" }, "npc-step": { icon: "🕰️", name: "Their own wants" }, "how-it-ended": { icon: "⌛", name: "How it came out" }, "case-file": { icon: "🗝️", name: "What lies behind it" }, "world-tick": { icon: "⏳", name: "The world" }, "nemesis-choose": { icon: "🗡️", name: "A nemesis" }, "story-lived": { icon: "🧵", name: "Their story" },
+  continuity: { icon: "🧷", name: "Continuity" }, "npc-step": { icon: "🕰️", name: "Their own wants" }, "how-it-ended": { icon: "⌛", name: "How it came out" }, regard: { icon: "⚖️", name: "What they make of it" }, "case-file": { icon: "🗝️", name: "What lies behind it" }, "world-tick": { icon: "⏳", name: "The world" }, "nemesis-choose": { icon: "🗡️", name: "A nemesis" }, "story-lived": { icon: "🧵", name: "Their story" },
   "image-prompt": { icon: "🖼️", name: "A picture" }, "battle-scene": { icon: "🖼️", name: "A picture of the fight" }, "picture-check": { icon: "🔎", name: "Looking at a picture" }, generate: { icon: "🧬", name: "Somebody or something new" }, "bio-gen": { icon: "🧬", name: "A biography" },
   chronicle: SCRIBE, "chronicle-compress": SCRIBE, "codex-summarise": CODEX, "codex-adjudicate": CODEX,
 };
 /** How many calls of one turn are kept. */
 export const KEPT = 24;
+/** How long reading the words may take before the row says how much was written for it, in ms. It is a short answer: long means it was asked for too much, or the line was slow. */
+export const SLOW = 8000;
 const kindOf = task => WORKERS[task] || { icon: "⚙️", name: String(task || "a call").replace(/^_/, "") };
 
 /** A new turn. What read the player's words for it was asked just before, and comes along. Pure. */
@@ -29,9 +31,9 @@ export const begins = (turn, { id, task, who = null, at = 0 } = {}) => ({ ...tur
 export const ends = (turn, { id, ok = true, at = 0, read = 0, wrote = 0 } = {}) => ({ ...turn, list: (turn?.list || []).map(c => (c.id === id ? { ...c, state: ok ? "done" : "failed", ms: Math.max(0, at - c.at), read, wrote } : c)) });
 
 /** The row: an icon and a name for each, in the order they were asked, and how it stands with each. Pure. */
-export const rowOf = turn => (turn?.list || []).map(c => { const k = kindOf(c.task); return { icon: k.icon, name: c.who || k.name, short: !!k.short, state: c.state, seconds: c.state === "working" ? null : c.ms / 1000 }; });
-/** What the turn came to: how many were asked, how long the reader waited (from their act to the end of the telling; null while it is still being told), and the tokens. What read their words came before they said "Do it", and how long they thought it over is theirs. Pure. */
+export const rowOf = turn => (turn?.list || []).map(c => { const k = kindOf(c.task); return { icon: k.icon, name: c.who || k.name, short: !!k.short, state: c.state, seconds: c.state === "working" ? null : c.ms / 1000, ...(c.state === "done" && k.before && c.ms >= SLOW ? { slow: c.wrote || 0 } : {}) }; });
+/** What the turn came to: how many were asked, how long the reader waited (from their act to the end of the telling; null while it is still being told), and the tokens. ⛔ CCODE-839 (Aevi's F235): reading their words is waited for too, and it was left out: 20 seconds of 41. What they took to answer a question in between is theirs, so it is counted by what each reading took. Pure. */
 export function sumOf(turn) {
   const list = turn?.list || [], told = list.filter(c => kindOf(c.task).tells && c.state !== "working").pop(), from = list.filter(c => !kindOf(c.task).before).map(c => c.at);
-  return { asked: list.length, working: list.filter(c => c.state === "working").length, failed: list.filter(c => c.state === "failed").length, waited: told ? told.at + told.ms - Math.min(...from) : null, read: list.reduce((n, c) => n + (c.read || 0), 0), wrote: list.reduce((n, c) => n + (c.wrote || 0), 0) };
+  return { asked: list.length, working: list.filter(c => c.state === "working").length, failed: list.filter(c => c.state === "failed").length, waited: told ? told.at + told.ms - Math.min(...from) + list.filter(c => kindOf(c.task).before && c.state !== "working" && c.at <= told.at).reduce((n, c) => n + (c.ms || 0), 0) : null, read: list.reduce((n, c) => n + (c.read || 0), 0), wrote: list.reduce((n, c) => n + (c.wrote || 0), 0) };
 }

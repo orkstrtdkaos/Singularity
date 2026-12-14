@@ -251,6 +251,8 @@ export function closeForGM(character, { quests = null, way = null } = {}) {
 }
 /** What the check after a telling holds as the GM's alone. Not the one that is meant to come out; one that goes cold isn't. Pure. */
 export const caseSecrets = (character, { quests = null, but = [] } = {}) => { const ends = closingNow(character, { quests }); return openCases(character).filter(r => r.on && (r !== ends || r.ending === "cold") && !but.includes(r.id)).slice(0, 3).map(r => ({ text: line(`What lies behind "${r.ask}", and ${youOf(character)} doesn't know: ${bare(r.answer)}.`, 420), day: r.since ?? null, tense: "is", secret: true, from: "case", at: null, told: true })); };
+/** CCODE-838: the open questions with this person in the answer, where the question leads to a quest or an arc: they had a hand in what the character is looking into. Pure. */
+export const behindWhat = (character, person) => openCases(character).filter(r => isBigger(r) && person?.name && arr(r.by).some(n => sameName(n, person.name)));   // CCODE-838: whose hand is in what the character is looking into, where that leads to a quest or an arc
 /** What this person did or keeps hidden, as their own mind is told it. Pure. */
 export const caseOf = (character, person) => [...openCases(character), ...coldCases(character)].filter(r => person?.name && arr(r.by).some(n => sameName(n, person.name))).slice(-2).map(r => r.answer);
 

@@ -12,6 +12,7 @@
 
 import { SUBS, syncParentAttributes } from "./progression.js";
 import { isMinorSubject } from "./art.js";
+import { movedBecause } from "./npcgrown.js";   // CCODE-838
 import { smartClamp, namesMatch } from "./namematch.js"; // SNG-152 (missed in the first sweep — see below)
 import { BOND_TYPES, ROMANTIC_STAGES, applyNpcUpdates, findExistingNpc, normalizeSex, mergePeople} from "./npcs.js"; // SNG-207/213: register + correct reuse the registry helpers
 import { shownFacts } from "./claims.js";
@@ -226,7 +227,7 @@ export function applyStateOps(character, ops = [], ctx = {}) {
         let did = false;
         if (op.bondType != null && (op.bondType === "" || BOND_TYPES.includes(op.bondType))) { n.bondType = op.bondType || null; if (op.bondType !== "romantic") n.bondStage = null; did = true; }
         if (op.bondStage != null && (op.bondStage === "" || ROMANTIC_STAGES.includes(op.bondStage)) && n.bondType === "romantic") { n.bondStage = op.bondStage || null; did = true; }
-        if (Number.isFinite(Number(op.relationship))) { n.relationship = clampN(op.relationship, -10, 10); did = true; }
+        if (Number.isFinite(Number(op.relationship))) { movedBecause(n, clampN(op.relationship, -10, 10) - (Number(n.relationship) || 0), "it was put right", { day: ctx?.day ?? null }); n.relationship = clampN(op.relationship, -10, 10); did = true; }   // CCODE-838
         if (!did) { refused.push({ op, reason: "no valid bond field to correct" }); break; }
         log(character, { kind: "bond", id: op.id, from, to: { bondType: n.bondType, bondStage: n.bondStage, relationship: n.relationship }, why }, ctx);
         applied.push({ bond: op.id });

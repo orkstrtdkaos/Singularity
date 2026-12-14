@@ -71,6 +71,7 @@ import { priceLine } from "./economy.js";   // SNG-302: what a thing fetches HER
 import { reachableDeadForGM } from "./death.js"; // SNG-209: the dead who are NOT gone — reachable in the death state, latent hooks
 import { undeadForGM } from "./undeath.js";     // §48: and the ones who are not gone because they are standing up
 import { threatToPlayer, guardiansFor, worldRoster } from "./worldtick.js"; // SNG-310: the mark the world engine leaves for the GM to narrate
+import { regardForGM } from "./regard.js";   // CCODE-838
 import { npcRegistryForGM, npcQuestSeedBlock, bearersOf, carriedForGM, findExistingNpc, agesMissingForGM, whoCouldBeHere} from "./npcs.js";
 import { debtRefusalAt } from "./holdings.js";   // §177: "The GM block reads it" — now it does
 import { presenceForGM, resolvePresence } from "./presence.js";   // SPEC_npc_presence_cadence: who the day could offer
@@ -248,7 +249,7 @@ export const GM_CONTEXT = [
     build: (env) => env.time.label },
   { key: "npcRegistryDetail", slot: "people", changes: "turn", builder: "npcs.npcRegistryForGM", carries: ["known people", "bonds", "gender/pronouns"],
     reachedBy: "always", spec: "§13", views: ALL,
-    build: (env) => npcRegistryForGM(env.character, { people: env.CONTENT?.npcs || null, locationId: env.character.currentLocationId, sceneNpcNames: (env.sceneState?.npcsPresent || []).map(n => n.name), interiority: env.CONTENT?.npcInteriority, communityId: env.location?.communityId ?? null, rules: env.CONTENT?.rules, saidNo: (n, me) => noForGM(n, me, env.worldDay ?? null) }) }, // SNG-233 §2b: drives fold into the NPC block
+    build: (env) => npcRegistryForGM(env.character, { people: env.CONTENT?.npcs || null, locationId: env.character.currentLocationId, sceneNpcNames: (env.sceneState?.npcsPresent || []).map(n => n.name), interiority: env.CONTENT?.npcInteriority, communityId: env.location?.communityId ?? null, rules: env.CONTENT?.rules, saidNo: (n, me) => noForGM(n, me, env.worldDay ?? null), stands: n => regardForGM(env.character, n) }) }, // SNG-233 §2b: drives fold into the NPC block
   // ✅ ERIK 2026-09-12 ("I can't find the Radiant guy who helped finish the Made Gate... the GM doesn't recall him at all"): Bryn Callowell
   // was minted on d14 (twice) and never entered KNOWN PEOPLE — a minted person is registered only by a `meet`, and the GM saw minted people
   // only at their home place. 14 of Silas's 21 minted people sat in that limbo. This row shows every one of them, everywhere, with the id

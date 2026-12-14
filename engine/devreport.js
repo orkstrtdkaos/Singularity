@@ -144,6 +144,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     continuity: c._continuity || null,
     // CCODE-823 (§19): what came to its end, read off the record: how many, how each came out, and (`days`) how much was open on each of the last days, by kind, so a long story can be held against a short one.
     ends: c._ends || null,
+    // CCODE-838 (§26): how people came to think of the character: every move with the want behind it, what held one back, what the GM suggested that wasn't taken, and what asking cost. Dev eyes: a want here may be one they hide.
+    regard: c._regard ? (({ quests, n, ...rest }) => rest)(c._regard) : null,
     // CCODE-824 (§18): the questions the story left open, and what was decided of each: a mystery, a promise, a mood, or the same as another; where it leads and why; clues found, and clues told that aren't on any file. Never an answer.
     cases: c._cases || null,
     // CCODE-803: the choices, held against who they were for: how many lead with what the character is good at, whether the hardest is in their own field, and how often a companion gets a word in.

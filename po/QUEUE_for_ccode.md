@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 17:28 · §25c: EVERYTHING DRAWN HAS A REFERENCE (Erik)
+Vell's face drifts in every picture, and two moments became pin-ups with nothing of the beat: Erik, "they are symptoms of the 'no reference' problem... we need to have everything have a reference." Spec §25c: people, places, beasts, key items and powers each get a reference (showcase → figure-only, the 16:56 build); players approve their own, Erik approves legends and places, minor people keep their first good picture automatically; references are made on first need; every moment is drawn from its references plus the beat, and the check asks whether the people match and the beat's object is there. P88 (player sheets) folds into this.
+
 ### ⛑ 2026-12-14 16:56 · SHEETS, TWO MORE CALLS FROM ERIK — one is done (style per legend), one is yours (full detail, then a figure-only reference)
 1. **Done, please review:** "not every legend should get this style... this is specific to the Hollow King." The dark-fantasy mood moved out of `sheetWords` into a new **`sheetStyle`** on the record (added to `schemas/legend.schema.json`, closed schema, 300 chars). Only the Hollow King has one. Without it a sheet is a plain painted figure: low light from one side, plain dark ground, "a fantasy oil painting" (no more grey ground and even light, per 16:15). No other sheet was redrawn while the mood was global, so nothing needs undoing. Smoke and how_it_works pass.
 2. **Yours:** "we should do a full detail image then shrink it. And the one used for a reference needs to be just the figure." Proposed:

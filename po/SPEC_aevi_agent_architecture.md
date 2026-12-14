@@ -1086,6 +1086,21 @@ This is the Aevi app's method, moved into the game: the studio passes my referen
 **Done when:** Erik judges three fights drawn from sheets as the people and powers he'd expect, and the same legendary in two different fights is plainly the same person.
 
 
+
+### 25c · Everything drawn has a reference (Erik, 2026-12-14 17:28)
+
+> "they are symptoms of the 'no reference' problem you called. we need to have everything have a reference."
+
+Vell's gallery shows it: her face changes in every picture, and two moments drifted into pin-ups with nothing of the beat in them. Both happen because the painter is guessing from words. The rule from here: **nothing is drawn from words alone if it will ever be drawn twice.**
+
+- **What gets a reference:** every person (player characters, companions, allies, recurring NPCs, legends), every place a scene happens in, beasts, items that matter (a relic, Quill's book, the Lawspeaker's Seal), and powers (§25b). Each has a figure-only (or subject-only) reference made from an approved or kept showcase, the 16:56 way.
+- **Who approves:** a player approves their own character's sheet; Erik approves legends, places and world canon. Everybody else (a hauler, a shopkeeper) gets an auto-kept reference: the first good picture of them, looked at by the check, becomes their reference, and can be redrawn on request. So the many minor people cost nothing in attention.
+- **Made on first need:** a reference is made the first time something is about to be drawn, never all at once. A moment with three people and a place draws the missing references first, then the moment from them, so the second picture of anyone already looks like the first.
+- **A moment is drawn from its references plus the beat:** who is in it (their references), where (the place's), what objects (their references, or named plainly), and what happens. No subject may be drawn without its reference once one exists. The check after drawing asks: are these the people in the references, and is the beat's object in the picture?
+- **Budget:** about 26 neurons a sheet; a moment from four references about 70. On the paid plan that's fractions of a cent, so the limit is attention, not money, which is why minor references keep themselves.
+
+**Done when:** Vell's next three moments show one woman, the same as her approved sheet; a place she returns to looks like the same place; and no moment is drawn without the people in it having a reference.
+
 ## 26 · Standing is earned by what you did for someone's wants, not by talking to them (Erik, 2026-12-14 14:40)
 
 > "just interacting with NPCs makes them devoted to you pretty quickly.. I think the relationship should be governed by their thinking... did you support their needs and wants or act against them? that way agents for the other side of an arc won't like you more just from talking to them."

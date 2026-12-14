@@ -6289,8 +6289,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797267104809,
-  "rev": 186,
+  "updatedAt": 1797267157342,
+  "rev": 189,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -9186,6 +9186,25 @@
         "kept": 71067,
         "checked": 1
       }
+    },
+    "pairs": [
+      {
+        "at": "2026-12-14T16:52:20.151Z",
+        "who": "slots",
+        "mind": null,
+        "words": {
+          "with": 298,
+          "without": 284
+        },
+        "with": "You pull the notebook onto your knee and lay the open ring from Pell's corner beside the closed one under your palm, then the cord spiral, then the stone one. Marrow shifts on the rack behind you. With Pattern-Sense surging you stop reading them as drawings and read them as one figure: the open gaps are not wounds in the ring but the ring's outlets, every one of them turned toward the water, and the closed ring in this floor is the one band that was never allowed to leak. Everything the open ones let out, this one keeps in.\n\nYou follow its line a hand's width under the boards, and it does not stop at the wall. It runs back toward the tide, under the shed and under the quarter, and what it holds shut sits at the water end where all the open gaps point: something kept down there, pressed on by a pattern that has been seeping the pressure out one cord short at a time. The Tide Steps spiral lets it out toward the arcade; the third post lets it out toward the pilings; Pell's corner lets it out through tar-drinking ground. You cannot name the thing. Pattern-Sense gives you its shape by what is shaped around it, and the shape is a held breath.\n\nThen the surge turns on you. Now that you can see the ring, you see it everywhere: in the cord looped round the hoop on the trestle, in the pattern of the rafters, in the half-closed hoop under the net-mender's still hands, which is not a hoop for a net at all. Her fingers have stopped one cord short of closing it. The lamp gutters, your…",
+        "without": "You kneel by the back wall with the notebook open on your knee and let the craft run past what is safe to hold. The two ring-drawings you already have, the open one under Pell's corner and the shut one under these boards, you do not set side by side. You lay them over each other in your head, and the lines do not argue. The same wind runs through both, the same band counts. One cord at the stopped end is the only difference between them. The closed ring has none of that gap, and it sits like a lid on the same figure the open ones are cut from.\n\nThen the rest of it comes at once, and it is more than you asked for. Three open gaps all face the water, and each leads the way a load is led round a hitch. The closed ring faces nothing; it is shut. If the closed ring is the lid, then the open ones are the places the lid does not reach, and what comes out of them is whatever the shed floor is holding down. You can see that much. When you reach for what it is, the figure goes slick under your attention, the same slide you felt at the third band on the piling walk, and the surge you spent leaves a thin ache behind your eyes. You stop. The shape is plain and the substance is not.\n\nYou pencil it fast before it loosens: one ring, shut here, open in three places, and every opening turned to the tide. The net-mender at the trestle has not moved her hands off the hoop. She is watching the page, not you.",
+        "better": "with"
+      }
+    ],
+    "better": {
+      "with": 1,
+      "without": 0,
+      "same": 0
     }
   },
   "caseFiles": [
@@ -9200,7 +9219,51 @@
       "at": "wellspring",
       "room": "The Net-Menders' Shed",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mystery",
+      "answer": "A held thing waits at the water end—kept down by a closed ring under the net-menders' shed, its pressure slowly leaking out through open gaps in spirals at the Tide Steps, the third post, and Pell's corner. Carol and Pell know and guard it. They are bound to contain it and to keep Maren from opening the rings, because opening them would release what is held.",
+      "clues": [
+        {
+          "what": "Carol's binding stops one cord short of complete, just as the rings do—ask Carol why she does not set it fully.",
+          "where": "Carol Lyall's hands and words, at first light"
+        },
+        {
+          "what": "Pell's mother's saying: an open end is left so something can leave. Ask Pell what was meant to leave through his corner.",
+          "where": "Pell Anselm, at the tar kettle"
+        },
+        {
+          "what": "The hoop under Carol's hands is not for a net. See what Carol does with it when she thinks Maren is not watching.",
+          "where": "Carol's work at the trestle in the net-menders' shed"
+        },
+        {
+          "what": "The closed ring runs under the shed toward the water. Walk the boards and find where it ends—what sits at the water end that must be held.",
+          "where": "Under the net-menders' shed, following the line to the tide"
+        },
+        {
+          "what": "Ask Carol or Pell plainly: what is kept at the water end, and why must it not be released?",
+          "where": "Carol Lyall or Pell Anselm, in a moment when they cannot turn away"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "why": "The quest itself turns on reading the system: Maren's gift of threnody shows her what the rings hold by their shape. Following this leads into the thin door's logic—the sealed thing and her path closing behind her are…",
+      "herring": "Carol's rib-binding that sits wrong and must be reset reads as injury and care, but it teaches Maren the language of incomplete closure—it is a lesson Carol is writing into Maren's body, not a medical truth.",
+      "end": "Carol or Pell will tell Maren what is held when she corners one of them with the full shape of the rings and asks them to break their silence.",
+      "left": {
+        "how": "somebody",
+        "what": "Ilse Marenne Tideward, who left a wet sandal print and was gone by first light, will work out what Maren is reading and act to prevent the rings being opened—or she will reach the water end first.",
+        "who": "Ilse Marenne Tideward",
+        "days": 3
+      },
+      "by": [
+        "Carol Lyall",
+        "Pell Anselm"
+      ],
+      "since": 2,
+      "filed": 1
     },
     {
       "id": "m2",
@@ -9213,7 +9276,45 @@
       "at": "wellspring",
       "room": "The Net-Menders' Shed",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mystery",
+      "answer": "Carol Lyall sat up through the night mending a net and mending a hoop one cord short, to show Maren the pattern written in work. She is teaching Maren how to read what is held by what is not closed. Carol knows Maren walks the thin door's logic and needs to learn to read held things before she is let go or trapped. She teaches with her hands because words would break her oath.",
+      "clues": [
+        {
+          "what": "Carol checked Maren's binding at first light and found it holding—meaning it was bound to stay one cord short. Ask her why she will not set it.",
+          "where": "Carol Lyall's answer, when pressed on the binding"
+        },
+        {
+          "what": "Carol handed Maren her own lamp at first light without comment. The lamp lights what is under the pilings—trace what Carol meant Maren to find.",
+          "where": "The lamp and what it shows at the third post under the pilings"
+        },
+        {
+          "what": "The hoop Carol was mending stops one cord short and mirrors the rings exactly. Watch Carol's hands and see if she will finish it or leave it open.",
+          "where": "Carol's hoop at the trestle in the net-menders' shed"
+        },
+        {
+          "what": "Ask Carol: did you teach me this by binding my rib wrong, and mending that hoop the same way? Is every open place you make a teaching?",
+          "where": "Carol Lyall, when Maren has pieced it together"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "why": "The quest asks Maren to read thin places to their meaning. The rings are thin places made solid. Carol is an ally showing Maren how to see without breaking her silence.",
+      "herring": "Carol's silence reads as refusal or ignorance, but it is a binding stronger than words—she cannot speak about the held thing, so she writes it into Maren's understanding through work and care.",
+      "end": "Carol will confirm that she was teaching Maren to read held things by making Maren read her work—the teaching ends when Maren asks it aloud and Carol nods.",
+      "left": {
+        "how": "cold",
+        "what": "If Maren leaves before understanding Carol's intent, Carol will finish the hoop and close it in private, and Maren will carry away only the puzzle of an incomplete work and a woman who would not speak.",
+        "days": 7
+      },
+      "by": [
+        "Carol Lyall"
+      ],
+      "since": 2,
+      "filed": 2
     },
     {
       "id": "m3",
@@ -9226,7 +9327,8 @@
       "at": "wellspring",
       "room": "The Net-Menders' Shed",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mood"
     },
     {
       "id": "m4",
@@ -9239,7 +9341,8 @@
       "at": "wellspring",
       "room": "The Net-Menders' Shed",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "owed"
     }
   ],
   "_caseNo": 4,
@@ -9258,6 +9361,59 @@
         "plans": 1,
         "closed": 2,
         "told": 4
+      }
+    ]
+  },
+  "_cases": {
+    "since": "2026-12-14T16:52:01.407Z",
+    "asked": 1,
+    "failed": 0,
+    "cut": 0,
+    "mystery": 2,
+    "back": 2,
+    "owed": 1,
+    "mood": 1,
+    "same": 0,
+    "clues": 0,
+    "loose": 0,
+    "answered": 0,
+    "letGo": 0,
+    "left": 0,
+    "cold": 0,
+    "moved": 0,
+    "ms": 17931,
+    "read": 5532,
+    "wrote": 1515,
+    "log": [
+      {
+        "day": 2,
+        "id": "m1",
+        "ask": "what the closed ring holds shut at the water end",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The quest itself turns on reading the system: Maren's gift of threnody shows her what the rings hold by their shape. Following this leads into the thin door's logic—the sealed thing and her path closing behind her are…"
+      },
+      {
+        "day": 2,
+        "id": "m2",
+        "ask": "the net-mender's silence and her hoop stopped one cord short of closing",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "The quest asks Maren to read thin places to their meaning. The rings are thin places made solid. Carol is an ally showing Maren how to see without breaking her silence."
+      },
+      {
+        "day": 2,
+        "id": "m3",
+        "ask": "the two scrip and the cord owed to Pell at first light",
+        "is": "mood"
+      },
+      {
+        "day": 2,
+        "id": "m4",
+        "ask": "Carol's binding to be looked at at first light",
+        "is": "owed"
       }
     ]
   }

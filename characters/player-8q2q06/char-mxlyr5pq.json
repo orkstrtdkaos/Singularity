@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 156,
+  "xp": 158,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -152,59 +152,30 @@
         "degree": "partial",
         "at": "2026-12-14T08:50:50.685Z",
         "day": 2
+      },
+      {
+        "player": "Have Carol call the bands back one more time and fix the cord-wound direction into the notebook against the stone version",
+        "summary": "Maren had Carol call the bands again to fix the cord's wind against the stone spiral, but the two directions would not stay apart in her notebook and the attempt failed.",
+        "narration": "You ask Carol to call the bands back one more time, and she does, six and four and six, her voice flat and steady over the slow water. You hold the notebook against your knee and try to set the wind of the cord beside the cut of the stone, so the two directions sit on one page. It does not take. Somewhere in the second band the stone version slides out from under the cord, and when you look down you have drawn the same wind twice, in the same hand. Your wrist is steady and your count is right. The two will not stay in your head at once.\n\nCarol stops mid-count when she sees your pencil hang. \"That's the third time that band's come out the same,\" she says. \"Cord or stone, it goes the one way for you.\" She is right, and the ache behind your eyes comes back with it. Marrow has not moved from its place by the lamp, and the tide drags a green strand of weed along the third post and lets it go.",
+        "degree": "failure",
+        "at": "2026-12-14T08:51:20.350Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You lay the two drawings side by side on the plank, the Tide Steps spiral from the landing and the made thing's bands from life, and you let the lamp spread an even yellow across both pages. They are the same family. The band counts match, six and four and six, and the cord is wound the same hand-way. Carol leans in over your shoulder and says nothing, which you take for agreement.\n\nWhat you can say plainly is this: the spiral on the landing was cut in stone, the one under the post is knotted in cord, and each leaves its last band one short of closed. You can name that gap but not its meaning. When you reach for what the missing cord is for, your attention slides off it again, and the ache behind your eyes comes back. The gap in the cord faces the water. On the landing, you now notice from your own drawing, the gap faced the arcade.\n\nCarol straightens and rubs her thumb along a splinter in the rail. \"Two doors that don't shut,\" she says, \"and a quarter that won't look at either.\" Marrow shifts its feet on the plank and offers nothing, which is its own kind of answer. The tide slaps the green pilings below you.",
-      "sceneSummary": "Maren laid the Tide Steps spiral beside the made thing's bands, found they are one family with the same missing last cord, and could not read what the gap is for.",
+      "narration": "You ask Carol to call the bands back one more time, and she does, six and four and six, her voice flat and steady over the slow water. You hold the notebook against your knee and try to set the wind of the cord beside the cut of the stone, so the two directions sit on one page. It does not take. Somewhere in the second band the stone version slides out from under the cord, and when you look down you have drawn the same wind twice, in the same hand. Your wrist is steady and your count is right. The two will not stay in your head at once.\n\nCarol stops mid-count when she sees your pencil hang. \"That's the third time that band's come out the same,\" she says. \"Cord or stone, it goes the one way for you.\" She is right, and the ache behind your eyes comes back with it. Marrow has not moved from its place by the lamp, and the tide drags a green strand of weed along the third post and lets it go.",
+      "sceneSummary": "Maren had Carol call the bands again to fix the cord's wind against the stone spiral, but the two directions would not stay apart in her notebook and the attempt failed.",
       "choices": [
         {
-          "label": "Have Carol call the bands back one more time and fix the cord-wound direction into the notebook against the stone version",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "spoken-tally",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Ask Carol who in the fishers' quarter has worked cord in these band counts, or mended nets in this hand",
+          "label": "Ask Carol which way the quarter turns its head when it passes the third post, and which way the tide pulls at the gap",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Climb back up the ladder, let Carol check the binding on your rib, and think on it before touching anything",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful"
+            "persuade",
+            "scout"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -212,18 +183,62 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Set the notebook down and let Marrow say whether anything here is ending or living",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": 0.1
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 3
         },
         {
-          "label": "Work the wall-side line from the Tide Steps to the made thing and learn whether the two gaps face one another across Wellspring",
+          "label": "Sketch the cord spiral and the stone spiral on separate pages, then lay the leaves over each other against the lamp",
           "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "careful"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Read the wound of the cord and the cut of the stone together, and name what the one-cord gap facing the water is meant to let through",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.3
+          },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "plan",
-            "study"
+            "study",
+            "risky"
           ],
           "abilityId": "order_sense",
           "spend": "standard",
@@ -237,53 +252,18 @@
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
-        "xp": 2
+        "energy": 0
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren compared the stone spiral on the Tide Steps landing with the made thing under the third post: same band counts and wind, same last band left one cord short, though the stone gap faces the arcade and the cord gap faces the water. She still cannot read what the gap is for."
-        }
-      ],
-      "stageOps": [],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "The spiral cut on the Tide Steps landing and the banded made thing under the third post share band counts (six, four, six) and wind direction, and both leave the last band one cord short of closing. The stone gap faces the arcade and the cord gap faces the water.",
-          "links": [
-            "wellspring",
-            "carol-lyall-bonesetter"
-          ]
-        }
-      ],
-      "factUpdates": [
-        {
-          "op": "add",
-          "text": "Maren compared the Tide Steps spiral with the made thing's bands and found the same band counts and wind, with the last band left one cord short in both; the stone spiral's gap faces the arcade and the cord spiral's gap faces the water.",
-          "by": "Maren Tollaway",
-          "to": "the Tide Steps spiral and the made thing",
-          "at": "The Piling Walk",
-          "seenBy": [
-            "Carol Lyall",
-            "Marrow"
-          ]
-        }
-      ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "carol-lyall-bonesetter",
-          "here": true,
-          "note": "Watched Maren set the two drawings side by side and remarked that the quarter will not look at either.",
-          "learned": [
-            "Maren's two drawings show one family of pattern with the gap facing different ways"
-          ],
-          "relationshipDelta": 0
+          "title": "The Thin Door",
+          "summary": "",
+          "giver": "",
+          "note": "Maren tried to fix the cord's wind against the stone spiral with Carol calling the bands back; the two directions would not stay apart in her notebook.",
+          "xpReward": 0
         }
       ],
       "scene": {
@@ -291,7 +271,7 @@
         "npcsPresent": [
           {
             "name": "Carol Lyall",
-            "state": "standing over Maren's shoulder, looking at the two drawings"
+            "state": "standing over Maren's shoulder, watching the notebook"
           },
           {
             "name": "Marrow",
@@ -310,18 +290,37 @@
           "Maren has promised to return at first light so Carol can check the binding again"
         ]
       },
-      "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "comparing the drawings and talking it through"
-      },
-      "sceneEnded": false
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "carol-lyall-bonesetter",
+          "here": true,
+          "note": "Called the bands back again and watched Maren's pencil hang, then named the third repeat.",
+          "learned": [
+            "Carol noticed Maren draws the cord and the stone spiral with the same wind"
+          ],
+          "relationshipDelta": 0
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Maren tried to fix the cord spiral's wind against the stone spiral in her notebook with Carol calling the bands back, but both came out in the same wind and the difference between them would not stay in her head.",
+          "by": "Maren Tollaway",
+          "to": "the cord and stone spirals",
+          "at": "The Piling Walk"
+        }
+      ],
+      "imagePrompt": "one person (female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied back with…) kneeling on a plank walk over grey tidewater, a notebook on one knee and a bonesetter holding a lamp, green-furred pilings behind them",
+      "sceneEnded": false,
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/one%20person%20(female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%20back%20with%E2%80%A6)%20kneeling%20on%20a%20plank%20walk%20over%20grey%20tidewater%2C%20a%20notebook%20on%20one%20knee%20and%20a%20bonesetter%20holding%20a%20lamp%2C%20green-furred%20pilings%20behind%20them%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=57557&nologo=true"
     },
     "sceneState": {
       "setting": "The plank walk below the netting sheds in Wellspring, midday, with slow grey tide against green-furred pilings. Maren is on one knee at the third post with Carol's lamp at the ladder foot and two drawings laid on the plank.",
       "npcsPresent": [
         {
           "name": "Carol Lyall",
-          "state": "standing over Maren's shoulder, looking at the two drawings"
+          "state": "standing over Maren's shoulder, watching the notebook"
         },
         {
           "name": "Marrow",
@@ -340,13 +339,13 @@
         "Maren has promised to return at first light so Carol can check the binding again"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": null
   },
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 12,
+    "hour": 13,
     "realAnchor": null,
     "part": 0.5
   },
@@ -510,14 +509,14 @@
         "s1"
       ],
       "progress": [
-        "Maren laid every sign side by side and found one shape in them: made things set to turn attention away from a place. She could not tell whether the salt-coated man is the hand or a tool.",
         "Maren kept her word to Carol and went down to the pilings at first light with a lit lamp to look at the made thing under the third post.",
         "Maren found a banded, spiral-wound made thing under the third post at first light, built to turn the eye away from the piling.",
         "Maren reported the made thing under the third post to Carol Lyall, as promised, and Carol is ready to act on whatever Maren decides.",
         "Maren tried to draw the made thing's spiral from memory and could not hold it; the pattern turns her own attention away, which confirms what it does.",
         "Maren copied the made thing's spiral from life with Carol calling the counts, found its last band left open facing the water, and can now hold the pattern.",
         "Maren tried to read the made thing's whole structure and what it holds shut, and could not: it turns the attention of anyone who reaches for its meaning. She still holds the copied spiral.",
-        "Maren compared the stone spiral on the Tide Steps landing with the made thing under the third post: same band counts and wind, same last band left one cord short, though the stone gap faces the arcade and the cord gap faces the water. She still cannot read what the gap is for."
+        "Maren compared the stone spiral on the Tide Steps landing with the made thing under the third post: same band counts and wind, same last band left one cord short, though the stone gap faces the arcade and the cord gap faces the water. She still cannot read what the gap is for.",
+        "Maren tried to fix the cord's wind against the stone spiral with Carol calling the bands back; the two directions would not stay apart in her notebook."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -621,7 +620,6 @@
       },
       "relationship": 6,
       "history": [
-        "[d1] Tried to set Maren's cracked rib; it slipped a hair the wrong way, and she kept working to find the angle. Took Maren's promise to return at first light.",
         "[d2] Heard where Maren says the rib rides, kept to her own hands, and decided to bind the rib before trying to set it again.",
         "[d2] Stopped mid-binding and followed Maren's gaze toward the dark under the pilings, mouth tight.",
         "[d2] Bound Maren's rib without setting it, and took her promise to scout the pilings at first light and tell Carol first.",
@@ -630,17 +628,18 @@
         "[d2] Steadied Maren at the elbow when the pull of the rib and the strain of the failed drawing made her sway.",
         "[d2] Held the lamp and called each count back so Maren could copy the bands without losing them.",
         "[d2] Steadied Maren's elbow when she swayed and asked what the made thing gave her.",
-        "[d2] Watched Maren set the two drawings side by side and remarked that the quarter will not look at either."
+        "[d2] Watched Maren set the two drawings side by side and remarked that the quarter will not look at either.",
+        "[d2] Called the bands back again and watched Maren's pencil hang, then named the third repeat."
       ],
       "knownFacts": [
-        "Maren has promised to return at first light so the binding can be checked again",
         "Maren believes the lowest rib rides proud of the one above",
         "Maren means to look at the third post under the pilings at first light",
         "a banded, spiral-wound made thing sits under the third post of her pilings",
         "Maren believes the made thing turns the eye away and shares the Tide Steps spiral",
         "noticed Maren stared at the board for a long while without moving",
         "Maren can now read the made thing's pattern if someone speaks it back to her",
-        "Maren's two drawings show one family of pattern with the gap facing different ways"
+        "Maren's two drawings show one family of pattern with the gap facing different ways",
+        "Carol noticed Maren draws the cord and the stone spiral with the same wind"
       ],
       "skillsObserved": [
         "trusts her own hands over a patient's account"
@@ -662,7 +661,7 @@
         "locationId": "wellspring",
         "day": 2
       },
-      "met": 10
+      "met": 11
     }
   },
   "placeMemory": {
@@ -2127,7 +2126,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 45,
+    "turnsSinceOffer": 46,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5831,14 +5830,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 17.18749958814773,
-    "risky": 5.225279399590766,
-    "social": 4.660682149377036,
-    "cautious": 15.528310630573637,
-    "strategic": 8.746527759389533,
-    "generous": 9.230202997106913,
-    "craft": 1.274489653509742,
-    "carousing": 0.975
+    "cerebral": 17.757812098444038,
+    "risky": 5.094647414600997,
+    "social": 4.54416509564261,
+    "cautious": 16.140102864809293,
+    "strategic": 8.527864565404794,
+    "generous": 8.99944792217924,
+    "craft": 1.2426274121719985,
+    "carousing": 0.9506249999999999
   },
   "aptitudes": [
     "scholar",
@@ -5846,7 +5845,7 @@
     "good_samaritan",
     "stalwart"
   ],
-  "actionCount": 36,
+  "actionCount": 37,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -5909,6 +5908,14 @@
     }
   },
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "one person (female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied back with…) kneeling on a plank walk over grey tidewater, a notebook on one knee and a bone",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/one%20person%20(female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%20back%20with%E2%80%A6)%20kneeling%20on%20a%20plank%20walk%20over%20grey%20tidewater%2C%20a%20notebook%20on%20one%20knee%20and%20a%20bonesetter%20holding%20a%20lamp%2C%20green-furred%20pilings%20behind%20them%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=57557&nologo=true",
+      "caption": "Maren had Carol call the bands again to fix the cord's wind against the stone spiral, but ",
+      "worldDay": 167,
+      "at": "2026-12-14T08:51:20.353Z"
+    },
     {
       "kind": "moment",
       "prompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: At first light Maren went down to the piling walk with Carol Lyall holding the lamp and c",
@@ -6126,8 +6133,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797238252350,
-  "rev": 140,
+  "updatedAt": 1797238280353,
+  "rev": 142,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6202,7 +6209,7 @@
           "entityId": "carol-lyall",
           "type": "npc",
           "birthWeight": 1,
-          "engagementScore": 22,
+          "engagementScore": 24,
           "tier": "nominated",
           "rating": "PG-13",
           "provenance": {
@@ -6222,6 +6229,10 @@
             {
               "kind": "interact",
               "day": 1
+            },
+            {
+              "kind": "interact",
+              "day": 2
             },
             {
               "kind": "interact",
@@ -6664,6 +6675,19 @@
       "subjectId": null,
       "by": "Maren Tollaway",
       "to": "the Tide Steps spiral and the made thing",
+      "at": "The Piling Walk",
+      "saw": [
+        "carol-lyall-bonesetter",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f24",
+      "text": "Maren tried to fix the cord spiral's wind against the stone spiral in her notebook with Carol calling the bands back, but both came out in the same wind and the difference between them would not stay in her head.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the cord and stone spirals",
       "at": "The Piling Walk",
       "saw": [
         "carol-lyall-bonesetter",
@@ -7267,13 +7291,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T08:50:50.670Z",
+      "lastAt": "2026-12-14T08:51:20.346Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 45
+      "beats": 46
     }
   ],
-  "_sincePair": 20,
+  "_sincePair": 21,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7282,14 +7306,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "I lie back on the bench and hold still for her. \"Carol Lyall? Ilse sent me. The rib's cracked and I've bound it badly. Set it, please.\" While she works I tell her what I can pay, and promise to come back at first light tomorrow so she can look at the binding again.",
-      "summary": "Carol Lyall tried to set Maren's cracked rib on the bench; it slipped a hair the wrong way, and she kept working to find the angle while Maren promised to return at first light.",
-      "narration": "You lie back on the bench and the cord on the hem comes undone in her hands before you've finished the sentence. \"Ilse sent me,\" you say. \"The rib's cracked and I've bound it badly. Set it, please.\" Carol Lyall doesn't answer. She presses two flat fingers down your side, and the lowest rib answers with a white pulse that stops your breath mid-word. She sets her jaw, says \"Hold the bench,\" and puts her weight into it.\n\nIt goes wrong. You feel the rib shift under her palm, not toward its neighbour but a hair past it, and a sound comes out of you that the lamp-lit nets take and swallow. She stops at once and eases off. \"No,\" she says, quieter than before. \"That's not where it wants to sit. I've pushed it sideways.\" She doesn't flinch, and she doesn't pretend it went well. She re-feels the whole line of ribs from the top down, slowly, while you stare at the swags of net and try to breathe shallow. Ilse's hand finds your elbow again from the open end of the shed.\n\nYou get the rest out between breaths: what you can pay, and that you'll come back at first light tomorrow so she can look at the binding again. Carol is still working her thumb along the break. \"First light I'll be here,\" she says, \"and so will this, unless I find the angle tonight.\" The lamp gutters, and by its light she is already reaching for a strip of clean linen.",
-      "degree": "failure",
-      "at": "2026-12-14T02:51:19.184Z",
-      "day": 2
-    },
     {
       "player": "Tell Carol where the rib rides proud, as you found it under your own fingers, so she can set it against that",
       "summary": "Maren told Carol where the rib rides proud; Carol trusted her own hands over the account and still could not find the angle, so she turned to binding the rib first and setting it after.",
@@ -7362,20 +7378,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 38,
-    "choices": 38,
-    "characterDeltas": 32,
-    "scene": 38,
-    "npcUpdates": 29,
+    "sceneSummary": 39,
+    "choices": 39,
+    "characterDeltas": 33,
+    "scene": 39,
+    "npcUpdates": 30,
     "codexUpdates": 17,
     "placeUpdates": 11,
     "timeOps": 26,
-    "sceneEnded": 34,
-    "questUpdates": 23,
+    "sceneEnded": 35,
+    "questUpdates": 24,
     "partyOps": 1,
     "stageOps": 1,
-    "imagePrompt": 2,
-    "factUpdates": 16,
+    "imagePrompt": 3,
+    "factUpdates": 17,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7384,7 +7400,7 @@
     "moveTo": 1,
     "discovery": 1
   },
-  "_opTurns": 38,
+  "_opTurns": 39,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T06:51:21.049Z",
@@ -7496,8 +7512,8 @@
   },
   "skillUses": {
     "persuade": 4,
-    "careful": 23,
-    "study": 15,
+    "careful": 24,
+    "study": 16,
     "scout": 8,
     "travel": 4,
     "help": 9,
@@ -7666,7 +7682,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 41,
+    "read": 42,
     "found": 1,
     "last": [
       {
@@ -7903,22 +7919,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 19,
-    "choices": 72,
-    "fitting": 34,
-    "hardestFits": 19,
-    "hard": 19,
-    "withCompany": 19,
+    "turns": 20,
+    "choices": 76,
+    "fitting": 37,
+    "hardestFits": 20,
+    "hard": 20,
+    "withCompany": 20,
     "theirs": 7,
     "reach": 1
   },
   "_choiceLed": [
     "",
-    "",
-    "spoken-tally"
+    "spoken-tally",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -8094,11 +8110,5 @@
       "mintedAt": 2,
       "discovered": true
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

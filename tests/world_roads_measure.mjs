@@ -187,5 +187,17 @@ if (!baseline) {
   check("J1: the median road walks about ×1.4 its straight line (Aevi's measure) and no road is shorter than its line",
     vals.length > 100 && vals[Math.floor(vals.length / 2)] >= 1.25 && vals[Math.floor(vals.length / 2)] <= 1.55 && vals[0] >= 1, `median ×${vals[Math.floor(vals.length / 2)]}`);
 }
+/* ⛔ CCODE-833 · ERIK 2026-12-14: *"in the cases where the road send them the long way around the journey should offer overland travel."* The ground a journey crosses off
+ * the roads, derived from the same raster and filed for the same reason: written on --write, and every push asks that the file IS the raster's answer. */
+{
+  const GROUND = join(root, "content/packs/core/world/open_ground.json"), { openGroundOf } = await import("../scripts/world/open_ground.mjs"), g = openGroundOf(t);
+  if (WRITE) {
+    writeFileSync(GROUND, JSON.stringify({ _what: "DERIVED: the ground off the roads, a letter a cell, which is how long it takes to cross (Erik, 2026-12-14). Written by tests/world_roads_measure.mjs --write from the world's own raster; the push fails when this file and the raster disagree. Do not edit by hand.",
+      _rule: "rows run north to south from colatitude 180, cells west to east from longitude -180, each letter with how many cells it runs for. p plain, r rough, s steep, m marsh (a capital: nothing grows there); a b c water one, two and three cells from land; ~ open water.", ...g }, null, 1) + "\n");
+    console.log(`open ground written: ${g.w} by ${g.h}`);
+  }
+  let filed = null; try { filed = JSON.parse(readFileSync(GROUND, "utf8")); } catch { filed = null; }
+  check("CCODE-833: content/packs/core/world/open_ground.json IS the raster's answer (rewrite with --write when the world moves)", !!filed && filed.w === g.w && filed.h === g.h && JSON.stringify(filed.rows) === JSON.stringify(g.rows));
+}
 console.log(failures ? `${failures} FAILURE(S)` : "world roads: every ratchet holds");
 process.exit(failures ? 1 : 0);

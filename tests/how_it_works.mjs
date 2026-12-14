@@ -21765,8 +21765,8 @@ console.log("\n── §272 · a journey is agreed, then readied, then walked �
   const A272 = rd("app.js").replace(/\r\n/g, "\n");
   const GM272 = rd("engine/gm.js").replace(/\r\n/g, "\n");
   check("§272: ⛔ EVERY DOOR THAT MOVED A TRAVELER NOW PLANS A JOURNEY — the GM's move, the departure question, the one-tap arrival, the map",
-    /const plan387 = journeyPlanFor\(destId\);[\s\S]{0,200}logOpOutcome\("moveTo", "journey-planned"\)/.test(A272)
-    && /depGate\.options = \[\{ id: "plan", label: `Plan the journey to \$\{plan387\.destName\}` \}, \{ id: "go", label: "Set out now" \}, \{ id: "stay", label: "Stay here" \}\];/.test(A272)
+    /const plan387 = journeyPlanFor\(destId, null, asksOffRoad\([^\n]*\) \? "country" : null\);[\s\S]{0,200}logOpOutcome\("moveTo", "journey-planned"\)/.test(A272)
+    && /depGate\.options = \[\{ id: "plan", label: `Plan the journey to \$\{plan387\.destName\}` \}, \{ id: "go", label: across833 \? "Set out now by road" : "Set out now" \},\n\s+\.\.\.\(across833 \? \[\{ id: "go-country", label: "Set out now across open country" \}\] : \[\]\), \{ id: "stay", label: "Stay here" \}\];/.test(A272)
     && /if \(g\.kind === "departure" && g\.journeyDestId && optionId === "plan"\)/.test(A272)
     && /if \(planJourneyTo\(destId\)\) return;/.test(A272)
     && /if \(!planJourneyTo\(travelBtn\.dataset\.dest\)\) travelTo\(travelBtn\.dataset\.dest\);/.test(A272));
@@ -21774,7 +21774,7 @@ console.log("\n── §272 · a journey is agreed, then readied, then walked �
   // it held after every leg, the arrival after that (§274 proves the legs; this still holds the door to them)
   check("§272: ⛔ …and setting out walks the ROAD'S hours, eats the rations, completes the quest, and asks what the road held — never a step's three hours",
     /advanceClock\(character\.clock, hours\);/.test(A272) && /const out = walkLegOn\(character, plan, /.test(A272) && /removeItem\(character, it\.name, k\);/.test(rd("engine/journeyplan.js"))
-    && /completeJourneyOn\(character, plan, `Set out from/.test(A272) && /if \(await maybeRandomEncounter\("onTravel", news\)\) \{/.test(A272)
+    && /completeJourneyOn\(character, plan, `Set out from/.test(A272) && /if \(await maybeRandomEncounter\("onTravel", news, \{ onFire: [^\n]*\}\)\) \{/.test(A272)
     && /if \(await maybeRandomEncounter\("onEnterLocation", news\)\) return;[\s\S]{0,120}startScene\(prompt, news\);/.test(A272));
   check("§272: the card says it and holds the door; the GM is told the character is still here, readying it, and never to walk the road for them",
     /<button class="btn" id="journey-go">Set out for \$\{esc\(j\.destName\)\}<\/button>/.test(A272)
@@ -22055,14 +22055,14 @@ console.log("\n── §274 · the road, walked leg by leg: a perilous leg is a 
   check("§274: ⛔ THE APP WALKS THE ROAD LEG BY LEG — a perilous leg waits with its plan; any other is walked, and the road asks what it held after each one, and stops where it did",
     /if \(legEarnsGambit\(leg, CONTENT\.rules\)\) \{[\s\S]{0,500}plan\.underway\.pending = g;[\s\S]{0,500}return;/.test(A274)
     && /const out = walkLegOn\(character, plan, \{ rules: CONTENT\.rules, catalog: CONTENT\.items \|\| \{\}, abilities: fullCatalog\(\) \}\);\n    reachOnRoad\(leg\.toId, out\.hours/.test(A274)
-    && /if \(await maybeRandomEncounter\("onTravel", news\)\) \{[\s\S]{0,160}stopRoadOn\(plan, \{ atId: leg\.toId, atName: leg\.toName, why: "encounter"/.test(A274));
+    && /if \(await maybeRandomEncounter\("onTravel", news, \{ onFire: [^\n]*\}\)\) \{[\s\S]{0,160}stopRoadOn\(plan, \{ atId: leg\.toId, atName: leg\.toName, why: "encounter"/.test(A274));
   check("§274: ⛔ …THE PERILOUS LEG'S PLAN RUNS ON THE GAMBIT'S OWN RESOLVER — fallback, adapt, or face it; the crafts used are practised and paid for; a broken step opens its scene",
     /u\.inGambit = g;/.test(A274) && /const res = executeGambit\(actions, ctx, Math\.random, index\);/.test(A274) && /const r = rerollStep\(fb, ctx\);/.test(A274)
     && /const r = rerollStep\(a, ctx\);/.test(A274) && /id="lc-face">Face it — play out what went wrong/.test(A274)
     && /recordUse\(character, \[a\.abilityId\], \{ day: absoluteWorldDay\(\) \}\)/.test(A274)
     && /const prompt = legFailurePrompt\(plan, g, s, failed, \{ rules: CONTENT\.rules, arrived \}\);[\s\S]{0,300}startScene\(prompt, news\);/.test(A274));
   check("§274: the card holds the doors — take the leg, go around, take up the road, end it here — and the GM hears a journey already on the road as one",
-    /id="journey-take-leg">Take the leg into/.test(A274) && /id="journey-around">Go around — about/.test(A274) && /id="journey-go">Take up the road to/.test(A274)
+    /id="journey-take-leg">\$\{g\.obstacle \? "Take on" : "Take the leg into"\}/.test(A274) && /id="journey-around">Go around — about/.test(A274) && /id="journey-go">\$\{currentLeg\(j\)\?\.open \? "Go on across country" : "Take up the road"\} to/.test(A274)
     && /id="journey-end">End the journey here/.test(A274) && /journeyTake\.onclick = \(\) => takeDangerousLeg\(\)/.test(A274)
     && /THE PLAYER MEANS TO GO ON — the journey to \$\{road390\.destName\} is already on the road/.test(A274)
     && /key: "journeyUnderwayDetail"/.test(rd("engine/gm_registry.js")));
@@ -38865,7 +38865,7 @@ console.log("\n── §440 · levelling, beginning, and the odds on the button 
   const who = { skills: { study: 1 }, attributes: { mental: 3 }, subAttributes: { reason: 3 }, alignment: {}, energy: 50, attunement: 9 }, act = { label: "read", attribute: "mental", subAttribute: "reason", axes: {}, difficulty: 0, tags: ["study"], intentTags: ["study"] };
   const told = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules, skillBonus: I.skillBonus(who, ["study"], rules).bonus }), bare = S.successChance({ character: who, action: act, location: { spectrum: {} }, rules });
   check("§440: ⛔ THE ODDS ON THE BUTTON COUNT TRAINING, AS THE ROLL ALWAYS HAS", told - bare === 10 && (app.match(/successChance\(\{[^\n]*skillBonus: skillBonus\(character, action\.tags, rules\)\.bonus/g) || []).length === 2, `${bare} → ${told}`);
-  check("§440: …and a gambit step pays every term a single choice does (U17)", /skillBonus\(character, action\.tags \|\| \[\], CONTENT\.rules\)\.bonus \+ affinityFor\(action, location\)\.bonus - substratePenaltyFor\(action, location\)/.test(app) && /return gambitCtx\(CONTENT\.locations\[locId\] \|\| hereNow\(\)\)/.test(app));
+  check("§440: …and a gambit step pays every term a single choice does (U17)", /skillBonus\(character, action\.tags \|\| \[\], CONTENT\.rules\)\.bonus \+ affinityFor\(action, location\)\.bonus - substratePenaltyFor\(action, location\)/.test(app) && /return gambitCtx\(CONTENT\.locations\[locId\] \|\| standIn\(leg, \{ locations: CONTENT\.locations \}\) \|\| hereNow\(\)\)/.test(app));
   const same = B.assessGambit([act, { ...act }], { character: who, location: { spectrum: {} }, rules }), odd = B.assessGambit([act, { ...act, difficulty: 30 }], { character: { ...who, attunement: 99 }, location: { spectrum: {} }, rules });
   check("§440: ⛔ TWO STEPS AT THE SAME ODDS HAVE NO WEAKEST LINK, and the rolls are shown after", same.weakIndex === null && (odd.weakIndex === 1 || odd.steps[0].sense.tier < 2) && /resolution\.gambitRolls = /.test(app) && /gambitRollsHtml\(opts\.playerBeat\.resolution\)/.test(app), `${same.weakIndex} ${odd.weakIndex} tier ${odd.steps[0].sense.tier}`);
 }
@@ -39879,7 +39879,7 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   const scene = PT.addMember(PT.newSharedScene("harmonic_heights_terrace", who(), "t"), { id: "v", name: "Vell Saumblau", abilities: [{ abilityId: "lucky_fall", level: 3 }, { abilityId: "direct_path", level: 1 }], inventory: [horse, { name: "Secret letter", qty: 1 }] });
   const vell = scene.party.find(m => m.characterId === "v");
   check("§460: ⛔ …and so does another player's: Vell's wings carry the party, and all her game tells the scene is which crafts carry and how many mounts",
-    JSON.stringify(vell.carry) === JSON.stringify({ crafts: [{ id: "lucky_fall", rank: 3 }], mounts: 1 }) && /^Fly by Vell Saumblau's Fae Wings$/.test(way(plan(who(), { party: scene.party }), "air")?.choice) && plan(who(), { party: scene.party }).riders === 2
+    JSON.stringify(vell.carry) === JSON.stringify({ crafts: [{ id: "lucky_fall", rank: 3 }, { id: "direct_path", rank: 1 }], mounts: 1 }) && /^Fly by Vell Saumblau's Fae Wings$/.test(way(plan(who(), { party: scene.party }), "air")?.choice) && plan(who(), { party: scene.party }).riders === 2
     && near(plan(who({ inventory: [horse] }), { party: scene.party }).options[0].days, w0.days / 4));
 
   // ── an offer made in play ──
@@ -39918,7 +39918,7 @@ console.log("\n── §460 · horses, crafts worked on you, flight, and a card 
   const A = rd("app.js"), fn = (s) => A.slice(A.indexOf(s), A.indexOf("\n}\n", A.indexOf(s)));
   const set = fn("async function setOutOnJourney(");
   check("§460: ⛔ a hired horse is paid for before the road begins, and a purse that cannot stays where it is", set.indexOf("payAt(character, way772.fee") > 0 && set.indexOf("payAt(character, way772.fee") < set.indexOf("beginRoadOn(plan") && /if \(!paid\?\.ok\) \{[^\n]*return; \}/.test(set));
-  check("§460: ⛔ what slows the road is charged once: a plan that has it in its days is walked at its days", /plan && plan\.slow === undefined \? travelCostFactor/.test(fn("function reachOnRoad(")) && (A.match(/reachOnRoad\(leg\.toId, out\.hours, \{[^}]*plan \}\)/g) || []).length === 2 && !/travelCostFactor/.test(fn("async function travelTo(")));
+  check("§460: ⛔ what slows the road is charged once: a plan that has it in its days is walked at its days", /plan && plan\.slow === undefined \? travelCostFactor/.test(fn("function reachOnRoad(")) && (A.match(/reachOnRoad\(leg\.toId, out\.hours, \{[^}]*plan, leg \}\)/g) || []).length === 2 && !/travelCostFactor/.test(fn("async function travelTo(")));
   check("§460: every plan is laid with who could carry them, the one laid on the road too", (A.match(/\.\.\.carriedBy772\(\)/g) || []).length === 2);
   check("§460: the GM has the operation, is told how fast is not its to say, and reads the offer back", /"passageOps": \[\{"op": "lend\|end"/.test(rd("engine/gm.js")) && /THE ENGINE SAYS HOW FAST/.test(rd("engine/gm.js")) && /applyStep\("passageOps"/.test(A) && /passageForGM\(env\.character\)/.test(rd("engine/gm_registry.js")));
   check("§460: the save field is declared", !!JSON.parse(rd("schemas/character.schema.json")).properties.passage);
@@ -43024,6 +43024,70 @@ console.log("\n── §517 · the region map up close (CCODE-832) ──");
   check("§517: …and the save keeps the last few only", many.last.length === 12 && D.routeSaid(many).last[0].said === "act 29" && D.routeSaid(many).missed === 30);
   check("§517: it is in the report that play sends, and on the developer's page", D.buildDevReport({ _routes: m1 }).route.missed === 1 && D.buildDevReport({}).route === null && /\$\{nameTagsHTML\(\)\}\$\{routesHTML\(\)\}/.test(A));
   check("§517: …an act that comes back from its own question is counted once, and the three ways it can be wrong are all watched", /if \(!activeEnc\(\) && !choice\.departureDeclined\) character\._routes = sentTo\(/.test(A) && (A.match(/routeMissed\(\{/g) || []).length === 3 && (A.match(/setOutUnseen\(resolution\?\.action/g) || []).length === 2);
+}
+
+/* ═════ §518 — A ROAD TO WAYSTONE, AND THE WAY OFF THE ROADS (CCODE-833) ═════
+ * Waystone was moved beside the Echo (SNG-427) and its roads stayed where they were, so a place two days from Millbrook was 388 days by road. Erik, 2026-12-14: yes, add the road. */
+console.log("\n── §518 · a road to Waystone, and the way off the roads (CCODE-833) ──");
+{
+  const J = await import("../engine/journey.js"), W = await import("../engine/worldmap.js"), { loadContentHeadless } = await import("./headless_content.mjs"), C = await loadContentHeadless(), L = C.locations, A = rd("app.js");
+  const days = (a, b) => J.roadDistances(a, L, { content: C }).dist[b], straight = (a, b) => W.walkingDays(L[a], L[b]);
+  check("§518: ⛔ Waystone and the Echo River Crossing are joined, from both ends", L.waystone.connections.includes("echo_river_crossing") && L.echo_river_crossing.connections.includes("waystone"));
+  check("§518: ⛔ …so Millbrook to Waystone is a walk of days, not of a year, and so is the way back", days("millbrook", "waystone") < 3 && Math.abs(days("millbrook", "waystone") - days("waystone", "millbrook")) < 0.01, `${days("millbrook", "waystone")}`);
+  check("§518: …at the road's own length, found on the ground like every other road's", Number(C.roadLengths?.["echo_river_crossing|waystone"]) >= 1 && Number(C.roadLengths?.["echo_river_crossing|waystone"]) < 2 && days("echo_river_crossing", "waystone") >= straight("echo_river_crossing", "waystone"));
+  const near = ["gen-waygate", "gen-mara-wells-store", "gen-watershed-road", "the_reclamation_site", "the_kindly_rest", "the_painters_shelf"].filter(id => !(days(id, "waystone") < 3 * straight(id, "waystone")));
+  check("§518: …and from every place in the valley that was a year away", near.length === 0, near.join(", "));
+  check("§518: the crossing's own map shows the road leaving", (rj("content/packs/core/world/local_layouts.json").echo_river_crossing._measured.roadsOut.find(r => r.to === "waystone") || {}).mi === 15);
+
+  // ✅ ERIK, the same day: "in the cases where the road send them the long way around the journey should offer overland travel. a players skills can help with that, and some would even prefer it."
+  const O = await import("../engine/overland.js"), JP = await import("../engine/journeyplan.js"), JR = await import("../engine/journeyroad.js"), G = await import("../engine/generate.js"), P = await import("../engine/pace.js"), RE = await import("../engine/random_encounters.js");
+  const who = (at, ab = [], more = {}) => ({ id: "t518", name: "T", level: 3, health: 30, maxHealth: 30, energy: 60, maxEnergy: 60, attributes: { physical: 3, mental: 3, social: 2, practical: 3 }, inventory: [], quests: [], knownPlaces: [at], abilities: ab.map(([abilityId, level]) => ({ abilityId, level })), currentLocationId: at, generated: {}, ...more });
+  const plan = (me, destId, more = {}) => JP.planJourney({ character: me, destId, content: C, locations: L, rules: C.rules, catalog: C.items, abilities: C.abilities, worldDay: 1, ...more });
+  const far = plan(who("choirheight"), "the_unplanned_room"), wayOff = JP.countryWay(far), road = far.options.find(o => o.kind === "road");
+  check("§518: ⛔ where the road goes the long way round, the plan offers the way across open country beside it, and leaves the choosing to the player", !!wayOff && wayOff.days < road.days / 5 && JP.chosenWay(far).kind === "road" && /cross open country/.test(JP.openCountryLine(far)) && /long way round/.test(road.choice), `${road.days} / ${wayOff?.days}`);
+  check("§518: …somebody who said they would leave the road has the plan set that way, and so does a plan laid again", JP.chosenWay(plan(who("choirheight"), "the_unplanned_room", { prefer: "country" })).kind === "country" && A.includes('chosenWay(character.journey)?.kind === "country" ? "country" : null'));
+  check("§518: …and where the road is no long way round, it is offered to somebody with a craft for it and to nobody else", !JP.countryWay(plan(who("millbrook"), "waystone")) && !!JP.countryWay(plan(who("millbrook", [["wayfinding", 3]]), "waystone")));
+  { // a craft never makes the way longer, and never better than a road over the same ground
+    const pairs = [["choirheight", "the_unplanned_room"], ["greywater_stilts", "harmonic_heights_terrace"], ["highmere", "the_saltmarch"], ["waystone", "the_axis_gate"], ["cairn_and_scour", "longshore"], ["echo_river_crossing", "the_saltmarch"]], crafts = Object.keys(P.PACE_DEFAULTS.overland.crafts), bad = [], under = [];
+    const go = (x, y, ab) => O.acrossCountry(L[x], L[y], { ground: C.openGround, rules: C.rules, guides: P.guidesFor(who(x, ab), { rules: C.rules, abilities: C.abilities }) });
+    for (const [x, y] of pairs) { const plain = go(x, y, []); for (const c of crafts) { const w = go(x, y, [[c, 3]]); if (!w || w.days > plain.days * 1.005) bad.push(`${c} ${x}>${y} ${plain.days.toFixed(1)}→${w?.days.toFixed(1)}`); if (w && w.days < straight(x, y) * 0.999) under.push(c); } }
+    check("§518: ⛔ every craft that guides makes the way no longer than it was, on six ways", bad.length === 0, bad.slice(0, 5).join(" · "));
+    check("§518: …and none makes open country quicker than a straight road would be", under.length === 0, under.join(", "));
+  }
+  { // it goes round the sea unless somebody knows boats
+    const t = O.openGround(C.openGround), cellAt = ([la, lo]) => t.cell[Math.min(t.h - 1, Math.floor((90 - la) / 180 * t.h)) * t.w + Math.floor(((lo + 180) % 360) / 360 * t.w) % t.w];
+    const dry = O.acrossCountry(L.waystone, L.the_axis_gate, { ground: C.openGround }), boats = O.acrossCountry(L.waystone, L.the_axis_gate, { ground: C.openGround, guides: P.guidesFor(who("waystone", [["rivercraft", 3]]), { rules: C.rules }) });
+    check("§518: the way keeps to land, and somebody who knows boats may cross the narrow water", !dry.seen.water && dry.track.slice(1, -1).every(p => cellAt(p) <= 8) && boats.seen.water > 0 && boats.days < dry.days);
+  }
+  // ✅ ERIK, the same day: "cross country journeys should be just like road based journey's. The player will get to certain obsticals or events they will need to play through."
+  const me = who("choirheight"), set = plan(me, "the_unplanned_room", { prefer: "country" }), legs = JP.chosenWay(set).legs, hard = legs.filter(l => l.obstacle);
+  check("§518: ⛔ a way across country is walked in stretches that add up to it, with hard ground on it and stops between", legs.length >= 3 && hard.length >= 1 && legs.every(l => l.open) && Math.abs(legs.reduce((n, l) => n + l.days, 0) - JP.chosenWay(set).days) < 0.06 && legs.slice(0, -1).every(l => l.wild?.pos && l.wild.name));
+  check("§518: …no two stops on it are called the same", new Set(legs.map(l => l.toName)).size === legs.length);
+  JP.logJourneyOn(me, set, {}); JR.beginRoadOn(set, { worldDay: 1 });
+  const g = JR.legGambitFor(hard[0], { character: me, location: O.standIn(hard[0], { locations: L }), rules: C.rules, bonuses: () => 0 }, { abilities: C.abilities, energy: 60 });
+  check("§518: ⛔ hard ground is taken as a plan whatever its danger, as a perilous leg of road is", hard[0].danger < 3 && JR.legEarnsGambit(hard[0], C.rules) && g.steps.map(s => s.kind).join(" ") === "way obstacle camp" && /Climb over/.test(g.steps[1].action.label) && !JR.legEarnsGambit({ ...hard[0], obstacle: undefined }, C.rules));
+  check("§518: …nothing in it speaks of keeping to a road, and a step that breaks is told as happening off the roads", !g.steps.some(s => /\broad\b/.test([s.action.label, ...s.fallbacks.map(f => f.label)].join(" "))) && /no road here/.test(JR.legFailurePrompt(set, g, g.steps[1], { degree: "failure", action: g.steps[1].action }, { rules: C.rules })) && /went wrong/.test(JR.legFailurePrompt(set, g, g.steps[1], { degree: "failure", action: g.steps[1].action }, { rules: C.rules })));
+  { const climber = JR.legGambitFor(hard[0], { character: who("choirheight", [["ascent_path", 3]]), location: O.standIn(hard[0], { locations: L }), rules: C.rules, bonuses: () => 0 }, { abilities: C.abilities, energy: 60 });
+    check("§518: …a craft made for that ground answers it, and better than the plain way", /Ascent Path/.test(climber.steps[1].action.label) && climber.steps[1].chance > g.steps[1].chance); }
+  check("§518: every kind of hard ground has its words, its crafts exist, and its stats are real ones", ["steep", "marsh", "water", "rough"].every(k => { const d = JR.roadRules(C.rules).obstacles[k]; return d?.label && d.plain && d.failed && d.crafts.every(id => C.abilities[id]) && C.rules.subAttributes[d.attribute].includes(d.subAttribute); }) && Object.keys(P.PACE_DEFAULTS.overland.crafts).every(id => C.abilities[id]));
+  { // where they stop is a place, and only for as long as it needs to be
+    const L2 = { ...L }, leg = legs[0], rec = O.standIn(leg, { locations: L2 });
+    check("§518: ⛔ where a stretch ends is ground they can stand on: wild, somewhere on the map, joined to no road", G.commitPlace(me, L2, leg.toId, rec, { content: C }) === leg.toId && L2[leg.toId].tags.includes("wild") && L2[leg.toId].connections.length === 0 && Number.isFinite(L2[leg.toId].worldPos.colatitude) && L2[leg.toId].tier !== "settlement");
+    me.currentLocationId = leg.toId; const stay = O.walkedPast(me, L2, leg.toId);
+    const out = ["the_unplanned_room", "choirheight", "millbrook", "the_numen"].filter(d => !JP.planJourney({ character: me, destId: d, content: C, locations: L2, rules: C.rules, abilities: C.abilities }));
+    check("§518: ⛔ …with a way on from it to anywhere, so nobody is stranded and nobody steps across the world in an hour", out.length === 0, out.join(", "));
+    me.currentLocationId = "choirheight"; const went = O.walkedPast(me, L2, leg.toId);
+    check("§518: …and ground where nothing happened goes back to being ground, never the ground under their feet or a place they know", stay === false && went === true && !L2[leg.toId] && !me.generated.location[leg.toId] && O.walkedPast({ ...me, knownPlaces: ["x"], generated: { location: { x: { _mintedAs: "open_country" } } } }, {}, "x") === false && O.walkedPast(me, L2, "choirheight") === false);
+  }
+  { const b = who("waystone", [["rivercraft", 2]]), p = plan(b, "the_axis_gate", { prefer: "country" }), leg = JP.chosenWay(p).legs.find(l => l.obstacle); JP.logJourneyOn(b, p, {}); JR.beginRoadOn(p, {});
+    const round = JR.aroundLeg(p, leg, L, { character: b, content: C, off: { rules: C.rules, abilities: C.abilities, knows: () => false } }), next = round && plan(b, "the_axis_gate", { route: { options: [round.option] } });
+    check("§518: hard ground can be gone round where there is a way round it, and that way keeps off it", leg.obstacle === "water" && round?.days > 0 && next && JP.chosenWay(next).kind === "country" && !JP.chosenWay(next).legs.some(l => l.obstacle === "water")); }
+  check("§518: ⛔ each stretch asks what it held by the road's own roll, and where something is met they stay", /maybeRandomEncounter\("onTravel", news, \{ onFire: \(\) => keepGround\(leg\.toId\) \}\)/.test(A) && /keepGround\(g\.toId\);/.test(A) && A.includes("walkedPast(character, CONTENT.locations, left)"));
+  check("§518: words that leave the road are heard, and words that do not are not", ["I set out for Greywater, overland", "we go across country to the Choir", "I'd rather stay off the roads", "avoid the roads and head for Millbrook"].every(O.asksOffRoad) && !["I set out for Millbrook", "I walk down the road to the inn", "I cross the country road"].some(O.asksOffRoad));
+  check("§518: both ways out are on the question card, and the GM is told both", A.includes('id: "go-country", label: "Set out now across open country"') && /waysBrief833\(plan387\)\} \(\$\{journeyLine\(plan387\)\}\)/.test(A));
+  check("§518: a machine keeps to the road, and somebody carried by one is not offered the country as if it could follow", !O.overlandOption({ character: who("choirheight"), fromId: "choirheight", destId: "the_unplanned_room", locations: L, content: C, rules: C.rules, roadDays: 300, carrier: { how: "machine", speed: 4 } })?.carrier);
+  // ⛔ found on the way: the offer of a storied creature read the GM's own instruction out to the player
+  check("§518: ⛔ what the road offers the player is written to the player", RE.bestiaryEncounters(C.bestiary).filter(e => /_tale$/.test(e.id)).length > 20 && RE.bestiaryEncounters(C.bestiary).filter(e => /_tale$/.test(e.id)).every(e => { const n = RE.buildOffer(e, who("millbrook"), C.abilities, C.rules).narration; return !/Narrate|the character/.test(n) && /there is a way past it/.test(n); }));
 }
 
 /* ══════════ REPORT ══════════ */

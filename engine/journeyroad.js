@@ -27,11 +27,18 @@
 //     kept (`logJourneyOn`) — or ended there, with the record of how far it got.
 
 import { roadRoute } from "./journey.js";
+import { aroundGround } from "./overland.js";   // CCODE-833
 import { journeyRules, chosenWay, provisionsCarried, journeyCraftsOf, legsOfWay, forageChanceOf, walkRoadDays, hungerCost, eatProvisionsOn,
   rationsFor } from "./journeyplan.js";
 import { assessGambit } from "./gambit.js";
 import { rollForChoice, effectiveEnergyCost } from "./progression.js";
 import { successChance } from "./resolve.js";
+
+//
+// ⛑ CCODE-833 (Erik, 2026-12-14: "cross country journeys should be just like road based journey's. The player will get to certain obsticals or events they will need to
+// play through"): A WAY OFF THE ROADS IS WALKED BY THESE SAME DOORS. Its legs are stretches of open country (`overland.js`), each asked what it held; and one with hard ground
+// on it — high, wet, broken, or under water — is taken as a plan whatever its danger, because the ground is what stands in the way. The bands are the ones the danger
+// already set. ⚠️ THE OBSTACLE WORDS ARE AEVI'S TO AUTHOR, with the rest (`rules.journey.legGambit.obstacles`).
 
 export const ROAD_DEFAULTS = Object.freeze({
   legGambit: {
@@ -46,6 +53,7 @@ export const ROAD_DEFAULTS = Object.freeze({
       way: { challengeTypes: ["TRAVEL", "EXPLORE"], attribute: "practical", subAttribute: "wits", tags: ["scout", "careful"], lighter: 1,
         label: "Find the way to {to}", plain: "keep to the road and ask the way at every fire",
         approaches: { EXPLORE: "Scout a way to {to}" },
+        open: { plain: "keep the sun on one shoulder and go carefully", failed: "They lost their way before {to}. There was no road to find again out here, and days went with it." },
         failed: "They lost the way before {to} — the road was not where it should have been, and days went with it." },
       danger: { challengeTypes: ["STEALTH", "CHASE", "SOCIAL", "DEFEND", "FIGHT"], attribute: "physical", subAttribute: "agility", tags: ["risky"], lighter: 0,
         label: "Get through {to}", plain: "keep your head down and push on through",
@@ -55,6 +63,21 @@ export const ROAD_DEFAULTS = Object.freeze({
       camp: { challengeTypes: ["SURVIVE"], attribute: "practical", subAttribute: "craft", tags: ["prepare", "careful"], lighter: 1,
         label: "Make camp beyond {to}", plain: "sleep rough, with one eye open",
         failed: "The camp beyond {to} was found in the night." },
+    },
+    // ⛔ CCODE-833: what stands in the way off the roads, by the ground. `crafts`: those that are made for it, whatever challenge they claim.
+    obstacles: {
+      steep: { challengeTypes: ["TRAVEL", "SURVIVE"], crafts: ["ascent_path", "line_and_knot", "raised_road", "stonewise", "built_way", "skydancer"], attribute: "physical", subAttribute: "agility", tags: ["risky"], lighter: 0,
+        label: "Climb over {to}", plain: "go up slowly, and test every hold",
+        failed: "The climb over {to} went wrong: somebody fell, or the way up gave out under them, and they are stuck partway." },
+      marsh: { challengeTypes: ["TRAVEL", "SURVIVE"], crafts: ["made_crossing", "root_road", "rivercraft", "built_way", "raised_road"], attribute: "practical", subAttribute: "wits", tags: ["risky"], lighter: 0,
+        label: "Get through {to}", plain: "try each step with a stick before you trust it",
+        failed: "The ground at {to} would not hold them. Something or somebody is sinking, and the way on is gone." },
+      water: { challengeTypes: ["TRAVEL", "CREATE"], crafts: ["rivercraft", "made_crossing", "built_way", "raised_road"], attribute: "practical", subAttribute: "craft", tags: ["risky"], lighter: 0,
+        label: "Get across {to}", plain: "lash together what floats, and paddle",
+        failed: "The crossing at {to} went wrong in the middle: what carried them is taking on water, a long way from either shore." },
+      rough: { challengeTypes: ["TRAVEL", "EXPLORE", "SURVIVE"], crafts: ["root_road", "direct_path", "old_roads"], attribute: "physical", subAttribute: "strength", tags: ["risky"], lighter: 0,
+        label: "Push through {to}", plain: "cut a way and keep going",
+        failed: "{to} closed in on them. They are tangled in it, with no clear way on and something lost or broken." },
     },
   },
 });
@@ -71,7 +94,16 @@ export function roadRules(rules = {}) {
   const A = journeyRules(rules).legGambit || {};
   const steps = {};
   for (const k of new Set([...Object.keys(D.steps), ...Object.keys(A.steps || {})])) steps[k] = { ...(D.steps[k] || {}), ...((A.steps || {})[k] || {}) };
-  return { ...D, ...A, bands: { ...D.bands, ...(A.bands || {}) }, steps };
+  const obstacles = {};
+  for (const k of new Set([...Object.keys(D.obstacles), ...Object.keys(A.obstacles || {})])) obstacles[k] = { ...(D.obstacles[k] || {}), ...((A.obstacles || {})[k] || {}) };
+  return { ...D, ...A, bands: { ...D.bands, ...(A.bands || {}) }, steps, obstacles };
+}
+
+/** A step's words and crafts as this leg takes it: the ground's own for the obstacle, and off the roads the ones that name no road. Pure. */
+function stepDefOf(G, kind, leg) {
+  if (kind === "obstacle") return G.obstacles[leg?.obstacle] || null;
+  const def = G.steps[kind];
+  return def && leg?.open && def.open ? { ...def, ...def.open } : def || null;
 }
 
 /** A plan saved before its ways carried legs is given them now, by the same measure. Mutates the plan. */
@@ -103,9 +135,9 @@ export function roadStandsAt(plan) {
   return plan.underway ? (currentLeg(plan)?.fromId || plan.destId) : plan.fromId;
 }
 
-/** Does this leg earn a gambit: perilous country or worse — never a gate's hop, which is hours through a made thing. Pure. */
+/** Does this leg earn a gambit: perilous country or worse, or hard ground off the roads (CCODE-833) — never a gate's hop, which is hours through a made thing. Pure. */
 export function legEarnsGambit(leg, rules = {}) {
-  return !!leg && !leg.gate && (Number(leg.danger) || 0) >= (Number(roadRules(rules).minDanger) || 3);
+  return !!leg && !leg.gate && (!!leg.obstacle || (Number(leg.danger) || 0) >= (Number(roadRules(rules).minDanger) || 3));
 }
 
 /** ⛔ DAYS ON THE ROAD — a leg's, or the days a lost way costs: eaten a day at a time from what is carried, hunger paid as it is walked
@@ -201,10 +233,12 @@ export function legGambitFor(leg, ctx, { abilities = {}, energy = null } = {}) {
   const table = rules?.craftSubAttributes || null;
   const flat = Number(rules?.gambit?.stepEnergyCost ?? 4);
   let budget = Number.isFinite(Number(energy)) && energy !== null ? Number(energy) : Number(character.energy) || 0;
-  const kinds = ["way", "danger", ...((Number(leg.days) || 0) >= 1 ? ["camp"] : [])].filter(k => G.steps[k]);
+  // ⛔ CCODE-833: hard ground stands where the danger would; where there is danger besides, it stands where finding the way would
+  const perilous = (Number(leg.danger) || 0) >= (Number(G.minDanger) || 3);
+  const kinds = [...(leg.obstacle ? perilous ? ["obstacle", "danger"] : ["way", "obstacle"] : ["way", "danger"]), ...((Number(leg.days) || 0) >= 1 ? ["camp"] : [])].filter(k => stepDefOf(G, k, leg));
   const chanceOf = (action) => successChance({ ...ctx, action, equipmentBonus: ctx.bonuses ? ctx.bonuses(action) : 0 });
   const steps = kinds.map(kind => {
-    const def = G.steps[kind];
+    const def = stepDefOf(G, kind, leg);
     const band = legBand(leg, def, rules);
     const plain = { ans: null, action: stepAction(kind, def, leg, null, { abilities, table, band, flat }) };
     const answers = answersFor(def, character, { abilities, rules })
@@ -229,14 +263,17 @@ export function legGambitFor(leg, ctx, { abilities = {}, energy = null } = {}) {
       readBy = abilities?.[reader]?.name || reader;
     }
   }
-  return { legIndex: leg.i, fromId: leg.fromId, fromName: leg.fromName, toId: leg.toId, toName: leg.toName, danger: leg.danger, days: round1(leg.days),
+  return { legIndex: leg.i, fromId: leg.fromId, fromName: leg.fromName, toId: leg.toId, toName: leg.toName, danger: leg.danger, days: round1(leg.days), ...(leg.open ? { open: true } : {}), ...(leg.obstacle ? { obstacle: leg.obstacle } : {}),
     steps: steps.map((s, i) => ({ ...s, chance: assessed.steps[i].chance, sense: assessed.steps[i].sense })), weakIndex, readBy };
 }
 
 /** ⛔ GO AROUND — the road to the journey's end that does not pass through the perilous place, offered only when it is a real way round
  *  (no more than `altFactor` of what is left) and never when the perilous place IS the journey's end. `option` is a way as `planJourney` takes
  *  one; `days` is what it will take this traveller. Null otherwise. Pure. */
-export function aroundLeg(plan, leg, locations = {}, { altFactor = 1.6, march = 0, slow = 1, character = null, content = null } = {}) {
+export function aroundLeg(plan, leg, locations = {}, { altFactor = 1.6, march = 0, slow = 1, character = null, content = null, off = null } = {}) {
+  // ⛔ CCODE-833: hard ground is gone round by keeping off that kind of ground (`off` is what the plan was laid with), and a journey's end beyond it is no bar to that
+  if (plan && leg?.obstacle) return aroundGround(leg, (chosenWay(plan)?.legs || []).slice(Number(plan.underway?.legIndex) || 0).reduce((n, l) => n + (Number(l.days) || 0), 0),
+    { ...(off || {}), character, destId: plan.destId, locations, content }, { altFactor });
   if (!plan || !leg || leg.toId === plan.destId) return null;
   const r = roadRoute(leg.fromId, plan.destId, locations, { banned: [leg.toId], character, content });
   if (!r?.path?.length || r.path.includes(leg.toId)) return null;
@@ -278,7 +315,7 @@ export function roadProgress(plan, { rules = {} } = {}) {
     rationsAhead: daysAhead < 0.1 ? 0 : rationsFor(Math.max(0, daysAhead - (Number(u?.foodDaysLeft) || 0)), rules), hungryDays: Number(u?.hungryDays) || 0,
     at: (u?.legs || []).slice(-1)[0]?.toName || u?.fromName || plan?.fromName || null,
     worstAhead: worst && (Number(worst.danger) || 0) >= 2 ? { name: worst.toName, danger: worst.danger } : null,
-    perilousAhead: ahead.filter(l => legEarnsGambit(l, rules)).map(l => l.toName) };
+    perilousAhead: ahead.filter(l => !l.obstacle && legEarnsGambit(l, rules)).map(l => l.toName), hardAhead: ahead.filter(l => l.obstacle).map(l => l.toName), open: !!ahead[0]?.open };
 }
 
 /** The road in one line — the card and the quest log read it. Pure. */
@@ -290,12 +327,13 @@ export function roadLine(plan, { carried = null, rules = {} } = {}) {
   if (p.hungryDays) bits.push(`${plural(p.hungryDays, "day")} walked hungry so far`);
   if (p.perilousAhead.length) bits.push(p.perilousAhead.length === 1 ? `a leg ahead into perilous country (${p.perilousAhead[0]}), taken as a plan`
     : `${p.perilousAhead.length} legs ahead into perilous country (${p.perilousAhead.join(", ")}), each taken as a plan`);
+  if (p.hardAhead.length) bits.push(`hard ground ahead (${p.hardAhead.join(", ")}), ${p.hardAhead.length === 1 ? "taken as a plan" : "each taken as a plan"}`);   // CCODE-833
   return bits.join(" · ");
 }
 
 /** The perilous legs of a way not yet walked — the plan's card warns of them. Pure. */
 export function perilousLegsOf(plan, rules = {}) {
-  return (chosenWay(plan)?.legs || []).filter(l => legEarnsGambit(l, rules)).map(l => ({ toName: l.toName, danger: l.danger }));
+  return (chosenWay(plan)?.legs || []).filter(l => !l.obstacle && legEarnsGambit(l, rules)).map(l => ({ toName: l.toName, danger: l.danger }));
 }
 
 /** A line on the journey's quest, and the quest's summary follows the road. Mutates. */
@@ -341,11 +379,12 @@ export function roadOutcome(plan, character, { rules = {}, abilities = {} } = {}
 export function legFailurePrompt(plan, gambit, step, receipt, { rules = {}, arrived = false } = {}) {
   const G = roadRules(rules);
   const u = plan?.underway || {};
-  const def = G.steps[step?.kind] || {};
+  const def = stepDefOf(G, step?.kind, gambit) || {};
   const leg = { toName: gambit?.toName, fromName: gambit?.fromName };
   const label = receipt?.action?.label || step?.action?.label || "a step of the plan";
-  return `(The character is on a journey from ${u.fromName || plan?.fromName} to ${plan?.destName}, ${round1(u.daysWalked || 0)} days on the road, and stands at ${gambit?.toName}. `
-    + `The leg into ${gambit?.toName} — ${dangerWord(gambit?.danger)} country — was taken as a plan, and a step broke: "${label}" — ${String(receipt?.degree || "failure").replace("_", " ")}. `
+  return `(The character is on a journey from ${u.fromName || plan?.fromName} to ${plan?.destName}, ${round1(u.daysWalked || 0)} days on the ${gambit?.open ? "way" : "road"}, and stands at ${gambit?.toName}. `
+    + (gambit?.open ? "They are off the roads, crossing open country: there is no road here, no inn and no traffic. " : "")
+    + `${gambit?.obstacle ? `The way over ${gambit?.toName} — ${dangerWord(gambit?.danger)} country, and hard ground —` : `The leg into ${gambit?.toName} — ${dangerWord(gambit?.danger)} country —`} was taken as a plan, and a step broke: "${label}" — ${String(receipt?.degree || "failure").replace("_", " ")}. `
     + `${fill(def.failed, leg)} Open the scene INSIDE that failure: it is happening now, here. `
     + (arrived
       ? "This place was the journey's end: they have arrived, into this."
@@ -364,5 +403,6 @@ export function journeyUnderwayForGM(character, { rules = {} } = {}) {
     : stop.why === "step" ? `a step of the leg in broke there${stop.note ? ` (${stop.note})` : ""}`
     : "the player stopped there";
   return `- ${u.fromName} → ${plan.destName}: ${p.walked} of ${plural(p.total, "leg")} walked and ${plural(p.daysOut, "day")} on the road; the character stands at ${stop?.atName || p.at} — ${why}. `
+    + (p.open ? "They are off the roads, crossing open country: no road, no inn and no traffic there, only what lives in such ground. " : "")
     + (p.daysAhead < 0.1 ? `${plan.destName} is a step from there.` : `About ${p.daysAhead} days remain${p.worstAhead ? `, the worst of it ${p.worstAhead.name} (${dangerWord(p.worstAhead.danger)})` : ""}.`);
 }

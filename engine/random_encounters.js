@@ -187,7 +187,7 @@ export function bestiaryEncounters(bestiary = {}) {
       // ⛑ SNG-661 §3.2 — THE FOLK REMEDY RIDES ALONG, and it is TRUE: a lit passage stops the grue, a mirror
       // stops the basilisk, running water stops hellhounds. The player does not get it for nothing — see
       // `knowsStoryRule`. Undefined for the 28 creatures that have none, exactly as before.
-      ...(c.storyRule ? { storyRule: String(c.storyRule), storiedBy: c.storiedBy || null } : {}),
+      ...(c.storyRule ? { storyRule: String(c.storyRule), storiedBy: c.storiedBy || null, look: /[.!?]$/.test(c.look || "") ? c.look : c.look ? `${c.look}.` : null } : {}),
       seed: smartClamp(`${c.name || c.id} — ${c.look || ""}${c.danger ? " " + c.danger : ""}`.trim(), 400)
     };
   }).filter(Boolean).flatMap(e => {
@@ -216,6 +216,8 @@ export function bestiaryEncounters(bestiary = {}) {
         // that there is a way through this that is not a fight; `encounterReceiptForGM` supplies the rule itself,
         // and only once `storyRuleKnown` is set.
         seed: smartClamp(`${e.opponent?.name || e.name} is here, and this is not a thing to be beaten down — there is a way through it. Narrate the situation and what it would take; if the character knows the old rule about it, they will act on it.`, 400),
+        // ⛔ CCODE-833: …and the offer beat is shown to the PLAYER as it is written, so the line above, which is the GM's, was read out to them. This is theirs.
+        telling: smartClamp(`${String(e.opponent?.name || e.name).replace(/^./, (x) => x.toUpperCase())} — ${e.look ? `${e.look} ` : ""}This is not a thing to be beaten down, but there is a way past it.`, 400),
       },
     ];
   });
@@ -705,7 +707,7 @@ export function buildOffer(entry, character, catalog = {}, rules = {}, opts = {}
       intentTags: ["parley", "careful"], noveltyHint: "defuse before it starts"
     });
   }
-  return { routing: entry.routing, flavor: entry.flavor, def, narration: entry.seed, choices, avoidable: true };
+  return { routing: entry.routing, flavor: entry.flavor, def, narration: entry.telling || entry.seed, choices, avoidable: true };
 }
 
 /** True if this entry can incapacitate — used to assert the avoid-path guarantee. */

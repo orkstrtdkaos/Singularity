@@ -57,12 +57,13 @@ export function roadDays(locations, a, b, { content = null } = {}) {
   const w = walkingDays(locations?.[a], locations?.[b]);
   return w == null ? null : w * roadRatio(content, a, b);
 }
-export function roadDistances(fromId, locations = {}, { banned = null, character = null, content = null, carts = false } = {}) {
+export function roadDistances(fromId, locations = {}, { banned = null, character = null, content = null, carts = false, seeds = null } = {}) {
   const skip = banned instanceof Set ? banned : new Set(banned || []);
   skip.delete(fromId);
-  const dist = { [fromId]: 0 }, prev = {}, done = new Set();
-  if (!locations[fromId]) return { dist: {}, prev: {} };
-  const queue = [[0, fromId]];
+  // ⛔ CCODE-833: `seeds` ({ id: days }) starts the walk from every place somebody could reach off the roads, at what it took to get there
+  const dist = seeds ? { ...seeds } : { [fromId]: 0 }, prev = {}, done = new Set();
+  if (!seeds && !locations[fromId]) return { dist: {}, prev: {} };
+  const queue = seeds ? Object.entries(seeds).filter(([id, d]) => locations[id] && Number.isFinite(d)).map(([id, d]) => [d, id]) : [[0, fromId]];
   while (queue.length) {
     queue.sort((a, b) => a[0] - b[0]);
     const [d, u] = queue.shift();

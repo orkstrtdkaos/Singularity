@@ -51,12 +51,34 @@ export const PACE_DEFAULTS = Object.freeze({
     waygate: [{ from: 1, way: "open", others: 3, toll: 1, hours: 1 }],
   },
   guardian: { id: "grown_guardian", from: 3 },   // "Big enough and Sound enough to carry you — a mount"
+  // ⛔ CCODE-833 — OFF THE ROADS (`overland.js`). `over`: a road this many times the straight line is the long way round · `worth`: a way slower than this many times the road is
+  // not offered · `saves`: cutting across between the roads is offered only where it takes under this share of the road's days · `ground`: a road's day on each kind of it · `ceiling`: the most the crafts together take off what the ground adds. ⚠️ The numbers are mine, for Erik to change.
+  overland: {
+    over: 1.5, worth: 1.25, saves: 0.9, ceiling: 0.8,
+    stretchDays: 20, obstacleDays: 20, mostObstacles: 3,   // the longest stretch before the country is asked what it held (a road leg runs 29 days at the median; a short crossing is cut finer) · an obstacle for every so many days, at least one where there is hard ground
+    ground: { plain: 1.4, rough: 1.8, steep: 2.6, marsh: 2.4, water: 1.2 },
+    most: { country: 0.6, green: 0.6, steep: 0.6, water: 0.6 },
+    // `eases`: country (finding the way) | green (only where things grow) | steep | water (marsh, and water `rank` cells from a shore) · `each`: for a rank · `alone`: below this
+    // rank it serves only the one who works it (99: always). Each is the craft's own words: Known Way "GIVES YOU THE ROUTE", Stonewise "find the safe climbing line",
+    // Rising Step "it is one person's footing" until Company Stair, Rivercraft "find the safe ford".
+    crafts: {
+      wayfinding: { eases: "country", each: 0.15 }, way_sense: { eases: "country", each: 0.15 }, known_way: { eases: "country", each: 0.2 },
+      direct_path: { eases: "country", each: 0.15 }, old_roads: { eases: "country", each: 0.1 },
+      root_road: { eases: "green", each: 0.2, alone: 3 },
+      stonewise: { eases: "steep", each: 0.15 }, built_way: { eases: "steep", each: 0.15 }, made_crossing: { eases: "steep", each: 0.15 },
+      line_and_knot: { eases: "steep", each: 0.2, alone: 2 }, ascent_path: { eases: "steep", each: 0.2, alone: 2 }, raised_road: { eases: "steep", each: 0.25, alone: 2 },
+      skydancer: { eases: "steep", each: 0.2, alone: 99 },
+      rivercraft: { eases: "water", each: 0.2 },
+    },
+  },
 });
 
 /** The pace dials in force: authored `rules.journey.pace` over the defaults. Pure. */
 export function paceRules(rules = {}) {
   const A = rules?.journey?.pace || {};
-  return { ...PACE_DEFAULTS, ...A, hire: { ...PACE_DEFAULTS.hire, ...(A.hire || {}) }, crafts: { ...PACE_DEFAULTS.crafts, ...(A.crafts || {}) } };
+  const O = PACE_DEFAULTS.overland, B = A.overland || {};
+  return { ...PACE_DEFAULTS, ...A, hire: { ...PACE_DEFAULTS.hire, ...(A.hire || {}) }, crafts: { ...PACE_DEFAULTS.crafts, ...(A.crafts || {}) },
+    overland: { ...O, ...B, ground: { ...O.ground, ...(B.ground || {}) }, most: { ...O.most, ...(B.most || {}) }, crafts: { ...O.crafts, ...(B.crafts || {}) } } };
 }
 
 const norm = (s) => ` ${String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
@@ -85,7 +107,7 @@ const heldBy = (list) => (Array.isArray(list) ? list : []).map(a => typeof a ===
 /** What another player's game may know about how you travel: the crafts that carry, and how many mounts you have. No names, no prose. Pure. */
 export function travelGiftsOf(character, rules = {}) {
   const R = paceRules(rules), held = heldBy(character?.abilities);
-  return { crafts: held.filter(a => R.crafts[a.id] || a.id === R.guardian.id).map(a => ({ id: a.id, rank: a.rank })), mounts: mountsOwned(character, rules).count };
+  return { crafts: held.filter(a => R.crafts[a.id] || R.overland.crafts[a.id] || a.id === R.guardian.id).map(a => ({ id: a.id, rank: a.rank })), mounts: mountsOwned(character, rules).count };
 }
 
 /** Who travels: the people at your side and the players with you. A companion (the bird, the hound, the motes) keeps up and is not counted, unless they are a
@@ -140,6 +162,24 @@ export function carriersFor(character, { fromId = null, rules = {}, abilities = 
 
   const best = (way) => found.filter(f => f.way === way).sort((a, b) => b.speed - a.speed || a.toll - b.toll || 0)[0] || null;
   return { riders: who.count, road: best("road"), air: best("air"), open: best("open"), mountsShort: Math.max(0, who.count - mounts), only };
+}
+
+/** ⛔ CCODE-833: WHO KNOWS THE COUNTRY. Every craft in the party that eases open ground, each at the best rank anybody brings: `{ country, green, steep, water }`, each
+ *  `{ share, by }` (whose, in words), and `water.reach`, how many cells of water they will cross. A craft that serves only its worker counts for a party of one. Pure. */
+export function guidesFor(character, { rules = {}, abilities = {}, npcs = {}, party = [], companionIds = null, riders = null } = {}) {
+  const O = paceRules(rules).overland, who = ridersOf(character, { party, companionIds, riders }), reg = character?.npcRegistry || {}, best = {};
+  const take = (list, by) => { for (const a of list) { const c = O.crafts[a.id]; if (!c || (a.rank < (c.alone || 0) && who.count > 1)) continue; if (!best[a.id] || a.rank > best[a.id].rank) best[a.id] = { rank: a.rank, by }; } };
+  take(heldBy(character?.abilities), null);
+  for (const m of who.people) { const p = reg[m.npcId] || {}, c = npcs?.[m.npcId] || {}; take(heldBy(p.abilities?.length ? p.abilities : p.sheet?.abilities?.length ? p.sheet.abilities : c.abilities), p.name || c.name || m.name || "someone with you"); }
+  for (const m of who.players) take(heldBy(m.carry?.crafts || m.presence?.abilities), String(m.name || "another player").split(",")[0]);
+  const out = { country: { share: 0, by: [] }, green: { share: 0, by: [] }, steep: { share: 0, by: [] }, water: { share: 0, by: [], reach: 0 } };
+  for (const [id, b] of Object.entries(best)) {
+    const c = O.crafts[id], g = out[c.eases], name = abilities?.[id]?.name || id.replace(/_/g, " ");
+    g.share = Math.min(Number(O.most[c.eases]) || 0.6, g.share + c.each * b.rank);
+    g.by.push(b.by ? `${b.by}'s ${name}` : name);
+    if (c.eases === "water") g.reach = Math.max(g.reach, Math.min(3, b.rank));
+  }
+  return out;
 }
 
 /** Does this place hire out and sell horses? Where people live or pass through, and not in perilous country. Pure. */

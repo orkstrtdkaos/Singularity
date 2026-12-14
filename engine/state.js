@@ -1318,9 +1318,12 @@ export function choosePlayer(key) {
  *  an entry that already has a stamp is never opened. ⚠️ A save with no `updatedAt` of its own sorts LAST rather than
  *  being stamped `now` — "I don't know when" is not "just now", and converting absence into a value is a mistake this
  *  repo has made four times. Mutates localStorage; returns the list. */
+/** CCODE-822 (Aevi's P77): the portrait a character already has, for the list. An address only: a picture kept as data would make the list as heavy as the saves it is there to spare. */
+const faceOf = c => (typeof c?.portrait === "string" && /^https?:\/\//i.test(c.portrait) && c.portrait.length < 4000 ? c.portrait : null);
 export function backfillCharacterStamps() {
   const idx = listCharacters();
   let moved = 0;
+  for (const e of idx) if (e && e.portrait === undefined) { try { e.portrait = faceOf(loadCharacter(e.id)); } catch { e.portrait = null; } moved++; }   // a list written before it had faces
   for (const e of idx) {
     if (e && Number.isFinite(Number(e.updatedAt))) continue;
     try { const c = loadCharacter(e.id); const at = Number(c?.updatedAt);
@@ -1425,7 +1428,7 @@ export function saveCharacter(c, { stamp = true } = {}) {
   // WRITTEN, so the roster had nothing to sort on — the field lives on the save, and the whole point of this index is
   // that the roster never opens one. Stamped here, at the one door that writes it.
   idx.push({ id: c.id, name: c.name, level: c.level, origin: c.origin, playerKey: c.playerKey || null,
-    updatedAt: Number(c.updatedAt) || Date.now() });
+    updatedAt: Number(c.updatedAt) || Date.now(), portrait: faceOf(c) });
   localStorage.setItem(LS.characterIndex, JSON.stringify(idx));
 }
 

@@ -83,9 +83,17 @@ export function artworkStyle(medium) {
 // "live code, needless public surface" third of the importedNeverCalled list. Nothing outside reads it.
 const ART_MODES = ["off", "static", "generate"];
 
-export function getArtMode() {
+/** What Settings holds. */
+export function storedArtMode() {
   const m = localStorage.getItem("singularity.artMode");
   return ART_MODES.includes(m) ? m : "generate";
+}
+/** …and what holds on this page. CCODE-822 (Aevi's P77 note): `?art=off` or `?art=static` in the address turns pictures down for this page, for a playtest, and is never stored.
+ *  ⛔ DOWN ONLY: a link can't make somebody's device ask for pictures their own setting doesn't. */
+export function getArtMode() {
+  const m = storedArtMode(); let now = null;
+  try { now = new URLSearchParams(globalThis.location?.search || "").get("art"); } catch { /* no address, no say */ }
+  return ART_MODES.includes(now) && ART_MODES.indexOf(now) < ART_MODES.indexOf(m) ? now : m;
 }
 export function setArtMode(m) { if (ART_MODES.includes(m)) localStorage.setItem("singularity.artMode", m); }
 

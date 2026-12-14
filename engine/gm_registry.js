@@ -659,6 +659,12 @@ export const GM_CONTEXT = [
   { key: "foeMindDetail", builder: "foemind.askFoe → foeForGM (app.js)", carries: ["what the person they are fighting wants out of the fight, is working towards, would stop for, might say across it, and hides"],
     reachedBy: "developer play, with minds on: a fight against somebody on record", spec: "CCODE-814 (Aevi's architecture §11a)", views: ["turn"],
     build: (env) => env.ephemera?.foeMindDetail ?? null },
+  { key: "whichOneDetail", builder: "tags.whichOne, on the last telling (app.js)", carries: ["a short name in the last telling that two people on record go by, with nothing to say which"],
+    reachedBy: "the turn after a telling that did it", spec: "CCODE-822 (§20 B)", views: ["turn"],
+    build: (env) => {
+      const l = env.character?.activeScene?.lastTurn?._which; if (!Array.isArray(l) || !l.length) return null;
+      return `${l.map(w => `In your last telling "${w.word}" could be ${w.who.join(" or ")}.`).join(" ")} Make it plain now, and tag the name.`;
+    } },
   { key: "namesTakenDetail", builder: "namematch.namesTaken + names.offerNames", carries: ["the given names this story already has, so a newcomer isn't called something a reader would mix up with one", "three names from this country's own pools that nobody here has"],
     reachedBy: "always, once anybody has been met", spec: "CCODE-795 (Aevi's F176)", views: ["turn"],
     build: (env) => {

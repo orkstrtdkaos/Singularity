@@ -1116,6 +1116,9 @@ img[data-lightbox] { cursor: zoom-in; }
 /* ⛔ TWO COLUMNS, NOT THREE. SNG-543's sync line went in as a third flex child, so the row split three ways and every name wrapped
    mid-phrase — "Adelheid harmonic · level" / "1". Who they are and what this device is doing with them are ONE column; the buttons
    are the other. `min-width: 0` is what lets a long name shrink instead of shoving Play off the edge. */
+.roster-face { position: relative; flex: 0 0 auto; width: 48px; height: 60px; border-radius: 6px; border: 1px solid var(--border); background: var(--panel); overflow: hidden; display: grid; place-items: center; } /* CCODE-822: the letter is under the picture, so a slow one leaves no hole */
+.roster-face span { font-family: var(--font); font-size: 24px; color: var(--ink-dim); }
+.roster-face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 .roster-who { flex: 1 1 auto; min-width: 0; }
 .roster-name { white-space: normal; }
 .roster-who > .hint { margin-top: 2px; display: block; }

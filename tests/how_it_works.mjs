@@ -7760,7 +7760,7 @@ console.log("\n── §RPT · the recent beats are for knowing where the scene 
   // future trim of the history would quietly retire this rule's whole reason for existing.
   check("§RPT: …and the last three beats are still shown IN FULL, which is what the rule is about",
     /const full = i >= recentTurns\.length - 3 && t\.narration;/.test(gmRpt)
-    && /FULL TEXT: \$\{smartClamp\(t\.narration, 700\)\}/.test(gmRpt));
+    && /FULL TEXT: \$\{retag\(smartClamp\(t\.narration, 700\), t\.names\)\}/.test(gmRpt));
 }
 
 /* ═════ §IMG — A PLACE THAT ALREADY HAS A PICTURE KEEPS IT (CCODE-515) ═════ */
@@ -40129,7 +40129,7 @@ console.log("\n── §464 · everybody chooses and the choice locks; one call 
   check("§464: ⛔ a round that went on without my choice costs nothing, and says so", /function giveBack\(n\) \{ const back = Math\.max\(0, Math\.min\(Number\(n\) \|\| 0, character\.maxEnergy - character\.energy\)\);/.test(part) && /giveBack\(/.test(part.slice(part.indexOf("function roundMissed("), part.indexOf("function roundMissed(") + 600)) && /w\.round <= row\.n \? roundMissed\(\) : null/.test(part));
   check("§464: ⛔ each round goes through the door a turn of my own goes through, and is marked lived before anything else can fail", part.indexOf("character.tableSeat = { ...seat, took: row.n") < part.indexOf("await landTurn({ ok: true, turn }") && (VA.match(/await landTurn\(/g) || []).length === 2);
   check("§464: an arrival, a night and the end of the road are told to everybody at once; a scene of the party's ends when its leader says", /if \(tableOn\(\) && !activeEnc\(\)\) return openAtTable\(prompt, news, aside\);/.test(VA) && /!activeEnc\(\) && turn\.sceneSummary && !turn\._round\)/.test(VA) && /The scene is everybody's, and it ends when/.test(VA));
-  check("§464: ⛔ S4 — the column is the telling, my part, who has chosen, my choices, the talk; who has chosen never shows what", /class="only-you" aria-label="Only you see this"/.test(VA) && /id="table-status"/.test(VA) && /id="table-chat-slot"/.test(VA) && /l\?\.called \? CALLED\[l\.called\] : l\?\.how \? esc\(WITH\[l\.how\]\(l\)\) : l \? "has chosen"/.test(part) && !/esc\(l\.label\)|esc\(t\.locks/.test(part) && /!turn\._retold && !turn\._round\)/.test(VA));
+  check("§464: ⛔ S4 — the column is the telling, my part, who has chosen, my choices, the talk; who has chosen never shows what", /class="only-you"\$\{namesAttr\(turn\.names\)\} aria-label="Only you see this"/.test(VA) && /id="table-status"/.test(VA) && /id="table-chat-slot"/.test(VA) && /l\?\.called \? CALLED\[l\.called\] : l\?\.how \? esc\(WITH\[l\.how\]\(l\)\) : l \? "has chosen"/.test(part) && !/esc\(l\.label\)|esc\(t\.locks/.test(part) && /!turn\._retold && !turn\._round\)/.test(VA));
   const cs = JSON.parse(rd("schemas/character.schema.json")).properties;
   check("§464: the save's fields are declared", !!cs.tableLock && !!cs.tableSay && !!cs.tableSeat);
 }
@@ -42185,7 +42185,7 @@ console.log("\n── §506 · who is here, what is owed, where the shed is, and
     check("§506: the second time, they are known", N.metUnwritten(c, { scene: here, narration: told, notPeople: ["Marrow"] }).length === 0); }
   check("§506: named as present and nowhere in the telling is not a meeting", N.metUnwritten(who(), { scene: here, narration: "The tar cools. Nobody speaks." }).length === 0);
   check("§506: a short name for somebody known is that somebody", N.metUnwritten(who(), { scene: { npcsPresent: ["Carol"] }, narration: "Carol nods." }).length === 0);
-  check("§506: other players' characters and companions are written down elsewhere", /function notTownsfolk\(\) \{[^}]*CONTENT\.companions[\s\S]{0,260}wholeParty\(\)[\s\S]{0,160}sharedTravelers\.index/.test(A) && /metUnwritten\(character, \{ scene: turn\.scene, narration: turn\.narration, notPeople: notTownsfolk\(\) \}\)/.test(A));
+  check("§506: other players' characters and companions are written down elsewhere", /function notTownsfolk\(\) \{[^}]*CONTENT\.companions[\s\S]{0,260}wholeParty\(\)[\s\S]{0,160}sharedTravelers\.index/.test(A) && /metUnwritten\(character, \{ scene: turn\.scene, narration: turn\.narration, notPeople: notTownsfolk\(\), named: [^\n]*? \}\)/.test(A));
 
   // the question nobody heard
   { const c = who(), later = { day: 2, more: true }; c.npcRegistry = { "pell-marsh": { id: "pell-marsh", name: "Pell Marsh", role: "ferryman", relationship: 1, history: [], firstMet: { day: 1 } } };
@@ -42243,6 +42243,103 @@ console.log("\n── §506 · who is here, what is owed, where the shed is, and
     check("§506: …how much from the top is word for word the last turn's, and what broke it", first.same === null && second.first === "PARTY" && second.same > 60 && second.same < second.chars && third.same === third.chars && said.breaksAt[0].block === "PARTY" && said.compared === 2, JSON.stringify([first, second, third]));
     check("§506: …and how often each part changes: one that wasn't there last time has come, and not changed", row("CURRENT TIME").changed === 50 && row("KNOWN PEOPLE").changed === 0 && row("PARTY").came === 1 && row("PARTY").changed === 0 && PL.promptLogSaid({}) === null, JSON.stringify(said.blocks));
     check("§506: …counted in developer play only, before the GM is asked, and a log that breaks never costs a turn", /if \(isDevMode\(\)\) try \{ const parts = promptParts\(tierParts\(turnCtx354\)\)[^\n]*catch \(err\) \{ console\.warn\("\[prompt log\]"/.test(A) && D.buildDevReport({ name: "x" }, { promptBlocks: said }).promptBlocks === said); }
+}
+
+/* ═════ §507 — NAMES THAT KNOW WHO THEY ARE, AND A MAP OF WHAT IS KEPT (CCODE-822, Aevi's §20) ═════
+ * Two men are called Pell. The telling says "Pell" and the page guessed, the minds guessed, and the record guessed. The GM knows, so it says: [[p:Pell Ran Marsh|Pell]], and nobody is ever shown that. */
+console.log("\n── §507 · names that know who they are, and what each thing kept is (CCODE-822) ──");
+{
+  const T = await import("../engine/tags.js"), G = await import("../engine/gm.js"), S = await import("../engine/story.js"), R = await import("../engine/round.js"), N = await import("../engine/npcs.js"), C = await import("../engine/continuity.js"), REG = await import("../engine/gm_registry.js"), D = await import("../engine/devreport.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), gm = rd("engine/gm.js"), O = rj("docs/ontology.json");
+  const folk = { p: [{ id: "pell-anselm", name: "Pell Anselm", card: "npc" }, { id: "pell-ran-marsh", name: "Pell Ran Marsh", card: "npc" }, { id: "carol-lyall", name: "Carol Lyall", aliases: ["Carrie"], card: "npc" }], l: [{ id: "millbrook", name: "Millbrook", card: "place" }] };
+
+  // the words, and nothing but the words
+  { const u = T.untag("[[p:Pell Ran Marsh|Pell]] nods at [[l:Millbrook|the village]]. \"[[p:carol-lyall]],\" he says.");
+    check("§507: a tag leaves its words, and what it said of them goes beside", u.text === "Pell nods at the village. \"Carol Lyall,\" he says." && u.names.length === 3 && u.names[0].ref === "Pell Ran Marsh" && u.names[0].said === "Pell", JSON.stringify(u)); }
+  const broken = ["[[p:Pell Ran Marsh|Pell nods.", "Pell]] nods.", "[[p:Pell", "[[ p : Pell | Pell ]] nods [[", "[[zz:what|Pell]] nods", "[[Pell]] nods", "[[p:|Pell]]", "[[p:new|]] nods", "a [[p:A|B|C]] d"];
+  check("§507: ⛔ no bracket is ever left in the words, however the tag was mistyped or cut off", broken.every(b => !/\[\[|\]\]/.test(T.untag(b).text)) && T.untag(broken[0]).text === "Pell nods." && T.untag(broken[3]).text.trim() === "Pell nods", broken.map(b => T.untag(b).text).join(" / "));
+  check("§507: words with no tag are handed back as they came, single brackets and all", T.untag("He reads [sic] and goes.").text === "He reads [sic] and goes." && T.untag("").text === "");
+  { const t = T.untagTurn({ narration: "[[p:Carol Lyall|Carol]] waits. [[p:Carol Lyall|Carol]] sighs.", choices: [{ label: "Ask [[p:Carol Lyall|Carol]]", targetNpcId: "[[p:carol-lyall|Carol]]" }], npcUpdates: [{ npcId: "[[p:carol-lyall|Carol]]", note: "[[p:Pell Anselm|Pell]] came" }], scene: { npcsPresent: ["[[p:Carol Lyall|Carol]]"] } });
+    check("§507: a tag that strayed into a label, an op or the scene is taken out there too, and a field for an id keeps the id", !JSON.stringify(t).includes("[[") && t.choices[0].label === "Ask Carol" && t.choices[0].targetNpcId === "carol-lyall" && t.npcUpdates[0].npcId === "carol-lyall" && t.scene.npcsPresent[0] === "Carol", JSON.stringify(t));
+    check("§507: …and each name is listed once", t.names.filter(n => n.ref === "Carol Lyall").length === 1); }
+  check("§507: a telling with no tags is as it was, with no empty list on it", !("names" in T.untagTurn({ narration: "Rain." })));
+
+  // who that is
+  { const r = T.resolveNames([{ k: "p", ref: "Pell Ran Marsh", said: "Pell" }, { k: "p", ref: "carol-lyall", said: "she" }, { k: "p", ref: "Carrie", said: "Carrie" }, { k: "o", ref: "Millbrook", said: "the village" }, { k: "p", ref: "new", said: "Ansel Orrow" }, { k: "p", ref: "Dessa Vane", said: "Dessa" }, { k: "p", ref: "somebody", said: "the man" }, { k: "o", ref: "a cup", said: "the cup" }], folk);
+    check("§507: found by the whole name, the id, or another name they go by", r.names[0].id === "pell-ran-marsh" && r.names[1].id === "carol-lyall" && r.names[2].id === "carol-lyall", JSON.stringify(r.names));
+    check("§507: the right name under the wrong letter is still that thing", r.names[3]?.id === "millbrook" && r.names[3].k === "l" && r.names[3].card === "place");
+    check("§507: somebody new is put by, whole name and the words that were used", r.fresh.length === 2 && r.fresh[0].name === "Ansel Orrow" && r.fresh[1].name === "Dessa Vane" && r.fresh[1].said === "Dessa", JSON.stringify(r.fresh));
+    check("§507: ⛔ a tag that names nobody is no tag: it is counted, and links nothing", r.bad.length === 2 && !r.names.some(n => n.said === "the man"));
+    check("§507: reading them a second time changes nothing", JSON.stringify(T.resolveNames(r.names, folk).names) === JSON.stringify(r.names)); }
+
+  // two men called Pell
+  { const who = folk.p, one = T.whichOne("Pell shrugs.", [], who);
+    check("§507: a short name two people go by, with nothing to say which, is asked about", one.length === 1 && one[0].word === "Pell" && one[0].who.length === 2);
+    check("§507: …not when it is tagged, nor when the whole name is there, nor when only one goes by it", !T.whichOne("Pell shrugs.", [{ k: "p", id: "pell-anselm", name: "Pell Anselm", said: "Pell" }], who).length && !T.whichOne("Pell Anselm shrugs. Pell laughs.", [], who).length && !T.whichOne("Carol shrugs.", [], who).length);
+    const row = REG.GM_CONTEXT.find(r => r.key === "whichOneDetail"), said = row.build({ character: { activeScene: { lastTurn: { _which: one } } } });
+    check("§507: the GM is asked the turn after, with both names, and not otherwise", /"Pell" could be Pell Anselm or Pell Ran Marsh/.test(said) && row.build({ character: { activeScene: { lastTurn: {} } } }) === null && /WHICH ONE DID YOU MEAN/.test(gm)); }
+
+  // whoever reads it afterwards
+  const names = [{ k: "p", id: "pell-ran-marsh", name: "Pell Ran Marsh", said: "Pell", card: "npc" }, { k: "l", id: "millbrook", name: "Millbrook", said: "the village", card: "place" }];
+  check("§507: the GM reads its own tags back, once for each name, so the next telling means the same man", T.retag("Pell nods. The boats leave the village. Pell goes.", names) === "[[p:Pell Ran Marsh|Pell]] nods. The boats leave [[l:Millbrook|the village]]. Pell goes." && /FULL TEXT: \$\{retag\(smartClamp\(t\.narration, 700\), t\.names\)\}/.test(gm));
+  check("§507: the minds and the keeper find people by name, so for them the whole name is spelled out, and never twice over", T.spelled("Pell nods. Pell Ran Marsh goes. Pellet.", names) === "Pell Ran Marsh nods. Pell Ran Marsh goes. Pellet." && T.spelledRows([{ narration: "Pell nods.", names }, { summary: "x" }])[0].narration === "Pell Ran Marsh nods.");
+  check("§507: …and words that are no part of the name are left as they were told", T.spelled("The old man nods.", [{ k: "p", name: "Pell Ran Marsh", said: "The old man" }]) === "The old man nods.");
+  check("§507: the check on a telling is told who is meant, and quotes the words as they were told", /WHO IS MEANT in the telling: "Pell" is Pell Ran Marsh/.test(C.checkAsk({ name: "Maren" }, "Pell nods.", [{ text: "x" }], { names: T.whoIsWho(names) }).user) && !/WHO IS MEANT/.test(C.checkAsk({ name: "Maren" }, "Pell nods.", [{ text: "x" }]).user));
+  check("§507: the minds, the keeper and the check are each given it", /told = spelledRows\(scenesSoFar\(/.test(A) && /last = spelledRows\(\[\.\.\.told\]\.reverse\(\)/.test(A) && /recordFor\(mine, spelled\(turn\.narration, turn\.names\)/.test(A) && /names: whoIsWho\(turn\.names\)/.test(A));
+  check("§507: ⛔ they are read before the check is asked and before anything lands", /function checkTelling\([\s\S]{0,260}namesIn\(turn\); words = /.test(A) && /async function landTurn\(result, \{[^\n]*\{ namesIn\(result\.turn\);/.test(A));
+
+  // at the door
+  check("§507: every way a telling comes in goes by the door: the first answer, the second, what was saved of a broken one, a round, and Ask GM", (gm.match(/untagTurn\(/g) || []).length >= 6 && /readRound\(untagTurn\(parseLooseJSON\(raw\)\), scene\)/.test(gm) && /untagInto\(turn, await call\(/.test(gm) && /untag\(prose \|\| ""\)/.test(gm));
+  { const was = globalThis.fetch, K = await import("../engine/claude.js"), log = console.log, warn = console.warn; K.setFamilyAccess(true);
+    let asked = null; globalThis.fetch = async (u, o) => { asked = JSON.parse(o.body); return { ok: true, headers: new Headers(), json: async () => ({ model: "m", stop_reason: "end_turn", usage: {}, content: [{ type: "text", text: JSON.stringify({ narration: "[[p:Pell Ran Marsh|Pell]] sets the crate down and looks toward [[l:Millbrook|the village]], where the smoke has not moved since noon.", choices: [{ label: "Ask [[p:Pell Ran Marsh|Pell]]" }, { label: "Go" }], sceneSummary: "A crate." }) }] }) }; };
+    let r = null, err = null; console.log = console.warn = () => {}; try { r = await G.gmTurn({ character: { name: "Maren", attributes: {}, abilities: [] }, location: { id: "x", name: "X" }, CONTENT: {}, playerInput: "wait", rules: {} }); } catch (e) { err = e; } finally { globalThis.fetch = was; console.log = log; console.warn = warn; K.setFamilyAccess(false); }
+    check("§507: ⛔ a real turn through the door has plain words everywhere and the names beside them", r?.turn && !JSON.stringify(r.turn).includes("[[") && r.turn.choices[0].label === "Ask Pell" && r.turn.names?.length === 2, String(err?.message || JSON.stringify(r)).slice(0, 600));
+    check("§507: the GM is told how, in the fixed rules and nowhere that changes", /\[\[p:Their Whole Name\|Name\]\]/.test(JSON.stringify(asked?.system || "")) && /Once for each name in a telling/.test(JSON.stringify(asked?.system || ""))); }
+
+  // the page, the save, and a table
+  check("§507: the telling and every row of the story carry their names, and those go before any guess", (A.match(/\$\{namesAttr\(/g) || []).length === 3 && /entries = \[\.\.\.namesBeside\(node\), \.\.\.index\]/.test(A) && /e\.own && at >= 0/.test(A));
+  { const row = S.ownRow ? S.ownRow({ turn: { narration: "Pell nods.", sceneSummary: "s", names } , player: "wait" }) : null, rows = Array.from({ length: 30 }, (_, i) => ({ narration: `n${i}`, names }));
+    const kept = S.keepWords(rows, 5);
+    check("§507: a row that loses its words loses its names with them", kept.filter(r => r.names).length === 5 && kept.filter(r => r.narration).length === 5); }
+  { const row = { n: 1, at: "t", by: "a", shared: "Pell nods at you both, slowly, and then goes back to his nets.", private: {}, choices: { a: [], b: [] }, ops: {}, world: {}, people: [], facts: [], names: [{ k: "p", ref: "Pell Ran Marsh", said: "Pell" }] }, t = R.turnOfRound(row, "b");
+    t.names[0].ref = "changed";
+    check("§507: at a table each player's page works out the names against their own record, from a copy", row.names[0].ref === "Pell Ran Marsh" && t.names.length === 1); }
+
+  // somebody new
+  { const who = { name: "Maren Tollaway", npcRegistry: {}, worldState: {} }, met = N.metUnwritten(who, { scene: { npcsPresent: ["Ansel Orrow"] }, narration: "Beyond the rope, Ansel Orrow.", named: ["Ansel Orrow", "Dessa Vane"] });
+    check("§507: somebody the GM calls new is met with no guessing at the grammar, and one who is only spoken of is heard of, not here", met.length === 2 && met[0].here === true && met[1].here === false && met[1].name === "Dessa Vane", JSON.stringify(met));
+    N.applyNpcUpdates(who, met, { day: 3, locationId: "x", cast: ["Ansel Orrow"], more: true });
+    check("§507: …so both have a record, and an id to point at, by the end of that turn", !!who.npcRegistry["ansel-orrow"] && !!who.npcRegistry["dessa-vane"] && !who.npcRegistry["ansel-orrow"].heardOf, JSON.stringify(Object.values(who.npcRegistry)).slice(0, 500));
+    check("§507: the player's own name in a tag makes nobody", N.metUnwritten(who, { scene: {}, narration: "x", named: ["Maren Tollaway"] }).length === 0); }
+
+  // the count
+  { const n = T.countNames("Pell nods at Carol Lyall.", { names, index: [{ id: "carol-lyall", name: "Carol Lyall", kind: "npc" }] }), said = T.tagsSaid([n, { tagged: 2, said: 2, bad: 1, wrong: ["zed"] }]);
+    check("§507: how well it is kept to is counted for the developer, and what was left out is named", n.tagged === 1 && n.said === 2 && n.bare[0] === "Carol Lyall" && said.said === 4 && said.tagged === 3 && said.share === 75 && said.missed[0].name === "Carol Lyall" && T.tagsSaid([]) === null && /nameTags: tagsSaid\(/.test(A) && "nameTags" in D.buildDevReport({}), JSON.stringify({ n, said })); }
+
+  // the map
+  check("§507: the map of kinds and the letters a tag begins with are the same list", JSON.stringify(Object.fromEntries(Object.entries(O.things).map(([k, v]) => [k, v.kind]))) === JSON.stringify(T.KINDS));
+  check("§507: everything that can be so says where it is kept, who writes it, who knows it, and what ends it", Object.entries(O.records).every(([, r]) => r.says && r.kept?.length && r.writtenBy && r.knownTo && r.ends?.by && r.ends.how), Object.entries(O.records).filter(([, r]) => !(r.says && r.kept?.length && r.writtenBy && r.knownTo && r.ends?.by && r.ends.how)).map(([k]) => k).join(", "));
+  const closers = Object.entries(O.records).filter(([, r]) => r.ends.closer), missing = closers.filter(([, r]) => { const [f, fn] = r.ends.closer.split(":"); try { return !new RegExp(`export (?:async )?(?:function|const) ${fn}\\b`).test(rd(`engine/${f}`)); } catch { return true; } });
+  check("§507: …and what is named as ending it is there in the code", closers.length >= 10 && !missing.length, missing.map(([k, r]) => `${k}: ${r.ends.closer}`).join(", "));
+  const open = Object.entries(O.records).filter(([, r]) => r.ends.closer === null).map(([k]) => k);
+  check("§507: ⛔ a kind that can stay open with nothing to close it is named here, so a new one can't slip in", open.join(", ") === "open thread, held person", open.join(", "));
+  const known = new Set([...Object.values(O.things).flatMap(t => t.kept), ...Object.values(O.records).flatMap(r => r.kept)].map(x => x.replace(/ .*$/, "").split(".*")[0]).flatMap(x => [x, x.split(".")[0]]).concat(Object.values(O.fields).flat()));
+  const sch = rj("schemas/character.schema.json").properties, many = Object.entries(sch).filter(([, v]) => [].concat(v.type || []).some(t => t === "array" || t === "object")).map(([k]) => k), lost = many.filter(k => !known.has(k));
+  check("§507: every list and every set a save can hold has a kind, or a reason it is kept", !lost.length, lost.join(", "));
+
+  // P77: faces on the character list, and an address that turns pictures down
+  { const was = { ls: globalThis.localStorage, loc: globalThis.location }, box = new Map(), ART = await import("../engine/art.js"), ST = await import("../engine/state.js"), at = search => Object.defineProperty(globalThis, "location", { value: { search }, configurable: true, writable: true });
+    Object.defineProperty(globalThis, "localStorage", { value: { getItem: k => (box.has(k) ? box.get(k) : null), setItem: (k, v) => box.set(k, String(v)), removeItem: k => box.delete(k), key: i => [...box.keys()][i], get length() { return box.size; } }, configurable: true, writable: true });
+    try {
+      ART.setArtMode("generate"); at("?art=static"); const down = ART.getArtMode(); at("?art=off"); const off = ART.getArtMode(); ART.setArtMode("off"); at("?art=generate"); const up = ART.getArtMode(); at("?art=nonsense"); const none = ART.getArtMode();
+      check("§507: an address can turn pictures down for a page, never up, and nothing of it is stored", down === "static" && off === "off" && up === "off" && none === "off" && ART.storedArtMode() === "off", [down, off, up, none].join());
+      box.set("singularity.characters", JSON.stringify([{ id: "a", name: "A", updatedAt: 1 }, { id: "b", name: "B", updatedAt: 2 }])); box.set("singularity.character.a", JSON.stringify({ id: "a", name: "A", portrait: "https://x.test/a.jpg" })); box.set("singularity.character.b", JSON.stringify({ id: "b", name: "B", portrait: "data:image/png;base64,AAAA" }));
+      const l = ST.backfillCharacterStamps();
+      check("§507: P77 — a list written before it had faces finds the stored ones once; a picture kept as data stays out of it", l[0].portrait === "https://x.test/a.jpg" && l[1].portrait === null && JSON.parse(box.get("singularity.characters"))[0].portrait === "https://x.test/a.jpg", JSON.stringify(l));
+    } finally { Object.defineProperty(globalThis, "localStorage", { value: was.ls, configurable: true, writable: true }); Object.defineProperty(globalThis, "location", { value: was.loc, configurable: true, writable: true }); }
+    const face = A.slice(A.indexOf("function rosterFace("), A.indexOf("function renderRoster("));
+    check("§507: ⛔ P77 — the list asks for no new picture: only the stored one, and the initial where there is none, where it doesn't load, or with pictures off", /getArtMode\(\) === "off" \? null : servicedURL\(c\?\.portrait/.test(face) && !/ensureImage|imageURLFor|mintURL/.test(face) && /onerror="this\.remove\(\)"/.test(face) && /\$\{rosterFace\(c\)\}/.test(A));
+    check("§507: ⛔ a face opened from the list is only looked at: nobody's story is open there, so there is nobody to keep a look for", /data-lookonly/.test(face) && /if \(!it\?\.url \|\| it\.lookOnly\) return/.test(A) && /"lookonly" in img\.dataset \? \{ lookOnly: true \}/.test(A)); }
 }
 
 /* ══════════ REPORT ══════════ */

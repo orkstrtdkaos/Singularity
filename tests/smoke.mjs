@@ -5174,7 +5174,7 @@ await (async () => {
   // the scene leads the ribbon) instead of being emitted inline. The property this protects is unchanged and
   // is what still matters: the speak control sits INSIDE the beat, with the prose it reads.
   check("155: the speak control renders INSIDE the beat, with the prose it reads",
-    /const beatHtml = \(turn && turn\.narration\)[\s\S]{0,200}<div class="beat" id="beat-now">\$\{beatSpeakCtl\}/.test(appSrc155) && /class="beat-speak"/.test(appSrc155));
+    /const beatHtml = \(turn && turn\.narration\)[\s\S]{0,200}<div class="beat" id="beat-now"(?:\$\{namesAttr\(turn\.names\)\})?>\$\{beatSpeakCtl\}/.test(appSrc155) && /class="beat-speak"/.test(appSrc155));
   check("155: it is no longer in the Map & Rest sidebar", !/id="do-speak"[\s\S]{0,200}Map &amp; Rest/.test(appSrc155) &&
     (appSrc155.match(/id="do-speak"/g) || []).length === 1);
   check("155: it speaks the DISPLAYED beat, not always the last one",

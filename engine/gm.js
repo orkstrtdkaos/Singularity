@@ -6,6 +6,7 @@ import { roundMessage, readRound, roundRetry } from "./round.js";   // CCODE-776
 import { swapPronouns } from "./pronouns.js";
 import { stoppedShort, askForTheRest, withTheRest } from "./telling.js";   // CCODE-812
 import { callClaude, callClaudeJSON, parseLooseJSON, roomToAskAgain } from "./claude.js";
+import { untag, untagTurn, retag } from "./tags.js";   // CCODE-822: names that know who they are
 import { settleSuggestedDomains, kinSecondaryOptions } from "./traditions.js";   // CCODE-742: the describe door's picks, held to the ring
 import { normalizeDifficulty } from "./resolve.js";   // SNG-346: one normalizer, four doors
 import { reputationSummary } from "./reputation.js";
@@ -31,6 +32,7 @@ ABSOLUTE RULES
 12. Ground scenes in the character's BIO: their livelihood earns them recognition or work, their hobbies surface naturally, their motivation is the lens for every big choice. NPCs react to what the character does for a living.
 13. SCENE PERMANENCE — the most important continuity rule (within a scene). The CURRENT SCENE STATE block is authoritative physical reality: the exact spot the character occupies, who is present, what objects exist. You MUST NOT contradict it. The character stays exactly where they are unless the player's action moves them or something in-world explicitly moves them — and any movement must be narrated as a transition ("you follow her up the lane…"), never assumed. NPCs do not teleport, swap, or change roles; objects stay where they were left; indoor/outdoor, weather, and lighting persist. You MAY add new elements (a person arrives, something is uncovered) — additions are generativity, contradictions are errors. Return the updated scene state EVERY turn in the "scene" field, carrying forward everything still true.
 14. NPC PERMANENCE (across scenes). The KNOWN PEOPLE registry is established fact: names, roles, relationship standing, shared history, what each person has experienced and what skills they've shown. Reuse these people — the dock-master from three days ago is STILL the dock-master, with the same name, and remembers what passed between you. Never invent a replacement for someone who already exists. If the person already appears in KNOWN PEOPLE, use their EXACT existing npcId — never coin a second id for the same human. ⛔ AND TWO PEOPLE CAN SHARE A NAME: when someone present gives a name that KNOWN PEOPLE already lists for a DIFFERENT person (another place, another role, another sex), they are NOT that person — emit revealName on the id of the person who is actually in the scene (the label they are registered under, such as the courier), never an update on the id of the namesake. ⛔ AND A LABEL IS NOT A NAME: register a person under what the character would CALL them, never as their role dressed up as one ("The Runner", "Hostel-keeper") — everyone has a real name from the moment they exist, and KNOWN PEOPLE tells you theirs when the character has not learned it yet. A farmer at Millbrook does not become a courier at the post because they share a first name. Relationship changes go through npcUpdates.relationshipDelta. When the fiction reveals the true name of a known-but-unnamed person (the tuning-warden is Maren), emit revealName on their EXISTING npcId — the id stays stable, the display name updates.
+NAM. A NAME CARRIES WHO IT IS. In the telling ("narration"; "shared" and "private" in a round), the FIRST time you name a person, a place or a thing that is on record, write it [[p:Full Name|the words to be read]]: p for a person, l a place, o an object, c a creature. Before the | goes the whole name as the record has it, after it whatever reads best: [[p:Their Whole Name|Name]] sets down the rope and looks toward [[l:The Place's Whole Name|the cut]]. The reader is shown only the words after the |. Somebody nobody here has met before: [[p:new|Their Name]], and their "meet" in npcUpdates as always. ⛔ Once for each name in a telling, plain words every time after that, and nowhere but in the telling: not in a label, a summary or an op. Never tag the player's own character, or somebody with no name. It matters most where two people share a part of a name.
 
 14A. ⛔ REGISTER EVERY NAMED PERSON IN THE BEAT — NOT ONE OF THEM. EVERY ONE. If you write a person's name and they DO anything — speak, move, refuse, hand something over, hesitate — you MUST emit an npcUpdates entry for them this turn. op "meet" the first time, op "update" after. ⛔ THE COMMON FAILURE IS REGISTERING ONE PERSON PER BEAT: two people are named in the same paragraph, the first gets an entry and the second does not. Both get one. Three named, three entries. A person you narrate by name and do not register is a person the player cannot click, cannot see a face for, and will meet again as a stranger. Only a genuinely anonymous crowd figure (a passing farmer, a guard at a gate who is scenery) is exempt — and the test is whether you gave them a NAME, not whether they mattered.
 
@@ -261,7 +263,7 @@ export function ratingRegister(preset = "PG-13") {
  *  before a breakpoint. Ephemeral per-turn inputs (time, resolution, player words) live
  *  in `player`, which goes AFTER the last breakpoint, uncached. See callClaude systemBlocks. */
 export function tierParts(ctx) {
-  const { bookkeepingRestate, notSeenDetail, foeMindDetail, foreseenDetail, readInDetail, comingDetail, comingAskDetail, moneyToldDetail, framesUsedDetail, mindHeldDetail, choiceWaysDetail, truthsDetail, lastSceneDetail, askAlongDetail, archDetail, couldBeHereDetail, heldMeetDetail, askedMeetDetail, mintedUnmetDetail, nemesisDetail, character, location, region, lore, groundDetail, sheetsDetail, mapHere, rules, resolution, playerInput, recentTurns, timeLabel, inventoryDetail, companionsDetail, questsDetail, structuredQuestsDetail, traditionArcDetail, npcErrandsDetail, sceneState, npcRegistryDetail, placeMemoryDetail, newsDetail, worldArcsDetail, legendsPursuableDetail, wakesDetail, abilityLawDetail, holdingsDetail, debtsDetail, moneyDetail, carriedDetail, codexDetail, encounterDetail, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, masteryDetail, availableEncounters, partyDetail, opLossNote, emergenceDetail, perilNote, exactWords, factsDetail, claimsDetail, claimsAskDetail, heldDetail, claimReadDetail, lieMadeDetail, evolvedItemsDetail, itemAdvance, ratingDetail, registerDetail, livingWorldDetail, sharedCanonDetail, legendDetail, worldCountLabel, assignmentsDetail, latentArcsDetail, seasonalDetail, schoolsDetail, offerDetail, teacherOfferDetail, travelDirective, anomalyDetail, repairPanelDetail, toolkitDetail, waygateDetail, scenePacingDetail, readAloudDetail, standingDetail, recalledDetail, teacherDetail, traditionVocab, npcSeedDetail, reachableDeadDetail, undeadDetail, arcMoodDetail, worthHereDetail, traditionMotiveDetail, sovereignMark, seats, threatToPlayer, guardiansDetail, bearingsDetail, caravansDetail, commandDetail, presenceDetail, waygateTruthDetail, veilDetail, agesMissingDetail, travelersDetail, worldMovedOnDetail, wishesDetail, travelersHereDetail, holdsNearDetail, powersHereDetail, housesHereDetail, benchDetail, journeyDetail, journeyUnderwayDetail, passageDetail, invitationsDetail, bandsJoinedDetail, homeDetail, companionLivesDetail, jobsDetail, placeSlipDetail, diceRulesDetail, pairDetail, npcMindDetail, namesTakenDetail } = ctx;
+  const { bookkeepingRestate, whichOneDetail, notSeenDetail, foeMindDetail, foreseenDetail, readInDetail, comingDetail, comingAskDetail, moneyToldDetail, framesUsedDetail, mindHeldDetail, choiceWaysDetail, truthsDetail, lastSceneDetail, askAlongDetail, archDetail, couldBeHereDetail, heldMeetDetail, askedMeetDetail, mintedUnmetDetail, nemesisDetail, character, location, region, lore, groundDetail, sheetsDetail, mapHere, rules, resolution, playerInput, recentTurns, timeLabel, inventoryDetail, companionsDetail, questsDetail, structuredQuestsDetail, traditionArcDetail, npcErrandsDetail, sceneState, npcRegistryDetail, placeMemoryDetail, newsDetail, worldArcsDetail, legendsPursuableDetail, wakesDetail, abilityLawDetail, holdingsDetail, debtsDetail, moneyDetail, carriedDetail, codexDetail, encounterDetail, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, masteryDetail, availableEncounters, partyDetail, opLossNote, emergenceDetail, perilNote, exactWords, factsDetail, claimsDetail, claimsAskDetail, heldDetail, claimReadDetail, lieMadeDetail, evolvedItemsDetail, itemAdvance, ratingDetail, registerDetail, livingWorldDetail, sharedCanonDetail, legendDetail, worldCountLabel, assignmentsDetail, latentArcsDetail, seasonalDetail, schoolsDetail, offerDetail, teacherOfferDetail, travelDirective, anomalyDetail, repairPanelDetail, toolkitDetail, waygateDetail, scenePacingDetail, readAloudDetail, standingDetail, recalledDetail, teacherDetail, traditionVocab, npcSeedDetail, reachableDeadDetail, undeadDetail, arcMoodDetail, worthHereDetail, traditionMotiveDetail, sovereignMark, seats, threatToPlayer, guardiansDetail, bearingsDetail, caravansDetail, commandDetail, presenceDetail, waygateTruthDetail, veilDetail, agesMissingDetail, travelersDetail, worldMovedOnDetail, wishesDetail, travelersHereDetail, holdsNearDetail, powersHereDetail, housesHereDetail, benchDetail, journeyDetail, journeyUnderwayDetail, passageDetail, invitationsDetail, bandsJoinedDetail, homeDetail, companionLivesDetail, jobsDetail, placeSlipDetail, diceRulesDetail, pairDetail, npcMindDetail, namesTakenDetail } = ctx;
   const system = [], world = [], scene = [], state = [], player = [];
 
   // ---- TIER 1: rules/constitution (constant; GM_SYSTEM is prepended in gmTurn) ----
@@ -657,6 +659,7 @@ ${abilityGrantDetail}`);
   if (foreseenDetail) player.push(`## A CRAFT LOOKED AT WHAT IS TO COME (already rolled by the engine — HARD)\n${foreseenDetail}`);   // CCODE-813
   if (claimReadDetail) player.push(`## A CRAFT MET WHAT SOMEBODY SAID (already rolled by the engine — HARD)\n${claimReadDetail}`);   // CCODE-764
   if (lieMadeDetail) player.push(`## A CRAFT THAT MAKES A LIE HOLD, OR HIDES A TRUE THING (already rolled by the engine — HARD)\n${lieMadeDetail}`);   // CCODE-766
+  if (whichOneDetail) player.push(`## WHICH ONE DID YOU MEAN?\n${whichOneDetail}`);   // CCODE-822
   if (namesTakenDetail) player.push(`## NAMES ALREADY TAKEN IN THIS STORY\n${namesTakenDetail}\nOnly when the story has nobody already known who would do does somebody new walk in; they get a name nobody could mix up with one already taken: never the same name, not as a family name either, and never the same first three letters. Take a free one where one is listed, unless they come from somewhere else.`);   // CCODE-795 (Aevi's F176)
   if (truthsDetail) player.push(`## WHAT IS ALREADY SO, AND BEARS ON THIS (out of the whole record)\n${truthsDetail}`);   // CCODE-798: after the last cache point too, beside the minds
   if (comingDetail) player.push(`## WHAT IS STILL TO COME (HARD, see DUE)\n${comingDetail}`);   // CCODE-811
@@ -706,7 +709,7 @@ export function renderSceneHistory(recentTurns = []) {
     if (typeof t === "string") return t; // legacy shape
     const you = t.player ? `YOU: "${t.player}"\n` : "";
     const full = i >= recentTurns.length - 3 && t.narration;
-    return `${you}GM: ${full ? `${t.summary}\nFULL TEXT: ${smartClamp(t.narration, 700)}${t.only ? `\n(Told to this player alone: ${smartClamp(t.only, 400)})` : ""}` : t.summary || ""}`; // SNG-152: same 700 budget, word boundary
+    return `${you}GM: ${full ? `${t.summary}\nFULL TEXT: ${retag(smartClamp(t.narration, 700), t.names)}${t.only ? `\n(Told to this player alone: ${smartClamp(t.only, 400)})` : ""}` : t.summary || ""}`; // SNG-152: same 700 budget, word boundary
   }).join("\n---\n");
 }
 
@@ -985,7 +988,7 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
   let raw = "", meta = null;
   try {
     raw = await callClaude([{ role: "user", content: userContent }], { ...gmOpts, onMeta: m => { meta = m; } });
-    const turn = parseLooseJSON(raw);
+    const turn = untagTurn(parseLooseJSON(raw));   // CCODE-822: the names' tags come out here, and nothing after this has one
     if (!String(turn.narration || "").trim() || !Array.isArray(turn.choices)) throw new Error("BAD_SHAPE");
     await finishTelling(turn, { raw, userContent, opts: gmOpts });
     return { ok: true, turn, shown: shownTo(t) };
@@ -1010,7 +1013,7 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
         { role: "assistant", content: String(raw).slice(0, 4000) },
         { role: "user", content: "Your reply was invalid or truncated JSON. Emit the SAME turn again as a single complete valid JSON object only — no fences, no prose outside it." }
       ], retryOpts);
-      const retryTurn = parseLooseJSON(retryRaw);
+      const retryTurn = untagTurn(parseLooseJSON(retryRaw));
       if (String(retryTurn.narration || "").trim() && Array.isArray(retryTurn.choices)) {
         return { ok: true, turn: retryTurn, retried: true, shown: shownTo(t) };
       }
@@ -1026,7 +1029,7 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
       .sort((a, b) => (b.text.length > 80) - (a.text.length > 80) || Object.keys(b.ops).length - Object.keys(a.ops).length || b.text.length - a.text.length);
     const gotOps = Object.keys(salvagedOps).length > 0;
     if (salvagedText.length > 80) {
-      const turn = { ...fallbackTurn(salvagedText), ...salvagedOps };
+      const turn = untagTurn({ ...fallbackTurn(salvagedText), ...salvagedOps });
       turn._opNote = gotOps
         ? `Recovered ${Object.keys(salvagedOps).join(", ")} from the broken reply; anything else was lost.`
         : "This beat's state updates were lost — the GM will restate them next turn.";
@@ -1036,7 +1039,7 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
       const prose = await callClaude([{ role: "user", content }], { task: "gm-narrate", system: PROSE_SYSTEM });
       // ⛔ NOTHING IS NOT A TELLING. An empty last resort went to the player as a good beat with no words in it (CCODE-742).
       if (!String(prose || "").trim()) return { ok: false, error: "the reply came back empty." };
-      const turn = fallbackTurn(prose);
+      const turn = untagTurn(fallbackTurn(prose));
       turn._opNote = "This beat's state updates were lost — the GM will restate them next turn.";
       return { ok: true, degraded: true, opsLost: true, turn };
     } catch (err3) {
@@ -1045,12 +1048,15 @@ export async function gmTurn(ctx, { tier = "standard" } = {}) {
   }
 }
 
+/** Words that come after the telling they belong to: their tags out, and their names with the telling's. */
+function untagInto(turn, text) { const u = untag(text); if (u.names.length) turn.names = [...(turn.names || []), ...u.names]; return u.text; }
+
 /** ⛔ CCODE-812 (Aevi's F205) · THE REST OF A TELLING THAT STOPPED TOO SOON (see `stoppedShort` in telling.js): asked for once, and put on the end of what there is. When it doesn't come, the turn says so (`_stoppedShort`) and its money waits until it
  *  has been told. Changes the turn; never throws. */
 export async function finishTelling(turn, { raw = "", userContent = "", opts = {} } = {}, { call = callClaude } = {}) {
   const op = stoppedShort(turn); if (!op) return false;
   let whole = null;
-  try { whole = withTheRest(turn.narration, await call([{ role: "user", content: userContent }, { role: "assistant", content: String(raw).trim() || JSON.stringify(turn) }, { role: "user", content: askForTheRest(turn, op) }], { ...opts, onMeta: undefined })); }
+  try { whole = withTheRest(turn.narration, untagInto(turn, await call([{ role: "user", content: userContent }, { role: "assistant", content: String(raw).trim() || JSON.stringify(turn) }, { role: "user", content: askForTheRest(turn, op) }], { ...opts, onMeta: undefined }))); }
   catch (err) { console.warn("[gmTurn] the telling stopped short, and the rest of it didn't come:", err?.message); }
   if (whole) { turn.narration = whole; turn._finished = true; } else turn._stoppedShort = op;
   return !!whole;
@@ -1064,7 +1070,7 @@ export async function gmRound(ctx, scene, opts = {}, { call = callClaude } = {})
   const systemBlocks = [{ text: GM_SYSTEM + (t.rules ? "\n\n" + t.rules : "") }, { text: t.world }, { text: t.scene }, { text: t.state }].filter(b => b.text && b.text.trim());
   let calls = 0, meta = null;
   const send = async (messages, task = "party-round", more = {}) => { calls++; return call(messages, { task, systemBlocks, cacheKey: "singularity-runtime", ...more, onMeta: m => { meta = m; } }); };
-  const read = (raw) => readRound(parseLooseJSON(raw), scene);
+  const read = (raw) => readRound(untagTurn(parseLooseJSON(raw)), scene);
   let raw = "", result = null;
   try { raw = await send([{ role: "user", content: ask }]); result = read(raw); }
   catch (err) {
@@ -1095,7 +1101,7 @@ export async function reNarrateRich(narration, { ratingLine = "" } = {}) {
   const user = `The beat, as it happened:\n\n${text}\n\nRetell it richer — the same events, told more beautifully.`;
   try {
     const prose = await callClaude([{ role: "user", content: user }], { task: "gm-retell", system });
-    return String(prose || "").trim() || null;
+    return untag(prose || "").text.trim() || null;
   } catch { return null; }
 }
 
@@ -1246,7 +1252,7 @@ Any op key not on the list above is ignored, so do not reach for one.`;
     let meta = null;
     const raw = String(await call([{ role: "user", content }], { task: "gm-meta", system: sys, maxTokens: 1024, ...extra, onMeta: m => { meta = m; } }) ?? "");
     let parsed = null;
-    try { parsed = parseLooseJSON(raw); } catch { parsed = null; }
+    try { parsed = untagTurn(parseLooseJSON(raw)); } catch { parsed = null; }
     if (!parsed || typeof parsed !== "object") parsed = null;
     const block = /^\s*(?:```(?:json)?\s*)?\{\s*"|\{\s*"(?:text|ops)"\s*:/i.test(raw);   // meant as the op block, whole or not
     const cutOff = meta?.stop_reason === "max_tokens";

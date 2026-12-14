@@ -15,7 +15,7 @@ export const isTelling = (r, text) => !!start(text) && start(wordsOf(r)) === sta
 
 /** A telling of my own, as it is kept. `player` is what the player did or typed. */
 export function ownRow(turn, { did = null, degree = null, at = null, day = null } = {}) {
-  return { player: did || null, summary: turn.sceneSummary, narration: smartClamp(String(turn.narration || ""), STORY.words), ...(degree && degree !== "auto" ? { degree } : {}), ...(at ? { at } : {}), ...(day ? { day } : {}) };
+  return { player: did || null, summary: turn.sceneSummary, narration: smartClamp(String(turn.narration || ""), STORY.words), ...(degree && degree !== "auto" ? { degree } : {}), ...(at ? { at } : {}), ...(day ? { day } : {}), ...(turn.names?.length ? { names: turn.names } : {}) };   // CCODE-822: who the names in it are
 }
 /** Another player's turn, as their story told it. The GM reads the summary; the words are theirs, told to their own "you", and are for the page. */
 export function partnerRow(beat, { day = null } = {}) {
@@ -29,7 +29,7 @@ export const wentRow = (text, at = null, { quiet = false, day = null } = {}) => 
 export function keepWords(rows, keep = STORY.keep) {
   let left = keep;
   const out = arr(rows).slice();
-  for (let i = out.length - 1; i >= 0; i--) if (wordsOf(out[i]) && --left < 0) { const { narration, told, only, ...rest } = out[i]; out[i] = rest; }
+  for (let i = out.length - 1; i >= 0; i--) if (wordsOf(out[i]) && --left < 0) { const { narration, told, only, names, ...rest } = out[i]; out[i] = rest; }
   return out;
 }
 /** The scenes before this one: as many of their newest tellings as this scene leaves room for. */

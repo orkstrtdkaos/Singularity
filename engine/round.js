@@ -134,7 +134,7 @@ export function readRound(raw, scene) {
   if (!Object.values(choices).some(c => c.length)) throw new Error("BAD_SHAPE");
   // CCODE-792: nobody is taken off by a telling: they chose it themselves, this round, and for themselves alone
   const locks = tableOf(scene).locks, apart = Object.fromEntries(Object.entries(byMember(r.apart, scene)).map(([id, a]) => [id, { place: smartClamp(text(typeof a === "string" ? a : a?.place), 80), to: smartClamp(text(a?.to), 60) }]).filter(([id, a]) => (a.place || a.to) && locks[id] && !locks[id].called && !locks[id].how));
-  return { shared, summary: text(r.summary) || smartClamp(shared, 160), private: map(r.private, text), choices, world, ...(Object.keys(apart).length ? { apart } : {}), people: arr(r.people).filter(p => String(p?.name || "").trim()).slice(0, 10), facts: arr(r.facts).filter(f => f && typeof f === "object").slice(0, 8),
+  return { shared, summary: text(r.summary) || smartClamp(shared, 160), private: map(r.private, text), choices, world, ...(Object.keys(apart).length ? { apart } : {}), ...(arr(r.names).length ? { names: r.names } : {}), people: arr(r.people).filter(p => String(p?.name || "").trim()).slice(0, 10), facts: arr(r.facts).filter(f => f && typeof f === "object").slice(0, 8),
     ...settleOps(scene, map(r.ops, v => Object.fromEntries(Object.entries(obj(v)).filter(([k, x]) => !NOT_THEIRS.includes(k) && x !== null)))) };
 }
 /** ⛔ TWO THINGS ABOUT OPS ARE NOT LEFT TO THE TELLING. Somebody whose player is away keeps what they own and what they are: only their body and what they came to know
@@ -181,5 +181,5 @@ export function turnOfRound(row, characterId, { leads = false, nameOfMe = "", kn
   // ⛔ CCODE-784 (Aevi's F135): a round walked the party down the steps and the header stayed in the cut. The room is the leader's to enter, and everybody follows it (`standWithLeader`); one of the others must not be moved alone.
   const places = [...arr(w.placeUpdates), ...arr(own.placeUpdates)].map(p => { if (leads || !p?.subPlace) return p; const { subPlace, ...rest } = p; return Object.keys(rest).length ? rest : null; }).filter(p => p && typeof p === "object");
   return { narration: row.shared, onlyYou: row.private?.[characterId] || "", sceneSummary: row.summary, choices: arr(row.choices?.[characterId]), ...own, placeUpdates: places, ...(people.length ? { npcUpdates: people } : {}), ...(facts.length ? { factUpdates: facts } : {}),
-    ...(w.scene ? { scene: structuredClone(w.scene) } : {}), ...(w.sceneEnded ? { sceneEnded: true } : {}), ...(leads ? Object.fromEntries(["timeOps", "moveTo", "newEncounter", "intentsHeard"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) : {}), _round: row.n, ...(leads ? { _leads: true } : {}) };
+    ...(w.scene ? { scene: structuredClone(w.scene) } : {}), ...(w.sceneEnded ? { sceneEnded: true } : {}), ...(leads ? Object.fromEntries(["timeOps", "moveTo", "newEncounter", "intentsHeard"].filter(k => w[k] !== undefined).map(k => [k, w[k]])) : {}), _round: row.n, ...(arr(row.names).length ? { names: structuredClone(row.names) } : {}), ...(leads ? { _leads: true } : {}) };
 }

@@ -425,19 +425,21 @@ export function inCast(n, names = []) {
 /** ⛔ CCODE-821 (Aevi's F221 / P75) — HERE, NAMED, DOING SOMETHING, AND ON NO RECORD. Pell Anselm was named by Carol, met, talked to for four beats and promised two scrip, and the GM never sent the "meet" its own rule asks for: no page, no "who is this?", and a
  *  promise owed to nobody with an id. So the beat's own cast is read against the record: somebody the GM lists as present, by a name of their own, whom the telling shows doing or saying something, and whom nobody here knows. They get the plainest record there
  *  is, through the same door as any other meeting, so a name the record already knows is still asked about and not doubled. `notPeople`: companions, players' characters, and anybody else who has a record somewhere that isn't this one. → ops. Pure. */
+const sameFolk = (a, b) => { const x = normName(String(a || "")), y = normName(String(b || "")); return !!x && !!y && (x === y || x.split(" ").every(w => y.split(" ").includes(w)) || y.split(" ").every(w => x.split(" ").includes(w))); };
 const ROLE_FIRST = /^(?:the|a|an|old|young|big|little|master|mistress|mother|father|brother|sister|captain|warden|keeper|elder|ser|sir|lady|lord|dame)\s+/i;
-export function metUnwritten(character, { scene = null, narration = "", notPeople = [] } = {}) {
+export function metUnwritten(character, { scene = null, narration = "", notPeople = [], named = [] } = {}) {
   const reg = Object.entries(character?.npcRegistry || {}).filter(([, n]) => n?.name).map(([id, n]) => ({ ...n, id: n.id || id })), told = String(narration || ""), asked = (character?.worldState?.heldMeets || []).map(h => normName(h?.name || ""));
   const first = s => normName(String(s || "").replace(ROLE_FIRST, "").split(/\s+/)[0]), others = new Set([character?.name, ...notPeople].filter(Boolean).map(first).filter(Boolean)), made = Object.entries(character?.generated?.npc || {}), out = [];
-  for (const p of Array.isArray(scene?.npcsPresent) ? scene.npcsPresent : []) {
+  const present = Array.isArray(scene?.npcsPresent) ? scene.npcsPresent : [], said = new Set(named.map(n => normName(n)));   // CCODE-822: `named`: people the GM's own tags call new. One who isn't in the scene has been spoken of
+  for (const p of [...present, ...named.filter(n => !present.some(q => sameFolk(typeof q === "string" ? q : q?.name, n))).map(n => ({ name: n, away: true }))]) {
     const name = String((typeof p === "string" ? p : p?.name) || "").replace(/\s*\([^)]*\)\s*$/, "").trim(), bare = name.replace(ROLE_FIRST, "").trim(), words = bare.split(/\s+/);
     if (!bare || /\d/.test(bare) || words.length > 4 || !words.every(w => /^\p{Lu}/u.test(w) || /^(?:of|the|de|von|and|du|la)$/.test(w)) || !/^\p{Lu}[\p{L}'’-]+$/u.test(words[0]) || /^(?:the|old|young)\s+\p{Ll}/u.test(name) || isPlaceholderName(bare)) continue;
     if (others.has(first(name)) || asked.includes(normName(name)) || findExistingNpc(character.npcRegistry || {}, slugify(name), name) || seatOf(name, reg)) continue;
     // the telling has them do it: "Pell stops stirring", "Pell's eyes flick up", or their name in a line where somebody speaks
     const by = words.filter(w => w.length > 2 && /^\p{Lu}/u.test(w)).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
-    if (!by || !(new RegExp(`(?<![\\p{L}])(?:${by})(?:['’]s\\s+\\p{Ll}+)?\\s+(?:\\p{Ll}+ly\\s+)?\\p{Ll}+(?:s|ed)(?![\\p{L}])`, "u").test(told) || new RegExp(`[”"][^”"\\n]{0,60}(?<![\\p{L}])(?:${by})(?![\\p{L}])`, "u").test(told))) continue;
+    if (!said.has(normName(name)) && (!by || !(new RegExp(`(?<![\\p{L}])(?:${by})(?:['’]s\\s+\\p{Ll}+)?\\s+(?:\\p{Ll}+ly\\s+)?\\p{Ll}+(?:s|ed)(?![\\p{L}])`, "u").test(told) || new RegExp(`[”"][^”"\\n]{0,60}(?<![\\p{L}])(?:${by})(?![\\p{L}])`, "u").test(told)))) continue;
     const was = made.find(([, g]) => g?.name && normName(g.name) === normName(name));
-    out.push({ op: "meet", npcId: was ? was[0] : slugify(name), name, here: true, ...(typeof p === "object" && p?.state ? { note: smartClamp(String(p.state), 160) } : {}) });
+    out.push({ op: "meet", npcId: was ? was[0] : slugify(name), name, here: !p?.away, ...(p?.away ? { note: "named in a telling" } : typeof p === "object" && p?.state ? { note: smartClamp(String(p.state), 160) } : {}) });
   }
   return out.slice(0, 2);
 }

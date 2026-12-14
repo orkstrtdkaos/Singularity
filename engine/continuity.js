@@ -46,7 +46,7 @@ const when = t => [t.tense === "was" ? `WAS so${t.day != null ? ` from day ${t.d
 const WENT = { crit_success: "It went better than anybody could expect.", success: "It worked.", partial: "It half worked.", failure: "It didn't work.", crit_failure: "It went badly wrong." };
 
 /** The question. Pure. */
-export function checkAsk(character, told, list, { did = "", degree = null, moved = [] } = {}) {
+export function checkAsk(character, told, list, { did = "", degree = null, moved = [], names = "" } = {}) {
   const you = character?.name || "the character";
   const system = `You check one telling in a story against the record of what is so. Somebody else told it, and it has already been told. You change nothing and you add nothing.
 Look for two things only.
@@ -65,6 +65,7 @@ Reply with one JSON object and nothing else: {"against": [{"line": the number of
   const user = [`THE RECORD, as it stood before this beat:\n${list.map((t, i) => `${i + 1}. ${t.text}${when(t) ? ` (${when(t)})` : ""}`).join("\n")}`,
     `\nWHAT ${you.toUpperCase()} DID: ${smartClamp(did || "waited.", 500)}${WENT[degree] ? ` ${WENT[degree]}` : ""}`,
     moved.length ? `\nWHAT THIS BEAT CHANGES, so it isn't against the record:\n${moved.map(m => `- ${m}`).join("\n")}` : "",
+    names ? `\nWHO IS MEANT in the telling: ${names}.` : "",
     `\nTHE TELLING ("you" is ${you}):\n${smartClamp(told, CHECK.told)}`].filter(Boolean).join("\n");
   return { system, user };
 }

@@ -177,6 +177,15 @@ check("⛔ nothing SHRANK — no ability, item, companion or quest was dropped o
     "a life is public; what one traveler privately learned about a person is theirs");
 }
 
+/* ── every collection in a save is a kind somebody has named (CCODE-822, docs/ontology.json) ── */
+{
+  const O = JSON.parse(readFileSync(join(root, "docs/ontology.json"), "utf8"));
+  const named = new Set([...Object.values(O.things), ...Object.values(O.records)].flatMap(r => r.kept).map(x => x.replace(/ .*$/, "")).concat(Object.values(O.fields).flat()).flatMap(x => [x, x.split(".*")[0]]));
+  const lost = new Map(), look = (o, at, path) => { for (const [k, v] of Object.entries(o || {})) if (!k.startsWith("_") && v && typeof v === "object" && !named.has(at + k)) lost.set(at + k, path); };
+  for (const { path, obj } of saves) { look(obj, "", path); look(obj.worldState, "worldState.", path); }
+  check("every list and every set a real save holds has a kind in docs/ontology.json, or a reason it is kept", lost.size === 0, [...lost].slice(0, 12).map(([k, p]) => `${k} (${p})`).join("\n      "));
+}
+
 /* ── vocabulary: a renamed value from an old save must still resolve ─────────────────────────── */
 {
   // ⛔ THE 2026-08-28 CASE, KEPT AS A STANDING GUARD. `blind` was renamed to `mindless`; a save or an

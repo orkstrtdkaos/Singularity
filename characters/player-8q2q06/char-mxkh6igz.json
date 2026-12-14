@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 11,
-  "xp": 1052,
+  "xp": 1057,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -276,20 +276,38 @@
             "card": "npc"
           }
         ]
+      },
+      {
+        "player": "Walk the cut all the way up the rise and see where the water finally goes",
+        "summary": "Vell and Quill follow the rerouted cut up the rise to a stone-lipped hollow where the water pools and stops; a worn standing-place at the rim and the unbroken flat tone point to a watcher just over the crest.",
+        "narration": "You walk the cut the way a reader walks a page, one line at a time, Quill a half-step behind with her pencil capped. The ground tilts up under the old chisel-scoring, and the thin bright thread keeps pace with you, climbing where no water should. Past the third bend the stubble gives way to rough grass, and the flat wavering note ahead stops being a rumour and becomes a place: it comes from the crest, close now, tired and even, a throat holding one pitch because stopping would cost it something.\n\nThe cut ends in a stone-lipped hollow just below the crest, a bowl the old masons dug to take a spring or a flood. The thread you have followed pours into it and does not come out. The grass around the rim is wet and flattened, and a smell of cold wet stone rises from it that the morning has no right to hold. At the bowl's far lip the grass is scuffed in one place, two boot-widths, where somebody has stood a long time facing the rise. Whoever it was is gone, but the note is still sounding, thinner here, coming from over the lip and down the far slope.\n\n\"It doesn't stop,\" Quill says, low, her lens already out. \"Oh. It doesn't stop, it's meant to be left running. Like a lamp left in a window.\" She crouches by the rim and does not touch the water.\n\nYou can see now where the rerouted water ends: here, fed into the hollow and held. What it is feeding is on the far side of the lip, where the grass is paler and the air has the faint hum of the Choir's edge. The scuffed place at the rim is where you would look next, or the far slope, where the singer must be.",
+        "degree": "success",
+        "at": "2026-12-14T20:10:27.114Z",
+        "day": 7,
+        "names": [
+          {
+            "k": "p",
+            "id": "quill",
+            "name": "Quill",
+            "said": "Quill",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You take your palm off the lip and set the fact down in words, low, so Quill can hear and the cut itself can bear witness: \"The scoring is old and worn smooth. The notch is new, the earth still dark, the edges not yet slumped. Two hands, a long time apart.\" The words hold, but only halfway. They stand as what you can show from the ground in front of you, and they leave room to be amended if the cut turns out to have more to say.\n\nQuill crouches on the far side and lays her lens along the chisel-scoring, then across the notch. She sketches both and writes the grain of the stone in the margin. \"Different tools,\" she murmurs. \"The old lines were cut with a flat chisel, struck evenly. The notch has a ragged floor, like a pick or a spade.\" She does not claim more than that.\n\nA thin bright thread keeps running upslope in the bed beside you. Ahead, where the cut climbs into the rough grass of the Choir's rise, a flat wavering tone carries down on the wind, like a throat running out of breath. It has not changed since you started walking, and it comes from higher up.",
-      "sceneSummary": "Vell fixed the age of the drainage cut's old scoring and fresh notch aloud, and Quill sketched both; the water still runs upslope and the flat tone on the rise has not changed.",
+      "narration": "You walk the cut the way a reader walks a page, one line at a time, Quill a half-step behind with her pencil capped. The ground tilts up under the old chisel-scoring, and the thin bright thread keeps pace with you, climbing where no water should. Past the third bend the stubble gives way to rough grass, and the flat wavering note ahead stops being a rumour and becomes a place: it comes from the crest, close now, tired and even, a throat holding one pitch because stopping would cost it something.\n\nThe cut ends in a stone-lipped hollow just below the crest, a bowl the old masons dug to take a spring or a flood. The thread you have followed pours into it and does not come out. The grass around the rim is wet and flattened, and a smell of cold wet stone rises from it that the morning has no right to hold. At the bowl's far lip the grass is scuffed in one place, two boot-widths, where somebody has stood a long time facing the rise. Whoever it was is gone, but the note is still sounding, thinner here, coming from over the lip and down the far slope.\n\n\"It doesn't stop,\" Quill says, low, her lens already out. \"Oh. It doesn't stop, it's meant to be left running. Like a lamp left in a window.\" She crouches by the rim and does not touch the water.\n\nYou can see now where the rerouted water ends: here, fed into the hollow and held. What it is feeding is on the far side of the lip, where the grass is paler and the air has the faint hum of the Choir's edge. The scuffed place at the rim is where you would look next, or the far slope, where the singer must be.",
+      "sceneSummary": "Vell and Quill follow the rerouted cut up the rise to a stone-lipped hollow where the water pools and stops; a worn standing-place at the rim and the unbroken flat tone point to a watcher just over the crest.",
       "choices": [
         {
-          "label": "Name the price of whoever stands singing on the rise, and bring them down to answer for the notch",
+          "label": "Call over the lip, plainly and in your own name, and offer the singer an honest price to say who set this going",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.3
+            "falsehood_truth": 0.3,
+            "violence_peace": 0.2
           },
-          "difficulty": "hard",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "negotiate",
@@ -297,27 +315,35 @@
           ],
           "abilityId": "honest_price",
           "spend": "standard",
+          "energyCost": null,
           "trivial": false,
-          "_n": 1
-        },
-        {
-          "label": "Ask Quill to read the notch's floor and the chisel-lines against each other, and say who cut each",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 2
         },
         {
-          "label": "Stay low and listen to the flat tone a while before going on",
+          "label": "Climb to the crest and take in everything on the far slope at once: the singer, the Choir's edge, and where the hollow's water is meant to go",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "risky"
+          ],
+          "abilityId": "direct_path",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Wait at the rim with Quill and listen until the note shifts, to learn whether it is sung on a schedule",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -325,78 +351,111 @@
           "opposedDifficulty": null,
           "intentTags": [
             "careful",
-            "scout"
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
+          "energyCost": null,
           "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 3
         },
         {
-          "label": "Walk the cut all the way up the rise and see where the water finally goes",
+          "label": "Read the scuffed standing-place at the hollow's rim: how long someone stood there, what they faced, and which way they left",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "falsehood_truth": 0.3
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "study"
+            "study",
+            "careful"
           ],
-          "abilityId": "direct_path",
+          "abilityId": "the_plain_seeing",
           "spend": "standard",
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 0
         }
       ],
+      "deeds": [],
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
+      "ledgerEvents": [],
+      "questUpdates": [
+        {
+          "op": "progress",
+          "questId": "quest-the-lawspeakers-seal",
+          "note": "Followed the rerouted cut up the rise to a stone-lipped hollow where the water pools and stops; a worn standing-place at the rim and a flat tone over the crest point to a watcher."
+        }
+      ],
       "scene": {
-        "setting": "Open country on the shoulder of the Lower Terrace, morning, pale grey light and damp air. Vell and Quill crouch beside an old stone-lipped drainage cut that climbs toward the rough grass of the Choir's rise.",
+        "setting": "Rough grass on the shoulder of the Choir's rise, morning, pale grey light and damp air. Vell and Quill stand at the rim of a stone-lipped hollow just below the crest, where the rerouted drainage cut empties and the water pools.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "crouched across the cut, sketching its scoring and the notch, lens in hand"
+            "state": "crouched at the hollow's rim, lens out, listening to the flat tone"
           }
         ],
         "objects": [
-          "the stone-lipped drainage cut with its old chisel-scoring",
-          "a thin bright thread of water running upslope in its bed",
-          "a fresh dark-earth notch in the upper bank",
-          "scattered grown-stone chips at each bend"
+          "the stone-lipped hollow holding the pooled water",
+          "the end of the drainage cut feeding into it",
+          "a scuffed, flattened standing-place at the hollow's far lip",
+          "the crest of the rise just above"
         ],
         "threads": [
           "where the rerouted water ends and what it is feeding",
           "who cut the new notch, and when",
-          "the flat wavering tone ahead on the rise"
+          "the flat wavering tone from over the crest"
         ]
       },
+      "npcUpdates": [],
       "factUpdates": [
         {
           "op": "add",
-          "text": "The drainage cut's chisel-scoring is old and worn smooth, while its notch is new with unslumped edges and a ragged floor, so they were made by different tools at times far apart; this was stated aloud and fixed as half-bound, open to revision.",
+          "text": "The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise; the water pools there and does not come out. At the hollow's far lip the grass is scuffed in one place, two boot-widths, where someone stood a long time facing the rise.",
           "by": "Vell Saumblau",
-          "to": "the drainage cut's chisel-scoring and notch",
-          "at": "open country above the low yard gate, on the way to the Choir's rise",
-          "seenBy": [
-            "Vell Saumblau",
-            "Quill"
-          ]
+          "to": "the hollow's rim",
+          "at": "the stone-lipped hollow below the crest of the Choir's rise"
         }
       ],
-      "npcUpdates": [
+      "placeUpdates": [
         {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "Compared the chisel-scoring with the notch's ragged floor under her lens and sketched both beside Vell.",
-          "learned": [
-            "The old scoring was cut with a flat chisel struck evenly; the notch has a ragged floor like a pick or spade."
+          "note": "The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise, where the water pools and stops; a scuffed standing-place marks its far lip.",
+          "subPlace": {
+            "name": "The Hollow Below the Crest",
+            "parent": "The Rerouted Cut",
+            "note": "A stone-lipped bowl where the rerouted water pools; a watcher's standing-place scuffs the far rim.",
+            "visited": true
+          }
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-choir-that-means-nothing",
+          "label": "The Choir That Means Nothing",
+          "kind": "mystery",
+          "fact": "The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise, where the water pools and is held. The flat wavering tone comes from over the crest and does not stop.",
+          "links": [
+            "quest-the-lawspeakers-seal",
+            "harmonic-heights-terrace"
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a few minutes fixing and sketching the cut"
+        "hoursPassed": 0.5,
+        "why": "a half-hour's walk up the cut to the crest"
       },
+      "imagePrompt": "one person (A woman in her early thirties, tall and slender, with a calm, intelligent oval face, high cheekbones and a…) and a thin, ink-stained scholar crouch at the rim of an old stone-lipped hollow on a grey grassy rise, a bright thread of water pouring into it, pale damp morning light",
+      "sceneEnded": false,
       "names": [
         {
           "k": "p",
@@ -415,38 +474,37 @@
       }
     },
     "sceneState": {
-      "setting": "Open country on the shoulder of the Lower Terrace, morning, pale grey light and damp air. Vell and Quill crouch beside an old stone-lipped drainage cut that climbs toward the rough grass of the Choir's rise.",
+      "setting": "Rough grass on the shoulder of the Choir's rise, morning, pale grey light and damp air. Vell and Quill stand at the rim of a stone-lipped hollow just below the crest, where the rerouted drainage cut empties and the water pools.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "crouched across the cut, sketching its scoring and the notch, lens in hand"
+          "state": "crouched at the hollow's rim, lens out, listening to the flat tone"
         }
       ],
       "objects": [
-        "the stone-lipped drainage cut with its old chisel-scoring",
-        "a thin bright thread of water running upslope in its bed",
-        "a fresh dark-earth notch in the upper bank",
-        "scattered grown-stone chips at each bend"
+        "the stone-lipped hollow holding the pooled water",
+        "the end of the drainage cut feeding into it",
+        "a scuffed, flattened standing-place at the hollow's far lip",
+        "the crest of the rise just above"
       ],
       "threads": [
         "where the rerouted water ends and what it is feeding",
         "who cut the new notch, and when",
-        "the flat wavering tone ahead on the rise"
+        "the flat wavering tone from over the crest"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
-      "slug": "the-rerouted-cut",
-      "name": "The Rerouted Cut",
+      "slug": "the-hollow-below-the-crest",
+      "name": "The Hollow Below the Crest",
       "day": 7
     }
   },
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 8,
-    "realAnchor": null,
-    "part": 0.5
+    "hour": 9,
+    "realAnchor": null
   },
   "companions": [
     "quill"
@@ -654,14 +712,14 @@
       "locationEntityId": null,
       "status": "active",
       "progress": [
-        "The tally-board's scored slate beneath the wiped row shows a coil signed out to a name beginning with an A, and Berrin refuses to give the name.",
         "Under Verity, Berrin Haskeld Orrow's claim that he wipes the board when crowded was exposed as false, and he admitted the coil was signed out and the wipe was his, refusing only the name beneath.",
         "Reading the face of the tally-board past Berrin's shoulder found a smeared margin line in the same chalk as the ghost-stroke: Ansel Orrow, 'held', at the hour of the coil's sign-out. Ansel shares Berrin's last name.",
         "Berrin gave up the name under the wiped row: his cousin Ansel Orrow signed out the coil and walked it to a thin man in a grey coat at the lower switchback bend; Ansel is waiting behind the low yard gate and says the Choir is where it ends.",
         "Vell kept her word to Berrin, left the board standing and the crew at the hut, and went with Quill to Ansel Orrow's mother's gate; Ansel opened the door a hand's width.",
         "Ansel Orrow gave up that the thin man wanted the rope's break to read as a hand's work, planted at the lower switchback, and that it would be plain after the Choir.",
         "Vell left Ansel Orrow's door with Quill, bound for the Choir's edge across country, having promised to return before naming him.",
-        "Following Ansel's thin man toward the Choir's edge, Vell found a fresh notch in an old drainage cut that turns the water upslope, away from the terrace."
+        "Following Ansel's thin man toward the Choir's edge, Vell found a fresh notch in an old drainage cut that turns the water upslope, away from the terrace.",
+        "Followed the rerouted cut up the rise to a stone-lipped hollow where the water pools and stops; a worn standing-place at the rim and a flat tone over the crest point to a watcher."
       ],
       "aliases": [],
       "startedBeat": 52,
@@ -2416,7 +2474,6 @@
     "harmonic_heights_terrace": {
       "visits": 1,
       "notes": [
-        "[d6] A clean-cut rope-end and a scrap of grey felt lie in the damp dust at the inside of the lower switchback's bend, where a sledge must slow.",
         "[d6] The haul was halted at the lower switchback's bend; the rope-end and felt were examined where they lay and the drag-marks, dust-dish and verge left as found.",
         "[d6] A single narrow-toed print, undisturbed, marks the outer lip of the lower switchback's bend where a still figure stood watching the sledges.",
         "[d6] At the lower switchback bend, Corv's hitch was laid beside the third sledge's retied tuck and the two compared before Dray Pell and the crew.",
@@ -2427,7 +2484,8 @@
         "[d7] The tally-board in the upper store hut: Berrin's claim of wiping a crowded board was exposed as false; he admitted the wipe and the sign-out but refused the name beneath.",
         "[d7] The tally-board in the upper store hut carries a smeared margin line beside the wiped row: Ansel Orrow, 'held'. It was left because scrubbing it would have scrubbed Berrin's own mark.",
         "[d7] The low yard gate behind the store-sheds hangs crooked on one post; Ansel Orrow's mother's small house stands behind it, shuttered, with a thread of smoke.",
-        "[d7] A recent notch cut into an old stone-lipped drainage channel above the low yard gate sends the water upslope toward the Choir's rise."
+        "[d7] A recent notch cut into an old stone-lipped drainage channel above the low yard gate sends the water upslope toward the Choir's rise.",
+        "[d7] The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise, where the water pools and stops; a scuffed standing-place marks its far lip."
       ],
       "flags": {},
       "subPlaces": {
@@ -2502,6 +2560,15 @@
           "lastSeen": 7,
           "visited": true,
           "note": "An old drainage channel with a mason's chisel-scoring, now turned upslope by a fresh notch."
+        },
+        "the-hollow-below-the-crest": {
+          "name": "The Hollow Below the Crest",
+          "parentId": "harmonic_heights_terrace",
+          "day": 7,
+          "lastSeen": 7,
+          "visited": true,
+          "note": "A stone-lipped bowl where the rerouted water pools; a watcher's standing-place scuffs the far rim.",
+          "parentUnresolved": "The Rerouted Cut"
         }
       },
       "lastVisit": 5,
@@ -2513,8 +2580,8 @@
         "violence_peace"
       ],
       "lastEntered": {
-        "slug": "the-rerouted-cut",
-        "name": "The Rerouted Cut",
+        "slug": "the-hollow-below-the-crest",
+        "name": "The Hollow Below the Crest",
         "day": 7
       },
       "seen": 7
@@ -4293,7 +4360,7 @@
     "fatesReadWorldDay": 167,
     "lastTickWorldDay": 167,
     "lastCanonWorldDay": 167,
-    "turnsSinceOffer": 4,
+    "turnsSinceOffer": 5,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -9241,7 +9308,8 @@
           "[d7] The party reached the upper store hut and Vell asked plainly for the store-keeper's second and the tally-board; the second opened the door a hand's width, looked at Aske first, and asked who was asking.",
           "[d7] The store-keeper's tally-board has a wiped and rewritten row for this morning; the slate beneath is scored with a coil signed out to a name beginning with an A, while the chalk laid over it records one coil to the lower rack in Berrin's own hand.",
           "[d7] The tally-board in the upper store hut carries a smeared margin line beside the wiped row: Ansel Orrow, 'held', at the hour of the coil's sign-out, in the same chalk as the ghost-stroke. Ansel shares Berrin's last name.",
-          "[d7] Past the low yard gate an old drainage cut has been freshly notched so its water runs upslope toward the Choir's rise, which gives the thin man's grey-coated errand a physical trace to follow."
+          "[d7] Past the low yard gate an old drainage cut has been freshly notched so its water runs upslope toward the Choir's rise, which gives the thin man's grey-coated errand a physical trace to follow.",
+          "[d7] The Choir That Means Nothing — The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise, where the water pools and is held. The flat wavering tone comes from over the crest and does not stop."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -9344,7 +9412,15 @@
         "updatedDay": 7
       }
     },
-    "deferredMysteries": []
+    "deferredMysteries": [],
+    "refused": [
+      {
+        "label": "The Choir That Means Nothing",
+        "to": "quest-the-lawspeakers-seal",
+        "why": "beat",
+        "day": 7
+      }
+    ]
   },
   "powerState": {
     "power_gralloch_crown": {
@@ -9948,19 +10024,20 @@
     }
   },
   "tendencies": {
-    "cerebral": 25.162148709725756,
-    "patient": 0.3473776938439614,
-    "craft": 1.4469984920322587,
-    "generous": 1.6772274002267948,
-    "cautious": 22.438269933675972,
-    "strategic": 10.409298630136243,
-    "social": 25.80943908120602,
-    "risky": 3.2288621960367934,
-    "carousing": 0.032781069556316766,
-    "ruthless": 1.8231101661361535,
-    "physical": 0.2576086178776249
+    "cerebral": 25.533094991982612,
+    "patient": 0.33869325149786234,
+    "craft": 1.4108235297314522,
+    "generous": 1.6352967152211249,
+    "cautious": 21.87731318533407,
+    "strategic": 11.149066164382837,
+    "social": 25.16420310417587,
+    "risky": 3.1481406411358734,
+    "carousing": 0.031961542817408845,
+    "ruthless": 1.7775324119827496,
+    "physical": 0.2511684024306843
   },
   "aptitudes": [
+    "strategist",
     "silver_tongue",
     "scholar",
     "orator",
@@ -9968,7 +10045,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 146,
+  "actionCount": 147,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -9984,7 +10061,7 @@
     "sage": 1,
     "stalwart": 1,
     "silver_tongue": 1,
-    "strategist": 1,
+    "strategist": 2,
     "orator": 1
   },
   "peopleDisposition": {
@@ -10363,8 +10440,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797278966487,
-  "rev": 467,
+  "updatedAt": 1797279027114,
+  "rev": 468,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -10725,7 +10802,7 @@
   "_opUnknown": {
     "sceneSummary": 2,
     "onlyYou": 2,
-    "names": 3
+    "names": 4
   },
   "_applyFailures": null,
   "sessions": [
@@ -10764,10 +10841,10 @@
     {
       "id": "sess-5",
       "startedAt": "2026-12-14T15:17:25.371Z",
-      "lastAt": "2026-12-14T20:09:25.831Z",
+      "lastAt": "2026-12-14T20:10:26.926Z",
       "startDay": 167,
       "endDay": 167,
-      "beats": 6
+      "beats": 7
     }
   ],
   "filmsUnlocked": {
@@ -11914,24 +11991,37 @@
       "saw": [
         "quill"
       ]
+    },
+    {
+      "id": "f123",
+      "text": "The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise; the water pools there and does not come out. At the hollow's far lip the grass is scuffed in one place, two boot-widths, where someone stood a long time facing the rise.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the hollow's rim",
+      "at": "the stone-lipped hollow below the crest of the Choir's rise",
+      "saw": [
+        "quill",
+        "rope-hauling-woman"
+      ]
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 134,
-    "choices": 133,
-    "questUpdates": 119,
-    "scene": 133,
-    "factUpdates": 92,
-    "codexUpdates": 86,
-    "placeUpdates": 49,
-    "sceneEnded": 121,
+    "sceneSummary": 135,
+    "choices": 134,
+    "questUpdates": 120,
+    "scene": 134,
+    "factUpdates": 93,
+    "codexUpdates": 87,
+    "placeUpdates": 50,
+    "sceneEnded": 122,
     "generateRequest": 2,
-    "characterDeltas": 104,
+    "characterDeltas": 105,
     "npcUpdates": 120,
-    "timeOps": 108,
+    "timeOps": 109,
     "_engineClosedScene": 7,
     "ledgerEvents": 8,
     "gambitApt": 1,
@@ -11941,15 +12031,15 @@
     "_round": 2,
     "_leads": 2,
     "exchangeOps": 3,
-    "imagePrompt": 3,
-    "_tags": 6,
+    "imagePrompt": 4,
+    "_tags": 7,
     "offer": 1,
-    "names": 4,
+    "names": 5,
     "_which": 1,
-    "_order": 4,
+    "_order": 5,
     "_beats": 1
   },
-  "_opTurns": 134,
+  "_opTurns": 135,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -12459,14 +12549,22 @@
       "day": 7,
       "worldDay": 167,
       "actionCount": 145
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 7,
+      "worldDay": 167,
+      "actionCount": 146
     }
   ],
   "skillUses": {
     "craft": 4,
-    "study": 57,
+    "study": 58,
     "help": 7,
     "careful": 87,
-    "scout": 18,
+    "scout": 19,
     "investigate": 37,
     "analyze": 10,
     "persuade": 68,
@@ -13466,13 +13564,6 @@
   },
   "storyBefore": [
     {
-      "player": "Knock at the store-keeper's hut and ask plainly for the second and the tally-board",
-      "summary": "At the store-keeper's hut, Vell knocked and asked plainly for the second and the tally-board; a short man with a pencil behind his ear opened the door a hand's width and asked who was asking.",
-      "narration": "You step up to the hut's plank door and knock twice, flat-knuckled, then say it through the wood: you are here for the store-keeper's second and for the tally-board, nothing more. The thin light under the door does not move. Behind you the lamp steadies in Dray's hand, and you hear Quill's pencil stop.\n\nA bolt draws back on the inside. The door opens a hand's width on a chain of lamplight and a smell of lamp-oil and damp hemp. The man behind it is short, tight in the shoulder, a stub of pencil behind one ear. His eyes go over the lamp and the crew and stop on Aske, and his mouth closes before he answers. \"Board's in here,\" he says. \"I keep it. Who's asking?\"",
-      "at": "2026-12-14T00:19:05.419Z",
-      "day": 7
-    },
-    {
       "player": "I give him my name and trade, Vell Saumblau, Verist copyist, and set two old coin on his sill for opening his door this late. Then I ask to see the board's page for this morning.",
       "summary": "Vell gave her name and trade at the store-keeper's hut, paid two coin for the late opening, and Berrin Haskeld Orrow opened the door and turned the tally-board's morning page to the lamp.",
       "narration": "You give it flat, to the hand's width of lamplight: Vell Saumblau, Verist, copyist by trade, here to read a page and nothing else. Then you lay two old coin on the sill, one beside the other, and say they are for the opening of his door at this hour, whatever the board shows. The pencil behind his ear does not move. He looks at the coin a moment longer than a man does at something he means to refuse.\n\nThe chain comes off. The door swings wide on a narrow room smelling of lamp-oil and damp hemp, a bench along one wall, coils stacked on pegs, and facing the door a long board of scored slate and chalked rows, squared off as neatly as Aske said. The coins are gone from the sill before you see his hand move. He gives his name as Berrin Haskeld Orrow, second to the store-keeper, and says he will turn the board to the lamp himself. Nobody is to touch the chalk. Behind you Dray lifts the light higher, Corv stays on the threshold with his coil, and Quill's pencil starts again.\n\nBerrin runs a finger down the left-hand column to the morning's rows and stops it. He does not read it out. He glances once at Aske, then at you, and asks whether you want the page as it stands, or whether you want to hear how he keeps it first.",
@@ -13596,7 +13687,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 72,
+    "read": 73,
     "found": 4,
     "last": [
       {
@@ -14351,21 +14442,21 @@
       "same": 0
     }
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_choiceFit": {
-    "turns": 29,
-    "choices": 100,
-    "fitting": 82,
-    "hardestFits": 25,
-    "hard": 22,
-    "withCompany": 29,
+    "turns": 30,
+    "choices": 104,
+    "fitting": 86,
+    "hardestFits": 26,
+    "hard": 23,
+    "withCompany": 30,
     "theirs": 15,
     "reach": 1
   },
   "_safeFor": 0,
   "_choiceLed": [
-    "unbearable_word",
     "established_fact",
+    "honest_price",
     "honest_price"
   ],
   "_framesTold": {
@@ -15053,6 +15144,11 @@
       "tagged": 1,
       "said": 1,
       "bad": 0
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "caseFiles": [
@@ -15315,7 +15411,7 @@
         "where the rerouted water ends and what it is feeding"
       ],
       "day": 7,
-      "beats": 1,
+      "beats": 2,
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
@@ -15361,7 +15457,7 @@
         "who cut the new notch, and when"
       ],
       "day": 7,
-      "beats": 1,
+      "beats": 2,
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
@@ -15407,9 +15503,10 @@
     },
     {
       "id": "m11",
-      "ask": "the flat wavering tone ahead on the rise",
+      "ask": "the flat wavering tone from over the crest",
       "asks": [
-        "the flat wavering tone ahead on the rise"
+        "the flat wavering tone ahead on the rise",
+        "the flat wavering tone from over the crest"
       ],
       "day": 7,
       "beats": 0,
@@ -15574,17 +15671,17 @@
     "since": "2026-12-14T17:32:36.695Z",
     "by": {
       "today": {
-        "turns": 4,
-        "costed": 4,
-        "plain": 19935,
-        "kept": 295872,
+        "turns": 5,
+        "costed": 5,
+        "plain": 25718,
+        "kept": 338910,
         "checked": 4,
-        "read": 40982
+        "read": 81988
       }
     }
   },
   "_wordsTold": {
-    "tellings": 4,
+    "tellings": 5,
     "said": 0,
     "bare": 0,
     "words": {}
@@ -15627,11 +15724,5 @@
         "quill"
       ]
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

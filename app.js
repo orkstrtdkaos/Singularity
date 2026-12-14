@@ -20,7 +20,7 @@ import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
-import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
+import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
 import { getApiKey, setApiKey, getOwnApiKey, setFamilyAccess, usingFamilyKey, callClaude, callClaudeJSON, setCallObserver, setWorkObserver, MODELS } from "./engine/claude.js";
@@ -130,7 +130,7 @@ import { draftLegionPlan, planDraftersFor } from "./engine/legionplan.js";
 import { familyMapOf, typesOfFamily } from "./engine/damagetypes.js";   // CCODE-409: the ward types a contingent may carry   // SNG-541: the roster, the pool, and EVERY band rather than one
 import { buildFunctionIndex, familiesOfAbility, functionCoverage, recommendSkills, handFor, suggestForCreation, archetypeFamilies, FAMILY_GLYPH, FAMILY_COLOR, FUNCTION_FAMILIES, FAMILY_SHAPE, shapeOfFamily, familyClass } from "./engine/functions.js";
 import { toolkitForGM } from "./engine/toolkit.js";
-import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
+import { fallbackPersonalArc, buildPersonalArcPrompt, sanitizePersonalArc, arcDebtOf, arcStillComing, ARC_TRIES, arcWaysLost, buildArcWaysPrompt, mendArcWays } from "./engine/personalArc.js";   // CCODE-393: a fallback arc is a debt
 import { staleBuild, onStaleBuild, deployedBuild, isNewerBuild, runningBuild, BUILD_CHECK_MS } from "./engine/build.js";   // CCODE-394/396: an old build does not write, and the reload is offered
 import { assembleGMContext, namesFreeHere, GM_CONTEXT } from "./engine/gm_registry.js"; // BATCH-11 §23: the GM context is a DECLARED registry, iterated — never hand-listed
 import { rankVoices, pickVoice, speakableText, chunkForSpeech, renderProseHtml } from "./engine/narration_voice.js"; // SNG-155: read aloud at the table; SNG-190 §4: render engine asides, never raw asterisks
@@ -176,7 +176,7 @@ import { addAssignment, delegationRefusal, activeDelegates, MISSION_KINDS, MISSI
 import { setArcFate } from "./engine/latentarcs.js"; // SNG-191 §7: the player closing a surfaced arc (the handled/resolved fate)
 import { parseGambitSteps, assessGambit, adaptationPointsFor, executeGambit, rerollStep, gambitResolutionForGM } from "./engine/gambit.js";
 import { spectrumIdsOf, cleanAxes, driftAlignment } from "./engine/spectrum.js";   // CCODE-436: the twelve, and the one door into the fingerprint
-import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
+import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canGiveBack, giveBackCraft, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
 import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, fullerFacts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
@@ -243,7 +243,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.36.2";
+const APP_VERSION = "2.36.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4867,6 +4867,7 @@ function renderAuthorPanel() {
     <p class="hint" style="margin-bottom:6px">Erik-as-<strong>author</strong>, not the character. No fairness, no trace — this is the separate god-mode surface (SNG-207b), never the in-fiction GM. Safety (content-rating, minor-safety) lives in its own controls and is never touched here. Every edit is logged below.</p>
     <div class="cs-block" style="font-family:var(--font-ui);font-size:12px;margin-bottom:10px">${esc(now)}</div>
 
+    <div class="author-row"><label>Why</label><input id="au-why" style="flex:1" placeholder="kept in the log below, beside what you change"></div>
     <h3>Progression</h3>
     <div class="author-row"><label>Add XP</label><input id="au-xp" type="number" value="100"><button class="btn secondary" data-au="addXp">Apply</button></div>
     <div class="author-row"><label>Set level</label><input id="au-level" type="number" value="${character.level}" min="1" max="50"><button class="btn secondary" data-au="setLevel">Apply</button></div>
@@ -4885,7 +4886,7 @@ function renderAuthorPanel() {
 
     <div id="au-status" class="hint" style="margin-top:10px;min-height:1.2em"></div>
     <h3>Recent author edits (${edits.length})</h3>
-    <div class="author-log">${edits.slice(-12).reverse().map(e => `<div>· ${esc(e.kind)}${e.to != null ? ` → ${esc(String(e.to))}` : ""}${e.id ? ` (${esc(e.id)})` : ""}${e.name ? ` (${esc(e.name)})` : ""}${e.vital ? ` [${esc(e.vital)}]` : ""}${e.arcId ? ` [${esc(e.arcId)}]` : ""}</div>`).join("") || "<div class='hint'>(none yet)</div>"}</div>
+    <div class="author-log">${edits.slice(-12).reverse().map(e => `<div>· ${esc(e.kind)}${e.to != null ? ` → ${esc(String(e.to))}` : ""}${e.id ? ` (${esc(e.id)})` : ""}${e.name ? ` (${esc(e.name)})` : ""}${e.vital ? ` [${esc(e.vital)}]` : ""}${e.arcId ? ` [${esc(e.arcId)}]` : ""}${e.note && e.note !== "author edit" ? `: ${esc(e.note)}` : ""}</div>`).join("") || "<div class='hint'>(none yet)</div>"}</div>
     <button class="btn secondary" id="au-back" style="margin-top:12px">Back</button>
   </div>`);
 
@@ -4894,7 +4895,7 @@ function renderAuthorPanel() {
   const numVal = id => Number(document.getElementById(id)?.value);
   const runAuthor = (op) => {
     if (!AUTHOR_OPS.includes(op.op)) { status.textContent = "✗ unknown author op"; return; } // guard: only the known god-mode vocabulary
-    const r = applyAuthorOps(character, [op], ctx());
+    const why = (document.getElementById("au-why")?.value || "").trim(), r = applyAuthorOps(character, [why ? { ...op, note: why } : op], ctx());
     if (r.applied.length) { saveCharacter(character); status.textContent = "✓ " + JSON.stringify(r.applied[0]); status.style.color = "var(--accent)"; setTimeout(() => renderAuthorPanel(), 350); }
     else { status.textContent = "✗ " + (r.refused[0]?.reason || "nothing applied"); status.style.color = "var(--danger)"; }
   };
@@ -5486,7 +5487,7 @@ function migrate(c) {
       saveCharacter(c);
       console.log(`[personal arc] retrying the model arc for ${c.name} — ${debt.written} characters written, attempt ${c._arcRetries}`);
       enrichPersonalArc(c);
-    }
+    } else mendLostWays(c);   // CCODE-831
   }
   // SNG-197 p2: braids backfilled as stubs (before the moment existed) get the moment they never got —
   // enriched in place + re-presented, one per load. Best-effort, non-blocking.
@@ -21821,7 +21822,8 @@ function openPlaceCard({ canvas, id, glyph = null, extra = null }) {
   if (!body) { closePlaceCard(); return false; }
   const r = canvas.getBoundingClientRect();
   el.hidden = false;
-  el.classList.toggle("sheet", r.width <= 640);
+  el.classList.toggle("sheet", r.width <= 640); el.classList.remove("full");
+  el.style.maxHeight = ""; el.style.width = r.width <= 640 ? `${Math.round(r.width)}px` : "";   // CCODE-831: measured whole, not inside the box of the last one
   el.innerHTML = `<button class="place-card-x" data-cardclose="1" title="Close" aria-label="Close">✕</button>`
     + (r.width <= 640 ? `<div class="place-card-handle" aria-hidden="true"></div>` : "")
     + body
@@ -21834,7 +21836,7 @@ function openPlaceCard({ canvas, id, glyph = null, extra = null }) {
   // ⛔ MEASURED AFTER THE INK IS IN, because the box depends on the card's own height and that is not known
   // until the content is there. `placeCardBox` holds the arithmetic so the gate measures these same numbers.
   const box = placeCardBox({ w: r.width, h: r.height },
-    { w: el.offsetWidth || 320, h: el.offsetHeight || 220 }, glyph);
+    { w: el.offsetWidth || 320, h: el.offsetHeight || 220 }, glyph, { below: Math.round(window.innerHeight * 0.45) });
   /* ⛔ THE BOX IS MEASURED AGAINST THE CANVAS AND APPLIED AGAINST THE POSITIONED PARENT, and those are not
    * the same element. ⚠️ On the region map `.rm-wrap` hugs its canvas, so the two agreed and the offset was
    * invisible. On the globe `.globe-wrap` is 977px wide around a canvas capped at 700 — measured live — and
@@ -21847,7 +21849,7 @@ function openPlaceCard({ canvas, id, glyph = null, extra = null }) {
   if (box.mode === "sheet") {
     el.style.left = `${offX}px`; el.style.right = "auto"; el.style.top = `${offY + box.top}px`;
     el.style.bottom = "auto"; el.style.width = `${Math.round(box.width)}px`;
-    el.style.maxHeight = `${box.height}px`;
+    el.style.maxHeight = `${box.height}px`; el.classList.toggle("hangs", box.hang > 0);
     /* ✅ P2 (CCODE-720): *"Drag it up for the full card and down to dismiss."* The handle was drawn and nothing moved it. ⛑ The arithmetic
      * is `sheetAfterDrag`'s (worldmap.js); this is only the hand: pointer capture on the handle, the sheet following the finger, the snap
      * on release. The top is in MAP pixels, so it is the canvas's height that bounds it, wherever the wrap sits. */
@@ -21855,7 +21857,7 @@ function openPlaceCard({ canvas, id, glyph = null, extra = null }) {
     if (handle) {
       const mapH = r.height;
       let start = null;
-      const place = (s) => { el.style.top = `${offY + s.top}px`; el.style.maxHeight = `${Math.max(0, Math.round(s.height))}px`; };
+      const place = (s) => { el.style.top = `${offY + s.top}px`; el.style.maxHeight = `${Math.max(0, Math.round(s.height + (box.hang || 0)))}px`; };
       handle.onpointerdown = (e) => {
         e.preventDefault(); e.stopPropagation();
         start = { y: e.clientY, top0: (parseFloat(el.style.top) || 0) - offY };
@@ -22452,7 +22454,7 @@ function skillSelectionActions(ab) {
   if (owned) {
     // ability-arch v2: depth is earned through use, never bought — show progress, not a buy button.
     const p = rankProgress(character, ab.id);
-    return `<div class="skill-actions">${ladderBlock}<span class="hint ${p.ripe ? "practiced" : ""}">${esc(p.text)}</span></div>`;
+    return `<div class="skill-actions">${ladderBlock}${giveBackHtml(ab.id)}<span class="hint ${p.ripe ? "practiced" : ""}">${esc(p.text)}</span></div>`;
   }
   // not owned → the learn path. SNG-218 §1: ONE gate. canLearnAbility runs EVERY term (level, domain,
   // attribute, the capstone STANDING bar, capacity, affordability), so this button and the wheel's
@@ -22468,9 +22470,24 @@ function skillSelectionActions(ab) {
   </div>`;
 }
 
+/** CCODE-831 (Aevi's U29): the last craft paid for, while it can still be given back. `only` shows it just on that craft's own panel. */
+function giveBackHtml(only = null) {
+  const l = canGiveBack(character);
+  if (!l || (only && l.abilityId !== only)) return "";
+  return `<div class="hint give-back" style="text-transform:none;margin:6px 0 10px">You learned <strong>${esc(fullCatalog()[l.abilityId]?.name || "this craft")}</strong> just now. You can change your mind until your next turn. <button class="btn secondary" data-giveback="${esc(l.abilityId)}">Give it back (${l.cost} point${l.cost === 1 ? "" : "s"})</button></div>`;
+}
+function wireGiveBack(rerender) {
+  for (const b of app.querySelectorAll("[data-giveback]")) b.onclick = () => {
+    const id = b.dataset.giveback, r = giveBackCraft(character, id);
+    if (r.ok) saveCharacter(character);
+    rerender(id, r.ok ? `You gave back ${fullCatalog()[id]?.name || "that craft"}. ${r.cost} point${r.cost === 1 ? " is" : "s are"} yours to spend again.` : r.why);
+  };
+}
+
 // Wire the learn/deepen buttons a details panel rendered. `rerender(id, status)` re-opens the same
 // view with the node still selected and a status line — used by both wheel and graph.
 function wireSkillSelectionActions(rerender) {
+  wireGiveBack(rerender);
   for (const b of app.querySelectorAll("[data-skilllearn]")) b.onclick = () => {
     const id = b.dataset.skilllearn;
     const free = aspirationRipe(character, id, CONTENT.rules);
@@ -23146,7 +23163,7 @@ function renderLevelUp(status = "") {
     <h2>⬆ Level Up ${infoDot("ability.ranks")}</h2>
     <p class="hint" style="margin-bottom:10px">You have <strong>${sp} skill point${sp === 1 ? "" : "s"}</strong> — points <strong>learn new crafts</strong> (breadth). <strong>Depth is earned through use</strong>, not bought. <span class="cap-line">${craftsHeld()}${cap ? " — at capacity" : ""}</span> ${infoDot("lock.capacity")}</p>
     ${status ? `<div class="cs-block" style="border-left:3px solid var(--accent)">${esc(status)}</div>` : ""}
-
+    ${giveBackHtml()}
     ${(() => {
       // SNG-218 §2: a reasoned read already taken at THIS level → show it straight from cache (no spinner, no
       // re-call). Persists across leave/return until the next level (Erik's ask).
@@ -23215,7 +23232,7 @@ function renderLevelUp(status = "") {
     if (r.ok) { saveCharacter(character); renderLevelUp(`Learned ${fullCatalog()[id]?.name}${free ? " — no point spent" : ""}.${r.settled?.moved ? ` ${r.settled.moved} practice${r.settled.moved === 1 ? "" : "s"} carried over — ${r.settled.uses} toward its next rank.` : ""}`); }
     else renderLevelUp(r.why);
   }; };
-  bindLearn();
+  bindLearn(); wireGiveBack((id, msg) => renderLevelUp(msg));
   document.getElementById("lvl-back").onclick = () => renderPlay(character.activeScene?.lastTurn || null, {});
   // SNG-218 §3: open the wheel as the browse+highlight surface; its Back returns here (wheelReturnTo).
   const lvlBuyable = document.getElementById("lvl-buyable");
@@ -26268,7 +26285,7 @@ function renderStructuredQuestDetail(q) {
             for a quest you are still inside. The engine refuses a closed ending too; this is the courtesy, not
             the gate. */""}
       ${outcomeAvailability(q).open.map(o => { const oimg = imagesEnabled() ? ensureQuestArt(o.imagePrompt, `quest-${q.id}-out-${o.id}`) : null; return `<button class="opt quest-outcome-btn" data-outcome="${esc(o.id)}" style="display:block;width:100%;text-align:left;margin:4px 0">
-        ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(o.summary)}</div></button>`; }).join("")}`
+        ${oimg ? `<img class="quest-outcome-img" data-lightbox="quest" src="${esc(oimg)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ""}<strong>${esc(o.name)}</strong><div class="hint" style="text-transform:none">${esc(endingHint(q, o))}</div></button>`; }).join("")}`
     : !resolved ? `<div class="hint" style="margin-top:16px">This isn't finished yet. Play it — the stages close as you actually do them, and the endings appear when you reach the decision.</div>`
     : `<h3 class="codex-title" style="font-size:15px;margin-top:16px">What you did</h3>
       ${(() => {
@@ -26290,7 +26307,7 @@ function renderStructuredQuestDetail(q) {
   };
   for (const b of app.querySelectorAll("[data-choose]")) b.onclick = async () => {
     const opt = (stageChoice(q, b.dataset.choose)?.options || []).find(o => o.id === b.dataset.opt);
-    if (!await askYes(`Give him ${opt?.name || b.dataset.opt}?${opt?.cost ? `\n\n${opt.cost}` : ""}\n\nThis is a decision, and it stays made.`)) return;
+    if (!await askYes(`Choose “${opt?.name || b.dataset.opt}”?${opt?.cost ? `\n\n${opt.cost}` : ""}\n\nThis is a decision, and it stays made.`)) return;
     const day = readClock(character.clock).day;
     const r = chooseAtStage(character, q.id, b.dataset.choose, b.dataset.opt, {
       defs: CONTENT?.quests || null, worldDay: absoluteWorldDay(), nowISO: new Date().toISOString(), content: CONTENT,
@@ -28470,6 +28487,17 @@ async function enrichPersonalArc(char) {
       saveCharacter(char);
     }
   } catch { /* the fallback arc stands — a hiccup never blocks creation */ }
+}
+
+/** CCODE-831: a story whose ways through were lost when it was saved asks for those sentences again, and for nothing else. */
+async function mendLostWays(c) {
+  const arc = c?.personalArc, lost = arcWaysLost(arc);
+  if (!lost.length || !getApiKey() || (Number(c._arcWaysTries) || 0) >= ARC_TRIES) return;
+  c._arcWaysTries = (Number(c._arcWaysTries) || 0) + 1; saveCharacter(c);
+  try {
+    const { system, user } = buildArcWaysPrompt(arc, lost), raw = await callClaudeJSON([{ role: "user", content: user }], { task: "generate", system });
+    if (c.personalArc === arc && mendArcWays(arc, raw, ownStoryQuest(c))) saveCharacter(c);
+  } catch (err) { console.warn("[personal arc] its ways are still lost:", err?.message || err); }   // the story plays on without them, as it did
 }
 
 // ---------- SNG-061: THE LIBRARY (the world's guide — open, readable, no discovery gate) ----------
@@ -31600,8 +31628,8 @@ function renderPlay(turn, opts = {}) {
       const decs = questsAtDecision();
       if (!decs.length) return "";
       const q = decs[0]; // the primary decision; any others are noted below and remain on the Quests screen
-      const roads = (q.outcomes || []).map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(o.summary || o.name || "")}">
-        <span class="dec-road-name">${esc(o.name)}</span>${o.summary ? `<span class="dec-road-hint">${esc(smartClamp(String(o.summary), 96))}</span>` : ""}</button>`).join("");
+      const roads = (q.outcomes || []).map(o => `<button class="dec-road" data-qdecide="${esc(q.id)}::${esc(o.id)}" title="${esc(endingHint(q, o) || o.name || "")}">
+        <span class="dec-road-name">${esc(o.name)}</span>${endingHint(q, o) ? `<span class="dec-road-hint">${esc(smartClamp(endingHint(q, o), 96))}</span>` : ""}</button>`).join("");
       const more = decs.length > 1 ? `<div class="dec-more">＋ ${decs.length - 1} other decision${decs.length - 1 > 1 ? "s are" : " is"} also ready — on the Quests screen</div>` : "";
       return `<div class="enc-frame enc-strip enc-frame-decision">
         <div class="enc-frame-top"><span class="enc-frame-title">⚖ ${esc(q.title)}</span><span class="enc-frame-kind">decision at hand</span></div>

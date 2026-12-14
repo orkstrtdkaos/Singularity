@@ -940,10 +940,38 @@ export function canLearnAbility(character, abilityId, catalog, rules, opts = {})
 export function learnAbility(character, abilityId, catalog, rules, opts = {}) {
   const check = canLearnAbility(character, abilityId, catalog, rules, opts);
   if (!check.ok) return check;
+  const asp = character.practice?.aspirations?.find?.(a => a?.abilityId === abilityId) || null;
   character.abilities.push({ abilityId, level: 1 });
   if (!opts.free) character.skillPoints = (character.skillPoints || 0) - check.cost;
   const settled = settleAspiration(character, abilityId, rules);
+  if (!opts.free && check.cost > 0) {   // CCODE-831: it can be given back until the next turn
+    const beat = Number(character.actionCount) || 0;
+    character._justLearned = [...(character._justLearned || []).filter(l => l.beat === beat), { abilityId, cost: check.cost, beat, uses: Number(character.practice?.uses?.[abilityId]) || 0, ...(asp ? { asp, moved: settled?.moved || 0 } : {}) }];
+  }
   return { ok: true, free: check.free, cost: check.cost, band: check.band, settled };
+}
+
+/** ⛔ CCODE-831 (Aevi's U29) — A CHANGE OF MIND, UNTIL THE NEXT TURN IS TAKEN. One press of Learn spent the points for good. The last craft paid for can be given back, with its
+ *  points and any practice that moved into it. ⚠️ The last one first, because a craft may have been open only by way of the one before it. Once a turn is played, or the craft has been
+ *  used or has deepened, it is theirs. Returns what can be given back, or null. Pure. */
+export function canGiveBack(character) {
+  const l = (character?._justLearned || []).at(-1);
+  if (!l || l.beat !== (Number(character.actionCount) || 0)) return null;
+  const held = (character.abilities || []).find(a => a.abilityId === l.abilityId);
+  return held && (held.level || 1) === 1 && (Number(character.practice?.uses?.[l.abilityId]) || 0) === l.uses ? l : null;
+}
+export function giveBackCraft(character, abilityId) {
+  const l = canGiveBack(character);
+  if (!l || l.abilityId !== abilityId) return { ok: false, why: "That craft is yours now. It could only be given back until your next turn." };
+  character.abilities = character.abilities.filter(a => a.abilityId !== abilityId);
+  character.skillPoints = (character.skillPoints || 0) + l.cost;
+  if (l.asp) {
+    const left = l.uses - (l.moved || 0);
+    if (left > 0) character.practice.uses[abilityId] = left; else if (character.practice?.uses) delete character.practice.uses[abilityId];
+    character.practice.aspirations = [...(character.practice.aspirations || []), l.asp];
+  }
+  character._justLearned = character._justLearned.slice(0, -1);
+  return { ok: true, cost: l.cost };
 }
 
 /** ⛔ ERIK 2026-09-12: "Hunter's strike is 10/10 but I already bought it at some point… at that point it should have transferred

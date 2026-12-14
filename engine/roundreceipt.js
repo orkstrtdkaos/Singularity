@@ -205,7 +205,7 @@ export function receiptLine({ rr, playerDecl, beforeMom, scouting = false, meter
   const breakBit = pe
     ? ` · ⚡ ${pe.side === "opponent" ? tick.them : tick.you}`
       + (counts
-          ? (broke ? ` — that is ${pe.pressure} of ${pe.breakAt}: ${pe.side === "opponent" ? "they break" : "you break"}`
+          ? (broke ? ` — that is ${Math.min(Number(pe.pressure), Number(pe.breakAt))} of ${pe.breakAt}: ${pe.side === "opponent" ? "they break" : "you break"}`
                    : ` — ${pe.pressure} of ${pe.breakAt} before ${pe.side === "opponent" ? "they" : "you"} break`)
           : "")
     : "";

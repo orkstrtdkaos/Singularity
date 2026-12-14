@@ -42919,6 +42919,60 @@ console.log("\n── §515 · the small ones (CCODE-830) ──");
   check("§515: ⛔ and no line the player reads in play is made out of an error", told.length === 0, told.map(l => l.trim().slice(0, 120)).join(" | "));
 }
 
+/* ═════ §516 — OLDER ONES, STILL TRUE (CCODE-831) ═════
+ * Aevi's F104, U29, U31 and what was left of F185, and two faults found on the way: four people's stories had lost their ways through, and an older story's endings were bare words. */
+console.log("\n── §516 · older ones, still true (CCODE-831) ──");
+{
+  const R = await import("../engine/reconcile.js"), Pa = await import("../engine/personalArc.js"), Q = await import("../engine/quests.js"), P = await import("../engine/progression.js"), RR = await import("../engine/roundreceipt.js"), AU = await import("../engine/authormode.js"), A = rd("app.js");
+
+  // 1 · a place that had no name
+  const bad = "gen-object-object", step = R.CHARACTER_STEPS.find(s => s.id === "the-place-that-had-no-name"), ctx = { content: { locations: { thinning: { id: "thinning", name: "The Thinning" }, fringe: { id: "fringe", name: "The Fringe" } } } };
+  const save = (o = {}) => ({ deeds: [{ day: 1, locationId: "fringe" }, { day: 1, locationId: bad }, { day: 1, locationId: "thinning" }], placeMemory: { thinning: { visits: 3, notes: ["[d3] The veil opened."], flags: { open: true }, lastVisit: 5 }, [bad]: { visits: 1, notes: ["[d1] The veil hums."], flags: { sealed: true }, lastVisit: 1 } },
+    codex: { topics: { [bad]: { id: bad, label: "[Object Object]", facts: ["you have walked here"] } } }, locationImages: { [bad]: "https://x/[Object Object]" }, npcRegistry: { cevaine: { firstMet: { locationId: bad, day: 1 } } }, generated: { location: { chamber: { id: "chamber", name: "The Chamber", connections: ["fringe", bad] } } }, ...o });
+  const c1 = save(), r1 = step.apply(c1, ctx);
+  check("§516: ⛔ what happened at “[Object Object]” is written under the place the same day's deeds were done", c1.deeds[1].locationId === "thinning" && c1.npcRegistry.cevaine.firstMet.locationId === "thinning" && c1.generated.location.chamber.connections.join() === "fringe,thinning" && /under The Thinning now/.test(r1.notes[0]), JSON.stringify(r1));
+  check("§516: …its page and its picture are gone, and not handed to the real place", !c1.codex.topics[bad] && !c1.codex.topics.thinning && !Object.keys(c1.locationImages).length);
+  check("§516: …its notes are in the order they happened, and an undated flag from before isn't said again of the place as it is now", c1.placeMemory.thinning.notes.join("|") === "[d1] The veil hums.|[d3] The veil opened." && c1.placeMemory.thinning.flags.open && !c1.placeMemory.thinning.flags.sealed && !c1.placeMemory[bad]);
+  check("§516: …and it is done once", JSON.stringify(step.apply(c1, ctx)) === "{}" && JSON.stringify(step.apply({ deeds: [], placeMemory: { thinning: {} } }, ctx)) === "{}");
+  const c2 = save(); c2.placeMemory[bad]._containmentNotes = [`"The Mound" was placed in fringe (the fiction named it), not ${bad}`]; step.apply(c2, ctx);
+  check("§516: where the story had filed that beat wins over where the next deed was", c2.deeds[1].locationId === "fringe");
+  const c3 = save({ deeds: [] }), r3 = step.apply(c3, ctx);
+  check("§516: ⚠️ with nothing to say where it was, nothing is guessed: the notes stay where they are", c3.placeMemory[bad].notes.length === 1 && !c3.codex.topics[bad] && /What you did there is kept/.test(r3.notes[0]));
+
+  // 2 · the ways through a story
+  const arc = { id: "root", name: "The Root", premise: "A cutting that won't root.", stakes: "Who she becomes.", stages: [{ id: "s1", objective: "it fails" }], routes: { keep: "[object Object]", break: "[object Object]", tend: "Tend it in the open and let the town see." }, outcomes: [{ id: "keep", name: "Keep" }, { id: "break", name: "Break" }, { id: "tend", name: "Tend" }] };
+  const rec = Q.structuredQuestRecord(arc);
+  check("§516: ⛔ an ending never says “[object Object]”", !JSON.stringify(rec).includes("[object Object]") && rec.outcomes[2].summary.startsWith("Tend it"));
+  const ask = Pa.buildArcWaysPrompt(arc);
+  check("§516: only the sentences that were lost are asked for, with the story they belong to", Pa.arcWaysLost(arc).join() === "keep,break" && ask.system.includes('{"keep":"…","break":"…"}') && ask.user.includes("A cutting that won't root.") && !ask.user.includes("[object"));
+  const n = Pa.mendArcWays(arc, { keep: "Keep the cutting wrapped, and be the last who knows its name.", break: "no", tend: "something else entirely, at length" }, rec);
+  check("§516: …and only those are written, on the story and on the quest made of it", n === 1 && arc.routes.keep.startsWith("Keep the cutting") && rec.routes.keep === arc.routes.keep && arc.routes.tend.startsWith("Tend it") && Pa.arcWaysLost(arc).join() === "break");
+  check("§516: an ending that holds only a word says the way it came from", Q.endingHint({ routes: { root: "root here, vast and still" } }, { id: "root", name: "Root" }) === "root here, vast and still" && Q.endingHint({ routes: { root: "x" } }, { id: "root", summary: "Its own words." }) === "Its own words." && Q.endingHint({ routes: { root: "[object Object]" } }, { id: "root" }) === "");
+  check("§516: …at both places an ending is chosen", (A.match(/endingHint\(q, o\)/g) || []).length >= 4 && /async function mendLostWays\(c\)/.test(A) && /else mendLostWays\(c\)/.test(A));
+
+  // 3 · a change of mind
+  const cat = { a: { id: "a", name: "A", levelReq: 1, tier: 1 }, b: { id: "b", name: "B", levelReq: 1, tier: 1 } }, who = () => ({ level: 5, skillPoints: 6, abilities: [], actionCount: 10, practice: { uses: {}, aspirations: [{ abilityId: "a", progress: 4 }] } });
+  const w = who(), l1 = P.learnAbility(w, "a", cat, {}, {}), l2 = P.learnAbility(w, "b", cat, {}, {}), spent = 6 - w.skillPoints;
+  check("§516: ⛔ a craft just learned can be given back, the last one first", l1.ok && l2.ok && spent > 0 && P.canGiveBack(w).abilityId === "b" && !P.giveBackCraft(w, "a").ok && P.giveBackCraft(w, "b").ok && P.canGiveBack(w).abilityId === "a", JSON.stringify([l1, l2]));
+  check("§516: …with every point, and the practice that had moved into it", P.giveBackCraft(w, "a").ok && w.skillPoints === 6 && !w.abilities.length && w.practice.aspirations[0].progress === 4 && !w.practice.uses.a && P.canGiveBack(w) === null);
+  const w2 = who(); P.learnAbility(w2, "a", cat, {}, {}); const then = P.canGiveBack(w2) !== null; w2.actionCount = 11; const later = P.canGiveBack(w2); w2.actionCount = 10; w2.practice.uses.a++; const used = P.canGiveBack(w2);
+  check("§516: …until a turn is played, or it has been used", then && later === null && used === null && !P.giveBackCraft(w2, "a").ok);
+  const w3 = who(); P.learnAbility(w3, "a", cat, {}, { free: true });
+  check("§516: one that cost nothing has nothing to give back", P.canGiveBack(w3) === null);
+
+  // 4 · small words
+  const line = (pressure, breakAt) => RR.receiptLine({ rr: { state: { momentum: 3 }, deltas: {}, oppDecl: { function: "strike" }, pressureEvent: { side: "player", pressure, breakAt, meterWas: -10 } }, playerDecl: { function: "strike", name: "Keystone Blow" }, beforeMom: 0 });
+  check("§516: the count of being driven back never runs past its end: it said “2 of 1”", /that is 1 of 1: you break/.test(line(2, 1)) && /that is 2 of 2: you break/.test(line(2, 2)) && /1 of 2 before you break/.test(line(1, 2)), line(2, 1));
+  const au = { skillPoints: 1 }; AU.applyAuthorOps(au, [{ op: "setSkillPoints", to: 3, note: "bought by mistake" }], { rules: {} });
+  check("§516: the author's reason is kept beside the edit, and shown", au.authorEdits[0].note === "bought by mistake" && /id="au-why"/.test(A) && /why \? \{ \.\.\.op, note: why \} : op/.test(A) && !/Give him \$\{/.test(A));
+
+  // 5 · a place's card on a phone
+  const WM = await import("../engine/worldmap.js"), css = rd("style.css"), map = { w: 358, h: 276 }, tall = WM.placeCardBox(map, { w: 358, h: 635 }, null, { below: 351 }), short = WM.placeCardBox(map, { w: 358, h: 200 }, null, { below: 351 }), old = WM.placeCardBox(map, { w: 358, h: 635 }, null);
+  check("§516: ⛔ on a phone a place's card hangs below the map for what it has to say; it was 124 px, a name and half a button", old.height === 124 && tall.height === 475 && tall.top === old.top && short.height === 200 && short.hang === 76, JSON.stringify([old, tall, short]));
+  check("§516: …it never opens shorter than it did, and on a desk nothing has changed", WM.placeCardBox(map, { w: 358, h: 60 }, null, { below: 351 }).height === 124 && WM.placeCardBox({ w: 900, h: 500 }, { w: 360, h: 300 }, { x: 400, y: 200 }, { below: 351 }).hang === undefined);
+  check("§516: …and the ways to go are under the name, with the last one always in view", /\.place-card\.sheet \.map-details > button \{ order: -1;/.test(css) && /\.place-card\.sheet > \[data-cardextra\] \{ position: sticky;/.test(css) && /s\.height \+ \(box\.hang \|\| 0\)/.test(A));
+}
+
 /* ══════════ REPORT ══════════ */
 console.log("\n" + "═".repeat(96));
 console.log(`  ${pass} ok · ${fails.length} FAILURE(S) · ${gaps.length} GAP(S) CLOSED`);

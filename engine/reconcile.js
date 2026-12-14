@@ -3416,6 +3416,34 @@ export const CHARACTER_STEPS = [
     apply: (c) => { const { closed, dropped } = tidyJourneys(c);
       return { ...(closed.length ? { applied: [`journeys closed: ${closed.join(", ")}`] } : {}), ...(dropped.length ? { notes: dropped.map(t => `"${t}" stood twice in your log. The copy you never walked has been removed; the one you did is still there.`) } : {}) }; }
   },
+  {
+    version: 101, id: "the-place-that-had-no-name", playerFacing: true,
+    // ⛔ CCODE-831 (Aevi's F104). Version 23 took the made-up place "[Object Object]" off three saves and left everything that pointed at it: its page in the Codex, its picture, the
+    // deeds done there, where Cevaine was met. ⛑ Where it really was is read from the save: the place the story was filed under that beat, else where the deeds around it on the
+    // same day were done. ⚠️ With neither, nothing is guessed. What was written there stays, and only the page and the picture of a place that never was are dropped.
+    apply: (c, ctx) => {
+      const bad = "gen-object-object", gen = c.generated?.location || {}, locs = { ...(ctx.content?.locations || {}), ...gen };
+      if (c.locationAliases?.[bad] || !(c.placeMemory?.[bad] || c.codex?.topics?.[bad] || c.locationImages?.[bad] || (c.deeds || []).some(d => d?.locationId === bad))) return {};
+      const real = (id) => (id && id !== bad && locs[id]?.name && !isCoercedObjectArtefact(locs[id].name) ? id : null);
+      const mem = c.placeMemory?.[bad], deeds = c.deeds || [], at = deeds.findLastIndex(d => d?.locationId === bad), day = deeds[at]?.day;
+      const filed = (mem?._containmentNotes || []).map(n => real((/placed in ([\w-]+) \(/.exec(String(n)) || [])[1])).find(Boolean);
+      const near = at < 0 ? null : real(deeds.slice(at + 1).find(d => d?.day === day && real(d.locationId))?.locationId) || real(deeds.slice(0, at).findLast(d => d?.day === day && real(d.locationId))?.locationId);
+      const to = filed || near || null, page = !!c.codex?.topics?.[bad], picture = !!c.locationImages?.[bad];
+      if (page && isCoercedObjectArtefact(c.codex.topics[bad].label)) delete c.codex.topics[bad];
+      if (picture) delete c.locationImages[bad];
+      if (mem?._containmentNotes) { mem._containmentNotes = mem._containmentNotes.filter(n => !String(n).includes(bad)); if (!mem._containmentNotes.length) delete mem._containmentNotes; }
+      for (const rec of Object.values(gen)) if (Array.isArray(rec?.connections) && rec.connections.includes(bad)) rec.connections = [...new Set(rec.connections.map(x => (x === bad ? to : x)).filter(x => x && x !== rec.id))];
+      if (to) {
+        // ⚠️ a note carries its day and a flag doesn't: Splarf's "the veil is sealed", from day 1, would have been said again of the veil that opened on day 3
+        if (mem?.flags && (Number(c.placeMemory[to]?.lastVisit) || 0) > (Number(mem.lastVisit) || 0)) delete mem.flags;
+        foldPlace(c, bad, to);
+        const p = c.placeMemory?.[to], dayOf = (n) => Number((/^\[d(\d+)\]/.exec(String(n)) || [])[1]) || 0;
+        if (Array.isArray(p?.notes)) p.notes = p.notes.map((n, i) => [n, i]).sort((a, b) => dayOf(a[0]) - dayOf(b[0]) || a[1] - b[1]).map(x => x[0]);
+        return { notes: [`Your records held a place called "[Object Object]". That was never its name. What happened there is written under ${locs[to].name} now.`] };
+      }
+      return page || picture ? { notes: [`Your records held a place called "[Object Object]". That was never a name, so its ${page && picture ? "page and picture are" : page ? "page is" : "picture is"} gone. What you did there is kept.`] } : {};
+    }
+  },
   // Future steps register here — e.g. innate-talent GRANT (offers[], when talent content
   // lands with SNG-017), Reach-tradition eligibility surfacing, universal-role tagging.
 ];

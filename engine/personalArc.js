@@ -272,6 +272,30 @@ export function arcDebtOf(character, { minWritten = 120 } = {}) {
   return { owed: !!arc && fallback && !takenUp && written >= (Number(minWritten) || 0), written, takenUp, fallback };
 }
 
+/** ⛔ CCODE-831 — WAYS THROUGH THAT WERE LOST. Four people's stories were written down, before CCODE-357, with "[object Object]" for every way through. Reading them drops the
+ *  nonsense, and then the story has no ways through at all. The rest of it is whole, so only those sentences are asked for again. Pure. */
+export const ARC_WAY_LOST = /^\s*\[object Object\]\s*$/;
+export function arcWaysLost(arc) {
+  return Object.entries(arc?.routes || {}).filter(([, v]) => typeof v !== "string" || !v.trim() || ARC_WAY_LOST.test(v)).map(([k]) => k);
+}
+export function buildArcWaysPrompt(arc, lost = arcWaysLost(arc)) {
+  return {
+    system: `You are the myth-weaver of Singularity. A person's own story is below. It can go ${lost.length} ways, and each has a name but has lost its sentence. Write each one again: one or two plain sentences saying what they would do and what it would cost them, in this story's own things and people. Begin with what to do ("Keep the cutting wrapped…"), never with "she" or "he". Keep the ways truly different from each other. Say nothing the story doesn't hold, and don't say how it ends.\nAnswer with JSON only: {${lost.map(k => `"${k}":"…"`).join(",")}}`,
+    user: `${arc?.name || "Their story"}\n${arc?.premise || ""}\nAT STAKE: ${arc?.stakes || ""}\nITS STAGES:\n${(arc?.stages || []).map(s => `- ${s?.objective || ""}`).join("\n")}\nTHE WAYS: ${lost.join(", ")}`
+  };
+}
+/** Puts the answered sentences where the lost ones were, on the arc and on the quest made of it. Only a way that was lost is written. Returns how many. Mutates. */
+export function mendArcWays(arc, raw, quest = null) {
+  let n = 0;
+  for (const k of arcWaysLost(arc)) {
+    const t = typeof raw?.[k] === "string" ? raw[k].replace(/\s+/g, " ").trim() : "";
+    if (t.length < 12 || ARC_WAY_LOST.test(t)) continue;
+    arc.routes[k] = t; n++;
+    if (quest && !(quest.routes?.[k] && !ARC_WAY_LOST.test(quest.routes[k]))) quest.routes = { ...(quest.routes || {}), [k]: t };
+  }
+  return n;
+}
+
 /** PURE. CCODE-753: should the engine hold off taking this arc up? Yes while a better one is still on its way, because an arc that has
  *  been taken up is never replaced: a placeholder that is owed a real arc and has tries left, or one only a beat or two old, whose
  *  enrichment is still in flight. */

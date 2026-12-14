@@ -600,9 +600,12 @@ const titleizeId = s => String(s || "").replace(/[-_]+/g, " ").replace(/\b\w/g, 
 export function normalizeQuestRoutes(r) {
   if (!r || typeof r !== "object" || Array.isArray(r)) return {};
   const out = {};
-  for (const [k, v] of Object.entries(r)) if (typeof v === "string" && v.trim()) out[k] = v;
+  for (const [k, v] of Object.entries(r)) if (typeof v === "string" && v.trim() && v.trim() !== "[object Object]") out[k] = v;   // CCODE-831: those words are a lost sentence, and one was about to be an ending's
   return out;
 }
+/** ⛔ CCODE-831 — WHAT AN ENDING SAYS OF ITSELF at the decision. An older story of somebody's own holds its endings as bare words ("Root", "Carry", "Braid"), and what each one
+ *  means only in its ways through. Since CCODE-762 the decision shows the endings alone, so there the words stood with nothing under them. Pure. */
+export const endingHint = (quest, outcome) => String(outcome?.summary || normalizeQuestRoutes(quest?.routes)[outcome?.id] || "");
 
 export function structuredQuestRecord(def) {
  // registry:internal
@@ -656,7 +659,7 @@ export function structuredQuestRecord(def) {
       // marquee outcome carries `text` (the ending prose), not `summary`; fall back to it (clamped) so the
       // Resolve button reads and the content-shape audit passes. Same never-blank pattern as the name fallback.
       // CCODE-753: a personal arc's ending is named after the route it walks and says nothing else ("Burn"), so the route's own words are its hint.
-      const summaryText = o.summary || o.text || (Array.isArray(narr) ? narr[0] : narr) || (typeof def.routes?.[o.id] === "string" ? def.routes[o.id] : "") || "";
+      const summaryText = o.summary || o.text || (Array.isArray(narr) ? narr[0] : narr) || normalizeQuestRoutes(def.routes)[o.id] || "";
       return {
         id: o.id, name: o.name || titleizeId(o.id), summary: smartClamp(normalizeProse(summaryText), 200), // CCODE-21: name fallback → the Resolve button is never blank; SNG-238: summary fallback → its hint is never blank
         narration: Array.isArray(narr) ? narr.map(normalizeProse) : normalizeProse(narr),   // prose for the chronicle (legacy: consequences)

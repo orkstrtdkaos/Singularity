@@ -494,9 +494,10 @@ export function scaleAgrees(scale, { tolerance = 0.01 } = {}) {
  * @param map    {{w,h}} the canvas's laid-out size in CSS pixels
  * @param card   {{w,h}} the card's measured size
  * @param glyph  {{x,y}} the selected glyph in the same frame, or null when it has no mark of its own
- * @returns {{mode, left, top, width, height}} — `left`/`top` relative to the map's top-left
+ * @param below  how far a phone's sheet may hang past the map's bottom edge (CCODE-831)
+ * @returns {{mode, left, top, width, height}} — `left`/`top` relative to the map's top-left; a sheet's `hang` is how much of it is below the map
  */
-export function placeCardBox(map, card, glyph) {
+export function placeCardBox(map, card, glyph, { below = 0 } = {}) {
   const mw = Math.max(1, Number(map?.w) || 0), mh = Math.max(1, Number(map?.h) || 0);
   const PAD = 4, GAP = 18;
   // ⛔ THE SHEET IS DECIDED BY THE MAP'S WIDTH, NOT THE WINDOW'S. A narrow pane on a wide desktop is the
@@ -506,7 +507,10 @@ export function placeCardBox(map, card, glyph) {
     // visible above it. ⚠️ A sheet sized against the VIEWPORT instead would cover the glyph it describes
     // on exactly the devices this layout exists for.
     const h = Math.round(mh * 0.45);
-    return { mode: "sheet", left: 0, top: mh - h, width: mw, height: h };
+    // ⛔ CCODE-831 (Aevi's F106): 45% of a phone's map is 124 px, so the card was a name and half a button, and the ways in and out were under its fold. Its top
+    // stays where it was, so the glyph is still seen, and its foot hangs below the map for as much as the card has to say.
+    const hang = Math.max(0, Math.min(Number(below) || 0, (Number(card?.h) || 0) - h));
+    return { mode: "sheet", left: 0, top: mh - h, width: mw, height: h + hang, hang };
   }
   const w = Math.min(Number(card?.w) || 320, mw - PAD * 2);
   const h = Math.min(Number(card?.h) || 220, mh - PAD * 2);

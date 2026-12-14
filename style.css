@@ -2682,6 +2682,14 @@ table.ob-matrix { border-collapse: collapse; width: 100%; min-width: 640px; font
 /* the phone layout: a sheet across the bottom of the MAP, never of the viewport */
 .place-card.sheet { width: auto; border-radius: 12px 12px 0 0; border-bottom: 0;
   box-shadow: 0 -8px 26px rgba(0,0,0,0.6); padding-top: 14px; }
+.place-card.sheet.hangs { border-radius: 12px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,0.7); }  /* CCODE-831: its foot is below the map, so it has one */
+.place-card.sheet > [data-cardextra] { position: sticky; bottom: -12px; width: 100%; background-color: #1b2028; box-shadow: 0 -10px 14px rgba(12,15,20,0.95); }  /* …and the way on is always in view */
+/* ⛔ CCODE-831 (F106): on a phone the ways to go stand right under the name, not below everything there is to read. The markup keeps its order; only a sheet is drawn this way. */
+.place-card.sheet .map-details { display: flex; flex-wrap: wrap; column-gap: 8px; }
+.place-card.sheet .map-details > * { flex: 1 0 100%; min-width: 0; }
+.place-card.sheet .map-details > .map-details-head { order: -2; flex-wrap: wrap; row-gap: 4px; }
+.place-card.sheet .map-details > button { order: -1; flex: 1 1 auto; margin: 0 0 8px !important; }
+.place-card.sheet .location-image { max-height: 96px; }
 /* ⛔ W7 · THE GLOBE'S WRAPPER IS THE CARD'S POSITIONED PARENT, and it had NO RULE AT ALL until now.
    ⚠️ `.globe-wrap` appeared in the markup and nowhere in this stylesheet — M1's own note in app.js says so
    about this very element — so an absolutely positioned card inside it would have resolved its left/top

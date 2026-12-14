@@ -69,6 +69,8 @@ export function lookKey(kind, id) {
   return `${String(kind || "thing")}:${String(id || "")}`;
 }
 
+const SHEET_KINDS = new Set(["sheet", "power"]);   // `sheets.js`: the person, and their power alone
+
 /** ⛔ CCODE-422 — ERIK: "the canon look isn't working a lot of the time." Measured: the store accepted a look only for a record the game
  *  GREW and the world PROMOTED — so every legend (The One Called Zeus, Halvex Coil), every authored place, every authored person and
  *  every craft was refused, and those are most of what anyone looks at. ⛑ An AUTHORED subject is already in every player's world, so
@@ -79,7 +81,8 @@ export function applyCanonLook(store, { entityId, kind = null, authored = false 
   const s = ensureCanonStore(store || {});
   const id = String(entityId || "").trim();
   if (!id || typeof makeLook !== "function") return { store: s, missing: true };
-  const found = s.entities?.[id] || Object.values(s.entities || {}).find(e => e && e.id === id);
+  // ⛔ CCODE-834: a reference sheet is a picture to draw FROM, and never how somebody is shown: it has its own place, beside the look, whoever they are
+  const found = SHEET_KINDS.has(kind) ? null : s.entities?.[id] || Object.values(s.entities || {}).find(e => e && e.id === id);
   if (found) {
     const next = makeLook(found);
     if (!next) return { store: s, missing: true };

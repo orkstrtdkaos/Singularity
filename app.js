@@ -18,6 +18,7 @@ import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
+import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
 import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
 import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
@@ -244,7 +245,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.37.0";
+const APP_VERSION = "2.37.1";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -636,13 +637,14 @@ function showWhoIs(known) {
            registry one, and it returns no `id` at all — so a `kind === "npc"` guard showed the sheet to exactly
            the people who did NOT have a codex page and hid it from everyone who did. ⚠️ Reading the registry is
            the whole test: `personSheetHtml` returns nothing for someone I have no record of, and `codexId` is
-           the topic id, which IS the registry key wherever the two join. */""}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${sawHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
+           the topic id, which IS the registry key wherever the two join. */""}${sheetsHtml(rosterFigureOf(known.id || known.codexId))}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${sawHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
     </div>
     <div class="help-foot" style="flex:0 0 auto">
       ${known.codexId ? `<button class="btn secondary" id="whois-codex">📖 Read the codex page</button>` : ""}
       <button class="btn" id="help-close">Got it</button>
     </div></div>`;
   document.body.appendChild(pop);
+  wireSheets(pop);
   const close = () => pop.remove();
   pop.addEventListener("click", ev => { if (ev.target === pop) close(); });
   document.getElementById("help-close").onclick = close;
@@ -1742,11 +1744,12 @@ function fightOf(item) {
   const craft = it.abilityId ? CONTENT.rules?.abilityRenames?.[it.abilityId]?.to || it.abilityId : null, at = told.locationId ? CONTENT.locations?.[told.locationId] : null;
   return { victim, killer, ability: craft ? fullCatalog()[craft] || null : null, place: at?.name || "", placeLook: at ? at.appearance || at.descriptionSeed || "" : "", outcome: it.kind === "death" ? "killed" : it.outcome || "wounded", said: told.text || "", strike: told.strike || null };
 }
-/** …drawn. The words are written once for a fight and kept with the save; the floors come after them, as for every picture. `attempt`: another go at it. `again`: the first go missed, so the moment is said twice. `beat`: the player's own words for the moment. */
-async function drawFight(fight, key, { attempt = 0, again = false, beat = "" } = {}) {
+/** …drawn, from their reference pictures when `sheets`. The words are written once for a fight and kept with the save; the floors come after them, as for every picture. `attempt`: another go at it. `again`: the first go missed, so the moment is said twice. `beat`: the player's own words for the moment. */
+async function drawFight(fight, key, { attempt = 0, again = false, beat = "", sheets = false } = {}) {
   const made = await composeBattle(fight, { key, cache: (character.promptCompositions = character.promptCompositions || {}) });
-  const words = again || beat ? battleWords(beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene, made.facts, { again }) : made.prompt;
-  const prompt = sanitizeImagePrompt(words, { ratingLevel: viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) });
+  const floor = w => sanitizeImagePrompt(w, { ratingLevel: viewerRatingLevel(), isMinor: isMinorSubject(fight.victim) || isMinorSubject(fight.killer) }), scene = beat ? { ...made.scene, beat: inLooks(beat, made.facts), stand: "" } : made.scene;
+  if (sheets) return fightFromSheets({ ...made, scene }, filedSheet, { key: attempt ? `${key}#r${attempt}` : key, floor });   // CCODE-834: from the reference pictures of the two in it; null when one of them has none
+  const prompt = floor(again || beat ? battleWords(scene, made.facts, { again }) : made.prompt);
   return { url: imageURLFor("battle", prompt, attempt ? `${key}#r${attempt}` : key), prompt, made };
 }
 /** A picture small enough to show somebody: { data, type }, or null when there is no picture there to look at. */
@@ -1759,6 +1762,60 @@ async function smallPicture(url) {
     return { data: c.toDataURL("image/jpeg", 0.8).split(",")[1], type: "image/jpeg" };
   } catch { return null; }
 }
+// ---------- CCODE-834 (§25b): the reference sheets, for developers ----------
+const filedSheet = (kind, id) => sharedCanonLooks?.[lookKey(kind, id)] || null;
+/** Which try at each sheet this browser is on. A try is nobody's but the one who drew it, until they approve it. */
+function sheetTries(key = null, n = 0) {
+  let all = {}; try { all = JSON.parse(localStorage.getItem("singularity.sheetTries") || "{}") || {}; } catch { all = {}; }
+  if (key) { all[key] = n; try { localStorage.setItem("singularity.sheetTries", JSON.stringify(all)); } catch { /* it is drawn again, and no harm */ } }
+  return all;
+}
+const SHEET_SAID = { sheet: "How they look", power: "Their power" };
+/** A legend's two sheets: what the world draws them from, the one that waits for a yes, and the doors. Nothing at all for a player, and nothing is drawn until Draw is pressed. */
+function sheetsHtml(fig) {
+  if (!isDev() || !fig?.id || !fig.look) return "";
+  if (isMinorSubject(fig)) return `<div class="sheets hint">No reference pictures: the record doesn't say this is a grown person. An age on it would settle that.</div>`;
+  const tries = sheetTries(), shot = (url, kind, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${fig.name}: ${SHEET_SAID[kind].toLowerCase()}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${esc(under)}</figcaption></figure>`;
+  return `<div class="sheets" data-sheets="${esc(fig.id)}"><div class="cs-label">Reference pictures <span class="dev-badge">DEV</span></div><div class="sheet-row">${["sheet", "power"].map(kind => {
+    const s = sheetStands(kind, fig, { filed: filedSheet(kind, fig.id), go: tries[lookKey(kind, fig.id)] || 0 });
+    if (!s.words) return "";
+    return `<div class="sheet-cell"><div class="hint">${SHEET_SAID[kind]}</div>${s.approved ? shot(s.approved, kind, s.stale ? "Approved, but the record has changed since" : "Approved") : ""}${s.waits ? shot(s.waits, kind, "Not approved yet") : ""}
+      <div class="sheet-doors">${s.waits ? `<button class="btn" data-sheet-yes="${kind}">Approve</button> ` : ""}<button class="btn secondary" data-sheet-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div></div>`;
+  }).join("")}</div><div class="hint sheet-said" role="status"></div></div>`;
+}
+/** The picture service's answer for one sheet: the key it is kept under, or why there is none. */
+async function askSheet(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) { const why = (await res.text()).trim(); return { why: why.slice(0, 200) || `it answered ${res.status}` }; }   // prose-cap-ok: the service's own error line
+    const key = res.headers.get("x-picture-key");
+    return key ? { key } : { why: "the picture service has not been updated for this yet" };
+  } catch (err) { return { why: err?.message || "it could not be reached" }; }
+}
+function wireSheets(root) {
+  for (const box of root?.querySelectorAll?.("[data-sheets]") || []) {
+    const fig = rosterFigureOf(box.dataset.sheets), said = box.querySelector(".sheet-said"); if (!fig) continue;
+    const again = () => { const t = document.createElement("div"); t.innerHTML = sheetsHtml(fig); const next = t.firstElementChild; box.replaceWith(next); wireSheets(next.parentElement); };
+    const doing = async (b, words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (why) { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(); };
+    for (const b of box.querySelectorAll("[data-sheet-draw]")) b.onclick = () => doing(b, "Drawing…", async () => {
+      const kind = b.dataset.sheetDraw, at = lookKey(kind, fig.id), go = (sheetTries()[at] || 0) + 1, got = await askSheet(sheetURL(kind, fig, go));
+      if (got.why) return `Not drawn: ${got.why}.`;
+      sheetTries(at, go); return null;
+    });
+    for (const b of box.querySelectorAll("[data-sheet-yes]")) b.onclick = () => doing(b, "Keeping it for everybody…", async () => {
+      const kind = b.dataset.sheetYes, url = sheetURL(kind, fig, sheetTries()[lookKey(kind, fig.id)] || 1), got = await askSheet(url);
+      if (got.why) return `Not kept: ${got.why}.`;
+      const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, got.key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, authored: true }), kind);
+      return r?.ok ? null : `Not kept: ${r?.why || "the shared world could not be reached"}.`;
+    });
+  }
+}
+/** The legends with a look on file, those in this character's news first: they are the ones who get drawn. */
+function sheetRoster() {
+  const inNews = new Set(newsLogOf(character).flatMap(n => [n?.victimId, n?.killerId, n?.winnerId, n?.loserId]).filter(Boolean)), all = (worldRoster(character.worldState || {}, CONTENT) || []).filter(f => f?.look);
+  return { near: all.filter(f => inNews.has(f.id)), rest: all.filter(f => !inNews.has(f.id)) };
+}
+
 const _lookingOver = new Set();
 /** ⛔ CCODE-829 (§25, "look before you keep"): SOMEBODY LOOKS AT A FIGHT ONCE. Two people, touching, doing what was asked? When not, it is drawn ONE more time, and that one is looked at too. ⚠️ The first is never taken away (CCODE-198, Erik: "I don't want
  *  the first generated image to disappear"): both are there, side by side, and the better of the two is what the fight opens with next time. One the player has kept is theirs, and nobody judges it. */
@@ -2566,7 +2623,7 @@ async function regenLightboxItem(it, attempt, describe = null) {
   // ⛔ CCODE-829 (§25): a fight is drawn again from the fight, the old ones too. Its stored words were two costumes side by side, and a new seed only moves those about. New words from the player are the MOMENT; who the two are stays as it is on file.
   const key829 = it.regen.kind === "battle" ? String(it.regen.subjectId || "") : "", fight829 = key829 ? fightOf(key829) : null;
   if (fight829) {
-    const drawn = await drawFight(fight829, key829, { attempt: attempt + 1, beat: describe || "" });
+    const drawn = await drawFight(fight829, key829, { attempt: attempt + 1, beat: describe || "", sheets: !!it.regen.sheets }); if (!drawn) return null;
     return { url: drawn.url, caption: it.caption, prompt: drawn.prompt, seedKey: `${key829}#r${attempt + 1}`, regen: { ...it.regen, prompt: drawn.prompt }, isDraw: true, rebuilt: !!describe, versionOf: it.versionOf || it.url, meta: it.meta };
   }
   // prompt-only kinds (and a subject that has since gone) fall back to the prompt the tile carried
@@ -4885,6 +4942,10 @@ function renderAuthorPanel() {
 
     ${arcs.length ? `<h3>World arcs</h3>${arcs.map(a => `<div class="author-row"><label>${esc(a.name)}</label><select id="au-arc-${esc(a.id)}">${Array.from({ length: (a.stages || []).length }, (_, i) => `<option value="${i + 1}">stage ${i + 1}${(a.stages[i]?.name) ? " — " + esc(a.stages[i].name) : ""}</option>`).join("")}</select><button class="btn secondary" data-au="setArcStage" data-arc="${esc(a.id)}">Set</button></div>`).join("")}` : ""}
 
+    ${(() => { const { near, rest } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
+      return near.length || rest.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— fights are drawn from these once you approve them; each drawing uses a little of the day's free allowance</span></h3>
+        ${near.length ? `<p class="hint">In this character's news (${near.length})</p>${rows(near)}` : ""}${rest.length ? `<details><summary>Every other legend (${rest.length})</summary>${rows(rest)}</details>` : ""}` : ""; })()}
+
     <div id="au-status" class="hint" style="margin-top:10px;min-height:1.2em"></div>
     <h3>Recent author edits (${edits.length})</h3>
     <div class="author-log">${edits.slice(-12).reverse().map(e => `<div>· ${esc(e.kind)}${e.to != null ? ` → ${esc(String(e.to))}` : ""}${e.id ? ` (${esc(e.id)})` : ""}${e.name ? ` (${esc(e.name)})` : ""}${e.vital ? ` [${esc(e.vital)}]` : ""}${e.arcId ? ` [${esc(e.arcId)}]` : ""}${e.note && e.note !== "author edit" ? `: ${esc(e.note)}` : ""}</div>`).join("") || "<div class='hint'>(none yet)</div>"}</div>
@@ -4913,6 +4974,7 @@ function renderAuthorPanel() {
     if (which === "reparentLocation") return runAuthor({ op: "reparentLocation", locationId: document.getElementById("au-loc")?.value, parentId: document.getElementById("au-loc-parent")?.value || null });
   };
   document.getElementById("au-back").onclick = () => renderRoster();
+  wireSheets(app);
 }
 
 // ---------- settings ----------
@@ -8194,14 +8256,17 @@ function wireBattleNews(root) {
     const roster = worldRoster(character.worldState || {}, CONTENT) || [];
     const victim = roster.find(f => f.id === (item.victimId || item.loserId));
     const killer = (item.killerId || item.winnerId) ? roster.find(f => f.id === (item.killerId || item.winnerId)) : null;
-    const page = (p, note = "") => ({
+    const page = (p, note = "", sheets = false) => ({
       url: p.url, prompt: p.prompt, note,
       caption: battleCaption(victim, killer, item.kind === "death" ? "killed" : item.outcome),
-      regen: { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt }
+      regen: { kind: img.kind, subjectId: img.key, label: killer ? "this battle" : "this ending", prompt: p.prompt, ...(sheets ? { sheets } : {}) }
     });
     // CCODE-829: the other try at it, when there was one, is an arrow away
     const box = openLightbox([page(img), ...(img.other?.url ? [page(img.other, "the other try")] : [])]);
     if (killer) lookOverFight(item, img.key, two => box?.add(page(two, "a second try"), "there is a second try, one arrow on"));
+    // CCODE-834: the same fight from the sheets of the two in it, beside the one the game drew, until Erik has judged them
+    const fight = killer && isDev() ? fightOf(item) : null, from = fight ? await drawFight(fight, img.key, { sheets: true }) : null;
+    if (from) box?.add(page(from, "drawn from their reference pictures", true), "the same fight from their reference pictures is one arrow on");
   };
 }
 

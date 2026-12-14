@@ -32,6 +32,16 @@ const A_YEAR = 31536000;
 const REF_MODEL = "@cf/stabilityai/stable-diffusion-xl-base-1.0";
 const REF_STEPS = 20;
 
+/** ⛔ CCODE-834 (§25b of Aevi's `po/SPEC_aevi_agent_architecture.md`) — A PICTURE DRAWN FROM PEOPLE WE ALREADY KNOW. FLUX.2 takes up to four
+ *  reference pictures and a few words, draws the size it is asked for, and keeps to a seed. `?with=flux-2-klein-4b` draws with it: from words
+ *  alone (a reference sheet), or with `ref=` up to four times (a fight, from the sheets of the two in it).
+ *  ⚠️ A NAME OF ITS OWN (`with`, not the trial's `m`): a copy of this service from before knows nothing of it, so it can never file its own drawing
+ *  under a key that this one would hand back as a sheet.
+ *  ⚠️ EACH REFERENCE IS UNDER 512 A SIDE: the model's own limit, so a sheet is drawn that small and a bigger picture is refused in words.
+ *  ⚠️ ONLY THESE MODELS. This address is public and spends somebody's allowance; a picture from FLUX.2 dev costs some thirty times one from klein 4B. */
+const FLUX2 = { "flux-2-klein-4b": "@cf/black-forest-labs/flux-2-klein-4b", "flux-2-klein-9b": "@cf/black-forest-labs/flux-2-klein-9b" };
+const REF_MAX = 512, FLUX2_MIN = 256, FLUX2_MAX = 1024;
+
 /** ⛔ WHO MAY SPEND A DRAW. Reading costs nothing; DRAWING spends the account's daily neurons, and this address is
  *  public. So an R2 hit and a preserved picture answer anybody, and a NEW drawing answers only the game — by the
  *  browser's own `Referer`/`Origin`, which is not proof, but is the difference between a bounded cost and an open
@@ -57,23 +67,24 @@ export default {
     // ⚠️ A SEED IS NOT A SIZE. It was read through `int`, which caps at 4096 — and `seedFrom` in engine/art.js returns up to 99,999, so
     // every seed above 4,096 collapsed to the same number and two different pictures would have shared one key in the store.
     const seed = Math.abs(Math.trunc(Number(url.searchParams.get("seed")))) || 0;
+    const flux = url.searchParams.get("with");
+    if (flux && !FLUX2[flux]) return refuse(400, `this service does not draw with ${flux.slice(0, 60)}`);
     // ⚠️ THE KEY DROPS `_cb`. A cache-buster is a way of asking the OLD service again (SNG-435); it never meant a
     // different picture, and keying on it would store the same picture twice and lose the healed record's bytes.
     // ⚠️ …AND CARRIES THE REFERENCE. The same words drawn out of a different picture, or at a different strength, are a different
     // picture, so a key that ignored them would hand back the first one forever.
     const refList = url.searchParams.getAll("ref").filter(Boolean).slice(0, 4);   // ⛔ FLUX.2 takes up to four
-    const ref = refList.join(",");
-    const strength = Math.min(1, Math.max(0.05, Number(url.searchParams.get("strength")) || 0.5));
+    const ref = refList.length > 0;
+    const strength = strengthOf(url.searchParams);
     // ⚠️ …AND THE WAY IT WAS DRAWN. A probe that asked a different model with a different field is a different picture, and while the keys
     // were the same one probe's answer — FLUX.2's own sample image, branded in red — came back as the finished scene for every later ask.
-    const how = ["j", "m", "field", "wrap", "mask", "maskfield", "maskas"].map(p => url.searchParams.get(p)).filter(Boolean).join("|");
-    const key = await keyFor(`${prompt}${ref ? `|ref:${ref}|s:${strength}` : ""}${how ? `|how:${how}` : ""}`, width, height, seed);
+    const key = await keyOf(prompt, url.searchParams);
 
     // ── 1 · the store
     const store = storeOf(env);
     if (!store) return refuse(503, "this service has no store bound yet, so it cannot keep a picture — nothing of yours is lost");
     const hit = await store.get(key);
-    if (hit) return new Response(request.method === "HEAD" ? null : hit.bytes, { headers: { "content-type": hit.type, ...(hit.size ? { "content-length": String(hit.size) } : {}), ...kept("kept") } });
+    if (hit) return new Response(request.method === "HEAD" ? null : hit.bytes, { headers: { "content-type": hit.type, ...(hit.size ? { "content-length": String(hit.size) } : {}), ...kept("kept", key) } });
 
     // ── 2 · a picture drawn from a picture (CCODE-456) — never preserved from the old service, because it never drew this one
     if (ref) {
@@ -87,6 +98,7 @@ export default {
         refs.push(got);
       }
       const from = refs[0];
+      if (flux) return drawFlux2(env, store, key, flux, { prompt, width, height, seed, refs });
 
       // ⚑ …and the same knobs for a PLAIN (JSON) call, so a different model and a different name for the picture field can be tried by
       // changing a URL. `@cf/stabilityai/stable-diffusion-xl-base-1.0` is documented to take `image`/`image_b64` and answers "input tensor
@@ -113,29 +125,6 @@ export default {
         } catch (e) { return refuse(502, `${json} · field=${field} — ${String(e?.message || e).slice(0, 300)}`); }
       }
 
-      // ⚑ CCODE-456 — FINDING THE SHAPE OF A CALL NOBODY DOCUMENTS. Cloudflare publishes FLUX.2's input as an opaque `multipart`, so the
-      // field names are discoverable only by asking the model and reading what it says back. These four knobs (`m`, `field`, `wrap`, and
-      // the presence of `ref`) make that a matter of changing a URL instead of redeploying, and every answer comes back as plain words.
-      // ⛔ CCODE-456b — FLUX.2 TAKES UP TO FOUR REFERENCES, and its shape is published in the klein-9b changelog rather than in the
-      // model's schema (which says only "multipart"): the fields are NUMBERED — `input_image_0` … `input_image_3` — and the body is a
-      // STREAM. Every name I guessed and every body I built by hand answered "Invalid input"; that is the whole of why. ⚠️ Each reference
-      // must be under 512×512, so a picture of ours that is bigger has to be made smaller before it can guide anything.
-      const flux = url.searchParams.get("m");
-      if (flux) {
-        const model = flux.startsWith("@cf/") ? flux : `@cf/black-forest-labs/${flux}`;
-        try {
-          const fd = new FormData();
-          fd.append("prompt", prompt);
-          refs.forEach((r, i) => fd.append(`input_image_${i}`, new Blob([r.bytes], { type: "image/jpeg" }), `reference_${i}.jpg`));
-          const form = new Request("https://ai.invalid/", { method: "POST", body: fd });
-          const out = await env.AI.run(model, { multipart: { body: form.body, contentType: form.headers.get("content-type") } });
-          const drawn = await bytesOf(out);
-          if (!drawn || drawn.length < MIN_BYTES) return refuse(502, "that call was accepted and came back with nothing in it");
-          await store.put(key, drawn, "image/jpeg", meta(`from:${flux}:${refs.length}`, prompt, seed));
-          return new Response(drawn, { headers: { "content-type": "image/jpeg", ...kept("drawn-from") } });
-        } catch (e) { return refuse(502, `${flux} · ${refs.length} reference(s) — ${String(e?.message || e).slice(0, 300)}`); }
-      }
-
       try {
         // ⚠️ `image`, AS A PLAIN ARRAY OF BYTES. `image_b64` is documented but the deployed model answers "input tensor `image` is not
         // present in the model" for it; the array is what Workers AI's own img2img examples pass.
@@ -146,6 +135,12 @@ export default {
         await store.put(key, drawn, type, meta(`from:${strength}`, prompt, seed));
         return new Response(drawn, { headers: { "content-type": type, ...kept("drawn-from") } });
       } catch (e) { return refuse(502, `the drawing failed: ${String(e?.message || e).slice(0, 200)}`); }
+    }
+
+    // ── a picture drawn with FLUX.2 from words alone (CCODE-834): a reference sheet. The old service never drew this one either.
+    if (flux) {
+      const may = mayDraw(request, env);
+      return may.ok ? drawFlux2(env, store, key, flux, { prompt, width, height, seed }) : refuse(403, may.why);
     }
 
     // ── 3 · preserve first: the old address, rebuilt exactly
@@ -191,6 +186,41 @@ export default {
     }
   },
 };
+
+/** ⛔ CCODE-834 — ONE DRAWING WITH FLUX.2, kept under its key. The body is the documented one: a form with the words, the size, the seed and the
+ *  numbered pictures (`input_image_0` … `input_image_3`), handed over as a stream with its own content type. */
+async function drawFlux2(env, store, key, name, { prompt, width, height, seed, refs = [] }) {
+  if (!env.AI) return refuse(503, "this service has no drawer bound yet, so a new picture cannot be drawn");
+  const big = refs.find(r => { const s = sizeOf(r.bytes) || r; return Math.max(s.width, s.height) >= REF_MAX; });
+  if (big) return refuse(400, `a reference picture must be smaller than ${REF_MAX} by ${REF_MAX}`);
+  const side = (n) => String(Math.max(FLUX2_MIN, Math.min(FLUX2_MAX, n)));
+  try {
+    const form = new FormData();
+    form.append("prompt", prompt); form.append("width", side(width)); form.append("height", side(height)); form.append("seed", String(seed));
+    refs.forEach((r, i) => form.append(`input_image_${i}`, new Blob([r.bytes], { type: typeOf(r.bytes) }), `reference_${i}`));
+    const body = new Response(form);
+    const drawn = await bytesOf(await env.AI.run(FLUX2[name], { multipart: { body: body.body, contentType: body.headers.get("content-type") } }));
+    if (!drawn || drawn.length < MIN_BYTES) return refuse(502, "the drawing came back with nothing in it");
+    const type = typeOf(drawn);
+    await store.put(key, drawn, type, meta(`${name}:${refs.length}`, prompt, seed));
+    return new Response(drawn, { headers: { "content-type": type, ...kept(refs.length ? "drawn-from" : "drawn", key) } });
+  } catch (e) { return refuse(502, `the drawing failed: ${name}, ${refs.length} reference(s): ${String(e?.message || e).slice(0, 200)}`); }
+}
+
+/** What kind of picture these bytes are, by how they begin. */
+const typeOf = (b) => (b[0] === 0x89 && b[1] === 0x50 ? "image/png" : b[0] === 0x52 && b[8] === 0x57 ? "image/webp" : "image/jpeg");
+/** How big a picture really is, read from its own head (a PNG's, or a JPEG's frame); null when it can't be read. An address says what was ASKED for,
+ *  and the old model drew its own size whatever it was asked. */
+function sizeOf(b) {
+  if (typeOf(b) === "image/png") return { width: (b[16] << 24) | (b[17] << 16) | (b[18] << 8) | b[19], height: (b[20] << 24) | (b[21] << 16) | (b[22] << 8) | b[23] };
+  if (b[0] !== 0xff || b[1] !== 0xd8) return null;
+  for (let i = 2; i + 9 < b.length && b[i] === 0xff;) {
+    const m = b[i + 1];
+    if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { height: (b[i + 5] << 8) | b[i + 6], width: (b[i + 7] << 8) | b[i + 8] };
+    i += 2 + ((b[i + 2] << 8) | b[i + 3]);
+  }
+  return null;
+}
 
 /** Ask the old address for the picture it still holds, and keep it. Never keeps a short body. */
 async function keep(store, key, address, how, { prompt = "", seed = 0 } = {}) {
@@ -244,6 +274,12 @@ function storeOf(env) {
  *  we have not seen it yet. ⚠️ Anything else is refused rather than fetched — this endpoint is public, and an image fetcher that will pull
  *  any URL on request is an open proxy standing in someone's account. */
 async function refBytes(ref, request, store) {
+  // ⛑ CCODE-834: …or by its KEY, which every answer carries (`x-picture-key`). An address of a sheet is a thousand characters, three of them make a
+  // fight's address longer than some browsers keep, and a key can only ever name a picture in our own store.
+  if (/^[0-9a-f]{40}$/.test(ref)) {
+    const hit = await store.get(ref);
+    return hit ? { ok: true, width: 0, height: 0, bytes: await asBytes(hit.bytes) } : { ok: false, why: "no picture is kept under that key" };
+  }
   let path;
   try {
     const here = new URL(request.url);
@@ -256,9 +292,10 @@ async function refBytes(ref, request, store) {
   try { prompt = decodeURIComponent(path.slice("/prompt/".length).split("?")[0]); } catch { return { ok: false, why: "that address cannot be read" }; }
   const q = new URLSearchParams(path.includes("?") ? path.slice(path.indexOf("?")) : "");
   const width = int(q.get("width"), 1024), height = int(q.get("height"), 320);
-  const key = await keyFor(prompt, width, height, Math.abs(Math.trunc(Number(q.get("seed")))) || 0);
+  const key = await keyOf(prompt, q);
   const hit = await store.get(key);
-  if (hit) return { ok: true, width, height, bytes: hit.bytes instanceof Uint8Array ? hit.bytes : new Uint8Array(await new Response(hit.bytes).arrayBuffer()) };
+  if (hit) return { ok: true, width, height, bytes: await asBytes(hit.bytes) };
+  if (q.get("with") || q.get("m") || q.get("ref")) return { ok: false, why: "that picture has not been drawn yet" };   // the old service never drew one of these
   const kept = await keep(store, key, `${OLD_HOST}${path}`, "preserved", { prompt, seed: 0 });
   return kept.ok ? { ok: true, bytes: kept.bytes, width, height } : { ok: false, why: kept.why || "it is not in the store and the old service no longer has it" };
 }
@@ -284,6 +321,18 @@ function base64(bytes) {
   let s = "";
   for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
   return btoa(s);
+}
+
+const asBytes = async (b) => (b instanceof Uint8Array ? b : new Uint8Array(await new Response(b).arrayBuffer()));
+const strengthOf = (q) => Math.min(1, Math.max(0.05, Number(q.get("strength")) || 0.5));
+
+/** ⛔ CCODE-834 — THE KEY OF AN ADDRESS, worked out in one place. A reference was looked up by its words and its size alone, so a picture that had been
+ *  drawn with another model, or out of another picture, could never be found again to draw from. */
+async function keyOf(prompt, q) {
+  const ref = q.getAll("ref").filter(Boolean).slice(0, 4).join(",");
+  const how = ["with", "j", "m", "field", "wrap", "mask", "maskfield", "maskas"].map(p => q.get(p)).filter(Boolean).join("|");
+  return keyFor(`${prompt}${ref ? `|ref:${ref}|s:${strengthOf(q)}` : ""}${how ? `|how:${how}` : ""}`,
+    int(q.get("width"), 1024), int(q.get("height"), 320), Math.abs(Math.trunc(Number(q.get("seed")))) || 0);
 }
 
 /** The R2 key: what the picture IS, and nothing about how it was asked for. */
@@ -320,5 +369,5 @@ function mayDraw(request, env) {
 
 const int = (v, fallback) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Math.min(4096, Math.round(Number(v))) : fallback);
 const cors = () => ({ "access-control-allow-origin": "*", "access-control-allow-methods": "GET,HEAD,OPTIONS", "access-control-max-age": "86400" });
-const kept = (how) => ({ "cache-control": `public, max-age=${A_YEAR}, immutable`, "x-picture": how, ...cors() });
+const kept = (how, key = "") => ({ "cache-control": `public, max-age=${A_YEAR}, immutable`, "x-picture": how, ...(key ? { "x-picture-key": key, "access-control-expose-headers": "x-picture, x-picture-key" } : {}), ...cors() });
 const refuse = (status, why) => new Response(`${why}\n`, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", ...cors() } });

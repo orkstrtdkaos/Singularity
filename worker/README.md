@@ -18,6 +18,21 @@ The order is the whole design:
 3. **draw** — Workers AI `flux-1-schnell`, 4 steps, seeded, and only for the game (`DRAW`/`GAME_ORIGINS`),
    because drawing spends the account's daily neurons and this address is public.
 
+### A picture drawn from pictures (CCODE-834)
+
+```
+GET …/prompt/<words>?width=384&height=496&seed=&nologo=true&with=flux-2-klein-4b
+GET …/prompt/<words>?width=1024&height=512&seed=&nologo=true&with=flux-2-klein-4b&ref=<key>&ref=<key>&ref=<key>
+```
+
+`with` draws with FLUX.2, which keeps to the size and the seed it is given. `ref`, up to four times, is a picture
+to draw from: the key of one in the store (every answer carries its own as `x-picture-key`), or its address.
+Each must be smaller than 512 by 512. `engine/sheets.js` makes these addresses: a legend's reference pictures
+first, and then a fight from the two of them.
+
+What it costs (Workers AI's price list, December 2026): 26 neurons for every 512 by 512 of what is drawn, and 5.4 for every
+reference. A sheet is about 26, and a fight from three references about 68, out of 10,000 free ones a day.
+
 A body under 1,000 bytes is never stored and never returned as a picture: a short 200 is the cache poison
 SNG-435 exists to undo. Every refusal says what happened in words `engine/art.js` can read.
 

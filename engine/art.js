@@ -119,6 +119,12 @@ function pictureURL(prompt, { width = 1024, height = 320, seed = 42, style = IMA
   return `${ART_SERVICE}/prompt/${encodeURIComponent(prompt + ", " + style)}?width=${width}&height=${height}&seed=${seed}&nologo=true`;
 }
 
+/** ⛔ CCODE-834 (§25b) — THE ADDRESS OF A PICTURE DRAWN FROM PICTURES, or of one they are drawn from. FLUX.2 reads up to four references, each known to our
+ *  service by its key, draws the size it is asked for, and needs no style line where the references carry the style. Pure. */
+export function drawnFromURL(prompt, { width = 1024, height = 512, seedKey = "", refs = [] } = {}) {
+  return `${ART_SERVICE}/prompt/${encodeURIComponent(prompt)}?width=${width}&height=${height}&seed=${seedFrom(String(seedKey) || prompt)}&nologo=true&with=flux-2-klein-4b${refs.filter(Boolean).slice(0, 4).map(r => `&ref=${encodeURIComponent(r)}`).join("")}`;
+}
+
 /** ⛑ CCODE-455 — AN OLD ADDRESS, POINTED AT THE SERVICE THAT CAN STILL ANSWER IT. The path and the whole query ride across untouched —
  *  `_cb` INCLUDED, because a healed record's good bytes live under its busted address (SNG-435) and the service asks the old service with
  *  exactly what it is given. Anything that is not an old picture address comes back as it went in. Pure. */

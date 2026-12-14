@@ -22399,7 +22399,7 @@ function placeCardHTML(selectedId) {
             // antipode is most of a year, which is what turns waygates into infrastructure.
             const days = walkingDays(CONTENT.locations[character.currentLocationId], l);
             const mi = milesFor(days, WORLD_SCALE);   // SNG-537 B6a: the first distance the player has ever been shown in a unit
-            return days == null ? "" : `<div class="hint" style="margin-top:4px">${days < 1 ? "less than a day" : `about ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}`}${mi ? ` (about ${mi} miles)` : ""} as the crow flies — ${days > 40 ? "a waygate is the difference between a journey and a life" : "walkable, if you have the season for it"}.</div>`;   /* Aevi F105: walkingDays is the straight line, and "Plan the journey" above carries the road */
+            return days == null ? "" : `<div class="hint" style="margin-top:4px">${days < 1 ? "less than a day" : `about ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}`}${mi ? ` (about ${mi} mile${mi === 1 ? "" : "s"})` : ""} as the crow flies — ${days > 40 ? "a waygate is the difference between a journey and a life" : "walkable, if you have the season for it"}.</div>`;   /* Aevi F105: walkingDays is the straight line, and "Plan the journey" above carries the road. Aevi F240: "1 mile", not "1 miles" */
           })()}`
         // F110 (Aevi, playtest S12): the card above keeps an unheard-of place's name, so its door in must too — the location tier names it
         + (known ? `<button class="opt" id="map-lookinside" data-inside="${esc(l.id)}" style="margin:8px 0 0 6px" title="What's within this place">⌂ Look inside</button>` : "")

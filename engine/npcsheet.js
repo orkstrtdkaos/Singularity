@@ -25,6 +25,7 @@ import { abilityTier } from "./skilltree.js";
 import { normName } from "./namematch.js";              // SNG-572: the registry-to-authored join matches on normalised names
 import { freeFloorVerbs } from "./capabilities.js";   // R47/R50: a kit whose free floor HARMS needs no bare strike
 import { pcBodyAt, SUB_OF, craftSubAttribute } from "./progression.js";   // ✅ Erik 2026-09-11: a person carries a player's body
+import { describedNow } from "./npcs.js";   // CCODE-815
 import { freshRaisedAffinity, undeadAffinity } from "./undeath.js";   // §48.5: a raised body answers a mending with a burn
 const num = (v, d = 0) => (v == null || v === "" || !Number.isFinite(Number(v)) ? d : Number(v));
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -385,7 +386,7 @@ export function playerSheetFor(entry, { day = null, cfg = {}, roleAttributes = n
     // ⛑ THEN: what they ARE. Everything here is authored or established; none of it is derived.
     is: met ? {
       role: entry.role || null,
-      description: entry.description || null,
+      description: describedNow(entry) || null,
       people: entry.people || null,
       domains: entry.domains || null,
       // ⚠️ AGE AND SEX ONLY IF RECORDED — SNG-556 made the age the gate, and a sheet that guessed one would be

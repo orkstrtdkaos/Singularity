@@ -112,6 +112,15 @@
       "description": "CCODE-814 (engine/foemind.js): the last fights with each person on record, by their id, as THEY will remember them: `{day, how, place, wanted, hurtBy, worked}`. `how` is the fight's own outcome. Read into what that person knows (`npcmind.whatTheyKnow`).",
       "additionalProperties": { "type": "array", "items": { "type": "object", "properties": { "day": { "type": ["number", "null"] }, "how": { "type": "string" }, "place": { "type": "string" }, "wanted": { "type": "string" }, "hurtBy": { "type": "string" }, "worked": { "type": "string" } } } }
     },
+    "ownSteps": {
+      "type": "object",
+      "description": "CCODE-816 (engine/ownsteps.js): what people on record set about for their own wants while the days went by. `log`: `{id, day, days, who, name, want, did, so, went, roll, chance, with, at, tells, because, lands, shadow}`, newest last; `so` is how it came out, by the engine's die. ⛔ A line with `shadow` is what they WOULD have done: nothing but their own next question reads it, and it never becomes something that happened. `days`: by id, `{since, rolled, due}`, the story day each was last asked and last rolled for. The rest counts calls.",
+      "properties": {
+        "log": { "type": "array", "items": { "type": "object", "properties": { "id": { "type": "string" }, "day": { "type": "number" }, "days": { "type": "number" }, "who": { "type": "string" }, "name": { "type": "string" }, "want": { "type": "string" }, "did": { "type": "string" }, "so": { "type": "string" }, "went": { "type": "boolean" }, "roll": { "type": "number" }, "chance": { "type": "number" }, "with": { "type": "array", "items": { "type": "string" } }, "at": { "type": "string" }, "tells": { "type": "string" }, "because": { "type": "string" }, "lands": { "enum": ["intrudes", "waits", "lies"] }, "shadow": { "type": "boolean" } } } },
+        "days": { "type": "object", "additionalProperties": { "type": "object", "properties": { "since": { "type": "number" }, "rolled": { "type": "number" }, "due": { "type": "boolean" } } } },
+        "refused": { "type": "array", "items": { "type": "object" } }, "asked": { "type": "number" }, "failed": { "type": "number" }, "ms": { "type": "number" }, "read": { "type": "number" }, "wrote": { "type": "number" }
+      }
+    },
     "toCome": {
       "type": "array",
       "description": "CCODE-811 (engine/tocome.js): what is still to come, and how the rest came out: promises, meetings, orders, threats with a day on them. Never trimmed.",

@@ -47,14 +47,15 @@ export function whenIs(words, now) {
   if (/\bwithin the hour\b/.test(w)) return { from: now, till: now + 1, by: true };
   const n = span ? (Number(span[1]) || NUM[span[1]] || 1) : 0, unit = span?.[2];
   if (span && unit === "hour") { const at = now + n; return limit ? { from: now, till: at, by: true } : { from: at - 0.25, till: at + Math.max(1, n / 4) }; }
-  const said = /\bday after tomorrow\b/.test(w) ? 2 : /\btomorrow\b/.test(w) ? 1 : span ? Math.round(n * HOURS[unit] / 24) : named ? Number(named[1]) - day : /\bnext week\b/.test(w) ? 7 : /\b(?:today|tonight|this (?:morning|afternoon|evening|night))\b/.test(w) ? 0 : null;
+  // ⛔ CCODE-815 (Aevi's F207): nobody awake at two in the morning calls the coming dawn "today". Until it is light, "tomorrow" is the day about to break; "first light tomorrow", said at eleven at night, was filed a day late whenever the turn ran past midnight
+  const small = hour < 5, said = /\bday after tomorrow\b/.test(w) ? (small ? 1 : 2) : /\btomorrow\b/.test(w) ? (small ? 0 : 1) : span ? Math.round(n * HOURS[unit] / 24) : named ? Number(named[1]) - day : /\bnext week\b/.test(w) ? 7 : /\b(?:today|tonight|this (?:morning|afternoon|evening|night))\b/.test(w) ? 0 : null;
   if (said === null && !part) return null;
   const on = off => {
     const base = (day + off) * 24, [, a, b, name] = part || [null, 6, 24, null], rest = { d: day + off, ...(name ? { part: after ? partAt(b) : name } : {}) };
     return limit ? { from: now, till: part ? base + (before ? a : a + 1) : base + 24, by: true, ...rest } : after && part ? { from: base + b, till: base + Math.max(24, b + 4), ...rest } : { from: base + a, till: base + b, ...rest };
   };
   // "at dawn", said at noon, is the next one; "tonight", said in the small hours, is this night
-  const tries = said === null ? [0, 1] : said === 0 && hour < 5 && part?.[3] === "night" ? [-1] : said < 0 ? [] : [said];
+  const tries = said === null ? [0, 1] : said === 0 && small && part?.[3] === "night" && !/\btomorrow\b/.test(w) ? [-1] : said < 0 ? [] : [said];
   return tries.map(on).find(x => x.till > now && (said !== null || limit || x.from > now - 0.01 || x.till - now >= 2)) || null;
 }
 const partAt = h => { const x = h % 24; return x < 5 ? "night" : x < 8 ? "first light" : x < 12 ? "morning" : x < 14 ? "midday" : x < 18 ? "afternoon" : x < 20 ? "evening" : "night"; };
@@ -189,9 +190,9 @@ export function wordKept(character, id) {
 export const farOff = (e, now) => { if (e.from == null) return "no telling when"; const h = (e.by ? e.till : e.from) - now; return h <= 4 ? "very near" : h < 24 ? "some hours off" : h < 24 * 7 ? "some days off" : "a long way off"; };
 /** The player's own page of it: what they know is coming, the nearest first, and how the last ones came out. Pure. */
 export function comingShown(character, now) {
-  const row = e => ({ id: e.id, text: e.text, when: sayWhen(e, now), state: stateOf(e, now), from: e.owes && e.owes.id !== "you" ? named(character, e.owes) : null, said: e.said ? named(character, e.said) : null, yours: e.owes?.id === "you", to: e.to && e.to.id !== "you" ? named(character, e.to) : null, at: e.at || null, day: e.day, ...(arr(e.seen?.by).length ? { by: byWhom(e) } : {}), ...(e.seen && e.seen.holds !== undefined ? { holds: e.seen.holds } : {}), ...(e.fixed ? { fixed: true } : {}) });
+  const row = e => ({ id: e.id, text: e.text, with: [e.owes?.id, e.to?.id].filter(x => x && x !== "you"), ...(e.d != null ? { d: e.d } : {}), when: sayWhen(e, now), state: stateOf(e, now), from: e.owes && e.owes.id !== "you" ? named(character, e.owes) : null, said: e.said ? named(character, e.said) : null, yours: e.owes?.id === "you", to: e.to && e.to.id !== "you" ? named(character, e.to) : null, at: e.at || null, day: e.day, ...(arr(e.seen?.by).length ? { by: byWhom(e) } : {}), ...(e.seen && e.seen.holds !== undefined ? { holds: e.seen.holds } : {}), ...(e.fixed ? { fixed: true } : {}) });
   // ⛔ CCODE-813: of one they don't know of, what the craft showed and not a word more: "Something, in eleven days, at the mill"
-  const glimpse = e => ({ id: e.id, text: "Something is coming", when: e.seen.when ? sayWhen(e, now) : e.seen.near ? farOff(e, now) : "no telling when", state: e.seen.when ? stateOf(e, now) : "glimpsed", from: null, said: null, yours: false, to: null, at: e.seen.where ? e.at || null : null, day: e.day, by: byWhom(e), ...(e.seen.holds !== undefined ? { holds: e.seen.holds } : {}) });
+  const glimpse = e => ({ id: e.id, text: "Something is coming", with: [], ...(e.seen.when && e.d != null ? { d: e.d } : {}), when: e.seen.when ? sayWhen(e, now) : e.seen.near ? farOff(e, now) : "no telling when", state: e.seen.when ? stateOf(e, now) : "glimpsed", from: null, said: null, yours: false, to: null, at: e.seen.where ? e.at || null : null, day: e.day, by: byWhom(e), ...(e.seen.holds !== undefined ? { holds: e.seen.holds } : {}) });
   const open = nearest(stillToCome(character).filter(e => !e.hidden || e.seen), now);
   return { open: [...open.filter(e => !e.hidden || e.seen.when), ...open.filter(e => e.hidden && !e.seen.when)].map(e => (e.hidden ? glimpse(e) : row(e))), done: arr(character?.toCome).filter(e => e.came && !e.hidden).reverse().map(e => ({ ...row(e), came: e.came, on: e.on?.day ?? null, how: e.on?.how || null })) };
 }

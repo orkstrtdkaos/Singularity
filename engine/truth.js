@@ -23,7 +23,7 @@ const plain = s => String(s || "").toLowerCase().replace(/[’']s\b/g, "").repla
 const COMMON = new Set("that this with from have been were they them their there then than what when where which while would could should about into onto only over under after before back down still like said says told tell tells your yours will does done doing know knows knew make made take took come came goes went going look looks looked more most some such very just also each other another because through between against being here want wants asked asks give gave gives having upon himself herself themselves itself something anything nothing somebody anybody nobody".split(" "));
 /** A word down to what it shares with its own plural and past, so "lashings" finds "lashing". */
 const stem = w => { let s = w; for (const end of ["ings", "ing", "ers", "ies", "ed", "es", "s"]) if (s.length - end.length >= 4 && s.endsWith(end)) { s = s.slice(0, -end.length); break; } return s.slice(0, 9); };
-const stems = (s, not = null) => [...new Set(plain(s).split(" ").filter(w => w.length >= 4 && !COMMON.has(w)).map(stem))].filter(w => !not?.has(w));
+export const stems = (s, not = null) => [...new Set(plain(s).split(" ").filter(w => w.length >= 4 && !COMMON.has(w)).map(stem))].filter(w => !not?.has(w));
 const same = (a, b) => { const x = plain(a), y = plain(b); return !!x && !!y && (x === y || x.startsWith(`${y} `) || y.startsWith(`${x} `) || x.endsWith(` ${y}`) || y.endsWith(` ${x}`)); };
 
 // ── THE RECORD ──

@@ -37,6 +37,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { hoursAt, comingTick, comingShown, wordKept } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
@@ -232,7 +233,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.3";
+const APP_VERSION = "2.34.4";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4515,6 +4516,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. It is <strong>one more call for each of them, four people at most</strong>, on the key this browser plays with, and a few seconds more. The page then shows what they wanted, and can tell the same turn without it. On in developer play until you switch it off here; <code>?mind=0</code> in the address leaves it off for one visit.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}</span>
     </div>${mindRecordHTML()}
+    ${stepsHTML()}
     <div class="mach-lever"><span class="mach-label">The Canon keeper (trial)</span>
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
@@ -4677,6 +4679,8 @@ function renderMachine() {
   };
   // SNG-242: world-tick model switch + A/B
   const mindTgl = document.getElementById("mach-mind-toggle");
+  const stepNow = document.getElementById("mach-step-now");
+  if (stepNow) stepNow.onclick = async () => { stepNow.disabled = true; stepNow.textContent = "Asking…"; const n = await peopleStep({ now: true }); if (!document.getElementById("mach-step-now")) return; renderMachine(); if (!n) document.getElementById("mach-step-now").insertAdjacentHTML("afterend", ` <span class="hint">Nobody could be asked: nobody who matters has a want on record, or there is no key here, or you are at a shared table.</span>`); };
   const keepTgl = document.getElementById("mach-keeper-toggle");
   if (keepTgl) keepTgl.onclick = () => { try { localStorage.setItem("singularity.canonKeeper", keeperOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   if (mindTgl) mindTgl.onclick = () => { try { localStorage.setItem("singularity.npcMind", mindOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
@@ -8503,6 +8507,7 @@ async function maybeTick() {
   queueUpdateNotice(character);   // ⛔ CCODE-439: an update is news too — and so it is kept in the log
   const freshNews = takeUnseenNews(character);
   saveCharacter(character);
+  peopleStep();   // CCODE-816: not waited for, and nothing here reads what comes of it
   return freshNews;
 }
 
@@ -12523,6 +12528,38 @@ async function foeThinks() {
     if (!open) foeRead(now.state, now.state.senseTierEarned || 0);   // the read was made before they had made up their mind: it still counts
     saveCharacter(character);
   } catch (err) { console.warn("[foe] not asked:", err?.message || err); }   // a trial never costs a turn
+}
+/* ── CCODE-816 · PEOPLE ACT ON WHAT THEY WANT (§11b; `ownsteps.js`) ── The same footing and the same switch. When days have gone by, one or two people of weight are asked whether they did anything about a want of their own.
+ * ⛔ LOGGED ONLY ("shadow first: log what would have moved for a week"). It goes on the character's `ownSteps`, Machine shows it, and no telling, mind or fact is told of it. Nobody waits for it. `now`: the button on Machine. */
+let _stepping = false;
+async function peopleStep({ now = false } = {}) {
+  if (_stepping || !character || !mindOn() || !getApiKey() || sharedScene) return 0;
+  const mine = character, today = readClock(mine.clock).day, drives = CONTENT.npcInteriority?.npcs || {}, npcs = CONTENT.npcs || {}; let asked = 0; _stepping = true;
+  try {
+    const withMe = walkingWithMe().filter(Boolean), due = whoMightMove(mine, { today, npcs, drives, rungs: mindRung, worldDay: absoluteWorldDay(), not: partnersNow().map(p => p.name), now });
+    const known = [mine.name, ...Object.values(mine.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName])].filter(Boolean), free = namesFreeHere(mine, hereNow(), CONTENT, { n: 4 });
+    const threads = [...(sceneState?.threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")), ...myQuests().filter(q => q.status === "active").map(q => [q.title, q.summary, q.stages?.[q.stageIndex || 0]?.objective].filter(Boolean).join(" "))];
+    for (const [i, who] of due.entries()) {   // ⛔ one at a time, and never two in one question: each knows only their own things
+      const p = who.person, sheet = npcs[p.id] || {};
+      const r = await askStep(mine, who, { drives: drives[p.id] || null, personality: sheet.personality || null, dialWords: CONTENT.rules?.npcStanding?.dialWords || null, ratingLine: ratingLineForGM(tellingCeiling()), turns: [], day: absoluteWorldDay(), today, now: storyHour(), rung: who.rung,
+        beside: withMe.includes(p.name), where: CONTENT.locations?.[p.lastSeen?.locationId]?.name || "", known, offers: free.slice(i * 2, i * 2 + 2) });
+      if (character !== mine) return asked;
+      asked++; if (r.error) console.warn(`[steps] ${r.who}: ${r.error}. They stay on the list.`);
+      settleStep(mine, who, r, { today, level: p.level ?? sheet.level ?? 1, lands: r.step ? howItLands(r.step, p, { here: [...(sceneState?.npcsPresent || []).map(n => n?.name), ...withMe].filter(Boolean), threads, people: known }) : "lies" });
+    }
+    if (due.length || mine.ownSteps) saveCharacter(mine);
+  } catch (err) { console.warn("[steps] not asked:", err?.message || err); } finally { _stepping = false; }   // a trial never costs a beat
+  return asked;
+}
+/** Machine's page of it: what they would have done, newest first, and what it has cost. */
+const LANDS = { intrudes: "would come up in front of you", waits: "would wait for a pause: it touches something you have in hand", lies: "would be there for you to find" };
+function stepsHTML() {
+  if (!character) return "";
+  const k = character.ownSteps || {}, log = [...(k.log || [])].reverse(), n = k.asked || 0;
+  return `<div class="mach-lever"><span class="mach-label">People acting on what they want (trial, logged only)</span>
+      <button class="btn secondary" id="mach-step-now" ${mindOn() ? "" : "disabled"}>Ask two of them now</button>
+      <span class="hint">When days go by in the story, one or two people who matter are asked whether they did anything about something they want. It is <strong>one small call each</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> it is written down here, to be read, and the GM isn't told. It is switched on and off with the minds.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${k.failed ? ` and ${k.failed} with no answer` : ""}; ${log.length} did something. On average ${(k.ms / n / 1000).toFixed(1)} seconds, ${Math.round(k.read / n)} tokens read and ${Math.round(k.wrote / n)} written.` : ""}</span>
+    </div>${log.length ? `<details class="mind-waiting" open><summary>What they would have done (${log.length})</summary>${log.slice(0, 30).map(s => `<div class="mind-grown"><span><strong>${esc(s.name)}</strong>, day ${s.day}: ${esc(s.did.replace(/[.\s]+$/, ""))}. <strong>${s.went ? "It came off:" : "It didn't come off:"}</strong> ${esc(s.so.replace(/[.\s]+$/, ""))}. <span class="hint">(${[`wanted: ${s.want}`, s.because && `because: ${s.because}`, s.at && `at ${s.at}`, `rolled ${s.roll}, needed ${s.chance} or less`, s.tells ? `you could see or hear: ${s.tells}` : "they would keep it from you", LANDS[s.lands]].filter(Boolean).map(x => esc(x.replace(/[.\s]+$/, ""))).join("; ")})</span></span></div>`).join("")}</details>` : ""}${k.refused?.length ? `<details class="mind-waiting"><summary>Answers that weren't taken (${k.refused.length})</summary>${k.refused.map(x => `<div class="mind-grown"><span>${esc(x.who)}, day ${x.day}: ${esc(x.why)}</span></div>`).join("")}</details>` : ""}`;
 }
 /** The fight is over, whichever way: whoever it was with keeps it. */
 function foeRemembers(outcome, def, state) {
@@ -28273,7 +28310,8 @@ function wordHtml(rec) {
 /** CCODE-810 (Aevi's §12b): the newest of what they were there for, or have been told, as they have it. Somebody who wasn't there isn't on the line, so the player can see who still has to be told. */
 function sawHtml(rec) {
   const k = rec?.id ? wordKept(character, rec.id) : null, n = (x, w) => (x ? `${w} ${x === 1 ? "once" : x === 2 ? "twice" : `${x} times`}` : null), tally = (who, t) => { const s = [n(t.kept, "kept"), n(t.broken, "broken")].filter(Boolean).join(", "); return s ? `<div class="codex-fact">${who}: ${s}</div>` : ""; };
-  const kept = k ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Promises between you</h3>${tally("Yours to them", k.you)}${tally("Theirs", k.them)}</div>` : "";   // CCODE-811
+  const open = rec?.id ? comingShown(character, storyHour()).open.filter(e => e.with.includes(rec.id)).map(comingRow).join("") : "";   // CCODE-815 (Aevi's F208): and the ones still open, as the Quest Log has them
+  const kept = k || open ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Promises between you</h3>${open}${k ? tally("Yours to them", k.you) + tally("Theirs", k.them) : ""}</div>` : "";   // CCODE-811
   const v = rec?.id ? theirView(character, rec, { most: 8 }).reverse() : [];
   const row = x => `<div class="codex-fact">${esc(playerText(x.text))} <span class="hint">(${[x.as === "told" ? "they were told" : x.as === "heard" ? "they heard it said" : "they were there", x.day != null && `day ${x.day}`, x.old && "they don't know that it's over"].filter(Boolean).map(esc).join(", ")})</span></div>`;
   return kept + (v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "");
@@ -28281,7 +28319,7 @@ function sawHtml(rec) {
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {
   const who = [e.yours ? (e.to ? `you owe it to ${e.to}` : "yours to keep") : e.from && `by ${e.from}`, e.said && `${e.said} says so`, e.at, e.by && `${e.by} showed you`, e.holds === false ? "it won't hold" : e.holds && "it holds", e.fixed && "it can't be otherwise"].filter(Boolean).join(" · "), after = e.came ? `${{ kept: "Kept", broken: "Not kept", stopped: "Came to nothing", "gone by": "Went by", never: "Never came" }[e.came]}${e.on != null ? `, day ${e.on}` : ""}${e.how ? `: ${e.how}` : ""}` : null;
-  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}</span><div class="coming-what">${esc(playerText(e.text))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
+  return `<div class="coming-row ${esc(e.came || e.state)}"><span class="coming-when">${esc(after || (e.state === "past" ? `Was due ${e.when}` : cap811(e.when)))}${!after && e.d != null ? ` · day ${e.d}` : ""}</span><div class="coming-what">${esc(playerText(e.text))}</div>${who ? `<div class="hint">${esc(who)}</div>` : ""}</div>`;
 }
 const cap811 = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase());
 /** The nearest few, for the side of the play screen; the rest are on the quest log's page. */

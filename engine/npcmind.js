@@ -18,7 +18,7 @@ import { temperOf } from "./npcs.js";
 import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted } from "./npcgrown.js";
 import { heldForMind } from "./mindheld.js"; // CCODE-808
 import { theirView } from "./witness.js"; // CCODE-810
-import { seatOf } from "./npcs.js";
+import { seatOf, describedNow } from "./npcs.js";
 import { sameThing } from "./claims.js";
 import { comingFor } from "./tocome.js"; // CCODE-811
 /** How a fight with them ended, as they would say it (CCODE-814). */
@@ -101,7 +101,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
   const rel = Number(person.relationship) || 0;
   const beats = turns.filter(t => t && typeof t === "object" && t.narration && namedAt(person, `${t.narration} ${t.player || ""}`) >= 0).slice(-MIND.beats);
   const text = [
-    `YOU: ${person.name}${person.title ? `, ${person.title}` : ""}${person.role ? `. ${smartClamp(person.role, 120)}` : ""}${person.pronouns ? ` (${person.pronouns})` : ""}. ${smartClamp(person.description || "", 400)}`,
+    `YOU: ${person.name}${person.title ? `, ${person.title}` : ""}${person.role ? `. ${smartClamp(person.role, 120)}` : ""}${person.pronouns ? ` (${person.pronouns})` : ""}. ${smartClamp(describedNow(person), 400)}`,
     person.trueName && person.nameUnknown ? `Your real name is ${person.trueName}. ${you} doesn't know it.` : null,
     temper ? `Your temper: ${temper}.` : null,
     heldForMind(person),   // CCODE-808: somebody else's will, before any of their own

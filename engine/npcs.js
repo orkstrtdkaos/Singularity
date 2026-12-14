@@ -409,6 +409,8 @@ export function heardOnly(n) {
   const h = Array.isArray(n.history) ? n.history : [];
   return !Number(n.relationship) && !n.bondType && h.length > 0 && h.every(x => /^\[d[^\]]*\]\s*(?:named|mentioned|spoken of) by\b/i.test(String(x)));
 }
+/** ⛔ CCODE-815 (Aevi's F208) — "NAMED BY ILSE; NOT YET MET" was written the day somebody was first spoken of, and it stayed on their page after three tellings face to face. Their description as it reads now; what is kept isn't changed. Pure. */
+export const describedNow = n => { const d = String(n?.description || ""); return heardOnly(n) ? d : d.replace(/(^|[.;,:(–—-])\s*(?:(?:still|but|and) )?not (?:yet met|met yet|yet been met|been met yet)(?: in person)?\)?(?=\s*(?:[.;,]|$))/gi, "").replace(/\(\s*$/, "").trim(); };
 const NOT_A_GIVEN_NAME = /^(?:the|a|an|of|and|old|young|lord|lady|ser|sir|captain|elder|master|mistress|warden|clerk|keeper|guard|scout|runner|man|woman)$/i;
 /** Is this person in the beat's cast? By any part of a name they go by, or by the role the cast calls them until a name is learned. */
 export function inCast(n, names = []) {
@@ -1264,7 +1266,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
   const block = pick.map(n => {
     // People actually present in the scene get the full budget; the rest are context, not cast.
     const wide = inScene(n);
-    const desc = n.description ? smartClamp(n.description, wide ? 400 : 220) : "";
+    const desc = n.description ? smartClamp(describedNow(n), wide ? 400 : 220) : "";
     const note = n.statusNote ? smartClamp(n.statusNote, wide ? 240 : 140) : "";
     const hist = n.history.slice(-TOLD.moments[wide ? "here" : "away"]).map(h => smartClamp(h, wide ? 240 : 160));
     const facts = n.knownFacts.slice(-TOLD.facts[wide ? "here" : "away"]).map(f => smartClamp(f, 160));

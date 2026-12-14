@@ -23427,10 +23427,10 @@ console.log("\n── §291 · an invitation rides the next beat with room and i
 
   /* ---- 7 · ⛔ IN PLAY: IT RIDES THE CALL, AND IS SAID AFTER THE CALL CAME BACK ---- */
   const at7 = A291.indexOf("async function runGM(");
-  const run7 = A291.slice(at7, at7 + 70000);
-  const i7 = { room: run7.indexOf("roomForAnInvitation("), next: run7.indexOf("nextInvitation("), ok: run7.indexOf("if (!result.ok)"), said: run7.indexOf("invitationSaid(") };
+  const run7 = A291.slice(at7, at7 + A291.slice(at7).search(/\r?\n}\r?\n/)), at7b = A291.indexOf("async function landTurn("), land7 = at7b > 0 ? A291.slice(at7b, at7b + A291.slice(at7b).search(/\r?\n}\r?\n/)) : "";   // CCODE-816: each read whole, not "the next 70000 letters", which any new function between the two pushed it past
+  const i7 = { room: run7.indexOf("roomForAnInvitation("), next: run7.indexOf("nextInvitation("), ok: run7.indexOf("if (!result.ok)"), land: run7.lastIndexOf("landTurn("), said: land7.indexOf("invitationSaid("), once: A291.split("invitationSaid(").length - 1 };
   check("§291: ⛔ IN PLAY the GM call asks for room, THEN finds the invitation, and records it said only AFTER the call came back ok — a reload, a closed tab or a failed call leaves it owed, where the old line spent it the moment it was set",
-    at7 > 0 && i7.room > 0 && i7.next > i7.room && i7.ok > i7.next && i7.said > i7.ok, JSON.stringify(i7));
+    at7 > 0 && i7.room > 0 && i7.next > i7.room && i7.ok > i7.next && i7.land > i7.ok && i7.said > 0 && i7.once === 1, JSON.stringify(i7));
   check("§291: …and the quiet-turn pull reads the same `pressureApplies` rule and leaves invitations to the call — no second place marks one delivered",
     /pullTopPressure\([^;]*pressureApplies\(e, character\)[^;]*e\.kind === "invitation"/.test(A291)
     && !/invitationsDelivered = \{/.test(A291));
@@ -41846,6 +41846,87 @@ console.log("\n── §498 · a craft that sees ahead reads what is still to co
     check("§499: ⛔ it is asked in developer play only, when a turn opens, and nothing waits for it", /!mindOn\(\)/.test(f) && /turn\.senseDone/.test(f) && /\n {2}foeThinks\(\);/.test(w) && !/await foeThinks/.test(A));
     check("§499: ⛔ one that comes back after the player has moved decides nothing this turn, and one for a fight that has gone on is dropped", /open = !now\.state\.turn\?\.senseDone && !sbBusy/.test(f) && /holds: open && !!r\.mind\.tries/.test(f) && /\|\| 1\) !== round\) return;/.test(f));
     check("§499: ⛔ the end of a fight is kept by whoever it was with, and is told knowing what they wanted", /foeRemembers\(rr\.outcome, def, enc\?\.state\)/.test(A) && /foeRemembers\("fled", fightDef, st\)/.test(A) && /finally \{ _foeEnded = null; \}/.test(A)); }
+}
+
+/* ═════ §500 — THE DAY A PROMISE FALLS ON, AND WHERE IT SHOWS (CCODE-815) ═════ */
+{
+console.log("\n── §500 · a promise made at night is for the coming dawn, and it is on the page of whoever it is owed to (CCODE-815) ──");
+  const T = await import("../engine/tocome.js"), N = await import("../engine/npcs.js"), S = await import("../engine/npcsheet.js"), APP = rd("app.js"), at = (d, h) => d * 24 + h, on = (w, now) => { const r = T.whenIs(w, now); return r ? `${r.d}:${r.from - r.d * 24}` : null; };
+  check("§500: ⛔ \"first light tomorrow\" is the same dawn at eleven at night and at midnight", on("at first light tomorrow", at(1, 23)) === "2:5" && on("at first light tomorrow", at(2, 0)) === "2:5" && on("at first light tomorrow", at(2, 4)) === "2:5", [23, 24, 28].map(h => on("at first light tomorrow", at(1, h))).join(" "));
+  check("§500: …and once it is light, tomorrow is the next day", on("at first light tomorrow", at(2, 7)) === "3:5" && on("tomorrow night", at(2, 7)) === "3:20");
+  check("§500: …the day after tomorrow, and tomorrow night, count from there too", on("the day after tomorrow", at(2, 1)) === "3:6" && on("tomorrow night", at(2, 1)) === "2:20" && on("tonight", at(2, 1)) === "1:20");
+  const c = { name: "Maren Tollaway", npcRegistry: { carol: { id: "carol", name: "Carol Lyall", met: 3 } }, toCome: [{ id: "due-1", text: "Maren comes back to the sheds", due: "at first light tomorrow", saw: ["carol"], day: 1, owes: { id: "you" }, to: { id: "carol" }, ...T.whenIs("at first light tomorrow", at(2, 0)) }, { id: "due-2", text: "A boat with no lamp", saw: [], hidden: true, day: 1, to: { id: "carol" }, seen: { near: true, by: ["Sight"] }, ...T.whenIs("day 9", at(2, 0)) }] };
+  const open = T.comingShown(c, at(2, 0)).open;
+  check("§500: what is still to come says its day, and who it is between", open[0].d === 2 && open[0].with.join() === "carol" && /· day \$\{e\.d\}/.test(APP));
+  check("§500: ⛔ …and of one only half seen, neither", open[1].text === "Something is coming" && open[1].d === undefined && open[1].with.length === 0);
+  check("§500: an open promise is under \"Promises between you\" on their page", /const open = rec\?\.id \? comingShown\(character, storyHour\(\)\)\.open\.filter\(e => e\.with\.includes\(rec\.id\)\)\.map\(comingRow\)/.test(APP) && /k \|\| open \?/.test(APP));
+  const met = { id: "carol", name: "Carol Lyall", met: 3, heardOf: false, description: "Runs the netting sheds. Named by Ilse; not yet met." };
+  check("§500: ⛔ nobody who has been met is still \"not yet met\"", N.describedNow(met) === "Runs the netting sheds. Named by Ilse." && N.describedNow({ ...met, description: "Ilse's aunt (not yet met)" }) === "Ilse's aunt" && S.playerSheetFor(met).is.description === "Runs the netting sheds. Named by Ilse.", N.describedNow({ ...met, description: "Ilse's aunt (not yet met)" }));
+  check("§500: …somebody only heard of still is, and a sentence of their own is left alone", /not yet met/.test(N.describedNow({ ...met, heardOf: true })) && N.describedNow({ ...met, description: "She has a son she has not yet met." }) === "She has a son she has not yet met.");
+}
+
+/* ═════ §501 — PEOPLE ACT ON WHAT THEY WANT, LOGGED ONLY (CCODE-816) ═════ */
+{
+console.log("\n── §501 · while the days go by, somebody of weight may do something about a want of their own; for now it is only written down (CCODE-816) ──");
+  const O = await import("../engine/ownsteps.js"), APP = rd("app.js"), SRC = rd("engine/ownsteps.js");
+  const reg = () => ({ pell: { id: "pell", name: "Pell Ran Marsh", met: 9, relationship: 8, bondType: "romantic", knownFacts: ["The north gate ward holds"], history: ["[d19] She closed the ring on the gate."] }, siol: { id: "siol", name: "Siol", met: 4, relationship: 3 }, dara: { id: "dara", name: "Dara Holt", met: 2, relationship: 1 }, coll: { id: "coll", name: "Warden Coll", met: 5, relationship: -2 }, ilse: { id: "ilse", name: "Ilse", heardOf: true } });
+  const drives = { pell: { wants: ["To be useful to his work, in the forge of it", "His attention, undivided"], keepsBack: ["She has been offered the Saltmarch forge"] }, siol: { wants: ["The choir fed through the winter"] }, coll: { wants: ["The petition heard"] }, ilse: { wants: ["To be left alone"] } };
+  const who = () => ({ name: "Silas Weir", clock: { day: 20 }, npcRegistry: reg(), establishedFacts: [{ id: "f1", text: "The Saltmarch road is closed", day: 18, saw: ["siol"] }] }), rungs = p => ({ pell: "close", siol: "significant", coll: "significant", dara: "known", ilse: "significant" })[p.id];
+  const on = (c, today, o = {}) => O.whoMightMove(c, { today, drives, rungs, rng: () => 0, ...o }).map(x => x.person.id);
+
+  // ── who, and how often ──
+  { const c = who(); check("§501: ⛔ nobody moves the first time they are looked at: an old save doesn't wake with everybody on the march", on(c, 20).length === 0 && Object.keys(c.ownSteps.days).sort().join() === "coll,pell,siol", JSON.stringify(c.ownSteps));
+    check("§501: …nor because the game was opened again on the same day", on(c, 20).length === 0);
+    check("§501: a day on, two at the most are asked, and whoever is left over is asked the next time", on(c, 21).length === 2 && (() => { for (const x of O.whoMightMove(c, { today: 21, drives, rungs, rng: () => 1 })) O.settleStep(c, x, { step: null }, { today: 21 }); return on(c, 21, { rng: () => 1 }).length === 1; })());
+    check("§501: ⛔ only people of weight with a want of their own: not a passing face, not somebody only heard of", !on(c, 40).some(x => x === "dara" || x === "ilse")); }
+  { const c = who(); on(c, 20); c.npcRegistry.pell.held = { depth: "commanded" }; c.npcRegistry.siol.status = "dead"; check("§501: …not the dead, nobody under a command, and not another player's character", on(c, 40, { not: ["Warden Coll"] }).length === 0, on(c, 41, { not: ["Warden Coll"] }).join()); }
+  { let seed = 11; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647, n = { pell: 0, siol: 0 }; for (let k = 0; k < 400; k++) { const c = who(); O.whoMightMove(c, { today: 20, drives, rungs, rng }); for (const x of O.whoMightMove(c, { today: 25, drives, rungs, rng })) if (n[x.person.id] != null) n[x.person.id]++; }
+    check("§501: somebody close acts more often than somebody significant, and five days gone by count as five", n.pell > n.siol && n.pell > 200 && n.pell < 300, JSON.stringify(n)); }
+  { const c = who(); on(c, 20); on(c, 8); check("§501: a clock put back doesn't strand anybody", c.ownSteps.days.pell.since === 8 && on(c, 9).length === 2); }
+
+  // ── the question ──
+  const pell = { person: { ...reg().pell }, rung: "close", wants: drives.pell.wants, days: 6 };
+  { const c = who(), a = O.stepAsk(c, pell, { drives: drives.pell, today: 20, now: 488, rung: "close", beside: true }), t = a.system + a.user;
+    check("§501: somebody with a title is told of by their name", /"Ilma went down/.test(O.stepAsk(c, { person: { id: "i", name: "Keeper Ilma" }, wants: ["The board to mean what it says"], days: 1 }, {}).system) && /"Pell went down/.test(a.system));
+    check("§501: they are told their own wants by number, how long it has been, and that doing nothing is the usual answer", /1\. To be useful to his work/.test(a.user) && /It is day 20 now\. 6 days have gone by/.test(a.user) && /\{"step": null\}\. That is the right answer most of the time/.test(a.system) && /with Silas Weir all this while/.test(a.user));
+    check("§501: ⛔ one person, one question: nothing in it that only somebody else knows", !/Saltmarch road/.test(t) && !/choir fed/.test(t) && /Saltmarch forge/.test(t));
+    c.ownSteps = { log: [{ id: "step-1", day: 18, who: "pell", name: "Pell Ran Marsh", did: "Pell cut a second anvil block", so: "It split down the grain.", shadow: true }, { id: "step-2", day: 18, who: "siol", name: "Siol", did: "Siol wrote to the choir", so: "They answered." }], days: {} };
+    check("§501: …and what they did last time, so the log reads as one life", /second anvil block\. It split/.test(O.stepAsk(c, pell, {}).user) && !/wrote to the choir/.test(O.stepAsk(c, pell, {}).user)); }
+
+  // ── the answer ──
+  const ok = { want: 1, did: "Pell shod the band's mules at the Millbrook forge, unasked", hard: "easy", well: "The whole string is sound for the road", badly: "Two of them still go lame on the off side", with: ["Dara Holt", "Pell Ran Marsh", "Silas Weir"], where: "the Millbrook forge", because: 1, tells: "New iron on every hoof" };
+  const read = (o, x = {}) => O.readStep({ step: { ...ok, ...o } }, { character: who(), person: pell.person, wants: pell.wants, things: [{ n: 1, text: "The ring was closed on the gate" }], ...x });
+  { const s = read().step; check("§501: an answer is kept to its parts: the want in its own words, what moved them, and who else was in it", s.want === pell.wants[0] && s.because === "The ring was closed on the gate" && s.with.join() === "Dara Holt" && s.hard === "easy", JSON.stringify(s)); }
+  check("§501: nothing done is an answer; a page of prose is not", O.readStep('{"step": null}').step === null && !O.readStep('{"step": null}').refused && O.readStep({ hello: 1 }) === null);
+  check("§501: ⛔ what the player's character does, says or agrees to is never theirs to say", [{ did: "Pell asked, and Silas agreed to stay the winter" }, { well: "Silas Weir gave her the key" }, { badly: "Silas then left without a word" }].every(x => /Silas/.test(read(x).refused || "")) && read({ did: "Pell went looking for Silas at the ford" }).step);
+  check("§501: ⛔ …nor may it have passed between them already: what they want of the player is made ready, and still to come", /already happened to Silas/.test(read({ did: "Pell asked Silas for the pole-pull proof" }).refused || "") && read({ did: "Pell asked Silas's clerk for the pole-pull proof" }).step && read({ did: "Pell sent word to Silas from the ford" }).step);
+  check("§501: ⛔ nobody dies of it offstage", /died/.test(read({ well: "Coll is dead by morning" }).refused) && /died/.test(read({ did: "Pell killed the wolf that had the ewes" }).refused));
+  check("§501: a want they don't have, or half an answer, isn't taken", read({ want: 9 }).refused && read({ badly: "" }).refused && read({ did: "You mend the gate" }).refused);
+
+  // ── the die, and the log ──
+  { const c = who(); on(c, 20); const a = O.settleStep(c, pell, { step: read().step, ms: 900, read: 1500, wrote: 160 }, { today: 26, lands: "intrudes", level: 10, rng: () => 0.5 }), b = O.settleStep(c, pell, { step: read({ hard: "hard" }).step }, { today: 30, level: 10, rng: () => 0.5 });
+    check("§501: ⛔ the engine says how it went, and only that half is written", a.went && a.so === ok.well && a.chance === 85 && a.roll === 51 && !b.went && b.so === ok.badly && b.chance === 40 && !JSON.stringify(a).includes(ok.badly), JSON.stringify(a));
+    check("§501: it is marked as what they would have done, with who was in it by id, and they start counting again", a.shadow === true && a.id === "step-1" && b.id === "step-2" && a.with.join() === "dara" && c.ownSteps.days.pell.since === 30 && !c.ownSteps.days.pell.due && c.ownSteps.asked === 2);
+    const n = c.ownSteps.log.length; c.ownSteps.days.siol.due = true; O.settleStep(c, { person: reg().siol, days: 2 }, { error: "no answer in 15 seconds" }, { today: 30 }); check("§501: …and somebody who gave no answer is still on the list", c.ownSteps.log.length === n && c.ownSteps.days.siol.due && c.ownSteps.failed === 1);
+    for (let i = 0; i < 80; i++) O.settleStep(c, pell, { step: read().step }, { today: 31 + i }); check("§501: the log keeps the newest sixty, and no number twice", c.ownSteps.log.length === 60 && new Set(c.ownSteps.log.map(x => x.id)).size === 60 && c.ownSteps.log.at(-1).id === "step-82"); }
+
+  // ── how it would come ──
+  { const s = read().step, L = (o, x) => O.howItLands({ ...s, ...o }, pell.person, x);
+    check("§501: ⛔ it intrudes when it touches somebody who is with the player, and lies when nobody there is in it", L({}, { here: ["Pell Ran Marsh"] }) === "intrudes" && L({}, { here: ["Dara Holt"] }) === "intrudes" && L({}, { here: ["Siol"] }) === "lies" && L({}, {}) === "lies");
+    check("§501: …and waits when it crosses something they have in hand; a name in both is not enough", L({}, { threads: ["Get the mules and the whole string over the ford before the frost"] }) === "waits" && L({}, { threads: ["Find out what Dara Holt knows about Marsh"] }) === "lies" && L({}, { threads: ["What started before anybody else was there, and went on again worse than before"] }) === "lies"); }
+
+  // ── asking ──
+  { const say = a => async (m, o) => { o.onMeta?.({ usage: { input_tokens: 1500, output_tokens: 90 }, model: "m" }); say.task = o.task; if (a instanceof Error) throw a; return a; };
+    const good = await O.askStep(who(), pell, { today: 20 }, { call: say(JSON.stringify({ step: { ...ok, with: [] } })) }), none = await O.askStep(who(), pell, {}, { call: say('{"step": null}') }), bad = await O.askStep(who(), pell, {}, { call: say(new Error("overloaded")) }), slow = await O.askStep(who(), pell, {}, { call: () => new Promise(() => {}), wait: 20 });
+    check("§501: asking never throws and never hangs", good.step.did === ok.did && good.read === 1500 && none.step === null && !none.error && /overloaded/.test(bad.error) && /no answer/.test(slow.error));
+    check("§501: it is a small call of its own on the cheap model", say.task === "npc-step" && /"npc-step": "claude-haiku/.test(rd("engine/claude.js")) && /"npc-step": 600/.test(rd("engine/claude.js"))); }
+
+  // ── ⛔ LOGGED ONLY ──
+  { const f = APP.slice(APP.indexOf("async function peopleStep"), APP.indexOf("const LANDS")), readers = ["gm.js", "gm_registry.js", "npcmind.js", "foemind.js", "truth.js", "facts.js", "worldtick.js", "pressure.js", "seeking.js"].filter(x => /ownSteps|ownsteps/.test(rd(`engine/${x}`)));
+    check("§501: ⛔ nothing that tells the story reads it", readers.length === 0 && (APP.match(/ownSteps/g) || []).length === (f.match(/ownSteps/g) || []).length + (APP.slice(APP.indexOf("function stepsHTML"), APP.indexOf("function stepsHTML") + 900).match(/ownSteps/g) || []).length + (APP.match(/`ownSteps`/g) || []).length - (f.match(/`ownSteps`/g) || []).length, readers.join());
+    check("§501: …the code that asks writes nowhere but that log", !/establishedFacts|unseenNews|applyNpcUpdates|applyFactUpdates|enqueuePressure|history\.push/.test(f + SRC.slice(SRC.indexOf("export function settleStep"))));
+    check("§501: developer play with minds on, and nobody waits for it", /if \(_stepping \|\| !character \|\| !mindOn\(\) \|\| !getApiKey\(\) \|\| sharedScene\) return 0;/.test(f) && /\n  peopleStep\(\);/.test(APP) && !/await peopleStep\(\);/.test(APP));
+    const p = rj("schemas/character.schema.json").properties.ownSteps?.properties; check("§501: the save declares it", p?.log?.items?.properties?.shadow?.type === "boolean" && !!p.days && /steps: c\.ownSteps/.test(rd("engine/devreport.js"))); }
 }
 
 /* ══════════ REPORT ══════════ */

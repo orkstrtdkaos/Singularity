@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 11,
-  "xp": 1047,
+  "xp": 1052,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -96,10 +96,10 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3724546751584389,
+    "falsehood_truth": 0.36883194140051695,
     "emotional_logical": -0.018437268658104168,
     "concrete_abstract": -0.033346197088974426,
-    "chaos_order": 0.17592824449940953,
+    "chaos_order": 0.17713183227443904,
     "dark_light": 0.028312500000000004,
     "mechanical_spiritual": -0.010000000000000002,
     "space_time": 0.025,
@@ -259,113 +259,102 @@
         "degree": "success",
         "at": "2026-12-14T18:43:56.028Z",
         "day": 7
+      },
+      {
+        "player": "Fix the fresh notch and the old chisel-scoring exactly as you found them, so the cut's age and its maker's hand can be argued from them later",
+        "summary": "Vell fixed the age of the drainage cut's old scoring and fresh notch aloud, and Quill sketched both; the water still runs upslope and the flat tone on the rise has not changed.",
+        "narration": "You take your palm off the lip and set the fact down in words, low, so Quill can hear and the cut itself can bear witness: \"The scoring is old and worn smooth. The notch is new, the earth still dark, the edges not yet slumped. Two hands, a long time apart.\" The words hold, but only halfway. They stand as what you can show from the ground in front of you, and they leave room to be amended if the cut turns out to have more to say.\n\nQuill crouches on the far side and lays her lens along the chisel-scoring, then across the notch. She sketches both and writes the grain of the stone in the margin. \"Different tools,\" she murmurs. \"The old lines were cut with a flat chisel, struck evenly. The notch has a ragged floor, like a pick or a spade.\" She does not claim more than that.\n\nA thin bright thread keeps running upslope in the bed beside you. Ahead, where the cut climbs into the rough grass of the Choir's rise, a flat wavering tone carries down on the wind, like a throat running out of breath. It has not changed since you started walking, and it comes from higher up.",
+        "degree": "success",
+        "at": "2026-12-14T20:09:26.029Z",
+        "day": 7,
+        "names": [
+          {
+            "k": "p",
+            "id": "quill",
+            "name": "Quill",
+            "said": "Quill",
+            "card": "npc"
+          }
+        ]
       }
     ],
     "lastTurn": {
-      "narration": "You walk with your eyes low and your ear turned to the ground. Quill's idea about the channels gives you the thing to look for, and within a quarter hour the pale morning shows it: a shallow stone-lipped cut running across the stubble, its old marks worn but plain, a mason's chisel-scoring on each lip and a scatter of grown-stone chips at every bend, set by hands that wanted the water to go one way.\n\nThe cut is not dry. A thin bright thread runs in the bottom of it, and it runs the wrong way for a drainage line: upslope, away from the terrace, toward the grey rise where the singing edge of the Choir is said to begin. You crouch and set your palm flat on the lip. The old scoring says the water was meant to fall down toward the sheds. Something has since cut a fresh notch in the upper bank, with raw earth still dark in it, and the flow now turns aside there and goes the other way.\n\n\"Oh. Oh, that's not erosion,\" Quill says, crouching beside you with her pencil already out. \"Somebody gave the water a new road, and gave it recently. The edges haven't slumped.\" She sketches the notch and writes a margin line you can't read upside down. Ahead, where the cut climbs toward the rise, the stubble gives way to rough grass, and a faint tone hangs in the still air, flat and wavering, not a bird and not the terrace's own echo.",
-      "sceneSummary": "Following the drainage channels upslope, Vell and Quill found a recently cut notch that sends the water away from the terrace and toward the Choir's rise.",
+      "narration": "You take your palm off the lip and set the fact down in words, low, so Quill can hear and the cut itself can bear witness: \"The scoring is old and worn smooth. The notch is new, the earth still dark, the edges not yet slumped. Two hands, a long time apart.\" The words hold, but only halfway. They stand as what you can show from the ground in front of you, and they leave room to be amended if the cut turns out to have more to say.\n\nQuill crouches on the far side and lays her lens along the chisel-scoring, then across the notch. She sketches both and writes the grain of the stone in the margin. \"Different tools,\" she murmurs. \"The old lines were cut with a flat chisel, struck evenly. The notch has a ragged floor, like a pick or a spade.\" She does not claim more than that.\n\nA thin bright thread keeps running upslope in the bed beside you. Ahead, where the cut climbs into the rough grass of the Choir's rise, a flat wavering tone carries down on the wind, like a throat running out of breath. It has not changed since you started walking, and it comes from higher up.",
+      "sceneSummary": "Vell fixed the age of the drainage cut's old scoring and fresh notch aloud, and Quill sketched both; the water still runs upslope and the flat tone on the rise has not changed.",
       "choices": [
         {
-          "label": "Fix the fresh notch and the old chisel-scoring exactly as you found them, so the cut's age and its maker's hand can be argued from them later",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "falsehood_truth": 0.3,
-            "chaos_order": 0.2
-          },
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "plan",
-            "craft"
-          ],
-          "abilityId": "established_fact",
-          "spend": "conserve",
-          "trivial": false,
-          "_n": 1
-        },
-        {
-          "label": "Read the whole channel system against the mason's scoring and name where every drop is meant to go, and who has turned it",
-          "attribute": "mental",
-          "subAttribute": "wits",
+          "label": "Name the price of whoever stands singing on the rise, and bring them down to answer for the notch",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {
             "falsehood_truth": 0.3
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "plan",
-            "risky"
+            "negotiate",
+            "persuade"
           ],
-          "abilityId": "direct_path",
+          "abilityId": "honest_price",
           "spend": "standard",
           "trivial": false,
-          "_n": 2
+          "_n": 1
         },
         {
-          "label": "Follow the rerouted thread upslope to wherever the water ends, and see what it is feeding",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
-            "careful",
-            "travel"
-          ],
-          "abilityId": "the_plain_seeing",
-          "spend": "standard",
-          "trivial": false,
-          "_n": 0
-        },
-        {
-          "label": "Ask Quill to read the old chisel-scoring aloud while you watch the thread for where it fails to follow it",
+          "label": "Ask Quill to read the notch's floor and the chisel-lines against each other, and say who cut each",
           "attribute": "mental",
           "subAttribute": "reason",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "help"
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "trivial": false,
-          "from": {
-            "id": "quill",
-            "name": "Quill"
-          },
-          "says": "If you hold the line, I can read the scoring off it. Mason's marks are a grammar, and I'd rather know whose it is before we walk on."
-        }
-      ],
-      "deeds": [],
-      "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 4
-      },
-      "ledgerEvents": [],
-      "questUpdates": [
+          "_n": 2
+        },
         {
-          "op": "progress",
-          "questId": "quest-the-lawspeakers-seal",
-          "note": "Following Ansel's thin man toward the Choir's edge, Vell found a fresh notch in an old drainage cut that turns the water upslope, away from the terrace."
+          "label": "Stay low and listen to the flat tone a while before going on",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "careful",
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "trivial": true,
+          "_n": 3
+        },
+        {
+          "label": "Walk the cut all the way up the rise and see where the water finally goes",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "study"
+          ],
+          "abilityId": "direct_path",
+          "spend": "standard",
+          "trivial": false,
+          "_n": 0
         }
       ],
-      "standingOps": [],
-      "stageOps": [],
       "scene": {
-        "setting": "Open country on the shoulder of the Lower Terrace, early dawn, pale grey light and damp air. Vell and Quill stand crouched beside an old stone-lipped drainage cut that runs across stubble ground and climbs toward the rough grass of the Choir's rise.",
+        "setting": "Open country on the shoulder of the Lower Terrace, morning, pale grey light and damp air. Vell and Quill crouch beside an old stone-lipped drainage cut that climbs toward the rough grass of the Choir's rise.",
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "crouched beside Vell at the cut, sketching the fresh notch and its margin"
+            "state": "crouched across the cut, sketching its scoring and the notch, lens in hand"
           }
         ],
         "objects": [
@@ -380,24 +369,12 @@
           "the flat wavering tone ahead on the rise"
         ]
       },
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "quill",
-          "here": true,
-          "note": "Read the cut's fresh notch as made recently, not eroded, and sketched it in her book beside Vell.",
-          "learned": [
-            "The fresh notch in the drainage cut's upper bank has unslumped edges, so it was cut recently."
-          ]
-        }
-      ],
-      "intentsHeard": [],
       "factUpdates": [
         {
           "op": "add",
-          "text": "An old stone-lipped drainage cut with a mason's chisel-scoring crosses the stubble above the low yard gate; a fresh, unslumped notch in its upper bank turns the water upslope toward the Choir's rise, the wrong way for a drainage line.",
-          "by": "unknown",
-          "to": "the drainage cut's upper bank",
+          "text": "The drainage cut's chisel-scoring is old and worn smooth, while its notch is new with unslumped edges and a ragged floor, so they were made by different tools at times far apart; this was stated aloud and fixed as half-bound, open to revision.",
+          "by": "Vell Saumblau",
+          "to": "the drainage cut's chisel-scoring and notch",
           "at": "open country above the low yard gate, on the way to the Choir's rise",
           "seenBy": [
             "Vell Saumblau",
@@ -405,50 +382,44 @@
           ]
         }
       ],
-      "placeUpdates": [
+      "npcUpdates": [
         {
-          "note": "A recent notch cut into an old stone-lipped drainage channel above the low yard gate sends the water upslope toward the Choir's rise.",
-          "subPlace": {
-            "name": "The Rerouted Cut",
-            "parent": "harmonic_heights_terrace",
-            "note": "An old drainage channel with a mason's chisel-scoring, now turned upslope by a fresh notch.",
-            "visited": true
-          }
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "quest-the-lawspeakers-seal",
-          "label": "The Lawspeaker's Seal",
-          "kind": "lore",
-          "fact": "Past the low yard gate an old drainage cut has been freshly notched so its water runs upslope toward the Choir's rise, which gives the thin man's grey-coated errand a physical trace to follow.",
-          "links": [
-            "harmonic-heights-terrace",
-            "what-the-water-remembers"
+          "op": "update",
+          "npcId": "quill",
+          "here": true,
+          "note": "Compared the chisel-scoring with the notch's ragged floor under her lens and sketched both beside Vell.",
+          "learned": [
+            "The old scoring was cut with a flat chisel struck evenly; the notch has a ragged floor like a pick or spade."
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "crossing the stubble and following the cut for a quarter hour"
+        "hoursPassed": 0.25,
+        "why": "a few minutes fixing and sketching the cut"
       },
-      "sceneEnded": false,
+      "names": [
+        {
+          "k": "p",
+          "id": "quill",
+          "name": "Quill",
+          "said": "Quill",
+          "card": "npc"
+        }
+      ],
       "_order": "today",
       "_tags": {
-        "tagged": 0,
+        "tagged": 1,
         "said": 1,
-        "bare": [
-          "Quill"
-        ],
+        "bare": [],
         "bad": 0
       }
     },
     "sceneState": {
-      "setting": "Open country on the shoulder of the Lower Terrace, early dawn, pale grey light and damp air. Vell and Quill stand crouched beside an old stone-lipped drainage cut that runs across stubble ground and climbs toward the rough grass of the Choir's rise.",
+      "setting": "Open country on the shoulder of the Lower Terrace, morning, pale grey light and damp air. Vell and Quill crouch beside an old stone-lipped drainage cut that climbs toward the rough grass of the Choir's rise.",
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "crouched beside Vell at the cut, sketching the fresh notch and its margin"
+          "state": "crouched across the cut, sketching its scoring and the notch, lens in hand"
         }
       ],
       "objects": [
@@ -463,7 +434,7 @@
         "the flat wavering tone ahead on the rise"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-rerouted-cut",
       "name": "The Rerouted Cut",
@@ -475,7 +446,7 @@
     "day": 7,
     "hour": 8,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "quill"
@@ -1499,7 +1470,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d6] Read the singing note aloud as one real walking singer, close and coming up the grade; would not say it follows the thin man.",
         "[d7] Angled her lens over the singer's cuff and helped Vell read the threads.",
         "[d7] Confirmed the cuff-threads are the same stock as the sawn rope but shed rather than cut.",
         "[d7] Moved closer to Aske's side and kept her pencil on the page as he answered.",
@@ -1508,7 +1478,8 @@
         "[d7] Read the margin line with her lens and said it was the same chalk as the ghost-stroke, written before the rewrite.",
         "[d7] Stayed a half-step behind Vell on the step, watching the door and keeping the pencil capped.",
         "[d7] Walked beside Vell across the field toward the Choir, offering that the water likely ran down the channels.",
-        "[d7] Read the cut's fresh notch as made recently, not eroded, and sketched it in her book beside Vell."
+        "[d7] Read the cut's fresh notch as made recently, not eroded, and sketched it in her book beside Vell.",
+        "[d7] Compared the chisel-scoring with the notch's ragged floor under her lens and sketched both beside Vell."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1516,7 +1487,8 @@
         "Thinks echoes sit differently when the sun is on the crystal",
         "The thin flat note is sung by one walking singer with a sandal-scrape, coming up the grade toward the bend",
         "The cuff-threads share the rope's hemp stock but carry no blade edge",
-        "The fresh notch in the drainage cut's upper bank has unslumped edges, so it was cut recently."
+        "The fresh notch in the drainage cut's upper bank has unslumped edges, so it was cut recently.",
+        "The old scoring was cut with a flat chisel struck evenly; the notch has a ragged floor like a pick or spade."
       ],
       "skillsObserved": [],
       "status": "active",
@@ -1532,7 +1504,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 37
+      "met": 38
     },
     "the-woman-on-the-steps": {
       "id": "the-woman-on-the-steps",
@@ -4321,7 +4293,7 @@
     "fatesReadWorldDay": 167,
     "lastTickWorldDay": 167,
     "lastCanonWorldDay": 167,
-    "turnsSinceOffer": 3,
+    "turnsSinceOffer": 4,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -9976,17 +9948,17 @@
     }
   },
   "tendencies": {
-    "cerebral": 24.78169098433411,
-    "patient": 0.35628481419893476,
-    "craft": 0.45845999182795755,
-    "generous": 1.720233231001841,
-    "cautious": 23.013610188385613,
-    "strategic": 9.650562697575634,
-    "social": 26.471219570467714,
-    "risky": 3.311653534396711,
-    "carousing": 0.03362160980135053,
-    "ruthless": 1.8698565806524652,
-    "physical": 0.26421396705397426
+    "cerebral": 25.162148709725756,
+    "patient": 0.3473776938439614,
+    "craft": 1.4469984920322587,
+    "generous": 1.6772274002267948,
+    "cautious": 22.438269933675972,
+    "strategic": 10.409298630136243,
+    "social": 25.80943908120602,
+    "risky": 3.2288621960367934,
+    "carousing": 0.032781069556316766,
+    "ruthless": 1.8231101661361535,
+    "physical": 0.2576086178776249
   },
   "aptitudes": [
     "silver_tongue",
@@ -9996,7 +9968,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 145,
+  "actionCount": 146,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10391,8 +10363,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797278949806,
-  "rev": 465,
+  "updatedAt": 1797278966487,
+  "rev": 467,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -10753,7 +10725,7 @@
   "_opUnknown": {
     "sceneSummary": 2,
     "onlyYou": 2,
-    "names": 2
+    "names": 3
   },
   "_applyFailures": null,
   "sessions": [
@@ -10792,10 +10764,10 @@
     {
       "id": "sess-5",
       "startedAt": "2026-12-14T15:17:25.371Z",
-      "lastAt": "2026-12-14T18:43:55.842Z",
+      "lastAt": "2026-12-14T20:09:25.831Z",
       "startDay": 167,
       "endDay": 167,
-      "beats": 5
+      "beats": 6
     }
   ],
   "filmsUnlocked": {
@@ -11930,24 +11902,36 @@
       "saw": [
         "quill"
       ]
+    },
+    {
+      "id": "f122",
+      "text": "The drainage cut's chisel-scoring is old and worn smooth, while its notch is new with unslumped edges and a ragged floor, so they were made by different tools at times far apart; this was stated aloud and fixed as half-bound, open to revision.",
+      "day": 7,
+      "subjectId": null,
+      "by": "Vell Saumblau",
+      "to": "the drainage cut's chisel-scoring and notch",
+      "at": "open country above the low yard gate, on the way to the Choir's rise",
+      "saw": [
+        "quill"
+      ]
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 133,
-    "choices": 132,
+    "sceneSummary": 134,
+    "choices": 133,
     "questUpdates": 119,
-    "scene": 132,
-    "factUpdates": 91,
+    "scene": 133,
+    "factUpdates": 92,
     "codexUpdates": 86,
     "placeUpdates": 49,
     "sceneEnded": 121,
     "generateRequest": 2,
     "characterDeltas": 104,
-    "npcUpdates": 119,
-    "timeOps": 107,
+    "npcUpdates": 120,
+    "timeOps": 108,
     "_engineClosedScene": 7,
     "ledgerEvents": 8,
     "gambitApt": 1,
@@ -11958,14 +11942,14 @@
     "_leads": 2,
     "exchangeOps": 3,
     "imagePrompt": 3,
-    "_tags": 5,
+    "_tags": 6,
     "offer": 1,
-    "names": 3,
+    "names": 4,
     "_which": 1,
-    "_order": 3,
+    "_order": 4,
     "_beats": 1
   },
-  "_opTurns": 133,
+  "_opTurns": 134,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -12464,18 +12448,26 @@
       "day": 7,
       "worldDay": 167,
       "actionCount": 144
+    },
+    {
+      "companionId": "quill",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 7,
+      "worldDay": 167,
+      "actionCount": 145
     }
   ],
   "skillUses": {
-    "craft": 3,
-    "study": 56,
+    "craft": 4,
+    "study": 57,
     "help": 7,
     "careful": 87,
     "scout": 18,
     "investigate": 37,
     "analyze": 10,
     "persuade": 68,
-    "plan": 18,
+    "plan": 19,
     "risky": 14,
     "discipline": 2,
     "gamble": 1,
@@ -13314,8 +13306,8 @@
     }
   },
   "_fireTests": {
-    "at": "2026-12-14T18:42:24.526Z",
-    "build": "2.37.1",
+    "at": "2026-12-14T20:09:26.257Z",
+    "build": "2.37.4",
     "results": [
       {
         "op": "jobOps",
@@ -13330,43 +13322,43 @@
         "op": "debtOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "projectOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "deathOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "markTeacher",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "deriveItem",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "unlockSubstrate",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "unlockPrecursor",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "arcOps",
@@ -13378,19 +13370,19 @@
         "op": "offerPromotion",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "offerAcquisition",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "offerIntent",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "holdingOps",
@@ -13404,19 +13396,19 @@
         "op": "bandOps",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "adoptSchool",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       },
       {
         "op": "newAbility",
         "verdict": "no-op",
         "moved": [],
-        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, closedOn, sessions, worldState)"
+        "why": "applied without error and wrote nothing of its own (the turn moved activeScene, clock, sessions, worldState)"
       }
     ]
   },
@@ -13470,14 +13462,6 @@
     }
   },
   "storyBefore": [
-    {
-      "player": "Settle in your own mind what the board must show before anyone reaches the hut, and say it aloud so it stands on the record before the crew hears it",
-      "summary": "Walking down to the upper store, Vell stated aloud what the tally-board must show for Aske's account to stand, so the test is on record before the crew reaches the hut; a light shows under the store-keeper's door.",
-      "narration": "You say it aloud while the lamp still swings and the hut is a dark square at the grade's foot. \"Before anyone reaches the board, here is what it must show: one coil of this hemp signed out to Aske Verrel this morning, in the second's hand, with the hour set beside it. A line for the coil, a mark for the hand. If it holds that, Aske's account stands. If it holds nothing, we will all have heard that it should have.\" The words settle into the stone and stay there. Nobody has to agree for it to be kept.\n\nDray stops with the lamp half-raised and does not argue. Corv shifts his coil on his shoulder and nods once, short, as a man does when a rule he already lives by is put into the open. Aske's hand goes to his buttoned cuff, then falls away. \"That's fair,\" he says, and it costs him something to say it plain. Hessa, a step behind with the cut lashing in her sleeve, watches the rest of you in turn and keeps her mouth shut. Quill's pencil is already moving, copying the sentence out whole, and she mutters that it is rare to see the test written before the answer.\n\nThe store-sheds are close enough now to smell: tar, damp hemp, cold lamp-oil. A thin light shows under the hut's door, so someone is awake behind it, and a latch scrapes on the far side before anyone has knocked.",
-      "degree": "crit_success",
-      "at": "2026-12-13T23:14:21.184Z",
-      "day": 7
-    },
     {
       "player": "Knock at the store-keeper's hut and ask plainly for the second and the tally-board",
       "summary": "At the store-keeper's hut, Vell knocked and asked plainly for the second and the tally-board; a short man with a pencil behind his ear opened the door a hand's width and asked who was asking.",
@@ -13609,7 +13593,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 71,
+    "read": 72,
     "found": 4,
     "last": [
       {
@@ -14361,22 +14345,22 @@
       "same": 0
     }
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_choiceFit": {
-    "turns": 28,
-    "choices": 96,
-    "fitting": 78,
-    "hardestFits": 24,
-    "hard": 21,
-    "withCompany": 28,
+    "turns": 29,
+    "choices": 100,
+    "fitting": 82,
+    "hardestFits": 25,
+    "hard": 22,
+    "withCompany": 29,
     "theirs": 15,
     "reach": 1
   },
   "_safeFor": 0,
   "_choiceLed": [
-    "",
     "unbearable_word",
-    "established_fact"
+    "established_fact",
+    "honest_price"
   ],
   "_framesTold": {
     "warned": 2,
@@ -15053,6 +15037,11 @@
       "bare": [
         "Quill"
       ]
+    },
+    {
+      "tagged": 1,
+      "said": 1,
+      "bad": 0
     }
   ],
   "caseFiles": [
@@ -15315,7 +15304,7 @@
         "where the rerouted water ends and what it is feeding"
       ],
       "day": 7,
-      "beats": 0,
+      "beats": 1,
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
@@ -15361,7 +15350,7 @@
         "who cut the new notch, and when"
       ],
       "day": 7,
-      "beats": 0,
+      "beats": 1,
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
@@ -15435,11 +15424,11 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 5,
+    "asked": 6,
     "failed": 0,
-    "ms": 8677,
-    "read": 16579,
-    "wrote": 351,
+    "ms": 9368,
+    "read": 19528,
+    "wrote": 374,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -15574,17 +15563,17 @@
     "since": "2026-12-14T17:32:36.695Z",
     "by": {
       "today": {
-        "turns": 3,
-        "costed": 3,
-        "plain": 13707,
-        "kept": 212187,
-        "checked": 3,
+        "turns": 4,
+        "costed": 4,
+        "plain": 19935,
+        "kept": 295872,
+        "checked": 4,
         "read": 40982
       }
     }
   },
   "_wordsTold": {
-    "tellings": 3,
+    "tellings": 4,
     "said": 0,
     "bare": 0,
     "words": {}
@@ -15627,11 +15616,5 @@
         "quill"
       ]
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

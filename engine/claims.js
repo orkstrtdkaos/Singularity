@@ -39,7 +39,8 @@ export function whoSaid(character, said, { known = false } = {}) {
   const called = ([id, n]) => [id, n?.name, n?.trueName, ...(n?.aliases || []), ...(n?.formerIds || [])].map(plain).filter(Boolean);
   const hit = reg.find(([id]) => id === raw) || reg.find(e => called(e).includes(want));
   const part = hit ? [] : reg.filter(e => !want.includes(" ") && called(e).some(x => x.split(" ").includes(want)));
-  const one = hit || (part.length === 1 ? part[0] : null);
+  const first = part.length > 1 ? part.filter(e => called(e).some(x => x.split(" ")[0] === want)) : part;   // CCODE-818: "Dray" is Dray Pell, and not Corv, who was once called Corv Dray
+  const one = hit || (first.length === 1 ? first[0] : null);
   if (one) return { id: one[0], name: one[1]?.name || raw };
   return known ? null : { id: slug(raw), name: smartClamp(raw, 60) };
 }

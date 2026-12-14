@@ -130,6 +130,11 @@ export function bringsOut(r, l) {
 
 const cap = s => String(s || "").replace(/^[a-z]/, l => l.toUpperCase()), words = l => (l.own ? `“${bare(l.text)}”, as they would say it to themselves` : bare(l.text));
 const CALLS = { wants: "WHAT THEY WANT", feels: "WHAT THEY FEEL", refuses: "WHAT THEY WON'T HAVE", hides: "WHAT THEY KEEP BACK" };
+/** F210 (Aevi, 12-13): Berrin kept back "the second tally at my back", in his coat, and the shape of it came out as something behind him on the board. What they have ON them is said as theirs, and reads like a place in the room. */
+const ON_THEM = /\b(?:at|on|behind|against|down|up|under|inside|in|into|round|around|between|beneath) my (?:own |left |right )?(?:back|hands?|fist|palm|fingers|sleeves?|cuffs?|coat|cloak|shirt|collar|belt|boots?|shoes?|pockets?|pouch|purse|tongue|mouth|teeth|cheek|arms?|chest|breast|neck|hat|hood|lining|lap|feet)\b/i;
+const onThem = (r, l) => { const m = ON_THEM.exec(l.text || ""); return m ? ` ("${m[0]}" is ${r.name} speaking of themselves: it is ON them, and not somewhere in the room.)` : ""; };
+/** A shape is cut out of the secret itself. Looser than that, it sends the player the wrong way, and further from the truth than before they looked. */
+const CUT = "Draw it out of those very words, so that it points at the true thing and at no other: near or far, on them or off, old or new, whose. ⛔ Give it no place, thing or person those words don't have.";
 const op = (r, of, text) => `{"op":"read","who":"${r.name}","of":"${of}","text":"${text}"}`;
 
 /** What the roll gives the narrator, this beat only. Null when it gives nothing to say. Pure. */
@@ -144,12 +149,12 @@ export function readForGM(character, r) {
     ...r.lines.filter(l => !l.open).map(l => `- ⛔ YOURS ALONE, and not to be hinted at: ${words(l)}`),
     `Put it down as the craft's word, so it isn't taken for true on a later turn: {"op":"claim","saidBy":"${r.craft}","text":"what it showed of ${r.name}, in one plain line","truth":"false","speakerBelieves":true}.`, leave].filter(Boolean).join("\n");
   if (r.degree === "partial") return [`${r.craft} caught something in ${r.name} and not the thing itself ${can}. Show ONE honest sign of it, and leave what it means to the player:`, shutBy, closed,
-    ...r.lines.map(l => (l.open ? `- ${CALLS[l.kind]}: nobody has written it. ${l.kind === "hides" ? "If you know of nothing they would be hiding, the sign is that they are easy." : "Let the sign fit who they are."}` : `- ${CALLS[l.kind]}: ${words(l)}. ⛔ Not that. Only ${l.kind === "hides" ? "that something is kept back, and roughly what it touches" : "which way it pulls them, and how hard"}.`)), leave].filter(Boolean).join("\n");
+    ...r.lines.map(l => (l.open ? `- ${CALLS[l.kind]}: nobody has written it. ${l.kind === "hides" ? "If you know of nothing they would be hiding, the sign is that they are easy." : "Let the sign fit who they are."}` : `- ${CALLS[l.kind]}: ${words(l)}.${onThem(r, l)} ⛔ Not that. Only ${l.kind === "hides" ? `that something is kept back, and roughly what it touches. ${CUT}` : "which way it pulls them, and how hard."}`)), leave].filter(Boolean).join("\n");
   const tell = l => {
-    const how = bringsOut(r, l), what = `- ${CALLS[l.kind]}: ${words(l)}.`;
+    const how = bringsOut(r, l), what = `- ${CALLS[l.kind]}: ${words(l)}.${onThem(r, l)}`;
     if (l.open) return l.kind === "hides" ? `- ${CALLS.hides}: nothing is written of it. If something in this prompt is what they would be keeping from ${you} (a quest's secret, a thing they did, a claim of theirs you know to be false), it is that: ${how === "plain" ? "bring it out" : "show what it is about, and not the thing itself"}. Otherwise THEY KEEP NOTHING FROM ${you.toUpperCase()} THAT MATTERS HERE: say that plainly, as an answer worth having, and invent nothing.`
       : `- ${CALLS[l.kind]}: nobody has written it. Settle it now, from who they are and what they are doing here: one plain line, and it stands from now on. Show it.`;
-    if (how === "shape") return `${what} ⛔ NOT THE THING ITSELF: ${r.is.includes("hides") ? "it goes too deep for this craft at this rank" : "this craft sees only that it is there"}. Show that they are keeping something back, what it is about, and how heavy it sits on them.`;
+    if (how === "shape") return `${what} ⛔ NOT THE THING ITSELF: ${r.is.includes("hides") ? "it goes too deep for this craft at this rank" : "this craft sees only that it is there"}. Show that they are keeping something back, what it is about, and how heavy it sits on them. ${CUT}`;
     return `${what} ${l.kind === "hides" ? "THE ROLL WON IT: bring it out, this beat, in words that can't be missed. This is the one time what they keep back is told." : "Show it: the player has earned it."}${r.degree === "crit_success" ? " And what is under it: why, or since when." : ""}`;
   };
   return [`${r.craft} LANDED ON ${r.name.toUpperCase()}. Give what it found, this beat, as this craft gives it ${can}:`, shutBy, closed, ...r.lines.map(tell),

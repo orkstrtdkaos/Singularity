@@ -646,6 +646,10 @@
       "additionalProperties": false,
       "description": "What they wanted and hid the last time they were asked, so their mind can say whether it has changed (`npcmind.js`, `rememberMind`).",
       "properties": {
+        "lately": {
+          "type": "string",
+          "description": "CCODE-818: what they wanted the last time they were asked in short, at the edge of a scene. Gone once they are asked in full."
+        },
         "wants": {
           "type": "string"
         },

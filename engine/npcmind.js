@@ -6,8 +6,10 @@
 // down the road), and a mind that is handed a secret says it. So the packet is built here from the person's own record, their own word, what they have been told,
 // and the beats they were in. Nothing is copied over from the GM's context.
 // ⛔ WHO THINKS IS WHOEVER THE TURN TOUCHES (Erik: "the agents will determine who needs to think that round"): the ones spoken to, the one the act is turned on, and anybody here whose standing has
-// moved since they last thought. They are asked at the same time, so three take no longer than one. A turn that touches nobody has no call. `most` is only a rail for a crowd, because each of them is a
-// call on the owner's key. It is on in developer play only, and with it off a turn is sent exactly as it was.
+// moved since they last thought. They are asked at the same time, so three take no longer than one. It is on in developer play only, and with it off a turn is sent exactly as it was.
+// ⛑ CCODE-818 · MORE THINKING, FOR EVERYONE (§16; Erik, 12-13 22:37: "This sounds like an argument for more thinking in general"). THE SCENE DECIDES HOW MANY PEOPLE THINK, AND NOT THE CHARACTER. Wick looked at
+// Aske's boots for six turns and nothing ever said why, because nobody had spoken to Wick. So everybody the last telling showed doing something is asked too: a look, a step or a held breath is enough. Two kinds:
+// in full, for whoever the turn turns on (`full` of them at the most), and SHORT, for the edges of the scene (`short` of them): what they want and the one thing they do about it, on the cheap model, never on a sheet.
 // ⛑ A MIND REMEMBERS. What somebody wanted and kept back last time is handed to them next time, or the same man hides one thing at noon and another at dusk. And their sheet grows from it, by rule and
 // not by anybody's leave (`npcgrown.js`). ⛔ CCODE-800 (Aevi's §12e): what they want in this minute is for the telling, and never goes on their sheet. What lasts changes when something that HAPPENED TO
 // THEM changed it, so everything in their packet that happened is numbered, and a change has to give the number.
@@ -24,7 +26,8 @@ import { comingFor } from "./tocome.js"; // CCODE-811
 /** How a fight with them ended, as they would say it (CCODE-814). */
 export const ENDED = { opponent_fell: "they put you down", opponent_yielded: "you gave way to them", yielded: "they gave way to you", fled: "they broke away from you", player_overcome: "you beat them", incapacitated: "you put them down", stalemate: "neither of you could finish it" };
 
-export const MIND = { met: 2, stayed: 2, beats: 3, wait: 15000, words: 220, most: 4 };
+/** `full` and `short`: how many of each a turn may ask, the same for every character. `shortWait`: somebody at the edge never holds up the turn. `shortBeats`: how much of the scene they are read. */
+export const MIND = { met: 2, stayed: 2, beats: 3, wait: 15000, words: 220, full: 2, short: 4, shortWait: 8000, shortBeats: 2, newest: 1600 };   // `newest`: how much of the last telling they are read, in characters. It was 700, and the end of it is where people are left standing
 
 const plain = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 /** A word that is half the people in the valley is not a name. */
@@ -35,11 +38,19 @@ const parts = p => [...new Set(called(p).flatMap(n => n.split(" ")))].filter(w =
  *  question face to face without being asked what he wanted (Aevi, 12-13). */
 const firstOf = p => new Set(called(p).map(n => n.split(" ").find(w => w.length >= 4 && !TITLES.has(w))).filter(Boolean));
 /** Where in these words somebody is named: by any name they go by, by their first name, or by another part of one nobody else here shares. -1 when they aren't. */
-const namedAt = (p, text, rest = []) => {
+const namedAt = (p, text, rest = []) => { const at = spotsOf(p, text, rest).at; return at.length ? Math.min(...at) : -1; };
+/** Everywhere they are named in it, and the words as they were searched. */
+function spotsOf(p, text, rest = []) {
   const t = rest.flatMap(called).filter(n => n.includes(" ")).reduce((s, n) => s.replaceAll(` ${n} `, ` ${"·".repeat(n.length)} `), ` ${plain(text)} `), shared = new Set(rest.flatMap(parts)), first = firstOf(p), firsts = new Set(rest.flatMap(o => [...firstOf(o)]));
-  const at = [...called(p), ...parts(p).filter(w => !shared.has(w) || (first.has(w) && !firsts.has(w)))].map(n => t.indexOf(` ${n} `)).filter(i => i >= 0);
-  return at.length ? Math.min(...at) : -1;
-};
+  const at = [...called(p), ...parts(p).filter(w => !shared.has(w) || (first.has(w) && !firsts.has(w)))].flatMap(n => { const all = []; for (let i = t.indexOf(` ${n} `); i >= 0; i = t.indexOf(` ${n} `, i + 1)) all.push(i); return all; });
+  return { t, at };
+}
+const AFTER = new Set("to at of from beside behind with by for near past toward towards between about on over under like than against without onto before after around upon into".split(" "));
+/** DOES THE TELLING SHOW THEM DOING ANYTHING (CCODE-818)? Named outside what anybody says, and not only as the end of somebody else's act ("to Hessa", "beside Dray"). A look counts, and so does a held breath. Pure. */
+export function actsIn(p, text, rest = []) {
+  const { t, at } = spotsOf(p, String(text || "").replace(/["“][^"”\n]*(?:["”]|\n|$)/g, " . "), rest);
+  return at.some(i => !AFTER.has(t.slice(0, i).trim().split(" ").pop()));
+}
 
 /** Have they been part of this story? Somebody met once at a stall has no mind of their own yet. */
 export const matters = (p, drives = null) => !!p && !p.heardOf && !/^(?:dead|gone)/i.test(p.status || "") &&
@@ -51,14 +62,15 @@ const ALL = /\b(?:every(?:one|body)|all of (?:you|them)|both of (?:you|them)|(?:
 /** Has anything moved for them since they last thought? Somebody who never has isn't waiting to. */
 const moved = (p) => !!p.mind && ((Number(p.relationship) || 0) !== (Number(p.mind.rel) || 0) || (p.statusNote || "") !== (p.mind.note || ""));
 
-/** WHOSE MINDS. Of the people here who matter: the ones the player's words name, in the order they name them; when everybody is spoken to, the ones it matters to most; else the only one here, when the
+/** WHO THE TURN IS ABOUT, and who is at the edge of it. Of the people here who matter: the ones the player's words name, in the order they name them; when everybody is spoken to, the ones it matters to most; else the only one here, when the
  *  last telling was with them. Then the one the act is turned on (`target`), and whoever's standing has moved since they last thought. `here` is the scene's own list of names. `not` is whoever is
- *  played by somebody (or travels with them, and has a place of their own in the telling), `threads` the scene's open ends, `turns` the tellings so far. At most `MIND.most`. Pure.
+ *  played by somebody, `walking` whoever travels with the character (they have a place of their own in the telling, so they are only ever asked in short, when it showed them doing something, and last), `threads` the scene's open ends, `turns` the tellings so far. Pure.
+ *  Returns `on`, whoever the turn is turned on; `stirred`, whoever's standing has moved; and CCODE-818: `edge`, everybody else the player's words name or the last telling showed doing something, the ones nobody has ever asked first.
  *  ⛔ CCODE-810 (the spec's §12): SOMEBODY JUST MET, AND STILL HERE, HAS ONE TOO, when it is them who are spoken to. Two tellings with them in it is enough to be somebody. And one the scene names who has no
  *  record yet is asked all the same (`fresh`): Tobiah Orrin stood in front of Halvard for eight turns, was asked three questions, and was nobody to this. */
-export function whoseMinds(character, { here = [], words = "", last = "", not = [], drives = {}, target = "", threads = [], turns = [] } = {}) {
-  const out = new Set(not.map(plain)), names = here.map(plain), everyone = Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).filter(p => p.name);
-  const reg = everyone.filter(p => !called(p).some(n => out.has(n))), free = here.filter(h => !out.has(plain(h)) && !seatOf(h, not.map(n => ({ name: n }))) && plain(h) !== plain(character?.name));   // a listing that is somebody else's seat is nobody's here
+function weigh(character, { here = [], words = "", last = "", not = [], walking = [], drives = {}, target = "", threads = [], turns = [] } = {}) {
+  const out = new Set([...not, ...walking].map(plain)), names = here.map(plain), everyone = Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).filter(p => p.name);
+  const reg = everyone.filter(p => !called(p).some(n => out.has(n))), free = here.filter(h => !out.has(plain(h)) && !seatOf(h, [...not, ...walking].map(n => ({ name: n }))) && plain(h) !== plain(character?.name));   // a listing that is somebody else's seat is nobody's here
   const seats = new Map(free.map(h => [h, seatOf(h, everyone)?.id || null])), taken = new Set(seats.values());
   const fresh = free.filter(h => !seats.get(h) && /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){0,2}$/u.test(String(h).trim()) && !/^(?:the|an?)\s/i.test(h)).map(h => ({ id: plain(h).replace(/ /g, "-"), name: String(h).trim(), fresh: true }));
   const present = [...reg.filter(p => taken.has(p.id) || called(p).some(n => names.some(h => h === n || h.startsWith(`${n} `) || n.startsWith(`${h} `) || n.endsWith(` ${h}`)))), ...fresh];
@@ -66,14 +78,24 @@ export function whoseMinds(character, { here = [], words = "", last = "", not = 
   // CCODE-796 (Aevi, on Corv): somebody met once has no mind of their own, and the one a mystery turns on has usually been met once. One the scene's own loose ends name is somebody it turns on.
   const loose = [].concat(threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")).join(" . ");
   const able = present.filter(p => matters(p, drivesOf(drives[p.id], p) || (loose && namedAt(p, loose, present.filter(o => o !== p)) >= 0)));
-  const others = (p) => present.filter(o => o !== p), here2 = p => able.includes(p) || stayed(p), at = present.filter(here2).map(p => ({ p, i: namedAt(p, words, others(p)) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i).map(x => x.p);
+  const beside = everyone.filter(p => !present.includes(p) && called(p).some(n => out.has(n))), others = (p) => [...present, ...beside].filter(o => o !== p), here2 = p => able.includes(p) || stayed(p), at = present.filter(here2).map(p => ({ p, i: namedAt(p, words, others(p)) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i).map(x => x.p);
   const known = present.filter(p => !p.fresh), only = known.length === 1 ? known[0] : !known.length && fresh.length === 1 ? fresh[0] : null;
   const elsewhere = !at.length && present.some(p => namedAt(p, words, others(p)) >= 0);   // they are talking to somebody the story has made nothing of yet
   const spoken = at.length ? at : elsewhere ? []
     : ALL.test(words) ? [...able].sort((a, b) => Math.abs(Number(b.relationship) || 0) - Math.abs(Number(a.relationship) || 0) || (Number(b.met) || 0) - (Number(a.met) || 0))
       : only && here2(only) && namedAt(only, last) >= 0 ? [only] : [];
-  return [...new Set([...spoken, ...present.filter(p => target && namedAt(p, target, others(p)) >= 0 && here2(p)), ...able.filter(moved)])].slice(0, MIND.most);
+  const played = new Set(not.map(plain)), mates = beside.filter(p => !called(p).some(n => played.has(n)) && !/^(?:dead|gone)/i.test(p.status || "") && actsIn(p, last, others(p)));
+  const alive = present.filter(p => !/^(?:dead|gone)/i.test(p.status || "")), does = alive.filter(p => actsIn(p, last, others(p))).map(p => ({ p, i: namedAt(p, last, others(p)) })).sort((a, b) => a.i - b.i).map(x => x.p);   // in the order the telling came to them
+  return { on: [...new Set([...spoken, ...present.filter(p => target && namedAt(p, target, others(p)) >= 0 && here2(p))])], stirred: able.filter(moved),
+    edge: [...new Set([...alive.filter(p => namedAt(p, words, others(p)) >= 0), ...does.filter(p => !p.mind), ...does, ...mates])] };
 }
+/** WHO THINKS THIS TURN, and how much: `{full, short}`. In full, whoever it is turned on, and with room left whoever's standing has moved since they were last asked in full. Short, everybody else who has a part in it. Pure. */
+export function whoThinks(character, o = {}) {
+  const { on, stirred, edge } = weigh(character, o), full = [...new Set([...on, ...stirred.filter(p => p.mind?.wants)])].slice(0, MIND.full);
+  return { full, short: [...new Set([...on, ...edge, ...stirred])].filter(p => !full.includes(p)).slice(0, MIND.short) };
+}
+/** Everybody the turn is about, the nearest first, whatever there is room for. Pure. */
+export const whoseMinds = (character, o = {}) => { const { on, stirred } = weigh(character, o); return [...new Set([...on, ...stirred])]; };
 /** The first of them, or null. Pure. */
 export const whoIsAddressed = (character, o) => whoseMinds(character, o)[0] || null;
 
@@ -89,7 +111,7 @@ const keyOf = s => plain(s).slice(0, 80);
 /** EVERYTHING THEY KNOW: `text`, as lines, and `things`, the happenings in it by number, each with how many days `ago` it was (null when nobody wrote the day down). `turns`: the beats of this scene, as
  *  the game keeps them. `today` is the player's own day, which the record's days are in. ⛔ A beat they were not in is left out, and so is what was told to the player alone. CCODE-810: and of the record, what
  *  they saw, heard said or have been told, as they have it: a thing that ended behind their back is still so to them. Pure. */
-export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, now = null, rung = rungOf(person) } = {}) {
+export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, now = null, rung = rungOf(person), beats: many = MIND.beats } = {}) {
   const things = [], since = d => (d != null && today != null && Number.isFinite(Number(d)) ? Math.max(0, today - Number(d)) : null);
   const thing = (shown, { text = shown, ago = null } = {}) => { const t = { n: things.length + 1, text: smartClamp(String(text).replace(/\s+/g, " ").trim(), 200), key: keyOf(text), ago }; things.push(t); return `(${t.n}) ${shown}`; };
   const you = character?.name || "the traveler", said = (character?.establishedFacts || []).filter(Boolean), d = drivesOf(drives, person, { day, rung }) || {}, was = person.mind || {}, much = RUNGS[rung];
@@ -99,7 +121,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
   const theirs = theirView(character, person, { most: much.facts, skip: t => NOT_THEIRS.test(t) || [...(person.knownFacts || []).slice(-much.facts), person.statusNote].some(k => k && sameThing(String(k), t)) });
   const temper = temperOf(personality || person.personality || null, { words: dialWords });
   const rel = Number(person.relationship) || 0;
-  const beats = turns.filter(t => t && typeof t === "object" && t.narration && namedAt(person, `${t.narration} ${t.player || ""}`) >= 0).slice(-MIND.beats);
+  const beats = turns.filter(t => t && typeof t === "object" && t.narration && namedAt(person, `${t.narration} ${t.player || ""}`) >= 0).slice(-many);
   const text = [
     `YOU: ${person.name}${person.title ? `, ${person.title}` : ""}${person.role ? `. ${smartClamp(person.role, 120)}` : ""}${person.pronouns ? ` (${person.pronouns})` : ""}. ${smartClamp(describedNow(person), 400)}`,
     person.trueName && person.nameUnknown ? `Your real name is ${person.trueName}. ${you} doesn't know it.` : null,
@@ -109,6 +131,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     list("What you want in life:", d.wants, 3 + much.wants), list("What you fear:", d.fears, 3 + much.fears), list("You push back when:", d.pushesBackWhen, 3), list("What you refuse, whoever asks it:", d.refuses, much.refuses), list(`What you keep to yourself, and ${you} doesn't know:`, d.keepsBack, 3 + much.hides),
     rung === "legend" ? list("What you wanted once, and don't any more:", onceWanted(person), 3) : null,
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
+    was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)}` : null,   // CCODE-818
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
     list("What you know and have lived through:", person.knownFacts, much.facts), list(`What has passed between you and ${you}:`, (person.history || []).filter(h => h && !NOT_THEIRS.test(h)).slice(-5).map(h => { const [, d, what] = /^\[d(\d+)\]\s*([^]*)$/.exec(h) || [null, null, h]; return thing(h, { text: what, ago: since(d) }); }), 5, 250),
     list("What you have seen, heard or been told, and take to be so:", theirs.map(v => { const ago = since(v.day); return thing(`${v.text}${v.as === "told" ? " (You weren't there: you were told.)" : ""}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: v.text, ago }); }), much.facts, 380),
@@ -117,7 +140,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     list(`What you have told ${you}:`, own.map(f => thing(theirWord(f), { text: f.text, ago: since(f.day) })), 6, 370), list(`What ${you} has told you, and you take it to be so:`, toldThem.map(f => thing(f.text, { ago: since(f.day) })), 4, 310),
     list(`You have fought ${you}:`, (character?.fought?.[person.id] || []).map(f => { const ago = since(f.day), said = `${f.place ? `At ${f.place}, ` : ""}${ENDED[f.how] || "it ended"}.${f.wanted ? ` You had wanted: ${f.wanted}${/[.!?]$/.test(f.wanted) ? "" : "."}` : ""}${f.hurtBy ? ` What told against you most: ${f.hurtBy}.` : ""}${f.worked ? ` What worked best for you: ${f.worked}.` : ""}`; return thing(`${said.replace(/^./, c => c.toUpperCase())}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: said, ago }); }), 3, 420),   // CCODE-814
     place ? `WHERE: ${String(place).replace(/[.\s]+(?=,|$)/g, "")}${when ? `, ${when}` : ""}.` : null,
-    beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; what ${you} thinks or notices there, you can't see):\n${beats.map(t => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
+    beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; what ${you} thinks or notices there, you can't see):\n${beats.map((t, i) => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, i === beats.length - 1 ? MIND.newest : 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
   ].filter(Boolean).join("\n");
   return { text, things, thing };
 }
@@ -143,6 +166,30 @@ Reply with one JSON object and nothing else:
     : `"changed": null, or {"what": "wants, fears, refuses or hides", "now": "how it is from now on", "was": "the line above that it takes the place of, or empty", "because": the number}`}}`;
   const user = `${text}\n\nNOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}${reached ? `\n${reached}` : ""}\n\nWhat do you want, and what do you do?`;
   return { system, user, things };
+}
+
+/** What the last telling showed them doing, in its own sentences. `here`: the names of the others in the scene, so a namesake who is elsewhere takes nothing from them. Pure. */
+export function shownDoing(character, person, last, here = null) {
+  const rest = Object.entries(character?.npcRegistry || {}).filter(([id, p]) => p?.name && (p.id || id) !== person.id && (!here || called(p).some(n => here.some(h => plain(h) === n)))).map(([, p]) => p);
+  return smartClamp(String(last || "").split(/(?<=[.!?…]["”]?)\s+/).filter(s => actsIn(person, s, rest)).slice(-3).join(" "), 420);
+}
+/** THE SHORT QUESTION (CCODE-818), for somebody at the edge of it. ⛔ The look they were given had a reason, and this is where it is found: in front of them, and never an event nobody wrote down. Pure. */
+export function shortAsk(character, person, { words = "", degree = null, ratingLine = "", ...know } = {}) {
+  const you = character?.name || "the traveler", { text } = whatTheyKnow(character, person, { ...know, rung: "passing", beats: MIND.shortBeats }), shown = shownDoing(character, person, [...(know.turns || [])].reverse().find(t => t?.narration)?.narration, know.here || null);
+  const system = `You are ${person.name}, one person in a story, standing at the edge of what is going on. You are not its narrator and you are nobody else.
+${shown ? "Say why you did what you were just shown doing, what YOU want right now, and the one small thing you do next." : "Say what YOU want right now, and the one small thing you do about it."}
+${shown ? `- "why" is the reason under the look, the step or the silence: what you wonder, fear, hope or remember, or who you worry for. It is about you and not about the question everybody is busy with. ⛔ It is no new clue: if it turns on something you see, wonder about it, and don't say there is a mark or a thing there that nobody has described.
+` : ""}- What you want is your own. If the whole room wants it, want something nearer to you.
+- You know only what is written below. Never make up an event, a place or a person, and never say you know what nobody told you. Somebody whose name isn't written below, you call by what they are to you.
+- What ${you} does, and how it goes, is already decided, and ${you} isn't yours to speak for. It isn't your moment: what you do is small, and doesn't take it over.
+- At most 20 words each. Plain words.${ratingLine ? `\n- ${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
+Reply with one JSON object and nothing else: {${shown ? `"why": "the reason for what you were just shown doing", ` : ""}"wants": "what you want right now", "would": "the one small thing you do next, which somebody could see or hear"${shown ? `, "keep": true if you would not want ${you} to know the why, false if you wouldn't mind` : ""}}`;
+  return { system, user: `${text}${shown ? `\n\nWHAT YOU WERE JUST SHOWN DOING: ${shown}` : ""}\n\nNOW: ${you} — ${smartClamp(words || "waits.", 500)}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}\n\nWhat do you want, and what do you do?`, things: [] };
+}
+/** The short answer, bounded. Pure. */
+export function readShort(raw) {
+  const o = typeof raw === "string" ? parseLooseJSON(raw) : raw, t = k => { const x = typeof o?.[k] === "string" ? smartClamp(o[k].replace(/\s+/g, " ").trim(), MIND.words) : ""; return /^(?:nothing|none|no|empty|null|n\/a)\.?$/i.test(x) ? "" : x; };
+  return t("wants") || t("why") ? { ...(t("why") ? { why: t("why"), ...(o.keep === true || /^(?:true|yes)$/i.test(String(o.keep || "")) ? { keep: true } : {}) } : {}), wants: t("wants"), does: t("would") || t("does") } : null;
 }
 
 const KIND = { want: "wants", fear: "fears", refuse: "refuses", hide: "hides" };
@@ -178,26 +225,40 @@ export function mindForGM(person, mind) {
     mind.hides && `- keeps back: ${mind.hides} ${known ? `(The character has read this in them already${known.day != null ? `, on day ${known.day}` : ""}${known.felt ? ", and they know it" : ", and they don't know that"}. It is out between those two and nobody else.)` : "⛔ NEVER state this. A sign of it may show, and only a roll that won it brings it out."}`,
     `Tell them from this, in your own words and voice. It is what they bring to the beat and not the whole of it: tell the beat as fully as you would without it. Where the roll, a rule or an established fact says otherwise, that stands. It is ${person.name}'s alone: it decides nothing for the character, and nobody else here knows it.`].filter(Boolean).join("\n");
 }
-/** All of them, one after another. Null when nobody answered. Pure. */
-export const mindsForGM = (asked = []) => asked.filter(a => a?.mind).map(a => mindForGM(a.person, a.mind)).join("\n\n") || null;
+/** The ones at the edge, together, in a line each (CCODE-818). What they want is the reason for what they were shown doing, so it has to come out somewhere; and it is still not their scene. Null when there are none. Pure. */
+export function edgesForGM(asked = []) {
+  const end = s => String(s).replace(/[.\s]+$/, ""), all = asked.filter(a => a?.mind && a.short), open = all.find(a => a.mind.why && !a.mind.keep);   // one a beat has its reason out, and no more than one: it isn't their scene
+  const l = all.map(a => `- ${a.person.name}${a.mind.why ? `. Why they did what you last showed them doing: ${end(a.mind.why)}.${a.mind.keep ? " ⛔ They keep that back: a sign of it may show, and only a roll that won it brings it out." : a === open ? " They wouldn't mind that being known: let it out in this beat, plainly, in a few words of their own or somebody's asking." : ""} They want` : " wants"}: ${end(a.mind.wants) || "to be left out of it"}.${a.mind.does ? ` Would: ${end(a.mind.does)}.` : ""}`);
+  return l.length ? `AT THE EDGE OF IT, each worked out apart, from only what they know:\n${l.join("\n")}\nThe beat stays with whoever it is about. Beyond that, give one or two of them a touch where there is room. A look nobody ever explains is worse than none. Each is theirs alone: it decides nothing for the character, and nobody else here knows it.` : null;
+}
+/** All of them, one after another, and the edges last. Null when nobody answered. Pure. */
+export const mindsForGM = (asked = []) => [...asked.filter(a => a?.mind && !a.short).map(a => mindForGM(a.person, a.mind)), edgesForGM(asked)].filter(Boolean).join("\n\n") || null;
 
 /** Ask them. Never throws, and never holds a turn longer than `wait`: whatever goes wrong, the turn is told without it and `error` says why. */
-export async function askMind(character, person, ask = {}, { call = callClaude, wait = MIND.wait, now = () => Date.now() } = {}) {
+export async function askMind(character, person, ask = {}, { call = callClaude, short = false, wait = short ? MIND.shortWait : MIND.wait, now = () => Date.now() } = {}) {
   const at = now(); let meta = null, timer = null;
-  const done = (more) => ({ id: person.id, who: person.name, ms: now() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, model: meta?.model || null, ...more });
+  const done = (more) => ({ id: person.id, who: person.name, ms: now() - at, read: meta?.usage ? (meta.usage.input_tokens || 0) + (meta.usage.cache_creation_input_tokens || 0) + (meta.usage.cache_read_input_tokens || 0) : 0, wrote: meta?.usage?.output_tokens || 0, model: meta?.model || null, ...(short ? { short: true } : {}), ...more });
   try {
-    const { system, user, things } = mindAsk(character, person, ask);
-    const raw = await Promise.race([call([{ role: "user", content: user }], { task: "npc-mind", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
-    const mind = readMind(raw, { things });
+    const { system, user, things } = (short ? shortAsk : mindAsk)(character, person, ask);
+    const raw = await Promise.race([call([{ role: "user", content: user }], { task: short ? "mind-short" : "npc-mind", system, onMeta: m => { meta = m; } }), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${Math.round(wait / 1000)} seconds`)), wait); })]);
+    const mind = short ? readShort(raw) : readMind(raw, { things });
     return mind ? done(keepNames(mind, { given: user, known: ask.known || [], offers: ask.offers || [] })) : done({ mind: null, error: "the answer had no mind in it" });
   } catch (err) { return done({ mind: null, error: smartClamp(String(err?.message || err), 160) }); } finally { clearTimeout(timer); }
+}
+
+/** ASK EVERYBODY AT ONCE (CCODE-818): a crowded scene costs one wait, not several. `askOf(person, i)` gives what each is asked with. Returns `{asked, ms, slowest}`: the answers, how long it took for all of them, and
+ *  how long the slowest one took. Never throws. */
+export async function askThem(character, { full = [], short = [] } = {}, askOf = () => ({}), { now = () => Date.now(), ...how } = {}) {
+  const at = now(), asked = await Promise.all([...full.map(p => [p, false]), ...short.map(p => [p, true])].map(async ([person, edge], i) => ({ person, ...(await askMind(character, person, askOf(person, i), { ...how, now, short: edge })) })));
+  return { asked, ms: now() - at, slowest: Math.max(0, ...asked.map(a => a.ms || 0)) };
 }
 
 // ── WHAT STAYS WITH THEM ──
 /** Once the turn is lived: they remember what they wanted and how things stood with them then, and their sheet grows by its own rules (`npcgrown.growFrom`). Changes `entry`; returns what was written
  *  on the sheet, and why a change they spoke of wasn't. */
-export function rememberMind(entry, mind, { day = null, drives = null } = {}) {
+export function rememberMind(entry, mind, { day = null, drives = null, short = false } = {}) {
   if (!entry || !mind) return { wrote: [], refused: "" };
+  if (short) { entry.mind = { ...(entry.mind || {}), lately: [mind.why, mind.wants].filter(Boolean).join(" ") || "", day, rel: Number(entry.relationship) || 0, note: entry.statusNote || "" }; return { wrote: [], refused: "" }; }   // CCODE-818: never on their sheet, and what they said in full stays
   const out = growFrom(entry, mind, { day, drives });
   entry.mind = { wants: mind.wants || "", hides: mind.hides || "", day, rel: Number(entry.relationship) || 0, note: entry.statusNote || "" };
   return out;
@@ -206,10 +267,20 @@ export function rememberMind(entry, mind, { day = null, drives = null } = {}) {
 /** The trial's own record, on the save, for the dev report: how often, how long, what it cost, the last few minds, and the last few turns told both ways with which one read better. Changes `log` and returns it. */
 export function noteMind(log, r, at = new Date().toISOString()) {
   const l = log || { since: at, asked: 0, failed: 0, ms: 0, read: 0, wrote: 0, last: [], pairs: [], better: { with: 0, without: 0, same: 0 } };
+  if (r.short) {   // CCODE-818: the short ones have a tally of their own, or the two kinds would hide each other's cost
+    const s = l.short = l.short || { since: at, asked: 0, failed: 0, ms: 0, read: 0, wrote: 0, last: [] };
+    s.asked++; s.ms += r.ms || 0; s.read += r.read || 0; s.wrote += r.wrote || 0; if (!r.mind) s.failed++;
+    s.last = [...s.last, { at, who: r.who, ms: r.ms, ...(r.mind || { error: r.error }) }].slice(-12); return l;
+  }
   l.asked++; l.ms += r.ms || 0; l.read += r.read || 0; l.wrote += r.wrote || 0;
   if (!r.mind) l.failed++;
   l.last = [...l.last, { at, who: r.who, ms: r.ms, ...(r.mind || { error: r.error }) }].slice(-10);
   return l;
+}
+/** A scene's thinking, all told (CCODE-818): how many were asked, how long the turn waited for them, and how long the slowest one alone took. Changes `log` and returns it. */
+export function noteScene(log, { full = 0, short = 0, ms = 0, slowest = 0 }, at = new Date().toISOString()) {
+  if (!log) return log; const s = log.scenes = log.scenes || { turns: 0, people: 0, ms: 0, over: 0, last: [] };
+  s.turns++; s.people += full + short; s.ms += ms; s.over = Math.max(s.over, ms - slowest); s.last = [...s.last, { at, full, short, ms, slowest }].slice(-8); return log;
 }
 export function notePair(log, { who, mind, withIt, without }, at = new Date().toISOString()) {
   // CCODE-800: how long each was. The first two pairs ran shorter with the help than without, and the texts here are cut too short to show by how much.

@@ -83,7 +83,7 @@ export function routeSaid(log) {
 
 /** The whole report, derived from the save plus the small tallies play keeps. Pure — no I/O, no globals,
  *  so the suite can build one from a fixture and assert its shape without a browser or a network. */
-export function buildDevReport(character, { build = null, vocabulary = [], promptRows = null, promptBlocks = null, orders = null, nameTags = null, contentCounts = null, field = null } = {}) {
+export function buildDevReport(character, { build = null, vocabulary = [], promptRows = null, promptBlocks = null, orders = null, nameTags = null, placeNames = null, contentCounts = null, field = null } = {}) {
   const c = character || {};
   // ⛔ SNG-547 O5: a dropped axis is a CONTRACT failure — the model answered the shape wrongly and the turn
   // read as clean. It belongs beside the op-emission counts, which is the other place this report says "the
@@ -183,6 +183,7 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     promptRows: promptRows || null,
     promptBlocks: promptBlocks || null,   // CCODE-821: how often each part of the prompt changes, and how much of it from the top is what was sent last turn
     orders: orders || null,   // CCODE-827: the orders the prompt has been put in, and for each how many tellings, what they cost to read, how much came from the cache, and how often something went wrong; `better`, the votes on one turn told both ways
+    placeNames: placeNames || null,   // CCODE-837: places said, against the map
     nameTags: nameTags || null,   // CCODE-822: how many of the names in a telling say who they are
     route: routeSaid(c._routes),   // CCODE-832 (§21): how many acts the code sent to a scene, a journey or a fight, how many of those belonged elsewhere (`missed`), and the last few of them in the player's words
     world: contentCounts || null,

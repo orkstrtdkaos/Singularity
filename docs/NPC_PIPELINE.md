@@ -45,7 +45,7 @@ derivations of the same count is the defect that put `certify_counts` at 125 aga
 
 ⛔ **DOOR 5 WAS UNEVEN BY PLACE, AND THIS FILE KEPT SAYING SO AFTER IT WAS NOT.** On 09-08 a person minted in Millbrook fielded nothing; Aevi's home map (09-08) and Erik's distance rung (09-09) closed that in play, while this file minted with a bare context and went on reporting it. ⚠️ And the GM's own mint had no tradition index (CCODE-716), so for a person the GM made the role and skills rungs were dead and the Maw read a neighbour's tradition. ⛑ Every door now affiliates against `affiliationWorld`, and so does this file.
 
-⚑ **`readDomains` WALKS FOUR RUNGS** — model-authored · the ROLE string naming a tradition · `skillsObserved` · the REGION’S home tradition (Aevi's map, then the index). ⛑ **56 of 56 regions** have a home tradition; **0 of 183 locations** fall through to Erik's distance rung — the nearest home within the limit.
+⚑ **`readDomains` WALKS FOUR RUNGS** — model-authored · the ROLE string naming a tradition · `skillsObserved` · the REGION’S home tradition (Aevi's map, then the index). ⛑ **56 of 56 regions** have a home tradition; **0 of 184 locations** fall through to Erik's distance rung — the nearest home within the limit.
 
 ➡️ **A person minted in the Maw practises `abyssal` (5 crafts); the same person minted in Millbrook practises `mason` (6 crafts).**
 

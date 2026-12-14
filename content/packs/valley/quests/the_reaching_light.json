@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "the_reaching_light",
+ "placeFrom": "player",
  "name": "The Reaching Light",
  "region": "valley",
  "tier": "legendary",
@@ -20,6 +21,7 @@
  "stages": [
   {
    "id": "s1",
+   "placeFrom": "player",
    "title": "The light that reaches",
    "objective": "Notice what has been following you since you left the forest.",
    "condition": "Survive or attend to a beat where the substrate-light turns toward Aelyn — a too-exact radiance at the treeline, a directive-signal that flags her as 'anomaly, do-not-consume,' the first word spoken across the distance.",
@@ -29,6 +31,7 @@
   },
   {
    "id": "s2",
+   "placeFrom": "player",
    "title": "The mother's last word",
    "objective": "Understand what your mother did and did not tell you.",
    "condition": "Reach a memory, a keepsake, a nature-keeper who knew the old story, OR let the green current in Aelyn surface enough to feel the shape of the truth: the man who hid her people and the light that reaches for her are the same being.",
@@ -38,6 +41,7 @@
   },
   {
    "id": "s3",
+   "placeFrom": "player",
    "title": "The anomaly and the daughter",
    "objective": "Let him get close enough to be touched — or to touch.",
    "condition": "A meeting: Aelyn and Caelum in proximity, where her living current reaches him the way nature once did. His fallen light flickers toward memory; the two words he cannot reconcile — 'anomaly' and something he has no directive for — collide.",

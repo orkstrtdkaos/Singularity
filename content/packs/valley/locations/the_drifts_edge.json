@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "the_drifts_edge",
+ "name": "The Drift's Edge",
+ "aliases": [
+  "The Edge of the Drift"
+ ],
+ "regionId": "the_echo_vale",
+ "communityId": null,
+ "spectrum": {
+  "mechanical_spiritual": 0.4,
+  "concrete_abstract": 0.6,
+  "death_life": -0.2
+ },
+ "tags": [
+  "wild",
+  "sonic",
+  "open",
+  "spreading"
+ ],
+ "connections": [
+  "harmonic_heights_terrace"
+ ],
+ "descriptionSeed": "Where the meaningless singing begins. On the near side are grass, a track and a few old field walls. On the far side a pale fog of shapes stands in the same grass, and every one of them is singing with nothing in it. The line between the two is plain enough to put a foot across. It is further from the Sunken Choir than it was last month, and nearer the Heights.",
+ "loreRefs": [
+  "valley_primer"
+ ],
+ "npcsPresent": [],
+ "encounterFlavor": "Voices with no words and no feeling in them. Birds that turn back at the same invisible line. A marker stake somebody drove in last week, now well inside the fog.",
+ "dangerLevel": 3,
+ "questSeeds": [
+  "Somebody from the Heights has been driving stakes along the edge to show how far it has come, and the last three rows are inside it now"
+ ],
+ "encounterSeeds": [],
+ "poleIntensity": {
+  "spiritual": 0.4,
+  "abstract": 0.6,
+  "death": 0.2
+ },
+ "axisVector": [
+  0,
+  0,
+  0,
+  0,
+  0.6,
+  0.4,
+  0,
+  -0.2,
+  0,
+  0,
+  0,
+  0
+ ],
+ "worldPos": {
+  "colatitude": 17.312,
+  "longitude": 110.142,
+  "depth": 0
+ },
+ "worldPosNote": "CCODE-837: two days' walk out from the Heights, on the way to the Sunken Choir: where the edge stood on world day 166. `closes` says where it is on any other day.",
+ "closes": {
+  "from": "sunken_choir",
+  "toward": "harmonic_heights_terrace",
+  "daysOff": 2,
+  "onDay": 166,
+  "perDay": 0.03,
+  "nearest": 0.5,
+  "why": "Aevi's P80 and the quest's own words: \"its edge closer than it was\", \"the drift grows while you delay\". The drift spreads out from the Sunken Choir, and this is its near edge. A day's walk nearer in about a month, and it stops half a day short of the Heights: what happens there is a story's to tell, not a clock's."
+ },
+ "tier": "settlement",
+ "tierNote": "Nobody lives here. The world has three tiers, and a place that stands by itself more than a day from any other is this one, as the Sunken Choir is.",
+ "parentId": "disputed_zone_fringe",
+ "appearance": "Open upland grass with low broken field walls, cut across by the sharp front of a pale fog. Colourless figures stand in the fog with their mouths open. The near side is in ordinary daylight."
+}

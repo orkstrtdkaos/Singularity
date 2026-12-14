@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
  "id": "the_first_season",
+ "locationId": "longshore",
  "name": "The First Season",
  "region": "foothill_longshore",
  "tier": "epic",
@@ -16,6 +17,8 @@
  "stages": [
   {
    "id": "s1",
+   "locationId": "longshore",
+   "there": "People who might crew a ship, if they're asked and paid.",
    "title": "Fill the benches",
    "objective": "Get enough people to move her.",
    "condition": "⛑ `carriage.moves: crewed` means BELOW `needsCrew` SHE DOES NOT SAIL. ⚠️ `SPEC_hold_costs_crafts_and_hiring` §5: asking someone to WORK is a much lower bar than asking them to travel — known, not hostile, and paid.",
@@ -23,6 +26,8 @@
   },
   {
    "id": "s2",
+   "locationId": "longshore",
+   "there": "The ship at her landing, and a winter's bills.",
    "title": "A winter of upkeep",
    "objective": "Pay for her through a season.",
    "condition": "⚠️ Upkeep is charged whether or not she sails. ⛔ A `fishery` at sea produces; a `market` needs somewhere to sell. The features you chose are now the argument.",
@@ -30,6 +35,8 @@
   },
   {
    "id": "s3",
+   "locationId": "longshore",
+   "there": "The whole crew, deciding again.",
    "title": "The re-swearing",
    "objective": "Be voted back.",
    "condition": "⛑ Every person aboard decides again. ⚠️ Standing, wages paid, who came back, and whether you asked what THEY got out of it.",

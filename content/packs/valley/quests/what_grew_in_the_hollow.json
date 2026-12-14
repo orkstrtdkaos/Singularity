@@ -4,6 +4,8 @@
   {
    "schemaVersion": 1,
    "id": "what_grew_in_the_hollow",
+   "locationId": "the_old_warden_post",
+   "calledHere": ["the old post", "the hollow"],
    "name": "What Grew in the Hollow",
    "region": "the_palelands",
    "tier": "major",
@@ -24,6 +26,9 @@
    "stages": [
     {
      "id": "s1",
+     "locationId": "the_old_warden_post",
+     "site": "the hollow",
+     "there": "The ward you wove, closed from the inside.",
      "title": "The ward holds something in",
      "objective": "Notice that the boundary you wove is keeping something in as well as out — and that you permitted it.",
      "condition": "Come back to the hollow after time away and look at your own ward properly.",
@@ -34,6 +39,9 @@
     },
     {
      "id": "s2",
+     "locationId": "the_old_warden_post",
+     "site": "the hollow",
+     "there": "What has grown there, and the spear it answers to.",
      "title": "It knows the spear",
      "objective": "Establish what it is by what it responds to — and accept the answer.",
      "condition": "Try everything you know on it. One thing will get a response and it will not be the one you expect.",
@@ -44,6 +52,9 @@
     },
     {
      "id": "s3",
+     "locationId": "the_old_warden_post",
+     "site": "the hollow",
+     "there": "What has grown there, and nothing dead to ask about it.",
      "title": "Ask the dead, and get nothing",
      "objective": "Confirm the category by the failure of every craft you have.",
      "condition": "Use the craft you trust most and see what it tells you. Veth is worth asking.",
@@ -54,6 +65,9 @@
     },
     {
      "id": "s4",
+     "locationId": "the_old_warden_post",
+     "site": "the hollow",
+     "there": "What has grown there, with Pell and Veth beside you.",
      "title": "The naming",
      "objective": "Name it, or refuse to — and understand that both are permanent.",
      "condition": "Decide what this is. Pell should be there. So should Veth. Neither of them gets to decide it.",

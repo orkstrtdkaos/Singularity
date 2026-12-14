@@ -177,6 +177,7 @@ export function validateMapChange(change, { content = null, state = null, exists
     const p = c.pos || {};
     if (!Number.isFinite(Number(p.colatitude)) || !Number.isFinite(Number(p.longitude))) return { ok: false, why: "a place is moved to a point — { colatitude, longitude }" };
     if (loc?.carriage?.circuit) return { ok: false, why: `${loc.name || parsed.id} moves by its own circuit, not by being moved` };
+    if (loc?.closes) return { ok: false, why: `${loc.name || parsed.id} moves with the days, not by being moved` };
     if (loc?.worldPos) {
       const d = walkingDays(loc, { worldPos: { colatitude: Number(p.colatitude), longitude: Number(p.longitude) } });
       if (Number.isFinite(d) && d > MOVE_CAP_DAYS) return { ok: false, why: `that is ${d.toFixed(1)} days from where it stands — further than half a day is a new place founded, and the old one left behind` };
@@ -1008,7 +1009,7 @@ export function liveLocations(character, locations, { content = null, worldDay =
       const p = parseMapKey(k);
       if (!p) continue;
       const st = knownStateOf(character, k, { content });
-      if (p.cls === "place" && st.pos && Number.isFinite(Number(st.pos.colatitude)) && locations[p.id] && !locations[p.id].carriage?.circuit) {
+      if (p.cls === "place" && st.pos && Number.isFinite(Number(st.pos.colatitude)) && locations[p.id] && !locations[p.id].carriage?.circuit && !locations[p.id].closes) {
         const l = copy(p.id);
         l.movedFrom = { ...(locations[p.id].worldPos || {}) };
         l.worldPos = { ...(locations[p.id].worldPos || {}), colatitude: Number(st.pos.colatitude), longitude: Number(st.pos.longitude) };
@@ -1024,8 +1025,9 @@ export function liveLocations(character, locations, { content = null, worldDay =
     }
   }
   if (worldDay != null) for (const [id, l] of Object.entries(locations)) {
-    if (!l?.carriage?.circuit) continue;
+    if (!l?.carriage?.circuit && !l?.closes) continue;
     const live = positionedPlace(locations, id, { worldDay });
+    if (live?.closesAt) { const c = copy(id); c.worldPos = { ...live.worldPos }; c.closesAt = live.closesAt; }   // CCODE-837
     if (live?.circuitAt) { const c = copy(id); c.worldPos = { ...live.worldPos }; c.circuitAt = live.circuitAt; }
   }
   _live = { loc: locations, ch: character, key, out: out || locations };

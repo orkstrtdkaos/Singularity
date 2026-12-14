@@ -212,7 +212,7 @@ function placeNamesOf(l) {
   return [l?.name, ...(Array.isArray(l?.aliases) ? l.aliases : [])].map(n => String(n || "").toLowerCase().trim()).filter(Boolean);
 }
 /** ⛑ CCODE-689: `n` stands in `hay` as a whole word or phrase, not inside a longer word. */
-function wholeWordIn(hay, n) {
+export function wholeWordIn(hay, n) {
   const esc = n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`(^|[^\\p{L}\\p{N}])${esc}($|[^\\p{L}\\p{N}])`, "u").test(hay);
 }
@@ -288,6 +288,28 @@ export function leftTheRoom(setting, room) {
   const s = String(setting || "").trim().toLowerCase(), r = String(room || "").toLowerCase().replace(/^the\s+/, "").trim();
   if (!s || !r || wholeWordIn(s, r)) return false;
   return /^(?:outdoors|outside|out of doors|in the open|on the (?:[\w'’-]+\s+){0,3}(?:road|path|trail|track))\b/.test(s);
+}
+
+const roomPlain = (s) => String(s || "").toLowerCase().replace(/[’']s\b|[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/^the /, "");
+/** A room's own words: "Pell's Tar Kettle" is its tar kettle, whoever has it. */
+const roomWords = (name) => { const s = String(name || ""), own = roomPlain(s.replace(/\b\p{Lu}[\p{L}]*[’']s\b/gu, " ")).split(" ").filter(w => w.length > 2 && !/^(?:the|and|of|in|at|on)$/.test(w)); return own.length ? own : roomPlain(s).split(" ").filter(w => w.length > 2); };
+/** The kinds of spot a scene can open in, whole or with what is round it. */
+const A_SPOT = /\b(?:house|home|cottage|room|kitchen|yard|garden|stable|barn|cellar|loft|attic|porch|shop|stall|workshop|shed|sheds|hut|shack|lean-to|courtyard|corridor|passage|jetty|pier|dock|quay|wharf|boathouse|storehouse|storeroom|hall|inn|tavern|alehouse|mill|forge|smithy|chapel|shrine|temple|tower|market|square|library|school|bath|baths|gatehouse|infirmary|archive|registry|orchard|grove|arcade|street|lane|alley|stair|stairs|steps)\b/i;
+/** ⛔ CCODE-837 (F48, Maren at the tar kettle) — WHICH ROOM THE HEADER SHOULD NAME. It let go of one only when a scene opened "outdoors", so going from one shed to the next kept the first: the header said the net-menders' shed, and the
+ *  GM was told she was inside it, with the kettle three sheds off ticking beside her. → the room to show (one of `known`, or `room` itself), or null for the place with no room.
+ *  `said`: what the reply calls the spot, null for the open, undefined when it didn't say. ⛑ Without it the setting answers: the room it names; else the one on the header, until the setting opens in some other building. Pure. */
+export function roomNow(setting, room, known = [], said = undefined) {
+  const list = (known || []).filter(r => r?.name), text = ` ${roomPlain(setting)} `, inText = (w) => text.includes(` ${w} `);
+  const of = (name) => { const n = roomPlain(name), w = roomWords(name); return list.find(r => roomPlain(r.name) === n) || list.find(r => { const x = roomWords(r.name); return x.length && w.length && (x.every(y => w.includes(y)) || w.every(y => x.includes(y))); }) || null; };
+  if (said !== undefined) { if (!said) return room && inText(roomPlain(room.name)) ? room : null; const r = of(said); return r || (room && roomPlain(room.name) === roomPlain(said) ? room : null); }
+  if (!String(setting || "").trim()) return room || null;
+  if (room && (inText(roomPlain(room.name)) || roomWords(room.name).every(inText))) return room;
+  if (room && leftTheRoom(setting, room.name)) return null;
+  if (!room) return null;   // the setting alone puts nobody in a room: entering one is a step the story takes
+  const other = list.filter(r => r.slug !== room.slug && roomWords(r.name).length > 1 && roomWords(r.name).every(inText)).sort((a, b) => roomWords(b.name).length - roomWords(a.name).length)[0];
+  if (other) return other;
+  const opens = ` ${roomPlain(String(setting).split(/[,.;:—]/)[0])} `;
+  return A_SPOT.test(opens) && !roomWords(room.name).some(w => opens.includes(` ${w} `)) ? null : room;
 }
 
 /** ⛔ CCODE-749 (Aevi's F41, F48) — THE TELLING WENT SOMEWHERE AND THE HEADER DID NOT. A scene whose setting names a recorded place other than the one

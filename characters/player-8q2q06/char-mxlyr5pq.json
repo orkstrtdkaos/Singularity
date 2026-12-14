@@ -174,33 +174,21 @@
         "degree": "failure",
         "at": "2026-12-14T02:52:00.009Z",
         "day": 2
+      },
+      {
+        "player": "Ask Marrow what it sees in the dark under the pilings",
+        "summary": "Maren asked Marrow what it saw under the pilings; Marrow named something made and slow, low and left of the third post, and would say no more while Carol and Ilse went still.",
+        "narration": "You turn your head on the bench, slow, because the rib punishes quick things, and ask Marrow what it sees under the pilings. The bird shifts on its perch by your shoulder and does not answer at once. It looks out past the open end of the shed, where the lamp gives up and the dark begins, and the water slaps at the posts below.\n\n\"Net,\" Marrow says. Then, after a long moment, in a voice like a cold hinge: \"Not all net.\" It lifts one foot and sets it down again. \"Low. Left of the third post. Made. Slow.\" It will not say more. Its eye stays on the black under the boards, calm as ever, and you notice it has not once looked at the rib or at Carol.\n\nCarol has stopped with the linen half unrolled, her palm still flat against your side. She follows the line of your gaze, not Marrow's, and her mouth tightens. At the open end Ilse has gone very still, her wet face turned toward the water, and her hand has come closer to your elbow. Something down there is ending, and neither of the women who feel everything can say what.",
+        "at": "2026-12-14T02:52:24.980Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You tell her through your teeth, one word to a breath. \"Lower rib. It rides proud of the one above, here.\" You take her hand off your side and set her two fingers where yours found it in the arcade, on the ridge you rebound. Carol listens the way she knots cord, without looking up, and then she does what a bonesetter does with a patient's guess: she keeps her own hands and lets yours be a rumour. Her palm goes back to the break and finds its own angle.\n\n\"You've bound it where you think it sits,\" she says, not unkindly. \"It doesn't sit there when you're lying flat. Lamp-light and fear both lie about ribs.\" She presses, and the rib answers with the same white pulse, only louder. Your naming of it did nothing; the rib is where it was, a hair too far across, and she is no nearer the angle than before. She eases off and wipes her palm on the apron.\n\nThe lamp gutters once, throwing the nets into swinging shadow. Ilse has not moved from the open end, but her wet face has gone gentler, and she watches you rather than Carol. \"Maybe,\" Carol says, reaching for a roll of clean linen, \"it wants binding first and setting second. Slow. Hold the bench and breathe where it hurts least.\" Marrow shifts its weight near your shoulder and looks out at the dark under the pilings. It does not look at the rib.",
-      "sceneSummary": "Maren told Carol where the rib rides proud; Carol trusted her own hands over the account and still could not find the angle, so she turned to binding the rib first and setting it after.",
+      "narration": "You turn your head on the bench, slow, because the rib punishes quick things, and ask Marrow what it sees under the pilings. The bird shifts on its perch by your shoulder and does not answer at once. It looks out past the open end of the shed, where the lamp gives up and the dark begins, and the water slaps at the posts below.\n\n\"Net,\" Marrow says. Then, after a long moment, in a voice like a cold hinge: \"Not all net.\" It lifts one foot and sets it down again. \"Low. Left of the third post. Made. Slow.\" It will not say more. Its eye stays on the black under the boards, calm as ever, and you notice it has not once looked at the rib or at Carol.\n\nCarol has stopped with the linen half unrolled, her palm still flat against your side. She follows the line of your gaze, not Marrow's, and her mouth tightens. At the open end Ilse has gone very still, her wet face turned toward the water, and her hand has come closer to your elbow. Something down there is ending, and neither of the women who feel everything can say what.",
+      "sceneSummary": "Maren asked Marrow what it saw under the pilings; Marrow named something made and slow, low and left of the third post, and would say no more while Carol and Ilse went still.",
       "choices": [
         {
-          "label": "Hold the bench and breathe where it hurts least while she binds it, then ask her to try the set again",
-          "attribute": "physical",
-          "subAttribute": "strength",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "careful",
-            "endure"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 0
-        },
-        {
-          "label": "Ask Carol how a bonesetter finds the angle with her hands, and what she would like you to feel for",
+          "label": "Ask Carol quietly whether anything has ever washed up or lodged under the third post",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
@@ -208,47 +196,6 @@
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Let Carol bind it, then read the break's whole structure and tell her the exact angle it must close at, so she sets it true on the next try",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "emotional_logical": 0.3
-          },
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful",
-            "help"
-          ],
-          "abilityId": "order_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 1
-        },
-        {
-          "label": "Ask Marrow what it sees in the dark under the pilings",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "scout",
             "careful"
           ],
           "abilityId": null,
@@ -257,78 +204,100 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
+          "_n": 0
+        },
+        {
+          "label": "Read what is wrong down there as a pattern, laying Marrow's 'made, slow' against the rotting nets and the post spacing",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "concrete_abstract": 0.2
           },
-          "says": "Ask me before you lie down all the way. Something is under the nets that is not net."
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "scout"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Judge Carol's own work from your side of the bench and tell her exactly how the rib will sit once she binds it flat",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": 0.2
+          },
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "help",
+            "careful"
+          ],
+          "abilityId": "physicians_tome",
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
+        },
+        {
+          "label": "Ask Ilse what she feels from the water, since she has gone so still",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "emotional_logical": -0.3
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "comfort"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "from": "reach"
         }
       ],
       "deeds": [],
       "characterDeltas": {
         "health": 0,
-        "energy": 0,
-        "xp": 0
+        "energy": 0
       },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "factUpdates": [
+      "questUpdates": [
         {
-          "op": "add",
-          "text": "Carol Lyall, hearing Maren say where the rib rides proud, trusted her own hands over Maren's account; she says the rib does not sit where Maren thinks when she lies flat, and she means to bind it first and set it after.",
-          "by": "Carol Lyall",
-          "to": "Maren's cracked rib",
-          "at": "The Netting Sheds",
-          "seenBy": [
-            "Carol Lyall",
-            "Ilse Marenne Tideward",
-            "Marrow"
-          ]
-        },
-        {
-          "op": "tell",
-          "text": "Maren found where the lowest cracked rib rides proud of its neighbour and rebound it lower, snug at the break and slack above; she can breathe through it, but the rib is still unset and needs Carol Lyall's hands.",
-          "seenBy": [
-            "Carol Lyall"
-          ]
+          "op": "progress",
+          "questId": "the-thin-door",
+          "note": "Marrow marked something made and slow under the pilings below the netting sheds, tied to the ending it sensed on the east stair."
         }
       ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "carol-lyall-bonesetter",
-          "here": true,
-          "note": "Heard where Maren says the rib rides, kept to her own hands, and decided to bind the rib before trying to set it again.",
-          "learned": [
-            "Maren believes the lowest rib rides proud of the one above"
-          ],
-          "skillsObserved": [
-            "trusts her own hands over a patient's account"
-          ],
-          "relationshipDelta": 0
-        },
-        {
-          "op": "update",
-          "npcId": "ilse-threnodist-wellspring",
-          "here": true,
-          "note": "Stayed at the open end of the shed, watching Maren and not the work.",
-          "relationshipDelta": 0
-        }
-      ],
+      "stageOps": [],
       "scene": {
         "setting": "The fishers' netting sheds below the east stair: a long low roof open at one end, nets hung in heavy swags, one lamp guttering on a bench. Deep night, tar and salt in the air, the sound of water working at the pilings below. Maren lies on the bench while Carol works on her rib.",
         "npcsPresent": [
           {
             "name": "Carol Lyall",
-            "state": "palm on Maren's side, reaching for clean linen to bind the rib before trying the set again"
+            "state": "palm flat on Maren's side, linen half unrolled, looking toward the dark at the open end"
           },
           {
             "name": "Ilse Marenne Tideward",
-            "state": "at the shed's open end, hand near Maren's elbow, wet-faced and watching Maren"
+            "state": "at the shed's open end, hand near Maren's elbow, very still, face turned to the water"
           },
           {
             "name": "Marrow",
-            "state": "perched near Maren's shoulder, looking out at the dark under the pilings"
+            "state": "perched near Maren's shoulder, eyes on the black under the boards"
           }
         ],
         "objects": [
@@ -341,10 +310,39 @@
         "threads": [
           "the rib is still unset and Carol means to bind it first",
           "Maren promised to return at first light",
-          "Marrow says something made lies ending on the east stair among old rotting nets",
+          "Marrow says something made and slow lies under the pilings, low and left of the third post",
           "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
           "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
         ]
+      },
+      "npcUpdates": [
+        {
+          "op": "update",
+          "npcId": "carol-lyall-bonesetter",
+          "here": true,
+          "note": "Stopped mid-binding and followed Maren's gaze toward the dark under the pilings, mouth tight.",
+          "relationshipDelta": 0
+        },
+        {
+          "op": "update",
+          "npcId": "ilse-threnodist-wellspring",
+          "here": true,
+          "note": "Went still at the shed's open end, face turned to the water, hand nearer Maren's elbow.",
+          "relationshipDelta": 0
+        }
+      ],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Marrow says something under the pilings below the netting sheds, low and left of the third post, is made and slow, and is not all net; it would say no more.",
+          "by": "Marrow",
+          "to": "the pilings below the netting sheds",
+          "at": "The Netting Sheds"
+        }
+      ],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "a quiet exchange on the bench"
       },
       "sceneEnded": false
     },
@@ -353,15 +351,15 @@
       "npcsPresent": [
         {
           "name": "Carol Lyall",
-          "state": "palm on Maren's side, reaching for clean linen to bind the rib before trying the set again"
+          "state": "palm flat on Maren's side, linen half unrolled, looking toward the dark at the open end"
         },
         {
           "name": "Ilse Marenne Tideward",
-          "state": "at the shed's open end, hand near Maren's elbow, wet-faced and watching Maren"
+          "state": "at the shed's open end, hand near Maren's elbow, very still, face turned to the water"
         },
         {
           "name": "Marrow",
-          "state": "perched near Maren's shoulder, looking out at the dark under the pilings"
+          "state": "perched near Maren's shoulder, eyes on the black under the boards"
         }
       ],
       "objects": [
@@ -374,12 +372,12 @@
       "threads": [
         "the rib is still unset and Carol means to bind it first",
         "Maren promised to return at first light",
-        "Marrow says something made lies ending on the east stair among old rotting nets",
+        "Marrow says something made and slow lies under the pilings, low and left of the third post",
         "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
         "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "the-netting-sheds",
       "name": "The Netting Sheds",
@@ -389,9 +387,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 1,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 2,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -553,14 +550,14 @@
         "s1"
       ],
       "progress": [
-        "Maren tried to read the soundless gap directly with Numen-Sense and failed; the hall's grief drowned the reading, and she learned only that the gap is not empty and the hall's feeling stops at its lip.",
         "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown.",
         "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows.",
         "Maren has a lead on the salt-coated man: the fishers' quarter below the east stair, and Motet Tidewell at the Brine Stair.",
         "Maren yielded; the salt-coated man took the Writing Case with the copied spiral and left up the arcade toward the east stair.",
         "Maren shook off the hold the test left in her and tried the road to Carol Lyall, but failed to stand and walk on her own.",
         "Maren rebound her cracked rib properly and can breathe through it, ready to try the road to Carol Lyall again.",
-        "Maren stood and walked the wall side, reading the lamp-niches well enough to shorten Ilse's own route, and reached the tilt above the fishers' netting sheds."
+        "Maren stood and walked the wall side, reading the lamp-niches well enough to shorten Ilse's own route, and reached the tilt above the fishers' netting sheds.",
+        "Marrow marked something made and slow under the pilings below the netting sheds, tied to the ending it sensed on the east stair."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -585,7 +582,6 @@
       },
       "relationship": 5,
       "history": [
-        "[d1] Drew Maren the route to the east stair in the dust and counselled her to keep to the wall side.",
         "[d1] Heard Marrow speak and went still; waits to see whether Maren will say what she heard.",
         "[d1] Named the fear in Maren aloud: shaped unlike her own grief, no reason in it, set down in her by someone else.",
         "[d1] Kept her place across from Maren through the dusk, silent and open-handed, while the fear thinned.",
@@ -594,7 +590,8 @@
         "[d1] Walked half a step behind as Maren took the wall side and shortened her own route; counted the niches under her breath and found her count off by two.",
         "[d1] Ilse walked Maren down the tilt to the netting sheds and stood by at the open end.",
         "[d1] Stayed at the open end of the shed, a hand near Maren's elbow while Carol worked.",
-        "[d2] Stayed at the open end of the shed, watching Maren and not the work."
+        "[d2] Stayed at the open end of the shed, watching Maren and not the work.",
+        "[d2] Went still at the shed's open end, face turned to the water, hand nearer Maren's elbow."
       ],
       "knownFacts": [
         "has not lied to anyone who came up the Tide Steps in eleven years and will not start now",
@@ -620,7 +617,7 @@
         "locationId": "wellspring",
         "day": 2
       },
-      "met": 26,
+      "met": 27,
       "wontCome": {
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
@@ -667,7 +664,8 @@
         "[d1] Named by Ilse as the one who could properly set Maren's cracked rib.",
         "[d1] Maren asked for her by name and paid one and a quarter scrip, in advance, to have the cracked rib looked at.",
         "[d1] Tried to set Maren's cracked rib; it slipped a hair the wrong way, and she kept working to find the angle. Took Maren's promise to return at first light.",
-        "[d2] Heard where Maren says the rib rides, kept to her own hands, and decided to bind the rib before trying to set it again."
+        "[d2] Heard where Maren says the rib rides, kept to her own hands, and decided to bind the rib before trying to set it again.",
+        "[d2] Stopped mid-binding and followed Maren's gaze toward the dark under the pilings, mouth tight."
       ],
       "knownFacts": [
         "works from the netting sheds below the east stair in the fishers' quarter",
@@ -695,7 +693,7 @@
         "locationId": "wellspring",
         "day": 2
       },
-      "met": 3
+      "met": 4
     }
   },
   "placeMemory": {
@@ -2035,7 +2033,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 35,
+    "turnsSinceOffer": 36,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5672,13 +5670,13 @@
     }
   },
   "tendencies": {
-    "cerebral": 13.821637778226656,
-    "risky": 6.730748459431831,
-    "social": 6.003483603054367,
-    "cautious": 13.294541591682353,
-    "strategic": 3.386480965870831,
-    "generous": 9.673549869879833,
-    "craft": 1.641686236451651
+    "cerebral": 13.476096833770988,
+    "risky": 6.5624797479460355,
+    "social": 5.853396512978008,
+    "cautious": 13.962178051890294,
+    "strategic": 4.3018189417240595,
+    "generous": 9.431711123132837,
+    "craft": 1.6006440805403597
   },
   "aptitudes": [
     "scholar",
@@ -5686,7 +5684,7 @@
     "good_samaritan",
     "stalwart"
   ],
-  "actionCount": 26,
+  "actionCount": 27,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -5942,8 +5940,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797216720009,
-  "rev": 110,
+  "updatedAt": 1797216744980,
+  "rev": 111,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6018,8 +6016,8 @@
           "entityId": "carol-lyall",
           "type": "npc",
           "birthWeight": 1,
-          "engagementScore": 6,
-          "tier": "established",
+          "engagementScore": 8,
+          "tier": "nominated",
           "rating": "PG-13",
           "provenance": {
             "playerKey": "player-8q2q06",
@@ -6038,6 +6036,10 @@
             {
               "kind": "interact",
               "day": 1
+            },
+            {
+              "kind": "interact",
+              "day": 2
             },
             {
               "kind": "interact",
@@ -6261,6 +6263,20 @@
       "status": "open",
       "at": "The Netting Sheds, Wellspring",
       "heard": [
+        "ilse-threnodist-wellspring",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f15",
+      "text": "Marrow says something under the pilings below the netting sheds, low and left of the third post, is made and slow, and is not all net; it would say no more.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Marrow",
+      "to": "the pilings below the netting sheds",
+      "at": "The Netting Sheds",
+      "saw": [
+        "carol-lyall-bonesetter",
         "ilse-threnodist-wellspring",
         "marrow"
       ]
@@ -6858,13 +6874,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T02:51:59.996Z",
+      "lastAt": "2026-12-14T02:52:24.974Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 35
+      "beats": 36
     }
   ],
-  "_sincePair": 10,
+  "_sincePair": 11,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -6873,13 +6889,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Ask Ilse if the halls have anyone who can properly set a cracked rib before you go anywhere",
-      "summary": "Maren asked Ilse who could properly set her cracked rib; Ilse named Carol Lyall, a bonesetter in the netting sheds below the east stair, on the same way the salt-coated man took.",
-      "narration": "\"A rib,\" Ilse says, and her whole face tilts toward you, as if the word itself were something to be felt. \"Yes. Of course.\" She doesn't ask what happened or why you are on the floor. She has watched all of it from the benches, and she says so with her eyes before she says anything else. \"The halls keep a bonesetter for the fishers, a woman who works the east stair. The tide breaks more ribs here than the knives do.\"\n\nShe crouches, hands still open, and the wet on her face doesn't hurt her voice. \"Her name is Carol Lyall. She works out of the netting sheds below the east stair, where the fishers' quarter begins, and she'll be there until the lamps come up. You can't walk it with that rib unless you go slowly. I can take your arm.\" A pause, honest as everything she says. \"It is the same way the salt-coated man went, up the arcade and then down. I won't tell you that is nothing.\"\n\nMarrow shifts against your hip, a rustle of grey-black feathers, and turns its calm eye down the arcade where the man went. It says nothing, and the silence has the same weight it had when you asked it to bring the thing to you.",
-      "at": "2026-12-13T22:51:21.327Z",
-      "day": 1
-    },
     {
       "player": "Ask Ilse to draw you the way from the arcade to the east stair, and check it against the lay of the halls",
       "summary": "Ilse drew Maren the route from the arcade pillar to the east stair; Maren checked it against the lay of the halls and found it sound for the first stretch.",
@@ -6922,27 +6931,27 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 29,
-    "choices": 29,
-    "characterDeltas": 24,
-    "scene": 29,
-    "npcUpdates": 22,
+    "sceneSummary": 30,
+    "choices": 30,
+    "characterDeltas": 25,
+    "scene": 30,
+    "npcUpdates": 23,
     "codexUpdates": 11,
     "placeUpdates": 8,
-    "timeOps": 19,
-    "sceneEnded": 27,
-    "questUpdates": 14,
+    "timeOps": 20,
+    "sceneEnded": 28,
+    "questUpdates": 15,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 8,
+    "factUpdates": 9,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 1
   },
-  "_opTurns": 29,
+  "_opTurns": 30,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T02:51:19.726Z",
@@ -7053,9 +7062,9 @@
   },
   "skillUses": {
     "persuade": 4,
-    "careful": 17,
+    "careful": 18,
     "study": 10,
-    "scout": 4,
+    "scout": 5,
     "travel": 4,
     "help": 7,
     "rapport": 2,
@@ -7146,7 +7155,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 31,
+    "read": 32,
     "found": 1,
     "last": [
       {
@@ -7379,17 +7388,17 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 9,
-    "choices": 33,
-    "fitting": 13,
-    "hardestFits": 9,
-    "hard": 9,
-    "withCompany": 9,
+    "turns": 10,
+    "choices": 36,
+    "fitting": 15,
+    "hardestFits": 10,
+    "hard": 10,
+    "withCompany": 10,
     "theirs": 4,
-    "reach": 0
+    "reach": 1
   },
   "_choiceLed": [
     "",
@@ -7462,11 +7471,5 @@
         "marrow"
       ]
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

@@ -42501,7 +42501,7 @@ console.log("\n── §509 · an open question knows its own answer (CCODE-824)
 
   // the lean
   { const c = vell(); c.caseFiles = ["m1", "m2", "m3"].map((id, i) => ({ id, ask: id, asks: [id], is: "mystery", answer: "x", clues: [], back: { kind: "quest", id: "seal", name: "The Lawspeaker's Seal" }, filed: i + 1, over: { day: 1, by: "told" } }));
-    const { fresh } = K.keepOpen(c, [ROPE], { day: 7 }); check("§509: when the last three all led to the plot, the next is told so", K.leanOf(c).run && /The last three all did, so this one is its own/.test(K.caseAsk(c, fresh, [], [], {}).system));
+    const { fresh } = K.keepOpen(c, [ROPE], { day: 7 }); check("§509: when the last three all led to the plot, the next is told so", K.leanOf(c).run && /The last ones all led to something bigger\. Of those you write out now, NONE may/.test(K.caseAsk(c, fresh, [], [], {}).system));
     c.caseFiles[2].back = { kind: "want", id: "d", name: "what Dray wants" }; check("§509: …and somebody's own wish isn't the plot", !K.leanOf(c).run && K.leanOf(c).back === 2 && K.budgetOf(c.caseFiles[2]) === K.CASE.own && K.budgetOf(c.caseFiles[0]) === K.CASE.back); }
 
   // what the GM is told, and what it may do
@@ -43165,7 +43165,7 @@ console.log("\n── §520 · every legend says what they are (CCODE-835) ─�
   const card = (f) => W.whoIs(f.id, "figure", { ws: {}, content: C, character: {}, roster: [f] }).lines.join(" ");
   check("§520: ⛔ the who-is card says what they are and whose they are, and guesses nothing for somebody with no kind on file", /Ent, of the Rootkin\./.test(card(of("the_last_walker"))) && /Human, of the March/.test(card(of("the_undefeated"))) && /(?:^|\s)Of the March/.test(card({ ...of("the_undefeated"), people: undefined })) && /Fae\./.test(card({ ...king, tradition: null })), `${card(of("the_last_walker"))} | ${card(of("the_undefeated"))}`);
   const told = (f) => L.legendDeploymentForGM({ deploy: true, beatType: "witness_power", figure: f });
-  check("§520: ⛔ the GM is told what a great figure is and how they look when one is on stage, and that a human is one by its silence", /\(Ent, heroic/.test(told(of("the_last_walker"))) && told(king).includes(`How they look: ${king.look}.`) && !/human/i.test(told(of("the_undefeated")).split("How they look")[0]) && !/undefined/.test(told({ id: "x", name: "X", legend: { tier: "epic", alignment: "hero", signature: "s" } })), told(of("the_last_walker")).slice(0, 420));
+  check("§520: ⛔ the GM is told what a great figure is and how they look when one is on stage, and that a human is one by its silence", /\(Ent, heroic/.test(told(of("the_last_walker"))) && told(king).includes(`How they look: ${ART.offTheThrone(king.look)}.`) && /antlers/.test(told(king)) && !/throne/.test(told(king).split("Signature:")[0]) /* CCODE-841: he doesn't walk in with it */ && !/human/i.test(told(of("the_undefeated")).split("How they look")[0]) && !/undefined/.test(told({ id: "x", name: "X", legend: { tier: "epic", alignment: "hero", signature: "s" } })), told(of("the_last_walker")).slice(0, 420));
   const masters = L.legendsForGM({ level: 30, currentLocationId: null }, C, { practiced: new Set(["rootkin"]) }) || "";
   check("§520: …and of a master they could seek", /\(Ent\) — the legendary/.test(masters), masters.slice(0, 300));
   const near = Array.from({ length: 40 }, (_, day) => P.presentToday({ npcRegistry: {} }, { npcs: { ...Object.fromEntries(["walker_elder_thren", "the_last_walker", "rootbound_vaskar"].map(id => [id, C.npcs[id]])) }, locations: C.locations }, { day, hereId: C.npcs.walker_elder_thren.homeLocation, crowd: 50 })).flat(), doing = Object.fromEntries(near.map(r => [r.id, r.doing]));
@@ -43465,6 +43465,73 @@ console.log("\n── §525 · a quest is where its words put it, in a big world
   check("§525: the wall stands where the Churn begins and the birth is in the Churn, both near the maker who gives them", at("the_walk_that_wont_stop") === "the_churn_edge the_churn_edge the_churn_edge" && at("present_at_the_birth") === "the_churn the_churn the_churn" && ["the_churn_edge", "the_churn"].every(id => Wm.walkingDays(L[npcs.find(n => n.id === "maker_orrin").homeLocation], L[id]) < 20));
   check("§525: the unasked mercy is in the Ashwardens' own country: Greypool, where nobody arrives, then the Long Grey", at("the_mercy_that_wont_ask") === "the_quiet_ground the_long_grey the_long_grey");
   const lands = new Set(C.quests.flatMap(q => placesOf(q).map(land))); check("§525: the quests are spread over the lands", lands.size >= 10, `${lands.size} lands`);
+}
+
+/* ═════ §526 — NOT EVERYTHING IS THE PLOT, AND ONE ACT IS ONE MYSTERY (CCODE-841) ═════ */
+console.log("\n── §526 · not everything is the plot, and one act is one mystery ──");
+{
+  const K = await import("../engine/casefile.js"), W = await import("../engine/worldmap.js"), A = rd("app.js");
+  const quests = [{ id: "water", title: "What the Water Remembers", status: "active", stages: [{ objective: "Find where it goes." }] }], acting = () => K.actingOn({ name: "Vell" }, { quests });
+  const who = () => ({ id: "v", name: "Vell Saumblau", quests, npcRegistry: { b: { id: "b", name: "Berrin Haskeld Orrow" }, o: { id: "o", name: "Ansel Orrow" }, p: { id: "p", name: "Dray Pell" } } });
+  const file = (n, o = {}) => ({ n, is: "mystery", to: 1, answer: `Number ${n}: the miller moved stone ${n} at night with a borrowed cart and said nothing of it afterwards.`, because: "The miller feared the count.", by: ["the miller"], why: "It is part of it.", clues: [{ what: `A cart rut beside stone ${n}`, where: "the lane" }, { what: "Mill dust on the rope", where: "the shed" }], ...o });
+  const ASKS = ["who moved the boundary stone by the lane", "why the bell rope was shortened", "who sold the grey mule twice", "what the cooper burned in the yard"];
+  const go = (c, asks, cases, o = {}) => { const k = K.keepOpen(c, asks, { day: 7, quests, ...o }), rows = k.fresh; return { k, rows, lines: K.fileCases(c, rows, K.readCases(JSON.stringify({ cases }), rows, acting(), o), { day: 7 }) }; };
+  const apart = ["The miller shifted the boundary at night to win a strip of barley land.", "A bell ringer cut the rope so that a sleeping child would not be woken.", "The drover sold one mule to two cousins, being short of winter feed.", "The cooper burned forged measures before the inspector could weigh them."];
+  const four = (o = () => ({})) => ASKS.map((_, i) => file(i + 1, { answer: apart[i], because: "", ...o(i) }));
+
+  // the lean is counted, inside a batch too
+  { const c = who(), { lines } = go(c, ASKS, four());
+    check("§526: ⛔ of any three in a row at most two lead to the plot, in one answer too (Vell's: seven of seven)", lines.map(l => l.is).join() === "mystery,mystery,bent,bent" && K.leanOf(c).back === 2 && K.leanOf(c).may === 0 && K.freshCases(c).length === 2, JSON.stringify(lines));
+    const sys = K.caseAsk(c, K.freshCases(c), acting(), []).system; check("§526: …the next call is told that none of these may, what its own one is like, and what to do with one that can't be", /NONE may: every one is ITS OWN/.test(sys) && /Nobody stands behind them/.test(sys) && /One that can't is "same"/.test(sys));
+    const again = K.freshCases(c), mine = K.fileCases(c, again, K.readCases(JSON.stringify({ cases: [file(1, { answer: apart[2], because: "", to: null }), file(2, { answer: apart[3], because: "" })] }), again, acting()), { day: 8 });
+    check("§526: one that is its own is taken, and after it the plot may have one again", mine.map(l => `${l.is}${l.bigger ? "!" : ""}`).join() === "mystery,mystery!" && K.leanOf(c).may === 1 && !c.caseFiles.some(r => r.bent), JSON.stringify(mine)); }
+  { const c = who(); go(c, ASKS.slice(0, 2), four().slice(0, 2)); const one = [ASKS[2]], x = [file(1, { answer: apart[2], because: "" })]; go(c, one, x); const l = go(c, one, x).lines;
+    check("§526: it is a lean and not a wall: sent back once, and if it still leads there it does", l[0].is === "mystery" && l[0].bigger === true); }
+  { const c = who(), sys = K.caseAsk(c, [{ ask: "x", asks: ["x"] }], acting(), []).system; check("§526: with nothing before it, it is asked for two in three and no more is said", /two in three/.test(sys) && !/NONE may|at most ONE may/.test(sys)); go(c, ASKS.slice(0, 1), four().slice(0, 1)); check("§526: …and after one that does, at most one of the next", /at most ONE may/.test(K.caseAsk(c, [{ ask: "x", asks: ["x"] }], acting(), []).system)); }
+
+  // a promise is a promise
+  { const c = who(), PROMISE = "Vell's promise to return to Ansel Orrow's door before naming him", k = K.keepOpen(c, [PROMISE, ASKS[0]], { day: 7, quests });
+    check("§526: ⛔ a promise is kept with the promises, and nobody is asked for its culprit", c.caseFiles[0].is === "owed" && k.fresh.length === 1 && k.lines.length === 1 && k.lines[0].is === "owed");
+    const yes = ["the two scrip and the cord owed to Pell at first light", "Vell has promised Pell that the cord comes back", "Maren promised Carol to be back by dusk"], no = ["who owed Berrin the money", "why Pell promised to say nothing", "a broken promise nobody will speak of", "the old coin under the stone", "the debt Berrin hides"];
+    check("§526: …and a question about one is still a question", yes.every(K.plainlyOwed) && !no.some(K.plainlyOwed), [...yes.filter(s => !K.plainlyOwed(s)), ...no.filter(K.plainlyOwed)].join(" | ")); }
+
+  // one act, one mystery
+  const ROPE = "who retied the rope and sawed the line", TALLY = "what Berrin's second, original tally holds";
+  const rope = () => file(1, { answer: "Berrin Haskeld Orrow sawed the line to cover a short count in the store ledger.", because: "", by: ["Berrin Haskeld Orrow"], clues: [{ what: "Berrin's second tally, the original, which holds the true count", where: "the store" }, { what: "Saw dust on a sleeve", where: "the stair" }] });
+  { const c = who(); go(c, [ROPE], [rope()]); const k = K.keepOpen(c, [TALLY], { day: 8, quests });
+    check("§526: ⛔ a question that is already another one's clue is that one, and gets no file of its own (Aevi: \"it should fold as 'same'\")", c.caseFiles.length === 1 && !k.fresh.length && c.caseFiles[0].on && c.caseFiles[0].asks.includes(TALLY) && k.lines[0]?.is === "same" && k.lines[0].to === "m1", JSON.stringify(c.caseFiles.map(r => r.ask)));
+    const b = K.keepOpen(c, ["why Berrin's hands were bandaged at supper"], { day: 8, quests }); check("§526: …and one that only shares a name with it is new", b.fresh.length === 1); }
+  { const c = who(), { lines } = go(c, [ROPE, "whose boots stood by the water stair"], [{ ...rope(), answer: "Berrin Haskeld Orrow sawed the sledge line at night to cover a short count in the store ledger before the spring audit." }, { ...rope(), n: 2, answer: "To cover a short count in the store ledger, Berrin sawed the sledge line at night, some days before the spring audit came." }]);
+    check("§526: ⛔ two answers that say one thing are one file", c.caseFiles.length === 1 && lines.map(l => l.is).join() === "mystery,same" && c.caseFiles[0].asks.length === 2, JSON.stringify(lines)); }
+
+  // whoever walks with them
+  { const c = who(), company = [{ name: "Marrow", what: "their companion, a shoebill", own: true }, { name: "Dray Pell", what: "who walks with them" }], q = K.caseAsk(c, [{ ask: "x", asks: ["x"] }], acting(), [], { company });
+    check("§526: ⛔ the call knows who goes with them, and makes no stranger of them (Maren's own companion was \"hidden on a rack behind her\")", /WHO GOES WITH VELL SAUMBLAU: Marrow, their companion, a shoebill; Dray Pell/.test(q.user) && /Marrow has no part in any answer/.test(q.system) && !/Pell has no part/.test(q.system), q.user);
+    const l = go(c, [ASKS[0]], [file(1, { by: ["Marrow"] })], { own: ["Marrow"] }); check("§526: …and an answer that has a companion behind it is no answer", !l.lines.length && K.freshCases(c).length === 1);
+    check("§526: the game says who they are, on both ways in", /company: goingAlong\(\)/.test(A) && /own: goingAlong\(\)/.test(A)); }
+
+  // what is on a save already
+  { const old = (id, filed, ask, o = {}) => ({ id, ask, asks: [ask], is: "mystery", answer: apart[filed - 1], clues: [{ what: "A cart rut" }, { what: "Mill dust" }], back: { kind: "quest", id: "water", name: "What the Water Remembers" }, beats: 1, since: 7, filed, on: false, seen: 7, ...o }), c = who(), r = rope();
+    c.caseFiles = [old("m1", 1, ROPE, { answer: r.answer, clues: r.clues }), old("m2", 2, TALLY), old("m3", 3, "Vell's promise to return to Ansel's door"), old("m4", 4, ASKS[0], { by: ["Marrow"] })]; const told = structuredClone(c); told.caseFiles.forEach(x => { x.clues = x.clues.map((y, i) => (i ? y : { ...y, found: 7 })); });
+    const k = K.keepOpen(c, [], { day: 8, quests, own: ["Marrow"] }); check("§526: files from before there was a rule are put right once: the promise, the one another answers, and the one with a companion in it", K.openCases(c).map(x => x.id).join() === "m1" && c.caseFiles[0].asks.includes(TALLY) && k.lines.map(x => x.is).sort().join() === "owed,same" && !c.caseFiles.some(x => x.by?.includes("Marrow")), JSON.stringify(c.caseFiles));
+    K.keepOpen(told, [], { day: 8, quests, own: ["Marrow"] }); check("§526: ⛔ …and one that has had a clue found stays as it was told", K.openCases(told).length === 4); }
+
+  // the log
+  { const l = K.noteCases(null, { lines: [{ id: "m1", ask: "a", is: "bent", to: "x" }, { id: "m2", ask: "b", is: "same", to: "m1" }], day: 7 }), e = [1, 2].reduce((x, i) => K.noteCases(x, { r: { ms: 1, error: `no answer ${i}` }, day: i }), null), after = K.noteCases(e, { r: { ms: 1 }, day: 3 });
+    check("§526: what was sent back is counted, and an error is kept after the next call that worked", l.bent === 1 && l.same === 1 && after.error === undefined && after.errors.length === 2 && after.errors[0].day === 1);
+    const p = rj("schemas/character.schema.json").properties.caseFiles.items.properties; check("§526: the one new field on a file is declared", !!p.bent); }
+
+  // a pose is for the person's own picture (Aevi's change to the sheets, 16:20)
+  { const AR = await import("../engine/art.js"), B = await import("../engine/battlescene.js"), S = await import("../engine/sheets.js"), king = { id: "k", name: "The King", look: "a gaunt sovereign, a thin gold crown, seated on a throne of dark stone, cold eyes" }, coat = "an old scholar in a sitting-room coat";
+    check("§526: ⛔ somebody painted on a throne doesn't bring it to a fight, or to the GM when they walk in", AR.offTheThrone(king.look) === "a gaunt sovereign, a thin gold crown, cold eyes" && AR.offTheThrone(coat) === coat && !/throne/.test(B.battleFacts({ killer: king, victim: king }).a.look) && /offTheThrone\(deployment\.figure\.look\)/.test(rd("engine/legends.js")));
+    check("§526: …and their own picture keeps it, while everybody else stands", /seated on a throne/.test(S.sheetWords("sheet", king)) && !/standing/.test(S.sheetWords("sheet", king)) && /standing, facing the viewer/.test(S.sheetWords("sheet", { ...king, look: "a gaunt sovereign, cold eyes" }))); }
+
+  // the map, the journey, the report
+  { const items = [["town", 0, 0, 1], ["inn", 4, 0, 5], ["mill", 8, 0, 5], ["far", 400, 0, 2], ["hut", 30, 0, 6]].map(([id, x, y, rank]) => ({ id, x, y, w: 30, h: 10, rank })), one = W.placeLabels(items), two = W.placeLabels(items.filter(i => one.shown.has(i.id)).map(i => ({ ...i, w: 60 }))), u = W.placesUnder(one, two, { town: ["cellar"], gone: ["x"] });
+    check("§526: a name with \"+N more\" knows which N, through both passes and its own insides", u.town?.slice().sort().join() === "cellar,hut,inn,mill" && !u.far && !u.gone, JSON.stringify(u));
+    check("§526: …and pressing it says which (Aevi: \"pressing the '+1 more' text did nothing\"), by mouse and by finger", (A.match(/if \(hit\.kind === "more"\) \{ hidePlaceCard\(\); showMore\(hit, p\.x, p\.y\); return; \}/g) || []).length === 2 && /data-rmc-pick/.test(A));
+    check("§526: the journey card says how far once", /is \$\{roadAndCountry\(plan387\)\?\.shorter \? `\$\{waysBrief833\(plan387, \{ away: true \}\)\}: ` : ""\}\$\{journeyLine\(/.test(A));
+    check("§526: our own two fields are not counted as ops nobody knows", /OP_VOCABULARY = new Set\(\[[^\]]*"onlyYou", "names"\]\)/.test(A)); }
 }
 
 /* ══════════ REPORT ══════════ */

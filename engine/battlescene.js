@@ -19,7 +19,7 @@
 
 import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp } from "./namematch.js";
-import { plainForArt } from "./art.js";
+import { offTheThrone, plainForArt } from "./art.js";
 import { figureLook, powerPhrase } from "./battleprompt.js";
 
 /** As many whole pieces of a line as there is room for, the first ones first: who wrote it put what matters most there. Pure. */
@@ -41,7 +41,7 @@ export function shortLook(look) {
 }
 /** WHAT THE PICTURE IS MADE FROM, chosen by code. `a` did it and stands left; `b` had it done to them and stands right. `kept`: looks written down earlier for somebody whose file has none. Pure. */
 export function battleFacts({ victim = {}, killer = {}, ability = null, place = "", placeLook = "", outcome = "killed", said = "", strike = null, kept = {} } = {}) {
-  const who = (f, mine) => { const look = one(wholePieces(plainForArt(f?.look || kept?.[f?.id] || ""), 200), 200), from = figureLook(f || {});
+  const who = (f, mine) => { const look = one(wholePieces(offTheThrone(plainForArt(f?.look || kept?.[f?.id] || "")), 200), 200), from = figureLook(f || {});
     return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
   return { a: who(killer, true), b: who(victim, false), how: HOW[outcome] ? outcome : "wounded", craft: ability ? one(`${ability.name}: ${ability.description || ability.narrationHints || ""}`, 260) : "", place: one(place, 60), placeLook: one(plainForArt(placeLook), 200), said: one(said, 300), strike: strike || null };
 }

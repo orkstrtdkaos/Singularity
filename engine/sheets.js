@@ -4,7 +4,7 @@
 // prompt doesn't have to carry all of it... it gets the reference images and the situational prompt."
 //
 // ⛑ THE RULES:
-//   · A SHEET IS ONE PLAIN PICTURE, drawn once from the record: the person (`look`), whole, standing, on plain ground; or their power alone (`powerLook`), with nobody in it.
+//   · A SHEET IS ONE PLAIN PICTURE, drawn once from the record: the person (`look`), whole, standing unless the record names a pose, painted dark and lit from one side; or their power alone (`powerLook`), with nobody in it.
 //   · IT IS PENDING UNTIL SOMEBODY APPROVES IT. An approved one is filed with the world's shared looks (`canon.js`, kinds `sheet` and `power`), so every game draws from the same
 //     one. A redraw is a new picture to approve, and the approved one stands until then.
 //   · A RECORD THAT CHANGES LEAVES ITS SHEET BEHIND (`stale`): the sheet says what it was drawn from, and nothing redraws it on its own.

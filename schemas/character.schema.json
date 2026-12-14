@@ -141,7 +141,7 @@
           "heard": { "type": "number", "description": "CCODE-828: the world ended it, and the GM has had it to tell so many times. At CASE.heard the character counts as having heard." }, "again": { "type": "number", "description": "How often it was taken up after going cold." },
           "day": { "type": ["number", "null"], "description": "The day it was first open." }, "since": { "type": ["number", "null"], "description": "The day it was looked into." }, "filed": { "type": "number", "description": "Its place in the order they were." },
           "on": { "type": "boolean", "description": "The scene has it open now." }, "seen": { "type": ["number", "null"], "description": "The last day it was." }, "beats": { "type": "number", "description": "The tellings that have had it open since it was looked into." },
-          "tries": { "type": "number", "description": "How often the answer for it couldn't be used." }, "nag": { "type": "number", "description": "How often the GM has been asked to end it." },
+          "tries": { "type": "number", "description": "How often the answer for it couldn't be used." }, "bent": { "type": "number", "description": "CCODE-841: its answer led to the plot when the ones before it all had, so it was sent back, once." }, "nag": { "type": "number", "description": "How often the GM has been asked to end it." },
           "over": { "type": "object", "description": "`{day, by, how, who}`, with `by` told (it came out), `let go`, left (nobody came back to it), or one of the world's ways: overtaken, obvious, somebody." }
         }
       }

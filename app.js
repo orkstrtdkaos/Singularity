@@ -97,7 +97,7 @@ import { makeInfluence, makeInfluenceGrid } from "./engine/influence.js";
 import { glyphFor, drawGlyph, drawStateMark } from "./engine/mapicons.mjs";
 import { localLayoutFor, localFrame, localModel, paintLocalMap, enlargementFor, paintEnlargement, shotRefocus, regionFaceOf, levelsOf, levelWord, isCityPlace, cityPlacesOf, siteLevel, regionLook, isSpreading, spreadingSay, lookRand, placeKindOf } from "./engine/localmap.js";   // SNG-678 L0/L1/L2/L4/L5
 import { bakeEarthRGB, earthCityLights, EARTH_BAKE } from "./engine/earth.js";   // ⛔ SNG-680: the first world the film shows IS Earth   // SNG-409 §4: a pole must never read as a town   // SNG-390: the globe, read-only
-import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels } from "./engine/worldmap.js";
+import { walkingDays, milesFor, knownOverlay, isPlaceKnown, worldTierNodes, regionTierNodes, locationTierNodes, placeLabels, placesUnder } from "./engine/worldmap.js";
 import { legendSurfacing, legendDeploymentForGM } from "./engine/legends.js";
 import { traditionOf, isFolkTradition, ringDistance, antipodeOf, neighborsOf, ringOrder, domainAccess, inferDomains, crystallizeDomains, reconcileStartingAbilities, kinSecondaryOptions, settleSuggestedDomains, domainsLegal, domainOf, domainOfTradition, sectOf } from "./engine/traditions.js";
 import { sheetFor as personSheetFor, personRecordFor, battleSkillsFor, playerSheetFor } from "./engine/npcsheet.js";  // the person-keyed sheet, and SNG-571's player-facing one
@@ -247,7 +247,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.37.7";
+const APP_VERSION = "2.37.8";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -3268,7 +3268,7 @@ function saveLegStatus(map) { try { localStorage.setItem("singularity.previewLeg
 // ⛑ 2026-12-12: `sceneSummary` is IN the reply format (gm.js, "one line for the chronicle") and was not in this set, so
 // every single turn logged "the GM emitted sceneSummary, which this engine has no op for — discarded" and counted it
 // in the dev report. It is read on every beat. The false alarm this comment warns about, by the other road.
-const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "goesTo", "gambitApt", "narration", "choices", "sceneSummary"]);
+const OP_VOCABULARY = new Set([...SALVAGEABLE_OPS, "sceneEnded", "goesTo", "gambitApt", "narration", "choices", "sceneSummary", "onlyYou", "names"]);   // CCODE-841: the last two are ours (a table's telling, and the names read off it), and were counted as ops nobody knows
 
 // ⛑ SNG-559 — THE OUTPUT GOES TO THE REPO, BECAUSE ERIK SHOULD NOT HAVE TO CARRY IT. His words: "I don't want to have
 // to copy and paste anything... so make it so the outputs go back to the repo for you to read as needed." So the loop is:
@@ -12890,22 +12890,24 @@ let _looking = false;
 const casesOn = () => { try { const now = new URLSearchParams(location.search).get("threads"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.threads") !== "0"; } catch { return true; } };
 const casesNow = () => casesOn() && !!character && !activeEnc() && !tableOn();
 const questsNow = () => questsForGMView(character, CONTENT?.quests || null);
+/** Who goes with them, for whoever decides an answer: the companions are their own, and somebody who joined is a person with a story. */
+const goingAlong = () => [...activeCompanions(character, CONTENT.companions).map(c => ({ name: compName(c), what: String(c.role || "their companion").replace(/^Companion\s+[—-]\s+/, "their companion, ").slice(0, 120), own: true })), ...activeCompany(character).map(m => ({ name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name, what: "who walks with them" }))].filter(c => c.name);
 /** While a turn is applied, with its scene already in place: what it did with the open questions, what is still open, and the way back when one has ended. */
 function openQuestions(turn, { fresh = false } = {}) {
   if (!casesNow()) return;
-  const day = storyDay(), quests = questsNow(), closed = []; let clues = 0, loose = 0; delete character._caseAside;
+  const day = storyDay(), quests = questsNow(), closed = []; let clues = 0, loose = 0, lines = []; delete character._caseAside;
   for (const u of (Array.isArray(turn.threadOps) ? turn.threadOps : []).slice(0, 6)) {
     const r = settleCase(character, u, { day }); if (r.closed) closed.push(r.closed); if (r.clue) clues++;
     const no = r.refused; if (no) { loose++; character._caseAside = no; } logOpOutcome("threadOps", no ? "rejected-no-file" : "applied");
   }
-  if (fresh && sceneState) { const k = keepOpen(character, sceneState.threads, { day, quests, at: character.currentLocationId || null, room: sceneSubPlace?.name || null, people: (sceneState.npcsPresent || []).map(n => n?.name).filter(Boolean), regionOf: id => CONTENT.locations?.[id]?.regionId || null }); closed.push(...k.closed.filter(r => !closed.includes(r))); if (k.strike.length) sceneState = { ...sceneState, threads: sceneState.threads.filter(t => !k.strike.includes(t)) }; }
+  if (fresh && sceneState) { const k = keepOpen(character, sceneState.threads, { day, quests, at: character.currentLocationId || null, room: sceneSubPlace?.name || null, people: (sceneState.npcsPresent || []).map(n => n?.name).filter(Boolean), regionOf: id => CONTENT.locations?.[id]?.regionId || null, own: goingAlong().filter(c => c.own).map(c => c.name) }); closed.push(...k.closed.filter(r => !closed.includes(r))); lines = k.lines; if (k.strike.length) sceneState = { ...sceneState, threads: sceneState.threads.filter(t => !k.strike.includes(t)) }; }
   // what has ended comes off the scene's list, so that the next telling doesn't take it up again
   if (closed.length) {
     const way = wayBack(quests, closed[0]);
     if (way && Array.isArray(turn.choices) && turn.choices.length && !offersWay(turn.choices, way)) turn.choices.push({ label: `Go back to what you came for: ${way.title}`, attribute: "practical", subAttribute: "wits", axes: {}, difficulty: "easy", intentTags: ["careful"], trivial: true });
     for (const r of closed) console.info(`[threads] ${HOW_OVER[endedBy(r)] || endedBy(r)}: "${r.ask}"`);
   }
-  if (closed.length || clues || loose) character._cases = noteCases(character._cases, { closed, clues, loose, day });
+  if (closed.length || clues || loose || lines.length) character._cases = noteCases(character._cases, { closed, clues, loose, lines, day });
 }
 /** CCODE-828 (§19b) · THE WORLD GOES ON WITHOUT THEM. Erik, 12-14: "they simply don't figure it out, or it becomes OBE, or obvious, or someone else figures it out." Before anything is told, the questions nobody has worked on for long enough come out the world's way. */
 function worldGoesOn() {
@@ -12929,7 +12931,7 @@ function lookBehind() {
     const acting = actingOn(mine, { quests: questsNow(), regionId: hereNow()?.regionId || null, wants }), placeName = id => CONTENT.locations?.[id]?.name || id;
     const record = recordOfCase(mine, rows, { secrets: secretsOf(mine, { here: people, drives, day: absoluteWorldDay(), rung: mindRung }), locationId: mine.currentLocationId, placeName });
     _looking = true;
-    askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()) }).then(r => {
+    askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()), company: goingAlong() }).then(r => {
       const lines = r.cases ? fileCases(mine, rows, r.cases, { day }) : []; mine._cases = noteCases(mine._cases, { r, lines, day });
       for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error || r.cut) console.warn(`[threads] ${r.error || "the answer was cut off; what was finished is kept"}`);
       if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
@@ -12939,15 +12941,15 @@ function lookBehind() {
 /** Machine's page of it. ⛔ Where one leads, and what lies behind it, are only in developer play and behind a fold: they are what the player is trying to find out. */
 function casesHTML() {
   if (!character) return "";
-  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
+  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", bent: "Sent back: the last ones all led to something bigger too, and this one led to", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
   return `<div class="mach-lever"><span class="mach-label">What lies behind the open questions</span>
       <button class="btn secondary" id="mach-threads-toggle">${casesOn() ? "On — switch it off" : "Off — switch it on"}</button>
-      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. It belongs to the place it opened in and the people in its answer. Leave it there, and after some days the world settles it without you. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go${l.cold ? `, ${l.cold} gone cold` : ""}${l.moved ? `, ${l.moved} the world settled without you` : ""}${l.left ? `, ${l.left} left behind` : ""}.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. It belongs to the place it opened in and the people in its answer. Leave it there, and after some days the world settles it without you. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}${l.same ? `, ${l.same} that ${l.same === 1 ? "was" : "were"} another one asked again` : ""}${l.bent ? `, ${l.bent} sent back because the last ones all led to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go${l.cold ? `, ${l.cold} gone cold` : ""}${l.moved ? `, ${l.moved} the world settled without you` : ""}${l.left ? `, ${l.left} left behind` : ""}.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${open.length ? `<details class="mind-waiting" open><summary>Open now (${open.length})</summary>${open.map(r => `<div class="mind-grown"><span>${esc(r.ask)} <span class="hint">(${leftOf(r)} telling${leftOf(r) === 1 ? "" : "s"} left${r.on ? "" : ", left lying"}${where(r) ? `; at ${esc(where(r))}` : ""}; if you leave it, the world has ${world(r)})</span></span></div>`).join("")}</details>` : ""}${
     waits.length ? `<details class="mind-waiting" open><summary>Not decided yet (${waits.length})</summary><p class="hint">They are asked about after the next telling, ${CASE.full} answers at a time.${dev && l?.error ? ` Last time: ${esc(l.error)}.` : ""}</p>${waits.map(r => `<div class="mind-grown"><span>${esc(r.ask)}</span></div>`).join("")}</details>` : ""}${
     dev && open.length ? `<details class="mind-waiting"><summary>Show what lies behind them (this gives them away)</summary>${open.map(r => `<div class="mind-grown"><span><strong>${esc(r.ask)}</strong> ${esc(r.answer)}<br>${r.back ? `Leads to: ${esc(r.back.name)}. ` : ""}${esc(r.why || (r.back ? "" : "Its own."))}<br>${r.clues.map((c, i) => `${i + 1}. ${esc(c.what)}${c.where ? ` <span class="hint">(${esc(c.where)})</span>` : ""}${c.found != null ? " <strong>Found.</strong>" : ""}`).join("<br>")}${r.herring ? `<br>Points the wrong way: ${esc(r.herring)}` : ""}${r.end ? `<br>When its tellings are gone (${esc(ENDWAYS[r.ending || "found"])}${r.endWho ? `: ${esc(r.endWho)}` : ""}): ${esc(r.end)}` : ""}${r.left ? `<br>If you leave it (${esc(ENDWAYS[r.left.how])}${r.left.who ? `: ${esc(r.left.who)}` : ""}): ${esc(r.left.what || "")}` : ""}</span></div>`).join("")}</details>` : ""}${
     cold.length ? `<details class="mind-waiting"><summary>Gone cold (${cold.length})</summary><p class="hint">Nobody has the answer. Each stays where you left it, and looking there again can open it.</p>${cold.map(r => `<div class="mind-grown"><span>${esc(r.ask)}${where(r) ? ` <span class="hint">(${esc(where(r))})</span>` : ""}</span></div>`).join("")}</details>` : ""}${
-    dev && l?.log?.length ? `<details class="mind-waiting"><summary>What was decided of each (${l.log.length})</summary>${[...l.log].reverse().map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}${esc(x.ask)} <span class="hint">(${x.is === "over" ? `Over: ${HOW_OVER[x.by] || esc(x.by)}, after ${x.beats} telling${x.beats === 1 ? "" : "s"}` : `${IS[x.is]}${x.is === "same" ? ` ${esc(x.to)}` : x.is === "mystery" ? (x.to ? `, leading to ${esc(x.to)}` : ", its own") : ""}${x.why ? `. ${esc(x.why)}` : ""}`})</span></span></div>`).join("")}</details>` : ""}`;
+    dev && l?.log?.length ? `<details class="mind-waiting"><summary>What was decided of each (${l.log.length})</summary>${[...l.log].reverse().map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}${esc(x.ask)} <span class="hint">(${x.is === "over" ? `Over: ${HOW_OVER[x.by] || esc(x.by)}, after ${x.beats} telling${x.beats === 1 ? "" : "s"}` : `${IS[x.is]}${["same", "bent"].includes(x.is) ? ` ${esc(x.to)}` : x.is === "mystery" ? (x.to ? `, leading to ${esc(x.to)}` : ", its own") : ""}${x.why ? `. ${esc(x.why)}` : ""}`})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
  * it. What comes back goes on the fight's own state: the move they chose is theirs if the player hasn't moved yet (`skill_battle.foeChose`), and the rest is why they fight. */
@@ -16094,7 +16096,7 @@ async function onChoice(choice) {
     const plan387 = ti387?.destId && ti387.destId !== character.currentLocationId ? journeyPlanFor(ti387.destId, saidPlace(ti387, action), off833) : null;
     const depGate = harmGate ? null : departureGateFor(ti387, character, CONTENT.locations) || (plan387 ? { kind: "departure" } : null);
     if (depGate && plan387) {
-      depGate.act = `${plan387.destName} is ${waysBrief833(plan387, { away: true })}: ${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
+      depGate.act = `${plan387.destName} is ${roadAndCountry(plan387)?.shorter ? `${waysBrief833(plan387, { away: true })}: ` : ""}${journeyLine(plan387, { carried: provisionsCarried(character, CONTENT.rules, CONTENT.items || {}) })}.`;
       depGate.cost = ["A journey is readied before it is walked — plan it, gather rations and your people, and set out when you are ready.", openCountryLine(plan387), roadsYouKnowLine(plan387, CONTENT.rules)].filter(Boolean).join(" ");
       depGate.said = plan387.said || null;
       const across833 = chosenWay(plan387).kind !== "country" && !!countryWay(plan387)?.round;   // ⛔ CCODE-833: the road goes the long way round, so both ways out are on the card
@@ -19453,14 +19455,14 @@ function paintRegionMap(regionId) {
    * ⛔ Authored in August and read by nothing until now — the region map said "Harmonic Heights — Lower Terrace"
    * and drew the inn on top of its district. The decision is `regionFaceOf`'s, one pure reader the gate drives
    * too; here it only skips, renames, and counts the skipped into the parent's tally. */
-  const suppressed416 = {};
+  const suppressed416 = {}, within841 = {};
   const face416 = {};
   for (const id of Object.keys(locs692)) {
     const l = locs692[id];   // ✅ CCODE-692: where it stands for this character today
     if (!l?.worldPos || (l.regionId || l.region) !== regionId) continue;
     if (l.supersededBy || aliased416[id]) continue;
     const face = regionFaceOf(id, CONTENT);
-    if (face.suppressed) { if (face.tallyTo) suppressed416[face.tallyTo] = (suppressed416[face.tallyTo] || 0) + 1; continue; }
+    if (face.suppressed) { if (face.tallyTo) suppressed416[face.tallyTo] = (suppressed416[face.tallyTo] || 0) + 1, (within841[face.tallyTo] = within841[face.tallyTo] || []).push(id); continue; }
     face416[id] = face;
     // ⛔ ON A CITY THE PLAN IS THE PROJECTION. Reading `base.toScreen` here would put the hub's eleven places
     // back on one pixel at the pole — which is the whole thing the city exists to fix — and the labels, the
@@ -19522,7 +19524,7 @@ function paintRegionMap(regionId) {
   // ⛑ L0: a site suppressed at this scale counts under its parent's name, with the names the placer hid
   for (const [pid, n] of Object.entries(suppressed416)) hidden416[pid] = (hidden416[pid] || 0) + n;
   for (const id of Object.keys(hidden416)) if (!pass2.shown.has(id)) delete hidden416[id];
-  const labels416 = { shown: pass2.shown, hiddenBy: hidden416 };
+  const labels416 = { shown: pass2.shown, hiddenBy: hidden416 }, under841 = placesUnder(pass1, pass2, within841);
   // ═════ D1 · THE PLACES JOIN THE SHARED SPACE ═════
   // ✅ AEVI, from the code rather than from the screen: *"`labels416` is decided by its own two `placeLabels`
   // passes and the names are then drawn WITHOUT a `_labelSpace` reservation. The powers reserve from
@@ -20145,6 +20147,7 @@ function paintRegionMap(regionId) {
     regionId,
     marks: marks416.map(m => ({ id: m.id, name: m.name, x: m.p.x, y: m.p.y })),
     clusters: clusterMarks(marks416.map(m => ({ id: m.id, name: m.name, x: m.p.x, y: m.p.y }))),
+    labels: marks416.filter(m => placeBox.has(m.id)).map(m => ({ id: m.id, name: m.name, box: placeBox.get(m.id), under: under841[m.id] || [] })),   // CCODE-841: a name is pressed like the dot over it
   };
   // ⚠️ A FAN BELONGS TO ITS STACK. If the region changed or the places moved under it, the open fan is stale and
   // goes — otherwise a click would select a place that is no longer where the ring says it is.
@@ -20296,7 +20299,10 @@ function wireRegionGroundMap(selectedId) {
       const d = Math.min((c.x - x) ** 2 + (c.y - y) ** 2, c.members.length > 1 ? (c.x + 10 - x) ** 2 + (c.y - 10 - y) ** 2 : Infinity);
       if (d < bd) { bd = d; best = c; }
     }
-    if (!best) return null;
+    // CCODE-841 (Aevi): "pressing the '+1 more' text did nothing". A name answers, and one that stands for others says which
+    const said = _regionFan ? null : (P.labels || []).find(l => x >= l.box.x0 && x <= l.box.x1 && y >= l.box.y0 && y <= l.box.y1);
+    if (said?.under.length) return { kind: "more", id: said.id, name: said.name, ids: [said.id, ...said.under] };
+    if (!best) return said ? { kind: "place", id: said.id, name: said.name } : null;
     return best.members.length > 1
       ? { kind: "seal", cluster: best, id: best.lead.id, name: best.lead.name }
       : { kind: "place", id: best.members[0].id, name: best.members[0].name };
@@ -20307,6 +20313,25 @@ function wireRegionGroundMap(selectedId) {
    *  ⚠️ "N days from <lead>" is `walkingDays`, the SAME reader the place card and the journey planner use — a
    *  second distance here would be a number the player could catch disagreeing with itself one click later. */
   const hideChip = () => { if (chip) { chip.hidden = true; chip.innerHTML = ""; } };
+  // ⚠️ PLACED IN CSS PIXELS over the canvas, and kept inside it — a chip half off the right edge is a button
+  // nobody can press.
+  const standChip = (px, py) => {
+    const r = cv.getBoundingClientRect();
+    const sx = r.width / (cv.width / dprOf()), sy = r.height / (cv.height / dprOf());
+    const w = chip.offsetWidth || 160, h = chip.offsetHeight || 60;
+    // ⛑ `px, py` are the PAINTED map's pixels; the chip floats over the canvas, so it wants the view's
+    const vp = review(px, py, cv.width / dprOf(), cv.height / dprOf());
+    chip.style.left = `${Math.max(2, Math.min(r.width - w - 2, vp.x * sx - w / 2))}px`;
+    chip.style.top = `${Math.max(2, Math.min(r.height - h - 2, vp.y * sy + 12))}px`;
+  };
+  /** CCODE-841: the places one name stands for, each a press away. */
+  const showMore = (hit, px, py) => {
+    if (!chip) return;
+    chip.hidden = false;
+    chip.innerHTML = `<div class="rmc-what"><strong>${hit.ids.length} places here</strong></div><div class="rmc-acts">${hit.ids.map(id => `<button class="opt" data-rmc-pick="${esc(id)}">${esc(isPlaceKnown(character, id, CONTENT.locations) ? CONTENT.locations[id]?.name || id : "Somewhere you have not heard of")}</button>`).join("")}</div>`;
+    chip.querySelectorAll("[data-rmc-pick]").forEach(b => { b.onclick = (e) => { e.stopPropagation(); hideChip(); pickPlace(b.dataset.rmcPick); }; });
+    standChip(px, py);
+  };
   const showChip = (hit, px, py) => {
     if (!chip) return;
     const l = CONTENT.locations[hit.id];
@@ -20336,15 +20361,7 @@ function wireRegionGroundMap(selectedId) {
       + (houseLine ? `<div class="hint rmc-houses">${houseLine}</div>` : "")
       + `<div class="rmc-acts">${heard ? `<button class="opt" data-rmc-inside="${esc(hit.id)}">Look inside</button>` : ""}`
       + `<button class="opt" data-rmc-travel="${esc(hit.id)}">Travel</button></div>`;
-    // ⚠️ PLACED IN CSS PIXELS over the canvas, and kept inside it — a chip half off the right edge is a button
-    // nobody can press.
-    const r = cv.getBoundingClientRect();
-    const sx = r.width / (cv.width / dprOf()), sy = r.height / (cv.height / dprOf());
-    const w = chip.offsetWidth || 160, h = chip.offsetHeight || 60;
-    // ⛑ `px, py` are the PAINTED map's pixels; the chip floats over the canvas, so it wants the view's
-    const vp = review(px, py, cv.width / dprOf(), cv.height / dprOf());
-    chip.style.left = `${Math.max(2, Math.min(r.width - w - 2, vp.x * sx - w / 2))}px`;
-    chip.style.top = `${Math.max(2, Math.min(r.height - h - 2, vp.y * sy + 12))}px`;
+    standChip(px, py);
     // ⛑ THE SAME TWO DOORS THE PLACE CARD USES. `Look inside` is the location tier; `Travel` asks the journey
     // planner first, because a far arrival is a journey to ready rather than a tap away (CCODE-387).
     const ib = chip.querySelector("[data-rmc-inside]");
@@ -20383,6 +20400,7 @@ function wireRegionGroundMap(selectedId) {
     const p = toCanvas(e), hit = pickAt(p.x, p.y);
     cv.style.cursor = hit ? "pointer" : "default";
     if (!hit) return;                                   // ⛑ the chip stays until the pointer finds something else
+    if (hit.kind === "more") return;                    // …and what a press on it opened stays open under the pointer
     if (hit.kind === "seal") { hideChip(); return; }     // a closed seal says its piece on the canvas already
     if (hit.kind === "person") {                          // ✅ SNG-678: who they are, where they live
       hideChip();
@@ -20450,6 +20468,7 @@ function wireRegionGroundMap(selectedId) {
       const p = unview(m.x, m.y, mapDims().mw, mapDims().mh);
       const hit = pickAt(p.x, p.y);
       if (!hit) { hidePlaceCard(); if (_regionFan) { _regionFan = null; hideChip(); repaint(); } return; }
+      if (hit.kind === "more") { hidePlaceCard(); showMore(hit, p.x, p.y); return; }
       if (hit.kind === "seal") { _regionFan = { key: hit.cluster.key }; hideChip(); repaint(); return; }
       if (hit.kind === "person") { hideChip(); if (hit.id) renderCodexScreen("", hit.id); return; }
       if (hit.kind === "pill" && hit.pill?.kind === "lead") { _regionFan = null; hideChip(); repaint(); return; }
@@ -20471,6 +20490,7 @@ function wireRegionGroundMap(selectedId) {
       if (_regionFan) { _regionFan = null; hideChip(); repaint(); }
       return;
     }
+    if (hit.kind === "more") { hidePlaceCard(); showMore(hit, p.x, p.y); return; }
     if (hit.kind === "seal") { _regionFan = { key: hit.cluster.key }; hideChip(); repaint(); return; }
     if (hit.kind === "person") { hideChip(); if (hit.id) renderCodexScreen("", hit.id); return; }   // ✅ SNG-678: the codex
     if (hit.kind === "pill" && hit.pill.kind === "lead") { _regionFan = null; hideChip(); repaint(); return; }
@@ -22474,7 +22494,7 @@ function renderMap(selectedId = null) {
     ${/* ⛑ the name under the pointer stays as the quiet fallback; the chip is what carries the verbs. */""}
     <div id="region-map-readout" class="hint" style="min-height:14px;margin:2px 0 6px"></div>
     ${fieldPanel(regionExtent(focusRegion, CONTENT.locations, { authored: (_regionMaps && _regionMaps[focusRegion]) || null }))}
-    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A well feeds the power around it and a sink drains it, by the number beside it. “+2 more” means two more places stand too close together to name. Connections draws the threads between places, which the ground does not show.</p>
+    <p class="hint" style="margin-bottom:10px">⛰ The ground as it is. ◈ Over it, how strongly each kind of power runs: pick the kinds with the buttons under the map. A well feeds the power around it and a sink drains it, by the number beside it. “+2 more” means two more places stand too close together to name: press the name to see which. Connections draws the threads between places, which the ground does not show.</p>
     <div style="margin-bottom:8px"><button class="opt ${mapShowKG ? "selected" : ""}" id="map-kg-toggle" title="People you've met (solid) and threads you've only heard of (dimmed diamonds) — where they live">${mapShowKG ? "✓ " : ""}Show what you know</button>
       <button class="opt ${mapShowLinks ? "selected" : ""}" id="map-links-toggle" title="The threads between places — which places CONNECT, which the ground does not say" style="margin-left:6px">${mapShowLinks ? "✓ " : ""}Connections</button>
       <button class="opt" id="rm-me" title="Centre the map on where you stand" style="margin-left:6px">◎ me</button>

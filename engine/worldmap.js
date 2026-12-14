@@ -484,6 +484,15 @@ export function placeLabels(items = [], { pad = 2 } = {}) {
   return { shown, hiddenBy, hiddenInto };
 }
 
+/** CCODE-841 (Aevi, Session 42): WHO A NAME WITH "+1 more" STANDS FOR, so that pressing it can say. The two passes over the names, and the sites a place keeps to its own map (`within`: `{parent: [ids]}`), as one list for each name that is drawn. Pure. */
+export function placesUnder(first, second, within = {}) {
+  const out = {}, put = (to, id) => { if (second.shown.has(to)) (out[to] = out[to] || []).push(id); };
+  const holder = id => { let t = first.hiddenInto[id] || id, n = 0; while (t && !second.shown.has(t) && n++ < 50) t = second.hiddenInto[t]; return t; };
+  for (const id of new Set([...Object.keys(first.hiddenInto), ...Object.keys(second.hiddenInto)])) put(holder(id), id);
+  for (const [to, ids] of Object.entries(within)) for (const id of ids) put(to, id);
+  return out;
+}
+
 export function walkingDays(a, b, opts = {}) {
   const d = geodesic(a, b, opts);
   return d == null ? null : d * DAYS_PER_RADIUS;

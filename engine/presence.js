@@ -21,6 +21,7 @@
 // ⚠️ THESE ARE OFFERED, NEVER FORCED. `generateRequest` is what the GM reaches for when it needs someone who
 // does not exist; this is the other half — who ALREADY exists that it does not know about.
 
+import { kindSaid } from "./affiliation.js";
 import { walkingDays } from "./worldmap.js";
 
 const num = (v, d = 0) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -247,7 +248,7 @@ export function presentToday(character, content = {}, { day = 0, hereId = null, 
     const roll = seedOf(`${where}|${day}|${id}`);
     if (roll >= chance) continue;              // not today
     pool.push({ id, name: n.name || id, tier, met: met.has(id), days: days == null ? null : Math.round(days * 10) / 10,
-      doing: String(n.role || "").slice(0, 90), score: roll / Math.max(1e-9, chance),
+      doing: [String(n.role || "").toLowerCase().includes(kindSaid(n).toLowerCase()) ? "" : kindSaid(n), String(n.role || "").slice(0, 90)].filter(Boolean).join(", "), score: roll / Math.max(1e-9, chance),
       // ⛑ SNG-591: the rung, and what a meeting between these two rungs IS. `bandOf` is injected so this
       // module never learns the ladder — the same seam every other reader of it has.
       band: bandOf ? bandOf(tier) : null,

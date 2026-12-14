@@ -13,6 +13,7 @@
 //   4. Threading — legends recur as high-weight codex entities (handled by weight + codex).
 //   5. Governors — rare, power-appropriate (tier scales to arc), rating-aware.
 
+import { kindSaid } from "./affiliation.js";
 import { smartClamp } from "./namematch.js"; // SNG-208 wiring: legendsForGM clamps authored prose to the GM
 
 /** Birth-weight floor per power tier — legendary sits high so the weight system treats it as
@@ -168,7 +169,7 @@ export function legendDeploymentForGM(deployment, { ratingPreset = "PG-13" } = {
     villain_escalation: "the shadow of a great VILLAIN reaches the character — riffraff or a lieutenant, escalating toward the epic figure who is not yet here"
   };
   const who = deployment.figure
-    ? `${deployment.figure.name} (${deployment.figure.legend.tier} ${deployment.figure.legend.alignment}). Signature: ${deployment.figure.legend.signature}`
+    ? `${deployment.figure.name} (${[kindSaid(deployment.figure), `${deployment.figure.legend.tier} ${deployment.figure.legend.alignment}`].filter(Boolean).join(", ")}).${deployment.figure.look ? ` How they look: ${deployment.figure.look}.` : ""} Signature: ${deployment.figure.legend.signature}`
     : `a ${deployment.tier} ${deployment.alignment} the world grows for this moment`;
   return `## A GREAT FIGURE (SNG-042 — deploy RARELY + in-grain; the engine chose this beat, you narrate it). BEAT: ${BEAT_DIR[deployment.beatType]}. FIGURE: ${who}. Keep their power legible and EARNED, never a deus ex machina that steals the player's agency — they witness, are aided, or are warned; the choice stays theirs. Respect the ${ratingPreset} ceiling in any violence.`;
 }
@@ -216,7 +217,7 @@ export function legendsForGM(character, content, opts = {}) {
     const atHome = !!(here && f.homeLocation && f.homeLocation === here);
     if (f.tradition && practiced.has(f.tradition) && teachers.length < 4) {
       const role = f.role || (f.alignment === "villain" ? "dark master" : "master");
-      teachers.push(`- ${f.name} — the legendary ${role} of the ${f.tradition} craft${f.signature ? `: ${clampSig(f.signature)}` : ""}${atHome ? " — and a presence HERE" : ""}${beyond ? " — ⛔ FAR BEYOND THIS CHARACTER: a rumour, a road that would take an arc to walk, never someone who simply turns up" : ""}. Seeking them is the deep-teacher arc (SNG-203 Finding beat); the pursuit is the quest, woven in the fiction, never a menu.`);
+      teachers.push(`- ${f.name}${kindSaid(f) ? ` (${kindSaid(f)})` : ""} — the legendary ${role} of the ${f.tradition} craft${f.signature ? `: ${clampSig(f.signature)}` : ""}${atHome ? " — and a presence HERE" : ""}${beyond ? " — ⛔ FAR BEYOND THIS CHARACTER: a rumour, a road that would take an arc to walk, never someone who simply turns up" : ""}. Seeking them is the deep-teacher arc (SNG-203 Finding beat); the pursuit is the quest, woven in the fiction, never a menu.`);
     }
   }
   if (!teachers.length) return null;

@@ -18,6 +18,7 @@ import { isDescriptiveNotName } from "./state.js";
 // Pure. Reads content + world state + the character's own codex; writes nothing, touches no DOM.
 
 import { tierRank } from "./legends.js";
+import { peopleSaid } from "./affiliation.js";
 import { factParts, fullerFacts } from "./codex.js";
 import { givenNameAlias } from "./namematch.js";   // CCODE-400: the first name a narrator writes
 
@@ -256,8 +257,8 @@ export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster 
       // the article belongs to the name in every other place it is printed.
       const raw = known?.name || String(fig.tradition).replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
       const label = raw.replace(/^the\s+/i, "");
-      if (label) lines.push(`Of the ${label}.`);
-    }
+      if (label) lines.push(`${peopleSaid(fig) ? `${peopleSaid(fig)}, of` : "Of"} the ${label}.`);   // CCODE-835: what they are, then whose they are
+    } else if (peopleSaid(fig)) lines.push(`${peopleSaid(fig)}.`);
     if (fig.role) lines.push(String(fig.role));
     if (fig.signature) lines.push(String(fig.signature));
     else if (fig.wants) lines.push(`Wants: ${fig.wants}`);

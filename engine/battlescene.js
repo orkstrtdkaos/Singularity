@@ -34,12 +34,12 @@ const HOW = {
 };
 /** Two or three words for somebody, out of their own look, for the sentence that says what happens. Pure. */
 export function shortLook(look) {
-  const head = String(look || "").split(",")[0].trim().replace(/^(?:an?|the|two)\s+/i, "").replace(/\s+(?:past|of|in|with|half|grown|turning|fading|moving|seen|through|wrapped|set|bent|about)\b.*$/i, ""), w = head.split(" ");
+  const head = String(look || "").split(",")[0].trim().replace(/^(?:an?|the|two)\s+/i, "").replace(/\s+(?:past|of|in|with|half(?!-)|grown|turning|fading|moving|seen|through|wrapped|set|bent|about)\b.*$/i, ""), w = head.split(" ");
   return `the ${w.length > 3 ? w.slice(-3).join(" ") : head || "other"}`;
 }
 /** WHAT THE PICTURE IS MADE FROM, chosen by code. `a` did it and stands left; `b` had it done to them and stands right. `kept`: looks written down earlier for somebody whose file has none. Pure. */
 export function battleFacts({ victim = {}, killer = {}, ability = null, place = "", placeLook = "", outcome = "killed", said = "", strike = null, kept = {} } = {}) {
-  const who = (f, mine) => { const look = one(plainForArt(f?.look || kept?.[f?.id] || ""), 190), from = figureLook(f || {});
+  const who = (f, mine) => { const look = one(plainForArt(f?.look || kept?.[f?.id] || ""), 200), from = figureLook(f || {});
     return { id: f?.id || null, name: f?.name || "someone", look: look || one(from.look, 170) || "a fighter", filed: !!look, bodies: /^two\b/i.test(look) ? 2 : 1, power: one(onlyWhatIs(f?.powerLook || (mine && ability ? powerPhrase(ability, f) : f?.fightingStyle) || ""), 170) }; };
   return { a: who(killer, true), b: who(victim, false), how: HOW[outcome] ? outcome : "wounded", craft: ability ? one(`${ability.name}: ${ability.description || ability.narrationHints || ""}`, 260) : "", place: one(place, 60), placeLook: one(plainForArt(placeLook), 200), said: one(said, 300), strike: strike || null };
 }

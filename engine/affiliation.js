@@ -15,6 +15,12 @@
 
 import { normName } from "./namematch.js";
 
+/** CCODE-835. ✅ ERIK, 12-14: "make sure the legendary descriptions include what people they are from... several that had been described as humans as default are likely Ents, or other beasts."
+ *  WHAT SOMEBODY IS, out of their own record, for a reader: "Ent", "Fae", "Human". Null when nobody has said, for a kind is never guessed. Pure. */
+export const peopleSaid = (record) => { const p = String(record?.people || "").trim(); return p ? p.charAt(0).toUpperCase() + p.slice(1) : null; };
+/** …and for the GM, who is told only what isn't the usual: "Ent", and nothing for a human or for somebody with no kind on file. Pure. */
+export const kindSaid = (record) => { const p = peopleSaid(record); return p && !/^(?:human|valleyfolk)$/i.test(p) ? p : ""; };
+
 // whole word only — "wright" must not match "playwright", "mason" must not match "stonemason".
 const wholeWord = (needle, hay) => needle.length > 2 && new RegExp(`(^| )${needle.replace(/\s+/g, " ")}( |$)`).test(hay);
 

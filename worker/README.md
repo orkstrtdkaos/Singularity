@@ -30,8 +30,10 @@ to draw from: the key of one in the store (every answer carries its own as `x-pi
 Each must be smaller than 512 by 512. `engine/sheets.js` makes these addresses: a legend's reference pictures
 first, and then a fight from the two of them.
 
-What it costs (Workers AI's price list, December 2026): 26 neurons for every 512 by 512 of what is drawn, and 5.4 for every
-reference. A sheet is about 26, and a fight from three references about 68, out of 10,000 free ones a day.
+What it costs, measured on the account on 2026-12-14: about 105 neurons a sheet (it is charged as a whole 1024 by 1024,
+however small it is) and about 117 for a fight from three references. One of the game's own pictures (`flux-1-schnell`)
+is 173. The 10,000 free ones are counted over the last 24 hours, so they are about 58 of the game's pictures, and then
+every request is refused with error 4006 until the oldest of them are a day old.
 
 A body under 1,000 bytes is never stored and never returned as a picture: a short 200 is the cache poison
 SNG-435 exists to undo. Every refusal says what happened in words `engine/art.js` can read.

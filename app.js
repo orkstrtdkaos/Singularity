@@ -20,7 +20,7 @@ import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-
 import { composeBattle, battleWords, inLooks, lookAtBattle } from "./engine/battlescene.js";   // CCODE-829: a fight is one moment, and somebody looks at the picture
 import { sheetURL, sheetStands, withKey, fightFromSheets } from "./engine/sheets.js";   // CCODE-834: the look is kept as a picture
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
-import { affiliationAt, buildPeopleVocab, affiliationWorld, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
+import { affiliationAt, buildPeopleVocab, affiliationWorld, peopleSaid, regionHomeTradition } from "./engine/affiliation.js"; // SNG-185 · CCODE-413: the whole chain, one implementation
 import { applyQuestUpdates, questsFor, questsForGM, questsForGMView, stageThingsGone, thingsGoneSaid, isRealQuest, questArcRanOn, startStructuredQuest, endingHint, takeUpPersonalArc, ownStoryQuest, livedStagesOwed, buildLivedStagesPrompt, noteLivedStages, livedAhead, answerLivedStages, completeQuestStage, resolveStructuredQuest, availableStructuredQuests, routesForCharacter, structuredQuestsForGM, slugify, advanceStructuredQuest, stageChoice, outcomeAvailability, chooseAtStage, questDeadlines, questDeadline } from "./engine/quests.js";
 import { applyStateOps, describeCorrection, detectAnomalies, anomaliesForGM } from "./engine/corrections.js";
 import { applyAuthorOps, AUTHOR_OPS } from "./engine/authormode.js"; // SNG-207b: the author god-mode (dev-gated, separate surface)
@@ -245,7 +245,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.37.2";
+const APP_VERSION = "2.37.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -1781,7 +1781,7 @@ function sheetsHtml(fig) {
     if (!s.words) return "";
     return `<div class="sheet-cell"><div class="hint">${SHEET_SAID[kind]}</div>${s.approved ? shot(s.approved, kind, s.stale ? "Approved, but the record has changed since" : "Approved") : ""}${s.waits ? shot(s.waits, kind, "Not approved yet") : ""}
       <div class="sheet-doors">${s.waits ? `<button class="btn" data-sheet-yes="${kind}">Approve</button> ` : ""}<button class="btn secondary" data-sheet-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div></div>`;
-  }).join("")}</div><div class="hint sheet-said" role="status"></div></div>`;
+  }).join("")}</div><div class="hint">Drawn from: ${esc([peopleSaid(fig), fig.look].filter(Boolean).join(": "))}.</div><div class="hint sheet-said" role="status"></div></div>`;
 }
 /** The picture service's answer for one sheet: the key it is kept under, or why there is none. */
 async function askSheet(url) {
@@ -2112,7 +2112,7 @@ function codexTopImage(open) {
     const url = chosen || ensureImage(
       // ⛔ CCODE-391: a PLACE's picture is drawn from the place's own authored look, not from the first fact the codex happens to hold
       { id: artSeed, name: open.label, role: fig?.role || "", gender: fig?.gender || undefined,
-        appearance: (isPlace ? CONTENT.locations?.[artSeed]?.appearance : null) || fig?.imagePrompt || fig?.appearance || "",
+        appearance: (isPlace ? CONTENT.locations?.[artSeed]?.appearance : null) || figureArtRecord(fig)?.appearance || "",   // CCODE-835: the card's own words for them (how they look, not a scene they are in), so the page and the card are one person
         descriptionSeed: isPlace ? (CONTENT.locations?.[artSeed]?.descriptionSeed || (open.facts || [])[0] || open.label) : undefined },
       isPlace ? "location" : "npc",
       { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false,

@@ -12,6 +12,7 @@
   "role",
   "homeLocation",
   "tradition",
+  "people",
   "spectrum",
   "wants",
   "arcAffinities",
@@ -165,10 +166,15 @@
    "type": "string",
    "description": "present on 70 of 70"
   },
+  "people": {
+   "type": "string",
+   "minLength": 3,
+   "description": "CCODE-835 (Erik, 12-14): WHAT THEY ARE, always said, 'human' too, so nobody is human because nobody thought about it: 'human', 'ent', 'fae', 'horned folk', 'dwarven', 'part-machine', 'seraph', 'half-present', 'unbodied'. The same field a person's record has. Anybody who isn't human says so in the first words of `look` as well, for that is all a painter is given."
+  },
   "look": {
    "type": "string",
-   "maxLength": 190,
-   "description": "CCODE-829 (§25): WHO YOU SEE, in one line a painter can draw: build, age, hair and face, clothes, one mark, what is in the hands. The same words go into every picture of them, so it says only what is there. `appearance` stays the prose a reader gets."
+   "maxLength": 200,
+   "description": "CCODE-829 (§25): WHO YOU SEE, in one line a painter can draw: what they are when that isn't human, build, age, hair and face, clothes, one mark, what is in the hands. The same words go into every picture of them, so it says only what is there. `appearance` stays the prose a reader gets."
   },
   "powerLook": {
    "type": "string",

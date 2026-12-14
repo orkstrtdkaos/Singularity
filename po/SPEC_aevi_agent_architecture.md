@@ -983,14 +983,14 @@ This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in 
 
 > "we do need to resolve stuff like this... this is precisely why we need an agent who can tell the difference between the current narrative story and the actual factual places that are getting mixed up. If this quest was about the sunken choir - that location needs to have been identified (as the ontological location and ID) in the quest for the GM from the start so you didn't skip down the lane and expect to be there. what quest you're on now should be detailed enough to have all these answers"
 
-**What happened (F231):** Vell's quest said "go to the drift's edge". The drift is The Sunken Choir, 1.1 days by road. No quest field said so (none of the valley's 18 quests has a place field), so the GM narrated a near "grey rise" and the player, me, typed "Choir-Height" and was offered 192 days.
+**What happened (F231):** Vell's quest said "go to the drift's edge". The drift's center is The Sunken Choir, about 53 days on foot (my first note said 1.1 days, misreading a road-to-straight ratio as days). No quest field said so (none of the valley's 18 quests has a place field), so the GM narrated a near "grey rise" and the player, me, typed "Choir-Height" and was offered 192 days.
 
 - **A quest is complete enough to answer "where".** Each quest and each stage carries `locationId` (the ontology id, §20), or a kind of place with a rule ("the nearest shrine to the giver"), plus what is there and what the stage needs from it. The GM's quest block includes it from the first beat, tagged (`[[l:sunken_choir|the Sunken Choir]]`).
 - **The place-check (code first, §21):** every place named in a telling, a choice or a typed act is resolved against the map: the id if tagged, then the exact name, then an alias, then the nearest place of that kind to the quest's place. Three outcomes: *matches the quest* (fine); *a real place the quest doesn't point to* (a journey card says "your quest points to The Sunken Choir, 1.1 days"; a choice that assumes you're there is corrected); *no place at all* (a story-place like "the grey rise" is allowed only as part of a real one: it is placed inside the quest's location, or flagged). A model reads only what code can't settle.
 - **The GM never walks you somewhere the map says is days off.** A beat that puts the character at a place they aren't is the same error as a dead man speaking: the Canon keeper's place twin flags it.
 - **Authoring:** the 18 valley quests need their places picked; most are obvious from the creature, the giver and the premise, and CCode can propose them for Erik to confirm.
 
-**Done when:** Vell typing "the Choir" or "the drift" plans the 1.1-day walk to The Sunken Choir; the GM's choices name it; and a dev count shows how many place names per twenty tellings resolved, were corrected, or were flagged.
+**Done when** (*corrected 14:12: the Sunken Choir is about 53 days on foot, so s1's place is the drift's moving edge, near and closing, and s2–s3's is `sunken_choir`*): Vell typing "the drift's edge" plans the near walk to the edge, and "the Choir" the long one to its center; the GM's choices name it; and a dev count shows how many place names per twenty tellings resolved, were corrected, or were flagged.
 
 ## 21 · "Agent" means a job, not a model call (Erik, 2026-12-14 07:48, by voice)
 

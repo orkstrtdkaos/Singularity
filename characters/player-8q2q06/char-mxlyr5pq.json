@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 114,
+  "xp": 116,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -61,18 +61,18 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.03062274218749999,
+    "emotional_logical": -0.01409160507812499,
     "falsehood_truth": 0.015,
     "concrete_abstract": 0.02425,
     "death_life": -0.005000000000000001,
-    "violence_peace": 0.010000000000000002,
+    "violence_peace": -0.010500000000000002,
     "body_mind": -0.010000000000000002
   },
   "attunement": 2,
   "maxHealth": 43,
-  "health": 43,
+  "health": 40,
   "maxEnergy": 113,
-  "energy": 105,
+  "energy": 100,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -158,22 +158,30 @@
         "degree": "partial",
         "at": "2026-12-14T00:56:16.369Z",
         "day": 1
+      },
+      {
+        "player": "I lie back on the bench and hold still for her. \"Carol Lyall? Ilse sent me. The rib's cracked and I've bound it badly. Set it, please.\" While she works I tell her what I can pay, and promise to come back at first light tomorrow so she can look at the binding again.",
+        "summary": "Carol Lyall tried to set Maren's cracked rib on the bench; it slipped a hair the wrong way, and she kept working to find the angle while Maren promised to return at first light.",
+        "narration": "You lie back on the bench and the cord on the hem comes undone in her hands before you've finished the sentence. \"Ilse sent me,\" you say. \"The rib's cracked and I've bound it badly. Set it, please.\" Carol Lyall doesn't answer. She presses two flat fingers down your side, and the lowest rib answers with a white pulse that stops your breath mid-word. She sets her jaw, says \"Hold the bench,\" and puts her weight into it.\n\nIt goes wrong. You feel the rib shift under her palm, not toward its neighbour but a hair past it, and a sound comes out of you that the lamp-lit nets take and swallow. She stops at once and eases off. \"No,\" she says, quieter than before. \"That's not where it wants to sit. I've pushed it sideways.\" She doesn't flinch, and she doesn't pretend it went well. She re-feels the whole line of ribs from the top down, slowly, while you stare at the swags of net and try to breathe shallow. Ilse's hand finds your elbow again from the open end of the shed.\n\nYou get the rest out between breaths: what you can pay, and that you'll come back at first light tomorrow so she can look at the binding again. Carol is still working her thumb along the break. \"First light I'll be here,\" she says, \"and so will this, unless I find the angle tonight.\" The lamp gutters, and by its light she is already reaching for a strip of clean linen.",
+        "degree": "failure",
+        "at": "2026-12-14T02:51:19.184Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "The tilt takes you down in short, careful steps, Ilse half a pace behind with her hand hovering at your elbow, and the weeping of the halls drops away until you can hear the water working at the pilings. The lit shed is a long low roof open at one end, nets hung in heavy swags from the rafters, the air thick with tar and salt and old fish. A woman in a stained apron is knotting cord by the lamp, and she looks up at your breathing before she looks at your face.",
-      "sceneSummary": "Maren reached the lit netting shed, asked for Carol Lyall by name and set down one and a quarter scrip for the rib; the bonesetter took the coin and the case but did not look easy about it.",
+      "narration": "You lie back on the bench and the cord on the hem comes undone in her hands before you've finished the sentence. \"Ilse sent me,\" you say. \"The rib's cracked and I've bound it badly. Set it, please.\" Carol Lyall doesn't answer. She presses two flat fingers down your side, and the lowest rib answers with a white pulse that stops your breath mid-word. She sets her jaw, says \"Hold the bench,\" and puts her weight into it.\n\nIt goes wrong. You feel the rib shift under her palm, not toward its neighbour but a hair past it, and a sound comes out of you that the lamp-lit nets take and swallow. She stops at once and eases off. \"No,\" she says, quieter than before. \"That's not where it wants to sit. I've pushed it sideways.\" She doesn't flinch, and she doesn't pretend it went well. She re-feels the whole line of ribs from the top down, slowly, while you stare at the swags of net and try to breathe shallow. Ilse's hand finds your elbow again from the open end of the shed.\n\nYou get the rest out between breaths: what you can pay, and that you'll come back at first light tomorrow so she can look at the binding again. Carol is still working her thumb along the break. \"First light I'll be here,\" she says, \"and so will this, unless I find the angle tonight.\" The lamp gutters, and by its light she is already reaching for a strip of clean linen.",
+      "sceneSummary": "Carol Lyall tried to set Maren's cracked rib on the bench; it slipped a hair the wrong way, and she kept working to find the angle while Maren promised to return at first light.",
       "choices": [
         {
-          "label": "Lie back on the bench and let her feel the rib, holding still",
-          "attribute": "physical",
-          "subAttribute": "strength",
+          "label": "Ask Carol what she saw of the fishers' quarter tonight, and whether a man in a salt-stiff coat came through here",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "very easy",
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "endure"
+            "persuade",
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -181,29 +189,28 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 0
+          "_n": 2
         },
         {
-          "label": "Ask Carol what she makes of the made thing Marrow says is ending among the old nets on the east stair",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Let Marrow speak to what is ending here and ask whether the rib will mend clean",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "scout"
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 2
+          "_n": 3
         },
         {
-          "label": "Name the fault yourself, rib by rib, and press her to set it in one clean motion, finished tonight",
+          "label": "Tell Carol where the rib rides proud, as you found it under your own fingers, so she can set it against that",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -211,6 +218,7 @@
           "opposedDifficulty": null,
           "intentTags": [
             "study",
+            "help",
             "careful"
           ],
           "abilityId": "physicians_tome",
@@ -222,71 +230,41 @@
           "_n": 1
         },
         {
-          "label": "Say nothing yet, and read the layout of the shed while she works",
-          "attribute": "mental",
-          "subAttribute": "insight",
+          "label": "Stay still and breathe where she tells you, letting her feel for the rib's true seat a second time",
+          "attribute": "physical",
+          "subAttribute": "strength",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "study"
+            "endure",
+            "careful"
           ],
-          "abilityId": "order_sense",
+          "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 3
+          "_n": 0
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0
+        "health": -3,
+        "energy": 0,
+        "xp": 0
       },
       "ledgerEvents": [],
       "questUpdates": [],
-      "scene": {
-        "setting": "The fishers' netting sheds below the east stair: a long low roof open at one end, nets hung in heavy swags, one lamp burning on a bench. Night, tar and salt in the air, the sound of water working at the pilings below.",
-        "npcsPresent": [
-          {
-            "name": "Carol Lyall",
-            "state": "on her feet by the lamp-bench, scrip in her palm, looking at the way you hold your side"
-          },
-          {
-            "name": "Ilse Marenne Tideward",
-            "state": "half a pace behind you at the shed's open end, hand near your elbow, wet-faced and quiet"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on your shoulder, eye on the dark of the nets"
-          }
-        ],
-        "objects": [
-          "the lit lamp on the bench",
-          "hanging nets",
-          "the scrip on Carol's bench",
-          "Waterskin",
-          "the torn band of hem rebound lower over your ribs"
-        ],
-        "threads": [
-          "the cracked rib is braced but still unset",
-          "Marrow says something made lies ending on the east stair among old rotting nets",
-          "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
-          "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
-        ]
-      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "carol-lyall-bonesetter",
           "here": true,
-          "note": "Maren asked for her by name and paid one and a quarter scrip, in advance, to have the cracked rib looked at.",
+          "note": "Tried to set Maren's cracked rib; it slipped a hair the wrong way, and she kept working to find the angle. Took Maren's promise to return at first light.",
           "learned": [
-            "works from the netting sheds below the east stair in the fishers' quarter",
-            "is open to being asked in the shed, paid in advance"
+            "Maren has promised to return at first light so the binding can be checked again"
           ],
           "relationshipDelta": 1
         },
@@ -294,66 +272,82 @@
           "op": "update",
           "npcId": "ilse-threnodist-wellspring",
           "here": true,
-          "note": "Ilse walked Maren down the tilt to the netting sheds and stood by at the open end."
+          "note": "Stayed at the open end of the shed, a hand near Maren's elbow while Carol worked."
         }
       ],
-      "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "the last stretch down the tilt and a first exchange at the shed"
-      },
-      "moveTo": {
-        "location": "The Netting Sheds",
-        "why": "walked down the tilt from the ninth lamp-niche into the lit shed"
-      },
-      "exchangeOps": [
+      "factUpdates": [
         {
-          "op": "pay",
-          "amount": 1.25,
-          "currency": "scrip",
-          "regionId": "the_feeling_coast",
+          "op": "add",
+          "text": "Carol Lyall tried to set Maren's cracked rib and pushed it a hair the wrong way; it is not yet set, and she kept working to find the true angle.",
+          "by": "Carol Lyall",
+          "to": "Maren's cracked rib",
+          "at": "The Netting Sheds",
+          "seenBy": [
+            "Carol Lyall",
+            "Ilse Marenne Tideward",
+            "Marrow"
+          ]
+        },
+        {
+          "op": "add",
+          "text": "Maren promised Carol Lyall she would return at first light tomorrow so Carol can look at the binding again.",
+          "due": "at first light tomorrow",
+          "by": "Maren Tollaway",
           "to": "Carol Lyall",
-          "with": "carol-lyall-bonesetter"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "wellspring",
-          "label": "Wellspring",
-          "kind": "place",
-          "entityId": "wellspring",
-          "fact": "The fishers' netting sheds below the east stair smell of tar and salt; Carol Lyall works at the lit bench there.",
-          "links": [
-            "carol-lyall-bonesetter"
+          "seenBy": [
+            "Carol Lyall",
+            "Ilse Marenne Tideward",
+            "Marrow"
           ]
         }
       ],
-      "placeUpdates": [
-        {
-          "note": "Maren reached the lit netting shed and paid Carol Lyall for her rib.",
-          "subPlace": {
-            "name": "The Netting Sheds",
-            "parent": "wellspring",
-            "note": "A long low roof of fishers' sheds below the east stair; Carol Lyall works here.",
-            "visited": true
+      "scene": {
+        "setting": "The fishers' netting sheds below the east stair: a long low roof open at one end, nets hung in heavy swags, one lamp burning on a bench. Night, tar and salt in the air, the sound of water working at the pilings below. Maren lies on the bench while Carol works on her rib.",
+        "npcsPresent": [
+          {
+            "name": "Carol Lyall",
+            "state": "bent over Maren's side, thumb along the break, reaching for clean linen"
+          },
+          {
+            "name": "Ilse Marenne Tideward",
+            "state": "at the shed's open end, hand near Maren's elbow, wet-faced and quiet"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched near Maren's shoulder, eye on the dark of the nets"
           }
-        }
-      ],
+        ],
+        "objects": [
+          "the lit lamp on the bench",
+          "hanging nets",
+          "the scrip on Carol's bench",
+          "Waterskin",
+          "the torn band of hem, undone"
+        ],
+        "threads": [
+          "the rib is still unset and has been pushed slightly the wrong way",
+          "Maren promised to return at first light",
+          "Marrow says something made lies ending on the east stair among old rotting nets",
+          "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
+          "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
+        ]
+      },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "The fishers' netting sheds below the east stair: a long low roof open at one end, nets hung in heavy swags, one lamp burning on a bench. Night, tar and salt in the air, the sound of water working at the pilings below.",
+      "setting": "The fishers' netting sheds below the east stair: a long low roof open at one end, nets hung in heavy swags, one lamp burning on a bench. Night, tar and salt in the air, the sound of water working at the pilings below. Maren lies on the bench while Carol works on her rib.",
       "npcsPresent": [
         {
           "name": "Carol Lyall",
-          "state": "on her feet by the lamp-bench, scrip in her palm, looking at the way you hold your side"
+          "state": "bent over Maren's side, thumb along the break, reaching for clean linen"
         },
         {
           "name": "Ilse Marenne Tideward",
-          "state": "half a pace behind you at the shed's open end, hand near your elbow, wet-faced and quiet"
+          "state": "at the shed's open end, hand near Maren's elbow, wet-faced and quiet"
         },
         {
           "name": "Marrow",
-          "state": "perched on your shoulder, eye on the dark of the nets"
+          "state": "perched near Maren's shoulder, eye on the dark of the nets"
         }
       ],
       "objects": [
@@ -361,16 +355,17 @@
         "hanging nets",
         "the scrip on Carol's bench",
         "Waterskin",
-        "the torn band of hem rebound lower over your ribs"
+        "the torn band of hem, undone"
       ],
       "threads": [
-        "the cracked rib is braced but still unset",
+        "the rib is still unset and has been pushed slightly the wrong way",
+        "Maren promised to return at first light",
         "Marrow says something made lies ending on the east stair among old rotting nets",
         "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
         "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
       ]
     },
-    "beats": 4,
+    "beats": 5,
     "subPlace": {
       "slug": "the-netting-sheds",
       "name": "The Netting Sheds",
@@ -379,8 +374,8 @@
   },
   "clock": {
     "schemaVersion": 1,
-    "day": 1,
-    "hour": 23,
+    "day": 2,
+    "hour": 0,
     "realAnchor": null,
     "part": 0.75
   },
@@ -576,7 +571,6 @@
       },
       "relationship": 5,
       "history": [
-        "[d1] Watched Maren bind her own ribs and stayed close without stepping in.",
         "[d1] Ilse named Carol Lyall as the one who could set Maren's rib and offered to walk her there.",
         "[d1] Drew Maren the route to the east stair in the dust and counselled her to keep to the wall side.",
         "[d1] Heard Marrow speak and went still; waits to see whether Maren will say what she heard.",
@@ -585,7 +579,8 @@
         "[d1] Caught Maren as she failed to stand and walk the wall side, and counselled her that her breath is not yet enough for the stair.",
         "[d1] Held Maren under the arm while she found and rebound her cracked rib, then waited to learn what she meant to do with it.",
         "[d1] Walked half a step behind as Maren took the wall side and shortened her own route; counted the niches under her breath and found her count off by two.",
-        "[d1] Ilse walked Maren down the tilt to the netting sheds and stood by at the open end."
+        "[d1] Ilse walked Maren down the tilt to the netting sheds and stood by at the open end.",
+        "[d1] Stayed at the open end of the shed, a hand near Maren's elbow while Carol worked."
       ],
       "knownFacts": [
         "has not lied to anyone who came up the Tide Steps in eleven years and will not start now",
@@ -611,7 +606,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 24,
+      "met": 25,
       "wontCome": {
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
@@ -653,14 +648,16 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "relationship": 1,
+      "relationship": 2,
       "history": [
         "[d1] Named by Ilse as the one who could properly set Maren's cracked rib.",
-        "[d1] Maren asked for her by name and paid one and a quarter scrip, in advance, to have the cracked rib looked at."
+        "[d1] Maren asked for her by name and paid one and a quarter scrip, in advance, to have the cracked rib looked at.",
+        "[d1] Tried to set Maren's cracked rib; it slipped a hair the wrong way, and she kept working to find the angle. Took Maren's promise to return at first light."
       ],
       "knownFacts": [
         "works from the netting sheds below the east stair in the fishers' quarter",
-        "is open to being asked in the shed, paid in advance"
+        "is open to being asked in the shed, paid in advance",
+        "Maren has promised to return at first light so the binding can be checked again"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -680,7 +677,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 1
+      "met": 2
     }
   },
   "placeMemory": {
@@ -880,7 +877,7 @@
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.34.0",
+    "updatesToldTo": "2.34.3",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -903,7 +900,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4008,
+    "lastGenCount": 4010,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -956,7 +953,7 @@
         "echo_vale.old_switchback"
       ]
     },
-    "lastSharedReadAt": "2026-12-14T00:50:30.246Z",
+    "lastSharedReadAt": "2026-12-14T02:50:21.746Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -1830,6 +1827,21 @@
         },
         "addedDay": 1,
         "locationId": "wellspring"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_glimmerling_swarm",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A glimmerlings has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_glimmerling_swarm",
+          "name": "glimmerlings"
+        },
+        "addedDay": 1,
+        "locationId": "wellspring"
       }
     ],
     "newsLog": [
@@ -1990,6 +2002,14 @@
         "worldDay": 167,
         "text": "The game was updated to v2.34.0 — 1 new, 4 fixed.",
         "loggedAt": "2026-12-14T00:50:38.588Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.34.3",
+        "worldDay": 167,
+        "text": "The game was updated to v2.34.3 — 2 new, 4 fixed.",
+        "loggedAt": "2026-12-14T02:50:26.773Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -1997,7 +2017,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 33,
+    "turnsSinceOffer": 34,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5148,7 +5168,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand"
     },
     "power_radiant_plateau": {
@@ -5158,7 +5178,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 32,
       "grewDay": 1
@@ -5170,7 +5190,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 28,
       "grewDay": 1
@@ -5190,7 +5210,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 28,
       "grewDay": 1
@@ -5262,7 +5282,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 30,
       "grewDay": 1
@@ -5274,7 +5294,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 44,
       "grewDay": 1
@@ -5301,7 +5321,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 24,
       "grewDay": 1
@@ -5313,7 +5333,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -5333,7 +5353,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 30,
       "grewDay": 1
@@ -5345,7 +5365,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 26,
       "grewDay": 1
@@ -5365,7 +5385,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 1
@@ -5481,7 +5501,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 58,
       "grewDay": 1
@@ -5541,7 +5561,7 @@
     "power_blaze_unshadowed": {
       "lastVerb": "expand",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1
@@ -5549,7 +5569,7 @@
     "power_flesh_temple": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 18,
       "grewDay": 1
@@ -5572,7 +5592,7 @@
     "power_long_choir": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 1
@@ -5580,7 +5600,7 @@
     "power_harvest_hand": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -5597,7 +5617,7 @@
     "power_harborward": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 14,
       "grewDay": 1
@@ -5609,7 +5629,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 1
@@ -5617,7 +5637,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "quest",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 10,
       "grewDay": 1
@@ -5629,25 +5649,25 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 1,
-      "wins": 1,
+      "wins": 0,
       "winHow": "recruit"
     }
   },
   "tendencies": {
-    "cerebral": 13.487587406418573,
-    "risky": 7.08034025975735,
-    "social": 4.26401956928796,
-    "cautious": 12.933114100389066,
-    "strategic": 3.562373139640585,
-    "generous": 6.047126753325269,
-    "craft": 1.7269546208564375
+    "cerebral": 13.15039772125811,
+    "risky": 6.903331753263417,
+    "social": 6.157419080055761,
+    "cautious": 12.609786247879338,
+    "strategic": 3.4733138111495703,
+    "generous": 8.895948584492137,
+    "craft": 1.6837807553350266
   },
   "aptitudes": [
     "scholar",
     "daredevil",
     "stalwart"
   ],
-  "actionCount": 24,
+  "actionCount": 25,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -5902,8 +5922,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797209776369,
-  "rev": 102,
+  "updatedAt": 1797216679185,
+  "rev": 107,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -5978,8 +5998,8 @@
           "entityId": "carol-lyall",
           "type": "npc",
           "birthWeight": 1,
-          "engagementScore": 2,
-          "tier": "fresh",
+          "engagementScore": 4,
+          "tier": "established",
           "rating": "PG-13",
           "provenance": {
             "playerKey": "player-8q2q06",
@@ -5991,6 +6011,10 @@
             "why": "Maren is likely to seek her out to have the cracked rib set"
           },
           "attentionHistory": [
+            {
+              "kind": "interact",
+              "day": 1
+            },
             {
               "kind": "interact",
               "day": 1
@@ -6166,522 +6190,548 @@
         "ilse-threnodist-wellspring",
         "marrow"
       ]
+    },
+    {
+      "id": "f12",
+      "text": "Carol Lyall tried to set Maren's cracked rib and pushed it a hair the wrong way; it is not yet set, and she kept working to find the true angle.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Carol Lyall",
+      "to": "Maren's cracked rib",
+      "at": "The Netting Sheds",
+      "saw": [
+        "carol-lyall-bonesetter",
+        "ilse-threnodist-wellspring",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 33
+    "the_feeling_coast": 34
   },
   "_promptRows": {
     "character": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "location": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "region": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "mapHere": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "groundDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "seats": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "lore": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "traditionMotiveDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "sheetsDetail": {
-      "reached": 33,
-      "produced": 17
+      "reached": 34,
+      "produced": 18
     },
     "rules": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "recentTurns": {
-      "reached": 33,
-      "produced": 31
-    },
-    "timeLabel": {
-      "reached": 33,
-      "produced": 33
-    },
-    "npcRegistryDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 32
     },
+    "timeLabel": {
+      "reached": 34,
+      "produced": 34
+    },
+    "npcRegistryDetail": {
+      "reached": 34,
+      "produced": 33
+    },
     "mintedUnmetDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 33,
-      "produced": 0
+      "reached": 34,
+      "produced": 1
     },
     "traditionVocab": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "standingDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "recalledDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "caravansDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "presenceDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "worthHereDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "sceneState": {
-      "reached": 33,
-      "produced": 31
+      "reached": 34,
+      "produced": 32
     },
     "holdingsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "archDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "debtsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "questsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "structuredQuestsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "traditionArcDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "companionsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "placeMemoryDetail": {
-      "reached": 33,
-      "produced": 32
+      "reached": 34,
+      "produced": 33
     },
     "agesMissingDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "worldArcsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "legendsPursuableDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "reachableDeadDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "resolution": {
-      "reached": 33,
-      "produced": 24
+      "reached": 34,
+      "produced": 25
     },
     "playerInput": {
-      "reached": 33,
+      "reached": 34,
       "produced": 9
     },
     "exactWords": {
-      "reached": 33,
-      "produced": 2
+      "reached": 34,
+      "produced": 3
     },
     "travelDirective": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 7
     },
     "teacherOfferDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 7
     },
     "pairDetail": {
-      "reached": 33,
-      "produced": 22
+      "reached": 34,
+      "produced": 23
     },
     "heldDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 33,
-      "produced": 22
+      "reached": 34,
+      "produced": 23
     },
     "claimsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "evolvedItemsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "perilNote": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 33,
-      "produced": 32
+      "reached": 34,
+      "produced": 33
     },
     "heldMeetDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "teacherDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "availableEncounters": {
-      "reached": 33,
-      "produced": 27
+      "reached": 34,
+      "produced": 28
     },
     "partyDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "registerDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "legendDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 33,
-      "produced": 9
+      "reached": 34,
+      "produced": 10
     },
     "assignmentsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "schoolsDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "sharedCanonDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "wishesDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "benchDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "housesHereDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "jobsDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 13
     },
     "lastSceneDetail": {
-      "reached": 25,
+      "reached": 26,
       "produced": 1
     },
     "npcMindDetail": {
-      "reached": 25,
+      "reached": 26,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 25,
-      "produced": 25
+      "reached": 26,
+      "produced": 26
     },
     "askAlongDetail": {
-      "reached": 25,
+      "reached": 26,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 18,
-      "produced": 14
+      "reached": 19,
+      "produced": 15
     },
     "choiceWaysDetail": {
-      "reached": 10,
-      "produced": 10
+      "reached": 11,
+      "produced": 11
     },
     "mindHeldDetail": {
-      "reached": 10,
+      "reached": 11,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 5,
+      "reached": 6,
+      "produced": 1
+    },
+    "comingDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "foeMindDetail": {
+      "reached": 1,
+      "produced": 0
+    },
+    "foreseenDetail": {
+      "reached": 1,
       "produced": 0
     }
   },
@@ -6748,13 +6798,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T00:56:16.270Z",
+      "lastAt": "2026-12-14T02:51:19.168Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 33
+      "beats": 34
     }
   ],
-  "_sincePair": 8,
+  "_sincePair": 9,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -6763,14 +6813,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Use Physician's Tome to name what is really wrong under the bleeding before you move",
-      "summary": "Maren used Physician's Tome on her wounds and found a cracked rib under the bleeding, but could not yet treat it.",
-      "narration": "You press two fingers under the strip of hem on your forearm and the first fault is the plain one: the cloth has gone stiff and the edge is cutting back into the cut every time you flex. You loosen it a finger's width and the dark seep slows. Then you turn to the one that matters. The hook caught you across the ribs, and when you draw a breath and hold it, the pain does not sit where the blood is. It sits a hand's width lower, sharp on the in-breath, a rib cracked and riding wrong against the one beside it. That is what has been stealing your wind, not the cut.",
-      "degree": "partial",
-      "at": "2026-12-13T20:54:36.606Z",
-      "day": 1
-    },
     {
       "player": "Take the weight off your side with Marrow's help, and bind the ribs yourself, slowly",
       "summary": "Maren leaned on Marrow and bound her cracked ribs with a torn strip of hem, easing her breathing; the deeper work of setting the rib is left undone.",
@@ -6833,22 +6875,20 @@
     "characterDeltas": 23,
     "scene": 28,
     "npcUpdates": 21,
-    "codexUpdates": 12,
-    "placeUpdates": 9,
-    "timeOps": 20,
+    "codexUpdates": 11,
+    "placeUpdates": 8,
+    "timeOps": 19,
     "sceneEnded": 26,
     "questUpdates": 14,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 6,
+    "factUpdates": 7,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
-    "_engineClosedScene": 1,
-    "moveTo": 1,
-    "exchangeOps": 1
+    "_engineClosedScene": 1
   },
   "_opTurns": 28,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
@@ -6965,16 +7005,17 @@
     "study": 9,
     "scout": 4,
     "travel": 4,
-    "help": 5,
-    "rapport": 1,
+    "help": 6,
+    "rapport": 2,
     "craft": 2,
     "plan": 1,
     "obey": 1,
     "calm": 1,
     "defend": 1,
-    "negotiate": 1,
-    "heal": 1,
-    "give": 1
+    "negotiate": 2,
+    "heal": 2,
+    "give": 1,
+    "rescue": 1
   },
   "practice": {
     "schemaVersion": 1,
@@ -7053,7 +7094,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 29,
+    "read": 30,
     "found": 1,
     "last": [
       {
@@ -7065,17 +7106,7 @@
       }
     ]
   },
-  "_exchangeReceipts": [
-    {
-      "op": "pay",
-      "ok": true,
-      "currency": "scrip",
-      "amount": 1.25,
-      "regionId": "the_feeling_coast",
-      "settled": true,
-      "said": "Paid 1.25 Feeling Coast scrip to Carol Lyall"
-    }
-  ],
+  "_exchangeReceipts": [],
   "customEncounters": {
     "re-re_raider_duel": {
       "schemaVersion": 1,
@@ -7132,41 +7163,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 14,
+    "asked": 15,
     "failed": 0,
-    "ms": 15460,
-    "read": 30264,
-    "wrote": 625,
-    "gave": 75,
+    "ms": 16472,
+    "read": 33027,
+    "wrote": 673,
+    "gave": 80,
     "untold": 8,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-13T22:53:37.104Z",
-        "ms": 887,
-        "of": 33,
-        "gave": [
-          {
-            "text": "About Ilse Marenne Tideward: heard Marrow say something made lies ending on the east stair"
-          },
-          {
-            "text": "Marrow says something ending on the east stair is made, not natural, and that old nets are rotting there; it would not…"
-          },
-          {
-            "text": "Ilse Marenne Tideward: Told Maren the salt-coated man is likely tied to the fishers' quarter below the east stair, and…",
-            "untold": true
-          },
-          {
-            "text": "Carol Lyall, a bonesetter, works from the netting sheds below the east stair in the fishers' quarter, until the lamps…"
-          },
-          {
-            "text": "Ilse drew Maren the way from the arcade pillar to the east stair: along the wall side, nine lamp-niches, then the…"
-          },
-          {
-            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
-          }
-        ]
-      },
       {
         "at": "2026-12-13T22:54:02.695Z",
         "ms": 1543,
@@ -7297,6 +7302,28 @@
             "untold": true
           }
         ]
+      },
+      {
+        "at": "2026-12-14T02:51:03.988Z",
+        "ms": 1012,
+        "of": 41,
+        "gave": [
+          {
+            "text": "Maren found where the lowest cracked rib rides proud of its neighbour and rebound it lower, snug at the break and…"
+          },
+          {
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
+          },
+          {
+            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
+          },
+          {
+            "text": "Marrow says something ending on the east stair is made, not natural, and that old nets are rotting there; it would not…"
+          },
+          {
+            "text": "Motet Tidewell: Named by Ilse as someone who would recognise the salt-coated man."
+          }
+        ]
       }
     ]
   },
@@ -7304,21 +7331,21 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 7,
-    "choices": 26,
-    "fitting": 10,
-    "hardestFits": 7,
-    "hard": 7,
-    "withCompany": 7,
+    "turns": 8,
+    "choices": 30,
+    "fitting": 12,
+    "hardestFits": 8,
+    "hard": 8,
+    "withCompany": 8,
     "theirs": 3,
     "reach": 0
   },
   "_choiceLed": [
-    "",
     "cutting_figure",
+    "",
     ""
   ],
   "lean": {
@@ -7362,5 +7389,30 @@
       "cutting_figure": 0
     }
   },
-  "_pendingIntent": null
+  "_pendingIntent": null,
+  "toCome": [
+    {
+      "id": "due-1",
+      "text": "Maren promised Carol Lyall she would return at first light tomorrow so Carol can look at the binding again.",
+      "due": "at first light tomorrow",
+      "day": 2,
+      "from": 77,
+      "till": 80,
+      "d": 3,
+      "part": "first light",
+      "owes": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "to": {
+        "id": "carol-lyall-bonesetter",
+        "name": "Carol Lyall"
+      },
+      "saw": [
+        "carol-lyall-bonesetter",
+        "ilse-threnodist-wellspring",
+        "marrow"
+      ]
+    }
+  ]
 }

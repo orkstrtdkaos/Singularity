@@ -6354,8 +6354,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797267266903,
-  "rev": 192,
+  "updatedAt": 1797267297187,
+  "rev": 194,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -8563,11 +8563,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 19,
+    "asked": 20,
     "failed": 0,
-    "ms": 22699,
-    "read": 48745,
-    "wrote": 1061,
+    "ms": 23501,
+    "read": 51841,
+    "wrote": 1078,
     "against": 1,
     "out": 0,
     "untold": 0,
@@ -9333,7 +9333,7 @@
         "costed": 3,
         "plain": 11961,
         "kept": 133386,
-        "checked": 2,
+        "checked": 3,
         "read": 81964
       }
     },
@@ -9506,7 +9506,42 @@
       "at": "wellspring",
       "room": "The Net-Menders' Shed",
       "on": true,
-      "seen": 2
+      "seen": 2,
+      "is": "mystery",
+      "answer": "Marrow is a threnodist or cogitant who reads closing paths. It lives in the net-menders' shed, perched on a rack behind where Maren stands. The net-mender knows this and has kept it hidden; it has not spoken aloud to Maren, only shifted and clacked its beak. Marrow is bound to the fishers' quarter and to the held thing as Carol and Pell are bound. Speaking would break an oath or a compact made long ago when the spirals were first closed.",
+      "clues": [
+        {
+          "what": "The sound Marrow makes: not a shifting of weight or a stray sound, but intentional—clacking, moving on rhythm with Maren's readings, present when she names the held thing.",
+          "where": "The rack behind Maren in the shed, in the guttering lamp's reach."
+        },
+        {
+          "what": "What the net-mender does not say when she takes back the street name: the hesitation, the softness in her knowing, and her refusal to send Maren up a stair, as if she knows someone else is here who…",
+          "where": "In the net-mender's words and her silence, the moment she says the knowing has gone soft."
+        },
+        {
+          "what": "Marrow's refusal to speak aloud, and what that refusal means: not that it cannot read closing paths, but that it is oath-bound not to name them until Maren asks it plainly what it is and what it…",
+          "where": "In every moment Marrow has been silent while Maren read the rings and the spirals."
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-thin-door",
+        "name": "The Thin Door"
+      },
+      "why": "Marrow's presence answers where the figurist is: not in a street or a stair, but here, keeping watch over what is held. It leads to what Maren must ask it, not what it will freely tell.",
+      "herring": "The net-mender's half-memory of a figurist from a long time ago in a different year, in a street Maren might search for. It is real—that figurist existed—but it is not who can help Maren now. Marrow is here, and younger, and bound to the…",
+      "end": "Maren asks Marrow directly what it is and what the closed ring holds. Marrow breaks its oath or speaks in a way that is not speech—a clack that opens a path, a movement that shows her the way to read what is held, or a word that costs it something to give. The net-mender does…",
+      "left": {
+        "how": "somebody",
+        "what": "Carol Lyall comes looking for Maren before first light and finds her still in the shed. Carol sees Marrow on the rack and understands what Maren has found. She takes Maren's hand and leads her out without asking what was said, keeping the oath in a different way.",
+        "who": "Carol Lyall",
+        "days": 3
+      },
+      "by": [
+        "Marrow"
+      ],
+      "since": 2,
+      "filed": 3
     }
   ],
   "_caseNo": 5,
@@ -9530,11 +9565,11 @@
   },
   "_cases": {
     "since": "2026-12-14T16:52:01.407Z",
-    "asked": 1,
+    "asked": 2,
     "failed": 0,
     "cut": 0,
-    "mystery": 2,
-    "back": 2,
+    "mystery": 3,
+    "back": 3,
     "owed": 1,
     "mood": 1,
     "same": 0,
@@ -9545,9 +9580,9 @@
     "left": 0,
     "cold": 0,
     "moved": 0,
-    "ms": 17931,
-    "read": 5532,
-    "wrote": 1515,
+    "ms": 48205,
+    "read": 11466,
+    "wrote": 3232,
     "log": [
       {
         "day": 2,
@@ -9578,6 +9613,15 @@
         "id": "m4",
         "ask": "Carol's binding to be looked at at first light",
         "is": "owed"
+      },
+      {
+        "day": 2,
+        "id": "m5",
+        "ask": "where in Wellspring a figurist or cogitant who reads closing paths can be found",
+        "is": "mystery",
+        "to": "The Thin Door",
+        "bigger": true,
+        "why": "Marrow's presence answers where the figurist is: not in a street or a stair, but here, keeping watch over what is held. It leads to what Maren must ask it, not what it will freely tell."
       }
     ]
   },

@@ -1074,10 +1074,17 @@
         "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 3,
+        "worldDay": 167,
+        "text": "The Court of the Unfinished Plan is stronger than it was — 30 more under it.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.37.4",
+    "updatesToldTo": "2.37.5",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1100,7 +1107,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4028,
+    "lastGenCount": 4029,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1156,7 +1163,7 @@
         "valley.sunken_choir"
       ]
     },
-    "lastSharedReadAt": "2026-12-14T20:55:48.022Z",
+    "lastSharedReadAt": "2026-12-14T21:04:15.528Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2336,6 +2343,22 @@
         "worldDay": 167,
         "text": "The game was updated to v2.37.4 — 3 fixed, 2 changed.",
         "loggedAt": "2026-12-14T20:50:00.469Z"
+      },
+      {
+        "day": 3,
+        "worldDay": 167,
+        "text": "The Court of the Unfinished Plan is stronger than it was — 30 more under it.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-14T21:04:21.520Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.37.5",
+        "worldDay": 167,
+        "text": "The game was updated to v2.37.5 — 2 new, 2 fixed.",
+        "loggedAt": "2026-12-14T21:04:21.520Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -5531,7 +5554,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 3,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 23,
       "grewDay": 2
@@ -5641,8 +5664,10 @@
         "0": 30
       },
       "shrankDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 30,
+      "grewDay": 3
     },
     "power_pressureholt_schedule": {
       "known": {
@@ -5993,7 +6018,7 @@
     "power_flesh_temple": {
       "lastVerb": "quest",
       "lastVerbDay": 3,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 1
@@ -6016,7 +6041,7 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 22,
       "grewDay": 2
@@ -6024,7 +6049,7 @@
     "power_long_choir": {
       "lastVerb": "expand",
       "lastVerbDay": 3,
-      "wins": 1,
+      "wins": 2,
       "winHow": "expand",
       "grownHeads": 12,
       "grewDay": 1
@@ -6041,9 +6066,9 @@
       "losses": 0
     },
     "power_the_scouring": {
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_the_scour",
+      "lossHow": "feud",
+      "losses": 1,
       "lastVerb": "feud",
       "lastVerbDay": 3,
       "wins": 0,
@@ -6054,7 +6079,7 @@
     "power_harborward": {
       "lastVerb": "recruit",
       "lastVerbDay": 3,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 14,
       "grewDay": 1
@@ -6070,7 +6095,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "expand",
       "lastVerbDay": 3,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 16,
       "grewDay": 1
@@ -6078,7 +6103,7 @@
     "power_keepers_of_the_told_ground": {
       "lastVerb": "recruit",
       "lastVerbDay": 3,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 10,
       "grewDay": 1
@@ -6413,8 +6438,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797281753503,
-  "rev": 222,
+  "updatedAt": 1797282261520,
+  "rev": 224,
   "corrections": [
     {
       "kind": "purse",

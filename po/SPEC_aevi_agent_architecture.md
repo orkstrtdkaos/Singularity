@@ -993,3 +993,9 @@ Every agent in §2 to §20 is a **job**. Each one says in the spec whether it's 
 2. The four examples above read plain first, and the first 20 flags have rewrites (CCode's applied, Erik's listed).
 3. A player who has never played (Erik's test: someone from the family) can say what the top ten tooltips mean.
 
+## 23 · What happens next with this spec (Erik, 2026-12-14 07:52, by voice)
+
+- **CCode reviews §17 to §22 first**, as he reviewed §1 to §11, and writes his answer to `po/`.
+- **Then Aevi consolidates.** After that review, the whole spec, plus the shared table, the scrollback and the open P-rows, becomes **one prioritized spec**: ordered by what depends on what, each part with its played moment (Klee's rule) and its done-when. My first read of the order: the ontology and tagged names (§20) come first, because the Mystery agent, the clocks, the keeper and the slots all need to know which thing is which.
+- **Cost is later.** Erik: one model call could think for several minds at once, if it's given the context to work through them one by one. Whether that loses quality is a measurement for later: one call against several on the same turn, with the with/without votes. It isn't a reason to hold anything back now.
+

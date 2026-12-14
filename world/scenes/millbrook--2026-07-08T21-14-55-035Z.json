@@ -8,7 +8,8 @@
       "characterId": "char-mrcdwiw3",
       "name": "Brynjar Andyrsson",
       "playerKey": "player-0jwfjo",
-      "joinedAt": "2026-07-08T21:14:55.035Z"
+      "joinedAt": "2026-07-08T21:14:55.035Z",
+      "rating": "R+"
     }
   ],
   "beats": [
@@ -271,5 +272,138 @@
   ],
   "turn": "char-mrcdwiw3",
   "encounters": {},
-  "updatedAt": "2026-07-09T12:20:35.602Z"
+  "updatedAt": "2026-07-09T12:20:35.602Z",
+  "table": {
+    "v": 1,
+    "cast": {
+      "mara-wells": {
+        "id": "mara-wells",
+        "name": "Mara Wells",
+        "aka": [],
+        "title": null,
+        "role": "Wayhouse-keeper and Millbrook's informal keeper of difficult problems",
+        "about": "A heavyset woman in her fifties with a river-flat voice, a measured manner, and a two-week habit of midnight watches at the dock.",
+        "from": "char-mrcdwiw3",
+        "toward": {
+          "char-mrcdwiw3": {
+            "r": 2,
+            "seen": "Absorbed Usnea's elder panel account without visible surprise. Named the operative implication plainly: 'deliberate means someone made a decision, or something is following one alr"
+          }
+        },
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      "corrin-vale": {
+        "id": "corrin-vale",
+        "name": "Corrin Vale",
+        "aka": [
+          "Unknown (east bank traveler)"
+        ],
+        "title": null,
+        "role": "Unnamed traveler on the east fork stock trail",
+        "about": "Young and lean, patched wool coat, mud-caked boots — moves like someone at home on uneven ground; dropped onto the gravel bar without hesitation when Brynjar called.",
+        "from": "char-mrcdwiw3",
+        "toward": {
+          "char-mrcdwiw3": {
+            "r": 2,
+            "seen": "Identified by village locals as the Venn family's shepherd girl — makes regular trips to the high pasture fold to check the fold. Name still unlearned."
+          }
+        },
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      "grey-braided-woman": {
+        "id": "grey-braided-woman",
+        "name": "Grey-braided woman",
+        "aka": [],
+        "title": null,
+        "role": "Millbrook local, morning regular at the common house",
+        "about": "Patient-faced, clay-stained hands, grey braid — gave the straight answer about the Venn family without fuss.",
+        "from": "char-mrcdwiw3",
+        "toward": {
+          "char-mrcdwiw3": {
+            "r": 0,
+            "seen": "Deflected Brynjar's second question about the heavy boots with quiet finality — not hostile, just closed to a newcomer asking twice."
+          }
+        },
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      "rounder-woman": {
+        "id": "rounder-woman",
+        "name": "Rounder woman",
+        "aka": [],
+        "title": null,
+        "role": "Millbrook local, morning regular at the common house",
+        "about": "Older and rounder than her companion; up at odd hours with a coughing grandchild; treats odd details as small things.",
+        "from": "char-mrcdwiw3",
+        "toward": {
+          "char-mrcdwiw3": {
+            "r": 0,
+            "seen": "Volunteered an unsolicited observation: a dark-coated figure walked the river road south-to-north two days ago before the dock woke — didn't stop, came from the south end."
+          }
+        },
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      "common-house-apprentice": {
+        "id": "common-house-apprentice",
+        "name": "Common house apprentice",
+        "aka": [],
+        "title": null,
+        "role": "Morning tender of the common house fire and jug",
+        "about": "A young man in a flour-dusted apron, unhurried and practical — handles the morning opening with half-attention and quiet expectation of fair trade.",
+        "from": "char-mrcdwiw3",
+        "toward": {
+          "char-mrcdwiw3": {
+            "r": 0,
+            "seen": "Accepted the nail for the mead without ceremony. Volunteered unprompted that heavy boots passed on the lane around second watch — nobody came inside. Called it heavier than a farme"
+          }
+        },
+        "at": "2026-12-14T00:05:54.261Z"
+      }
+    },
+    "facts": [
+      {
+        "text": "The midnight dock-watcher is Mara Wells — wayhouse-keeper and Millbrook's informal keeper of hard problems. She has watched the contamination alone for two weeks.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mrcdwiw3"
+        ],
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      {
+        "text": "Brynjar has committed to taking the rotting skiff up the east fork at first light to investigate the contamination source; Mara Wells expects a report by morning.",
+        "basis": "shown",
+        "knownTo": [
+          "char-mrcdwiw3"
+        ],
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      {
+        "text": "Mara Wells has connected the second downstream boot prints on the east bank trail to the heavy-stepped figure heard on the wayhouse lane at second watch on day 3 — one person, went up past the high pa",
+        "basis": "shown",
+        "knownTo": [
+          "char-mrcdwiw3"
+        ],
+        "at": "2026-12-14T00:05:54.261Z"
+      },
+      {
+        "text": "Mara Wells quietly repositioned the bench nearest the lane door during the debrief — pulled a hand's width from the table, enough to stand from quickly. She is staging for possible action, not merely",
+        "basis": "shown",
+        "knownTo": [
+          "char-mrcdwiw3"
+        ],
+        "at": "2026-12-14T00:05:54.261Z"
+      }
+    ],
+    "chat": [],
+    "round": 1,
+    "locks": {},
+    "held": {},
+    "telling": null,
+    "failed": null,
+    "events": [],
+    "rounds": [],
+    "took": {},
+    "sheets": {},
+    "awayPlayed": {},
+    "here": {}
+  }
 }

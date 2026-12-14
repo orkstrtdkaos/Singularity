@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 100,
+  "xp": 111,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -141,44 +141,35 @@
         "degree": "success",
         "at": "2026-12-14T00:52:34.551Z",
         "day": 1
+      },
+      {
+        "player": "Stand with Ilse's help and take the wall side, counting the nine niches aloud this time",
+        "summary": "Maren stood with Ilse's help and counted the wall side aloud, and read the lamp niches so well that the nine-niche walk ran shorter than Ilse knew it, bringing them to the tilt above the fishers' netting sheds.",
+        "narration": "You let Ilse take your weight and come up slowly, the rebound rib riding quiet where you set it. Your eyes go to the wall and stay there. Niche one is a dark scoop of stone with its lamp just lit. You say it aloud, and the count holds this time because you have stopped trying to remember it and started reading the wall. The niches are not evenly spaced. They bunch, then stretch, and the stretches are where the floor is flattest, so you walk the stretches and let the bunches pass at your shoulder.\n\nBy the fourth niche you are not following Ilse's route any more. You are ahead of it. The wall side bends where the arcade's pillars bend, and the straight line between niche six and niche nine runs through a gap between two weeping groups that you would never have seen from the pillar. You take it. Nobody turns. Marrow flaps down onto your shoulder halfway along and says nothing, and Ilse, a half-step behind with her hand hovering at your elbow, counts under her breath and finds her number is off by two. \"You have shortened it,\" she says, with a wet-faced astonishment that is not quite fear.\n\nAt niche nine the floor tips toward the water, as she said it would. The air changes: salt, tar, wet rope. Below the east stair a long low roof shows through the dark, and one lamp burns in its open end, still lit. Nobody has told you whose it is.",
+        "degree": "crit_success",
+        "at": "2026-12-14T00:54:28.629Z",
+        "day": 1
       }
     ],
     "lastTurn": {
-      "narration": "You stop trying to stand and start with the rib itself. Ilse's hand stays under your arm while you press two fingers along the bound side, slowly, feeling down the ribs one by one until the wrongness answers: the lowest of the cracked pair rides a finger-width proud of its neighbour, and every breath you take saws it against the edge. It is not the sort of fault you can brace from outside, not as you have it wrapped. The hem is cinched too high and too even, pressing the good ribs as hard as the bad one.\n\nYou unwind it with Ilse's help, wincing, and bind it again lower, snug at the break and slack above, the cloth crossed once under the arm so the pull lands on your back and not your chest. Marrow shifts at your hip but keeps its eye on the arcade's east end. When you draw the next breath it goes all the way down. It still hurts. It no longer catches.\n\nThe rib is not set. You can feel that plainly: the brace holds it still, which is not the same as holding it true, and Carol Lyall's hands are still the real answer. But you can breathe now, and the stair no longer looks like something your lungs will refuse. Ilse watches your face rather than the binding, open-handed, waiting to learn what you mean to do with it.\n\n*You feel it settle into you — a new steadiness. (Level 2: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-      "sceneSummary": "Maren found where the cracked rib rides and rebound it properly, so she can breathe through the pain, though the rib is still unset.",
+      "narration": "You let Ilse take your weight and come up slowly, the rebound rib riding quiet where you set it. Your eyes go to the wall and stay there. Niche one is a dark scoop of stone with its lamp just lit. You say it aloud, and the count holds this time because you have stopped trying to remember it and started reading the wall. The niches are not evenly spaced. They bunch, then stretch, and the stretches are where the floor is flattest, so you walk the stretches and let the bunches pass at your shoulder.\n\nBy the fourth niche you are not following Ilse's route any more. You are ahead of it. The wall side bends where the arcade's pillars bend, and the straight line between niche six and niche nine runs through a gap between two weeping groups that you would never have seen from the pillar. You take it. Nobody turns. Marrow flaps down onto your shoulder halfway along and says nothing, and Ilse, a half-step behind with her hand hovering at your elbow, counts under her breath and finds her number is off by two. \"You have shortened it,\" she says, with a wet-faced astonishment that is not quite fear.\n\nAt niche nine the floor tips toward the water, as she said it would. The air changes: salt, tar, wet rope. Below the east stair a long low roof shows through the dark, and one lamp burns in its open end, still lit. Nobody has told you whose it is.",
+      "sceneSummary": "Maren stood with Ilse's help and counted the wall side aloud, and read the lamp niches so well that the nine-niche walk ran shorter than Ilse knew it, bringing them to the tilt above the fishers' netting sheds.",
       "choices": [
         {
-          "label": "Ask Ilse to walk the first stretch with you and tell you what the halls feel like along it",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "travel",
-            "help"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Let Marrow go ahead down the east stair and report what it sees",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {},
+          "label": "Cut the cord on the rotting nets before you reach them, to see whether anything made is hiding in them",
+          "attribute": "physical",
+          "subAttribute": "agility",
+          "axes": {
+            "destruction_creation": -0.2
+          },
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
             "scout",
-            "careful"
+            "risky"
           ],
-          "abilityId": null,
-          "spend": "conserve",
+          "abilityId": "cutting_figure",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -186,48 +177,98 @@
           "_n": 3
         },
         {
-          "label": "Stand with Ilse's help and take the wall side, counting the nine niches aloud this time",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {},
+          "label": "Go straight down to the lit shed and ask for Carol Lyall by name",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {
+            "violence_peace": -0.1
+          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "travel",
+            "persuade",
             "careful"
           ],
-          "abilityId": "solved_route",
+          "abilityId": null,
           "spend": "standard",
           "energyCost": null,
-          "trivial": false,
+          "trivial": true,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Walk the wall side to the tilt, then work out what the made thing on the east stair is before anyone sees you come",
+          "label": "Draw the shortened route into your notebook before it leaves you",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {
+            "concrete_abstract": 0.1
+          },
+          "difficulty": "very easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "craft",
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 1
+        },
+        {
+          "label": "Set your own rib on the way down, so Carol Lyall has less to mend and you can face the sheds standing straight",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {},
+          "axes": {
+            "death_life": 0.2
+          },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "plan",
-            "travel"
+            "craft",
+            "risky"
           ],
-          "abilityId": "pattern_sense",
+          "abilityId": "physicians_tome",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 1
+          "_n": 2
+        },
+        {
+          "label": "Ask Marrow to tell you plainly what it saw ending down there before you step off the last niche",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {
+            "death_life": -0.1
+          },
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Ask me before you go down. Made lies ending in those nets, and it is not alone."
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 2,
+        "health": 0,
         "energy": 0,
         "xp": 3
       },
@@ -236,45 +277,32 @@
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren rebound her cracked rib properly and can breathe through it, ready to try the road to Carol Lyall again."
+          "note": "Maren stood and walked the wall side, reading the lamp-niches well enough to shorten Ilse's own route, and reached the tilt above the fishers' netting sheds."
         }
       ],
       "scene": {
-        "setting": "Wellspring's public arcade, far end beside the soundless gap where the ceiling dips low. Night has come on; wall lamps are lit along the wall side and the hall's weeping is loud but distant. Maren is half-upright against the pillar, held under the arm by Ilse, ribs rebound lower and snug at the break, forearm wrapped.",
+        "setting": "Wellspring's public arcade, wall side, at the ninth lamp-niche where the floor tilts toward the water and the east stair. Night; lamps lit along the wall, the hall's weeping loud but behind you. A long low roof of netting sheds shows below with one lamp burning in its open end.",
         "npcsPresent": [
           {
             "name": "Marrow",
-            "state": "perched at the base of the pillar by Maren's hip, watching the east end of the arcade"
+            "state": "perched on your shoulder, silent, eye on the sheds below"
           },
           {
             "name": "Ilse Marenne Tideward",
-            "state": "holding Maren upright under the arm, face wet, open and unhurried"
-          },
-          {
-            "name": "the woman on the bench",
-            "state": "silent, watching"
-          },
-          {
-            "name": "the two men by the pillar",
-            "state": "quiet, one still on the floor"
-          },
-          {
-            "name": "the girl",
-            "state": "quiet, watching"
+            "state": "half a step behind, hand hovering at your elbow, face wet, astonished at the shortened route"
           }
         ],
         "objects": [
-          "the soundless gap, a cold presence at your back",
-          "Waterskin, lighter now",
+          "the ninth lamp-niche",
+          "the lit lamp in the open end of the netting shed below",
+          "Waterskin",
           "the torn band of hem rebound lower over your ribs",
-          "the strip of hem on your forearm",
-          "dry salt tracked across the stone",
-          "a route drawn in the dust: nine lamp-niches along the wall, then the tilt toward the east stair"
+          "the strip of hem on your forearm"
         ],
         "threads": [
           "the cracked rib is braced but still unset; Carol Lyall in the netting sheds below the east stair can set it",
           "Marrow says something made lies ending on the east stair among old rotting nets",
-          "the salt-coated man has gone up the arcade toward the east stair with the Writing Case and the copied spiral",
+          "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
           "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
         ]
       },
@@ -283,68 +311,78 @@
           "op": "update",
           "npcId": "ilse-threnodist-wellspring",
           "here": true,
-          "note": "Held Maren under the arm while she found and rebound her cracked rib, then waited to learn what she meant to do with it.",
-          "relationshipDelta": 0
+          "note": "Walked half a step behind as Maren took the wall side and shortened her own route; counted the niches under her breath and found her count off by two.",
+          "learned": [
+            "Maren can read the wall side's spacing well enough to cut a shorter way than the Threnodists walk"
+          ],
+          "relationshipDelta": 1
         }
       ],
       "factUpdates": [
         {
-          "op": "change",
-          "text": "Maren has bound her cracked ribs snugly with a torn strip of hem; her breathing eases, but the rib itself is not set and will heal wrong or slowly without proper care.",
-          "now": "Maren found where the lowest cracked rib rides proud of its neighbour and rebound it lower, snug at the break and slack above; she can breathe through it, but the rib is still unset and needs Carol Lyall's hands.",
-          "how": "Maren worked out the rib's fault and rebound it properly with Ilse steadying her.",
-          "by": "Maren",
-          "to": "Maren's ribs",
-          "at": "The Soundless Gap"
+          "op": "add",
+          "text": "The fishers' netting sheds lie below the arcade's ninth lamp-niche, reached by the tilt toward the water; one lamp burns in the open end of the long low roof. Maren reads the arcade's lamp-niches as unevenly spaced, with level stretches between the bunches, and walks the stretches.",
+          "at": "Wellspring"
         }
       ],
-      "codexUpdates": [],
+      "placeUpdates": [
+        {
+          "note": "Maren found a shorter line along the arcade's wall side from the soundless gap to the ninth lamp-niche, by walking the level stretches between the bunched niches; it runs through a gap between two weeping groups.",
+          "subPlace": {
+            "name": "The Netting Sheds",
+            "parent": "wellspring",
+            "note": "A long low roof of fishers' sheds below the east stair, with one lamp lit in its open end; Carol Lyall works here.",
+            "visited": false
+          }
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "wellspring",
+          "label": "Wellspring",
+          "kind": "place",
+          "entityId": "wellspring",
+          "fact": "The arcade's lamp-niches are bunched and stretched unevenly, and the level stretches between the bunches make a shorter wall-side route than the nine-niche count Ilse gave; the arcade tilts toward the water at the ninth niche, above the fishers' netting sheds.",
+          "links": [
+            "the-thin-door"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quarter hour finding the break and rebinding it"
+        "why": "a slow walk along the wall side"
       },
-      "sceneEnded": false
+      "sceneEnded": false,
+      "imagePrompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren stood with Ilse's help and counted the wall side aloud, and read the lamp niches so well that the nine-niche walk ran shorter than Ilse knew…, at Wellspring",
+      "momentArt": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%E2%80%A6.%20The%20moment%3A%20Maren%20stood%20with%20Ilse's%20help%20and%20counted%20the%20wall%20side%20aloud%2C%20and%20read%20the%20lamp%20niches%20so%20well%20that%20the%20nine-niche%20walk%20ran%20shorter%20than%20Ilse%20knew%E2%80%A6%2C%20at%20Wellspring%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60870&nologo=true"
     },
     "sceneState": {
-      "setting": "Wellspring's public arcade, far end beside the soundless gap where the ceiling dips low. Night has come on; wall lamps are lit along the wall side and the hall's weeping is loud but distant. Maren is half-upright against the pillar, held under the arm by Ilse, ribs rebound lower and snug at the break, forearm wrapped.",
+      "setting": "Wellspring's public arcade, wall side, at the ninth lamp-niche where the floor tilts toward the water and the east stair. Night; lamps lit along the wall, the hall's weeping loud but behind you. A long low roof of netting sheds shows below with one lamp burning in its open end.",
       "npcsPresent": [
         {
           "name": "Marrow",
-          "state": "perched at the base of the pillar by Maren's hip, watching the east end of the arcade"
+          "state": "perched on your shoulder, silent, eye on the sheds below"
         },
         {
           "name": "Ilse Marenne Tideward",
-          "state": "holding Maren upright under the arm, face wet, open and unhurried"
-        },
-        {
-          "name": "the woman on the bench",
-          "state": "silent, watching"
-        },
-        {
-          "name": "the two men by the pillar",
-          "state": "quiet, one still on the floor"
-        },
-        {
-          "name": "the girl",
-          "state": "quiet, watching"
+          "state": "half a step behind, hand hovering at your elbow, face wet, astonished at the shortened route"
         }
       ],
       "objects": [
-        "the soundless gap, a cold presence at your back",
-        "Waterskin, lighter now",
+        "the ninth lamp-niche",
+        "the lit lamp in the open end of the netting shed below",
+        "Waterskin",
         "the torn band of hem rebound lower over your ribs",
-        "the strip of hem on your forearm",
-        "dry salt tracked across the stone",
-        "a route drawn in the dust: nine lamp-niches along the wall, then the tilt toward"
+        "the strip of hem on your forearm"
       ],
       "threads": [
         "the cracked rib is braced but still unset; Carol Lyall in the netting sheds below the east stair can set it",
         "Marrow says something made lies ending on the east stair among old rotting nets",
-        "the salt-coated man has gone up the arcade toward the east stair with the Writing Case and the copied spiral",
+        "the salt-coated man went up the arcade toward the east stair with the Writing Case and the copied spiral",
         "Motet Tidewell at the Brine Stair may know the salt-coated man's coat"
       ]
     },
-    "beats": 2,
+    "beats": 3,
     "subPlace": {
       "slug": "the-soundless-gap",
       "name": "The Soundless Gap",
@@ -356,7 +394,7 @@
     "day": 1,
     "hour": 23,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -518,14 +556,14 @@
         "s1"
       ],
       "progress": [
-        "↳ Maren set the copied spiral beside the gap's wrong-angled light and read them together, learning that the spiral is an unfinished doorway pointing at the gap.",
         "Maren tried to read the soundless gap directly with Numen-Sense and failed; the hall's grief drowned the reading, and she learned only that the gap is not empty and the hall's feeling stops at its lip.",
         "Maren lost her Writing Case, with the copied spiral, to a stranger who wanted whatever she took from the Tide Steps; he fears the gap, and the one who sent him is unknown.",
         "Maren lost her copied spiral to the salt-coated man, who fears the gap; she binds her wounds and weighs how to recover the case and what the stranger knows.",
         "Maren has a lead on the salt-coated man: the fishers' quarter below the east stair, and Motet Tidewell at the Brine Stair.",
         "Maren yielded; the salt-coated man took the Writing Case with the copied spiral and left up the arcade toward the east stair.",
         "Maren shook off the hold the test left in her and tried the road to Carol Lyall, but failed to stand and walk on her own.",
-        "Maren rebound her cracked rib properly and can breathe through it, ready to try the road to Carol Lyall again."
+        "Maren rebound her cracked rib properly and can breathe through it, ready to try the road to Carol Lyall again.",
+        "Maren stood and walked the wall side, reading the lamp-niches well enough to shorten Ilse's own route, and reached the tilt above the fishers' netting sheds."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -548,9 +586,8 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "relationship": 4,
+      "relationship": 5,
       "history": [
-        "[d1] watched Maren's dirge and the blow that followed from the benches; has not stepped in",
         "[d1] watched Maren yield from the benches and has not stepped in",
         "[d1] Watched Maren bind her own ribs and stayed close without stepping in.",
         "[d1] Ilse named Carol Lyall as the one who could set Maren's rib and offered to walk her there.",
@@ -559,17 +596,18 @@
         "[d1] Named the fear in Maren aloud: shaped unlike her own grief, no reason in it, set down in her by someone else.",
         "[d1] Kept her place across from Maren through the dusk, silent and open-handed, while the fear thinned.",
         "[d1] Caught Maren as she failed to stand and walk the wall side, and counselled her that her breath is not yet enough for the stair.",
-        "[d1] Held Maren under the arm while she found and rebound her cracked rib, then waited to learn what she meant to do with it."
+        "[d1] Held Maren under the arm while she found and rebound her cracked rib, then waited to learn what she meant to do with it.",
+        "[d1] Walked half a step behind as Maren took the wall side and shortened her own route; counted the niches under her breath and found her count off by two."
       ],
       "knownFacts": [
-        "keeps children to the benches and walks wandering grievers back before they reach the gap",
         "has not lied to anyone who came up the Tide Steps in eleven years and will not start now",
         "Felt Maren's choice to stop the bleeding as it happened",
         "knows the fishers' quarter lies below the east stair and that Motet Tidewell keeps the door at the Brine Stair",
         "knows a bonesetter named Carol Lyall works the netting sheds below the east stair for the fishers",
         "knows the arcade's wall side is quieter and level, and that nine lamp-niches mark the way to the tilt above the netting sheds",
         "heard Marrow say something made lies ending on the east stair",
-        "can tell Maren's fear was put into her from outside; it has no cause of its own"
+        "can tell Maren's fear was put into her from outside; it has no cause of its own",
+        "Maren can read the wall side's spacing well enough to cut a shorter way than the Threnodists walk"
       ],
       "skillsObserved": [],
       "status": "active",
@@ -585,7 +623,7 @@
         "locationId": "wellspring",
         "day": 1
       },
-      "met": 22,
+      "met": 23,
       "wontCome": {
         "day": 166,
         "why": "Cannot feel her way toward the gap and will not go where she cannot feel the floor; will watch from the threshold instead.",
@@ -657,7 +695,8 @@
         "[d1] A soundless gap lies at the far end of the arcade, lit at the same wrong angle as the spiral on the Tide Steps landing.",
         "[d1] The soundless gap at the arcade's far end sits where the ceiling dips low; the metal taste from the hillside is present there.",
         "[d1] Maren tried to read the soundless gap directly with Numen-Sense; the hall's feeling stops at its lip and the reading returns nothing of the gap itself.",
-        "[d1] Route from the soundless gap along the arcade's wall side: nine lamp-niches, then the floor tilts toward the water and the east stair."
+        "[d1] Route from the soundless gap along the arcade's wall side: nine lamp-niches, then the floor tilts toward the water and the east stair.",
+        "[d1] Maren found a shorter line along the arcade's wall side from the soundless gap to the ninth lamp-niche, by walking the level stretches between the bunched niches; it runs through a gap between two weeping groups."
       ],
       "flags": {},
       "subPlaces": {
@@ -692,6 +731,14 @@
           "lastSeen": 1,
           "visited": false,
           "note": "A stair door in the fishers' quarter below the east stair, kept by Motet Tidewell; not yet visited."
+        },
+        "the-netting-sheds": {
+          "name": "The Netting Sheds",
+          "parentId": "wellspring",
+          "day": 1,
+          "lastSeen": 1,
+          "visited": false,
+          "note": "A long low roof of fishers' sheds below the east stair, with one lamp lit in its open end; Carol Lyall works here."
         }
       },
       "lastEntered": {
@@ -1952,7 +1999,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 31,
+    "turnsSinceOffer": 32,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -4987,7 +5034,8 @@
           "[d1] A tidal city where feeling is public and amplified by its architecture; arrivals at the waygate below the Tide Steps are felt by the whole city, and the Threnodists greet them by asking what they actually feel.",
           "[d1] The fishers' quarter lies below the east stair, where tide-nets are mended; the Brine Stair there is kept by Motet Tidewell, who notices who comes and goes.",
           "[d1] A bonesetter named Carol Lyall works the netting sheds below the east stair in the fishers' quarter; the tide breaks more ribs here than knives do.",
-          "[d1] The arcade's wall side is quieter and level, with nine lamp-niches between the soundless gap and the tilt toward the east stair and the fishers' netting sheds."
+          "[d1] The arcade's wall side is quieter and level, with nine lamp-niches between the soundless gap and the tilt toward the east stair and the fishers' netting sheds.",
+          "[d1] The arcade's lamp-niches are bunched and stretched unevenly, and the level stretches between the bunches make a shorter wall-side route than the nine-niche count Ilse gave; the arcade tilts toward the water at the ninth niche, above the fishers' netting sheds."
         ],
         "links": [
           "power-halls-of-wellspring",
@@ -5587,20 +5635,20 @@
     }
   },
   "tendencies": {
-    "cerebral": 14.188126134299617,
-    "risky": 7.448089688107666,
-    "social": 3.433551157699367,
-    "cautious": 12.579212728877389,
-    "strategic": 3.7474010673405234,
-    "generous": 3.2053930343987056,
-    "craft": 1.8166518036622619
+    "cerebral": 13.833422980942126,
+    "risky": 7.261887445904975,
+    "social": 3.3477123787568828,
+    "cautious": 13.264732410655453,
+    "strategic": 3.6537160406570104,
+    "generous": 3.125258208538738,
+    "craft": 1.7712355085707052
   },
   "aptitudes": [
     "scholar",
     "daredevil",
     "stalwart"
   ],
-  "actionCount": 22,
+  "actionCount": 23,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -5662,6 +5710,14 @@
     }
   },
   "gallery": [
+    {
+      "kind": "moment",
+      "prompt": "female, A lean woman in her thirties in a salt-stiff grey coat, ink on her fingertips, hair tied…. The moment: Maren stood with Ilse's help and counted the wall side aloud, and read the lamp niches so",
+      "url": "https://singularity-art.orkstrtdkaos.workers.dev/prompt/female%2C%20A%20lean%20woman%20in%20her%20thirties%20in%20a%20salt-stiff%20grey%20coat%2C%20ink%20on%20her%20fingertips%2C%20hair%20tied%E2%80%A6.%20The%20moment%3A%20Maren%20stood%20with%20Ilse's%20help%20and%20counted%20the%20wall%20side%20aloud%2C%20and%20read%20the%20lamp%20niches%20so%20well%20that%20the%20nine-niche%20walk%20ran%20shorter%20than%20Ilse%20knew%E2%80%A6%2C%20at%20Wellspring%2C%20mild%20peril%2C%20no%20gore%2C%20cinematic%20still%2C%20a%20held%20beat%2C%20digital%20painting%2C%20atmospheric%20concept%20art%2C%20painterly%2C%20no%20text%2C%20no%20watermark%2C%20muted%20earth%20tones%20with%20teal%20and%20gold%20accents?width=1024&height=512&seed=60870&nologo=true",
+      "caption": "Maren stood with Ilse's help and counted the wall side aloud, and read the lamp niches so ",
+      "worldDay": 167,
+      "at": "2026-12-14T00:54:28.631Z"
+    },
     {
       "kind": "npc",
       "prompt": "Carol Lyall",
@@ -5847,8 +5903,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797209621015,
-  "rev": 97,
+  "updatedAt": 1797209668632,
+  "rev": 99,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6090,6 +6146,17 @@
         "day": 1
       },
       "at": "The Soundless Gap",
+      "saw": [
+        "ilse-threnodist-wellspring",
+        "marrow"
+      ]
+    },
+    {
+      "id": "f11",
+      "text": "The fishers' netting sheds lie below the arcade's ninth lamp-niche, reached by the tilt toward the water; one lamp burns in the open end of the long low roof. Maren reads the arcade's lamp-niches as unevenly spaced, with level stretches between the bunches, and walks the stretches.",
+      "day": 1,
+      "subjectId": null,
+      "at": "Wellspring",
       "saw": [
         "ilse-threnodist-wellspring",
         "marrow"
@@ -6676,13 +6743,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T00:52:34.541Z",
+      "lastAt": "2026-12-14T00:54:28.623Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 31
+      "beats": 32
     }
   ],
-  "_sincePair": 6,
+  "_sincePair": 7,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -6691,13 +6758,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": null,
-      "summary": "Maren hummed the hall's dirge at the salt-coated man to let the gap swallow it; it unsettled him but did nothing, and his next stroke opened her ribs, leaving her reeling against the pillar with him a pace and a half away.",
-      "narration": "You hum the hall's dirge back at him, low and flat, a half-tone under the key the arcade is holding. Behind you the gap takes the ends of the lines the way it took the grief, and the notes stop short in the air. He hears it. Something crosses his face that is not anger, and for a breath his blade hangs.\n\nThen he comes in anyway, and the breath cost you. You have no craft in the tune and no plan behind it, only a tired woman humming at a wall of stone, and he reads that correctly. The hook comes up from below in a hard short stroke and takes you across the ribs under the bound arm. The pillar catches your back, the air leaves you, and the dirge dies in your throat with a wet cough. Your knees go loose and the arcade tilts a quarter-turn. Marrow is a grey blur against your ankles, wings half-open and silent.\n\nHe stands a pace and a half off now, closer than he has been, the Writing Case still clamped under his left arm and his boots planted in the dry salt he has tracked onto the stone. His breath comes fast. His eyes have gone to the gap over your shoulder and come back twice since the song. Past him Ilse has not moved from the benches, hands open and face wet, and the people around her have gone quiet. You are reeling against the pillar with your back to a place the hall cannot feel, and he is the nearer danger.",
-      "at": "2026-12-13T20:53:52.297Z",
-      "day": 1
-    },
     {
       "player": null,
       "summary": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
@@ -6770,27 +6830,27 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 26,
-    "choices": 26,
-    "characterDeltas": 21,
-    "scene": 26,
-    "npcUpdates": 19,
-    "codexUpdates": 10,
-    "placeUpdates": 7,
-    "timeOps": 18,
-    "sceneEnded": 24,
-    "questUpdates": 13,
+    "sceneSummary": 27,
+    "choices": 27,
+    "characterDeltas": 22,
+    "scene": 27,
+    "npcUpdates": 20,
+    "codexUpdates": 11,
+    "placeUpdates": 8,
+    "timeOps": 19,
+    "sceneEnded": 25,
+    "questUpdates": 14,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 1,
-    "factUpdates": 5,
+    "factUpdates": 6,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
     "_engineClosedScene": 1
   },
-  "_opTurns": 26,
+  "_opTurns": 27,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T00:51:23.472Z",
@@ -6901,10 +6961,10 @@
   },
   "skillUses": {
     "persuade": 4,
-    "careful": 15,
+    "careful": 16,
     "study": 9,
     "scout": 4,
-    "travel": 2,
+    "travel": 3,
     "help": 4,
     "rapport": 1,
     "craft": 2,
@@ -6990,7 +7050,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 27,
+    "read": 28,
     "found": 1,
     "last": [
       {
@@ -7231,22 +7291,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 5,
-    "choices": 18,
-    "fitting": 7,
-    "hardestFits": 5,
-    "hard": 5,
-    "withCompany": 5,
-    "theirs": 2,
+    "turns": 6,
+    "choices": 22,
+    "fitting": 8,
+    "hardestFits": 6,
+    "hard": 6,
+    "withCompany": 6,
+    "theirs": 3,
     "reach": 0
   },
   "_choiceLed": [
     "",
     "",
-    ""
+    "cutting_figure"
   ],
   "lean": {
     "lead": "new",
@@ -7288,11 +7348,5 @@
       "solved_route": 7,
       "cutting_figure": 0
     }
-  },
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
   }
 }

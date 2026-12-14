@@ -195,3 +195,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-14 07:50 · Erik (by voice, 07:38):** §19, *everything logged has a clock or a trigger*. At the end, the Canon keeper reads the record and the item becomes a fact (kept, broken, happened) or waits on its trigger. Expired items leave the prompt but stay in history. F212 (Maren's day-3 promise) should close as kept by this, with no hand edit.
 
 - **2026-12-14 07:55 · Erik (by voice, 07:40):** §18a, *the Mystery agent*. After a telling opens an unexplained thing, one background Haiku call decides: it points back to a plot point acting on the character (about two in three, never by contradiction), or it's its own and closes in 6 beats. It writes §18's case file and §19's clock.
+
+- **2026-12-14 08:00 · Erik (by voice, 07:44):** §20, *one ontology, and prose that knows what it names*. Kinds and relations go in `rules/ontology.json`. The GM tags names in the telling (`[[p:id|Pell]]`); the player sees plain linked words, and every agent reads ids. `linkifyKnown` stays as the fallback, and ambiguous bare names get flagged.

@@ -927,3 +927,31 @@ This sharpens §18. The GM keeps generating freely. Mysteries aren't planned in 
 4. The GM's turn holds only open items: a save at day 30 tells the GM no more lines than a save at day 5 with the same open threads (count them in the test report).
 
 *Until this ships, Maren's day-3 entry will still count as broken tomorrow. Erik's call: leave it, as evidence for this rule, or close it by hand now.*
+
+## 20 · One ontology, and prose that knows what it names (Erik, 2026-12-14 07:44, by voice)
+
+*Erik: "We really need an ontology to keep track of all the types of things we've got going on: secrets, truths, lies, wants, needs, skills… everything needs to know what everything else is. Names, place names… when a place name is written in a response, can it come out in the code tagged as a place name, but visually still just display as the name, maybe with an underscore showing in a pop-up what location it is? Some way for the agents in the game to know what type of thing it's talking about. Is it an object? A person? Which exact person? If you say Pell, it might be the guy with the last name Pell, or it might be Pell Ran Marsh. That's fine, you can say Pell in the output, but the tag behind it should be that specific person."*
+
+**What we have.** `linkifyKnown` in `app.js` (SNG-299, F141, SNG-369, CCODE-395) underlines known names *after* a telling renders. It matches the words against an index of people met, places, creatures, carried things and codex topics, and asks *who / where / what is this?* It's a guess from the surface. Two Pells link to whichever the index finds first, and none of the agents (keeper, continuity, minds, Mystery) knows which one the GM meant. The kinds of things in the game (a secret, a lie held, a want, a promise, a thread, a craft) are each defined in their own module, and nothing says how they relate.
+
+**The rule, in two parts.**
+
+**A. One ontology file** (`content/packs/core/rules/ontology.json`), the single place that says what kinds of things exist and how they connect:
+- **Kinds**, each with an id prefix: person `p`, place `l`, object `o`, creature `c`, faction `f`, craft `k`, quest `q`, arc `a`, thread `t` (§18). Then the record kinds: truth, secret, lie (said, believed, held), want, need, fear, promise, debt and event.
+- **Relations:** who *holds* it, who it's *about*, *true or false*, *who knows*, *since when* and *until when* (§19's clock or trigger), and *points back to* (§18a).
+- **Who writes each kind:** the People agent writes people and names (§9); the minds write wants and fears (§10); the keeper writes truths; the Mystery agent writes threads. The Canon, sheets and registry keep their data where it is now. The ontology is the map over them, and the registry test checks every stored record against a kind.
+
+**B. Tagged prose.** The GM writes names with a tag behind them:
+- In the telling the model writes `[[p:pell-ran-marsh|Pell]]`, `[[l:harmonic_heights_terrace|the terrace]]`, `[[o:sawn-rope-end|the sawn end]]`. That's the kind, the id, then the words to show.
+- **The player sees only *Pell*,** underlined as links are now. The pop-up names exactly that person (*Pell Ran Marsh, Silas Weir's partner*), or the place, or the thing.
+- **Someone new** is written `[[p:new|Ansel Orrow]]`. The People agent gives them an id in the same turn (and checks the name against those taken, §9).
+- **The agents read the ids, not the words.** The keeper, continuity, minds and Mystery agent all work from tags. So *Pell* in a telling is never confused with Dray Pell, and a clue placed on *the sawn end* is the object the case file means.
+- **A bare name still works.** If the GM writes a known name untagged, `linkifyKnown` links it as now. Where the index finds two matches (two Pells), the continuity check flags it, and the next turn tells the GM which tag to use.
+- **Caching:** tags cost a few tokens in the telling and none in the cached tiers. The instruction to tag is one static line.
+
+**Done when:**
+1. `ontology.json` exists. Every record kind in a save validates against it, and a test fails on a record with no kind.
+2. A telling's names render as plain words with links, and no `[[…]]` ever shows to a player, in the feed, the chronicle or read-aloud.
+3. With two people sharing a name in one save (Dray Pell and Pell Ran Marsh), a telling's *Pell* links to the one the GM tagged, and the keeper's and continuity's lines name that same id.
+4. A new person introduced in a telling has an id and a registry entry by the end of that turn.
+5. The dev report counts tagged against untagged names per telling (`tags: 14 of 16`), so we can see the GM keeping to it.

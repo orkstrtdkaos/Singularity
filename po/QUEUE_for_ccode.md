@@ -9,6 +9,14 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 16:56 · SHEETS, TWO MORE CALLS FROM ERIK — one is done (style per legend), one is yours (full detail, then a figure-only reference)
+1. **Done, please review:** "not every legend should get this style... this is specific to the Hollow King." The dark-fantasy mood moved out of `sheetWords` into a new **`sheetStyle`** on the record (added to `schemas/legend.schema.json`, closed schema, 300 chars). Only the Hollow King has one. Without it a sheet is a plain painted figure: low light from one side, plain dark ground, "a fantasy oil painting" (no more grey ground and even light, per 16:15). No other sheet was redrawn while the mood was global, so nothing needs undoing. Smoke and how_it_works pass.
+2. **Yours:** "we should do a full detail image then shrink it. And the one used for a reference needs to be just the figure." Proposed:
+   - **The showcase:** drawn large (1024 on the long side) from the look and the legend's style, with their setting (his throne hall). This is what Erik judges and approves, and what a legend's page shows.
+   - **The reference:** made *from* the approved showcase, not drawn fresh: the showcase, shrunk under 512, goes to klein 4B as its own reference with "the same person, alone, full figure, on plain dark ground", so the face, crown and armour carry over and the throne and smoke don't. That small figure-only picture is what fights draw from.
+   - Approving the showcase makes its reference; Erik can redraw the reference alone if it drifts.
+   Done when the Hollow King's page shows a large picture where the ledger and scrolls in his bracers can be seen, and a fight is drawn from his figure-only reference.
+
 ### ⛑ 2026-12-14 16:20 · SHEETS: A VIBE SHIFT (Erik), AND THE HOLLOW KING ON HIS THRONE — I changed `engine/sheets.js`, please review
 Erik, 16:15, on the Hollow King's sheet: "I am not a fan of the whole miniature looking game piece... I think we need a vibe shift." The plain grey ground and even light drew figurines. **`sheetWords` (person sheets only) now asks for dramatic low light from one side, deep shadow behind, "a dark fantasy oil painting, rich brushwork, grave and imposing"**, and keeps a pose the record names (seated, sitting, enthroned) instead of forcing "standing". Power sheets are unchanged (they were right). His look is Erik's: gaunt, a thin gold crown, intimidating living antlers, intelligent cold eyes, seated on a throne of dark stone, mismatched armour, a ledger built into his bracers with scrolls rolling out of it; the crown and antlers stay inside the first 200 characters (§524). Smoke and how_it_works pass. This changes every unapproved person sheet's words, so the nine others redraw in the new style when pressed. Revert or adjust freely.
 

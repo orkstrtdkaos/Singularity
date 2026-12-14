@@ -176,6 +176,11 @@
    "maxLength": 200,
    "description": "CCODE-829 (§25): WHO YOU SEE, in one line a painter can draw: what they are when that isn't human, build, age, hair and face, clothes, one mark, what is in the hands. The same words go into every picture of them, so it says only what is there. `appearance` stays the prose a reader gets."
   },
+  "sheetStyle": {
+   "type": "string",
+   "maxLength": 300,
+   "description": "Erik, 2026-12-14 16:56: a legend's own picture mood for their reference sheet (light, atmosphere, accent colour, painting style), used instead of the plain default. Only for legends whose look calls for it: \"not every legend should get this style\"."
+  },
   "powerLook": {
    "type": "string",
    "maxLength": 170,

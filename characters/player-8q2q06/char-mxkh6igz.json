@@ -8,7 +8,7 @@
   "whyHere": "You told the truth to the wrong person and it went exactly as your people said it would, and they were right, and you left anyway.",
   "background": "archivist",
   "level": 12,
-  "xp": 1140,
+  "xp": 1143,
   "attributes": {
     "physical": 3,
     "mental": 6,
@@ -96,7 +96,7 @@
     }
   ],
   "alignment": {
-    "falsehood_truth": 0.3637647857582682,
+    "falsehood_truth": 0.3605765464703548,
     "emotional_logical": -0.03751540522519896,
     "concrete_abstract": -0.05459494287279942,
     "chaos_order": 0.20911147862768123,
@@ -260,109 +260,125 @@
         "degree": "success",
         "at": "2026-12-14T23:21:33.956Z",
         "day": 7
+      },
+      {
+        "player": "Rise and call across the cut that you carry the boundary map, and ask him plainly what the drift is being fed",
+        "summary": "Vell rose at the cut's lip and called across it that she carried the boundary map, asking what the drift is being fed. The thin man answered half: water, and what it was asked to carry; the line was failing already and he only chose where. He stopped there.",
+        "narration": "You rise out of the grass to your knees, then your feet, the boundary map held up in your left hand where he can see the folded sheet. \"I carry the map of the drift's edge,\" you call across the cut, \"the stones, the ring, and the water. What is it being fed?\"\n\nThe thin man does not lower his hand. His face is lean and unhurried, and he looks at the map a long moment before he looks at you. \"You've walked the crest, then,\" he says, and the voice is quieter than you expected, carrying without effort. \"Good. Someone should have.\" He answers about half. Water, he says, and what the water was asked to carry. He says the line was failing long before any hand touched it, and that he only chose where it would fail. Then his mouth closes on whatever comes next, and the hand stays raised, palm out.\n\nBeside you Quill has stopped writing and is simply watching his boots. He has not stepped toward the parcel, and he has not stepped back.",
+        "degree": "partial",
+        "at": "2026-12-14T23:21:55.703Z",
+        "day": 7
       }
     ],
     "lastTurn": {
-      "narration": "You lower yourself into the rough grass at the cut's lip and Quill folds down beside you, her coat gone the colour of the stubble. You keep the notch below you and the flattened patch beside it, and the parcel sits there small and dry in the afternoon light. You don't move.\n\nThe tone from the crest goes on, flat and wavering, never quite the same note twice. A long time passes with nothing in it but wind in the dry stalks and Quill's pencil scratching a few words. Then the tone stops, mid-breath, with no fade. The quiet that follows is wrong. Quill's pencil stops too.\n\nA shape comes down off the rise, slow and not hiding. It is a man in a long grey coat, hood back, walking the line of the cut like someone who has walked it before. His boots are narrow in the toe. He stops short of the parcel and looks at the grass around it, then along the bank toward you, and you are sure he has seen the two flattened hollows you lie in. He does not run. He lifts one open hand to the height of his chest and keeps it there.",
-      "sceneSummary": "Vell and Quill lay in the grass above the drainage cut to watch the parcel; the flat tone stopped and a thin man in a grey coat came down from the rise, stopped short of the parcel, and showed an open hand.",
+      "narration": "You rise out of the grass to your knees, then your feet, the boundary map held up in your left hand where he can see the folded sheet. \"I carry the map of the drift's edge,\" you call across the cut, \"the stones, the ring, and the water. What is it being fed?\"\n\nThe thin man does not lower his hand. His face is lean and unhurried, and he looks at the map a long moment before he looks at you. \"You've walked the crest, then,\" he says, and the voice is quieter than you expected, carrying without effort. \"Good. Someone should have.\" He answers about half. Water, he says, and what the water was asked to carry. He says the line was failing long before any hand touched it, and that he only chose where it would fail. Then his mouth closes on whatever comes next, and the hand stays raised, palm out.\n\nBeside you Quill has stopped writing and is simply watching his boots. He has not stepped toward the parcel, and he has not stepped back.",
+      "sceneSummary": "Vell rose at the cut's lip and called across it that she carried the boundary map, asking what the drift is being fed. The thin man answered half: water, and what it was asked to carry; the line was failing already and he only chose where. He stopped there.",
       "choices": [
         {
-          "label": "Stand and name aloud everything you have laid against him, from the bend and the coil to the coin under the bucket",
+          "label": "Name your price aloud for what he knows, set against what silence will cost him and Ansel, and make him say the whole of it",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {
-            "falsehood_truth": 0.4
+            "falsehood_truth": 0.5
           },
           "difficulty": "hard",
+          "opposedDifficulty": null,
           "intentTags": [
+            "negotiate",
             "threaten",
-            "plan"
+            "persuade"
           ],
-          "abilityId": "unbearable_word",
+          "abilityId": "honest_price",
           "spend": "standard",
+          "energyCost": null,
           "trivial": false,
-          "_n": 2
-        },
-        {
-          "label": "Rise and call across the cut that you carry the boundary map, and ask him plainly what the drift is being fed",
-          "attribute": "social",
-          "subAttribute": "presence",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "hard",
-          "intentTags": [
-            "persuade",
-            "risky"
-          ],
-          "abilityId": null,
-          "spend": "standard",
-          "trivial": false,
-          "_n": 0
-        },
-        {
-          "label": "Stay down and watch his hands and feet, giving him room to reach for the parcel",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "intentTags": [
-            "careful",
-            "scout"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 1
         },
         {
-          "label": "Whisper to Quill to ask what she makes of the way he holds his hand",
+          "label": "Hold up the map and tell him every stone on the crest is outside its ring, then ask who asked the water to carry it",
           "attribute": "mental",
-          "subAttribute": "wits",
-          "axes": {},
-          "difficulty": "easy",
+          "subAttribute": "insight",
+          "axes": {
+            "falsehood_truth": 0.4
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
+            "persuade",
+            "study"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Walk down toward the cut, stop beyond the parcel and ask him plainly why he came for it in daylight",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout",
             "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
-          "trivial": true,
-          "from": {
-            "id": "quill",
-            "name": "Quill"
-          },
-          "says": "That's an old gesture, Vell. Open palm, nothing in it, the way you show a warden you aren't carrying. Someone taught him to make himself…"
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
         },
         {
-          "label": "Go back to what you came for: The Choir That Means Nothing",
-          "attribute": "practical",
+          "label": "Let him go to the parcel and watch what he does with it, saying nothing more",
+          "attribute": "mental",
           "subAttribute": "wits",
           "axes": {},
           "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
+            "scout",
             "careful"
           ],
-          "trivial": true
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 3
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [],
       "scene": {
-        "setting": "On the lip of the old drainage cut above the low yard gate, afternoon, thin pale light over dry stubble and rough grass. Vell and Quill lie flat in the grass at the cut's lip, above the fresh notch. The flat tone from the crest has stopped.",
+        "setting": "On the lip of the old drainage cut above the low yard gate, afternoon, thin pale light over dry stubble and rough grass. Vell stands in the grass at the cut's lip, boundary map held up in her left hand. Quill kneels beside her. The flat tone from the crest has stopped.",
         "room": null,
         "npcsPresent": [
           {
             "name": "Quill",
-            "state": "lying beside Vell in the grass, pencil stilled, watching the grey-coated man"
+            "state": "kneeling beside Vell in the grass, pencil stilled, watching the thin man's boots"
           },
           {
             "name": "the thin man in the grey coat",
-            "state": "standing on the cut's lip a few paces short of the parcel, one open hand raised to chest height"
+            "state": "standing a few paces short of the parcel, one open hand raised to chest height, having answered half and gone quiet"
           }
         ],
         "objects": [
+          "the boundary map in Vell's left hand",
           "the fresh notch in the cut's upper bank",
           "the flattened patch of grass beside the notch",
           "the small rope-twined parcel sealed with dull wax",
@@ -376,37 +392,54 @@
       },
       "npcUpdates": [
         {
-          "op": "meet",
+          "op": "update",
           "npcId": "thin-man-grey-coat",
           "here": true,
-          "name": "The Thin Man in the Grey Coat",
-          "role": "man in a grey coat who came for the parcel",
-          "age": 40,
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "description": "A thin man in a long grey coat and narrow-toed, square-heeled boots, hood back, who walks the cut like someone who has walked it before and shows an open hand to the grass where he knows he is watched.",
-          "note": "Came down from the crest after the tone stopped and stopped short of the parcel, showing an open hand toward where Vell and Quill lie."
+          "note": "Answered Vell's call across the cut: the drift is fed water and what the water was asked to carry; the line was failing already and he only chose where it would fail. He stopped there and kept his hand raised.",
+          "learned": [
+            "Admits he chose where the rope line would fail, and that the water carries something it was asked to carry"
+          ],
+          "status": "active"
         },
         {
           "op": "update",
           "npcId": "quill",
           "here": true,
-          "note": "Lay beside you in the grass, watching in silence as the thin man came down."
+          "note": "Stopped writing and watched the thin man's boots while Vell called across the cut."
         }
       ],
-      "threadOps": [],
-      "timeOps": {
-        "hoursPassed": 0.5,
-        "why": "waited in the grass until the tone stopped and the man came down"
-      },
       "factUpdates": [
         {
           "op": "add",
-          "text": "The flat wavering tone from the crest stopped mid-breath and a thin man in a grey coat and narrow-toed boots came down from the rise to the drainage cut's lip, stopped short of the parcel, and showed an open hand toward where Vell and Quill lay.",
+          "text": "The thin man in the grey coat said across the drainage cut that the drift is being fed water, and what the water was asked to carry; he said the rope line was failing already and he only chose where it would fail. He said no more than that.",
           "by": "the thin man in the grey coat",
-          "to": "the parcel",
-          "at": "the lip of the drainage cut beside the fresh notch"
+          "to": "Vell Saumblau",
+          "at": "the lip of the drainage cut beside the fresh notch",
+          "seenBy": [
+            "Vell Saumblau",
+            "Quill"
+          ]
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-choir-that-means-nothing",
+          "label": "The Choir That Means Nothing",
+          "kind": "mystery",
+          "fact": "The thin man in the grey coat says the drift is fed water and what the water was asked to carry, and that he chose where the failing rope line would break; he would say no more at the drainage cut.",
+          "links": [
+            "quest-the-lawspeakers-seal",
+            "what-the-water-remembers",
+            "harmonic-heights-terrace"
+          ]
+        }
+      ],
+      "threadOps": [
+        {
+          "op": "clue",
+          "id": "m9",
+          "clue": 1,
+          "how": "The thin man admits the drift is fed by water, and that the notch in the cut sends it to where it pools."
         }
       ],
       "sceneEnded": false,
@@ -421,19 +454,20 @@
       }
     },
     "sceneState": {
-      "setting": "On the lip of the old drainage cut above the low yard gate, afternoon, thin pale light over dry stubble and rough grass. Vell and Quill lie flat in the grass at the cut's lip, above the fresh notch. The flat tone from the crest has stopped.",
+      "setting": "On the lip of the old drainage cut above the low yard gate, afternoon, thin pale light over dry stubble and rough grass. Vell stands in the grass at the cut's lip, boundary map held up in her left hand. Quill kneels beside her. The flat tone from the crest has stopped.",
       "room": null,
       "npcsPresent": [
         {
           "name": "Quill",
-          "state": "lying beside Vell in the grass, pencil stilled, watching the grey-coated man"
+          "state": "kneeling beside Vell in the grass, pencil stilled, watching the thin man's boots"
         },
         {
           "name": "the thin man in the grey coat",
-          "state": "standing on the cut's lip a few paces short of the parcel, one open hand raised to chest height"
+          "state": "standing a few paces short of the parcel, one open hand raised to chest height, having answered half and gone quiet"
         }
       ],
       "objects": [
+        "the boundary map in Vell's left hand",
         "the fresh notch in the cut's upper bank",
         "the flattened patch of grass beside the notch",
         "the small rope-twined parcel sealed with dull wax",
@@ -445,7 +479,7 @@
         "whose hand set the coin under the bucket, and whether the thin man will come back for it"
       ]
     },
-    "beats": 1,
+    "beats": 2,
     "subPlace": {
       "slug": "the-low-yard-gate",
       "name": "The Low Yard Gate",
@@ -455,7 +489,7 @@
   "clock": {
     "schemaVersion": 1,
     "day": 7,
-    "hour": 15,
+    "hour": 16,
     "realAnchor": null,
     "part": 0.25
   },
@@ -1512,7 +1546,6 @@
       },
       "relationship": 0,
       "history": [
-        "[d7] Stayed a half-step behind Vell on the step, watching the door and keeping the pencil capped.",
         "[d7] Walked beside Vell across the field toward the Choir, offering that the water likely ran down the channels.",
         "[d7] Read the cut's fresh notch as made recently, not eroded, and sketched it in her book beside Vell.",
         "[d7] Compared the chisel-scoring with the notch's ragged floor under her lens and sketched both beside Vell.",
@@ -1521,7 +1554,8 @@
         "[d7] Wrote down what Vell said to Ansel's mother.",
         "[d7] Wrote the new print and the hemp threads into her book beside Vell.",
         "[d7] Read the outbound prints aloud as Vell followed them to the cut, then went still at the tone from the crest.",
-        "[d7] Lay beside you in the grass, watching in silence as the thin man came down."
+        "[d7] Lay beside you in the grass, watching in silence as the thin man came down.",
+        "[d7] Stopped writing and watched the thin man's boots while Vell called across the cut."
       ],
       "knownFacts": [
         "The later-cut notch is Ashwarden-trained work, and the parcel-wax matches a cantor's tying",
@@ -1547,7 +1581,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 44,
+      "met": 45,
       "readIn": [
         {
           "of": "wants",
@@ -2494,9 +2528,12 @@
       },
       "relationship": -1,
       "history": [
-        "[d7] Came down from the crest after the tone stopped and stopped short of the parcel, showing an open hand toward where Vell and Quill lie."
+        "[d7] Came down from the crest after the tone stopped and stopped short of the parcel, showing an open hand toward where Vell and Quill lie.",
+        "[d7] Answered Vell's call across the cut: the drift is fed water and what the water was asked to carry; the line was failing already and he only chose where it would fail. He stopped there and kept his hand raised."
       ],
-      "knownFacts": [],
+      "knownFacts": [
+        "Admits he chose where the rope line would fail, and that the water carries something it was asked to carry"
+      ],
       "skillsObserved": [],
       "status": "active",
       "sex": "male",
@@ -2511,7 +2548,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "met": 1,
+      "met": 2,
       "regard": {
         "log": [
           {
@@ -4545,7 +4582,7 @@
     "fatesReadWorldDay": 167,
     "lastTickWorldDay": 167,
     "lastCanonWorldDay": 167,
-    "turnsSinceOffer": 17,
+    "turnsSinceOffer": 18,
     "worldMovedOnSeen": {
       "water_crisis": {
         "beats": 3
@@ -8294,20 +8331,6 @@
         "thing": "Berrin's unvolunteered original tally, hinted as a kept thing",
         "from": "Berrin's fear of being made the instrument of someone else's lie, and his promise to keep Ansel out of the crew's hands"
       }
-    ],
-    "askedMeets": [
-      {
-        "id": "thin-man-grey-coat",
-        "name": "The Thin Man in the Grey Coat",
-        "candidates": [
-          {
-            "id": "the-singer",
-            "name": "Aske Verrel",
-            "why": "described the same way (thin, long, narrow, toed, boots)"
-          }
-        ],
-        "day": 7
-      }
     ]
   },
   "domains": {
@@ -9511,7 +9534,8 @@
           "[d7] The tally-board in the upper store hut carries a smeared margin line beside the wiped row: Ansel Orrow, 'held', at the hour of the coil's sign-out, in the same chalk as the ghost-stroke. Ansel shares Berrin's last name.",
           "[d7] Past the low yard gate an old drainage cut has been freshly notched so its water runs upslope toward the Choir's rise, which gives the thin man's grey-coated errand a physical trace to follow.",
           "[d7] The Choir That Means Nothing — The rerouted drainage cut ends in a stone-lipped hollow just below the crest of the Choir's rise, where the water pools and is held. The flat wavering tone comes from over the crest and does not stop.",
-          "[d7] The Choir That Means Nothing — Vell held the drift's edge at its seventh-day line with a Standing Word at the point where it leans furthest toward the hollow, and left a boundary map beneath a marker stone on the crest."
+          "[d7] The Choir That Means Nothing — Vell held the drift's edge at its seventh-day line with a Standing Word at the point where it leans furthest toward the hollow, and left a boundary map beneath a marker stone on the crest.",
+          "[d7] The Choir That Means Nothing — The thin man in the grey coat says the drift is fed water and what the water was asked to carry, and that he chose where the failing rope line would break; he would say no more at the drainage cut."
         ],
         "links": [
           "harmonic-heights-terrace",
@@ -9638,6 +9662,12 @@
       {
         "label": "The Choir That Means Nothing",
         "to": "harmonic-heights-terrace",
+        "why": "beat",
+        "day": 7
+      },
+      {
+        "label": "The Choir That Means Nothing",
+        "to": "quest-the-lawspeakers-seal",
         "why": "beat",
         "day": 7
       },
@@ -10251,18 +10281,18 @@
     }
   },
   "tendencies": {
-    "cerebral": 26.607298312188547,
-    "patient": 0.24995505934807224,
-    "craft": 1.0411854311951285,
-    "generous": 2.7993172879103563,
-    "cautious": 22.010246542191688,
-    "strategic": 14.279339405159291,
-    "social": 24.69978281272445,
-    "risky": 2.323322585587927,
-    "carousing": 0.023587565729315405,
-    "ruthless": 1.3118159796965259,
-    "physical": 0.18536186551776757,
-    "stealth": 1
+    "cerebral": 25.942115854383832,
+    "patient": 0.24370618286437043,
+    "craft": 1.0151557954152504,
+    "generous": 2.7293343557125973,
+    "cautious": 21.459990378636896,
+    "strategic": 13.92235592003031,
+    "social": 25.08228824240634,
+    "risky": 3.265239520948229,
+    "carousing": 0.02299787658608252,
+    "ruthless": 1.2790205802041126,
+    "physical": 0.18072781887982337,
+    "stealth": 0.975
   },
   "aptitudes": [
     "strategist",
@@ -10273,7 +10303,7 @@
     "stalwart",
     "long_game"
   ],
-  "actionCount": 159,
+  "actionCount": 160,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -10668,8 +10698,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290496275,
-  "rev": 522,
+  "updatedAt": 1797290515703,
+  "rev": 524,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -11069,10 +11099,10 @@
     {
       "id": "sess-5",
       "startedAt": "2026-12-14T15:17:25.371Z",
-      "lastAt": "2026-12-14T23:21:33.722Z",
+      "lastAt": "2026-12-14T23:21:55.457Z",
       "startDay": 167,
       "endDay": 167,
-      "beats": 19
+      "beats": 20
     }
   ],
   "filmsUnlocked": {
@@ -12450,23 +12480,50 @@
         "thin-man-grey-coat",
         "rope-hauling-woman"
       ]
+    },
+    {
+      "id": "f138",
+      "text": "The thin man in the grey coat said across the drainage cut that the drift is being fed water, and what the water was asked to carry; he said the rope line was failing already and he only chose where it would fail. He said no more than that.",
+      "day": 7,
+      "subjectId": null,
+      "by": "the thin man in the grey coat",
+      "to": "Vell Saumblau",
+      "at": "the lip of the drainage cut beside the fresh notch",
+      "saw": [
+        "quill",
+        "thin-man-grey-coat"
+      ]
+    },
+    {
+      "id": "claim-18",
+      "text": "The rope line was failing already and he only chose where it would fail.",
+      "day": 7,
+      "subjectId": null,
+      "basis": "said",
+      "saidBy": "thin-man-grey-coat",
+      "saidByName": "The Thin Man in",
+      "status": "open",
+      "at": "The Low Yard Gate, Harmonic Heights — Lower Terrace",
+      "heard": [
+        "quill"
+      ]
     }
   ],
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
   "_opEmitted": {
-    "sceneSummary": 147,
-    "choices": 146,
+    "sceneSummary": 148,
+    "choices": 147,
     "questUpdates": 128,
-    "scene": 146,
-    "factUpdates": 105,
-    "codexUpdates": 89,
+    "scene": 147,
+    "factUpdates": 106,
+    "codexUpdates": 90,
     "placeUpdates": 56,
-    "sceneEnded": 134,
+    "sceneEnded": 135,
     "generateRequest": 2,
-    "characterDeltas": 113,
-    "npcUpdates": 132,
+    "characterDeltas": 114,
+    "npcUpdates": 133,
     "timeOps": 119,
     "_engineClosedScene": 8,
     "ledgerEvents": 9,
@@ -12478,17 +12535,17 @@
     "_leads": 2,
     "exchangeOps": 3,
     "imagePrompt": 4,
-    "_tags": 19,
+    "_tags": 20,
     "offer": 1,
     "names": 14,
     "_which": 2,
-    "_order": 17,
+    "_order": 18,
     "_beats": 2,
-    "threadOps": 1,
+    "threadOps": 2,
     "stageOps": 1,
     "_suggest": 1
   },
-  "_opTurns": 147,
+  "_opTurns": 148,
   "_opCountingSince": "2026-12-12T13:54:32.024Z",
   "itemReclaimVersion": 1,
   "nameRepairVersion": 1,
@@ -13077,9 +13134,9 @@
     "scout": 24,
     "investigate": 39,
     "analyze": 11,
-    "persuade": 72,
+    "persuade": 73,
     "plan": 20,
-    "risky": 14,
+    "risky": 15,
     "discipline": 2,
     "gamble": 1,
     "travel": 21,
@@ -13244,7 +13301,7 @@
       "lastWhy": null
     },
     "threadOps": {
-      "applied": 1,
+      "applied": 2,
       "rejected": 0,
       "lastWhy": null
     }
@@ -14080,23 +14137,6 @@
   },
   "storyBefore": [
     {
-      "player": "I stand where the boot-scuffs are, facing the way he faced, and look before I climb. Then I go up to the crest slowly, Quill behind me with her book open, and look over at the drift itself. I'm here to map its edge, not to walk into it.",
-      "summary": "At the hollow's far lip, Vell read the old standing-place and climbed to the crest with Quill, finding the drift's edge close, wider than the old boundary, with the water running under the rise into it.",
-      "narration": "You set your boots in the two flattened patches at the far lip and turn to face the rise, the way he stood. The grass here is pressed in a single stance, weight on the heels, no pacing worn into it. Facing uphill, the crest sits at the exact line of your eyes, and the flat wavering tone comes down straight into your chest, close enough to feel in your teeth. Whoever stood here was not watching the hollow. He was watching the rise, and he stood long enough to leave a mark in the turf.\n\nBetween the scuffs and the rim, the grass lies a little wrong. A strip of stalks, a hand wide, leans toward the hollow, as if something light was dragged across and then straightened. You look closer and the dressing shows: the stalks were laid back by a hand, and not recently. The scuffed standing-place is older than the notch in the cut. Whoever turned this water uphill did not come here for the first time to watch it arrive.\n\nYou climb the last of the slope slowly, Quill a half-step behind with her book open and her pencil capped, and stop a body's length short of the crest, low in the rough grass. Beyond the lip the ground falls away into the drift. The air over it has a faint wavering grain, like heat off a road, though the morning is damp and cool. The grass thins in a rough ring and ends in bare grey stone where the tone is loudest. Nothing moves on it. At the near edge of that stone, a single dark line of wet shows where the hollow's water finds its way under the rise and goes on feeding whatever sits below.\n\n\"The ring's wider than the old scoring ever planned for,\" Quill says, barely above a breath, already sketching. \"It's gone past the line somebody once cut to hold it.\"",
-      "degree": "success",
-      "at": "2026-12-14T20:41:30.390Z",
-      "day": 7,
-      "names": [
-        {
-          "k": "p",
-          "id": "quill",
-          "name": "Quill",
-          "said": "Quill",
-          "card": "npc"
-        }
-      ]
-    },
-    {
       "player": "Pace the drift's edge along the crest and fix its boundary against the old chisel-line, so the spread can be proven later",
       "summary": "Vell paced the drift's edge along the crest, fixed it aloud against the old chisel-set boundary stones, and found the ring has passed the old line everywhere and leans widest toward the rerouted water.",
       "narration": "You walk the crest the way you walk a margin, one boot-length at a time, Quill a half-step behind with her pencil already moving. The drift's edge is a ring of bare grey stone, and you set your voice to it as you pace, low enough that only the two of you and the stone can hear. \"Here, the grass gives out. Here, the first bare slab. Here, the old chisel-line runs eleven paces inside it, and the ring has passed it.\" Each place you name, you press a flat stone into the turf to mark it. The words hold. They stand as plain accounts of where the line was cut and where the stone has crept to, and they will go on standing whoever argues with them later.\n\nThe old boundary is easy to find once you know to look for it. A row of small squared stones, set by a mason to hold the drift in, runs along the crest with their faces worn smooth. You follow it the full length of the rise and the ring is outside it at every point you test, by a stride at one end and four or five paces at the other. Wider at the side the water runs toward. Quill lays her lens along the nearest squared stone, then along the first bare slab beyond it, and sketches the gap with the paces written in the margin. \"It isn't spreading evenly,\" she says. \"It's leaning. Toward the hollow.\"\n\nYou carry the last mark back along the crest and stand a moment with the full line in front of you: ring, row of old stones, thin band of grass between. The flat wavering note still comes down from over the rise, tired and even, and it has not changed once while you paced. What you have is a boundary you could lay on a table, with every point of it fixed by your own spoken word, and a lean in it that points straight at the water.\n\n*✦ The Choir That Means Nothing (1 of 3) — Vell paced the drift's edge along the crest, fixed its boundary against the old chisel-set stones, and mapped how it leans toward the hollow that feeds it.*",
@@ -14301,7 +14341,7 @@
   ],
   "_namesTold": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 85,
+    "read": 86,
     "found": 4,
     "last": [
       {
@@ -15058,22 +15098,22 @@
       "same": 0
     }
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_choiceFit": {
-    "turns": 42,
-    "choices": 149,
-    "fitting": 127,
-    "hardestFits": 38,
-    "hard": 35,
-    "withCompany": 42,
+    "turns": 43,
+    "choices": 153,
+    "fitting": 130,
+    "hardestFits": 39,
+    "hard": 36,
+    "withCompany": 43,
     "theirs": 19,
     "reach": 1
   },
   "_safeFor": 0,
   "_choiceLed": [
     "",
-    "",
-    "unbearable_word"
+    "unbearable_word",
+    "honest_price"
   ],
   "_framesTold": {
     "warned": 5,
@@ -15936,6 +15976,14 @@
       "bare": [
         "Quill"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Quill"
+      ]
     }
   ],
   "caseFiles": [
@@ -15950,7 +15998,7 @@
         "what the thin man meant by 'plain after the Choir'"
       ],
       "day": 7,
-      "beats": 9,
+      "beats": 10,
       "on": true,
       "seen": 7,
       "at": "harmonic_heights_terrace",
@@ -16191,7 +16239,7 @@
         "whose hand set the coin under the bucket, and whether the thin man will come back for it"
       ],
       "day": 7,
-      "beats": 2,
+      "beats": 3,
       "at": "harmonic_heights_terrace",
       "room": "The Low Yard Gate",
       "on": true,
@@ -16373,7 +16421,7 @@
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 9,
+    "asked": 10,
     "failed": 2,
     "mystery": 8,
     "back": 8,
@@ -16385,9 +16433,9 @@
     "answered": 1,
     "letGo": 0,
     "left": 0,
-    "ms": 268279,
-    "read": 53079,
-    "wrote": 22806,
+    "ms": 304847,
+    "read": 59742,
+    "wrote": 26006,
     "log": [
       {
         "day": 7,
@@ -16524,7 +16572,7 @@
         "beats": 13
       }
     ],
-    "cut": 4,
+    "cut": 5,
     "cold": 0,
     "moved": 0,
     "bent": 4
@@ -16540,18 +16588,18 @@
     "since": "2026-12-14T17:32:36.695Z",
     "by": {
       "today": {
-        "turns": 17,
-        "costed": 17,
-        "plain": 100435,
-        "kept": 960204,
+        "turns": 18,
+        "costed": 18,
+        "plain": 106271,
+        "kept": 1005467,
         "checked": 17,
-        "read": 495384,
+        "read": 536807,
         "against": 1
       }
     }
   },
   "_wordsTold": {
-    "tellings": 17,
+    "tellings": 18,
     "said": 1,
     "bare": 1,
     "words": {
@@ -16635,7 +16683,7 @@
         "n": 1
       }
     },
-    "n": 10,
+    "n": 11,
     "since": "2026-12-14T23:05:27.540Z",
     "beats": 11,
     "asked": 10,
@@ -16807,12 +16855,11 @@
       "ok": 0,
       "fixed": 0,
       "flag": 0
+    },
+    {
+      "ok": 0,
+      "fixed": 0,
+      "flag": 0
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

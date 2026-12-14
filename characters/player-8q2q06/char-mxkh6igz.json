@@ -10383,8 +10383,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797273836975,
-  "rev": 459,
+  "updatedAt": 1797273859439,
+  "rev": 460,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -15292,7 +15292,40 @@
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "The drainage notch was cut by a cantor of the Choir—trained in Ashwarden work, tied parcels with rope-twine. Recently, within days. The cut diverts clean water upslope into the drift's hollow center, feeding What Wakes Beneath and sustaining the unmoored Choir's expansion. The drift's growth demands continuous poison source; clean water channeled into its core sustains the facility and the singing edge's spread into human ground.",
+      "clues": [
+        {
+          "what": "A cantor's parcel tied with rope-twine, fresh-laid, in a stone-hollow or tied to a marker-peg near the notch's upper bank",
+          "where": "Within arm's reach of the fresh cut, or cached in the rough grass where the cut climbs toward the rise"
+        },
+        {
+          "what": "A second drainage cut or channel-turn, older or hidden, that feeds the same water-line—proof the diversion was planned before this notch was laid",
+          "where": "Upslope along the cut's line, or in the records of the low yard's water-work, if Berrin kept them"
+        },
+        {
+          "what": "A cantor spotted near the low yard gate or the drainage cut at grey-dark or first light, with a tool-mark or dust on their hands, or a sandal-scrape in the earth beside the notch",
+          "where": "The stubble-field between the gate and the cut, or testimony from anyone who woke at the low yard in the last three days"
+        },
+        {
+          "what": "Proof that the thin man told the cantor to cut this notch—a message, a mark, or a witness to them speaking together",
+          "where": "With the cantor, or in the Choir's spaces where the thin man was last seen, or in Ansel's account if he knows who does…"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "what-the-water-remembers",
+        "name": "What the Water Remembers"
+      },
+      "why": "The thin man's work spreads beyond the lower terrace—the facility needs feeding from multiple points now, and the Choir's own servants are moving into position to widen the drift's reach.",
+      "herring": "The flat wavering tone ahead on the rise sounds like a singer tiring—but it is a marker left by whoever cut the notch, a signal to the thin man or to the Choir that the work is done and the water has turned.",
+      "end": "The cantor is located or comes forward; Vell confronts them with the notch-work and the rope-twine evidence, and they admit the cut or deny it falsely enough that the truth becomes obvious.",
+      "by": [
+        "a cantor of the Choir"
+      ],
+      "since": 7,
+      "filed": 6
     },
     {
       "id": "m10",
@@ -15305,7 +15338,45 @@
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "The flat wavering tone is a living marker left by the cantor who cut the notch—or sung by a second servant of the drift, standing upslope on the rise at the Choir's edge, to signal that the water-diversion is complete and the drift's feeding-line is active. The thin man's work requires coordination; the tone confirms to him or to those watching the drift that the rerouted water has reached the hollow center and the Choir's expansion can continue.",
+      "clues": [
+        {
+          "what": "The tone stops or changes key at a particular hour—noon, grey-dark, or first light—suggesting it is sung on a schedule or until a signal is answered",
+          "where": "Listening from this spot or higher on the rise at different hours; Quill's ear will catch the pattern if it is there"
+        },
+        {
+          "what": "A footprint, a standing-mark, or a worn patch of grass on the rise where the singer stands—close enough to the Choir's singing edge to hear it, far enough to be hidden",
+          "where": "Following the tone upslope by ear; the singer is tiring, so the mark should be recent and unslumped"
+        },
+        {
+          "what": "A reply-tone from within the Choir's drift, or from the facility's depths—a note that answers the wavering tone and then falls silent, as if a message has been received and understood",
+          "where": "Listening from higher ground on the rise, or at the drift's edge where the singing changes character"
+        },
+        {
+          "what": "The singer's face or form, seen through the grey light or the drift's singing edge, or their name and purpose from someone who has seen them on the rise in recent days",
+          "where": "Following the tone closer, or asking at the Choir's spaces if anyone has posted a watcher on the stubble-side of the…"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-choir-that-means-nothing",
+        "name": "The Choir That Means Nothing"
+      },
+      "why": "The drift does not sing by accident—everything within its reach is part of the work, and signals pass between the watchers and the facility to keep the poison flowing and the unmoored Choir growing.",
+      "herring": "The tone sounds like simple exhaustion—a throat failing under strain—but it is deliberate, a signal-song chosen precisely because it sounds natural and accidental to anyone who hears it without knowing what to listen for.",
+      "end": "Vell and Quill move upslope following the tone; it stops suddenly when they draw near, betraying the singer's position, and they catch sight of a figure retreating into the Choir's edge or identify a fresh mark that proves the tone was no accident.",
+      "left": {
+        "how": "overtaken",
+        "what": "The tone ceases after this morning and is never heard again; the signal has been received, and the drift's feeding is now established. The marker is no longer needed.",
+        "days": 2
+      },
+      "by": [
+        "a servant of the Choir or the thin man"
+      ],
+      "since": 7,
+      "filed": 7
     },
     {
       "id": "m11",
@@ -15318,7 +15389,8 @@
       "at": "harmonic_heights_terrace",
       "room": "The Rerouted Cut",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mood"
     }
   ],
   "_caseNo": 11,
@@ -15374,21 +15446,21 @@
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 4,
+    "asked": 5,
     "failed": 2,
-    "mystery": 5,
-    "back": 5,
+    "mystery": 7,
+    "back": 7,
     "owed": 0,
-    "mood": 0,
+    "mood": 1,
     "same": 0,
     "clues": 0,
     "loose": 0,
     "answered": 0,
     "letGo": 0,
     "left": 0,
-    "ms": 108715,
-    "read": 22714,
-    "wrote": 9259,
+    "ms": 132071,
+    "read": 27572,
+    "wrote": 11297,
     "log": [
       {
         "day": 7,
@@ -15434,6 +15506,30 @@
         "to": "The Choir That Means Nothing",
         "bigger": true,
         "why": "It leads to the thin man's true work and What Wakes Beneath—Ansel is the proof that the Choir's expansion is not accident but feeding, and his complicity binds him to either silence or betrayal of the force that…"
+      },
+      {
+        "day": 7,
+        "id": "m9",
+        "ask": "where the rerouted water ends and what it is feeding",
+        "is": "mystery",
+        "to": "What the Water Remembers",
+        "bigger": true,
+        "why": "The thin man's work spreads beyond the lower terrace—the facility needs feeding from multiple points now, and the Choir's own servants are moving into position to widen the drift's reach."
+      },
+      {
+        "day": 7,
+        "id": "m10",
+        "ask": "who cut the new notch, and when",
+        "is": "mystery",
+        "to": "The Choir That Means Nothing",
+        "bigger": true,
+        "why": "The drift does not sing by accident—everything within its reach is part of the work, and signals pass between the watchers and the facility to keep the poison flowing and the unmoored Choir growing."
+      },
+      {
+        "day": 7,
+        "id": "m11",
+        "ask": "the flat wavering tone ahead on the rise",
+        "is": "mood"
       }
     ],
     "cut": 1,

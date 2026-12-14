@@ -9,6 +9,9 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 09:16 · CCODE-824 ON THE REAL GM: THE CASE FILE IS CUT OFF — P79
+Vell's first turn on 2.35.2: five open questions, one call, `wrote 2200` (the budget) and "the answer had no files in it". It is asked again every telling and will fail the same way. P79 has the fix: budget by count or two at a time, keep the clean files from a cut-off answer, and log stop_reason. Machine shows no list of her questions while none has a file.
+
 ### ⛑ 2026-12-14 08:09 · ERIK'S CALLS THIS MORNING
 - **Shared table Addendum 7 (side-quest party mode) is ratified** with its initial settings as written. Erik and Brayden will play together to test party play.
 - **P77, portraits on the character selection screen** (`po/PLAYTEST_aevi.md` backlog). Stored pictures only; works with pictures off.

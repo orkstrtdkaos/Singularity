@@ -17,6 +17,7 @@ import { addHolding } from "./holdings.js";              // ⛔ SNG-579: an endi
 import { carriageOf, CARRIAGE_KINDS } from "./carriage.js"; // …and a hold that moves is validated, never taken on trust
 import { recordDeed } from "./reputation.js";   // SNG-282: a resolved quest is a deed, and deeds travel
 import { resolveInventoryItem } from "./inventory.js";   // CCODE-809
+import { whereForGM, whereShort } from "./questplace.js";   // CCODE-837
 import { renderNamesDeep } from "./names.js";   // SNG-552 §6: an effect that becomes a permanent world fact resolves its tokens first
 
 /** SNG-217: models often "type" \n / \t as the literal two-character escape inside their JSON strings.
@@ -63,6 +64,13 @@ function entityIdFor(name, pool) {
   return null;
 }
 
+/** CCODE-837: the story has settled where a quest is. Only a quest that left it open, at this stage or altogether, takes the answer: a place the content gives is not moved by a telling. */
+function settlePlace(q, id, defs) {
+  const stage = q.structured ? hydrateQuest(q, defs)?.stages?.[q.stageIndex || 0] : null;
+  if (q.structured ? stage?.placeFrom === "story" : !q.locationId) { q.placeSettled = { id, ...(stage?.id ? { stageId: stage.id } : {}) }; return true; }
+  return false;
+}
+
 export function applyQuestUpdates(character, updates = [], ctx = {}) {
   character.quests = character.quests || [];
   const notes = [];
@@ -72,6 +80,7 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
   // depending on where the model happened to put it. That is a second, independent cause of "the
   // quest didn't close". Terminal ops go first and are never dropped; start/progress fill the rest.
   // Same total work per turn.
+  const placeIn = (u) => { const ref = u?.place || u?.locationId; return ref ? (typeof ctx.placeOf === "function" ? ctx.placeOf(ref) : u.locationId) || null : null; };   // CCODE-837: a quest's place is one on the map, or none
   const terminal = updates.filter(u => u?.op === "complete" || u?.op === "fail");
   const rest = updates.filter(u => u?.op !== "complete" && u?.op !== "fail");
   const budgeted = [...terminal, ...rest].slice(0, Math.max(4, terminal.length));
@@ -100,7 +109,7 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
         summary: smartClamp(normalizeProse(u.summary || u.note || ""), 600), // SNG-076: model quest summary — word-boundary clamp; SNG-217: literal \n → real break
         giver: u.giver ? String(u.giver).slice(0, 60) : null,
         giverEntityId: entityIdFor(u.giver, ctx.entities?.people),
-        locationId: u.locationId || null,
+        locationId: placeIn(u),
         locationEntityId: u.locationId ? slugify(u.locationId) : entityIdFor(u.giver, ctx.entities?.places),
         status: "active",
         progress: u.note ? [clampNote(u.note)] : [],
@@ -113,6 +122,7 @@ export function applyQuestUpdates(character, updates = [], ctx = {}) {
       if (!existing) { notes.push(`(couldn't match a quest for "${u.title || u.questId || "?"}" — not applied)`); continue; } // NEVER silently drop
       if (existing.status !== "active") continue; // resolved quests don't re-open
       recordQuestAlias(existing, u.title);
+      if (u.place && placeIn(u)) settlePlace(existing, placeIn(u), ctx.defs);
       if (op === "progress") {
         if (u.note) existing.progress = [...(existing.progress || []), clampNote(u.note)].slice(-8);
         notes.push(`Quest updated: ${existing.title}`);
@@ -419,7 +429,8 @@ export function questDefIndex(defs) {
  *  neither), and a record with MORE stages than its def keeps the extras: `the-mercy-that-wont-ask` carries
  *  four against a def of three, and dropping one would be losing progress to fix prose. PURE. */
 /** The stage keys that are AUTHORED PROSE rather than play state. The def owns these; the record owns the rest. */
-const STAGE_WORDS = ["title", "objective", "condition", "change", "imagePrompt", "unlockHint", "reveals", "truth"];
+const STAGE_WORDS = ["title", "objective", "condition", "change", "imagePrompt", "unlockHint", "reveals", "truth",
+  "locationId", "placeFrom", "site", "alsoAt", "calledHere", "there"];   // CCODE-837: where a stage is belongs to the content too, so a place given to a quest already begun reaches it
 
 /** ⛔ GM-EYES, AND THE PLAYER FUNCTION NEVER RETURNS IT. `truth` is what the author knows and the player is
  *  there to work out — the diagnosis under the symptom, who the patient really is, which of two parties at
@@ -505,6 +516,7 @@ export function hydrateQuest(record, defs) {
     // ⛑ THE DEF WINS on the prose: that is the whole point — a content fix must reach a started quest.
     premise: def.premise ?? record.premise,
     stakes: def.stakes ?? record.stakes,
+    locationId: def.locationId ?? record.locationId ?? null,   // CCODE-837: the record was written with `locationId: null` before any quest had one
     // ⛔ AND THE GM-EYES TRUTH COMES FROM THE DEF, FULL STOP — the record never carries it (CCODE-458), so if
     // this line is missing the secret does not exist as far as the GM is concerned. ⚠️ Which is exactly the
     // whitelist failure the comment above warns about, caught by §335 on the first run: the drawer was built,
@@ -547,14 +559,14 @@ function questOverlong(character, q) {
 }
 
 /** Active-quest block for the GM prompt. */
-export function questsForGM(character, defs = null) {
+export function questsForGM(character, defs = null, where = null) {
   // the same rule as `structuredQuestsForGM`: progress from the record, words from the def.
   if (defs) character = { ...character, quests: questsFor(character, defs) };
   const active = (character.quests || []).filter(q => q.status === "active");
   if (!active.length) return null;
   return active.map(q =>
     // a structured quest has no `summary`, and the GM was reading the word "undefined" in its place
-    `- [${q.id}] ${q.title}: ${q.summary || q.stakes || q.premise || "(see its stages)"}${q.giver ? ` (from ${q.giver})` : ""}${q.progress?.length ? ` | latest: ${q.progress[q.progress.length - 1]}` : ""}${questOverlong(character, q) ? " | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other" : ""}`
+    `- [${q.id}] ${q.title}: ${q.summary || q.stakes || q.premise || "(see its stages)"}${q.giver ? ` (from ${q.giver})` : ""}${q.progress?.length ? ` | latest: ${q.progress[q.progress.length - 1]}` : ""}${where ? whereShort(q, { ...where, hereId: character.currentLocationId || null }) : ""}${questOverlong(character, q) ? " | ⏰ this has run long with no end in sight: bring its ending within reach now, and offer a choice that settles it one way or the other" : ""}`
   ).join("\n");
 }
 
@@ -1572,8 +1584,8 @@ export function availableStructuredQuests(character, catalog = [], ctx = {}) {
     }
     if (noContext) return true;
     if (def.giver && sceneNames.some(n => namesMatch(n, def.giver))) return true;   // (1) giver present
-    const questLoc = def.locationId || (def.giver ? npcHomes[slugify(def.giver)] : null); // (2) proximity
-    if (questLoc && near.has(questLoc)) return true;
+    // (2) proximity: where it is, where it starts, or where whoever gives it lives (CCODE-837: a place of its own does not take the giver's door away)
+    if ([def.locationId, def.stages?.[0]?.locationId, def.giver ? npcHomes[slugify(def.giver)] : null].some(id => id && near.has(id))) return true;
     if (threadTouched(def, character)) return true;                          // (3) thread touched
     if (ctx.board && ctx.region && def.region && def.region === ctx.region) return true; // (4) explicit browse only
     return false;
@@ -1633,6 +1645,7 @@ export function structuredQuestsForGM(character, opts = {}) {
     const stage = q.stages[q.stageIndex] || q.stages[q.stages.length - 1];
     const open = routesForCharacter(q, character).filter(r => r.open).map(r => r.trad);
     let line = `- [${q.id}] ${q.title} (axis: ${q.axis || "?"}) — STAKES: ${q.stakes}\n  Now: ${stage?.objective || "resolve"}${stage?.condition ? ` (${stage.condition})` : ""}${open.length ? `\n  This character's domains open: ${open.join(", ")}` : ""}`;
+    if (opts.locations) line += whereForGM(q, { locations: opts.locations, hereId: character?.currentLocationId || null, far: opts.far });   // CCODE-837
     const gone = stageThingsGone(character, q, stage);
     if (gone.length) line += `\n  ⛔ ${gone.map(g => `THE ${g.name.toUpperCase()} THIS STAGE NAMES ISN'T IN THEIR PACK ANY MORE${g.with ? `: ${g.with} has it` : ""}.`).join(" ")} Never tell it as if it were there. The stage still stands, and its means have changed: it can be got back, or what was in it remembered, or the same thing learned from somebody else. Let that be part of the story, and take any of them as doing what the stage asks.`;
     const ran = questArcRanOn(q, opts.arcs, opts.stageOf);

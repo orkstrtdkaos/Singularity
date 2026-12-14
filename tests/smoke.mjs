@@ -25242,7 +25242,7 @@ await (async () => {
       && app684.includes("const live687 = (() => { try { return liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: wd684 }); }")
       && app684.includes("const worldPosOf = (id) => { const l = live687?.[id] || CONTENT.locations?.[id]; return l?.worldPos || null; };")
       && /if \(live684 && live684\.at !== locId\) \{/.test(app684) && /mapStateWord\(CONTENT, "place", "trace"/.test(app684)
-      && /const mv684 = l\.carriage\?\.circuit \? circuitWords\(l, absoluteWorldDay\(\)/.test(app684)
+      && /const mv684 = l\.carriage\?\.circuit(?: \|\| l\.closes)? \? circuitWords\(l, absoluteWorldDay\(\)/.test(app684)
       && /positionedPlace\(locations, h\.locationId, \{ worldDay \}\)/.test(readFileSync(join(root, "engine/mapholds.js"), "utf8"))
       && /positionedPlace\(env\.CONTENT\?\.locations \|\| \{\}, env\.location\?\.id \|\| env\.character\?\.currentLocationId, \{ worldDay:/.test(readFileSync(join(root, "engine/gm_registry.js"), "utf8")));
   }

@@ -469,10 +469,11 @@ export const GM_CONTEXT = [
   // ---- shared by turn + ask + quest ----
   { key: "questsDetail", slot: "so", changes: "turn", builder: "quests.questsForGM", carries: ["quest log"],
     reachedBy: "quest log screen", spec: "§14", views: ["turn", "ask", "quest"],
-    build: (env) => questsForGM(env.character, env.CONTENT.quests) },
+    build: (env) => questsForGM(env.character, env.CONTENT.quests, env.CONTENT.locations ? { locations: env.CONTENT.locations, far: env.app?.daysTo } : null) },
   { key: "structuredQuestsDetail", slot: "so", changes: "turn", builder: "quests.structuredQuestsForGM", carries: ["active structured quests", "stages", "personalArc once taken"],
     reachedBy: "quest log 'Take it on'", spec: "§14", views: ["turn", "ask", "quest"],
-    build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId) }) },
+    build: (env) => structuredQuestsForGM(env.character, { npcs: env.CONTENT.npcs, defs: env.CONTENT.quests, arcs: env.CONTENT.greaterArcs, stageOf: (arcId) => arcStageNow(env.CONTENT, env.character, arcId),
+      locations: env.CONTENT.locations || null, far: env.app?.daysTo }) },   // CCODE-837: where each one is, and how far off
   // SNG-203 tier-2: the character's live tradition arc (finding→proving→ultimate), gated on teacher standing.
   { key: "traditionArcDetail", slot: "so", changes: "scene", builder: "quests.traditionArcForGM", carries: ["tradition arc beat", "teacher", "the beat's quest", "capstone-is-a-scene"],
     reachedBy: "always (a practiced tradition with an authored arc)", spec: "SNG-203 §4", views: ["turn", "ask", "quest"],

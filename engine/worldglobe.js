@@ -1031,7 +1031,7 @@ export function roadNetwork(locations, { k = 1.08 } = {}) {
   const P = {};
   for (const id of Object.keys(locations || {})) {
     const l = locations[id];
-    if (l?.worldPos) P[id] = [l.worldPos.colatitude - 90, l.worldPos.longitude];
+    if (l?.worldPos && !l.closes) P[id] = [l.worldPos.colatitude - 90, l.worldPos.longitude];   // CCODE-837: nobody lays a road to an edge that moves; it is walked to over open ground
   }
   const ids = Object.keys(P);
   const edges = [], seen = new Set();

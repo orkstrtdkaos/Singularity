@@ -1,6 +1,8 @@
 {
  "schemaVersion": 1,
  "id": "the_tenth_season",
+ "locationId": "longshore",
+ "calledHere": ["the taken landing"],
  "name": "The Tenth Season",
  "region": "foothill_longshore",
  "tier": "heroic",
@@ -16,6 +18,8 @@
  "stages": [
   {
    "id": "s1",
+   "locationId": "longshore",
+   "there": "Orrun, and the question he asks first.",
    "title": "What your people get",
    "objective": "Take the meeting, and answer the question he asks first.",
    "condition": "⚑ HIS TELL IS THE GATE: 'he asks what your people get out of it before he asks what you want.' ⚠️ Answer that badly and the conversation ends politely and completely.",
@@ -23,6 +27,9 @@
   },
   {
    "id": "s2",
+   "locationId": "longshore",
+   "site": "the taken landing, down the reach",
+   "there": "The old landing, and the thing that holds it.",
    "title": "The taken landing",
    "objective": "Reach the landing and find out what holds it.",
    "condition": "⛔ It is not people. ⚠️ A manifestation, a warped beast, or something the Churn put there — the bestiary has three classes that fit and the GM should pick for the region.",
@@ -30,6 +37,9 @@
   },
   {
    "id": "s3",
+   "locationId": "longshore",
+   "site": "the taken landing, down the reach",
+   "there": "The landing, and both crews.",
    "title": "Who falls first",
    "objective": "Take the landing without losing his crew.",
    "condition": "⛑ THE ACTUAL TEST. Orrun's r3 craft is `who_falls_first` and his fear is 'coming back with fewer.' ⚠️ A player who wins by spending Orrun's people has failed this stage while succeeding at the fight.",

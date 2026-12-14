@@ -22,6 +22,10 @@ id = "FILL-IN-FROM-THE-DASHBOARD"
 [ai]
 binding = "AI"
 
+# CCODE-842: makes a portrait small enough to draw a figure from. ⚠️ A NEW BINDING: putting the code up alone does not bring it; it is added to the service's settings once.
+[images]
+binding = "IMAGES"
+
 [vars]
 # Who may spend a DRAW: "game" (the origins below, plus the built-in list), "anyone", or "off".
 DRAW = "game"

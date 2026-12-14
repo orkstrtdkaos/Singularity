@@ -75,7 +75,7 @@ import { sceneImage, itemImage, critPicturePrompt, momentPicturePrompt, artworkS
 import { drawLabel, labelText, labelSpace, powerSize, applyStyle, LABEL_STYLES, inTwo } from "./engine/maplabel.js";
 import { openingFrame, placeCardBox, sheetAfterDrag, viewWindow, paintScale, paintIsOff } from "./engine/worldmap.js";
 // ⛔ SNG-679 S2: ONE READER for what state anything on a map is in, and the word a player reads for it.
-import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations } from "./engine/mapstate.js";
+import { mapStateOf, mapStateWord, mapChangeLine, placeAllows, visibleMapKeys, applyMapOp, parseMapKey, applyMapChange, mapView, roadKey, knownStateOf, liveLocations, standsMet } from "./engine/mapstate.js";
 // ⛔ SNG-679 H1: ONE hold reader for all three tiers. "Nothing draws a hold any other way."
 import { mapHolds, holdMarker, ensureHoldSite, placeHoldSite, holdSiteOf, holdView } from "./engine/mapholds.js";
 import { brokenAt, giftMend, owedForHold } from "./engine/mending.js";   // ✅ SNG-679 Part R · R4: what is broken at a place, on its card
@@ -247,7 +247,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.37.8";
+const APP_VERSION = "2.38.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -612,7 +612,7 @@ function showWhoIs(known) {
       // (the kept look → the world's look → the seeded mint on `whois-<canonId>`), so the card and the film cannot drift apart.
       const fp = figurePortrait(known);
       const url = fp?.url || null, artSeed = fp?.artSeed || `whois-${known.codexId || known.id || known.label}`;
-      if (url) whoPortrait = `<img class="whois-portrait" src="${esc(url)}" alt="${esc(known.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — and draw them again if this is not them" style="width:100%; max-height:240px; object-fit:cover; object-position:center 18%; border-radius:6px; margin-bottom:8px; cursor:zoom-in">`
+      if (url) whoPortrait = `<img class="whois-portrait" src="${esc(url)}" alt="${esc(known.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — and draw them again if this is not them" style="width:100%; ${wholePortrait(artSeed, url) ? "max-height:min(64vh,620px); object-fit:contain" : "max-height:240px; object-fit:cover; object-position:center 18%"}; border-radius:6px; margin-bottom:8px; cursor:zoom-in">`
     }
     // ⛔ CCODE-395: and the three new kinds get the picture their own record already draws — a place its authored look (CCODE-391), a
     // creature its bestiary look, a thing its own description. Same seeds as everywhere else, so the card and the banner agree.
@@ -1774,17 +1774,17 @@ function sheetTries(key = null, n = 0) {
   if (key) { all[key] = n; try { localStorage.setItem("singularity.sheetTries", JSON.stringify(all)); } catch { /* it is drawn again, and no harm */ } }
   return all;
 }
-const SHEET_SAID = { sheet: "How they look", power: "Their power" };
-/** A legend's two sheets: what the world draws them from, the one that waits for a yes, and the doors. Nothing at all for a player, and nothing is drawn until Draw is pressed. */
+const SHEET_SAID = { show: "The portrait", sheet: "Just the figure, for fights", power: "Their power" };
+/** A legend's three pictures: the portrait their page shows, the figure and the power fights are drawn from, the one that waits for a yes, and the doors. Nothing at all for a player, and nothing is drawn until Draw is pressed. */
 function sheetsHtml(fig) {
   if (!isDev() || !fig?.id || !fig.look) return "";
   if (isMinorSubject(fig)) return `<div class="sheets hint">No reference pictures: the record doesn't say this is a grown person. An age on it would settle that.</div>`;
-  const tries = sheetTries(), shot = (url, kind, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${fig.name}: ${SHEET_SAID[kind].toLowerCase()}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${esc(under)}</figcaption></figure>`;
-  return `<div class="sheets" data-sheets="${esc(fig.id)}"><div class="cs-label">Reference pictures <span class="dev-badge">DEV</span></div><div class="sheet-row">${["sheet", "power"].map(kind => {
-    const s = sheetStands(kind, fig, { filed: filedSheet(kind, fig.id), go: tries[lookKey(kind, fig.id)] || 0 });
+  const tries = sheetTries(), from = filedSheet("show", fig.id)?.image || null, shot = (url, kind, under) => `<figure class="sheet-shot"><img src="${esc(url)}" alt="${esc(`${fig.name}: ${SHEET_SAID[kind].toLowerCase()}`)}" data-lightbox="sheet" data-lookonly loading="lazy"><figcaption class="hint">${esc(under)}</figcaption></figure>`;
+  return `<div class="sheets" data-sheets="${esc(fig.id)}"><div class="cs-label">Reference pictures <span class="dev-badge">DEV</span></div><div class="sheet-row">${["show", "sheet", "power"].map(kind => {
+    const s = sheetStands(kind, fig, { filed: filedSheet(kind, fig.id), go: tries[lookKey(kind, fig.id)] || 0, from });
     if (!s.words) return "";
-    return `<div class="sheet-cell"><div class="hint">${SHEET_SAID[kind]}</div>${s.approved ? shot(s.approved, kind, s.stale ? "Approved, but the record has changed since" : "Approved") : ""}${s.waits ? shot(s.waits, kind, "Not approved yet") : ""}
-      <div class="sheet-doors">${s.waits ? `<button class="btn" data-sheet-yes="${kind}">Approve</button> ` : ""}<button class="btn secondary" data-sheet-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div></div>`;
+    return `<div class="sheet-cell sheet-${kind}"><div class="hint">${SHEET_SAID[kind]}</div>${s.approved ? shot(s.approved, kind, !s.stale ? "Approved" : kind === "sheet" ? "In use, but made from an earlier portrait" : "Approved, but the record has changed since") : ""}${s.waits ? shot(s.waits, kind, "Not approved yet") : ""}
+      ${kind === "sheet" && !from ? `<div class="hint">Made from the portrait when you approve it.</div>` : `<div class="sheet-doors">${s.waits ? `<button class="btn" data-sheet-yes="${kind}">Approve</button> ` : ""}<button class="btn secondary" data-sheet-draw="${kind}">${s.waits || s.approved ? "Redraw" : "Draw it"}</button></div>`}</div>`;
   }).join("")}</div><div class="hint">Drawn from: ${esc([peopleSaid(fig), fig.look].filter(Boolean).join(": "))}.</div><div class="hint sheet-said" role="status"></div></div>`;
 }
 /** The picture service's answer for one sheet: the key it is kept under, or why there is none. */
@@ -1799,18 +1799,27 @@ async function askSheet(url) {
 function wireSheets(root) {
   for (const box of root?.querySelectorAll?.("[data-sheets]") || []) {
     const fig = rosterFigureOf(box.dataset.sheets), said = box.querySelector(".sheet-said"); if (!fig) continue;
-    const again = () => { const t = document.createElement("div"); t.innerHTML = sheetsHtml(fig); const next = t.firstElementChild; box.replaceWith(next); wireSheets(next.parentElement); };
-    const doing = async (b, words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (why) { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(); };
+    const again = (words = "") => { const t = document.createElement("div"); t.innerHTML = sheetsHtml(fig); const next = t.firstElementChild; box.replaceWith(next); if (words) next.querySelector(".sheet-said").textContent = words; wireSheets(next.parentElement); };
+    const doing = async (b, words, go) => { for (const x of box.querySelectorAll("button")) x.disabled = true; said.textContent = words; const why = await go(); if (typeof why === "string") { said.textContent = why; for (const x of box.querySelectorAll("button")) x.disabled = false; } else again(why?.said); };
+    const portrait = () => filedSheet("show", fig.id)?.image || null;
+    const keep = async (kind, url, key) => { const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, authored: true }), kind); return r?.ok ? null : r?.why || "the shared world could not be reached"; };
+    const tooBig = why => (/smaller than 512/.test(why) ? "the picture service can't make a portrait smaller yet" : why);
+    /** ⛔ CCODE-842 — APPROVING A PORTRAIT MAKES ITS FIGURE, and that figure is in use at once. The portrait is kept whatever becomes of the figure. */
+    const makeFigure = async () => {
+      const at = lookKey("sheet", fig.id), go = (sheetTries()[at] || 0) + 1, url = sheetURL("sheet", fig, go, portrait()), got = await askSheet(url), why = got.why ? tooBig(got.why) : await keep("sheet", url, got.key);
+      if (got.key) sheetTries(at, go);   // drawn: it is there to approve, even if filing it failed
+      return why ? { said: `The portrait is kept, but its figure for fights isn't in use yet: ${why}.` } : null;
+    };
     for (const b of box.querySelectorAll("[data-sheet-draw]")) b.onclick = () => doing(b, "Drawing…", async () => {
-      const kind = b.dataset.sheetDraw, at = lookKey(kind, fig.id), go = (sheetTries()[at] || 0) + 1, got = await askSheet(sheetURL(kind, fig, go));
-      if (got.why) return `Not drawn: ${got.why}.`;
+      const kind = b.dataset.sheetDraw, at = lookKey(kind, fig.id), go = (sheetTries()[at] || 0) + 1, got = await askSheet(sheetURL(kind, fig, go, portrait()));
+      if (got.why) return `Not drawn: ${tooBig(got.why)}.`;
       sheetTries(at, go); return null;
     });
     for (const b of box.querySelectorAll("[data-sheet-yes]")) b.onclick = () => doing(b, "Keeping it for everybody…", async () => {
-      const kind = b.dataset.sheetYes, url = sheetURL(kind, fig, sheetTries()[lookKey(kind, fig.id)] || 1), got = await askSheet(url);
-      if (got.why) return `Not kept: ${got.why}.`;
-      const r = adoptCanonLook(await pushCanonLook({ entityId: fig.id, url: withKey(url, got.key), by: character?.playerKey || getPlayerKey(), worldDay: character ? absoluteWorldDay() : null, kind, authored: true }), kind);
-      return r?.ok ? null : `Not kept: ${r?.why || "the shared world could not be reached"}.`;
+      const kind = b.dataset.sheetYes, url = sheetURL(kind, fig, sheetTries()[lookKey(kind, fig.id)] || 1, portrait()), got = await askSheet(url), why = got.why ? tooBig(got.why) : await keep(kind, url, got.key);
+      if (why) return `Not kept: ${why}.`;
+      if (kind !== "show") return null;
+      said.textContent = "Kept. Making the figure for fights…"; return makeFigure();
     });
   }
 }
@@ -2122,7 +2131,7 @@ function codexTopImage(open) {
       { ratingLevel: viewerRatingLevel(), seedKey: artSeed, isMinor: false,
         promptOpts: { aesthetic: aestheticFor(fig, CONTENT.visualAesthetics), keeps: keepsForSubject("figure", artSeed) } });   // SNG-435 §C3
     if (!url) return "";
-    return `<img class="codex-top-art" src="${esc(url)}" alt="${esc(open.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — draw again, or keep this look">`;
+    return `<img class="codex-top-art${wholePortrait(artSeed, url) ? " art-whole" : ""}" src="${esc(url)}" alt="${esc(open.label)}" data-lightbox="figure" data-regen-kind="figure" data-regen-subject="${esc(artSeed)}" loading="lazy" title="Open it — draw again, or keep this look">`;
   } catch { return ""; }   // a face is never worth breaking the page for
 }
 
@@ -2246,8 +2255,12 @@ function canonSubjectOf(artSeed) {
  *  card and the companion panel came to disagree about the same person. */
 function lookOf(id, { mine = null, authored = null } = {}) {
   // ⛔ CCODE-422: an authored person's look is filed under their AUTHORED id — found through the registry record when the card has that
-  return lookFor(id, { mine, canon: canonLookOf("person", authoredSubjectId("person", id) || id), authored });
+  const known = authoredSubjectId("person", id) || id;
+  return lookFor(id, { mine, canon: portraitFiled(known) || canonLookOf("person", known), authored });   // ⛔ CCODE-842: an approved portrait is how a legend's page shows them; a player's own look still wins at their table
 }
+const portraitFiled = id => filedSheet("show", String(id || ""));
+/** Is this picture a legend's approved portrait? It is shown whole: cropped to a strip, it is a chin and a wall. */
+const wholePortrait = (artSeed, url) => { const id = canonSubjectOf(artSeed), p = id && portraitFiled(authoredSubjectId("person", id) || id)?.image; return !!p && p === url; };
 
 /** ⛔ CCODE-422 — THE WORLD'S LOOK FOR A SUBJECT OF ANY KIND: a promoted entity's own record first, then the look filed for an authored
  *  subject (`world/canon`'s `looks`, by `lookKey`). */
@@ -4948,8 +4961,8 @@ function renderAuthorPanel() {
 
     ${arcs.length ? `<h3>World arcs</h3>${arcs.map(a => `<div class="author-row"><label>${esc(a.name)}</label><select id="au-arc-${esc(a.id)}">${Array.from({ length: (a.stages || []).length }, (_, i) => `<option value="${i + 1}">stage ${i + 1}${(a.stages[i]?.name) ? " — " + esc(a.stages[i].name) : ""}</option>`).join("")}</select><button class="btn secondary" data-au="setArcStage" data-arc="${esc(a.id)}">Set</button></div>`).join("")}` : ""}
 
-    ${(() => { const { near, rest } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
-      return near.length || rest.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— fights are drawn from these once you approve them; each drawing uses a little of the day's free allowance</span></h3>
+    ${(() => { const { near, rest } = sheetRoster(), rows = l => l.map(f => `<details class="sheet-of"><summary>${esc(f.name)}${filedSheet("show", f.id) || filedSheet("sheet", f.id) ? " ✓" : ""}</summary>${sheetsHtml(f)}</details>`).join("");   // CCODE-834
+      return near.length || rest.length ? `<h3>Reference pictures <span class="hint" style="font-weight:400">— an approved portrait is what everybody sees on a legend's page. Fights are drawn from the figure made from it. Each drawing uses a little of the day's free allowance</span></h3>
         ${near.length ? `<p class="hint">In this character's news (${near.length})</p>${rows(near)}` : ""}${rest.length ? `<details><summary>Every other legend (${rest.length})</summary>${rows(rest)}</details>` : ""}` : ""; })()}
 
     <div id="au-status" class="hint" style="margin-top:10px;min-height:1.2em"></div>
@@ -12872,7 +12885,7 @@ function comeToThink(turn, { resolution = null, words = "" } = {}) {
 /** On a person's page: what has moved them, and the want behind it. ⛔ A want they hide isn't named to the player; in developer play everything is, with what was held back. */
 function regardHtml(rec) {
   const dev = isDevMode(), rows = regardShown(rec, { all: dev }), side = dev && rec ? sideOf(character, rec) : null, OPEN = 5; if (!rows.length && !side) return "";
-  const row = x => `<div class="codex-fact">${x.by > 0 ? "Warmer" : x.by < 0 ? "Cooler" : "No change"}${x.day != null ? ` on day ${x.day}` : ""}: ${esc(playerText(x.how))}.${x.want ? ` <span class="hint">(${x.did === "served" ? "it helped with" : "it went against"} ${/^(?:something they|what you)/.test(x.want) ? esc(playerText(x.want)) : `what they want: “${esc(playerText(x.want).replace(/[“”]/g, "’"))}”`})</span>` : ""}${x.held ? ` <span class="hint">[${esc(x.held)}]</span>` : ""}</div>`;
+  const row = x => `<div class="codex-fact">${x.by > 0 ? "Warmer" : x.by < 0 ? "Cooler" : "No change"}${x.day != null ? ` on day ${x.day}` : ""}: ${esc(playerText(x.how))}.${x.want ? ` <span class="hint">(${x.did === "served" ? "it helped with" : "it went against"} ${/^(?:something they|what you)/.test(x.want) ? esc(playerText(x.want)) : `what they want: “${esc(playerText(x.want).replace(/[“”]/g, "’"))}”`})</span>` : ""}${x.cost ? ` <span class="hint">(${x.by > 1 ? "it counted for more, for what it cost you" : "what it cost you"}: ${esc(playerText(x.cost))})</span>` : ""}${x.held ? ` <span class="hint">[${esc(x.held)}]</span>` : ""}</div>`;
   return `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they make of you, and why</h3>${side ? `<div class="codex-fact"><strong>On the other side of “${esc(side.title)}”</strong> <span class="hint">(dev only${side.want ? `: they want ${esc(side.want)}` : ""})</span></div>` : ""}${rows.slice(0, OPEN).map(row).join("")}${rows.length > OPEN ? `<details class="codex-details"><summary class="hint">${rows.length - OPEN} older</summary>${rows.slice(OPEN).map(row).join("")}</details>` : ""}</div>`;
 }
 /** Machine's page of it: every move with the want behind it, and what the GM suggested that wasn't taken. */
@@ -12882,7 +12895,7 @@ function regardPanel() {
   return `<div class="mach-lever"><span class="mach-label">What people make of you, and why</span>
       <button class="btn secondary" id="mach-regard-toggle">${regardOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Somebody warms to you for what you did for something they want, and cools when you go against it. Talk does neither. A promise kept, a debt paid or a quest brought further is counted from the record. For the rest, <strong>one small call on the cheap model</strong> weighs the beat for everybody in it, and nobody waits for it. Off, a plain rule decides. <code>?regard=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}. ${l.up} moved up, ${l.down} down, ${l.held} held where they were. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
-    </div>${moves.length ? `<details class="mind-waiting" open><summary>What moved them (${moves.length})</summary>${moves.map(m => `<div class="mind-grown"><span>${m.day != null ? `Day ${m.day}: ` : ""}<strong>${esc(m.name)} ${m.was} → ${m.now}.</strong> ${esc(m.how)}. <span class="hint">(${[m.want && `the want: “${String(m.want).replace(/[“”]/g, "’")}”`, m.held && `held: ${m.held}`, WHO[m.from]].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span></span></div>`).join("")}</details>` : ""}${no.length ? `<details class="mind-waiting"><summary>Suggested, and not taken (${no.length})</summary>${no.map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}<strong>${esc(x.name)}${x.delta ? ` ${x.delta > 0 ? "+" : ""}${x.delta}` : ""}.</strong> ${esc(x.by || "no reason given")}. <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
+    </div>${moves.length ? `<details class="mind-waiting" open><summary>What moved them (${moves.length})</summary>${moves.map(m => `<div class="mind-grown"><span>${m.day != null ? `Day ${m.day}: ` : ""}<strong>${esc(m.name)} ${m.was} → ${m.now}.</strong> ${esc(m.how)}. <span class="hint">(${[m.want && `the want: “${String(m.want).replace(/[“”]/g, "’")}”`, m.cost && `what it cost: ${m.cost}`, m.held && `held: ${m.held}`, WHO[m.from]].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span></span></div>`).join("")}</details>` : ""}${no.length ? `<details class="mind-waiting"><summary>Suggested, and not taken (${no.length})</summary>${no.map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}<strong>${esc(x.name)}${x.delta ? ` ${x.delta > 0 ? "+" : ""}${x.delta}` : ""}.</strong> ${esc(x.by || "no reason given")}. <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-824 · AN OPEN QUESTION KNOWS ITS OWN ANSWER (§18, §18a; `casefile.js`) ── Erik, 12-14: "If there even is a big mystery, then that needs to be determined ahead of time and be what you're working on." The GM goes on writing
  * freely. What its scene leaves open is looked into once, by a small call nobody waits for, and from then on the GM is told where it leads, what is left to find, and when it has to end. For everybody; not in a fight, and not at a table other players share. */
@@ -12941,7 +12954,7 @@ function lookBehind() {
 /** Machine's page of it. ⛔ Where one leads, and what lies behind it, are only in developer play and behind a fold: they are what the player is trying to find out. */
 function casesHTML() {
   if (!character) return "";
-  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", bent: "Sent back: the last ones all led to something bigger too, and this one led to", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
+  const l = character._cases, n = l?.asked || 0, open = openCases(character), waits = freshCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed, arranged, or asked of them: kept with the promises", mood: "A mood: left alone", same: "The same as", bent: "Sent back: the last ones all led to something bigger too, and this one led to", over: "Over" }, where = r => (r.at ? CONTENT.locations?.[r.at]?.name || character.generated?.location?.[r.at]?.name || r.at : null), today = storyDay(), world = r => { const w = awayWay(r), n = Math.max(0, (r.seen ?? today) + w.days - today); return `${n} day${n === 1 ? "" : "s"}`; }, cold = coldCases(character);
   return `<div class="mach-lever"><span class="mach-label">What lies behind the open questions</span>
       <button class="btn secondary" id="mach-threads-toggle">${casesOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once. It is kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. It belongs to the place it opened in and the people in its answer. Leave it there, and after some days the world settles it without you. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}${l.cut ? `, ${l.cut} cut off before the end` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}${l.same ? `, ${l.same} that ${l.same === 1 ? "was" : "were"} another one asked again` : ""}${l.bent ? `, ${l.bent} sent back because the last ones all led to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go${l.cold ? `, ${l.cold} gone cold` : ""}${l.moved ? `, ${l.moved} the world settled without you` : ""}${l.left ? `, ${l.left} left behind` : ""}.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
@@ -22297,6 +22310,7 @@ function placeCardHTML(selectedId) {
     const l = CONTENT.locations[selectedId];
     const visited = isVisited(l.id);
     const known = isKnown(l.id); // SNG-117
+    const stoodOn842 = !visited && !!standsMet(character, l).stoodAt, today842 = (() => { try { return liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: absoluteWorldDay() }); } catch { return CONTENT.locations; } })();   // CCODE-842: a moving place is as far as it is today, and one their story has stood on isn't hearsay
     const pm = character.placeMemory?.[l.id];
     // SNG-330: SYMMETRIC. Reading only `connectedToHere` lost the Travel button on any place whose
     // reciprocal edge was written to AUTHORED content and therefore never saved.
@@ -22319,7 +22333,7 @@ function placeCardHTML(selectedId) {
       : null;
     return `<div class="map-details">
       <div class="map-details-head">
-        <h3>${esc(known ? l.name : "Somewhere you have not heard of")}${!visited && known ? ` <span class="hint">— known of, not yet been</span>` : ""}</h3>
+        <h3>${esc(known ? l.name : "Somewhere you have not heard of")}${!visited && known ? ` <span class="hint">— ${stoodOn842 ? "you have stood on it" : "known of, not yet been"}</span>` : ""}</h3>
         ${(l.dangerLevel | 0) >= 1 ? `<span class="rep-band danger-chip dl${Math.min(5, l.dangerLevel | 0)}">${esc(dangerLabel(Math.min(5, l.dangerLevel | 0)))}</span>${infoDot("world.danger")}` : `<span class="rep-band trusted">safe</span>`}
         ${visited ? (() => { const d = locationDensity(l, CONTENT.substrateModel); if (d == null) return ""; const lab = d < 0.34 ? "thin lattice" : d > 0.66 ? "dense lattice" : "even lattice"; return `<span class="rep-band" title="How much power is in the ground here: ${Math.round(d * 100)}% (the lattice). Continuous crafts work best where there is a lot of it, Returned crafts where there is little.">${lab}</span>`; })() : ""}
         ${l.id === here ? `<span class="rep-band trusted">you are here</span>` : ""}
@@ -22356,7 +22370,7 @@ function placeCardHTML(selectedId) {
         if (!known) return "";
         try {
           // ✅ SNG-679 H5: a moving place's card says where it is today
-          const mv684 = l.carriage?.circuit || l.closes ? circuitWords(l, absoluteWorldDay(), { locations: CONTENT.locations }) : null;
+          const mv684 = l.carriage?.circuit || l.closes ? circuitWords(standsMet(character, l), absoluteWorldDay(), { locations: CONTENT.locations }) : null;
           const br = brokenAt(character, l.id, { content: CONTENT, worldDay: absoluteWorldDay() });
           if (mv684 && !br.length) return `<div class="loc-wanted"><div class="hint">${esc(mv684)}</div></div>`;
           if (mv684) br.unshift({ mending: mv684 });
@@ -22372,6 +22386,7 @@ function placeCardHTML(selectedId) {
            ${(() => { const asks = leftOpenAt(l.id); return asks.length ? `<div class="map-details-notes"><span class="hint">Still open here:</span>${asks.map(a => `<div class="codex-fact">${esc(a)}</div>`).join("")}</div>` : ""; })()}
            ${pm?.notes?.length ? `<div class="map-details-notes">${pm.notes.slice(-3).map(n => `<div class="codex-fact">${datedHtml(n)}</div>`).join("")}</div>` : ""}
            ${Object.keys(pm?.subPlaces || {}).length ? `<div class="sub-places"><span class="hint">Places within: </span>${Object.entries(pm.subPlaces).map(([slug, sp]) => `<button class="codex-link ${sp.visited ? "" : "dead"}" data-subgo="${esc(slug)}" data-subloc="${esc(l.id)}" title="${esc(sp.note || (sp.visited ? "you have been here" : "heard of only"))}">${esc(sp.name)}</button>`).join(" ")}</div>` : ""}`
+        : stoodOn842 ? `<p class="map-details-desc">${esc(l.descriptionSeed)}</p>`
         : known ? `<p class="map-details-desc">You've heard travelers mention it, nothing more. Someone would have to go and see.</p>`
         : `<p class="map-details-desc">No one has told you of this place. The roads reach it; what it is, you will learn by going.</p>`}
       ${l.id !== here ? ((reachable || routePlan || routeShort)
@@ -22397,7 +22412,7 @@ function placeCardHTML(selectedId) {
             // SNG-180: how far this actually is, in the world's own geometry. Erik's year-to-walk
             // scale makes the number mean something — a neighbouring Reach is weeks and your
             // antipode is most of a year, which is what turns waygates into infrastructure.
-            const days = walkingDays(CONTENT.locations[character.currentLocationId], l);
+            const days = walkingDays(today842[character.currentLocationId], today842[l.id]);
             const mi = milesFor(days, WORLD_SCALE);   // SNG-537 B6a: the first distance the player has ever been shown in a unit
             return days == null ? "" : `<div class="hint" style="margin-top:4px">${days < 1 ? "less than a day" : `about ${Math.round(days)} day${Math.round(days) === 1 ? "" : "s"}`}${mi ? ` (about ${mi} miles)` : ""} as the crow flies — ${days > 40 ? "a waygate is the difference between a journey and a life" : "walkable, if you have the season for it"}.</div>`;   /* Aevi F105: walkingDays is the straight line, and "Plan the journey" above carries the road */
           })()}`

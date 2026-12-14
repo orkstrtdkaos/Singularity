@@ -37,6 +37,10 @@ export function onlyTalk(text, you = "") {
 /** A part that isn't talk by its first word still has to have something done in it. */
 const DEED = /\b(?:paid|pays?|pulled|carried|carries|hauled|held off|fought|fights?|mended|healed|saved|freed|found|brought|gave up|gave (?:him|her|them|back)|handed|returned|stole|took|broke|cut|burn\w*|hid|guarded|shielded|bled|risked|went back|fixed|repaired|built|won|lost|stopped|rescued|cleared|untied|lifted|worked|followed|fetched|buried|tended|bound|kept (?:watch|the|his|her|their))\b/i;
 
+/** ⛔ CCODE-842 (Aevi's F239): SAYING OR SHOWING WHAT YOU KNOW COSTS NOTHING, and nor does the time it took. Sol rose two on the day they met, and the cost given was "you revealed what you have learned of the ring's pattern". What was really given up or risked, or "". Pure. */
+const FREE = /^(?:(?:you|she|he|they|just|only|simply|had|have|has|having|to|by|openly|freely|honestly)\s+)*(?:reveal|sho(?:w|wed|wn|wing)\b|shar(?:e|ed|ing) (?:what|how|why|that|(?:\w+ ){0,3}?(?:knowledge|findings?|news|word|secrets?|truth|drawings?|notes?|maps?|story|stories))\b|t(?:old|ell)|explain|admit|disclos|confess|confid|describ|let (?:\w+ ){1,3}(?:know|see)|open(?:ed|ing)? up|trust|(?:gave|giving|give|spent|spending|took|taking) (?:\w+ ){0,3}?(?:time|attention|effort|trust|honesty|word|answer|knowledge|moment|hour)|(?:a|an|some|your|her|his|their|the|little|more|much)? ?(?:time|attention|effort|trust|honesty|openness|knowledge|moment|hour|candou?r|patience)\b)/i, DEAR = /\b(?:risk\w*|danger\w*|blood|bled|bleed\w*|wound\w*|hurt|injur\w*|pain|burn\w*|scar\w*|life|scrip|shards?|coins?|money|paid|pay|price|fine|lost|los(?:e|ing|s)|gave up|giving up|sacrific\w*|broke|health|arrest\w*|enem\w*)\b/i;
+export const realCost = (text, you = "") => { const s = say(text, 100); return !s || /^(?:none|nothing|no|empty|n\/a|0)$/i.test(s) || (!DEAR.test(s) && (FREE.test(s) || onlyTalk(s, you))) ? "" : s; };
+
 /** What the character did, said to the player: "you carried her load down". Pure. */
 /** A promise without its own opening: "Vell Saumblau promised Ansel Orrow she will come back" is "to come back". */
 const promised = (text, name = "") => { const t = say(text, 200), first = String(name).split(/\s+/)[0], m = first && new RegExp(`^(?:${first.replace(/[^\p{L}\p{N}]/gu, ".")}[^,.;]{0,40}?|you|she|he|they)\\s+(?:has |have )?promised\\s+[^,.;]{0,60}?\\b(?:that\\s+)?(?:(?:she|he|they|you)\\s+(?:will|would|['’]ll)|to)\\s+(.+)$`, "iu").exec(t); return m ? `to ${m[1].replace(/\band will\b/g, "and")}` : t; };
@@ -105,14 +109,14 @@ export function stand(character, entry, v, { day = null, scene = "", turn = null
   entry.relationship = was + by; if (v.face) r.face = day ?? 0;
   const row = { day, scene, ...(turn != null ? { turn } : {}), did: v.did, by, how: say(v.by), want: say(v.want), from: v.from || "rule", ...(v.secret ? { secret: true } : {}), ...(v.cost ? { cost: say(v.cost) } : {}), ...(v.big || v.cost ? { big: true } : {}), ...(v.side ? { side: true } : {}), ...(held ? { held } : {}) };
   r.log = [...log, row].slice(-REGARD.log);
-  return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(v.secret ? { secret: true } : {}) };
+  return { id: entry.id, name: entry.name, was, by, now: entry.relationship, want: row.want, how: row.how, held, from: row.from, ...(row.cost ? { cost: row.cost } : {}), ...(v.secret ? { secret: true } : {}) };
 }
 
 // ── WHAT THE GM SUGGESTS ──
 /** The GM's word on somebody, off their entry in `npcUpdates`: { delta, want, by, note }, or null. Pure. */
 export function suggested(u) {
   const delta = Math.max(-2, Math.min(2, Math.round(Number(u?.relationshipDelta) || 0))); if (!delta) return null;
-  const w = u.relationshipWhy; return { delta, want: say(w?.want), by: say(typeof w === "string" ? w : w?.did || w?.by), cost: say(w?.cost), note: say(u.note, 200) };
+  const w = u.relationshipWhy; return { delta, want: say(w?.want), by: say(typeof w === "string" ? w : w?.did || w?.by), cost: realCost(w?.cost), note: say(u.note, 200) };
 }
 /** Met today, and nothing has passed between them yet: the one time that good company is worth something. Pure. */
 export const newFace = (character, entry, day) => num(entry?.relationship) === 0 && day != null && entry?.firstMet?.day === day && entry.regard?.face == null && !arr(entry.regard?.log).some(l => l.by) && !sideOf(character, entry) && !behindWhat(character, entry).length;
@@ -161,7 +165,7 @@ export function regardAsk(character, rows, { words = "", degree = null, told = "
 - "crossed": something was done that set a want of theirs back, or gave away what they keep hidden, or helped whoever is against them. It is crossed however politely it was done, and whether or not they show it.
 - Only what they could come to know of counts. What was done behind their back, and left no sign, is "neither" for now.
 - Judge each by their OWN wants, not by whether ${you} was good. Somebody who wants one of ${you}'s quests to fail is against ${you}, even while they smile, trade or help with something else: say which quest. Only when their wants, or what lies behind them, show it. Nearly nobody is.
-- "cost": only if ${you} gave up or risked something real for them in this moment: blood, safety, money that mattered, something ${you} wanted too. Otherwise leave it empty.
+- "cost": only if ${you} gave up or risked something real for them in this moment: blood, safety, money that mattered, something ${you} wanted too. Telling or showing what ${you} knows is no cost, nor is the time it took. Otherwise leave it empty.
 - Nearly always the answer is "neither".
 "want" is the number of one of their wants in the list, or, if none fits, what they plainly need in this moment, in at most 12 words. "did" is what ${you} did, in at most 12 plain words, written to ${you}: "you carried her load down the steps", never "she" or "her own" for ${you}.
 Reply with one JSON object and nothing else, one line for each person: {"people": [{"n": 1, "it": "served, crossed or neither", "want": 2, "did": "you carried her load down the steps", "cost": "", "against": ""}]}. For "neither", leave "want" and "did" empty. "against" is the letter of a quest, or empty. For somebody written down below as against one already, it is "turned" when they have truly given that up, and empty otherwise.`;
@@ -182,7 +186,7 @@ export function readRegard(raw, rows, { quests = [], you = "" } = {}) {
     const i = Number(x?.n) - 1, row = rows[i]; if (!row || sides[i] !== undefined) continue;
     const q = quests["ABCDEFGHIJ".indexOf(String(x.against || "").trim().charAt(0).toUpperCase() || "?")] || null; sides[i] = /^turned\b/i.test(say(x.against)) ? "" : /^[a-j]\.?$/i.test(String(x.against || "").trim()) && q ? q.id : null;
     const did = low(x.it); if (did !== "served" && did !== "crossed") continue;
-    const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : say(x.want, 120)), by = say(x.did, 140), sacrifice = /^(?:none|nothing|no|empty|n\/a|0)$/i.test(say(x.cost)) ? "" : say(x.cost, 100), no = why => dropped.push({ name: row.person.name, did, by, why });
+    const at = Number(x.want), w = Number.isInteger(at) && String(x.want).trim() ? row.wants[at - 1] : null, want = w?.text || (Number.isFinite(at) ? "" : say(x.want, 120)), by = say(x.did, 140), sacrifice = realCost(x.cost, you), no = why => dropped.push({ name: row.person.name, did, by, why });
     if (!want) { no("it named nothing they want"); continue; }
     if (!by) { no("it didn't say what was done"); continue; }
     if (did === "served" && !sacrifice && onlyTalk(by, you)) { no("that was talk"); continue; }
@@ -236,9 +240,9 @@ export function whoIsWeighed(character, { here = [], words = "", suggest = new M
   for (const p of there) add(p);
   return out;
 }
-/** The changes on a person's page, the newest first: [{ by, day, how, want, held }]. ⛔ A want they keep hidden isn't named to the player. `all`: developer play, with everything, and what was held back. Pure. */
+/** The changes on a person's page, the newest first: [{ by, day, how, want, cost, held }]. ⛔ A want they keep hidden isn't named to the player. `all`: developer play, with everything, and what was held back. Pure. */
 export function regardShown(entry, { all = false } = {}) {
-  return arr(entry?.regard?.log).filter(l => l.by || all).map(l => ({ by: l.by, day: l.day ?? null, how: l.how, want: l.want ? (l.secret && !all ? "something they keep to themselves" : l.want) : "", did: l.did, ...(all && l.held ? { held: l.held } : {}), ...(all ? { from: l.from } : {}) })).reverse();
+  return arr(entry?.regard?.log).filter(l => l.by || all).map(l => ({ by: l.by, day: l.day ?? null, how: l.how, want: l.want ? (l.secret && !all ? "something they keep to themselves" : l.want) : "", did: l.did, ...(l.cost && l.by > 0 ? { cost: l.cost } : {}), ...(all && l.held ? { held: l.held } : {}), ...(all ? { from: l.from } : {}) })).reverse();
 }
 /** For the GM's line about somebody who is in the scene: whose side they are on, and what last moved them. Pure. */
 export function regardForGM(character, entry) {

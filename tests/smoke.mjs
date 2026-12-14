@@ -18470,7 +18470,7 @@ await (async () => {
   // `whois-${seed}` for itself — which is a stronger form of the same property, so the gate asserts THAT.
   check("CCODE-165: it uses the SAME seed builder as the popup, so it is the same person and not a second one",
     /personArtSeed\(character, \{ entityId: open\.entityId \|\| open\.id, topicId: open\.id, label: open\.label \}\)/.test(codexFn));
-  check("CCODE-165: it opens into the lightbox with the same controls", /class="codex-top-art"[^`]*data-lightbox="figure"[^`]*data-regen-kind="figure"/.test(src165));
+  check("CCODE-165: it opens into the lightbox with the same controls", /class="codex-top-art(?:"|\$\{[^`]*)[^`]*data-lightbox="figure"[^`]*data-regen-kind="figure"/.test(src165));
   check("CCODE-165: only entries that HAVE a subject get a face (an event or a mystery is not a person)", /CODEX_PICTURABLE = new Set\(\["person", "place"\]\)/.test(src165));
   check("CCODE-165: a kept look wins on the codex page too",
     /lookOf\(canonSubjectOf\(artSeed\), \{ mine: character\?\.figureImages\?\.\[artSeed\] \|\| null \}\)\.url/.test(codexFn) && /const url = chosen \|\|/.test(codexFn));
@@ -25242,7 +25242,7 @@ await (async () => {
       && app684.includes("const live687 = (() => { try { return liveLocations(character, CONTENT.locations, { content: CONTENT, worldDay: wd684 }); }")
       && app684.includes("const worldPosOf = (id) => { const l = live687?.[id] || CONTENT.locations?.[id]; return l?.worldPos || null; };")
       && /if \(live684 && live684\.at !== locId\) \{/.test(app684) && /mapStateWord\(CONTENT, "place", "trace"/.test(app684)
-      && /const mv684 = l\.carriage\?\.circuit(?: \|\| l\.closes)? \? circuitWords\(l, absoluteWorldDay\(\)/.test(app684)
+      && /const mv684 = l\.carriage\?\.circuit(?: \|\| l\.closes)? \? circuitWords\(standsMet\(character, l\), absoluteWorldDay\(\)/.test(app684)   // CCODE-842: where this character has stood on it
       && /positionedPlace\(locations, h\.locationId, \{ worldDay \}\)/.test(readFileSync(join(root, "engine/mapholds.js"), "utf8"))
       && /positionedPlace\(env\.CONTENT\?\.locations \|\| \{\}, env\.location\?\.id \|\| env\.character\?\.currentLocationId, \{ worldDay:/.test(readFileSync(join(root, "engine/gm_registry.js"), "utf8")));
   }

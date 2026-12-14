@@ -69,7 +69,7 @@ export function lookKey(kind, id) {
   return `${String(kind || "thing")}:${String(id || "")}`;
 }
 
-const SHEET_KINDS = new Set(["sheet", "power"]);   // `sheets.js`: the person, and their power alone
+const SHEET_KINDS = new Set(["show", "sheet", "power"]);   // `sheets.js`: the portrait, just the figure, and their power alone
 
 /** ⛔ CCODE-422 — ERIK: "the canon look isn't working a lot of the time." Measured: the store accepted a look only for a record the game
  *  GREW and the world PROMOTED — so every legend (The One Called Zeus, Halvex Coil), every authored place, every authored person and
@@ -81,7 +81,7 @@ export function applyCanonLook(store, { entityId, kind = null, authored = false 
   const s = ensureCanonStore(store || {});
   const id = String(entityId || "").trim();
   if (!id || typeof makeLook !== "function") return { store: s, missing: true };
-  // ⛔ CCODE-834: a reference sheet is a picture to draw FROM, and never how somebody is shown: it has its own place, beside the look, whoever they are
+  // ⛔ CCODE-834: these are approved pictures with a place of their own, beside the look, whoever they are: none of them overwrites how somebody the world took in is shown
   const found = SHEET_KINDS.has(kind) ? null : s.entities?.[id] || Object.values(s.entities || {}).find(e => e && e.id === id);
   if (found) {
     const next = makeLook(found);

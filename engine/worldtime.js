@@ -162,10 +162,14 @@ export function circuitPosition(loc, worldDay, { locations = {} } = {}) {
 /** ⛔ CCODE-837 (Aevi's P80: "the drift's edge" was a place in a quest and nowhere on the map) — A PLACE THAT COMES CLOSER. `closes` is { from, toward, daysOff, onDay, perDay, nearest }:
  *  it stands on the line between two places, `daysOff` days' walk short of the one it moves toward on world day `onDay`, `perDay` days' walk nearer each day after, and never nearer than `nearest`.
  *  Before that day it was further off, up to the place it comes from. Pure, and the same for every game on the same day. */
+const A_SHORT_WALK = 0.1;   // of a day
 export function closingPosition(loc, worldDay, { locations = {} } = {}) {
   const c = loc?.closes, a = locations?.[c?.toward], b = locations?.[c?.from], day = Number(worldDay);
   if (!a?.worldPos || !b?.worldPos || worldDay == null || !Number.isFinite(day)) return null;
   const whole = walkingDays(a, b); if (!(whole > 0)) return null;
+  // ⛔ CCODE-842 (Aevi's F241): THE RECORD WINS. Where this character's own story has stood on it, that is where it is for them, a short walk out, on any day
+  const stood = loc.stoodAt ? positionedPlace(locations, loc.stoodAt) : null;
+  if (stood?.worldPos) { const far = walkingDays(stood, b), out = far > 0 ? worldPosBetween(stood, b, Math.min(0.5, A_SHORT_WALK / far)) : null; if (out) return { worldPos: { colatitude: Number(out.colatitude), longitude: Number(out.longitude) }, daysOff: A_SHORT_WALK, toward: loc.stoodAt, from: c.from, stood: true }; }
   const off = Math.min(whole, Math.max(Number(c.nearest) || 0, (Number(c.daysOff) || 0) - (day - (Number(c.onDay) || 0)) * (Number(c.perDay) || 0)));
   const at = worldPosBetween(a, b, off / whole);
   return at ? { worldPos: { colatitude: Number(at.colatitude), longitude: Number(at.longitude) }, daysOff: Math.round(off * 100) / 100, toward: c.toward, from: c.from } : null;
@@ -173,6 +177,7 @@ export function closingPosition(loc, worldDay, { locations = {} } = {}) {
 /** Where a moving place is today, in words a card can show — or null for a place that does not move. */
 export function circuitWords(loc, worldDay, { locations = {} } = {}) {
   const near = closingPosition(loc, worldDay, { locations });
+  if (near?.stood) return `It is a short walk from ${locations?.[near.toward]?.name || near.toward}, where you found it.`;
   if (near) return `It comes nearer to ${locations?.[near.toward]?.name || near.toward} as the days go by: about ${near.daysOff === 1 ? "a day" : `${near.daysOff} days`}’ walk off today.`;
   const live = circuitPosition(loc, worldDay, { locations });
   if (!live) return null;

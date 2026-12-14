@@ -37,10 +37,11 @@ const REF_STEPS = 20;
  *  alone (a reference sheet), or with `ref=` up to four times (a fight, from the sheets of the two in it).
  *  ⚠️ A NAME OF ITS OWN (`with`, not the trial's `m`): a copy of this service from before knows nothing of it, so it can never file its own drawing
  *  under a key that this one would hand back as a sheet.
- *  ⚠️ EACH REFERENCE IS UNDER 512 A SIDE: the model's own limit, so a sheet is drawn that small and a bigger picture is refused in words.
+ *  ⚠️ EACH REFERENCE IS UNDER 512 A SIDE: the model's own limit. ✅ Erik, 2026-12-14 (CCODE-842): "we should do a full detail image then shrink it." A bigger one is shrunk on its
+ *  way to the painter by Cloudflare's own Images binding (`IMAGES`; the kept picture is never touched), and without that binding it is refused in words, as before.
  *  ⚠️ ONLY THESE MODELS. This address is public and spends somebody's allowance; a picture from FLUX.2 dev costs some thirty times one from klein 4B. */
 const FLUX2 = { "flux-2-klein-4b": "@cf/black-forest-labs/flux-2-klein-4b", "flux-2-klein-9b": "@cf/black-forest-labs/flux-2-klein-9b" };
-const REF_MAX = 512, FLUX2_MIN = 256, FLUX2_MAX = 1024;
+const REF_MAX = 512, REF_FIT = 504, FLUX2_MIN = 256, FLUX2_MAX = 1024;
 
 /** ⛔ WHO MAY SPEND A DRAW. Reading costs nothing; DRAWING spends the account's daily neurons, and this address is
  *  public. So an R2 hit and a preserved picture answer anybody, and a NEW drawing answers only the game — by the
@@ -191,8 +192,10 @@ export default {
  *  numbered pictures (`input_image_0` … `input_image_3`), handed over as a stream with its own content type. */
 async function drawFlux2(env, store, key, name, { prompt, width, height, seed, refs = [] }) {
   if (!env.AI) return refuse(503, "this service has no drawer bound yet, so a new picture cannot be drawn");
-  const big = refs.find(r => { const s = sizeOf(r.bytes) || r; return Math.max(s.width, s.height) >= REF_MAX; });
-  if (big) return refuse(400, `a reference picture must be smaller than ${REF_MAX} by ${REF_MAX}`);
+  const big = (r) => { const s = sizeOf(r.bytes) || r; return Math.max(s.width, s.height) >= REF_MAX; };
+  try { for (const r of refs) if (big(r) && env.IMAGES) r.bytes = await shrunk(env, r.bytes); }
+  catch (e) { return refuse(502, `a reference picture could not be made smaller: ${String(e?.message || e).slice(0, 200)}`); }
+  if (refs.some(big)) return refuse(400, `a reference picture must be smaller than ${REF_MAX} by ${REF_MAX}`);
   const side = (n) => String(Math.max(FLUX2_MIN, Math.min(FLUX2_MAX, n)));
   try {
     const form = new FormData();
@@ -205,6 +208,12 @@ async function drawFlux2(env, store, key, name, { prompt, width, height, seed, r
     await store.put(key, drawn, type, meta(`${name}:${refs.length}`, prompt, seed));
     return new Response(drawn, { headers: { "content-type": type, ...kept(refs.length ? "drawn-from" : "drawn", key) } });
   } catch (e) { return refuse(502, `the drawing failed: ${name}, ${refs.length} reference(s): ${String(e?.message || e).slice(0, 200)}`); }
+}
+
+/** ⛔ CCODE-842 — THE SAME PICTURE, SMALL ENOUGH TO DRAW FROM: whole, its shape kept, nothing cut away. */
+async function shrunk(env, bytes) {
+  const out = await env.IMAGES.input(new Blob([bytes]).stream()).transform({ width: REF_FIT, height: REF_FIT, fit: "scale-down" }).output({ format: "image/jpeg", quality: 92 });
+  return new Uint8Array(await out.response().arrayBuffer());
 }
 
 /** What kind of picture these bytes are, by how they begin. */

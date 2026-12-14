@@ -260,11 +260,17 @@ function inWhatWasTold(ref, shown) {
   const head = (A_PLACE_IN_TOWN.exec(ref) || [])[1]; if (!head) return false;
   return String(shown || "").split(/(?<=[.!?])\s+/).some(s => wholeWordIn(s.toLowerCase(), head.toLowerCase()) && !/\b(?:days?|weeks?|miles?|leagues?|valleys?|another|hours?)\b/i.test(s));
 }
+/** ⛔ CCODE-821 (Aevi's F219): …and a shed is a shed whatever comes after it. "The Net Menders' Shed Above The Walk" ended in "walk", so nothing here knew it for one, and going up a ladder raised "a real journey… hours on the road".
+ *  What follows "above the", "by the", "at the foot of the" says where in town it is. Not when that is itself somewhere else ("the docks at the capital"). */
+const WHERE_IN_TOWN = /^(.+?),?\s+(?:above|below|beneath|beside|by|near|nearest|next to|behind|under|underneath|over|past|at|on|off|along|outside|inside|opposite|across from|(?:at|by|near) the (?:foot|top|head|end|back|edge|corner) of)\s+(?:the|your|my|our|his|her|their|its|this|that|[\p{L}'’-]+['’]s)\s+(.+)$/iu;
+const ELSEWHERE = /\b(?:city|town|village|capital|valley|coast|border|pass|island|isle|province|region|kingdom|frontier|mountains?)\s*$/i;
+const nounOf = r => { const m = WHERE_IN_TOWN.exec(r); return m && !ELSEWHERE.test(m[2]) ? m[1].trim() : r; };
 const FAR_WORDS = /\b(?:ride|road|roads|journey|travel|days?|miles|leagues|sail|fly|set out|leave town|another (?:town|village|city)|next (?:town|village|city))\b/i;
 export function isNearStep(ref, words = "", shown = "") {   // `shown`: the last telling and the setting
   const r = String(ref || "").trim(), w = String(words || "");
   if (!r || FAR_WORDS.test(w)) return false;
-  return A_BUILDING.test(r) || A_SMALL_PLACE.test(r) || inWhatWasTold(r, shown) || /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
+  if ([r, nounOf(r)].some(n => A_BUILDING.test(n) || A_SMALL_PLACE.test(n) || inWhatWasTold(n, shown))) return true;
+  return /\b(?:next door|doors? down|across the (?:lane|street|yard|way|square|hall|room)|down the (?:lane|street|hall|stairs)|up the (?:lane|street|stairs|steps)|upstairs|downstairs|round the corner|around the corner)\b/i.test(w);
 }
 
 /** ⛔ CCODE-761 (Aevi's Vell 49–50) — WORDS THAT TAKE THE ROAD WITHOUT NAMING WHERE IT GOES. Vell's journey to the Heights was planned and waiting on its

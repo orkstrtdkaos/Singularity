@@ -16233,7 +16233,7 @@ await (async () => {
   })());
 
   check("272/273: the cost is explained AT THE POINT OF USE, not on a tab",
-    /craftCostNote\(energyCost, arcEffectsNow\(\)/.test(appA) && /pendingArcCostNote = note/.test(appA));
+    /fx = arcEffectsNow\(\)[\s\S]{0,400}craftCostNote\(energy, fx, whose\)/.test(appA) && /pendingArcCostNote = spend\.note/.test(appA));   // CCODE-821: in `spendOf`, so on the button too
   check("272/273: …and on the World tab in plain words",
     /effects: effectsInPlainWords\(arcEffectsNow\(\)\)/.test(appA)
     && /wt-effect/.test(readFileSync(join(root, "engine/worldtab.js"), "utf8")));

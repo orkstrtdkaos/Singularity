@@ -12,6 +12,7 @@ import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
 import { newProfile, updateProfile, aptitudeMods, aptitudeSays, profileInsight, grantAptitudes, fadingAptitudes, ensureCharacterStyle, ensureRating, ratingCeiling, ratingLevel, isMinorProfile, canSetRating, setRating, setMinorFlag, revokeAdultGate, RATING_ORDER, RATING_LEVEL, aptitudeStandingLine } from "./engine/playerprofile.js";
+import { promptParts, countPrompt, promptLogSaid } from "./engine/promptlog.js";   // CCODE-821: which parts of the prompt change from turn to turn
 import { gmTurn, gmRound, tierParts, refusalSignal, reNarrateRich, parseIntent, gmAsk, generateBio, readDescription, carriedFrom, suggestNextCrafts, extractGambit, sanitizeScene, reconcileSceneIdentity, narrativeRegister, ratingRegister, bluntnessDirective, SALVAGEABLE_OPS, opsFromNarration, emptyClaim } from "./engine/gm.js";
 import { buildBattlePrompt, battleKey } from "./engine/battleprompt.js"; // SNG-400b: the battle image is a prompt BUILD, not a string join
 import { namesToAvoid, namesMatch, namesNotShown } from "./engine/namematch.js"; // CCODE-166: the codebase already knew how to match a fuller name to a known one
@@ -43,7 +44,7 @@ import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
-import { hoursAt, comingTick, comingShown, wordKept } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
+import { hoursAt, comingTick, comingShown, wordKept, knowThem, oneOfEach, moneyPromised } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoThinks, askThem, mindsForGM, noteMind, noteScene, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
@@ -110,7 +111,7 @@ import { enterDeathState, rollRetrieval, pledgeFrom } from "./engine/death.js";
 wireDeathModel(DeathModel);
 import { carriageOf, voyageOf, isMoored, canSail, sailHolding, voyageLine, featureRuling, canBuildOn } from "./engine/carriage.js";
 import { roomOf, roomRefusal, promotionOffer, promoteHolding, trainingAt, mountsAt, healingAt, quarteringOf, vaultOf, chargeOf, chargeWord, depositToVault, withdrawFromVault, holdingFieldSources, sellPlanFor, stockPolicyFor, clearingQuote, startClearing, clearingHands, setClearingHands, payArrears, arrearsSaid, holdRepairCost } from "./engine/holdings.js";   // ⛔ CCODE-429: a hold has room · CCODE-430: a yard trains   // B6b: the holding that moves
-import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
+import { raidRisk, watchReadout, watchOdds, craftPlacementCost, defenceOf, featureCost, featureDef, featureDoes, featureCategory, allFeatures, refreshImprovement, canBeAskedToWork, holdingFactsLine, answerFeatureOffer, holdingLedger, addHolding, holdingsForGM, releaseHolding, transferHolding, applyDebtOps, oweWhatWasPromised, payOff, sellStore, storeTotal, storeWorth, yieldFor, yieldsFor, upkeepFor, appointKeeper, reclaimHolding, improveHolding, setCrew, setGarrison, holdingGround, addFeature, removeFeature, renameHolding, featureKinds, residentsOf, holdingMeaningAura, holdingFieldDelta } from "./engine/holdings.js";   // SNG-358 · SPEC_holding_release_transfer
 import { buildDevReport, unknownOpsIn } from "./engine/devreport.js";   // SNG-559: the Play/Dev instrument
 import { makeField, fieldDataFrom, FIELD_KINDS, KIND_LABEL, MEMBERSHIP, loadSources } from "./engine/field.js";
 import { deedAgainstSupply, supplyDeedLine, artifactsHeld, artifactUsed, forbiddenByHeld, marksFromHeld, knowsSovereign, sovereignOfArc } from "./engine/sovereign.js";   // ⛔ SNG-641 §1 (C13): breaking or taking a supply-line power is a deed against the arc its Sovereign arrives on
@@ -136,7 +137,7 @@ import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dr
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
-import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, seatOf, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
+import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, seatOf, canonicalPersonId, personArtSeed, applyNpcUpdates, metUnwritten, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
 import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace, enteredThisBeat } from "./engine/places.js";
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
@@ -236,7 +237,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.8";
+const APP_VERSION = "2.34.9";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -896,6 +897,7 @@ let character = null;    // active character
 let profile = null;      // the player's profile (the human)
 let sceneTurns = [];     // recent beats: {summary, narration} for scene continuity
 let sceneBeats = 0;      // SNG-266/1d: beats this scene has truly run (sceneTurns is TRIMMED; this is not)
+let _promptWas = null;   // CCODE-821: the parts of the last prompt, to compare the next with. Memory only
 let pendingArcCostNote = null;   // SNG-273: why this craft just cost what it did, in the arc's own name
 // CCODE-02: the stored scene history is BOUNDED. It was unbounded, and a long-running scene that
 // never ended grew to 169 turns (~341KB) on a real save — 59% of a 600KB character — which is what
@@ -3567,6 +3569,7 @@ function devReportNow() {
     build: APP_VERSION,
     vocabulary: [...OP_VOCABULARY].filter(k => k !== "narration" && k !== "choices"),
     promptRows: character?._promptRows || null,
+    promptBlocks: promptLogSaid(character?._promptBlocks),
     contentCounts: CONTENT ? { locations: Object.keys(CONTENT.locations || {}).length,
       abilities: Object.keys(CONTENT.abilities || {}).length, npcs: Object.keys(CONTENT.npcs || {}).length } : null,
   });
@@ -4520,7 +4523,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-mind-toggle">${mindOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn in which you speak to somebody you know, they are asked what they want. Whoever else the last telling showed doing something is asked too, in short, on the cheap model. It is <strong>one more call for each of them: two people in full and four in short at most</strong>, on the key this browser plays with, all at the same time, and a few seconds more. The page then shows what they wanted, and can tell the same turn without it. On in developer play until you switch it off here; <code>?mind=0</code> in the address leaves it off for one visit.${(() => { const t = character?._mindTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written.${t.better && (t.better.with || t.better.without || t.better.same) ? ` Read better with it: ${t.better.with}. Without: ${t.better.without}. No difference: ${t.better.same}.` : ""}` : ""; })()}${(() => { const s = character?._mindTrial?.short, w = character?._mindTrial?.scenes; return `${s?.asked ? ` In short, ${s.asked} time${s.asked === 1 ? "" : "s"}${s.failed ? `, ${s.failed} with no answer` : ""}; on average ${(s.ms / s.asked / 1000).toFixed(1)} seconds, ${Math.round(s.read / s.asked)} tokens read and ${Math.round(s.wrote / s.asked)} written.` : ""}${w?.turns ? ` A turn asks ${(w.people / w.turns).toFixed(1)} people and waits ${(w.ms / w.turns / 1000).toFixed(1)} seconds for all of them together.` : ""}`; })()}</span>
     </div>${mindRecordHTML()}
-    ${stepsHTML()}
+    ${stepsHTML()}${promptLogHTML()}
     <div class="mach-lever"><span class="mach-label">The Canon keeper (trial)</span>
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
@@ -12367,6 +12370,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
   const asWas = { character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null };
   const before793 = minded || foeMinded ? { ...turnCtx354, npcMindDetail: null, foeMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
+  if (isDevMode()) try { const parts = promptParts(tierParts(turnCtx354)), mine = _promptWas?.id === character.id ? _promptWas.parts : null; countPrompt(character._promptBlocks = character._promptBlocks || {}, parts, mine); _promptWas = { id: character.id, parts }; } catch (err) { console.warn("[prompt log]", err?.message); }   // CCODE-821
   const result = await gmTurn(turnCtx354, { tier });
   busy = false;
   if (!result.ok && character.askingAlong) delete character.askingAlong.sent;   // CCODE-797: nobody has heard it yet
@@ -12612,6 +12616,13 @@ async function peopleStep({ now = false } = {}) {
 }
 /** Machine's page of it: what they would have done, newest first, and what it has cost. */
 const LANDS = { intrudes: "would come up in front of you", waits: "would wait for a pause: it touches something you have in hand", lies: "would be there for you to find" };
+/** CCODE-821 (§17, step 1): which parts of the prompt change from turn to turn, on the developer's page. */
+function promptLogHTML() {
+  const l = promptLogSaid(character?._promptBlocks); if (!l) return "";
+  return `<div class="mach-lever"><span class="mach-label">What changes in the GM's prompt</span>
+      <span class="hint">Counted over ${l.turns} turn${l.turns === 1 ? "" : "s"}${l.compared ? `, ${l.compared} of them against the turn before. From the top, <strong>${l.sameFromTop}%</strong> of it was word for word what was sent last time (about ${l.chars.toLocaleString("en-US")} characters a turn, after the fixed rules). What broke the run most: ${esc(l.breaksAt.slice(0, 3).map(b => `${b.block} (${b.times})`).join(", "))}.` : ". The next turn has something to be compared with."}</span>
+    </div>${l.compared ? `<details class="mind-waiting"><summary>Every part, the dearest first (${l.blocks.length})</summary>${l.blocks.map(b => `<div class="mind-grown"><span><strong>${esc(b.block)}</strong> <span class="hint">${esc(b.tier)}</span>: sent ${b.sent}, ${b.changed == null ? "never twice running" : `changed ${b.changed}% of the time`}, ${b.chars.toLocaleString("en-US")} characters</span></div>`).join("")}</details>` : ""}`;
+}
 function stepsHTML() {
   if (!character) return "";
   const k = character.ownSteps || {}, log = [...(k.log || [])].reverse(), n = k.asked || 0;
@@ -12734,6 +12745,10 @@ document.addEventListener("click", (e) => {   // one ear for all of these, where
   const box = b.closest("[data-grown-box]"); if (box) box.innerHTML = grownRows(rec);
 });
 
+/** Names in a telling that are nobody's to write down here: companions, the other players' characters, and the character. CCODE-821. */
+function notTownsfolk() {
+  return [character?.name, ...Object.values(CONTENT.companions || {}).map(c => c?.name), ...Object.values(character?.companionNames || {}).map(n => (typeof n === "string" ? n : n?.name)), ...(wholeParty()?.party || []).map(m => m?.name), ...Object.values(sharedTravelers.index?.travelers || {}).map(t => t?.name)].filter(Boolean);
+}
 /** A telling that came back, lived: its ops applied, its people met, its picture made. A turn of my own comes through here, and so does my part of a round. */
 /** ⛔ CCODE-788 — A NAME THE GM WAS NOT SHOWN IS A GUESS, and it is written down here (Aevi's guard, in its first form: nothing is asked again and nothing is changed). A name this
  *  same telling puts on record is how people arrive, so it is left out; one that only LOOKS new is not. Kept with how many tellings were read, because ten in ten and ten in a thousand
@@ -13781,7 +13796,9 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // (the model is told to use npcUpdates.relationshipDelta); this inbound tolerance stays for old replies.
   applyStep("relationshipDeltas", () => applyNpcUpdates(character, (turn.relationshipDeltas || []).map(r => ({
     op: "update", npcId: r.npcId, relationshipDelta: clampInt(r.delta || 0, -2, 2), note: r.note
-  })), memCtx));
+  })), { ...memCtx, more: true }));
+  // ⛔ CCODE-821 (Aevi's F221): somebody here, by name, doing something in the telling, whom the GM never put on record. In a fight the cast is the fight's own
+  if (!ask && !activeEnc()) applyStep("npcUpdates", () => { const met = metUnwritten(character, { scene: turn.scene, narration: turn.narration, notPeople: notTownsfolk() }); if (met.length) { applyNpcUpdates(character, met, { ...memCtx, more: true }); character._metUnwritten = [...(character._metUnwritten || []), ...met.map(m => ({ at: new Date().toISOString(), name: m.name }))].slice(-20); } });
   // SNG-154: pass the resolver + catalog so a GM-named parent can be validated against real places
   // (containment on write, instead of inferring it from wherever we last thought we were standing).
   const enteredBefore = lastEnteredSubPlace(character, location.id);   // CCODE-761: so an entry this beat is told from a room remembered
@@ -13831,6 +13848,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
   const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, now: hoursAt(readClock(k)), placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
   applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking, foreseeing: ask || !resolution ? null : foreseeing }));
+  if (!ask) applyStep("factUpdates", () => { knowThem(character); oneOfEach(character, { day: endsAt.day }); });   // CCODE-821: a promise finds the person it was made to, and new terms on it are the same promise
   if (!ask && resolution && lookedInto) applyStep("factUpdates", () => lookLands(turn.factUpdates || []));   // CCODE-817: what a craft read in somebody goes on them
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
@@ -14035,6 +14053,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   applyStep("debtOps", () => {
     const rec = applyDebtOps(character, turn.debtOps || [], { day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });
     character._debtReceipts = rec.filter(r => r && r.ok === false);
+    if (!ask) oweWhatWasPromised(character, moneyPromised(character), { sent: turn.debtOps || [], day: absoluteWorldDay(), regionId: location?.regionId || null, economy: CONTENT.rules?.economy || null });   // CCODE-821 (Aevi's F222): money promised is money owed
   });
   // ⛔ CCODE-772: somebody agreed to carry them — it stands for the next journey from here, and a plan already laid shows it at once
   applyStep("passageOps", () => {
@@ -14096,8 +14115,11 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     if (!ask && (turn._finished || short812)) character._toldShort = [...(character._toldShort || []), { at: new Date().toISOString(), finished: !!turn._finished }].slice(-10);
     const told809 = ask || turn._round || settled || short812 ? null : moneyTold({ act: [playerWords, resolution?.action?.label].find(w => w && !/^\(/.test(w)) || "", narration: turn.narration, exchangeOps: turn.exchangeOps, debtOps: turn.debtOps, before: character._exchangeReceipts || [], people: [...(sceneState?.npcsPresent || []), ...Object.values(character.npcRegistry || {})], pack: character.inventory });
     if (!ask) { if (short812 || told809?.ask) character._moneyTold = short812 || told809.ask; else delete character._moneyTold; }
-    const rec = applyMoneyOps(character, told809?.settle ? [told809.settle] : turn.exchangeOps || [], {
+    const sent = told809?.settle ? [told809.settle] : turn.exchangeOps || [];
+    const rec = applyMoneyOps(character, sent, {
       regionId: hereRegionId(), economy: CONTENT.rules?.economy || null, worldState: character.worldState, bargainOutcome });
+    { const folk = Object.entries(character.npcRegistry || {}).filter(([, n]) => n?.name).map(([id, n]) => ({ ...n, id: n.id || id }));   // CCODE-821: what is paid to somebody you owe comes off what you owe them
+      payOff(character, sent.slice(0, 6).flatMap((o, i) => { const to = rec[i]?.settled && o?.op === "pay" && o.to && o.currency ? folk.find(p => p.id === o.to) || seatOf(o.to, folk) : null; return to ? [{ to: to.id, amount: Number(o.amount), currency: o.currency }] : []; }), { day: absoluteWorldDay() }); }
     if (told809?.settle) character._moneyMoved = [...(character._moneyMoved || []), { at: new Date().toISOString(), ...told809.settle, ok: !!rec[0]?.ok }].slice(-10);
     const refused441 = rec.filter(r => r && r.ok === false).map(r => r.why).filter(Boolean);
     const moved = rec.filter(r => r?.settled && r.said).map(r => `${r.said}.`);   // CCODE-791: a purse that moves says so under the beat, so one that doesn't is noticed
@@ -15006,6 +15028,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
     // path that ends one already nulls `activeScene`, and a counter needing six manual resets would
     // eventually miss one and leave a scene permanently "long".
     sceneBeats = (character.activeScene?.beats || 0) + 1;
+    if (turn.sceneEnded) turn._beats = sceneBeats;   // CCODE-821 (Aevi's F217): the page says the scene is over, and how long it ran
     if (turn.sceneEnded) { character.chronicle.push(turn.sceneSummary); endedIn = sceneState; sceneTurns = endOfScene(); sceneState = null; sceneSubPlace = null; character._intentAsked = null; } // SNG-145: a new scene may ask again
   }
   // THE HARD CLOSE (SNG-266/1d). The soft rung ASKS the GM to close; this rung does not ask. A scene that
@@ -15016,7 +15039,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   const hardClose = CONTENT.rules?.scene?.hardCloseBeats ?? 14;
   if (!turn.sceneEnded && sceneBeats >= hardClose && !activeEnc() && turn.sceneSummary && !turn._round) {   // CCODE-776: a party's scene is closed for all of them or not at all
     turn.sceneEnded = true;
-    turn._engineClosedScene = sceneBeats;
+    turn._engineClosedScene = turn._beats = sceneBeats;
     character.chronicle.push(turn.sceneSummary);
     sceneTurns = endOfScene({ cut: true }); character._intentAsked = null;   // who is here, and the room, stay: nobody has gone anywhere (CCODE-796)
   }
@@ -15195,10 +15218,14 @@ function spendOf(choice = {}) {
   const crafts = ids.map(id => ({ id, name: cat[id]?.name || id, level: owned(id).level || 1, cost: (ids.length === 1 && Number.isFinite(choice.energyCost) && choice.energyCost > 0) ? choice.energyCost : effectiveEnergyCost(cat[id], character, CONTENT.rules) }));
   if (!crafts.length) return { crafts, key: "standard", by: "craft", energy: CONTENT.rules.energy?.defaultActionCost ?? 5, mod: 0, level: 0 };
   const refused = crafts.flatMap(c => refusedIntensities(cat[c.id], c.level)), base = crafts.reduce((n, c) => n + c.cost, 0);
+  // ⛔ CCODE-821 (Aevi's F216): THE BUTTON SAID THREE AND THE WORLD TOOK FOUR. A great arc that makes crafts cost more or less was put on the bill when it was paid and nowhere before. Every price asked for here has it on now, with the
+  // arc's name, so the button, the panel, the roll and "have you got it to spend" are one number. `crossDomain`: the poles pulling apart make another people's craft dearer (SNG-273). ⛔ CCODE-337: effects go by PEOPLE, never by power system.
+  const first = choice.abilityId ? cat[choice.abilityId] : null, fx = arcEffectsNow(), whose = { tradition: first ? abilityTradition(first) : null, crossDomain: first ? isCrossClass(first, character) : false };
+  const billed = k => { const energy = scaledEnergy(base, k, CONTENT.intensity), note = craftCostNote(energy, fx, whose); return { energy: note?.adjusted ?? energy, note }; };
   let { key, by } = spendFor(choice, { refused });
   // a character too tired for it as written still has the held-back version, unless they set it themselves
-  if (by !== "you" && key !== "conserve" && !refused.includes("conserve") && scaledEnergy(base, key, CONTENT.intensity) > character.energy && scaledEnergy(base, "conserve", CONTENT.intensity) <= character.energy) { key = "conserve"; by = "tired"; }
-  return { crafts, key, by, base, energy: scaledEnergy(base, key, CONTENT.intensity), mod: effectMod(key, CONTENT.intensity), level: Math.min(...crafts.map(c => c.level), jointOf(choice)?.craft.level || Infinity) };
+  if (by !== "you" && key !== "conserve" && !refused.includes("conserve") && billed(key).energy > character.energy && billed("conserve").energy <= character.energy) { key = "conserve"; by = "tired"; }
+  return { crafts, key, by, base, ...billed(key), options: intensityOptions(base, CONTENT.intensity).map(o => ({ ...o, energy: billed(o.key).energy })), mod: effectMod(key, CONTENT.intensity), level: Math.min(...crafts.map(c => c.level), jointOf(choice)?.craft.level || Infinity) };
 }
 
 /** ⛔ CCODE-746 (Aevi's F20, P24) — WHERE THE ENERGY WENT, by part: each craft, how hard, the world's own pull on it, and anything the scene took. */
@@ -15433,24 +15460,10 @@ async function onChoice(choice) {
   const spend = spendOf(choice);
   const usesAbility = spend.crafts.length > 0, intensity = spend.key, abilityLevel = spend.level;
   let energyCost = usesAbility ? spend.energy : choice.energyCost;
-  if (usesAbility) {
-    // SNG-273 — THE WORLD IS ON THE BILL. Erik: "a player should never have to visit a tab to learn why
-    // something got harder", so the arc's name rides the cost at the moment it is paid. `crossDomain` is the
-    // flag the poles-pull effect keys on — the world pulling apart makes BORROWING from another people
-    // harder, which is exactly one boolean the engine already computes.
-    if (energyCost != null) {
-      const abilityDef = choice.abilityId ? fullCatalog()[choice.abilityId] : null;
-      const note = craftCostNote(energyCost, arcEffectsNow(), {
-        // ⛔ CCODE-337: this handed a power SYSTEM over as a TRADITION. `craftCostNote` keys arc effects
-        // by PEOPLE, and precursor/learned/harmonic are not peoples (SNG-381). Ask the resolver.
-        tradition: abilityDef ? abilityTradition(abilityDef) : null,
-        crossDomain: abilityDef ? isCrossClass(abilityDef, character) : false,
-      });
-      if (note) { energyCost = note.adjusted; pendingArcCostNote = note; }
-      else pendingArcCostNote = null;
-    }
-  }
-  if (energyCost && character.energy < energyCost) { alert("Not enough energy — rest first."); return; }
+  // SNG-273 — THE WORLD IS ON THE BILL. Erik: "a player should never have to visit a tab to learn why something got harder", so the arc's name
+  // rides the cost at the moment it is paid. CCODE-821: the sum is `spendOf`'s, and was on the button already.
+  if (usesAbility) pendingArcCostNote = spend.note || null;
+  if (energyCost && character.energy < energyCost) { alert("Not enough energy — rest first."); if (choice.exactWords) renderPlay(character.activeScene?.lastTurn || null, { typed: choice.exactWords }); return; }   // CCODE-821: a typed act left the page on "Reading your intent…", with nothing to press
   // SNG-090: the substrate — can this CRAFT run here? A weapon/attribute action is unaffected. At the
   // extreme (the lattice is nearly gone for a high-dependency craft), the ability won't answer at all —
   // a hard, explained gate (steel and wit still work; carry charge or find denser ground).
@@ -15921,6 +15934,7 @@ async function onFreeform(text) {
   // swung as one at once, untold, whatever the words were. It is read for what it does and takes its place in the turn.
   if (activeEnc()?.state?.mode === "skill_battle") { await onFightWords(text.trim()); return; }
   lastPlayerText = text;
+  const workWas = _atWork; _atWork = newTurn();   // CCODE-821 (Aevi's F218): reading the words is the first thing done for this turn, and not the last thing done for the one before
   renderPlay(null, { thinking: "Reading your intent…", playerBeat: { label: text } });
   const location = CONTENT.locations[character.currentLocationId];
   // ⛔ SNG-547 O5: the twelve authored spectrum ids, so a misspelled key is REJECTED rather than stored as an axis nothing reads.
@@ -15945,7 +15959,7 @@ async function onFreeform(text) {
     if (isDevMode()) console.warn("[intent] axis dropped:", intent.axesDropped.map(d => `${d.key}=${JSON.stringify(d.value)} (${d.why})`).join(", "));
   }
   if (intent.feasible === false) {
-    renderPlay(character.activeScene?.lastTurn || null, { aside: intent.infeasibleReason || "That isn't possible here." });
+    _atWork = workWas; renderPlay(character.activeScene?.lastTurn || null, { aside: intent.infeasibleReason || "That isn't possible here.", typed: text });
     return;
   }
   await onChoice({
@@ -16430,8 +16444,10 @@ async function answerIntent(optionId) {
         await onChoice({ ...g.resume.choice, departureDeclined: true });
         return;
       }
+      // ⛔ CCODE-821 (Aevi's F219): …and what they typed is theirs. It held a scrip for Carol and a question as well as the road, and all of it was gone with the road
+      const typed = g.resume.choice.exactWords || null;
       saveCharacter(character);
-      renderPlay(character.activeScene?.lastTurn || null, { aside: "You hold at the boundary — the road will keep." });
+      renderPlay(character.activeScene?.lastTurn || null, { aside: `You hold at the boundary — the road will keep.${typed ? " What you wrote is back in the box: take the road out of it, or send it again." : ""}`, typed });
       return;
     }
     const choice = { ...g.resume.choice };
@@ -16481,7 +16497,7 @@ async function endSceneNow() {
   renderPlay(null, { thinking: "Drawing the scene to a close…" });
   const result = await runGM({ resolution: null, playerInput:
     `(The player is CLOSING this scene. Write one short closing beat that lets the current moment finish naturally — nobody teleports, nothing unresolved is forced shut — then set "sceneEnded": true and write "sceneSummary" as a summing-up of the WHOLE scene (${beats} beats), because that summary becomes the chronicle entry. Offer no choices.)` });
-  if (result?.turn?.sceneEnded) { renderPlay(result.turn, { aside: `Scene closed — ${beats} beat${beats === 1 ? "" : "s"} written into your chronicle.` }); return; }
+  if (result?.turn?.sceneEnded) { renderPlay(result.turn); return; }   // the page says so itself, under the telling (CCODE-821)
   // The GM didn't set the flag (or the call failed) — close it engine-side anyway.
   const summary = result?.turn?.sceneSummary || sceneTurns[sceneTurns.length - 1]?.summary || `A scene at ${hereNow()?.name || "this place"}, ${beats} beat${beats === 1 ? "" : "s"} long.`;
   character.chronicle = character.chronicle || [];
@@ -31362,7 +31378,7 @@ function renderPlay(turn, opts = {}) {
   // ⛔ CCODE-789 (Aevi's F160): it is put in further down, directly above the choices it holds. Up here it was off the screen from them.
   const asked = character?._pendingIntent ? `<div class="intent-card asked" id="intent-card" role="group" aria-labelledby="intent-asked">
       <div class="intent-head" id="intent-asked">⚖ Before you go on</div>
-      ${character._pendingIntent.resume?.choice?.label ? `<div class="hint">You chose: ${esc(character._pendingIntent.resume.choice.playerWords || character._pendingIntent.resume.choice.label)}</div>` : ""}
+      ${character._pendingIntent.resume?.choice?.label ? `<div class="hint">${character._pendingIntent.resume.choice.exactWords ? "You wrote" : "You chose"}: ${esc(character._pendingIntent.resume.choice.playerWords || character._pendingIntent.resume.choice.exactWords || character._pendingIntent.resume.choice.label)}</div>` : ""}
       <div>${esc(character._pendingIntent.act)}</div>${character._pendingIntent.cost ? `<div class="hint">${esc(character._pendingIntent.cost)}</div>` : ""}
       <div class="intent-answers">${character._pendingIntent.options.map(o =>
         `<button class="btn${o.id === character._pendingIntent.default ? " secondary" : ""}" data-intentopt="${esc(o.id)}">${esc(o.label)}${o.id === character._pendingIntent.default ? " ·" : ""}</button>`).join("")}
@@ -31441,6 +31457,8 @@ function renderPlay(turn, opts = {}) {
     // leads the ribbon. Rendered here only when it did not, so the prose appears exactly once.
     main += mindRollHtml(turn._strain);   // CCODE-808: rolled before it was told
     if (!beatPlacedInRibbon) main += beatHtml;
+    // ⛔ CCODE-821 (Aevi's F217): A SCENE ENDED AND NOTHING SAID SO. Only the player's own "close the scene" had a word for it
+    if (turn.sceneEnded && turn._beats) main += `<div class="scene-over">The scene ends here. ${turn._beats === 1 ? "Its one beat is" : `Its ${turn._beats} beats are`} in your chronicle now, and what you do next opens a new one.</div>`;
     main += mindRollHtml(turn._reach) + mindRollHtml(turn._act);
     if (turn.momentArt) main += `<div class="moment-art"><img src="${esc(turn.momentArt)}" alt="${esc(turn.sceneSummary || "a moment")}" data-lightbox="moment" data-regen-kind="moment" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`; // SNG-035/053
     // SNG-168 §2: post THIS turn to the family feed — the value is the CHOOSING (a moment you loved), never
@@ -31485,7 +31503,7 @@ function renderPlay(turn, opts = {}) {
       const sp = spendOf(c);
       if (sp.crafts.length) {
         abilityHtml = `<span class="ability-tag"> ✦ ${sp.crafts.map(x => esc(x.name)).join(" + ")}</span>`
-          + `<span class="spend-tag intensity-${sp.key}" title="${esc(intensityOptions(sp.base, CONTENT.intensity).find(o => o.key === sp.key)?.says || "")}"> · ${sp.key === "standard" ? "" : `${sp.key}, `}${sp.energy} energy${sp.key === "surge" ? " ⚠" : ""}</span>`;
+          + `<span class="spend-tag intensity-${sp.key}" title="${esc([sp.options.find(o => o.key === sp.key)?.says, sp.note && `What is happening in the world (${sp.note.reasons.map(r => r.arcName).join(", ")}) makes it ${Math.abs(sp.note.delta)} energy ${sp.note.delta > 0 ? "dearer" : "cheaper"} for now.`].filter(Boolean).join(" "))}"> · ${sp.key === "standard" ? "" : `${sp.key}, `}${sp.energy} energy${sp.key === "surge" ? " ⚠" : ""}</span>`;
         action.abilityLevel = sp.level;
       }
       if (c.championNote) {
@@ -31528,10 +31546,10 @@ function renderPlay(turn, opts = {}) {
           .concat(owned.map(ab => `<button class="tune-ab ${sel === ab.id ? "sel" : ""}" data-tuneab="${esc(ab.id)}">${esc(ab.name)}</button>`)).join("");
         // a craft its author says cannot be held back (or pushed) does not offer it, and without a craft there is nothing to lean on
         const no = set.crafts.flatMap(x => refusedIntensities(fullCatalog()[x.id], x.level));
-        const intBtns = !set.crafts.length ? `<span class="hint">An action without a craft always costs ${set.energy} energy.</span>` : intensityOptions(set.base, CONTENT.intensity).filter(o => !no.includes(o.key)).map(o =>
+        const intBtns = !set.crafts.length ? `<span class="hint">An action without a craft always costs ${set.energy} energy.</span>` : set.options.filter(o => !no.includes(o.key)).map(o =>
           `<button class="tune-int intensity-${o.key} ${set.key === o.key ? "sel" : ""}" data-tunint="${o.key}" title="${esc(o.says)}">${o.label} · ${o.energy} energy${o.warn ? " ⚠" : ""}</button>`).join("");
         // what the dial does, then what it means for THIS craft, in its author's words
-        const setSays = set.crafts.length ? [intensityOptions(set.base, CONTENT.intensity).find(o => o.key === set.key)?.says,
+        const setSays = set.crafts.length ? [set.options.find(o => o.key === set.key)?.says, set.note && `${Math.abs(set.note.delta)} energy ${set.note.delta > 0 ? "dearer" : "cheaper"} for now, for what is happening in the world (${set.note.reasons.map(r => r.arcName).join(", ")})`,
           ...set.crafts.map(x => intensitySays(fullCatalog()[x.id], set.key, x.level).says).filter(Boolean).map(s => playerText(s))].filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1).replace(/[.]$/, "")).join(". ") : "";
         panel = `<div class="tune-panel"><div class="tune-row"><span class="tune-lbl">Apply</span>${abChips}</div>` +
           `<div class="tune-row"><span class="tune-lbl">How hard</span>${intBtns}</div>` +
@@ -31893,7 +31911,7 @@ function renderPlay(turn, opts = {}) {
   if (actBtn) actBtn.onclick = () => setMode(false);
   if (askBtn) askBtn.onclick = () => setMode(true);
   if (ff && go) {
-    if (opts.error && lastPlayerText) ff.value = lastPlayerText; // never lose what they wrote
+    if (opts.typed || (opts.error && lastPlayerText)) ff.value = opts.typed || lastPlayerText; // never lose what they wrote · CCODE-821: nor when it was the road, the reading or the energy that stopped it
     const submit = () => askMode ? onAsk(ff.value) : ff.value.trim() || !askThemNow() ? onFreeform(ff.value) : null;
     go.onclick = submit;
     ff.onkeydown = e => { if (e.key === "Enter") submit(); };

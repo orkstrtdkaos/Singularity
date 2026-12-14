@@ -58,7 +58,7 @@ export function fieldCoverage(records, fields) {
 
 /** The whole report, derived from the save plus the small tallies play keeps. Pure — no I/O, no globals,
  *  so the suite can build one from a fixture and assert its shape without a browser or a network. */
-export function buildDevReport(character, { build = null, vocabulary = [], promptRows = null, contentCounts = null, field = null } = {}) {
+export function buildDevReport(character, { build = null, vocabulary = [], promptRows = null, promptBlocks = null, contentCounts = null, field = null } = {}) {
   const c = character || {};
   // ⛔ SNG-547 O5: a dropped axis is a CONTRACT failure — the model answered the shape wrongly and the turn
   // read as clean. It belongs beside the op-emission counts, which is the other place this report says "the
@@ -152,6 +152,7 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     // `pendingCompanyOffers` shape — an op that applies cleanly and writes nothing — and `threw` is a live defect.
     fireTests: c._fireTests || null,
     promptRows: promptRows || null,
+    promptBlocks: promptBlocks || null,   // CCODE-821: how often each part of the prompt changes, and how much of it from the top is what was sent last turn
     world: contentCounts || null,
   };
 }

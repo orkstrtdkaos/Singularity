@@ -14,6 +14,7 @@ import { smartClamp } from "./namematch.js";
 import { sawIt } from "./witness.js";
 import { seatOf } from "./npcs.js";
 import { sameThing } from "./claims.js";
+import { moneyNamed } from "./money.js";
 
 /** `told`: how many the GM is handed. `lately`: for how many days it is reminded how one came out. `nags`: how many turns it is asked about one that has gone by. `near`: hours within which one is close. */
 export const COMING = { told: 7, lately: 2, nags: 3, near: 24, mind: 4 };
@@ -102,6 +103,54 @@ export function comingNamed(character, u, pool = stillToCome(character)) {
 /** Whether an op is about one of these, so it never reaches the facts. Pure. */
 export const aboutComing = (character, u) => /^due-\d+$/i.test(String(u?.id || "").trim()) || String(u?.op || "").toLowerCase() === "came";
 
+/** Two sides of one promise: the same person by id, or by name while there is no record of them. */
+const sameWho = (a, b) => (!a && !b) || (!!a && !!b && (a.id && b.id ? a.id === b.id : plain(a.name) === plain(b.name)));
+const DEAL_FILLER = /^(?:that|this|with|will|would|when|then|than|they|them|their|from|into|have|been|being|before|after|along|tomorrow|today|tonight|morning|evening|night|noon|midday|dawn|dusk|first|light|hour|hours|days|promised|promises|promise|agreed|owes|owed|says|said|return|more|some|what|which|where|there|here|aloud)$/;
+/** The words a promise is about, without who, when or the promising. */
+const about = e => { const who = new Set([e.owes?.name, e.to?.name, e.said?.name, e.at].flatMap(n => plain(n).split(" "))); return new Set(plain(String(e.text || "").replace(/['’]s\b/g, "")).split(" ").filter(w => w.length > 3 && !who.has(w) && !DEAL_FILLER.test(w)).map(w => w.replace(/(?:ing|ed|es|s)$/, "").slice(0, 7))); };
+/** ⛔ CCODE-821 (Aevi's F223) — NEW TERMS ON AN OLD PROMISE ARE THE SAME PROMISE. "A scrip's worth of new cord tomorrow" became "two scrip at first light tomorrow, along with a scrip's worth of new cord", and both stood. The same two people, hours that meet, and half of
+ *  what the shorter one is about is in the other. Two things promised to one person for one day stay two. Pure. */
+export function sameDeal(a, b) {
+  if (!a || !b || a === b || a.came || b.came || a.fixed || b.fixed || a.untrue || b.untrue || !!a.hidden !== !!b.hidden || !a.owes || !a.to || !sameWho(a.owes, b.owes) || !sameWho(a.to, b.to)) return false;
+  if (a.from == null || b.from == null ? plain(a.due) !== plain(b.due) : a.from >= b.till || b.from >= a.till) return false;
+  const x = about(a), y = about(b), [small, big] = x.size <= y.size ? [x, y] : [y, x], shared = [...small].filter(w => big.has(w)).length;
+  return shared >= 3 && shared / small.size >= 0.5;
+}
+/** The older row takes the newer one's words, and its hour where that says it more closely. */
+function takeTerms(old, now, day) {
+  old.moved = [...arr(old.moved), { day: day ?? null, from: old.due, how: `new terms: before, ${bare(old.text)}`.slice(0, 220) }].slice(-4);   // prose-cap-ok: a note of what it was
+  old.text = now.text;
+  if (now.from != null && (old.from == null || now.till - now.from <= old.till - old.from)) { old.due = now.due; for (const k of ["from", "till", "by", "d", "part"]) { delete old[k]; if (now[k] !== undefined) old[k] = now[k]; } }
+  old.saw = [...new Set([...arr(old.saw), ...arr(now.saw)])]; if (!old.at && now.at) old.at = now.at; if (now.empty) old.empty = true; if (now.owed) old.owed = now.owed; delete old.nag;
+  return old;
+}
+/** …and two that were written apart before this are made one. Changes the character; returns the ones that took new terms. */
+export function oneOfEach(character, { day = null } = {}) {
+  const out = [];
+  for (const e of stillToCome(character)) { if (!arr(character.toCome).includes(e)) continue; for (const later of stillToCome(character).filter(x => x !== e && Number(x.id.slice(4)) > Number(e.id.slice(4)) && sameDeal(e, x))) { takeTerms(e, later, day); character.toCome = character.toCome.filter(x => x !== later); out.push(e); } }
+  return out;
+}
+/** ⛔ CCODE-821 (F221): a promise made to somebody before they had a record has their name and no id, so it is on nobody's page. Once they are on record it is theirs. Changes the character; returns how many it found. */
+export function knowThem(character) {
+  const reg = people(character); let found = 0;
+  for (const e of arr(character?.toCome)) for (const side of ["owes", "said", "to"]) {
+    const p = e[side]; if (!p || p.id || !p.name) continue;
+    const who = reg.find(r => [r.name, r.fullName, ...arr(r.aliases)].some(n => n && plain(n) === plain(p.name))) || (/^\p{Lu}[\p{L}'’-]+(?: (?:of |the |de )?\p{Lu}[\p{L}'’-]+)*$/u.test(p.name) && !/['’]s /.test(p.name) ? seatOf(p.name, reg) : null); if (!who) continue;
+    e[side] = { id: who.id, name: who.name }; found++; if (!(e.hidden && side === "to")) e.saw = [...new Set([...arr(e.saw), who.id])];
+  }
+  return found;
+}
+/** ⛔ CCODE-821 (Aevi's F222 / P76) — MONEY PROMISED IS MONEY OWED. "I'll pay you the two at first light", "call it good for now": it was filed here, where the GM is told money never goes, and the debts knew nothing of it. The character's own open promises
+ *  that name a sum and somebody on record, and haven't been made a debt yet: `[{entry, holderId, amount, currency, reason, was}]`, `was` being the sum it stood at before its terms changed. ⛑ "A scrip's worth of cord" is cord. Pure. */
+export function moneyPromised(character) {
+  return stillToCome(character).filter(e => !e.hidden && !e.untrue && e.owes?.id === "you" && e.to?.id && /\b(?:owes?|owed|pay|pays|paid|payable|payment|repay|settle|coin|scrip|crystals?)\b/i.test(e.text)).flatMap(e => {
+    const clause = String(e.text).split(/(?<=[;.])\s+|,? in (?:return|exchange) for\b/)[0], sum = /\b(?:owes?|owed|pay|pays|paid|payable|payment|repay|give|bring|hand|settle)\b/i.test(clause) ? moneyNamed(clause)[0] : null; if (!sum) return [];
+    if (e.owed && e.owed.amount === sum.amount && (!sum.currency || sum.currency === "coin" || sum.currency === e.owed.currency)) return [];   // it is a debt already
+    const what = /\bfor ((?!two\b|an?\b \w+ (?:crystal|scrip))[^,.;]+?)(?=,|[.;]|$| payable\b| at (?:first|dawn|dusk|noon)| tomorrow| by )/i.exec(clause)?.[1];
+    return [{ entry: e, holderId: e.to.id, amount: sum.amount, currency: sum.currency, reason: say(what || clause, 160), ...(e.owed ? { was: e.owed } : {}) }];
+  });
+}
+
 /** One more thing to come. The same one said again is the same one, and takes a new hour only from "change". Changes the character; returns a note. */
 export function addComing(character, u, ctx = {}) {
   const list = character.toCome || (character.toCome = []), text = say(u.text, 300), due = say(u.due, 120), reg = people(character), at = whenIs(due, ctx.now), had = comingNamed(character, { text });
@@ -111,6 +160,7 @@ export function addComing(character, u, ctx = {}) {
   const saw = hidden && u.seenBy === undefined ? [] : sawIt(character, u, ctx.present || []) || [];
   const e = { id: `due-${list.reduce((n, x) => Math.max(n, Number(String(x.id).slice(4)) || 0), 0) + 1}`, text, due, day: ctx.day ?? null, ...(at || {}), ...(by ? { owes: by } : {}), ...(said && !(by && (said.id ? said.id === by.id : plain(said.name) === plain(by.name))) ? { said } : {}), ...(to ? { to } : {}), ...(typeof u.at === "string" && u.at.trim() ? { at: say(u.at, 80) } : {}),
     saw: [...new Set([...saw, ...[by, said, to].map(p => p?.id).filter(id => id && id !== "you" && !(hidden && id === to?.id))])], ...(hidden ? { hidden: true } : {}), ...(u.speakerBelieves === false || /^false$/i.test(String(u.speakerBelieves ?? "")) ? { empty: true } : {}) };
+  const before = stillToCome(character).find(x => sameDeal(x, e)); if (before) { takeTerms(before, e, ctx.day); return { note: `new terms: ${before.text} (${before.due})`, entry: before }; }   // CCODE-821
   list.push(e);
   return { note: `to come, ${due}: ${text}`, entry: e };
 }

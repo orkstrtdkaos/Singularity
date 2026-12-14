@@ -12,7 +12,7 @@ import { isMinorSubject, ageGateGap } from "./art.js";
 const ADULT_YEARS = 18;   // SNG-556 (Erik 2026-09-13): "adult is 18" — the one line the age gate turns on.
 import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone MUST write the codex — direct, never injected
 import { recordDeed, renownHeardAt } from "./reputation.js";   // CCODE-85: an NPC keeps a record the same way the player does
-import { personName, mintedWants, nameOf } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
+import { personName, mintedWants, nameOf, isPlaceholderName } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
 import { drivesOf, readLine } from "./npcgrown.js";
 import { TOLD } from "./truth.js";   // CCODE-798: how much of a person's record the GM is sent, said once, so the Canon keeper knows what is left out
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
@@ -421,6 +421,28 @@ export function inCast(n, names = []) {
     return words.some(w => parts.includes(w)) || (role.length > 3 && l.replace(/^(?:the|a|an)\s+/, "").trim() === role);
   });
 }
+
+/** ⛔ CCODE-821 (Aevi's F221 / P75) — HERE, NAMED, DOING SOMETHING, AND ON NO RECORD. Pell Anselm was named by Carol, met, talked to for four beats and promised two scrip, and the GM never sent the "meet" its own rule asks for: no page, no "who is this?", and a
+ *  promise owed to nobody with an id. So the beat's own cast is read against the record: somebody the GM lists as present, by a name of their own, whom the telling shows doing or saying something, and whom nobody here knows. They get the plainest record there
+ *  is, through the same door as any other meeting, so a name the record already knows is still asked about and not doubled. `notPeople`: companions, players' characters, and anybody else who has a record somewhere that isn't this one. → ops. Pure. */
+const ROLE_FIRST = /^(?:the|a|an|old|young|big|little|master|mistress|mother|father|brother|sister|captain|warden|keeper|elder|ser|sir|lady|lord|dame)\s+/i;
+export function metUnwritten(character, { scene = null, narration = "", notPeople = [] } = {}) {
+  const reg = Object.entries(character?.npcRegistry || {}).filter(([, n]) => n?.name).map(([id, n]) => ({ ...n, id: n.id || id })), told = String(narration || ""), asked = (character?.worldState?.heldMeets || []).map(h => normName(h?.name || ""));
+  const first = s => normName(String(s || "").replace(ROLE_FIRST, "").split(/\s+/)[0]), others = new Set([character?.name, ...notPeople].filter(Boolean).map(first).filter(Boolean)), made = Object.entries(character?.generated?.npc || {}), out = [];
+  for (const p of Array.isArray(scene?.npcsPresent) ? scene.npcsPresent : []) {
+    const name = String((typeof p === "string" ? p : p?.name) || "").replace(/\s*\([^)]*\)\s*$/, "").trim(), bare = name.replace(ROLE_FIRST, "").trim(), words = bare.split(/\s+/);
+    if (!bare || /\d/.test(bare) || words.length > 4 || !words.every(w => /^\p{Lu}/u.test(w) || /^(?:of|the|de|von|and|du|la)$/.test(w)) || !/^\p{Lu}[\p{L}'’-]+$/u.test(words[0]) || /^(?:the|old|young)\s+\p{Ll}/u.test(name) || isPlaceholderName(bare)) continue;
+    if (others.has(first(name)) || asked.includes(normName(name)) || findExistingNpc(character.npcRegistry || {}, slugify(name), name) || seatOf(name, reg)) continue;
+    // the telling has them do it: "Pell stops stirring", "Pell's eyes flick up", or their name in a line where somebody speaks
+    const by = words.filter(w => w.length > 2 && /^\p{Lu}/u.test(w)).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+    if (!by || !(new RegExp(`(?<![\\p{L}])(?:${by})(?:['’]s\\s+\\p{Ll}+)?\\s+(?:\\p{Ll}+ly\\s+)?\\p{Ll}+(?:s|ed)(?![\\p{L}])`, "u").test(told) || new RegExp(`[”"][^”"\\n]{0,60}(?<![\\p{L}])(?:${by})(?![\\p{L}])`, "u").test(told))) continue;
+    const was = made.find(([, g]) => g?.name && normName(g.name) === normName(name));
+    out.push({ op: "meet", npcId: was ? was[0] : slugify(name), name, here: true, ...(typeof p === "object" && p?.state ? { note: smartClamp(String(p.state), 160) } : {}) });
+  }
+  return out.slice(0, 2);
+}
+/** …and the GM is asked, on that person's own line, for what only it can say. Somebody in the scene with neither a role nor a description has been put on record by the game. Pure. */
+const thinly = n => (!n.role && !n.description && !heardOnly(n) ? ` ⛔ YOU HAVE NEVER SAID WHO THIS IS. The game put them on record because they were in your telling. Send npcUpdates {op:"update", npcId:"${n.id}"} this beat with their role, a description, gender and pronouns, and age.` : "");
 
 export function applyNpcUpdates(character, updates = [], ctx = {}) {
   character.npcRegistry = character.npcRegistry || {};
@@ -853,6 +875,9 @@ export function applyNpcUpdates(character, updates = [], ctx = {}) {
   }
   // ⛑ THE QUESTIONS, WHERE THE GM ROW CAN READ THEM. Replaced rather than appended: a question the GM has answered
   // must stop being asked, and the answer arrives as the next pass's `sameAs` or `distinctFrom`.
+  // ⛔ CCODE-821: THE QUESTION WAS WIPED BEFORE ANYBODY READ IT. This runs more than once a turn (the old relationshipDeltas go through it too, and they are nearly always empty), and the second pass found nothing to ask and
+  // cleared what the first had held: a person who might be somebody known was left off the record and the GM was never asked. Only the turn's own npcUpdates clear it; a later pass adds to it (`ctx.more`).
+  if (ctx.more) { if (held664.length) ws664.heldMeets = [...(ws664.heldMeets || []), ...held664]; if (asked664.length) ws664.askedMeets = [...(ws664.askedMeets || []), ...asked664]; return character.npcRegistry; }
   if (held664.length) ws664.heldMeets = held664; else if (ws664.heldMeets) delete ws664.heldMeets;
   if (asked664.length) ws664.askedMeets = asked664; else if (ws664.askedMeets) delete ws664.askedMeets;
   return character.npcRegistry;
@@ -1287,7 +1312,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
           (d.acknowledgeTone ? ` TONE (earned approval; sharp when crossed): ${d.acknowledgeTone}` : "")
         : ` ⟡ DRIVEN: ${d.driveSummary || (d.wants || [])[0] || "has their own wants"}`;
     }
-    return `- ${n.name}${n.trueName && n.nameUnknown ? ` [GM-EYES-ONLY — their name is ${n.trueName}; ${character.name || "this character"} has NOT learned it. Keep them consistent as that person, refer to them as the character would, and let the name be EARNED — never state it plainly unasked. When the fiction gives it, emit revealName: "${n.trueName}"]` : ""}${Array.isArray(n.aliases) && n.aliases.length ? ` (also called ${n.aliases.slice(-3).join(", ")})` : ""}${n.title ? ` — ${n.title}` : ""}${n.role ? ` (${n.role})` : ""}${n.gender || n.pronouns ? ` [${[n.gender, n.pronouns].filter(Boolean).join(", ")} — use these pronouns]` : ""} — ${relationshipBand(n.relationship)} (${n.relationship}), status: ${n.status}.` +
+    return `- ${n.name}${n.trueName && n.nameUnknown ? ` [GM-EYES-ONLY — their name is ${n.trueName}; ${character.name || "this character"} has NOT learned it. Keep them consistent as that person, refer to them as the character would, and let the name be EARNED — never state it plainly unasked. When the fiction gives it, emit revealName: "${n.trueName}"]` : ""}${Array.isArray(n.aliases) && n.aliases.length ? ` (also called ${n.aliases.slice(-3).join(", ")})` : ""}${n.title ? ` — ${n.title}` : ""}${n.role ? ` (${n.role})` : ""}${n.gender || n.pronouns ? ` [${[n.gender, n.pronouns].filter(Boolean).join(", ")} — use these pronouns]` : ""} — ${relationshipBand(n.relationship)} (${n.relationship}), status: ${n.status}.` + (wide ? thinly(n) : "") +
       // ⛔ CCODE-385: what is TRUE of them now, from another traveler's story, beside what this character knows — for the GM to let surface
       (n.worldLife && ((n.worldLife.role && n.worldLife.role !== n.role) || (n.worldLife.status && n.worldLife.status !== n.status))
         ? ` IN THE WORLD NOW (true, from another traveler's story; this character may not know it yet — let it surface the way news does): ${[

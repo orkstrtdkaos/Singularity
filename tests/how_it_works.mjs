@@ -25425,7 +25425,7 @@ console.log("\n── §320 · the GM's money door — shown the purse and the m
     && /if \(moneyDetail\) world\.push\(`## MONEY/.test(GM320));
   const A320 = rd("app.js").replace(/\r\n/g, "\n").split("\n").filter(l => !/^\s*\/\//.test(l)).join("\n");
   check("§320: ⛑ the turn applies it by where the character stands, and a refusal is said under the beat — a purchase the purse could not cover never stands in the story",
-    /const rec = applyMoneyOps\(character, (?:told809\?\.settle \? \[told809\.settle\] : )?turn\.exchangeOps \|\| \[\], \{\n\s*regionId: hereRegionId\(\), economy: CONTENT\.rules\?\.economy \|\| null/.test(A320)
+    /const sent = told809\?\.settle \? \[told809\.settle\] : turn\.exchangeOps \|\| \[\];\n\s*const rec = applyMoneyOps\(character, sent, \{\n\s*regionId: hereRegionId\(\), economy: CONTENT\.rules\?\.economy \|\| null/.test(A320)
     && /`The purse did not move: \$\{refused441\.join\("; "\)\}\.`/.test(A320));
 }
 
@@ -42156,6 +42156,93 @@ console.log("\n── §505 · the calls that work on a turn are shown as they g
   check("§505: it is under the line that says what the turn waits for, and under the telling afterwards", /\$\{esc\(said\)\}<\/div>\$\{workHTML\(\)\}`/.test(A) && /main \+= workHTML\(true\)/.test(A) && /busy = true; _atWork = newTurn\(_atWork\);/.test(A));
   check("§505: how it stands is in words and not only in colour or movement, and the movement stops for whoever asked for none", /const SAID_STATE = \{ working: "at work", done: "done", failed: "no answer" \}/.test(A) && /prefers-reduced-motion: reduce\) \{ \.at-work \.work-working \{ animation: none/.test(CSS));
   check("§505: a mind is shown by the name of whoever it is", ["npcmind", "foemind", "ownsteps"].every(f => /task: [^{}]*who: (?:who\.)?person\.name/.test(rd(`engine/${f}.js`))));
+}
+
+/* ═════ §506 — SEVEN THINGS ONE EVENING'S PLAY RAN INTO (CCODE-821, Aevi's F216–F223, and §17 step 1) ═════
+ * Sessions 35 to 38: a shed up a ladder was a day's journey and took the typed act with it; a man who talked for four beats was on nobody's record, so the two scrip owed to him were owed to no one; new terms made a second promise. */
+console.log("\n── §506 · who is here, what is owed, where the shed is, and what the button says (CCODE-821) ──");
+{
+  const N = await import("../engine/npcs.js"), T = await import("../engine/tocome.js"), H = await import("../engine/holdings.js"), MO = await import("../engine/money.js"), I = await import("../engine/intent.js"), PL = await import("../engine/promptlog.js"), D = await import("../engine/devreport.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), eco = rj("content/packs/core/rules/economy.json");
+
+  // F219: the shed
+  const near = (r, w = "climb the ladder with Carol", s = "") => I.isNearStep(r, w, s);
+  check("§506: F219 — a shed is a shed whatever says where it stands", near("The Net Menders' Shed Above The Walk") && near("the shed at the foot of the stair") && near("the mill by the river", "go", "The mill by the river turns slowly."));
+  check("§506: ⛔ …and somewhere else is still somewhere else", !near("the docks at the capital", "go") && !near("the docks at Millbrook", "go") && !near("the tower on the hill", "go to it", "A tower stands on the hill, two days off.") && !near("Cairnhold", "go"));
+  check("§506: F219 — a declined road gives the typed words back, and the card says what was written", /const typed = g\.resume\.choice\.exactWords \|\| null;/.test(A) && /the road will keep\.\$\{typed \? /.test(A) && /ff\.value = opts\.typed \|\| lastPlayerText/.test(A) && /exactWords \? "You wrote" : "You chose"/.test(A));
+  check("§506: …and so does an act that can't be, or that there is no energy for", /infeasibleReason \|\| "That isn't possible here\.", typed: text \}/.test(A) && /rest first\."\); if \(choice\.exactWords\) renderPlay\([^;]*typed: choice\.exactWords \}\); return; \}/.test(A));
+
+  // F221: here, named, doing something, and on no record
+  const told = "Pell stops stirring the tar. \"Two scrip,\" Anselm says, and the woman on the steps laughs. Marrow growls. Maren's cracked rib aches.";
+  const who = () => ({ name: "Maren Tollaway", npcRegistry: { "carol-lyall": { id: "carol-lyall", name: "Carol Lyall", relationship: 2, history: [] } }, worldState: {} });
+  const here = { npcsPresent: [{ name: "Pell Anselm", state: "at the bench" }, "Carol Lyall", "Marrow", "the woman on the steps", "Broad-shouldered man", "a dozen terrace-folk", "Maren Tollaway", "Maren's cracked rib", "Guard 2"] };
+  { const c = who(), met = N.metUnwritten(c, { scene: here, narration: told, notPeople: ["Marrow"] });
+    check("§506: F221 — somebody present, by name, doing something in the telling, and on no record, is met; nobody else in the list is", met.length === 1 && met[0].op === "meet" && met[0].name === "Pell Anselm" && met[0].note === "at the bench", JSON.stringify(met));
+    N.applyNpcUpdates(c, met, { day: 2, locationId: "wellspring", cast: ["Pell Anselm"], more: true });
+    const p = c.npcRegistry["pell-anselm"], line = N.npcRegistryForGM(c, { locationId: "wellspring", sceneNpcNames: ["Pell Anselm", "Carol Lyall"] });
+    check("§506: …with the plainest record there is, and nothing made up", !!p && p.role === "" && p.gender == null && p.relationship === 0 && p.lastSeen?.day === 2, JSON.stringify(p));
+    check("§506: …and the GM is asked who that is, on their own line and on nobody else's they know better", /Pell Anselm[^\n]*YOU HAVE NEVER SAID WHO THIS IS[^\n]*npcId:"pell-anselm"/.test(line));
+    check("§506: the second time, they are known", N.metUnwritten(c, { scene: here, narration: told, notPeople: ["Marrow"] }).length === 0); }
+  check("§506: named as present and nowhere in the telling is not a meeting", N.metUnwritten(who(), { scene: here, narration: "The tar cools. Nobody speaks." }).length === 0);
+  check("§506: a short name for somebody known is that somebody", N.metUnwritten(who(), { scene: { npcsPresent: ["Carol"] }, narration: "Carol nods." }).length === 0);
+  check("§506: other players' characters and companions are written down elsewhere", /function notTownsfolk\(\) \{[^}]*CONTENT\.companions[\s\S]{0,260}wholeParty\(\)[\s\S]{0,160}sharedTravelers\.index/.test(A) && /metUnwritten\(character, \{ scene: turn\.scene, narration: turn\.narration, notPeople: notTownsfolk\(\) \}\)/.test(A));
+
+  // the question nobody heard
+  { const c = who(), later = { day: 2, more: true }; c.npcRegistry = { "pell-marsh": { id: "pell-marsh", name: "Pell Marsh", role: "ferryman", relationship: 1, history: [], firstMet: { day: 1 } } };
+    c.worldState.heldMeets = [{ name: "Pell", id: "pell" }]; c.worldState.askedMeets = [{ id: "x" }];
+    N.applyNpcUpdates(c, [], later);
+    check("§506: ⛔ a later pass in the same turn leaves the question \"is this somebody you know?\" standing", c.worldState.heldMeets?.length === 1 && c.worldState.askedMeets?.length === 1);
+    N.applyNpcUpdates(c, [], { day: 3 });
+    check("§506: …and the next turn's own list clears it", !c.worldState.heldMeets && !c.worldState.askedMeets);
+    check("§506: the relationship pass and the missed-person pass are both later passes", (A.match(/\{ \.\.\.memCtx, more: true \}/g) || []).length === 2); }
+
+  // F223 and F222: one promise, and its money among the debts
+  const owing = () => ({ ...who(), toCome: [
+    { id: "due-4", text: "Maren owes Pell Anselm a scrip's worth of new cord for the open-end mend.", due: "tomorrow", day: 2, d: 3, from: 78, till: 96, owes: { id: "you", name: "Maren Tollaway" }, to: { id: null, name: "Pell Anselm" }, saw: ["marrow"] },
+    { id: "due-5", text: "Maren owes Pell Anselm two scrip for his open-end mend lesson, payable at first light tomorrow along with a scrip's worth of new cord.", due: "at first light tomorrow", day: 2, d: 3, part: "first light", from: 77, till: 80, owes: { id: "you", name: "Maren Tollaway" }, to: { id: null, name: "Pell Anselm" }, saw: ["marrow"] },
+    { id: "due-6", text: "Maren promised Carol Lyall to come back at first light so Carol can look at the binding.", due: "at first light tomorrow", day: 2, d: 3, from: 77, till: 80, owes: { id: "you", name: "Maren Tollaway" }, to: { id: "carol-lyall", name: "Carol Lyall" }, saw: ["carol-lyall"] }] });
+  { const c = owing(); check("§506: money owed to somebody on no record waits for them", T.moneyPromised(c).length === 0 && T.knowThem(c) === 0);
+    c.npcRegistry["pell-anselm"] = { id: "pell-anselm", name: "Pell Anselm", relationship: 0, history: [] };
+    check("§506: F221 — once they are on record the promise is theirs, and they know of it", T.knowThem(c) === 2 && c.toCome.every(e => e.to.id) && c.toCome[0].saw.includes("pell-anselm"));
+    const one = T.oneOfEach(c, { day: 2 });
+    check("§506: F223 — two that are one deal become one: the older row, the newer terms and hour, and what it was before", one.length === 1 && c.toCome.map(e => e.id).join() === "due-4,due-6" && c.toCome[0].from === 77 && /two scrip/.test(c.toCome[0].text) && /new terms/.test(c.toCome[0].moved[0].how), JSON.stringify(c.toCome[0]));
+    check("§506: ⛔ what is owed to somebody else that morning is its own", T.oneOfEach(c, { day: 2 }).length === 0 && c.toCome.length === 2);
+    const m = T.moneyPromised(c);
+    check("§506: F222 — the sum, whose it is and what for; the cord is cord", m.length === 1 && m[0].holderId === "pell-anselm" && m[0].amount === 2 && m[0].currency === "scrip" && /mend lesson/.test(m[0].reason), JSON.stringify(m));
+    H.oweWhatWasPromised(c, m, { day: 30, regionId: "feeling_coast", economy: eco }); const d = c.worldState.debts["pell-anselm"];
+    check("§506: …is a debt, once", d?.amount === 2 && d.currency === "scrip" && d.heldBy === "pell-anselm" && T.moneyPromised(c).length === 0 && c.toCome[0].owed.amount === 2, JSON.stringify(d));
+    H.payOff(c, [{ to: "pell-anselm", amount: 1, currency: "scrip" }], { day: 31 }); const left = c.worldState.debts["pell-anselm"]?.amount;
+    H.payOff(c, [{ to: "pell-anselm", amount: 5, currency: "crystal" }], { day: 31 });
+    c.toCome[0].text = c.toCome[0].text.replace("two scrip", "three scrip"); H.oweWhatWasPromised(c, T.moneyPromised(c), { day: 31, regionId: "feeling_coast", economy: eco }); const now = c.worldState.debts["pell-anselm"]?.amount;
+    check("§506: paid in part it is less, other money leaves it alone, and new terms move it by the difference", left === 1 && now === 2, `${left} ${now}`);
+    H.payOff(c, [{ to: "pell-anselm", amount: 2, currency: "scrip" }], { day: 32 });
+    check("§506: paid, it is gone, and the promise doesn't make it again", !c.worldState.debts["pell-anselm"] && T.moneyPromised(c).length === 0); }
+  { const c = owing(); c.npcRegistry["pell-anselm"] = { id: "pell-anselm", name: "Pell Anselm" }; T.knowThem(c); T.oneOfEach(c); H.recordDebt(c, { holderId: "pell-anselm", amount: 2, currency: "scrip", reason: "the lesson", day: 30 });
+    H.oweWhatWasPromised(c, T.moneyPromised(c), { sent: [{ op: "record", holderId: "pell-anselm", amount: 2, currency: "scrip" }], day: 30, regionId: "feeling_coast", economy: eco });
+    check("§506: ⛔ a debt the GM recorded itself is not counted twice", c.worldState.debts["pell-anselm"].amount === 2); }
+  { const c = owing(), base = c.toCome[2], other = { ...base, id: "due-9", text: "Maren promised Carol Lyall a jar of tar for the roof." };
+    check("§506: two different things promised to one person for one morning stay two", !T.sameDeal(base, other) && !T.sameDeal(base, { ...base, id: "due-9", to: { id: "x", name: "Ilse" } }) && !T.sameDeal(base, { ...base, id: "due-9", from: 200, till: 210 })); }
+  check("§506: scrip is counted money, and \"a scrip's worth\" is not", MO.moneyNamed("two scrip, or a scrip's worth of cord").map(x => `${x.amount} ${x.currency}`).join() === "2 scrip" && MO.moneyNamed("the half-crystal now")[0].amount === 0.5);
+  check("§506: …and the new field is in the save's own shape", !!rj("schemas/character.schema.json").properties.toCome.items.properties.owed);
+  check("§506: ids, then one row each, then the debt, in that order, and never for a question", A.indexOf("knowThem(character); oneOfEach(character") > A.indexOf("applyNpcUpdates(character, met,") && A.indexOf("if (!ask) oweWhatWasPromised(") > A.indexOf("knowThem(character); oneOfEach(character") && /payOff\(character, sent\.slice/.test(A));
+
+  // F216: one price
+  { const spend = A.slice(A.indexOf("function spendOf("), A.indexOf("\n}\n", A.indexOf("function spendOf(")));
+    check("§506: F216 — the world's part of the price is put on where every price is asked for, and nowhere else", /craftCostNote\(energy, fx, whose\)/.test(spend) && /\.\.\.billed\(key\), options:/.test(spend) && (A.match(/craftCostNote\(/g) || []).length === 1 && /if \(usesAbility\) pendingArcCostNote = spend\.note \|\| null;/.test(A));
+    check("§506: …so the button and the panel show it, with the reason", /sp\.options\.find\(/.test(A) && /set\.options\.filter\(/.test(A) && /sp\.note && `What is happening in the world \(/.test(A)); }
+
+  // F217, F218
+  check("§506: F217 — a scene that ends says so on the page, and how long it ran, whoever ended it", /if \(turn\.sceneEnded\) turn\._beats = sceneBeats;/.test(A) && /turn\._engineClosedScene = turn\._beats = sceneBeats;/.test(A) && /The scene ends here\. \$\{turn\._beats === 1/.test(A) && /\.scene-over \{/.test(rd("style.css")));
+  check("§506: F218 — reading the words belongs to the turn it starts, and the old row comes back if there is none", /const workWas = _atWork; _atWork = newTurn\(\);/.test(A) && /_atWork = workWas; renderPlay\(character\.activeScene\?\.lastTurn \|\| null, \{ aside: intent\.infeasibleReason/.test(A));
+
+  // §17 step 1
+  { const t = (clock, extra = []) => ({ system: ["## RECOVERY GUIDE (rule 8 — when)\nx"], world: ["## LOCATION: Wellspring\nA town.", "## KNOWN PEOPLE (established fact — see)\n- Carol"], scene: extra, state: ["## CHARACTER\nMaren"], player: [`## CURRENT TIME\n${clock}`, "⛔ plain words"] });
+    const a = PL.promptParts(t("dawn")), b = PL.promptParts(t("noon", ["## PARTY — others\nnone"])), log = {};
+    check("§506: §17 — every part has its heading, without the rules written into it", a.map(p => p.block).join("|") === "RECOVERY GUIDE|LOCATION|KNOWN PEOPLE|CHARACTER|CURRENT TIME|plain words" && a[0].tier === "rules", a.map(p => p.block).join("|"));
+    const first = PL.countPrompt(log, a), second = PL.countPrompt(log, b, a), third = PL.countPrompt(log, b, b), said = PL.promptLogSaid(log), row = n => said.blocks.find(x => x.block === n);
+    check("§506: …how much from the top is word for word the last turn's, and what broke it", first.same === null && second.first === "PARTY" && second.same > 60 && second.same < second.chars && third.same === third.chars && said.breaksAt[0].block === "PARTY" && said.compared === 2, JSON.stringify([first, second, third]));
+    check("§506: …and how often each part changes: one that wasn't there last time has come, and not changed", row("CURRENT TIME").changed === 50 && row("KNOWN PEOPLE").changed === 0 && row("PARTY").came === 1 && row("PARTY").changed === 0 && PL.promptLogSaid({}) === null, JSON.stringify(said.blocks));
+    check("§506: …counted in developer play only, before the GM is asked, and a log that breaks never costs a turn", /if \(isDevMode\(\)\) try \{ const parts = promptParts\(tierParts\(turnCtx354\)\)[^\n]*catch \(err\) \{ console\.warn\("\[prompt log\]"/.test(A) && D.buildDevReport({ name: "x" }, { promptBlocks: said }).promptBlocks === said); }
 }
 
 /* ══════════ REPORT ══════════ */

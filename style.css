@@ -1065,6 +1065,7 @@ img[data-lightbox] { cursor: zoom-in; }
 .roll-receipt .partial { color: var(--accent2); } .roll-receipt .failure { color: var(--danger); }
 .roll-receipt .crit_failure { color: var(--danger); font-weight: bold; }
 .degraded-note { font-size: 11px; color: var(--ink-dim); font-style: italic; }
+.scene-over { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line, currentColor); font-size: 13px; color: var(--ink-dim); }   /* CCODE-821 */
 
 .choices { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
 .choice { text-align: left; background: var(--panel2); border: 1px solid var(--border); color: var(--ink); border-radius: 8px; padding: 10px 14px; font-size: 14px; }

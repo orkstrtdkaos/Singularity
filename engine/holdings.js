@@ -561,6 +561,33 @@ export function settleDebt(character, key, { how = "paid", day = null, why = nul
   return { ...rec, settled: how, settledDay: day ?? null, why: why || null };
 }
 
+/** ⛔ CCODE-821 (Aevi's F222): what was promised in money, put among the debts, once. `list`: from tocome.js `moneyPromised`. One the GM recorded itself this beat, or that stands already for the same sum, is only tied to its promise: a debt is never counted twice. Changes the character. */
+export function oweWhatWasPromised(character, list = [], { sent = [], day = null, regionId = null, economy = null } = {}) {
+  const out = [];
+  for (const p of list) {
+    const own = moneyHere(regionId, economy).pays, cur = p.currency && p.currency !== "coin" ? p.currency : own.currency, had = character?.worldState?.debts?.[p.holderId];
+    if (p.was) {   // the terms changed: the debt moves by the difference, so what has been paid of it stays paid
+      const by = p.was.currency === cur ? Math.round((p.amount - p.was.amount) * 100) / 100 : 0; p.entry.owed = { to: p.holderId, amount: p.amount, currency: cur };
+      if (had && had.currency === cur && by) { if (had.amount + by > 0) had.amount = Math.round((had.amount + by) * 100) / 100; else settleDebt(character, p.holderId, { how: "deed", day }); } else if (!had && by > 0) out.push(recordDebt(character, { holderId: p.holderId, kind: "unpaid-price", amount: by, currency: cur, reason: p.reason, day, regionId }));
+      continue;
+    }
+    const known = (Array.isArray(sent) ? sent : []).some(o => /^record$/i.test(o?.op || "") && (o.holderId || o.npcId) === p.holderId) || (had && Number(had.amount) === p.amount && had.currency === cur);
+    const r = known ? had || null : recordDebt(character, { holderId: p.holderId, kind: "unpaid-price", amount: p.amount, currency: cur, reason: p.reason, day, regionId });
+    if (r || known) { p.entry.owed = { to: p.holderId, amount: p.amount, currency: cur }; if (!known) out.push(r); }
+  }
+  return out;
+}
+/** …and a sum paid to somebody it was owed to comes off the debt. `paid`: [{to: id, amount, currency}]. Only in the money it is owed in. Changes the character; returns the debts that are done. */
+export function payOff(character, paid = [], { day = null } = {}) {
+  const done = [];
+  for (const p of paid) {
+    const d = character?.worldState?.debts?.[p.to]; if (!d || !(Number(d.amount) > 0) || d.currency !== p.currency || d.owedTo || d.mapKey || !(p.amount > 0)) continue;
+    if (p.amount + 0.005 >= d.amount) done.push(settleDebt(character, p.to, { how: "paid", day }));
+    else { d.amount = Math.round((d.amount - p.amount) * 100) / 100; d.history = [...(d.history || []), { day: day ?? null, note: `paid ${p.amount} of it` }].slice(-12); }
+  }
+  return done;
+}
+
 /** Does THIS community refuse you? An escalation-2 debt held by one of its people. The GM block reads it; `canSpendHere`
  *  is scrip-shaped and a community is not a Reach, so the refusal is narrated rather than enforced at the purse. */
 export function debtRefusalAt(character, communityId) {

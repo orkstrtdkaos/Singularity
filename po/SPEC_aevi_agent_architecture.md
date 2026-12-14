@@ -885,3 +885,24 @@ It needs §14's choice row (the list has to be the character's before it can be 
 2. A local thread past its budget is closed by the next telling, and the choices after that include a way back to a quest.
 3. On Vell's save, after it ships, the rope thread's case file names what it connects to, and within six beats the story is moving toward a quest again.
 4. The Machine tab shows a save's open threads with their budget left, and the answers show only in dev play.
+
+## 19 · Everything logged has a clock or a trigger (Erik, 2026-12-14 07:38, by voice)
+
+*Erik: "We need to put a clock on every single thing that was logged. If Maren says she's going to be there the next morning, that statement has a clock. When that clock runs out, it needs to be assessed: either she was there or she wasn't. Once it's assessed, it becomes a fact… This will keep the logs and the memories and the wants from becoming a massive clutter. They'll expire, they'll resolve, and the things that aren't resolved will most likely be the biggest parts of the game… Not everything has to have the same exact clock… especially for the smaller things, they need clocks ticking on them, and they're either resolved or dependent on events that are triggers that will close them."*
+
+**The played moment.** F212: Maren told Carol she'd come at first light. The GM filed it a day late, and Maren kept it on the right day. The day-3 entry is still open and will count as broken tomorrow. The clock is there, but nothing at the end of it reads what actually happened. Promises already have a clock (`engine/tocome.js` `comingTick`), and at its end the result is decided mechanically: `fixed` and `empty` become *kept* or *broken*, after nags. Wants, the Canon's lines of intent, a person's sheet lines, threads (§18) and recent memories have no clock at all, so they pile up.
+
+**The rule.**
+- **Every logged thing carries an end:** a **clock** (an hour or day it runs to), a **trigger** (an event that closes it: *when the Choir is reached*, *when Dray learns of the cut*), or both. That covers promises and things still to come, wants (§10), the Canon's statements of intent (*I'll bring it in the morning*), threads (§18), and lines on a sheet. Nothing is written without an end. The writer picks one, and if it can't, a default by kind applies.
+- **Clocks by size, not one size.** A small thing (a promise for tomorrow, *I'll pay you later*, *he'll come round*) runs for a day or two. A want runs a season unless it's fed. A thread runs on §18's beat budget. Something tied to an arc or quest closes on that arc's trigger, not a clock. Those are the long ones Erik named, *where somebody wants to push an arc all the way back*.
+- **At the end, assess it against the record.** Don't let a default decide. The Canon keeper (Haiku, one small call, batched with whatever else came due that turn) reads what the record shows around the hour and place and answers *kept*, *broken*, *happened*, *didn't*, or *still open, and here's the trigger it waits on*. Its answer becomes a fact in the Canon with its source. The open line closes. **Maren's case:** the keeper reads that she was at the sheds at day-2 dawn with Carol, and closes the day-3 entry as *kept, the same promise, filed a day late*.
+- **Expired means gone from what the GM is told, not deleted.** It stays in the save's history (superseded, never erased, as in §10), out of the turn's prompt. Over time that keeps the prompt small, and the open things are the ones that matter.
+- **The player sees the ends.** Still to come and a person's page show *due by…* or *waits on…*, and when something closes, the line says how (*kept · day 2, at the sheds*).
+
+**Done when:**
+1. A test fails if a promise, want, line of intent or thread is written without a clock or a trigger.
+2. At a clock's end, the result is read from the record, not from flags. Maren's day-3 promise closes as *kept* on her save with no hand edit (this also settles F212), and a test covers a promise really missed (*broken*).
+3. A trigger closes its items the turn the event is told, and a test covers *when Dray learns of the cut*.
+4. The GM's turn holds only open items: a save at day 30 tells the GM no more lines than a save at day 5 with the same open threads (count them in the test report).
+
+*Until this ships, Maren's day-3 entry will still count as broken tomorrow. Erik's call: leave it, as evidence for this rule, or close it by hand now.*

@@ -191,3 +191,5 @@ owe you a list of which private keys carry claims worth certifying; it is on my 
 - **2026-12-14 07:40 · Erik (by voice, 07:33):** §17 of `po/SPEC_aevi_agent_architecture.md`, the GM's prompt as fixed slots. Every `gm_registry` row gets a `slot` and a `changes` value, and `tierParts()` assembles by slot. **Measure first:** a 20-turn delta log, then an order A/B behind `?slots=1`. Default only on Erik's call.
 
 - **2026-12-14 07:45 · Erik (by voice, 07:36):** §18, *a thread knows its own answer*. When a mystery opens, a Plot agent writes its case file hidden: the answer, what it connects to (a quest, an arc, or local), 3 to 5 placed clues, and a beat budget (6 for local). Clues come from the file, not from each turn. Retroactive for open threads, with Vell's rope first.
+
+- **2026-12-14 07:50 · Erik (by voice, 07:38):** §19, *everything logged has a clock or a trigger*. At the end, the Canon keeper reads the record and the item becomes a fact (kept, broken, happened) or waits on its trigger. Expired items leave the prompt but stay in history. F212 (Maren's day-3 promise) should close as kept by this, with no hand edit.

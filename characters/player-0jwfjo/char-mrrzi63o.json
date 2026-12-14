@@ -1073,7 +1073,7 @@
       }
     ],
     "unseenNews": [],
-    "lastSharedReadAt": "2026-12-14T20:25:47.932Z",
+    "lastSharedReadAt": "2026-12-14T20:26:52.445Z",
     "lastTickWorldDay": 167,
     "lastCanonWorldDay": 167,
     "lastGenCount": 4028,
@@ -6605,6 +6605,21 @@
         },
         "addedDay": 4,
         "locationId": "the_crossing"
+      },
+      {
+        "source": "threat-attack",
+        "kind": "threat-attack",
+        "subjectId": "beast_cinder_mote_drift",
+        "aimedAtPlayer": true,
+        "urgency": 3,
+        "oneLineHook": "A a cinder-mote drift has come down onto the character here — not stumbled into, but ARRIVED, hunting. Defend, or drive it off.",
+        "becomes": {
+          "type": "encounter",
+          "encounterId": "beast_cinder_mote_drift",
+          "name": "a cinder-mote drift"
+        },
+        "addedDay": 4,
+        "locationId": "the_crossing"
       }
     ],
     "arcTurnings": [
@@ -9723,8 +9738,8 @@
     "source": "personal_fallback",
     "notes_for_gm": "A light personal thread seeded from the character's backstory (SNG-133 fallback) — a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797279953891,
-  "rev": 325,
+  "updatedAt": 1797280017760,
+  "rev": 327,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -10748,7 +10763,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 4,
       "grewDay": 4
@@ -10778,11 +10793,11 @@
         "how": "renown",
         "day": null
       },
-      "losses": 1,
+      "losses": 0,
       "lastVerb": "tax",
       "lastVerbDay": 4,
-      "lossFrom": "power_the_ceaseless",
-      "lossHow": "feud",
+      "lossFrom": null,
+      "lossHow": null,
       "lost": {
         "0": 30
       },
@@ -10803,9 +10818,9 @@
       },
       "lastVerb": "patrol",
       "lastVerbDay": 4,
-      "losses": 1,
-      "lossFrom": "power_harvest_hand",
-      "lossHow": "feud",
+      "losses": 0,
+      "lossFrom": null,
+      "lossHow": null,
       "lost": {
         "0": 32
       },
@@ -10834,9 +10849,9 @@
       },
       "lastVerb": "inform",
       "lastVerbDay": 4,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_seraphic_orders",
+      "lossHow": "crusade",
+      "losses": 1,
       "lost": {
         "0": 30
       },
@@ -10857,9 +10872,9 @@
       },
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "losses": 1,
-      "lossFrom": "power_grovehome_moot",
-      "lossHow": "feud",
+      "losses": 0,
+      "lossFrom": null,
+      "lossHow": null,
       "lost": {
         "0": 8
       },
@@ -10876,7 +10891,7 @@
     "power_keelmouth_slip": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 9,
       "grewDay": 4
@@ -10900,9 +10915,9 @@
     "power_the_ceaseless": {
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "losses": 1,
-      "lossFrom": "power_scaffold_court",
-      "lossHow": "feud",
+      "losses": 0,
+      "lossFrom": null,
+      "lossHow": null,
       "lost": {
         "0": 22
       },
@@ -10916,9 +10931,9 @@
     "power_harvest_hand": {
       "lastVerb": "feud",
       "lastVerbDay": 4,
-      "losses": 1,
-      "lossFrom": "power_cairnhold_wardens",
-      "lossHow": "feud",
+      "losses": 0,
+      "lossFrom": null,
+      "lossHow": null,
       "lost": {
         "0": 12
       },
@@ -10940,7 +10955,7 @@
     "power_wayhouse_compact": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 18,
       "grewDay": 4
@@ -10952,7 +10967,7 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 12,
       "grewDay": 4
@@ -10960,7 +10975,7 @@
     "power_the_bloodless_hold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 16,
       "grewDay": 4
@@ -10988,7 +11003,7 @@
     "power_the_ones_called": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit",
       "grownHeads": 7,
       "grewDay": 4
@@ -10996,7 +11011,7 @@
     "power_table_of_kept_terms": {
       "lastVerb": "quest",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "quest",
       "grownHeads": 5,
       "grewDay": 4
@@ -11064,7 +11079,7 @@
     "power_sunfold": {
       "lastVerb": "recruit",
       "lastVerbDay": 4,
-      "wins": 1,
+      "wins": 2,
       "winHow": "recruit"
     },
     "power_hanging_weather": {

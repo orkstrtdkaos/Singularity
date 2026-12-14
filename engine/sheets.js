@@ -37,7 +37,7 @@ export function sheetWords(kind, fig) {
   const line = up(plainForArt(kind === "power" ? powerAlone(fig?.powerLook) : fig?.look));
   if (!line || isMinorSubject(fig)) return null;   // ⛔ a fight is drawn from these: nobody the record leaves as a child has one, whatever their look says (`art.js`: a recorded age is the answer)
   const said = kind === "power" ? `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`
-    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, standing plainly, facing the viewer, even light, plain light-grey ground. ${line}. A painted study`;
+    : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, ${/\b(?:seated|sitting|enthroned)\b/i.test(line) ? "facing the viewer" : "standing, facing the viewer"}, dramatic low light from one side, deep shadow behind. ${line}. A dark fantasy oil painting, rich brushwork, grave and imposing`;   // ⛑ Erik, 2026-12-14 16:15: "I am not a fan of the whole miniature looking game piece... I think we need a vibe shift." Plain grey ground and even light drew figurines; a pose the record names (seated, enthroned) is kept
   return bareImagePrompt(sanitizeImagePrompt(said, { ratingLevel: 1 }));   // one sheet for the whole family, so it keeps to the mildest table's floor
 }
 /** Where a sheet is. `go`: which try at it. Pure. */

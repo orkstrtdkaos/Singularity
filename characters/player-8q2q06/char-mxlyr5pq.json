@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 3,
-  "xp": 217,
+  "xp": 222,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -73,7 +73,7 @@
   ],
   "alignment": {
     "emotional_logical": -0.010606789903857407,
-    "falsehood_truth": 0.055635624999999994,
+    "falsehood_truth": 0.07285384375,
     "concrete_abstract": 0.031363026562499986,
     "death_life": -0.005000000000000001,
     "violence_peace": -0.010500000000000002,
@@ -135,326 +135,215 @@
   "chronicle": [
     "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case, with the copied spiral inside it, and left up the arcade while Ilse watched from the threshold and Marrow came down to her side.",
     "Maren rested against the pillar by the soundless gap while the lamps came up and the fear-fog thinned but did not clear; Marrow kept watch and Ilse stayed near, and the road to Carol Lyall waited at the east stair.",
-    "At first light Maren went down to the piling walk with Carol Lyall holding the lamp and calling each count back, and copied the made thing's unclosed spiral from life without losing it. She found the open gap in its last band faces the water, and left the thing untouched."
+    "At first light Maren went down to the piling walk with Carol Lyall holding the lamp and calling each count back, and copied the made thing's unclosed spiral from life without losing it. She found the open gap in its last band faces the water, and left the thing untouched.",
+    "Maren copied the buried ring into her notebook, told Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner."
   ],
   "currentLocationId": "wellspring",
   "startingLocation": "wellspring",
   "activeScene": {
     "locationId": "wellspring",
-    "turns": [
-      {
-        "player": "Read the made thing's whole structure and name what it holds shut, and who made it, before anyone touches it",
-        "summary": "Maren tried to read the made thing's whole structure and what it holds shut, and failed: it turned her attention aside. She still holds the copied spiral, and Marrow says only that it is made and slow.",
-        "degree": "failure",
-        "at": "2026-12-14T06:54:01.287Z",
-        "day": 2
-      },
-      {
-        "player": "Read the Tide Steps spiral and the made thing as one family, and lay the two drawings side by side to find what the missing cord means",
-        "summary": "Maren laid the Tide Steps spiral beside the made thing's bands, found they are one family with the same missing last cord, and could not read what the gap is for.",
-        "narration": "You lay the two drawings side by side on the plank, the Tide Steps spiral from the landing and the made thing's bands from life, and you let the lamp spread an even yellow across both pages. They are the same family. The band counts match, six and four and six, and the cord is wound the same hand-way. Carol leans in over your shoulder and says nothing, which you take for agreement.\n\nWhat you can say plainly is this: the spiral on the landing was cut in stone, the one under the post is knotted in cord, and each leaves its last band one short of closed. You can name that gap but not its meaning. When you reach for what the missing cord is for, your attention slides off it again, and the ache behind your eyes comes back. The gap in the cord faces the water. On the landing, you now notice from your own drawing, the gap faced the arcade.\n\nCarol straightens and rubs her thumb along a splinter in the rail. \"Two doors that don't shut,\" she says, \"and a quarter that won't look at either.\" Marrow shifts its feet on the plank and offers nothing, which is its own kind of answer. The tide slaps the green pilings below you.",
-        "degree": "partial",
-        "at": "2026-12-14T08:50:50.685Z",
-        "day": 2
-      },
-      {
-        "player": "Have Carol call the bands back one more time and fix the cord-wound direction into the notebook against the stone version",
-        "summary": "Maren had Carol call the bands again to fix the cord's wind against the stone spiral, but the two directions would not stay apart in her notebook and the attempt failed.",
-        "narration": "You ask Carol to call the bands back one more time, and she does, six and four and six, her voice flat and steady over the slow water. You hold the notebook against your knee and try to set the wind of the cord beside the cut of the stone, so the two directions sit on one page. It does not take. Somewhere in the second band the stone version slides out from under the cord, and when you look down you have drawn the same wind twice, in the same hand. Your wrist is steady and your count is right. The two will not stay in your head at once.\n\nCarol stops mid-count when she sees your pencil hang. \"That's the third time that band's come out the same,\" she says. \"Cord or stone, it goes the one way for you.\" She is right, and the ache behind your eyes comes back with it. Marrow has not moved from its place by the lamp, and the tide drags a green strand of weed along the third post and lets it go.",
-        "degree": "failure",
-        "at": "2026-12-14T08:51:20.350Z",
-        "day": 2
-      },
-      {
-        "player": "I close the notebook before it can turn on me again. \"Enough. It won't sit still for me twice.\" I press one scrip into Carol's palm for the lamp oil and the long count, then ask her plainly who in the fishers' quarter ties cord in six and four and six, and whether anyone mends a net with the last band left open.",
-        "summary": "Maren shut the notebook, paid Carol a scrip for lamp oil and the long count, and was pointed to Pell Anselm, who mends around open net-ends.",
-        "narration": "You close the notebook with the pencil still in your hand, and the page stops arguing with you. \"Enough. It won't sit still for me twice.\" You press a scrip into Carol's palm, the paper soft from your pocket. \"For the lamp oil, and for the long count.\" She looks at it, then at you, and closes her fingers over it without making a speech. Her thumb rubs once over the printed edge, the way you'd check a coin for a clipped rim.\n\nThen you ask it plainly: who in the quarter ties cord in six and four and six, and does anyone mend a net with the last band left open? Carol takes her time. The tide knocks the pilings, and the lamp at the ladder foot throws her shadow across the plank. \"Nobody ties it,\" she says. \"Not on any net I've mended. A net band closes. You leave it open and the knot walks out of it the first hard haul.\" She tips her head up toward the sheds. \"But there's one who mends round the open ends, and never says why. Old Pell Anselm, three sheds up, by the tar kettle. Wife's family worked this walk before the Steps were laid. He'll talk to you if you ask him about the weather first.\"\n\nShe lets go of your elbow and tucks the scrip inside her apron. Marrow shifts on the plank and turns its eye toward the sheds, away from the post. It says nothing. You still have the first-light promise to keep, and Pell's kettle is only a short climb up the ladder.",
-        "degree": "success",
-        "at": "2026-12-14T08:52:55.681Z",
-        "day": 2
-      },
-      {
-        "player": "Climb to Pell Anselm's tar kettle and ask him about the weather first",
-        "summary": "Maren climbed to Pell Anselm's tar kettle and opened with the weather instead of the spiral.",
-        "narration": "You take Carol's lamp off the ladder foot and climb, one hand on the rail, the other pressing the bound rib. The tar smell reaches you before the sheds do, thick and black-sweet over the salt. Three roofs up, a kettle sits on a bed of coals under an open lean-to, and an old man in a stained canvas apron is stirring it with a paddle worn pale at the grip. Net-floats and coiled cord hang from every beam.",
-        "at": "2026-12-14T08:53:25.313Z",
-        "day": 2
-      },
-      {
-        "player": "Watch how he ties off a loose net-end and read his hands before you ask anything",
-        "summary": "Maren watched Pell Anselm tie off a net-end and could read nothing from his hands; Pell noticed her looking.",
-        "narration": "You hold Carol's lamp low and let your eyes rest on the old man's hands instead of his face. Pell takes a loose net-end from the bench, runs it through his fingers and ties it off, and you try to catch the pattern in it, what family the knot belongs to and where the count comes from. It slides off you. The knot is quick and ugly, the paddle never leaves his other hand, and by the time you have followed the first turn he has finished the second. You come away with a tied net-end and nothing more.\n\nHe does not look round. \"Rain's coming off the water by dark,\" he says to the kettle, giving the tar a slow turn. \"You're looking at my hands like they owe you money.\" Above him on the net-beam Marrow shifts its feet on the wood and keeps its eye on the old man, silent as before.\n\nThe tar ticks and spits on the coals. Pell finally glances at the lamp in your hand, Carol's lamp, and his mouth tightens a little, and he goes back to his stirring.",
-        "degree": "failure",
-        "at": "2026-12-14T10:50:50.353Z",
-        "day": 2
-      },
-      {
-        "player": "Set the lamp down and say plainly that Carol lent it, and that I'll bring him a scrip's worth of new cord tomorrow if he'll show me how he mends round the open ends",
-        "summary": "Maren set Carol's lamp down, said it was lent, and offered Pell Anselm a scrip's worth of new cord for a lesson in mending round open net-ends; he set out a stool without agreeing aloud.",
-        "narration": "You set Carol's lamp on the edge of the bench, well clear of the coals, and let the flame settle. \"Carol Lyall lent me this,\" you say. \"I'll bring you a scrip's worth of new cord tomorrow, if you'll show me how you mend round the open ends.\"\n\nPell stops stirring. The paddle hangs over the kettle, tar stringing off it in a slow black rope, and he looks at the lamp for a good while before he looks at you. \"Carol's lamp,\" he says. \"She doesn't lend that one.\" He lays the paddle across the kettle's rim, wipes his palm down the apron, and takes a half-mended net-end off the bench. \"Cord's dear this month. You'd be buying the good stuff or you'd be wasting my afternoon.\" He doesn't say yes. He pulls a stool out with his foot and leaves it standing between you and the bench.\n\nAbove him on the net-beam, Marrow shifts its weight and does not make a sound.",
-        "degree": "success",
-        "at": "2026-12-14T10:51:50.921Z",
-        "day": 2
-      },
-      {
-        "player": "Ask Pell what he thinks of the spiral cords wedged under the third post",
-        "summary": "Maren asked Pell Anselm about the cord spiral under the third post; he said no mending hand tied it, and passed on his mother's saying that an open end is left open so something can leave.",
-        "narration": "You keep your voice level and ask it the way you'd ask about the tide: \"Down under the third post, the cord that's wedged there. Banded, six and four and six, the last band left open. What do you make of it?\"\n\nPell does not stir the tar. He lifts the half-mended net-end, turns it over, and looks along the open mouth of it rather than at you. \"I make nothing of it,\" he says. \"Nobody ties that. I tie round the open ends because the net comes to me already broken, and I don't ask what broke it.\" The paddle's pale grip goes white under his thumb. \"That one under the post wasn't tied by a hand that mends. A mending hand wants the knot to hold, and that band is meant to stay short.\" Above him, Marrow shifts on the net-beam and says, low and flat, \"made. not mended.\"\n\nPell's eyes flick up at the bird and away again, fast, the way a man looks off a stove he has already burned himself on. He sets the net-end down. \"The quarter turns its head from that post,\" he says, quieter. \"Has done since before the stone one was carved up top. You'll not get a name from me, because I never had one. But I'll tell you what my mother told me about the open end. You leave it open so something can leave.\" The rain has not come, though the air has gone damp enough to taste of salt on your lip.",
-        "degree": "success",
-        "at": "2026-12-14T10:53:41.337Z",
-        "day": 2
-      },
-      {
-        "player": "Sit on the stool and say plainly: \"Two scrip for the lesson, Pell. Not today; I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"",
-        "summary": "Maren sat at Pell Anselm's kettle, deferred his two scrip to first light tomorrow with the cord, and was shown one slow open-end mend.",
-        "narration": "You lower yourself onto the stool Pell pulled out and keep your hands on your knees, away from the bench. \"Two scrip for the lesson, Pell. Not today. I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"\n\nPell says nothing for the length of three turns of the paddle. Then he sets it across the kettle's rim, takes a half-mended net-end off the bench, and drops it in your lap, tar still tacky on the cord. \"Deferred coin,\" he says. \"Carol's lamp is on my bench and you're sitting on my stool, so I'll call it good for now.\" He takes the other end of the net in his own hands. \"Watch the left hand. The right only holds.\" He ties off slowly, and for once you can follow the turns. The knot is hitched twice round the mouth of the break, and the loose end is not drawn closed. It is bent back on itself and tucked, so the gap stays a hand's width wide and every strand around it is bound hard.\n\n\"Closed, and the next haul pulls the whole knot out of true,\" he says, tapping the gap with a tarred thumb. \"Left open and tucked, the load walks round it.\" He passes the net across so you can try. Up on the beam Marrow shifts its feet and watches the old man's mouth rather than his hands.",
-        "degree": "success",
-        "at": "2026-12-14T12:51:05.087Z",
-        "day": 2
-      },
-      {
-        "player": "Read what a tucked, open band does to the load with Order-Sense, and set it against the cord spiral's gap",
-        "summary": "Maren read the open, tucked net-end with Order-Sense and found that the gap lets a load pass round, matching the cord spiral's gap, which looks built to let something travel out toward the water.",
-        "narration": "You hold the tucked end up to the lamp and let the structure speak. Order-Sense gives it to you plainly: the load does not stop at the open band, it slides along the cord and goes round the gap, the way water takes the bend of a pipe. A closed band would pin the strain in one place and snap there. An open one, tucked, hands the strain onward, and the mend lasts because of what it leaves out.\n\nYou set that against the copy in your notebook, the cord spiral with its last band stopping a cord short and its gap facing the water. The same rule holds. The gap in the cord spiral is a place where something is meant to travel through, and the water is the way it travels. Pell's mending and the made thing under the third post work to one principle, from opposite ends: his lets a load walk round, and the spiral lets something walk out.\n\nPell has watched your face change. He takes the paddle from the kettle's rim and says nothing, and above him Marrow shifts its feet on the net-beam. You still cannot say what the spiral holds, or who set it. But you can now say what it is shaped to do.",
-        "degree": "success",
-        "at": "2026-12-14T12:52:48.258Z",
-        "day": 2
-      },
-      {
-        "player": "Go for the whole shape at once: read the cord spiral and the stone spiral as one made system and name where the other gaps must lie",
-        "summary": "Maren read the cord and stone spirals as one system with Order-Sense and surged past what she could verify; she has a firm line between the two known gaps and several guessed gaps she cannot yet tell from the real ones.",
-        "narration": "You let the whole of it come at once, and Order-Sense gives you more than you asked for. The cord spiral in your notebook and the stone one on the Tide Steps stop being two drawings and become two ends of a single arrangement, six and four and six, wound the same way, each with its last band left one cord short. The gaps are not accidents. They are exits, and an exit is one of a set. You can feel the shape of the set: stone gap facing the arcade, cord gap facing the water, and the pattern wants more than two. It wants a ring of them.\n\nThen you push, because the surge is already running, and the design runs on past what you can see. You count a third gap and place it up the hill, a fourth somewhere in the quarter, and the pencil is already moving to mark them before you notice your own hand is guessing. The lines look right, but they are right the way a proof looks right when you want its answer. Only the water-facing gap and the arcade-facing gap are things you have stood in front of. The rest is pattern talking to itself.\n\nPell has gone very still across the kettle, the net-end forgotten in his hands. \"You're drawing it as if it were a whole thing,\" he says quietly. \"My mother said the same about the ends. Leave one open and you'd better know where the rest of the net goes.\" Marrow shifts on the beam and says nothing, which from Marrow is its own remark. Tar ticks on the coals. What you have is one firm line and a handful of pencilled guesses, and you cannot yet tell them apart.",
-        "degree": "partial",
-        "at": "2026-12-14T12:53:14.124Z",
-        "day": 2
-      },
-      {
-        "player": "Say each gap aloud and have Pell answer it back, to pin the real ones from the guessed",
-        "summary": "Maren spoke each guessed gap aloud and had Pell Anselm answer it back, which pinned a third real gap under his own kettle floor and ruled out the others.",
-        "narration": "You open the notebook flat on your knee and say the first gap aloud, plainly, the way you would read a bearing: \"Stone, facing the arcade.\" Pell's paddle stops over the kettle. \"Aye,\" he says. \"That one I've seen. Everyone's walked past it.\" You say the second, cord facing the water, and he answers that too, quieter, without looking at the third post's direction.\n\nThen the guesses. Each one you speak, Pell has to give back, and the giving back is the test. \"Up the hill.\" He repeats it and his mouth goes flat; the words come back from him with nothing under them, the way a counted-out lie does. \"East of the stair.\" Same. You feel the tally hold as he says it: the pattern stays pinned to the sound instead of sliding, and the ones that are only pattern talking to itself will not stay pinned. Both crossed out. Then you say, \"Under the kettle floor, toward the sheds.\" Pell does not answer at once. He sets the net-end down. \"Say it again,\" he says. You do, and he gives it back slowly, and it holds, hard and clean. He looks at the packed ground under his own lean-to as if it had spoken.\n\n\"My mother never tarred that corner,\" he says. \"Said the ground there drank it.\" The coals tick under the kettle. Three gaps, then, that you can stand behind: the stone, the cord, and one under this shed, and the other four you penciled are rubbed out in your head.\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
-        "degree": "success",
-        "at": "2026-12-14T14:51:43.437Z",
-        "day": 2
-      },
-      {
-        "player": "Kneel at the corner his mother never tarred, palm flat on the packed ground, and look at it with True Figure: not what it seems, what it is. \"Pell, this is the third. I'm done drawing guesses.\"",
-        "summary": "Maren read the untarred corner of Pell's lean-to with True Figure and found a ring buried under the packed earth, open at one gap that faces the water.",
-        "narration": "You kneel at the corner his mother never tarred and lay your palm flat on the packed earth. It is cooler than the ground under the kettle, and drier, and it gives a little under your weight, like a crust over something that is not solid. \"Pell, this is the third,\" you say. \"I'm done drawing guesses.\" Behind you the paddle stops moving.\n\nYou look with True Figure, and the corner answers cleanly. The packed earth is not a floor. It is a lid. A ring runs under it, a hand's width in from the posts, hard where the rest of the lean-to is soft, and the ring is open at one place: a gap one cord short of closing, the same wind as the stone spiral and the cord under the third post. This gap faces the water, straight down the slope, and the ground has been drinking the tar because there is somewhere below it for the tar to go.\n\nIt shows you the shape and not the reason. You cannot tell what the ring was made to let through, or who set it here. Pell has come up beside you without a sound. His eyes are on your hand, and his own are shut tight, as if he has already guessed what you will say next and would rather not hear it.",
-        "degree": "success",
-        "at": "2026-12-14T14:53:25.418Z",
-        "day": 2
-      }
-    ],
+    "turns": [],
     "lastTurn": {
-      "narration": "You kneel at the corner his mother never tarred and lay your palm flat on the packed earth. It is cooler than the ground under the kettle, and drier, and it gives a little under your weight, like a crust over something that is not solid. \"Pell, this is the third,\" you say. \"I'm done drawing guesses.\" Behind you the paddle stops moving.\n\nYou look with True Figure, and the corner answers cleanly. The packed earth is not a floor. It is a lid. A ring runs under it, a hand's width in from the posts, hard where the rest of the lean-to is soft, and the ring is open at one place: a gap one cord short of closing, the same wind as the stone spiral and the cord under the third post. This gap faces the water, straight down the slope, and the ground has been drinking the tar because there is somewhere below it for the tar to go.\n\nIt shows you the shape and not the reason. You cannot tell what the ring was made to let through, or who set it here. Pell has come up beside you without a sound. His eyes are on your hand, and his own are shut tight, as if he has already guessed what you will say next and would rather not hear it.\n\n*▲ Practiced — **Pattern-Sense** is fluent now (rank 2), earned through use.*\n*▲ Practiced — **Physician's Tome** is fluent now (rank 2), earned through use.*\n*▲ Practiced — **Solved Route** is fluent now (rank 2), earned through use.*",
-      "sceneSummary": "Maren read the untarred corner of Pell's lean-to with True Figure and found a ring buried under the packed earth, open at one gap that faces the water.",
+      "narration": "You take your palm off the packed ground and sit back on your heels with the notebook across your knee. The ring is already there in your head, so you set it down as it lies: six bands and four and six, the wind running one way, the last band stopped one cord short, and the gap turned to the water. You note where it sits against the posts, a hand's width in, and where the kettle's coals throw their heat across it. Each count you say under your breath, and Pell Anselm, behind you, answers each back without being asked. It holds the first time through, and the page matches the ground.\n\nYou close the cover and look up at him. \"I won't open it, Pell,\" you say. \"I want to know what it is first, and I want to know who put it here. That's all this is.\" His shoulders let go a little. He looks at the corner and then at the paddle in his fist, and says only, \"Leave the tar off it, then.\" He does not thank you, and you do not need him to.\n\nYou take the stool's edge to rise, one hand against your bound rib, and step out from under the lean-to into the flat afternoon light. The netting sheds run on up the slope in a crooked row, nets hung out to drip and the tide loud behind you. You ask him which shed above the walk belongs to the net-menders, and he points with the paddle, three roofs up, where a woman is bent over a trestle with a half-closed hoop of cord. You walk up and ask her, plainly, whether anyone in the quarter keeps a corner they never tar. She does not answer at once. Her hands stop on the cord. Then she says, \"Ask me who keeps one they do,\" and goes on working.",
+      "sceneSummary": "Maren copied the buried ring into her notebook, told Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner.",
       "choices": [
         {
-          "label": "Ask Pell plainly what his mother said was under the corner, and what she meant by it",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
-          "difficulty": "normal",
+          "label": "Read the shed's own ground for a lid and a ring before you say another word",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "study",
             "careful"
           ],
-          "abilityId": null,
+          "abilityId": "the_true_figure",
           "spend": "conserve",
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 1
         },
         {
-          "label": "Copy the buried ring into your notebook, then close it over and leave the corner as you found it",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Ask the net-mender who in the quarter does tar every corner, and why",
+          "attribute": "social",
+          "subAttribute": "rapport",
           "axes": {},
-          "difficulty": "easy",
+          "difficulty": "normal",
+          "opposedDifficulty": null,
           "intentTags": [
-            "careful",
-            "plan"
+            "persuade",
+            "scout"
           ],
           "abilityId": null,
-          "spend": "conserve",
-          "trivial": true,
-          "_n": 3
-        },
-        {
-          "label": "Press a thumb along the ring's open gap, tracing where it runs toward the water",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "easy",
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": "pattern_sense",
           "spend": "standard",
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Read the whole buried ring at once and name where it runs and what it was set to let out",
+          "label": "Lay your notebook open beside the net-mender's cord and compare her open ends against every gap you have drawn",
           "attribute": "mental",
           "subAttribute": "insight",
-          "axes": {
-            "chaos_order": 0.4
-          },
+          "axes": {},
           "difficulty": "hard",
+          "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "gamble"
+            "plan"
           ],
-          "abilityId": "order_sense",
-          "spend": "surge",
+          "abilityId": "pattern_sense",
+          "spend": "standard",
+          "energyCost": null,
           "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
           "_n": 2
+        },
+        {
+          "label": "Ask Marrow what is ending under the quarter's corners",
+          "attribute": "social",
+          "subAttribute": "rapport",
+          "axes": {},
+          "difficulty": "easy",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "scout"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": true,
+          "encounterId": null,
+          "emergenceId": null,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Ask me before you go knocking on sheds. Something here is going slowly, and I would sooner tell you which corner than have you guess."
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "xp": 6
+        "health": 0,
+        "energy": 0,
+        "xp": 0
       },
-      "ledgerEvents": [
-        {
-          "what": "Maren read the untarred corner of Pell Anselm's lean-to with True Figure and found a buried ring open at one gap facing the water.",
-          "tags": [
-            "discovery",
-            "spiral"
-          ],
-          "visibility": "witnessed",
-          "spectrumDeltas": {
-            "concrete_abstract": 0.02
-          },
-          "impactsLocal": false
-        }
-      ],
+      "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "title": "The Thin Door",
-          "note": "Maren read the buried ring under Pell's untarred corner with True Figure; its gap faces the water, the same wind as the other two."
+          "note": "Maren copied the buried ring under Pell's corner into her notebook, promised Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner."
         }
       ],
-      "scene": {
-        "setting": "Afternoon under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the damp air; the tide is audible below. Carol's lamp sits on the edge of the bench. Maren kneels in the untarred packed-earth corner with her palm flat on the ground, her notebook open on the stool behind her, and Pell Anselm standing at her shoulder.",
-        "npcsPresent": [
-          {
-            "name": "Pell Anselm",
-            "state": "standing at Maren's shoulder with his eyes shut, braced for what she will say"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on the net-beam above the kettle, silent and watching the corner"
-          }
-        ],
-        "objects": [
-          "the tar kettle on its coals",
-          "Carol's lamp on the bench edge",
-          "Maren's open notebook on the stool",
-          "hanging net-floats and coiled cord",
-          "Pell's bench with half-mended net-ends",
-          "the untarred packed-earth corner of the lean-to, a hard ring under it open at one gap facing the water"
-        ],
-        "threads": [
-          "what the buried ring was made to let through, and who set it under Pell's corner",
-          "where the fourth gap of the ring might lie",
-          "why the quarter turns its eye from the third post and both spirals",
-          "the two scrip and the cord owed to Pell at first light",
-          "Carol's binding to be looked at at first light"
-        ]
-      },
       "npcUpdates": [
         {
           "op": "update",
           "npcId": "pell-anselm",
           "here": true,
-          "role": "Net-mender and tar-boiler of the fishers' quarter",
-          "description": "A weathered net-mender with tar-blackened knuckles, who closes his eyes when a question comes too near the corner his mother never tarred.",
-          "age": "54",
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "note": "Stood at Maren's shoulder with his eyes shut while she read the ground under his untarred corner.",
-          "learned": [
-            "Knows the corner of his lean-to is wrong and has never said so aloud."
-          ]
+          "note": "Maren told him she would not open the ring; he asked her to leave the tar off the corner and pointed her to the net-menders' shed.",
+          "relationshipDelta": 1
         }
       ],
       "factUpdates": [
         {
           "op": "add",
-          "text": "A hard ring lies buried under the untarred packed-earth corner of Pell Anselm's lean-to, open at one gap, one cord short of closing, in the same wind as the stone and cord spirals; the gap faces the water. The corner is a lid over it, and the tar drains down through it.",
-          "by": "unknown maker",
-          "to": "the ground under Pell's lean-to corner",
-          "at": "Pell's Tar Kettle"
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "Under the untarred corner of Pell Anselm's lean-to a buried ring is open at one gap facing the water, in the same wind as the stone and cord spirals; True Figure shows its shape but not its purpose or its maker.",
-          "links": [
-            "wellspring",
-            "pell-anselm"
+          "text": "Maren copied the buried ring under Pell Anselm's untarred corner into her notebook and told Pell she would not open it; Pell asked her to leave the tar off it.",
+          "by": "Maren Tollaway",
+          "to": "the buried ring",
+          "at": "Pell's Tar Kettle",
+          "seenBy": [
+            "Pell Anselm",
+            "Marrow"
           ]
         }
       ],
       "placeUpdates": [
         {
-          "note": "A buried ring lies under the untarred packed-earth corner of Pell's lean-to, open at a gap that faces the water.",
-          "flag": {
-            "buried_ring_under_pells_corner": true
-          }
+          "note": "The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it."
         }
       ],
-      "sceneEnded": false,
+      "codexUpdates": [],
+      "timeOps": {
+        "hoursPassed": 0.25,
+        "why": "copying the ring and walking up to the next shed"
+      },
+      "scene": {
+        "setting": "Late afternoon outside the net-menders' shed three roofs up from Pell Anselm's lean-to in Wellspring's fishers' quarter. Nets hang out to drip along the crooked row of sheds; tar, salt and wet cord hang in the air and the tide is loud below. Carol's lamp is still with Maren.",
+        "npcsPresent": [
+          {
+            "name": "Pell Anselm",
+            "state": "back at his kettle, watching Maren go up the slope"
+          },
+          {
+            "name": "the net-mender at the trestle",
+            "state": "bent over a half-closed hoop of cord, hands stopped, not yet answering"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on a drying rack near Maren, silent"
+          }
+        ],
+        "objects": [
+          "Maren's closed notebook",
+          "Carol's lamp",
+          "the net-mender's trestle and half-closed hoop of cord",
+          "drying nets on racks"
+        ],
+        "threads": [
+          "who else in the quarter keeps a corner they never tar",
+          "what the buried ring was made to let through, and who set it under Pell's corner",
+          "the two scrip and the cord owed to Pell at first light",
+          "Carol's binding to be looked at at first light"
+        ]
+      },
+      "sceneEnded": true,
       "_tags": {
         "tagged": 0,
         "said": 1,
         "bare": [
-          "Pell"
+          "Pell Anselm"
         ],
         "bad": 0
-      }
+      },
+      "_beats": 14,
+      "_engineClosedScene": 14
     },
     "sceneState": {
-      "setting": "Afternoon under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the damp air; the tide is audible below. Carol's lamp sits on the edge of the bench. Maren kneels in the untarred packed-earth corner with her palm flat on the ground, her notebook open on the stool behind…",
+      "setting": "Late afternoon outside the net-menders' shed three roofs up from Pell Anselm's lean-to in Wellspring's fishers' quarter. Nets hang out to drip along the crooked row of sheds; tar, salt and wet cord hang in the air and the tide is loud below. Carol's lamp is still with Maren.",
       "npcsPresent": [
         {
           "name": "Pell Anselm",
-          "state": "standing at Maren's shoulder with his eyes shut, braced for what he will say"
+          "state": "back at his kettle, watching Maren go up the slope"
+        },
+        {
+          "name": "the net-mender at the trestle",
+          "state": "bent over a half-closed hoop of cord, hands stopped, not yet answering"
         },
         {
           "name": "Marrow",
-          "state": "perched on the net-beam above the kettle, silent and watching the corner"
+          "state": "perched on a drying rack near Maren, silent"
         }
       ],
       "objects": [
-        "the tar kettle on its coals",
-        "Carol's lamp on the bench edge",
-        "Maren's open notebook on the stool",
-        "hanging net-floats and coiled cord",
-        "Pell's bench with half-mended net-ends",
-        "the untarred packed-earth corner of the lean-to, a hard ring under it open at on"
+        "Maren's closed notebook",
+        "Carol's lamp",
+        "the net-mender's trestle and half-closed hoop of cord",
+        "drying nets on racks"
       ],
       "threads": [
+        "who else in the quarter keeps a corner they never tar",
         "what the buried ring was made to let through, and who set it under Pell's corner",
-        "where the fourth gap of the ring might lie",
-        "why the quarter turns its eye from the third post and both spirals",
         "the two scrip and the cord owed to Pell at first light",
         "Carol's binding to be looked at at first light"
       ]
     },
-    "beats": 13,
+    "beats": 0,
     "subPlace": {
       "slug": "pell-s-tar-kettle",
       "name": "Pell's Tar Kettle",
@@ -464,9 +353,8 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 17,
-    "realAnchor": null,
-    "part": 0.75
+    "hour": 18,
+    "realAnchor": null
   },
   "companions": [
     "marrow"
@@ -628,14 +516,14 @@
         "s1"
       ],
       "progress": [
-        "Maren climbed to Pell Anselm's tar kettle, the man Carol named as mending round open net-ends.",
         "Maren offered Pell Anselm a scrip's worth of new cord for a lesson in his open-end mending.",
         "Pell Anselm says no mending hand tied the cord spiral and that the open band is left open so something can leave; the quarter has turned its eye from the third post for generations.",
         "Pell Anselm agreed, for deferred coin, to show Maren how to mend round an open net-end and left the end open and tucked.",
         "Maren read Pell's open-end mend with Order-Sense and found it works by letting a load pass round the gap; she set it against the cord spiral and understood its water-facing gap as a way meant for something to leave.",
         "Maren read the cord and stone spirals as one made system and surged past what she could verify: a firm line between the two known gaps and several guessed gaps she cannot yet tell from the real ones.",
         "Maren spoke each gap aloud and had Pell Anselm answer it back; three gaps now hold (stone, cord, and one under Pell's kettle floor) and the other guessed gaps are ruled out.",
-        "Maren read the buried ring under Pell's untarred corner with True Figure; its gap faces the water, the same wind as the other two."
+        "Maren read the buried ring under Pell's untarred corner with True Figure; its gap faces the water, the same wind as the other two.",
+        "Maren copied the buried ring under Pell's corner into her notebook, promised Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -793,11 +681,12 @@
         "locationId": "wellspring",
         "day": 2
       },
-      "relationship": 0,
+      "relationship": 1,
       "history": [
         "[d2] standing at the bench, net-end set down, staring at the packed ground in the far corner of his lean-to",
         "[d2] Sex recorded as male, from the gender on the record.",
-        "[d2] Stood at Maren's shoulder with his eyes shut while she read the ground under his untarred corner."
+        "[d2] Stood at Maren's shoulder with his eyes shut while she read the ground under his untarred corner.",
+        "[d2] Maren told him she would not open the ring; he asked her to leave the tar off the corner and pointed her to the net-menders' shed."
       ],
       "knownFacts": [
         "Knows the corner of his lean-to is wrong and has never said so aloud."
@@ -816,7 +705,7 @@
         "locationId": "wellspring",
         "day": 2
       },
-      "met": 2,
+      "met": 3,
       "roleSince": 167
     }
   },
@@ -824,7 +713,6 @@
     "wellspring": {
       "visits": 1,
       "notes": [
-        "[d1] The soundless gap at the arcade's far end sits where the ceiling dips low; the metal taste from the hillside is present there.",
         "[d1] Maren tried to read the soundless gap directly with Numen-Sense; the hall's feeling stops at its lip and the reading returns nothing of the gap itself.",
         "[d1] Route from the soundless gap along the arcade's wall side: nine lamp-niches, then the floor tilts toward the water and the east stair.",
         "[d1] Maren found a shorter line along the arcade's wall side from the soundless gap to the ninth lamp-niche, by walking the level stretches between the bunched niches; it runs through a gap between two weeping groups.",
@@ -835,7 +723,8 @@
         "[d2] Pell Anselm keeps a tar kettle under an open lean-to three sheds up from the piling ladder, in the fishers' quarter.",
         "[d2] Pell Anselm says the fishers' quarter has avoided the third post and the spirals since before the stone one was carved on the Tide Steps.",
         "[d2] The untarred packed-earth corner of Pell's lean-to is a third real gap of the spiral ring; the ground there drinks tar.",
-        "[d2] A buried ring lies under the untarred packed-earth corner of Pell's lean-to, open at a gap that faces the water."
+        "[d2] A buried ring lies under the untarred packed-earth corner of Pell's lean-to, open at a gap that faces the water.",
+        "[d2] The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -2321,7 +2210,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 56,
+    "turnsSinceOffer": 57,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -6046,14 +5935,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 22.972150409891086,
-    "risky": 4.9057506957744215,
-    "social": 8.643577464077408,
-    "cautious": 14.24872722448043,
-    "strategic": 7.547293239775753,
-    "generous": 10.583362486018448,
-    "craft": 0.9646884677573037,
-    "carousing": 0.7379983458266509
+    "cerebral": 23.397846649643807,
+    "risky": 4.783106928380061,
+    "social": 9.427488027475473,
+    "cautious": 13.892509043868419,
+    "strategic": 7.358610908781359,
+    "generous": 10.318778423867986,
+    "craft": 0.940571256063371,
+    "carousing": 0.7195483871809846
   },
   "aptitudes": [
     "scholar",
@@ -6062,7 +5951,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 47,
+  "actionCount": 48,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6361,8 +6250,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797260005872,
-  "rev": 177,
+  "updatedAt": 1797260069240,
+  "rev": 179,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -7045,6 +6934,19 @@
         "pell-anselm",
         "marrow"
       ]
+    },
+    {
+      "id": "f34",
+      "text": "Maren copied the buried ring under Pell Anselm's untarred corner into her notebook and told Pell she would not open it; Pell asked her to leave the tar off it.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "to": "the buried ring",
+      "at": "Pell's Tar Kettle",
+      "saw": [
+        "pell-anselm",
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -7647,13 +7549,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T14:53:25.207Z",
+      "lastAt": "2026-12-14T14:54:28.602Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 56
+      "beats": 57
     }
   ],
-  "_sincePair": 31,
+  "_sincePair": 32,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7661,34 +7563,133 @@
   "_debtReceipts": [],
   "_bandNotes": null,
   "_pendingArrival": null,
-  "storyBefore": [],
+  "storyBefore": [
+    {
+      "player": "Have Carol call the bands back one more time and fix the cord-wound direction into the notebook against the stone version",
+      "summary": "Maren had Carol call the bands again to fix the cord's wind against the stone spiral, but the two directions would not stay apart in her notebook and the attempt failed.",
+      "narration": "You ask Carol to call the bands back one more time, and she does, six and four and six, her voice flat and steady over the slow water. You hold the notebook against your knee and try to set the wind of the cord beside the cut of the stone, so the two directions sit on one page. It does not take. Somewhere in the second band the stone version slides out from under the cord, and when you look down you have drawn the same wind twice, in the same hand. Your wrist is steady and your count is right. The two will not stay in your head at once.\n\nCarol stops mid-count when she sees your pencil hang. \"That's the third time that band's come out the same,\" she says. \"Cord or stone, it goes the one way for you.\" She is right, and the ache behind your eyes comes back with it. Marrow has not moved from its place by the lamp, and the tide drags a green strand of weed along the third post and lets it go.",
+      "degree": "failure",
+      "at": "2026-12-14T08:51:20.350Z",
+      "day": 2
+    },
+    {
+      "player": "I close the notebook before it can turn on me again. \"Enough. It won't sit still for me twice.\" I press one scrip into Carol's palm for the lamp oil and the long count, then ask her plainly who in the fishers' quarter ties cord in six and four and six, and whether anyone mends a net with the last band left open.",
+      "summary": "Maren shut the notebook, paid Carol a scrip for lamp oil and the long count, and was pointed to Pell Anselm, who mends around open net-ends.",
+      "narration": "You close the notebook with the pencil still in your hand, and the page stops arguing with you. \"Enough. It won't sit still for me twice.\" You press a scrip into Carol's palm, the paper soft from your pocket. \"For the lamp oil, and for the long count.\" She looks at it, then at you, and closes her fingers over it without making a speech. Her thumb rubs once over the printed edge, the way you'd check a coin for a clipped rim.\n\nThen you ask it plainly: who in the quarter ties cord in six and four and six, and does anyone mend a net with the last band left open? Carol takes her time. The tide knocks the pilings, and the lamp at the ladder foot throws her shadow across the plank. \"Nobody ties it,\" she says. \"Not on any net I've mended. A net band closes. You leave it open and the knot walks out of it the first hard haul.\" She tips her head up toward the sheds. \"But there's one who mends round the open ends, and never says why. Old Pell Anselm, three sheds up, by the tar kettle. Wife's family worked this walk before the Steps were laid. He'll talk to you if you ask him about the weather first.\"\n\nShe lets go of your elbow and tucks the scrip inside her apron. Marrow shifts on the plank and turns its eye toward the sheds, away from the post. It says nothing. You still have the first-light promise to keep, and Pell's kettle is only a short climb up the ladder.",
+      "degree": "success",
+      "at": "2026-12-14T08:52:55.681Z",
+      "day": 2
+    },
+    {
+      "player": "Climb to Pell Anselm's tar kettle and ask him about the weather first",
+      "summary": "Maren climbed to Pell Anselm's tar kettle and opened with the weather instead of the spiral.",
+      "narration": "You take Carol's lamp off the ladder foot and climb, one hand on the rail, the other pressing the bound rib. The tar smell reaches you before the sheds do, thick and black-sweet over the salt. Three roofs up, a kettle sits on a bed of coals under an open lean-to, and an old man in a stained canvas apron is stirring it with a paddle worn pale at the grip. Net-floats and coiled cord hang from every beam.",
+      "at": "2026-12-14T08:53:25.313Z",
+      "day": 2
+    },
+    {
+      "player": "Watch how he ties off a loose net-end and read his hands before you ask anything",
+      "summary": "Maren watched Pell Anselm tie off a net-end and could read nothing from his hands; Pell noticed her looking.",
+      "narration": "You hold Carol's lamp low and let your eyes rest on the old man's hands instead of his face. Pell takes a loose net-end from the bench, runs it through his fingers and ties it off, and you try to catch the pattern in it, what family the knot belongs to and where the count comes from. It slides off you. The knot is quick and ugly, the paddle never leaves his other hand, and by the time you have followed the first turn he has finished the second. You come away with a tied net-end and nothing more.\n\nHe does not look round. \"Rain's coming off the water by dark,\" he says to the kettle, giving the tar a slow turn. \"You're looking at my hands like they owe you money.\" Above him on the net-beam Marrow shifts its feet on the wood and keeps its eye on the old man, silent as before.\n\nThe tar ticks and spits on the coals. Pell finally glances at the lamp in your hand, Carol's lamp, and his mouth tightens a little, and he goes back to his stirring.",
+      "degree": "failure",
+      "at": "2026-12-14T10:50:50.353Z",
+      "day": 2
+    },
+    {
+      "player": "Set the lamp down and say plainly that Carol lent it, and that I'll bring him a scrip's worth of new cord tomorrow if he'll show me how he mends round the open ends",
+      "summary": "Maren set Carol's lamp down, said it was lent, and offered Pell Anselm a scrip's worth of new cord for a lesson in mending round open net-ends; he set out a stool without agreeing aloud.",
+      "narration": "You set Carol's lamp on the edge of the bench, well clear of the coals, and let the flame settle. \"Carol Lyall lent me this,\" you say. \"I'll bring you a scrip's worth of new cord tomorrow, if you'll show me how you mend round the open ends.\"\n\nPell stops stirring. The paddle hangs over the kettle, tar stringing off it in a slow black rope, and he looks at the lamp for a good while before he looks at you. \"Carol's lamp,\" he says. \"She doesn't lend that one.\" He lays the paddle across the kettle's rim, wipes his palm down the apron, and takes a half-mended net-end off the bench. \"Cord's dear this month. You'd be buying the good stuff or you'd be wasting my afternoon.\" He doesn't say yes. He pulls a stool out with his foot and leaves it standing between you and the bench.\n\nAbove him on the net-beam, Marrow shifts its weight and does not make a sound.",
+      "degree": "success",
+      "at": "2026-12-14T10:51:50.921Z",
+      "day": 2
+    },
+    {
+      "player": "Ask Pell what he thinks of the spiral cords wedged under the third post",
+      "summary": "Maren asked Pell Anselm about the cord spiral under the third post; he said no mending hand tied it, and passed on his mother's saying that an open end is left open so something can leave.",
+      "narration": "You keep your voice level and ask it the way you'd ask about the tide: \"Down under the third post, the cord that's wedged there. Banded, six and four and six, the last band left open. What do you make of it?\"\n\nPell does not stir the tar. He lifts the half-mended net-end, turns it over, and looks along the open mouth of it rather than at you. \"I make nothing of it,\" he says. \"Nobody ties that. I tie round the open ends because the net comes to me already broken, and I don't ask what broke it.\" The paddle's pale grip goes white under his thumb. \"That one under the post wasn't tied by a hand that mends. A mending hand wants the knot to hold, and that band is meant to stay short.\" Above him, Marrow shifts on the net-beam and says, low and flat, \"made. not mended.\"\n\nPell's eyes flick up at the bird and away again, fast, the way a man looks off a stove he has already burned himself on. He sets the net-end down. \"The quarter turns its head from that post,\" he says, quieter. \"Has done since before the stone one was carved up top. You'll not get a name from me, because I never had one. But I'll tell you what my mother told me about the open end. You leave it open so something can leave.\" The rain has not come, though the air has gone damp enough to taste of salt on your lip.",
+      "degree": "success",
+      "at": "2026-12-14T10:53:41.337Z",
+      "day": 2
+    },
+    {
+      "player": "Sit on the stool and say plainly: \"Two scrip for the lesson, Pell. Not today; I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"",
+      "summary": "Maren sat at Pell Anselm's kettle, deferred his two scrip to first light tomorrow with the cord, and was shown one slow open-end mend.",
+      "narration": "You lower yourself onto the stool Pell pulled out and keep your hands on your knees, away from the bench. \"Two scrip for the lesson, Pell. Not today. I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"\n\nPell says nothing for the length of three turns of the paddle. Then he sets it across the kettle's rim, takes a half-mended net-end off the bench, and drops it in your lap, tar still tacky on the cord. \"Deferred coin,\" he says. \"Carol's lamp is on my bench and you're sitting on my stool, so I'll call it good for now.\" He takes the other end of the net in his own hands. \"Watch the left hand. The right only holds.\" He ties off slowly, and for once you can follow the turns. The knot is hitched twice round the mouth of the break, and the loose end is not drawn closed. It is bent back on itself and tucked, so the gap stays a hand's width wide and every strand around it is bound hard.\n\n\"Closed, and the next haul pulls the whole knot out of true,\" he says, tapping the gap with a tarred thumb. \"Left open and tucked, the load walks round it.\" He passes the net across so you can try. Up on the beam Marrow shifts its feet and watches the old man's mouth rather than his hands.",
+      "degree": "success",
+      "at": "2026-12-14T12:51:05.087Z",
+      "day": 2
+    },
+    {
+      "player": "Read what a tucked, open band does to the load with Order-Sense, and set it against the cord spiral's gap",
+      "summary": "Maren read the open, tucked net-end with Order-Sense and found that the gap lets a load pass round, matching the cord spiral's gap, which looks built to let something travel out toward the water.",
+      "narration": "You hold the tucked end up to the lamp and let the structure speak. Order-Sense gives it to you plainly: the load does not stop at the open band, it slides along the cord and goes round the gap, the way water takes the bend of a pipe. A closed band would pin the strain in one place and snap there. An open one, tucked, hands the strain onward, and the mend lasts because of what it leaves out.\n\nYou set that against the copy in your notebook, the cord spiral with its last band stopping a cord short and its gap facing the water. The same rule holds. The gap in the cord spiral is a place where something is meant to travel through, and the water is the way it travels. Pell's mending and the made thing under the third post work to one principle, from opposite ends: his lets a load walk round, and the spiral lets something walk out.\n\nPell has watched your face change. He takes the paddle from the kettle's rim and says nothing, and above him Marrow shifts its feet on the net-beam. You still cannot say what the spiral holds, or who set it. But you can now say what it is shaped to do.",
+      "degree": "success",
+      "at": "2026-12-14T12:52:48.258Z",
+      "day": 2
+    },
+    {
+      "player": "Go for the whole shape at once: read the cord spiral and the stone spiral as one made system and name where the other gaps must lie",
+      "summary": "Maren read the cord and stone spirals as one system with Order-Sense and surged past what she could verify; she has a firm line between the two known gaps and several guessed gaps she cannot yet tell from the real ones.",
+      "narration": "You let the whole of it come at once, and Order-Sense gives you more than you asked for. The cord spiral in your notebook and the stone one on the Tide Steps stop being two drawings and become two ends of a single arrangement, six and four and six, wound the same way, each with its last band left one cord short. The gaps are not accidents. They are exits, and an exit is one of a set. You can feel the shape of the set: stone gap facing the arcade, cord gap facing the water, and the pattern wants more than two. It wants a ring of them.\n\nThen you push, because the surge is already running, and the design runs on past what you can see. You count a third gap and place it up the hill, a fourth somewhere in the quarter, and the pencil is already moving to mark them before you notice your own hand is guessing. The lines look right, but they are right the way a proof looks right when you want its answer. Only the water-facing gap and the arcade-facing gap are things you have stood in front of. The rest is pattern talking to itself.\n\nPell has gone very still across the kettle, the net-end forgotten in his hands. \"You're drawing it as if it were a whole thing,\" he says quietly. \"My mother said the same about the ends. Leave one open and you'd better know where the rest of the net goes.\" Marrow shifts on the beam and says nothing, which from Marrow is its own remark. Tar ticks on the coals. What you have is one firm line and a handful of pencilled guesses, and you cannot yet tell them apart.",
+      "degree": "partial",
+      "at": "2026-12-14T12:53:14.124Z",
+      "day": 2
+    },
+    {
+      "player": "Say each gap aloud and have Pell answer it back, to pin the real ones from the guessed",
+      "summary": "Maren spoke each guessed gap aloud and had Pell Anselm answer it back, which pinned a third real gap under his own kettle floor and ruled out the others.",
+      "narration": "You open the notebook flat on your knee and say the first gap aloud, plainly, the way you would read a bearing: \"Stone, facing the arcade.\" Pell's paddle stops over the kettle. \"Aye,\" he says. \"That one I've seen. Everyone's walked past it.\" You say the second, cord facing the water, and he answers that too, quieter, without looking at the third post's direction.\n\nThen the guesses. Each one you speak, Pell has to give back, and the giving back is the test. \"Up the hill.\" He repeats it and his mouth goes flat; the words come back from him with nothing under them, the way a counted-out lie does. \"East of the stair.\" Same. You feel the tally hold as he says it: the pattern stays pinned to the sound instead of sliding, and the ones that are only pattern talking to itself will not stay pinned. Both crossed out. Then you say, \"Under the kettle floor, toward the sheds.\" Pell does not answer at once. He sets the net-end down. \"Say it again,\" he says. You do, and he gives it back slowly, and it holds, hard and clean. He looks at the packed ground under his own lean-to as if it had spoken.\n\n\"My mother never tarred that corner,\" he says. \"Said the ground there drank it.\" The coals tick under the kettle. Three gaps, then, that you can stand behind: the stone, the cord, and one under this shed, and the other four you penciled are rubbed out in your head.\n\n*You feel it settle into you — a new steadiness. (Level 3: +1 attunement, +5 reserves, your strength all back, and growth to choose — a sub-attribute point and a skill point.)*",
+      "degree": "success",
+      "at": "2026-12-14T14:51:43.437Z",
+      "day": 2
+    },
+    {
+      "player": "Kneel at the corner his mother never tarred, palm flat on the packed ground, and look at it with True Figure: not what it seems, what it is. \"Pell, this is the third. I'm done drawing guesses.\"",
+      "summary": "Maren read the untarred corner of Pell's lean-to with True Figure and found a ring buried under the packed earth, open at one gap that faces the water.",
+      "narration": "You kneel at the corner his mother never tarred and lay your palm flat on the packed earth. It is cooler than the ground under the kettle, and drier, and it gives a little under your weight, like a crust over something that is not solid. \"Pell, this is the third,\" you say. \"I'm done drawing guesses.\" Behind you the paddle stops moving.\n\nYou look with True Figure, and the corner answers cleanly. The packed earth is not a floor. It is a lid. A ring runs under it, a hand's width in from the posts, hard where the rest of the lean-to is soft, and the ring is open at one place: a gap one cord short of closing, the same wind as the stone spiral and the cord under the third post. This gap faces the water, straight down the slope, and the ground has been drinking the tar because there is somewhere below it for the tar to go.\n\nIt shows you the shape and not the reason. You cannot tell what the ring was made to let through, or who set it here. Pell has come up beside you without a sound. His eyes are on your hand, and his own are shut tight, as if he has already guessed what you will say next and would rather not hear it.",
+      "degree": "success",
+      "at": "2026-12-14T14:53:25.418Z",
+      "day": 2
+    },
+    {
+      "player": "Copy the ring into the notebook and tell Pell I won't open it. Then walk up to the net-menders' shed above the walk and ask who else has a corner they never tar.",
+      "summary": "Maren copied the buried ring into her notebook, told Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner.",
+      "narration": "You take your palm off the packed ground and sit back on your heels with the notebook across your knee. The ring is already there in your head, so you set it down as it lies: six bands and four and six, the wind running one way, the last band stopped one cord short, and the gap turned to the water. You note where it sits against the posts, a hand's width in, and where the kettle's coals throw their heat across it. Each count you say under your breath, and Pell Anselm, behind you, answers each back without being asked. It holds the first time through, and the page matches the ground.\n\nYou close the cover and look up at him. \"I won't open it, Pell,\" you say. \"I want to know what it is first, and I want to know who put it here. That's all this is.\" His shoulders let go a little. He looks at the corner and then at the paddle in his fist, and says only, \"Leave the tar off it, then.\" He does not thank you, and you do not need him to.\n\nYou take the stool's edge to rise, one hand against your bound rib, and step out from under the lean-to into the flat afternoon light. The netting sheds run on up the slope in a crooked row, nets hung out to drip and the tide loud behind you. You ask him which shed above the walk belongs to the net-menders, and he points with the paddle, three roofs up, where a woman is bent over a trestle with a half-closed hoop of cord. You walk up and ask her, plainly, whether anyone in the quarter keeps a corner they never tar. She does not answer at once. Her hands stop on the cord. Then she says, \"Ask me who keeps one they do,\" and goes on working.",
+      "degree": "success",
+      "at": "2026-12-14T14:54:28.801Z",
+      "day": 2,
+      "over": "Wellspring",
+      "cut": true
+    }
+  ],
   "_opEmitted": {
-    "sceneSummary": 49,
-    "choices": 49,
-    "characterDeltas": 42,
-    "scene": 49,
-    "npcUpdates": 40,
+    "sceneSummary": 50,
+    "choices": 50,
+    "characterDeltas": 43,
+    "scene": 50,
+    "npcUpdates": 41,
     "codexUpdates": 24,
-    "placeUpdates": 15,
-    "timeOps": 34,
-    "sceneEnded": 42,
-    "questUpdates": 33,
+    "placeUpdates": 16,
+    "timeOps": 35,
+    "sceneEnded": 43,
+    "questUpdates": 34,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 25,
+    "factUpdates": 26,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
     "_strain": 3,
-    "_engineClosedScene": 1,
+    "_engineClosedScene": 2,
     "moveTo": 1,
     "discovery": 1,
     "exchangeOps": 1,
-    "_tags": 2,
-    "ledgerEvents": 1
+    "_tags": 3,
+    "ledgerEvents": 1,
+    "_beats": 1
   },
-  "_opTurns": 49,
+  "_opTurns": 50,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T14:51:44.553Z",
@@ -7801,7 +7802,7 @@
     "careful": 26,
     "study": 23,
     "scout": 8,
-    "travel": 5,
+    "travel": 6,
     "help": 12,
     "rapport": 3,
     "craft": 2,
@@ -7809,11 +7810,11 @@
     "obey": 1,
     "calm": 1,
     "defend": 1,
-    "negotiate": 4,
+    "negotiate": 5,
     "heal": 2,
     "give": 2,
     "rescue": 1,
-    "investigate": 4,
+    "investigate": 5,
     "discipline": 1,
     "gamble": 1,
     "risky": 1,
@@ -7975,7 +7976,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 52,
+    "read": 53,
     "found": 2,
     "last": [
       {
@@ -8216,22 +8217,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 3,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 30,
-    "choices": 114,
-    "fitting": 54,
-    "hardestFits": 29,
-    "hard": 30,
-    "withCompany": 30,
-    "theirs": 10,
+    "turns": 31,
+    "choices": 117,
+    "fitting": 56,
+    "hardestFits": 30,
+    "hard": 31,
+    "withCompany": 31,
+    "theirs": 11,
     "reach": 1
   },
   "_choiceLed": [
-    "spoken-tally",
     "",
-    ""
+    "",
+    "the_true_figure"
   ],
   "lean": {
     "lead": "new",
@@ -8398,11 +8399,11 @@
   ],
   "_continuity": {
     "since": "2026-12-14T06:51:20.722Z",
-    "asked": 15,
+    "asked": 16,
     "failed": 0,
-    "ms": 17983,
-    "read": 37348,
-    "wrote": 877,
+    "ms": 18647,
+    "read": 40191,
+    "wrote": 894,
     "against": 1,
     "out": 0,
     "untold": 0,
@@ -9003,12 +9004,14 @@
       "bare": [
         "Pell"
       ]
+    },
+    {
+      "tagged": 0,
+      "said": 1,
+      "bad": 0,
+      "bare": [
+        "Pell Anselm"
+      ]
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

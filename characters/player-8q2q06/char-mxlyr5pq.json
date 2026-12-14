@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 175,
+  "xp": 180,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -200,19 +200,45 @@
         "degree": "success",
         "at": "2026-12-14T10:53:41.337Z",
         "day": 2
+      },
+      {
+        "player": "Sit on the stool and say plainly: \"Two scrip for the lesson, Pell. Not today; I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"",
+        "summary": "Maren sat at Pell Anselm's kettle, deferred his two scrip to first light tomorrow with the cord, and was shown one slow open-end mend.",
+        "narration": "You lower yourself onto the stool Pell pulled out and keep your hands on your knees, away from the bench. \"Two scrip for the lesson, Pell. Not today. I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"\n\nPell says nothing for the length of three turns of the paddle. Then he sets it across the kettle's rim, takes a half-mended net-end off the bench, and drops it in your lap, tar still tacky on the cord. \"Deferred coin,\" he says. \"Carol's lamp is on my bench and you're sitting on my stool, so I'll call it good for now.\" He takes the other end of the net in his own hands. \"Watch the left hand. The right only holds.\" He ties off slowly, and for once you can follow the turns. The knot is hitched twice round the mouth of the break, and the loose end is not drawn closed. It is bent back on itself and tucked, so the gap stays a hand's width wide and every strand around it is bound hard.\n\n\"Closed, and the next haul pulls the whole knot out of true,\" he says, tapping the gap with a tarred thumb. \"Left open and tucked, the load walks round it.\" He passes the net across so you can try. Up on the beam Marrow shifts its feet and watches the old man's mouth rather than his hands.",
+        "degree": "success",
+        "at": "2026-12-14T12:51:05.087Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You keep your voice level and ask it the way you'd ask about the tide: \"Down under the third post, the cord that's wedged there. Banded, six and four and six, the last band left open. What do you make of it?\"\n\nPell does not stir the tar. He lifts the half-mended net-end, turns it over, and looks along the open mouth of it rather than at you. \"I make nothing of it,\" he says. \"Nobody ties that. I tie round the open ends because the net comes to me already broken, and I don't ask what broke it.\" The paddle's pale grip goes white under his thumb. \"That one under the post wasn't tied by a hand that mends. A mending hand wants the knot to hold, and that band is meant to stay short.\" Above him, Marrow shifts on the net-beam and says, low and flat, \"made. not mended.\"\n\nPell's eyes flick up at the bird and away again, fast, the way a man looks off a stove he has already burned himself on. He sets the net-end down. \"The quarter turns its head from that post,\" he says, quieter. \"Has done since before the stone one was carved up top. You'll not get a name from me, because I never had one. But I'll tell you what my mother told me about the open end. You leave it open so something can leave.\" The rain has not come, though the air has gone damp enough to taste of salt on your lip.",
-      "sceneSummary": "Maren asked Pell Anselm about the cord spiral under the third post; he said no mending hand tied it, and passed on his mother's saying that an open end is left open so something can leave.",
+      "narration": "You lower yourself onto the stool Pell pulled out and keep your hands on your knees, away from the bench. \"Two scrip for the lesson, Pell. Not today. I'll pay you the two at first light tomorrow, when I bring the cord. Show me one open-end mend, slowly.\"\n\nPell says nothing for the length of three turns of the paddle. Then he sets it across the kettle's rim, takes a half-mended net-end off the bench, and drops it in your lap, tar still tacky on the cord. \"Deferred coin,\" he says. \"Carol's lamp is on my bench and you're sitting on my stool, so I'll call it good for now.\" He takes the other end of the net in his own hands. \"Watch the left hand. The right only holds.\" He ties off slowly, and for once you can follow the turns. The knot is hitched twice round the mouth of the break, and the loose end is not drawn closed. It is bent back on itself and tucked, so the gap stays a hand's width wide and every strand around it is bound hard.\n\n\"Closed, and the next haul pulls the whole knot out of true,\" he says, tapping the gap with a tarred thumb. \"Left open and tucked, the load walks round it.\" He passes the net across so you can try. Up on the beam Marrow shifts its feet and watches the old man's mouth rather than his hands.",
+      "sceneSummary": "Maren sat at Pell Anselm's kettle, deferred his two scrip to first light tomorrow with the cord, and was shown one slow open-end mend.",
       "choices": [
         {
-          "label": "Ask Pell what his mother said might leave, and what it was kept shut against",
+          "label": "Tie the open-end mend yourself, left hand leading, copying his hitches exactly",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "craft",
+            "study",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "standard",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 0
+        },
+        {
+          "label": "Ask Pell what his mother meant by 'so something can leave', and what he thinks leaves",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.2
-          },
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
@@ -225,70 +251,47 @@
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 0
+          "_n": 2
         },
         {
-          "label": "Take the stool, keep the cord promise, and ask him to show you one open-end mend slowly",
-          "attribute": "practical",
-          "subAttribute": "craft",
-          "axes": {
-            "destruction_creation": 0.2
-          },
+          "label": "Say nothing and ask Marrow, quietly, what it sees in the way Pell's hands move around the gap",
+          "attribute": "mental",
+          "subAttribute": "wits",
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "help",
-            "craft"
+            "scout",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 2
+          "_n": 3
         },
         {
-          "label": "Read his unease like a symptom: where it began, what it tightens in him, and what he is bracing against",
+          "label": "Read what a tucked, open band does to the load with Order-Sense, and set it against the cord spiral's gap",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "emotional_logical": -0.2
+            "chaos_order": 0.2
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
+            "plan"
           ],
-          "abilityId": "physicians_tome",
+          "abilityId": "order_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "_n": 1
-        },
-        {
-          "label": "Lay all three open gaps in your head at once (the stone, the cord and his mending) and name what they have in common, to force the answer out of him",
-          "attribute": "mental",
-          "subAttribute": "reason",
-          "axes": {
-            "concrete_abstract": 0.3
-          },
-          "difficulty": "very hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "gamble"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 3
         }
       ],
       "deeds": [],
@@ -302,16 +305,15 @@
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Pell Anselm says no mending hand tied the cord spiral and that the open band is left open so something can leave; the quarter has turned its eye from the third post for generations."
+          "note": "Pell Anselm agreed, for deferred coin, to show Maren how to mend round an open net-end and left the end open and tucked."
         }
       ],
-      "stageOps": [],
       "scene": {
-        "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the damp air; the tide is audible below. Carol's lamp sits on the edge of the bench, and a stool is pulled out for Maren.",
+        "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the damp air; the tide is audible below. Carol's lamp sits on the edge of the bench. Maren sits on the stool with a half-mended net-end in her lap.",
         "npcsPresent": [
           {
             "name": "Pell Anselm",
-            "state": "standing with his paddle across the kettle, a half-mended net-end set down, wary and quieter after speaking of his mother's saying"
+            "state": "standing at the bench, teaching the open-end mend, paddle laid across the kettle"
           },
           {
             "name": "Marrow",
@@ -324,13 +326,12 @@
           "Maren's closed notebook",
           "hanging net-floats and coiled cord",
           "Pell's bench with half-mended net-ends",
-          "a stool pulled out for Maren"
+          "the net-end in Maren's lap, tucked open"
         ],
         "threads": [
           "what Pell's mother meant by leaving the end open so something can leave",
           "why the quarter turns its eye from the third post and both spirals",
-          "the cord promised to Pell for a lesson, still owed tomorrow",
-          "what the missing last cord is for",
+          "the two scrip and the cord owed to Pell at first light",
           "whether anything lies where the stone gap faces"
         ]
       },
@@ -339,68 +340,52 @@
           "op": "update",
           "npcId": "pell-anselm",
           "here": true,
-          "note": "Maren asked him what he made of the cord spiral under the third post; he said no mending hand tied it, and passed on his mother's saying about leaving an open end so something can leave.",
+          "note": "Agreed to teach Maren one open-end mend for two scrip deferred to first light; he showed it slowly, left hand leading.",
           "learned": [
-            "says no mending hand tied the banded cord under the third post",
-            "was taught that an open end is left open so something can leave",
-            "says the quarter has turned its head from the third post since before the stone spiral was carved"
+            "will teach an open-end mend on deferred coin",
+            "an open end is hitched twice and tucked, never drawn shut"
+          ],
+          "skillsObserved": [
+            "open-end net mending"
           ],
           "relationshipDelta": 1
+        },
+        {
+          "op": "update",
+          "npcId": "marrow",
+          "here": true,
+          "note": "Watched Pell's mouth rather than his hands during the lesson."
         }
       ],
       "factUpdates": [
         {
-          "op": "claim",
-          "text": "Pell Anselm says his mother taught him that an open net-end is left open so something can leave, and that the quarter has turned its head from the third post since before the stone spiral was carved.",
-          "saidBy": "pell-anselm",
-          "truth": "open",
-          "speakerBelieves": true,
-          "seenBy": [
-            "Maren Tollaway",
-            "Marrow"
-          ]
+          "op": "add",
+          "text": "Maren owes Pell Anselm two scrip for his open-end mend lesson, payable at first light tomorrow along with a scrip's worth of new cord.",
+          "due": "at first light tomorrow",
+          "by": "Maren Tollaway",
+          "to": "Pell Anselm",
+          "at": "Pell's Tar Kettle"
         },
         {
           "op": "add",
-          "text": "Pell Anselm told Maren that he mends round open net-ends because the nets come to him already broken, and that the cord spiral under the third post was not tied by a mending hand.",
-          "by": "pell-anselm",
+          "text": "Pell Anselm showed Maren how to mend round an open net-end: two hitches round the break, the end bent back and tucked, the gap left a hand's width open so the load walks round it.",
+          "by": "Pell Anselm",
           "to": "Maren Tollaway",
-          "at": "Pell's Tar Kettle",
-          "seenBy": [
-            "Maren Tollaway",
-            "Marrow"
-          ]
-        }
-      ],
-      "codexUpdates": [
-        {
-          "topic": "the-thin-door",
-          "label": "The Thin Door",
-          "kind": "mystery",
-          "fact": "Pell Anselm holds that the open band is left open so something can leave, a saying from his mother, and that the cord spiral under the third post was made by no mending hand; the fishers' quarter has long turned its eye from both spirals.",
-          "links": [
-            "wellspring",
-            "pell-anselm"
-          ]
-        }
-      ],
-      "placeUpdates": [
-        {
-          "note": "Pell Anselm says the fishers' quarter has avoided the third post and the spirals since before the stone one was carved on the Tide Steps."
+          "at": "Pell's Tar Kettle"
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short, quiet exchange"
+        "hoursPassed": 0.5,
+        "why": "a slow lesson at the kettle"
       },
       "sceneEnded": false
     },
     "sceneState": {
-      "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the damp air; the tide is audible below. Carol's lamp sits on the edge of the bench, and a stool is pulled out for Maren.",
+      "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the damp air; the tide is audible below. Carol's lamp sits on the edge of the bench. Maren sits on the stool with a half-mended net-end in her lap.",
       "npcsPresent": [
         {
           "name": "Pell Anselm",
-          "state": "standing with his paddle across the kettle, a half-mended net-end set down, wary and quieter after speaking of his mothe"
+          "state": "standing at the bench, teaching the open-end mend, paddle laid across the kettle"
         },
         {
           "name": "Marrow",
@@ -413,17 +398,16 @@
         "Maren's closed notebook",
         "hanging net-floats and coiled cord",
         "Pell's bench with half-mended net-ends",
-        "a stool pulled out for Maren"
+        "the net-end in Maren's lap, tucked open"
       ],
       "threads": [
         "what Pell's mother meant by leaving the end open so something can leave",
         "why the quarter turns its eye from the third post and both spirals",
-        "the cord promised to Pell for a lesson, still owed tomorrow",
-        "what the missing last cord is for",
+        "the two scrip and the cord owed to Pell at first light",
         "whether anything lies where the stone gap faces"
       ]
     },
-    "beats": 8,
+    "beats": 9,
     "subPlace": {
       "slug": "pell-s-tar-kettle",
       "name": "Pell's Tar Kettle",
@@ -433,9 +417,9 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 14,
+    "hour": 15,
     "realAnchor": null,
-    "part": 0.75
+    "part": 0.25
   },
   "companions": [
     "marrow"
@@ -597,14 +581,14 @@
         "s1"
       ],
       "progress": [
-        "Maren copied the made thing's spiral from life with Carol calling the counts, found its last band left open facing the water, and can now hold the pattern.",
         "Maren tried to read the made thing's whole structure and what it holds shut, and could not: it turns the attention of anyone who reaches for its meaning. She still holds the copied spiral.",
         "Maren compared the stone spiral on the Tide Steps landing with the made thing under the third post: same band counts and wind, same last band left one cord short, though the stone gap faces the arcade and the cord gap faces the water. She still cannot read what the gap is for.",
         "Maren tried to fix the cord's wind against the stone spiral with Carol calling the bands back; the two directions would not stay apart in her notebook.",
         "Maren paid Carol and asked who ties the pattern in the quarter; Carol named Pell Anselm, who mends round open net-ends and never says why.",
         "Maren climbed to Pell Anselm's tar kettle, the man Carol named as mending round open net-ends.",
         "Maren offered Pell Anselm a scrip's worth of new cord for a lesson in his open-end mending.",
-        "Pell Anselm says no mending hand tied the cord spiral and that the open band is left open so something can leave; the quarter has turned its eye from the third post for generations."
+        "Pell Anselm says no mending hand tied the cord spiral and that the open band is left open so something can leave; the quarter has turned its eye from the third post for generations.",
+        "Pell Anselm agreed, for deferred coin, to show Maren how to mend round an open net-end and left the end open and tucked."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -2225,7 +2209,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 51,
+    "turnsSinceOffer": 52,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5933,14 +5917,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 18.404332544674045,
-    "risky": 4.488871896189412,
-    "social": 8.784391561309697,
-    "cautious": 16.171600124560776,
-    "strategic": 7.513864742130181,
-    "generous": 9.879374806844103,
-    "craft": 1.0948736613150527,
-    "carousing": 0.8375915934997556
+    "cerebral": 18.944224231057195,
+    "risky": 4.376650098784677,
+    "social": 9.564781772276953,
+    "cautious": 15.767310121446755,
+    "strategic": 7.326018123576927,
+    "generous": 10.632390436673,
+    "craft": 1.0675018197821764,
+    "carousing": 0.8166518036622618
   },
   "aptitudes": [
     "scholar",
@@ -5949,7 +5933,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 42,
+  "actionCount": 43,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6248,8 +6232,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797252609419,
-  "rev": 161,
+  "updatedAt": 1797252665087,
+  "rev": 162,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6854,6 +6838,18 @@
       "saw": [
         "marrow"
       ]
+    },
+    {
+      "id": "f28",
+      "text": "Pell Anselm showed Maren how to mend round an open net-end: two hitches round the break, the end bent back and tucked, the gap left a hand's width open so the load walks round it.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Pell Anselm",
+      "to": "Maren Tollaway",
+      "at": "Pell's Tar Kettle",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
@@ -7452,13 +7448,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T10:53:41.325Z",
+      "lastAt": "2026-12-14T12:51:05.066Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 51
+      "beats": 52
     }
   ],
-  "_sincePair": 26,
+  "_sincePair": 27,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7467,14 +7463,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Lower the lamp to the water left of the third post and look closely at what sits low under the boards",
-      "summary": "At first light Maren lowered Carol's lamp under the third post and found a banded, spiral-wound made thing wedged against the piling, built to turn the eye away.",
-      "narration": "You crouch on the slick planks and lower Carol's lamp over the edge until its light lies on the water left of the third post. The green fur on the pilings parts along a line too straight to be growth. Low under the boards, just above the waterline, something sits wedged against the post: a flat lozenge of grey-brown stuff the size of a bread board, banded like old net-cord and packed tight with fibre. It is not rot and not driftwood. A hand made it, and a patient one.\n\nMarrow drops to the rail beside you and looks where the light does, which is as close to agreement as it gets. You find the pattern before you find a word for it: the bands run in an unclosed spiral, the same turn your notebook failed to read on the Tide Steps landing, and the tilt of the whole thing pulls the eye along the planks away from the post. Your own gaze has slid off it twice already. You hold it back by force and look again, and the cord holds in place by a tension that feels like leaning on a closed door.\n\nBehind you the shed is silent, and Carol will want the first word of this. Whatever the lozenge is, it was set here by someone who did not want the third post looked at, and it is still working.",
-      "degree": "success",
-      "at": "2026-12-14T04:55:01.629Z",
-      "day": 2
-    },
     {
       "player": "Climb back up and tell Carol first, as you promised, what sits under her pilings",
       "summary": "Maren climbed back up and told Carol Lyall what sits under the third post, as promised; Carol checked the binding and asked what Maren wants done.",
@@ -7501,20 +7489,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 44,
-    "choices": 44,
-    "characterDeltas": 37,
-    "scene": 44,
-    "npcUpdates": 35,
+    "sceneSummary": 45,
+    "choices": 45,
+    "characterDeltas": 38,
+    "scene": 45,
+    "npcUpdates": 36,
     "codexUpdates": 20,
     "placeUpdates": 13,
-    "timeOps": 31,
-    "sceneEnded": 39,
-    "questUpdates": 28,
+    "timeOps": 32,
+    "sceneEnded": 40,
+    "questUpdates": 29,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 20,
+    "factUpdates": 21,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7524,7 +7512,7 @@
     "discovery": 1,
     "exchangeOps": 1
   },
-  "_opTurns": 44,
+  "_opTurns": 45,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T06:51:21.049Z",
@@ -7637,11 +7625,11 @@
   "skillUses": {
     "persuade": 7,
     "careful": 26,
-    "study": 18,
+    "study": 19,
     "scout": 8,
     "travel": 5,
-    "help": 10,
-    "rapport": 2,
+    "help": 11,
+    "rapport": 3,
     "craft": 2,
     "plan": 4,
     "obey": 1,
@@ -7806,7 +7794,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 47,
+    "read": 48,
     "found": 2,
     "last": [
       {
@@ -8044,20 +8032,20 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 1,
+  "_ideaAgo": 2,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 25,
-    "choices": 94,
-    "fitting": 46,
-    "hardestFits": 24,
-    "hard": 25,
-    "withCompany": 25,
+    "turns": 26,
+    "choices": 98,
+    "fitting": 47,
+    "hardestFits": 25,
+    "hard": 26,
+    "withCompany": 26,
     "theirs": 9,
     "reach": 1
   },
   "_choiceLed": [
-    "spoken-tally",
+    "",
     "",
     ""
   ],
@@ -8211,6 +8199,28 @@
       "saw": [
         "marrow"
       ]
+    },
+    {
+      "id": "due-5",
+      "text": "Maren owes Pell Anselm two scrip for his open-end mend lesson, payable at first light tomorrow along with a scrip's worth of new cord.",
+      "due": "at first light tomorrow",
+      "day": 2,
+      "from": 77,
+      "till": 80,
+      "d": 3,
+      "part": "first light",
+      "owes": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "to": {
+        "id": null,
+        "name": "Pell Anselm"
+      },
+      "at": "Pell's Tar Kettle",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "_continuity": {
@@ -8280,11 +8290,5 @@
       "mintedAt": 2,
       "discovered": true
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }

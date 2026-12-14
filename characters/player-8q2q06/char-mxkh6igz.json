@@ -2526,7 +2526,7 @@
         "locationId": "harmonic_heights_terrace",
         "day": 7
       },
-      "relationship": -1,
+      "relationship": -2,
       "history": [
         "[d7] Came down from the crest after the tone stopped and stopped short of the parcel, showing an open hand toward where Vell and Quill lie.",
         "[d7] Answered Vell's call across the cut: the drift is fed water and what the water was asked to carry; the line was failing already and he only chose where it would fail. He stopped there and kept his hand raised."
@@ -2560,8 +2560,25 @@
             "how": "you lay hidden and watched him come for the parcel",
             "want": "complete the bargain with Ansel without exposure",
             "from": "mind"
+          },
+          {
+            "day": 7,
+            "scene": "17:7",
+            "turn": 11,
+            "did": "crossed",
+            "by": -1,
+            "how": "you called across the cut asking what the drift is being fed",
+            "want": "keep what lies behind the coin and the bargain hidden",
+            "from": "mind",
+            "secret": true
           }
-        ]
+        ],
+        "against": {
+          "quest": "the-choir-that-means-nothing",
+          "title": "The Choir That Means Nothing",
+          "day": 7,
+          "want": "keep what lies behind the coin and the bargain hidden"
+        }
       }
     }
   },
@@ -10698,8 +10715,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797290515703,
-  "rev": 524,
+  "updatedAt": 1797290537171,
+  "rev": 527,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -16299,7 +16316,8 @@
       "at": "harmonic_heights_terrace",
       "room": "The Low Yard Gate",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "bent": 1
     }
   ],
   "_caseNo": 16,
@@ -16337,15 +16355,15 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 19,
+    "asked": 20,
     "failed": 0,
-    "ms": 27712,
-    "read": 62217,
-    "wrote": 1277,
+    "ms": 29292,
+    "read": 65151,
+    "wrote": 1384,
     "against": 1,
     "out": 1,
     "untold": 0,
-    "dropped": 8,
+    "dropped": 9,
     "log": [
       {
         "day": 7,
@@ -16416,12 +16434,18 @@
         "kind": "out",
         "words": "The thin man in the grey coat set the coin under the bucket himself—narrow-toed, square-heeled boot matching the print at the bend",
         "why": "those words aren't in the telling"
+      },
+      {
+        "day": 7,
+        "kind": "out",
+        "words": "the rope line was failing long before any hand touched it, and that he only chose where it would fail",
+        "why": "those words aren't in the telling"
       }
     ]
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 10,
+    "asked": 11,
     "failed": 2,
     "mystery": 8,
     "back": 8,
@@ -16433,9 +16457,9 @@
     "answered": 1,
     "letGo": 0,
     "left": 0,
-    "ms": 304847,
-    "read": 59742,
-    "wrote": 26006,
+    "ms": 326227,
+    "read": 66082,
+    "wrote": 27764,
     "log": [
       {
         "day": 7,
@@ -16570,12 +16594,19 @@
         "is": "over",
         "by": "told",
         "beats": 13
+      },
+      {
+        "day": 7,
+        "id": "m16",
+        "ask": "who the thin man in the grey coat is, and why he came down for the parcel in plain sight",
+        "is": "bent",
+        "to": "What the Water Remembers"
       }
     ],
     "cut": 5,
     "cold": 0,
     "moved": 0,
-    "bent": 4
+    "bent": 5
   },
   "_routes": {
     "acts": 19,
@@ -16592,7 +16623,7 @@
         "costed": 18,
         "plain": 106271,
         "kept": 1005467,
-        "checked": 17,
+        "checked": 18,
         "read": 536807,
         "against": 1
       }
@@ -16685,14 +16716,14 @@
     },
     "n": 11,
     "since": "2026-12-14T23:05:27.540Z",
-    "beats": 11,
-    "asked": 10,
+    "beats": 12,
+    "asked": 11,
     "failed": 0,
-    "ms": 16015,
-    "read": 13448,
-    "wrote": 1313,
+    "ms": 17640,
+    "read": 14698,
+    "wrote": 1452,
     "up": 1,
-    "down": 1,
+    "down": 2,
     "held": 6,
     "talk": 0,
     "moves": [
@@ -16793,6 +16824,19 @@
         "how": "you lay hidden and watched him come for the parcel",
         "held": "",
         "from": "mind"
+      },
+      {
+        "day": 7,
+        "id": "thin-man-grey-coat",
+        "name": "The Thin Man in",
+        "was": -1,
+        "by": -1,
+        "now": -2,
+        "want": "keep what lies behind the coin and the bargain hidden",
+        "how": "you called across the cut asking what the drift is being fed",
+        "held": "",
+        "from": "mind",
+        "secret": true
       }
     ],
     "refused": [

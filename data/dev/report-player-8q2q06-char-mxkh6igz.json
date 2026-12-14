@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "dev_report",
-  "at": "2026-12-14T00:21:05.443Z",
+  "at": "2026-12-14T00:21:32.908Z",
   "build": "2.33.12",
   "field": null,
   "character": {
@@ -9,9 +9,9 @@
     "name": "Vell Saumblau",
     "playerKey": "player-8q2q06",
     "level": 10,
-    "rev": 421,
+    "rev": 423,
     "day": 7,
-    "turns": 126,
+    "turns": 127,
     "countingSince": "2026-12-12T13:54:32.024Z",
     "countsCoverWholeLife": false
   },
@@ -23,7 +23,7 @@
   },
   "names": {
     "since": "2026-12-13T15:09:54.038Z",
-    "read": 63,
+    "read": 64,
     "found": 4,
     "last": [
       {
@@ -422,13 +422,13 @@
     }
   },
   "choices": {
-    "turns": 20,
-    "choices": 68,
-    "fitting": 56,
-    "hardestFits": 18,
-    "hard": 13,
-    "withCompany": 20,
-    "theirs": 12,
+    "turns": 21,
+    "choices": 71,
+    "fitting": 58,
+    "hardestFits": 19,
+    "hard": 14,
+    "withCompany": 21,
+    "theirs": 13,
     "reach": 0
   },
   "telling": {
@@ -714,22 +714,66 @@
       "id": "hides-166-0-that-i-am-lonelier-than-i-let-on",
       "text": "that I am lonelier than I let on, and that the walking suits me because staying always costs more",
       "why": "first"
+    },
+    {
+      "at": "2026-12-14T00:21:12.259Z",
+      "day": 167,
+      "npcId": "store-keepers-second",
+      "who": "Berrin Haskeld Orrow",
+      "kind": "wants",
+      "op": "added",
+      "id": "wants-167-0-a-tally-board-that-is-never-ques",
+      "text": "a tally-board that is never questioned, every row true and mine",
+      "why": "first"
+    },
+    {
+      "at": "2026-12-14T00:21:12.259Z",
+      "day": 167,
+      "npcId": "store-keepers-second",
+      "who": "Berrin Haskeld Orrow",
+      "kind": "fears",
+      "op": "added",
+      "id": "fears-167-0-being-made-the-instrument-of-som",
+      "text": "being made the instrument of someone else's lie and left to answer for it alone",
+      "why": "first"
+    },
+    {
+      "at": "2026-12-14T00:21:12.259Z",
+      "day": 167,
+      "npcId": "store-keepers-second",
+      "who": "Berrin Haskeld Orrow",
+      "kind": "refuses",
+      "op": "added",
+      "id": "refuses-167-0-to-put-my-name-under-another-man",
+      "text": "to put my name under another man's erasure — except I already have, once, tonight",
+      "why": "first"
+    },
+    {
+      "at": "2026-12-14T00:21:12.259Z",
+      "day": 167,
+      "npcId": "store-keepers-second",
+      "who": "Berrin Haskeld Orrow",
+      "kind": "hides",
+      "op": "added",
+      "id": "hides-167-0-that-i-keep-a-second-tally-in-my",
+      "text": "that I keep a second tally, in my own hand, at the back of my coat",
+      "why": "first"
     }
   ],
   "ops": {
     "emitted": {
-      "sceneSummary": 126,
-      "choices": 125,
-      "questUpdates": 112,
-      "scene": 125,
+      "sceneSummary": 127,
+      "choices": 126,
+      "questUpdates": 113,
+      "scene": 126,
       "factUpdates": 85,
       "codexUpdates": 84,
       "placeUpdates": 46,
-      "sceneEnded": 114,
+      "sceneEnded": 115,
       "generateRequest": 2,
-      "characterDeltas": 99,
-      "npcUpdates": 112,
-      "timeOps": 100,
+      "characterDeltas": 100,
+      "npcUpdates": 113,
+      "timeOps": 101,
       "_engineClosedScene": 7,
       "ledgerEvents": 7,
       "gambitApt": 1,

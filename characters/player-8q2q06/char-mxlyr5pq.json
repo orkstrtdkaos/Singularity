@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 3,
-  "xp": 222,
+  "xp": 233,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -86,7 +86,7 @@
   "maxHealth": 48,
   "health": 48,
   "maxEnergy": 118,
-  "energy": 113,
+  "energy": 111,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -142,13 +142,22 @@
   "startingLocation": "wellspring",
   "activeScene": {
     "locationId": "wellspring",
-    "turns": [],
+    "turns": [
+      {
+        "player": "Read the shed's own ground for a lid and a ring before you say another word",
+        "summary": "In the net-menders' shed Maren read the floor with True Figure and found a fully closed ring along the back wall, the whole counterpart to the open gaps, while the net-mender watched and said nothing.",
+        "narration": "You carry Carol's lamp up the slope with the evening going orange behind the drying nets, and you set it on the trestle inside the net-menders' shed. Before you say a word to the woman bent over her half-closed hoop of cord, you lower yourself to a crouch and lay your palm flat on the boards by the back wall. The ground here is not Pell's. Where the ground is lid and ring, the boards sit loose over soft earth; here they ring dull and hard, and the damp that creeps through the other sheds has not reached this floor.\n\nThere is no lid and no ring. What your sight finds is the opposite of a gap: a shut line pressed into the earth a hand's width under the boards, one full figure, closed at every band, and so quiet that you nearly read it as plain ground. It lies along the back wall and runs straight toward the water side, the shape of the others turned inside out. The ones you have met are open one cord short. This one is whole.\n\nThe net-mender has not looked up. Her hands have stopped on the cord, and the pause is long enough that she is not mending, she is waiting to see what you do with your palm on her floor. Marrow shifts on the drying rack behind you and keeps its silence, which has its own timing. Down the slope the tide is loud, and the lamp on the trestle throws your shadow across the closed line.",
+        "degree": "success",
+        "at": "2026-12-14T14:55:10.038Z",
+        "day": 2
+      }
+    ],
     "lastTurn": {
-      "narration": "You take your palm off the packed ground and sit back on your heels with the notebook across your knee. The ring is already there in your head, so you set it down as it lies: six bands and four and six, the wind running one way, the last band stopped one cord short, and the gap turned to the water. You note where it sits against the posts, a hand's width in, and where the kettle's coals throw their heat across it. Each count you say under your breath, and Pell Anselm, behind you, answers each back without being asked. It holds the first time through, and the page matches the ground.\n\nYou close the cover and look up at him. \"I won't open it, Pell,\" you say. \"I want to know what it is first, and I want to know who put it here. That's all this is.\" His shoulders let go a little. He looks at the corner and then at the paddle in his fist, and says only, \"Leave the tar off it, then.\" He does not thank you, and you do not need him to.\n\nYou take the stool's edge to rise, one hand against your bound rib, and step out from under the lean-to into the flat afternoon light. The netting sheds run on up the slope in a crooked row, nets hung out to drip and the tide loud behind you. You ask him which shed above the walk belongs to the net-menders, and he points with the paddle, three roofs up, where a woman is bent over a trestle with a half-closed hoop of cord. You walk up and ask her, plainly, whether anyone in the quarter keeps a corner they never tar. She does not answer at once. Her hands stop on the cord. Then she says, \"Ask me who keeps one they do,\" and goes on working.",
-      "sceneSummary": "Maren copied the buried ring into her notebook, told Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner.",
+      "narration": "You carry Carol's lamp up the slope with the evening going orange behind the drying nets, and you set it on the trestle inside the net-menders' shed. Before you say a word to the woman bent over her half-closed hoop of cord, you lower yourself to a crouch and lay your palm flat on the boards by the back wall. The ground here is not Pell's. Where the ground is lid and ring, the boards sit loose over soft earth; here they ring dull and hard, and the damp that creeps through the other sheds has not reached this floor.\n\nThere is no lid and no ring. What your sight finds is the opposite of a gap: a shut line pressed into the earth a hand's width under the boards, one full figure, closed at every band, and so quiet that you nearly read it as plain ground. It lies along the back wall and runs straight toward the water side, the shape of the others turned inside out. The ones you have met are open one cord short. This one is whole.\n\nThe net-mender has not looked up. Her hands have stopped on the cord, and the pause is long enough that she is not mending, she is waiting to see what you do with your palm on her floor. Marrow shifts on the drying rack behind you and keeps its silence, which has its own timing. Down the slope the tide is loud, and the lamp on the trestle throws your shadow across the closed line.",
+      "sceneSummary": "In the net-menders' shed Maren read the floor with True Figure and found a fully closed ring along the back wall, the whole counterpart to the open gaps, while the net-mender watched and said nothing.",
       "choices": [
         {
-          "label": "Read the shed's own ground for a lid and a ring before you say another word",
+          "label": "Say the closed ring aloud band by band, so the net-mender must answer each count and show what she knows",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {},
@@ -156,10 +165,10 @@
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "careful"
+            "plan"
           ],
-          "abilityId": "the_true_figure",
-          "spend": "conserve",
+          "abilityId": "spoken-tally",
+          "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
@@ -167,7 +176,7 @@
           "_n": 1
         },
         {
-          "label": "Ask the net-mender who in the quarter does tar every corner, and why",
+          "label": "Ask the net-mender plainly whose shed this is and how long that back wall has been shut",
           "attribute": "social",
           "subAttribute": "rapport",
           "axes": {},
@@ -175,7 +184,7 @@
           "opposedDifficulty": null,
           "intentTags": [
             "persuade",
-            "scout"
+            "careful"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -186,33 +195,15 @@
           "_n": 0
         },
         {
-          "label": "Lay your notebook open beside the net-mender's cord and compare her open ends against every gap you have drawn",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "hard",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "plan"
-          ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Ask Marrow what is ending under the quarter's corners",
-          "attribute": "social",
-          "subAttribute": "rapport",
+          "label": "Leave the floor alone, copy the closed line into your notebook, and tell Pell what you found before first light",
+          "attribute": "practical",
+          "subAttribute": "craft",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout"
+            "careful",
+            "plan"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -220,133 +211,151 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "Ask me before you go knocking on sheds. Something here is going slowly, and I would sooner tell you which corner than have you guess."
+          "_n": 3
+        },
+        {
+          "label": "Draw the whole ring, open and closed, into one picture and name what the closed one holds shut and what the open ones let out",
+          "attribute": "mental",
+          "subAttribute": "insight",
+          "axes": {},
+          "difficulty": "hard",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "study",
+            "risky"
+          ],
+          "abilityId": "pattern_sense",
+          "spend": "surge",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "_n": 2
         }
       ],
       "deeds": [],
       "characterDeltas": {
-        "health": 0,
-        "energy": 0,
-        "xp": 0
+        "xp": 6
       },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren copied the buried ring under Pell's corner into her notebook, promised Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner."
+          "note": "Maren read the net-menders' shed floor and found a fully closed ring along the back wall, the whole counterpart to the open gaps she has been tracing."
         }
       ],
-      "npcUpdates": [
-        {
-          "op": "update",
-          "npcId": "pell-anselm",
-          "here": true,
-          "note": "Maren told him she would not open the ring; he asked her to leave the tar off the corner and pointed her to the net-menders' shed.",
-          "relationshipDelta": 1
-        }
-      ],
+      "stageOps": [],
+      "scene": {
+        "setting": "Inside the net-menders' shed three roofs up from Pell Anselm's lean-to in Wellspring's fishers' quarter, evening. Nets drip along the rafters; tar, salt and wet cord hang in the air and the tide is loud below. Carol's lamp stands on the trestle. Maren is crouched by the back wall with her palm on the boards.",
+        "npcsPresent": [
+          {
+            "name": "the net-mender at the trestle",
+            "state": "hands stopped on a half-closed hoop of cord, watching Maren's palm on her floor and not yet answering"
+          },
+          {
+            "name": "Marrow",
+            "state": "perched on a drying rack behind Maren, silent"
+          }
+        ],
+        "objects": [
+          "Maren's closed notebook",
+          "Carol's lamp on the trestle",
+          "the trestle and half-closed hoop of cord",
+          "drying nets on racks",
+          "the back wall boards, ringing dull and hard over a closed line"
+        ],
+        "threads": [
+          "why the shed's ring is closed when the others are open one cord short",
+          "what the closed ring holds shut and where it runs toward the water",
+          "the net-mender's silence and how much she knows",
+          "the two scrip and the cord owed to Pell at first light",
+          "Carol's binding to be looked at at first light"
+        ]
+      },
+      "npcUpdates": [],
       "factUpdates": [
         {
           "op": "add",
-          "text": "Maren copied the buried ring under Pell Anselm's untarred corner into her notebook and told Pell she would not open it; Pell asked her to leave the tar off it.",
-          "by": "Maren Tollaway",
-          "to": "the buried ring",
-          "at": "Pell's Tar Kettle",
+          "text": "A fully closed ring, every band shut with no gap, lies a hand's width under the boards along the back wall of the net-menders' shed, running toward the water side; it is the closed counterpart to the open-gapped spirals.",
+          "by": "unknown maker",
+          "to": "the ground under the net-menders' shed",
+          "at": "the net-menders' shed",
           "seenBy": [
-            "Pell Anselm",
+            "Maren Tollaway",
             "Marrow"
           ]
         }
       ],
       "placeUpdates": [
         {
-          "note": "The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it."
+          "note": "Maren read the net-menders' shed floor with True Figure and found a fully closed ring under the back wall, the whole counterpart to the open-gapped spirals.",
+          "subPlace": {
+            "name": "The Net-Menders' Shed",
+            "parent": "wellspring",
+            "note": "A drip-hung shed three roofs up from Pell's lean-to, with a fully closed ring under its back wall.",
+            "visited": true
+          }
         }
       ],
-      "codexUpdates": [],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "A fully closed ring lies under the net-menders' shed back wall, running toward the water: the complete counterpart to the open-gapped spirals, so the ring system includes both open and shut figures.",
+          "links": [
+            "wellspring",
+            "pell-anselm"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "copying the ring and walking up to the next shed"
+        "why": "a few quiet minutes reading the floor"
       },
-      "scene": {
-        "setting": "Late afternoon outside the net-menders' shed three roofs up from Pell Anselm's lean-to in Wellspring's fishers' quarter. Nets hang out to drip along the crooked row of sheds; tar, salt and wet cord hang in the air and the tide is loud below. Carol's lamp is still with Maren.",
-        "npcsPresent": [
-          {
-            "name": "Pell Anselm",
-            "state": "back at his kettle, watching Maren go up the slope"
-          },
-          {
-            "name": "the net-mender at the trestle",
-            "state": "bent over a half-closed hoop of cord, hands stopped, not yet answering"
-          },
-          {
-            "name": "Marrow",
-            "state": "perched on a drying rack near Maren, silent"
-          }
-        ],
-        "objects": [
-          "Maren's closed notebook",
-          "Carol's lamp",
-          "the net-mender's trestle and half-closed hoop of cord",
-          "drying nets on racks"
-        ],
-        "threads": [
-          "who else in the quarter keeps a corner they never tar",
-          "what the buried ring was made to let through, and who set it under Pell's corner",
-          "the two scrip and the cord owed to Pell at first light",
-          "Carol's binding to be looked at at first light"
-        ]
-      },
-      "sceneEnded": true,
+      "sceneEnded": false,
       "_tags": {
         "tagged": 0,
-        "said": 1,
+        "said": 2,
         "bare": [
-          "Pell Anselm"
+          "Carol",
+          "Pell"
         ],
         "bad": 0
-      },
-      "_beats": 14,
-      "_engineClosedScene": 14
+      }
     },
     "sceneState": {
-      "setting": "Late afternoon outside the net-menders' shed three roofs up from Pell Anselm's lean-to in Wellspring's fishers' quarter. Nets hang out to drip along the crooked row of sheds; tar, salt and wet cord hang in the air and the tide is loud below. Carol's lamp is still with Maren.",
+      "setting": "Inside the net-menders' shed three roofs up from Pell Anselm's lean-to in Wellspring's fishers' quarter, evening. Nets drip along the rafters; tar, salt and wet cord hang in the air and the tide is loud below. Carol's lamp stands on the trestle. Maren is crouched by the back wall with her palm on the boards.",
       "npcsPresent": [
         {
-          "name": "Pell Anselm",
-          "state": "back at his kettle, watching Maren go up the slope"
-        },
-        {
           "name": "the net-mender at the trestle",
-          "state": "bent over a half-closed hoop of cord, hands stopped, not yet answering"
+          "state": "hands stopped on a half-closed hoop of cord, watching Maren's palm on her floor and not yet answering"
         },
         {
           "name": "Marrow",
-          "state": "perched on a drying rack near Maren, silent"
+          "state": "perched on a drying rack behind Maren, silent"
         }
       ],
       "objects": [
         "Maren's closed notebook",
-        "Carol's lamp",
-        "the net-mender's trestle and half-closed hoop of cord",
-        "drying nets on racks"
+        "Carol's lamp on the trestle",
+        "the trestle and half-closed hoop of cord",
+        "drying nets on racks",
+        "the back wall boards, ringing dull and hard over a closed line"
       ],
       "threads": [
-        "who else in the quarter keeps a corner they never tar",
-        "what the buried ring was made to let through, and who set it under Pell's corner",
+        "why the shed's ring is closed when the others are open one cord short",
+        "what the closed ring holds shut and where it runs toward the water",
+        "the net-mender's silence and how much she knows",
         "the two scrip and the cord owed to Pell at first light",
         "Carol's binding to be looked at at first light"
       ]
     },
-    "beats": 0,
+    "beats": 1,
     "subPlace": {
-      "slug": "pell-s-tar-kettle",
-      "name": "Pell's Tar Kettle",
+      "slug": "the-net-menders-shed",
+      "name": "The Net-Menders' Shed",
       "day": 2
     }
   },
@@ -354,7 +363,8 @@
     "schemaVersion": 1,
     "day": 2,
     "hour": 18,
-    "realAnchor": null
+    "realAnchor": null,
+    "part": 0.25
   },
   "companions": [
     "marrow"
@@ -516,14 +526,14 @@
         "s1"
       ],
       "progress": [
-        "Maren offered Pell Anselm a scrip's worth of new cord for a lesson in his open-end mending.",
         "Pell Anselm says no mending hand tied the cord spiral and that the open band is left open so something can leave; the quarter has turned its eye from the third post for generations.",
         "Pell Anselm agreed, for deferred coin, to show Maren how to mend round an open net-end and left the end open and tucked.",
         "Maren read Pell's open-end mend with Order-Sense and found it works by letting a load pass round the gap; she set it against the cord spiral and understood its water-facing gap as a way meant for something to leave.",
         "Maren read the cord and stone spirals as one made system and surged past what she could verify: a firm line between the two known gaps and several guessed gaps she cannot yet tell from the real ones.",
         "Maren spoke each gap aloud and had Pell Anselm answer it back; three gaps now hold (stone, cord, and one under Pell's kettle floor) and the other guessed gaps are ruled out.",
         "Maren read the buried ring under Pell's untarred corner with True Figure; its gap faces the water, the same wind as the other two.",
-        "Maren copied the buried ring under Pell's corner into her notebook, promised Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner."
+        "Maren copied the buried ring under Pell's corner into her notebook, promised Pell she would not open it, and went up to the net-menders' shed to ask who else keeps an untarred corner.",
+        "Maren read the net-menders' shed floor and found a fully closed ring along the back wall, the whole counterpart to the open gaps she has been tracing."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -713,7 +723,6 @@
     "wellspring": {
       "visits": 1,
       "notes": [
-        "[d1] Maren tried to read the soundless gap directly with Numen-Sense; the hall's feeling stops at its lip and the reading returns nothing of the gap itself.",
         "[d1] Route from the soundless gap along the arcade's wall side: nine lamp-niches, then the floor tilts toward the water and the east stair.",
         "[d1] Maren found a shorter line along the arcade's wall side from the soundless gap to the ninth lamp-niche, by walking the level stretches between the bunched niches; it runs through a gap between two weeping groups.",
         "[d1] Maren reached the lit netting shed and paid Carol Lyall for her rib.",
@@ -724,7 +733,8 @@
         "[d2] Pell Anselm says the fishers' quarter has avoided the third post and the spirals since before the stone one was carved on the Tide Steps.",
         "[d2] The untarred packed-earth corner of Pell's lean-to is a third real gap of the spiral ring; the ground there drinks tar.",
         "[d2] A buried ring lies under the untarred packed-earth corner of Pell's lean-to, open at a gap that faces the water.",
-        "[d2] The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it."
+        "[d2] The buried ring under Pell's untarred corner has been copied into Maren's notebook; Pell asked that the tar stay off it.",
+        "[d2] Maren read the net-menders' shed floor with True Figure and found a fully closed ring under the back wall, the whole counterpart to the open-gapped spirals."
       ],
       "flags": {
         "third_post_made_thing_found": "true",
@@ -787,11 +797,19 @@
           "lastSeen": 2,
           "visited": true,
           "note": "An open lean-to three sheds up from the piling ladder, where Pell Anselm boils tar and mends nets."
+        },
+        "the-net-menders-shed": {
+          "name": "The Net-Menders' Shed",
+          "parentId": "wellspring",
+          "day": 2,
+          "lastSeen": 2,
+          "visited": true,
+          "note": "A drip-hung shed three roofs up from Pell's lean-to, with a fully closed ring under its back wall."
         }
       },
       "lastEntered": {
-        "slug": "pell-s-tar-kettle",
-        "name": "Pell's Tar Kettle",
+        "slug": "the-net-menders-shed",
+        "name": "The Net-Menders' Shed",
         "day": 2
       },
       "vectorsKnown": [
@@ -2210,7 +2228,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 57,
+    "turnsSinceOffer": 58,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5287,7 +5305,8 @@
           "[d2] An open, tucked band passes a load round its gap instead of pinning it; the cord spiral's water-facing gap works the same way and looks made to let something leave toward the water.",
           "[d2] The cord spiral and the stone spiral read as two ends of one made system, each with its last band left one cord short; the pattern seems to want a ring of gaps, but only two are verified and the rest are Maren's unconfirmed guesses.",
           "[d2] The spirals form a ring of gaps; three are verified (stone gap facing the arcade, cord gap facing the water, and one under Pell Anselm's untarred kettle corner), and the other guessed gaps were ruled out by speaking each aloud and having Pell answer it back.",
-          "[d2] Under the untarred corner of Pell Anselm's lean-to a buried ring is open at one gap facing the water, in the same wind as the stone and cord spirals; True Figure shows its shape but not its purpose or its maker."
+          "[d2] Under the untarred corner of Pell Anselm's lean-to a buried ring is open at one gap facing the water, in the same wind as the stone and cord spirals; True Figure shows its shape but not its purpose or its maker.",
+          "[d2] A fully closed ring lies under the net-menders' shed back wall, running toward the water: the complete counterpart to the open-gapped spirals, so the ring system includes both open and shut figures."
         ],
         "links": [
           "wellspring",
@@ -5935,14 +5954,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 23.397846649643807,
-    "risky": 4.783106928380061,
-    "social": 9.427488027475473,
-    "cautious": 13.892509043868419,
-    "strategic": 7.358610908781359,
-    "generous": 10.318778423867986,
-    "craft": 0.940571256063371,
-    "carousing": 0.7195483871809846
+    "cerebral": 23.81290048340271,
+    "risky": 4.663529255170559,
+    "social": 9.191800826788587,
+    "cautious": 14.545196317771708,
+    "strategic": 7.174645636061825,
+    "generous": 10.060808963271286,
+    "craft": 0.9170569746617867,
+    "carousing": 0.70155967750146
   },
   "aptitudes": [
     "scholar",
@@ -5951,7 +5970,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 48,
+  "actionCount": 49,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6250,8 +6269,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797260069240,
-  "rev": 179,
+  "updatedAt": 1797260110038,
+  "rev": 180,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6947,542 +6966,554 @@
         "pell-anselm",
         "marrow"
       ]
+    },
+    {
+      "id": "f35",
+      "text": "A fully closed ring, every band shut with no gap, lies a hand's width under the boards along the back wall of the net-menders' shed, running toward the water side; it is the closed counterpart to the open-gapped spirals.",
+      "day": 2,
+      "subjectId": null,
+      "by": "unknown maker",
+      "to": "the ground under the net-menders' shed",
+      "at": "the net-menders' shed",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 57
+    "the_feeling_coast": 58
   },
   "_promptRows": {
     "character": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "location": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "region": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "mapHere": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "groundDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "seats": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "lore": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "traditionMotiveDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "sheetsDetail": {
-      "reached": 57,
-      "produced": 33
+      "reached": 58,
+      "produced": 34
     },
     "rules": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "recentTurns": {
-      "reached": 57,
-      "produced": 54
+      "reached": 58,
+      "produced": 55
     },
     "timeLabel": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "npcRegistryDetail": {
-      "reached": 57,
-      "produced": 56
+      "reached": 58,
+      "produced": 57
     },
     "mintedUnmetDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 57,
-      "produced": 24
+      "reached": 58,
+      "produced": 25
     },
     "traditionVocab": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "standingDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "recalledDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "caravansDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "presenceDetail": {
-      "reached": 57,
-      "produced": 23
+      "reached": 58,
+      "produced": 24
     },
     "worthHereDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "sceneState": {
-      "reached": 57,
-      "produced": 54
+      "reached": 58,
+      "produced": 55
     },
     "holdingsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "archDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "debtsDetail": {
-      "reached": 57,
-      "produced": 2
+      "reached": 58,
+      "produced": 3
     },
     "carriedDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "questsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "structuredQuestsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "traditionArcDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "companionsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "placeMemoryDetail": {
-      "reached": 57,
-      "produced": 56
+      "reached": 58,
+      "produced": 57
     },
     "agesMissingDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 1
     },
     "newsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "worldArcsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "legendsPursuableDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "reachableDeadDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "resolution": {
-      "reached": 57,
-      "produced": 48
+      "reached": 58,
+      "produced": 49
     },
     "playerInput": {
-      "reached": 57,
+      "reached": 58,
       "produced": 9
     },
     "exactWords": {
-      "reached": 57,
+      "reached": 58,
       "produced": 10
     },
     "travelDirective": {
-      "reached": 57,
+      "reached": 58,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 2
     },
     "encounterOfferDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 3
     },
     "fightFramingDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 12
     },
     "teacherOfferDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 57,
-      "produced": 19
+      "reached": 58,
+      "produced": 20
     },
     "pairDetail": {
-      "reached": 57,
-      "produced": 46
+      "reached": 58,
+      "produced": 47
     },
     "heldDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 57,
-      "produced": 46
+      "reached": 58,
+      "produced": 47
     },
     "claimsDetail": {
-      "reached": 57,
-      "produced": 22
+      "reached": 58,
+      "produced": 23
     },
     "evolvedItemsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "perilNote": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 57,
-      "produced": 56
+      "reached": 58,
+      "produced": 57
     },
     "heldMeetDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "teacherDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "availableEncounters": {
-      "reached": 57,
-      "produced": 51
+      "reached": 58,
+      "produced": 52
     },
     "partyDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "registerDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "legendDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 57,
-      "produced": 33
+      "reached": 58,
+      "produced": 34
     },
     "assignmentsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "schoolsDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "sharedCanonDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "wishesDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "benchDetail": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "housesHereDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 57,
-      "produced": 57
+      "reached": 58,
+      "produced": 58
     },
     "jobsDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 57,
+      "reached": 58,
       "produced": 25
     },
     "lastSceneDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 2
     },
     "npcMindDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "askAlongDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 42,
-      "produced": 38
+      "reached": 43,
+      "produced": 39
     },
     "choiceWaysDetail": {
-      "reached": 34,
-      "produced": 34
+      "reached": 35,
+      "produced": 35
     },
     "mindHeldDetail": {
-      "reached": 34,
+      "reached": 35,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 29,
+      "reached": 30,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 29,
-      "produced": 24
+      "reached": 30,
+      "produced": 25
     },
     "comingDetail": {
-      "reached": 24,
-      "produced": 23
+      "reached": 25,
+      "produced": 24
     },
     "foeMindDetail": {
-      "reached": 24,
+      "reached": 25,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 24,
+      "reached": 25,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 21,
+      "reached": 22,
       "produced": 0
     },
     "whichOneDetail": {
-      "reached": 3,
+      "reached": 4,
       "produced": 0
     }
   },
@@ -7549,13 +7580,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T14:54:28.602Z",
+      "lastAt": "2026-12-14T14:55:09.857Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 57
+      "beats": 58
     }
   ],
-  "_sincePair": 32,
+  "_sincePair": 33,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7564,14 +7595,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Have Carol call the bands back one more time and fix the cord-wound direction into the notebook against the stone version",
-      "summary": "Maren had Carol call the bands again to fix the cord's wind against the stone spiral, but the two directions would not stay apart in her notebook and the attempt failed.",
-      "narration": "You ask Carol to call the bands back one more time, and she does, six and four and six, her voice flat and steady over the slow water. You hold the notebook against your knee and try to set the wind of the cord beside the cut of the stone, so the two directions sit on one page. It does not take. Somewhere in the second band the stone version slides out from under the cord, and when you look down you have drawn the same wind twice, in the same hand. Your wrist is steady and your count is right. The two will not stay in your head at once.\n\nCarol stops mid-count when she sees your pencil hang. \"That's the third time that band's come out the same,\" she says. \"Cord or stone, it goes the one way for you.\" She is right, and the ache behind your eyes comes back with it. Marrow has not moved from its place by the lamp, and the tide drags a green strand of weed along the third post and lets it go.",
-      "degree": "failure",
-      "at": "2026-12-14T08:51:20.350Z",
-      "day": 2
-    },
     {
       "player": "I close the notebook before it can turn on me again. \"Enough. It won't sit still for me twice.\" I press one scrip into Carol's palm for the lamp oil and the long count, then ask her plainly who in the fishers' quarter ties cord in six and four and six, and whether anyone mends a net with the last band left open.",
       "summary": "Maren shut the notebook, paid Carol a scrip for lamp oil and the long count, and was pointed to Pell Anselm, who mends around open net-ends.",
@@ -7663,20 +7686,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 50,
-    "choices": 50,
-    "characterDeltas": 43,
-    "scene": 50,
+    "sceneSummary": 51,
+    "choices": 51,
+    "characterDeltas": 44,
+    "scene": 51,
     "npcUpdates": 41,
-    "codexUpdates": 24,
-    "placeUpdates": 16,
-    "timeOps": 35,
-    "sceneEnded": 43,
-    "questUpdates": 34,
+    "codexUpdates": 25,
+    "placeUpdates": 17,
+    "timeOps": 36,
+    "sceneEnded": 44,
+    "questUpdates": 35,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 26,
+    "factUpdates": 27,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7685,11 +7708,11 @@
     "moveTo": 1,
     "discovery": 1,
     "exchangeOps": 1,
-    "_tags": 3,
+    "_tags": 4,
     "ledgerEvents": 1,
     "_beats": 1
   },
-  "_opTurns": 50,
+  "_opTurns": 51,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T14:51:44.553Z",
@@ -7799,8 +7822,8 @@
   },
   "skillUses": {
     "persuade": 7,
-    "careful": 26,
-    "study": 23,
+    "careful": 27,
+    "study": 24,
     "scout": 8,
     "travel": 6,
     "help": 12,
@@ -7831,7 +7854,7 @@
       "named_exclusion": 4,
       "solved_route": 8,
       "spoken-tally": 2,
-      "the_true_figure": 1
+      "the_true_figure": 2
     },
     "coActivations": {},
     "aspirations": [],
@@ -7976,7 +7999,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 53,
+    "read": 54,
     "found": 2,
     "last": [
       {
@@ -8052,43 +8075,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 38,
+    "asked": 39,
     "failed": 0,
-    "ms": 38755,
-    "read": 105919,
-    "wrote": 1607,
-    "gave": 210,
+    "ms": 39706,
+    "read": 109345,
+    "wrote": 1660,
+    "gave": 217,
     "untold": 12,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-14T12:50:47.881Z",
-        "ms": 935,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Pell Anselm told Maren that he mends round open net-ends because the nets come to him already broken, and that the…"
-          },
-          {
-            "text": "Maren compared the Tide Steps spiral with the made thing's bands and found the same band counts and wind, with the…"
-          },
-          {
-            "text": "Maren copied the made thing's bands from life with Carol calling each count back, and can now hold the pattern: its…"
-          },
-          {
-            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
-          },
-          {
-            "text": "Pell Anselm says the fishers' quarter has avoided the third post and the spirals since before the stone one was carved…"
-          },
-          {
-            "text": "Maren tried to read the made thing's whole structure and what it holds shut; the thing turns her attention aside, and…"
-          },
-          {
-            "text": "At first light Maren went down to the piling walk with Carol Lyall holding the lamp and calling each count back, and…"
-          }
-        ]
-      },
       {
         "at": "2026-12-14T12:52:33.550Z",
         "ms": 1086,
@@ -8210,6 +8205,34 @@
             "text": "Maren worked out that Pell's open, tucked net-end works by letting the load pass round the gap, and that the cord…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T14:54:53.171Z",
+        "ms": 951,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Maren copied the made thing's bands from life with Carol calling each count back, and can now hold the pattern: its…"
+          },
+          {
+            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
+          },
+          {
+            "text": "Maren read the cord spiral and the stone spiral as one made system with a ring of gaps; only the stone gap (facing the…"
+          },
+          {
+            "text": "Maren compared the Tide Steps spiral with the made thing's bands and found the same band counts and wind, with the…"
+          },
+          {
+            "text": "Maren tried to read the made thing's whole structure and what it holds shut; the thing turns her attention aside, and…"
+          },
+          {
+            "text": "Pell Anselm said: \"Pell Anselm says his mother taught him that an open net-end is left open so something can leave…"
+          },
+          {
+            "text": "Pell Anselm told Maren that he mends round open net-ends because the nets come to him already broken, and that the…"
+          }
+        ]
       }
     ]
   },
@@ -8217,22 +8240,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 31,
-    "choices": 117,
-    "fitting": 56,
-    "hardestFits": 30,
-    "hard": 31,
-    "withCompany": 31,
+    "turns": 32,
+    "choices": 121,
+    "fitting": 58,
+    "hardestFits": 31,
+    "hard": 32,
+    "withCompany": 32,
     "theirs": 11,
     "reach": 1
   },
   "_choiceLed": [
     "",
-    "",
-    "the_true_figure"
+    "the_true_figure",
+    "spoken-tally"
   ],
   "lean": {
     "lead": "new",
@@ -8478,271 +8501,271 @@
     }
   ],
   "_promptBlocks": {
-    "turns": 3,
+    "turns": 4,
     "blocks": {
       "RECOVERY GUIDE": {
         "tier": "rules",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 509
       },
       "CONTENT CEILING": {
         "tier": "rules",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1860
       },
       "LOCATION": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 905
       },
       "NARRATIVE REGISTER": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 274
       },
       "WHAT THE PEOPLE HERE WANT": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 260
       },
       "WHO IS AROUND TODAY": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 875
       },
       "WHO FOLLOWS YOU": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1087
       },
       "WHICH WAY THINGS LIE FROM HERE": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 556
       },
       "QUEST SEEDS for this location": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 241
       },
       "WHAT STANDS HERE AND CAN CHANGE": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 399
       },
       "THE SEATS, AND WHO IS IN THE WAY": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1681
       },
       "LORE": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 7968
       },
       "WHY THESE TRADITIONS ACT": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1458
       },
       "ACTIVE WORLD EVENTS": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1512
       },
       "RECENT NEWS in the valley": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 985
       },
       "THE WORLD'S GREATER ARCS": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 2136
       },
       "HOW PEOPLE ARE CARRYING THEMSELVES": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 566
       },
       "THE SEASON": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 253
       },
       "MONEY": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 304
       },
       "ABILITY LAW": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 1,
         "came": 0,
         "chars": 7348
       },
       "POWERS THAT HOLD THIS GROUND": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1178
       },
       "THE COLISEUM'S CARD": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1284
       },
       "THE PEOPLES": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1008
       },
       "HOW YOU ARE REGARDED": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 201
       },
       "KNOWN PEOPLE": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 2776
+        "chars": 2915
       },
       "PEOPLE THIS CHARACTER ALREADY KNOWS WHO COULD PLAUSIBLY BE HERE": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 2,
         "came": 0,
         "chars": 977
       },
       "CODEX": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 3517
+        "chars": 3360
       },
       "LIVING WORLD": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 311
       },
       "SHARED WORLD CANON": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1679
       },
       "PLACE HISTORY": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 2963
+        "chars": 2957
       },
       "LOCAL REPUTATION": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 55
       },
       "AVAILABLE ENCOUNTERS at this location": {
         "tier": "world",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1677
       },
       "CURRENT SCENE STATE": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 1607
+        "chars": 1339
       },
       "SCENE PACING": {
         "tier": "scene",
@@ -8754,192 +8777,192 @@
       },
       "COMPANIONS": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 2233
       },
       "INVENTORY": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 475
       },
       "ACTIVE QUESTS": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 384
+        "chars": 437
       },
       "WHAT MAKES A QUEST": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 2949
       },
       "STRUCTURED QUESTS": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
         "chars": 3772
       },
       "THE REPAIR PANEL": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 3436
       },
       "TOOLKIT": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1005
       },
       "THE SUBSTRATE": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 331
       },
       "THE CHARACTER'S SCHOOLS": {
         "tier": "scene",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 1036
       },
       "ESTABLISHED FACTS": {
         "tier": "state",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 8284
+        "chars": 8521
       },
       "WHAT PEOPLE CLAIM": {
         "tier": "state",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 1,
         "came": 0,
         "chars": 1517
       },
       "CHARACTER": {
         "tier": "state",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 1414
+        "chars": 1407
       },
       "CHRONICLE": {
         "tier": "state",
-        "sent": 3,
-        "against": 2,
-        "changed": 0,
+        "sent": 4,
+        "against": 3,
+        "changed": 1,
         "came": 0,
-        "chars": 776
+        "chars": 936
       },
       "THIS SCENE SO FAR": {
         "tier": "state",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 4116
+        "chars": 4178
       },
       "CURRENT TIME": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
-        "changed": 0,
+        "sent": 4,
+        "against": 3,
+        "changed": 1,
         "came": 0,
-        "chars": 684
+        "chars": 682
       },
       "RESOLUTION": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 827
+        "chars": 1054
       },
       "NAMES ALREADY TAKEN IN THIS STORY": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 494
+        "chars": 488
       },
       "WHAT IS ALREADY SO, AND BEARS ON THIS": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
-        "changed": 2,
+        "sent": 4,
+        "against": 3,
+        "changed": 3,
         "came": 0,
-        "chars": 1792
+        "chars": 2166
       },
       "WHAT IS STILL TO COME": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 1,
         "came": 0,
         "chars": 982
       },
       "WHAT SOMEBODY HERE DOESN'T KNOW": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 1,
         "came": 0,
         "chars": 1895
       },
       "HOW THEY THINK": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
-        "changed": 1,
+        "sent": 4,
+        "against": 3,
+        "changed": 2,
         "came": 0,
-        "chars": 1731
+        "chars": 1700
       },
       "TWO CRAFTS TOGETHER": {
         "tier": "player",
-        "sent": 3,
-        "against": 2,
+        "sent": 4,
+        "against": 3,
         "changed": 0,
         "came": 0,
         "chars": 406
       },
       "WHAT THESE PEOPLE CAN DO": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 1,
         "came": 1,
         "chars": 160
       },
       "WHAT YOU OWE": {
         "tier": "world",
-        "sent": 2,
-        "against": 1,
+        "sent": 3,
+        "against": 2,
         "changed": 0,
         "came": 1,
         "chars": 237
@@ -8979,6 +9002,11 @@
         "chars": 92923,
         "same": 8776,
         "first": "WHAT THESE PEOPLE CAN DO"
+      },
+      {
+        "chars": 92121,
+        "same": 37448,
+        "first": "KNOWN PEOPLE"
       }
     ]
   },
@@ -9011,6 +9039,15 @@
       "bad": 0,
       "bare": [
         "Pell Anselm"
+      ]
+    },
+    {
+      "tagged": 0,
+      "said": 2,
+      "bad": 0,
+      "bare": [
+        "Carol",
+        "Pell"
       ]
     }
   ]

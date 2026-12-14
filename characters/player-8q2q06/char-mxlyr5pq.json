@@ -73,7 +73,7 @@
   "maxHealth": 43,
   "health": 43,
   "maxEnergy": 113,
-  "energy": 108,
+  "energy": 106,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -987,10 +987,24 @@
         "text": "The Gralloch Crown is stronger than it was — 23 more under it.",
         "tier": "event",
         "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 167,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
+      },
+      {
+        "day": 2,
+        "worldDay": 167,
+        "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world"
       }
     ],
     "unseenNews": [],
-    "updatesToldTo": "2.34.5",
+    "updatesToldTo": "2.34.8",
     "quarteredAtCount": 3998,
     "seatsTaken": {
       "Chaos / Order": {
@@ -1013,7 +1027,7 @@
       "Life / Death|morvane_the_harvest|presses"
     ],
     "debts": {},
-    "lastGenCount": 4012,
+    "lastGenCount": 4014,
     "questOutcomes": {
       "what-the-water-remembers": {
         "outcome": "awakened",
@@ -1066,7 +1080,7 @@
         "echo_vale.old_switchback"
       ]
     },
-    "lastSharedReadAt": "2026-12-14T04:50:34.912Z",
+    "lastSharedReadAt": "2026-12-14T06:50:10.971Z",
     "mintedFigures": [
       {
         "id": "person-617fc1f9d32fdabd",
@@ -2160,6 +2174,30 @@
         "worldDay": 167,
         "text": "The game was updated to v2.34.5 — 1 new, 3 fixed.",
         "loggedAt": "2026-12-14T04:50:39.923Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 167,
+        "text": "Millbrook's Elder Panel is stronger than it was — 4 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-14T06:50:17.230Z"
+      },
+      {
+        "day": 2,
+        "worldDay": 167,
+        "text": "The Table of Kept Terms is stronger than it was — 5 more under it, their champion home from the grey road.",
+        "tier": "event",
+        "section": "world",
+        "loggedAt": "2026-12-14T06:50:17.230Z"
+      },
+      {
+        "kind": "update",
+        "section": "world",
+        "version": "2.34.8",
+        "worldDay": 167,
+        "text": "The game was updated to v2.34.8 — 3 fixed.",
+        "loggedAt": "2026-12-14T06:50:17.230Z"
       }
     ],
     "worldMovedOnSeen": {
@@ -5222,10 +5260,6 @@
         "label": "The Thin Door",
         "kind": "mystery",
         "facts": [
-          "[d1] The unclosed spiral on the Tide Steps landing resisted a Pattern-Sense reading; its family is unknown and it seems to pull the eye to the gap in the line. Copied into Maren's notebook.",
-          "[d1] The arcade of Wellspring's halls has a soundless gap at its far end, a doorway-sized place where the amplified grief does not enter, lit at the same wrong angle as the spiral on the landing.",
-          "[d1] At the near edge of the arcade's soundless gap the amplified grief falls away completely, and the air carries the same metal taste Maren noticed on the hillside.",
-          "[d1] Marrow, who attends endings, says nothing in the soundless gap is ending and nothing in it is living; it cannot attend the place and does not like that.",
           "[d1] Ilse, eleven years a Threnodist of the halls, has never walked to the arcade's far end and cannot feel toward the soundless gap.",
           "[d1] The halls of Wellspring have no song or story about the soundless gap; children are kept to the benches and wandering grievers are walked back before they reach it, and nobody is known to have entered and returned to tell of it.",
           "[d1] A direct Numen-Sense reading of the soundless gap fails at its lip: the hall's grief drowns the reading and the gap returns no feeling of its own, though it is not empty.",
@@ -5245,9 +5279,15 @@
         "createdDay": 1,
         "entityId": "the-thin-door",
         "updatedDay": 2,
-        "summary": "A spiral on the Tide Steps landing resists Pattern-Sense readings, its family unknown, and seems to pull the eye toward a gap in its line; Maren copied it into her notebook. The far end of Wellspring's arcade holds a doorway-sized soundless gap, lit at the same wrong angle as the landing spiral, where the amplified grief does not enter and the air tastes of metal, as Maren noticed on the hillside. Marrow says nothing in the gap is ending or living and that it cannot attend the place, which it does not like. Ilse, eleven years a Threnodist, has never walked to the gap and cannot feel toward it; the halls keep no song or story of it, children are kept back, and no one is known to have…",
+        "summary": "Maren's reading ties the unclosed spiral on the Tide Steps landing, the soundless gap at the far end of Wellspring's arcade, the salt-coated stranger who fears the gap, and a banded spiral-wound made thing under the third piling below the netting sheds into one pattern: each turns attention away from a place. The spiral on the landing has no identified family, and its unclosed form matches the made thing under the piling. The soundless gap is a doorway-sized place where the amplified grief does not enter; at its near edge the grief falls away and a metal taste is present, and Marrow says nothing in it is ending or living, while a direct Numen-Sense reading fails at its lip, though the gap…",
         "summarisedAt": 8,
-        "summaryDay": 1
+        "summaryDay": 2,
+        "archive": [
+          "[d1] The unclosed spiral on the Tide Steps landing resisted a Pattern-Sense reading; its family is unknown and it seems to pull the eye to the gap in the line. Copied into Maren's notebook.",
+          "[d1] The arcade of Wellspring's halls has a soundless gap at its far end, a doorway-sized place where the amplified grief does not enter, lit at the same wrong angle as the spiral on the landing.",
+          "[d1] At the near edge of the arcade's soundless gap the amplified grief falls away completely, and the air carries the same metal taste Maren noticed on the hillside.",
+          "[d1] Marrow, who attends endings, says nothing in the soundless gap is ending and nothing in it is living; it cannot attend the place and does not like that."
+        ]
       },
       "motet-tidewell-brine-stair": {
         "id": "motet-tidewell-brine-stair",
@@ -5362,8 +5402,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 4,
+      "grewDay": 2
     },
     "power_glass_assembly": {
       "known": {
@@ -5460,7 +5502,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 44,
       "grewDay": 1
@@ -5551,7 +5593,7 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "quest",
       "grownHeads": 7,
       "grewDay": 1
@@ -5563,8 +5605,10 @@
       },
       "lastVerb": "quest",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "quest"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 5,
+      "grewDay": 2
     },
     "power_anvilhall": {
       "known": {
@@ -5573,7 +5617,7 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit"
     },
     "power_long_delve": {
@@ -5639,8 +5683,10 @@
       },
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 22,
+      "grewDay": 2
     },
     "power_coral_court": {
       "known": {
@@ -5673,7 +5719,7 @@
       },
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "expand",
       "grownHeads": 58,
       "grewDay": 1
@@ -5737,9 +5783,9 @@
       "winHow": "expand",
       "grownHeads": 14,
       "grewDay": 1,
-      "lossFrom": null,
-      "lossHow": null,
-      "losses": 0,
+      "lossFrom": "power_glass_assembly",
+      "lossHow": "feud",
+      "losses": 1,
       "lost": {
         "0": 14
       },
@@ -5756,8 +5802,10 @@
     "power_vacated_custody": {
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 6,
+      "grewDay": 2
     },
     "power_the_ceaseless": {
       "lastVerb": "expand",
@@ -5769,13 +5817,15 @@
         "0": 22
       },
       "shrankDay": 1,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 22,
+      "grewDay": 2
     },
     "power_long_choir": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
+      "wins": 0,
       "winHow": "recruit",
       "grownHeads": 12,
       "grewDay": 1
@@ -5794,8 +5844,10 @@
       "losses": 0,
       "lastVerb": "expand",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "expand"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 16,
+      "grewDay": 2
     },
     "power_harborward": {
       "lastVerb": "patrol",
@@ -5808,8 +5860,10 @@
     "power_hand_of_the_open_figure": {
       "lastVerb": "recruit",
       "lastVerbDay": 2,
-      "wins": 2,
-      "winHow": "recruit"
+      "wins": 0,
+      "winHow": null,
+      "grownHeads": 12,
+      "grewDay": 2
     },
     "power_the_bloodless_hold": {
       "lastVerb": "levy",
@@ -6117,8 +6171,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797224127134,
-  "rev": 122,
+  "updatedAt": 1797231017230,
+  "rev": 125,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6596,535 +6650,535 @@
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 41
+    "the_feeling_coast": 42
   },
   "_promptRows": {
     "character": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "location": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "region": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "mapHere": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "groundDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "seats": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "lore": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "traditionMotiveDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "sheetsDetail": {
-      "reached": 41,
-      "produced": 25
+      "reached": 42,
+      "produced": 26
     },
     "rules": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "recentTurns": {
-      "reached": 41,
-      "produced": 39
-    },
-    "timeLabel": {
-      "reached": 41,
-      "produced": 41
-    },
-    "npcRegistryDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 40
     },
+    "timeLabel": {
+      "reached": 42,
+      "produced": 42
+    },
+    "npcRegistryDetail": {
+      "reached": 42,
+      "produced": 41
+    },
     "mintedUnmetDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 41,
-      "produced": 8
+      "reached": 42,
+      "produced": 9
     },
     "traditionVocab": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "standingDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "recalledDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "caravansDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "presenceDetail": {
-      "reached": 41,
-      "produced": 7
+      "reached": 42,
+      "produced": 8
     },
     "worthHereDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "sceneState": {
-      "reached": 41,
-      "produced": 39
+      "reached": 42,
+      "produced": 40
     },
     "holdingsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "archDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "debtsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "questsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "structuredQuestsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "traditionArcDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "companionsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "placeMemoryDetail": {
-      "reached": 41,
-      "produced": 40
+      "reached": 42,
+      "produced": 41
     },
     "agesMissingDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "worldArcsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "legendsPursuableDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "reachableDeadDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "resolution": {
-      "reached": 41,
-      "produced": 32
+      "reached": 42,
+      "produced": 33
     },
     "playerInput": {
-      "reached": 41,
+      "reached": 42,
       "produced": 9
     },
     "exactWords": {
-      "reached": 41,
+      "reached": 42,
       "produced": 4
     },
     "travelDirective": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 9
     },
     "teacherOfferDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 41,
-      "produced": 8
+      "reached": 42,
+      "produced": 9
     },
     "pairDetail": {
-      "reached": 41,
-      "produced": 30
+      "reached": 42,
+      "produced": 31
     },
     "heldDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 41,
-      "produced": 30
+      "reached": 42,
+      "produced": 31
     },
     "claimsDetail": {
-      "reached": 41,
-      "produced": 6
+      "reached": 42,
+      "produced": 7
     },
     "evolvedItemsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "perilNote": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 41,
-      "produced": 40
+      "reached": 42,
+      "produced": 41
     },
     "heldMeetDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "teacherDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "availableEncounters": {
-      "reached": 41,
-      "produced": 35
+      "reached": 42,
+      "produced": 36
     },
     "partyDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "registerDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "legendDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 41,
-      "produced": 17
+      "reached": 42,
+      "produced": 18
     },
     "assignmentsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "schoolsDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "sharedCanonDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "wishesDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "benchDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "housesHereDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "jobsDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 41,
-      "produced": 17
+      "reached": 42,
+      "produced": 18
     },
     "lastSceneDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "npcMindDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 33,
-      "produced": 33
+      "reached": 34,
+      "produced": 34
     },
     "askAlongDetail": {
-      "reached": 33,
+      "reached": 34,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 26,
-      "produced": 22
+      "reached": 27,
+      "produced": 23
     },
     "choiceWaysDetail": {
-      "reached": 18,
-      "produced": 18
+      "reached": 19,
+      "produced": 19
     },
     "mindHeldDetail": {
-      "reached": 18,
+      "reached": 19,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 13,
-      "produced": 8
+      "reached": 14,
+      "produced": 9
     },
     "comingDetail": {
-      "reached": 8,
-      "produced": 7
+      "reached": 9,
+      "produced": 8
     },
     "foeMindDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 8,
+      "reached": 9,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 5,
+      "reached": 6,
       "produced": 0
     }
   },
@@ -7207,20 +7261,20 @@
   "_pendingArrival": null,
   "storyBefore": [],
   "_opEmitted": {
-    "sceneSummary": 35,
-    "choices": 35,
+    "sceneSummary": 34,
+    "choices": 34,
     "characterDeltas": 28,
-    "scene": 35,
-    "npcUpdates": 26,
-    "codexUpdates": 15,
+    "scene": 34,
+    "npcUpdates": 25,
+    "codexUpdates": 14,
     "placeUpdates": 10,
-    "timeOps": 23,
-    "sceneEnded": 33,
-    "questUpdates": 20,
+    "timeOps": 22,
+    "sceneEnded": 32,
+    "questUpdates": 19,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 2,
-    "factUpdates": 13,
+    "factUpdates": 12,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7228,7 +7282,7 @@
     "_engineClosedScene": 1,
     "moveTo": 1
   },
-  "_opTurns": 35,
+  "_opTurns": 34,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T04:53:13.328Z",
@@ -7359,7 +7413,7 @@
   "practice": {
     "schemaVersion": 1,
     "uses": {
-      "pattern_sense": 6,
+      "pattern_sense": 7,
       "numen_sense": 6,
       "order_sense": 4,
       "formcraft": 4,
@@ -7513,37 +7567,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 22,
+    "asked": 23,
     "failed": 0,
-    "ms": 23362,
-    "read": 55085,
-    "wrote": 961,
-    "gave": 117,
+    "ms": 24479,
+    "read": 58120,
+    "wrote": 1001,
+    "gave": 123,
     "untold": 9,
     "over": 0,
     "last": [
-      {
-        "at": "2026-12-14T02:52:11.291Z",
-        "ms": 1087,
-        "of": 48,
-        "gave": [
-          {
-            "text": "Marrow says something ending on the east stair is made, not natural, and that old nets are rotting there; it would not…"
-          },
-          {
-            "text": "About Ilse Marenne Tideward: heard Marrow say something made lies ending on the east stair"
-          },
-          {
-            "text": "About Ilse Marenne Tideward: can tell Maren's fear was put into her from outside; it has no cause of its own"
-          },
-          {
-            "text": "Carol Lyall, hearing Maren say where the rib rides proud, trusted her own hands over Maren's account; she says the rib…"
-          },
-          {
-            "text": "Carol Lyall: Heard where Maren says the rib rides, kept to her own hands, and decided to bind the rib before trying to…"
-          }
-        ]
-      },
       {
         "at": "2026-12-14T04:52:56.524Z",
         "ms": 870,
@@ -7655,6 +7687,31 @@
           },
           {
             "text": "Carol Lyall: Stopped mid-binding and followed Maren's gaze toward the dark under the pilings, mouth tight."
+          }
+        ]
+      },
+      {
+        "at": "2026-12-14T06:51:02.279Z",
+        "ms": 1117,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Under the third post, just above the waterline, a flat banded lozenge of net-cord and packed fibre is wedged against…"
+          },
+          {
+            "text": "About Carol Lyall: Maren believes the made thing turns the eye away and shares the Tide Steps spiral"
+          },
+          {
+            "text": "A salt-coated stranger with a hooked blade took Maren's Writing Case, holding the copied unclosed spiral, at the lip…"
+          },
+          {
+            "text": "Maren yielded to the salt-coated man at the lip of the soundless gap, wounded and spent; he took her Writing Case…"
+          },
+          {
+            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
+          },
+          {
+            "text": "Carol Lyall, hearing Maren say where the rib rides proud, trusted her own hands over Maren's account; she says the rib…"
           }
         ]
       }
@@ -7811,5 +7868,11 @@
         ]
       }
     }
-  ]
+  ],
+  "_mindTurn": {
+    "you": null,
+    "others": [],
+    "rolled": true,
+    "made": null
+  }
 }

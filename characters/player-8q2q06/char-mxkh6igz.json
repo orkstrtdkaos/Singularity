@@ -10152,8 +10152,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — surface it as a slow gravity across sessions; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797273744235,
-  "rev": 453,
+  "updatedAt": 1797273764807,
+  "rev": 455,
   "invitationsSeen": {},
   "holdings": [],
   "company": [
@@ -14918,10 +14918,43 @@
         "what Berrin's second, original tally holds"
       ],
       "day": 7,
-      "beats": 1,
+      "beats": 0,
       "on": true,
       "seen": 7,
-      "at": "harmonic_heights_terrace"
+      "at": "harmonic_heights_terrace",
+      "is": "mystery",
+      "answer": "Berrin kept a second tally entry in his own hand beneath the lamp's drawer: Ansel Orrow's name, the coil's weight and gauge, the hour, and the word 'held'—written in the original chalk before he wiped the board, never erased. It names Ansel as the signatory and proves Berrin knew why the coil left and recorded it anyway. Berrin's hand is tied to Ansel's; keeping the hidden tally protects his nephew while proving he had reason to know and was complicit enough to hedge his account.",
+      "clues": [
+        {
+          "what": "The drawer beneath the lamp in the store-keeper's hut, and what lies under the coil-oil rags and bent nails inside it",
+          "where": "The store-keeper's hut at the foot of the lower switchback"
+        },
+        {
+          "what": "A piece of yellowed slate, thumb-sized, with chalk marks in the same hand as the margin line, the same chalk as the ghost-stroke under the wipe",
+          "where": "Berrin Haskeld Orrow keeps it wrapped in oilcloth"
+        },
+        {
+          "what": "Berrin's refusal to name the entry as false, his insistence that Ansel be not taken in front of the crew, and his offer of two coin to Vell for silence",
+          "where": "His admission at the lamp, his plea to Vell, his opening the door at deep night"
+        },
+        {
+          "what": "Ansel's words: 'it isn't finished'—meaning the second tally must come to light before he can be named, or the hidden accounting will hang both uncle and nephew",
+          "where": "Ansel Orrow's mouth, behind the low yard gate"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "what-the-water-remembers",
+        "name": "What the Water Remembers"
+      },
+      "why": "It leads to Ansel's choice and what Berrin bought by his silence—the depth of their family's entanglement with the thin man's work and whether Berrin will break under the weight of it.",
+      "herring": "The wiped board itself—Berrin's public claim that he rewrote a crowded row appears to be a nervous lie about ordinary tallying, but it masks the deliberate decision to leave the margin entry untouched because scrubbing it would have…",
+      "end": "Vell retrieves the second tally from the drawer beneath the lamp and confronts Berrin with it; he admits he kept it as insurance and as proof that Ansel was no fool—that he went into it with eyes open and with family blessing, however silent.",
+      "by": [
+        "Berrin Haskeld Orrow"
+      ],
+      "since": 7,
+      "filed": 4
     },
     {
       "id": "m8",
@@ -14934,7 +14967,40 @@
       "at": "harmonic_heights_terrace",
       "room": "The Low Yard Gate",
       "on": true,
-      "seen": 7
+      "seen": 7,
+      "is": "mystery",
+      "answer": "Ansel Orrow took the coil down the switchback in daylight, knowing it would fail—the thin man had told him the rope was already compromised and that he wanted the break believed as hand-work. Ansel delivered it to the thin man at a marked place, and the thin man used it to cut the water supply to the lower terrace, diverting clean flow into the drift's growing hollow center…. Ansel was promised that after the Choir spread, everything would be plain and the need for hiding would end. He believed the thin man's word that this work would somehow free them.",
+      "clues": [
+        {
+          "what": "Ansel's hands and clothes, examined for rope-fiber and drift-ash, or marks of handling the coil",
+          "where": "Ansel Orrow, behind the low yard gate at his mother's house"
+        },
+        {
+          "what": "The place where the coil was handed off—a marker, a shelter, or a path that leads to the drift's nearer edge",
+          "where": "The lower switchback, the bend, or a spot Ansel will name if pressed hard enough"
+        },
+        {
+          "what": "Whether Ansel knew the rope was already failing, or whether he was told it and believed",
+          "where": "Ansel's testimony, or what his mother knew and did not say"
+        },
+        {
+          "what": "The thin man's presence—whether he watched from the shadows while Ansel delivered it, as promised",
+          "where": "Witnesses on the switchback that morning, or Corv Dray's account of the thin man's manner and gait"
+        }
+      ],
+      "back": {
+        "kind": "quest",
+        "id": "the-choir-that-means-nothing",
+        "name": "The Choir That Means Nothing"
+      },
+      "why": "It leads to the thin man's true work and What Wakes Beneath—Ansel is the proof that the Choir's expansion is not accident but feeding, and his complicity binds him to either silence or betrayal of the force that…",
+      "herring": "Ansel's words 'it isn't finished' sound like fear of arrest, but mean he is waiting for the Choir's work to be complete and the promised clarity to arrive—he has not broken with the thin man yet, only with Berrin and his mother's silence.",
+      "end": "Vell presses Ansel with the second tally as proof of premeditation, and Ansel breaks—he admits he took the coil knowing it would be used to cut the water, and that he went to the drift's edge that night and saw where the thin man stood watching, unseen.",
+      "by": [
+        "Ansel Orrow"
+      ],
+      "since": 7,
+      "filed": 5
     }
   ],
   "_caseNo": 8,
@@ -14952,11 +15018,11 @@
   },
   "_continuity": {
     "since": "2026-12-14T15:17:27.954Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 0,
-    "ms": 5460,
-    "read": 10195,
-    "wrote": 305,
+    "ms": 7515,
+    "read": 13258,
+    "wrote": 328,
     "against": 0,
     "out": 1,
     "untold": 0,
@@ -14990,10 +15056,10 @@
   },
   "_cases": {
     "since": "2026-12-14T15:17:49.369Z",
-    "asked": 3,
+    "asked": 4,
     "failed": 2,
-    "mystery": 3,
-    "back": 3,
+    "mystery": 5,
+    "back": 5,
     "owed": 0,
     "mood": 0,
     "same": 0,
@@ -15002,9 +15068,9 @@
     "answered": 0,
     "letGo": 0,
     "left": 0,
-    "ms": 88208,
-    "read": 18468,
-    "wrote": 7600,
+    "ms": 108715,
+    "read": 22714,
+    "wrote": 9259,
     "log": [
       {
         "day": 7,
@@ -15032,6 +15098,24 @@
         "to": "What the Water Remembers",
         "bigger": true,
         "why": "The second entry is Berrin's insurance: if Ansel is taken, Berrin can produce it and claim he was deceived or that Ansel forged the first line. If Ansel runs, Berrin destroys it. As long as Vell keeps her word and the…"
+      },
+      {
+        "day": 7,
+        "id": "m6",
+        "ask": "what Berrin's second, original tally holds",
+        "is": "mystery",
+        "to": "What the Water Remembers",
+        "bigger": true,
+        "why": "It leads to Ansel's choice and what Berrin bought by his silence—the depth of their family's entanglement with the thin man's work and whether Berrin will break under the weight of it."
+      },
+      {
+        "day": 7,
+        "id": "m8",
+        "ask": "Vell has promised to return to Ansel's door before naming him",
+        "is": "mystery",
+        "to": "The Choir That Means Nothing",
+        "bigger": true,
+        "why": "It leads to the thin man's true work and What Wakes Beneath—Ansel is the proof that the Choir's expansion is not accident but feeding, and his complicity binds him to either silence or betrayal of the force that…"
       }
     ],
     "cut": 1,
@@ -15052,7 +15136,7 @@
         "costed": 2,
         "plain": 7884,
         "kept": 169880,
-        "checked": 1
+        "checked": 2
       }
     }
   },

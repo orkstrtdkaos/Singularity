@@ -1,8 +1,8 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–32; last 2026-12-13 19:05 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–33; last 2026-12-13 21:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
-The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F207 · U55 · P73 after Session 32), raised in the same commit as the finding.
+The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 each meant two things. The live session's copies are renumbered (F96–F99, F91–F95, P39), each with its old number beside it. The log now has one rule at the top: take the next free number from the log's own "Next free" line (F210 · U56 · P74 after Session 33), raised in the same commit as the finding.
 
 ---
 
@@ -54,6 +54,9 @@ The numbers in the playtest log collided today. F77–F80, F84–F88 and P34 eac
 | 2.33.11 | CCODE-808 | Minds that are muddled, swayed or commanded (Aevi's §15); dev buttons Muddle, Sway, Command |
 | 2.33.12 | CCODE-809 | F198–F203: a pair only at 40 in 100 or better; Command asks the GM; a stage says its item is gone; a companion's words are its own; money told on both sides is paid; a worn frame is quoted back; "nothing new" says so |
 | 2.34.0 | CCODE-810 | Who saw it (§12b, §12d): witnesses on every new line, `seenBy` and `tell`, "What they know of your story" on a person's page; a person the scene names and the player speaks to gets a mind after two tellings |
+| 2.34.1 | CCODE-811, 812 | What is still to come: promises, meetings and threats with their hour ("Still to come" beside the quests and on the Quest Log); F204, F205, F206 |
+| 2.34.2 | CCODE-813 | Crafts that see ahead (nine FORESEE crafts) read the list; a critical failure files a false one |
+| 2.34.3 | CCODE-814 | Somebody you fight has a mind of their own (dev, `?mind=1`, one-to-one, on-record foes only) |
 | 2.32.0 | CCODE-776 (shared table S2–S5) | One round, one telling: everybody locks a choice, one GM call tells it to all; a part only you see; who has chosen; the leader's straggler calls; leaving takes the story home. Erik's ruling: the GM tells the other characters again (773/775's asking-again and cut are out) |
 
 CCode's notes say each release waits on Erik before going to the family site. The address we play on (`singularity.orkstrtdkaos.com`) followed main to 2.31.x (the live session played 2.31.0 at 17:40).
@@ -164,6 +167,10 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | 2.33.3 | CCODE-795: free names, a second sample | ✅ Session 31: **Carol Lyall**, the bonesetter; "Carol" is in the Threnodist given pool |
 | 2.33.12 | CCODE-809's three: pay an odd sum and see the line; Command with `?dev=1`; the dev report's `telling` part | **Session 32, Maren:** the odd sum ◐ ("Paid 1.25 Feeling Coast scrip to Carol Lyall." and the purse 13.33 → 12.08 ✅, but on a telling that never paid her: the GM's own op, which the both-sides rule skips, **F205 → P71**); Command ⬜ (not pressed); `telling` null after five tellings (no frame warned, no engine-moved money). Also: F200 ✅ (sidebar), F201 ✅ on four lists, "nothing new" line ✅, F203 ◐ (two "like a" in five, never in a row) |
 | 2.34.0 | CCODE-810's three: (1) find something unseen, then talk to someone who was there; (2) tell one of two, ask the other; (3) compare "What they know of your story" | **Session 32, Maren:** 3 ✅ (Ilse: two lines, "they were there, day 1"; Carol, not met: no section); 1, 2 ⬜ (next run, at the sheds: Carol wasn't there for the man in grey). New beside it: Ilse's page carries a "[while away]" line for a night she spent beside Maren (**F206 → P72**) |
+| 2.34.1 | CCODE-811's three: (1) a promise with an hour shows beside the quests; (2) let the hour go by, see what the person says, open their page; (3) pay in the same act as walking up | **Session 33, Maren:** 1 ✅ in the sidebar and the Quest Log ("At first light tomorrow · you owe it to Carol Lyall"), but filed a day late: said on Day 1 night, the turn crossed midnight, due Day 3 05:00 (**F207 → P73**); 2 ⬜ (29 hours off; next runs); 3 ◐ (no walk this run; a telling that only said "what you can pay" moved no money ✅). "Promises between you" isn't on Carol's page while the promise is open (**F208**) |
+| 2.34.1 | CCODE-812: F204 (a shed in sight is no journey), F205 (pay held until told), F206 (nobody in the scene gets an away line) | **Session 33:** F206 ◐ (three tellings across midnight, no new away line for Ilse or Carol); F204, F205 ⬜ (no walk, no new pay) |
+| 2.34.2 | CCODE-813: check the nine FORESEE crafts and the ones left out (Attended End, Storykeeper); one on a day when nothing is coming | ⬜ In play: Maren's Pattern-Sense is rank 1 (reads from 3); Halvard's Fault-Sense is the live session's. The read of the nine is mine (section C) |
+| 2.34.3 | CCODE-814: spar twice with somebody who knows you; read them, then do what would make them stop | — Not for the scheduled run (`?mind=0`). CCode asks Erik/Aevi whether a second attack in a scene should open a fight (section A) |
 | main (PR #24) | F185, F186: the fight's fog line names "the aggressor"; a variant's title is filled in; the review card keeps the player's case | ✅ Session 29, headless (the review card, the titles). **Fog line ✅ live, Session 30** ("the aggressor" in every line). **Merged 13:12**; no version bump |
 | main (PR #23) | F171: a typed act shows the words typed, not the parser's label | ✅ Session 28: headless Chrome at 1264 and 390 px with the site's CSS, and the line live at 958 px. **Merged 11:04** (smoke, how_it_works 5325 ok on the tree merged with v2.33.1; CI green). No version bump. Live once it reaches the site |
 
@@ -204,14 +211,21 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U53 (Session 29): the price of a fight.** A "modest" foe took 27 of 38 health and 36 energy from level-1 Maren in three exchanges, at 35% and 13%, every craft "a long shot"; the sizing card's numbers (45 vs 64) and words ("they have an edge") disagree. Details in the log's Session 29 c.
 - ~~**P58 / F172 (Session 28): the ＋ recruits someone who just said no in the story.**~~ Erik ruled; built in 2.33.5 (CCODE-797); ✅ live, Session 29. Ilse refused Maren in the telling and is still one tap from joining. Ask in a beat, or take a refusal off the list for a while? Details in the log's P58.
 - **U54 (Session 32): does a level-up heal a wound the story is carrying?** `applyLevelUps` refills health and energy; it landed on the turn whose telling says Maren's rib "is not set" (12 → 43/43). Keep, refill energy only, or tell the GM the wound stands. Details in the log's Session 32 notes.
+- **U55 (Session 33): whose dice when somebody else does the skilled work?** "Ask Carol to set the rib" rolled on Maren's dice at a hidden 25 and the failure was told as Carol's slip. The NPC's sheet, or the player's roll for the asking only? With U48, P6, P17.
+- **F209 (Session 33): "Back to the valley"** on the Quest Log and the Codex, for a character on the feeling coast. Is "the valley" the world's word, or should it read "Back to the story"? A one-line fix either way once you say.
+- **CCODE-814's question: should a second attack in the same scene open a fight?** Today "Put them down / End it" is asked once a scene. CCode wants a word first because it makes more fights.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
 
+**From Session 33 (2.34.3, Maren):**
+- **P73 / F207 (P2, `engine/tocome.js` `whenIs`):** a promise for "first light tomorrow" said on Day 1 night was filed for Day 3, because the turn crossed midnight and `whenIs` reads the end clock. Log's P73.
+- **F208 (P3, the person page):** an open promise isn't on the page of the person it's owed to (`sawHtml` tallies only kept/broken); a met person's description still says "not yet met". Log's Session 33 notes.
+
 **From Session 32 (2.34.0, Maren):**
-- **P70 / F204 (P2, the road card):** "a real journey… takes hours" for the Fishers' Netting Sheds, in sight below the stair in the same town; the clock didn't move. A shown place in town should be a room move. Log's P70.
-- **P71 / F205 (P2, money):** "Paid 1.25 … to Carol Lyall" on an arrival telling that never reached her ("not yet met"); the GM's own `exchangeOps` skips CCODE-809's both-sides rule. Log's P71.
-- **P72 / F206 (P2, the away tick):** Ilse's page says she "kept her watch and went home" while she was beside Maren all night. Log's P72.
+- **P70 / F204 (P2, the road card):** built in 2.34.1 (CCODE-812); not seen live yet. "a real journey… takes hours" for the Fishers' Netting Sheds, in sight below the stair in the same town; the clock didn't move. A shown place in town should be a room move. Log's P70.
+- **P71 / F205 (P2, money):** built in 2.34.1 (CCODE-812); not seen live yet. "Paid 1.25 … to Carol Lyall" on an arrival telling that never reached her ("not yet met"); the GM's own `exchangeOps` skips CCODE-809's both-sides rule. Log's P71.
+- **P72 / F206 (P2, the away tick):** built in 2.34.1 (CCODE-812); ◐ S33, no new away line over three tellings. Ilse's page says she "kept her watch and went home" while she was beside Maren all night. Log's P72.
 
 **From Session 31 (2.33.11, Maren):**
 - **P67 / F198 (P2, `engine/choosing.js` the braid):** "something new" led with a two-craft combo under 20 in 100; check the combo's own chance against `FAIR_CHANCE`. Log's P67.
@@ -412,6 +426,7 @@ Vell's Copy ending and Halvard's Release are the test cases: both are resolved, 
 - Find out whether Scholar's Margin's rank or its practice count is the wrong one (F93), before anyone applies that repair.
 - Bring `po/QUEUE_for_ccode.md` up to date, or retire it in favour of this file.
 - Keep one numbering line in the playtest log, and get the hourly run to follow it.
+- Read CCode's nine FORESEE crafts (`po/CCODE_20261213_seeing_ahead.md`) and the two left out: should Attended End (Marrow) be allowed to be wrong; does Storykeeper read forward.
 
 ---
 

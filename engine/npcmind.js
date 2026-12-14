@@ -23,6 +23,7 @@ import { theirView } from "./witness.js"; // CCODE-810
 import { seatOf, describedNow } from "./npcs.js";
 import { sameThing } from "./claims.js";
 import { comingFor } from "./tocome.js"; // CCODE-811
+import { caseOf } from "./casefile.js"; // CCODE-824
 /** How a fight with them ended, as they would say it (CCODE-814). */
 export const ENDED = { opponent_fell: "they put you down", opponent_yielded: "you gave way to them", yielded: "they gave way to you", fled: "they broke away from you", player_overcome: "you beat them", incapacitated: "you put them down", stalemate: "neither of you could finish it" };
 
@@ -129,6 +130,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     heldForMind(person),   // CCODE-808: somebody else's will, before any of their own
     d.driveSummary ? `What drives you: ${smartClamp(d.driveSummary, 300)}` : null,
     list("What you want in life:", d.wants, 3 + much.wants), list("What you fear:", d.fears, 3 + much.fears), list("You push back when:", d.pushesBackWhen, 3), list("What you refuse, whoever asks it:", d.refuses, much.refuses), list(`What you keep to yourself, and ${you} doesn't know:`, d.keepsBack, 3 + much.hides),
+    list(`What you know lies behind it all, and ${you} hasn't found out:`, caseOf(character, person), 2, 420),   // CCODE-824: whoever did it knows what they did
     rung === "legend" ? list("What you wanted once, and don't any more:", onceWanted(person), 3) : null,
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
     was.lately ? `A LITTLE WHILE AGO, with nobody speaking to you, this was on your mind: ${smartClamp(was.lately, 260)}` : null,   // CCODE-818

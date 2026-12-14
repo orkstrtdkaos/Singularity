@@ -119,6 +119,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     continuity: c._continuity || null,
     // CCODE-823 (§19): what came to its end, read off the record: how many, how each came out, and (`days`) how much was open on each of the last days, by kind, so a long story can be held against a short one.
     ends: c._ends || null,
+    // CCODE-824 (§18): the questions the story left open, and what was decided of each: a mystery, a promise, a mood, or the same as another; where it leads and why; clues found, and clues told that aren't on any file. Never an answer.
+    cases: c._cases || null,
     // CCODE-803: the choices, held against who they were for: how many lead with what the character is good at, whether the hardest is in their own field, and how often a companion gets a word in.
     choices: c._choiceFit || null,
     // CCODE-809: how many tellings were asked not to make the comparison the last few made, how many made it anyway, and money the engine had to move because the telling did and the GM's ops didn't.

@@ -672,7 +672,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `tradition` | 432 | `root`×432 | ✅ READ | `affiliation.js`, `arceffects.js`, `art.js` |
 | `operativeAxis` | 432 | `root`×432 | ✅ READ | `craftmechanics.js`, `progression.js` |
 | `intensity` | 432 | `root`×432 | ✅ READ | `battle_turn.js`, `canon.js`, `claims.js` |
-| `plainly` | 432 | `root`×432 | ✅ READ | `ends.js`, `fight_words.js`, `foresee.js` |
+| `plainly` | 432 | `root`×432 | ✅ READ | `casefile.js`, `ends.js`, `fight_words.js` |
 | `tree` | 432 | `root`×432 | ✅ READ | `backfill.js`, `braids.js`, `capabilities.js` |
 | `bounds` | 430 | `root`×430 | ✅ READ | `death.js`, `gm.js` |
 | `challengeTypes` | 417 | `root`×417 | ✅ READ | `journeyroad.js` |

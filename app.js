@@ -34,9 +34,10 @@ import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscover
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
-import { growthOf, setGrown, logSheet, rungOf, readList } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
+import { growthOf, setGrown, logSheet, rungOf, readList, drivesOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { newTurn, begins, ends, rowOf, sumOf } from "./engine/atwork.js";   // CCODE-820: who is working on this turn
+import { CASE, keepOpen, freshCases, openCases, leftOf, actingOn, recordOfCase, askCases, fileCases, noteCases, settleCase, caseSecrets, wayBack, offersWay } from "./engine/casefile.js";   // CCODE-824: an open question knows its own answer
 import { atAnEnd, recordOfEnds, askEnds, closeEnds, noteEnds, apart, openCount, noteOpen } from "./engine/ends.js";   // CCODE-823: what was to come comes out as the record shows it
 import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
@@ -239,7 +240,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.35.1";
+const APP_VERSION = "2.35.2";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4460,7 +4461,7 @@ function renderMachine() {
   // wrote outcome data the panel never showed. A smoke test now pins this set to the logOpOutcome callers.
   // CCODE-158 adds moveTo: the applier now REFUSES an unearned relocation, and a refusal nobody can see
   // is the same invisible-outcome bug this set exists to prevent.
-  const OUTCOME_INSTRUMENTED = new Set(["markTeacher", "delegateOps", "jobOps", "arcOps", "adoptSchool", "offer", "moveTo"]);
+  const OUTCOME_INSTRUMENTED = new Set(["markTeacher", "delegateOps", "jobOps", "arcOps", "adoptSchool", "offer", "moveTo", "threadOps"]);
   const vocab = [...new Set([...SALVAGEABLE_OPS, "sceneEnded", "gambitApt", ...Object.keys(ledger), ...Object.keys(emitted)])];
   const firedOps = vocab.filter(isEmitted).sort((a, b) => (emitted[b] || 0) - (emitted[a] || 0));
   const neverOps = vocab.filter(op => !isEmitted(op)).sort();
@@ -4570,7 +4571,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
     </div>
-    ${checkHTML()}${endsHTML()}
+    ${checkHTML()}${endsHTML()}${casesHTML()}
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4733,6 +4734,8 @@ function renderMachine() {
   if (stepNow) stepNow.onclick = async () => { stepNow.disabled = true; stepNow.textContent = "Asking…"; const n = await peopleStep({ now: true }); if (!document.getElementById("mach-step-now")) return; renderMachine(); if (!n) document.getElementById("mach-step-now").insertAdjacentHTML("afterend", ` <span class="hint">Nobody could be asked: nobody who matters has a want on record, or there is no key here, or you are at a shared table.</span>`); };
   const checkTgl = document.getElementById("mach-check-toggle");
   if (checkTgl) checkTgl.onclick = () => { try { localStorage.setItem("singularity.continuity", checkOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
+  const casesTgl = document.getElementById("mach-threads-toggle");
+  if (casesTgl) casesTgl.onclick = () => { try { localStorage.setItem("singularity.threads", casesOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const endsTgl = document.getElementById("mach-ends-toggle");
   if (endsTgl) endsTgl.onclick = () => { try { localStorage.setItem("singularity.ends", endsOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const keepTgl = document.getElementById("mach-keeper-toggle");
@@ -12175,7 +12178,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, choiceWays,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, choiceWays, casesNow,
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
       invitationsStore: () => sharedInvites,   // CCODE-360
@@ -12604,6 +12607,7 @@ function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
     namesIn(turn); words = words || resolution?.action?.label || ""; gave = gave || [];
     const mine = character, day = readClock(mine.clock).day, people = (sceneState?.npcsPresent || []).map(n => mine.npcRegistry?.[n?.id] || Object.values(mine.npcRegistry || {}).find(p => p?.name === n?.name)).filter(Boolean);
     const secrets = secretsOf(mine, { here: people, open: lookedInto?.won ? [lookedInto.who] : [], drives: CONTENT.npcInteriority?.npcs || {}, day: absoluteWorldDay(), rung: mindRung });
+    if (casesNow()) secrets.push(...caseSecrets(mine, { quests: questsNow(), but: (turn.threadOps || []).map(u => String(u?.id || "").toLowerCase()) }));   // CCODE-824: nor may it give away what lies behind an open question
     const list = recordFor(mine, spelled(turn.narration, turn.names), { secrets, gave: gave.map(t => t.text), here: [...people.map(p => p.name), ...walkingWithMe()].filter(Boolean), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
     if (list.length < CHECK.few) return;
     askCheck(mine, turn.narration, list, { did: words, degree: resolution?.degree || null, moved: movedBy(turn), names: whoIsWho(turn.names) }).then(r => {
@@ -12653,6 +12657,57 @@ function endsHTML() {
       <button class="btn secondary" id="mach-ends-toggle">${endsOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">When the hour of a promise has gone by, or a telling speaks of what one was waiting for, the record is read for how it came out. It is <strong>one small call on the cheap model</strong>, once or twice a day of the story, and nobody waits for it. What was kept closes at once. What wasn't is put to the GM first. It has to show the line it read, or it counts for nothing. <code>?ends=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.kept} kept, ${l.broken} not kept, ${l.now} whose time had come, and ${l.quiet} the record didn't settle. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
     </div>${log.length ? `<details class="mind-waiting" open><summary>What it read (${log.length})</summary>${log.map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}<strong>${SAID[x.came] || esc(x.came)}.</strong> ${esc(x.text)}${x.how || x.words ? ` <span class="hint">(${[x.how, x.words && `“${x.words}”`].filter(Boolean).map(esc).join(" · ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}`;
+}
+/* ── CCODE-824 · AN OPEN QUESTION KNOWS ITS OWN ANSWER (§18, §18a; `casefile.js`) ── Erik, 12-14: "If there even is a big mystery, then that needs to be determined ahead of time and be what you're working on." The GM goes on writing
+ * freely. What its scene leaves open is looked into once, by a small call nobody waits for, and from then on the GM is told where it leads, what is left to find, and when it has to end. For everybody; not in a fight, and not at a table other players share. */
+let _looking = false;
+const casesOn = () => { try { const now = new URLSearchParams(location.search).get("threads"); return now === "0" ? false : now === "1" || localStorage.getItem("singularity.threads") !== "0"; } catch { return true; } };
+const casesNow = () => casesOn() && !!character && !activeEnc() && !tableOn();
+const questsNow = () => questsForGMView(character, CONTENT?.quests || null);
+/** While a turn is applied, with its scene already in place: what it did with the open questions, what is still open, and the way back when one has ended. */
+function openQuestions(turn, { fresh = false } = {}) {
+  if (!casesNow()) return;
+  const day = storyDay(), quests = questsNow(), closed = []; let clues = 0, loose = 0; delete character._caseAside;
+  for (const u of (Array.isArray(turn.threadOps) ? turn.threadOps : []).slice(0, 6)) {
+    const r = settleCase(character, u, { day }); if (r.closed) closed.push(r.closed); if (r.clue) clues++;
+    const no = r.refused; if (no) { loose++; character._caseAside = no; } logOpOutcome("threadOps", no ? "rejected-no-file" : "applied");
+  }
+  if (fresh && sceneState) { const k = keepOpen(character, sceneState.threads, { day, quests }); closed.push(...k.closed.filter(r => !closed.includes(r))); if (k.strike.length) sceneState = { ...sceneState, threads: sceneState.threads.filter(t => !k.strike.includes(t)) }; }
+  // what has ended comes off the scene's list, so that the next telling doesn't take it up again
+  if (closed.length) {
+    const over = closed.filter(r => r.over.by !== "left"), way = over.length ? wayBack(quests, over[0]) : null;
+    if (way && Array.isArray(turn.choices) && turn.choices.length && !offersWay(turn.choices, way)) turn.choices.push({ label: `Go back to what you came for: ${way.title}`, attribute: "practical", subAttribute: "wits", axes: {}, difficulty: "easy", intentTags: ["careful"], trivial: true });
+    for (const r of closed) console.info(`[threads] ${r.over.by === "told" ? "answered" : r.over.by === "left" ? "nobody came back to it" : "let go"}: "${r.ask}"`);
+  }
+  if (closed.length || clues || loose) character._cases = noteCases(character._cases, { closed, clues, loose, day });
+}
+/** …and after it, anything new on the list is looked into. One call for all of them, and one at a time. */
+function lookBehind() {
+  try {
+    if (_looking || !casesNow() || !getApiKey()) return;
+    const mine = character, rows = freshCases(mine); if (!rows.length) return;
+    const day = storyDay(), drives = CONTENT.npcInteriority?.npcs || {}, people = (sceneState?.npcsPresent || []).map(n => mine.npcRegistry?.[n?.id] || Object.values(mine.npcRegistry || {}).find(p => p?.name === n?.name)).filter(Boolean);
+    const wants = people.map(p => ({ id: p.id, name: p.name, want: (drivesOf(drives[p.id] || null, p, { day: absoluteWorldDay(), rung: mindRung(p) })?.wants || [])[0] || p.mind?.wants }));
+    const acting = actingOn(mine, { quests: questsNow(), regionId: hereNow()?.regionId || null, wants }), placeName = id => CONTENT.locations?.[id]?.name || id;
+    const record = recordOfCase(mine, rows, { secrets: secretsOf(mine, { here: people, drives, day: absoluteWorldDay(), rung: mindRung }), locationId: mine.currentLocationId, placeName });
+    _looking = true;
+    askCases(mine, rows, acting, record, { beats: spelledRows(scenesSoFar(mine.storyBefore, sceneTurns, 40)), day, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), ratingLine: ratingLineForGM(tellingCeiling()) }).then(r => {
+      const lines = r.error ? [] : fileCases(mine, rows, r.cases, { day }); mine._cases = noteCases(mine._cases, { r, lines, day });
+      for (const l of lines) console.info(`[threads] "${l.ask}": ${l.is}${l.to ? ` (${l.to})` : ""}`); if (r.error) console.warn(`[threads] ${r.error}`);
+      if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
+    }).finally(() => { _looking = false; });
+  } catch (err) { _looking = false; console.warn("[threads] not asked:", err?.message || err); }   // it never costs a beat
+}
+/** Machine's page of it. ⛔ Where one leads, and what lies behind it, are only in developer play and behind a fold: they are what the player is trying to find out. */
+function casesHTML() {
+  if (!character) return "";
+  const l = character._cases, n = l?.asked || 0, open = openCases(character), dev = isDevMode(), IS = { mystery: "A mystery", owed: "Owed or arranged: kept with the promises", mood: "A mood: left alone", same: "The same as", over: "Over" }, HOW = { told: "answered", left: "nobody came back to it", "let go": "let go" };
+  return `<div class="mach-lever"><span class="mach-label">What lies behind the open questions</span>
+      <button class="btn secondary" id="mach-threads-toggle">${casesOn() ? "On — switch it off" : "Off — switch it on"}</button>
+      <span class="hint">When a scene leaves a question open, what lies behind it is decided then, once, and kept for the GM alone, so that the clues lead somewhere. It is <strong>one small call on the cheap model</strong> for each new question or handful of them, and nobody waits for it. A small one has ${CASE.own} tellings, and one that leads to something bigger has ${CASE.back}. Then it ends. <code>?threads=0</code> in the address leaves it off for one visit.${n ? ` Asked ${n} time${n === 1 ? "" : "s"}${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.mystery} with something behind ${l.mystery === 1 ? "it" : "them"}${l.mystery ? `, ${l.back} of which lead${l.back === 1 ? "s" : ""} to something bigger` : ""}. ${l.clues} clue${l.clues === 1 ? "" : "s"} found, ${l.answered} answered, ${l.letGo} let go, ${l.left} left behind.${l.loose ? ` ${l.loose} time${l.loose === 1 ? "" : "s"} the GM named a clue or a question that isn't on file.` : ""} On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+    </div>${open.length ? `<details class="mind-waiting" open><summary>Open now (${open.length})</summary>${open.map(r => `<div class="mind-grown"><span>${esc(r.ask)} <span class="hint">(${leftOf(r)} telling${leftOf(r) === 1 ? "" : "s"} left${r.on ? "" : ", left lying"})</span></span></div>`).join("")}</details>` : ""}${
+    dev && open.length ? `<details class="mind-waiting"><summary>Show what lies behind them (this gives them away)</summary>${open.map(r => `<div class="mind-grown"><span><strong>${esc(r.ask)}</strong> ${esc(r.answer)}<br>${r.back ? `Leads to: ${esc(r.back.name)}. ` : ""}${esc(r.why || (r.back ? "" : "Its own."))}<br>${r.clues.map((c, i) => `${i + 1}. ${esc(c.what)}${c.where ? ` <span class="hint">(${esc(c.where)})</span>` : ""}${c.found != null ? " <strong>Found.</strong>" : ""}`).join("<br>")}${r.herring ? `<br>Points the wrong way: ${esc(r.herring)}` : ""}${r.end ? `<br>If nothing better offers: ${esc(r.end)}` : ""}</span></div>`).join("")}</details>` : ""}${
+    dev && l?.log?.length ? `<details class="mind-waiting"><summary>What was decided of each (${l.log.length})</summary>${[...l.log].reverse().map(x => `<div class="mind-grown"><span>${x.day != null ? `Day ${x.day}: ` : ""}${esc(x.ask)} <span class="hint">(${x.is === "over" ? `Over: ${HOW[x.by] || esc(x.by)}, after ${x.beats} telling${x.beats === 1 ? "" : "s"}` : `${IS[x.is]}${x.is === "same" ? ` ${esc(x.to)}` : x.is === "mystery" ? (x.to ? `, leading to ${esc(x.to)}` : ", its own") : ""}${x.why ? `. ${esc(x.why)}` : ""}`})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
  * it. What comes back goes on the fight's own state: the move they chose is theirs if the player hasn't moved yet (`skill_battle.foeChose`), and the rest is why they fight. */
@@ -13056,6 +13111,7 @@ async function landTurn(result, { resolution = null, exactWords = null, playerIn
     } catch (err) { console.warn("[art] moment art skipped:", err?.message); }
   }
   howItEnded(result.turn);   // CCODE-823: not waited for
+  lookBehind();   // CCODE-824: nor this
   // SNG-197 p2: a co-activation that ripened this turn earns a braid — authored, minted, given its moment.
   await maybeMintBraids(result.turn);
 }
@@ -15072,6 +15128,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       character._correctionAside = [character._correctionAside, `One person, one seat: ${col.collapsed.map(x => `${x.dropped} is ${x.kept}`).join("; ")}.`].filter(Boolean).join(" ");
     }
   }
+  if (!ask) applyStep("threadOps", () => openQuestions(turn, { fresh: !!sceneClean }));   // CCODE-824: with the scene of this beat in place
   // SNG-075: the valley is alive in narrative play too — maybe turn something up (woven next turn)
   const road776 = !tableOn() || (turn._round && turn._leads);   // CCODE-776: what the road turns up, it turns up for the party, and the leader brings it
   if (road776) maybeNarrativeEncounter(turn, resolution);

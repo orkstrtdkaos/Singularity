@@ -122,6 +122,25 @@
         "refused": { "type": "array", "items": { "type": "object" } }, "asked": { "type": "number" }, "failed": { "type": "number" }, "ms": { "type": "number" }, "read": { "type": "number" }, "wrote": { "type": "number" }
       }
     },
+    "caseFiles": {
+      "type": "array",
+      "description": "CCODE-824 (engine/casefile.js): the questions the story has left open, and what lies behind each, decided once. ⛔ GM-private: the player is trying to find it out.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "description": "`mN`, which is how the GM names it on a threadOps line." },
+          "ask": { "type": "string", "description": "The question, as the scene last put it." }, "asks": { "type": "array", "items": { "type": "string" }, "description": "The ways it has been put, by which it is known again." },
+          "is": { "type": "string", "enum": ["mystery", "owed", "mood"], "description": "Not there until somebody has looked into it." },
+          "answer": { "type": "string" }, "by": { "type": "array", "items": { "type": "string" }, "description": "Who did it, and who keeps it hidden." }, "why": { "type": "string", "description": "Why it leads where it leads." },
+          "back": { "type": "object", "description": "What it leads to: `{kind: quest|arc|want, id, name}`. Not there when it is its own." },
+          "clues": { "type": "array", "items": { "type": "object" }, "description": "`{what, where, found}`, with `found` the day it was." }, "herring": { "type": "string" }, "end": { "type": "string", "description": "How it comes out if nobody finds it." },
+          "day": { "type": ["number", "null"], "description": "The day it was first open." }, "since": { "type": ["number", "null"], "description": "The day it was looked into." }, "filed": { "type": "number", "description": "Its place in the order they were." },
+          "on": { "type": "boolean", "description": "The scene has it open now." }, "seen": { "type": ["number", "null"], "description": "The last day it was." }, "beats": { "type": "number", "description": "The tellings that have had it open since it was looked into." },
+          "tries": { "type": "number", "description": "How often the answer for it couldn't be used." }, "nag": { "type": "number", "description": "How often the GM has been asked to end it." },
+          "over": { "type": "object", "description": "`{day, by, how}`, with `by` told (it came out), `let go` or left (nobody came back to it)." }
+        }
+      }
+    },
     "toCome": {
       "type": "array",
       "description": "CCODE-811 (engine/tocome.js): what is still to come, and how the rest came out: promises, meetings, orders, threats with a day on them. Never trimmed.",

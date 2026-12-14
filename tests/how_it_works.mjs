@@ -2101,6 +2101,7 @@ console.log("\n── §171 · the repair note measures the state ──");
       "askAlong",   // CCODE-797: what the person who was asked along said, done; only ever after a turn, never from a question
       // ⚠️ CCODE-772 adds `passageOps`: who agreed to carry them, written to `character.passage`, which the fingerprint reads whole like any other field
       "passageOps",
+      "threadOps",   // CCODE-824: what a telling did with an open question, written to `character.caseFiles`; never from a question
       "mindOps"].includes(f)), fams171.join(","));   // CCODE-808: and a mind taken or freed, never from a question
 }
 
@@ -42322,7 +42323,7 @@ console.log("\n── §507 · names that know who they are, and what each thing
   const closers = Object.entries(O.records).filter(([, r]) => r.ends.closer), missing = closers.filter(([, r]) => { const [f, fn] = r.ends.closer.split(":"); try { return !new RegExp(`export (?:async )?(?:function|const) ${fn}\\b`).test(rd(`engine/${f}`)); } catch { return true; } });
   check("§507: …and what is named as ending it is there in the code", closers.length >= 10 && !missing.length, missing.map(([k, r]) => `${k}: ${r.ends.closer}`).join(", "));
   const open = Object.entries(O.records).filter(([, r]) => r.ends.closer === null).map(([k]) => k);
-  check("§507: ⛔ a kind that can stay open with nothing to close it is named here, so a new one can't slip in", open.join(", ") === "open thread, held person", open.join(", "));
+  check("§507: ⛔ a kind that can stay open with nothing to close it is named here, so a new one can't slip in", open.join(", ") === "held person", open.join(", "));
   const known = new Set([...Object.values(O.things).flatMap(t => t.kept), ...Object.values(O.records).flatMap(r => r.kept)].map(x => x.replace(/ .*$/, "").split(".*")[0]).flatMap(x => [x, x.split(".")[0]]).concat(Object.values(O.fields).flat()));
   const sch = rj("schemas/character.schema.json").properties, many = Object.entries(sch).filter(([, v]) => [].concat(v.type || []).some(t => t === "array" || t === "object")).map(([k]) => k), lost = many.filter(k => !known.has(k));
   check("§507: every list and every set a save can hold has a kind, or a reason it is kept", !lost.length, lost.join(", "));
@@ -42453,6 +42454,90 @@ console.log("\n── §508 · a promise comes out as the record shows it (CCODE
   check("§508: it is asked after a turn is lived, by nobody who waits, and an answer is only saved onto the character it was about", /\n  howItEnded\(result\.turn\);/.test(A) && /for \(const items of apart\(atAnEnd\(mine, now, \{ told, day \}\)\)\)/.test(A) && /if \(character !== mine\) return; if \(!_landing\) saveCharacter\(mine\);/.test(A));
   check("§508: the list of what is to come is drawn again when one closes, and Machine has a switch and what it read", /id="coming-now"/.test(A) && /mach-ends-toggle/.test(A) && /\$\{endsHTML\(\)\}/.test(A) && /hid\.has\(x\.text\)/.test(A));
   check("§508: the GM is asked for an hour, or what it waits for, for everything somebody sets going", /One that names no hour has one all the same/.test(rd("engine/gm.js")));
+}
+
+/* ═════ §509 — AN OPEN QUESTION KNOWS ITS OWN ANSWER (CCODE-824, Aevi's §18 and §18a) ═════
+ * Vell followed a cut rope for thirty turns, and every clue was made up on the turn it was found. Erik, 12-14: "If there even is a big mystery, then that needs to be determined ahead of time and be what you're working on." */
+console.log("\n── §509 · an open question knows its own answer (CCODE-824) ──");
+{
+  const K = await import("../engine/casefile.js"), M = await import("../engine/npcmind.js"), C = await import("../engine/continuity.js"), GM = await import("../engine/gm.js");
+  const A = rd("app.js").replace(/\r\n/g, "\n"), AI = rd("engine/claude.js"), gm = rd("engine/gm.js"), reg = rd("engine/gm_registry.js");
+  const ROPE = "who retied the tuck and sawed the line", NAME = "whose name begins with an A under the wiped row", HELD = "what Ansel Orrow, 'held', means to Berrin and to the coil";
+  const quests = () => [{ id: "seal", title: "The Lawspeaker's Seal", status: "active", summary: "A lawspeaker in Harmonic Heights wants his seal read.", progress: ["Set out."], startedAt: "2026-12-12" }, { id: "choir", title: "The Choir That Means Nothing", status: "active", structured: true, premise: "The unmoored choir is spreading.", stakes: "A drift that won't stay put.", stages: [{ objective: "Map the choir's growth" }], startedAt: "2026-12-10" }, { id: "j", kind: "journey", title: "Journey to the Heights", status: "active" }, { id: "old", title: "The Cut Page", status: "resolved" }];
+  const vell = () => ({ id: "v", name: "Vell Saumblau", quests: quests(), npcRegistry: { "berrin-orrow": { id: "berrin-orrow", name: "Berrin Haskeld Orrow", knownFacts: ["Wiped and rewrote this morning's row on the tally-board"], history: [], mind: { hides: "that I keep a second tally at the back of my coat" } }, "dray-pell": { id: "dray-pell", name: "Dray Pell", knownFacts: [], history: [] } }, establishedFacts: [{ text: "The sledge line was sawn, and not frayed.", day: 6 }], toCome: [] });
+  const answer = (more = {}) => ({ n: 1, is: "mystery", to: 1, answer: "Ansel Orrow sawed the sledge line and retied the tuck, and his brother Berrin wiped his name off the board.", because: "He was paid to keep the crates for the lawspeaker from coming down.", by: ["Ansel Orrow", "Berrin Orrow"], why: "The crates on the third sledge were for the lawspeaker.", clues: [{ what: "A pledge chit in Ansel's name", where: "the box beside the tally-board" }, { what: "Upper-store hemp in the cut end", where: "the third sledge" }, { what: "Ansel himself, with the saw", where: "the low yard gate" }], herring: "Aske's cuff-threads are from a coil he was handed.", end: "Berrin's nerve breaks, and he names his brother.", ...more });
+  const filed = (c, asks, cases, { day = 7, acting = K.actingOn(c, { quests: c.quests }) } = {}) => { const { fresh } = K.keepOpen(c, asks, { day, quests: c.quests }); return K.fileCases(c, fresh, K.readCases(JSON.stringify({ cases }), fresh, acting), { day }); };
+
+  // caught as it appears, and known again however it is put
+  { const c = vell(), k = K.keepOpen(c, [NAME, ROPE], { day: 7, quests: c.quests });
+    check("§509: what a telling leaves open is caught at once, and put down once for each", k.fresh.length === 2 && c.caseFiles.map(r => r.id).join() === "m1,m2" && c.caseFiles.every(r => r.on && !r.is));
+    const again = K.keepOpen(c, ["who sawed the line and why", NAME], { day: 7, quests: c.quests });
+    check("§509: the same question in other words is the same question", c.caseFiles.length === 2 && again.fresh.length === 2 && c.caseFiles[1].ask === "who sawed the line and why" && c.caseFiles[1].asks.length === 2);
+    const n = new Set(["orrow", "ansel", "berrin"]); check("§509: ⛔ two questions that share only somebody's name are two", !K.sameAsk("where Ansel Orrow sleeps", "what Ansel Orrow owes", n) && K.sameAsk(ROPE, "who sawed the line", n) && !K.sameAsk("", ROPE, n));
+    K.keepOpen(c, [NAME], { day: 7, quests: c.quests }); check("§509: one that settled itself before anybody looked into it is forgotten", c.caseFiles.length === 1 && c.caseFiles[0].id === "m1"); }
+
+  // what the call is handed
+  { const c = vell(); c.worldState = { latentArcs: { a: { id: "a", regionId: "valley", premise: "The store-sheds are short of rope.", cause: "a bad flax year", fate: "growing" }, b: { id: "b", regionId: "coast", premise: "The tide is late.", cause: "nobody knows", fate: "growing" } } };
+    const { fresh } = K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }), acting = K.actingOn(c, { quests: c.quests, regionId: "valley", wants: [{ id: "dray-pell", name: "Dray Pell", want: "to bring every load down clean" }] });
+    check("§509: it is handed what is acting on the character now: their quests first, what is brewing in this country, and what the people here want", acting.map(a => a.kind).join() === "quest,quest,arc,want" && acting[0].name === "The Lawspeaker's Seal" && /Now: Map the choir/.test(acting[1].text) && !acting.some(a => /tide|Journey|Cut Page/.test(a.text + a.name)), JSON.stringify(acting));
+    const rec = K.recordOfCase(c, fresh, { secrets: C.secretsOf(c, { here: Object.values(c.npcRegistry), drives: {} }) }), q = K.caseAsk(c, fresh, acting, rec, { day: 7, beats: [{ day: 6, player: "Look at the line", summary: "The line was sawn.", narration: "It was cut clean, halfway through." }] });
+    check("§509: …with the record, what others keep back, and the tellings so far", /sawn, and not frayed/.test(q.user) && /second tally/.test(q.user) && /doesn't know/.test(q.user) && /cut clean, halfway through/.test(q.user), q.user);
+    check("§509: the character's own story is called theirs, and what is brewing is called the country's", /3\. In this country: The store-sheds are short of rope/.test(q.user) && /1\. Vell's own story, The Cut Leaf: A leaf is gone/.test(K.caseAsk({ name: "Vell" }, fresh, K.actingOn({ name: "Vell", quests: [], personalArc: { id: "x", name: "The Cut Leaf", premise: "A leaf is gone." } }), [], {}).user), q.user);
+    check("§509: ⛔ it may go against nothing already told, and it is asked for the reason behind the deed", /must fit EVERY line of the record/.test(q.system) && /"because": why they did it/.test(q.system) && /Never bend what was told/.test(q.system));
+    check("§509: the lean is a lean: two in three, never every one, and what a person wants comes last", /two in three lead to something bigger/.test(q.system) && /not everybody is part of the plot/.test(q.system) && /Try the quests first/.test(q.system)); }
+
+  // what comes back
+  { const c = vell(), lines = filed(c, [ROPE, NAME, "Carol's binding is to be looked at", "a cold feeling on the stair"], [answer(), { n: 2, is: "same", as: 1 }, { n: 3, is: "owed" }, { n: 4, is: "mood" }]), r = K.openCases(c)[0];
+    check("§509: ⛔ Vell's case: it names who, why, what is still to be found and where, and the quest it leads to", K.openCases(c).length === 1 && /sawed the sledge line/.test(r.answer) && /paid to keep the crates/.test(r.answer) && r.clues.length === 3 && r.clues[2].where === "the low yard gate" && r.back.id === "seal" && r.beats === 0, JSON.stringify(r));
+    check("§509: two questions with one answer are one file, known by both", r.asks.includes(NAME) && r.asks.includes(ROPE));
+    K.keepOpen(c, [ROPE, "who lit the lamp in the empty shed"], { day: 7, quests: c.quests }); check("§509: a number is never given twice, even when the file that had it was folded into another", c.caseFiles.at(-1).id === "m5", c.caseFiles.map(x => x.id).join());
+    check("§509: a promise is left to the promises, and a mood is left alone", c.caseFiles.slice(0, 3).map(x => x.is).join() === "mystery,owed,mood" && lines.map(l => l.is).sort().join() === "mood,mystery,owed,same");
+    check("§509: the decision and its reason are in the log, for the test report, and ⛔ its answer isn't", (() => { const l = K.noteCases(null, { r: { ms: 1, read: 2, wrote: 3 }, lines, day: 7 }); return l.mystery === 1 && l.back === 1 && l.owed === 1 && l.log.some(x => x.to === "The Lawspeaker's Seal" && /third sledge/.test(x.why)) && !JSON.stringify(l).includes("sawed the sledge line"); })() && /cases: c\._cases \|\| null/.test(rd("engine/devreport.js"))); }
+  { const c = vell(), acting = [{ kind: "want", id: "b", who: "Berrin Haskeld Orrow", name: "what Berrin Haskeld Orrow wants", text: "" }], row = [{ id: "m1", ask: ROPE, asks: [ROPE] }];
+    check("§509: ⛔ what somebody wants is no plot for a thing they did themselves: then it is its own", !K.readCases({ cases: [answer()] }, row, acting)[0].back && K.readCases({ cases: [answer({ by: ["Ansel Orrow"] })] }, row, acting)[0].back.kind === "want");
+    check("§509: an answer with nothing to find, or none at all, isn't taken", K.readCases({ cases: [answer({ clues: [] })] }, row, acting)[0] === null && K.readCases({ cases: [answer({ answer: "Ansel." , because: "" })] }, row, acting)[0] === null && K.readCases("no", row, acting) === null);
+    const { fresh } = K.keepOpen(c, [ROPE], { day: 7 }); for (let i = 0; i < K.CASE.tries; i++) K.fileCases(c, fresh, [null], { day: 7 }); check("§509: …and a question nobody can answer isn't asked about for ever", fresh[0].is === "mood" && !K.freshCases(c).length); }
+
+  // the lean
+  { const c = vell(); c.caseFiles = ["m1", "m2", "m3"].map((id, i) => ({ id, ask: id, asks: [id], is: "mystery", answer: "x", clues: [], back: { kind: "quest", id: "seal", name: "The Lawspeaker's Seal" }, filed: i + 1, over: { day: 1, by: "told" } }));
+    const { fresh } = K.keepOpen(c, [ROPE], { day: 7 }); check("§509: when the last three all led to the plot, the next is told so", K.leanOf(c).run && /The last three all did, so this one is its own/.test(K.caseAsk(c, fresh, [], [], {}).system));
+    c.caseFiles[2].back = { kind: "want", id: "d", name: "what Dray wants" }; check("§509: …and somebody's own wish isn't the plot", !K.leanOf(c).run && K.leanOf(c).back === 2 && K.budgetOf(c.caseFiles[2]) === K.CASE.own && K.budgetOf(c.caseFiles[0]) === K.CASE.back); }
+
+  // what the GM is told, and what it may do
+  { const c = vell(); filed(c, [ROPE], [answer()]); const told = K.casesForGM(c, { quests: c.quests });
+    check("§509: the GM has the answer, what is left to find and where, what points the wrong way, where it leads, and how long it has", /THE ANSWER: Ansel Orrow/.test(told) && /STILL TO BE FOUND: 1\) A pledge chit in Ansel's name \[the box beside the tally-board\]/.test(told) && /POINTS THE WRONG WAY/.test(told) && /it leads to: The Lawspeaker's Seal · 12 tellings left/.test(told), told);
+    const ok = K.settleCase(c, { op: "clue", id: "m1", clue: 2 }, { day: 7 }), no = K.settleCase(c, { op: "clue", id: "m1", clue: 9 }, { day: 7 }), who = K.settleCase(c, { op: "clue", id: "m7", clue: 1 }, { day: 7 });
+    check("§509: ⛔ a clue told is one that is on the file, and one that isn't proves nothing, and the GM hears it", ok.clue && c.caseFiles[0].clues[1].found === 7 && /isn't one of them/.test(no.refused) && /named no question/.test(who.refused) && /^⛔ m1 has clues 1 to 3/.test(K.casesForGM(c, { aside: no.refused })) && /FOUND: 2\) Upper-store hemp/.test(K.casesForGM(c)));
+    const done = K.settleCase(c, { op: "answered", id: "m1", how: "Ansel owned up at the gate." }, { day: 8 });
+    check("§509: answered is answered: it is off what the GM is told, and it can't be opened again", done.closed && c.caseFiles[0].over.by === "told" && K.casesForGM(c) === null && K.keepOpen(c, ["who sawed the line"], { day: 8 }).strike.length === 1 && !K.freshCases(c).length);
+    check("§509: the GM's rule and its two blocks are there, and ⛔ none of it when the player is the one asking", /BEHIND\. A QUESTION LEFT OPEN HAS AN ANSWER/.test(gm) && /caseDetail\) player\.push/.test(gm) && /caseEndDetail\) player\.push/.test(gm) && (reg.match(/key: "case(?:End)?Detail"[^]*?views: \["turn"\]/g) || []).length === 2 && GM.ASK_FORBIDDEN.includes("threadOps") && GM.SALVAGEABLE_OPS.includes("threadOps")); }
+
+  // it ends
+  { const c = vell(); filed(c, [ROPE], [answer({ to: null })]); for (let i = 0; i < K.CASE.own - 1; i++) K.keepOpen(c, [ROPE], { day: 7, quests: c.quests });
+    check("§509: a small one has one telling left after five", K.leftOf(c.caseFiles[0]) === 1 && !K.closingNow(c, { quests: c.quests }) && /one telling left/.test(K.casesForGM(c)));
+    K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }); const ends = K.closeForGM(c, { quests: c.quests, way: K.wayBack(c.quests, c.caseFiles[0]) });
+    check("§509: ⛔ after six the next telling brings its answer out, and goes back to the quest they were on", /Bring it out in this telling/.test(ends) && /Berrin's nerve breaks/.test(ends) && /goes back to The Lawspeaker's Seal/.test(ends) && K.casesForGM(c, { quests: c.quests }) === null, ends);
+    const quiet = structuredClone(c); check("§509: one the GM was asked to end, and that is off the scene's list, has ended", K.keepOpen(quiet, [], { day: 7, quests: c.quests }).closed[0]?.over.by === "told");
+    let n = 0; while (!c.caseFiles[0].over && n < 9) { K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }); n++; } check("§509: …and one the GM won't end is let go after it was asked three times", n === K.CASE.nags && c.caseFiles[0].over.by === "let go", `${n}`);
+    const w = K.wayBack(c.quests, { back: { kind: "quest", id: "choir" } }); check("§509: ⛔ the choices after it have a way back to a quest, and code puts one there when the GM didn't", w.title === "The Choir That Means Nothing" && !K.offersWay([{ label: "Ask Berrin about his brother" }], w) && K.offersWay([{ label: "Set out for the choir, and see how far its growth has come" }], w) && /if \(way && Array\.isArray\(turn\.choices\) && turn\.choices\.length && !offersWay\(turn\.choices, way\)\) turn\.choices\.push/.test(A)); }
+  { const c = vell(); filed(c, [ROPE], [answer()]); for (let i = 0; i < 8; i++) K.keepOpen(c, [ROPE], { day: 7, quests: c.quests });
+    check("§509: one that leads to a quest runs longer, and no longer than the quest", !K.closingNow(c, { quests: c.quests }) && !!K.closingNow(c, { quests: c.quests.filter(q => q.id !== "seal") }));
+    const beats = c.caseFiles[0].beats; K.keepOpen(c, [], { day: 9, quests: c.quests }); check("§509: walk away from it, and it waits: no telling is spent, and the GM has a line of it", c.caseFiles[0].beats === beats && !c.caseFiles[0].on && /left lying/.test(K.casesForGM(c)));
+    const k = K.keepOpen(c, [], { day: 7 + K.CASE.wait, quests: c.quests }); check("§509: …and after some days it is let go", k.closed[0]?.over.by === "left" && K.casesForGM(c) === null); }
+
+  // who else knows
+  { const c = vell(); filed(c, [ROPE], [answer()]); const berrin = c.npcRegistry["berrin-orrow"], dray = c.npcRegistry["dray-pell"];
+    check("§509: whoever did it, or hides it, knows what they did, and ⛔ nobody else's mind is told", /What you know lies behind it all, and Vell Saumblau hasn't found out:/.test(M.whatTheyKnow(c, berrin, {}).text) && !/lies behind it all/.test(M.whatTheyKnow(c, dray, {}).text));
+    const s = K.caseSecrets(c, { quests: c.quests }); check("§509: a telling that gives it away is caught by the check after it, and ⛔ not the telling that was meant to", s.length === 1 && s[0].secret && /Ansel Orrow sawed/.test(s[0].text) && !K.caseSecrets(c, { quests: c.quests, but: ["m1"] }).length && /secrets\.push\(\.\.\.caseSecrets\(/.test(A)); }
+
+  // the call, and the page
+  { let seen = null; const c = vell(), { fresh } = K.keepOpen(c, [ROPE], { day: 7 }), r = await K.askCases(c, fresh, K.actingOn(c, { quests: c.quests }), [], {}, { call: async (m, o) => { seen = o; o.onMeta({ usage: { input_tokens: 10, output_tokens: 5 } }); return JSON.stringify({ cases: [answer()] }); } }), bad = await K.askCases(c, fresh, [], [], {}, { call: async () => { throw new Error("529"); } });
+    check("§509: it is one small call on the cheap model, with a name the player can see, and it never throws", r.cases[0].is === "mystery" && seen.task === "case-file" && /"case-file": "claude-haiku/.test(AI) && /"case-file": 2200/.test(AI) && bad.error === "529" && bad.cases === null && /"case-file": \{ icon/.test(rd("engine/atwork.js")));
+    check("§509: ⛔ a call that fails costs the question nothing: it is asked again after the next telling", fresh[0].tries === undefined && K.freshCases(c).length === 1 && /r\.error \? \[\] : fileCases\(/.test(A)); }
+  check("§509: nobody waits for it, and it isn't asked in a fight or at a table others share", /\n  lookBehind\(\);/.test(A) && !/await lookBehind/.test(A) && /const casesNow = \(\) => casesOn\(\) && !!character && !activeEnc\(\) && !tableOn\(\);/.test(A));
+  const page = A.slice(A.indexOf("function casesHTML()"), A.indexOf("/* ── CCODE-814 · SOMEBODY YOU FIGHT"));
+  check("§509: ⛔ Machine shows what is open and how long it has; what lies behind it only in developer play, behind a fold", /Open now/.test(page) && /leftOf\(r\)/.test(page) && (page.match(/r\.answer/g) || []).length === 1 && page.indexOf("r.answer") > page.indexOf("dev && open.length") && !/<details class="mind-waiting" open><summary>Show what lies/.test(page));
+  check("§509: on the save, the new field and what it holds are declared", (() => { const p = rj("schemas/character.schema.json").properties.caseFiles.items.properties, c = vell(); filed(c, [ROPE], [answer()]); K.keepOpen(c, [ROPE], { day: 7, quests: c.quests }); return c.caseFiles.every(r => Object.keys(r).every(k => p[k])); })());
 }
 
 /* ══════════ REPORT ══════════ */

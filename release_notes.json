@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.34.3",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The person you're fighting isn't on your side",
+          "summary": "If you fought somebody from your own company, they were also counted in your line and could act against themselves. Now they're only across from you while the fight lasts."
+        },
+        {
+          "kind": "internal",
+          "title": "People you fight have a mind of their own (developer play)",
+          "summary": "Somebody on record now decides what they want out of a fight and which of their moves to try, and remembers how it ended. Reading them well shows you why they fight. The dice, and how hard they go at it, are unchanged."
+        }
+      ]
+    },
+    {
       "version": "2.34.2",
       "date": "2026-12-14",
       "entries": [

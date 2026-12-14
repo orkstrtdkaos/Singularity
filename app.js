@@ -7,7 +7,7 @@ import { loadRecovery, recoveryKeys, loadContent, loreForLocation, eventsForGM, 
 import { mergeRecovery, mergeReceiptLine } from "./engine/recovery.js";   // the door to the snapshots the sync kept and nobody could reach
 import { resolveAction, successChance, applyEnergyCost, critProfile, outcomeOdds } from "./engine/resolve.js";   // CCODE-414: the five ways a roll lands
 import { senseAction, senseTier, senseOpponent, appraiseOpponent, sensedOdds } from "./engine/sense.js"; // CCODE-44: size a fight up BEFORE taking it · CCODE-415: the bar, as the character can read it
-import { synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
+import { foeChose, synthesizeOpponentSheet, synthesizeStaticSheet, estimateExchange, finisherPotential, finishOdds, hasCounterCraft, matchupBonus, phaseDenied, breakThresholdFor, opponentPolicy, momentumModifier } from "./engine/skill_battle.js"; // CCODE-46/42: priced moves + situational finisher odds
 import { recordDeed, standingWith, reputationSummary, knownTags } from "./engine/reputation.js";
 import { seedStandingAtCreation, accrueStandingForDays, applyStandingOps, standingRoster } from "./engine/standing.js"; // BATCH-12 §3
 import { majorDeeds, majorStateHash, chronicleIsStale, buildChroniclePrompt, touchSession, endSession, sessionLog, buildSessionPrompt, authorshipStats, crossCharacterAuthorship } from "./engine/chronicle.js";
@@ -37,6 +37,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
 import { hoursAt, comingTick, comingShown, wordKept } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
@@ -231,7 +232,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.2";
+const APP_VERSION = "2.34.3";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -12330,10 +12331,11 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const helped = !activeEnc() && !travelDirective && !(tableOn() && !solo), saidNow = helped ? withAsk(exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "", resolution ? askingNow(character, character.currentLocationId) : null) : "";
   const keeping = helped && keeperOn() ? truthsForThis({ resolution, words: saidNow || smartClamp(playerInput || "", 300) }) : null;
   const minded = helped && mindOn() ? await mindsOfWhoIsHere({ resolution, words: saidNow }) : null, kept = await keeping, truthsDetail = kept ? truthsForGM(kept.truths, { over: kept.over }) : null; waitingSays("The GM is writing…");
+  const foe814 = mindOn() ? activeEnc()?.state?.foeMind ? activeEnc().state : _foeEnded : null, foeMinded = foe814 ? [mindInFight(foe814)] : null, foeMindDetail = foe814 ? foeForGM(foe814, { over: !activeEnc() }) : null;   // CCODE-814: the one they are fighting, or have just fought
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { mindHeldDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { mindHeldDetail, foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -12351,12 +12353,12 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   // ⛔ CCODE-776: with the party at one table a choice is not told by itself. It locks, and the round is told when everybody has chosen.
   if (tableOn() && !activeEnc() && !solo && (resolution || label)) { await lockForTable(turnCtx354, { resolution, label, words: exactWords || null, jobs: jobsTold420, invitation: invitation410?.subjectId || null }); return null; }
   const asWas = { character: turnCtx354.character, sceneState: turnCtx354.sceneState ?? null, recentTurns: turnCtx354.recentTurns ?? null };
-  const before793 = minded ? { ...turnCtx354, npcMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
+  const before793 = minded || foeMinded ? { ...turnCtx354, npcMindDetail: null, foeMindDetail: null, ...structuredClone(asWas) } : truthsDetail ? { ...turnCtx354, truthsDetail: null, ...structuredClone(asWas) } : null;   // the side by side tells the turn from where it stood, not from after it
   const result = await gmTurn(turnCtx354, { tier });
   busy = false;
   if (!result.ok && character.askingAlong) delete character.askingAlong.sent;   // CCODE-797: nobody has heard it yet
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
-  if (minded || _mindMissed.length || kept) _mindTold = { minds: minded || [], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
+  if (minded || foeMinded || _mindMissed.length || kept) _mindTold = { minds: [...(foeMinded || []), ...(minded || [])], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
@@ -12502,6 +12504,33 @@ function keptHTML(k) {
   return `<div class="dev-title">📜 What the Canon keeper handed the GM (trial, dev only)</div>${k.truths.filter(t => !t.secret).map(t => `<div>• ${esc(t.text)}${t.tense === "was" ? ` <span class="hint">(no longer so)</span>` : ""}${t.told ? "" : ` <span class="hint">(the GM would not have been told)</span>`}</div>`).join("")}${
     secret ? `<div class="dev-hint">And ${secret} that only the GM may know.</div>` : ""}${(k.over || []).map(x => `<div>• Looks over: ${esc(x.old.text)} <span class="hint">(because: ${esc(x.by.text)})</span></div>`).join("")}${k.truths.length ? "" : `<div class="dev-hint">Nothing in the record bore on this.</div>`}<div class="dev-hint">${how}</div>`;
 }
+/* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
+ * it. What comes back goes on the fight's own state: the move they chose is theirs if the player hasn't moved yet (`skill_battle.foeChose`), and the rest is why they fight. */
+let _foeAsked = null, _foeEnded = null;   // the turn somebody was asked about, so a redraw doesn't ask again; and the fight just over, for the telling of its end
+async function foeThinks() {
+  const enc = activeEnc(), turn = sbTurn(), mine = character; if (!enc || !turn || turn.senseDone || turn.phase !== "sense" || !mindOn() || !getApiKey() || tableOn() || sharedScene?.encounter?.fighting?.length) return;
+  const round = Number(enc.state.round) || 1, key = `${character.id}:${enc.def.id}:${round}`; if (_foeAsked === key || enc.state.foeMind?.round === round) return;
+  const person = whoFights(character, enc.def, { npcs: CONTENT.npcs || {} }); if (!person) return;
+  _foeAsked = key;
+  try {
+    const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName])].filter(Boolean);
+    const r = await askFoe(character, person, { def: enc.def, state: enc.state, ratingLine: ratingLineForGM(tellingCeiling()), drives: CONTENT.npcInteriority?.npcs?.[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null, dialWords: CONTENT.rules?.npcStanding?.dialWords || null,
+      place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: scenesSoFar(character.storyBefore, sceneTurns), known, offers: namesFreeHere(character, hereNow(), CONTENT, { n: 2 }), day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) });
+    if (character !== mine) return;
+    character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[foe] ${r.who}: ${r.error}. The engine moves them this turn.`);
+    const now = activeEnc(); if (!r.mind || !now || now.def.id !== enc.def.id || (Number(now.state.round) || 1) !== round) return;   // the fight has gone on without them
+    const open = !now.state.turn?.senseDone && !sbBusy; now.state.foeMind = { ...r.mind, id: person.id, name: person.name, round, holds: open && !!r.mind.tries, cost: { ms: r.ms, read: r.read, wrote: r.wrote } };
+    if (!open) foeRead(now.state, now.state.senseTierEarned || 0);   // the read was made before they had made up their mind: it still counts
+    saveCharacter(character);
+  } catch (err) { console.warn("[foe] not asked:", err?.message || err); }   // a trial never costs a turn
+}
+/** The fight is over, whichever way: whoever it was with keeps it. */
+function foeRemembers(outcome, def, state) {
+  const who = def ? whoFights(character, def, { npcs: CONTENT.npcs || {} }) : null;
+  if (who) rememberFight(character, who, { outcome, state: state || {}, day: readClock(character.clock).day, place: hereNow()?.name || null });
+}
+/** The same mind, as the panel under a telling shows any other. */
+const mindInFight = (st) => ({ person: { id: st.foeMind.id, name: st.foeMind.name }, who: st.foeMind.name, fight: true, ms: 0, read: 0, wrote: 0, ...st.foeMind.cost, mind: { ...st.foeMind, does: [st.foeMind.tries && `try ${st.foeMind.tries.name}`, st.foeMind.plan].filter(Boolean).join("; "), refuses: "", fears: "" } });
 /** The waiting line says what it is waiting on, when that is not the GM. */
 function waitingSays(text) { const el = document.getElementById("thinking-now"); if (el) { const dot = el.querySelector(".think-dot"); el.textContent = text; if (dot) el.prepend(dot); } }
 async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
@@ -12554,7 +12583,7 @@ function mindHTML(narration, turn = null) {
   const missed = (m.missed || []).map(x => `<div class="dev-hint">🎭 ${esc(x.who)} was asked and gave no answer (${esc(x.error)}). The turn was told without it.</div>`).join("");
   if (!m.minds.length && !m.ctx) return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}</div>`;
   return `<div class="dev-panel" id="mind-trial">${missed}${keptHTML(m.kept)}${m.minds.map(x => `<div class="dev-title">🎭 What ${esc(x.who)} wanted (trial, dev only)</div>
-    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
+    ${row("Wants", x.mind.wants)}${row("Feels", x.mind.feels)}${row("Fears", x.mind.fears)}${row("Refuses", x.mind.refuses)}${row("Would", x.mind.does)}${row("Would stop for", x.mind.stops)}${row("Might say", x.mind.says)}${row("Keeps back", x.mind.hides)}${(x.changed || []).map(n => row("Name", `they said "${n.name}", which reads like ${n.like}. It is "${n.now}" now.`)).join("")}
     <div class="dev-hint">It took ${(x.ms / 1000).toFixed(1)} seconds, read ${x.read} tokens and wrote ${x.wrote}.</div>${x.grew ? x.grew.length ? x.grew.map(g => row(g.op === "replaced" ? "Their sheet changed" : "On their sheet now", `${GREW[g.kind].toLowerCase()}: ${g.text} (${whyGrew(g)}${g.was ? `; in place of: ${g.was}` : ""})`)).join("") : `<div class="dev-hint">${x.refused ? `They spoke of a change (${esc(x.mind.change?.text || "who they are")}) and it wasn't written: ${esc(x.refused)}.` : "Nothing changed for good, so nothing went on their sheet."}</div>` : ""}`).join("")}
     ${m.pair ? `<div class="dev-title">The same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "them" : "it"}</div><div class="dev-hint">Nothing in it happened. When you have read both, which reads better?</div><div class="dev-btns">${votes("", m.pair.better, m.minds.length ? undefined : "With the list")}</div><div class="mind-without">${esc(m.pair.full)}</div>`
       : `<div class="dev-btns"><button class="dev-fire" data-mind-other="1" ${m.asking ? "disabled" : ""}>${m.asking ? "Telling it…" : `Tell the same turn without ${!m.minds.length ? "the keeper's list" : m.minds.length > 1 ? "their minds" : "that mind"}`}</button></div><div class="dev-hint">${m.failed ? `It could not be told: ${esc(m.failed)}` : "One more full telling on your key. Nothing in it will happen."}</div>`}</div>`;
@@ -29697,7 +29726,8 @@ function skillBattlePanel() {
       }).join("");
       const L = sbLex();
       const note = t >= 3 ? L.fullKit : t >= 1 ? "the verbs you can read — names need tier 3" : L.unreadNote;
-      return `<div class="sb-oppcrafts"><span class="sb-fx-lbl">${esc(sbLex().craftsLabel)}</span>${chips}<span class="hint">${esc(note)}</span></div>`;
+      const read = foeKnown(st);   // CCODE-814: what your reads of them have won, for the rest of the fight
+      return `<div class="sb-oppcrafts"><span class="sb-fx-lbl">${esc(sbLex().craftsLabel)}</span>${chips}<span class="hint">${esc(note)}</span></div>${read.length ? `<div class="sb-foeread"><span class="sb-fx-lbl">What you have read of ${esc(oppShort)}</span>${read.map(x => `<div><strong>${esc(x.label)}:</strong> ${esc(x.text)}</div>`).join("")}</div>` : ""}`;
     })()}
     <div class="sb-fog">${fog ? `
       ${/* ⛔ CCODE-493 (ERIK, 2026-09-25) — "it says 'gathering to reveal (a crushing move)'... that makes
@@ -29734,15 +29764,16 @@ function skillBattlePanel() {
         const named = tier >= 2 && nx.name && nx.name !== nx.function ? ` with <strong>${esc(nx.name)}</strong>` : "";
         const inten = tier >= 2 && nx.intensity ? ` <span class="hint">(${esc(nx.intensity)})</span>` : "";
         // WHAT MOVES IT — the terms `opponentPolicy` actually weighed, in its own words, not a paraphrase.
-        const why = [];
+        const why = [], own = foeChose(st, st.opponentSheet?.skills || []);
         const oppMom = -(st.momentum || 0);
         const pol = sb?.opponentPolicy || {};
+        if (own) why.push("it is what they have chosen to try");   // CCODE-814
         if (oppMom <= (pol.behindSurgeAt ?? -3)) why.push("they are behind, so they press");
         else if (oppMom >= (pol.aheadConserveAt ?? 3)) why.push("they are ahead, so they conserve");
         // ⚠️ `SB_VERB` gives a bare VERB and these two lines need a noun phrase — "they will not repeat read"
         // was the first draft, live. The verb still comes from the one shared map; the grammar is this line's.
-        if (st.lastOppFn && nx.function !== st.lastOppFn) why.push(`they will not repeat last round's ${esc(SB_VERB[st.lastOppFn] || st.lastOppFn)}`);
-        if (sbLastPlayerFn) why.push(`they have seen you ${esc(SB_VERB[sbLastPlayerFn] || sbLastPlayerFn)}`);
+        if (!own && st.lastOppFn && nx.function !== st.lastOppFn) why.push(`they will not repeat last round's ${esc(SB_VERB[st.lastOppFn] || st.lastOppFn)}`);
+        if (!own && sbLastPlayerFn) why.push(`they have seen you ${esc(SB_VERB[sbLastPlayerFn] || sbLastPlayerFn)}`);
         if ((st.opponentEnergy ?? 99) < 12) why.push("they are low on energy, so no surge");
         // WHAT ANSWERS IT — from the player's OWN kit, scored on the same matchup table the roll will pay.
         // `matchupBonus(theirFn, mine)` is the bonus THEY get against that answer, so the best answer is the
@@ -29839,6 +29870,7 @@ function wireSkillBattlePanel() {
   // CCODE-45: a craft click SELECTS for this step (max 2 — the second braids). Nothing fires until you proceed.
   // CCODE-47: while a call is in flight nothing is clickable — a second click must not double-resolve a turn.
   if (sbBusy) { for (const b of app.querySelectorAll("[data-sbskill], #sb-proceed, #sb-execute, #sb-edit")) b.disabled = true; return; }
+  foeThinks();   // CCODE-814: while the player picks
   for (const b of app.querySelectorAll("[data-sbskill]")) b.onclick = () => {
     const i = Number(b.dataset.sbskill), cur = turn.sel[turn.phase] || (turn.sel[turn.phase] = []);
     const at = cur.indexOf(i);
@@ -30031,6 +30063,7 @@ async function sbResolveSense() {
   // the fog reads the ROLL, not a standing stat, and so a botched read genuinely leaves you blinder this turn.
   character.activeEncounter.state.senseTierEarned = rr.senseTier ?? null;
   character.activeEncounter.state.senseResist = rr.senseResist || null;
+  const won814 = foeRead(character.activeEncounter.state, rr.senseTier ?? 0); if (won814.length) t.senseLine += ` You see into them. ${won814.map(x => x.replace(/[.!?]*$/, ".")).join(" ")}`;   // CCODE-814: what is on their mind is won by a read, as their kit is
   sbLogRound(enc, decl, rr, character.activeEncounter.state.momentum ?? 0, true, t.senseLine);   // SNG-271: the READ's own prose, not the last strike's
   saveCharacter(character);
   // GM call #1 — the sense beat. Needs a key; without one the mechanical line above still tells the story.
@@ -30122,6 +30155,7 @@ async function sbExecuteTurn() {
     // practice and rank advances, a drunk or thrown item, the state written through. What stays here is the telling.
     const applied = applyRoundToCharacter(character, r, d, { catalog: fullCatalog(), rules: CONTENT.rules, branchForks: CONTENT.branchForks, traditionIndex: CONTENT.traditionIndex, day: absoluteWorldDay(), defId: enc.def.id });
     pendingRankAdvances.push(...applied.advances);
+    foeSaw(character.activeEncounter?.state, r, d);   // CCODE-814: what they will remember of it
     beats.push(...applied.beats);
     sbLastRoundRolls = { you: r.player || null, them: r.opponent || null };
     sbLastRound = { opponent: r.opponent };
@@ -30318,7 +30352,8 @@ function sbDeclare(skill, { intensity = "standard", scouting = false, finisher =
   // we need the entire narration at the end"): accumulate a round-by-round record ON THE ENCOUNTER STATE so sbEnd
   // can hand the GM the WHOLE fight to narrate, not just the final exchange. Capped so a long fight stays bounded.
   rr.state.transcript = [...(enc.state.transcript || []), sbFightBeat(rr, decl, beforeMom, scouting)].slice(-24);
-  pendingRankAdvances.push(...applyRoundToCharacter(character, rr, decl, { catalog: fullCatalog(), rules: CONTENT.rules, branchForks: CONTENT.branchForks, traditionIndex: CONTENT.traditionIndex, day: absoluteWorldDay(), defId: enc.def.id }).advances);
+  const adv814 = applyRoundToCharacter(character, rr, decl, { catalog: fullCatalog(), rules: CONTENT.rules, branchForks: CONTENT.branchForks, traditionIndex: CONTENT.traditionIndex, day: absoluteWorldDay(), defId: enc.def.id }).advances; pendingRankAdvances.push(...adv814);
+  if (!scouting) foeSaw(character.activeEncounter?.state, rr, decl);
   saveCharacter(character);
   if (checkIncapacitation(character)) { sbEnd({ ...rr, ended: true, outcome: "incapacitated" }); return; }
   if (rr.ended) { sbEnd(rr); return; }
@@ -30348,6 +30383,9 @@ async function sbEndInner(rr) {
   // down. Before this the fight was cleared and narrated with no gear taken, no days lost, no death, no XP.
   endBattle(character, { outcome: rr.outcome, def, rules: CONTENT.rules, content: CONTENT, catalog: fullCatalog(),
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return character.clock?.day ?? 0; } })() });
+  // CCODE-814: they will remember it, whoever won; and the telling of its end knows what they wanted of it
+  foeRemembers(rr.outcome, def, enc?.state);
+  _foeEnded = enc?.state?.foeMind ? { foeMind: enc.state.foeMind, foeKnown: enc.state.foeKnown } : null; _foeAsked = null;
   movesOpen = false; saveCharacter(character);
   sbLastPlayerFn = null; sbIntensity = "standard"; sbWeaveArmed = null; sbLastRound = null; // CCODE-46: never leak a read into the next fight // CCODE-37: never carry a weave into the next fight
   const nm = def?.opponent?.name || "your opponent";
@@ -30420,7 +30458,7 @@ async function sbEndInner(rr) {
   } catch (err) {
     sbNoteFailure("end-narration", err);
     renderPlay(character.activeScene?.lastTurn || null, { aside: `${reason}  ·  (The narrator did not answer \u2014 the fight is over and everything it earned is yours.)` });
-  }
+  } finally { _foeEnded = null; }
 }
 
 // ⛔ `contestSheetFor` NOW LIVES IN THE ENGINE (`encounters.js`). It decided THE OTHER SIDE of every
@@ -30446,6 +30484,7 @@ async function beginChaseFromFight(fightDef) {
   const verdict = wouldPursue(withKind(fightDef.opponent, fightDef), {
     cfg: CONTENT.rules?.encounters?.duel || {}, hurt, wasLosing: (st.momentum ?? 0) < 0 });
   if (!verdict.pursues) {
+    foeRemembers("fled", fightDef, st);   // CCODE-814
     // ⚠️ YOU GOT AWAY, AND THE RECEIPT SAYS WHY. "It let you go" is a different event from "you outran it"
     // and the player should be able to tell which one happened to them.
     character.activeEncounter = null;

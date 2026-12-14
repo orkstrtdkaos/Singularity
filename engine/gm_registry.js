@@ -656,6 +656,9 @@ export const GM_CONTEXT = [
   { key: "npcMindDetail", builder: "npcmind.askMind → mindForGM (app.js)", carries: ["what the people the act is towards want in this moment, fear, would do and say, and keep back"],
     reachedBy: "developer play, unless it is switched off (Machine, Model & cost): somebody who matters is spoken to in an ordinary scene", spec: "CCODE-793, 795", views: ["turn"],
     build: (env) => env.ephemera?.npcMindDetail ?? null },
+  { key: "foeMindDetail", builder: "foemind.askFoe → foeForGM (app.js)", carries: ["what the person they are fighting wants out of the fight, is working towards, would stop for, might say across it, and hides"],
+    reachedBy: "developer play, with minds on: a fight against somebody on record", spec: "CCODE-814 (Aevi's architecture §11a)", views: ["turn"],
+    build: (env) => env.ephemera?.foeMindDetail ?? null },
   { key: "namesTakenDetail", builder: "namematch.namesTaken + names.offerNames", carries: ["the given names this story already has, so a newcomer isn't called something a reader would mix up with one", "three names from this country's own pools that nobody here has"],
     reachedBy: "always, once anybody has been met", spec: "CCODE-795 (Aevi's F176)", views: ["turn"],
     build: (env) => {

@@ -107,6 +107,11 @@
         }
       }
     },
+    "fought": {
+      "type": "object",
+      "description": "CCODE-814 (engine/foemind.js): the last fights with each person on record, by their id, as THEY will remember them: `{day, how, place, wanted, hurtBy, worked}`. `how` is the fight's own outcome. Read into what that person knows (`npcmind.whatTheyKnow`).",
+      "additionalProperties": { "type": "array", "items": { "type": "object", "properties": { "day": { "type": ["number", "null"] }, "how": { "type": "string" }, "place": { "type": "string" }, "wanted": { "type": "string" }, "hurtBy": { "type": "string" }, "worked": { "type": "string" } } } }
+    },
     "toCome": {
       "type": "array",
       "description": "CCODE-811 (engine/tocome.js): what is still to come, and how the rest came out: promises, meetings, orders, threats with a day on them. Never trimmed.",

@@ -1422,6 +1422,8 @@ details.wn-entry > p { margin:4px 0 8px 16px; color:var(--ink-dim); }
    the real number going into the next roll (it appears as its own line in the roll breakdown). */
 /* SNG-247: the opponent's CRAFTS, fog-gated — they always had them (opponentPolicy picks from this list every
    round); it was simply never shown, so their moves read as arbitrary. */
+.sb-foeread { margin: 0 0 8px; padding-left: 8px; border-left: 2px solid var(--border); font-size: 13px; line-height: 1.45; }
+.sb-foeread .sb-fx-lbl { display: block; }
 .sb-oppcrafts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-bottom: 8px; }
 .sb-oppcraft { font-family: var(--font-ui); font-size: 11px; padding: 2px 8px; border-radius: 10px;
   border: 1px dashed color-mix(in srgb, var(--enc-hue, var(--danger)) 50%, var(--border)); background: var(--panel2);

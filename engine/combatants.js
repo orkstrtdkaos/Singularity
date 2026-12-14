@@ -524,7 +524,9 @@ export function alliesOf(character, { companions = {}, npcs = {}, tagFamilies = 
       downed: p.downed || null,
     });
   }
-  return out;
+  // ⛔ CCODE-814: whoever you are fighting isn't beside you. Silas crossed hammers with Pell, and Pell stood in his own line: her hand was in his blows at herself.
+  const foe = character?.customEncounters?.[character?.activeEncounter?.defId]?.opponent;
+  return foe ? out.filter(a => a.isPlayer || !((foe._person && a.id === foe._person) || (foe.name && a.name === foe.name))) : out;
 }
 
 /** ⛔ CCODE-555 (BUG_aevi_20260928, Erik in play) — "let them hang back, or keep out of it. They don't seem to do

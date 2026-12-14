@@ -199,6 +199,15 @@ export function synthesizeOpponentSheet(opponent = {}, sb, { standing = null } =
     level: Number.isFinite(Number(opponent.level)) ? Number(opponent.level) : Math.max(1, Math.round(threat / 2)), synthesized: true };
 }
 
+/** CCODE-814 · THE MOVE THEIR OWN MIND CHOSE (`foemind.js`, kept on the fight's state): the skill on their sheet. ⛔ What, and never how hard: how much they put into it stays the policy's, by momentum and
+ *  wind. Measured over 140 fights a side: a mind that gave it everything every turn took the foe from winning 10% to 49%, and how hard fights are is Erik's. Null when nobody was asked, when the answer came too late for this
+ *  turn, or when it named no move of theirs; then the policy below chooses, as it always has. It holds for the one exchange it was made for. Pure. */
+export function foeChose(state, skills = []) {
+  const m = state?.foeMind; if (!m?.holds || !m.tries || m.round !== (Number(state.round) || 1)) return null;
+  const s = skills.find(x => x.function === m.tries.function && (x.name || x.function) === m.tries.name);
+  return s || null;
+}
+
 /** The opponent's move for this round — DETERMINISTIC engine policy (not GM invention). Behind on momentum
  *  → press (Surge); ahead → pace (Conserve); tacticTags bias it. Skill pick: the function that matches up
  *  best against the player's last-SHOWN tendency (only what the fog let the opponent read of the player). */
@@ -238,6 +247,7 @@ export function opponentPolicy(oppSheet, state = {}, seenPlayerTendency = null, 
       if (score > best) { best = score; pick = s; }
     });
   }
+  const own = foeChose(state, skills); if (own) pick = own;   // CCODE-814: somebody with a mind of their own has chosen
   // attrition: can't afford a Surge on a near-empty pool → drop to Standard/Conserve
   if (intensity === "surge" && (state.opponentEnergy ?? oppSheet.energy ?? 0) < 12) intensity = "standard";
   // ⛔ CCODE-331 — THE CHOSEN CRAFT SURVIVES THE CHOICE. This built a fresh object from four fields and

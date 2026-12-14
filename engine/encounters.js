@@ -506,6 +506,7 @@ export function skillBattleRound(state, def, playerDecl, { character, rules, sb,
     const inv = (oppSheet?.inventory || []).map(it => (!spent && it && it.name === nm && (it.qty ?? 1) > 0) ? (spent = true, { ...it, qty: (it.qty ?? 1) - 1 }) : it);
     state = { ...state, opponentSheet: { ...oppSheet, inventory: inv } };
   }
+  if (phase === "action" && state.foeMind?.holds) state = { ...state, foeMind: { ...state.foeMind, holds: false } };   // CCODE-814: what they chose was for this exchange; a bonus action is the policy's
   const s = { ...state, round: state.round + ((senseOnly || !tickEffects) ? 0 : 1), momentum: r.state.momentum, opponentEnergy: r.state.opponentEnergy, opponentHealth: r.state.opponentHealth ?? state.opponentHealth, effects: r.state.effects || [], pressure: r.state.pressure || { player: 0, opponent: 0 }, spent: r.state.spent || { player: false, opponent: false }, lastOppFn: oppDecl.function,
     // ⛔ CCODE-255: and back out, so the action step of this turn spends the read the sense step just earned.
     // ⛔ CCODE-277, SIXTH VALUE: `breakAt` — the pressure the foe breaks at — rode on battleRound's state and this

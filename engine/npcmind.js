@@ -21,6 +21,8 @@ import { theirView } from "./witness.js"; // CCODE-810
 import { seatOf } from "./npcs.js";
 import { sameThing } from "./claims.js";
 import { comingFor } from "./tocome.js"; // CCODE-811
+/** How a fight with them ended, as they would say it (CCODE-814). */
+export const ENDED = { opponent_fell: "they put you down", opponent_yielded: "you gave way to them", yielded: "they gave way to you", fled: "they broke away from you", player_overcome: "you beat them", incapacitated: "you put them down", stalemate: "neither of you could finish it" };
 
 export const MIND = { met: 2, stayed: 2, beats: 3, wait: 15000, words: 220, most: 4 };
 
@@ -113,7 +115,8 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     now != null ? list("What is still to come, as far as you know, and what was promised you:", comingFor(character, person, now).map(t => thing(t)), 6, 380) : null,   // CCODE-811
     `How you stand with ${you}: ${rel >= 6 ? "you trust them" : rel >= 2 ? "you are warm to them" : rel <= -6 ? "you are their enemy" : rel <= -2 ? "you are cool to them" : "you have no strong feeling either way"}.${person.bondType && person.bondType !== "platonic" ? ` There is something ${person.bondType} between you.` : ""}`,
     list(`What you have told ${you}:`, own.map(f => thing(theirWord(f), { text: f.text, ago: since(f.day) })), 6, 370), list(`What ${you} has told you, and you take it to be so:`, toldThem.map(f => thing(f.text, { ago: since(f.day) })), 4, 310),
-    place ? `WHERE: ${place}${when ? `, ${when}` : ""}.` : null,
+    list(`You have fought ${you}:`, (character?.fought?.[person.id] || []).map(f => { const ago = since(f.day), said = `${f.place ? `At ${f.place}, ` : ""}${ENDED[f.how] || "it ended"}.${f.wanted ? ` You had wanted: ${f.wanted}${/[.!?]$/.test(f.wanted) ? "" : "."}` : ""}${f.hurtBy ? ` What told against you most: ${f.hurtBy}.` : ""}${f.worked ? ` What worked best for you: ${f.worked}.` : ""}`; return thing(`${said.replace(/^./, c => c.toUpperCase())}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: said, ago }); }), 3, 420),   // CCODE-814
+    place ? `WHERE: ${String(place).replace(/[.\s]+(?=,|$)/g, "")}${when ? `, ${when}` : ""}.` : null,
     beats.length ? `WHAT HAS JUST HAPPENED IN FRONT OF YOU (written to ${you}, who is "you" in it; what ${you} thinks or notices there, you can't see):\n${beats.map(t => thing(`${t.player ? `${you}: "${smartClamp(t.player, 240)}"\n` : ""}${smartClamp(t.narration, 700)}`, { text: t.player || t.narration, ago: 0 })).join("\n---\n")}` : null,
   ].filter(Boolean).join("\n");
   return { text, things, thing };

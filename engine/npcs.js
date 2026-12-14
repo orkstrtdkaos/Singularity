@@ -1022,23 +1022,32 @@ export function setNpcName(character, npcId, name, day = null, { said = "" } = {
  *  whose name is the record's current name (else the first), states joined. Entries no record answers to are kept as they are.
  *  Returns { scene, collapsed: [{ kept, dropped, id }] }. Runs at every beat (app.js, after the identity pass) and on the stored scene
  *  at load (reconcile step 54). Pure — a new scene object. §176. */
+const SEAT_TITLE = /^(?:warden|clerk|lord|lady|ser|sir|captain|elder|master|mistress|guard|scout|keeper|reverend|dame|goodman|goodwife|councillor|magistrate|high|luminary|overseer|the|and|with|runner|courier|brother|sister|mother|father|man|woman|boy|girl|old|young)$/i;
+/** ⛔ WHOSE SEAT IS THIS? The one way a scene's listing is read as a record: the name or an alias first, then the fullest part of a name that is in it. CCODE-810: it was `collapseScenePresence`'s own, and the people who are asked
+ *  what they want were matched by a stricter rule, so "Ilse, a Threnodist in a tide-grey robe" was nobody to them for fourteen turns of Maren talking with Ilse Marenne Tideward. ⛑ "Anwen's grown son" isn't Anwen, and "the hauler
+ *  beside Dray" isn't Dray. Two who share that part: the one seen last. Null when no record answers to it. Pure. */
+export function seatOf(label, people) {
+  const low = (s) => String(s || "").trim().toLowerCase();
+  const l = low(label).replace(/\s*\([^)]*\)?\s*$/, "");   // "Corvin Teth (Runner)" → "corvin teth"
+  if (!l) return null;
+  for (const p of people) if (low(p.name) === l || (p.aliases || []).some(a => low(a) === l)) return p;
+  // a full name that says otherwise is somebody else: "Ilse Corvane Hathe" isn't Ilse Marenne Tideward, and "Dray Pell" isn't Corv Dray
+  const full = (String(label).match(/^(?:[Tt]he |[Aa]n? )?((?:\p{Lu}[\p{L}'’-]+(?:\s+|(?=[,(]|$)))+)/u)?.[1] || "").trim().split(/\s+/).map(low).filter(t => t && !SEAT_TITLE.test(t));
+  const another = p => { const theirs = [p.name, ...(p.aliases || [])].map(n => low(n).split(/\s+/).filter(t => t && !SEAT_TITLE.test(t))).filter(t => t.length); return full.length > 1 && theirs.every(t => t.length > 1 && full.some(w => !t.includes(w)) && t.some(w => !full.includes(w))); };
+  const own = l.replace(/[\p{L}-]+(?:['’]s|s['’])(?=\s|$)/gu, " ").replace(/\b(?:beside|behind|near|next to|holding|following)\b.*$/, " "), when = p => Number(p.lastSeen?.day) || 0;
+  let best = null, len = 0;
+  for (const p of people) {
+    if (another(p)) continue;
+    const toks = [String(p.name), ...(p.aliases || []).map(String)].flatMap(s => [s, ...s.trim().split(/\s+/)]).map(t => t.trim()).filter(t => t.length > 2 && !SEAT_TITLE.test(t));
+    for (const t of toks) if ((t.length > len || (t.length === len && best && best !== p && when(p) > when(best))) && new RegExp("(?<![\\p{L}\\p{N}])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "iu").test(own)) { best = p; len = t.length; }
+  }
+  return best;
+}
 export function collapseScenePresence(scene, npcRegistry = {}) {
   const present = Array.isArray(scene?.npcsPresent) ? scene.npcsPresent : null;
   if (!present || present.length < 2) return { scene, collapsed: [] };
   const people = Object.values(npcRegistry || {}).filter(n => n && n.id && n.name);
-  const TITLE = /^(?:warden|clerk|lord|lady|ser|sir|captain|elder|master|mistress|guard|scout|keeper|reverend|dame|goodman|goodwife|councillor|magistrate|high|luminary|overseer|the|runner|courier)$/i;
-  const low = (s) => String(s || "").trim().toLowerCase();
-  const resolve = (label) => {
-    const l = low(label).replace(/\s*\([^)]*\)\s*$/, "");   // "Corvin Teth (Runner)" → "corvin teth"
-    if (!l) return null;
-    for (const p of people) if (low(p.name) === l || (p.aliases || []).some(a => low(a) === l)) return p;
-    let best = null, len = 0;
-    for (const p of people) {
-      const toks = [String(p.name), ...(p.aliases || []).map(String)].flatMap(s => [s, ...s.trim().split(/\s+/)]).map(t => t.trim()).filter(t => t.length > 2 && !TITLE.test(t));
-      for (const t of toks) if (t.length > len && new RegExp("\\b" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(l)) { best = p; len = t.length; }
-    }
-    return best;
-  };
+  const low = (s) => String(s || "").trim().toLowerCase(), resolve = (label) => seatOf(label, people);
   const byId = new Map(); const out = []; const collapsed = [];
   for (const e of present) {
     const rec = e && e.name ? resolve(e.name) : null;

@@ -17,8 +17,11 @@ import { smartClamp, namesTold, tooLike } from "./namematch.js";
 import { temperOf } from "./npcs.js";
 import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted } from "./npcgrown.js";
 import { heldForMind } from "./mindheld.js"; // CCODE-808
+import { theirView } from "./witness.js"; // CCODE-810
+import { seatOf } from "./npcs.js";
+import { sameThing } from "./claims.js";
 
-export const MIND = { met: 2, beats: 3, wait: 15000, words: 220, most: 4 };
+export const MIND = { met: 2, stayed: 2, beats: 3, wait: 15000, words: 220, most: 4 };
 
 const plain = s => String(s || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 /** A word that is half the people in the valley is not a name. */
@@ -47,20 +50,26 @@ const moved = (p) => !!p.mind && ((Number(p.relationship) || 0) !== (Number(p.mi
 
 /** WHOSE MINDS. Of the people here who matter: the ones the player's words name, in the order they name them; when everybody is spoken to, the ones it matters to most; else the only one here, when the
  *  last telling was with them. Then the one the act is turned on (`target`), and whoever's standing has moved since they last thought. `here` is the scene's own list of names. `not` is whoever is
- *  played by somebody (or travels with them, and has a place of their own in the telling), `threads` the scene's open ends. At most `MIND.most`. Pure. */
-export function whoseMinds(character, { here = [], words = "", last = "", not = [], drives = {}, target = "", threads = [] } = {}) {
-  const out = new Set(not.map(plain)), names = here.map(plain);
-  const reg = Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).filter(p => p.name && !called(p).some(n => out.has(n)));
-  const present = reg.filter(p => called(p).some(n => names.some(h => h === n || h.startsWith(`${n} `) || n.startsWith(`${h} `) || n.endsWith(` ${h}`))));
+ *  played by somebody (or travels with them, and has a place of their own in the telling), `threads` the scene's open ends, `turns` the tellings so far. At most `MIND.most`. Pure.
+ *  ⛔ CCODE-810 (the spec's §12): SOMEBODY JUST MET, AND STILL HERE, HAS ONE TOO, when it is them who are spoken to. Two tellings with them in it is enough to be somebody. And one the scene names who has no
+ *  record yet is asked all the same (`fresh`): Tobiah Orrin stood in front of Halvard for eight turns, was asked three questions, and was nobody to this. */
+export function whoseMinds(character, { here = [], words = "", last = "", not = [], drives = {}, target = "", threads = [], turns = [] } = {}) {
+  const out = new Set(not.map(plain)), names = here.map(plain), everyone = Object.entries(character?.npcRegistry || {}).map(([id, p]) => ({ ...p, id: p?.id || id })).filter(p => p.name);
+  const reg = everyone.filter(p => !called(p).some(n => out.has(n))), free = here.filter(h => !out.has(plain(h)) && !seatOf(h, not.map(n => ({ name: n }))) && plain(h) !== plain(character?.name));   // a listing that is somebody else's seat is nobody's here
+  const seats = new Map(free.map(h => [h, seatOf(h, everyone)?.id || null])), taken = new Set(seats.values());
+  const fresh = free.filter(h => !seats.get(h) && /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){0,2}$/u.test(String(h).trim()) && !/^(?:the|an?)\s/i.test(h)).map(h => ({ id: plain(h).replace(/ /g, "-"), name: String(h).trim(), fresh: true }));
+  const present = [...reg.filter(p => taken.has(p.id) || called(p).some(n => names.some(h => h === n || h.startsWith(`${n} `) || n.startsWith(`${h} `) || n.endsWith(` ${h}`)))), ...fresh];
+  const stayed = p => !/^(?:dead|gone)/i.test(p.status || "") && turns.filter(t => t?.narration && namedAt(p, t.narration) >= 0).length >= MIND.stayed;
   // CCODE-796 (Aevi, on Corv): somebody met once has no mind of their own, and the one a mystery turns on has usually been met once. One the scene's own loose ends name is somebody it turns on.
   const loose = [].concat(threads || []).map(t => (typeof t === "string" ? t : t?.text || t?.what || "")).join(" . ");
   const able = present.filter(p => matters(p, drivesOf(drives[p.id], p) || (loose && namedAt(p, loose, present.filter(o => o !== p)) >= 0)));
-  const others = (p) => present.filter(o => o !== p), at = able.map(p => ({ p, i: namedAt(p, words, others(p)) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i).map(x => x.p);
+  const others = (p) => present.filter(o => o !== p), here2 = p => able.includes(p) || stayed(p), at = present.filter(here2).map(p => ({ p, i: namedAt(p, words, others(p)) })).filter(x => x.i >= 0).sort((a, b) => a.i - b.i).map(x => x.p);
+  const known = present.filter(p => !p.fresh), only = known.length === 1 ? known[0] : !known.length && fresh.length === 1 ? fresh[0] : null;
   const elsewhere = !at.length && present.some(p => namedAt(p, words, others(p)) >= 0);   // they are talking to somebody the story has made nothing of yet
   const spoken = at.length ? at : elsewhere ? []
     : ALL.test(words) ? [...able].sort((a, b) => Math.abs(Number(b.relationship) || 0) - Math.abs(Number(a.relationship) || 0) || (Number(b.met) || 0) - (Number(a.met) || 0))
-      : present.length === 1 && able.length === 1 && namedAt(able[0], last) >= 0 ? able : [];
-  return [...new Set([...spoken, ...able.filter(p => target && namedAt(p, target, others(p)) >= 0), ...able.filter(moved)])].slice(0, MIND.most);
+      : only && here2(only) && namedAt(only, last) >= 0 ? [only] : [];
+  return [...new Set([...spoken, ...present.filter(p => target && namedAt(p, target, others(p)) >= 0 && here2(p)), ...able.filter(moved)])].slice(0, MIND.most);
 }
 /** The first of them, or null. Pure. */
 export const whoIsAddressed = (character, o) => whoseMinds(character, o)[0] || null;
@@ -75,7 +84,8 @@ const NOT_THEIRS = /\bunaware\b|\bout of (?:his|her|their) (?:hearing|sight)\b|\
 const keyOf = s => plain(s).slice(0, 80);
 
 /** EVERYTHING THEY KNOW: `text`, as lines, and `things`, the happenings in it by number, each with how many days `ago` it was (null when nobody wrote the day down). `turns`: the beats of this scene, as
- *  the game keeps them. `today` is the player's own day, which the record's days are in. ⛔ A beat they were not in is left out, and so is what was told to the player alone. Pure. */
+ *  the game keeps them. `today` is the player's own day, which the record's days are in. ⛔ A beat they were not in is left out, and so is what was told to the player alone. CCODE-810: and of the record, what
+ *  they saw, heard said or have been told, as they have it: a thing that ended behind their back is still so to them. Pure. */
 export function whatTheyKnow(character, person, { drives = null, personality = null, dialWords = null, place = null, when = null, turns = [], day = null, today = null, rung = rungOf(person) } = {}) {
   const things = [], since = d => (d != null && today != null && Number.isFinite(Number(d)) ? Math.max(0, today - Number(d)) : null);
   const thing = (shown, { text = shown, ago = null } = {}) => { const t = { n: things.length + 1, text: smartClamp(String(text).replace(/\s+/g, " ").trim(), 200), key: keyOf(text), ago }; things.push(t); return `(${t.n}) ${shown}`; };
@@ -83,6 +93,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
   const list = (label, xs, n, len = 180) => { const l = (xs || []).filter(Boolean).slice(-n).map(x => `- ${smartClamp(String(x), len)}`); return l.length ? `${label}\n${l.join("\n")}` : null; };
   const own = said.filter(f => f.basis === "said" && f.saidBy === person.id).slice(-6);
   const toldThem = said.filter(f => f.basis === "held" && f.status === "open" && (f.heldBy || []).some(h => called(person).includes(plain(h)))).slice(-4);
+  const theirs = theirView(character, person, { most: much.facts, skip: t => NOT_THEIRS.test(t) || [...(person.knownFacts || []).slice(-much.facts), person.statusNote].some(k => k && sameThing(String(k), t)) });
   const temper = temperOf(personality || person.personality || null, { words: dialWords });
   const rel = Number(person.relationship) || 0;
   const beats = turns.filter(t => t && typeof t === "object" && t.narration && namedAt(person, `${t.narration} ${t.player || ""}`) >= 0).slice(-MIND.beats);
@@ -97,6 +108,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
     was.wants ? `THE LAST TIME ${you} spoke with you, you wanted: ${smartClamp(was.wants, 200)}.${was.hides ? ` You kept back: ${smartClamp(was.hides, 200)}.` : ""} That still holds, unless what has happened since has changed it.` : null,
     person.statusNote ? `How things stand with you: ${smartClamp(person.statusNote, 240)}` : null,
     list("What you know and have lived through:", person.knownFacts, much.facts), list(`What has passed between you and ${you}:`, (person.history || []).filter(h => h && !NOT_THEIRS.test(h)).slice(-5).map(h => { const [, d, what] = /^\[d(\d+)\]\s*([^]*)$/.exec(h) || [null, null, h]; return thing(h, { text: what, ago: since(d) }); }), 5, 250),
+    list("What you have seen, heard or been told, and take to be so:", theirs.map(v => { const ago = since(v.day); return thing(`${v.text}${v.as === "told" ? " (You weren't there: you were told.)" : ""}${ago ? ` (${ago === 1 ? "yesterday" : `${ago} days ago`})` : ""}`, { text: v.text, ago }); }), much.facts, 380),
     `How you stand with ${you}: ${rel >= 6 ? "you trust them" : rel >= 2 ? "you are warm to them" : rel <= -6 ? "you are their enemy" : rel <= -2 ? "you are cool to them" : "you have no strong feeling either way"}.${person.bondType && person.bondType !== "platonic" ? ` There is something ${person.bondType} between you.` : ""}`,
     list(`What you have told ${you}:`, own.map(f => thing(theirWord(f), { text: f.text, ago: since(f.day) })), 6, 370), list(`What ${you} has told you, and you take it to be so:`, toldThem.map(f => thing(f.text, { ago: since(f.day) })), 4, 310),
     place ? `WHERE: ${place}${when ? `, ${when}` : ""}.` : null,
@@ -115,7 +127,7 @@ export function mindAsk(character, person, { words = "", degree = null, ratingLi
 Decide what YOU want in this moment, and what you would do about it.
 - You know only what is written below. What isn't there, you don't know: say so to yourself, and never make up a place or an event. Somebody whose name isn't written below, you call by what they are to you ("my lead man"), never by a name.
 - You have reasons of your own. You may agree, refuse, bargain, change the subject, ask for something, lie, or leave. Don't agree just to be agreeable, and don't be difficult just to be interesting.
-- What ${you} is trying, and how it goes, is already decided. You decide how you take it, never what ${you} does, says or feels.
+- What ${you} is trying, and how it goes, is already decided. You decide how you take it, never what ${you} does, says or feels. What ${you} says aside to somebody else, or does behind your back, you don't hear or see: at most you notice that there was something.
 - Keep every answer short: at most 30 words each. Plain words.${ratingLine ? `\n- ${String(ratingLine).replace(/^#+\s*/, "").replace(/\s+/g, " ").trim()}` : ""}
 ${first
     ? `- All of that is about this moment. Nobody has written down yet who you are under it. Say it once, in "underneath": what you want in life, what you fear, what you refuse, what you keep to yourself. Answer as you would have a year ago, before any of the numbered things below had happened: they are today, and who you are was there first. Name none of them, and nobody you only think of because of them. It has to fit your work and your temper, and it stands from now on.`

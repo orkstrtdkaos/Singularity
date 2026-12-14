@@ -23427,7 +23427,7 @@ console.log("\n── §291 · an invitation rides the next beat with room and i
 
   /* ---- 7 · ⛔ IN PLAY: IT RIDES THE CALL, AND IS SAID AFTER THE CALL CAME BACK ---- */
   const at7 = A291.indexOf("async function runGM(");
-  const run7 = A291.slice(at7, at7 + 60000);
+  const run7 = A291.slice(at7, at7 + 70000);
   const i7 = { room: run7.indexOf("roomForAnInvitation("), next: run7.indexOf("nextInvitation("), ok: run7.indexOf("if (!result.ok)"), said: run7.indexOf("invitationSaid(") };
   check("§291: ⛔ IN PLAY the GM call asks for room, THEN finds the invitation, and records it said only AFTER the call came back ok — a reload, a closed tab or a failed call leaves it owed, where the old line spent it the moment it was set",
     at7 > 0 && i7.room > 0 && i7.next > i7.room && i7.ok > i7.next && i7.said > i7.ok, JSON.stringify(i7));
@@ -41515,6 +41515,80 @@ console.log("\n── §494 · money told is money moved, a comparison isn't a h
   check("§494: ⛔ the three ways of obeying name what was commanded, even written by the engine", obey("Go back the way you came.").every(l => /Go back the way you came/.test(l)) && obey("You will go back the way you came", false)[0] === "Go back the way you came", obey("You will go back the way you came", false).join(" | "));
   check("§494: …one who doesn't know it reads it as their own idea, the right way round", obey("Give me the ledger", false)[0] === "Give Aske the ledger" && !/told|obey|\bme\b/i.test(obey("Give me the ledger", false).join()) && obey("Bring what is mine", false)[0] === "Do the one thing that seems right" && obey("", true)[0] === "Do as you were told, every word of it", obey("Give me the ledger", false).join(" | "));
   check("§494: ⛔ the Command button goes the whole way: the GM tells a stranger to the brink and writes both lists, and the die is the real one", /if \(does === "command" && !isCommanded\(character\)\) \{/.test(APP) && /send the "hold" in \\`mindOps\\` with its "words" and all three of its own "choices"/.test(APP) && /if \(character\._mindTest\) people\.unshift\(/.test(APP) && /delete character\._mindTest;/.test(APP) && /if \(!isDev\(\) \|\| busy \|\| !turn \|\| mindFight\(\)\) return;/.test(APP));
+}
+
+/* ═════ §495 — WHO SAW IT, AND A MIND FOR SOMEBODY JUST MET (CCODE-810) ═════ */
+{
+console.log("\n── §495 · who was there for each thing, what each of them knows of it, and a mind for somebody just met (CCODE-810) ──");
+  const W = await import("../engine/witness.js"), F = await import("../engine/facts.js"), N = await import("../engine/npcs.js"), M = await import("../engine/npcmind.js"), G = await import("../engine/gm_registry.js"), GM = await import("../engine/gm.js"), APP = rd("app.js");
+  const folk = () => ({ hessa: { id: "hessa", name: "Hessa Dunmarrow", met: 4, relationship: 3 }, dray: { id: "dray", name: "Dray Pell", met: 3, relationship: 1 }, aske: { id: "aske", name: "Aske Verrel", met: 1, relationship: 0 }, corv: { id: "corv", name: "Corv Dray", met: 2, relationship: 0 } });
+  const who = () => ({ name: "Vell Saumblau", npcRegistry: folk(), establishedFacts: [] }), here = (c, ...n) => W.presentOf(c, n, [{ id: "quill", name: "Quill" }]), last = c => c.establishedFacts.at(-1), run = (c, ops, names, o = {}) => F.applyFactUpdates(c, ops, { day: 3, present: here(c, ...names), ...o });
+
+  // ── whose seat ──
+  const reg = Object.values(folk()), seat = (l, people = reg) => N.seatOf(l, people)?.id || null, ilse = [{ id: "i", name: "Ilse Marenne Tideward" }];
+  check("§495: ⛔ a scene's listing that describes somebody is still them: \"Ilse, a Threnodist in a tide-grey robe\"", seat("Ilse, a Threnodist in a tide-grey robe", ilse) === "i" && seat("Dray Pell (at the winch)") === "dray" && seat("Hessa") === "hessa");
+  check("§495: …and another full name is another person, however much of it they share", seat("Ilse Corvane Hathe", ilse) === null && seat("Dray Pell") === "dray" && seat("Corv Dray") === "corv" && seat("Dray Pell", reg.filter(p => p.id === "corv")) === null);
+  check("§495: …nor is somebody's son them, nor whoever stands beside them, nor a stranger", seat("Hessa's grown son") === null && seat("a hauler beside Hessa") === null && seat("the woman on the bench") === null);
+  check("§495: whoever is here is on the list once, with whoever travels along, and the dead aren't", (() => { const c = who(); c.npcRegistry.aske.status = "dead"; return here(c, "Dray Pell", "Dray", "Aske Verrel", "the boy").map(p => p.id).join(" ") === "dray quill"; })());
+
+  // ── who saw it ──
+  { const c = who(); run(c, [{ op: "add", text: "The lashing on the third sledge was cut with a short blade", by: "Corv Dray" }], ["Dray Pell", "Hessa Dunmarrow"]);
+    check("§495: ⛔ a new fact keeps who was there for it, and whoever did it knows it", last(c).saw.join(" ") === "dray hessa quill corv", JSON.stringify(last(c)));
+    run(c, [{ op: "add", text: "A folded note lies under the winch plate", seenBy: [] }], ["Dray Pell"]); check("§495: ⛔ found alone is nobody's but the character's", JSON.stringify(last(c).saw) === "[]");
+    { const u = who(); u.npcRegistry.x = { id: "x", name: "Unknown Courier" }; run(u, [{ op: "add", text: "The name on the sheet was scraped off with a blade", by: "unknown", seenBy: [] }], ["Dray Pell"]); check("§495: …and \"by\": \"unknown\" is nobody on record", JSON.stringify(last(u).saw) === "[]"); }
+    run(c, [{ op: "add", text: "Aske pays the watch to look away", seenBy: ["Hessa", "Vell"] }], ["Dray Pell", "Hessa Dunmarrow"]); check("§495: the GM names the ones who did, by any name they go by, and the character isn't one of them", last(c).saw.join(" ") === "hessa");
+    run(c, [{ op: "add", text: "The bell at the cut rings twice at dusk" }], ["Dray Pell"], { ask: true, present: null }); check("§495: ⛔ outside play nobody is put down, and nothing is concluded from that", !("saw" in last(c)) && W.asTheyKnow(last(c), "dray") === null && W.notSeenForGM({ ...c, establishedFacts: [last(c)] }, here(c, "Dray Pell")) === null); }
+  { const c = who(); run(c, [{ op: "claim", saidBy: "dray", text: "Nobody touched the third sledge after noon", truth: false, speakerBelieves: false }], ["Dray Pell", "Hessa Dunmarrow"]); const f = last(c);
+    check("§495: somebody's word keeps who heard it", f.heard.join(" ") === "hessa quill" && !("saw" in f) && /^Dray Pell said: "Nobody touched/.test(W.asTheyKnow(f, "hessa").text) && W.asTheyKnow(f, "dray") === null && W.asTheyKnow(f, "aske") === null);
+    check("§495: ⛔ …and never the GM's own verdict on it", !/true|false|lie|wasn't/i.test(W.asTheyKnow(f, "hessa").text));
+    run(c, [{ op: "refute", id: f.id, how: "Wick showed the new knot" }], ["Dray Pell", "Aske Verrel"]);
+    check("§495: shown false in front of some: they know it, and the ones who only heard it don't", f.saw.join(" ") === "dray aske quill" && /It wasn't so: Wick showed the new knot/.test(W.asTheyKnow(f, "aske").text) && !/wasn't/.test(W.asTheyKnow(f, "hessa").text), JSON.stringify(f)); }
+  { const c = who(); run(c, [{ op: "claim", saidBy: "dray", text: "I never saw the note before tonight", truth: false, speakerBelieves: false }], ["Dray Pell", "Hessa Dunmarrow"]); const f = last(c);
+    run(c, [{ op: "expose", id: f.id, how: "his hand went to the plate" }], ["Dray Pell", "Hessa Dunmarrow"], { reading: { craft: "Verity", won: true, live: "claim", ids: [f.id], reach: { [f.id]: "claim" }, people: [], sure: true } });
+    check("§495: ⛔ what a craft of the character's finds in somebody's words is the character's alone, until it is said aloud", f.status === "exposed" && JSON.stringify(f.saw) === "[]" && !/wasn't/.test(W.asTheyKnow(f, "hessa").text), JSON.stringify(f)); }
+  { const c = who(); run(c, [{ op: "add", text: "The third sledge stands at the top of the grade" }], ["Dray Pell", "Hessa Dunmarrow"]); const old = last(c);
+    run(c, [{ op: "change", text: "The third sledge stands at the top of the grade", now: "The third sledge lies broken in the gully", how: "the cut lashing let go" }], ["Dray Pell"], { day: 4 });
+    const d = W.theirView(c, c.npcRegistry.dray), h = W.theirView(c, c.npcRegistry.hessa);
+    check("§495: ⛔ somebody who wasn't there when it ended goes on knowing it as it was", old.ended.saw.join(" ") === "dray quill" && d.length === 1 && /broken in the gully/.test(d[0].text) && h.length === 1 && /top of the grade/.test(h[0].text) && h[0].old === true, JSON.stringify([d, h]));
+    run(c, [{ op: "tell", text: "The third sledge lies broken in the gully", seenBy: ["Hessa Dunmarrow"] }], ["Hessa Dunmarrow"], { day: 5 });
+    check("§495: …until somebody tells them, and it stays put down as told, not seen", last(c).told.join(" ") === "hessa" && !last(c).saw.includes("hessa") && W.theirView(c, c.npcRegistry.hessa).some(v => /gully/.test(v.text) && v.as === "told"));
+    const all = run(c, [{ op: "tell", text: "The third sledge lies broken in the gully" }], ["Aske Verrel", "Hessa Dunmarrow"]), told = last(c).told.join(" ");
+    const n = run(c, [{ op: "tell", text: "The third sledge lies broken in the gully", seenBy: ["a passing stranger"] }], []), n2 = run(c, [{ op: "tell", text: "The moon is a lamp somebody forgot", seenBy: ["Hessa"] }], []), n3 = run(c, [{ op: "tell", text: "The third sledge lies broken in the gully", seenBy: ["Corv Dray"] }], [], { ask: true });
+    check("§495: \"tell\" with nobody named is everybody here; one that names nobody on record, or no such fact, is sent back; and Ask GM tells nobody anything", told === "hessa aske" && /^they know now/.test(all[0]) && /a passing stranger" isn't/.test(n[0]) && /^refused/.test(n2[0]) && /settled in play/.test(n3[0]) && last(c).told.join(" ") === told && c.establishedFacts.length === 2, JSON.stringify([all, told, n, n2, n3])); }
+  { const c = who(); run(c, [{ op: "add", text: "Aske carries the courier's seal", seenBy: [] }, { op: "add", text: "The watch changes at the second bell" }], ["Hessa Dunmarrow"]); c.establishedFacts.push({ text: "Old thing", day: 1 }, { text: "Vell is under an oath to Orsolo", day: 1, saw: [], pinned: true });
+    const t = W.notSeenForGM(c, here(c, "Hessa Dunmarrow", "Aske Verrel"));
+    check("§495: ⛔ the GM is told who here doesn't know what: nobody, or by name, and never a line from before this was kept, nor a pinned one", t.split("\n").length === 2 && /nobody here but Vell Saumblau knows: “Aske carries the courier's seal”/.test(t) && /- Aske Verrel doesn't know: “The watch changes at the second bell”/.test(t), t);
+    check("§495: …nothing when there is nobody here, or they were all there for it", W.notSeenForGM(c, []) === null && W.notSeenForGM({ ...c, establishedFacts: [c.establishedFacts[1]] }, here(c, "Hessa Dunmarrow")) === null);
+    const far = { ...c, establishedFacts: [{ text: "The seal was cast in Orsolo's forge", day: 1, saw: [] }, ...Array.from({ length: 40 }, (_, i) => ({ text: `Common thing ${i}`, day: 2, saw: ["hessa", "quill", "aske"] }))] };
+    check("§495: …and an old one counts when the Canon keeper has just handed it over", W.notSeenForGM(far, here(far, "Hessa Dunmarrow")) === null && /Orsolo's forge/.test(W.notSeenForGM(far, here(far, "Hessa Dunmarrow"), { also: ["The seal was cast in Orsolo's forge"] }) || ""));
+    const row = G.GM_CONTEXT.find(r => r.key === "notSeenDetail"), said = row.build({ character: c, app: { peopleHere: () => here(c, "Aske Verrel") } });
+    const sys = GM.tierParts({ character: { name: "Vell", subAttributes: {}, attributes: {}, abilities: [] }, location: { id: "cut", name: "Orrin's Cut" }, notSeenDetail: said, rules: {}, time: {} });
+    check("§495: it reaches the GM after the last cache point, with the op that puts it right", sys.player.some(p => /^## WHAT SOMEBODY HERE DOESN'T KNOW/.test(p) && /"tell"/.test(p)) && ![...sys.system, ...sys.world].some(p => /## WHAT SOMEBODY HERE DOESN'T KNOW/.test(p)) && row.build({ character: c, app: {} }) === null); }
+  check("§495: the GM's rule and its list of ops both have \"seenBy\" and \"tell\"", /WHO SAW IT: everyone in the scene is put down/.test(rd("engine/gm.js")) && /"op": "add\|change\|[a-z|]*\|tell"/.test(rd("engine/gm.js")) && /"seenBy": \["only when/.test(rd("engine/gm.js")));
+  check("§495: ⛔ in play the beat's own people are the witnesses; when it went somewhere else, only the ones it ended with", /const present = ask \? null : peopleHere\(\[\.\.\.\(turn\.moveTo \? \[\] :/.test(APP) && /\{ \.\.\.memCtx, \.\.\.endsAt, present,/.test(APP));
+
+  // ── their own view, in their own head ──
+  { const c = who(); run(c, [{ op: "add", text: "The lashing on the third sledge was cut with a short blade" }, { op: "add", text: "Dray's lead man sold the count to Orsolo", seenBy: [] }, { op: "add", text: "Dray is unaware that the crew has a spy in it" }], ["Dray Pell"]);
+    const k = M.whatTheyKnow(c, c.npcRegistry.dray, { today: 5, rung: "passing" }), line = k.things.find(t => /short blade/.test(t.text));
+    check("§495: ⛔ what they saw is in their packet, numbered so that it can be what changed them, with how long ago", /What you have seen, heard or been told, and take to be so:\n- \(\d\) The lashing on the third sledge was cut with a short blade \(2 days ago\)/.test(k.text) && line?.ago === 2, k.text);
+    check("§495: ⛔ …and what only the character found isn't, nor a line that says they don't know something", !/sold the count/.test(k.text) && !/spy/.test(k.text));
+    const many = { ...c, establishedFacts: Array.from({ length: 30 }, (_, i) => ({ text: `The ${i} crate was opened and counted`, day: i, saw: ["dray"] })) }, shown = r => M.whatTheyKnow(many, many.npcRegistry.dray, { today: 30, rung: r }).text.match(/crate was opened/g).length;
+    check("§495: …as much of it as somebody of their standing has in mind", shown("passing") < shown("legend") && shown("passing") >= 3, [shown("passing"), shown("legend")].join(" ")); }
+
+  // ── somebody just met ──
+  { const c = who(), minds = o => M.whoseMinds(c, o).map(p => p.name).join(", "), t = s => ({ narration: s }), two = [t("Aske Verrel lifts the lamp."), t("Aske shakes his head.")];
+    check("§495: ⛔ somebody just met, spoken to, and two tellings into the story has a mind", minds({ here: ["Aske Verrel", "Hessa Dunmarrow"], words: "Ask Aske who paid him", turns: two }) === "Aske Verrel");
+    check("§495: …not on the first sight of them, nor because everybody was spoken to, nor when they are dead", minds({ here: ["Aske Verrel", "Hessa Dunmarrow"], words: "Ask Aske who paid him", turns: two.slice(0, 1) }) === "" && minds({ here: ["Aske Verrel", "Hessa Dunmarrow"], words: "Tell everyone to stand still", turns: two }) === "Hessa Dunmarrow" && (() => { c.npcRegistry.aske.status = "dead"; const r = minds({ here: ["Aske Verrel"], words: "Ask Aske", turns: two }); delete c.npcRegistry.aske.status; return r === ""; })());
+    const tob = [t("Tobiah Orrin stands at the pallet."), t("Tobiah says nothing.")], f = M.whoseMinds(c, { here: ["Tobiah Orrin", "Hessa Dunmarrow"], words: "Ask Tobiah who rang the mast", turns: tob })[0];
+    check("§495: ⛔ one the scene names who was never written down is asked all the same", f?.name === "Tobiah Orrin" && f.fresh === true && f.id === "tobiah-orrin", JSON.stringify(f));
+    check("§495: …but not a description, a thing, the character, or somebody with a player or a place of their own", minds({ here: ["the salt-coated man"], words: "Ask the salt-coated man", turns: [t("the salt-coated man waits"), t("the salt-coated man waits")] }) === "" && minds({ here: ["Vell Saumblau"], words: "Ask Vell", turns: [t("Vell waits"), t("Vell waits")] }) === "" && minds({ here: ["Marrow, the carrion bird"], not: ["Marrow"], words: "Ask Marrow", turns: [t("Marrow waits"), t("Marrow waits")] }) === "");
+    c.npcRegistry.ilse = { id: "ilse", name: "Ilse Marenne Tideward", met: 6, relationship: 2 };
+    check("§495: ⛔ and Ilse, listed by what she looks like, is Ilse (fourteen turns of Maren's, and she was never asked)", minds({ here: ["Ilse, a Threnodist in a tide-grey robe", "the woman on the bench"], words: "Ask Ilse what the halls say about the gap", turns: [] }) === "Ilse Marenne Tideward"); }
+  check("§495: whoever was asked and wasn't on record is on it before the turn is told, so that its facts can name them and they remember", /asked\.filter\(r => r\.mind && r\.person\.fresh\)\.map\(r => \(\{ op: "meet", name: r\.person\.name/.test(APP) && /turns: told, threads:/.test(APP) && (() => { const c = who(); N.applyNpcUpdates(c, [{ op: "meet", name: "Tobiah Orrin", description: "at the pallet", here: true }], { day: 3 }); const p = N.seatOf("Tobiah Orrin", Object.values(c.npcRegistry)); return p?.name === "Tobiah Orrin" && p.met === 1; })());
+
+  // ── the player's page, and the save ──
+  check("§495: a person's page says what they know of the story, wherever a person is opened, and the player is never shown a verdict there", (APP.match(/\$\{sawHtml\(|\+ sawHtml\(rec\)/g) || []).length === 2 && /What they know of your story/.test(APP) && !/truth|speakerBelieves/.test(APP.slice(APP.indexOf("function sawHtml"), APP.indexOf("function sawHtml") + 900)));
+  { const p = rj("schemas/character.schema.json").properties.establishedFacts.items.properties; check("§495: the save declares all of it", ["saw", "heard", "told"].every(k => p[k]?.type === "array") && p.ended.properties.saw?.type === "array"); }
 }
 
 /* ══════════ REPORT ══════════ */

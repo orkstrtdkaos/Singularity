@@ -37,6 +37,7 @@ import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
+import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
 import { pairInvited, settlePairs, PAIR_PROMPT } from "./engine/twocraft.js"; // CCODE-746: now and then, a choice that joins two crafts
 import { keepWord, sendWord } from "./engine/outbox.js";          // CCODE-745: a word to the world is kept until it is written
@@ -128,7 +129,7 @@ import { ensureJobs, postJob, sendOnJob, awayOnJob, untoldJobs, markJobsTold, dr
 import { sendCaravan, caravansOf, storeExits, setRoute, clearRoute, hireCompany, routeCompany, standingCrewFor , heldForRuns , allocatePass, setRunUnits, removeRun, addRun, runLoadTarget, routeValue } from "./engine/caravan.js";   // R49: a caravan is a delegate + a route + a load   // SNG-331 §1 / SNG-386 §4.4: two named options over roads + gates // SNG-148: waygates — map control routes named/hub; GM offer via the registry row. SNG-243 §4: the gate network
 import { skillDetail, npcDetail, itemDetail, relationshipsParagraph, craftRollsLine, craftRollsShort } from "./engine/entityDetail.js";
 import { wholeNameFor, learnWholeName } from "./engine/names.js";   // ⛔ SNG-643 §5 (C17): a whole name is shown only when this character may see it
-import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
+import { heardOnly, roleInBrief, namesLearnedUnsaid, collapseScenePresence, seatOf, canonicalPersonId, personArtSeed, applyNpcUpdates, affiliateRegistry, findExistingNpc, genderUnsaid, sexUnsaid, SEX_VALUES, sexFromGender, sexGenderAgree, npcRegistryForGM, migrateRelationships, mergeDuplicateNpcs, relationshipBand, relationshipLabel, knownPeopleAt, setNpcName, nameIsUnknown, npcPortraitTier, backfillNpcGender, reconcileGeneratedNpcWithMeet, npcFearsForGM, npcReactionsForGM, repairUnnamedPeople } from "./engine/npcs.js";   // SNG-431 §1: the pre-namer saves get their names
 import { notePlaceVisit, applyPlaceUpdates, placeMemoryForGM, findSubPlaceParent, lastEnteredSubPlace, enteredThisBeat } from "./engine/places.js";
 import { activeArcEffects, craftCostNote, encounterBias, effectsInPlainWords, npcMoodLines, travelCostFactor } from "./engine/arceffects.js";   // SNG-273: an advanced arc is something you FEEL
 import { knownIndex, whoIs, figureArtRecord } from "./engine/whois.js";   // SNG-299: who is that, and where do I read more
@@ -228,7 +229,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.33.12";
+const APP_VERSION = "2.34.0";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -620,7 +621,7 @@ function showWhoIs(known) {
            registry one, and it returns no `id` at all — so a `kind === "npc"` guard showed the sheet to exactly
            the people who did NOT have a codex page and hid it from everyone who did. ⚠️ Reading the registry is
            the whole test: `personSheetHtml` returns nothing for someone I have no record of, and `codexId` is
-           the topic id, which IS the registry key wherever the two join. */""}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
+           the topic id, which IS the registry key wherever the two join. */""}${wordHtml(character?.npcRegistry?.[known.id || known.codexId])}${sawHtml(character?.npcRegistry?.[known.id || known.codexId])}${personSheetHtml(character?.npcRegistry?.[known.id || known.codexId])}
     </div>
     <div class="help-foot" style="flex:0 0 auto">
       ${known.codexId ? `<button class="btn secondary" id="whois-codex">📖 Read the codex page</button>` : ""}
@@ -7396,6 +7397,8 @@ function partnersNow() {
   const played = sharedScene.encounter?.gmPlayed || {};
   return partnersOf(sharedScene, character.id).filter(p => !played[p.id]);
 }
+/** CCODE-810: the people on record who are here: whoever these listings of a scene name (or the scene as it stands), and whoever travels with me. `{id, name, aliases}`. */
+const peopleHere = (names = (sceneState?.npcsPresent || []).map(n => n?.name)) => presentOf(character, names.filter(Boolean), [...activeCompanions(character, CONTENT.companions).map(c => ({ id: c.id, name: compName(c) })), ...activeCompany(character).map(m => ({ id: m?.npcId, name: character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name })).filter(p => p.name)]);
 /** CCODE-773: who walks with me, by name, as the others' games are told it. */
 const walkingWithMe = () => [...activeCompanions(character, CONTENT.companions).map(c => compName(c)), ...activeCompany(character).map(m => character.npcRegistry?.[m?.npcId]?.name || CONTENT.npcs?.[m?.npcId]?.name)].filter(Boolean);
 
@@ -12096,7 +12099,7 @@ function gmEnv(extra = {}) {
     time: readClock(character.clock, undefined, positionedPlace(CONTENT.locations || {}, character.currentLocationId, { worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })() })),   // CCODE-377: the season where they stand
     worldDay: (() => { try { return absoluteWorldDay(); } catch { return null; } })(), // SNG-173: recency needs a clock
     app: {
-      fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, choiceWays,
+      peopleHere, fullCatalog, FN_INDEX: () => FN_INDEX, activeEnc, listAvailableEncounters, choiceWays,
       masteryReadyForGM, ratingLineForGM: () => ratingLineForGM(tellingCeiling()), maybeLegendDetail, sharedCanonForGM,
       travelersIndex: () => sharedTravelers.index, sharedLedger: () => sharedTravelers.ledger, sharedCanonView: () => sharedCanonView, holdsStore: () => sharedHolds, tradesPending: () => [...Object.values(sharedTrades?.orders || {}), ...(character?.tradeOutbox || [])],   // SNG-595
       invitationsStore: () => sharedInvites,   // CCODE-360
@@ -12319,6 +12322,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   const minded = helped && mindOn() ? await mindsOfWhoIsHere({ resolution, words: saidNow }) : null, kept = await keeping, truthsDetail = kept ? truthsForGM(kept.truths, { over: kept.over }) : null; waitingSays("The GM is writing…");
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
+    truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
     ephemera: { mindHeldDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
@@ -12493,14 +12497,18 @@ function waitingSays(text) { const el = document.getElementById("thinking-now");
 async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
   try {
     const drives = CONTENT.npcInteriority?.npcs || {}, told = scenesSoFar(character.storyBefore, sceneTurns), last = [...told].reverse().find(t => t?.narration)?.narration || "";
-    const people = whoseMinds(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, threads: sceneState?.threads || [], target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
+    const people = whoseMinds(character, { here: (sceneState?.npcsPresent || []).map(n => n?.name).filter(Boolean), words, last, turns: told, threads: sceneState?.threads || [], target: resolution?.action?.targetName || character.npcRegistry?.[resolution?.action?.targetNpcId]?.name || "", not: [...partnersNow().map(p => p.name), ...walkingWithMe()].filter(Boolean), drives });
     if (!people.length) return null;
+    for (const p of people) if (p.fresh) p.description = (sceneState?.npcsPresent || []).find(n => n?.name === p.name)?.state || "";   // CCODE-810: nobody has written them down, so what the scene says of them is all there is
     waitingSays(`${people.map(p => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")} ${people.length > 1 ? "are" : "is"} weighing it…`);
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
     const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
       dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), today: readClock(character.clock).day, rung: mindRung(person) })) })));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
+    // CCODE-810: somebody who has been asked what they want is somebody, whether or not the GM remembers to write them down; and before the turn is told, so that its facts can say what they saw
+    const newly = asked.filter(r => r.mind && r.person.fresh).map(r => ({ op: "meet", name: r.person.name, description: r.person.description || "", here: true }));
+    if (newly.length) applyNpcUpdates(character, newly, { locationId: character.currentLocationId, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), rules: CONTENT.rules, affiliate: affiliateNpc, npcs: CONTENT.npcs || {} });
     const back = asked.filter(r => r.mind); _mindMissed = asked.filter(r => !r.mind).map(r => ({ who: r.who, error: r.error || "no answer" }));
     return back.length ? back : null;
   } catch (err) { console.warn("[mind] not asked:", err?.message || err); return null; }   // a trial never costs a beat
@@ -12511,7 +12519,8 @@ const mindRung = (p) => rungOf(p, { tier: CONTENT.npcs?.[p.id]?.tier || null, wi
 function mindsRemember(minds) {
   try {
     for (const m of minds) {
-      const entry = character.npcRegistry?.[m.person.id] || Object.values(character.npcRegistry || {}).find(n => n?.id === m.person.id), day = absoluteWorldDay();
+      const day = absoluteWorldDay(), entry = character.npcRegistry?.[m.person.id] || Object.values(character.npcRegistry || {}).find(n => n?.id === m.person.id) || (m.person.fresh ? seatOf(m.person.name, Object.values(character.npcRegistry || {}).filter(n => n?.name)) : null);
+      if (!entry) continue;
       const { wrote, refused } = rememberMind(entry, m.mind, { day, drives: CONTENT.npcInteriority?.npcs?.[m.person.id] || null });
       m.grew = wrote; m.refused = refused; logSheet(character, entry, m.grew, { day });
     }
@@ -13662,10 +13671,12 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
       turn.generateRequest = [...have, ...dm.splice(0).map(d => ({ type: "arc", hint: d.hint, fromMystery: true,
         why: `R49 — a mystery must arrive with its story, not as a hook: ${d.label}` }))];
     } }
+  // CCODE-810: who was there for what this beat records: whoever was in the scene as it opened or is as it ends, or only the last when it went somewhere else. The GM names the exceptions (`seenBy`)
+  const present = ask ? null : peopleHere([...(turn.moveTo ? [] : (sceneState?.npcsPresent || []).map(n => n?.name)), ...(memCtx.cast || [])]);
   // ⛔ CCODE-794 (Aevi's P50): a claim was dated by the hour and the room the beat BEGAN in, and a plan that walks to another yard across midnight filed its claims a day
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
   const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
-  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
+  applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking }));
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
@@ -28214,6 +28225,13 @@ function wordHtml(rec) {
   return part(`What they've told you <span class="hint" style="text-transform:none">— their word, until something shows it</span>`, w.said) + part("What you've told them", w.told);
 }
 
+/** CCODE-810 (Aevi's §12b): the newest of what they were there for, or have been told, as they have it. Somebody who wasn't there isn't on the line, so the player can see who still has to be told. */
+function sawHtml(rec) {
+  const v = rec?.id ? theirView(character, rec, { most: 8 }).reverse() : [];
+  const row = x => `<div class="codex-fact">${esc(playerText(x.text))} <span class="hint">(${[x.as === "told" ? "they were told" : x.as === "heard" ? "they heard it said" : "they were there", x.day != null && `day ${x.day}`, x.old && "they don't know that it's over"].filter(Boolean).map(esc).join(", ")})</span></div>`;
+  return v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "";
+}
+
 /** ⛔ SNG-570/571 — ONE RENDERER, EVERY SURFACE A PERSON APPEARS ON.
  *
  *  ⚑ MEASURED AFTER SHIPPING IT TO THE CODEX ALONE, WHICH IS WHY THIS FUNCTION EXISTS: Silas knows 41 people and
@@ -28378,7 +28396,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
           // stays because a topic the player RENAMED is exactly the case the id cannot answer.
           const rec = character.npcRegistry?.[open.id]
             || Object.values(character.npcRegistry || {}).find(n => n && namesMatch(n.name, open.label));
-          return wordHtml(rec || (character.partyBonds?.[open.id] ? { id: open.id } : null)) + personSheetHtml(rec);
+          return wordHtml(rec || (character.partyBonds?.[open.id] ? { id: open.id } : null)) + sawHtml(rec) + personSheetHtml(rec);
         })()}
         ${open.links.length ? `<div class="codex-links">linked: ${open.links.map(l => {
           const t = character.codex.topics[l];

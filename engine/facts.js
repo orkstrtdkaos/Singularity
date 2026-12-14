@@ -6,6 +6,7 @@
 
 import { smartClamp } from "./namematch.js"; // SNG-152
 import { underLine } from "./mindheld.js"; // CCODE-808
+import { sawIt, nowTold, asItStood, whoWasThere } from "./witness.js"; // CCODE-810
 import { basisOf, shownFacts, toldAs, sameThing, claimNamed, claimRepeated, makeClaim, confirmClaim, refuteClaim, exposeClaim, settleReading, holdLie, hideFact, collapseHeld, fadeHeld, changeThing, wordsWithin, fileWordWithin } from "./claims.js"; // CCODE-764
 
 const CAP = 40, PAST_TOLD = 8;
@@ -33,17 +34,27 @@ function factEnded(facts, u) {
 }
 
 /** Apply GM factUpdates ops. op "add" pins a fact, from today; op "change" says what was so and no longer is, or wasn't and now is, and "resolve"
- *  that it simply ended (both matched by id or fuzzy text, and both leave the old line standing with its days); "claim", "confirm", "refute" and "expose" are what somebody SAID, and "hold", "collapse" and "hide" are lies made to stick (claims.js, CCODE-764 to 766).
- *  `ctx.ask`: the op came from Ask GM, where nothing in the story happens. `ctx.reading`: the craft rolled this beat, if it sees through people; `ctx.making`: if it makes a lie hold. Clamped and deduped. Returns notes. */
+ *  that it simply ended (both matched by id or fuzzy text, and both leave the old line standing with its days); "tell", that somebody who wasn't there has heard of it now; "claim", "confirm", "refute" and "expose" are what somebody SAID, and "hold", "collapse" and "hide" are lies made to stick (claims.js, CCODE-764 to 766).
+ *  `ctx.present` ({id, name}): who is there, so every line keeps who saw it (witness.js). `ctx.ask`: the op came from Ask GM, where nothing in the story happens. `ctx.reading`: the craft rolled this beat, if it sees through people; `ctx.making`: if it makes a lie hold. Clamped and deduped. Returns notes. */
 export function applyFactUpdates(character, updates = [], ctx = {}) {
   ensureFacts(character);
   const notes = [], refused = [], made = [], making = ctx.making?.won ? ctx.making : (!ctx.ask && character._lieOwed) || null, before = (character.establishedFacts || []).filter(f => ctx.reading?.ids.includes(f.id)).map(f => [f, f.status, f.read]);
   const took = r => { if (r?.refused) { refused.push(r.refused); notes.push(`refused: ${r.refused}`); } else if (r) notes.push(r.note); if (r?.told) refused.push(r.told); if (r?.claim?.status === "open") made.push(r.claim.id); return r; };
   if (!ctx.ask) notes.push(...fadeHeld(character, ctx));
+  let stood = asItStood(character), wrote = null;
+  const keptWho = () => { if (wrote && !ctx.ask) whoWasThere(character, stood, wrote, ctx); stood = asItStood(character); };   // CCODE-810: whatever the last op began, ended or settled, it did in front of these people
   for (const u of (updates || []).slice(0, 8)) {
     if (!u || typeof u !== "object") continue;
-    const op = String(u.op || "add").toLowerCase(), settles = op === "confirm" || op === "refute" || op === "expose" || op === "collapse" || op === "hold" || op === "hide" || op === "change";
+    keptWho(); wrote = u;
+    const op = String(u.op || "add").toLowerCase(), settles = op === "confirm" || op === "refute" || op === "expose" || op === "collapse" || op === "hold" || op === "hide" || op === "change" || op === "tell";
     if (settles && ctx.ask) { notes.push("what somebody claimed is settled in play, not here"); continue; }
+    if (op === "tell") {
+      const it = claimNamed(character, u) || factEnded(shownFacts(character), u), ids = it ? sawIt(character, { seenBy: u.seenBy ?? u.to }, ctx.present || []) : [];
+      if (!it) took({ refused: `"tell" did not say which fact${u.text ? `: nothing on record reads "${smartClamp(String(u.text), 80)}"` : ""}. Give its own words.` });
+      else if (!ids.length) took({ refused: `"tell" needs "seenBy", who has heard it now, and they have to be on record${u.seenBy ? ` ("${smartClamp([].concat(u.seenBy).join(", "), 60)}" isn't: npcUpdates "meet" first)` : ""}.` });
+      else notes.push(nowTold(it, ids).length ? `they know now: ${it.text}` : "they knew that already");
+      continue;
+    }
     if (op === "change") { took(changeThing(character, u, ctx, factEnded(shownFacts(character), u))); continue; }
     if (op === "hold") { took(holdLie(character, u, { ...ctx, making })); continue; }
     if (op === "hide") { if (!took(hideFact(character, u, { ...ctx, making }))) notes.push("nothing hidden: no fact like that"); continue; }
@@ -70,7 +81,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     const text = smartClamp(String(u.text || "").trim(), 300); // SNG-152: authoritative truth fed every turn — never severed mid-word
     if (!text) continue;
     const norm = text.toLowerCase();
-    if (character.establishedFacts.some(f => basisOf(f) === "shown" && !f.ended && f.text.toLowerCase() === norm)) continue;   // so again, after it had ended, is a new line with its own day
+    if (character.establishedFacts.some(f => basisOf(f) === "shown" && !f.ended && f.text.toLowerCase() === norm)) { if (u.seenBy && !ctx.ask) nowTold(character.establishedFacts.find(f => basisOf(f) === "shown" && !f.ended && f.text.toLowerCase() === norm), sawIt(character, u, ctx.present || [])); continue; }   // so again, after it had ended, is a new line with its own day
     const within = ctx.ask ? null : wordsWithin(u, character);   // CCODE-770: "…though he has said it was never opened" is a fact, and his word
     const word = claimRepeated(character, within ? within.rest : text);
     if (word && (basisOf(word) === "held" || word.saidBy === "you")) { took({ refused: `"${smartClamp(text, 90)}" is a lie of the character's (${word.id}), and it isn't recorded as true however many believe it. If something the character DID has made it so, send "change" with that id and "how".` }); continue; }
@@ -88,8 +99,10 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     notes.push(`established: ${text}`);
     for (const w of within?.found || []) took(fileWordWithin(character, w, within.rest, ctx));
   }
+  keptWho(); wrote = { op: "expose" };
   // the craft was won and the telling was told what it showed: the record does not depend on the GM remembering to say so
   if (ctx.reading && !before.some(([f, status, read]) => f.status !== status || f.read !== read) && !made.some(id => character.establishedFacts.find(f => f.id === id)?.readBy)) took(settleReading(character, ctx.reading, ctx));
+  keptWho();
   // ⛑ a craft won to make a lie stand, and no "hold" came back: the roll is good for one more turn, and the GM is told
   if (!ctx.ask) {
     if (ctx.making?.won && ctx.making.kind === "held" && !ctx.making.used) { character._lieOwed = { ...ctx.making, grants: undefined, cannot: undefined }; refused.push(`${ctx.making.craft} was won, and no "hold" came. If it made something false work as true, send "hold" now, with "heldBy" and "breaksIf".`); }

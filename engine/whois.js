@@ -18,6 +18,7 @@ import { isDescriptiveNotName } from "./state.js";
 // Pure. Reads content + world state + the character's own codex; writes nothing, touches no DOM.
 
 import { tierRank } from "./legends.js";
+import { factParts, fullerFacts } from "./codex.js";
 import { givenNameAlias } from "./namematch.js";   // CCODE-400: the first name a narrator writes
 
 const TIER_MEANING = {
@@ -320,7 +321,7 @@ export function whoIs(id, kind, { ws = {}, content = {}, character = {}, roster 
 
   const topic = character?.codex?.topics?.[id];
   if (topic) {
-    const facts = (topic.facts || []).slice(-2).map(f => String(f).replace(/^\[[^\]]*\]\s*/, ""));
+    const facts = fullerFacts(topic.facts).slice(-2).map(f => { const p = factParts(f); return p.away ? `While you were away: ${p.text}` : p.text.replace(/^\[[^\]]*\]\s*/, ""); });
     return facts.length ? { label: topic.label || id, kind: topic.kind || "codex", lines: facts, codexId: id } : null;
   }
 

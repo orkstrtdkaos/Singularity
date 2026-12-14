@@ -159,7 +159,13 @@ function returnBorrowedNames(codex, { all = false } = {}) {
  *  say nothing: an unknown day, or the day 0 that marks what the whole world knows. */
 export function factParts(f) {
   const m = /^\[d(\d+|\?)\]\s*(?:\[d(?:\d+|\?)\]\s*)*/.exec(String(f ?? ""));   // the GM has written the day itself, so some were stored with it twice (F67)
-  return m ? { day: Number(m[1]) > 0 ? Number(m[1]) : null, text: String(f).slice(m[0].length) } : { day: null, text: String(f ?? "") };
+  const day = m && Number(m[1]) > 0 ? Number(m[1]) : null, all = m ? String(f).slice(m[0].length) : String(f ?? ""), text = all.replace(/^\[while away\]\s*/i, "");
+  return { day, text, ...(text !== all ? { away: true } : {}) };   // F211: the world's own tag for what went on elsewhere, which stood on Carol's page as "[while away]"
+}
+/** PURE. F211 (Aevi) — the lines of a page without those that only start a longer one over: "Bonesetter" under "Bonesetter of the fishers' quarter". Shown so; the record keeps both. */
+export function fullerFacts(facts) {
+  const list = Array.isArray(facts) ? facts : [], plain = list.map(f => factParts(f).text.toLowerCase().replace(/[.\s]+$/, ""));
+  return list.filter((_, i) => !plain[i] || plain[i].split(/\s+/).length > 6 || !plain.some((o, j) => j !== i && o.startsWith(plain[i]) && /^(?:,| (?:of|at|in|on|for|from|by|with|who|whose|to)\b)/.test(o.slice(plain[i].length))));
 }
 
 /** Record what the GM called this entity, so future phrasings resolve here too. */

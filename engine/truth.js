@@ -44,7 +44,7 @@ export function truthsOf(character, { here = [], locationId = null, placeName = 
       if (f.status === "refuted") add({ ...b, text: `${word} It wasn't so${f.how ? `: ${f.how}` : "."}` });
       else if (f.status === "exposed") add({ ...b, text: `${word} That was seen through${f.how ? `: ${f.how}` : "."}` });
       else if (f.truth === "true" || f.truth === "false") add({ ...b, secret: true, text: `${word} ${f.truth === "true" ? "It is so, and no beat has shown it." : f.speakerBelieves === false ? "It isn't so, and they know it." : "It isn't so, and they don't know that."}` });
-      else add({ ...b, text: `${word} Nobody has shown whether it is so.` });
+      else add({ ...b, open: true, text: `${word} Nobody has shown whether it is so.` });
     }
   }
   for (const t of comingTruths(character)) add({ ...t, from: "promise" });   // CCODE-811: what was promised or arranged, and how it came out

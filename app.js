@@ -34,6 +34,7 @@ import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTradition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
 import { growthOf, setGrown, logSheet, rungOf, readList } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
+import { recordFor, secretsOf, movedBy, askCheck, noteCheck, CHECK } from "./engine/continuity.js";   // CCODE-819: a telling held against the record, logged only
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
 import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, leaningNow, boldness, leadWith, noteLead, cleanBraids } from "./engine/choosing.js"; // CCODE-803: the choices are what this character would think of
@@ -168,7 +169,7 @@ import { setArcFate } from "./engine/latentarcs.js"; // SNG-191 §7: the player 
 import { parseGambitSteps, assessGambit, adaptationPointsFor, executeGambit, rerollStep, gambitResolutionForGM } from "./engine/gambit.js";
 import { spectrumIdsOf, cleanAxes, driftAlignment } from "./engine/spectrum.js";   // CCODE-436: the twelve, and the one door into the fingerprint
 import { trainableTier, SUBS, SUB_OF, SUB_DESC, ensureSubAttributes, syncParentAttributes, applyLevelUps, spendSubPoint, rankUpAbility, learnAbility, canLearnAbility, knownDiscovery, recordDiscovery, applyBacklash, abilitiesForGM, retroLevelGrants, retroNativeGrants, applyNativeGrants, nativeGrantIdsFor, seedInnateSubstrate, effectiveEnergyCost, effectiveLevelReq, sanitizeNewAbility, applyNewAbility, autoAdvancePracticedRanks, markDefiningMoment, promotionEligible, promote, acquirable, acquireDomain, recoveryEnergy, craftRolls, rollForChoice } from "./engine/progression.js";
-import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
+import { topicsNeedingSummary, buildSummaryPrompt, applySummaries, topicReading, factParts, fullerFacts, ensureCodex, applyCodexUpdates, codexForGM, searchCodex, mergeInto, mergeCodexTopics, suggestMerges, markNotSame, buildMergeAdjudicationPrompt, applyMergeVerdicts, mergeDigest, undoLastMerge, seedReferenceTopic } from "./engine/codex.js";
 import { reconcile, topReconcileVersion } from "./engine/reconcile.js";
 import { ensurePractice, recordUse, recordTogether, declareAspiration, dropAspiration, recordAspirationProgress, aspirationRipe, practiceRankReady, ripeCombos, ripeBranches, emergenceNoticeForGM, acceptCombo, acceptBranch, validEmergenceId } from "./engine/practice.js";
 import { needsBackfill, runBackfill, summaryLines, bornCaughtUp } from "./engine/backfill.js";
@@ -234,7 +235,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.6";
+const APP_VERSION = "2.34.7";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -4523,6 +4524,7 @@ function renderMachine() {
       <button class="btn secondary" id="mach-keeper-toggle">${keeperOn() ? "On — switch it off" : "Off — switch it on"}</button>
       <span class="hint">Before a turn, the whole record is read for what is already so and bears on this moment, and the GM is handed it. It is <strong>one more small call</strong>, asked at the same time as the minds. The page then shows the list. On in developer play until you switch it off here; <code>?keeper=0</code> in the address leaves it off for one visit.${(() => { const t = character?._keeperTrial; return t?.asked ? ` Asked ${t.asked} time${t.asked === 1 ? "" : "s"}${t.failed ? `, ${t.failed} with no answer` : ""}; on average ${(t.ms / t.asked / 1000).toFixed(1)} seconds, ${Math.round(t.read / t.asked)} tokens read and ${Math.round(t.wrote / t.asked)} written. It handed over ${t.gave}, and ${t.untold} of them the GM would not have been told. It found ${t.over || 0} that looked out of date.` : ""; })()}</span>
     </div>
+    ${checkHTML()}
     ${character ? `<div class="mach-lever"><span class="mach-label">A/B compare</span>
       <button class="btn secondary" id="mach-wt-ab">⚖ Run world-tick: Sonnet vs Haiku (same input)</button>
       <span class="hint">both models on your CURRENT offscreen figures — the honest side-by-side (needs an API key)</span>
@@ -4683,6 +4685,8 @@ function renderMachine() {
   const mindTgl = document.getElementById("mach-mind-toggle");
   const stepNow = document.getElementById("mach-step-now");
   if (stepNow) stepNow.onclick = async () => { stepNow.disabled = true; stepNow.textContent = "Asking…"; const n = await peopleStep({ now: true }); if (!document.getElementById("mach-step-now")) return; renderMachine(); if (!n) document.getElementById("mach-step-now").insertAdjacentHTML("afterend", ` <span class="hint">Nobody could be asked: nobody who matters has a want on record, or there is no key here, or you are at a shared table.</span>`); };
+  const checkTgl = document.getElementById("mach-check-toggle");
+  if (checkTgl) checkTgl.onclick = () => { try { localStorage.setItem("singularity.continuity", checkOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   const keepTgl = document.getElementById("mach-keeper-toggle");
   if (keepTgl) keepTgl.onclick = () => { try { localStorage.setItem("singularity.canonKeeper", keeperOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
   if (mindTgl) mindTgl.onclick = () => { try { localStorage.setItem("singularity.npcMind", mindOn() ? "0" : "1"); } catch { /* ignore */ } renderMachine(); };
@@ -12367,6 +12371,7 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   if (!result.ok && character.askingAlong) delete character.askingAlong.sent;   // CCODE-797: nobody has heard it yet
   if (!result.ok) { renderPlay(null, { error: result.error }); return null; }
   if (minded || foeMinded || _mindMissed.length || kept) _mindTold = { minds: [...(foeMinded || []), ...(minded || [])], missed: _mindMissed, kept, ctx: before793, tier, told: result.turn?.narration || "", turn: result.turn };
+  checkTelling(result.turn, { resolution, words: exactWords || label, gave: kept?.truths });   // CCODE-819: while the record is as it stood
   const was776 = _landing; _landing = true;   // CCODE-776: a round that comes in meanwhile waits until this one is lived
   try { await landTurn(result, { resolution, exactWords, playerInput, jobs: jobsTold420, invitation: invitation410?.subjectId || null, settled, movedOn: !!turnCtx354.worldMovedOnDetail }); if (minded) mindsRemember(minded); } finally { _landing = was776; }
   if (tableOn() && !activeEnc()) { result.turn._mine = [under776?._mine, result.turn.narration].filter(Boolean).join("\n\n"); if (under776?._round) underTheRound(result.turn, under776); saveCharacter(character); if (!_landing) setTimeout(tableTurn, 1500); }   // a round that lands on it next keeps it on the page
@@ -12533,6 +12538,34 @@ function keptHTML(k) {
   const secret = k.truths.filter(t => t.secret).length, how = k.asked ? `${k.error ? `It gave no answer (${esc(k.error)}), so the game picked these itself.` : `Picked from ${k.of}.`} It took ${(k.ms / 1000).toFixed(1)} seconds, read ${k.read} tokens and wrote ${k.wrote}.` : "The record is short, so the game picked these itself.";
   return `<div class="dev-title">📜 What the Canon keeper handed the GM (trial, dev only)</div>${k.truths.filter(t => !t.secret).map(t => `<div>• ${esc(t.text)}${t.tense === "was" ? ` <span class="hint">(no longer so)</span>` : ""}${t.told ? "" : ` <span class="hint">(the GM would not have been told)</span>`}</div>`).join("")}${
     secret ? `<div class="dev-hint">And ${secret} that only the GM may know.</div>` : ""}${(k.over || []).map(x => `<div>• Looks over: ${esc(x.old.text)} <span class="hint">(because: ${esc(x.by.text)})</span></div>`).join("")}${k.truths.length ? "" : `<div class="dev-hint">Nothing in the record bore on this.</div>`}<div class="dev-hint">${how}</div>`;
+}
+/* ── CCODE-819 · A TELLING IS HELD AGAINST THE RECORD (§4, §12i; `continuity.js`) ── Afterwards, by a small model, and ⛔ LOGGED ONLY: the player is already reading it, nobody waits, nothing is told again and no fact moves.
+ * Machine and the test report show what it found, and whether the GM had been told the line it went against. */
+const checkOn = () => { try { const now = new URLSearchParams(location.search).get("check"); return isDevMode() && (now === "0" ? false : now === "1" || localStorage.getItem("singularity.continuity") !== "0"); } catch { return false; } };
+function checkTelling(turn, { resolution = null, words = "", gave = [] } = {}) {
+  try {
+    if (!checkOn() || !getApiKey() || !turn?.narration || activeEnc() || tableOn()) return;
+    words = words || resolution?.action?.label || ""; gave = gave || [];
+    const mine = character, day = readClock(mine.clock).day, people = (sceneState?.npcsPresent || []).map(n => mine.npcRegistry?.[n?.id] || Object.values(mine.npcRegistry || {}).find(p => p?.name === n?.name)).filter(Boolean);
+    const secrets = secretsOf(mine, { here: people, open: lookedInto?.won ? [lookedInto.who] : [], drives: CONTENT.npcInteriority?.npcs || {}, day: absoluteWorldDay(), rung: mindRung });
+    const list = recordFor(mine, turn.narration, { secrets, gave: gave.map(t => t.text), here: [...people.map(p => p.name), ...walkingWithMe()].filter(Boolean), locationId: mine.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id });
+    if (list.length < CHECK.few) return;
+    askCheck(mine, turn.narration, list, { did: words, degree: resolution?.degree || null, moved: movedBy(turn) }).then(r => {
+      mine._continuity = noteCheck(mine._continuity, r, { day });
+      for (const f of r.found) console.info(`[check] ${f.kind === "out" ? "said what only the GM should know" : "against the record"}: "${f.words}"`);
+      if (r.error) console.warn(`[check] ${r.error}`);
+      if (character === mine && !_landing) saveCharacter(mine);   // while a turn is being lived, that turn's own save takes it along
+    });
+  } catch (err) { console.warn("[check] not asked:", err?.message || err); }   // a trial never costs a beat
+}
+/** Machine's page of it. What a line marked as the GM's alone says isn't shown here, unless the telling said it already. */
+function checkHTML() {
+  if (!character) return "";
+  const l = character._continuity, n = l?.asked || 0, log = [...(l?.log || [])].reverse();
+  return `<div class="mach-lever"><span class="mach-label">A telling held against the record (trial, logged only)</span>
+      <button class="btn secondary" id="mach-check-toggle">${checkOn() ? "On — switch it off" : "Off — switch it on"}</button>
+      <span class="hint">After a turn is told, it is read once more beside what is already so: does it go against any of that, or say something only the GM should know? It is <strong>one small call on the cheap model</strong>, and nobody waits for it. <strong>Nothing in the story changes:</strong> what it finds is written down here. On in developer play until you switch it off here; <code>?check=0</code> in the address leaves it off for one visit.${n ? ` ${n} telling${n === 1 ? "" : "s"} read${l.failed ? `, ${l.failed} with no answer` : ""}: ${l.against} against the record (${l.untold} of them against something the GM hadn't been told), ${l.out} that said a secret, and ${l.dropped} things it said that didn't hold up. On average ${(l.ms / n / 1000).toFixed(1)} seconds, ${Math.round(l.read / n)} tokens read and ${Math.round(l.wrote / n)} written.` : ""}</span>
+    </div>${log.length ? `<details class="mind-waiting" open><summary>What it found (${log.length})</summary>${log.map(f => `<div class="mind-grown"><span>${f.day != null ? `Day ${f.day}: ` : ""}<strong>“${esc(f.words)}”</strong> ${f.kind === "out" ? "says what only the GM should know" : "goes against"}: ${f.secret && f.kind !== "out" ? "something only the GM may know" : esc(f.so)}${f.why || f.kind !== "out" ? ` <span class="hint">(${[f.why, f.kind === "out" ? "" : f.told ? "the GM had been told it" : "the GM hadn't been told it"].filter(Boolean).map(x => esc(String(x).replace(/[.\s]+$/, ""))).join("; ")})</span>` : ""}</span></div>`).join("")}</details>` : ""}${l?.refused?.length ? `<details class="mind-waiting"><summary>What it said that didn't hold up (${l.refused.length})</summary>${[...l.refused].reverse().map(x => `<div class="mind-grown"><span>“${esc(x.words)}” <span class="hint">(${esc(x.why)})</span></span></div>`).join("")}</details>` : ""}`;
 }
 /* ── CCODE-814 · SOMEBODY YOU FIGHT HAS A MIND TOO (§11a; `foemind.js`) ── On the same footing and the same switch. Asked when a turn of the fight opens, while the player reads and picks, so nobody waits for
  * it. What comes back goes on the fight's own state: the move they chose is theirs if the player hasn't moved yet (`skill_battle.foeChose`), and the rest is why they fight. */
@@ -28503,7 +28536,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
         })() : `
         ${(() => { // ⛔ SPEC_codex §3a — THE SUMMARY IS THE READING; THE FACTS ARE THE APPARATUS. Erik: "the known
           // facts should collapse to a details section that isn't really meant to be read by a player."
-          const r = topicReading(open), { learned, said } = learnedAndSaid(character, open);
+          const r = topicReading(open), { learned: lines, said } = learnedAndSaid(character, open), learned = fullerFacts(lines);
           const facts = learned.length ? learned.map(f => `<div class="codex-fact">${datedHtml(f)}</div>`).join("") : "<div class='insight'>known of, little learned yet</div>";
           // CCODE-779 (F128): what was only SAID of it stands apart, once, and says what has come of it since; how it was written down is under it
           const heard = said.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What's been said about it <span class="hint" style="text-transform:none">— their word, until something shows it</span></h3>${said.map(w => wordRow(w) + (w.lines.length ? `<details class="codex-details"><summary class="hint">as you wrote it down</summary>${w.lines.map(f => `<div class="codex-fact">${datedHtml(f)}</div>`).join("")}</details>` : "")).join("")}</div>` : "";
@@ -28580,7 +28613,7 @@ function renderCodexScreen(query = "", openTopicId = null, mergeMode = false) {
                        merely know OF them. */""}
                   <span class="hint">${t.reference && t.facts.length <= 1 && !claims(t) ? "by reputation" : count(t)}</span>
                 </button>
-                ${parts.get(t.id).learned.slice(-3).map(f => `<div class="codex-fact nested">${datedHtml(f)}</div>`).join("")}
+                ${fullerFacts(parts.get(t.id).learned).slice(-3).map(f => `<div class="codex-fact nested">${datedHtml(f)}</div>`).join("")}
                 ${t.links.length ? `<div class="codex-links nested">${t.links.slice(0, 5).map(l => {
                   const lt = character.codex.topics[l];
                   return lt ? `<button class="codex-link" data-topic="${esc(l)}">${esc(lt.label)}</button>` : "";
@@ -31919,7 +31952,7 @@ function renderPlay(turn, opts = {}) {
 // ---------- utils ----------
 
 /** A dated fact as a person reads it: "Day 2" and the words. The "[d2]" stays in the save, where the engine reads it. */
-function datedHtml(f) { const p = factParts(f); return `${p.day ? `<span class="fact-day">Day ${p.day}</span> ` : ""}${esc(playerText(p.text))}`; }
+function datedHtml(f) { const p = factParts(f), when = [p.day ? `Day ${p.day}` : "", p.away ? "while you were away" : ""].filter(Boolean).join(", "); return `${when ? `<span class="fact-day">${when[0].toUpperCase()}${when.slice(1)}</span> ` : ""}${esc(playerText(p.text))}`; }
 function esc(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 // SNG-247 (Erik: "the 'your roll...' clickable doesn't do anything"). `esc` does not escape the APOSTROPHE, and
 // these payloads go into SINGLE-quoted attributes — so a craft named "Hunter's Strike" closed the attribute early,

@@ -16,6 +16,22 @@
   "next": [],
   "releases": [
     {
+      "version": "2.34.7",
+      "date": "2026-12-14",
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "People's pages read plainly",
+          "summary": "What somebody did elsewhere now reads \"while you were away\" instead of showing a raw tag, and a line that only repeats the start of a longer one isn't shown twice."
+        },
+        {
+          "kind": "internal",
+          "title": "A telling is checked against the record",
+          "summary": "In developer play, each telling is read once more beside what is already so, and anything that goes against it, or gives away a secret, is written down. Nobody waits for it and nothing in the story changes."
+        }
+      ]
+    },
+    {
       "version": "2.34.6",
       "date": "2026-12-14",
       "entries": [

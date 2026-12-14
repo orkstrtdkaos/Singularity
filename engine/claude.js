@@ -15,6 +15,7 @@ const MODEL_MAP = {
   "mind-short": "claude-haiku-4-5-20251001",   // CCODE-818 (§16): somebody at the edge of the scene, whom the last telling showed doing something: what they want and the one thing they would do. About sixty words out
   "npc-step": "claude-haiku-4-5-20251001",   // CCODE-816, on the same footing: did this one person do anything about what they want while the days went by? Usually not, and nobody waits for it
   "canon-keeper": "claude-haiku-4-5-20251001",   // CCODE-798, on the same trial footing as the minds: which of the things already so bear on this moment. It picks numbers off a list and writes nothing
+  "continuity": "claude-haiku-4-5-20251001",   // CCODE-819, logged only: does a telling go against the record, or say what only the GM should know? It points at a line and copies a few words, and nobody waits for it
   "gm-retell": "claude-sonnet-4-6",       // SNG-242 §5c: the state-safe "tell it again, richer" — re-renders PROSE only from a committed beat, never re-rolls
   "gm-meta": "claude-sonnet-4-6",
   "bio-gen": "claude-sonnet-4-6",
@@ -42,7 +43,7 @@ const MODEL_MAP = {
   _default: "claude-sonnet-4-6"
 };
 
-const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
+const BUDGETS = { "gm-narrate": 8000, "gm-narrate-fast": 4000, "gm-narrate-rich": 12000, "party-round": 14000, "gm-retell": 4000, "npc-mind": 900, "mind-short": 260, "npc-step": 600, "canon-keeper": 400, "continuity": 500, "codex-adjudicate": 1600, "story-lived": 1000, "gm-meta": 1024, "bio-gen": 2400, "world-tick": 1024, "generate": 1500, "intent-parse": 1024, "fight-move": 60, "chronicle-compress": 1024, "codex-summarise": 1600, "chronicle": 768, "image-prompt": 300, _default: 2048 };
 
 // Minimum cacheable prefix, per model (Anthropic silently skips caching below this,
 // with no write premium). A breakpoint on a sub-min block is wasted — we fold small

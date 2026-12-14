@@ -115,6 +115,8 @@ export function buildDevReport(character, { build = null, vocabulary = [], promp
     steps: c.ownSteps || null,
     // CCODE-798: the Canon keeper's: how often, how long, what it read and wrote, how many truths it handed over and how many of those no other block would have told the GM, and its last few lists.
     keeper: c._keeperTrial || null,
+    // CCODE-819: tellings held against the record after they were told: how many, what went against it, how many of those lines the GM had never been told (`untold`), and what the check said that code threw out. A log, and nothing acts on it.
+    continuity: c._continuity || null,
     // CCODE-803: the choices, held against who they were for: how many lead with what the character is good at, whether the hardest is in their own field, and how often a companion gets a word in.
     choices: c._choiceFit || null,
     // CCODE-809: how many tellings were asked not to make the comparison the last few made, how many made it anyway, and money the engine had to move because the telling did and the GM's ops didn't.

@@ -335,6 +335,17 @@
    "narrationHints": "The voice that lowers a room's temperature. Naming each side's real stake out loud until the knives feel silly.",
    "description": "De-escalate, arbitrate, and find the shape of a deal both sides can live with.",
    "notFor": "Deception (this craft is spent honestly or it stops working); commanding crowds; anyone with nothing left to lose.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "wants"
+      ]
+     }
+    },
+    "only": "what each side of a quarrel wants beneath what it says",
+    "quiet": true
+   },
    "tree": [
     {
      "rank": 1,
@@ -789,6 +800,13 @@
    "narrationHints": "Reading load paths and old repairs in a wall like a mason's diary. Knowing which ledge holds and which lies.",
    "description": "Read stone, structure, and ground: what holds, what's about to fail, what was built and why.",
    "notFor": "X-ray sight (reads surfaces and stresses, not hidden rooms directly); metallurgy; speed — a proper read takes minutes.",
+   "canon": {
+    "reads": {
+     "was": {
+      "2": "matter"
+     }
+    }
+   },
    "tree": [
     {
      "rank": 1,
@@ -2174,6 +2192,13 @@
    "narrationHints": "The glance that inventories a room. Worth, wear, provenance, and the one thing that doesn't belong.",
    "description": "See what's actually there: value, provenance, condition, and the detail everyone else missed.",
    "notFor": "Speed-reading people's intent (objects and scenes, not minds); magic-sense; appraising the truly unique without comparables.",
+   "canon": {
+    "reads": {
+     "was": {
+      "2": "wear"
+     }
+    }
+   },
    "tree": [
     {
      "rank": 1,

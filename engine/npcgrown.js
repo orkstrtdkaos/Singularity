@@ -19,7 +19,7 @@ export const RUNGS = {
   close: { wants: 4, fears: 4, refuses: 3, hides: 4, facts: 16, days: 120 },
   legend: { wants: 6, fears: 5, refuses: 4, hides: 6, facts: 24, days: Infinity },
 };
-const UNSAID = 10, KEPT = 24, LOG = 80, OLD_RULE = new Set(["shown", "twice"]);
+const UNSAID = 10, KEPT = 24, LOG = 80, OLD_RULE = new Set(["shown", "twice"]), LASTS = new Set(["first", "read"]);   // CCODE-817: "read", a line the GM had to settle because a craft looked and nobody had written it
 const arr = (x) => (Array.isArray(x) ? x : []);
 
 /** Which rung somebody stands on: their rank in the world, or what they are in this story, whichever is higher. `tier` is their sheet's own. Pure. */
@@ -40,7 +40,7 @@ export const alike = (a, b) => { const x = gist(a), y = gist(b), both = [...x].f
 /** The lines of one kind their mind still has: not replaced, not taken off, not faded; the freshest first, as many as their rung holds. `day` null fades nothing by age. Pure. */
 export function liveGrown(entry, kind, { day = null, rung = null } = {}) {
   const r = RUNGS[rung || rungOf(entry)], lines = arr(entry?.grown?.[kind]);
-  return lines.filter(l => l && !l.over && !l.off && !OLD_RULE.has(l.why) && (l.why === "first" || (!((Number(l.idle) || 0) >= UNSAID && r.days !== Infinity) && !(day != null && l.seen != null && day - l.seen > r.days))))
+  return lines.filter(l => l && !l.over && !l.off && !OLD_RULE.has(l.why) && (LASTS.has(l.why) || (!((Number(l.idle) || 0) >= UNSAID && r.days !== Infinity) && !(day != null && l.seen != null && day - l.seen > r.days))))
     .sort((a, b) => (Number(b.seen) || 0) - (Number(a.seen) || 0)).slice(0, r[kind]);
 }
 /** What they wanted once, for somebody whose life is worth the telling. Pure. */
@@ -56,7 +56,7 @@ export function drivesOf(authored, entry, at = {}) {
 }
 
 /** Is there anything written of who they are: for them, by play, or by an earlier reading? Somebody with nothing gets one first reading. Pure. */
-export const hasInside = (entry, authored = null) => [authored, entry?.interiority].some(d => d && Object.values(d).some(v => (Array.isArray(v) ? v.length : v))) || Object.keys(KINDS).some(k => arr(entry?.grown?.[k]).some(l => !OLD_RULE.has(l.why)));
+export const hasInside = (entry, authored = null) => [authored, entry?.interiority].some(d => d && Object.values(d).some(v => (Array.isArray(v) ? v.length : v))) || Object.keys(KINDS).some(k => arr(entry?.grown?.[k]).some(l => !OLD_RULE.has(l.why) && l.why !== "read"));
 
 /** THE TURN IS LIVED, AND THEIR MIND WRITES BACK. `mind.first` is a first reading, and counts once; `mind.change` is one lasting thing that altered, with `because`, the happening it came of. What they
  *  wanted in the moment only keeps alive a line that says the same. Changes `entry`; returns what was `wrote`, for the log, and why a change was `refused`. */
@@ -99,6 +99,13 @@ export function growthOf(entry, at = {}) {
     return lines.map(l => ({ ...l, kind, ...(OLD_RULE.has(l.why) && !l.off ? { old: true } : {}), state: l.off ? "taken off" : OLD_RULE.has(l.why) ? "from the old rule, and not on their mind" : l.over ? `now: ${lines.find(o => o.id === l.over)?.text || "something else"}` : live.has(l.id) ? null : "not on their mind now" }));
   });
 }
+
+/** CCODE-817: what the character has read in them by craft (`reading.js` writes it, as `readIn`). Whether this is one of those things, and whether they know it was read. Null when not. Pure. */
+export function hasRead(entry, text) { const k = arr(entry?.readIn).find(x => x && !x.shape && alike(x.text, text)); return k ? { day: k.day ?? null, felt: !!(k.felt || k.given) } : null; }
+/** The player's own list of it, newest first. Pure. */
+export const readList = entry => arr(entry?.readIn).filter(Boolean).reverse();
+/** For the GM's line about somebody on later turns, so that nobody plays as a secret what the character already knows. Pure. */
+export const readLine = (n, you = "the character") => { const k = arr(n?.readIn).filter(Boolean).slice(-4); return k.length ? ` ${you.toUpperCase()} HAS READ IN THEM: ${k.map(x => `${{ wants: "wants", feels: "felt", refuses: "won't have", hides: x.shape ? "keeps something back" : "keeps back" }[x.of] || x.of}: ${String(x.text).replace(/[.\s]+$/, "")}${x.day != null ? ` (day ${x.day}${x.given ? ", and they allowed it" : x.felt ? ", and they felt it" : ", and they don't know it"})` : ""}`).join("; ")}.` : ""; };
 
 /** Take a line off somebody's sheet, or put it back. It stays on the record either way, so the same thing isn't written again behind your back. Changes `entry`; returns the line, or null. */
 export function setGrown(entry, id, on) {

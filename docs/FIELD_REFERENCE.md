@@ -700,6 +700,7 @@ contribute to authored dice without recreating the double-scaling bug.
 | `marginFloorPer` | 45 | `mechanic`×45 | ✅ READ | `craftmechanics.js` |
 | `learnedAt` | 43 | `root`×43 | ⚠️ CI-ONLY | _3 test/script only_ |
 | `soak` | 33 | `mechanic`×33 | ✅ READ | `battle_turn.js`, `craftmechanics.js`, `damagetypes.js` |
+| `canon` | 32 | `root`×32 | ✅ READ | `art.js`, `canon.js`, `chronicle.js` |
 | `soakRank` | 32 | `mechanic`×32 | ✅ READ | `skill_battle.js`, `app.js` |
 | `meaning` | 31 | `mechanic`×31 | ✅ READ | `field.js`, `gm.js`, `holdings.js` |
 | `sense` | 31 | `root`×31 | ✅ READ | `battle_turn.js`, `combatants.js`, `encounters.js` |
@@ -725,7 +726,6 @@ contribute to authored dice without recreating the double-scaling bug.
 | `interceptDamage` | 11 | `tree`×11 | ✅ READ | `battle_turn.js`, `intercept.js` |
 | `companionTaught` | 9 | `root`×9 | ✅ READ | `state.js` |
 | `companionId` | 9 | `root`×9 | ✅ READ | `companionlives.js`, `companions.js`, `evolution.js` |
-| `canon` | 9 | `root`×9 | ✅ READ | `art.js`, `canon.js`, `chronicle.js` |
 | `antisoakImposed` | 8 | `mechanic`×2 `tree`×6 | ✅ READ | `capabilities.js`, `skill_battle.js` |
 | `namedCurrent` | 7 | `root`×7 | ⛔ DARK | — |
 | `evasion` | 7 | `mechanic`×7 | ✅ READ | `craftmechanics.js`, `skill_battle.js`, `app.js` |

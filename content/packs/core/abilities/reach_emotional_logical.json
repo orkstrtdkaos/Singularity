@@ -1085,6 +1085,17 @@
    "narrationHints": "She listens to the sentence and then to whatever is holding the sentence up. ⚠️ WHEN SHE SAYS IT OUT LOUD THE ROOM CHANGES, because everyone present heard it land and so did the person it was about.",
    "description": "There is always a song under the song. A person shows you loyalty and means resentment; shows you grief and means relief; shows you an offer and means a want they would not say aloud. The under-song is what is actually there — rage beneath the courtesy, love beneath the contempt, fear beneath the bravado — and a Threnodist hears it the way anyone else hears a wrong note.",
    "notFor": "Facts. It hears feeling, never events — what someone actually feels about the money, never where the money is. And it is not a lie detector: a person sincerely wrong feels sincere, and the under-song of an honest man is honesty. Things that cannot feel give nothing.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "feels",
+       "wants"
+      ]
+     }
+    },
+    "only": "feeling, and never facts"
+   },
    "tree": [
     {
      "rank": 1,
@@ -2197,6 +2208,19 @@
     "INVESTIGATE",
     "PUZZLE"
    ],
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "feels"
+      ]
+     },
+     "was": {
+      "2": "feeling"
+     }
+    },
+    "only": "what is felt, and not what is true"
+   },
    "tree": [
     {
      "rank": 1,

@@ -51,6 +51,7 @@ export function truthsOf(character, { here = [], locationId = null, placeName = 
   for (const p of Object.values(character?.npcRegistry || {})) {
     if (!p?.name) continue;
     const near = here.some(n => same(n, p.name)) ? "here" : "away", tail = (xs, n) => (xs || []).map((x, i, all) => ({ ...dated(x), told: i >= all.length - n }));
+    for (const x of p.readIn || []) if (!x.shape) add({ from: "read", day: x.day ?? null, about: [p.name], told: true, text: `${you} read in ${p.name}, by ${x.by}, what they ${{ wants: "want", feels: "felt", refuses: "won't have", hides: "keep back" }[x.of] || x.of}: ${x.text}` });   // CCODE-817
     for (const x of tail(p.knownFacts, TOLD.facts[near])) add({ ...x, from: "person", about: [p.name], text: `About ${p.name}: ${x.text}` });
     for (const x of tail(p.history, TOLD.moments[near])) add({ ...x, from: "moment", about: [p.name], text: `${p.name}: ${x.text}` });
   }

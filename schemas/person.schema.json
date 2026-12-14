@@ -297,6 +297,24 @@
       "type": "object",
       "description": "a wound this person took and has not yet put behind them — `{ day, by, why, cruel? }` (SNG-657 §3B). ⛑ Written when they stood against the leader of a raid and lost, and when a cruel power overran the place they kept. ⛔ HURT, NOT KILLED: a named defender lost to a line in a pass report is exactly what §3C forbids in the other direction, and a cruel escalation is the GM's beat to narrate. ⚠️ `additionalProperties` is false here, so a save whose keeper has been wounded would fail validation without this row."
     },
+    "readIn": {
+      "type": "array",
+      "description": "CCODE-817: what the player's crafts have read in this person (`reading.js`), in the words it was told in, with the craft and the day. `shape`: only that something is there, and not what. `felt`: they noticed, and had not allowed it. `given`: they let it.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["of", "text"],
+        "properties": {
+          "of": { "enum": ["wants", "feels", "refuses", "hides"] },
+          "text": { "type": "string" },
+          "by": { "type": ["string", "null"] },
+          "day": { "type": ["number", "null"] },
+          "shape": { "type": "boolean" },
+          "given": { "type": "boolean" },
+          "felt": { "type": "boolean" }
+        }
+      }
+    },
     "grown": {
       "type": "object",
       "additionalProperties": false,
@@ -341,7 +359,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `read`: a craft looked and the GM settled it. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -401,7 +419,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `read`: a craft looked and the GM settled it. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -461,7 +479,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `read`: a craft looked and the GM settled it. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",
@@ -521,7 +539,7 @@
                   "string",
                   "null"
                 ],
-                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
+                "description": "`first`: a first reading. `because`: something that happened to them changed it. `kept`: kept by hand. `read`: a craft looked and the GM settled it. `shown` and `twice` are from the rule before CCODE-800: on the record, and not on their mind"
               },
               "over": {
                 "type": "string",

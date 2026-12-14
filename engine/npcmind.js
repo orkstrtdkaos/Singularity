@@ -15,7 +15,7 @@
 import { callClaude, parseLooseJSON } from "./claude.js";
 import { smartClamp, namesTold, tooLike } from "./namematch.js";
 import { temperOf } from "./npcs.js";
-import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted } from "./npcgrown.js";
+import { KINDS, RUNGS, rungOf, drivesOf, hasInside, growFrom, onceWanted, hasRead } from "./npcgrown.js";
 import { heldForMind } from "./mindheld.js"; // CCODE-808
 import { theirView } from "./witness.js"; // CCODE-810
 import { seatOf, describedNow } from "./npcs.js";
@@ -126,7 +126,7 @@ export function whatTheyKnow(character, person, { drives = null, personality = n
 const WENT = { crit_success: "it works, better than anybody could expect", success: "it works", partial: "it half works", failure: "it doesn't work", crit_failure: "it goes badly wrong" };
 
 /** The question. `words` is what the player does or says now; `degree` is the engine's roll, already made. Pure. */
-export function mindAsk(character, person, { words = "", degree = null, ratingLine = "", ...know } = {}) {
+export function mindAsk(character, person, { words = "", degree = null, ratingLine = "", reached = null, ...know } = {}) {
   const you = character?.name || "the traveler", first = !hasInside(person, know.drives), { text, things, thing } = whatTheyKnow(character, person, know);
   const system = `You are ${person.name}, one person in a story. You are not its narrator and you are nobody else.
 Decide what YOU want in this moment, and what you would do about it.
@@ -141,7 +141,7 @@ Reply with one JSON object and nothing else:
 {"wants": "what you want right now", "feels": "what you feel", "fears": "what you are afraid of here, or empty", "refuses": "what you won't do or allow here, or empty", "does": "what you do", "says": "what you might say, in your own words, or empty", "hides": "what you keep back from ${you}, or empty", ${first
     ? `"underneath": {"wants": "...", "fears": "...", "refuses": "...", "hides": "..."}`
     : `"changed": null, or {"what": "wants, fears, refuses or hides", "now": "how it is from now on", "was": "the line above that it takes the place of, or empty", "because": the number}`}}`;
-  const user = `${text}\n\nNOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}\n\nWhat do you want, and what do you do?`;
+  const user = `${text}\n\nNOW: ${thing(`${you} — ${smartClamp(words || "waits.", 700)}`, { text: words || "waits.", ago: 0 })}${WENT[degree] ? `\nHow that goes: ${WENT[degree]}.` : ""}${reached ? `\n${reached}` : ""}\n\nWhat do you want, and what do you do?`;
   return { system, user, things };
 }
 
@@ -172,10 +172,10 @@ export function keepNames(mind, { given = "", known = [], offers = [] } = {}) {
 
 /** What the GM is handed. ⛔ What they keep back is marked as that: without it the telling simply says the secret. Pure. */
 export function mindForGM(person, mind) {
-  if (!person || !mind) return null;
+  if (!person || !mind) return null; const known = mind.hides ? hasRead(person, mind.hides) : null;   // CCODE-817
   return [`${person.name}, worked out apart, from only what they know:`,
     mind.wants && `- wants: ${mind.wants}`, mind.feels && `- feels: ${mind.feels}`, mind.fears && `- is afraid of: ${mind.fears}`, mind.refuses && `- won't have: ${mind.refuses}`, mind.does && `- would: ${mind.does}`, mind.says && `- might say: "${mind.says.replace(/^["“]|["”]$/g, "")}"`,
-    mind.hides && `- keeps back: ${mind.hides} ⛔ NEVER state this. A sign of it may show, and only a roll that won it brings it out.`,
+    mind.hides && `- keeps back: ${mind.hides} ${known ? `(The character has read this in them already${known.day != null ? `, on day ${known.day}` : ""}${known.felt ? ", and they know it" : ", and they don't know that"}. It is out between those two and nobody else.)` : "⛔ NEVER state this. A sign of it may show, and only a roll that won it brings it out."}`,
     `Tell them from this, in your own words and voice. It is what they bring to the beat and not the whole of it: tell the beat as fully as you would without it. Where the roll, a rule or an established fact says otherwise, that stands. It is ${person.name}'s alone: it decides nothing for the character, and nobody else here knows it.`].filter(Boolean).join("\n");
 }
 /** All of them, one after another. Null when nobody answered. Pure. */

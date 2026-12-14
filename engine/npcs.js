@@ -13,7 +13,7 @@ const ADULT_YEARS = 18;   // SNG-556 (Erik 2026-09-13): "adult is 18" — the on
 import { applyCodexUpdates } from "./codex.js"; // SNG-199 §5: meeting someone MUST write the codex — direct, never injected
 import { recordDeed, renownHeardAt } from "./reputation.js";   // CCODE-85: an NPC keeps a record the same way the player does
 import { personName, mintedWants, nameOf } from "./names.js";   // SNG-431 §1: the ONE namer — the GM path is one of the three that calls it
-import { drivesOf } from "./npcgrown.js";
+import { drivesOf, readLine } from "./npcgrown.js";
 import { TOLD } from "./truth.js";   // CCODE-798: how much of a person's record the GM is sent, said once, so the Canon keeper knows what is left out
 import { noteSeen } from "./seeking.js";   // ⛔ the seeking clock EMPTIES when you meet — nothing called this
 import { pinFact } from "./facts.js";      // ✅ 2026-09-12: SNG-334's kin-fact pin was called here and never imported — Maren's reveal threw on it
@@ -1303,7 +1303,7 @@ export function npcRegistryForGM(character, { locationId = null, sceneNpcNames =
       (n.skillsObserved.length ? ` Skills seen: ${n.skillsObserved.join(", ")}.` : "") +
       (facts.length ? ` What they know/have experienced: ${facts.join("; ")}.` : "") +
       (hist.length ? ` History with ${character.name}: ${hist.join(" | ")}` : "") +
-      driveLine +
+      driveLine + readLine(n, character.name) +   // CCODE-817
       // CCODE-85: WHAT THEY ARE KNOWN FOR. Erik's arena ask is that the ladder gets a face — an epic stops
       // being a threat number and becomes a person whose record you have been hearing about. Gated on the
       // deed having REACHED here (`spread`), so a legend stays local until news carries it and nobody is

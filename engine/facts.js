@@ -54,6 +54,7 @@ export function applyFactUpdates(character, updates = [], ctx = {}) {
     if (aboutComing(character, u) || ((op === "resolve" || op === "change") && !u.id && !factEnded(shownFacts(character), u) && comingNamed(character, u))) { took(settleComing(character, u, ctx)); continue; }
     const ahead = () => { const due = !ctx.ask && Number.isFinite(ctx.now) ? hourWithin(u.text, ctx.now) : null; if (due) took(addComing(character, { ...u, due }, ctx)); };   // ⛑ the GM left the field out, and the line itself has the hour
     if (settles && ctx.ask) { notes.push("what somebody claimed is settled in play, not here"); continue; }
+    if (op === "read") continue;   // CCODE-817: what a craft read in somebody goes on them, not here (reading.js settleRead)
     if (op === "tell") {
       const it = claimNamed(character, u) || factEnded(shownFacts(character), u), ids = it ? sawIt(character, { seenBy: u.seenBy ?? u.to }, ctx.present || []) : [];
       if (!it) took({ refused: `"tell" did not say which fact${u.text ? `: nothing on record reads "${smartClamp(String(u.text), 80)}"` : ""}. Give its own words.` });

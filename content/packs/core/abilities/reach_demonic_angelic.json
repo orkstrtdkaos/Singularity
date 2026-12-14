@@ -4178,6 +4178,16 @@
    "narrationHints": "You can feel the shape of what they are hungry for before they say a word.",
    "description": "Sense the true want under the presented want — the first gift of the Descent.",
    "notFor": "Reading facts (that is Verity); reading feeling (that is Pathos). This reads HUNGER.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "wants"
+      ]
+     }
+    },
+    "only": "what somebody wants, and nothing of what they will do about it"
+   },
    "tree": [
     {
      "rank": 1,
@@ -4283,6 +4293,17 @@
    "narrationHints": "Everything that eats has a shape to its eating. You read it — what this thing wants, how badly, what it will cross to get it, and what it will not.",
    "description": "The Abyssal Choir's first craft, and the reason they survive down there. You do not negotiate with an appetite you have not read.",
    "notFor": "Reading thought, plan, or loyalty (only APPETITE); the genuinely sated; changing anything; anything with no want at all — a machine, a corpse, a Stopped thing.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "wants",
+       "refuses"
+      ]
+     }
+    },
+    "only": "appetite: what they hunger for, what they will risk, and the one thing they won't do"
+   },
    "tree": [
     {
      "rank": 1,
@@ -4382,6 +4403,16 @@
    "narrationHints": "You see what someone actually wants, which is reliably not what they are asking for. The Bargainers' whole trade rests on this and they will tell you so without embarrassment.",
    "description": "Look at a person in conversation and see the want beneath the request — the man asking for money who wants to be taken seriously, the one asking for justice who wants an apology. The Bargainers' first craft: read the want before naming the price.",
    "notFor": "Reading anything but WANT (not plans, not lies, not history); people who genuinely want nothing; using it without their knowing you can — Bargainers announce it.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "wants"
+      ]
+     }
+    },
+    "only": "what somebody wants, and nothing else"
+   },
    "tree": [
     {
      "rank": 1,
@@ -4481,6 +4512,19 @@
    "narrationHints": "You are being looked at by something that is adding you up.",
    "description": "See the moral weight a person carries — the first gift of the Ascent.",
    "notFor": "Reading want (Appetite-Sense); reading truth (Verity). This reads WEIGHT — deed and cost.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "keeps"
+      ],
+      "2": [
+       "hides"
+      ]
+     }
+    },
+    "only": "the harm somebody has done and the harm they have borne"
+   },
    "tree": [
     {
      "rank": 1,

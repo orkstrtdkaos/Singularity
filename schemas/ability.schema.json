@@ -153,11 +153,25 @@
        "description": "What is still to come (engine/foresee.js), by rank. hour: when, never what. holds: whether it holds, and where it gives. shape: that something comes, when and from where. event: what comes, and when. whole: one thing to its end, and then it can't be otherwise.",
        "additionalProperties": false,
        "patternProperties": { "^[1-3]$": { "enum": ["hour", "holds", "shape", "event", "whole"] } }
+      },
+      "is": {
+       "type": "object",
+       "description": "CCODE-817: what it reads in a person (engine/reading.js), by rank. wants, feels, refuses: what they want, feel, won't have. keeps: that something is kept back, and what it touches. hides: the thing itself.",
+       "additionalProperties": false,
+       "patternProperties": { "^[1-3]$": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["wants", "feels", "refuses", "keeps", "hides"] } } }
+      },
+      "was": {
+       "type": "object",
+       "description": "CCODE-817: what it reads of what has happened (engine/reading.js), by rank, named for what the past is left in there.",
+       "additionalProperties": false,
+       "patternProperties": { "^[1-3]$": { "enum": ["sound", "feeling", "fire", "living", "matter", "wear", "works", "light", "staged", "hour", "whole"] } }
       }
      }
     },
     "only": { "type": "string", "description": "What it is turned on, in the sheet's own terms. Told to the GM with the answer." },
-    "ground": { "type": "boolean", "description": "It reads only what comes to the place the character is in." }
+    "ground": { "type": "boolean", "description": "It reads only what comes to the place the character is in." },
+    "willing": { "type": "boolean", "description": "It reads only a person who lets it." },
+    "quiet": { "type": "boolean", "description": "An ordinary sharp eye, and no reaching in: whoever is read by it is not wronged, and has nothing to feel." }
    }
   },
   "mechanic": {

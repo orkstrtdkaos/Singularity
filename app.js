@@ -32,7 +32,7 @@ import { mintableBraidsFor, buildBraidDef, mintBraid, braidKey, registerDiscover
 import { ensureRecipeStore, buildRecipeRecord, recipeFor, recipeToAuthored, mergeRecipes, firstFinderName } from "./engine/recipes.js"; // SNG-201: shared braid recipes
 import { braidPlacement, compositionAngle, leanOffset, wheelRejects, inTraditions, matchesFunction, creationPool } from "./engine/wheelgeom.js"; // SNG-202: place a craft on the wheel by its composition
 import { syncEnabled, getSyncConfig, setSyncConfig, setFamilySync, getOwnSyncPat, backupSaves, fetchRemoteCharacter, resolveSaveConflict, pushMergedFile, pushOwnedFile, ghList, fetchRepoJSON, raceTimeout, checkSync } from "./engine/sync.js";
-import { growthOf, setGrown, logSheet, rungOf } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
+import { growthOf, setGrown, logSheet, rungOf, readList } from "./engine/npcgrown.js";   // CCODE-795: their sheets grow by rule
 import { movesToReadFrom, readFightWords, plainMove } from "./engine/fight_words.js"; // CCODE-799: which move a player's own words are, in a fight
 import { askKeeper, truthsForGM, noteKeeper } from "./engine/truth.js"; // CCODE-798: the few things already so that bear on this moment, handed to the GM beside the minds
 import { moneyTold, noteFrames } from "./engine/telling.js"; // CCODE-809: a telling read back, for money it moved and the comparisons it keeps making
@@ -40,6 +40,7 @@ import { waysOfThinking, cleanFrom, noteChoices, LEADS, STANCE_SAYS, leaningOf, 
 import { whoMightMove, askStep, howItLands, settleStep } from "./engine/ownsteps.js"; // CCODE-816: what people do about their own wants while the days go by, logged only
 import { whoFights, askFoe, foeRead, foeKnown, foeForGM, foeSaw, rememberFight } from "./engine/foemind.js"; // CCODE-814: somebody on record fights for reasons of their own
 import { foreseeingFor, foreseeingForGM, clocksFor } from "./engine/foresee.js"; // CCODE-813: crafts that see what is to come
+import { readFor, readForGM, linesOf, feltLine, settleRead } from "./engine/reading.js"; // CCODE-817: …and what is so in a person, and what was
 import { hoursAt, comingTick, comingShown, wordKept } from "./engine/tocome.js"; // CCODE-811: promises, meetings and things set going, with the hour they fall on
 import { presentOf, theirView } from "./engine/witness.js"; // CCODE-810: who was there for what, and what each of them knows of it
 import { whoseMinds, askMind, mindsForGM, noteMind, notePair, noteBetter, rememberMind } from "./engine/npcmind.js"; // CCODE-793, 795: the people spoken to are asked what they want before the turn is told
@@ -233,7 +234,7 @@ import { frameModel, frameSize, chaseFromFight, wouldPursue, encounterKind, coll
 // ⚠️ AND THIS COPY STAYS, GATED: six readers take the version from this line (bump_version, wiring_audit,
 // apparatus_inject, certify_counts and four doc checks), and `module_map --check` fails the ship if it and
 // `engine/version.js` ever disagree — the same bargain index.html's stamps have always had.
-const APP_VERSION = "2.34.4";
+const APP_VERSION = "2.34.5";
 const app = document.getElementById("app");
 // SNG-084: one delegated listener drives every ⓘ helper dot — it survives chrome() re-renders (those
 // replace app's CHILDREN, not app itself). Each dot carries a data-help id into the authored copy.
@@ -902,6 +903,7 @@ let pendingArcCostNote = null;   // SNG-273: why this craft just cost what it di
 const SCENE_TURN_CAP = 40;
 let claimReading = null; // CCODE-764: what this beat's roll shows of what people have said (engine/claims.js readingFor)
 let foreseeing = null;   // CCODE-813: …and what it shows of what is still to come (engine/foresee.js)
+let lookedInto = null;   // CCODE-817: …and what it reads in somebody, or of what has happened (engine/reading.js)
 let lieMaking = null;    // CCODE-766: …and whether it was a craft that makes a lie hold (makingFor)
 let sceneState = null;   // authoritative scene anchor: setting, npcsPresent, objects, threads
 // ⛔ SNG-555 — WHICH ROOM, NOT JUST WHICH PLACE. `currentLocationId` names the PARENT on purpose: the moveTo contract
@@ -7520,7 +7522,7 @@ function withMyPart(write) {
  *  or a dead line loses neither the choice nor the roll. */
 async function lockForTable(ctx, { resolution = null, label = null, words = null, jobs = [], invitation = null, together = null, taken = 0 }) {
   const tiers = tierParts(ctx), act = resolution?.action || {}, ab = fullCatalog()[act.abilityId || (act.comboAbilities || [])[0]], said = act.label || label || words || "acts", roll = rollForTable(resolution), j = resolution?.joined;
-  character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, foreseeing, jobs, invitation, ...(taken ? { taken } : {}),
+  character.tableLock = { sceneId: character.sharedSceneId, round: tookSoFar() + 1, at: new Date().toISOString(), resolution, words, claimReading, lieMaking, foreseeing, lookedInto, jobs, invitation, ...(taken ? { taken } : {}),
     lock: { label: said, degree: resolution?.degree || null, family: ab ? familiesOfAbility(ab, FN_INDEX)[0] || null : null, words, sheet: sheetPart(tiers), ...(together || { own: ownPart(tiers, { leads: leaderOf(sharedScene) === character.id }) }), ...(roll ? { roll } : {}), ...(!together && ab ? { uses: { id: ab.id, name: ab.name, level: (character.abilities || []).find(a => a.abilityId === ab.id)?.level || 1 } } : {}), ...(j ? { joined: { by: j.by, craft: j.craft, mine: j.mine, fresh: j.fresh } } : {}) } };
   if (!together) character.opLossPending = false;   // this lock carries the reminder
   if (character.activeScene?.lastTurn) delete character.activeScene.lastTurn._mine;   // read, and chosen from
@@ -7550,7 +7552,7 @@ async function goWith(how, id = null, craftId = null) {
   const had = character.energy;
   if (mine) character.energy = applyEnergyCost(character, mine.cost, CONTENT.rules);
   const { cost, ...put } = mine || {}, into = mine ? tableOf(sharedScene).locks[id]?.uses?.id : null;   // CCODE-783: already chosen, and still open to a craft
-  claimReading = null; lieMaking = null; foreseeing = null;
+  claimReading = null; lieMaking = null; foreseeing = null; lookedInto = null;
   await lockForTable(assembleGMContext("turn", gmEnv({ resolution: null, playerInput: null, exactWords: null, itemAdvance: null, travelDirective: null, ephemera: {} })),
     { label: { back: `Back ${who} up`, join: `Join ${who} with ${mine?.name}`, cover: `Cover ${who}`, hold: "Hold, and watch" }[how], together: { how, ...(id ? { with: id } : {}), ...(mine ? { craft: put, die: 1 + Math.floor(Math.random() * 100), known: into && knownDiscovery(character, [mine.id, into], "", { together: true }) ? CONTENT.rules.novel?.discoveryBonus ?? 10 : 0 } : {}) }, taken: had - character.energy });
 }
@@ -7687,7 +7689,7 @@ async function landRound(row) {
   const turn = turnOfRound(row, me, { leads: row.lead === me, nameOfMe: character.name, known: whoInMyStory }), seat = mineAt(character.tableSeat) || { sceneId: character.sharedSceneId, said: [] };
   turn.narration += SEAM;
   const notes777 = withTheOthers(row, mine);
-  claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null; foreseeing = mine?.foreseeing || null;
+  claimReading = mine?.claimReading || null; lieMaking = mine?.lieMaking || null; foreseeing = mine?.foreseeing || null; lookedInto = mine?.lookedInto || null;
   turn._rolledBy = Object.entries(row.did || {}).filter(([id, d]) => id !== me && d?.used?.id).map(([id, d]) => { const m = (sharedScene?.party || []).find(x => x.characterId === id); return { id, name: partyNameOf(id), level: m?.level || 1, craft: d.used.id, rank: d.used.level || 1, won: d.degree === "success" || d.degree === "crit_success" }; });   // CCODE-808: a craft of the mind one of us turns on another is theirs only if they rolled it here and won
   character.tableSeat = { ...seat, took: row.n, said: [...(seat.said || []), row.summary].slice(-40) };   // before anything else can fail: a round is never lived twice
   await landTurn({ ok: true, turn }, { resolution: mine?.resolution || null, exactWords: mine?.words || null, playerInput: mine ? mine.lock.label : null, jobs: mine?.jobs || [], invitation: mine?.invitation || null });
@@ -12329,18 +12331,19 @@ async function runGM({ resolution, playerInput, exactWords, itemAdvance, solo = 
   hearHeld(character, { regionId: hereNow()?.regionId || null, day: readClock(character.clock).day, worldDay: absoluteWorldDay(), placeName: hereNow()?.name || null });   // CCODE-769: what people here have been made to believe
   claimReading = readingFor(character, { resolution, catalog: fullCatalog(), sceneNames: (sceneState?.npcsPresent || []).map(n => n?.name), words: exactWords });   // CCODE-764: a truth craft turned on what somebody said
   foreseeing = foreseeingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, now: storyHour(), here: [hereNow()?.name, sceneState?.setting].filter(Boolean), clocks: engineClocks() });   // CCODE-813
+  lookedInto = lookInto(resolution, exactWords);   // CCODE-817
   lieMaking = makingFor(character, { resolution, catalog: fullCatalog(), words: exactWords, cfg: CONTENT.rules?.craftMechanics || {} });   // CCODE-766
   _mindMissed = [];
   const mindHeldDetail = mindsAtStart({ resolution, acting: !!(resolution || label || exactWords), said: [encounterWeaveDetail, encounterOfferDetail, sceneState?.setting, character.activeScene?.lastTurn?.narration].filter(Boolean).join(" ") });   // CCODE-808: before anybody is asked anything
   // CCODE-793, 798: the people here and the Canon keeper are asked at the same time, so the two take no longer than the slower of them
   const helped = !activeEnc() && !travelDirective && !(tableOn() && !solo), saidNow = helped ? withAsk(exactWords || resolution?.action?.label || label || (/^\(/.test(playerInput || "") ? "" : playerInput) || "", resolution ? askingNow(character, character.currentLocationId) : null) : "";
   const keeping = helped && keeperOn() ? truthsForThis({ resolution, words: saidNow || smartClamp(playerInput || "", 300) }) : null;
-  const minded = helped && mindOn() ? await mindsOfWhoIsHere({ resolution, words: saidNow }) : null, kept = await keeping, truthsDetail = kept ? truthsForGM(kept.truths, { over: kept.over }) : null; waitingSays("The GM is writing…");
+  const minded = helped && mindOn() ? await mindsOfWhoIsHere({ resolution, words: saidNow }) : null, kept = await keeping, truthsDetail = kept ? truthsForGM(kept.truths, { over: kept.over }) : null; freshLook(minded); waitingSays("The GM is writing…");
   const foe814 = mindOn() ? activeEnc()?.state?.foeMind ? activeEnc().state : _foeEnded : null, foeMinded = foe814 ? [mindInFight(foe814)] : null, foeMindDetail = foe814 ? foeForGM(foe814, { over: !activeEnc() }) : null;   // CCODE-814: the one they are fighting, or have just fought
   const env = gmEnv({
     resolution, playerInput, exactWords, itemAdvance, travelDirective,
     truthsHanded: (kept?.truths || []).map(t => t.text),   // CCODE-810: so what the keeper found can be marked with who here doesn't know it
-    ephemera: { mindHeldDetail, foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
+    ephemera: { mindHeldDetail, foeMindDetail, npcMindDetail: minded ? mindsForGM(minded) : null, truthsDetail, claimReadDetail: readingForGM(character, claimReading), foreseenDetail: foreseeingForGM(character, foreseeing, storyHour()), readInDetail: readForGM(character, lookedInto), lieMadeDetail: makingForGM(lieMaking), placeSlipDetail: placeSlipLine(), pairDetail: !isCommanded(character) && pairInvited(character) ? PAIR_PROMPT : null, encounterWeaveDetail, encounterOfferDetail, fightFramingDetail, stageRevealDetail, itemEvolveDetail, abilityGrantDetail, worldPressureDetail, substrateDetail, romanceGuidanceDetail, offerDetail, teacherOfferDetail }
   });
   // SNG-100b: accrue region presence — a light per-turn accumulator of time spent among a people, so the
   // standing bar can ask "have you genuinely stood here" (region-standing gate for promotion/acquisition).
@@ -12427,13 +12430,35 @@ function mindsLand(turn) {
   // ⛔ a command that came with no list of its own has none: the usual one was written for a mind still its own, and nothing on it obeys
   const theirs = (r.choices || []).filter(c => c?.label); if (theirs.length || (r.choices && isCommanded(character))) { cleanBraids(theirs, (character.abilities || []).map(a => a.abilityId)); const ids = spectrumIdsOf(CONTENT); for (const c of theirs) if (c.axes !== undefined) c.axes = cleanAxes(c.axes, ids).axes; turn.choices = theirs; }
   choicesHeld(character, turn);
-  for (const x of r.trespass) {
-    const person = character.npcRegistry?.[x.id]; if (!person || !x.noticed) continue;
-    person.relationship = Math.max(-10, Math.min(10, (Number(person.relationship) || 0) - x.weight));
-    const people = [person.tradition, person.traditionId, CONTENT.npcs?.[x.id]?.tradition].find(p => p && CONTENT.traditionIndex?.byId?.[p]), did = { muddle: "clouded their mind", sway: "put a feeling into them that wasn’t theirs", command: "made them do it" }[x.does];
-    if (people) applyStandingOps(character, [{ people, delta: -Math.min(3, x.weight), why: `${x.craft} used on ${person.name}’s mind, against their will` }], { rules: CONTENT.rules, knownPeople: new Set(Object.keys(CONTENT.traditionIndex.byId)), day: absoluteWorldDay() });
-    character._stepAsides = [...(character._stepAsides || []), `${person.name} felt it: you ${did}. They won’t forget whose it was${people ? `, and neither will the ${traditionLabel(people)}` : ""}`].slice(-4);
-  }
+  for (const x of r.trespass) if (x.noticed) wrongDone(x, { muddle: "clouded their mind", sway: "put a feeling into them that wasn’t theirs", command: "made them do it" }[x.does]);
+}
+/** Somebody's mind was reached into against their will, and they felt it: it costs with them, and with their people. `x`: {id, craft, weight}. */
+function wrongDone(x, did) {
+  const person = character.npcRegistry?.[x.id]; if (!person) return;
+  person.relationship = Math.max(-10, Math.min(10, (Number(person.relationship) || 0) - x.weight));
+  const people = [person.tradition, person.traditionId, CONTENT.npcs?.[x.id]?.tradition].find(p => p && CONTENT.traditionIndex?.byId?.[p]);
+  if (people) applyStandingOps(character, [{ people, delta: -Math.min(3, x.weight), why: `${x.craft} used on ${person.name}’s mind, against their will` }], { rules: CONTENT.rules, knownPeople: new Set(Object.keys(CONTENT.traditionIndex.byId)), day: absoluteWorldDay() });
+  character._stepAsides = [...(character._stepAsides || []), `${person.name} felt it: you ${did}. They won’t forget whose it was${people ? `, and neither will the ${traditionLabel(people)}` : ""}`].slice(-4);
+}
+/* ── CCODE-817 · A CRAFT THAT READS PEOPLE, OR WHAT HAS HAPPENED (§10 and §12f; `reading.js`) ── The roll is read before anybody is asked anything, so the one who is read can know whether they felt it. */
+const drivesFor = id => CONTENT.npcInteriority?.npcs?.[id] || null;
+function lookInto(resolution, words) {
+  try {
+    const here = [...new Set([...(sceneState?.npcsPresent || []).map(n => n?.name), ...walkingWithMe()].filter(Boolean))];
+    return readFor(character, { resolution, catalog: fullCatalog(), words, sceneNames: here, person: mindPerson, drives: drivesFor, rung: mindRung, day: absoluteWorldDay(), moment: { here, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), locationId: character.currentLocationId, placeName: id => CONTENT.locations?.[id]?.name || id } });
+  } catch (err) { console.warn("[reading] not read:", err?.message || err); return null; }   // it never costs a beat
+}
+/** Their own mind has answered for this very minute: that is nearer than what was on record. */
+function freshLook(minded) {
+  const m = lookedInto?.name && (minded || []).find(x => x.mind && (x.person.id === lookedInto.who || x.person.name === lookedInto.name)), mind = m?.mind, who = m && (character.npcRegistry?.[lookedInto.who] || m.person);
+  if (who) lookedInto.lines = linesOf(character, who, lookedInto, { mind, drives: drivesFor(who.id), day: absoluteWorldDay(), rung: mindRung(who) });
+}
+/** The turn is lived. */
+function lookLands(ops) {
+  const r = settleRead(character, lookedInto, ops, { day: readClock(character.clock).day, worldDay: absoluteWorldDay() }), who = character.npcRegistry?.[r.who];
+  if (who && r.grew.length) logSheet(character, who, r.grew, { day: absoluteWorldDay() });
+  if (r.owed) character._factNotes = [...(character._factNotes || []), r.owed].slice(-3);
+  if (r.wrong) wrongDone(r.wrong, "looked inside them without asking");
 }
 /** ⛔ WHAT A MIND THAT ISN'T THEIRS MAKES OF AN ACT, before anything else about it. True when that is the end of it. Under a command only what obeys is an act at all; one that can't be taken back has its own roll; and going against a feeling takes one first. */
 function mindStops(choice) {
@@ -12580,7 +12605,7 @@ async function mindsOfWhoIsHere({ resolution = null, words = "" }) {
     const known = [character.name, ...Object.values(character.npcRegistry || {}).flatMap(n => [n?.name, n?.trueName]), ...activeCompanions(character, CONTENT.companions).map(c => c?.name)].filter(Boolean);
     const free = namesFreeHere(character, hereNow(), CONTENT, { n: people.length * 2 });   // a name a mind makes up is changed for one of these, if it reads like somebody's
     const asked = await Promise.all(people.map(async (person, i) => ({ person, ...(await askMind(character, person, { words, degree: resolution?.degree || null, ratingLine: ratingLineForGM(tellingCeiling()), drives: drives[person.id] || null, personality: CONTENT.npcs?.[person.id]?.personality || null,
-      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) })) })));
+      dialWords: CONTENT.rules?.npcStanding?.dialWords || null, place: [sceneState?.setting, hereNow()?.name].filter(Boolean).join(", "), when: readClock(character.clock).phase || null, turns: told, known, offers: free.slice(i * 2, i * 2 + 2), reached: lookedInto?.name && (lookedInto.who === person.id || lookedInto.name === person.name) ? feltLine(lookedInto, character.name) : null, day: absoluteWorldDay(), today: readClock(character.clock).day, now: storyHour(), rung: mindRung(person) })) })));
     for (const r of asked) { character._mindTrial = noteMind(character._mindTrial, r); if (r.error) console.warn(`[mind] ${r.who}: ${r.error}. The turn is told without it.`); }
     // CCODE-810: somebody who has been asked what they want is somebody, whether or not the GM remembers to write them down; and before the turn is told, so that its facts can say what they saw
     const newly = asked.filter(r => r.mind && r.person.fresh).map(r => ({ op: "meet", name: r.person.name, description: r.person.description || "", here: true }));
@@ -12603,7 +12628,7 @@ function mindsRemember(minds) {
     saveCharacter(character); paintMind();
   } catch (err) { console.warn("[mind] not kept:", err?.message || err); }
 }
-const GREW = { wants: "Wants", fears: "Fears", refuses: "Refuses", hides: "Keeps back" }, BORNE = { first: "a first reading of them", because: "because of", kept: "kept by hand", shown: "the telling showed it", twice: "they have said so twice" };
+const GREW = { wants: "Wants", fears: "Fears", refuses: "Refuses", hides: "Keeps back" }, BORNE = { first: "a first reading of them", read: "a craft looked, and the GM settled it", because: "because of", kept: "kept by hand", shown: "the telling showed it", twice: "they have said so twice" };
 /** Why a line is there: the happening that did it, in so many words, where there is one. */
 const whyGrew = (g) => (g.because ? `because: ${g.because}` : BORNE[g.why] || "kept");
 /** What grew on somebody's sheet, as rows: what their mind has now, and under it in a lighter hand what was replaced, has faded, or was taken off. */
@@ -13753,6 +13778,7 @@ function applyTurn(turn, resolution, playerWords = null, { ask = false, settled 
   // and a room early. The clock and the move are applied further down; what they will say is read here, for the facts alone.
   const endsAt = (() => { const k = { ...(character.clock || {}) }; advanceClock(k, hoursOfTurn(turn)); return { day: readClock(k).day, now: hoursAt(readClock(k)), placeName: [sceneSubPlace?.name, location?.name].filter(Boolean).join(", ") || null }; })();
   applyStep("factUpdates", () => applyFactUpdates(character, turn.factUpdates || [], { ...memCtx, ...endsAt, present, regionId: location.regionId || null, regionName: (CONTENT.regions || []).find(r => r?.regionId === location.regionId)?.name || null, ask, reading: ask || !resolution ? null : claimReading, making: ask || !resolution ? null : lieMaking, foreseeing: ask || !resolution ? null : foreseeing }));
+  if (!ask && resolution && lookedInto) applyStep("factUpdates", () => lookLands(turn.factUpdates || []));   // CCODE-817: what a craft read in somebody goes on them
   if (!ask) applyStep("mindOps", () => mindsLand(turn));   // CCODE-808: after the people and the facts of this beat are on record
   // ⛔ SNG-355 — the state finally hears a departure. Applied here with the rest of the world-writes;
   // JOINS are only PROPOSED (consent is the player's), and surface as a choice rather than a fait accompli.
@@ -28314,7 +28340,10 @@ function sawHtml(rec) {
   const kept = k || open ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">Promises between you</h3>${open}${k ? tally("Yours to them", k.you) + tally("Theirs", k.them) : ""}</div>` : "";   // CCODE-811
   const v = rec?.id ? theirView(character, rec, { most: 8 }).reverse() : [];
   const row = x => `<div class="codex-fact">${esc(playerText(x.text))} <span class="hint">(${[x.as === "told" ? "they were told" : x.as === "heard" ? "they heard it said" : "they were there", x.day != null && `day ${x.day}`, x.old && "they don't know that it's over"].filter(Boolean).map(esc).join(", ")})</span></div>`;
-  return kept + (v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "");
+  // CCODE-817: what was read in them by craft, and whether they know
+  const read = readList(rec), READ = { wants: "Wants", feels: "Felt", refuses: "Won’t have", hides: "Keeps back" };
+  const readHTML = read.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What you have read in them</h3>${read.slice(0, 8).map(x => `<div class="codex-fact">${READ[x.of] || "Found"}${x.shape ? " something" : ""}: ${esc(playerText(x.text))} <span class="hint">(${[x.by, x.day != null && `day ${x.day}`, x.given ? "they let you" : x.felt ? "they felt you look" : ""].filter(Boolean).map(esc).join(", ")})</span></div>`).join("")}</div>` : "";
+  return kept + readHTML + (v.length ? `<div class="cs-block" style="margin-top:10px"><h3 class="codex-title" style="font-size:14px">What they know of your story</h3>${v.slice(0, 3).map(row).join("")}${v.length > 3 ? `<details class="codex-details"><summary class="hint">${v.length - 3} older</summary>${v.slice(3).map(row).join("")}</details>` : ""}</div>` : "");
 }
 /** CCODE-811 (Aevi's §12b): WHAT IS STILL TO COME, as far as the character knows. One line of it: when, what, and whose word it is. */
 function comingRow(e) {

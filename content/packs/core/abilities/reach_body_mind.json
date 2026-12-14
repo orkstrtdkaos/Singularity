@@ -1582,6 +1582,18 @@
    "narrationHints": "A person's health, strength, and hurt read from how they stand.",
    "description": "Read a body — its condition, hidden injury, strength, exhaustion, tells.",
    "notFor": "Reading thoughts; healing.",
+   "canon": {
+    "reads": {
+     "is": {
+      "3": [
+       "feels",
+       "wants"
+      ]
+     }
+    },
+    "only": "what a body reports",
+    "quiet": true
+   },
    "tree": [
     {
      "rank": 1,
@@ -1683,6 +1695,25 @@
    "narrationHints": "The turn of a mind inferred from a hundred small signs.",
    "description": "Infer another's thoughts and intent from micro-signals — not magic, mastery of tells.",
    "notFor": "Actual telepathy; the disciplined/alien.",
+   "canon": {
+    "reads": {
+     "is": {
+      "1": [
+       "wants"
+      ],
+      "2": [
+       "wants",
+       "refuses"
+      ],
+      "3": [
+       "wants",
+       "refuses",
+       "keeps"
+      ]
+     }
+    },
+    "only": "how somebody reasons: a mind moving on feeling is opaque to it"
+   },
    "tree": [
     {
      "rank": 1,

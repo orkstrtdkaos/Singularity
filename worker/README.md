@@ -41,13 +41,18 @@ and read by anyone without giving anything away.
 
 ## Deploying
 
-From this directory, with wrangler: `npx wrangler deploy`.
+**A new version of the running service: replace the code and nothing else.** The live one keeps its pictures in Workers KV.
+From the dashboard: Workers & Pages → `singularity-art` → Edit code → paste `src/index.js` → Deploy. Or the API's
+`PUT …/workers/scripts/singularity-art/content`, which leaves the bindings as they are. Then fetch a picture that is already
+stored and see `x-picture: kept`. `npx wrangler deploy` sets the bindings too, from `wrangler.toml`, so it refuses until
+the KV namespace's id is filled in there.
 
-From the dashboard: Workers & Pages → `singularity-art` → Edit code → paste `src/index.js` → Deploy, then
-Settings → Bindings: add the R2 bucket as `PICTURES` (or the KV namespace as `PICTURES_KV`) and Workers AI as
-`AI`, and the vars `DRAW` and `GAME_ORIGINS`.
+A service put up from nothing also needs Settings → Bindings: the KV namespace as `PICTURES_KV` (or an R2 bucket as
+`PICTURES`), Workers AI as `AI`, and the vars `DRAW` and `GAME_ORIGINS`.
 
 ## The store
+
+The live one is Workers KV. A picture it has just stored can take a minute to be found if somebody asked for it just before.
 
 R2 is the better fit (binary objects, no per-value cap, no daily write cap) but needs an R2 subscription on the
 account. Workers KV is inside the free Workers plan, and its limits — 1,000 writes a day, 25 MB a value — are

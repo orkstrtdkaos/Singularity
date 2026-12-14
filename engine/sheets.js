@@ -19,9 +19,22 @@ import { shortLook } from "./battlescene.js";
 const SIZE = { sheet: { width: 384, height: 496 }, power: { width: 496, height: 496 } };   // ⚠️ under 512 a side: the painter takes no bigger picture to draw from
 const up = (s) => { const t = String(s || "").trim().replace(/[\s.;,…]+$/, ""); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ""; };
 
+/** ⛔ A POWER'S LINE WITH ITS OWNER TAKEN OUT. The first one drawn for real ("shadow pouring in toward his open hands, ink-red marks lighting on the skin of whoever faces him") came back as a
+ *  man with his back to us, and a power's sheet is handed to a fight beside two people. A painter paints every body it is told of, so the hands, the owner and whoever is struck go, and what the
+ *  power itself does stays. A clause that is about nobody else goes whole. Pure. */
+export function powerAlone(line) {
+  const cut = String(line || "")
+    .replace(/(?:^|,\s*)[^,]*\bon the skin of whoever\b[^,]*/gi, "")
+    .replace(/\s+(?:where|out of whoever|into what) (?:he|she) \w+(?: a moment ago)?/gi, "")
+    .replace(/\s+(?:and circling|ahead of|in front of|out of|to either side of|from|towards?|around|behind|at|under|off|of|into|on)\s+(?:his|her)\s+(?:open\s+)?(?!like\b|in\b|and\b|as\b)[a-z-]+(?:\s+and\s+(?:hands?|arms?|feet)\b)?/gi, "")
+    .replace(/\s+(?:in front of|to either side of|around|behind|under|off|on|toward)\s+(?:him|her)\b/gi, "");
+  const parts = cut.split(/,\s*/).filter(Boolean), clean = parts.filter(p => !/\b(?:his|hers?|him|s?he|whoever|the arm)\b/i.test(p));
+  return (clean.length ? clean : parts).join(", ");
+}
+
 /** The words a sheet is drawn from: the record's own line and how to stand, and nothing else. Null when nothing is on file, and for anybody who may be a child. Pure. */
 export function sheetWords(kind, fig) {
-  const line = up(plainForArt(kind === "power" ? fig?.powerLook : fig?.look));
+  const line = up(plainForArt(kind === "power" ? powerAlone(fig?.powerLook) : fig?.look));
   if (!line || isMinorSubject(fig)) return null;   // ⛔ a fight is drawn from these: nobody the record leaves as a child has one, whatever their look says (`art.js`: a recorded age is the answer)
   const said = kind === "power" ? `${line}. The effect alone, filling the picture, on plain dark ground. A painted study`
     : `${/^two\b/i.test(line) ? "Two figures" : "One figure"}, full body from head to feet, standing plainly, facing the viewer, even light, plain light-grey ground. ${line}. A painted study`;

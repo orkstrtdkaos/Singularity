@@ -1,14 +1,22 @@
 # ⛔ THE GAME'S PICTURE SERVICE (CCODE-454). Deployed from Erik's Cloudflare account; no secret lives here, because
-# R2 and Workers AI are BINDINGS. `npx wrangler deploy` from this directory, or paste src/index.js into the
-# dashboard's editor and add the two bindings by hand (Settings → Bindings).
+# R2 and Workers AI are BINDINGS.
+#
+# ⛔ CCODE-834: THE LIVE SERVICE KEEPS ITS PICTURES IN WORKERS KV (`PICTURES_KV`), AND NOT IN R2. This file said R2 until 2026-12-14, and a
+# `wrangler deploy` from here would have put the service up without the store it has, so every stored picture would have been gone from sight.
+# ⚠️ To put a new version up: replace the CODE ONLY. Paste src/index.js into the dashboard's editor, or call the API's
+# `PUT …/workers/scripts/singularity-art/content`, which leaves the bindings alone. `wrangler deploy` refuses until the id below is filled in, and that is on purpose.
 name = "singularity-art"
 main = "src/index.js"
 compatibility_date = "2026-09-19"
 
 # The store. Every picture kept forever, keyed by what the picture IS (prompt|width|height|seed).
-[[r2_buckets]]
-binding = "PICTURES"
-bucket_name = "singularity-art"
+[[kv_namespaces]]
+binding = "PICTURES_KV"
+id = "FILL-IN-FROM-THE-DASHBOARD"
+# …or R2, if the account ever takes it up. The code answers to either; moving over means copying the pictures first.
+# [[r2_buckets]]
+# binding = "PICTURES"
+# bucket_name = "singularity-art"
 
 # The drawer, for pictures the old service no longer holds.
 [ai]

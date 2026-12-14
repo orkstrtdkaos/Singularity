@@ -9,6 +9,10 @@
 
 ## ⛔ OPEN
 
+### ⛑ 2026-12-14 17:30 · THE ODDS READ "100" WHEN THE CAP IS 95 (Erik asked; found in the code, not yet seen on screen)
+Erik: success chance reads 100 now; the rule caps it at 95. **The rule held.** `ceilingChance` is 95 (`rules/resolution.json`), fights 95 (`skill_battle_system.json`), and every button's odds go through `successChance`'s clamp. The 100 is **display**: `sensedChance` (`engine/sense.js`, CCODE-415, 09-18) rounds to the nearest ten, so true 95 reads "roughly 100 in a hundred", 85 reads 90, and the floor 5 reads 10. `sensedOdds` draws the bar from that rounded number, so at "100" the bar shows no partial slice though the real roll leaves 5% (96-100 lands partial). It shows now because CCODE-803 puts strengths first, so many more choices sit at the cap, and the precise tier is the one that prints numbers.
+**Yours:** clamp the sensed number to the rules' floor and ceiling, and/or round to nearest 5; draw the bar from the same value. Done when no button or bar can show a chance above `ceilingChance` or below `floorChance`, with a check that pins it (true 95 must not print 100).
+
 ### ⛑ 2026-12-14 17:28 · §25c: EVERYTHING DRAWN HAS A REFERENCE (Erik)
 Vell's face drifts in every picture, and two moments became pin-ups with nothing of the beat: Erik, "they are symptoms of the 'no reference' problem... we need to have everything have a reference." Spec §25c: people, places, beasts, key items and powers each get a reference (showcase → figure-only, the 16:56 build); players approve their own, Erik approves legends and places, minor people keep their first good picture automatically; references are made on first need; every moment is drawn from its references plus the beat, and the check asks whether the people match and the beat's object is there. P88 (player sheets) folds into this.
 

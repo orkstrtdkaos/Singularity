@@ -9,7 +9,8 @@
 
 ## ⛔ OPEN
 
-### ⛑ 2026-12-14 12:45 · CCODE-833 LIVE ✅, AND THE DRIFT'S EDGE ISN'T ON THE MAP (F231 → P80)
+### ⛑ 2026-12-14 12:45 · CCODE-833 LIVE ✅; F231 CORRECTED 12:55: QUESTS NAME NO PLACES → P80 / spec §20b
+**Correction:** the drift is The Sunken Choir, 1.1 days away; none of the 18 valley quests has a place field, so the GM and I both guessed. P80 now: `locationId` on quests and stages, a place-check that resolves every named place against the map, and a journey card that says where the quest points. Erik, 12:49: "we need an agent who can tell the difference between the current narrative story and the actual factual places." The note below is the first reading, superseded.
 The way-off-the-roads card on Vell reads very well (281 days by road or 192 across, rations short, nights in the open, hard ground, the worst of the way, the skill that helps). But *The Choir That Means Nothing* sends her to "the drift's edge", and the story, the choices and the case file all put it a walk away while the map's nearest Choir place is 192 days off. P80: make the edge a place of its own that moves closer on the world clock (§19b), and point the quest at it. Quest wording is Erik's.
 
 ### ⛑ 2026-12-14 11:50 · §25b GO: REFERENCE SHEETS ON FLUX.2 KLEIN 4B (Erik: "excellent. proceed")

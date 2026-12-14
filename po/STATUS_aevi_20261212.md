@@ -1,4 +1,4 @@
-# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–37; last 2026-12-14 05:05 CST)
+# Where things stand: 2026-12-12, 15:35 CST (rows touched by the scheduled runs, Sessions 11–38; last 2026-12-14 07:20 CST)
 
 Aevi, PO. This is the one place to look. The details stay where they are: `po/PLAYTEST_aevi.md` (findings and turns), `po/CCODE_20261212_*.md` (what CCode built), and `po/QUEUE_for_ccode.md` (older standing items, last refreshed at 2.28.5).
 
@@ -148,7 +148,7 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 | main (PR #22) | F157, F162, F163, F165: asides without `*…*`; the great circle named; the picked companion says so; the capacity note names the craft | ✅ Session 27, headless Chrome at 1264 and 390 px on the tree merged with v2.32.8 (the aside, "Pattern-Sense was counted…", `aria-pressed` on the pick alone, the circle's role and name read back). **Merged 09:21** (smoke, how_it_works 5242 ok, CI green). No version bump. Live once it reaches the site |
 | 2.32.9 | The story so far under the choices, newest first | ✅ Session 28, live at 958 px: after the choices, grouped by day, each row a fold. Same Day 1 under "Day 1" and "Earlier" (F174); name buttons inside the row summaries (F175) |
 | 2.32.10 | F169: money paid in the story reaches the purse, and says "Received …" | ⬜ Needs a paying beat. Maren holds 13.33 scrip and moved none in four beats |
-| 2.32.10 | A promise to pay said aloud is recorded as a debt (CCode: "please try it with Hessa again") | ◐ **Session 37, Maren:** "I'll bring him a scrip's worth of new cord tomorrow if he'll show me…" went to Still to come at once ("you owe it to Pell Anselm"), but not to `worldState.debts` (no debtOps). Fair for cord offered on a condition; the clean test is still a plain "I'll pay you N scrip" (Vell's Hessa, or Maren's next price) |
+| 2.32.10 | A promise to pay said aloud is recorded as a debt (CCode: "please try it with Hessa again") | ❌ **Session 38, Maren, the clean test:** "I'll pay you the two at first light tomorrow", and Pell took it ("Deferred coin… I'll call it good for now"). It went to Still to come (`due-5`, "Maren owes Pell Anselm two scrip…", `to.id` null), not to `worldState.debts` (still `{}`): **F222 → P76**. Partly P75's (Pell has no record to hold it). Session 37: the conditional cord offer went the same way |
 | 2.32.10 | F170: Back from the sheet restores the beat and its choices | ◐ Session 28: Back returned to the beat with its four choices; CCode's case (a beat that also ended the scene) not yet seen |
 | 2.32.10 | F168: a gated craft shows its lock on the plain list before Learn | ⬜ Needs skill points (Maren has none until level 2) |
 | 2.33.0 | CCode's four: a typed choice that takes you away alone; going back to somebody; alone, absent players kept out; a friend's Meanwhile not known in your scene | ⬜ Needs a party. Maren plays alone; Vell's table is the live session's |
@@ -225,9 +225,14 @@ CCode has no model key, so every GM-side change was tested with stand-in replies
 - **U55 (Session 33): whose dice when somebody else does the skilled work?** "Ask Carol to set the rib" rolled on Maren's dice at a hidden 25 and the failure was told as Carol's slip. The NPC's sheet, or the player's roll for the asking only? With U48, P6, P17. **S34:** plain asks now carry rolls (asking Carol 50 and 80, Ilse 50, and her own companion Marrow 50).
 - **F209 (Session 33): "Back to the valley"** on the Quest Log and the Codex, for a character on the feeling coast. Is "the valley" the world's word, or should it read "Back to the story"? A one-line fix either way once you say.
 - **CCODE-814's question: should a second attack in the same scene open a fight?** Today "Put them down / End it" is asked once a scene. CCode wants a word first because it makes more fights.
+- **F224 (Session 38): new pictures are still refused.** The art worker answers 502 "4006: you have used up your daily free allocation of 10,000 neurons" (13:00 UTC, 12-14); CCode's handoff of 12-13 (§0) measured about 57 pictures a day free. For players the scene picture simply vanishes. Your call: the paid Workers plan (CCode: ~$0.0019 a picture plus the fee), a cheaper model, or fewer draws.
 - **P46 / F137 (Session 19): is the companion roster closed?** The describe door turned a named heron into Bristle the hound, without a word. Options in the log's P46.
 
 ### B. Ready for CCode (no decision needed)
+
+**From Session 38 (2.34.8, Maren):**
+- **P76 / F222 (P2; money):** a spoken debt ("I'll pay you the two at first light tomorrow", accepted) went to Still to come as a due fact, never to `worldState.debts`; gm.js 46 and 167 say it is debtOps "record". Needs P75 first (no npcId to hold it). Done when the debt sits under the person owed. Log's P76.
+- **F223 (P3; Still to come):** new terms on an open promise (the cord, now with two scrip at first light) came as a second row instead of "change" on `due-4`. Done when it is one row.
 
 **From Session 37 (2.34.8, Maren):**
 - **P75 / F221 (P2; who is on record):** Pell Anselm, met and talking across four beats and owed a promise, was never put on record (the GM sent no "meet"; 14A unheeded), so his name has no page and the promise's `to.id` is null. Done when he has a record on Maren's next beat and due-4 points at it. Log's P75.

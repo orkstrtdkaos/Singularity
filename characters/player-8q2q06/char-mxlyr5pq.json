@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 165,
+  "xp": 170,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -68,8 +68,8 @@
     }
   ],
   "alignment": {
-    "emotional_logical": -0.032217673583007804,
-    "falsehood_truth": 0.02425,
+    "emotional_logical": -0.010606789903857407,
+    "falsehood_truth": 0.0480375,
     "concrete_abstract": 0.054066343749999995,
     "death_life": -0.005000000000000001,
     "violence_peace": -0.010500000000000002,
@@ -82,7 +82,7 @@
   "maxHealth": 43,
   "health": 40,
   "maxEnergy": 113,
-  "energy": 89,
+  "energy": 84,
   "inventory": [
     {
       "id": "travelers_pack",
@@ -184,42 +184,29 @@
         "degree": "failure",
         "at": "2026-12-14T10:50:50.353Z",
         "day": 2
+      },
+      {
+        "player": "Set the lamp down and say plainly that Carol lent it, and that I'll bring him a scrip's worth of new cord tomorrow if he'll show me how he mends round the open ends",
+        "summary": "Maren set Carol's lamp down, said it was lent, and offered Pell Anselm a scrip's worth of new cord for a lesson in mending round open net-ends; he set out a stool without agreeing aloud.",
+        "narration": "You set Carol's lamp on the edge of the bench, well clear of the coals, and let the flame settle. \"Carol Lyall lent me this,\" you say. \"I'll bring you a scrip's worth of new cord tomorrow, if you'll show me how you mend round the open ends.\"\n\nPell stops stirring. The paddle hangs over the kettle, tar stringing off it in a slow black rope, and he looks at the lamp for a good while before he looks at you. \"Carol's lamp,\" he says. \"She doesn't lend that one.\" He lays the paddle across the kettle's rim, wipes his palm down the apron, and takes a half-mended net-end off the bench. \"Cord's dear this month. You'd be buying the good stuff or you'd be wasting my afternoon.\" He doesn't say yes. He pulls a stool out with his foot and leaves it standing between you and the bench.\n\nAbove him on the net-beam, Marrow shifts its weight and does not make a sound.",
+        "degree": "success",
+        "at": "2026-12-14T10:51:50.921Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You hold Carol's lamp low and let your eyes rest on the old man's hands instead of his face. Pell takes a loose net-end from the bench, runs it through his fingers and ties it off, and you try to catch the pattern in it, what family the knot belongs to and where the count comes from. It slides off you. The knot is quick and ugly, the paddle never leaves his other hand, and by the time you have followed the first turn he has finished the second. You come away with a tied net-end and nothing more.\n\nHe does not look round. \"Rain's coming off the water by dark,\" he says to the kettle, giving the tar a slow turn. \"You're looking at my hands like they owe you money.\" Above him on the net-beam Marrow shifts its feet on the wood and keeps its eye on the old man, silent as before.\n\nThe tar ticks and spits on the coals. Pell finally glances at the lamp in your hand, Carol's lamp, and his mouth tightens a little, and he goes back to his stirring.",
-      "sceneSummary": "Maren watched Pell Anselm tie off a net-end and could read nothing from his hands; Pell noticed her looking.",
+      "narration": "You set Carol's lamp on the edge of the bench, well clear of the coals, and let the flame settle. \"Carol Lyall lent me this,\" you say. \"I'll bring you a scrip's worth of new cord tomorrow, if you'll show me how you mend round the open ends.\"\n\nPell stops stirring. The paddle hangs over the kettle, tar stringing off it in a slow black rope, and he looks at the lamp for a good while before he looks at you. \"Carol's lamp,\" he says. \"She doesn't lend that one.\" He lays the paddle across the kettle's rim, wipes his palm down the apron, and takes a half-mended net-end off the bench. \"Cord's dear this month. You'd be buying the good stuff or you'd be wasting my afternoon.\" He doesn't say yes. He pulls a stool out with his foot and leaves it standing between you and the bench.\n\nAbove him on the net-beam, Marrow shifts its weight and does not make a sound.",
+      "sceneSummary": "Maren set Carol's lamp down, said it was lent, and offered Pell Anselm a scrip's worth of new cord for a lesson in mending round open net-ends; he set out a stool without agreeing aloud.",
       "choices": [
         {
-          "label": "Offer to hold the net while he works, and watch which end he refuses to close",
-          "attribute": "practical",
-          "subAttribute": "craft",
+          "label": "Sit on the stool and watch his first open-end mend closely, hands on the cord beside his",
+          "attribute": "mental",
+          "subAttribute": "insight",
           "axes": {},
-          "difficulty": "normal",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "help",
-            "scout"
-          ],
-          "abilityId": "spoken-tally",
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": false,
-          "encounterId": null,
-          "emergenceId": null,
-          "_n": 2
-        },
-        {
-          "label": "Tell him plainly whose lamp this is and that Carol sent you up to ask about open net-ends",
-          "attribute": "social",
-          "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
+            "study",
             "careful"
           ],
           "abilityId": null,
@@ -231,14 +218,15 @@
           "_n": 0
         },
         {
-          "label": "Let Marrow's silence stand and ask Pell nothing yet, just wait for him to speak first",
+          "label": "Ask Pell plainly why an open end holds on a net when a closed one walks out under the haul",
           "attribute": "social",
-          "subAttribute": "insight",
+          "subAttribute": "rapport",
           "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "careful"
+            "persuade",
+            "study"
           ],
           "abilityId": null,
           "spend": "conserve",
@@ -246,122 +234,184 @@
           "trivial": true,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 3
+          "_n": 1
         },
         {
-          "label": "Open the notebook to the cord spiral and ask him to name the knot that ends it one band short, laying every count out before him",
+          "label": "Learn the whole open-end mend from his hands in one sitting, and tie it back to him without a slip",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "concrete_abstract": 0.3
+            "concrete_abstract": 0.2
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
           "intentTags": [
             "study",
-            "plan"
+            "craft",
+            "risky"
           ],
-          "abilityId": "physicians_tome",
+          "abilityId": "pattern_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
-          "_n": 1
+          "_n": 2
+        },
+        {
+          "label": "Ask Pell what he thinks of the spiral cords wedged under the third post",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {
+            "falsehood_truth": 0.2
+          },
+          "difficulty": "normal",
+          "opposedDifficulty": null,
+          "intentTags": [
+            "persuade",
+            "careful"
+          ],
+          "abilityId": null,
+          "spend": "conserve",
+          "energyCost": null,
+          "trivial": false,
+          "encounterId": null,
+          "emergenceId": null,
+          "from": {
+            "id": "marrow",
+            "name": "Marrow"
+          },
+          "says": "Ask him before the rain comes. After, he will have decided what he heard."
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": 0,
+        "energy": 0,
+        "xp": 0
+      },
       "ledgerEvents": [],
-      "questUpdates": [],
-      "stageOps": [],
-      "npcUpdates": [
+      "questUpdates": [
         {
-          "op": "meet",
-          "npcId": "pell-anselm-tar-kettle",
-          "here": true,
-          "name": "Pell Anselm",
-          "title": "Tar-boiler of the fishers' quarter",
-          "role": "tar-boiler and net-mender",
-          "age": 68,
-          "sex": "male",
-          "gender": "man",
-          "pronouns": "he/him",
-          "description": "An old man in a stained canvas apron, stirring a tar kettle with a paddle worn pale at the grip.",
-          "note": "Noticed Maren watching his hands and spoke of the weather to the kettle; his mouth tightened at the sight of Carol's lamp.",
-          "learned": [
-            "mends round open net-ends and never says why"
-          ],
-          "skillsObserved": [
-            "ties off net-ends fast and ugly"
-          ],
-          "relationshipDelta": 0
+          "op": "progress",
+          "questId": "the-thin-door",
+          "note": "Maren offered Pell Anselm a scrip's worth of new cord for a lesson in his open-end mending."
         }
       ],
-      "factUpdates": [],
-      "placeUpdates": [],
-      "codexUpdates": [],
+      "factUpdates": [
+        {
+          "op": "add",
+          "text": "Maren promised Pell Anselm a scrip's worth of new cord tomorrow in return for being shown how he mends round open net-ends; Pell has not agreed aloud, but set out a stool.",
+          "due": "tomorrow",
+          "by": "Maren Tollaway",
+          "to": "Pell Anselm",
+          "seenBy": [
+            "Pell Anselm",
+            "Marrow"
+          ],
+          "at": "Pell's Tar Kettle"
+        }
+      ],
       "scene": {
-        "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the air; the tide is audible below.",
+        "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the air; the tide is audible below. Carol's lamp now sits on the edge of the bench.",
         "npcsPresent": [
           {
             "name": "Pell Anselm",
-            "state": "stirring the tar kettle with a worn paddle, eyes on the weather over the water, wary of the lamp in Maren's hand"
+            "state": "paddle laid across the kettle, holding a half-mended net-end, weighing the offer of cord"
           },
           {
             "name": "Marrow",
-            "state": "perched on a net-beam above the kettle, silent, eye on the old man"
+            "state": "perched on the net-beam above the kettle, silent, watching the old man"
           }
         ],
         "objects": [
           "the tar kettle on its coals",
-          "Carol's lamp in Maren's hand",
+          "Carol's lamp on the bench edge",
           "Maren's closed notebook",
           "hanging net-floats and coiled cord",
-          "Pell's bench with half-mended net-ends"
+          "Pell's bench with half-mended net-ends",
+          "a stool pulled out for Maren"
         ],
         "threads": [
+          "Pell has not agreed to teach her, but set out a stool",
           "why Pell mends round open net-ends and never says",
           "why the quarter turns its eye from both spirals",
           "what the missing last cord is for",
           "whether anything lies where the stone gap faces",
-          "Maren has promised to return at first light so Carol can check the binding again"
+          "Maren has promised to return at first light so Carol can check the binding again",
+          "Maren owes Pell a scrip's worth of new cord tomorrow"
         ]
       },
+      "npcUpdates": [
+        {
+          "op": "meet",
+          "npcId": "pell-anselm-net-mender",
+          "here": true,
+          "name": "Pell Anselm",
+          "role": "Net-mender and tar-boiler of the fishers' quarter",
+          "age": 66,
+          "sex": "male",
+          "gender": "man",
+          "pronouns": "he/him",
+          "description": "An old man in a tar-stained canvas apron, paddle worn pale at the grip, who watches the weather before he watches people.",
+          "note": "Maren returned Carol's lamp to the bench edge, named it as lent, and offered a scrip's worth of new cord for a lesson in his open-end mending; he set out a stool and made no promise.",
+          "learned": [
+            "mends net-ends round, leaving the last band open",
+            "knows Carol Lyall does not lend her lamp"
+          ],
+          "skillsObserved": [
+            "quick, ugly knots",
+            "reads the weather off the water"
+          ],
+          "relationshipDelta": 1
+        }
+      ],
+      "codexUpdates": [
+        {
+          "topic": "the-thin-door",
+          "label": "The Thin Door",
+          "kind": "mystery",
+          "fact": "Pell Anselm, who mends net-ends round and open, has been offered cord in return for showing Maren how; he set out a stool without agreeing.",
+          "links": [
+            "wellspring",
+            "carol-lyall-bonesetter"
+          ]
+        }
+      ],
       "timeOps": {
         "hoursPassed": 0.25,
-        "why": "a quiet minute of watching and a few words"
-      },
-      "sceneEnded": false
+        "why": "a short exchange at the kettle"
+      }
     },
     "sceneState": {
-      "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the air; the tide is audible below.",
+      "setting": "Midday under the open lean-to of Pell Anselm's tar kettle, three sheds up from the piling ladder in Wellspring's fishers' quarter. Coals glow under the black kettle; tar and salt hang in the air; the tide is audible below. Carol's lamp now sits on the edge of the bench.",
       "npcsPresent": [
         {
           "name": "Pell Anselm",
-          "state": "stirring the tar kettle with a worn paddle, eyes on the weather over the water, wary of the lamp in Maren's hand"
+          "state": "paddle laid across the kettle, holding a half-mended net-end, weighing the offer of cord"
         },
         {
           "name": "Marrow",
-          "state": "perched on a net-beam above the kettle, silent, eye on the old man"
+          "state": "perched on the net-beam above the kettle, silent, watching the old man"
         }
       ],
       "objects": [
         "the tar kettle on its coals",
-        "Carol's lamp in Maren's hand",
+        "Carol's lamp on the bench edge",
         "Maren's closed notebook",
         "hanging net-floats and coiled cord",
-        "Pell's bench with half-mended net-ends"
+        "Pell's bench with half-mended net-ends",
+        "a stool pulled out for Maren"
       ],
       "threads": [
+        "Pell has not agreed to teach her, but set out a stool",
         "why Pell mends round open net-ends and never says",
         "why the quarter turns its eye from both spirals",
         "what the missing last cord is for",
-        "whether anything lies where the stone gap faces",
-        "Maren has promised to return at first light so Carol can check the binding again"
+        "whether anything lies where the stone gap faces"
       ]
     },
-    "beats": 6,
+    "beats": 7,
     "subPlace": {
       "slug": "pell-s-tar-kettle",
       "name": "Pell's Tar Kettle",
@@ -373,7 +423,7 @@
     "day": 2,
     "hour": 14,
     "realAnchor": null,
-    "part": 0.25
+    "part": 0.5
   },
   "companions": [
     "marrow"
@@ -535,14 +585,14 @@
         "s1"
       ],
       "progress": [
-        "Maren reported the made thing under the third post to Carol Lyall, as promised, and Carol is ready to act on whatever Maren decides.",
         "Maren tried to draw the made thing's spiral from memory and could not hold it; the pattern turns her own attention away, which confirms what it does.",
         "Maren copied the made thing's spiral from life with Carol calling the counts, found its last band left open facing the water, and can now hold the pattern.",
         "Maren tried to read the made thing's whole structure and what it holds shut, and could not: it turns the attention of anyone who reaches for its meaning. She still holds the copied spiral.",
         "Maren compared the stone spiral on the Tide Steps landing with the made thing under the third post: same band counts and wind, same last band left one cord short, though the stone gap faces the arcade and the cord gap faces the water. She still cannot read what the gap is for.",
         "Maren tried to fix the cord's wind against the stone spiral with Carol calling the bands back; the two directions would not stay apart in her notebook.",
         "Maren paid Carol and asked who ties the pattern in the quarter; Carol named Pell Anselm, who mends round open net-ends and never says why.",
-        "Maren climbed to Pell Anselm's tar kettle, the man Carol named as mending round open net-ends."
+        "Maren climbed to Pell Anselm's tar kettle, the man Carol named as mending round open net-ends.",
+        "Maren offered Pell Anselm a scrip's worth of new cord for a lesson in his open-end mending."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -2163,7 +2213,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 49,
+    "turnsSinceOffer": 50,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5238,7 +5288,8 @@
           "[d2] The made thing's spiral turns the attention of anyone trying to recall or draw it from memory; it cannot be copied unseen, only worked from the thing itself.",
           "[d2] The made thing's spiral can be read if spoken aloud and answered by another voice; its last band is left open one cord short, facing the water.",
           "[d2] The spiral cut on the Tide Steps landing and the banded made thing under the third post share band counts (six, four, six) and wind direction, and both leave the last band one cord short of closing. The stone gap faces the arcade and the cord gap faces the water.",
-          "[d2] Carol Lyall says no net in the quarter is tied with the made thing's banding, but old Pell Anselm, three sheds up by the tar kettle, mends round open net-ends and never says why."
+          "[d2] Carol Lyall says no net in the quarter is tied with the made thing's banding, but old Pell Anselm, three sheds up by the tar kettle, mends round open net-ends and never says why.",
+          "[d2] Pell Anselm, who mends net-ends round and open, has been offered cord in return for showing Maren how; he set out a stool without agreeing."
         ],
         "links": [
           "wellspring",
@@ -5868,14 +5919,14 @@
     }
   },
   "tendencies": {
-    "cerebral": 19.36024462293128,
-    "risky": 4.722021718542446,
-    "social": 6.137427020444124,
-    "cautious": 15.959605653712849,
-    "strategic": 7.904131221175733,
-    "generous": 8.341222676496098,
-    "craft": 1.1517408666036058,
-    "carousing": 0.8810956933593749
+    "cerebral": 18.876238507357996,
+    "risky": 4.603971175578884,
+    "social": 7.983991344933021,
+    "cautious": 15.560615512370028,
+    "strategic": 7.70652794064634,
+    "generous": 10.132692109583695,
+    "craft": 1.1229473449385157,
+    "carousing": 0.8590683010253904
   },
   "aptitudes": [
     "scholar",
@@ -5884,7 +5935,7 @@
     "sage",
     "stalwart"
   ],
-  "actionCount": 40,
+  "actionCount": 41,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6183,8 +6234,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797245450987,
-  "rev": 154,
+  "updatedAt": 1797245510921,
+  "rev": 155,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6764,535 +6815,535 @@
     }
   ],
   "regionsKnown": {
-    "the_feeling_coast": 49
+    "the_feeling_coast": 50
   },
   "_promptRows": {
     "character": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "location": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "region": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "mapHere": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "groundDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "sovereignMark": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "seats": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "lore": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "traditionMotiveDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "sheetsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 31
     },
     "rules": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "recentTurns": {
-      "reached": 49,
-      "produced": 46
+      "reached": 50,
+      "produced": 47
     },
     "timeLabel": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "npcRegistryDetail": {
-      "reached": 49,
-      "produced": 48
+      "reached": 50,
+      "produced": 49
     },
     "mintedUnmetDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "npcSeedDetail": {
-      "reached": 49,
-      "produced": 16
+      "reached": 50,
+      "produced": 17
     },
     "traditionVocab": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "standingDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "recalledDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "bearingsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "caravansDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "commandDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "presenceDetail": {
-      "reached": 49,
-      "produced": 15
+      "reached": 50,
+      "produced": 16
     },
     "worthHereDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "inventoryDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "sceneState": {
-      "reached": 49,
-      "produced": 46
+      "reached": 50,
+      "produced": 47
     },
     "holdingsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "archDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "moneyDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "debtsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "carriedDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "abilityLawDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "questsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "structuredQuestsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "traditionArcDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "npcErrandsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "codexDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "companionsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "placeMemoryDetail": {
-      "reached": 49,
-      "produced": 48
+      "reached": 50,
+      "produced": 49
     },
     "agesMissingDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "newsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "worldArcsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "legendsPursuableDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "wakesDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "arcMoodDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "reachableDeadDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "undeadDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "threatToPlayer": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "guardiansDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "resolution": {
-      "reached": 49,
-      "produced": 40
+      "reached": 50,
+      "produced": 41
     },
     "playerInput": {
-      "reached": 49,
+      "reached": 50,
       "produced": 9
     },
     "exactWords": {
-      "reached": 49,
-      "produced": 6
+      "reached": 50,
+      "produced": 7
     },
     "travelDirective": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "itemAdvance": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "encounterWeaveDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "encounterOfferDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 2
     },
     "fightFramingDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "abilityGrantDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "stageRevealDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "itemEvolveDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "worldPressureDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "offerDetail": {
-      "reached": 49,
-      "produced": 11
+      "reached": 50,
+      "produced": 12
     },
     "teacherOfferDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "substrateDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 14
     },
     "pairDetail": {
-      "reached": 49,
-      "produced": 38
+      "reached": 50,
+      "produced": 39
     },
     "heldDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "lieMadeDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "claimReadDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "placeSlipDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "romanceGuidanceDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "factsDetail": {
-      "reached": 49,
-      "produced": 38
+      "reached": 50,
+      "produced": 39
     },
     "claimsDetail": {
-      "reached": 49,
-      "produced": 14
+      "reached": 50,
+      "produced": 15
     },
     "evolvedItemsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "opLossNote": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "emergenceDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "perilNote": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "encounterDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 6
     },
     "masteryDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "bookkeepingRestate": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "couldBeHereDetail": {
-      "reached": 49,
-      "produced": 48
+      "reached": 50,
+      "produced": 49
     },
     "heldMeetDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "askedMeetDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "anomalyDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "repairPanelDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "teacherDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "toolkitDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "availableEncounters": {
-      "reached": 49,
-      "produced": 43
+      "reached": 50,
+      "produced": 44
     },
     "partyDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "ratingDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "registerDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "legendDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "livingWorldDetail": {
-      "reached": 49,
-      "produced": 25
+      "reached": 50,
+      "produced": 26
     },
     "assignmentsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "latentArcsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "seasonalDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "schoolsDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "sharedCanonDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "wishesDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "worldMovedOnDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 3
     },
     "companionLivesDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "homeDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "invitationsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "bandsJoinedDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "travelersHereDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "journeyDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "journeyUnderwayDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "passageDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "powersHereDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "benchDetail": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "housesHereDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "nemesisDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "holdsNearDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "travelersDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 1
     },
     "worldCountLabel": {
-      "reached": 49,
-      "produced": 49
+      "reached": 50,
+      "produced": 50
     },
     "jobsDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "waygateDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "readAloudDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 0
     },
     "scenePacingDetail": {
-      "reached": 49,
+      "reached": 50,
       "produced": 19
     },
     "lastSceneDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 2
     },
     "npcMindDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 0
     },
     "namesTakenDetail": {
-      "reached": 41,
-      "produced": 41
+      "reached": 42,
+      "produced": 42
     },
     "askAlongDetail": {
-      "reached": 41,
+      "reached": 42,
       "produced": 1
     },
     "truthsDetail": {
-      "reached": 34,
-      "produced": 30
+      "reached": 35,
+      "produced": 31
     },
     "choiceWaysDetail": {
-      "reached": 26,
-      "produced": 26
+      "reached": 27,
+      "produced": 27
     },
     "mindHeldDetail": {
-      "reached": 26,
+      "reached": 27,
       "produced": 4
     },
     "moneyToldDetail": {
-      "reached": 21,
+      "reached": 22,
       "produced": 0
     },
     "framesUsedDetail": {
-      "reached": 21,
+      "reached": 22,
       "produced": 0
     },
     "notSeenDetail": {
-      "reached": 21,
-      "produced": 16
+      "reached": 22,
+      "produced": 17
     },
     "comingDetail": {
-      "reached": 16,
-      "produced": 15
+      "reached": 17,
+      "produced": 16
     },
     "foeMindDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "foreseenDetail": {
-      "reached": 16,
+      "reached": 17,
       "produced": 0
     },
     "readInDetail": {
-      "reached": 13,
+      "reached": 14,
       "produced": 0
     }
   },
@@ -7359,13 +7410,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T10:50:50.339Z",
+      "lastAt": "2026-12-14T10:51:50.904Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 49
+      "beats": 50
     }
   ],
-  "_sincePair": 24,
+  "_sincePair": 25,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7374,14 +7425,6 @@
   "_bandNotes": null,
   "_pendingArrival": null,
   "storyBefore": [
-    {
-      "player": "Lay out every sign at once — the salt-coated man, the made slow thing, the borrowed fear, the soundless gap — and work out tonight what links them",
-      "summary": "Maren laid every sign side by side and found one shape in them: made things set to turn attention away. She could not name the maker or tell whether the salt-coated man is hand or tool.",
-      "narration": "You lie still under the lamp and lay the night out the way you would lay out a bad survey: four marks, and the question of what line runs through them. The salt-coated man, who took the case and fears the gap. The fear that arrived whole and is not yours. The made, slow thing Marrow puts under the pilings. The gap itself, lit at the same wrong angle as the spiral. You turn them over, and your reading finds the family at last, though only the family: the same hand fits them all. Something made to look like it belongs, set where nobody looks, and bent so the eye slides off it.\n\nThe spiral pulled your eye toward a gap in its own line. The gap pulls the hall's feeling to its lip and no further. The fear in you pointed at every way out at once, so none of them could be chosen. Each one steers attention away from a place. Whatever hangs under the pilings is likely the next place being steered away from.\n\nThen the reading goes soft in your hands. You cannot say who is doing the steering, or whether the man with the hooked blade is the hand or only a tool in it. He was afraid of the gap, and a hand is not afraid of its own work. You hold that and cannot close it. Carol tests the last turn of linen and does not look up. Ilse has not moved from the open end. The black under the boards gives you nothing. At first light you will have a lamp and the third post, and tonight you have a shape without a name.",
-      "degree": "partial",
-      "at": "2026-12-14T04:53:48.173Z",
-      "day": 2
-    },
     {
       "player": "Rest until first light, then take the lamp down to the third post with Marrow and see for yourself",
       "summary": "Maren slept out the night in the netting shed, then took Carol's lamp down the ladder to the piling walk at first light with Marrow, who stopped at the third post.",
@@ -7423,20 +7466,20 @@
     }
   ],
   "_opEmitted": {
-    "sceneSummary": 42,
-    "choices": 42,
-    "characterDeltas": 35,
-    "scene": 42,
-    "npcUpdates": 33,
-    "codexUpdates": 18,
+    "sceneSummary": 43,
+    "choices": 43,
+    "characterDeltas": 36,
+    "scene": 43,
+    "npcUpdates": 34,
+    "codexUpdates": 19,
     "placeUpdates": 12,
-    "timeOps": 29,
+    "timeOps": 30,
     "sceneEnded": 38,
-    "questUpdates": 26,
+    "questUpdates": 27,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 3,
-    "factUpdates": 18,
+    "factUpdates": 19,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7446,7 +7489,7 @@
     "discovery": 1,
     "exchangeOps": 1
   },
-  "_opTurns": 42,
+  "_opTurns": 43,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T06:51:21.049Z",
@@ -7557,21 +7600,21 @@
     ]
   },
   "skillUses": {
-    "persuade": 5,
+    "persuade": 6,
     "careful": 25,
     "study": 18,
     "scout": 8,
     "travel": 5,
-    "help": 9,
+    "help": 10,
     "rapport": 2,
     "craft": 2,
     "plan": 4,
     "obey": 1,
     "calm": 1,
     "defend": 1,
-    "negotiate": 3,
+    "negotiate": 4,
     "heal": 2,
-    "give": 1,
+    "give": 2,
     "rescue": 1,
     "investigate": 3,
     "discipline": 1,
@@ -7728,7 +7771,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 45,
+    "read": 46,
     "found": 2,
     "last": [
       {
@@ -7804,45 +7847,15 @@
   "_intentAsked": null,
   "_keeperTrial": {
     "since": "2026-12-13T20:50:21.799Z",
-    "asked": 30,
+    "asked": 31,
     "failed": 0,
-    "ms": 31457,
-    "read": 79255,
-    "wrote": 1282,
-    "gave": 162,
+    "ms": 32343,
+    "read": 82430,
+    "wrote": 1325,
+    "gave": 169,
     "untold": 12,
     "over": 1,
     "last": [
-      {
-        "at": "2026-12-14T06:53:46.041Z",
-        "ms": 1030,
-        "of": 48,
-        "gave": [
-          {
-            "text": "About Carol Lyall: a banded, spiral-wound made thing sits under the third post of her pilings",
-            "untold": true
-          },
-          {
-            "text": "At first light Maren went down to the piling walk with Carol Lyall holding the lamp and calling each count back, and…"
-          },
-          {
-            "text": "Maren copied the made thing's bands from life with Carol calling each count back, and can now hold the pattern: its…"
-          },
-          {
-            "text": "A banded made thing with an unclosed spiral is wedged against the third post of the piling walk, just above the…"
-          },
-          {
-            "text": "[d2] Maren copied the banded made thing's spiral from life at the third post; its unclosed last band faces the water."
-          },
-          {
-            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
-          },
-          {
-            "text": "Carol Lyall: Maren told her what sits under the third post; she checked the binding, found it holding, and asked what…",
-            "untold": true
-          }
-        ]
-      },
       {
         "at": "2026-12-14T08:50:36.151Z",
         "ms": 1437,
@@ -7965,6 +7978,34 @@
             "text": "Maren copied the made thing's bands from life with Carol calling each count back, and can now hold the pattern: its…"
           }
         ]
+      },
+      {
+        "at": "2026-12-14T10:51:35.199Z",
+        "ms": 886,
+        "of": 48,
+        "gave": [
+          {
+            "text": "Maren copied the made thing's bands from life with Carol calling each count back, and can now hold the pattern: its…"
+          },
+          {
+            "text": "Maren compared the Tide Steps spiral with the made thing's bands and found the same band counts and wind, with the…"
+          },
+          {
+            "text": "Under the third post, just above the waterline, a flat banded lozenge of net-cord and packed fibre is wedged against…"
+          },
+          {
+            "text": "Maren tried to read the made thing's whole structure and what it holds shut; the thing turns her attention aside, and…"
+          },
+          {
+            "text": "Carol Lyall said: \"Nobody ties the made thing's banding on any net she has mended, because a net band closes and an…"
+          },
+          {
+            "text": "Maren promised Carol Lyall she would go down to the third post under the pilings at first light with a lit lamp and…"
+          },
+          {
+            "text": "Maren's cracked rib is bound firm at the break and slack above, but not set; Carol will look at the binding again at…"
+          }
+        ]
       }
     ]
   },
@@ -7972,22 +8013,22 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 2,
+  "_ideaAgo": 0,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 23,
-    "choices": 87,
-    "fitting": 42,
-    "hardestFits": 22,
-    "hard": 23,
-    "withCompany": 23,
-    "theirs": 8,
+    "turns": 24,
+    "choices": 90,
+    "fitting": 44,
+    "hardestFits": 23,
+    "hard": 24,
+    "withCompany": 24,
+    "theirs": 9,
     "reach": 1
   },
   "_choiceLed": [
     "",
-    "",
-    "spoken-tally"
+    "spoken-tally",
+    ""
   ],
   "lean": {
     "lead": "new",
@@ -8118,6 +8159,27 @@
           "marrow"
         ]
       }
+    },
+    {
+      "id": "due-4",
+      "text": "Maren promised Pell Anselm a scrip's worth of new cord tomorrow in return for being shown how he mends round open net-ends; Pell has not agreed aloud, but set out a stool.",
+      "due": "tomorrow",
+      "day": 2,
+      "from": 78,
+      "till": 96,
+      "d": 3,
+      "owes": {
+        "id": "you",
+        "name": "Maren Tollaway"
+      },
+      "to": {
+        "id": null,
+        "name": "Pell Anselm"
+      },
+      "at": "Pell's Tar Kettle",
+      "saw": [
+        "marrow"
+      ]
     }
   ],
   "_continuity": {

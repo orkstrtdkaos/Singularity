@@ -8,7 +8,7 @@
   "whyHere": "You met someone who did not feel things out loud and you found it horrifying, and then you found it interesting.",
   "background": "cartographer",
   "level": 2,
-  "xp": 131,
+  "xp": 133,
   "attributes": {
     "physical": 3,
     "mental": 5,
@@ -63,7 +63,7 @@
   "alignment": {
     "emotional_logical": -0.02338702482421874,
     "falsehood_truth": 0.02425,
-    "concrete_abstract": 0.02425,
+    "concrete_abstract": 0.0330375,
     "death_life": -0.005000000000000001,
     "violence_peace": -0.010500000000000002,
     "body_mind": -0.010000000000000002,
@@ -71,7 +71,7 @@
   },
   "attunement": 2,
   "maxHealth": 43,
-  "health": 43,
+  "health": 40,
   "maxEnergy": 113,
   "energy": 106,
   "inventory": [
@@ -131,7 +131,6 @@
       {
         "player": "Have Ilse help you up and take the wall side toward Carol Lyall's sheds",
         "summary": "Maren broke free of the lingering fear and tried to stand and walk the wall side with Ilse's help, but her breath and the lost route-count failed her; Ilse caught her before she fell and counselled waiting.",
-        "narration": "You reach for Ilse's forearm and let her take your weight, and the hold in your head lets go at the same moment, a cold hand opening. The fear that has been pushing you toward every exit goes slack, and for the first time since the pillar your legs are your own. You get as far as half-upright before your ribs bite back, hard, and the arcade slides sideways under you.\n\nYou try to set the route in your head, nine niches along the wall, then the tilt, and it will not hold. The count keeps shearing off the way the fog does, and the wall side Ilse drew in the dust looks the same in both directions. You take one step on the strength of it and your knee goes. Ilse catches you under the arm before you reach the floor, and her robe is damp at the sleeve where she has been weeping without noticing. \"Not yet,\" she says, quietly. \"Your breath is not enough for the stair.\"\n\nMarrow has not moved from the pillar. It watches the east end of the arcade, then you, and says one low word like a hinge: \"slow.\" The nearest lamp-niche is a few paces off, its flame steady. You are on your feet in the sense that someone is holding you on them, and the road to Carol Lyall's sheds is exactly as long as it was.",
         "degree": "failure",
         "at": "2026-12-14T00:51:59.614Z",
         "day": 1
@@ -220,45 +219,49 @@
         "narration": "You leave the lamp's reach of the third post and climb the ladder one rung at a time, the bound rib a hot line under your arm. The shed's boards are grey with first light now. Carol is on her feet before your head clears the lip, the half-mended net dropped across the float, and her eyes go to your hands, then your face, and wait.\n\n\"Under the third post, just above the water,\" you tell her. \"A flat thing the size of a bread board, banded like net-cord and packed with fibre, wedged against the piling. Somebody made it. The bands run in a spiral that never closes, the same turn as the one on the Tide Steps landing, and it pulls your eye off the post. Marrow saw it before I did.\" Carol says nothing for a breath. Her thumb works at the knot of the net on her knee. \"Eleven years I've tied off to that post,\" she says. \"Never once looked at it twice.\" She takes the lamp from you, pinches the flame down, and sets it on the bench beside her tools.\n\nShe finds the edge of your binding with two fingers, checks the knot, and nods. \"Holds. Don't climb anything else today.\" Then she looks toward the ladder. \"That thing sits under my pilings and I'm the one who found out last. Whoever set it knew nobody looks at that post. Tell me what you want done with it, and what you want done about the man who took your case.\"",
         "at": "2026-12-14T04:55:27.134Z",
         "day": 2
+      },
+      {
+        "player": "Draw the bands from memory and trace where else in Wellspring that unclosed turn might be hidden, before anyone moves it",
+        "summary": "Maren tried to draw the made thing's unclosed spiral from memory and trace where else it might hide in Wellspring. The pattern slid from her mind and cost her strain on the bound rib.",
+        "narration": "You set the lamp on the bench and shut your eyes to draw the bands from memory. The turn won't come. Each time you reach for the third band, the lines slide one step sideways, and the drawing you end up with is the Tide Steps spiral, not the one under the post. You open your eyes to find your finger tracing the grain of the boards. It has been going around the same loop, and you cannot say for how long.\n\nCarol has stopped mending. She watches you the way she would watch a patient who has gone quiet in the wrong way. \"You've been staring at that board a good while,\" she says. Marrow, on the rail, turns its head toward the ladder and croaks one low note. It is a warning, not a word. The made thing has done to you what it does to the eye, and you can find no gap in the pattern, only a blur where the thought should be.\n\nThe rib answers the strain with a hot pull under the binding. Carol's hand is at your elbow before you know you swayed. The morning light has crept a hand's width along the boards, and you have a crooked half-spiral on your palm in ink and nothing you can trust. There is the lozenge under the post, the netting sheds, the arcade you walked. Where else the turn might be hiding is still a blank.",
+        "degree": "crit_failure",
+        "at": "2026-12-14T06:51:19.946Z",
+        "day": 2
       }
     ],
     "lastTurn": {
-      "narration": "You leave the lamp's reach of the third post and climb the ladder one rung at a time, the bound rib a hot line under your arm. The shed's boards are grey with first light now. Carol is on her feet before your head clears the lip, the half-mended net dropped across the float, and her eyes go to your hands, then your face, and wait.\n\n\"Under the third post, just above the water,\" you tell her. \"A flat thing the size of a bread board, banded like net-cord and packed with fibre, wedged against the piling. Somebody made it. The bands run in a spiral that never closes, the same turn as the one on the Tide Steps landing, and it pulls your eye off the post. Marrow saw it before I did.\" Carol says nothing for a breath. Her thumb works at the knot of the net on her knee. \"Eleven years I've tied off to that post,\" she says. \"Never once looked at it twice.\" She takes the lamp from you, pinches the flame down, and sets it on the bench beside her tools.\n\nShe finds the edge of your binding with two fingers, checks the knot, and nods. \"Holds. Don't climb anything else today.\" Then she looks toward the ladder. \"That thing sits under my pilings and I'm the one who found out last. Whoever set it knew nobody looks at that post. Tell me what you want done with it, and what you want done about the man who took your case.\"",
-      "sceneSummary": "Maren climbed back up and told Carol Lyall what sits under the third post, as promised; Carol checked the binding and asked what Maren wants done.",
+      "narration": "You set the lamp on the bench and shut your eyes to draw the bands from memory. The turn won't come. Each time you reach for the third band, the lines slide one step sideways, and the drawing you end up with is the Tide Steps spiral, not the one under the post. You open your eyes to find your finger tracing the grain of the boards. It has been going around the same loop, and you cannot say for how long.\n\nCarol has stopped mending. She watches you the way she would watch a patient who has gone quiet in the wrong way. \"You've been staring at that board a good while,\" she says. Marrow, on the rail, turns its head toward the ladder and croaks one low note. It is a warning, not a word. The made thing has done to you what it does to the eye, and you can find no gap in the pattern, only a blur where the thought should be.\n\nThe rib answers the strain with a hot pull under the binding. Carol's hand is at your elbow before you know you swayed. The morning light has crept a hand's width along the boards, and you have a crooked half-spiral on your palm in ink and nothing you can trust. There is the lozenge under the post, the netting sheds, the arcade you walked. Where else the turn might be hiding is still a blank.",
+      "sceneSummary": "Maren tried to draw the made thing's unclosed spiral from memory and trace where else it might hide in Wellspring. The pattern slid from her mind and cost her strain on the bound rib.",
       "choices": [
         {
-          "label": "Lay the whole thing out for Carol: the spiral, the gap, the borrowed fear, the made thing, and the man who took the case",
+          "label": "Tell Carol plainly the pattern slipped, and ask her to watch the made thing with you while you copy it from life",
           "attribute": "social",
           "subAttribute": "rapport",
-          "axes": {
-            "falsehood_truth": 0.3
-          },
+          "axes": {},
           "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "persuade",
-            "plan"
+            "help",
+            "careful"
           ],
           "abilityId": null,
           "spend": "conserve",
           "energyCost": null,
-          "trivial": true,
+          "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "_n": 0
         },
         {
-          "label": "Ask Carol to keep the pilings quiet and warn nobody, then go up the arcade after the salt-coated man",
-          "attribute": "practical",
-          "subAttribute": "wits",
-          "axes": {
-            "violence_peace": -0.2
-          },
+          "label": "Ask Ilse at the Tide Steps whether the landing spiral has ever turned anyone's eye away, and who else has sat before it",
+          "attribute": "social",
+          "subAttribute": "presence",
+          "axes": {},
           "difficulty": "normal",
           "opposedDifficulty": null,
           "intentTags": [
-            "scout",
-            "risky"
+            "study",
+            "travel"
           ],
           "abilityId": null,
           "spend": "standard",
@@ -269,11 +272,11 @@
           "_n": 3
         },
         {
-          "label": "Have Carol check the rib again while you read the made thing's bands in your head, and ask whether it can be lifted without harming her pilings",
+          "label": "Go back down the ladder and sketch the spiral from the made thing itself, one band at a time, before it can turn your eye",
           "attribute": "mental",
           "subAttribute": "insight",
           "axes": {
-            "death_life": 0.2
+            "concrete_abstract": 0.2
           },
           "difficulty": "hard",
           "opposedDifficulty": null,
@@ -281,7 +284,7 @@
             "study",
             "careful"
           ],
-          "abilityId": "physicians_tome",
+          "abilityId": "pattern_sense",
           "spend": "standard",
           "energyCost": null,
           "trivial": false,
@@ -290,83 +293,67 @@
           "_n": 1
         },
         {
-          "label": "Draw the bands from memory and trace where else in Wellspring that unclosed turn might be hidden, before anyone moves it",
-          "attribute": "mental",
-          "subAttribute": "insight",
-          "axes": {
-            "concrete_abstract": 0.2
-          },
-          "difficulty": "normal",
+          "label": "Let Carol check the binding and the rib before you try anything else",
+          "attribute": "practical",
+          "subAttribute": "craft",
+          "axes": {},
+          "difficulty": "easy",
           "opposedDifficulty": null,
           "intentTags": [
-            "study",
-            "scout"
+            "careful",
+            "help"
           ],
-          "abilityId": "pattern_sense",
-          "spend": "standard",
+          "abilityId": "physicians_tome",
+          "spend": "conserve",
           "energyCost": null,
           "trivial": false,
           "encounterId": null,
           "emergenceId": null,
           "_n": 2
-        },
-        {
-          "label": "Let Marrow say what it would do about the thing before you answer Carol",
-          "attribute": "social",
-          "subAttribute": "insight",
-          "axes": {},
-          "difficulty": "easy",
-          "opposedDifficulty": null,
-          "intentTags": [
-            "study",
-            "careful"
-          ],
-          "abilityId": null,
-          "spend": "conserve",
-          "energyCost": null,
-          "trivial": true,
-          "encounterId": null,
-          "emergenceId": null,
-          "from": {
-            "id": "marrow",
-            "name": "Marrow"
-          },
-          "says": "Made, not natural. Don't lift it. Ask what it is holding shut."
         }
       ],
       "deeds": [],
-      "characterDeltas": {},
+      "characterDeltas": {
+        "health": -3,
+        "energy": 0,
+        "energyWhy": null,
+        "inventoryAdd": [],
+        "inventoryRemove": [],
+        "xp": 0
+      },
       "ledgerEvents": [],
       "questUpdates": [
         {
           "op": "progress",
           "questId": "the-thin-door",
-          "note": "Maren reported the made thing under the third post to Carol Lyall, as promised, and Carol is ready to act on whatever Maren decides."
+          "note": "Maren tried to draw the made thing's spiral from memory and could not hold it; the pattern turns her own attention away, which confirms what it does."
         }
       ],
       "scene": {
-        "setting": "The netting shed below the east stair at first light: long low roof, grey light at the open end, tar and salt in the air, the bench with Carol's tools. Maren stands at the top of the ladder with the lamp now set on the bench.",
+        "setting": "The netting shed below the east stair at first light: long low roof, grey light at the open end, tar and salt in the air, the bench with Carol's tools. Maren stands at the top of the ladder with the lamp set on the bench.",
         "npcsPresent": [
           {
             "name": "Carol Lyall",
-            "state": "standing by the bench, net dropped on the float, waiting to hear what Maren wants done"
+            "state": "beside Maren with a steadying hand at her elbow, watching her face"
           },
           {
             "name": "Marrow",
-            "state": "perched on the rail by the ladder head, silent"
+            "state": "on the rail by the ladder head, head turned toward the ladder after its one low croak"
           }
         ],
         "objects": [
-          "Carol's lamp, pinched down on the bench",
+          "Carol's lamp on the bench",
           "the half-mended net on the float",
           "Carol's tools",
-          "the ladder down to the piling walk"
+          "the ladder down to the piling walk",
+          "the crooked half-spiral inked on Maren's palm"
         ],
         "threads": [
           "what to do with the made thing under the third post",
           "the salt-coated man took the Writing Case up the arcade",
           "the maker is still unnamed",
-          "Carol will check the binding again at first light"
+          "Carol will check the binding again at first light",
+          "the pattern slides out of Maren's mind when she tries to hold it"
         ]
       },
       "npcUpdates": [
@@ -374,35 +361,28 @@
           "op": "update",
           "npcId": "carol-lyall-bonesetter",
           "here": true,
-          "note": "Maren told her what sits under the third post; she checked the binding, found it holding, and asked what Maren wants done.",
+          "note": "Steadied Maren at the elbow when the pull of the rib and the strain of the failed drawing made her sway.",
           "learned": [
-            "a banded, spiral-wound made thing sits under the third post of her pilings",
-            "Maren believes the made thing turns the eye away and shares the Tide Steps spiral"
-          ],
-          "relationshipDelta": 1
+            "noticed Maren stared at the board for a long while without moving"
+          ]
         },
         {
           "op": "update",
           "npcId": "marrow",
           "here": true,
-          "note": "Stayed on the rail by the ladder head while Maren reported."
+          "note": "Gave one low warning croak toward the ladder as the pattern slid from Maren's mind."
         }
       ],
       "factUpdates": [
         {
-          "op": "tell",
-          "text": "Under the third post, just above the waterline, a flat banded lozenge of net-cord and packed fibre is wedged against the piling; its bands run in an unclosed spiral like the one on the Tide Steps landing and it turns the eye away from the post",
+          "op": "add",
+          "text": "Maren tried to draw the made thing's unclosed spiral from memory and could not hold it: the pattern slides out of her mind when she reaches for the third band, and she lost time in the attempt.",
+          "by": "Maren Tollaway",
+          "at": "The Netting Sheds",
           "seenBy": [
             "Carol Lyall",
-            "Maren Tollaway",
             "Marrow"
           ]
-        },
-        {
-          "op": "came",
-          "id": "due-3",
-          "kept": "kept",
-          "how": "Carol checked the binding at first light and found it holding."
         }
       ],
       "codexUpdates": [
@@ -410,45 +390,46 @@
           "topic": "the-thin-door",
           "label": "The Thin Door",
           "kind": "mystery",
-          "fact": "Maren told Carol Lyall about the banded made thing under the third post; Carol has tied off to that post for eleven years without once looking at it twice, which is how the thing's eye-turning works.",
+          "fact": "The made thing's spiral turns the attention of anyone trying to recall or draw it from memory; it cannot be copied unseen, only worked from the thing itself.",
           "links": [
-            "carol-lyall-bonesetter",
-            "wellspring"
+            "wellspring",
+            "carol-lyall-bonesetter"
           ]
         }
       ],
       "timeOps": {
-        "hoursPassed": 0.25,
-        "why": "a short climb and a report"
-      },
-      "sceneEnded": false
+        "hoursPassed": 0.5,
+        "why": "a stretch lost to the failed drawing"
+      }
     },
     "sceneState": {
-      "setting": "The netting shed below the east stair at first light: long low roof, grey light at the open end, tar and salt in the air, the bench with Carol's tools. Maren stands at the top of the ladder with the lamp now set on the bench.",
+      "setting": "The netting shed below the east stair at first light: long low roof, grey light at the open end, tar and salt in the air, the bench with Carol's tools. Maren stands at the top of the ladder with the lamp set on the bench.",
       "npcsPresent": [
         {
           "name": "Carol Lyall",
-          "state": "standing by the bench, net dropped on the float, waiting to hear what Maren wants done"
+          "state": "beside Maren with a steadying hand at her elbow, watching her face"
         },
         {
           "name": "Marrow",
-          "state": "perched on the rail by the ladder head, silent"
+          "state": "on the rail by the ladder head, head turned toward the ladder after its one low croak"
         }
       ],
       "objects": [
-        "Carol's lamp, pinched down on the bench",
+        "Carol's lamp on the bench",
         "the half-mended net on the float",
         "Carol's tools",
-        "the ladder down to the piling walk"
+        "the ladder down to the piling walk",
+        "the crooked half-spiral inked on Maren's palm"
       ],
       "threads": [
         "what to do with the made thing under the third post",
         "the salt-coated man took the Writing Case up the arcade",
         "the maker is still unnamed",
-        "Carol will check the binding again at first light"
+        "Carol will check the binding again at first light",
+        "the pattern slides out of Maren's mind when she tries to hold it"
       ]
     },
-    "beats": 12,
+    "beats": 13,
     "subPlace": {
       "slug": "the-piling-walk",
       "name": "The Piling Walk",
@@ -458,9 +439,9 @@
   "clock": {
     "schemaVersion": 1,
     "day": 2,
-    "hour": 10,
+    "hour": 11,
     "realAnchor": null,
-    "part": 0.75
+    "part": 0.25
   },
   "companions": [
     "marrow"
@@ -622,14 +603,14 @@
         "s1"
       ],
       "progress": [
-        "Maren rebound her cracked rib properly and can breathe through it, ready to try the road to Carol Lyall again.",
         "Maren stood and walked the wall side, reading the lamp-niches well enough to shorten Ilse's own route, and reached the tilt above the fishers' netting sheds.",
         "Marrow marked something made and slow under the pilings below the netting sheds, tied to the ending it sensed on the east stair.",
         "Maren let Carol bind the rib and promised to scout the made, slow thing under the pilings at first light, bringing the answer to Carol first.",
         "Maren laid every sign side by side and found one shape in them: made things set to turn attention away from a place. She could not tell whether the salt-coated man is the hand or a tool.",
         "Maren kept her word to Carol and went down to the pilings at first light with a lit lamp to look at the made thing under the third post.",
         "Maren found a banded, spiral-wound made thing under the third post at first light, built to turn the eye away from the piling.",
-        "Maren reported the made thing under the third post to Carol Lyall, as promised, and Carol is ready to act on whatever Maren decides."
+        "Maren reported the made thing under the third post to Carol Lyall, as promised, and Carol is ready to act on whatever Maren decides.",
+        "Maren tried to draw the made thing's spiral from memory and could not hold it; the pattern turns her own attention away, which confirms what it does."
       ],
       "aliases": [],
       "startedAt": "2026-12-13T14:53:37.286Z",
@@ -740,7 +721,8 @@
         "[d2] Stopped mid-binding and followed Maren's gaze toward the dark under the pilings, mouth tight.",
         "[d2] Bound Maren's rib without setting it, and took her promise to scout the pilings at first light and tell Carol first.",
         "[d2] Sat up through the night mending a net at the foot of the bench, then handed Maren her own lamp at first light without comment.",
-        "[d2] Maren told her what sits under the third post; she checked the binding, found it holding, and asked what Maren wants done."
+        "[d2] Maren told her what sits under the third post; she checked the binding, found it holding, and asked what Maren wants done.",
+        "[d2] Steadied Maren at the elbow when the pull of the rib and the strain of the failed drawing made her sway."
       ],
       "knownFacts": [
         "works from the netting sheds below the east stair in the fishers' quarter",
@@ -749,7 +731,8 @@
         "Maren believes the lowest rib rides proud of the one above",
         "Maren means to look at the third post under the pilings at first light",
         "a banded, spiral-wound made thing sits under the third post of her pilings",
-        "Maren believes the made thing turns the eye away and shares the Tide Steps spiral"
+        "Maren believes the made thing turns the eye away and shares the Tide Steps spiral",
+        "noticed Maren stared at the board for a long while without moving"
       ],
       "skillsObserved": [
         "trusts her own hands over a patient's account"
@@ -771,7 +754,7 @@
         "locationId": "wellspring",
         "day": 2
       },
-      "met": 6
+      "met": 7
     }
   },
   "placeMemory": {
@@ -2205,7 +2188,7 @@
         "beats": 3
       }
     },
-    "turnsSinceOffer": 41,
+    "turnsSinceOffer": 42,
     "offscreenCursor": 4,
     "retrievalWanted": [],
     "arcRetrievals": [],
@@ -5267,7 +5250,8 @@
           "[d2] Marrow places something made and slow under the pilings below the netting sheds, low and left of the third post, which Maren means to look at by lamp at first light.",
           "[d2] Maren's Pattern-Sense finds one family in the landing spiral, the soundless gap, the borrowed fear and the made thing under the pilings: each turns attention away from a place. She cannot name the maker, and the salt-coated man, who is afraid of the gap, may be a tool and not the hand.",
           "[d2] A banded, spiral-wound made thing sits under the third piling below the netting sheds, tilted to pull the eye off the post; its unclosed spiral matches the one on the Tide Steps landing.",
-          "[d2] Maren told Carol Lyall about the banded made thing under the third post; Carol has tied off to that post for eleven years without once looking at it twice, which is how the thing's eye-turning works."
+          "[d2] Maren told Carol Lyall about the banded made thing under the third post; Carol has tied off to that post for eleven years without once looking at it twice, which is how the thing's eye-turning works.",
+          "[d2] The made thing's spiral turns the attention of anyone trying to recall or draw it from memory; it cannot be copied unseen, only worked from the thing itself."
         ],
         "links": [
           "wellspring",
@@ -5893,13 +5877,13 @@
     }
   },
   "tendencies": {
-    "cerebral": 13.704278149154526,
-    "risky": 5.782172643673368,
-    "social": 5.157402459109704,
-    "cautious": 16.131327842062326,
-    "strategic": 7.546486408789852,
-    "generous": 10.213927942227054,
-    "craft": 1.4103206059652873
+    "cerebral": 14.361671195425663,
+    "risky": 5.637618327581534,
+    "social": 5.028467397631961,
+    "cautious": 15.728044646010767,
+    "strategic": 8.357824248570106,
+    "generous": 9.958579743671377,
+    "craft": 1.3750625908161551
   },
   "aptitudes": [
     "scholar",
@@ -5907,7 +5891,7 @@
     "good_samaritan",
     "stalwart"
   ],
-  "actionCount": 32,
+  "actionCount": 33,
   "grantsVersion": 1,
   "precursorAccess": [],
   "livingCurrentAccess": [],
@@ -6171,8 +6155,8 @@
     "source": "personal",
     "notes_for_gm": "A generated PERSONAL arc (SNG-133) — the plot of this character's free play: the next stage is always within reach; the ending is the player's, never foreclosed."
   },
-  "updatedAt": 1797231017230,
-  "rev": 125,
+  "updatedAt": 1797231079946,
+  "rev": 126,
   "generated": {
     "schemaVersion": 1,
     "npc": {
@@ -6247,7 +6231,7 @@
           "entityId": "carol-lyall",
           "type": "npc",
           "birthWeight": 1,
-          "engagementScore": 14,
+          "engagementScore": 16,
           "tier": "nominated",
           "rating": "PG-13",
           "provenance": {
@@ -6267,6 +6251,10 @@
             {
               "kind": "interact",
               "day": 1
+            },
+            {
+              "kind": "interact",
+              "day": 2
             },
             {
               "kind": "interact",
@@ -6646,6 +6634,18 @@
       ],
       "told": [
         "carol-lyall-bonesetter"
+      ]
+    },
+    {
+      "id": "f20",
+      "text": "Maren tried to draw the made thing's unclosed spiral from memory and could not hold it: the pattern slides out of her mind when she reaches for the third band, and she lost time in the attempt.",
+      "day": 2,
+      "subjectId": null,
+      "by": "Maren Tollaway",
+      "at": "The Netting Sheds",
+      "saw": [
+        "carol-lyall-bonesetter",
+        "marrow"
       ]
     }
   ],
@@ -7245,13 +7245,13 @@
     {
       "id": "sess-1",
       "startedAt": "2026-12-13T14:53:53.746Z",
-      "lastAt": "2026-12-14T04:55:27.128Z",
+      "lastAt": "2026-12-14T06:51:19.930Z",
       "startDay": 166,
       "endDay": 167,
-      "beats": 41
+      "beats": 42
     }
   ],
-  "_sincePair": 16,
+  "_sincePair": 17,
   "filmsUnlocked": {
     "film_arcs_and_powers": 166,
     "film_life_death": 166
@@ -7261,20 +7261,20 @@
   "_pendingArrival": null,
   "storyBefore": [],
   "_opEmitted": {
-    "sceneSummary": 34,
-    "choices": 34,
-    "characterDeltas": 28,
-    "scene": 34,
-    "npcUpdates": 25,
-    "codexUpdates": 14,
+    "sceneSummary": 35,
+    "choices": 35,
+    "characterDeltas": 29,
+    "scene": 35,
+    "npcUpdates": 26,
+    "codexUpdates": 15,
     "placeUpdates": 10,
-    "timeOps": 22,
+    "timeOps": 23,
     "sceneEnded": 32,
-    "questUpdates": 19,
+    "questUpdates": 20,
     "partyOps": 1,
     "stageOps": 1,
     "imagePrompt": 2,
-    "factUpdates": 12,
+    "factUpdates": 13,
     "newEncounter": 2,
     "generateRequest": 1,
     "mindOps": 1,
@@ -7282,7 +7282,7 @@
     "_engineClosedScene": 1,
     "moveTo": 1
   },
-  "_opTurns": 34,
+  "_opTurns": 35,
   "_opCountingSince": "2026-12-13T14:53:53.764Z",
   "_fireTests": {
     "at": "2026-12-14T04:53:13.328Z",
@@ -7394,8 +7394,8 @@
   "skillUses": {
     "persuade": 4,
     "careful": 22,
-    "study": 11,
-    "scout": 7,
+    "study": 12,
+    "scout": 8,
     "travel": 4,
     "help": 9,
     "rapport": 2,
@@ -7442,7 +7442,7 @@
     }
   },
   "companionBonds": {
-    "marrow": 3.75
+    "marrow": 4
   },
   "bondLogFrom": 1,
   "bondLog": [
@@ -7485,6 +7485,14 @@
       "day": 2,
       "worldDay": 167,
       "actionCount": 30
+    },
+    {
+      "companionId": "marrow",
+      "kind": "assist",
+      "delta": 0.25,
+      "day": 2,
+      "worldDay": 167,
+      "actionCount": 32
     }
   ],
   "abilityImages": {
@@ -7498,7 +7506,7 @@
   "backfillVersion": 1,
   "_namesTold": {
     "since": "2026-12-13T16:51:18.391Z",
-    "read": 37,
+    "read": 38,
     "found": 1,
     "last": [
       {
@@ -7721,15 +7729,15 @@
     "lastDeployDay": 166,
     "lastBeat": "witness_power"
   },
-  "_ideaAgo": 0,
+  "_ideaAgo": 1,
   "_safeFor": 0,
   "_choiceFit": {
-    "turns": 15,
-    "choices": 56,
-    "fitting": 26,
-    "hardestFits": 15,
-    "hard": 15,
-    "withCompany": 15,
+    "turns": 16,
+    "choices": 60,
+    "fitting": 28,
+    "hardestFits": 16,
+    "hard": 16,
+    "withCompany": 16,
     "theirs": 6,
     "reach": 1
   },
@@ -7868,11 +7876,5 @@
         ]
       }
     }
-  ],
-  "_mindTurn": {
-    "you": null,
-    "others": [],
-    "rolled": true,
-    "made": null
-  }
+  ]
 }
